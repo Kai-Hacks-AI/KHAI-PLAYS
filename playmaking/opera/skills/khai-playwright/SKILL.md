@@ -8,6 +8,8 @@ license: CC-BY-NC-SA-4.0
 
 Work with the human to author the material they request. Read the supplied definitions and templates that apply to the brief. Use them to decide what the work must contain, and ask the human when a missing decision would materially change it.
 
+Author the Play from its brief and available material. A House is optional. When a commission supplies a House’s [Repertoire](../../references/repertoire.md), use it to find eligible material. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources.
+
 ## Build the material inventory for a whole Play
 
 Use the brief to choose the authoring route.

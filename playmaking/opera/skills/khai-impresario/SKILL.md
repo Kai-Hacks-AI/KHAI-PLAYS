@@ -1,13 +1,13 @@
 ---
 name: khai-impresario
-description: Establish a House and declare the collections its Plays can draw from.
+description: Establish a theatre House with the Human and declare its Repertoire.
 license: CC-BY-NC-SA-4.0
 ---
 
 # Impresario
 
-Work with the Human to establish a House, the home responsible for a Play or collection of Plays. Give the House a name and a stable home the Playwright can link under Estate. Record who owns the House and who can approve changes to its shared collections.
+Work with the Human to establish a House as a theatre production institution. Give it a name and a stable home. Record who owns the House, who approves changes to shared collections, and the artistic practices and resources a Director can draw on.
 
-Declare the House’s [Repertoire](../../references/repertoire.md) before a Playwright draws from it. Ask the Human which external collections the House should make available and record the agreed sources. Put the declaration in the House’s home document or link to it directly from there. Give the Playwright the House link when commissioning a Play.
+Declare the House’s [Repertoire](../../references/repertoire.md) in its home or link it directly from there. Agree with the Human which Plays, House-owned material, and external collections are available. Link existing Plays and material to their sources and preserve their ownership and provenance.
 
-The Playwright selects specific borrowed and locally authored material for the Play's Company. The Director stages that Company.
+A House can commission new Plays and make its Repertoire available to the Playwright. Commissioning and staging leave each Play's Estate intact unless ownership actually changes. Give the Playwright the Repertoire when it is part of the commission. Give the Director the House declaration when setting up a production and point to any relevant Promptbooks and Pitches.

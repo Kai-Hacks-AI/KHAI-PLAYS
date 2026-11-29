@@ -4,7 +4,7 @@ Use these headings in order. Give the Play a title and a one-sentence English de
 
 ## Estate
 
-Name the House responsible for the Play. Link to the House’s home where it exists. When borrowing through the House, follow its [Repertoire](../../../references/repertoire.md) to the declared collections.
+Record the Play’s ownership, heritage, and provenance. Name the author and the owner or steward of the authored Play where known. Link source works, their editions, and applicable attribution or terms where relevant. Distinguish the ownership of the authored Play from that of its sources and borrowed material. A House belongs here only in its capacity as an actual owner or as part of the Play’s provenance. Repertoire inclusion and staging leave the Estate intact.
 
 ## Name
 
