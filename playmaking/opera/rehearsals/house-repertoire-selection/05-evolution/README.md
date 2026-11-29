@@ -1,0 +1,9 @@
+# SCORE evolution — Director selection
+
+The [runs and observations](../03-observations/README.md) exercise the merged Estate–House contract at `7e97f8b`. The following edits respond to decisions the rehearsal had to make explicitly.
+
+- The Playwright left optional Pieces in each BOM and specified their conditions in its Plot. The [Company guidance](../../../skills/khai-playwright/references/play.md#company) now explicitly asks for the full authored inventory and the distinction between required and selectable material.
+- The Directors staged complete Plots while leaving some Pieces unused. The [Director skill](../../../skills/khai-director/SKILL.md) now asks for source-linked production selections and deliberate omissions alongside the Promptbook. A Strichfassung records a selection of authored action. An optional Piece can stay in reserve during a complete Plot.
+- The [Faust selection](../02-company/an-hour-at-rest-selection.md#performance-and-rehearsal-notes) had to give speech and pauses to its authored Pitch and scope the House Pitch to the stage preset. The Director guidance now explicitly asks for Pitch scope when several apply.
+- The [orchard selection](../02-company/word-tomorrow-selection.md#what-the-run-exposed) used the Plot’s speech samples to carry the literary register into performance. The [Play reference](../../../skills/khai-playwright/references/play.md#company) now points the Playwright to that handoff while retaining the file scope of Voice.
+- The [House’s invitation](../02-company/last-light/house.md#artistic-invitation) is expressed through the existing file-level Voice for commissioning and the offered Pitch for production. The [Impresario skill](../../../skills/khai-impresario/SKILL.md) now names both. Both Plays in this rehearsal were authored before the invitation, so the run exercises the visiting-Play case and the production nudge. A commissioned Voice nudge is described in the declaration as an available use.
