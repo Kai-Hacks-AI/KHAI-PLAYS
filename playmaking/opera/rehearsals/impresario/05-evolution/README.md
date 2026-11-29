@@ -1,5 +1,7 @@
 # Evolution — Impresario & Playwright Guidance Findings
 
+The Estate recommendations below describe the earlier contract. The [Estate and House rehearsal](../../estate-house/01-setup/README.md) supersedes the Estate-to-House requirement. The Repertoire and lender findings continue to apply.
+
 Per [01-setup/README.md](../01-setup/README.md#L17), this file records what worked cleanly in [khai-impresario](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/da3de5361f2f264105e5cfcb54373b6192a0b16d/playmaking/opera/skills/khai-impresario/SKILL.md) and [khai-playwright](../../../skills/khai-playwright/SKILL.md) across the three clean-room stages (`04-runs/`) and identifies concrete, minimal guidance gaps for follow-up skill updates.
 
 ---

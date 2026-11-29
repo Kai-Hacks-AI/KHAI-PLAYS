@@ -1,5 +1,7 @@
 # SCORE rehearsal — House and Repertoire
 
+This historical rehearsal tested an earlier Estate contract. The [Estate and House rehearsal](../../estate-house/01-setup/README.md) supersedes the criterion that Estate identifies a responsible House. The House-to-Repertoire and lender traceability checks still apply.
+
 Can a fresh Playwright identify a Play’s House, find its Repertoire, and choose the intended lender when two collections use the same name?
 
 ## Inputs

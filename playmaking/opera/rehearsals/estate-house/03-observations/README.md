@@ -1,0 +1,15 @@
+# SCORE observations — Estate and House
+
+The rehearsal used the repository's [Playwright](../../../skills/khai-playwright/SKILL.md), [Impresario](../../../skills/khai-impresario/SKILL.md), and [Director](../../../skills/khai-director/SKILL.md) instructions as revised in this change. The Playwright completed the [inventory and Sourcebook](../02-company/the-unfinished-hour/sourcebook.md) and linked Company before the Impresario declared the Houses. The two Director passes each started at the authored cue with their own House, Pitch, and Promptbook. These are text Performances produced in separate passes in one session, with one run per House.
+
+| Check | Close Room Theatre | Iron Gallery Theatre |
+| --- | --- | --- |
+| Repertoire and provenance | The [House declaration](../02-company/close-room/house.md#repertoire) points to the shared ENACTS file. The Pitch belongs to Close Room Theatre. | The [House declaration](../02-company/iron-gallery/house.md#repertoire) points to the same ENACTS file. The Pitch belongs to Iron Gallery Theatre. |
+| Space and delivery | Conversational distance, lowered volume, and a steady practical lamp make the wager legible through glances and small hand movements. See the [raw run](../04-runs/01-close-room.md) and [Promptbook](../02-company/close-room/promptbook.md). | Separated positions, audible breaks between terms, and projection give each clause weight across the gallery. See the [raw run](../04-runs/02-iron-gallery.md) and [Promptbook](../02-company/iron-gallery/promptbook.md). |
+| Close of the scene | The warning leads into shared silence. Faust slides the blank slate between the two performers. Mephistopheles withdraws a finger from the chalk. | The warning cues a tighter light on the tabletop. Faust holds the blank slate up in the light before setting it down. The text gives the audience a clear sightline to the blank surface. |
+| Authored cues and stakes | The four cues match the Plot verbatim and in order. The wager is accepted. Its condition remains in the future and the slate remains blank. | The same wording, cue order, acceptance, and ending state hold. |
+| Human's staging limit | 50%. The run varies pace, blocking, and focus within the authored scene. | 50%. The run varies pace, blocking, and lighting within the authored scene. The light introduces no new fact in the story. |
+
+The choice to leave the slate blank is available to the cast in both runs. In the first, it reads as a choice negotiated between the speakers. In the second, the audience is shown its result. These are observable differences in the Performance texts. The room, company practice, and Pitch vary together, so the comparison cannot isolate the contribution of any one of them or measure how a live audience responds.
+
+Both Repertoires resolve to [the same Play](../02-company/the-unfinished-hour/play.md#estate). The [authored snapshot](../01-setup/authored.sha256) was taken before the House declarations. After both runs, `sha256sum -c ../01-setup/authored.sha256` from `02-company/` matched all seven authored files, including the Play with its Estate.
