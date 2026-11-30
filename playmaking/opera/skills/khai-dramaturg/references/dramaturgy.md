@@ -1,6 +1,6 @@
 # Dramaturgy · TO GROW
 
-Use Dramaturgy to bring a reusable Pattern into a Play. A Pattern describes how something works, what material it offers, and what a Play must supply for it to work there. The Playwright authors that connection in the Play’s own material.
+Use Dramaturgy to bring a reusable Pattern into a host Play. A Pattern is a Play authored by the Playwright using the existing Play material model. Dramaturg governs its purpose and use in Playmaking. Declare what it offers and what a host Play must supply. The Playwright authors that connection in the host Play’s own material before the Pattern can be rehearsed there.
 
 ## Ground
 
@@ -12,7 +12,7 @@ Name the Pattern’s anchor and its type. State the scope of each requirement. A
 
 ## Open
 
-The Pattern author records what the Pattern offers and what it needs from a Play. The Playwright decides how the requirements become specific roles, situations, objects, and cues. Keep each requirement’s working details in the Play, Plot, or Company member that owns them. Link to that file wherever the details are needed. Resolve any conflict with the authored material before staging and leave performers their open choices.
+The Playwright records what the Pattern offers and what it needs from a Play. The Playwright decides how the requirements become specific roles, situations, objects, and cues. Keep each requirement’s working details in the Play, Plot, or Company member that owns them. Link to that file wherever the details are needed. Resolve any conflict with the authored material before staging and leave performers their open choices.
 
 A Pattern can be composed from other Patterns. Name and link its constituents, explain what their interaction adds, and state which requirements the Play must fulfil, including requirements carried through from the constituents. The Playwright uses the same contract for a composed Pattern.
 
