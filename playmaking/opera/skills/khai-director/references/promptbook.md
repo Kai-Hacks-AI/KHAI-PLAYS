@@ -1,16 +1,21 @@
 # Build a Promptbook
 
-Describe how the experience works in performance. Say how people participate, what cues a response or handoff, and how information becomes available. The Play and Company files supply the particular people, places, objects, and events. Write the Promptbook in terms of roles, cues, and situations so it can serve several Plays that work the same way.
+Use the same five HACKS chapters in order for either purpose. A Production Promptbook gives the Director the Human’s authority for preparing a Production. It governs how the Director writes or selects the Performance Promptbook.
 
-For a House production, link the House declaration and selected Pitch where they inform the instructions. State the concrete staging choices under the chapter that governs them. Keep the Human’s staging limit in System.
+| Chapter | Production | Performance |
+| --- | --- | --- |
+| [Human](human.md) | Artistic intent and decisions the Human retains | Human role and participation during enactment |
+| [Agent](agent.md) | Creative responsibilities and freedom to select, omit, substitute or interpret | How the Director and performers act |
+| [Collaboration](collaboration.md) | Who resolves creative conflicts and when to return a decision | Cues, interaction and turn-taking |
+| [Knowledge](knowledge.md) | The Play BOM, House Repertoire and other permitted sources | What each person can know and when they learn it |
+| [System](system.md) | Binding interpretation constraints | Binding enactment constraints |
 
-Each of the five chapters has a fixed job:
+Use [System](system.md) as the only linking point to external system implementations. Keep the authored Play and the other HACKS chapters independent of those implementations. This applies to both uses of the Promptbook.
 
-- [Human](human.md)
-- [Agent](agent.md)
-- [Collaboration](collaboration.md)
-- [Knowledge](knowledge.md)
-- [System](system.md)
+## Production
 
-Use those headings in order. Write only the conditions needed for the Human’s intended effect. Leave a HACKS chapter empty if it adds nothing.
-Write each instruction so the Director and cast can act on it without looking up another production. In System, state how far the Director may vary the staging when the Human sets that condition.
+Work with the Human and Impresario to record what the Production must achieve, what the Director may change for this Production and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief if it can be reused. Express the actual permissions and constraints in words.
+
+## Performance
+
+Make the Production playable from this Promptbook and the enactment material it links. Record each accepted condition that affects a cue, character, fictional fact, Pitch or ending. State what the Company can decide in play and what information can reach each participant. Where a production choice differs from the linked authored material, identify what the Company uses at that point. Give a fresh Company what it needs to proceed without the commissioning discussion. Reuse a Performance Promptbook when its cues, permissions and material still fit.
