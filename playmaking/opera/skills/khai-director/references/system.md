@@ -12,7 +12,7 @@ For **Performance**, state what is fixed and what remains open in enactment. Giv
 
 ## Staging limit
 
-Earlier Promptbooks and SCORE rehearsals used this prototype scale. Use it to interpret a Promptbook that already records a percentage. New commissions state concrete permissions and constraints in HACKS.
+Earlier Promptbooks and SCORE rehearsals used this prototype scale. Use it to interpret a Promptbook that already records a percentage. New commissions state concrete permissions and constraints in HACKS. Explicit permissions in a new Production Promptbook govern the Production without being constrained by historical prototype staging percentages or legacy staging-limit wording in older Play or House files.
 
 The recorded value was a ceiling on the Director’s discretion.
 
