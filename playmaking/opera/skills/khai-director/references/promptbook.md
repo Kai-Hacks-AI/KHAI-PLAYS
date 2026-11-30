@@ -10,6 +10,8 @@ Use the same five HACKS chapters in order for either purpose. A Production Promp
 | [Knowledge](knowledge.md) | The Play BOM, House Repertoire and other permitted sources | What each person can know and when they learn it |
 | [System](system.md) | Binding interpretation constraints | Binding enactment constraints |
 
+Use [System](system.md) as the only linking point to external system implementations. Keep the authored Play and the other HACKS chapters independent of those implementations. This applies to both uses of the Promptbook.
+
 ## Production
 
 Work with the Human and Impresario to record what the Production must achieve, what the Director may change for this Production and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief if it can be reused. Express the actual permissions and constraints in words.

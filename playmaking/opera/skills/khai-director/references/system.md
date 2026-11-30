@@ -1,6 +1,10 @@
 # System
 
-State the binding rules that override the agents’ defaults.
+The [Director skill](../SKILL.md) provisionally owns this template.
+
+System defines the binding rules and is the only HACKS chapter that links to external systems. In both Production and Performance Promptbooks, put implementation-specific references here. Describe artistic intent, roles, collaboration, and knowledge in terms the participants can use independently of those implementations. Keep external system links out of the authored Play so a consumer can change the systems it connects to without changing the Play.
+
+The internal structure of System is open by design. Use the prose and headings that the particular Promptbook needs.
 
 For **Production**, name what must remain true and the changes the Human permits in this Production. State the conditions on each freedom and where further approval is needed. Respect the separate authority over shared and canonical material.
 
@@ -9,7 +13,6 @@ For **Performance**, state what is fixed and what remains open in enactment. Giv
 ## Staging limit
 
 Earlier Promptbooks and SCORE rehearsals used this prototype scale. Use it to interpret a Promptbook that already records a percentage. New commissions state concrete permissions and constraints in HACKS.
-
 
 The recorded value was a ceiling on the Director’s discretion.
 
