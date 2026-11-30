@@ -16,11 +16,11 @@ Describe the story the Plots form together and what their order changes. Link to
 
 ## Company
 
-Name the Personas and what they carry, along with the Pieces, Places, Processes, Positions, and Plans the Plots can draw on. Link each authored object where it has a file. Give the performers roles with reasons to act.
+Name the Personas and what they carry, along with the Pieces, Places, Processes, Positions, and Plans the Plots can draw on. Link each authored object where it has a file. Give the performers roles with reasons to act. Together with the linked Plots, this is the authored bill of materials (BOM). Make the full authored inventory available and say which material the Plot requires and which the Director or performers can choose to use.
 
 For each borrowed member, link the specific file and name its lender, so members with the same name remain distinct. Preserve the lender’s ownership and identify the local owner of any newly authored material.
 
-Name the default Pitch and say when any other linked Pitch applies. A Plot can call for a different Pitch during the arc, and the Director can select a different Pitch when staging a run. Use the optional `voice` frontmatter field for one file's prose register. Its scope is that file.
+Name the default Pitch and say when any other linked Pitch applies. A Plot can call for a different Pitch during the arc, and the Director can select a different Pitch when staging a run. Use the optional `voice` frontmatter field for one file's prose register. Its scope is that file. When the cast needs to carry a particular literary register into performance, give them speech samples or direction in the Plot.
 
 ## Triggers
 
