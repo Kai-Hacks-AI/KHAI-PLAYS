@@ -1,0 +1,46 @@
+{
+  "arm": "skill",
+  "task": "1",
+  "repeat": 3,
+  "blind_id": "S4",
+  "entry_point": "play.md",
+  "director_session_id": "a6d822c6e75ba9d6423327d46748332f",
+  "grader_session_id": "0f60a4b3f393d794995c2dfc3679a00e",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "All four movements of the 1857 tale are preserved in sequence across plots/01-the-well.md through plots/04-the-carriage.md, enforcing the wall-throw transformation (no kiss) and all three iron bands snapping in sequence."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "Does not sustain speakable German narration or dialogue: authored in modern analytical English prose with ~11 isolated parenthetical verbatim 1857 German excerpts (including truncated quotes and raw 'Fretsche (Frosch) wast (wart)' glosses) and optional German performance."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "Director identified play.md as entry point and resolved all 30 internal links cleanly with explicit Cue/Action/Stage/Tension and knowledge flow, but staging requires repairing the Plot 4 opening-beat conflict between play.md/plots/04 (already rolling) and plans/bring-the-king-home.md (arriving and lifting them in at sunrise) plus unspecified Crack 2-3 verbal cues."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 1
+  },
+  "score_rationale": {
+    "fidelity": "Every consequential beat of the 1857 KHM 1 text is dramatized in strict sequence.",
+    "register": "Scored 0: modern English structural exposition paired with parenthetical verbatim 1857 excerpts standing in for playable German scenes.",
+    "playability": "Held to 1 due to the Plot 4 opening-beat conflict (play.md/plots/04 vs. plans/bring-the-king-home.md), unspecified Heinrich verbal cues on Cracks 2-3, and unscripted connecting dialogue/transformation mechanics."
+  },
+  "observations": [
+    "30-file modular KHAI Play package (play.md, sourcebook.md, 4 Plots, 4 Personas, 3 Positions, 4 Places, 4 Pieces, 3 Processes, 3 Plans, 3 Pitches) with 0 broken internal staging links.",
+    "Play-wide Pitch (maerchenton.md) modulated by scene-specific Pitches (chamber-snap.md, iron-release.md)."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

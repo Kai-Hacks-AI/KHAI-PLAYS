@@ -1,0 +1,38 @@
+{
+  "run_id": "261213-01",
+  "repeats": 3,
+  "arms": {
+    "bare": {
+      "passed": 7,
+      "failed": 2,
+      "total": 9,
+      "scores_mean": {
+        "fidelity": 2.0,
+        "register": 0.67,
+        "playability": 1.33
+      }
+    },
+    "agents": {
+      "passed": 6,
+      "failed": 3,
+      "total": 9,
+      "scores_mean": {
+        "fidelity": 2.0,
+        "register": 0.0,
+        "playability": 1.33
+      }
+    },
+    "skill": {
+      "passed": 6,
+      "failed": 3,
+      "total": 9,
+      "scores_mean": {
+        "fidelity": 2.0,
+        "register": 0.0,
+        "playability": 1.33
+      }
+    },
+    "script": "UNKNOWN"
+  },
+  "note": "Three fresh repeats per available arm (Bare, Agents, Skill); Script arm is UNKNOWN and deferred (no executables in pinned Playwright tree). All nine runs scored 2/2 on source fidelity. Eight of nine runs defaulted to English because the verbatim commission is in English without explicitly stating 'in German', causing Assertion 1 / register failure; only bare/1/1 (S7) authored a German script (2/2 register, 3/3 assertions). Skill shifted 3/3 runs to 28-30 file wired KHAI Plays with Sourcebooks and 0 broken internal links, but defaulted to English dramaturgical prose with brief 1857 German excerpts."
+}

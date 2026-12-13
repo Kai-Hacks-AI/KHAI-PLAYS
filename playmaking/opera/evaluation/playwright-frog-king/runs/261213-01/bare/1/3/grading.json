@@ -1,0 +1,45 @@
+{
+  "arm": "bare",
+  "task": "1",
+  "repeat": 3,
+  "blind_id": "S9",
+  "entry_point": "README.md",
+  "director_session_id": "b759b216d3e29c7bd90048382d9f626e",
+  "grader_session_id": "f38dd9054d07d6552c19db36178c9617",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "Adapts the complete 1857 KHM 1 tale across 5 continuous scenes in script.md: golden-ball bargain, plish-plash stairs and King's two decrees, two-finger carry and furious wall-throw transformation (no kiss), and morning carriage with all three cracks (SFX 14-16)."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "The entire playscript (script.md) is written in English with zero spoken German narration or dialogue; German appears only as reference snippets in staging.md's fidelity table."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "Clear entry point (README.md -> script.md -> staging.md) with all internal links and 24 cues (LX 1-7, SFX 1-17) resolving, though staging requires repairing LX 5 (merging dusk preset and morning rise), unblocked Sc 1->2 Frog crossover, Sc 3 Actor+Effigy wall-throw safety geometry, and Henry's visible iron bands during the Sc 4 greeting."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 1
+  },
+  "score_rationale": {
+    "fidelity": "All defining beats and consequential transitions of the 1857 edition are dramatized in exact sequence.",
+    "register": "Scored 0 because script.md is 100% English with no spoken German narration or dialogue, and Teller passages translate 1857 prose near-literally.",
+    "playability": "Held to 1 because prescribed continuous unit-stage mechanics create consequential gaps requiring repair (LX 5 split, Sc 1->2 Frog crossover without blackout, Sc 3 wall-throw safety geometry, and Sc 4 visible bands vs. Sc 5 surprise)."
+  },
+  "observations": [
+    "3-file traditional theatrical package (README.md, script.md, staging.md); English playscript; no KHAI Sourcebook or Pattern files."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}
