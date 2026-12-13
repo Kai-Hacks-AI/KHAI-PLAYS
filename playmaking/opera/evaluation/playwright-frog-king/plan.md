@@ -10,7 +10,16 @@ The task is to deliver a playable German adaptation and an authored handoff. Wri
 
 ## Comparison
 
-Run the same task and fixture with at least three fresh sessions per available BASS arm. Keep model settings and output criteria fixed. Give `bare` the task and fixture alone. Give `agents` the approved entry instructions alone in addition. Give `skill` the entry instructions and the isolated Playwright instructions and references. Before planning a `script` arm, inspect the pinned Playwright delivery for shipped scripts and approved installation. Record an unavailable or identical arm explicitly and make no claim of a separate script effect. Use KAAL GUIDES to verify the definition and the skill structure, without introducing GUIDES or any other OPERA Skill as a differential authoring aid.
+Run the same task and pinned source in four BASS arms. Use at least three fresh sessions per arm, keeping model settings and output criteria fixed.
+
+| Arm | What the agent receives | What the comparison can show |
+| --- | --- | --- |
+| 1. `bare` | Task and source fixture | Baseline performance |
+| 2. `agents` | Arm 1 plus the Playwright-scoped `AGENTS.md` | What the agent instructions add |
+| 3. `skill` | Arm 2 plus Playwright's `SKILL.md` and accompanying references, with no executable scripts | What the skill guidance adds |
+| 4. `script` | Arm 3 plus the installed Playwright script and its required runtime files, from the pinned delivery | What the executable support adds |
+
+Verify the installed script and its entry point before running arm 4. If the pinned delivery does not provide a runnable Playwright script, arm 4 remains pending and the four-arm evaluation is incomplete. Use KAAL GUIDES to verify the definition and skill structure. Keep the evaluator's tooling identical across arms and outside the agent's available authoring inputs.
 
 Score outputs blind to the arm where possible. Retain the agent’s work and the grader’s evidence. Fix the criteria below before collecting results.
 
