@@ -72,6 +72,8 @@ const allowed = [
   ['Dramaturgy including its manifest and lockfile at Rehearsal', { to: dramaturgyRef, changes: [dramaturgy, 'playmaking/dramaturgy/package-lock.json'] }, 'Rehearsal'],
   ['Dramaturgy at Opening', { from: dramaturgyRef, to: 'main', changes: [dramaturgy] }, 'Opening'],
   ['Rigging to main', { from: 'rigging/delivery', to: 'main', changes: ['delivery/check.mjs', '.github/workflows/delivery.yml', 'README.md'] }, 'Rigging'],
+  ['the KAAL consumer through Rigging', { from: 'rigging/kaal-consumer', to: 'main', changes: ['.kaal/package.json', '.kaal/config/setup.txt'] }, 'Rigging'],
+  ['root agent instructions through Rigging', { from: 'rigging/kaal-consumer', to: 'main', changes: ['AGENTS.md'] }, 'Rigging'],
   ['root licence through Rigging', { from: 'rigging/licence', to: 'main', changes: ['LICENSE.md'] }, 'Rigging'],
   ['KAAL observations through Rigging', { from: 'rigging/kaal-observations', to: 'main', changes: ['kaal/README.md', 'kaal/observations/founding.md'] }, 'Rigging'],
   ['hotfix for an existing Play', { from: 'hotfix/repair', existing: [alpha] }, 'Hotfix Rehearsal'],
@@ -88,6 +90,9 @@ for (const [name, fixture, route] of allowed) {
 const refused = [
   ['delivery and Play at Rehearsal', { changes: ['delivery/check.mjs', alpha] }, /combined with Solution scope.*Split delivery/],
   ['delivery and Play at Opening', { from: 'repertoire/alpha', to: 'main', changes: ['README.md', alpha] }, /combined with Solution scope.*Split delivery/],
+  ['the KAAL consumer bundled with a Play', { changes: ['.kaal/package.json', alpha] }, /combined with Solution scope.*Split delivery/],
+  ['root agent instructions bundled with a Play', { changes: ['AGENTS.md', alpha] }, /combined with Solution scope.*Split delivery/],
+  ['the KAAL consumer through a Workshop', { changes: ['.kaal/package.json'] }, /rigging\/\* PR into main.*target main/],
   ['KAAL observation bundled with a Play', { changes: ['kaal/observations/founding.md', alpha] }, /combined with Solution scope.*Split delivery/],
   ['unassigned KAAL path through Rigging', { from: 'rigging/kaal-observations', to: 'main', changes: ['kaal/package.json'] }, /No delivery route owns.*kaal\/package\.json/],
   ['two Plays at Rehearsal', { changes: [alpha, beta] }, /multiple Solution folders.*Split it/],
