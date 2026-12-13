@@ -8,14 +8,14 @@ license: CC-BY-NC-SA-4.0
 
 Work with the Human to author the material they request. The Playwright is the sole Play-authoring skill and maintains its material templates. Work independently or within an authorised commission. Read the supplied definitions and templates that apply to the brief, and ask the Human when a missing decision would materially change it.
 
-Author the Play from its brief and available material. A House is optional. When a commission supplies a House’s Repertoire, use it to find eligible material. The [Impresario](../khai-impresario/SKILL.md) maintains the Repertoire convention. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources.
+Author the Play from its brief and available material. A House is optional. When a House commission includes a Repertoire from the Impresario, use it to find eligible material. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources.
 
 ## Build the material inventory for a whole Play
 
 Use the brief to choose the authoring route.
 
 - For original work, generate the Personas, Places, Pieces, actions, situations, and other material that give the Play its possibilities.
-- For source-based work, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use [Propsmaster](../khai-propsmaster/SKILL.md) findings for source identity and prior coverage when available. Use [Dramaturg](../khai-dramaturg/SKILL.md) advice to assess evidence and reuse. When working independently, use the sources and evidence at hand, distinguish what you inspected from indirect accounts, and surface gaps before treating the inventory as complete.
+- For source-based work, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use the Dramaturg’s assessment of what the evidence supports and what can be reused. When working independently, use the sources and evidence at hand, distinguish what you inspected from indirect accounts, and surface gaps before treating the inventory as complete.
 
 Map the available theatrical material to KHAI objects, including possibilities you may leave unused. For source-based work, use the [Sourcebook](references/sourcebook.md) to connect the objects to source passages and explain the mapping. Keep added or inferred material identifiable.
 
@@ -29,7 +29,7 @@ Use [Choosing material](references/choosing-material.md) to decide which referen
 
 ## Author a Pattern and its host connection
 
-Author a Pattern using the same Play and material references. Use the purpose, supplied material and requirements from the brief. Record the anchor, scope and any constituent Patterns. In the host Play, link the Pattern and write the relevant roles, facts and cues in the Play, Plot or Company member that owns them. Give the Director those authored links to stage. When a Dramaturg commissions or advises on this work, use their [Dramaturgy guidance](../khai-dramaturg/references/dramaturgy.md) for shared conventions.
+Author a Pattern using the same Play and material references. Use the purpose, supplied material and requirements from the brief. Record the anchor, scope and any constituent Patterns. In the host Play, link the Pattern and write the relevant roles, facts and cues in the Play, Plot or Company member that owns them. Give the Director those authored links to stage. When a Dramaturg commissions or advises on this work, apply the shared conventions and constraints they supply with the brief.
 
 ## Link the objects that work together
 

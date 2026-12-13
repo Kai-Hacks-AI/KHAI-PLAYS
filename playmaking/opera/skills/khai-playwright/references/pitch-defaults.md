@@ -16,7 +16,7 @@ Complete the Pitch by choosing an Undertow, the feeling it should strike in the 
 
 ## Several Pitches in one scene
 
-In [*The Giant’s Shoe*](../../../rehearsals/pitch/02-company/README.md), imagine a comic Play-wide Pitch alongside three Pitches linked to individual objects. The directions below are examples of Tenor.
+In *The Giant’s Shoe*, imagine a comic Play-wide Pitch alongside three Pitches linked to individual objects. The directions below are examples of Tenor.
 
 - **Play · Comic.** Play the crossing with the deadpan practicality of parade logistics.
 - **Place · Dread.** Give the square a sense of mounting pressure through the brass warm-up and the narrowing route.
