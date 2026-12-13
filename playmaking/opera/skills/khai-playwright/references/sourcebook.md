@@ -1,6 +1,6 @@
 # Write a Sourcebook
 
-Use a Sourcebook to document the evidence and reasoning behind a Playwright’s design or a Director’s staging decision. Keep the Sourcebook with the work or collection it documents. The person responsible for the decision records the rationale and links to the files that carry it.
+Use a Sourcebook to document the evidence and reasoning behind a Playwright’s design or a Director’s staging decision. Keep the Sourcebook with the work or collection it documents. The Playwright owns this authoring convention. The person responsible for the decision records the rationale or works with the Playwright to record it. A Director may commission the Playwright to document a Production decision. Link to the files that carry the decision. Use Propsmaster findings for discovery and Dramaturg advice for interpretation when supplied.
 
 Use these four chapters in order.
 
@@ -10,7 +10,7 @@ State what the work is trying to do and which design or staging decision this So
 
 ## Origin
 
-Identify the internal and external sources that informed the decision. Link to the relevant passage, version, or rehearsal record. Say how each source relates to the work.
+Identify the internal and external sources that informed the decision. Link to the relevant passage, version, or rehearsal record. Say how each source relates to the work. Record the edition or version where relevant and distinguish firsthand inspection from indirect attribution.
 
 ## Restrictions
 

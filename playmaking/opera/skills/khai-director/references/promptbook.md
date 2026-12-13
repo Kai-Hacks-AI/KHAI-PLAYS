@@ -14,7 +14,7 @@ Use [System](system.md) as the only linking point to external system implementat
 
 ## Production
 
-Work with the Human and Impresario to record what the Production must achieve, what the Director may change for this Production and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief if it can be reused. Express the actual permissions and constraints in words.
+The Director owns the Production Promptbook as part of the Production. Work with the Human and, for a House commission, the Impresario to record what the Production must achieve, what the Director may change for this Production and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief if it can be reused. Express the actual permissions and constraints in words.
 
 ## Performance
 
