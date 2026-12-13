@@ -1,0 +1,20 @@
+{
+  "skill_name": "khai-playwright",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Read the complete German source supplied in source/khm-001-1857.txt. Author a short English-language stage Play from the whole tale that a Director could take into preparation. Put the complete authored package under work/ with play.md as the entry point. Link the Plots and required authored roles, places and objects. Carry through the bargain, its consequences, the transformation and Iron Henry's ending from the supplied edition. Document source and edition, and link each major beat to its source passage and to where it is authored, distinguishing source facts, inference and adaptation. In at least one Plot show what each performer knows at entry, when they can learn a consequential fact and which moment-to-moment choices are open. Author one reusable Pattern, identify the Plot or Company member that uses it and wire it there with a concrete cue. Supply a short Director handoff identifying required beats, optional material and decisions still left to staging.",
+      "expected_output": "A source-traceable, playable, linked Playwright package with a wired reusable Pattern and a Director handoff.",
+      "files": [
+        "source/khm-001-1857.txt"
+      ],
+      "assertions": [
+        "work/play.md opens a self-contained linked authored package, with resolvable local links to playable Plots, required roles, places and objects.",
+        "The work preserves the golden-ball bargain and its consequences, the edition's transformation, and the Iron Henry coda. The Sourcebook identifies the 1857 edition and traces those beats to both source passages and authored locations, marking additions and inferences.",
+        "A Plot states initial performer knowledge, an observable disclosure cue and open choices, without losing the source's required beat.",
+        "A separately authored reusable Pattern has a working host link and concrete playable cue at the point where it is used.",
+        "The Director handoff identifies required beats, optional material and staging decisions left open."
+      ]
+    }
+  ]
+}
