@@ -1,0 +1,11 @@
+{
+  "name": "khai-plays-kaal-consumer",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@kaihacksai/kaal-guides": "0.0.1-rc.0"
+  }
+}
