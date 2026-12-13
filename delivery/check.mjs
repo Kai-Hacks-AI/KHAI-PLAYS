@@ -5,7 +5,7 @@ const slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const solutionPath = new RegExp(`^(plays|playmaking)/(${slug})/.+`, 's');
 const commit = /^[a-f0-9]{40}$/;
 const foundingBase = 'ef6e9fe384565961315c57052707cad3cad6e6ee';
-const deliveryPath = /^(?:\.github|delivery)\/.+/s;
+const deliveryPath = /^(?:\.github|\.kaal|delivery)\/.+/s;
 const kaalObservationPath = /^kaal\/observations\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 
 function git(...args) {
@@ -31,6 +31,7 @@ function scopeBetween(base, candidate) {
     if (unit) {
       units.add(`${unit[1]}/${unit[2]}`);
     } else if (path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
+      path === 'AGENTS.md' ||
       deliveryPath.test(path) || kaalObservationPath.test(path)) {
       delivery.push(path);
     } else {
