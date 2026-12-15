@@ -28,8 +28,8 @@
   "order": [
     "bare",
     "agents",
-    "script",
-    "skill"
+    "skill",
+    "script"
   ],
   "sessions": {
     "bare": {
@@ -40,18 +40,26 @@
       "endUtc": "2026-12-15T14:32:48.197297+00:00",
       "durationSeconds": 379.2,
       "files": 1,
-      "totalBytes": 70262
+      "totalBytes": 70262,
+      "verifiedCommit": "c36283c4831939d1aaab7978d79a50d935cb224a",
+      "githubBlobsVerified": true
     },
     "agents": {
       "slot": 2,
-      "status": "unstarted"
+      "status": "completed and preserved",
+      "conversationId": "00e9b58626c9d01dc1e5cd49cd13119d",
+      "startUtc": "2026-12-15T15:20:57.783204+00:00",
+      "endUtc": "2026-12-15T15:28:53.468477+00:00",
+      "durationSeconds": 475.7,
+      "files": 1,
+      "totalBytes": 83378
     },
     "script": {
-      "slot": 3,
+      "slot": 4,
       "status": "unstarted"
     },
     "skill": {
-      "slot": 4,
+      "slot": 3,
       "status": "unstarted"
     }
   },
@@ -60,5 +68,6 @@
   "backendRevision": null,
   "tokens": null,
   "isolation": "Owner explicitly accepted shared-host, instruction-enforced isolation after pre-dispatch canary probes confirmed parent, sibling, repo, and outbound network reachability at OS-user level. Mitigated via sequential single-arm staging at /tmp/kaal-author-workspace, read-only source, custom worker tool omission (no MCP/subagent/web tools), stale skill removal, and post-session audit.",
-  "guides": "FAIL REPEATS_TOO_FEW (Owner accepted for exploratory 1-repeat BASS study)."
+  "guides": "FAIL REPEATS_TOO_FEW (Owner accepted for exploratory 1-repeat BASS study).",
+  "orderDeviation": "Owner explicitly directed BASS execution order [bare, agents, skill, script] (Slot 3: skill, Slot 4: script) after Checkpoint 1 review, overriding setup/protocol.md's [bare, agents, script, skill]."
 }
