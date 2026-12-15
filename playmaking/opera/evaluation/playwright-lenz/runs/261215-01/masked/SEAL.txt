@@ -1,0 +1,8 @@
+Masked Semantic Assessment Seal — Run 261215-01
+Created UTC: 2026-12-15T16:03:58.765317+00:00
+Sealed key location (coordinator restricted custody, outside Git): /home/antigravity/.kaal-eval-trusted/sealed-reading-key.txt
+Stage 1 items: 18 isolated Persona files (P01.md..P18.md)
+Stage 2 items: 4 whole works (W1..W4)
+sealed_reading_key_sha256: sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71
+
+The arm mapping and CSPRNG seeds remain sealed until the Owner-side semantic reader freezes all Stage 1 and Stage 2 readings.

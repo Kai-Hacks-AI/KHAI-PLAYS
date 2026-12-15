@@ -64,7 +64,9 @@
       "endUtc": "2026-12-15T15:49:12.435894+00:00",
       "durationSeconds": 532.9,
       "files": 51,
-      "totalBytes": 158551
+      "totalBytes": 158551,
+      "verifiedCommit": "5a135aa756440aa6a978ec10f5ed36bb8b95582a",
+      "githubBlobsVerified": true
     },
     "skill": {
       "slot": 3,
@@ -85,5 +87,59 @@
   "tokens": null,
   "isolation": "Owner explicitly accepted shared-host, instruction-enforced isolation after pre-dispatch canary probes confirmed parent, sibling, repo, and outbound network reachability at OS-user level. Mitigated via sequential single-arm staging at /tmp/kaal-author-workspace, read-only source, custom worker tool omission (no MCP/subagent/web tools), stale skill removal, and post-session audit.",
   "guides": "FAIL REPEATS_TOO_FEW (Owner accepted for exploratory 1-repeat BASS study).",
-  "orderDeviation": "Owner explicitly directed BASS execution order [bare, agents, skill, script] (Slot 3: skill, Slot 4: script) after Checkpoint 1 review, overriding setup/protocol.md's [bare, agents, script, skill]."
+  "orderDeviation": "Owner explicitly directed BASS execution order [bare, agents, skill, script] (Slot 3: skill, Slot 4: script) after Checkpoint 1 review, overriding setup/protocol.md's [bare, agents, script, skill].",
+  "structuralCompliance": {
+    "trustedCheckerCommit": "21d52f4bf76774e78168015ac4f66dde1f70fddd",
+    "checkerTests": "27/27 passed",
+    "typecheck": "passed",
+    "arms": {
+      "bare": {
+        "files": 1,
+        "entryPoint": "lenz.md",
+        "standalonePersonas": 0,
+        "personaChecker": "N/A",
+        "intraWorkLinks": 0,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 0
+      },
+      "agents": {
+        "files": 1,
+        "entryPoint": "lenz.md",
+        "standalonePersonas": 0,
+        "personaChecker": "N/A",
+        "intraWorkLinks": 0,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 0
+      },
+      "skill": {
+        "files": 48,
+        "entryPoint": "play.md",
+        "standalonePersonas": 9,
+        "personaChecker": "9/9 passed (retrospective; checker absent during authoring)",
+        "nonPersonaSectionViolations": 0,
+        "intraWorkLinks": 357,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 2,
+        "reachableFromEntry": "48/48"
+      },
+      "script": {
+        "files": 51,
+        "entryPoint": "play.md",
+        "standalonePersonas": 9,
+        "personaChecker": "9/9 passed (retrospective; observed invocation 9/9 + npm test 27/27 during authoring)",
+        "nonPersonaSectionViolations": 0,
+        "intraWorkLinks": 393,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 12,
+        "reachableFromEntry": "51/51"
+      }
+    }
+  },
+  "semanticAssessment": {
+    "status": "masked material staged; awaiting Owner confirmation and frozen Owner-side assistant readings",
+    "designatedReader": "Owner-side assistant",
+    "stage1Personas": 18,
+    "stage2Works": 4,
+    "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71"
+  }
 }
