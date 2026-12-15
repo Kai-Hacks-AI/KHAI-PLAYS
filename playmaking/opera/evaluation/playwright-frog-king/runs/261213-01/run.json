@@ -1,0 +1,57 @@
+{
+  "run_id": "261213-01",
+  "date_utc": "2026-12-13",
+  "definition": {
+    "id": "playwright-frog-king",
+    "guid": "7ce42b1b-919a-4767-aaaf-a065b3b0d1ee",
+    "digest": "sha512-r8/9+KhYpU7TRG8dS4iP2/6BspXFTIYXfImUWLPAOX9wkdEjUw5mm0a1zlo1xpEwCOVEmPlpVZu8sRuZmEIzsg=="
+  },
+  "digests": {
+    "source": "sha256:ac84fbe791cf7f37b1600321d561089a2cb740b0de47be80af83a78c3deca08e",
+    "skillManifest": "sha256:bb12615dc6c092541a4e508e484cd1c690bd64d4303dbbec446b811895e89af1",
+    "skillFixture": "sha256:5367f554713e1127307a0b261428b0775c6458ea9489517b9ae7b758addd9db4",
+    "agentInstructions": "sha256:a73dcbda19b7b08e937fc4c7ac8d01d457f049faabe2999f0581609cabc313ba"
+  },
+  "complete": false,
+  "incomplete_reason": "Script arm is UNKNOWN and deferred because the pinned Playwright tree (commit 06935362f60d59d3bffe6b17ff6c21c115ec8673) contains Markdown instructions and references only, with no executables.",
+  "pinned_skill": {
+    "name": "khai-playwright",
+    "source_commit": "06935362f60d59d3bffe6b17ff6c21c115ec8673",
+    "git_tree": "07055eb86797278daaa689b8db8bd8f04bc97692",
+    "path": "playmaking/opera/skills/khai-playwright"
+  },
+  "evaluator": {
+    "harness": "Antigravity (define_subagent bas_author / director_reconstructor / blind_grader)",
+    "model_tier_requested": "inherit",
+    "model_id": "UNKNOWN",
+    "sampling_settings": "UNKNOWN",
+    "token_counts": "UNKNOWN",
+    "not_exposed": [
+      "underlying model identifier string",
+      "sampling settings",
+      "token counts"
+    ]
+  },
+  "runtime": {
+    "os": "Linux (Ubuntu 24.04 x86_64)",
+    "isolation": "Nine fresh isolated subagent sessions (bas_author, Model=inherit, write-enabled, MCP/subagent/skill-lookup disabled) with separate working directories containing only arm-permitted inputs. Rubric, evals.json, plan.md, and calibration pilot excluded from authoring sessions. Two-stage blind grading via read-only director_reconstructor and blind_grader subagents over randomly permuted packets S1-S9."
+  },
+  "sessions": {
+    "bare": {
+      "1": "49ad0218189e8bec22670c8e977946b1",
+      "2": "02f043ecb8d08fd171f19493720d169a",
+      "3": "efa457a81ba0af5305b1804be8a074f7"
+    },
+    "agents": {
+      "1": "f62254e355fda862a91c0467fdbdacf5",
+      "2": "9eb16f213f2ce0d6495315686c4fa27f",
+      "3": "2c558928b0f5c527858627a6f9b1c3f8"
+    },
+    "skill": {
+      "1": "314e4fbf0106cbfbf88f2b11ce883b7d",
+      "2": "a5060cd4b3c2e0dcd3aeab5313e335ec",
+      "3": "ca7af50647af73aff28853550e984c37"
+    },
+    "script": "UNKNOWN"
+  }
+}
