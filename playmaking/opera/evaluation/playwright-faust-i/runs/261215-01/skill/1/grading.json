@@ -23,7 +23,7 @@
   },
   "findings": [
     "Six Markdown files: one Play entry, one Plot with dialogue, one Sourcebook and three Personas. The author reported a local substitute structural check in the absence of the checker; its exact events are unavailable.",
-    "All three Personas have parseable YAML, nonempty title and literal type persona. Manual inspection finds the six prescribed headings in order with content. Overall trusted checker result UNKNOWN for every file. Node failed during import with exit 1 before the checker itself could evaluate any file.",
+    "All three standalone Personas passed the trusted checker after the complete locked offline install. YAML and metadata passed; all six Markdown headings and their contents passed; overall exit 0 for each file. The earlier failed dependency load is preserved in audit-before-install.txt.",
     "Sourcebook records line ranges and cuts. The Play description is in English and the object headings use English template labels; dialogue and stage directions are German."
   ],
   "humanQualitativeAssessment": "Pending Owner reading and anchored scoring."

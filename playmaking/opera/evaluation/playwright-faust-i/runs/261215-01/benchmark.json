@@ -1,5 +1,5 @@
 {
-  "complete": false,
+  "complete": true,
   "arms": {
     "bare": {
       "passed": 3,
@@ -17,8 +17,9 @@
       "total": 3
     },
     "script": {
-      "status": "unstarted",
-      "reason": "Full lockfile installation unavailable; no observation."
+      "passed": 3,
+      "failed": 0,
+      "total": 3
     }
   }
 }
