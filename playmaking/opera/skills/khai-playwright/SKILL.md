@@ -42,3 +42,12 @@ Keep facts and times precise where a choice, consequence, or handoff depends on 
 For a whole Play, deliver the linked set of authored files. The Play file (`play.md`) gives the reader an entry point into the work. Link the appropriate Promptbook when the brief specifies one. The Director owns both Promptbooks for their Production. For a House commission, the Director prepares the Performance Promptbook under the Impresario’s commission. Include the Plots and other authored objects the brief needs. Use any applicable reference as many times as needed, and link to existing files where they already serve the Play.
 
 Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
+
+Before handing off new or revised Personas, run the [Persona checker](scripts/check-persona.ts) against the authored files and fix any reported violations of the [Persona template](references/persona.md). Run these commands from this Skill directory with Node.js 24 or later.
+
+```sh
+npm ci --ignore-scripts
+node scripts/check-persona.ts /path/to/persona.md
+```
+
+Pass one or more Persona paths. The checker prints file and line diagnostics for structural violations and exits nonzero when validation fails. Run `npm test` for the checker tests.
