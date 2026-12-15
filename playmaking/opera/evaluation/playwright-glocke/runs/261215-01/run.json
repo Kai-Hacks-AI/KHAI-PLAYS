@@ -118,6 +118,22 @@
       "sourceInspected": true,
       "filesChangedAfterLastCheck": 0,
       "filesChangedOverallPreToFinal": 3
+    },
+    "a/2": {
+      "slot": 4,
+      "condition": "a",
+      "pair": 2,
+      "status": "completed and preserved",
+      "conversationId": "672a11eda35584d65770f19d1b2d6332",
+      "startUtc": "2026-12-15T20:17:08.331308+00:00",
+      "endUtc": "2026-12-15T20:25:27+00:00",
+      "durationSeconds": 498.669,
+      "finalFiles": 38,
+      "finalBytes": 146522,
+      "checkerExecutions": 1,
+      "sourceInspected": true,
+      "filesChangedAfterLastCheck": 0,
+      "filesChangedOverallPreToFinal": 0
     }
   }
 }
