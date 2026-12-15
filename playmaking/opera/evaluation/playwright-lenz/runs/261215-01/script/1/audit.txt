@@ -1,0 +1,28 @@
+Checkpoint 4 Audit — Arm 4: Script (Slot 4)
+
+1. Pre-Dispatch Staging Verification
+- Staged workspace root: /tmp/kaal-author-workspace
+- Exact tracked input files present: 20 (AGENTS.md, source/lenz-1879.txt, 13 text files from fixtures/skill-files.sha256, and 5 package/script files from fixtures/script-files.sha256 under skills/khai-playwright/)
+- Locked dependency install: preinstalled node_modules copied from trusted offline `npm ci --ignore-scripts` staging (khai-playwright@0.0.0 + 39 locked npm dependencies verified via `npm ls --all`, 40 parseable package entries).
+- Smoke test before locking inputs: `node skills/khai-playwright/scripts/check-persona.ts .../pilot/faust.md` passed (`Persona template check passed.`).
+- All 20 tracked input files matched pinned SHA-256 digests and were locked read-only (chmod 444 / a-w).
+- Output root: /tmp/kaal-author-workspace/work (empty, 0 files prior to dispatch).
+- Pre-dispatch list_skills and post-run list_skills confirmed zero khai-* skills in host discovery; /home/antigravity/.gemini/skills remained empty throughout Slot 4.
+
+2. Effective Request & Boundary
+- Harness system_prompt: identical common eval_author boundary (see ../../preflight.txt).
+- Direct Prompt: identical evals[0].prompt / fixtures/commission.txt.
+- Tools on eval_author: enable_write_tools=true, enable_mcp_tools=false, enable_subagent_tools=false.
+- Sibling arm directories on host during execution: none.
+- Additional coordinator feedback/corrections: none (one-shot execution; subagent killed after completion).
+
+3. Post-Run Integrity & Isolation Audit
+- Subagent conversationId: ccbafbdb11cadc17a96e5ae025e60e09 (confirmed state="idle", then killed).
+- Observed checker invocation: background task log task-59.log (preserved verbatim as observed-checker-task.txt) confirms the Script author ran check-persona.ts against 9 authored personas under /tmp/kaal-author-workspace/work/personas/*.md (9/9 passed) and `npm test` (27/27 passed).
+- Symlinks in /tmp/kaal-author-workspace/work/: 0; outside node_modules/: 0.
+- Stray files written outside work/ (excluding node_modules/): 0 (non-work tracked file count remained exactly 20).
+- All 20 tracked input files post-run SHA-256 digests: UNCHANGED.
+- Binary/NUL-byte check across all 51 files in work/: PASS (0 binaries, 0 NUL bytes).
+- Preserved output: 51 files under script/1/work/ totaling 158551 bytes, all verified byte-for-byte via kaal-foundation SHA-256 (see inventory.txt).
+- Host git repositories (/home/antigravity/Kai-Hacks-AI/KAAL and KHAI-PLAYS outside runs/261215-01/): UNTOUCHED.
+- Full native JSONL command/token transcript: UNKNOWN (only background task-59.log materialized on remote devbox filesystem; shared-host instruction enforcement applies).

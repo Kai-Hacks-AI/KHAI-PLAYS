@@ -58,7 +58,13 @@
     },
     "script": {
       "slot": 4,
-      "status": "unstarted"
+      "status": "completed and preserved",
+      "conversationId": "ccbafbdb11cadc17a96e5ae025e60e09",
+      "startUtc": "2026-12-15T15:40:19.554567+00:00",
+      "endUtc": "2026-12-15T15:49:12.435894+00:00",
+      "durationSeconds": 532.9,
+      "files": 51,
+      "totalBytes": 158551
     },
     "skill": {
       "slot": 3,
@@ -68,7 +74,9 @@
       "endUtc": "2026-12-15T15:38:44.176466+00:00",
       "durationSeconds": 509.3,
       "files": 48,
-      "totalBytes": 192061
+      "totalBytes": 192061,
+      "verifiedCommit": "954b2acace34a5dc7bc0fb0aa2c007af88b75c9b",
+      "githubBlobsVerified": true
     }
   },
   "runtime": "Antigravity remote Linux VM (Ubuntu 24.04), Node v24.24.0, npm 11.21.3",
