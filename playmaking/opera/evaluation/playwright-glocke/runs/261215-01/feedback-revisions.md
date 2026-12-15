@@ -45,7 +45,7 @@ Across **all 36 standalone Persona files** (`19` in Condition A, `17` in Conditi
 
 ## 3. Unmasked Stage C Classifications of Non-Persona Post-Check Edits (`R01`–`R08`)
 
-Every single post-check edit occurred **exclusively in Condition B (`b/1`, `b/2`, `b/3`) between check #1 and check #2**, and **exclusively outside `personas/`** (`6` plots, `2` processes, `1` position? — specifically `5` plots, `2` processes, `1` position = `8` non-Persona files total):
+Every single post-check edit occurred **exclusively in Condition B (`b/1`, `b/2`, `b/3`) between check #1 and check #2**, and **exclusively outside `personas/`** (`5` plots, `2` processes, and `1` position = `8` non-Persona files total):
 
 | Masked ID | Session & File | Type | Stage C Category | Direction | Touches Persona / Position Boundary | Affected Criteria | Observable Diff Summary (`pre-check` -> `final`) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
