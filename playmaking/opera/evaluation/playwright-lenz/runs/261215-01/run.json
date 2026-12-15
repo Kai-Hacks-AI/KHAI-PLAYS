@@ -1,0 +1,64 @@
+{
+  "complete": false,
+  "runId": "261215-01",
+  "design": "208abbd2570def40189f000024e7a6288d45a173",
+  "evaluatedBaseline": "21d52f4bf76774e78168015ac4f66dde1f70fddd",
+  "guidesInstrument": {
+    "commit": "a59b2d7dcbafbecddf8c7f71d166d4cd850ae6f6",
+    "cliBlob": "37715d3ce9b12c932e9c94221ab6d8ad29d2f790",
+    "rulesBlob": "65fd30a2543332531af133d43b8c57992faa91f3"
+  },
+  "definition": {
+    "guid": "e9b658f2-27d7-4715-99cc-bcf655ba97b0",
+    "digest": "sha512-9okBbcbuSMTWrPdCBosNbRgF3n4Tk5OHlwVdDtjwYSEZ7Gh1QbV8fLswAnW3JJVeqwn1FfeVhVXpaQuPe/TgcQ=="
+  },
+  "digests": {
+    "source": "sha256:b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf",
+    "commission": "sha256:de739f035841a88d0a820b49d6ccbc04deb1d6d9def56a077b910caa5da701c8",
+    "agentInstructions": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531",
+    "skillManifest": "sha256:f4f2f9e29a5264f01e60ab758369f88aa88b77dc3ba0c631fd51e49f6a736e49",
+    "scriptManifest": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c",
+    "personaReference": "sha256:165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b",
+    "protocol": "sha256:b89dfa9fdec668c9f120c9f283260d51d408c8ab4fc419993637a77495e52cde",
+    "assessment": "sha256:97be4260a25ead5b05b59ad7ae9ae3fb7adfa3e0ed906708578d94430098ed48",
+    "sourceProvenance": "sha256:45aac694fdb989641b62785d56510c59c73787f05500b6d0ff07e0ac4d5bc6b2",
+    "pilotReference": "sha256:5480ffdf1f0b22461b576e22f534f1e4b5a0db35925e4a92505b0dd14237025c",
+    "pilotPoor": "sha256:d78ae8f8ad2eb8ff19a96d1d61115475bb6b2b4bb555da2549c23f85bd2c2c2e"
+  },
+  "order": [
+    "bare",
+    "agents",
+    "script",
+    "skill"
+  ],
+  "sessions": {
+    "bare": {
+      "slot": 1,
+      "status": "completed and preserved",
+      "conversationId": "be80d1be805ec9a2b26ff30a4cdc100c",
+      "startUtc": "2026-12-15T14:26:28.998603+00:00",
+      "endUtc": "2026-12-15T14:32:48.197297+00:00",
+      "durationSeconds": 379.2,
+      "files": 1,
+      "totalBytes": 70262
+    },
+    "agents": {
+      "slot": 2,
+      "status": "unstarted"
+    },
+    "script": {
+      "slot": 3,
+      "status": "unstarted"
+    },
+    "skill": {
+      "slot": 4,
+      "status": "unstarted"
+    }
+  },
+  "runtime": "Antigravity remote Linux VM (Ubuntu 24.04), Node v24.24.0, npm 11.21.3",
+  "configuration": "Orchestrator (Carbon), invoke_subagent Model: inherit, Workspace: inherit, fresh one-shot session per arm",
+  "backendRevision": null,
+  "tokens": null,
+  "isolation": "Owner explicitly accepted shared-host, instruction-enforced isolation after pre-dispatch canary probes confirmed parent, sibling, repo, and outbound network reachability at OS-user level. Mitigated via sequential single-arm staging at /tmp/kaal-author-workspace, read-only source, custom worker tool omission (no MCP/subagent/web tools), stale skill removal, and post-session audit.",
+  "guides": "FAIL REPEATS_TOO_FEW (Owner accepted for exploratory 1-repeat BASS study)."
+}
