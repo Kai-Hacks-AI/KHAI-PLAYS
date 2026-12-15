@@ -44,3 +44,12 @@ All six pass structural checks. Taxonomy is concise but sometimes lists attribut
 A performer alone in an empty room, equipped only with what the Persona defines (including its own props), should be able to embody it without the Play, Plot, other Personas or scenery. Define behaviour rather than choreography; require taxonomy categories to specialise their parent; define each PAST dimension independently. This is a new semantic assessment proposal, not a retroactive acceptance criterion. No actual solo performance was conducted.
 
 The guided arms demonstrate modular theatrical architecture, not superior artistic quality. Incremental checker benefit in compliance or artistic quality is not established by this single repeat. Retain the original evidence and refine the reference in a separate PR. GUIDES remains FAIL; investigate Windows path handling separately.
+
+
+### Agent consumption and composability
+
+Bare and Agents delivered single manuscripts; Skill and Script delivered individually addressable theatrical objects with explicit references. This is an observed architectural difference, distinct from artistic scores.
+
+A downstream LLM can potentially load a Persona and the relevant Plot rather than reconstructing character from an entire manuscript. The Persona defines who is embodied; the Plot supplies the circumstances. Explicit object boundaries also enable selective context loading, delegation, composition, reuse, targeted modification and independent verification. Persona independence matters because hidden dependencies on the surrounding Play would undermine these benefits. Personal props defined by the Persona are compatible with independence.
+
+These are architectural affordances, not measured downstream outcomes. This run did not test downstream agent performance, token savings, reuse, consistency across Plots or the cost of navigating references. Future evaluations should measure those separately against manuscript-based consumption. No claim of superior artistic quality or causal Script benefit follows from this observation.
