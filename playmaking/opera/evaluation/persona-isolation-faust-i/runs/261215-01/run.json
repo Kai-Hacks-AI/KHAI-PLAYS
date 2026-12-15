@@ -32,6 +32,11 @@
       "status": "originals preserved",
       "session": "/root/writer2",
       "files": 3
+    },
+    "b2": {
+      "status": "originals preserved",
+      "session": "/root/writer3",
+      "files": 3
     }
   },
   "runtime": "Codex Work Mode, Windows PowerShell, Node 24.20.0",
