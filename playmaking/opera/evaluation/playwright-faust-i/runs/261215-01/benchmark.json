@@ -1,0 +1,24 @@
+{
+  "complete": false,
+  "arms": {
+    "bare": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    },
+    "agents": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    },
+    "skill": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    },
+    "script": {
+      "status": "unstarted",
+      "reason": "Full lockfile installation unavailable; no observation."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "session": "/root/author_two",
+  "startUtc": "2026-12-15T10:15:18.8445659Z",
+  "endUtc": "2026-12-15T10:17:55.9324175Z",
+  "durationSeconds": 157.087852,
+  "provenance": "Coordinator-observed bounds, from workspace preparation before dispatch through preservation after completion. Includes orchestration overhead.",
+  "tokens": null
+}
