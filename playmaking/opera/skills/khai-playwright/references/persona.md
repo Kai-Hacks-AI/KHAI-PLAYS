@@ -2,6 +2,10 @@
 
 The waking of awareness.
 
+A Persona must be playable on its own, independently of a Play, Plot, other Personas or scenery.
+
+A Persona may include its own props without requiring separate object files.
+
 Begin each Persona file with YAML front matter containing
 two mandatory fields:
 
@@ -25,6 +29,8 @@ can supply in play.
 
 Classify the Persona hierarchically, from general to specific.
 
+Each category must be a specialisation of its parent.
+
 Prefer single-word category names. Use compound terms
 only where necessary for precise classification.
 
@@ -47,7 +53,7 @@ Describe what the Persona presents to the room:
 the role, the posture, and the impression others receive
 before anyone speaks.
 
-Make it concrete and perceptible.
+Make it concrete, perceptible and independent of a particular dramatic situation.
 
 ## Action
 
@@ -55,6 +61,8 @@ Define the one deliberate move the Persona
 characteristically makes.
 
 The Action reveals the Persona through ordinary behaviour.
+
+Define behaviour, not choreography.
 
 ## Shadow
 
@@ -70,9 +78,6 @@ when the Persona comes under pressure.
 
 The pressure may originate internally or externally.
 
-The Tell is distinct from Action, although both may
-surface in the same beat.
-
 ---
 
 Projection and Shadow are the visible and the blind.
@@ -80,3 +85,9 @@ Action and Tell are the deliberate and the involuntary.
 
 Each stands on its own. Together they form a coherent,
 playable Persona.
+
+Before handing over the Persona, imagine a performer alone in an empty room, equipped only with what the Persona itself defines.
+
+Can the performer embody the Persona?
+
+If not, refine the Persona.
