@@ -1,0 +1,1 @@
+Fresh conversation. Verified inputs: common source, scoped AGENTS.md, 13 guidance files. Command-level telemetry unavailable. Coordinator received completion and preserved all changed/new files. See inventory.txt and timing.json.
