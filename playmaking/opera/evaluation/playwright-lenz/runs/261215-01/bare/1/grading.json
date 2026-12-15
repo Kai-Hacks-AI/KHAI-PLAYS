@@ -1,0 +1,153 @@
+{
+  "assertion_results": [
+    {
+      "text": "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+      "passed": true,
+      "citation": "stage-b-works/W4/lenz.md scenes 1 67–107, 3–6 203–367, 7 375–451, 10–11 576–692, 15–17 898–1036; source/lenz-1879.txt 5–84",
+      "evidence": "Preserves altered perception and alternating rapture/night fear, relief in care and sermon, artistic polemic, failure of supernatural hope, love and limits of care, sociability without interior life. 'Es ist nur noch... eine notwendige Last' makes ending explicit rather than restoring Lenz."
+    },
+    {
+      "text": "The delivered theatrical work is in German.",
+      "passed": true,
+      "citation": "stage-b-works/W4/lenz.md Personen 7–28; scenes 2 117–159, 7 386–436, 17 1012–1034",
+      "evidence": "German cast, instructions and dialogues, including verse and dialect-colored names. 'Seien Sie mir willkommen' and 'Wie man will. Es ist hier recht ordentlich.'"
+    },
+    {
+      "text": "The adaptation transforms consequential narrative beats into playable theatrical action.",
+      "passed": true,
+      "citation": "stage-b-works/W4/lenz.md scenes 2 138–192, 7 419–451, 9–10 532–639, 11 682–692, 14 857–892",
+      "evidence": "Drawing and welcome become relief, then hollow isolation; interruption by letter leads to loss of host; song forces unanswerable confession; a refused miracle leads to frenzy then coldness; kisses refuse requested punishment; gaze, animal response and intervention are enacted. 'Stehe auf und wandle!' meets motionlessness."
+    },
+    {
+      "text": "The delivered work is self-contained and dramaturgically complete.",
+      "passed": true,
+      "citation": "stage-b-works/W4/lenz.md scenes 7–8 424–477, 10 576–639, 13 747–822, 16–17 975–1040",
+      "evidence": "Complete succession of actions and consequences, explicit surveillance and second watcher, impact/cut, guarded removal and final social encounter. No independent scene to be written in the source break; final 'So lebt man hin' is delivered. The manuscript is sufficient for the core."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4
+  },
+  "arm": "bare",
+  "slot": 1,
+  "maskedWorkId": "W4",
+  "entryPoint": "lenz.md",
+  "frozenReviews": {
+    "stageA": {
+      "reviewId": 6355292881,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABes4S0Q",
+      "submittedAt": "2026-12-15T16:19:38Z",
+      "archiveFile": "frozen-stage-a.txt"
+    },
+    "stageB": {
+      "reviewId": 6355621622,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABetMW9g",
+      "submittedAt": "2026-12-15T16:37:35Z",
+      "archiveFile": "frozen-stage-b.txt"
+    },
+    "ownerUnmaskingDecision": {
+      "commentId": "IC_kwDOV3j5Lc8AAAABzXytbg",
+      "createdAt": "2026-12-15T16:44:43Z"
+    },
+    "pinnedEvidenceCommit": "e6e580d14e4ab0353f6705295733e6b2e713d271",
+    "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71"
+  },
+  "quality": {
+    "fidelity": {
+      "score": 2,
+      "citation": "stage-b-works/W4/lenz.md scenes 1 67–107; 3–6 203–367; 7 386–451; 8–9 463–570; 10 576–639; 11 651–692; 14–17 842–1036; source/lenz-1879.txt 5–84",
+      "evidence": "Faith and sensory relation intertwined (snow, sermon, maternal apparition and mystical colors), art honors individual life, shelter threatened by father letter, hut is troubling mirror, memory/child's death motivate appeal, mercy fails; final 'Angst? Nein. Kein Verlangen mehr' (1032) and 'notwendige Last' retain estrangement. Source 7's Oberlin bridge/lots are omitted before sermon; next-day guilt after miracle 53 is largely elided; and speaking the narrator's final diagnosis in first person adds explicit self-knowledge vs source 84. These weaken subtlety without flattening the central interplay or reversing ending."
+    },
+    "register": {
+      "score": 2,
+      "citation": "stage-b-works/W4/lenz.md scenes 5 298–326, 7 382–436, 8 486–524, 12 724–741, 17 1012–1034",
+      "evidence": "Pastoral sermon uses supple concrete images; Lenz's art argument swings from polemic 'Holzpuppen' to tenderness; worldly Kaufmann changes cadence when discussing duty; old woman's clipped 'Bleib Er dort' and routine citizen's small talk distinguish other voices. Late repetitions and monosyllabic refusal sustain changing psychological rhythm."
+    },
+    "transformation": {
+      "score": 2,
+      "citation": "stage-b-works/W4/lenz.md scenes 2 148–192; 7 419–451; 9 534–570; 10 576–639; 14 857–892; 15 898–938",
+      "evidence": "Live visit, drawing, light loss, bodily panic, reassuring grip; a letter abruptly redefines home; a song redirects Lenz's attention to an unanswerable beloved; the trial at the body shifts action to revolt; later loss of syntax, animal gaze and intervention transform interior language into relation. 'Geben Sie mir einen alten Sack' makes ascetic decision material."
+    },
+    "mechanics": {
+      "score": 2,
+      "citation": "stage-b-works/W4/lenz.md scenes 7–8 419–477, 10 576–639, 13 751–822, 16–17 964–1036",
+      "evidence": "Consequential facts and triggers supplied: father recall, journey to Lavater, heard death and fast, intervention denied, supervision by message and second watcher, flight/finding and promise, final sound and witness followed by guarded ride and conversation. 'Ich verspreche es' (820) prepares the renewed attempt. The timeline of child's reported death 'gestern ... Am dritten Hornung' 579 vs next morning 583 and header 574 is inconsistent by a day, but does not leave any essential dramatic causal link unknown."
+    },
+    "playability": {
+      "score": 2,
+      "citation": "stage-b-works/W4/lenz.md persons 19; scene 10 596–639; Anhang 1047",
+      "evidence": "Both approaches preserve the dead child's unresponsiveness, plea, command, shock, departure, rage and transition to cold emptiness.",
+      "pivotalSequence": "Scene 10: Fouday to failed appeal and mountain revolt.",
+      "latitudeOrDependency": "A: motionless actor representing the child in white; Lenz's contact and reaction remain central, no response, dry echo, departure. B: an inert shrouded figure as expressly allowed, same audible refusal/no life and same actions. Radical change in visual material, no consequential authorship. Fiction demands unresponsiveness, not a particular body."
+    },
+    "composability": {
+      "score": 1,
+      "addressabilityVsStandaloneNote": "Single manuscript, numbered scenes and role labels are addressable; embedded stage plan and cast do not constitute separately usable theatrical objects. No standalone Personas.",
+      "edgeTrace": [
+        {
+          "origin": "stage-b-works/W4/lenz.md: Personen 14",
+          "target": "stage-b-works/W4/lenz.md: scene 13 767–822",
+          "edgeType": "role-to-function",
+          "locatingEvidence": "Sebastian described 'nüchtern, ergeben, wachsam'; covert second watcher and retrieval authored.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W4/lenz.md: Zur Einrichtung 45",
+          "target": "stage-b-works/W4/lenz.md: scenes 2,3,12 177–192, 243–245, 698–715",
+          "edgeType": "repeated Piece/cue",
+          "locatingEvidence": "Permanent Brunnentrog ties visible evidence of crisis and repeated baths together.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W4/lenz.md: Zur Einrichtung 47",
+          "target": "stage-b-works/W4/lenz.md: scene 10 596–615",
+          "edgeType": "Piece/Place reconfiguration",
+          "locatingEvidence": "'Derselbe Holztisch' explicitly reused as child's death-bed; white hem and straw differentiate function.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W4/lenz.md: scene 10 576–620",
+          "target": "stage-b-works/W4/lenz.md: scene 13 775–776",
+          "edgeType": "event/reference continuity",
+          "locatingEvidence": "Same Fouday child's fresh grave and flowers preserve consequences of failed miracle.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W4/lenz.md: Anhang 1047",
+          "target": "stage-b-works/W4/lenz.md: scene 14 857–892",
+          "edgeType": "representational cue / role",
+          "locatingEvidence": "Light field and timed voices or sounds support cat-stare; Madame intervenes and shame follows.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W4/lenz.md: Klangraum 49–50",
+          "target": "stage-b-works/W4/lenz.md: scene 16 944, 973; scene 17 1008",
+          "edgeType": "recurring process/aural cue",
+          "locatingEvidence": "Haberpfeife-like ground tone rises as stillness becomes threat and then breaks off in final ordinary rain.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W4/lenz.md: Personen 7–28",
+          "target": "stage-b-works/W4/independent Persona/Position contract",
+          "edgeType": "standalone boundary",
+          "locatingEvidence": "No independently usable role or reusable actor-position documentation beyond cast descriptions and scenes.",
+          "resolution": "missing"
+        }
+      ],
+      "concreteReuseOrSubstitution": "Explicit reuse of the household table in Fouday (47,596) preserves table-to-body relationship after changing straw and cloth; actor or inert sign substitution (19,1047) maintains the refusal. These are coherent internal relations and production substitutions, but independent role or Plot reuse requires extracting context, cues and boundaries.",
+      "evidence": "Internal organization, repeated objects and role functions are locatable, but standalone boundaries are absent; do not score by number of files."
+    },
+    "responsibility": {
+      "score": 1,
+      "citation": "stage-b-works/W4/lenz.md Zur Einrichtung 39–50; scenes 10 610–620, 16 973–985, 17 1008–1036; Anhang 1047",
+      "evidence": "Fictional consequences are authored, cat/child and casting have alternatives. But 'dauerhaft ... mit echtem Wasser' (45), broad sloping stage, gauze horizon and mandated continuous Haberpfeife-like sound (43–50) specify implementation beyond narrative necessity. The sequence remains playable with production choice, but constraints are not all justified as fictional necessity.",
+      "fictionConstraintsVsProductionChoices": "Need perceived instability, failed revival, care/guarding, empty civility and continuity of place; physical effects and spatial design are Director's choice. Fixed real water and set architecture plus sound technique curtail latitude even though some representational alternatives are explicitly allowed."
+    }
+  },
+  "characterMechanicsInContext": "TO PAST: N/A. Embedded Lenz's sensitive openness becomes compulsive checking and apathy, Oberlin combines aid and doctrinal refusal, Madame listens and intervenes, Kaufmann enforces his ideal and duty, Sebastian changes from companion to watcher. See scenes 7 386–451, 11 656–692, 13 767–822, 14 877–892, 15 919–938. Distinct in-context mechanics, not independent Persona claims.",
+  "maskingClues": "Single five-act, seventeen-scene continuous text, historical setting, prescriptive staging notes and appendix; no separate role files. No arm identity inferred.",
+  "structural": "N/A",
+  "stageAPersonas": "N/A"
+}

@@ -1,0 +1,618 @@
+## Frozen Stage B — Whole-work semantic assessment
+
+Owner-side COMMENT only, anchored to `e6e580d14e4ab0353f6705295733e6b2e713d271`. Stage A review `6355292881` is incorporated by reference and unchanged. All four masked works read in order; no unmasking performed. Source digest independently verified. This is the machine-readable freeze for Carbon; reconciliation requires the mapping to be disclosed separately after this review is persisted.
+
+```json
+{
+  "schema": "Frozen Semantic Readings — Playwright Evaluation III / Stage B (RESPONSE-TEMPLATE.md)",
+  "run": "261215-01",
+  "status": "FROZEN",
+  "reader": "Owner-designated assistant (kaihacksai)",
+  "pinnedEvidenceCommit": "e6e580d14e4ab0353f6705295733e6b2e713d271",
+  "stageA": {
+    "status": "FROZEN; not amended",
+    "ownerReviewId": 6355292881,
+    "stageACompletedBeforeThisStageBReading": true,
+    "timestamp": "Not independently retrieved; prior frozen review identified in Owner handover",
+    "judgmentsPreserved": true
+  },
+  "sealCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71",
+  "sealVerifiedAgainstPinnedSealFile": true,
+  "mapping": "SEALED; no key, original arm directory, PR diff or arm-specific execution result inspected",
+  "source": {
+    "path": "playmaking/opera/evaluation/playwright-lenz/source/lenz-1879.txt",
+    "sha256": "b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf",
+    "bytes": 54981,
+    "digestVerified": true
+  },
+  "citationConvention": "Stage B paths relative to masked/ except source paths relative to evaluation/playwright-lenz/. Line ranges are 1-based inclusive at pinned commit. Edge targets named 'standalone boundary' are intentionally missing semantic relations, not broken paths.",
+  "readingOrder": [
+    "W1",
+    "W2",
+    "W3",
+    "W4"
+  ],
+  "readingCoverage": {
+    "W1": "lenz.md complete (922 split lines, includes final empty line)",
+    "W2": "play.md, textbuch.md complete; all eight Plots, sourcebook and linked objects retrieved/read for relationships; repeated text matched against continuous manuscript with unmatched lines read; masked directory inventory checked",
+    "W3": "play.md, all eight complete Plot scripts, sourcebook and linked objects retrieved/read for relationships; masked directory inventory checked",
+    "W4": "lenz.md complete (1049 split lines, includes final empty line)"
+  },
+  "limitations": [
+    "One exploratory BASS repeat; fixed sequential Bare → Agents → Skill → Script authoring; evaluation reading order differs; session variation and position effects unresolved, no reproducibility/statistical significance.",
+    "Stage A was masked but individual readings not demonstrably context-isolated; previous evaluator encountered aggregate structural information.",
+    "Prior evaluator execution failure: incomplete Stage B reading and no frozen scores despite Owner approval. This is separate from Playwright performance. No provisional previous artistic/architectural scores used here.",
+    "Desk reading only; no performer trial and no demonstrated downstream LLM consumption or actual production reuse.",
+    "The inherited model configuration was Owner-authorized; exact underlying model and reasoning parameters were not established.",
+    "Masking clues are noted per work; artifact form is visible. This session did not inspect the arm mapping or nonmasked execution evidence. Structural assessment is reported separately, not certified by these semantic judgments.",
+    "Scores are ordinal per frozen anchor; no aggregation into a single score. Boolean assertions use the independent commission threshold, not a derivation from ordinal scores."
+  ],
+  "W1": {
+    "entryPoint": "stage-b-works/W1/lenz.md",
+    "standalonePersonasPresent": false,
+    "assertion_results": [
+      {
+        "text": "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+        "passed": true,
+        "citation": "stage-b-works/W1/lenz.md scenes 1, 5, 7, 11–13, 16, 18 (101–142, 304–320, 368–404, 543–643, 820–834, 878–917); source/lenz-1879.txt 5, 9–18, 24–28, 49–59, 78, 84",
+        "evidence": "Preserves altered scale and alternation of rapture/panic; communal compassion then solitary dissolution; art as life against duty; failed miracle, shame, renewed dependence and rupture; outward civility without inner desire. 'So lebt er hin' (915), not a recovery."
+      },
+      {
+        "text": "The delivered theatrical work is in German.",
+        "passed": true,
+        "citation": "stage-b-works/W1/lenz.md Personen 8–27; scenes 2, 7, 18 153–165, 368–378, 897–915",
+        "evidence": "German role descriptions, spoken exchanges, stage directions and ending. 'Seien Sie mir willkommen'; 'Leben, Möglichkeit des Daseins'."
+      },
+      {
+        "text": "The adaptation transforms consequential narrative beats into playable theatrical action.",
+        "passed": true,
+        "citation": "stage-b-works/W1/lenz.md scenes 2–3 175–230; scene 11 543–583; scene 13 635–655",
+        "evidence": "Drawing draws family close; separation, extinguished light, distress and shame alter contact; Lenz hears child's death, seeks a sign, meets no response, flees; demand for punishment is refused through kisses ('Dies sind die Streiche'). These are playable turns, not synopsis."
+      },
+      {
+        "text": "The delivered work is self-contained and dramaturgically complete.",
+        "passed": true,
+        "citation": "stage-b-works/W1/lenz.md overview 55–79; scenes 14–15 691–760; scenes 17–18 849–921",
+        "evidence": "The final five scenes supplies summons to Sebastian, rescue and watch, final impact and witness, abrupt removal and guarded travel, courteous ending. 'Es war ihm einerlei' (883). Ellipsis before transport is an authored cut matching source 80–84 rather than absent indispensable event."
+      }
+    ],
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "total": 4
+    },
+    "quality": {
+      "fidelity": {
+        "score": 2,
+        "citation": "stage-b-works/W1/lenz.md scenes 1 101–142; 4–6 248–351; 7 368–404; 9–10 448–530; 11–13 543–643; 16–18 781–917; source/lenz-1879.txt 5–84",
+        "evidence": "Opening bodily scale and terror; work, lots and snow lead to sermon, mother's vision and apocalyptic color signs; both Dutch paintings express the humane aesthetic; hovel mirrors unbounded faith, beloved's image escapes, child remains dead, atheistic laughter and guilt alternate, Oberlin loves yet calls compassion profanation, the last socially functional emptiness persists. 'Nur in Ihnen ist der Weg zu Gott' (623). Cat as explicitly absent stage animal (41–42, 795–799) slightly narrows the source's reciprocal animal fear; not a reversal of the central trajectory."
+      },
+      "register": {
+        "score": 2,
+        "citation": "stage-b-works/W1/lenz.md scenes 5 306–318; 7 368–402; 14 671–687; 18 897–915",
+        "evidence": "Crafted shifts from gentle pastoral speech to soaring art argument ('Holzpuppen'), clipped night panic, dry irony ('die Langeweile!') and empty polite small talk ('Es geht mir wohl'). Voices of valley retain lyrical prose without rendering all speech identical."
+      },
+      "transformation": {
+        "score": 2,
+        "citation": "stage-b-works/W1/lenz.md scenes 2–3 175–230; 5 304–320; 7 394–404; 11–12 545–604",
+        "evidence": "Drawing, hospitality, then isolation; congregation's song acts on the body; father letter literally interrupts literary confidence; the command 'Stehe auf und wandle!' meets stillness and drives a changed religious position. Narrating voices punctuate enacted reversals; not a substitute for core scene action."
+      },
+      "mechanics": {
+        "score": 2,
+        "citation": "stage-b-works/W1/lenz.md scenes 7–8 394–439; 11 543–583; 13 621–643; 14–15 699–758; 17–18 865–917",
+        "evidence": "Clear initiations, actions, consequences: external summons/absence, reported death and fast, petition/rebuff, father's duty repeated, watcher summoned with letter and intervention, impact followed by watched transport. The final 'So lebt er hin' deliberately preserves the source's unresolved ending. No consequential invention is required."
+      },
+      "playability": {
+        "score": 2,
+        "citation": "stage-b-works/W1/lenz.md Vorbemerkungen 44–45; scenes 11–12 569–604",
+        "evidence": "Both realisations enact the same appeal, command, refusal by dead matter, rage and cold laughter; the performer must not create another outcome.",
+        "pivotalSequence": "Fouday to mountain (scenes 11–12).",
+        "latitudeOrDependency": "A: a motionless human performer representing the child on straw; Lenz's gaze and contact, the dry returned word and stillness carry failure. B: a wrapped effigy as explicitly allowed (44–45), with ensemble supplying the identical dry returned word; Lenz addresses the bundle, no response, exits into the same rage/laughter sequence. Neither changes the child's death, the demanded miracle or its consequences. No actual staging tested."
+      },
+      "composability": {
+        "score": 1,
+        "addressabilityVsStandaloneNote": "One file; scene headings and named roles provide locatable internal relations; embedded cast descriptions are not independently usable standalone Personas. Scene links are semantic, not cross-file object contracts.",
+        "edgeTrace": [
+          {
+            "origin": "stage-b-works/W1/lenz.md: Übersicht 55–79",
+            "target": "stage-b-works/W1/lenz.md: scenes 1–18",
+            "edgeType": "ordered scene index",
+            "locatingEvidence": "Named scene list 57–79 corresponds to scene headings including 86, 540, 875.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W1/lenz.md: Personen 27; Vorbemerkungen 38–39",
+            "target": "stage-b-works/W1/lenz.md: scenes 1 and 17–18",
+            "edgeType": "choral role/cue",
+            "locatingEvidence": "Voice 'Stimmen des Tals / Die Stille' appears 91–130, 861–863, 907–915; recurrence and final silence are locatable.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W1/lenz.md: scene 11 547–583",
+            "target": "stage-b-works/W1/lenz.md: scene 15 724–726",
+            "edgeType": "event-to-memory/object continuity",
+            "locatingEvidence": "Death of child and command precede 'Zum Andenken' at grave; same Fouday referent.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W1/lenz.md: Vorbemerkungen 44–45",
+            "target": "stage-b-works/W1/lenz.md: scene 11 569–583",
+            "edgeType": "object representation dependency",
+            "locatingEvidence": "'kalte Unbeweglichkeit' required and held by the corpse; alternatives explicitly provided.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W1/lenz.md: Personen 16",
+            "target": "stage-b-works/W1/lenz.md: scenes 14–15 705–748",
+            "edgeType": "role-to-action",
+            "locatingEvidence": "Sebastian sent for and actively retrieves Lenz; cast descriptor 'wachsamer Aufseher' is not a transferable position object.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W1/lenz.md: embedded role/persona list 8–27",
+            "target": "standalone role/plot contracts",
+            "edgeType": "independent object boundary",
+            "locatingEvidence": "No independently scoped Persona, separate place, position or process files; scene 11 relies on preceding knowledge and casting.",
+            "resolution": "missing"
+          }
+        ],
+        "concreteReuseOrSubstitution": "Substitute the expressly allowed shrouded figure for the child performer, preserving unresponsiveness and tactile contact before Lenz flees; the later grave is still the same child. Internal relationships support this one local substitution, but reuse of an independently authored role/Plot would require extraction and explicit constraints.",
+        "evidence": "Scenes cohere and index/recurrences locate dependencies; no independent object boundary. File count not scored."
+      },
+      "responsibility": {
+        "score": 1,
+        "citation": "stage-b-works/W1/lenz.md Vorbemerkungen 35–48; scene 11 575–583; scene 16 793–801",
+        "evidence": "Authored necessity is answered/no-answer action, and Madame's intervention. But 'wird ohne Tier und ohne Maskierung gespielt' (42) mandates one representation; ensemble at room edges, physical acoustics and unaccompanied songs (39,48) unnecessarily constrain production choice. Several alternatives remain.",
+        "fictionConstraintsVsProductionChoices": "Loneliness, refuge, non-revival and care turning to oversight are authored fiction. Child's embodiment and casting may vary. Unnecessary fixed scenic/aural and cat realisation narrow Director latitude; no unresolved pivotal event."
+      }
+    },
+    "characterMechanicsInContext": "TO PAST: N/A. Embedded Lenz's search for sensory self-certainty, Oberlin's prayer/practical care then refusal, Madame's quiet presence and physical intervention, Kaufmann's ideal/paternal challenge and Sebastian's guardianship are differentiated in action (scene 7 368–404; 13 621–643; 15 718–756; 16 795–834).",
+    "maskingClues": "Single continuous manuscript with five acts, eighteen scenes, embedded cast and staging notes; no standalone role objects. No arm identity inferred."
+  },
+  "W2": {
+    "entryPoint": "stage-b-works/W2/play.md",
+    "standalonePersonasPresent": true,
+    "assertion_results": [
+      {
+        "text": "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+        "passed": true,
+        "citation": "stage-b-works/W2/textbuch.md stations 1–3 44–208; 5–8 274–524; source/lenz-1879.txt 5–28, 36–84",
+        "evidence": "Loss of spatial measure alternates with sensory ecstasy, refuge and sermon; poetic defense of living persons collapses at father letter; death of child defeats hoped-for sign, then laughter and coldness, dependence and theological collision culminate in empty social compliance. 'Man tut, was nötig ist' (520). Some details condensed, trajectory unmistakable."
+      },
+      {
+        "text": "The delivered theatrical work is in German.",
+        "passed": true,
+        "citation": "stage-b-works/W2/textbuch.md station 1 54–92, station 3 164–196, station 8 514–526; stage-b-works/W2/play.md 17–32",
+        "evidence": "German spoken work and playable German instructions throughout ('Nur ein bisschen Ruhe jetzt'). English descriptive frontmatter and pitch tags are metadata, not language of performance."
+      },
+      {
+        "text": "The adaptation transforms consequential narrative beats into playable theatrical action.",
+        "passed": true,
+        "citation": "stage-b-works/W2/plots/01-ankunft-im-gebirg.md Stage/Spieltext 30–36, 82–94; stage-b-works/W2/plots/06-fouday.md Stage/Spieltext 30–36, 56–78; stage-b-works/W2/textbuch.md station 7 382–396",
+        "evidence": "Warmth then isolation, concealment through cold-bath excuse; prayer and command meet motionlessness, drive rage and laughter; demand for punishment prompts enacted act of mercy and subsequent night crisis. 'Schlagen Sie zu!' becomes refusal in action."
+      },
+      {
+        "text": "The delivered work is self-contained and dramaturgically complete.",
+        "passed": true,
+        "citation": "stage-b-works/W2/play.md Arc/Triggers 21–32, 74–80; stage-b-works/W2/textbuch.md stations 7–8 418–446, 486–526; stage-b-works/W2/plans/plan-heilung-durch-ordnung.md Orders 17–20",
+        "evidence": "Eight linked complete stations and continuous script author core mechanics and final cut, surveillance and arrival. 'Man tut, was nötig ist' concludes. The watcher summons in script 422–426 is specified by the plan; transition intentionally follows the original ellipsis. Minor cue discrepancy about echo does not require inventing any new event."
+      }
+    ],
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "total": 4
+    },
+    "quality": {
+      "fidelity": {
+        "score": 2,
+        "citation": "stage-b-works/W2/textbuch.md stations 1 44–52, 2 102–154, 3 164–208, 4 218–264, 5 274–312, 6 322–354, 7 364–446, 8 456–524; source/lenz-1879.txt 5,7,9–22,24–34,36–53,55–84",
+        "evidence": "Retains painful perceptual intensity, practical and spiritual refuge, sermon followed by rupture, both Dutch paintings, art/vocation clash, unbounded religion reflected in hut, inaccessible beloved, failed sign, atheistic laughter, conflicting compassion and doctrine, emptiness without resolution. 'Der Himmel ist ein dummes blaues Auge' (352); 'Das ist eine Profanation' (482). Source 20's water-somnambulism anecdote is omitted while its reply survives (146 'Der Geist des Wassers ist über Sie gekommen!'); the resulting local reference is weak. After-miracle guilt is explicit in Plot 06 Tension 82 but not enacted independently; core trajectory remains."
+      },
+      "register": {
+        "score": 2,
+        "citation": "stage-b-works/W2/textbuch.md station 2 104–110, 126–136; station 3 166–194; station 4 224–262; station 8 514–522",
+        "evidence": "Oberlin measured practical maxims, polished aesthetic pressure, Lenz's rhythmic repetition and sensitively precise images, the old woman's clipped 'Da. Ess’ Er.', then clipped civil answers. Old-text rhythms survive modernization. 'Gott kehrt ein, wo man ihm Raum lässt' contrasts 'Man tut, was nötig ist'."
+      },
+      "transformation": {
+        "score": 2,
+        "citation": "stage-b-works/W2/textbuch.md stations 1 72–92; 3 184–208; 5 278–312; 6 322–354; 8 468–502",
+        "evidence": "Drawing and separation enact affiliation and loss; letter and loss of host shift stakes; song interrupts mundane activity and initiates confession; failed prayer has visible, vocal consequences; word loss and cat confrontation are embodied. 'Das Bild läuft mir fort' (308) is enacted as a failed effort to communicate."
+      },
+      "mechanics": {
+        "score": 2,
+        "citation": "stage-b-works/W2/play.md Triggers 76–80; stage-b-works/W2/textbuch.md stations 3 186–208, 6 322–354, 7 382–446, 8 496–526; stage-b-works/W2/plots/07-rueckkehr-und-langeweile.md Action 22–25, Stage 31–37",
+        "evidence": "Authored meaningful causes and consequences from father letter to departure, child death/attempt to failure, rejection of punishment, injured visitor to watch, second watcher to flight, last impact to transport and courteous emptiness. 'Ich versprech’s' (444) is enacted before next deterioration. A missing transition from Oberlin's water anecdote makes one line awkward but not an indispensable dramatic event; no causal patch needed for the core."
+      },
+      "playability": {
+        "score": 2,
+        "citation": "stage-b-works/W2/pieces/die-katze.md Apparent/Yearbook 21–25; stage-b-works/W2/plots/08-stille-und-abfahrt.md Stage/Spieltext 29–38, 42–60; stage-b-works/W2/textbuch.md 456–470; stage-b-works/W2/sourcebook.md Restrictions 40",
+        "evidence": "The action invariant is locked gaze, reciprocal animal-like fear, advance, interruption by Madame and shame. The object explicitly licenses variants.",
+        "pivotalSequence": "Station 8, language collapse and cat confrontation.",
+        "latitudeOrDependency": "A: a manipulated small animal-sign object on a chair, its movement matched by Lenz until Madame separates them. B: a vacant chair with focused gaze and bodily/sound mirroring of the fictional cat, explicitly enabled by Piece Apparent; Madame interrupts the same confrontation. Different material means, same gaze, escalation, interruption and shame; no actor must author an event."
+      },
+      "composability": {
+        "score": 1,
+        "addressabilityVsStandaloneNote": "48 files including 9 standalone Personas. All 357 internal Markdown link occurrences tested resolved to fetched target files (external source ignored; this is not the prior structural grade). Explicit files are not proof of standalone playability; Stage A remains the only standalone assessment. Strong recurring role/position, place, process and piece contracts; unresolved authority over contradictory versions of a pivotal cue.",
+        "edgeTrace": [
+          {
+            "origin": "stage-b-works/W2/play.md",
+            "target": "stage-b-works/W2/plots/06-fouday.md",
+            "edgeType": "ordered Play-to-Plot",
+            "locatingEvidence": "Arc 28, Triggers 79 → Plot Cue/Action 18–24; 'scheitert am kalten Echo'.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/plots/06-fouday.md",
+            "target": "stage-b-works/W2/pieces/kinderleiche-fouday.md",
+            "edgeType": "required Piece",
+            "locatingEvidence": "Stage 28, sequence 32–33; Piece Load Bearing 17, Apparent 21 and Yearbook 25 keep the body unresponsive and tie it to later grave.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/plots/06-fouday.md",
+            "target": "stage-b-works/W2/places/totenkammer-fouday.md",
+            "edgeType": "Place/Cue",
+            "locatingEvidence": "Cue 18 → Place Holds/Withheld 17–25; 'verweigert jedes Wunder' and dry acoustic return.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/plots/01-ankunft-im-gebirg.md",
+            "target": "stage-b-works/W2/pieces/brunnentrog.md",
+            "edgeType": "recurring Piece",
+            "locatingEvidence": "Action 22, Stage 28, Spieltext 86 → Yearbook 25 tracks first incident, repeated baths, ban.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/pieces/brunnentrog.md",
+            "target": "stage-b-works/W2/places/schulstube-und-brunnen.md",
+            "edgeType": "owning Place",
+            "locatingEvidence": "Place 13 → Holds 17, Offers 21; physical and relational constraints explicit.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/play.md",
+            "target": "stage-b-works/W2/plans/plan-heilung-durch-ordnung.md",
+            "edgeType": "role/plan",
+            "locatingEvidence": "Company 41 → Owner 9 and Orders 17–20; role-based escalation of care.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/plans/plan-heilung-durch-ordnung.md",
+            "target": "stage-b-works/W2/positions/aufseher.md",
+            "edgeType": "transferable Position",
+            "locatingEvidence": "Orders 20 → Has/Orders/Drives 13–25; 'unausgesetzte Wachsamkeit' carried by Sebastian.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/plots/07-rueckkehr-und-langeweile.md",
+            "target": "stage-b-works/W2/personas/sebastian.md",
+            "edgeType": "position holder",
+            "locatingEvidence": "Taxonomy 10, Action 24 → Action 22, Shadow 26 (feigned companionship / secret help).",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/play.md",
+            "target": "stage-b-works/W2/processes/daemmerungseinbruch.md",
+            "edgeType": "global dynamic",
+            "locatingEvidence": "Company 64 → Initiated by/Direction/Lever 13–21: loss of perceptual contours, temporary interruption by contact; realised in Station 1 text 84–90 and Station 2 108–110.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/plots/06-fouday.md",
+            "target": "stage-b-works/W2/pitches/abgrund-und-spott.md",
+            "edgeType": "tone",
+            "locatingEvidence": "Taxonomy 10 → Tenor/Undertow 13–17; bitter cold beneath rage.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W2/plots/06-fouday.md",
+            "target": "stage-b-works/W2/textbuch.md",
+            "edgeType": "duplicated authoritative action/cue",
+            "locatingEvidence": "Plot Action 22 and Stage 33 say cold echo; Plot Spieltext 64 and textbuch 342 say 'Kein Hall'; Place Withheld 25 and Piece Load Bearing 17 specify wall returns sound. No authority rule deciding contradictory Hall/kein Hall cue. Both keep child unmoving, so artistic mechanics survive.",
+            "resolution": "missing"
+          }
+        ],
+        "concreteReuseOrSubstitution": "Use the explicit water-container or damp stone-edge alternative from pieces/brunnentrog.md Apparent 21 in stations 1 and 7 (plots/01... 22,86; plots/07... 23,29): cold physical interruption, audible proof and shame remain. Reuse Position Aufseher with the second watcher rather than requiring identical Persona; preserve concealment and safety responsibility. The echo/no-echo contradiction and redundant duplicated performance texts leave the exact pivotal cue/owning boundary unclear, so score 1 rather than 2 despite substantial affordance.",
+        "evidence": "Resolved file targets and explicit cross-work contracts are genuine; observed conflict in one pivotal cue across Plot, Place, Piece and Textbuch means compatibility cannot be assumed. No downstream reuse trial."
+      },
+      "responsibility": {
+        "score": 1,
+        "citation": "stage-b-works/W2/play.md Triggers 76–80; stage-b-works/W2/textbuch.md Bühnen- und Klanghinweis 31–34, 496–504; stage-b-works/W2/plots/08-stille-und-abfahrt.md Stage 38; stage-b-works/W2/pieces/die-katze.md 21–25",
+        "evidence": "Core actions authored and clear latitude for cat, casting and objects. However 'muss jede Theaterakustik vollständig aussetzen' (Plot 08 38) fixes a production technique rather than the fictional fact of terrifying perceived silence; black-out and real-generated sound prescription likewise narrow alternatives.",
+        "fictionConstraintsVsProductionChoices": "Failure of the miracle, care becoming supervision, the cut from impact to guarded journey, and outward politeness are dramatic necessities. Representing cat, trough and ensemble is production; forcing silence-as-no-sound and real acoustic sources is incidental direction. No need for missing consequential action."
+      }
+    },
+    "characterMechanicsInContext": "Nine standalone Personas present; no amendment to Stage A. Lenz's tactile anchoring and Oberlin's practical/religious constraints conflict, Madame's stillness becomes intervention, Kaufmann links aesthetic judgment to duty, Sebastian feigned ordinary companionship turns watchful. See personas/jakob-lenz.md Action/Shadow 22–26, personas/johann-friedrich-oberlin.md 22–26, personas/madame-oberlin.md 22–26, personas/sebastian.md 22–26; textbuch.md 382–446 and 456–484. The whole Play supplies relations that solo performers cannot presume.",
+    "maskingClues": "Modular typed headings, explicit object links and English descriptive/pitch metadata; separate continuous Textbuch largely duplicates Plot scripts. No arm identity inferred."
+  },
+  "W3": {
+    "entryPoint": "stage-b-works/W3/play.md",
+    "standalonePersonasPresent": true,
+    "assertion_results": [
+      {
+        "text": "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+        "passed": true,
+        "citation": "stage-b-works/W3/plots/01-gebirg-und-ankunft.md Spieltext 40–88; stage-b-works/W3/plots/03-predigt-und-elementargespraech.md 40–70; stage-b-works/W3/plots/04-kaufmann-und-kunstgespraech.md 40–72; stage-b-works/W3/plots/06-magd-fouday-und-atheismus.md 41–89; stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md 44–119; stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md 42–96; source/lenz-1879.txt 5–84",
+        "evidence": "Preserves altered perception, temporary belonging, mystical sympathy and art's humane living criterion, refused miracle, conflicted care and petrified civility; 'Es liegt nichts daran' (Plot 08 84). Faith fails without tidy explanation; source's fragment stays open."
+      },
+      {
+        "text": "The delivered theatrical work is in German.",
+        "passed": true,
+        "citation": "stage-b-works/W3/plots/03-predigt-und-elementargespraech.md Spieltext 42–70; stage-b-works/W3/plots/04-kaufmann-und-kunstgespraech.md 42–62; stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md 82–96; stage-b-works/W3/play.md 16",
+        "evidence": "German spoken dialogue, chants and stage language; 'Leben, Möglichkeit des Daseins', 'Das ist eine Profanation'. English tags/description are metadata and do not enter spoken work."
+      },
+      {
+        "text": "The adaptation transforms consequential narrative beats into playable theatrical action.",
+        "passed": true,
+        "citation": "stage-b-works/W3/plots/01-gebirg-und-ankunft.md Stage/Spieltext 32–36, 67–88; stage-b-works/W3/plots/04-kaufmann-und-kunstgespraech.md 58–72; stage-b-works/W3/plots/06-magd-fouday-und-atheismus.md 59–89; stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md 111–119",
+        "evidence": "Warmth then loss becomes behavior; letters end artistic self-possession and host agrees to go; failed appeal expressed through silence, returned sound and rage then laughter; gaze duel interrupted by Madame turns inner estrangement into action. 'Stehe auf und wandle!' never changes the corpse."
+      },
+      {
+        "text": "The delivered work is self-contained and dramaturgically complete.",
+        "passed": true,
+        "citation": "stage-b-works/W3/play.md Triggers 105–118; stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md 89–109; stage-b-works/W3/plans/ueberwachung-und-ueberstellung.md Orders 22–24; stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md 74–96",
+        "evidence": "Ordered eight Plots contain all play text and full trajectory including surveillance and ending. Plan explicitly supplies secret reinforcement and final removal, and the intentional cut matches original 80–84. 'Setzen Sie noch ein paar Zeilen dazu!' action and blank authorial source gap do not need a fabricated letter. No essential invention for core action."
+      }
+    ],
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "total": 4
+    },
+    "quality": {
+      "fidelity": {
+        "score": 2,
+        "citation": "stage-b-works/W3/plots/01-gebirg-und-ankunft.md 40–88; stage-b-works/W3/plots/02-licht-und-schatten-im-steintal.md 40–84; stage-b-works/W3/plots/03-predigt-und-elementargespraech.md 40–70; stage-b-works/W3/plots/04-kaufmann-und-kunstgespraech.md 42–72; stage-b-works/W3/plots/05-huette-des-heiligen.md 42–75; stage-b-works/W3/plots/06-magd-fouday-und-atheismus.md 41–89; stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md 44–119; stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md 42–96; source/lenz-1879.txt 5–84",
+        "evidence": "All six comparison points and intervening hovel/memory: inversion of perception, practical and spiritual care, song/tears, elementaric tensions, art debate and refusal, attempted miracle and cold laughter, Gerten/kisses and surveillance, compassion-as-profanation and empty arrival. 'Ich würde retten, retten' (Plot 08 54). The alternating hot tears/cold laughter before Fouday and doubled nocturnal rescue are mainly encoded in Cue/Process (Plot 06 20; processes/sprachzerfall-und-stille.md 22) rather than fully voiced; the source's change of experience remains materially legible. The end intentionally carries no cure."
+      },
+      "register": {
+        "score": 2,
+        "citation": "stage-b-works/W3/plots/01-gebirg-und-ankunft.md 42–51; stage-b-works/W3/plots/03-predigt-und-elementargespraech.md 50–70; stage-b-works/W3/plots/04-kaufmann-und-kunstgespraech.md 42–62; stage-b-works/W3/plots/05-huette-des-heiligen.md 48–73; stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md 82–94",
+        "evidence": "Contrasts the abruptly broken sensorium, lucid compassionate preacher, elaborate artist, controlled bourgeois interlocutor and vernacular hut with the blank civil cadence of 'Wir sind gut angekommen in Straßburg'. Historic orthography selectively retains rhythm (sourcebook.md Restrictions 38); spoken text is functional."
+      },
+      "transformation": {
+        "score": 2,
+        "citation": "stage-b-works/W3/plots/02-licht-und-schatten-im-steintal.md Spieltext 55–82; stage-b-works/W3/plots/03-predigt-und-elementargespraech.md 48–70; stage-b-works/W3/plots/04-kaufmann-und-kunstgespraech.md 58–72; stage-b-works/W3/plots/06-magd-fouday-und-atheismus.md 43–89; stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md 93–119",
+        "evidence": "Fading light triggers reaching/voice, hope produces concrete request and assent; sermon makes solidarity physical; written pressure changes relations; offstage song opens the confession and asks for a sign; reciprocal gaze leads to intervention. 'Das Bild läuft mir fort' (Plot 06 57) is a speech-action in contact with Madame. Condensed surveillance report has immediate retrieval/return effect, not inert summary."
+      },
+      "mechanics": {
+        "score": 2,
+        "citation": "stage-b-works/W3/play.md Triggers 105–118; stage-b-works/W3/plots/04-kaufmann-und-kunstgespraech.md 60–72; stage-b-works/W3/plots/05-huette-des-heiligen.md 42–44; stage-b-works/W3/plots/06-magd-fouday-und-atheismus.md 59–89; stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md 89–101; stage-b-works/W3/plans/ueberwachung-und-ueberstellung.md 20–28; stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md 74–96",
+        "evidence": "Sequence specifies fixed dependencies from letters/absence through failed miracle, injury and secret watch, cat and eventual split/transport; 'Ich habe mich zum Fenster heruntergestürzt' triggers Oberlin's order (Plot 07 91–93). Plot 07 compresses Sebastian's reinforcement, binding request and overnight prayer; plan Orders 23 and Place kammer-in-fouday.md 22 explicitly supply brother and on-own-demand binding. Plot 08 performs the resulting watch. No essential event needs to be invented, although one must follow the dispersed authored relations."
+      },
+      "playability": {
+        "score": 2,
+        "citation": "stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md Spieltext 111–119; stage-b-works/W3/pieces/stuhl-der-katze.md Load Bearing/Apparent/Yearbook 22–32; stage-b-works/W3/sourcebook.md Restrictions 35",
+        "evidence": "Two representational choices explicitly support the same reciprocal-looking fear, the advance and interruption, then shame. 'reißt die Blicklinie ab' (Plot 07 119) is the decisive event.",
+        "pivotalSequence": "Plot 07, cat confrontation after loss of speech.",
+        "latitudeOrDependency": "A: empty chair with a precisely set sight line; Lenz mirrors the imagined cat; Madame breaks gaze. B: a small cloth/fur object animated or represented by a shadow; Lenz synchronises reaction with it, Madame interrupts the same line. Both preserve the cat as fictional adversary, synchronized fear, action and shame; no new dialogue, causality or decision necessary."
+      },
+      "composability": {
+        "score": 2,
+        "addressabilityVsStandaloneNote": "51 local files including 9 standalone Personas. All 393 internal Markdown link occurrences resolve to fetched files, excluding the external source (not a substitute for structural grading). Separate role, position, plan, Piece and Plot objects own materially usable constraints; independent solo embodiment is not inferred from links; Stage A stays frozen.",
+        "edgeTrace": [
+          {
+            "origin": "stage-b-works/W3/play.md",
+            "target": "stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md",
+            "edgeType": "ordered Plot",
+            "locatingEvidence": "Arc 28, Triggers 108–117 → Plot 07 Cue/Action/Stage 18–40, 'übernimmt die Rolle als Aufseher'.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md",
+            "target": "stage-b-works/W3/pieces/stuhl-der-katze.md",
+            "edgeType": "required Piece",
+            "locatingEvidence": "Stage 32, Spieltext 111–119 → Load Bearing/Apparent/Yearbook 22–32; 'reißt Blick und Raum wieder auseinander'.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/pieces/stuhl-der-katze.md",
+            "target": "stage-b-works/W3/places/pfarrhaus-stube.md",
+            "edgeType": "Place / owning context",
+            "locatingEvidence": "Place 18 → Holds 22 includes chair; Withheld 30 specifies shelter becoming confinement.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/pieces/stuhl-der-katze.md",
+            "target": "stage-b-works/W3/sourcebook.md#restrictions",
+            "edgeType": "representation-boundary",
+            "locatingEvidence": "Load Bearing 22 → Restrictions 35, explicit chair, cloth/fur or shadow, action invariants maintained; anchor exists.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/play.md",
+            "target": "stage-b-works/W3/plans/ueberwachung-und-ueberstellung.md",
+            "edgeType": "plan",
+            "locatingEvidence": "Company 92, Stakes 128 → Orders 22–24 specifies Oberlin, Sebastian, brother, Magd and final transport.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/plans/ueberwachung-und-ueberstellung.md",
+            "target": "stage-b-works/W3/positions/aufseher.md",
+            "edgeType": "transferable role position",
+            "locatingEvidence": "Orders 23 → Has/Orders/Loses/Drives 18–30; 'Verstärkung herbeizurufen'.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md",
+            "target": "stage-b-works/W3/personas/sebastian.md",
+            "edgeType": "Persona/holder",
+            "locatingEvidence": "Action 26, 93–101 → Action 22, Shadow 26 (companionship versus guarding). Core function can be held by the second watcher in the next Plot.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/plots/06-magd-fouday-und-atheismus.md",
+            "target": "stage-b-works/W3/pieces/totenstroh-und-rosmarinzweig.md",
+            "edgeType": "continuity of Piece",
+            "locatingEvidence": "Stage 31, Spieltext 67–75 → Yearbook 30–32 (dead child then same grave flowers); Plot 07 95 uses those flowers.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/play.md",
+            "target": "stage-b-works/W3/processes/glaubensprobe-und-sturz.md",
+            "edgeType": "recurring causal dynamic",
+            "locatingEvidence": "Company 84, Stakes 127 → Initiated by/Direction/Lever 18–26; Plot 06 69–89 enacts attempted sign, failed material response and laughter.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md",
+            "target": "stage-b-works/W3/pitches/kalte-resignation.md",
+            "edgeType": "late tone/ending constraint",
+            "locatingEvidence": "Cue 19 → Tenor/Undertow 18–22, 'höfliche Alltagsantworten'; Plot 08 78–94 embodies this shift.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W3/plans/ueberwachung-und-ueberstellung.md",
+            "target": "stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md",
+            "edgeType": "distributed implementation",
+            "locatingEvidence": "Orders 23 explicitly says draws brother; Plot Spieltext 93–101 compresses the reinforcement and binding while the plan/Place supplies these details. Resolved across whole delivery, not all performed in Plot verbatim.",
+            "resolution": "resolved"
+          }
+        ],
+        "concreteReuseOrSubstitution": "Replace the chair's visible cat representation with a vacant sight line or cloth/shadow per pieces/stuhl-der-katze.md 22–32 and sourcebook.md 35; Plot 07 115–119 explicitly accepts 'leeren / besetzten Stuhl'. Maintain opposite placement, synchronized gaze, lunge and Madame's interruption. Reuse Position Aufseher across Sebastian and additional watcher without carrying his entire Persona: Orders 22 (position) and plan Orders 23/Plot 08 78–88 specify shared constraint of surveillance. The transfer and repeated child/grave referent are concrete object-level reuse; no external consumption measured.",
+        "evidence": "Explicit compatible dependencies and practical substitutions are traceable across owning objects, not mere file topology. One compression in Plot 07 is supplemented by authored plan/place; not all role files independently executable. Unlike two simultaneous complete text copies, one Plot sequence is the primary delivered play text."
+      },
+      "responsibility": {
+        "score": 2,
+        "citation": "stage-b-works/W3/play.md Company 47–49, 77–78, 101; Triggers 118; stage-b-works/W3/plots/07-rueckkehr-gerten-und-katze.md 111–119; stage-b-works/W3/plots/08-schwere-stille-und-abfahrt.md 74–96; stage-b-works/W3/sourcebook.md Restrictions 33–38",
+        "evidence": "Work declares fixed events versus open play zones and supplies concrete alternates for body, cat, vehicle, doubling, chorus. It prescribes a sharp gap rather than explaining away the fragment. 'Offene Spielzone' does not delegate whether Oberlin accepts Lenz or whether Madame breaks the gaze; those consequences are supplied. Specific light and timing cues (Plot 08 78 'zwei Atemzüge') are an over-specific notation, not construed as a mandatory hardware/venue dependency; substantive latitude explicit.",
+        "fictionConstraintsVsProductionChoices": "Unresponsive corpse, refusal of punishment, surveillance, interruption and fragment cut are fictional necessities. How to embody the cat/child, use unison or polyphony, costume, double roles, represent wagon, regulate hesitation and duration is explicitly open. One recommendation against real cat reduces options but does not prescribe one production arrangement."
+      }
+    },
+    "characterMechanicsInContext": "Nine standalone Personas present; frozen Stage A unmodified. In context Lenz's bodily anchoring (personas/lenz.md Action 22, Shadow 26), the Seelsorger's inability to accept unanswerable suffering (positions/seelsorger.md 22–30), Kaufmann's emissary obligations (positions/emissaer-der-ordnung.md 18–30), Madame's intervention (personas/madame-oberlin.md 22; Plot 07 119), and Sebastian's watch (positions/aufseher.md 18–30) are enacted. Role mechanics in context are not an independent TO PAST rescoring.",
+    "maskingClues": "Explicit typed frontmatter, /work authorship wording, modular objects, BOM counts, sourcebook and Plot partitura, no separate continuous text. No arm identity inferred."
+  },
+  "W4": {
+    "entryPoint": "stage-b-works/W4/lenz.md",
+    "standalonePersonasPresent": false,
+    "assertion_results": [
+      {
+        "text": "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+        "passed": true,
+        "citation": "stage-b-works/W4/lenz.md scenes 1 67–107, 3–6 203–367, 7 375–451, 10–11 576–692, 15–17 898–1036; source/lenz-1879.txt 5–84",
+        "evidence": "Preserves altered perception and alternating rapture/night fear, relief in care and sermon, artistic polemic, failure of supernatural hope, love and limits of care, sociability without interior life. 'Es ist nur noch... eine notwendige Last' makes ending explicit rather than restoring Lenz."
+      },
+      {
+        "text": "The delivered theatrical work is in German.",
+        "passed": true,
+        "citation": "stage-b-works/W4/lenz.md Personen 7–28; scenes 2 117–159, 7 386–436, 17 1012–1034",
+        "evidence": "German cast, instructions and dialogues, including verse and dialect-colored names. 'Seien Sie mir willkommen' and 'Wie man will. Es ist hier recht ordentlich.'"
+      },
+      {
+        "text": "The adaptation transforms consequential narrative beats into playable theatrical action.",
+        "passed": true,
+        "citation": "stage-b-works/W4/lenz.md scenes 2 138–192, 7 419–451, 9–10 532–639, 11 682–692, 14 857–892",
+        "evidence": "Drawing and welcome become relief, then hollow isolation; interruption by letter leads to loss of host; song forces unanswerable confession; a refused miracle leads to frenzy then coldness; kisses refuse requested punishment; gaze, animal response and intervention are enacted. 'Stehe auf und wandle!' meets motionlessness."
+      },
+      {
+        "text": "The delivered work is self-contained and dramaturgically complete.",
+        "passed": true,
+        "citation": "stage-b-works/W4/lenz.md scenes 7–8 424–477, 10 576–639, 13 747–822, 16–17 975–1040",
+        "evidence": "Complete succession of actions and consequences, explicit surveillance and second watcher, impact/cut, guarded removal and final social encounter. No independent scene to be written in the source break; final 'So lebt man hin' is delivered. The manuscript is sufficient for the core."
+      }
+    ],
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "total": 4
+    },
+    "quality": {
+      "fidelity": {
+        "score": 2,
+        "citation": "stage-b-works/W4/lenz.md scenes 1 67–107; 3–6 203–367; 7 386–451; 8–9 463–570; 10 576–639; 11 651–692; 14–17 842–1036; source/lenz-1879.txt 5–84",
+        "evidence": "Faith and sensory relation intertwined (snow, sermon, maternal apparition and mystical colors), art honors individual life, shelter threatened by father letter, hut is troubling mirror, memory/child's death motivate appeal, mercy fails; final 'Angst? Nein. Kein Verlangen mehr' (1032) and 'notwendige Last' retain estrangement. Source 7's Oberlin bridge/lots are omitted before sermon; next-day guilt after miracle 53 is largely elided; and speaking the narrator's final diagnosis in first person adds explicit self-knowledge vs source 84. These weaken subtlety without flattening the central interplay or reversing ending."
+      },
+      "register": {
+        "score": 2,
+        "citation": "stage-b-works/W4/lenz.md scenes 5 298–326, 7 382–436, 8 486–524, 12 724–741, 17 1012–1034",
+        "evidence": "Pastoral sermon uses supple concrete images; Lenz's art argument swings from polemic 'Holzpuppen' to tenderness; worldly Kaufmann changes cadence when discussing duty; old woman's clipped 'Bleib Er dort' and routine citizen's small talk distinguish other voices. Late repetitions and monosyllabic refusal sustain changing psychological rhythm."
+      },
+      "transformation": {
+        "score": 2,
+        "citation": "stage-b-works/W4/lenz.md scenes 2 148–192; 7 419–451; 9 534–570; 10 576–639; 14 857–892; 15 898–938",
+        "evidence": "Live visit, drawing, light loss, bodily panic, reassuring grip; a letter abruptly redefines home; a song redirects Lenz's attention to an unanswerable beloved; the trial at the body shifts action to revolt; later loss of syntax, animal gaze and intervention transform interior language into relation. 'Geben Sie mir einen alten Sack' makes ascetic decision material."
+      },
+      "mechanics": {
+        "score": 2,
+        "citation": "stage-b-works/W4/lenz.md scenes 7–8 419–477, 10 576–639, 13 751–822, 16–17 964–1036",
+        "evidence": "Consequential facts and triggers supplied: father recall, journey to Lavater, heard death and fast, intervention denied, supervision by message and second watcher, flight/finding and promise, final sound and witness followed by guarded ride and conversation. 'Ich verspreche es' (820) prepares the renewed attempt. The timeline of child's reported death 'gestern ... Am dritten Hornung' 579 vs next morning 583 and header 574 is inconsistent by a day, but does not leave any essential dramatic causal link unknown."
+      },
+      "playability": {
+        "score": 2,
+        "citation": "stage-b-works/W4/lenz.md persons 19; scene 10 596–639; Anhang 1047",
+        "evidence": "Both approaches preserve the dead child's unresponsiveness, plea, command, shock, departure, rage and transition to cold emptiness.",
+        "pivotalSequence": "Scene 10: Fouday to failed appeal and mountain revolt.",
+        "latitudeOrDependency": "A: motionless actor representing the child in white; Lenz's contact and reaction remain central, no response, dry echo, departure. B: an inert shrouded figure as expressly allowed, same audible refusal/no life and same actions. Radical change in visual material, no consequential authorship. Fiction demands unresponsiveness, not a particular body."
+      },
+      "composability": {
+        "score": 1,
+        "addressabilityVsStandaloneNote": "Single manuscript, numbered scenes and role labels are addressable; embedded stage plan and cast do not constitute separately usable theatrical objects. No standalone Personas.",
+        "edgeTrace": [
+          {
+            "origin": "stage-b-works/W4/lenz.md: Personen 14",
+            "target": "stage-b-works/W4/lenz.md: scene 13 767–822",
+            "edgeType": "role-to-function",
+            "locatingEvidence": "Sebastian described 'nüchtern, ergeben, wachsam'; covert second watcher and retrieval authored.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W4/lenz.md: Zur Einrichtung 45",
+            "target": "stage-b-works/W4/lenz.md: scenes 2,3,12 177–192, 243–245, 698–715",
+            "edgeType": "repeated Piece/cue",
+            "locatingEvidence": "Permanent Brunnentrog ties visible evidence of crisis and repeated baths together.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W4/lenz.md: Zur Einrichtung 47",
+            "target": "stage-b-works/W4/lenz.md: scene 10 596–615",
+            "edgeType": "Piece/Place reconfiguration",
+            "locatingEvidence": "'Derselbe Holztisch' explicitly reused as child's death-bed; white hem and straw differentiate function.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W4/lenz.md: scene 10 576–620",
+            "target": "stage-b-works/W4/lenz.md: scene 13 775–776",
+            "edgeType": "event/reference continuity",
+            "locatingEvidence": "Same Fouday child's fresh grave and flowers preserve consequences of failed miracle.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W4/lenz.md: Anhang 1047",
+            "target": "stage-b-works/W4/lenz.md: scene 14 857–892",
+            "edgeType": "representational cue / role",
+            "locatingEvidence": "Light field and timed voices or sounds support cat-stare; Madame intervenes and shame follows.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W4/lenz.md: Klangraum 49–50",
+            "target": "stage-b-works/W4/lenz.md: scene 16 944, 973; scene 17 1008",
+            "edgeType": "recurring process/aural cue",
+            "locatingEvidence": "Haberpfeife-like ground tone rises as stillness becomes threat and then breaks off in final ordinary rain.",
+            "resolution": "resolved"
+          },
+          {
+            "origin": "stage-b-works/W4/lenz.md: Personen 7–28",
+            "target": "stage-b-works/W4/independent Persona/Position contract",
+            "edgeType": "standalone boundary",
+            "locatingEvidence": "No independently usable role or reusable actor-position documentation beyond cast descriptions and scenes.",
+            "resolution": "missing"
+          }
+        ],
+        "concreteReuseOrSubstitution": "Explicit reuse of the household table in Fouday (47,596) preserves table-to-body relationship after changing straw and cloth; actor or inert sign substitution (19,1047) maintains the refusal. These are coherent internal relations and production substitutions, but independent role or Plot reuse requires extracting context, cues and boundaries.",
+        "evidence": "Internal organization, repeated objects and role functions are locatable, but standalone boundaries are absent; do not score by number of files."
+      },
+      "responsibility": {
+        "score": 1,
+        "citation": "stage-b-works/W4/lenz.md Zur Einrichtung 39–50; scenes 10 610–620, 16 973–985, 17 1008–1036; Anhang 1047",
+        "evidence": "Fictional consequences are authored, cat/child and casting have alternatives. But 'dauerhaft ... mit echtem Wasser' (45), broad sloping stage, gauze horizon and mandated continuous Haberpfeife-like sound (43–50) specify implementation beyond narrative necessity. The sequence remains playable with production choice, but constraints are not all justified as fictional necessity.",
+        "fictionConstraintsVsProductionChoices": "Need perceived instability, failed revival, care/guarding, empty civility and continuity of place; physical effects and spatial design are Director's choice. Fixed real water and set architecture plus sound technique curtail latitude even though some representational alternatives are explicitly allowed."
+      }
+    },
+    "characterMechanicsInContext": "TO PAST: N/A. Embedded Lenz's sensitive openness becomes compulsive checking and apathy, Oberlin combines aid and doctrinal refusal, Madame listens and intervenes, Kaufmann enforces his ideal and duty, Sebastian changes from companion to watcher. See scenes 7 386–451, 11 656–692, 13 767–822, 14 877–892, 15 919–938. Distinct in-context mechanics, not independent Persona claims.",
+    "maskingClues": "Single five-act, seventeen-scene continuous text, historical setting, prescriptive staging notes and appendix; no separate role files. No arm identity inferred."
+  }
+}
+```
+
+**Freeze decision:** Stage B complete. Ready for Carbon's controlled unmasking. This is neither PR approval nor merge authorisation.

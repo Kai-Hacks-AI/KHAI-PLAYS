@@ -1,0 +1,7 @@
+Masked Semantic Assessment Seal — Run 261215-01
+Created UTC: 2026-12-15T16:03:58.765317+00:00
+Stage A items: 18 isolated Persona files (stage-a-personas/P01.md..P18.md)
+Stage B items: 4 complete theatrical works (stage-b-works/W1/..W4/)
+sealed_reading_key_sha256: sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71
+
+The mapping key and CSPRNG seeds remain sealed in restricted local coordinator custody outside the repository until all Stage A and Stage B readings from the Owner-side assistant are frozen.

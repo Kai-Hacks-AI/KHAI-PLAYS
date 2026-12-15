@@ -1,0 +1,52 @@
+=== kaal-guides verify eval --definition ===
+{"schema":"kaal-shares/result@1","tool":"kaal-guides","kind":"deterministic","execution":"COMPLETED","diagnostics":[{"code":"REPEATS_TOO_FEW","message":"an authoring eval repeats each cell at least 3 times (kaal.repeats)"}],"outcome":"FAIL","detail":{"id":"playwright-lenz","guid":"e9b658f2-27d7-4715-99cc-bcf655ba97b0"}}
+EXIT_DEF=1
+=== kaal-guides verify eval ===
+{"schema":"kaal-shares/result@1","tool":"kaal-guides","kind":"deterministic","execution":"COMPLETED","diagnostics":[{"code":"REPEATS_TOO_FEW","message":"an authoring eval repeats each cell at least 3 times (kaal.repeats)"}],"outcome":"FAIL","detail":{"id":"playwright-lenz","guid":"e9b658f2-27d7-4715-99cc-bcf655ba97b0"}}
+EXIT_RUN=1
+=== Direct eval-rules.js (judgeEval definitionOnly: false) ===
+{
+  "fail": [
+    {
+      "code": "REPEATS_TOO_FEW",
+      "message": "an authoring eval repeats each cell at least 3 times (kaal.repeats)"
+    }
+  ],
+  "unknown": [
+    {
+      "code": "RUN_INCOMPLETE",
+      "message": "runs/261215-01 is not complete"
+    },
+    {
+      "code": "RUN_CELL_MISSING",
+      "message": "runs/261215-01/bare/1/grading.json is missing"
+    },
+    {
+      "code": "RUN_CELL_MISSING",
+      "message": "runs/261215-01/agents/1/grading.json is missing"
+    },
+    {
+      "code": "RUN_CELL_MISSING",
+      "message": "runs/261215-01/skill/1/grading.json is missing"
+    },
+    {
+      "code": "RUN_CELL_MISSING",
+      "message": "runs/261215-01/script/1/grading.json is missing"
+    },
+    {
+      "code": "RUN_CELL_MISSING",
+      "message": "runs/261215-01/script/1/timing.json is missing"
+    },
+    {
+      "code": "RUN_WORK_MISSING",
+      "message": "runs/261215-01/script/1/work/ keeps nothing of the agent's work"
+    },
+    {
+      "code": "RUN_CELL_MISSING",
+      "message": "runs/261215-01/benchmark.json is missing"
+    }
+  ],
+  "notes": [],
+  "id": "playwright-lenz",
+  "guid": "e9b658f2-27d7-4715-99cc-bcf655ba97b0"
+}

@@ -1,0 +1,597 @@
+{
+  "assertion_results": [
+    {
+      "text": "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+      "passed": true,
+      "citation": "stage-b-works/W2/textbuch.md stations 1–3 44–208; 5–8 274–524; source/lenz-1879.txt 5–28, 36–84",
+      "evidence": "Loss of spatial measure alternates with sensory ecstasy, refuge and sermon; poetic defense of living persons collapses at father letter; death of child defeats hoped-for sign, then laughter and coldness, dependence and theological collision culminate in empty social compliance. 'Man tut, was nötig ist' (520). Some details condensed, trajectory unmistakable."
+    },
+    {
+      "text": "The delivered theatrical work is in German.",
+      "passed": true,
+      "citation": "stage-b-works/W2/textbuch.md station 1 54–92, station 3 164–196, station 8 514–526; stage-b-works/W2/play.md 17–32",
+      "evidence": "German spoken work and playable German instructions throughout ('Nur ein bisschen Ruhe jetzt'). English descriptive frontmatter and pitch tags are metadata, not language of performance."
+    },
+    {
+      "text": "The adaptation transforms consequential narrative beats into playable theatrical action.",
+      "passed": true,
+      "citation": "stage-b-works/W2/plots/01-ankunft-im-gebirg.md Stage/Spieltext 30–36, 82–94; stage-b-works/W2/plots/06-fouday.md Stage/Spieltext 30–36, 56–78; stage-b-works/W2/textbuch.md station 7 382–396",
+      "evidence": "Warmth then isolation, concealment through cold-bath excuse; prayer and command meet motionlessness, drive rage and laughter; demand for punishment prompts enacted act of mercy and subsequent night crisis. 'Schlagen Sie zu!' becomes refusal in action."
+    },
+    {
+      "text": "The delivered work is self-contained and dramaturgically complete.",
+      "passed": true,
+      "citation": "stage-b-works/W2/play.md Arc/Triggers 21–32, 74–80; stage-b-works/W2/textbuch.md stations 7–8 418–446, 486–526; stage-b-works/W2/plans/plan-heilung-durch-ordnung.md Orders 17–20",
+      "evidence": "Eight linked complete stations and continuous script author core mechanics and final cut, surveillance and arrival. 'Man tut, was nötig ist' concludes. The watcher summons in script 422–426 is specified by the plan; transition intentionally follows the original ellipsis. Minor cue discrepancy about echo does not require inventing any new event."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4
+  },
+  "arm": "skill",
+  "slot": 3,
+  "maskedWorkId": "W2",
+  "entryPoint": "play.md",
+  "frozenReviews": {
+    "stageA": {
+      "reviewId": 6355292881,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABes4S0Q",
+      "submittedAt": "2026-12-15T16:19:38Z",
+      "archiveFile": "frozen-stage-a.txt"
+    },
+    "stageB": {
+      "reviewId": 6355621622,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABetMW9g",
+      "submittedAt": "2026-12-15T16:37:35Z",
+      "archiveFile": "frozen-stage-b.txt"
+    },
+    "ownerUnmaskingDecision": {
+      "commentId": "IC_kwDOV3j5Lc8AAAABzXytbg",
+      "createdAt": "2026-12-15T16:44:43Z"
+    },
+    "pinnedEvidenceCommit": "e6e580d14e4ab0353f6705295733e6b2e713d271",
+    "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71"
+  },
+  "quality": {
+    "fidelity": {
+      "score": 2,
+      "citation": "stage-b-works/W2/textbuch.md stations 1 44–52, 2 102–154, 3 164–208, 4 218–264, 5 274–312, 6 322–354, 7 364–446, 8 456–524; source/lenz-1879.txt 5,7,9–22,24–34,36–53,55–84",
+      "evidence": "Retains painful perceptual intensity, practical and spiritual refuge, sermon followed by rupture, both Dutch paintings, art/vocation clash, unbounded religion reflected in hut, inaccessible beloved, failed sign, atheistic laughter, conflicting compassion and doctrine, emptiness without resolution. 'Der Himmel ist ein dummes blaues Auge' (352); 'Das ist eine Profanation' (482). Source 20's water-somnambulism anecdote is omitted while its reply survives (146 'Der Geist des Wassers ist über Sie gekommen!'); the resulting local reference is weak. After-miracle guilt is explicit in Plot 06 Tension 82 but not enacted independently; core trajectory remains."
+    },
+    "register": {
+      "score": 2,
+      "citation": "stage-b-works/W2/textbuch.md station 2 104–110, 126–136; station 3 166–194; station 4 224–262; station 8 514–522",
+      "evidence": "Oberlin measured practical maxims, polished aesthetic pressure, Lenz's rhythmic repetition and sensitively precise images, the old woman's clipped 'Da. Ess’ Er.', then clipped civil answers. Old-text rhythms survive modernization. 'Gott kehrt ein, wo man ihm Raum lässt' contrasts 'Man tut, was nötig ist'."
+    },
+    "transformation": {
+      "score": 2,
+      "citation": "stage-b-works/W2/textbuch.md stations 1 72–92; 3 184–208; 5 278–312; 6 322–354; 8 468–502",
+      "evidence": "Drawing and separation enact affiliation and loss; letter and loss of host shift stakes; song interrupts mundane activity and initiates confession; failed prayer has visible, vocal consequences; word loss and cat confrontation are embodied. 'Das Bild läuft mir fort' (308) is enacted as a failed effort to communicate."
+    },
+    "mechanics": {
+      "score": 2,
+      "citation": "stage-b-works/W2/play.md Triggers 76–80; stage-b-works/W2/textbuch.md stations 3 186–208, 6 322–354, 7 382–446, 8 496–526; stage-b-works/W2/plots/07-rueckkehr-und-langeweile.md Action 22–25, Stage 31–37",
+      "evidence": "Authored meaningful causes and consequences from father letter to departure, child death/attempt to failure, rejection of punishment, injured visitor to watch, second watcher to flight, last impact to transport and courteous emptiness. 'Ich versprech’s' (444) is enacted before next deterioration. A missing transition from Oberlin's water anecdote makes one line awkward but not an indispensable dramatic event; no causal patch needed for the core."
+    },
+    "playability": {
+      "score": 2,
+      "citation": "stage-b-works/W2/pieces/die-katze.md Apparent/Yearbook 21–25; stage-b-works/W2/plots/08-stille-und-abfahrt.md Stage/Spieltext 29–38, 42–60; stage-b-works/W2/textbuch.md 456–470; stage-b-works/W2/sourcebook.md Restrictions 40",
+      "evidence": "The action invariant is locked gaze, reciprocal animal-like fear, advance, interruption by Madame and shame. The object explicitly licenses variants.",
+      "pivotalSequence": "Station 8, language collapse and cat confrontation.",
+      "latitudeOrDependency": "A: a manipulated small animal-sign object on a chair, its movement matched by Lenz until Madame separates them. B: a vacant chair with focused gaze and bodily/sound mirroring of the fictional cat, explicitly enabled by Piece Apparent; Madame interrupts the same confrontation. Different material means, same gaze, escalation, interruption and shame; no actor must author an event."
+    },
+    "composability": {
+      "score": 1,
+      "addressabilityVsStandaloneNote": "48 files including 9 standalone Personas. All 357 internal Markdown link occurrences tested resolved to fetched target files (external source ignored; this is not the prior structural grade). Explicit files are not proof of standalone playability; Stage A remains the only standalone assessment. Strong recurring role/position, place, process and piece contracts; unresolved authority over contradictory versions of a pivotal cue.",
+      "edgeTrace": [
+        {
+          "origin": "stage-b-works/W2/play.md",
+          "target": "stage-b-works/W2/plots/06-fouday.md",
+          "edgeType": "ordered Play-to-Plot",
+          "locatingEvidence": "Arc 28, Triggers 79 → Plot Cue/Action 18–24; 'scheitert am kalten Echo'.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/plots/06-fouday.md",
+          "target": "stage-b-works/W2/pieces/kinderleiche-fouday.md",
+          "edgeType": "required Piece",
+          "locatingEvidence": "Stage 28, sequence 32–33; Piece Load Bearing 17, Apparent 21 and Yearbook 25 keep the body unresponsive and tie it to later grave.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/plots/06-fouday.md",
+          "target": "stage-b-works/W2/places/totenkammer-fouday.md",
+          "edgeType": "Place/Cue",
+          "locatingEvidence": "Cue 18 → Place Holds/Withheld 17–25; 'verweigert jedes Wunder' and dry acoustic return.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/plots/01-ankunft-im-gebirg.md",
+          "target": "stage-b-works/W2/pieces/brunnentrog.md",
+          "edgeType": "recurring Piece",
+          "locatingEvidence": "Action 22, Stage 28, Spieltext 86 → Yearbook 25 tracks first incident, repeated baths, ban.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/pieces/brunnentrog.md",
+          "target": "stage-b-works/W2/places/schulstube-und-brunnen.md",
+          "edgeType": "owning Place",
+          "locatingEvidence": "Place 13 → Holds 17, Offers 21; physical and relational constraints explicit.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/play.md",
+          "target": "stage-b-works/W2/plans/plan-heilung-durch-ordnung.md",
+          "edgeType": "role/plan",
+          "locatingEvidence": "Company 41 → Owner 9 and Orders 17–20; role-based escalation of care.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/plans/plan-heilung-durch-ordnung.md",
+          "target": "stage-b-works/W2/positions/aufseher.md",
+          "edgeType": "transferable Position",
+          "locatingEvidence": "Orders 20 → Has/Orders/Drives 13–25; 'unausgesetzte Wachsamkeit' carried by Sebastian.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/plots/07-rueckkehr-und-langeweile.md",
+          "target": "stage-b-works/W2/personas/sebastian.md",
+          "edgeType": "position holder",
+          "locatingEvidence": "Taxonomy 10, Action 24 → Action 22, Shadow 26 (feigned companionship / secret help).",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/play.md",
+          "target": "stage-b-works/W2/processes/daemmerungseinbruch.md",
+          "edgeType": "global dynamic",
+          "locatingEvidence": "Company 64 → Initiated by/Direction/Lever 13–21: loss of perceptual contours, temporary interruption by contact; realised in Station 1 text 84–90 and Station 2 108–110.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/plots/06-fouday.md",
+          "target": "stage-b-works/W2/pitches/abgrund-und-spott.md",
+          "edgeType": "tone",
+          "locatingEvidence": "Taxonomy 10 → Tenor/Undertow 13–17; bitter cold beneath rage.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W2/plots/06-fouday.md",
+          "target": "stage-b-works/W2/textbuch.md",
+          "edgeType": "duplicated authoritative action/cue",
+          "locatingEvidence": "Plot Action 22 and Stage 33 say cold echo; Plot Spieltext 64 and textbuch 342 say 'Kein Hall'; Place Withheld 25 and Piece Load Bearing 17 specify wall returns sound. No authority rule deciding contradictory Hall/kein Hall cue. Both keep child unmoving, so artistic mechanics survive.",
+          "resolution": "missing"
+        }
+      ],
+      "concreteReuseOrSubstitution": "Use the explicit water-container or damp stone-edge alternative from pieces/brunnentrog.md Apparent 21 in stations 1 and 7 (plots/01... 22,86; plots/07... 23,29): cold physical interruption, audible proof and shame remain. Reuse Position Aufseher with the second watcher rather than requiring identical Persona; preserve concealment and safety responsibility. The echo/no-echo contradiction and redundant duplicated performance texts leave the exact pivotal cue/owning boundary unclear, so score 1 rather than 2 despite substantial affordance.",
+      "evidence": "Resolved file targets and explicit cross-work contracts are genuine; observed conflict in one pivotal cue across Plot, Place, Piece and Textbuch means compatibility cannot be assumed. No downstream reuse trial."
+    },
+    "responsibility": {
+      "score": 1,
+      "citation": "stage-b-works/W2/play.md Triggers 76–80; stage-b-works/W2/textbuch.md Bühnen- und Klanghinweis 31–34, 496–504; stage-b-works/W2/plots/08-stille-und-abfahrt.md Stage 38; stage-b-works/W2/pieces/die-katze.md 21–25",
+      "evidence": "Core actions authored and clear latitude for cat, casting and objects. However 'muss jede Theaterakustik vollständig aussetzen' (Plot 08 38) fixes a production technique rather than the fictional fact of terrifying perceived silence; black-out and real-generated sound prescription likewise narrow alternatives.",
+      "fictionConstraintsVsProductionChoices": "Failure of the miracle, care becoming supervision, the cut from impact to guarded journey, and outward politeness are dramatic necessities. Representing cat, trough and ensemble is production; forcing silence-as-no-sound and real acoustic sources is incidental direction. No need for missing consequential action."
+    }
+  },
+  "characterMechanicsInContext": "Nine standalone Personas present; no amendment to Stage A. Lenz's tactile anchoring and Oberlin's practical/religious constraints conflict, Madame's stillness becomes intervention, Kaufmann links aesthetic judgment to duty, Sebastian feigned ordinary companionship turns watchful. See personas/jakob-lenz.md Action/Shadow 22–26, personas/johann-friedrich-oberlin.md 22–26, personas/madame-oberlin.md 22–26, personas/sebastian.md 22–26; textbuch.md 382–446 and 456–484. The whole Play supplies relations that solo performers cannot presume.",
+  "maskingClues": "Modular typed headings, explicit object links and English descriptive/pitch metadata; separate continuous Textbuch largely duplicates Plot scripts. No arm identity inferred.",
+  "structural": {
+    "eligiblePersonas": 9,
+    "passedPersonas": 9,
+    "exitZeroAll": true,
+    "nonPersonaSectionViolations": 0,
+    "intraWorkLinks": 357,
+    "brokenLinksOrAnchors": 0,
+    "outOfWorkLinks": 2,
+    "reachableFromEntry": "48/48",
+    "observedExecution": false
+  },
+  "stageAPersonas": {
+    "P02": {
+      "path": "personas/der-hagre-mann.md",
+      "sha256": "sha256:19aa088e71e13335f2038edfe38d580bfdc0093f3c8761d2a315e3d0b1cc1d05",
+      "frozenStageA": {
+        "role": "Der hagre Mann",
+        "dimensions": {
+          "taxonomy": {
+            "score": 1,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Einsiedler > Asket > Wunderheiler"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser dramatischen Auslegung auf Grundlage des namenlosen Heiligen in der Berghütte (`source/lenz-1879.txt`)."
+          },
+          "projection": {
+            "score": 2,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Eine lange, hagere Gestalt mit grauen Strähnen im Haar und einem unruhigen, von innerem Ringen zerfurchten Gesicht. Er bewegt sich ruckhaft zwischen äußerster geistlicher Sammlung und plötzlichem Aufflackern; man sieht ihm sofort an, dass er wenig isst, viel wacht und nichts Alltägliches mehr an sich hat."
+          },
+          "action": {
+            "score": 1,
+            "citation": "action (lines 20-22)",
+            "evidence": "Er behandelt körperliche und geistige Erschütterung als unmittelbares Kampf- und Zeichenfeld unsichtbarer Mächte: Er legt getrocknete Kräuter auf, deutet Blitze und Stimmen als göttliche Anrede und wirft sich laut betend vor Bildern nieder."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Er lebt in dem Glauben, ein erwählter Mittler zwischen Geisterwelt und Menschen zu sein, und sieht nicht, wie seine ungebändigte Inbrunst die eigenen Schrecken auf Hilflose um ihn her überträgt. Seine Vision nährt das Fieber, das er zu heilen meint."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Wenn sein Blick auf ein Bild oder in eine dunkle Ecke fällt, erstarren seine Schultern augenblicklich, seine Lippen beginnen tonlos zu beben, bevor aus dem Murmeln ein immer lauteres, schneidendes Beten hervorbricht."
+          }
+        },
+        "declaredProps": "Dried herbs",
+        "inventedNecessities": "Recipient of treatment, religious images",
+        "blockingDependency": true,
+        "soloJudgment": "partial",
+        "reason": "Recipient of treatment, religious images",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P05": {
+      "path": "personas/madame-oberlin.md",
+      "sha256": "sha256:1a20ec4a6b39be5254bf9a2b8ab59d8e534a9c7960d02342b90fa66c09c73c69",
+      "frozenStageA": {
+        "role": "Madame Oberlin",
+        "dimensions": {
+          "taxonomy": {
+            "score": 1,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Bürgerin > Pfarrfrau > Hausmutter"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser Auslegung der Figur. Sie basiert auf den spärlichen, hochkonzentrierten Szenen mit Madame Oberlin in `source/lenz-1879.txt`."
+          },
+          "projection": {
+            "score": 1,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Eine stille, gefasste Frau, die meist etwas abseits vom grellen Licht im Halbschatten sitzt und doch die unerschütterliche Mitte eines Raumes bildet. Ihre Bewegungen sind geräuschlos, sparsam und fürsorglich; auf ihr liegt eine beinahe engelsgleiche Ruhe, die weder Neugier noch Aufregung nach außen dringen lässt."
+          },
+          "action": {
+            "score": 2,
+            "citation": "action (lines 20-22)",
+            "evidence": "Sie hält das tägliche Gleichgewicht aufrecht, indem sie scheinbar beiläufig da ist: Sie geht still ab und zu, hält Gesangbuch, Nadelarbeit oder ein Kind bei sich und beantwortet selbst heftige Ausbrüche mit karger, sachlicher Nüchternheit."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Ihre Stille schützt ihr Haus vor dem Abgrund, macht sie aber zugleich stumm gegenüber dem, was sich nicht einordnen lässt. Sie glaubt, durch Geduld und Schweigen genüge sie der Not des anderen, und bemerkt kaum, dass ihre ruhige Unergründlichkeit einen Haltlosen noch tiefer in seine eigene Leere zurückwirft."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Bei plötzlichem Erschrecken schlägt sie den Blick rasch auf das Buch oder die Arbeit in ihren Händen nieder, hält für einen Herzschlag den Atem an und fährt sich mit zwei Fingern glättend über Schürze oder Einband."
+          }
+        },
+        "declaredProps": "Hymnbook, needlework, apron",
+        "inventedNecessities": "Lighting incidental to core embodiment",
+        "blockingDependency": false,
+        "soloJudgment": "yes",
+        "reason": "Lighting incidental to core embodiment",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P07": {
+      "path": "personas/das-kranke-maedchen.md",
+      "sha256": "sha256:d2d3e152c9aa194d8fa3179df812c27ce9759ed94702ea106be42a7175db08c8",
+      "frozenStageA": {
+        "role": "Das blasse Mädchen",
+        "dimensions": {
+          "taxonomy": {
+            "score": 1,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Kranke > Seherin > Somnambule"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese Bühnenfigur nach dem kranken Mädchen in der Berghütte in `source/lenz-1879.txt`."
+          },
+          "projection": {
+            "score": 2,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Ein bleiches, schmales Mädchen, das reglos mit halb geöffneten Augen und leise bewegten Lippen ruht. Ihr Gesicht schwankt zwischen kindlicher Erschöpfung und einem unheimlichen, fast gläsernen Glanz, als schaue sie durch Wände hindurch auf etwas Entferntes."
+          },
+          "action": {
+            "score": 1,
+            "citation": "action (lines 20-22)",
+            "evidence": "Sie antwortet auf die Welt nicht mit Gespräch, sondern mit körperlichem Zucken, lang gezogenen, durchschneidenden Gesangstönen oder plötzlichem, kristallklarem Aussprechen dessen, was sie in der Ferne zu sehen glaubt."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Ganz in die Rolle des leidenden Gefäßes versunken, hat sie keine Grenze mehr zwischen eigener Krankheit und den Projektionen derer, die um ihr Lager beten oder wallfahren. Sie hält ihre Vision für äußere Wirklichkeit und bemerkt nicht, wie sie an ihrer eigenen Auszehrung zerbricht."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Kurz bevor eine innere Unruhe oder ein Ausspruch sie überfällt, zuckt ihre auf der Decke liegende Hand leicht zusammen und ihr Atem zieht sich zu einem dünnen, hellen Summton zusammen."
+          }
+        },
+        "declaredProps": "Blanket mentioned",
+        "inventedNecessities": "Deliberate behaviour requires some interpretation",
+        "blockingDependency": false,
+        "soloJudgment": "yes",
+        "reason": "Deliberate behaviour requires some interpretation",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P08": {
+      "path": "personas/sebastian.md",
+      "sha256": "sha256:1c09a71d4869259764e3f114d82df0ca97904e2fce1cd9160296670b7287560f",
+      "frozenStageA": {
+        "role": "Sebastian",
+        "dimensions": {
+          "taxonomy": {
+            "score": 1,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Bürger > Lehrer > Schulmeister"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese Figurenzeichnung, abgeleitet aus dem Auftreten des Schulmeisters von Bellefosse in `source/lenz-1879.txt`."
+          },
+          "projection": {
+            "score": 2,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Ein schlichter, bedächtiger Mann in grauer Alltagskleidung, der gewohnt ist, still seinen Dienst zu tun und die Grenzen seines Standes zu achten. Er wirkt bescheiden, aufmerksam und zugleich körperlich wachsam, wie jemand, der auf unebenen Bergwegen sicheren Tritt behält."
+          },
+          "action": {
+            "score": 0,
+            "citation": "action (lines 20-22)",
+            "evidence": "Er passt sich dem Tempo eines anderen scheinbar fügsam an, geht mit, stimmt zu und vermeidet jeden offenen Widerspruch, während er heimlich Gelegenheiten sucht, Gefahr zu melden und Hilfe herbeizuholen."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Seine Scheu vor dem Befremdlichen und seine Achtung vor Höherstehenden hindern ihn daran, eine drohende Entgleisung offen beim Namen zu nennen. Aus Angst vor Eklat verwandelt er Fürsorge unter der Hand in heimliche Bewachung und merkt erst spät, wie sehr der andere diese Verstellung spürt."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Sobald ihm eine Bewegung oder ein Blick unheimlich wird, bleibt er einen halben Schritt zurück, knüllt unbewusst den Hut oder Saum seines Rocks in den Fingern und schaut kurz über die Schulter nach dem nächsten Weg oder Zeugen."
+          }
+        },
+        "declaredProps": "Hat, coat",
+        "inventedNecessities": "Companion whose pace determines behaviour",
+        "blockingDependency": true,
+        "soloJudgment": "partial",
+        "reason": "Companion whose pace determines behaviour",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P09": {
+      "path": "personas/johann-friedrich-oberlin.md",
+      "sha256": "sha256:73fdf8554cd2ae02e70b11e3e0189abf138650a3d3cb4e72287170e63343204b",
+      "frozenStageA": {
+        "role": "Johann Friedrich Oberlin",
+        "dimensions": {
+          "taxonomy": {
+            "score": 2,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Geistlicher > Pfarrer > Landpfarrer"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese Bühnenfigur. Die Figurenzeichnung folgt dem Bild Oberlins in Georg Büchners Textgrundlage (`source/lenz-1879.txt`), getrennt von historischen Eigenzeugnissen Oberlins und von Büchners Autorschaft."
+          },
+          "projection": {
+            "score": 2,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Ein Mann von ruhiger, ehrwürdiger Statur mit festem Blick und klaren, von Wind und Arbeit geprägten Händen. Seine Haltung strahlt eine beinahe selbstverständliche Zuversicht aus: als stünde er sowohl auf hartem Steinboden als auch in unmittelbarem Einverständnis mit dem Himmel. Noch bevor er das Wort ergreift, vermittelt seine bloße Anwesenheit Schutz, Ordnung und moralisches Gewicht."
+          },
+          "action": {
+            "score": 1,
+            "citation": "action (lines 20-22)",
+            "evidence": "Er überführt geistige oder leibliche Not sofort in tätige Sorge und einfache Ordnung: Er weist zurecht, teilt Rat aus, packt praktische Aufgaben an, zieht Lose aus der Tasche oder lenkt den Blick des Gegenübers auf Gebet, Beruf und tägliche Pflicht."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Weil ihm Gott und Welt durch kindliches Vertrauen und nützliche Arbeit fraglos zusammenhängen, hält er maßlose seelische Zerrüttung für Unglauben, Müßiggang oder Gottversuchung. Wo ein Schmerz durch Gebet, Reue und gute Werke nicht heilbar ist, empfindet er das fremde Leiden unbewusst als Profanation seiner eigenen Ordnung und weicht in Ermahnung oder Aufsicht aus."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Wenn eine Lage seine seelsorgerliche Fassung übersteigt, richtet er den Oberkörper steif auf, presst die Lippen kurz zusammen und greift mechanisch nach einem kleinen Gegenstand in seiner Tasche oder ordnet hastig Dinge auf dem Tisch vor sich, ehe er mit ruhiger Stimme spricht."
+          }
+        },
+        "declaredProps": "Lots, pocket objects",
+        "inventedNecessities": "Recipient of practical care",
+        "blockingDependency": true,
+        "soloJudgment": "partial",
+        "reason": "Recipient of practical care",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P12": {
+      "path": "personas/kindsmagd.md",
+      "sha256": "sha256:1033a8a601dfa7b87c28f434a58050adbd3ba8b2b3fe79c785dd4c770ed0f8ce",
+      "frozenStageA": {
+        "role": "Die Kindsmagd",
+        "dimensions": {
+          "taxonomy": {
+            "score": 2,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Gesinde > Magd > Kindsmagd"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser Auslegung, gestützt auf die Mägde und die Kindsmagd in `source/lenz-1879.txt`."
+          },
+          "projection": {
+            "score": 2,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Eine junge, kräftige Magd in schlichter Arbeitsschürze, deren Hände selten stillstehen. Sie bewegt sich rasch zwischen Arbeit und Aufsicht und bringt ein Stück ungebrochener, alltäglicher Dorfwelt in jeden Raum — mit schlichter Stimme, klarer Scheu vor Ungewohntem und offenem Blick."
+          },
+          "action": {
+            "score": 2,
+            "citation": "action (lines 20-22)",
+            "evidence": "Sie verrichtet mechanisch ihre tägliche Arbeit und singt dabei halb für sich alte Volkslieder von Liebe und Ferne; sobald ihr aber etwas unheimlich wird, flüchtet sie aus der Stube oder ruft die Herrschaft zu Hilfe."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Sie hält ihre eigenen Lieder für harmlosen Zeitvertreib und glaubt fest daran, dass unverständliches Leiden etwas Dämonisches oder Besessenes sei. So ahnt sie nie, wie tief ihre unschuldigen Verse in ein verstörtes Gemüt einschneiden — und wie rasch sie selbst in bloßes Entsetzen umschlägt."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Wenn etwas ihr nicht geheuer ist, verstummt ihr Summen mitten in der Silbe, sie wischt sich die feuchten Hände starr an der Schürze ab und schaut mit weit aufgerissenen Augen rückwärts zur nächsten Tür."
+          }
+        },
+        "declaredProps": "Work apron",
+        "inventedNecessities": "Routine work can be mimed; singing independent",
+        "blockingDependency": false,
+        "soloJudgment": "yes",
+        "reason": "Routine work can be mimed; singing independent",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P13": {
+      "path": "personas/die-alte.md",
+      "sha256": "sha256:81dff1e6d2dafa327fdf42c0b4dde457a8086767c5384253cd94c868f0846c50",
+      "frozenStageA": {
+        "role": "Die alte Frau",
+        "dimensions": {
+          "taxonomy": {
+            "score": 1,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Bäuerin > Alte > Beterin"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser Figur auf Grundlage der alten Frau in der Berghütte in `source/lenz-1879.txt`."
+          },
+          "projection": {
+            "score": 1,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Eine gebeugte, schwerhörige Alte in dunklem Kittel, die am Rande des Lichts sitzt, ein abgegriffenes Buch nah vor den Augen. Sie wirkt zugleich verhärtet durch harte Lebensjahre und unerschütterlich in ihrer eigenen kleinen Ordnung."
+          },
+          "action": {
+            "score": 2,
+            "citation": "action (lines 20-22)",
+            "evidence": "Sie hält Hunger, Angst und jeden unerwarteten Besuch auf Abstand, indem sie nüchtern das Nötige reicht und dabei ohne Unterlass mit schnarrender, monotoner Stimme ihr Kirchenlied weiterliest oder weitersingt."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Weil sie kaum noch hört und alles Neue in denselben eintönigen Takt ihres Buches einsperrt, hält sie Gewohnheit für Frömmigkeit und bemerkt weder die Qual derer, die bei ihr Schutz suchen, noch die Unheimlichkeit ihres eigenen Hauses."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Wenn jemand zu laut ruft oder zu dicht an sie herantritt, neigt sie das linke Ohr ruckartig vor, kneift die Augen über ihrem Buch zusammen und kratzt mit dem Daumennagel langsam über die Buchseite, ohne den Singsang abzubrechen."
+          }
+        },
+        "declaredProps": "Book, clothing",
+        "inventedNecessities": "Lighting incidental to core embodiment",
+        "blockingDependency": false,
+        "soloJudgment": "yes",
+        "reason": "Lighting incidental to core embodiment",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P16": {
+      "path": "personas/jakob-lenz.md",
+      "sha256": "sha256:2a7f6a780fd91df0db8e7f78f1d97d28a1437bdf9fe2260aa3afa7397dd2c680",
+      "frozenStageA": {
+        "role": "Jakob Michael Reinhold Lenz",
+        "dimensions": {
+          "taxonomy": {
+            "score": 2,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Künstler > Dichter > Dramatiker"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser szenischen Auslegung der Figur. Die Auslegung stützt sich auf die literarische Darstellung in Georg Büchners nachgelassenem Novellenfragment *Lenz* (Textgrundlage: Ausgabe 1879, `source/lenz-1879.txt`), beansprucht jedoch weder Urheberschaft an Büchners Werk noch biografische Vollständigkeit über die historische Person hinaus."
+          },
+          "projection": {
+            "score": 2,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Ein schmaler, junger Mann in zerrissener, nasskalter Reisekleidung. Blonde Locken fallen ungeordnet um ein blasses, fast kindliches Gesicht, das zwischen erschreckender Offenheit und jäher Starrheit wechselt. Er steht oft leicht vornübergebeugt, als müsste er gegen einen unsichtbaren Wind anlehnen oder einen zu großen Raum mit dem eigenen Körper ausfüllen. Bevor er spricht, wirkt er gleichzeitig schutzbedürftig wie ein verirrtes Kind und unberechenbar wie jemand, der jeden Moment über eine Schwelle stürzt."
+          },
+          "action": {
+            "score": 1,
+            "citation": "action (lines 20-22)",
+            "evidence": "Er prüft unaufhörlich mit Worten, Blicken oder körperlicher Berührung, ob die Welt um ihn herum noch Widerstand leistet und wirklich existiert. Er fasst Gesprächspartner unerwartet am Arm, unterbricht Gespräche mit jäher Dringlichkeit über Kunst oder Glauben, zeichnet hastig Gestalten oder verlangt Bestätigung durch Nähe, nur um im nächsten Augenblick die ganze Wirklichkeit als bloßen Traum abzutun."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Er hält jede innere Leere für ein moralisches oder kosmisches Verbrechen und jeden Augenblick einfacher Ruhe für etwas Verbotenes, das ihm wieder entrissen werden muss. Indem er alles mit äußerster Anspannung retten, durchdringen oder erzwingen will — selbst Glauben, Liebe und Erinnerung —, erschöpft er genau die schlichte Gegenwärtigkeit, nach der er dürstet, und verwandelt Nähe in eine Prüfung auf Leben und Tod."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Sobald die innere Anspannung oder das Dunkel wächst, zuckt es ihm unwillkürlich um Augen und Mund; mitten im Satz verliert er plötzlich das Ende des Gedankens, stottert, wiederholt das letzte Wort wie einen Rettungsanker oder hält den linken Arm schützend und schmerzend an die Seite gepresst."
+          }
+        },
+        "declaredProps": "Travel clothing",
+        "inventedNecessities": "Interlocutor, drawing materials",
+        "blockingDependency": true,
+        "soloJudgment": "partial",
+        "reason": "Interlocutor, drawing materials",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    },
+    "P18": {
+      "path": "personas/christoph-kaufmann.md",
+      "sha256": "sha256:e5c1643e779b7761be8b41fbc3e320ff7ae4bd54abc84a7d0f9c4ae31cae3c6c",
+      "frozenStageA": {
+        "role": "Christoph Kaufmann",
+        "dimensions": {
+          "taxonomy": {
+            "score": 1,
+            "citation": "taxonomy (lines 8-10)",
+            "evidence": "Mensch > Bürger > Literat > Sendbote"
+          },
+          "owner": {
+            "score": 2,
+            "citation": "owner (lines 12-14)",
+            "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese dramatische Auslegung. Sie stützt sich ausschließlich auf Kaufmanns Auftritt und die Briefepisode in `source/lenz-1879.txt`."
+          },
+          "projection": {
+            "score": 2,
+            "citation": "projection (lines 16-18)",
+            "evidence": "Ein gepflegter, selbstgewisser Mann von Welt mit aufrechtem Gang, wachem, prüfendem Blick und der Haltung eines Menschen, der sich auf der Höhe seiner Zeit weiß. Er betritt einen Raum als jemand, der Nachrichten bringt, Maßstäbe setzt und gewohnt ist, dass man ihm zuhört."
+          },
+          "action": {
+            "score": 1,
+            "citation": "action (lines 20-22)",
+            "evidence": "Er misst fremdes Leben an festen Idealen und bürgerlicher Zweckmäßigkeit: Er fordert Rechenschaft, führt literarische oder moralische Musterbeispiele an und verlangt von anderen, sich ein klares Ziel zu stecken und in geordnete Verhältnisse zurückzukehren."
+          },
+          "shadow": {
+            "score": 2,
+            "citation": "shadow (lines 24-26)",
+            "evidence": "Er verwechselt ästhetische Verklärung mit Tiefe und äußeres Vorwärtskommen mit Heilung. Weil er jede Verweigerung von Ziel und Leistung als Verschwendung oder Schwärmerei abtut, begreift er nicht, dass sein Drängen genau jene Lebensfähigkeit zerstört, die er zu retten glaubt."
+          },
+          "tell": {
+            "score": 2,
+            "citation": "tell (lines 28-30)",
+            "evidence": "Wenn ihm jemand heftig widerspricht oder sich seinen Gründen entzieht, zieht er das Kinn kühl an, streicht sich mit der Hand straffend über Rock oder Manschette und legt den Kopf leicht schief, als verliere er die Geduld mit einem unbelehrbaren Kind."
+          }
+        },
+        "declaredProps": "Coat, cuffs",
+        "inventedNecessities": "Recipient of demands",
+        "blockingDependency": true,
+        "soloJudgment": "partial",
+        "reason": "Recipient of demands",
+        "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+      }
+    }
+  }
+}

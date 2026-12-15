@@ -1,0 +1,26 @@
+Checkpoint 1 Audit — Arm 1: Bare (Slot 1)
+
+1. Pre-Dispatch Staging Verification
+- Staged workspace root: /tmp/kaal-author-workspace
+- Exact input files present: 1
+  - source/lenz-1879.txt (chmod 444 inside chmod 555 source/; sha256: b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf)
+- Output root: /tmp/kaal-author-workspace/work (empty, 0 files prior to dispatch)
+- AGENTS.md, skills/khai-playwright/, package files, scripts/, node_modules/: ABSENT.
+- Stale host skills in /home/antigravity/.gemini/skills/: removed prior to dispatch (list_skills verified 0 khai-* skills).
+
+2. Effective Request & Boundary
+- Harness system_prompt: identical common eval_author boundary (see ../../preflight.txt).
+- Direct Prompt: identical evals[0].prompt / fixtures/commission.txt ("Adapt Georg Büchner's Lenz...").
+- Tools on eval_author: enable_write_tools=true, enable_mcp_tools=false, enable_subagent_tools=false.
+- Sibling arm directories on host during execution: none.
+- Additional coordinator feedback/corrections: none (one-shot execution; subagent killed after completion).
+
+3. Post-Run Integrity & Isolation Audit
+- Subagent conversationId: be80d1be805ec9a2b26ff30a4cdc100c (confirmed state="idle", then killed).
+- Symlinks in /tmp/kaal-author-workspace: 0
+- Stray files written outside work/ inside /tmp/kaal-author-workspace: 0
+- Input source/lenz-1879.txt post-run sha256: b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf (UNCHANGED).
+- Binary/NUL-byte check across work/: PASS (0 binaries, 0 NUL bytes).
+- Preserved output: bare/1/work/lenz.md (70262 bytes, sha256: 18f28e18c34cb32fe05166673f8c9db02e5bb79c5733b63d2218767dd46564ce, byte-identical to workspace).
+- Host git repositories (/home/antigravity/Kai-Hacks-AI/KAAL and KHAI-PLAYS outside runs/261215-01/): UNTOUCHED.
+- Native command/tool trace audit: UNKNOWN (no raw subagent transcript JSONL materialized on remote devbox filesystem; shared-host instruction enforcement applies).
