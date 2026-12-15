@@ -1,6 +1,14 @@
 # Persona — TO PAST
 
-Use these headings in order. Give the performer enough to act, then cut what they can supply in play.
+Begin each Persona file with YAML front matter containing a non-empty text `title`. Use the Persona's name as the title.
+
+```yaml
+---
+title: Persona name
+---
+```
+
+Use each of the following level-two headings exactly once and in the order shown. Put content under each heading. Give the performer enough to act, then cut what they can supply in play.
 
 ## Taxonomy
 
