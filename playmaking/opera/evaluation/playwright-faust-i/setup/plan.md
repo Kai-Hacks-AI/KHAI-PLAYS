@@ -70,6 +70,6 @@ The [reference](../pilot/reference/play.md) is a manually prepared, condensed st
 
 ## Known deviations and decisions
 
-The mandatory budget sets `repeats: 1`. GUIDES REQ10 requires at least three repeats for authoring and reports `REPEATS_TOO_FEW` as FAIL. This is deliberate. No targeted exception is claimed and no finding is suppressed. A definition-only PASS is therefore unavailable under the current contract. The Owner must decide whether to accept the documented nonconformance and authorize the bounded exploratory execution after merge. Such authorization does not change the GUIDES verdict. No session starts without that decision.
+The mandatory budget sets `repeats: 1`. GUIDES REQ10 requires at least three repeats for authoring and reports `REPEATS_TOO_FEW` as FAIL. This is deliberate. No targeted exception is claimed and no finding is suppressed. A definition-only PASS is therefore unavailable under the current contract. The Owner decides whether to approve and merge this design with the documented nonconformance. The mandate authorizes the bounded exploratory execution after that merge. The merge does not change the GUIDES verdict. No session starts before the merge.
 
 The scoped instructions are an evaluation fixture. The source is the 1808 edition, including its original omissions. Token usage and runtime details may be unavailable. Report all additional findings, including any isolation failure or missing evidence. The final evidence PR remains subject to Owner review.
