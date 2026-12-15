@@ -136,10 +136,11 @@
     }
   },
   "semanticAssessment": {
-    "status": "masked material staged; awaiting Owner confirmation and frozen Owner-side assistant readings",
+    "status": "masked material staged; awaiting Owner-side assistant Stage A and Stage B readings",
     "designatedReader": "Owner-side assistant",
-    "stage1Personas": 18,
-    "stage2Works": 4,
+    "stageAPersonas": 18,
+    "stageBWorks": 4,
+    "readingIndex": "masked/READING-INDEX.md",
     "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71"
   }
 }

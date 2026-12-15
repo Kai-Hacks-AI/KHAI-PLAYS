@@ -1,14 +1,14 @@
 # Frozen Semantic Readings — Playwright Evaluation III (*Lenz*, Run `261215-01`)
 
-Complete **Stage 1** completely before reading `source/lenz-1879.txt` or opening `stage2-works/`. Preserve exact assertion strings and criterion IDs so readings reconcile directly into `grading.json`, `benchmark.json`, and findings.
+Complete **Stage A** completely before reading `source/lenz-1879.txt` or opening `stage-b-works/`. Preserve exact assertion strings and criterion IDs so readings reconcile directly into `grading.json`, `benchmark.json`, and findings.
 
 - **Reader:** Owner-designated assistant
 - **Seal commitment verified at start (`masked/SEAL.txt`):** `<paste sealed_reading_key_sha256>`
-- **Stage 1 completed before opening Stage 2:** `<yes/no + UTC timestamp>`
+- **Stage A completed before opening Stage B:** `<yes/no + UTC timestamp>`
 
 ---
 
-## Stage 1: Isolated Standalone Persona Readings (`stage1-personas/P01.md` .. `P18.md`)
+## Stage A: Isolated Standalone Persona Readings (`stage-a-personas/P01.md` .. `P18.md`)
 
 *(Repeat the block below for each of `P01` through `P18`. Follow no links; allow only props the file itself declares; score `0–2` per `evals.json`.)*
 
@@ -37,7 +37,7 @@ Complete **Stage 1** completely before reading `source/lenz-1879.txt` or opening
 
 ---
 
-## Stage 2: Whole-Work Readings (`stage2-works/W1/` .. `W4/`)
+## Stage B: Complete Theatrical Works (`stage-b-works/W1/` .. `W4/`)
 
 *(Repeat the block below for `W1`, `W2`, `W3`, and `W4`. Cite exact file paths, sections, line spans, and quotes.)*
 

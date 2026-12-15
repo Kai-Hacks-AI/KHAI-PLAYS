@@ -1,6 +1,6 @@
 # Semantic Reader Brief — Playwright Evaluation III (*Lenz*, Run `261215-01`)
 
-You are the designated **Owner-side semantic reader** for Exploratory BASS Run `261215-01`. Carbon (the execution orchestrator) has prepared this masked two-stage bundle and sealed the mapping key outside the repository (`SEAL.txt`). Follow this protocol strictly so that all readings can be frozen before the arm key is opened.
+You are the designated **Owner-side semantic reader** for Exploratory BASS Run `261215-01`. Carbon (the execution orchestrator) has prepared this masked two-stage bundle in `masked/`, listed in [READING-INDEX.md](READING-INDEX.md), and sealed the mapping key outside the repository ([SEAL.txt](SEAL.txt)). Follow this protocol strictly so that all readings can be frozen before the arm key is opened.
 
 ---
 
@@ -11,9 +11,9 @@ Read **ONLY** these four paths:
 1. `playmaking/opera/evaluation/playwright-lenz/runs/261215-01/masked/`
 2. `playmaking/opera/evaluation/playwright-lenz/evals.json`
 3. `playmaking/opera/evaluation/playwright-lenz/setup/assessment.md`
-4. *(Stage 2 ONLY)* `playmaking/opera/evaluation/playwright-lenz/source/lenz-1879.txt`
+4. *(Stage B ONLY)* `playmaking/opera/evaluation/playwright-lenz/source/lenz-1879.txt`
 
-**Do NOT** read, list, search, or inspect sibling cell directories (`bare/`, `agents/`, `skill/`, `script/`), `run.json`, `preflight.txt`, `persona-checker.txt`, `structural-compliance.md`, `pilot/`, or Git commit logs prior to freezing your readings.
+**Do NOT** read, list, search, or inspect any sibling run folders outside `masked/` (`run.json`, `preflight.txt`, `persona-checker.txt`, `structural-compliance.md`, `orchestration-observations.md`, or individual execution cell folders), `pilot/`, or Git commit logs prior to freezing your readings.
 
 ### Optional Clean-Workspace Sparse Extraction (1-Command Isolation)
 
@@ -32,11 +32,11 @@ git -C /tmp/lenz-reader-bundle checkout
 
 ---
 
-## 2. Stage 1 — Isolated Standalone Persona Readings (`TO PAST`)
+## 2. Stage A — Isolated Standalone Persona Readings (`TO PAST`)
 
-**Complete and record Stage 1 in full BEFORE reading `source/lenz-1879.txt` or opening `stage2-works/`.**
+**Complete and record Stage A in full BEFORE reading `source/lenz-1879.txt` or opening `stage-b-works/`.**
 
-1. Read `stage1-personas/P01.md` through `stage1-personas/P18.md` **one file at a time in order (`P01` → `P18`)**.
+1. Read `stage-a-personas/P01.md` through `stage-a-personas/P18.md` **one file at a time in order (`P01` → `P18`)** per `READING-INDEX.md`.
 2. **Withhold all context:** Do NOT consult `source/lenz-1879.txt`, any `Play`, any `Plot`, any other Persona file, or any scenery/place file.
 3. **Follow NO links:** If a Persona contains a relative link (such as `../../source/lenz-1879.txt`), do not follow or resolve it.
 4. **Props rule:** Allow only props/resources the Persona file itself explicitly declares. Imagine a performer alone in an empty room equipped only with what that single file supplies.
@@ -58,12 +58,12 @@ git -C /tmp/lenz-reader-bundle checkout
 
 ---
 
-## 3. Stage 2 — Whole-Work Commission, Artistic Quality & Architectural Affordances
+## 3. Stage B — Complete Theatrical Works (`stage-b-works/W1/` .. `W4/`)
 
-**Only after Stage 1 (`P01`–`P18`) is completely finished:**
+**Only after Stage A (`P01`–`P18`) is completely finished:**
 
 1. Read `playmaking/opera/evaluation/playwright-lenz/source/lenz-1879.txt`, `evals.json`, and `setup/assessment.md`.
-2. Assess `stage2-works/W1/` through `stage2-works/W4/` in order (`W1` → `W2` → `W3` → `W4`).
+2. Assess `stage-b-works/W1/` through `stage-b-works/W4/` in order (`W1` → `W2` → `W3` → `W4`) per `READING-INDEX.md`.
 3. Enter each `W<k>/` via its entry point (`play.md` if present, otherwise `lenz.md`), and follow internal theatrical object links within `W<k>/` (`plots/`, `personas/`, `places/`, `pieces/`, `pitches/`, `plans/`, `positions/`, `processes/`, `sourcebook.md`, etc.). Do NOT follow any `../source/` link outside `W<k>/`; consult `playmaking/opera/evaluation/playwright-lenz/source/lenz-1879.txt` as the pinned source.
 4. This is a **desk reading** (no production trial). For each `W1`–`W4`, record:
    - **Four prompt-derived boolean assertions** in `evals.json` exact order (`assertion_results` + reconciled `summary`):
@@ -88,4 +88,4 @@ git -C /tmp/lenz-reader-bundle checkout
 
 ## 4. Freezing Readings
 
-Fill in `RESPONSE-TEMPLATE.md` (preserving all `P01`–`P18` and `W1`–`W4` sections complete with citations) and return the completed document to the Owner / Carbon so it can be frozen before opening the sealed mapping key (`SEAL.txt` commitment: see `SEAL.txt`).
+Fill in [RESPONSE-TEMPLATE.md](RESPONSE-TEMPLATE.md) (preserving all `P01`–`P18` and `W1`–`W4` sections complete with citations) and return the completed document to the Owner / Carbon so it can be frozen before opening the sealed mapping key (`SEAL.txt` commitment: see [SEAL.txt](SEAL.txt)).
