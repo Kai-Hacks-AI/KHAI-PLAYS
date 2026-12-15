@@ -1,0 +1,35 @@
+✔ accepts a compliant Persona from a different working directory (573.0099ms)
+✔ accepts a BOM, CRLF, block-scalar title, extra metadata and Markdown lists (561.0927ms)
+✔ rejects missing front matter (550.2761ms)
+✔ rejects unclosed front matter (690.5749ms)
+✔ rejects malformed YAML (634.9565ms)
+✔ rejects duplicate YAML key (563.9003ms)
+✔ rejects undefined YAML alias (601.3605ms)
+✔ rejects non-mapping YAML (516.9029ms)
+✔ rejects missing title (458.0059ms)
+✔ rejects blank title (428.4509ms)
+✔ rejects wrong title type (417.092ms)
+✔ rejects null title (428.9266ms)
+✔ rejects missing object type (518.7779ms)
+✔ rejects wrong object type (488.338ms)
+✔ rejects missing section (500.9389ms)
+✔ rejects reordered sections (498.7457ms)
+✔ rejects duplicate section (512.1995ms)
+✔ rejects unexpected section (510.4227ms)
+✔ rejects wrong heading depth (539.1601ms)
+✔ rejects wrong heading spelling (459.6918ms)
+✔ rejects section inside fenced code (560.687ms)
+✔ rejects section inside a quotation (677.2042ms)
+✔ rejects empty section (497.7939ms)
+✔ rejects comment-only section (552.571ms)
+✔ rejects heading-only section (526.7994ms)
+✔ checks every supplied file and fails the invocation if any Persona fails (546.376ms)
+✔ reports an unreadable input and usage errors separately (1469.5103ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15491.3184

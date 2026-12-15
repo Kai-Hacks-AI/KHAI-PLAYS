@@ -1,0 +1,38 @@
+{
+  "complete": false,
+  "design": "431a65d29a492349057c8d89f0362ec698f48979",
+  "definition": {
+    "guid": "62944d8e-7716-4d08-9b99-31d00d7183bd",
+    "digest": "sha512-wpWLpGayhgGL04qF18JVG2Ov6MieowfrbRk/hK7rhOpcrmmnZ/JOFlbBGMepHKbLVbvXLo6m8smlfnJ6JMIJuQ=="
+  },
+  "digests": {
+    "source": "sha256:fb3a425ac072f943280269d6e7da1dee2b475b92e7c6fe3d2062018af83f420f",
+    "a-skill.sha256": "sha256:271a8d14e76237f528551d05fd069a0fe419e8f17697861d5ddcefcb807a6554",
+    "AGENTS.md": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531",
+    "b-skill.sha256": "sha256:f4f2f9e29a5264f01e60ab758369f88aa88b77dc3ba0c631fd51e49f6a736e49",
+    "baseline-persona.md": "sha256:21fb77a5a788867ddc0698f35a1cfbbe03e77987b60ea0552a52e53b6dd383d6",
+    "candidate-persona.md": "sha256:165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b",
+    "evaluator-scripts.sha256": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c"
+  },
+  "order": [
+    "a1",
+    "b1",
+    "b2",
+    "a2",
+    "a3",
+    "b3"
+  ],
+  "sessions": {
+    "a1": {
+      "status": "originals preserved",
+      "session": "/root/writer1",
+      "files": 3
+    }
+  },
+  "runtime": "Codex Work Mode, Windows PowerShell, Node 24.20.0",
+  "configuration": "gpt-6.2-astra / medium, fork_turns=none, one fresh session per cell",
+  "backendRevision": null,
+  "tokens": null,
+  "isolation": "Owner explicitly accepted instruction-based isolation after parent and sibling canaries and evaluator files proved readable. Common local-only file and shell instructions; network disabled in shell. Residual shared-host exposure possible.",
+  "guides": "FAIL ARMS_BASS, Owner accepted for exploratory evaluation."
+}
