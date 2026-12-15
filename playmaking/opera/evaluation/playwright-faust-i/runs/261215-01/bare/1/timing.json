@@ -1,0 +1,8 @@
+{
+  "session": "/root/author_one",
+  "startUtc": "2026-12-15T10:13:03.2360717Z",
+  "endUtc": "2026-12-15T10:15:18.8445659Z",
+  "durationSeconds": 135.6084942,
+  "provenance": "Coordinator wall clock before dispatch and at preservation after the author reported completion. Includes the in-session path correction.",
+  "tokens": null
+}
