@@ -1,0 +1,5 @@
+ca1838cde9e4cfb493f3ea87a08bf973a9d6102aac688fc8828107d5586042aa  khai-playwright/.gitignore
+871b67f1d8522e6385cd582c885280d1f4361083b7d1bdaf0beb46f403301e8a  khai-playwright/package-lock.json
+54a6c3f67ebc18c267a01f8690d7e066708ac9236b4bd064f92cbaa89206d073  khai-playwright/package.json
+90f32e63a6a61f7b4a74a988b4c010410bf4152ac2833db38d8f048218855305  khai-playwright/scripts/check-persona.test.ts
+896b3119b7c3c92c31d483123050241626535a2dd5d26dd7109b241210ae14de  khai-playwright/scripts/check-persona.ts
