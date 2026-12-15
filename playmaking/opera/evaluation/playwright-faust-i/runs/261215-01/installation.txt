@@ -1,0 +1,7 @@
+Owner populated the evaluator cache from the pinned package-lock.json and reported "added 39 packages in 3s".
+Evaluator verified the hashes of all files named in the Skill and Script manifests, then ran:
+npm.cmd ci --offline --ignore-scripts --cache <workspace>/work/npm-cache --no-audit --no-fund
+Exit: 0. Output: added 39 packages in 5s.
+npm.cmd test
+Exit: 0. The complete test output is in checker-tests.txt.
+The Script workspace received a separate copy of the complete pinned package and installed dependency tree. Network remained disabled during authorship. An independent post-install audit was run against the preceding cells before Script dispatch. Skill reported three checker passes, Bare and Agents had zero candidates.

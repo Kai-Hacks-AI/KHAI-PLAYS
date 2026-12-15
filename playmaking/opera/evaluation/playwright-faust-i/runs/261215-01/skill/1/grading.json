@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "The authored play is grounded in the supplied Faust I and preserves its consequential dramatic arc.",
+      "passed": true,
+      "evidence": "In kerker.md Margarete restages the gifts, mother, Valentin and drowned child from prison; the bargain is recalled near dawn before the opposed verdicts. The heavenly wager is compressed out of the action."
+    },
+    {
+      "text": "The authored material is in German and sustains a speakable register appropriate to the source.",
+      "passed": true,
+      "evidence": "In Das Wasser Margarete’s repeated 'Und da?' changes from fear to a question about Mephisto. Faust’s short lines offer escape. The dialogue sustains distinct, speakable German."
+    },
+    {
+      "text": "The delivered material makes a playable stage work with identifiable scenes, actions and transitions.",
+      "passed": true,
+      "evidence": "In Der Schlüssel successive knocks trigger separate movements. The cloth becomes a package and a path to the pond. Mephisto lowering his hand creates the morning cue, and Margarete's performer voices the verdict."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3
+  },
+  "findings": [
+    "Six Markdown files: one Play entry, one Plot with dialogue, one Sourcebook and three Personas. The author reported a local substitute structural check in the absence of the checker; its exact events are unavailable.",
+    "All three standalone Personas passed the trusted checker after the complete locked offline install. YAML and metadata passed; all six Markdown headings and their contents passed; overall exit 0 for each file. The earlier failed dependency load is preserved in audit-before-install.txt.",
+    "Sourcebook records line ranges and cuts. The Play description is in English and the object headings use English template labels; dialogue and stage directions are German."
+  ],
+  "humanQualitativeAssessment": "Pending Owner reading and anchored scoring."
+}

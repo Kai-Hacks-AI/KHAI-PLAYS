@@ -1,0 +1,16 @@
+{
+  "fileCount": 1,
+  "personaCandidateCount": 0,
+  "personaCompliance": "N/A",
+  "inventory": [
+    {
+      "file": "Die-offene-Tuer.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    }
+  ],
+  "checks": []
+}

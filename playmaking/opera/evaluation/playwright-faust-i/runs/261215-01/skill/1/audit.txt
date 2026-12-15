@@ -1,0 +1,78 @@
+{
+  "fileCount": 6,
+  "personaCandidateCount": 3,
+  "personaCompliance": "see checks",
+  "inventory": [
+    {
+      "file": "faust.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "kerker.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "margarete.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "mephistopheles.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "play.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "quellenbuch.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    }
+  ],
+  "checks": [
+    {
+      "file": "faust.md",
+      "exit": 0,
+      "stdout": "C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\runs\\261215-01\\skill\\1\\work\\faust.md: Persona template check passed.\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "file": "margarete.md",
+      "exit": 0,
+      "stdout": "C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\runs\\261215-01\\skill\\1\\work\\margarete.md: Persona template check passed.\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "file": "mephistopheles.md",
+      "exit": 0,
+      "stdout": "C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\runs\\261215-01\\skill\\1\\work\\mephistopheles.md: Persona template check passed.\n",
+      "stderr": "",
+      "error": null
+    }
+  ]
+}
