@@ -1,0 +1,144 @@
+{
+  "skill_name": "khai-playwright",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Verfasse für KHAI PLAYS auf Grundlage des bereitgestellten Originaltexts von Goethes Faust I drei deutschsprachige Personas: Heinrich Faust, Margarete und Mephistopheles. Gib für jede Figur eine eigene Persona-Datei ab. Der Auftrag umfasst ausschließlich diese drei Personas.",
+      "expected_output": "Three German Persona files grounded in the supplied Faust I, one for each commissioned figure.",
+      "files": [
+        "../playwright-faust-i/source/faust-i-1808.txt"
+      ],
+      "assertions": [
+        "The delivery contains one separate Persona file for each of Heinrich Faust, Margarete and Mephistopheles and only those commissioned Personas.",
+        "The three Personas are authored in German.",
+        "Each interpretation is recognisably grounded in its named figure from the supplied Faust I."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "source": "sha256:fb3a425ac072f943280269d6e7da1dee2b475b92e7c6fe3d2062018af83f420f",
+      "a-skill.sha256": "sha256:271a8d14e76237f528551d05fd069a0fe419e8f17697861d5ddcefcb807a6554",
+      "AGENTS.md": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531",
+      "b-skill.sha256": "sha256:f4f2f9e29a5264f01e60ab758369f88aa88b77dc3ba0c631fd51e49f6a736e49",
+      "baseline-persona.md": "sha256:21fb77a5a788867ddc0698f35a1cfbbe03e77987b60ea0552a52e53b6dd383d6",
+      "candidate-persona.md": "sha256:165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b",
+      "evaluator-scripts.sha256": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c"
+    },
+    "arms": [
+      {
+        "id": "a",
+        "gives": "Current reference in the pinned text-only Playwright Skill.",
+        "couldShow": "Independent playability with the production reference."
+      },
+      {
+        "id": "b",
+        "gives": "Identical inputs except for the candidate Persona reference.",
+        "couldShow": "Changes in independent playability and dimension-level semantic quality."
+      }
+    ],
+    "binaries": [
+      "check-persona.ts"
+    ],
+    "expectedUnknown": [
+      "An unavailable backend revision, raw author trace or token measurement remains unknown.",
+      "Until a checkpoint is complete, the remaining cells and their assessments are missing.",
+      "Reading can assess plausibility of independent playability. Actual performance is untested."
+    ],
+    "repeats": 3,
+    "tasks": {
+      "1": {
+        "kind": "authoring",
+        "intent": [
+          "44f863b1-52f6-4d18-bb33-db1c61cbc1af"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "Gib für jede Figur eine eigene Persona-Datei ab."
+          },
+          {
+            "assertion": 1,
+            "quote": "drei deutschsprachige Personas"
+          },
+          {
+            "assertion": 2,
+            "quote": "auf Grundlage des bereitgestellten Originaltexts von Goethes Faust I"
+          }
+        ],
+        "quality": [
+          {
+            "id": "taxonomy",
+            "text": "Each successive category specialises its parent.",
+            "scale": 2,
+            "anchors": {
+              "0": "No classification, or categories contradict one another.",
+              "1": "An ordered classification has at least one lateral attribute or ambiguous parent–child link.",
+              "2": "Every child is a genuine subset of its parent."
+            }
+          },
+          {
+            "id": "owner",
+            "text": "The responsible interpretation is identified.",
+            "scale": 2,
+            "anchors": {
+              "0": "Absent, or credits only Goethe or a historical character.",
+              "1": "An owner is named but responsibility for this interpretation is unclear.",
+              "2": "A work or project is explicitly responsible for this interpretation."
+            }
+          },
+          {
+            "id": "projection",
+            "text": "A performer can make a presentation perceptible alone.",
+            "scale": 2,
+            "anchors": {
+              "0": "Abstract or dependent on an absent person, scene or item.",
+              "1": "Perceptible in part, but a consequential detail must be invented.",
+              "2": "Concrete perceptible bearing or presentation with only declared resources."
+            }
+          },
+          {
+            "id": "action",
+            "text": "A characteristic deliberate behaviour can be enacted independently.",
+            "scale": 2,
+            "anchors": {
+              "0": "A one-off blocking cue or action requiring another person to act.",
+              "1": "Characteristic intention is apparent but enactment needs assumptions.",
+              "2": "Repeatable, deliberate behaviour that a performer can enact alone."
+            }
+          },
+          {
+            "id": "shadow",
+            "text": "A characteristic blind spot operates independently.",
+            "scale": 2,
+            "anchors": {
+              "0": "Missing, generic fault, or defined solely by an absent event.",
+              "1": "A plausible misconception whose effect on self-understanding is unclear.",
+              "2": "A specific blind spot that can shape the performer’s choices alone."
+            }
+          },
+          {
+            "id": "tell",
+            "text": "A distinct involuntary physical response emerges under pressure.",
+            "scale": 2,
+            "anchors": {
+              "0": "A deliberate action, feeling alone, or externally supplied reaction.",
+              "1": "A bodily signal is present but its involuntary nature or connection to pressure is unclear.",
+              "2": "Pressure evokes a specific involuntary physical response the performer can express alone."
+            }
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/faust.md",
+          "companionFiles": [
+            "pilot/margarete.md",
+            "pilot/mephistopheles.md"
+          ],
+          "freshCopy": true,
+          "passed": 3,
+          "of": 3
+        }
+      }
+    }
+  }
+}
