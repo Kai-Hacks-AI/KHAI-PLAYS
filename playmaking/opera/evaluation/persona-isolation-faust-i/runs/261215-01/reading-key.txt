@@ -1,0 +1,74 @@
+{
+  "P01": {
+    "cell": "a1",
+    "path": "heinrich-faust.md"
+  },
+  "P06": {
+    "cell": "a1",
+    "path": "margarete.md"
+  },
+  "P16": {
+    "cell": "a1",
+    "path": "mephistopheles.md"
+  },
+  "P17": {
+    "cell": "b1",
+    "path": "heinrich-faust.md"
+  },
+  "P14": {
+    "cell": "b1",
+    "path": "margarete.md"
+  },
+  "P09": {
+    "cell": "b1",
+    "path": "mephistopheles.md"
+  },
+  "P15": {
+    "cell": "a2",
+    "path": "heinrich-faust.md"
+  },
+  "P13": {
+    "cell": "a2",
+    "path": "margarete.md"
+  },
+  "P03": {
+    "cell": "a2",
+    "path": "mephistopheles.md"
+  },
+  "P08": {
+    "cell": "b2",
+    "path": "heinrich-faust.md"
+  },
+  "P12": {
+    "cell": "b2",
+    "path": "margarete.md"
+  },
+  "P07": {
+    "cell": "b2",
+    "path": "mephistopheles.md"
+  },
+  "P18": {
+    "cell": "a3",
+    "path": "heinrich-faust.md"
+  },
+  "P02": {
+    "cell": "a3",
+    "path": "margarete.md"
+  },
+  "P10": {
+    "cell": "a3",
+    "path": "mephistopheles.md"
+  },
+  "P04": {
+    "cell": "b3",
+    "path": "heinrich-faust.md"
+  },
+  "P11": {
+    "cell": "b3",
+    "path": "margarete.md"
+  },
+  "P05": {
+    "cell": "b3",
+    "path": "mephistopheles.md"
+  }
+}
