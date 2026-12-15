@@ -232,11 +232,13 @@ function main(): number {
       failed = true;
       for (const { line, message } of diagnostics) console.error(`${path}:${line}: ${message}`);
     } else {
-      console.log(`${path}: Persona template check passed.`);
+      console.log(`${path}: Persona structure check passed.`);
     }
   }
   if (failed) return 1;
-  return unreadable ? 2 : 0;
+  if (unreadable) return 2;
+  console.log('Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.');
+  return 0;
 }
 
 process.exitCode = main();
