@@ -70,5 +70,22 @@
   "backendRevision": null,
   "tokens": null,
   "isolation": "Owner accepted shared-host Workspace: inherit isolation mitigated via single-slot /tmp/kaal-author-workspace staging, read-only inputs, excluded check-persona.test.ts, pre-slot skill decontamination, tool-restricted eval_author, post-slot audit, and invisible inotify/proc observer snapshotting.",
-  "sessions": {}
+  "sessions": {
+    "a/1": {
+      "slot": 1,
+      "condition": "a",
+      "pair": 1,
+      "status": "completed and preserved",
+      "conversationId": "7e43d1bf8f0e37ff74dc94805297ba1f",
+      "startUtc": "2026-12-15T19:49:49.245514+00:00",
+      "endUtc": "2026-12-15T19:58:19+00:00",
+      "durationSeconds": 509.754,
+      "finalFiles": 44,
+      "finalBytes": 152243,
+      "checkerExecutions": 1,
+      "sourceInspected": true,
+      "filesChangedAfterLastCheck": 0,
+      "filesChangedOverallPreToFinal": 0
+    }
+  }
 }
