@@ -1,5 +1,5 @@
 {
-  "complete": false,
+  "complete": true,
   "runId": "261215-01",
   "design": "208abbd2570def40189f000024e7a6288d45a173",
   "evaluatedBaseline": "21d52f4bf76774e78168015ac4f66dde1f70fddd",
@@ -86,7 +86,7 @@
   "backendRevision": null,
   "tokens": null,
   "isolation": "Owner explicitly accepted shared-host, instruction-enforced isolation after pre-dispatch canary probes confirmed parent, sibling, repo, and outbound network reachability at OS-user level. Mitigated via sequential single-arm staging at /tmp/kaal-author-workspace, read-only source, custom worker tool omission (no MCP/subagent/web tools), stale skill removal, and post-session audit.",
-  "guides": "FAIL REPEATS_TOO_FEW (Owner accepted for exploratory 1-repeat BASS study).",
+  "guides": "FAIL REPEATS_TOO_FEW only (Owner accepted for exploratory 1-repeat BASS study); unknown: 0 at final reconciliation (guides-final.txt).",
   "orderDeviation": "Owner explicitly directed BASS execution order [bare, agents, skill, script] (Slot 3: skill, Slot 4: script) after Checkpoint 1 review, overriding setup/protocol.md's [bare, agents, script, skill].",
   "structuralCompliance": {
     "trustedCheckerCommit": "21d52f4bf76774e78168015ac4f66dde1f70fddd",
@@ -136,11 +136,44 @@
     }
   },
   "semanticAssessment": {
-    "status": "masked material staged; awaiting Owner-side assistant Stage A and Stage B readings",
-    "designatedReader": "Owner-side assistant",
+    "status": "frozen, unmasked and reconciled",
+    "designatedReader": "Owner-side assistant (kaihacksai)",
     "stageAPersonas": 18,
     "stageBWorks": 4,
     "readingIndex": "masked/READING-INDEX.md",
-    "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71"
+    "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71",
+    "sealVerified": true,
+    "semanticReadingFreezeCommit": "e6e580d14e4ab0353f6705295733e6b2e713d271",
+    "stageAReview": {
+      "reviewId": 6355292881,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABes4S0Q",
+      "submittedAt": "2026-12-15T16:19:38Z",
+      "archiveFile": "frozen-stage-a.txt",
+      "sha256": "sha256:4ae373fc6c48e45a90803dedada2df3da910566864fab4fd5a257b5b68a0f2c7"
+    },
+    "stageBReview": {
+      "reviewId": 6355621622,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABetMW9g",
+      "submittedAt": "2026-12-15T16:37:35Z",
+      "archiveFile": "frozen-stage-b.txt",
+      "sha256": "sha256:f5cf811ff5c3cc7913713aed04e4b4175f0ab5d7b75880a358b2d11cc24aee2d"
+    },
+    "ownerUnmaskingDecision": {
+      "commentId": "IC_kwDOV3j5Lc8AAAABzXytbg",
+      "createdAt": "2026-12-15T16:44:43Z"
+    },
+    "disclosedKeyFile": "reading-key.txt",
+    "unmaskedWorks": {
+      "W1": "agents",
+      "W2": "skill",
+      "W3": "script",
+      "W4": "bare"
+    },
+    "reconciliationReports": [
+      "benchmark.json",
+      "findings.md",
+      "structural-compliance.md",
+      "orchestration-observations.md"
+    ]
   }
 }
