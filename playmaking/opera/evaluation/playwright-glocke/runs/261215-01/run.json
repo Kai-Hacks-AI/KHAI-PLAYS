@@ -1,0 +1,74 @@
+{
+  "complete": false,
+  "runId": "261215-01",
+  "originalDesignCommit": "e0ad71d165f5b3060af0b882cb5b70f80aea2117",
+  "amendedDesignCommit": "279833902f19e19da8eb2b6d2d49dad0ed564b2c",
+  "mergedPr51Commit": "0617434ff3807f406e06bf0d8c6abe84d9a97685",
+  "conditionPins": {
+    "a": "27046b8f4341e28e9bdc83bf6ba54e7ccdabee56",
+    "b": "b64caf4e683cb3971330b45e9cef6a09938338af"
+  },
+  "digests": {
+    "design": "sha256:fc1e3ad7c1968b4a9b525410f2757f0915fb8aa84ce23e919f4bf873a511affe",
+    "commission": "sha256:63d62aed2c03a7e4d06e73762fddec942dc3eccfa8bc7fadede52901db991220",
+    "source": "sha256:6b3df779d7d6f737ed7ea56c741eb7fad0cfc32fe3a6be1bee0c0b0e74901628",
+    "provenance": "sha256:e0dc60773f371f686ff9d3d6cb409c62b211f9848cc8bc9f666ef53fa2c2a1df",
+    "preflight": "sha256:9a7f2323fed8078a45aea2f34e0c8954ca62c57d2f09552fca756826015289bf",
+    "readerCalibration": "sha256:f0bb7e653e6f212d8309bd8220c16adb3029f2c48bc167088d40adf5cbac96dd",
+    "agentsFixture": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531",
+    "checkerA": "sha256:896b3119b7c3c92c31d483123050241626535a2dd5d26dd7109b241210ae14de",
+    "checkerB": "sha256:9bba11f3e5380ed538b7e7a98e653e62a4e185d822d392e1581f9b2862feafb3",
+    "skillMd": "sha256:626d92f0a7bdacde168a344bf327f225adda0443d8af252809b936e59c1c5fa6",
+    "personaReference": "sha256:165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b"
+  },
+  "randomOrderDraw": {
+    "randomHex": "84d6ab8ff06752781cb88c77b88ef64c",
+    "parity": 0,
+    "selectedOrder": "AB–BA–AB",
+    "orderImbalance": "2:1 pair-opening imbalance (Condition A opens Pairs 1 and 3; Condition B opens Pair 2)"
+  },
+  "schedule": [
+    {
+      "slot": 1,
+      "pair": 1,
+      "condition": "a"
+    },
+    {
+      "slot": 2,
+      "pair": 1,
+      "condition": "b"
+    },
+    {
+      "slot": 3,
+      "pair": 2,
+      "condition": "b"
+    },
+    {
+      "slot": 4,
+      "pair": 2,
+      "condition": "a"
+    },
+    {
+      "slot": 5,
+      "pair": 3,
+      "condition": "a"
+    },
+    {
+      "slot": 6,
+      "pair": 3,
+      "condition": "b"
+    }
+  ],
+  "readerCalibration": {
+    "conversationId": "c8277f29f3a34ad59436af3c6df9efbb",
+    "sampleConcordance": "15/15",
+    "roleBaselineRowsVerified": 6,
+    "frozenUtc": "2026-12-15T19:47:45Z"
+  },
+  "runtime": "Antigravity remote Linux VM (Ubuntu 24.04), Node v24.24.0, npm 11.21.3, Python 3.12.16",
+  "configuration": "Orchestrator evaluator (Model: inherit), eval_author / eval_reader subagents with Model: inherit, Workspace: inherit, fresh one-shot session per slot",
+  "backendRevision": null,
+  "tokens": null,
+  "isolation": "Owner accepted shared-host Workspace: inherit isolation mitigated via single-slot /tmp/kaal-author-workspace staging, read-only inputs, excluded check-persona.test.ts, pre-slot skill decontamination, tool-restricted eval_author, post-slot audit, and invisible inotify/proc observer snapshotting.",
+  "sessions": {}
+}
