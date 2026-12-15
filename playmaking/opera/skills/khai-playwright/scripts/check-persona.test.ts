@@ -9,13 +9,14 @@ import { fileURLToPath } from 'node:url';
 const checker = fileURLToPath(new URL('./check-persona.ts', import.meta.url));
 const persona = `---
 title: "Mara Lin: Night Watch"
+type: persona
 ---
 
 # Mara Lin
 
 ## Taxonomy
 
-Gatekeeper.
+Human
 
 ## Owner
 
@@ -63,7 +64,7 @@ test('accepts a BOM, CRLF, block-scalar title, extra metadata and Markdown lists
   const cwd = workspace(t);
   const document = persona
     .replace('title: "Mara Lin: Night Watch"', 'title: >-\n  Mara Lin: Night Watch\nrevision: 2')
-    .replace('Gatekeeper.', '- [Gatekeeper](position.md).')
+    .replace('Human', '- Human')
     .replaceAll('\n', '\r\n');
   writeFileSync(join(cwd, 'persona.md'), '\uFEFF' + document);
   const result = run(cwd, 'persona.md');
@@ -76,11 +77,13 @@ const failures: Array<{ name: string; document: string; diagnostic: RegExp }> = 
   { name: 'malformed YAML', document: persona.replace('title:', 'title: ['), diagnostic: /persona\.md:2: YAML front matter/u },
   { name: 'duplicate YAML key', document: persona.replace('title:', 'title: Mara\ntitle:'), diagnostic: /Map keys must be unique/u },
   { name: 'undefined YAML alias', document: persona.replace('title:', 'revision: *missing\ntitle:'), diagnostic: /Define the anchor "&missing"/u },
-  { name: 'non-mapping YAML', document: persona.replace('title: "Mara Lin: Night Watch"', '- Mara'), diagnostic: /Use a YAML mapping/u },
+  { name: 'non-mapping YAML', document: persona.replace('title: "Mara Lin: Night Watch"\ntype: persona', '- Mara'), diagnostic: /Use a YAML mapping/u },
   { name: 'missing title', document: persona.replace('title:', 'name:'), diagnostic: /Add required YAML metadata "title"/u },
   { name: 'blank title', document: persona.replace('"Mara Lin: Night Watch"', '"  "'), diagnostic: /Set YAML metadata "title"/u },
   { name: 'wrong title type', document: persona.replace('"Mara Lin: Night Watch"', '42'), diagnostic: /Set YAML metadata "title"/u },
   { name: 'null title', document: persona.replace(' "Mara Lin: Night Watch"', ''), diagnostic: /persona\.md:2: Set YAML metadata/u },
+  { name: 'missing object type', document: persona.replace('type: persona\n', ''), diagnostic: /Add required YAML metadata "type"/u },
+  { name: 'wrong object type', document: persona.replace('type: persona', 'type: position'), diagnostic: /Set YAML metadata "type" to "persona"/u },
   { name: 'missing section', document: persona.replace('## Owner\n\nNight Watch.\n\n', ''), diagnostic: /Add the required "## Owner"/u },
   { name: 'reordered sections', document: persona.replace('## Taxonomy', '## Owner').replace('## Owner\n\nNight Watch', '## Taxonomy\n\nNight Watch'), diagnostic: /Move "## Taxonomy" before "## Owner"/u },
   { name: 'duplicate section', document: persona + '\n## Tell\n\nShe blinks.\n', diagnostic: /Keep only one "## Tell"/u },
