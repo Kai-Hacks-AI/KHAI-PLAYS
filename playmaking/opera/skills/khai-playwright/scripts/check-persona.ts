@@ -5,7 +5,7 @@ import type { Code, Heading, Nodes } from 'mdast';
 import { isAlias, isMap, isScalar, LineCounter, parseDocument, visit } from 'yaml';
 
 type Diagnostic = { line: number; message: string };
-type Contract = { metadata: string[]; sections: string[] };
+type Contract = { metadata: string[]; objectType: string; sections: string[] };
 
 const template = new URL('../references/persona.md', import.meta.url);
 const usage = 'Usage: node scripts/check-persona.ts [--] <persona.md> [<persona.md> ...]';
@@ -83,10 +83,14 @@ function readContract(): Contract {
       new Set(sections).size !== sections.length) {
     throw new Error('The Persona template needs metadata and distinct plain-text level-two headings.');
   }
-  return { metadata, sections };
+  const objectType = document.get('type');
+  if (typeof objectType !== 'string' || !objectType.trim()) {
+    throw new Error('The Persona template needs an object type.');
+  }
+  return { metadata, objectType, sections };
 }
 
-function checkMetadata(source: string, keys: string[]): Diagnostic[] {
+function checkMetadata(source: string, keys: string[], objectType: string): Diagnostic[] {
   const { document, diagnostics, lineCounter } = readYaml(source);
   if (diagnostics.length) return diagnostics;
   if (!isMap(document.contents)) {
@@ -102,6 +106,9 @@ function checkMetadata(source: string, keys: string[]): Diagnostic[] {
     if (!isScalar(value) || typeof value.value !== 'string' || !value.value.trim()) {
       const line = lineCounter.linePos(entry.value?.range?.[0] ?? entry.key?.range?.[0] ?? 0).line + 1;
       diagnostics.push({ line, message: `Set YAML metadata "${key}" to non-empty text.` });
+    } else if (key === 'type' && value.value !== objectType) {
+      const line = lineCounter.linePos(entry.value?.range?.[0] ?? 0).line + 1;
+      diagnostics.push({ line, message: `Set YAML metadata "type" to "${objectType}".` });
     }
   }
   return diagnostics;
@@ -218,7 +225,7 @@ function main(): number {
     const diagnostics = 'error' in persona
       ? [{ line: 1, message: persona.error }]
       : [
-          ...checkMetadata(persona.yaml, contract.metadata),
+          ...checkMetadata(persona.yaml, contract.metadata, contract.objectType),
           ...checkSections(persona.markdown, persona.bodyOffset, contract.sections),
         ];
     if (diagnostics.length) {
