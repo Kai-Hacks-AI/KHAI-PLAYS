@@ -27,8 +27,8 @@
     "frozenStageCJson": "sha256:8fb6d554beff72a2b3cd0a68bdf8f7017c2698235b6ecfb0c75520f890a76fdd",
     "readingKey": "sha256:363a6c7e5e197b7b082eee0d822b48d0655772159bd7201281f76c4b7086f06e",
     "pairedComparison": "sha256:13d915999733b2cf6bbeccc2a5eda4caa63463254cf42de62038f76f26366673",
-    "feedbackRevisions": "sha256:9839229023d5f4479e9d5817beced6e4d1e754ce81c329d3f08b3d673cb37597",
-    "findings": "sha256:3c4957f92d33cfdfd19d615ec64c70ed28012fda4e6b0e2f7ded689338214a5f"
+    "feedbackRevisions": "sha256:9ad1b0ee3c834a52b908533aaf53437842315fe0a637d3eacca00cb33222a940",
+    "findings": "sha256:48d120569e07c4b6413ace8d6e462b9117d51b7b909e3852562119f2d6636054"
   },
   "randomOrderDraw": {
     "randomHex": "84d6ab8ff06752781cb88c77b88ef64c",
