@@ -24,8 +24,8 @@
       "skillManifest": "sha256:f4f2f9e29a5264f01e60ab758369f88aa88b77dc3ba0c631fd51e49f6a736e49",
       "scriptManifest": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c",
       "personaReference": "sha256:165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b",
-      "protocol": "sha256:3c895892d87fe9bddb3de661219cf9853f08dbe721f960ad67245a379bce3edc",
-      "assessment": "sha256:1963421eebeebbb261dc504ac98960da06ed962c6f7e773efc63d0f48e5ef07e",
+      "protocol": "sha256:b89dfa9fdec668c9f120c9f283260d51d408c8ab4fc419993637a77495e52cde",
+      "assessment": "sha256:97be4260a25ead5b05b59ad7ae9ae3fb7adfa3e0ed906708578d94430098ed48",
       "sourceProvenance": "sha256:45aac694fdb989641b62785d56510c59c73787f05500b6d0ff07e0ac4d5bc6b2",
       "pilotReference": "sha256:5480ffdf1f0b22461b576e22f534f1e4b5a0db35925e4a92505b0dd14237025c",
       "pilotPoor": "sha256:d78ae8f8ad2eb8ff19a96d1d61115475bb6b2b4bb555da2549c23f85bd2c2c2e"
@@ -61,7 +61,7 @@
       "Structural tooling failures are unknown. Absence of standalone Personas is reported as N/A.",
       "Actual performer outcomes and downstream consumption are outside the observations."
     ],
-    "repeats": 3,
+    "repeats": 1,
     "tasks": {
       "1": {
         "kind": "authoring",
