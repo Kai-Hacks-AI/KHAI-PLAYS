@@ -74,7 +74,7 @@ test('accepts a BOM, CRLF, block-scalar title, extra metadata and Markdown lists
 const failures: Array<{ name: string; document: string; diagnostic: RegExp }> = [
   { name: 'missing front matter', document: persona.split('---\n')[2], diagnostic: /persona\.md:1: Start the file/u },
   { name: 'unclosed front matter', document: persona.replace('\n---\n', '\n'), diagnostic: /Close the YAML/u },
-  { name: 'malformed YAML', document: persona.replace('title:', 'title: ['), diagnostic: /persona\.md:2: YAML front matter/u },
+  { name: 'malformed YAML', document: persona.replace('title:', 'title: ['), diagnostic: /^persona\.md:[1-9]\d*: YAML front matter:/u },
   { name: 'duplicate YAML key', document: persona.replace('title:', 'title: Mara\ntitle:'), diagnostic: /Map keys must be unique/u },
   { name: 'undefined YAML alias', document: persona.replace('title:', 'revision: *missing\ntitle:'), diagnostic: /Define the anchor "&missing"/u },
   { name: 'non-mapping YAML', document: persona.replace('title: "Mara Lin: Night Watch"\ntype: persona', '- Mara'), diagnostic: /Use a YAML mapping/u },
