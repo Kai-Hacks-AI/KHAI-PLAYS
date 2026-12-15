@@ -56,8 +56,22 @@ test('accepts a compliant Persona from a different working directory', t => {
   writeFileSync(join(cwd, 'night watch.md'), persona);
   const result = run(cwd, 'night watch.md');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Persona template check passed/u);
+  assert.match(result.stdout, /Persona structure check passed/u);
   assert.equal(result.stderr, '');
+});
+
+test('reminds the author to review TO PAST once after a successful batch', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'first.md'), persona);
+  writeFileSync(join(cwd, 'second.md'), persona);
+
+  const result = run(cwd, 'first.md', 'second.md');
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /first\.md: Persona structure check passed/u);
+  assert.match(result.stdout, /second\.md: Persona structure check passed/u);
+  const review = result.stdout.match(/Before handoff, .*references\/persona\.md.*TO PAST.*played alone\./gu);
+  assert.equal(review?.length, 1);
 });
 
 test('accepts a BOM, CRLF, block-scalar title, extra metadata and Markdown lists', t => {
@@ -115,7 +129,8 @@ test('checks every supplied file and fails the invocation if any Persona fails',
   const result = run(cwd, 'bad.md', 'good.md');
   assert.equal(result.status, 1);
   assert.match(result.stderr, /bad\.md:1: Add required YAML metadata/u);
-  assert.match(result.stdout, /good\.md: Persona template check passed/u);
+  assert.match(result.stdout, /good\.md: Persona structure check passed/u);
+  assert.doesNotMatch(result.stdout, /Before handoff/u);
 });
 
 test('reports an unreadable input and usage errors separately', t => {
