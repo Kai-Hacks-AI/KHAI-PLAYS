@@ -3,9 +3,10 @@
 The waking of awareness.
 
 Begin each Persona file with YAML front matter containing
-a non-empty text `title` and the object `type`.
+two mandatory fields:
 
-Use the Persona's name as the title and `persona` as the type.
+- `title`: the Persona's name, as non-empty text.
+- `type`: the literal value `persona`.
 
 ```yaml
 ---
