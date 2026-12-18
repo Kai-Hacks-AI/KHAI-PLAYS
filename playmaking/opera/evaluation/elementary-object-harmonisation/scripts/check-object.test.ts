@@ -22,6 +22,8 @@ function run(cwd: string, ...args: string[]) {
   return result;
 }
 
+const fixtures = new Map<string, string>();
+
 for (const type of ['persona', 'place', 'piece'] as const) {
   const reference = readFileSync(new URL('../references/' + type + '.md', import.meta.url), 'utf8');
   const sections = fromMarkdown(reference).children.flatMap(node =>
@@ -34,6 +36,7 @@ for (const type of ['persona', 'place', 'piece'] as const) {
   const body = content.join('');
   const valid = metadata + body;
   const label = type[0].toUpperCase() + type.slice(1);
+  fixtures.set(type, valid);
 
   test('accepts a structurally valid ' + type + ' with optional metadata', t => {
     const cwd = workspace(t);
@@ -42,6 +45,24 @@ for (const type of ['persona', 'place', 'piece'] as const) {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, '');
     assert.equal(result.stdout.trim(), 'object sample.md: ' + label + ' structure check passed.');
+  });
+
+  test('selects the ' + type + ' reference from YAML in a neutrally named file', t => {
+    const cwd = workspace(t);
+    writeFileSync(join(cwd, 'object.md'), valid);
+    const result = run(cwd, 'object.md');
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), 'object.md: ' + label + ' structure check passed.');
+    assert.equal(result.stderr, '');
+  });
+
+  test('validates ' + type + ' headings after automatic selection', t => {
+    const cwd = workspace(t);
+    writeFileSync(join(cwd, 'object.md'), metadata + content.slice(0, -1).join(''));
+    const result = run(cwd, 'object.md');
+    assert.equal(result.status, 1, result.stderr);
+    assert.ok(result.stderr.includes('Add the required "## ' + sections[5] + '"'));
+    assert.equal(result.stdout, '');
   });
 
   const failures = [
@@ -81,12 +102,88 @@ for (const type of ['persona', 'place', 'piece'] as const) {
   });
 }
 
-test('requires an explicit supported type on the generic CLI', t => {
+function fixture(type: string) {
+  const valid = fixtures.get(type);
+  assert.ok(valid);
+  return valid;
+}
+
+test('selects a reference for each file in one mixed batch', t => {
   const cwd = workspace(t);
-  for (const args of [['object.md'], ['--type', 'plot', 'object.md']]) {
-    const result = run(cwd, ...args);
-    assert.equal(result.status, 3, result.stderr);
-    assert.match(result.stderr, /Set --type/u);
-  }
-  assert.equal(run(cwd, '--help').status, 0);
+  writeFileSync(join(cwd, 'one.md'), fixture('piece'));
+  writeFileSync(join(cwd, 'two.md'), fixture('persona'));
+  writeFileSync(join(cwd, 'three.md'), fixture('place'));
+  writeFileSync(join(cwd, 'four.md'), fixture('piece'));
+
+  const result = run(cwd, 'one.md', 'two.md', 'three.md', 'four.md');
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), [
+    'one.md: Piece structure check passed.',
+    'two.md: Persona structure check passed.',
+    'three.md: Place structure check passed.',
+    'four.md: Piece structure check passed.',
+  ]);
+  assert.equal(result.stderr, '');
+});
+
+test('rejects missing, invalid and unsupported declared types and continues the automatic batch', t => {
+  const cwd = workspace(t);
+  const piece = fixture('piece');
+  writeFileSync(join(cwd, 'missing-type.md'), piece.replace('type: piece\n', ''));
+  writeFileSync(join(cwd, 'non-text.md'), piece.replace('type: piece', 'type: [piece]'));
+  writeFileSync(join(cwd, 'blank.md'), piece.replace('type: piece', 'type: " "'));
+  writeFileSync(join(cwd, 'unsupported.md'), piece.replace('type: piece', 'type: plot'));
+  writeFileSync(join(cwd, 'malformed.md'), piece.replace('type: piece', 'type: ['));
+  writeFileSync(join(cwd, 'valid.md'), fixture('place'));
+
+  const result = run(cwd, 'missing-type.md', 'non-text.md', 'blank.md', 'unsupported.md', 'malformed.md', 'valid.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /missing-type\.md:1: Add required YAML metadata "type"/u);
+  assert.match(result.stderr, /non-text\.md:3: Set YAML metadata "type" to non-empty text/u);
+  assert.match(result.stderr, /blank\.md:3: Set YAML metadata "type" to non-empty text/u);
+  assert.match(result.stderr, /unsupported\.md:3: Unsupported YAML metadata "type" "plot"/u);
+  assert.match(result.stderr, /malformed\.md:\d+: YAML front matter:/u);
+  assert.equal(result.stdout.trim(), 'valid.md: Place structure check passed.');
+});
+
+test('an explicit type challenges every file rather than dispatching to its declared type', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'rejected.md'), fixture('piece'));
+  writeFileSync(join(cwd, 'accepted.md'), fixture('place'));
+
+  const result = run(cwd, '--type', 'place', 'rejected.md', 'accepted.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /rejected\.md:3: Set YAML metadata "type" to "place"/u);
+  assert.equal(result.stdout.trim(), 'accepted.md: Place structure check passed.');
+});
+
+test('preserves unreadable and validation exit codes in a mixed automatic batch', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'valid.md'), fixture('persona'));
+  writeFileSync(join(cwd, 'invalid.md'), fixture('place').replace('title:', 'name:'));
+  const unreadable = run(cwd, 'missing.md', 'valid.md');
+  assert.equal(unreadable.status, 2, unreadable.stderr);
+  assert.match(unreadable.stderr, /missing\.md: Cannot read object/u);
+  assert.match(unreadable.stdout, /valid\.md: Persona structure check passed/u);
+
+  const invalid = run(cwd, 'missing.md', 'invalid.md', 'valid.md');
+  assert.equal(invalid.status, 1, invalid.stderr);
+  assert.match(invalid.stderr, /missing\.md: Cannot read object/u);
+  assert.match(invalid.stderr, /invalid\.md:1: Add required YAML metadata "title"/u);
+  assert.match(invalid.stdout, /valid\.md: Persona structure check passed/u);
+});
+
+test('rejects an unsupported explicit type and reports normal CLI usage', t => {
+  const cwd = workspace(t);
+  const unsupported = run(cwd, '--type', 'plot', 'object.md');
+  assert.equal(unsupported.status, 3, unsupported.stderr);
+  assert.match(unsupported.stderr, /Set --type/u);
+
+  const missingFiles = run(cwd);
+  assert.equal(missingFiles.status, 3, missingFiles.stderr);
+  assert.match(missingFiles.stderr, /Provide at least one object file/u);
+
+  const help = run(cwd, '--help');
+  assert.equal(help.status, 0, help.stderr);
+  assert.match(help.stdout, /Without --type/u);
 });

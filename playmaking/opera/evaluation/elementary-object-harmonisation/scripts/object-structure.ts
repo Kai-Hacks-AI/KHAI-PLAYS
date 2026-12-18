@@ -8,7 +8,8 @@ const objectTypes = ['persona', 'place', 'piece'] as const;
 type ObjectType = (typeof objectTypes)[number];
 
 type Diagnostic = { line: number; message: string };
-type Contract = { metadata: string[]; objectType: ObjectType; sections: string[] };
+type Contract = { sections: string[] };
+const requiredMetadata = ['title', 'type'] as const;
 
 function splitObject(source: string) {
   const lines = source.replace(/^\uFEFF/u, '').split(/\r?\n/u);
@@ -79,7 +80,7 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
       if (!name) throw new Error('Use plain-text level-two headings in the reference.');
       return name;
     });
-  if (metadata.length !== 2 || !metadata.includes('title') || !metadata.includes('type')) {
+  if (metadata.length !== requiredMetadata.length || requiredMetadata.some(key => !metadata.includes(key))) {
     throw new Error('The reference needs title and type in its YAML example.');
   }
   if (sections.length !== 6 || new Set(sections).size !== sections.length) {
@@ -89,31 +90,38 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
   if (objectType !== expectedType) {
     throw new Error(`The reference YAML type should be "${expectedType}".`);
   }
-  return { metadata, objectType: expectedType, sections };
+  return { sections };
 }
 
-function checkMetadata(source: string, keys: string[], objectType: string): Diagnostic[] {
+function checkMetadata(source: string, expectedType?: ObjectType): { type?: ObjectType; diagnostics: Diagnostic[] } {
   const { document, diagnostics, lineCounter } = readYaml(source);
-  if (diagnostics.length) return diagnostics;
+  if (diagnostics.length) return { diagnostics };
   if (!isMap(document.contents)) {
-    return [{ line: 2, message: `Use a YAML mapping with required metadata: ${keys.join(', ')}.` }];
+    return { diagnostics: [{ line: 2, message: `Use a YAML mapping with required metadata: ${requiredMetadata.join(', ')}.` }] };
   }
-  for (const key of keys) {
+  let type: ObjectType | undefined;
+  for (const key of requiredMetadata) {
     const entry = document.contents.items.find(item => isScalar(item.key) && item.key.value === key);
     if (!entry) {
       diagnostics.push({ line: 1, message: `Add required YAML metadata "${key}".` });
       continue;
     }
     const value = isAlias(entry.value) ? entry.value.resolve(document) : entry.value;
+    const line = lineCounter.linePos(entry.value?.range?.[0] ?? entry.key?.range?.[0] ?? 0).line + 1;
     if (!isScalar(value) || typeof value.value !== 'string' || !value.value.trim()) {
-      const line = lineCounter.linePos(entry.value?.range?.[0] ?? entry.key?.range?.[0] ?? 0).line + 1;
       diagnostics.push({ line, message: `Set YAML metadata "${key}" to non-empty text.` });
-    } else if (key === 'type' && value.value !== objectType) {
-      const line = lineCounter.linePos(entry.value?.range?.[0] ?? 0).line + 1;
-      diagnostics.push({ line, message: `Set YAML metadata "type" to "${objectType}".` });
+      continue;
+    }
+    if (key === 'type') {
+      type = objectTypes.find(item => item === value.value);
+      if (expectedType && type !== expectedType) {
+        diagnostics.push({ line, message: `Set YAML metadata "type" to "${expectedType}".` });
+      } else if (!type) {
+        diagnostics.push({ line, message: `Unsupported YAML metadata "type" "${value.value}". Use ${objectTypes.join(', ')}.` });
+      }
     }
   }
-  return diagnostics;
+  return { type, diagnostics };
 }
 
 function hasContent(node: Nodes): boolean {
@@ -186,12 +194,16 @@ function checkSections(markdown: string, offset: number, sections: string[], lab
   return diagnostics.sort((left, right) => left.line - right.line);
 }
 
+function objectLabel(type: ObjectType) {
+  return type[0].toUpperCase() + type.slice(1);
+}
+
 export function runChecker(defaultType?: ObjectType): number {
   const usage = defaultType
     ? 'Usage: node scripts/check-persona.ts [--] <persona.md> [<persona.md> ...]'
-    : 'Usage: node scripts/check-object.ts --type <persona|place|piece> [--] <file.md> [<file.md> ...]';
+    : 'Usage: node scripts/check-object.ts [--type <persona|place|piece>] [--] <file.md> [<file.md> ...]';
   let paths: string[];
-  let type: ObjectType;
+  let expectedType: ObjectType | undefined;
 
   try {
     const { values, positionals } = parseArgs({
@@ -204,31 +216,44 @@ export function runChecker(defaultType?: ObjectType): number {
     if (values.help || (positionals.length === 1 && positionals[0] === 'help')) {
       const description = defaultType
         ? 'Check Persona files against the Playwright Skill template.'
-        : 'Check elementary object structure against its authoring reference.';
+        : 'Check elementary object structure. Without --type, each file selects its reference through YAML type.';
       console.log(`${description}\n${usage}`);
       return 0;
     }
-    const selected = objectTypes.find(item => item === (defaultType ?? values.type));
-    if (!selected) throw new Error('Set --type to persona, place, or piece.');
+    const requestedType = defaultType ?? values.type;
+    if (requestedType !== undefined) {
+      expectedType = objectTypes.find(type => type === requestedType);
+      if (!expectedType) throw new Error('Set --type to persona, place, or piece.');
+    }
     if (!positionals.length) {
       throw new Error(defaultType ? 'Provide at least one Persona file.' : 'Provide at least one object file.');
     }
-    type = selected;
     paths = positionals;
   } catch (error) {
     console.error(`${(error as Error).message}\n${usage}`);
     return 3;
   }
 
-  const label = type[0].toUpperCase() + type.slice(1);
-  const template = new URL(`../references/${type}.md`, import.meta.url);
-  let contract: Contract;
-  try {
-    contract = readContract(readFileSync(template, 'utf8'), type);
-  } catch (error) {
-    console.error(`Cannot load the ${label} template at ${template.pathname}. ${(error as Error).message}`);
-    return 3;
+  const contracts = new Map<ObjectType, Contract | undefined>();
+  let contractFailed = false;
+
+  function getContract(type: ObjectType) {
+    if (contracts.has(type)) return contracts.get(type);
+
+    const template = new URL(`../references/${type}.md`, import.meta.url);
+    try {
+      const contract = readContract(readFileSync(template, 'utf8'), type);
+      contracts.set(type, contract);
+      return contract;
+    } catch (error) {
+      console.error(`Cannot load the ${objectLabel(type)} template at ${template.pathname}. ${(error as Error).message}`);
+      contracts.set(type, undefined);
+      contractFailed = true;
+      return undefined;
+    }
   }
+
+  if (expectedType && !getContract(expectedType)) return 3;
 
   let failed = false;
   let unreadable = false;
@@ -237,24 +262,35 @@ export function runChecker(defaultType?: ObjectType): number {
     try {
       source = readFileSync(path, 'utf8');
     } catch (error) {
+      const label = expectedType ? objectLabel(expectedType) : 'object';
       console.error(`${path}: Cannot read ${label}. ${(error as Error).message}`);
       unreadable = true;
       continue;
     }
+
     const object = splitObject(source);
-    const diagnostics = 'error' in object
-      ? [{ line: 1, message: object.error }]
-      : [
-          ...checkMetadata(object.yaml, contract.metadata, contract.objectType),
-          ...checkSections(object.markdown, object.bodyOffset, contract.sections, label),
-        ];
+    if ('error' in object) {
+      console.error(`${path}:1: ${object.error}`);
+      failed = true;
+      continue;
+    }
+
+    const metadata = checkMetadata(object.yaml, expectedType);
+    const type = expectedType ?? metadata.type;
+    const contract = type && getContract(type);
+    const diagnostics = [...metadata.diagnostics];
+    if (type && contract) {
+      diagnostics.push(...checkSections(object.markdown, object.bodyOffset, contract.sections, objectLabel(type)));
+    }
+
     if (diagnostics.length) {
       failed = true;
       for (const { line, message } of diagnostics) console.error(`${path}:${line}: ${message}`);
-    } else {
-      console.log(`${path}: ${label} structure check passed.`);
+    } else if (type && contract) {
+      console.log(`${path}: ${objectLabel(type)} structure check passed.`);
     }
   }
+  if (contractFailed) return 3;
   if (failed) return 1;
   if (unreadable) return 2;
   if (defaultType) {

@@ -17,9 +17,9 @@ The workshop candidates supplied the independently playable objects and six head
 
 ## Deterministic checker contract
 
-All three candidates provide a reference YAML example with a non-empty `title` and their literal `type`. The [shared checker](scripts/object-structure.ts) reads the required headings and their order from the selected reference, verifies that the reference defines six distinct headings, and checks each authored file for the required metadata and six ordered, unique, non-empty headings. Place and Piece documents without these fields would need the two YAML entries at adoption.
+All three candidates provide a reference YAML example with a non-empty `title` and their literal `type`. The [shared checker](scripts/object-structure.ts) reads the required headings and their order from each file's selected reference, verifies that the reference defines six distinct headings, and checks each authored file for the required metadata and six ordered, unique, non-empty headings. Place and Piece documents without these fields would need the two YAML entries at adoption.
 
-The [object CLI](scripts/check-object.ts) requires explicit type selection. The [Persona CLI](scripts/check-persona.ts) retains its path-only arguments, help, status codes, diagnostics and post-batch reminder. The checker uses the same Markdown and YAML parser dependencies as the current Persona CLI. The reference communicates how the object plays. Solo usability, correct Taxonomy, ownership, artistic choices and relationships between objects are review judgments.
+The [object CLI](scripts/check-object.ts) uses each file's declared YAML type to select its reference, so one batch can contain Personas, Places and Pieces. With `--type`, every file must declare the expected type and meet that reference's contract. Missing, invalid and unsupported declarations fail validation. The [Persona CLI](scripts/check-persona.ts) remains as a compatibility wrapper around the same engine, with its path-only arguments, help, status codes, diagnostics and post-batch reminder. The checker uses the same Markdown and YAML parser dependencies as the current Persona CLI. The canonical CLI checks structure. Exit codes remain `0` for success, `1` for invalid input, `2` for unreadable files, and `3` for usage or reference errors. A batch continues through input errors and reports validation errors ahead of unreadable files. The references communicate how the objects play. Solo usability, correct Taxonomy, ownership, artistic choices and relationships between objects are review judgments.
 
 ## Verification
 
@@ -29,9 +29,9 @@ Run the following from this review directory with Node.js 24 or later.
 npm ci --ignore-scripts
 npm test
 npm run typecheck
-node scripts/check-persona.ts persona.md
+node scripts/check-object.ts persona.md place.md piece.md
 node scripts/check-object.ts --type place place.md
-node scripts/check-object.ts --type piece piece.md
+node scripts/check-persona.ts persona.md
 ```
 
-All 68 tests passed on Node.js 24.20.0. Strict TypeScript checking passed. The [legacy tests](scripts/check-persona.test.ts) are copied unchanged from the production checker suite. The [new tests](scripts/check-object.test.ts) exercise all three types with compliant files, invalid metadata and sections, and malformed or changed reference contracts. These are structural checks on test fixtures. The package and candidate references live in this workshop directory for Owner review.
+All 78 tests passed on Node.js 24.20.0. Strict TypeScript checking passed. The [legacy tests](scripts/check-persona.test.ts) are copied unchanged from the production checker suite. The [new tests](scripts/check-object.test.ts) exercise all three types with automatic selection, mixed batches, explicit type challenges, invalid metadata and sections, and malformed or changed reference contracts. These are structural checks on test fixtures. The package and candidate references live in this workshop directory for Owner review.
