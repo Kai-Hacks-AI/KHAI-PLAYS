@@ -1,27 +1,40 @@
 # Plot — TO CAST
 
-Use these headings in order. Set forces in motion and leave the outcome to play.
+The casting of forces.
+
+Give the Company enough to understand the dramatic forces from this file alone. A Plot can continue across Scenes and share a Scene with other Plots. The Play casts concrete Personas, Places and Pieces. Performers choose what to do and carry what follows.
+
+Use these headings in order and begin with this front matter.
+
+```yaml
+---
+title: Plot name
+type: plot
+---
+```
 
 ## Taxonomy
 
-Name the larger telling this Plot belongs to and link it if it has a file.
+Classify the dramatic situation from general to specific by the forces that shape it.
 
 ## Owner
 
-Name the project responsible for this Plot.
+Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
 
 ## Cue
 
-Set the starting Place and the pressure already in the room.
+Set what is already true when the Plot opens and what makes its pressure felt now.
 
-## Action
+## Aim
 
-Name what each Persona openly drives toward and where those efforts collide.
+Name what each participant openly wants to achieve and where those intentions meet or collide.
 
 ## Stage
 
-Place the Personas and their Pieces, and say who enters with what. Specify the order of fixed events when it matters.
+Set where participants are at the opening, how they can reach or affect one another, and what each can perceive or control. Include the spatial and material conditions the forces depend on, across Places where needed.
 
 ## Tension
 
-Name what a Persona carries privately that keeps the Action from going smoothly.
+Name who privately carries the knowledge, motive or resistance that complicates an Aim at the opening. Leave what they do with it to play.
+
+Cue and Stage establish the setup. Aim and Tension give the forces movement.

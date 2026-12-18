@@ -1,15 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { fromMarkdown } from 'mdast-util-from-markdown';
-import type { Code, Heading, Nodes } from 'mdast';
+import type { Code, Heading, ListItem, Nodes } from 'mdast';
 import { isAlias, isMap, isScalar, LineCounter, parseDocument, visit } from 'yaml';
 
-const objectTypes = ['persona', 'place', 'piece'] as const;
+const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play'] as const;
 type ObjectType = (typeof objectTypes)[number];
 
 type Diagnostic = { line: number; message: string };
 type Contract = { sections: string[] };
 const requiredMetadata = ['title', 'type'] as const;
+const planVerdicts = ['[ ]', '[x]', '[F]', '[W]', '[-]'] as const;
+const targetVerdict = /^(?:`(\[[^\]\n]*\])`|(\[[^\]\n]*\]))(?=\s|$)/u;
+const verdictLike = /^\[(?:[^\[\]\s]|[^\S\n]*)\]$/u;
 
 function splitObject(source: string) {
   const lines = source.replace(/^\uFEFF/u, '').split(/\r?\n/u);
@@ -80,8 +83,10 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
       if (!name) throw new Error('Use plain-text level-two headings in the reference.');
       return name;
     });
-  if (metadata.length !== requiredMetadata.length || requiredMetadata.some(key => !metadata.includes(key))) {
-    throw new Error('The reference needs title and type in its YAML example.');
+  const keys = expectedType === 'play' ? [...requiredMetadata, 'description'] : requiredMetadata;
+  if (metadata.length !== keys.length || keys.some(key => !metadata.includes(key))) {
+    const fields = expectedType === 'play' ? 'title, type and description' : 'title and type';
+    throw new Error(`The reference needs ${fields} in its YAML example.`);
   }
   if (sections.length !== 6 || new Set(sections).size !== sections.length) {
     throw new Error('The reference needs six distinct plain-text level-two headings.');
@@ -96,31 +101,36 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
 function checkMetadata(source: string, expectedType?: ObjectType): { type?: ObjectType; diagnostics: Diagnostic[] } {
   const { document, diagnostics, lineCounter } = readYaml(source);
   if (diagnostics.length) return { diagnostics };
-  if (!isMap(document.contents)) {
-    return { diagnostics: [{ line: 2, message: `Use a YAML mapping with required metadata: ${requiredMetadata.join(', ')}.` }] };
+  const metadata = document.contents;
+  if (!isMap(metadata)) {
+    const fields = expectedType === 'play' ? 'title, type, description' : requiredMetadata.join(', ');
+    return { diagnostics: [{ line: 2, message: `Use a YAML mapping with required metadata: ${fields}.` }] };
   }
-  let type: ObjectType | undefined;
-  for (const key of requiredMetadata) {
-    const entry = document.contents.items.find(item => isScalar(item.key) && item.key.value === key);
+  const entries = metadata.items;
+  function readField(key: string) {
+    const entry = entries.find(item => isScalar(item.key) && item.key.value === key);
     if (!entry) {
       diagnostics.push({ line: 1, message: `Add required YAML metadata "${key}".` });
-      continue;
+      return;
     }
     const value = isAlias(entry.value) ? entry.value.resolve(document) : entry.value;
     const line = lineCounter.linePos(entry.value?.range?.[0] ?? entry.key?.range?.[0] ?? 0).line + 1;
     if (!isScalar(value) || typeof value.value !== 'string' || !value.value.trim()) {
       diagnostics.push({ line, message: `Set YAML metadata "${key}" to non-empty text.` });
-      continue;
+      return;
     }
-    if (key === 'type') {
-      type = objectTypes.find(item => item === value.value);
-      if (expectedType && type !== expectedType) {
-        diagnostics.push({ line, message: `Set YAML metadata "type" to "${expectedType}".` });
-      } else if (!type) {
-        diagnostics.push({ line, message: `Unsupported YAML metadata "type" "${value.value}". Use ${objectTypes.join(', ')}.` });
-      }
-    }
+    return { value: value.value, line };
   }
+
+  readField('title');
+  const declaration = readField('type');
+  const type = objectTypes.find(item => item === declaration?.value);
+  if (declaration && expectedType && type !== expectedType) {
+    diagnostics.push({ line: declaration.line, message: `Set YAML metadata "type" to "${expectedType}".` });
+  } else if (declaration && !type) {
+    diagnostics.push({ line: declaration.line, message: `Unsupported YAML metadata "type" "${declaration.value}". Use ${objectTypes.join(', ')}.` });
+  }
+  if ((expectedType ?? type) === 'play') readField('description');
   return { type, diagnostics };
 }
 
@@ -140,7 +150,43 @@ function hasContent(node: Nodes): boolean {
   }
 }
 
-function checkSections(markdown: string, offset: number, sections: string[], label: string): Diagnostic[] {
+function checkTarget(item: ListItem, markdown: string, offset: number): Diagnostic | undefined {
+  const line = offset + (item.position?.start.line ?? 1);
+  const [first, ...rest] = item.children;
+  const paragraph = first?.type === 'paragraph' ? first : undefined;
+  const end = paragraph?.position?.end.offset;
+  const text = paragraph ? markdown.slice(paragraph.position?.start.offset, end) : '';
+  const marker = targetVerdict.exec(text);
+  if (!marker || !planVerdicts.some(verdict => verdict === (marker[1] ?? marker[2]))) {
+    return { line, message: `Start each Plan target with one verdict: ${planVerdicts.join(', ')}.` };
+  }
+
+  const result = text.slice(marker[0].length).trimStart();
+  const resultParagraph = result ? paragraph : rest[0]?.type === 'paragraph' ? rest[0] : undefined;
+  const resultStart = result && end !== undefined ? end - result.length : resultParagraph?.position?.start.offset;
+  const opening = result || (resultParagraph ? markdown.slice(resultStart, resultParagraph.position?.end.offset) : '');
+  const next = targetVerdict.exec(opening);
+  const nextVerdict = next?.[1] ?? next?.[2];
+  if (nextVerdict && verdictLike.test(nextVerdict)) {
+    // A reference link may look like a bare marker until the full document is parsed.
+    const isLink = resultParagraph?.children.some(node =>
+      (node.type === 'link' || node.type === 'linkReference') && node.position?.start.offset === resultStart);
+    if (!isLink) {
+      const message = planVerdicts.some(verdict => verdict === nextVerdict)
+        ? 'Keep only one verdict marker on each Plan target.'
+        : `Unknown Plan target verdict marker "${nextVerdict}" after the leading verdict.`;
+      return { line, message };
+    }
+  }
+  if (rest.some(node => node.type === 'list')) {
+    return { line, message: 'List Plan targets without nested target lists.' };
+  }
+  if (!fromMarkdown(result).children.some(hasContent) && !rest.some(hasContent)) {
+    return { line, message: 'Add non-empty result text after the Plan target verdict.' };
+  }
+}
+
+function checkSections(markdown: string, offset: number, sections: string[], type: ObjectType): Diagnostic[] {
   const diagnostics: Diagnostic[] = [];
   const order = new Map(sections.map((name, index) => [name, index]));
   const seen = new Set<string>();
@@ -159,6 +205,17 @@ function checkSections(markdown: string, offset: number, sections: string[], lab
   for (const node of children) {
     if (node.type !== 'heading' || node.depth > 2) {
       if (section && hasContent(node)) section.hasContent = true;
+      if (type === 'plan' && section?.name === 'Targets') {
+        if (node.type === 'list') {
+          for (const item of node.children) {
+            const diagnostic = checkTarget(item, markdown, offset);
+            if (diagnostic) diagnostics.push(diagnostic);
+          }
+        } else if (node.type !== 'definition') {
+          const line = offset + (node.position?.start.line ?? 1);
+          diagnostics.push({ line, message: 'Put each Plan target in a Markdown list item.' });
+        }
+      }
       continue;
     }
     finishSection();
@@ -171,7 +228,7 @@ function checkSections(markdown: string, offset: number, sections: string[], lab
     if (name === undefined || index === undefined) {
       diagnostics.push({
         line,
-        message: `Unexpected level-two heading "${lines[bodyLine - 1].trim()}". Use the section names in the ${label} template.`,
+        message: `Unexpected level-two heading "${lines[bodyLine - 1].trim()}". Use the section names in the ${objectLabel(type)} template.`,
       });
       continue;
     }
@@ -201,7 +258,7 @@ function objectLabel(type: ObjectType) {
 export function runChecker(defaultType?: ObjectType): number {
   const usage = defaultType
     ? 'Usage: node scripts/check-persona.ts [--] <persona.md> [<persona.md> ...]'
-    : 'Usage: node scripts/check-object.ts [--type <persona|place|piece>] [--] <file.md> [<file.md> ...]';
+    : `Usage: node scripts/check-object.ts [--type <${objectTypes.join('|')}>] [--] <file.md> [<file.md> ...]`;
   let paths: string[];
   let expectedType: ObjectType | undefined;
 
@@ -216,14 +273,14 @@ export function runChecker(defaultType?: ObjectType): number {
     if (values.help || (positionals.length === 1 && positionals[0] === 'help')) {
       const description = defaultType
         ? 'Check Persona files against the Playwright Skill template.'
-        : 'Check elementary object structure. Without --type, each file selects its reference through YAML type.';
+        : 'Check authored object structure. Without --type, each file selects its reference through YAML type.';
       console.log(`${description}\n${usage}`);
       return 0;
     }
     const requestedType = defaultType ?? values.type;
     if (requestedType !== undefined) {
       expectedType = objectTypes.find(type => type === requestedType);
-      if (!expectedType) throw new Error('Set --type to persona, place, or piece.');
+      if (!expectedType) throw new Error(`Set --type to one of: ${objectTypes.join(', ')}.`);
     }
     if (!positionals.length) {
       throw new Error(defaultType ? 'Provide at least one Persona file.' : 'Provide at least one object file.');
@@ -280,7 +337,7 @@ export function runChecker(defaultType?: ObjectType): number {
     const contract = type && getContract(type);
     const diagnostics = [...metadata.diagnostics];
     if (type && contract) {
-      diagnostics.push(...checkSections(object.markdown, object.bodyOffset, contract.sections, objectLabel(type)));
+      diagnostics.push(...checkSections(object.markdown, object.bodyOffset, contract.sections, type));
     }
 
     if (diagnostics.length) {
