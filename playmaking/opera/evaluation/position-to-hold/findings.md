@@ -15,9 +15,10 @@ The examples keep the [Position text](work/deciding-authority.md) fixed. The rad
 
 The excerpts specify who or what can presently confer effect on a ruling. They leave the timing and outcome of a handoff, designation or vote open when those developments fall within Performance. Once established, the Company carries forward the new holder or vacancy, any ruling already made and who knows about the change. These are authored desk exercises, with no enacted passages or independent replication. They show that the six headings can express this case across four holder kinds. Reusability across a wider range of Positions remains open.
 
-## For Owner decision
+In the Owner's three-sons example, each son holds the same Position, **Son**, concurrently and independently in relation to their parent. Their standing is familial. One son may also hold **Household Spokesperson** if the casting establishes it. That additional standing lets him speak for the household in the specified remit and leaves each brother's holding of Son in force. In the cooperative example, the recognised bloc is the holder of Deciding Authority. The standing applies to the bloc collectively.
 
-- Confirm the holder-neutral reading of the six existing sections, including whether **Drives** should retain the candidate's emphasis on practical pressure when a holder has no intention of its own.
-- Confirm that casting prose is sufficient to record the applicable holder, remit, counterpart and conditions at opening. The examples distinguish a collective holding one Position from several simultaneous holders of the same Position. The latter case remains untested.
+## Owner decisions
+
+The Owner accepted holder-neutral **Drives** and casting prose for the holders, remit, counterparts and opening conditions. A Position may be held by several holders simultaneously and independently. The particular standing and casting determine whether holding is exclusive or shared. The three-sons example addresses the previously open case as a casting illustration. [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/65#pullrequestreview-6418233038)
 
 The Workshop proposes the existing six headings and one literal YAML type, `position`. Archived Position documents can continue to serve their existing Plays. Any production adoption, checker support or archived-material migration is a later decision.

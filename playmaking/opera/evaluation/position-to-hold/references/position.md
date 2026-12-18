@@ -2,9 +2,9 @@
 
 The holding of forms.
 
-Define the standing that can be held, apart from the identity of its holder. Any entity that can bear the standing may hold it. A Position can be vacant, and a holder can hold several Positions with competing obligations. Holding can begin, end or pass to another holder while the underlying entities retain their identities.
+Define the standing that can be held, apart from the identity of its holder. Any entity that can bear the standing may hold it. A Position can be vacant, held by one holder exclusively, or held by several holders at the same time, as the standing and its casting allow. Concurrent holders can each hold it independently. One holder can hold several Positions, whose obligations can compete. Holding can begin, end or pass to another holder while the underlying entities retain their identities.
 
-Link related objects for navigation. The casting establishes who or what holds the Position at the opening, its concrete remit and any counterparts or conditions that matter. Performers carry forward changes in holding and their consequences during Performance. The authored Position continues to define the same standing.
+Link related objects for navigation. The casting establishes the opening holders or vacancy, the concrete remit and any counterparts or conditions that matter. Performers carry forward changes in holding and their consequences during Performance. The authored Position continues to define the same standing.
 
 Use these headings in order and begin with this front matter.
 
