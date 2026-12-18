@@ -1,0 +1,12 @@
+{
+  "slot": 4,
+  "condition": "a",
+  "pair": 2,
+  "conversationId": "672a11eda35584d65770f19d1b2d6332",
+  "startUtc": "2026-12-15T20:17:08.331308+00:00",
+  "endUtc": "2026-12-15T20:25:27+00:00",
+  "durationSeconds": 498.669,
+  "tokens": null,
+  "backendRevision": null,
+  "provenance": "Evaluator dispatch/return wall-clock UTC timestamps; subagent token count and backend revision unexposed by runtime."
+}

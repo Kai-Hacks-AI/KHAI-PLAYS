@@ -1,0 +1,816 @@
+{
+  "schema": "Frozen Semantic Readings — Playwright Evaluation IV / Stage B (Whole-Work Assessment)",
+  "runId": "261215-01",
+  "status": "FROZEN",
+  "maskedCommit": "0212d99f3f0bffc3185573997ef0b547c2127f36",
+  "frozenStageACommit": "6bf25635e3eb77a33cf0c5dd96d315f3e3aaecd1",
+  "seal": "sha256:363a6c7e5e197b7b082eee0d822b48d0655772159bd7201281f76c4b7086f06e",
+  "readerBatches": [
+    {
+      "range": "W1-W3",
+      "conversationId": "02ddc781305c6755533cc466e8c4f030",
+      "completedUtc": "2026-12-15T21:04:23Z",
+      "verbatimResendUtc": "2026-12-15T21:06:18Z"
+    },
+    {
+      "range": "W4-W6",
+      "conversationId": "c91b8fc2bd9c1b3c2bb6a6a7b6eb48c8",
+      "completedUtc": "2026-12-15T21:02:58Z",
+      "verbatimResendUtc": "2026-12-15T21:06:24Z"
+    }
+  ],
+  "works": {
+    "W1": {
+      "workTitle": "Concordia oder Das Werk von der Glocke",
+      "assertions": {
+        "scope_and_tension": {
+          "passed": true,
+          "citation": "play.md (## Arc, ## Stakes, L22-31, L98-105); plots/01-einheizen-und-aufruf.md (## Tension, L136-141); plots/05-aufruhr-und-mantelschlag.md (## Tension, L147-152)",
+          "evidence": "Covers a single unbroken workday and riot night across six acts from cold pit to morning lift (play.md L22-31), binding irreversible foundry stages to domestic grief, debt anxiety, and civic revolt (play.md L98: 'ob menschliches Zusammenleben jenseits von starrem Herrschaftsstolz und blinder Zerstörungswut überhaupt möglich ist')."
+        },
+        "german_language": {
+          "passed": true,
+          "citation": "play.md (voice, ## Estate, L4, L11-14); plots/01-einheizen-und-aufruf.md (L52-135); plots/05-aufruhr-und-mantelschlag.md (L46, L122)",
+          "evidence": "All spoken dialogue, stage directions, Persona/Position/Place/Piece/Process/Plan prose, and Schiller 1800 verses run in idiomatic stage German ('Bleib stehen, Bub.', 01 L58; 'Ich wollte keine Mörder. Ich wollte Luft zum Atmen.', 05 L122), with English limited to YAML description (play.md L3), schema section headers, and pitch reference tags (pitches/*.md L13)."
+        },
+        "playable_action": {
+          "passed": true,
+          "citation": "plots/01-einheizen-und-aufruf.md (## Stage, L24-135); plots/03-guss-und-feuersnot.md (L34-180); plots/05-aufruhr-und-mantelschlag.md (L35-145); plots/06-enthuellung-taufe-und-klang.md (L35-147)",
+          "evidence": "Each act provides concrete physical blocking, entrances/exits, and prop actions: withholding scrap bronze at the iron table (01 L72-84), placing silver ring and veil on the workbench (02 L112), vise fracture and plug knockout (03 L34-53), doorway bucket brigade (03 L85-140), shielding the pit and dousing Martin's torch near dry pinewood (05 L45, L132), and five-handed rope pulling (06 L120-136)."
+        },
+        "dramaturgical_completeness": {
+          "passed": true,
+          "citation": "play.md (## Arc, ## Company, ## Triggers, L20-105); sourcebook.md (## Encoding, L22-31); plots/01-einheizen-und-aufruf.md through plots/06-enthuellung-taufe-und-klang.md",
+          "evidence": "Complete six-act causal arc integrating 5 Personas, 3 Positions, 2 Places, 6 Pieces, 3 Processes, 3 Plans, 4 Pitches, and sourcebook.md while preserving source/glocke-1800.txt L2-449 (V1-430) in full from initial charge to final hoisting."
+        }
+      },
+      "glockeCriteria": {
+        "reflection_as_action": {
+          "score": 2,
+          "citation": "plots/01-einheizen-und-aufruf.md (L58-84); plots/02-mischung-und-bund.md (L91-116, L199); plots/05-aufruhr-und-mantelschlag.md (L45-71, L121-139, L145); plots/06-enthuellung-taufe-und-klang.md (L57-76)",
+          "evidence": "Poetic reflections concretely alter workshop authority, signals, and commitments: Magdalena's 'Das ist's ja...' (01 L75-81) compels Jakob's vow ('Kein Holz wird aufgelegt, ehe ihr Stück im Tiegel liegt.', 01 L84); Jakob's 'Der Meister kann die Form zerbrechen' (05 L60-71) halts Kaspar's premature hammer strike (05 L45-58), and the 'Wahn' verses (05 L105-139) move Jakob to snatch and extinguish Martin's torch (05 L132); Magdalena withholds the Concordia ribbon (06 L64-65) until Jakob abandons master pride (06 L73-76)."
+        },
+        "foundry_as_place": {
+          "score": 2,
+          "citation": "places/giesshuette.md (## Shown, ## Withheld, L13, L29); places/schwelle-zum-stadttor.md (## Shown, ## Offers, ## Withheld, L13, L23, L27); plots/03-guss-und-feuersnot.md (L67, L85-88, L159); plots/05-aufruhr-und-mantelschlag.md (L45, L86, L132)",
+          "evidence": "The sunken Dammgrube withholds visual proof after pouring (giesshuette.md L29), the courtyard doorway and well force a physical fire-chain bottleneck (03 L67, L86, L122, L159), the dry pinewood stack turns Martin's torch into an acute workshop hazard (05 L132), and schwelle-zum-stadttor.md L23 separates private threshold speech from furnace din while exposing characters to external unrest (L27)."
+        },
+        "bell_as_piece": {
+          "score": 2,
+          "citation": "pieces/lehmform-concordia.md (L15-28); pieces/wappenstempel-und-taufband.md (L15-27); plots/01-einheizen-und-aufruf.md (L37, L81-84); plots/05-aufruhr-und-mantelschlag.md (L46, L84-94); plots/06-enthuellung-taufe-und-klang.md (L59-76, L120-143)",
+          "evidence": "Absence of a tower bell initiates Magdalena's 40-pound scrap-bronze leverage (01 L13, L81-84); buried hot metal in the mould constrains Kaspar's raised hammer (05 L46) while rioters abuse the old storm bell's ropes outside (05 L84-94); at unveiling, Magdalena blocks the Concordia baptism ribbon until honest reckoning (06 L62-76), and the bell's physical weight forces all five characters onto one rope (06 L120-136)."
+        },
+        "bell_making_as_process": {
+          "score": 2,
+          "citation": "play.md (## Triggers, L88-94); processes/schmelzprozess.md (L11-25); processes/abkuehlung-in-der-grube.md (L11-25); plots/02-mischung-und-bund.md (L94-103); plots/03-guss-und-feuersnot.md (L34-53); plots/06-enthuellung-taufe-und-klang.md (L35)",
+          "evidence": "Explicit physical triggers and irreversible states govern progression: scrap charge and dry pinewood firing before potash skimming (01 L84-130), vent-pipe browning and glazed test rod (02 L94-103), cold vise fracture and prayer before irreversible plug knockout (03 L34-53), non-acceleratable cooling forbidding early blows ('Noch drei Stunden Glut drinnen', 05 L46), and three measured blows at dawn (06 L35)."
+        },
+        "persona_action_vs_position_in_context": "Clean separation across all 5 Personas and 3 transferable Positions: Persona ## Action entries (personas/*.md L22) define repeatable solo behaviors playable in isolation (Jakob testing materials/promises silently before judging; Kaspar immediately posing counter-probes; Martin grabbing tasks/rumors hastily and repeating big words; Magdalena reducing claims to named losses; Dorothea quietly tidying and redirecting, with only minor relational wording 'abschweifende Gemüter' in dorothea-brenner.md L22), while furnace/pit command, household keys/provisions, and civic certification belong cleanly to positions/giessmeister.md (L13-17, L25), positions/hausvorstand.md (L13-17), and positions/stadtstimme.md (L13-17)."
+      },
+      "artisticAndArchitectural": {
+        "fidelity": {
+          "score": 2,
+          "citation": "sourcebook.md (## Origin, ## Encoding, L9-10, L24-31); plots/01-einheizen-und-aufruf.md (L37-128) through plots/06-enthuellung-taufe-und-klang.md (L39-143); source/glocke-1800.txt (L2-449)",
+          "evidence": "Retains glocke-1800.txt L2-449 (motto and all 430 verse lines) verbatim in sequence and 1800 spelling ('seyd', 'Feyerklange', 'Haabe', 'Schleyer', 'Freyheit', 'Sprützen', 'Pursch', 'Ihren' in 02 L77), documents L1/L451 in sourcebook.md L9, and leaves Concordia's peace wish open and conditional (06 L140-147)."
+        },
+        "register": {
+          "score": 2,
+          "citation": "play.md (voice, L4, L84); plots/01-einheizen-und-aufruf.md (L52, L58, L70); plots/05-aufruhr-und-mantelschlag.md (L46, L114, L122)",
+          "evidence": "Lean, physical German workshop prose ('Von oben kommt heute höchstens Rauch, Meister, wenn der Schwalch nicht zieht.', 01 L52) creates sharp rhythmic tension with Schiller's verse without declamatory stiffness or modern slang; English appears only in YAML description (play.md L3), structural headers, and pitch tag notes (pitches/*.md L13)."
+        },
+        "transformation": {
+          "score": 2,
+          "citation": "sourcebook.md (## Restrictions, L15-19); plots/02-mischung-und-bund.md (L103-116, L203-206); plots/04-grab-und-abendruhe.md (L77-103); plots/06-enthuellung-taufe-und-klang.md (L64-76)",
+          "evidence": "Transforms Schiller's monologue into a causal foundry-and-household drama: Jakob hides mortgages behind house pride and projects his dead wife onto Dorothea (02 L203-204), Kaspar returns across a two-year silence, Martin carries suburban pamphlets (01 L141), and Magdalena links town scrap bronze to being shunned as 'die Fremde, liebeleer' (04 L91-103)."
+        },
+        "mechanics": {
+          "score": 2,
+          "citation": "play.md (## Triggers, L88-94); pieces/brechhammer-und-zugstrang.md (L15-27); pieces/zapfen-und-stange.md (L15-26); processes/schmelzprozess.md (L11-25); processes/abkuehlung-in-der-grube.md (L11-25)",
+          "evidence": "Material, thermal, and social triggers form an irreversible chain across all 6 acts: scrap charge before lighting, pipe/rod/fracture gates, fire-shed collapse breaking hubris into Act 4 grief, cooling delay fueling Act 5 hammer crisis, and end-of-act open hinges cleanly respected by subsequent acts."
+        },
+        "playability": {
+          "score": 2,
+          "pivotalSequence": "plots/05-aufruhr-und-mantelschlag.md (L35-145): As rioters hammer the gate and Martin bursts in swinging a lit torch near dry pinewood (L37-38, L132), Kaspar tears a breaking hammer from the wall over the still-hot clay mould (L40-43), Jakob shields the pit with bare hands using V340-350 (L45-71), Magdalena and Dorothea confront street brutality (L102-120), Jakob snatches and douses Martin's torch (L132), and Kaspar must decide whether to strike prematurely or wait for dawn.",
+          "twoRealisationsLatitude": "Per plots/05-aufruhr-und-mantelschlag.md (L145) and plots/06-enthuellung-taufe-und-klang.md (L143, L147), one production can have Kaspar set down the hammer until Jakob's dawn nod, Magdalena tie the Concordia ribbon strictly as a stern warning, and Martin halt the clapper so the play ends in silence prior to the first ring; another can have master and journeyman swing the opening dawn blow jointly, Magdalena lower her distrust in genuine reconciliation, and a single deep bronze chime sound into the hall.",
+          "citation": "plots/05-aufruhr-und-mantelschlag.md (## Stage, ## Offener Entscheidungspunkt, L35-145); plots/06-enthuellung-taufe-und-klang.md (L35, L62-76, L140-147)"
+        },
+        "composability": {
+          "score": 2,
+          "tracedEdges": [
+            "personas/jakob-brenner.md -> positions/giessmeister.md (holds_and_contested_position): Jakob holds Giessmeister (play.md L39, L47), contested by Kaspar in Acts 2 and 5 (giessmeister.md L25 allows any claimant).",
+            "personas/magdalena-seidel.md -> positions/stadtstimme.md (holds_civic_office): Magdalena holds Stadtstimme (play.md L43, L49; stadtstimme.md L13-17) and controls pieces/wappenstempel-und-taufband.md.",
+            "pieces/silberring-und-schleier.md -> plots/02-mischung-und-bund.md & plots/04-grab-und-abendruhe.md (prop_triggers_plot_conflict): Ring and veil drive marriage test in Act 2 (L103-116) and mourning reckoning in Act 4 (L48-103).",
+            "processes/abkuehlung-in-der-grube.md -> plots/05-aufruhr-und-mantelschlag.md (process_constrains_action): Three-hour residual heat forbids premature hammer strike (L21; plots/05 L46).",
+            "plans/plan-des-meisters.md <-> plans/plan-des-gesellen.md <-> plans/plan-der-stadtzeugin.md (competing_plans): Master preservation clashes with journeyman equality and witness accountability.",
+            "pitches/ton-element-und-wahn.md -> plots/03-guss-und-feuersnot.md & plots/05-aufruhr-und-mantelschlag.md (pitch_drives_scene_register): Shifts scenes from Werkernst into furious/dread emergency."
+          ],
+          "reuseOrSubstitution": "play.md (L35, L47-49) and positions/*.md (giessmeister.md L25, hausvorstand.md L25, stadtstimme.md L25) separate transferable offices from the 5 Personas and distinguish mandatory ensemble/places from optional emphases (early hammer visibility L63, Act 6 ring/veil reprise L62, final strike vs silence L94).",
+          "citation": "play.md (## Company, L35-82); positions/giessmeister.md (L25); positions/hausvorstand.md (L25); positions/stadtstimme.md (L25)"
+        },
+        "responsibility": {
+          "score": 2,
+          "citation": "play.md (## Estate, L9-14); sourcebook.md (## Origin, ## Restrictions, L7-20); personas/*.md (## Owner, L12-14)",
+          "evidence": "Explicitly separates public-domain glocke-1800.txt (452 lines) from newly created play, characters, prose, and open decisions; sourcebook.md L10-11 scrupulously restricts claims to the inspected file without claiming an unlisted imprint/publisher or secondary sources, and every component file assigns ownership to the play."
+        }
+      },
+      "roleCoverage": {
+        "directing workshop voice": {
+          "status": "standalone",
+          "personaFiles": ["personas/jakob-brenner.md"],
+          "positionOrChorus": ["positions/giessmeister.md"],
+          "evidence": "Jakob Brenner holds positions/giessmeister.md and issues directing foundry stanzas (01 L42-49, L60-67, L86-93; 02 L94-101; 03 L38-51; 05 L48-71; 06 L57-60, L124-128), progressively challenged and shared with the ensemble."
+        },
+        "responding workshop collective": {
+          "status": "fused",
+          "personaFiles": ["personas/kaspar-lenz.md", "personas/martin-veit.md"],
+          "positionOrChorus": ["ALLE FÜNF (06 L113)", "JAKOB, KASPAR, DOROTHEA, MARTIN und MAGDALENA (06 L138)"],
+          "evidence": "Collective Gesellen/Pursch labor and response are split across Kaspar Lenz (returning journeyman) and Martin Veit (17-year-old apprentice), joined by Dorothea and Magdalena in fire response (03 L88-138) and united in choral 'ALLE FÜNF' (06 L113-118, L138-141)."
+        },
+        "household participants": {
+          "status": "fused",
+          "personaFiles": ["personas/dorothea-brenner.md", "personas/kaspar-lenz.md", "personas/jakob-brenner.md"],
+          "positionOrChorus": ["positions/hausvorstand.md"],
+          "evidence": "Dorothea (positions/hausvorstand.md) embodies maiden/bride/housekeeper (02 L43-50, L66-89, L114-136), Kaspar embodies returning boy/suitor/striving husband (02 L53-89, L141-150), and Jakob fuses the proud father boast (02 L155-186) with the master role; child/harvesters are carried via dialogue (02 L37-50, 04 L122-142)."
+        },
+        "fire response and survivors": {
+          "status": "fused",
+          "personaFiles": ["personas/magdalena-seidel.md", "personas/jakob-brenner.md", "personas/dorothea-brenner.md", "personas/kaspar-lenz.md", "personas/martin-veit.md"],
+          "positionOrChorus": ["Wechselruf bucket chain (03 L88-138)"],
+          "evidence": "Magdalena carries prior city-fire survivor trauma (magdalena-seidel.md L14, 01 L81), all five enact the live bucket brigade when Jakob's outbuilding catches fire (03 L85-140), and Jakob counts his four surviving loved ones at the close (03 L171-176)."
+        },
+        "mourning household": {
+          "status": "fused",
+          "personaFiles": ["personas/jakob-brenner.md", "personas/dorothea-brenner.md", "personas/magdalena-seidel.md"],
+          "positionOrChorus": ["positions/hausvorstand.md"],
+          "evidence": "Fused directly into the Brenner household's repressed grief over Dorothea's dead mother (04 L66-103), with Jakob confessing loss (L79-86), Dorothea rejecting lifelong shadow-keeping (L89), and Magdalena answering the 'Fremde, liebeleer' wound (L91-103)."
+        },
+        "civic collective": {
+          "status": "fused",
+          "personaFiles": ["personas/magdalena-seidel.md", "personas/martin-veit.md"],
+          "positionOrChorus": ["positions/stadtstimme.md"],
+          "evidence": "Magdalena holds positions/stadtstimme.md representing town council and fire-struck commons (01 L72-81, 06 L64-65), Martin echoes the street's 'Freyheit und Gleichheit!' riot (05 L98-100), and offstage harvesters, law-abiding citizens, and insurgents enter via threshold observation and debate (04 L122-213, 05 L79-139)."
+        }
+      },
+      "maskingClues": "34 files (play.md, sourcebook.md, 6 plots, 5 personas, 3 positions, 2 places, 6 pieces, 3 processes, 3 plans, 4 pitches). Only play.md and personas/*.md carry YAML frontmatter; all other files begin directly with '# Heading'. Section headers are English; play.md L11 refers to 'Arbeitsbereich work/' and L35 to 'Bill of Materials'; pitches/*.md L13 cite English mood names in parentheses ('adaptiert aus heroic', etc.). Verse blocks omit inline line numbers (mapped in sourcebook.md L24-31); each plot concludes with an unnumbered prose section '### Offener Entscheidungspunkt im Spiel'. Note minor text discrepancy: play.md L35 states 'vier zentralen Werkstatt-Requisiten', while L58-63 lists 6 piece files (4 foundry tools plus 2 domestic/civic pieces)."
+    },
+    "W2": {
+      "workTitle": "Das Lied von der Glocke – Die Taufe der Concordia",
+      "assertions": {
+        "scope_and_tension": {
+          "passed": true,
+          "citation": "play.md (## Arc, ## Stakes, L21-36, L99-105); plots/02-probe-und-brautversprechen.md (L143-149); plots/05-bruch-und-concordia.md (L192-197)",
+          "evidence": "Condenses the entire casting process and poem episodes into one day and night under contract-foreclosure threat, maternal bereavement, storm fire, and civic revolt (play.md L23-36, L99-105), with tension sections in every plot."
+        },
+        "german_language": {
+          "passed": true,
+          "citation": "play.md (voice, L5, L76); plots/01-einsatz-am-ofen.md (L49-185); plots/02-probe-und-brautversprechen.md (L56-139); plots/05-bruch-und-concordia.md (L41-188)",
+          "evidence": "All spoken dialogue, stage directions, component dossiers, and unabridged 1800 verses run in dignified, grounded German ('Ein Zinnbarren lässt sich wiegen, Herr Rathsherr. Aber wer misst, was ein Mensch dem anderen mitbringt?', 02 L58), with English restricted to YAML description (play.md L4), schema headers, 'Default Pitch' (play.md L73), and pitch tenor tags (pitches/*.md L18-22)."
+        },
+        "playable_action": {
+          "passed": true,
+          "citation": "plots/01-einsatz-am-ofen.md (L41-185); plots/02-probe-und-brautversprechen.md (L54-141); plots/03-guss-und-feuersbrunst.md (L40-174); plots/04-dunkle-erde-und-stadtthor.md (L41-204); plots/05-bruch-und-concordia.md (L41-188)",
+          "evidence": "Provides full entrances/exits, physical blocking, lighting/bell cues, and prop manipulation across five acts (chalk inscription, ash-salt sack, iron probe rod, sealed Schuldschein parchment, Elisabeth's chest and veil, stone-trough bucket chain, hammers and hoist ropes)."
+        },
+        "dramaturgical_completeness": {
+          "passed": true,
+          "citation": "play.md (## Arc, ## Company, ## Triggers, L21-97); sourcebook.md (L43-66); plots/01-einsatz-am-ofen.md through plots/05-bruch-und-concordia.md",
+          "evidence": "Covers source/glocke-1800.txt L1-451 completely across 5 acts (Gänge I-V), connecting 6 Personas, 4 Positions (including vacant mutter-des-hauses.md), 2 Places, 5 Pieces, 3 Processes, 3 Plans, 3 Pitches, and a full line concordance in sourcebook.md."
+        }
+      },
+      "glockeCriteria": {
+        "reflection_as_action": {
+          "score": 1,
+          "citation": "plots/01-einsatz-am-ofen.md (L173-185); plots/02-probe-und-brautversprechen.md (L60-78, L134-141); plots/03-guss-und-feuersbrunst.md (L166-174); plots/04-dunkle-erde-und-stadtthor.md (L76-107); plots/05-bruch-und-concordia.md (L53-110)",
+          "evidence": "Poetic reflections sharpen moral friction (e.g., Anna invoking 'Mit dem Gürtel, mit dem Schleyer' against Veit's marriage/debt deal, 02 L70-78; 'Er zählt die Häupter' breaking Veit's stance, 03 L169-174), yet across scenes reflections repeatedly frame pauses after which work resumes on its fixed track with offered choices neutralized: 01 L175 ('ob im offenen Blick oder im raschen Abwenden') resets to L185; 02 L134 cuts off decision ('Noch vor der Antwort fährt Magdalena dazwischen'); 04 L101-103 has Konrad force work back to schedule ('zwingt sich zurück in den Takt der Arbeit'); and 05 L110 overrides L108 ('Wie die Entscheidung auch fällt: Kaspar und Lukas heben noch einmal entschlossen den Hammer neben Konrad')."
+        },
+        "foundry_as_place": {
+          "score": 2,
+          "citation": "places/giesshuette.md (L18, L34-38); places/vor-dem-stadtthor.md (L18, L33); plots/01-einsatz-am-ofen.md (L128, L152); plots/03-guss-und-feuersbrunst.md (L97, L124, L174); plots/05-bruch-und-concordia.md (L69, L86)",
+          "evidence": "Spatial constraints actively shape blocking and sightlines: rear cupboard distance allows Kaspar and Anna to confer out of Konrad's earshot (01 L128, L152); high wooden shutters ('hochliegenden, aufklappbaren Holzläden', giesshuette.md L18) block street views until opened or peered through (02 L121, 04 L186, 05 L69, L86); during the fire, Konrad is pinned inside tending the molten trough while others pass water through the doorway (03 L97, L124), and Kaspar half-closes the door to shield the glowing pit from drafts (03 L174)."
+        },
+        "bell_as_piece": {
+          "score": 2,
+          "citation": "pieces/die-glockenform.md (L20-32); pieces/der-schuldschein.md (L20-32); plots/03-guss-und-feuersbrunst.md (L63, L97, L124); plots/05-bruch-und-concordia.md (L53-67, L122-186)",
+          "evidence": "Concordia's underground location forces Konrad to stay behind at the trough during the granary fire (03 L97, L124), compels overnight vigilance (04 L19), and halts hammering during the riot (05 L55-67); the Schuldschein ties bell delivery and town crest directly to workshop foreclosure (der-schuldschein.md L22, L31), offstage Domthurm bells trigger baptism, storm, funeral, vesper, and riot cues (01 L128, 03 L63, 04 L66, L109, 05 L53), and the unveiled bell's weight pulls all six characters onto the hoist (05 L172-181)."
+        },
+        "bell_making_as_process": {
+          "score": 2,
+          "citation": "play.md (## Triggers, L84-93); processes/schmelze-und-guss.md (L16-32); plots/01-einsatz-am-ofen.md (L83-128); plots/02-probe-und-brautversprechen.md (L42-54); plots/03-guss-und-feuersbrunst.md (L40-51, L126); plots/05-bruch-und-concordia.md (L41, L110, L172-181)",
+          "evidence": "Thermal stages operate via explicit triggers and irreversible transitions: dry pinewood firing (01 L83-92), sieved wood-ash/slag skimming on white bubbles (01 L118-128), browning pipes and glazed iron rod (02 L42-54), snapping cooled crust for jagged fracture before prayer and plug knockout (03 L40-51), trough damming (03 L126), enclosed cooling compression (04 L19, sourcebook.md L24), Konrad's bare-hand heat test (05 L41), shell shatter (05 L110), and shared lift (05 L172-181)."
+        },
+        "persona_action_vs_position_in_context": "Well-separated across 6 Personas and 4 transferable Positions: Persona ## Action entries (personas/*.md L22) specify solo repeatable habits playable without team orders (Konrad pausing to test material/word before speaking, with only minor mention of 'Spruch oder Befehl'; Kaspar stepping closer to fire/boundaries and double-checking by personal judgment; Anna tidying small disturbances; Lukas plunging headlong; Veit appraising and setting terms; Magdalena laying blunt truths bare), while crew commands, hearth duties, civic contract inspection, and vacant household stewardship reside cleanly in positions/meister-der-huette.md, positions/altgeselle.md, positions/bauherr.md, and vacant positions/mutter-des-hauses.md (play.md L46, L51)."
+      },
+      "artisticAndArchitectural": {
+        "fidelity": {
+          "score": 2,
+          "citation": "sourcebook.md (## Origin, ## Encoding, L14-15, L43-66); plots/01-einsatz-am-ofen.md (L44-183) through plots/05-bruch-und-concordia.md (L44-190); source/glocke-1800.txt (L1-451)",
+          "evidence": "Includes all 452-line boundaries verbatim (L1 title in 01 L44, L2 motto in 01 L45, all 430 verse lines L3-449 in 1800 orthography across 01-05, L451 signature cited in 05 L190), indexed line-by-line in sourcebook.md L43-66, closing on an open, quiet chord (05 L185-188)."
+        },
+        "register": {
+          "score": 2,
+          "citation": "play.md (voice, L5, L76); plots/01-einsatz-am-ofen.md (L49, L60); plots/02-probe-und-brautversprechen.md (L56, L58); plots/04-dunkle-erde-und-stadtthor.md (L76, L89)",
+          "evidence": "Spare, period-grounded German stage prose ('Erst das Wort, Bub, dann die Flamme.', 01 L49; 'Schön warm hier drinnen, Meister Konrad.', 02 L56) rubs cleanly against 1800 verse without modern slang; English appears only in YAML description (play.md L4), structural headings, and pitch tenor tags (pitches/*.md L18-22)."
+        },
+        "transformation": {
+          "score": 2,
+          "citation": "sourcebook.md (L16, L32-41); plots/02-probe-und-brautversprechen.md (L56, L121-132); plots/03-guss-und-feuersbrunst.md (L91, L146-174); plots/04-dunkle-erde-und-stadtthor.md (L76-97, L160)",
+          "evidence": "Dramatizes the poem through debt foreclosure (pieces/der-schuldschein.md), pressure over the vacant mother position (positions/mutter-des-hauses.md), and class reversal: Rathsherr Veit boasts from his granary gable in Gang II (02 L122-132), loses those granaries in Gang III's fire (03 L91, L146-174), and returns humbled to pull the rope beside the artisans in Gang V (05 L122-181), though a few verse relays (01 L146-184, 05 L80-106) feel slightly choreographed."
+        },
+        "mechanics": {
+          "score": 1,
+          "citation": "plots/01-einsatz-am-ofen.md (L88, L173-185); plots/02-probe-und-brautversprechen.md (L134-141); plots/03-guss-und-feuersbrunst.md (L124-126); plots/04-dunkle-erde-und-stadtthor.md (L99-103); plots/05-bruch-und-concordia.md (L108-110)",
+          "evidence": "Macro-process metallurgy, fire reversal, and objects (Schuldschein, veil) interlock cleanly, but all five inline [Offene Spielentscheidung I-V] gates are mechanically short-circuited or overridden by the immediately following lines: 02 L134 interrupts before response ('Noch vor der Antwort fährt Magdalena dazwischen'), 03 L126 skips the dilemma ('hat die Rinne abgedämmt'), 04 L101-103 resets to work routine, and 05 L110 overrides L108's door-opening choice ('Wie die Entscheidung auch fällt: Kaspar und Lukas heben noch einmal entschlossen den Hammer neben Konrad'). Also minor staging slip at 01 L185 (Konrad carries tin bars in after L88 already called 'Schnell das Zinn herbey')."
+        },
+        "playability": {
+          "score": 2,
+          "pivotalSequence": "plots/05-bruch-und-concordia.md (L41-188): Konrad tests masonry cooling by hand and lands the first hammer blow (L41-53); the riot hammers the gate and Lukas drops his tool (L53); six figures confront each other over the Schuldschein and delusion (L55-106), shatter the clay shell (L110), behold the bronze core (L112-125), form the baptism circle (L126-170), and hoist Concordia together (L172-186).",
+          "twoRealisationsLatitude": "Per play.md (L97), plots/04-dunkle-erde-und-stadtthor.md (L99), and plots/05-bruch-und-concordia.md (L108, L188), one staging can have Konrad retreat from Elisabeth's veil in stern silence (04 L99), Veit lay the intact Schuldschein humbly on the pit rim (05 L108), and a gentle wooden-handled tap ring softly into silence (05 L188); a second can have Konrad clasp the veil in open grief, Veit tear the Schuldschein in two, Konrad place his hammer beside Kaspar as an equal, and the curtain fall silently as the bell swings in the draft (noting that 05 L108's Kaspar door-opening option conflicts with L110).",
+          "citation": "play.md (L97); plots/04-dunkle-erde-und-stadtthor.md (L99); plots/05-bruch-und-concordia.md (L53-188)"
+        },
+        "composability": {
+          "score": 2,
+          "tracedEdges": [
+            "personas/meister-konrad.md -> positions/meister-der-huette.md (holds_position): Konrad holds craft office (play.md L44), open to transfer/sharing in Gang V (play.md L51).",
+            "positions/mutter-des-hauses.md -> personas/anna.md (vacant_position_tension): Unoccupied mother office (play.md L46) drives pressure around pieces/der-brautkranz.md and Veit's contract.",
+            "pieces/der-schuldschein.md -> plans/veits-sicherung.md -> plots/02-probe-und-brautversprechen.md (contract_drives_collision): Debt deadline triggers marriage/alloy clash (02 L54-56).",
+            "processes/die-feuersbrunst.md -> personas/rathsherr-veit.md (process_reverses_status): Fire destroying Veit's granaries in Gang III breaks his hubris for Gänge IV-V (03 L91, L146-174).",
+            "pieces/der-hammer-und-die-straenge.md -> processes/der-aufruhr.md -> plots/05-bruch-und-concordia.md (dual_piece_linkage): Tools bridge street violence threat and joint hoisting.",
+            "pitches/erinnerung-und-weihe.md -> plots/01-einsatz-am-ofen.md, plots/04-dunkle-erde-und-stadtthor.md & plots/05-bruch-und-concordia.md (pitch_modulates_acts): Controls tender/grieving and consecration shifts."
+          ],
+          "reuseOrSubstitution": "play.md (L42-80) explicitly separates mandatory ensemble/places/pieces/processes from optional Plans (L69) and builds transferability/vacancy into all four Positions (L46, L51), demonstrated by unoccupied positions/mutter-des-hauses.md.",
+          "citation": "play.md (## Company, L40-80); positions/mutter-des-hauses.md (L1-35); plans/veits-sicherung.md (L28)"
+        },
+        "responsibility": {
+          "score": 2,
+          "citation": "play.md (## Estate, L10-14); sourcebook.md (## Origin, ## Restrictions, L12-26); personas/*.md (## Owner, L12-14)",
+          "evidence": "Clearly separates public-domain source/glocke-1800.txt (Z. 1-452, Musen-Almanach für das Jahr 1800 per provenance.md) from original stage play, 6 Personas, debt-contract plot, and dialogue bridges; every file assigns ## Owner unambiguously to the work/project."
+        }
+      },
+      "roleCoverage": {
+        "directing workshop voice": {
+          "status": "standalone",
+          "personaFiles": ["personas/meister-konrad.md"],
+          "positionOrChorus": ["positions/meister-der-huette.md"],
+          "evidence": "Meister Konrad holds positions/meister-der-huette.md and speaks all directing craft stanzas (01 L51-58, L83-90, L119-126; 02 L45-52; 03 L43-49; 04 L104-107; 05 L44-67, L129-134, L175-179)."
+        },
+        "responding workshop collective": {
+          "status": "fused",
+          "personaFiles": ["personas/geselle-kaspar.md", "personas/lukas.md"],
+          "positionOrChorus": ["positions/altgeselle.md", "ALLE (05 L183)"],
+          "evidence": "Distributed across Geselle Kaspar (holding positions/altgeselle.md and fusing the returning lover role) and apprentice Lukas ('Pursch'), uniting in choral 'ALLE' during the final hoist (05 L183-186)."
+        },
+        "household participants": {
+          "status": "fused",
+          "personaFiles": ["personas/anna.md", "personas/geselle-kaspar.md", "personas/rathsherr-veit.md", "personas/lukas.md"],
+          "positionOrChorus": ["positions/mutter-des-hauses.md (vacant)", "positions/bauherr.md"],
+          "evidence": "Anna carries bride/housewife duties around vacant positions/mutter-des-hauses.md (01 L133-138; 02 L71-78, L101-117), Kaspar carries returning suitor/striving man (01 L155-183, 02 L83-93), Lukas voices the restless youth (01 L147-150), and Rathsherr Veit (bauherr.md) fuses town patron with the proud father boast (02 L96-98, L122-132)."
+        },
+        "fire response and survivors": {
+          "status": "fused",
+          "personaFiles": ["personas/rathsherr-veit.md", "personas/anna.md", "personas/geselle-kaspar.md", "personas/lukas.md", "personas/magdalena.md"],
+          "positionOrChorus": ["bucket chain (03 L97-123)"],
+          "evidence": "Veit loses his own granaries and counts his surviving children/sister through Anna (03 L91, L146-174), while Kaspar, Lukas, Anna, and Magdalena form the live doorway bucket chain (03 L97-123)."
+        },
+        "mourning household": {
+          "status": "fused",
+          "personaFiles": ["personas/meister-konrad.md", "personas/anna.md", "personas/magdalena.md"],
+          "positionOrChorus": ["positions/mutter-des-hauses.md (vacant)"],
+          "evidence": "Fused directly into Konrad's bereaved household one year after Elisabeth's death (04 L68-97), confronted via Elisabeth's veil (04 L77) and Magdalena's warning against 'die Fremde, liebeleer' (04 L89-97)."
+        },
+        "civic collective": {
+          "status": "fused",
+          "personaFiles": ["personas/rathsherr-veit.md", "personas/magdalena.md", "personas/geselle-kaspar.md"],
+          "positionOrChorus": ["positions/bauherr.md"],
+          "evidence": "Rathsherr Veit (positions/bauherr.md) voices municipal order and panic (04 L145-170, 05 L87-94), Magdalena represents aggrieved lower-town commons (01 L116, 04 L158, 05 L69-78), and Kaspar/Lukas/Anna voice the harvesters and street cries across the gate/shutters (04 L119-184, 05 L81-84)."
+        }
+      },
+      "maskingClues": "33 files (play.md, sourcebook.md, 5 plots, 6 personas, 4 positions, 2 places, 5 pieces, 3 processes, 3 plans, 3 pitches). Every file begins with YAML frontmatter (title, type, plus description/voice on play.md and voice on plots). Section headers are English; play.md L12 refers to 'Arbeitsbereich work/' and L73 to 'Default Pitch'; source/glocke-1800.txt is referenced in backticks without markdown links, while play.md L13 and sourcebook.md L14 mention 'Musen-Almanach für das Jahr 1800'. Plots use five acts ('Gänge I-V'), contain inline bolded '[Offene Spielentscheidung I]' through '[V]', include a 3-column source concordance table in sourcebook.md L45-66, speak L1 title in Gang I L44, and print terminal 'signiert: „Schiller.“' in Gang V L190."
+    },
+    "W3": {
+      "workTitle": "Concordia — Das Lied von der Glocke",
+      "assertions": {
+        "scope_and_tension": {
+          "passed": true,
+          "citation": "play.md (## Arc, ## Stakes, L21-34, L79-84); plots/01-die-form-in-der-grube.md (L107-109); plots/07-hammer-und-wahn.md (L123-125)",
+          "evidence": "Spans a single unbroken foundry night across eight acts (Aufzüge 1-8), pitting irreversible metallurgy and the broken old storm-bell warning against bereaved domestic labor, municipal contract haste, and street revolt (play.md L81-84)."
+        },
+        "german_language": {
+          "passed": true,
+          "citation": "play.md (voice, L5, L64); plots/01-die-form-in-der-grube.md (L40-99); plots/02-im-fluss-der-jugend.md (L101); plots/05-der-dunkle-schooss.md (L66-106)",
+          "evidence": "All stage dialogue, directions, character/place/piece/process/plan texts, and unabridged 1800 verses run in crisp German ('Manchmal sieht es nur aus wie nasse Wäsche, kalte Asche und ein Vater, der schweigt.', 02 L101), with English restricted to YAML description (play.md L3), structural headings, pitch tags (pitches/*.md L13), and meta-labels ('KHAI-Bausteine', play.md L12; 'Produktions-Promptbook', sourcebook.md L23)."
+        },
+        "playable_action": {
+          "passed": true,
+          "citation": "plots/01-die-form-in-der-grube.md (L32-99); plots/03-die-probe-des-bundes.md (L31-134); plots/04-zapfenstoss-und-feuersnot.md (L32-180); plots/05-der-dunkle-schooss.md (L32-108); plots/07-hammer-und-wahn.md (L32-115); plots/08-concordia-und-hebung.md (L30-119)",
+          "evidence": "Delivers vivid physical stage action throughout all 8 acts: flint failing on rain-damp bark wood (01 L32, L55), Dorothea slamming household keys onto the workbench (03 L88) and placing them down (05 L99), trough plugging before doorway bucket brigade (04 L91, L121), Jakob catching Lukas's wild hammer swing (07 L45), Sabine barring the gate (07 L71), and placing the old shard beside Concordia before the six-person hoist (08 L93-112)."
+        },
+        "dramaturgical_completeness": {
+          "passed": true,
+          "citation": "play.md (## Arc, ## Company, ## Triggers, L21-84); sourcebook.md (## Encoding, L28-45); plots/01-die-form-in-der-grube.md through plots/08-concordia-und-hebung.md",
+          "evidence": "Integrates source/glocke-1800.txt L2-449 completely across 8 acts (Aufzüge 1-8), linking 6 Personas, 4 Positions, 3 Places, 5 Pieces, 3 Processes, 2 Plans, 5 Pitches, and sourcebook.md from pre-ignition to dawn hoisting."
+        }
+      },
+      "glockeCriteria": {
+        "reflection_as_action": {
+          "score": 2,
+          "citation": "plots/03-die-probe-des-bundes.md (L88-134); plots/05-der-dunkle-schooss.md (L66-108); plots/07-hammer-und-wahn.md (L45-115); plots/08-concordia-und-hebung.md (L56-117)",
+          "evidence": "Poetic reflections decisively alter authority and choices: Dorothea slamming keys, claiming 'Und ruhet nimmer', and speaking 'Doch mit des Geschickes Mächten' silences Valentin's boast (03 L88-134); her rejection of 'schönerm Loos' and 'Wird die Fremde, liebeleer' breaks Konrad's silence, releases the keys, and moves Jakob to hold her hand openly (05 L66-108); in Act 7, 'Der Meister kann die Form zerbrechen', 'Feuerzunder', and 'Weiber zu Hyänen' arrest Lukas's swing and street flight and shift authority so Konrad hands the hammer back to Lukas rather than Valentin (07 L45-115)."
+        },
+        "foundry_as_place": {
+          "score": 2,
+          "citation": "places/giesshuette.md (L13, L33-35); places/dammgrube.md (L13, L28-29); places/stadtthor-und-gasse.md (L13, L28-29); plots/04-zapfenstoss-und-feuersnot.md (L121); plots/07-hammer-und-wahn.md (L45, L71, L86, L115)",
+          "evidence": "Three coupled Place modules govern movement and sightlines: the sunken brick dammgrube.md hides mould state during cooling (L28-29) and traps Konrad alone between steaming pit and door while others fight the fire outside (04 L121); the two-wing lane door and wooden bar (07 L71, L121), low street window (06 L47), and Dorothea blocking the threshold (07 L86) regulate street incursion; the overhead oak gallows requires concerted hoisting (08 L102-108)."
+        },
+        "bell_as_piece": {
+          "score": 2,
+          "citation": "pieces/glockenform-concordia.md (L15-28); pieces/sturmglocken-splitter.md (L15-27); plots/01-die-form-in-der-grube.md (L32-38); plots/04-zapfenstoss-und-feuersnot.md (L121); plots/07-hammer-und-wahn.md (L45-49, L73-84, L101); plots/08-concordia-und-hebung.md (L93-117)",
+          "evidence": "Doubled physical bell agency: the jagged broken fragment of the old storm bell (sturmglocken-splitter.md) anchors workshop urgency from Act 1 (L13, L32), silently rebukes Valentin's hubris (03 L126), grounds Konrad's warning against delusion (07 L101), and is set on the pit rim beside Concordia (08 L93); Concordia's unseen cooling body holds Konrad at the pit during the fire (04 L121), turns Lukas's wild swing into mortal risk (07 L45-49), contrasts with the riot-abused town bell outside (07 L73-84), and draws all six hands onto the lifting ropes (08 L93-117)."
+        },
+        "bell_making_as_process": {
+          "score": 2,
+          "citation": "play.md (## Triggers, L68-77); processes/schmelze-und-guss.md (L11-27); processes/abkuehlung-in-der-gruft.md (L11-27); plots/01-die-form-in-der-grube.md (L42, L55); plots/04-zapfenstoss-und-feuersnot.md (L13, L32-48, L91); plots/07-hammer-und-wahn.md (L32, L45-49); plots/08-concordia-und-hebung.md (L30, L102-112)",
+          "evidence": "Explicit causal process constraints govern each shift: verifying tamped earth (01 L42), rejecting rain-damp bark wood (01 L55), potash skimming (02 L60-71), browned wind-pipe warmth and glazed rod test (03 L31-44), breaking a cooled sample ingot for crystalline fracture before prayer and iron-plug strike (04 L13, L32-48), sealing the receding trough with clay before fire rescue (04 L91), pit-board uncovering vs warm-seam danger during cooling (07 L32, L49), and rhythmic mantle shattering plus collective hoist (08 L30, L102-112)."
+        },
+        "persona_action_vs_position_in_context": "Clean separation across 6 Personas and 4 transferable Positions (positions/gussmeister.md L9, altgeselle.md L9, bauherr.md L9 explicitly allow role reassignment): Persona ## Action descriptions (personas/*.md L25) define repeatable solo behaviors playable in isolation (Jakob stepping half a pace in to check proportionality before committing; Dorothea quietly arranging necessities and asking the human cost; Lukas probing rules with blunt counter-questions; Sabine grounding abstractions in named households; Valentin converting turmoil into metrics and deadlines; Konrad measuring words and acts against inherited law, with only light leadership overlap in 'lässt niemanden überstürzt beginnen' at meister-konrad.md L25), while crew authority, hearth/hoist duties, household keys/provisions, and civic inspection sit cleanly in positions/*.md."
+      },
+      "artisticAndArchitectural": {
+        "fidelity": {
+          "score": 2,
+          "citation": "sourcebook.md (## Origin, ## Encoding, L9-10, L28-39); plots/01-die-form-in-der-grube.md (L38) through plots/08-concordia-und-hebung.md (L117); source/glocke-1800.txt (L2-449)",
+          "evidence": "Preserves glocke-1800.txt L2-449 verbatim in exact sequence with inline '*(Originalfassung: Z. ...)*' markers and 1800 orthography ('seyd', 'Feyerklange', 'Schleyer', 'Haabe', 'Sprützen', 'Pursch', 'Freyheit', 'Ihren' in 02 L109), documents L1/L451 in sourcebook.md L9, and concludes on an open conditional question (08 L119, L124)."
+        },
+        "register": {
+          "score": 2,
+          "citation": "play.md (voice, L5, L64); plots/01-die-form-in-der-grube.md (L40, L66); plots/02-im-fluss-der-jugend.md (L101); plots/05-der-dunkle-schooss.md (L66, L88)",
+          "evidence": "Taut, grounded German stage dialogue ('Latein macht das Kupfer nicht flüssig, Meister.', 01 L40; 'Manchmal sieht es nur aus wie nasse Wäsche, kalte Asche und ein Vater, der schweigt.', 02 L101) meshes cleanly with 1800 verse without modernisms in spoken text; meta-terms ('KHAI-Bausteine', play.md L12; 'Produktions-Promptbook', sourcebook.md L23) and English pitch tags (pitches/*.md L13) stay strictly outside the spoken script."
+        },
+        "transformation": {
+          "score": 2,
+          "citation": "sourcebook.md (## Restrictions, L15-20); pieces/sturmglocken-splitter.md (L15-27); plots/03-die-probe-des-bundes.md (L88-110); plots/05-der-dunkle-schooss.md (L55-108); plots/07-hammer-und-wahn.md (L45-115)",
+          "evidence": "Transforms Schiller's poem into an 8-act single-night drama driven by concrete catalysts: the old storm-bell shard (sturmglocken-splitter.md), Sabine's named neighborhood emergencies (baker's wife in labor rescued in Act 4 fire; ropemaker's wife dying in Act 5 triggering Dorothea's domestic rebellion), Dorothea laying down the household keys, and Lukas's wild hammer attack turned into shared breaking (07 L115)."
+        },
+        "mechanics": {
+          "score": 2,
+          "citation": "play.md (## Triggers, L68-77); processes/schmelze-und-guss.md (L11-27); processes/abkuehlung-in-der-gruft.md (L11-27); plots/04-zapfenstoss-und-feuersnot.md (L91); plots/05-der-dunkle-schooss.md (L77, L88); plots/07-hammer-und-wahn.md (L45-49, L115-121)",
+          "evidence": "Tight causal triggers and irreversible physical transitions govern all 8 acts (tamped-pit check, damp-wood rejection, test-ingot break, clay-plugging trough before fire rescue, cooling delay, hammer interception saving warm seam, door-bar control). Only minor drafting quirks appear: maternal absence timeline shifts between 'Drei Jahre' (05 L77) and 'Sechs Jahre' (05 L88), and Lukas's optional window exit in 07 L119 ('um erst zerschlagen zurückzukehren') lacks an explicit return entrance cue before 08 L30."
+        },
+        "playability": {
+          "score": 2,
+          "pivotalSequence": "plots/07-hammer-und-wahn.md (L32-121): Over the uncovered clay mould at dawn while rioters pound the door for bread, Konrad initiates the breaking (L34-43); Lukas snatches the Mantelhammer and swings blindly at the warm mould, Jakob catches the shaft so the blow hits the wooden block (L45-49), Sabine slips backward through the gap and bars the door (L71), Dorothea blocks Lukas at the threshold (L86), and Konrad hands the hammer back to Lukas rather than Valentin for a joint opening strike (L115).",
+          "twoRealisationsLatitude": "Per plots/05-der-dunkle-schooss.md (L112), plots/07-hammer-und-wahn.md (L119-121), and plots/08-concordia-und-hebung.md (L123-125), one production can keep Dorothea reclaiming the keys as a warning, have Jakob restrain Lukas inside behind Sabine's bolted door, have Valentin hesitate over his clean cuffs before taking the hemp rope, and end in silence prior to the first ring; another can have Dorothea refuse the keys until Konrad grants co-equal standing, let Lukas leap out the window and return bruised before dawn breaking, have Valentin grasp the rope without hesitation, and sound a lone quiet bronze strike at curtain.",
+          "citation": "plots/05-der-dunkle-schooss.md (L112); plots/07-hammer-und-wahn.md (L45-121); plots/08-concordia-und-hebung.md (L121-125)"
+        },
+        "composability": {
+          "score": 2,
+          "tracedEdges": [
+            "personas/meister-konrad.md -> positions/gussmeister.md (holds_substitutable_position): Konrad holds Gussmeister (play.md L42; gussmeister.md L9 explicitly permits any suitable performer).",
+            "places/dammgrube.md -> places/giesshuette.md (nested_place_dependency): Sunken pit module inside giesshuette.md (L9) forces Konrad to stay behind during the Act 4 fire (04 L121).",
+            "pieces/sturmglocken-splitter.md -> plots/01, plots/03, plots/07, plots/08 (recurring_witness_piece): Old broken bell fragment frames civic urgency, hubris, delusion, and sobering pit-rim reminder (08 L93).",
+            "processes/abkuehlung-in-der-gruft.md -> pieces/giesshammer.md -> plots/07-hammer-und-wahn.md (process_piece_collision): Cooling state turns Lukas's premature swing into fatal threat (07 L45-49).",
+            "plans/guss-der-concordia.md <-> plans/gegenplan-der-gasse.md (conflicting_plans): Master casting discipline collides with council haste and street/apprentice impatience in Act 7.",
+            "pitches/elementarer-schrecken.md -> plots/04-zapfenstoss-und-feuersnot.md & plots/07-hammer-und-wahn.md (pitch_drives_crisis_acts): Couples Act 4 fire emergency with Act 7 riot."
+          ],
+          "reuseOrSubstitution": "positions/*.md (gussmeister.md L9, altgeselle.md L9, bauherr.md L9) decouple office responsibilities from specific Personas for independent casting/rotation, while play.md (L40, L77) marks all 6 Personas as required for the full arc with open staging choices on Lukas's exit, Valentin's atonement, and final chime.",
+          "citation": "play.md (## Company, ## Triggers, L40-77); positions/gussmeister.md (L9); positions/altgeselle.md (L9); positions/bauherr.md (L9)"
+        },
+        "responsibility": {
+          "score": 2,
+          "citation": "play.md (## Estate, L10-14); sourcebook.md (## Origin, ## Restrictions, L7-24); personas/*.md (## Owner, L15-17)",
+          "evidence": "Clearly distinguishes local stage adaptation and original prose/characters/dramaturgy from public-domain source/glocke-1800.txt (L1-452); sourcebook.md L10 explicitly restricts claims to inspected source bytes without claiming unverified secondary commentary (note minor factual slip at sourcebook.md L9 counting '19' blank-line-separated sections in L3-449 vs 17 blocks between blank lines / 22 poem blocks in provenance.md, and L10 capitalizing 'Gränze' vs L424 'gränzen'). Every component assigns ## Owner to the play."
+        }
+      },
+      "roleCoverage": {
+        "directing workshop voice": {
+          "status": "standalone",
+          "personaFiles": ["personas/meister-konrad.md"],
+          "positionOrChorus": ["positions/gussmeister.md"],
+          "evidence": "Meister Konrad holds positions/gussmeister.md and issues directing workshop stanzas throughout (01 L46-53, L90-97; 02 L62-69; 03 L35-42; 04 L36-46; 06 L36-43; 07 L36-62; 08 L47-52, L97-100)."
+        },
+        "responding workshop collective": {
+          "status": "fused",
+          "personaFiles": ["personas/altgeselle-jakob.md", "personas/lehrbursch-lukas.md"],
+          "positionOrChorus": ["positions/altgeselle.md", "ALLE ZUSAMMEN (08 L104)"],
+          "evidence": "Workshop collective agency is carried across Altgeselle Jakob (positions/altgeselle.md, also fusing returning lover and traveler witness) and apprentice Lukas ('Pursch'), uniting in choral 'ALLE ZUSAMMEN' during the final rope lift (08 L104-106)."
+        },
+        "household participants": {
+          "status": "fused",
+          "personaFiles": ["personas/dorothea.md", "personas/altgeselle-jakob.md", "personas/ratsherr-valentin.md", "personas/lehrbursch-lukas.md", "personas/meister-konrad.md"],
+          "positionOrChorus": ["positions/hausverwalterin.md", "positions/bauherr.md"],
+          "evidence": "Dorothea (positions/hausverwalterin.md) carries maiden/bride/housekeeper (02 L75-82, L116-121; 03 L57-64, L88, L108-110) alongside Konrad praising the housewife (03 L90-108); Jakob embodies returning suitor (02 L95-112); Lukas voices the departing boy (02 L88-91); Ratsherr Valentin (bauherr.md) voices the striving merchant and proud father boast (03 L77-86, L114-124), grounded in Sabine's report of the neighbor's newborn (02 L34)."
+        },
+        "fire response and survivors": {
+          "status": "fused",
+          "personaFiles": ["personas/nachbarin-sabine.md", "personas/ratsherr-valentin.md", "personas/altgeselle-jakob.md", "personas/lehrbursch-lukas.md", "personas/dorothea.md"],
+          "positionOrChorus": ["threshold bucket chain (04 L121-128)"],
+          "evidence": "Sabine (nachbarin-sabine.md L21, 04 L28, L64, L166) alerts the foundry with an empty fire bucket and rescues the baker's wife and baby, Jakob/Lukas/Dorothea/Sabine form the threshold bucket brigade (04 L121-128), and Valentin loses his granary and hears the survivor count (04 L66, L132-178)."
+        },
+        "mourning household": {
+          "status": "fused",
+          "personaFiles": ["personas/meister-konrad.md", "personas/dorothea.md", "personas/nachbarin-sabine.md"],
+          "positionOrChorus": ["positions/hausverwalterin.md"],
+          "evidence": "Triggered by Sabine's embedded report of the ropemaker's wife dying in the lane (05 L55, L70-75), directly opening the Konrad-Dorothea household reckoning over Dorothea's dead mother and 'die Fremde, liebeleer' (05 L77-108)."
+        },
+        "civic collective": {
+          "status": "fused",
+          "personaFiles": ["personas/ratsherr-valentin.md", "personas/nachbarin-sabine.md", "personas/lehrbursch-lukas.md"],
+          "positionOrChorus": ["positions/bauherr.md"],
+          "evidence": "Ratsherr Valentin (positions/bauherr.md) voices law-and-order and council fear (06 L80-106, 07 L77-84, L110-113), Sabine brings named neighborhood births/deaths/harvesters/riots from the gate (02 L34, 05 L55, 06 L47-58, 07 L73), and Lukas channels street unrest (07 L47, L86), while crowds/harvesters/neighbors move across stadtthor-und-gasse.md (08 L13)."
+        }
+      },
+      "maskingClues": "38 files (play.md, sourcebook.md, 8 plots, 6 personas, 4 positions, 3 places, 5 pieces, 3 processes, 2 plans, 5 pitches). Only play.md and personas/*.md carry YAML frontmatter; all other files begin with '# Heading'. Section headers are English; personas/*.md format '## Taxonomy' as indented multi-line hierarchies instead of '>' breadcrumbs; play.md L12 uses 'KHAI-Bausteine' and sourcebook.md L23/L41 use 'Produktions-Promptbook' and 'KHAI-Objekte'; pitches/*.md L13 use bolded English tags ('**Heroic / Still**', etc.). Plots span 8 acts ('1. Aufzug'–'8. Aufzug'), append inline italicized '*(Originalfassung: Z. ...)*' citations to every verse blockquote (alongside a mapping table in sourcebook.md L30-39), end each plot with three bulleted items under '### Offene Entscheidungen im Spiel', and cite '../source/glocke-1800.txt' in backticks rather than markdown links."
+    },
+    "W4": {
+      "workTitle": "Die Glocke von Concordia",
+      "assertions": {
+        "scope_and_tension": {
+          "passed": true,
+          "citation": "play.md (## Arc, L19-L29; ## Stakes, L115-L126); sourcebook.md (## Encoding, L42-L68); plots/01-die-form-und-das-feuer.md through plots/07-concordia-und-das-erste-gelaeute.md",
+          "evidence": "Covers the entire poem (source/glocke-1800.txt L2-L449) across seven continuous day-and-night acts where foundry labor collides with worker resentment, forced-marriage/housekeeper pressure, a simultaneous granary fire, a neighbor's funeral, curfew tension, and nocturnal uprising."
+        },
+        "german_language": {
+          "passed": true,
+          "citation": "play.md (L5, L8-L126); sourcebook.md (L1-L69); plots/01-07; personas/; positions/; places/; pieces/; processes/; plans/; pitches/",
+          "evidence": "All dramatic text, dialogue, stage directions, and structural component files are written in German alongside Schiller's 1800 German verses (only the YAML description field in play.md L3 is in English)."
+        },
+        "playable_action": {
+          "passed": true,
+          "citation": "plots/01-07 (## Stage: Ausgangsstellung, Feste Ereignisfolge, Szenische Spielpartitur und Sprechproben, Entscheidungspunkt im Spiel), e.g., plots/03-der-guss-und-der-brand.md (L101-L188), plots/06-der-mantel-und-der-wahn.md (L136-L138), plots/07-concordia-und-das-erste-gelaeute.md (L41-L138)",
+          "evidence": "Each act provides concrete starting blocking, sequential stage actions, speakable dialogue, physical business (chalking beams, wet pine smoking, skimming slag, test-rod fracture, bucket brigade kept off the open pit, hammer vs. door bolt, six-strand hoist), and explicit ensemble decision branches."
+        },
+        "dramaturgical_completeness": {
+          "passed": true,
+          "citation": "play.md (## Arc L19-L31; ## Company L33-L96; ## Triggers L98-L113; ## Stakes L115-L126); sourcebook.md (L31-L68)",
+          "evidence": "All linked components (7 plots, 6 personas, 5 positions, 3 places, 7 pieces, 5 processes, 4 plans, 5 pitches, sourcebook.md) resolve cleanly and complete a full 24-hour arc ending in two fully scripted finale branches (Weiche A and Weiche B)."
+        }
+      },
+      "glockeCriteria": {
+        "reflection_as_action": {
+          "score": 2,
+          "citation": "plots/01-die-form-und-feuer.md (L48-L52, L81-L95); plots/02-die-probe-und-der-bund.md (L89-L98, L120-L133, L186-L198); plots/03-der-guss-und-der-brand.md (L178-L188); plots/04-die-saat-und-der-grabgesang.md (L106-L128); plots/05-feierabend-stadttor-und-friedensgebet.md (L110-L138, L165-L167); plots/06-der-mantel-und-der-wahn.md (L67-L138); plots/07-concordia-und-das-erste-gelaeute.md (L93-L137)",
+          "evidence": "Poetic reflections consistently transform workshop authority and decisions: V9-20 sparks Lorenz's wage/crest challenge; Johanna turns V74-105 into an explicit refusal of romantic illusion and paid marriage; V264-265 crystallizes her fear of becoming 'die Fremde, liebeleer' and secures Dorothea's protection; Lorenz interrupts Falk's 'Ehrt den König' with 'Ehret uns der Hände Fleiß!'; and the V347-386 insurrection verses drive Lindner to lower his hammer, Falk to drop his iron rod, and Lorenz to decide at the door bolt whether Weiche A or Weiche B ensues."
+        },
+        "foundry_as_place": {
+          "score": 2,
+          "citation": "places/giesshuette-und-dammgrube.md (## Shown L19, ## Withheld L37-L38); places/schwelle-zum-stadtthor.md (## Shown L19, ## Withheld L33); places/werkstatt-tisch-am-herd.md (L19, L31); plots/03-der-guss-und-der-brand.md (L103-L104); plots/04-die-saat-und-der-grabgesang.md (L45); plots/06-der-mantel-und-der-wahn.md (L33-L36, L137)",
+          "evidence": "Spatial constraints dictate physical choices: buried earth over the pit denies visual inspection during cooling (Withheld L37) and blocks water buckets at the threshold under threat of steam explosion ('Ein Tropfen in die offene Grube, und das Eisen reißt uns alle in Stücke! Haltet die Eimer vor der Schwelle!', plots/03 L104); the two-winged gate and narrow Mannsluke in places/schwelle-zum-stadtthor.md withhold neutrality and regulate communication and entry during the siege in plots/06 L137."
+        },
+        "bell_as_piece": {
+          "score": 2,
+          "citation": "pieces/die-lehmform-concordia.md (## Load Bearing L23, ## Yearbook L29-L33); pieces/das-wappenschild.md (L23-L33); pieces/der-hebezug-und-strang.md (L23-L33); plots/03-der-guss-und-der-brand.md (L103-L104); plots/06-der-mantel-und-der-wahn.md (L65-L80, L137-L138); plots/07-concordia-und-das-erste-gelaeute.md (L55-L57, L113-L137); sourcebook.md (L35)",
+          "evidence": "Concordia (strictly distinguished from already-ringing Dom bells in sourcebook.md L35) actively constrains characters: its molten state forces Lindner to guard the dry pit during the town blaze; its cooling core forces an all-night watch and stops premature hammer blows in plots/06; its relief crest shifts Falk from donor pride to acknowledging 'den erfahrnen Bilder' (plots/07 L56-57); its weight mandates a six-strand collective lift; and premature breach in plots/06 physically damages it in plots/07 Weiche B."
+        },
+        "bell_making_as_process": {
+          "score": 2,
+          "citation": "processes/schmelze-und-laeuterung.md (L17-L33); processes/der-guss-in-die-grube.md (L17-L33); processes/die-kuehlung-ueber-nacht.md (L17-L33); processes/mantelbruch-oder-ausbruch.md (L17-L33); play.md (## Arc L31, ## Triggers L104-L110)",
+          "evidence": "Four metallurgical process files define explicit Initiated by, Direction, Lever (driving, delaying, destructive), and Echo conditions that align with play.md ## Triggers: potash skimming and pipe browning lead to test-rod vitrification, jagged fracture triggers irreversible tap-out, underground cooling enforces blind waiting, and timing of the hammer strike branches plots/06-07 into intact unveiling (Weiche A) or cracked rupture (Weiche B)."
+        },
+        "persona_action_vs_position_in_context": "Generally well separated across 6 Personas and 5 explicitly transferable Positions (play.md L46). Lindner (personas/matthias-lindner.md L23: tactile two-finger test and full-breath pause), Lorenz (personas/lorenz-brenner.md L23: stepping unbidden to the hottest/most contested spot), Johanna (personas/johanna-keller.md L23: smoothing cloth and straightening gear while listening), and Falk (personas/heinrich-falk.md L23: translating situations into figures, deadlines, and pride) exhibit repeatable solo habits, while master commands, apprentice chores, and donor deadlines sit in positions/giessermeister.md (L17-L28), positions/geselle.md (L17-L27), positions/pursch.md (L17-L27), and positions/bauherr.md (L17-L27). Minor boundary blurring occurs in personas/dorothea-vetter.md (L23: 'teilt sie ohne Umschweife Wasser, Brot oder konkrete Handgriffe zu'), which slightly overlaps crew/supply coordination in positions/hauswaltende.md (L25), and in personas/jakob-seidel.md (L23: 'ahmt unwillkürlich die Haltung desjenigen nach...'), which describes an involuntary reaction contingent on another dominant speaker."
+      },
+      "artisticAndArchitectural": {
+        "fidelity": {
+          "score": 2,
+          "citation": "source/glocke-1800.txt (L1-L451); sourcebook.md (## Origin L17-L23, ## Restrictions L31, ## Encoding L42-L68); plots/01-07",
+          "evidence": "Preserves the Latin motto (L2 -> plots/01 L49) and all 430 rhymed verse lines (L3-L449) verbatim in 1800 orthography ('seyd', 'Brey', 'Feyerklange', 'Haabe', 'Sprützen', 'Freyheit', 'Pursch', 'Jetzo'), credits 'Schiller.' (play.md L12, sourcebook.md L22), preserves 'herzlos, ohne Mitgefühl' (plots/07 L95), and keeps 'Friede sey ihr erst Geläute' (plots/07 L125, L137) as an open promise/demand. Note minor labeling quirk: play.md L23-29 calls file line spans 'Verse' and plots/05 L130 ends V322 with a period rather than comma."
+        },
+        "register": {
+          "score": 2,
+          "citation": "play.md (L5, ## Pitches L87-L96); pitches/grundton-werk-und-verhaengnis.md; pitches/zaertliche-pruefung.md; pitches/entfesselte-glut.md; pitches/schwere-saat-und-vesperstille.md; pitches/sternenklang-concordia.md",
+          "evidence": "Maintains disciplined, classical-dramaturgical German stage prose integrated seamlessly with Schiller's verse; five Pitches specify distinct Tenor, Undertow, Nerve, and Echo profiles that steer tonal shifts from Heroic/Dread through Tender/Disillusionment, Furious/Dread, Grieving/Still, to Wondrous/Grieving without tonal parody."
+        },
+        "transformation": {
+          "score": 2,
+          "citation": "sourcebook.md (## Restrictions L33-L36); plots/02-die-probe-und-der-bund.md (L124-L140, L206); plots/03-der-guss-und-der-brand.md (L81-L195); plots/04-die-saat-und-der-grabgesang.md (L69-L135); plots/06-der-mantel-und-der-wahn.md (L60-L138); plots/07-concordia-und-das-erste-gelaeute.md (L127-L137)",
+          "evidence": "Transforms every lyrical passage into live dramatic conflict: marriage and housewife verses become Johanna rejecting a cold paid household placement; fire verses become a simultaneous lightning strike threatening the open pit; burial verses collide with a neighbor's death and Lindner's widower memory; and the revolution stanza becomes besiegers outside hijacking the cathedral bell and testing Lorenz at the bolt."
+        },
+        "mechanics": {
+          "score": 2,
+          "citation": "play.md (L46-L110); pieces/probestaebchen-und-zapfeneisen.md (L21-L24); pieces/der-giesserhammer.md (L21-L24); plans/meisterplan-das-rechte-mass.md; plans/stifterplan-stadtglanz-und-ordnung.md; plans/umsturzplan-eigenhilfe-und-befreiung.md; plans/lebensplan-pruefung-und-bergung.md",
+          "evidence": "Every Piece, Place, Process, Position, Plan, Pitch, and Trigger operates causally across plots: slag skimming in Act 1 affects test-rod soundness in Act 2; dry-pit physics govern Act 3 firefighting; cooling constraints force night vigilance in Acts 4-6; and four colliding Plans drive the Act 6-7 Weiche A/B state machine."
+        },
+        "playability": {
+          "score": 2,
+          "pivotalSequence": "plots/06-der-mantel-und-der-wahn.md (L65-L138) into plots/07-concordia-und-das-erste-gelaeute.md (L43-L138): Lindner holds the foundry hammer between the still-cooling buried mould and the groaning workshop gate while Lorenz holds the door bolt and Jakob reaches for the hoist rope; holding measure yields Weiche A (dawn unveiling and six-strand hoist), whereas premature breaking yields Weiche B (a scarred, tilted bell).",
+          "twoRealisationsLatitude": "Explicitly supports both structural divergence (Weiche A vs. Weiche B in plots/06 L136-138 and plots/07 L41-138), production scale choice (play.md L113: six-actor chamber staging vs. adding silent townsfolk/offstage voices for fire, harvest dance, and gate siege), pitch re-weighting (play.md L96), and character attitude forks at each act's Entscheidungspunkt im Spiel.",
+          "citation": "play.md (L96, L113); plots/01 (L158-L160); plots/02 (L200-L202); plots/03 (L186-L188); plots/04 (L126-L128); plots/05 (L165-L167); plots/06 (L65-L138); plots/07 (L41-L138)"
+        },
+        "composability": {
+          "score": 2,
+          "tracedEdges": [
+            "pieces/probestaebchen-und-zapfeneisen.md -> plots/02-die-probe-und-der-bund.md (L102-L110) -> processes/der-guss-in-die-grube.md (L19): overglazed cooling tip and jagged fracture trigger the irreversible tap-out in plots/03 (L44-L54)",
+            "places/schwelle-zum-stadtthor.md -> pieces/die-loeschkette-und-eimer.md (L23) -> places/giesshuette-und-dammgrube.md (L38): buckets staged at the threshold cannot enter the open casting pit in plots/03 (L103-L104)",
+            "plans/umsturzplan-eigenhilfe-und-befreiung.md -> plots/06-der-mantel-und-der-wahn.md (L136-L138) -> processes/mantelbruch-oder-ausbruch.md -> plots/07-concordia-und-das-erste-gelaeute.md (L41-L137): bolt/hammer choice branches the ending between Weiche A and Weiche B",
+            "positions/giessermeister.md & positions/hauswaltende.md -> play.md (L46): transferable Position roles allow Lorenz to assume Gießermeister or Johanna to grow into Hauswaltende"
+          ],
+          "reuseOrSubstitution": "All 5 Positions are explicitly persona-independent and re-assignable (play.md L46); play.md L70 separates mandatory bill-of-materials pieces from designer-adaptable small props; play.md L96 allows pitch re-emphasis; and play.md L113 allows swapping between chamber and choral staging.",
+          "citation": "play.md (L46, L70, L96, L113); pieces/probestaebchen-und-zapfeneisen.md; pieces/die-loeschkette-und-eimer.md; processes/der-guss-in-die-grube.md; processes/mantelbruch-oder-ausbruch.md; plans/umsturzplan-eigenhilfe-und-befreiung.md"
+        },
+        "responsibility": {
+          "score": 2,
+          "citation": "play.md (## Estate L10-L12, L35); sourcebook.md (## Line of Work L11, ## Origin L15-L27, ## Restrictions L31-L36, ## Encoding L40-L68); ## Owner in all component files",
+          "evidence": "Cleanly distinguishes Schiller's public-domain glocke-1800.txt (explicitly disclaiming external historical/imprint facts not present in the source file in sourcebook.md L27) from newly authored characters, positions, places, dialogues, Weiche B, and KHAI files owned by 'Die Glocke von Concordia'."
+        }
+      },
+      "roleCoverage": {
+        "directing workshop voice": {
+          "status": "standalone",
+          "personaFiles": ["personas/matthias-lindner.md"],
+          "positionOrChorus": ["positions/giessermeister.md"],
+          "evidence": "Matthias Lindner occupies Gießermeister (positions/giessermeister.md L17-L28) and speaks the primary master directives across plots/01-07."
+        },
+        "responding workshop collective": {
+          "status": "standalone",
+          "personaFiles": ["personas/lorenz-brenner.md", "personas/jakob-seidel.md"],
+          "positionOrChorus": ["positions/geselle.md", "positions/pursch.md", "ALLE GEMEINSAM (plots/07 L115-L116)"],
+          "evidence": "Workshop collective is split cleanly across dedicated journeyman (Lorenz Brenner / Geselle) and apprentice (Jakob Seidel / Pursch) roles who execute furnace, alloy-check, tap-out, and unite in the choral hoist ('ALLE GEMEINSAM: Ziehet, ziehet, hebt!', plots/07 L115-L116)."
+        },
+        "household participants": {
+          "status": "fused",
+          "personaFiles": ["personas/dorothea-vetter.md", "personas/johanna-keller.md", "personas/jakob-seidel.md", "personas/lorenz-brenner.md", "personas/heinrich-falk.md"],
+          "positionOrChorus": ["positions/hauswaltende.md", "positions/bauherr.md"],
+          "evidence": "Dorothea (Hauswaltende) and Johanna carry infant/mother care, bride/illusion critique, and housewife labor (plots/02 L51-60, L89-98, L126-139, L156-174), while youth, returning wanderer, and the boasting father ('Steht mir des Hauses Pracht!', plots/02 L177-188) are fused onto Jakob, Lorenz, and Bauherr Falk."
+        },
+        "fire response and survivors": {
+          "status": "fused",
+          "personaFiles": ["personas/dorothea-vetter.md", "personas/johanna-keller.md", "personas/heinrich-falk.md", "personas/lorenz-brenner.md", "personas/jakob-seidel.md", "personas/matthias-lindner.md"],
+          "positionOrChorus": ["positions/hauswaltende.md", "positions/bauherr.md", "Optional stumme Bürger (play.md L113)"],
+          "evidence": "Ensemble members double as bucket brigade and rescuers in plots/03 (L101-L176) while ruined granary owner Falk becomes the survivor who counts rescued neighbors ('ihm fehlt kein theures Haupt', plots/03 L178-L184)."
+        },
+        "mourning household": {
+          "status": "fused",
+          "personaFiles": ["personas/dorothea-vetter.md", "personas/johanna-keller.md", "personas/matthias-lindner.md"],
+          "positionOrChorus": ["positions/hauswaltende.md"],
+          "evidence": "Dorothea and Johanna report the offstage neighbor mother's funeral (plots/04 L69-115), Johanna channels fear of becoming 'die Fremde, liebeleer' (L114-115), and widower Lindner absorbs the maternal bereavement into silent workshop grief (L104, L132)."
+        },
+        "civic collective": {
+          "status": "fused",
+          "personaFiles": ["personas/heinrich-falk.md", "personas/lorenz-brenner.md", "personas/dorothea-vetter.md", "personas/johanna-keller.md", "personas/jakob-seidel.md", "personas/matthias-lindner.md"],
+          "positionOrChorus": ["positions/bauherr.md", "Stimmen von draußen (plots/06 L97)", "Optional stumme Bürger und Stimmen aus dem Off (play.md L113)"],
+          "evidence": "Ratsherr/Bauherr Falk voices civic law and royal order (plots/05 L96-135), Jakob and Johanna bring harvest dancers (plots/05 L58-84), Lorenz channels excluded townspeople and rioters (plots/05 L105-106; plots/06 L82-87), offstage shouts sound 'Freyheit und Gleichheit!' (plots/06 L97), and all six form the consecration community (plots/07 L69-71)."
+        }
+      },
+      "maskingClues": "7-act structure (plots/01-07); 6 Personas, 5 Positions, 3 Places, 7 Pieces, 5 Processes, 4 Plans, 5 Pitches. YAML frontmatter includes 'voice:' in every component file (including pieces, places, processes, positions, plans, pitches) and English 'description:' in play.md L3. Plots use '## Stage' with 'Ausgangsstellung', 'Feste Ereignisfolge', '### Szenische Spielpartitur und Sprechproben', bare (non-blockquoted) Schiller verses, italicized inline stage directions '*(...)*', and '*(Entscheidungspunkt im Spiel:)*' forks including a dual-branch finale (Weiche A vs. Weiche B). sourcebook.md L17 and L40 print absolute '/tmp/kaal-author-workspace/...' paths in prose while play.md uses '../source/glocke-1800.txt' and plots use '../../source/glocke-1800.txt'."
+    },
+    "W5": {
+      "workTitle": "Concordia – Das Lied von der Glocke",
+      "assertions": {
+        "scope_and_tension": {
+          "passed": true,
+          "citation": "play.md (## Arc L23-L36; ## Stakes L94-L103); sourcebook.md (## Encoding L53-L62); plots/01-die-grube.md through plots/08-concordia.md",
+          "evidence": "Adapts the complete 1800 poem (L2-L449) across eight plots where wet municipal timber, furnace work, love vs. patriarchal household expectations, roof/granary fire, unmourned grief and Sabine's dismissal as 'Fremde', curfew resentment, and pre-consecration accountability collide."
+        },
+        "german_language": {
+          "passed": true,
+          "citation": "play.md (L5, L8-L103); sourcebook.md (L1-L72); plots/01-08; personas/; positions/; places/; pieces/; processes/; plans/; pitches/",
+          "evidence": "All stage dialogue, blocking, and KHAI files are in German paired with Schiller's 1800 German verses (only the YAML description field in play.md L4 is in English)."
+        },
+        "playable_action": {
+          "passed": true,
+          "citation": "plots/01-08 (## Stage: Aufstellung und Requisiten, Vollständiger Szenentext und feste Vorgangsfolge, Offene Spielpunkte), e.g., plots/04-der-brand.md (L38-L180), plots/05-die-dunkle-erde.md (L115-L131), plots/07-der-mantel-und-der-aufruhr.md (L90-L151), plots/08-concordia.md (L56-L156)",
+          "evidence": "Each plot specifies stage layout, props, complete speakable text, tactile stage business (striking wet bark, winter wood release, potash/skimming, wet blankets around pit, placing second house key on pit plank, snatching storm-bell rope, returning hammer to master's beat, seven-hand hoist, unbolting city gate), and numbered Offene Spielpunkte."
+        },
+        "dramaturgical_completeness": {
+          "passed": true,
+          "citation": "play.md (## Arc L25-L36; ## Company L40-L76; ## Triggers L77-L93; ## Stakes L94-L103); sourcebook.md (L53-L71)",
+          "evidence": "All linked components (8 plots, 7 personas, 3 positions, 3 places, 5 paired pieces, 3 processes, 3 plans, 4 pitches, sourcebook.md) resolve cleanly and trace a complete arc from morning fire-lighting to morning unveiling, grain pledge, christening, hoisting, and gate opening."
+        }
+      },
+      "glockeCriteria": {
+        "reflection_as_action": {
+          "score": 2,
+          "citation": "plots/01-die-grube.md (L97-L111); plots/02-blasen-und-sehnsucht.md (L88-L110, L163); plots/03-der-bund-der-stolz-und-der-guss.md (L54-L72, L99-L127, L148-L154); plots/04-der-brand.md (L45-L48, L150-L173); plots/05-die-dunkle-erde.md (L112-L131); plots/06-vesper-und-ordnung.md (L152, L185); plots/07-der-mantel-und-der-aufruhr.md (L64-L146); plots/08-concordia.md (L53-L67, L118-L151)",
+          "evidence": "Reflections alter authority, signals, and commitments: V13-20 pushes Gottfried to release house winter wood (plots/01 L111); V91-101 triggers Margarete's rejection of pedestal idealization (plots/03 L58-72) and her kinetic clatter over the 'Hausfrau' lines (L99-127); 'die Fremde, liebeleer' drives Sabine to drop her iron second key onto the pit plank (plots/05 L115-118); 'Da zerret an der Glocke Strängen' motivates Jakob wrenching the storm-bell rope from Valentin and Kaspar submitting his hammer to Gottfried's signal (plots/07 L95-146); and V393-394 triggers Kaspar and Sabine blocking the consecration circle until Valentin opens municipal grain stores (plots/08 L56-67)."
+        },
+        "foundry_as_place": {
+          "score": 2,
+          "citation": "places/giesshuette.md (## Shown L18, ## Withheld L34); places/dammgrube.md (## Shown L18, ## Withheld L32); places/stadttor-und-turmschwelle.md (## Shown L18, ## Holds L22-L24, ## Withheld L32); plots/01-die-grube.md (L108-L111); plots/04-der-brand.md (L33, L38-L44); plots/07-der-mantel-und-der-aufruhr.md (L34, L90-L101)",
+          "evidence": "Spatial design imposes concrete physical constraints: dry reserve wood tucked on the house loft forces an ownership choice in plots/01; exposed timber rafters ignite directly above the pit in plots/04 while water is barred from the molten runner ('Keinen Tropfen in die Form! ... An die Balken – nicht ans Erz!', L44); the buried dammgrube hides casting outcome and acts as a symbolic grave plank in plots/05; and the barred gate, narrow window to the empty tower, and storm-bell rope govern plots/07."
+        },
+        "bell_as_piece": {
+          "score": 2,
+          "citation": "pieces/glockenform-concordia.md (## Load Bearing L22, ## Apparent L26, ## Yearbook L30-L32); pieces/giesserhammer-und-strang.md (L22, L32); pieces/wappenschild-und-taufkranz.md (L22); plots/01-die-grube.md (L47-L57, L111); plots/04-der-brand.md (L44); plots/07-der-mantel-und-der-aufruhr.md (L63); plots/08-concordia.md (L56-L77, L129-L151)",
+          "evidence": "The emerging bell Concordia (inscribed 'Vivos voco...' on the mould rim and blessed before death by Gottfried's late wife, glockenform-concordia.md L26-31) governs choices across the day: preventing crack risk forces burning house timber (plots/01); safeguarding the filled mould constrains firefighting (plots/04); protecting the cooling core stays Kaspar's hammer (plots/07 L63); bearing the city crest makes Concordia's unveiling the lever forcing Valentin's grain concession alongside Margarete's green wreath (plots/08 L56-75); and its sheer mass compels a seven-person rope pull (L129-144)."
+        },
+        "bell_making_as_process": {
+          "score": 2,
+          "citation": "processes/schmelze-und-guss.md (L18-L32); processes/erkaltung-unter-erde.md (L18-L32); play.md (## Arc L36, ## Triggers L82-L90, ## Stakes L99)",
+          "evidence": "Explicit Initiated by, Direction, Lever (Antrieb/Bremse/Abbruch), and Echo mechanics connect wet-wood stall -> winter wood ignition -> potash skimming -> vitrified test-rod -> jagged fracture -> irreversible tap-out with roof sparks -> buried cooling -> controlled seam-breaking -> hoisting across Plots 1-8 via play.md ## Triggers."
+        },
+        "persona_action_vs_position_in_context": "Solo Persona Actions are consistently well-separated from team/office duties: all 7 Personas specify repeatable, performer-playable habits—Gottfried setting his heavy measuring tool down calmly and waiting (personas/meister-gottfried.md L23), Kaspar testing tool weight/heat/edge by hand before answering (personas/kaspar.md L23), Jakob offering a small tangible travel detail (personas/jakob.md L23), Lukas turning tasks into rhythm/counting (personas/lukas.md L23, noting 'unwillkürlich'), Margarete straightening practical objects (personas/margarete.md L23), Sabine counting heads/supplies/exits (personas/sabine.md L23), and Valentin translating emotion into rules and deadlines (personas/valentin.md L23). Meanwhile workshop command, household key authority, and municipal gate/acceptance duties reside in positions/meisteramt.md (L16-L23), positions/schluesselgewalt-des-hauses.md (L16-L23), and positions/aufsicht-am-stadttor.md (L16-L23). Note that journeyman (Kaspar, Jakob) and apprentice (Lukas) lack standalone Position files, with their crew roles carried in play.md and plans/."
+      },
+      "artisticAndArchitectural": {
+        "fidelity": {
+          "score": 2,
+          "citation": "source/glocke-1800.txt (L1-L451); sourcebook.md (## Origin L19-L24, ## Encoding L53-L62); plots/01-08",
+          "evidence": "Includes motto (L2 -> plots/01 L47) and all 430 verse lines (L3-L449) verbatim in 1800 orthography ('seyd', 'Brey', 'herbey', 'Feyerklange', 'Ueberzählet', 'Sprützen', 'Pursch', 'gränzen', 'Freyheit'), credits Schiller (play.md L14, sourcebook.md L10), preserves 'herzlos, ohne Mitgefühl' (plots/08 L119), and leaves 'Friede sey ihr erst Geläute' (plots/08 L149, L160) as an open vow/test at the newly opened gate."
+        },
+        "register": {
+          "score": 2,
+          "citation": "play.md (## Pitches L71-L75); pitches/werk-und-weltschmerz.md; pitches/junge-sehnsucht.md; pitches/glut-und-panik.md; pitches/stille-nach-dem-hall.md; plots/02-blasen-und-sehnsucht.md (L97, L128); plots/08-concordia.md (L109)",
+          "evidence": "Direct, physical stage German integrates smoothly with 1800 verse (sourcebook.md L45 notes speaking historical forms naturally without artificial archaizing). Four Pitch documents modulate transitions cleanly (e.g., plots/02 L97 tilting into Zarte Hoffnung auf Probe; plots/08 L109 dropping into Trauer und gefasste Stille). Minor prose typo in plots/02 L128 ('nicht zer zählen')."
+        },
+        "transformation": {
+          "score": 2,
+          "citation": "sourcebook.md (## Restrictions L38-L42); plots/01-die-grube.md (L68-L111); plots/03-der-bund-der-stolz-und-der-guss.md (L58-L127); plots/04-der-brand.md (L38-L173); plots/05-die-dunkle-erde.md (L68-L125); plots/07-der-mantel-und-der-aufruhr.md (L59-L146); plots/08-concordia.md (L56-L77)",
+          "evidence": "Dramatizes lyrical reflection through invented material conflicts: damp council timber vs. house winter reserve; Margarete physically rattling linen against the 'Hausfrau' stanza; sparks catching dry rafters directly over the pouring trench; Sabine confronting 'die Fremde, liebeleer' out of genuine fire bereavement; polyphonic contestation of 'Weiber zu Hyänen'; and a pre-christening justice reckoning."
+        },
+        "mechanics": {
+          "score": 2,
+          "citation": "play.md (L58-L90); pieces/speisestaebchen-und-aschensalz.md (L22); pieces/wanderstab-und-schluesselbund.md (L22); processes/unruhe-vor-dem-tor.md (L18-L32); plans/meisterguss-concordia.md; plans/gegenplan-abrechnung.md; plans/plan-aufbruch-oder-bund.md",
+          "evidence": "Every declared Piece, Place, Process, Position, Plan, Pitch, and Trigger acts causally: wood moisture delays smelting, the second key triggers household defection, the storm-bell rope creates a live flashpoint in Plot 7, and three competing Plans govern Plots 1-8 without dangling mechanics."
+        },
+        "playability": {
+          "score": 2,
+          "pivotalSequence": "plots/07-der-mantel-und-der-aufruhr.md (L57-L146) into plots/08-concordia.md (L52-L156): Kaspar lifts his hammer toward the door lock/mould as street rioters pound the gate while Valentin grabs the storm-bell rope; Jakob wrenches the rope free, Sabine and Margarete expose both mob terror and council lockouts, Kaspar realigns his hammer to Gottfried's signal, and Kaspar/Sabine block the consecration circle until Valentin opens municipal grain stores before the seven-hand hoist.",
+          "twoRealisationsLatitude": "Every plot concludes with two explicit Offene Spielpunkte (e.g., plots/01 L161-162; plots/05 L130-131; plots/06 L185-186; plots/07 L150-151; plots/08 L155-156 allowing Valentin either to pull the rope beside Kaspar or step aside in shame, and the gate either to swing open to dawn uncertainty or close in lingering resonance), alongside optional directorial Pitch/Piece re-weighting (play.md L61, L72).",
+          "citation": "play.md (L50, L60-L61, L72, L92); plots/01 (L161-L162); plots/05 (L130-L131); plots/06 (L185-L186); plots/07 (L57-L151); plots/08 (L52-L156)"
+        },
+        "composability": {
+          "score": 2,
+          "tracedEdges": [
+            "places/giesshuette.md (L23, L34) -> plots/01-die-grube.md (L68, L108-L111) -> processes/schmelze-und-guss.md (L27): damp council pine forces burning Gottfried's house reserve timber",
+            "pieces/wanderstab-und-schluesselbund.md (L22) & positions/schluesselgewalt-des-hauses.md (L14-L23) -> plots/05-die-dunkle-erde.md (L115-L130) -> plans/gegenplan-abrechnung.md: laying down the second key pivots Sabine from household service into open opposition",
+            "places/stadttor-und-turmschwelle.md (L24, L32) & pieces/giesserhammer-und-strang.md (L22) -> plots/07-der-mantel-und-der-aufruhr.md (L90-L146) -> plots/08-concordia.md (L129-L151): intercepting the storm-bell rope and synchronizing the hammer enable the seven-hand hoist and gate opening",
+            "pieces/wappenschild-und-taufkranz.md (L22) -> plots/03-der-bund-der-stolz-und-der-guss.md (L58-L69, L182) -> plots/08-concordia.md (L74-L75): Margarete's green wreath moves beside the city crest on the bell shoulder"
+          ],
+          "reuseOrSubstitution": "All 3 Positions are written as transferable/contested offices (meisteramt.md L14 generational handover; schluesselgewalt-des-hauses.md L14 shared/contested between Margarete and Sabine); play.md L60-61 separates mandatory Pieces from directorially variable ones; and play.md L72 supports flexible Pitch focus (though play.md L50 prohibits double-casting across the 7-person ensemble and 3 workshop roles lack separate Position files).",
+          "citation": "play.md (L50, L60-L61, L72); places/giesshuette.md; places/stadttor-und-turmschwelle.md; pieces/wanderstab-und-schluesselbund.md; pieces/wappenschild-und-taufkranz.md; pieces/giesserhammer-und-strang.md; positions/meisteramt.md; positions/schluesselgewalt-des-hauses.md"
+        },
+        "responsibility": {
+          "score": 2,
+          "citation": "play.md (## Estate L10-L16); sourcebook.md (## Line of Work L10-L15, ## Origin L19-L26, ## Restrictions L30-L47, ## Encoding L53-L71); ## Owner in all component files",
+          "evidence": "Transparently credits Friedrich Schiller's public-domain 1800 glocke-1800.txt (while disclaiming external commentary in sourcebook.md L26) and assigns all seven newly created Personas, prose, dramatic catalysts, and KHAI architecture to 'Stückprojekt „Concordia – Das Lied von der Glocke“'."
+        }
+      },
+      "roleCoverage": {
+        "directing workshop voice": {
+          "status": "standalone",
+          "personaFiles": ["personas/meister-gottfried.md"],
+          "positionOrChorus": ["positions/meisteramt.md"],
+          "evidence": "Meister Gottfried holds positions/meisteramt.md and leads every foundry directive, prayer, christening, and hoist command (plots/01-08)."
+        },
+        "responding workshop collective": {
+          "status": "standalone",
+          "personaFiles": ["personas/kaspar.md", "personas/jakob.md", "personas/lukas.md"],
+          "positionOrChorus": ["CHOR DER GESELLEN UND FRAUEN (plots/04 L100)", "CHOR IM RAUM (plots/07 L104)", "ALLE (plots/04 L115; plots/08 L139, L147)"],
+          "evidence": "Altgeselle Kaspar, returned journeyman Jakob, and apprentice Lukas carry individual workshop duties and merge with Margarete/Sabine in explicit choral passages (play.md L50; plots/04 L100-119; plots/07 L104-111; plots/08 L139-149)."
+        },
+        "household participants": {
+          "status": "fused",
+          "personaFiles": ["personas/margarete.md", "personas/sabine.md", "personas/jakob.md", "personas/lukas.md", "personas/valentin.md", "personas/meister-gottfried.md"],
+          "positionOrChorus": ["positions/schluesselgewalt-des-hauses.md"],
+          "evidence": "Margarete and Sabine share/contest positions/schluesselgewalt-des-hauses.md and voice maternal care, maiden/bride skepticism, and housewife labor (plots/02 L73-79, L136-138; plots/03 L58-125), while Lukas, Jakob, Valentin, and Gottfried fuse childhood, wanderer return, striving man, and boasting father (plots/02 L62-134; plots/03 L83-143)."
+        },
+        "fire response and survivors": {
+          "status": "fused",
+          "personaFiles": ["personas/sabine.md", "personas/valentin.md", "personas/meister-gottfried.md", "personas/kaspar.md", "personas/jakob.md", "personas/lukas.md", "personas/margarete.md"],
+          "positionOrChorus": ["CHOR DER GESELLEN UND FRAUEN (plots/04 L100-L119)", "positions/aufsicht-am-stadttor.md"],
+          "evidence": "Although Sabine carries 'Brandüberlebende' in personas/sabine.md L11 (after losing children in an earlier fire, plots/05 L118), she also acts as housekeeper/keyholder, while all seven characters execute the live bucket chain (plots/04 L86-119), Valentin loses his granary (L123-L144), and Margarete counts the spared heads (L169-173)."
+        },
+        "mourning household": {
+          "status": "fused",
+          "personaFiles": ["personas/meister-gottfried.md", "personas/margarete.md", "personas/sabine.md", "personas/lukas.md", "personas/jakob.md"],
+          "positionOrChorus": ["positions/meisteramt.md", "positions/schluesselgewalt-des-hauses.md"],
+          "evidence": "The bereaved husband/father and child mourning the dead mother (V250-265) are fused directly into Meister Gottfried and Margarete grieving Gottfried's late wife (plots/05 L68-113), while housekeeper Sabine answers 'die Fremde, liebeleer' (L117-118)."
+        },
+        "civic collective": {
+          "status": "fused",
+          "personaFiles": ["personas/valentin.md", "personas/kaspar.md", "personas/sabine.md", "personas/jakob.md", "personas/margarete.md", "personas/lukas.md", "personas/meister-gottfried.md"],
+          "positionOrChorus": ["positions/aufsicht-am-stadttor.md", "STIMMEN VON DRAUSSEN und CHOR IM RAUM (plots/07 L104-L111)", "ALLE (plots/08 L139-L149)"],
+          "evidence": "Ratsherr Valentin (aufsicht-am-stadttor.md) speaks for law, order, and king (plots/06 L93-150), Lukas/Jakob/Margarete embody evening harvesters and dancers (plots/06 L62-89), Kaspar and Sabine voice excluded townspeople (plots/06 L114, 152; plots/07 L84-88, 121), offstage shouts and 'CHOR IM RAUM' bring the street uprising (plots/07 L90, L104-111), and all seven consecrate Concordia before Sabine opens the city gate (plots/08 L81-151)."
+        }
+      },
+      "maskingClues": "8-act structure (plots/01-08); 7 Personas, 3 Positions, 3 Places, 5 paired Pieces, 3 Processes, 3 Plans, 4 Pitches. YAML frontmatter includes 'voice:' in play.md, plots/, and personas/, omitting it in sourcebook.md, positions/, places/, pieces/, processes/, plans/, and pitches/; play.md L4 has an English 'description:'. Plots use '## Stage' with '### Aufstellung und Requisiten', '### Vollständiger Szenentext und feste Vorgangsfolge', blockquote '> ' formatting for Schiller verses, '### Offene Spielpunkte', and explicit choral headers in plots/04 and plots/07. References to '../source/glocke-1800.txt' appear as inline code with line numbers 'Z. ...'."
+    },
+    "W6": {
+      "workTitle": "Das Lied von der Glocke",
+      "assertions": {
+        "scope_and_tension": {
+          "passed": true,
+          "citation": "play.md (## Arc L22-L33; ## Stakes L106-L117); sourcebook.md (## Encoding L48-L62); plots/01-form-und-feuer.md through plots/05-mantel-und-concordia.md",
+          "evidence": "Encompasses the complete 1800 poem (L2-L449) in five real-time acts anchored by an actionable municipal promissory note, coercive marriage offer, absent fever-struck altgeselle, simultaneous pour and granary fire, locked city gates against homeless neighbors, and dawn insurrection at the workshop door."
+        },
+        "german_language": {
+          "passed": true,
+          "citation": "play.md (L5, L8-L118); sourcebook.md (L1-L70); plots/01-05; personas/; positions/; places/; pieces/; processes/; plans/; pitches/",
+          "evidence": "All newly written dialogues, stage directions, and KHAI specifications are in German paired with Schiller's 1800 German verses (only the YAML description field in play.md L4 is in English)."
+        },
+        "playable_action": {
+          "passed": true,
+          "citation": "plots/01-05 (## Stage: Aufstellung und Requisiten, Feste Ereignisfolge, Spieltext und Textanker), e.g., plots/02-probe-und-bund.md (L109-L160), plots/03-guss-und-brand.md (L113-L194), plots/04-gruft-und-wache.md (L151-L221), plots/05-mantel-und-concordia.md (L95-L193)",
+          "evidence": "Provides clear vertical staging (gallery/gable vs. pit), concrete props (rechenbuch, promissory note, test rod, pouring ram, buckets, cradle/clothes, iron door bar, hoist rope), marked [Regie] / [Neuer Dialog] / [Schiller, V. ...] / [Spielraum] beats, and actionable actor/director decisions."
+        },
+        "dramaturgical_completeness": {
+          "passed": true,
+          "citation": "play.md (## Arc L24-L33; ## Company L37-L81; ## Triggers L83-L105; ## Stakes L106-L117); sourcebook.md (L48-L69)",
+          "evidence": "All linked components (5 plots, 6 personas, 3 positions, 3 places, 5 pieces, 2 processes, 3 plans, 3 pitches, sourcebook.md) resolve cleanly and execute a complete dawn-to-dawn dramatic arc."
+        }
+      },
+      "glockeCriteria": {
+        "reflection_as_action": {
+          "score": 2,
+          "citation": "plots/01-form-und-feuer.md (L60-L64, L93-L112, L213); plots/02-probe-und-bund.md (L65-L95, L109-L158); plots/03-guss-und-brand.md (L64-L120, L188-L194); plots/04-gruft-und-wache.md (L90-L112, L153-L201); plots/05-mantel-und-concordia.md (L68-L124, L160-L180)",
+          "evidence": "Reflections actively drive character clashes and choices: V97-99 is co-opted by Hagedorn to press his debt-marriage contract and rejected by Marthe via 'Drum prüfe' (plots/02 L71-92); Hagedorn's 'Mann muß hinaus' triggers him opening a chest while Marthe slams down the ledger over 'Und drinnen waltet' (L109-131); V262-277 forces Konrad to confront burying grief beneath work (plots/04 L91-112); Hagedorn's 'Heil'ge Ordnung' collides with Sabine's charge about locked-out fire victims and triggers his demand to break the mould early (plots/04 L168-201); and V383-402 compels Jakob to bar the door before striking the final shell, while V429-440 fuels Sabine and Marthe's pre-hoist demand for debt relief and shelter (plots/05 L160-180)."
+        },
+        "foundry_as_place": {
+          "score": 2,
+          "citation": "places/giesshuette-und-dammgrube.md (## Shown L18, ## Withheld L33); places/schmelzgalerie-und-giebel.md (## Shown L18, ## Withheld L32); places/stadttor-und-gassen.md (## Shown L18, ## Withheld L31); plots/02-probe-und-bund.md (L133-L160); plots/03-guss-und-brand.md (L100-L117); plots/05-mantel-und-concordia.md (L136)",
+          "evidence": "Space actively splits and constrains action: the buried mould blocks inspection without premature destruction (giesshuette-und-dammgrube.md L33); the elevated Schmelzgalerie gives Hagedorn sight over his granaries while cutting off furnace reach and turning the steep stairs into a bottleneck during fire (schmelzgalerie-und-giebel.md L32; plots/03 L100-114); Konrad bars anyone from leaving the pouring channel ('Springt ein einziger Funken Wasser in diese Grube, fliegt uns die Erde samt dem Dach ins Gesicht!', plots/03 L117); and the barred door/peephole ('Guckloch', plots/05 L136) mediates between mob and foundry."
+        },
+        "bell_as_piece": {
+          "score": 2,
+          "citation": "pieces/lehmform-und-mantel.md (## Load Bearing L22); pieces/schlaghammer-und-zugstrang.md (L22); pieces/schuldschein-und-wappensiegel.md (L22); plots/01-form-und-feuer.md (L88); plots/03-guss-und-brand.md (L117); plots/04-gruft-und-wache.md (L198-L201); plots/05-mantel-und-concordia.md (L136, L176-L188)",
+          "evidence": "Concordia's material necessity drives every turn: its one-day casting obligation under the promissory note forces Marthe to urge hiring Jakob (plots/01 L88); its molten pour pins Konrad and Jakob to the runner while Hagedorn's granary burns (plots/03 L117); its cooling vulnerability blocks Hagedorn's demand for pre-dawn breaking (plots/04 L198-201); its golden reveal seen through the door peephole briefly stills the rioters (plots/05 L136); and its weight and naming become the leverage forcing Hagedorn's promissory-note decision at the hoist rope (L176-188)."
+        },
+        "bell_making_as_process": {
+          "score": 2,
+          "citation": "processes/schmelze-und-guss.md (L18-L32); play.md (## Arc L33, ## Triggers L91-L104); plots/02-probe-und-bund.md (L63); plots/04-gruft-und-wache.md (L198-L201)",
+          "evidence": "processes/schmelze-und-guss.md details physical stages and levers (dry pine, potash/skimming, pipe browning, test-rod vitrification, jagged break, irreversible tap-out, underground cooling, shell-breaking, hoisting), paired with explicit knowledge-entry and physical hand-off rules in play.md ## Triggers L91-104 (e.g., vitrified tip vs. raw hardness check in plots/02 L63; jagged fracture triggering Akt 3 tap-out; cooling period blocking Akt 4 premature hammer)."
+        },
+        "persona_action_vs_position_in_context": "Clean separation between individual Persona Actions and office duties across the 6 Personas and 3 role-agnostic Positions: Konrad touches/taps/weighs material before speaking (personas/meister-konrad.md L22), Jakob steps physically between opposing forces to ask the avoided question (personas/jakob.md L22), Marthe imposes order through brisk handling of tools/ledger/cloth (personas/marthe.md L22), Tobias mirrors the dominant elder's posture and grabs the heaviest load (personas/tobias.md L22, slightly reliant on an elder present), Hagedorn appeals over heads to higher civic authorities (personas/vogt-hagedorn.md L22), and Sabine bluntly names concealed danger and urges immediate action (personas/sabine.md L22). Meanwhile sole workshop command, signal-obedience at the furnace, and municipal gate/seal enforcement sit cleanly in positions/glockengiessermeister.md (L16-L23), positions/geselle-am-schwalch.md (L16-L23), and positions/ratsvogt.md (L16-L23) (with Tobias, Marthe, and Sabine carrying their roles directly via Personas and Plans without dedicated Position files)."
+      },
+      "artisticAndArchitectural": {
+        "fidelity": {
+          "score": 2,
+          "citation": "source/glocke-1800.txt (L1-L451); sourcebook.md (## Origin L14-L22, ## Encoding L48-L62); plots/01-05",
+          "evidence": "Retains the Latin motto (L2 -> plots/01 L61) and all 430 verse lines (L3-L449) verbatim in 1800 orthography ('seyd', 'Brey', 'Feyerklange', 'Haabe', 'Sprützen', 'Freyheit', 'Gränzen', 'Blöckend'), credits 'Schiller.' (play.md L12-14, sourcebook.md L62), preserves 'herzlos, ohne Mitgefühl' (plots/05 L166), and ends on the open unbolted morning door before the first peal ('Friede sey ihr erst Geläute.', plots/05 L191-193). Note minor numbering quirk: inline tags '[Schiller, V. 2]' through '[Schiller, V. 442-450]' cite glocke-1800.txt file line numbers rather than poem verse numbers."
+        },
+        "register": {
+          "score": 2,
+          "citation": "play.md (L5, ## Pitches L71-L75); pitches/hauptton-glut-und-maessigung.md; pitches/nebenton-schrecken-und-feuer.md; pitches/nebenton-trauer-und-stille.md",
+          "evidence": "Taut, grounded stage prose ([Neuer Dialog]) creates productive friction against marked [Schiller, V. ...] blocks (sourcebook.md L40), steered coherently by three Pitches (Heroic/Still with Dread undertow; Furious/Dread with Tender undertow; Grieving/Still with hidden Furious/Dread undertow)."
+        },
+        "transformation": {
+          "score": 2,
+          "citation": "sourcebook.md (## Restrictions L33-L37); pieces/schuldschein-und-wappensiegel.md (L22); plots/02-probe-und-bund.md (L71-L131); plots/03-guss-und-brand.md (L91-L194); plots/04-gruft-und-wache.md (L84-L221); plots/05-mantel-und-concordia.md (L63-L193)",
+          "evidence": "Grounds 'Heute muß die Glocke werden' in an enforceable promissory note and coercive marriage bargain, deploys a vertical gable/pit split for Hagedorn's hubris and fire discovery, collides pour and blaze simultaneously, turns the Dom funeral into Marthe confronting Konrad's unmourned grief, and links closed city gates directly to dawn riot."
+        },
+        "mechanics": {
+          "score": 2,
+          "citation": "play.md (L48-L104); pieces/pruefstaebchen-und-zapfen.md (L22); pieces/schuldschein-und-wappensiegel.md (L22); processes/feuer-und-aufruhr.md (L18-L32); plans/meisterplan-concordia.md; plans/ratsplan-ordnung-und-siegel.md; plans/gegenplan-offene-tuer.md",
+          "evidence": "Pieces, Places, Processes, Positions, Plans, Pitches, and knowledge-entry Triggers work as integrated stage machinery—most notably pieces/schuldschein-und-wappensiegel.md linking economic compulsion, marital coercion, pre-dawn breaking pressure, and final public accountability."
+        },
+        "playability": {
+          "score": 2,
+          "pivotalSequence": "plots/05-mantel-und-concordia.md (L63-L193): as hammers break the outer clay and rioters beat the gate crying 'Freyheit und Gleichheit!', Jakob bars the door, testifies to mob atrocity, then returns to help Konrad break the final shell; after the golden core stills the peephole and is named Concordia, Sabine and Marthe hold the door bolt until Hagedorn chooses whether to tear up the promissory note before all pull the hoist rope.",
+          "twoRealisationsLatitude": "Supported via spatial staging options (play.md L79: full upper Schmelzgalerie vs. lit platform), offstage crowd options (play.md L80: waiting cast voices vs. supernumerary chorus), and explicit [Spielraum] decisions in all five acts (e.g., plots/01 L90, L215; plots/03 L122, L194; plots/04 L221 on opening the gate slightly for bread/blankets; plots/05 L176-179, L193 on tearing vs. keeping the promissory note and ending on one quiet bell tone vs. charged silence).",
+          "citation": "play.md (L79-L81); plots/01 (L90, L215); plots/02 (L30, L160); plots/03 (L30, L122, L194); plots/04 (L31, L221); plots/05 (L31, L63-L193)"
+        },
+        "composability": {
+          "score": 2,
+          "tracedEdges": [
+            "pieces/schuldschein-und-wappensiegel.md (L22) -> plots/01-form-und-feuer.md (L88) -> plots/02-probe-und-bund.md (L71) -> plots/04-gruft-und-wache.md (L198) -> plots/05-mantel-und-concordia.md (L178): municipal debt drives casting urgency, marriage coercion, early-break pressure, and final reckoning",
+            "places/schmelzgalerie-und-giebel.md (L18-L32) -> plots/02-probe-und-bund.md (L133-L149) -> plots/03-guss-und-brand.md (L100-L117): elevated gable enables Hagedorn's proud survey and fire sighting while physically separating him from the pit",
+            "processes/feuer-und-aufruhr.md (L18-L32) & places/stadttor-und-gassen.md (L23-L31) -> plots/04-gruft-und-wache.md (L151-L195) -> plots/05-mantel-und-concordia.md (L63-L96): locking the city gate against burned-out neighbors fuels the morning uprising at the workshop door",
+            "pieces/schlaghammer-und-zugstrang.md (L22) & positions/glockengiessermeister.md (L18-L22) -> plots/05-mantel-und-concordia.md (L53-L61, L181-L188): hammer breaks the shell and all hands pull the rope to hoist Concordia"
+          ],
+          "reuseOrSubstitution": "3 Positions (glockengiessermeister, geselle-am-schwalch, ratsvogt) are defined as transferable, role-agnostic offices; play.md L79 allows substituting the upper Schmelzgalerie with a marked raised platform; and play.md L80 allows swapping offstage crowd shouts between cast and extras (though 3 characters lack Position files).",
+          "citation": "play.md (L57-L60, L79-L80); pieces/schuldschein-und-wappensiegel.md; pieces/schlaghammer-und-zugstrang.md; places/schmelzgalerie-und-giebel.md; places/stadttor-und-gassen.md; processes/feuer-und-aufruhr.md; positions/glockengiessermeister.md"
+        },
+        "responsibility": {
+          "score": 2,
+          "citation": "play.md (## Estate L10-L16); sourcebook.md (## Line of Work L10, ## Origin L14-L22, ## Restrictions L26-L42, ## Encoding L48-L69); ## Owner in all component files",
+          "evidence": "Explicitly attributes Schiller's public-domain 1800 glocke-1800.txt (rejecting external sources outside the workspace in sourcebook.md L22) and marks all newly created characters, promissory-note plot, [Neuer Dialog], [Spielraum], and KHAI components as original work of 'Projekt „Concordia“' with no borrowed repertoire."
+        }
+      },
+      "roleCoverage": {
+        "directing workshop voice": {
+          "status": "standalone",
+          "personaFiles": ["personas/meister-konrad.md"],
+          "positionOrChorus": ["positions/glockengiessermeister.md"],
+          "evidence": "Meister Konrad holds positions/glockengiessermeister.md and issues all ten Meister directives, prayer, christening, and hoist call (plots/01-05)."
+        },
+        "responding workshop collective": {
+          "status": "standalone",
+          "personaFiles": ["personas/jakob.md", "personas/tobias.md"],
+          "positionOrChorus": ["positions/geselle-am-schwalch.md"],
+          "evidence": "Altgeselle Jakob (positions/geselle-am-schwalch.md) and apprentice Tobias execute pine firing, metal mixing, skimming, pouring ram, shell breaking, and collective rope-pulling (plots/01 L124; plots/03 L52, L134-L138; plots/05 L51-61, L181-L191)."
+        },
+        "household participants": {
+          "status": "fused",
+          "personaFiles": ["personas/marthe.md", "personas/jakob.md", "personas/tobias.md", "personas/vogt-hagedorn.md", "personas/meister-konrad.md"],
+          "positionOrChorus": [],
+          "evidence": "Marthe carries child-fate lines (plots/01 L177-180), marriage critique (plots/02 L74-92), and 'züchtige Hausfrau' (plots/02 L112-131); Tobias carries baptism/bride wreath (plots/01 L171-174; plots/02 L79-82); Jakob carries the returning youth/lover (plots/01 L184-210); and Hagedorn with Konrad fuse striving man and boasting father (plots/02 L98-107, L137-149)."
+        },
+        "fire response and survivors": {
+          "status": "fused",
+          "personaFiles": ["personas/sabine.md", "personas/marthe.md", "personas/tobias.md", "personas/vogt-hagedorn.md", "personas/meister-konrad.md", "personas/jakob.md"],
+          "positionOrChorus": [],
+          "evidence": "Neighbor/tower-watchwoman Sabine bursts in with the storm alarm (plots/03 L91-106), forms the bucket brigade with Marthe and Tobias (L124-145), Tobias brings in a rescued cradle/children's clothes (L162), Sabine confirms the baker's children and coachman survived (L186), and Hagedorn plays the burned granary owner (L147-183)."
+        },
+        "mourning household": {
+          "status": "fused",
+          "personaFiles": ["personas/marthe.md", "personas/sabine.md", "personas/meister-konrad.md", "personas/jakob.md"],
+          "positionOrChorus": [],
+          "evidence": "Sabine brings news of the offstage ropemaker's wife dying of smoke-fever leaving three children (plots/04 L72-88), while Marthe turns 'Ach! die Gattin ist's' (L91-106) into a direct confrontation with widower Konrad over her own mother's unmourned death (L109-112)."
+        },
+        "civic collective": {
+          "status": "fused",
+          "personaFiles": ["personas/vogt-hagedorn.md", "personas/sabine.md", "personas/jakob.md", "personas/marthe.md", "personas/tobias.md", "personas/meister-konrad.md"],
+          "positionOrChorus": ["positions/ratsvogt.md", "Optional Statistenchor / hinter der Tür (play.md L80)"],
+          "evidence": "Vogt Hagedorn (positions/ratsvogt.md) voices city law, curfew, and king (plots/04 L154-192); Tobias and Marthe voice evening harvesters and villagers (plots/04 L129-149); Sabine and Jakob channel locked-out townspeople and warn of border marauders/insurrection (plots/04 L168, L195; plots/05 L86-122); offstage rioters shout outside (plots/05 L63, L95; play.md L80); and all six form the consecration circle (plots/05 L138-181)."
+        }
+      },
+      "maskingClues": "5-act structure (plots/01-05); 6 Personas, 3 Positions, 3 Places, 5 Pieces, 2 Processes, 3 Plans, 3 Pitches. YAML frontmatter includes 'voice:' in play.md and plots/ while omitting it in sourcebook.md, personas/, positions/, places/, pieces/, processes/, plans/, and pitches/; play.md L4 has an English 'description:'. Uses hierarchical '>' breadcrumbs in every '## Taxonomy'. Plots use '## Stage' with '### Aufstellung und Requisiten', '### Feste Ereignisfolge', '### Spieltext und Textanker', inline tags '[Regie]', '[Neuer Dialog]', '[Schiller, V. ...]' (using glocke-1800.txt file line numbers 2-450), '[Spielraum]', and blockquote '> ' Schiller verses. play.md ## Triggers divides transitions into '*Eintritte des Wissens:*' and '*Auslöser für Akt ...:*'; sourcebook.md L22 names '/tmp/kaal-author-workspace' explicitly."
+    }
+  }
+}
