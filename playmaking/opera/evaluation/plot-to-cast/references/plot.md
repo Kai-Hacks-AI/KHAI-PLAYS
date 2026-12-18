@@ -2,7 +2,7 @@
 
 The casting of forces.
 
-Give the Company enough to understand the encounter from this file alone. Describe the participants and what their setting and materials must allow. The Play casts concrete Personas, Places and Pieces. Performers choose what to do and carry what follows.
+Give the Company enough to understand the dramatic forces from this file alone. A Plot can continue across Scenes and share a Scene with other Plots. The Play casts concrete Personas, Places and Pieces. Performers choose what to do and carry what follows.
 
 Use these headings in order and begin with this front matter.
 
@@ -15,7 +15,7 @@ type: plot
 
 ## Taxonomy
 
-Classify the encounter from general to specific by the forces it brings together.
+Classify the dramatic situation from general to specific by the forces that shape it.
 
 ## Owner
 
@@ -23,7 +23,7 @@ Identify the work or project responsible for this interpretation. Distinguish th
 
 ## Cue
 
-Set what is already true at the opening and what makes it press now.
+Set what is already true when the Plot opens and what makes its pressure felt now.
 
 ## Aim
 
@@ -31,10 +31,10 @@ Name what each participant openly wants to achieve and where those intentions me
 
 ## Stage
 
-Set who is present, what they can perceive or reach, and who controls what at the opening. Give only the spatial and material conditions the encounter needs.
+Set where participants are at the opening, how they can reach or affect one another, and what each can perceive or control. Include the spatial and material conditions the forces depend on, across Places where needed.
 
 ## Tension
 
 Name who privately carries the knowledge, motive or resistance that complicates an Aim at the opening. Leave what they do with it to play.
 
-Cue and Stage set the encounter. Aim and Tension give it movement.
+Cue and Stage establish the setup. Aim and Tension give the forces movement.
