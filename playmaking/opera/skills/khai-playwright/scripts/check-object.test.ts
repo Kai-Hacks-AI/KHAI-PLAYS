@@ -133,7 +133,7 @@ test('rejects missing, invalid and unsupported declared types and continues the 
   writeFileSync(join(cwd, 'missing-type.md'), piece.replace('type: piece\n', ''));
   writeFileSync(join(cwd, 'non-text.md'), piece.replace('type: piece', 'type: [piece]'));
   writeFileSync(join(cwd, 'blank.md'), piece.replace('type: piece', 'type: " "'));
-  writeFileSync(join(cwd, 'unsupported.md'), piece.replace('type: piece', 'type: plot'));
+  writeFileSync(join(cwd, 'unsupported.md'), piece.replace('type: piece', 'type: process'));
   writeFileSync(join(cwd, 'malformed.md'), piece.replace('type: piece', 'type: ['));
   writeFileSync(join(cwd, 'valid.md'), fixture('place'));
 
@@ -142,7 +142,7 @@ test('rejects missing, invalid and unsupported declared types and continues the 
   assert.match(result.stderr, /missing-type\.md:1: Add required YAML metadata "type"/u);
   assert.match(result.stderr, /non-text\.md:3: Set YAML metadata "type" to non-empty text/u);
   assert.match(result.stderr, /blank\.md:3: Set YAML metadata "type" to non-empty text/u);
-  assert.match(result.stderr, /unsupported\.md:3: Unsupported YAML metadata "type" "plot"/u);
+  assert.match(result.stderr, /unsupported\.md:3: Unsupported YAML metadata "type" "process"/u);
   assert.match(result.stderr, /malformed\.md:\d+: YAML front matter:/u);
   assert.equal(result.stdout.trim(), 'valid.md: Place structure check passed.');
 });
@@ -176,7 +176,7 @@ test('preserves unreadable and validation exit codes in a mixed automatic batch'
 
 test('rejects an unsupported explicit type and reports normal CLI usage', t => {
   const cwd = workspace(t);
-  const unsupported = run(cwd, '--type', 'plot', 'object.md');
+  const unsupported = run(cwd, '--type', 'process', 'object.md');
   assert.equal(unsupported.status, 3, unsupported.stderr);
   assert.match(unsupported.stderr, /Set --type/u);
 
@@ -187,4 +187,162 @@ test('rejects an unsupported explicit type and reports normal CLI usage', t => {
   const help = run(cwd, '--help');
   assert.equal(help.status, 0, help.stderr);
   assert.match(help.stdout, /Without --type/u);
+});
+
+const contracts = {
+  persona: ['Taxonomy', 'Owner', 'Projection', 'Action', 'Shadow', 'Tell'],
+  place: ['Taxonomy', 'Owner', 'Shown', 'Holds', 'Offers', 'Withheld'],
+  piece: ['Taxonomy', 'Owner', 'Place', 'Load Bearing', 'Apparent', 'Yearbook'],
+  plot: ['Taxonomy', 'Owner', 'Cue', 'Aim', 'Stage', 'Tension'],
+  plan: ['Taxonomy', 'Owner', 'Direction', 'Orders', 'Implementation', 'Targets'],
+  play: ['Estate', 'Name', 'Arc', 'Company', 'Triggers', 'Stakes'],
+} as const;
+const types = Object.keys(contracts) as Array<keyof typeof contracts>;
+
+for (const type of types) {
+  test('derives the complete ' + type + ' contract', () => {
+    const reference = readFileSync(new URL('../references/' + type + '.md', import.meta.url), 'utf8');
+    assert.deepEqual(readContract(reference, type).sections, contracts[type]);
+  });
+}
+
+for (const type of ['plot', 'plan', 'play'] as const) {
+  const metadata = type === 'play' ? 'description: A sample telling.\n' : '';
+  const sections = contracts[type].map(name =>
+    '## ' + name + '\n\n' + (name === 'Targets' ? '- [ ] Show the result.' : 'Sample content.') + '\n\n');
+  fixtures.set(type, '---\ntitle: Sample object\ntype: ' + type + '\n' + metadata + '---\n\n' + sections.join(''));
+
+  test('challenges the declared ' + type + ' type', t => {
+    const cwd = workspace(t);
+    writeFileSync(join(cwd, 'object.md'), fixture(type));
+    const accepted = run(cwd, '--type', type, 'object.md');
+    assert.equal(accepted.status, 0, accepted.stderr);
+    const mismatch = run(cwd, '--type', 'persona', 'object.md');
+    assert.equal(mismatch.status, 1, mismatch.stderr);
+    assert.match(mismatch.stderr, /Set YAML metadata "type" to "persona"/u);
+    assert.equal(mismatch.stdout, '');
+    writeFileSync(join(cwd, 'undeclared.md'), fixture(type).replace('type: ' + type + '\n', ''));
+    const undeclared = run(cwd, '--type', type, 'undeclared.md');
+    assert.equal(undeclared.status, 1, undeclared.stderr);
+    assert.match(undeclared.stderr, /Add required YAML metadata "type"/u);
+  });
+}
+
+test('automatically checks all six contracts in a mixed LF and CRLF batch', t => {
+  const cwd = workspace(t);
+  const files = types.map((type, index) => {
+    const source = fixture(type);
+    const file = 'object-' + index + '.md';
+    writeFileSync(join(cwd, file), index % 2 === 0 ? source : source.replaceAll('\n', '\r\n'));
+    return file;
+  });
+  const result = run(cwd, ...files);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), types.map((type, index) =>
+    files[index] + ': ' + type[0].toUpperCase() + type.slice(1) + ' structure check passed.'));
+});
+
+test('keeps Plot Aim and Persona Action distinct', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'plot.md'), fixture('plot').replace('## Aim', '## Action'));
+  writeFileSync(join(cwd, 'persona.md'), fixture('persona').replace('## Action', '## Aim'));
+  const result = run(cwd, 'plot.md', 'persona.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /plot\.md:\d+: Unexpected level-two heading "## Action"/u);
+  assert.match(result.stderr, /plot\.md:\d+: Add the required "## Aim"/u);
+  assert.match(result.stderr, /persona\.md:\d+: Unexpected level-two heading "## Aim"/u);
+  assert.match(result.stderr, /persona\.md:\d+: Add the required "## Action"/u);
+});
+
+test('accepts entirely open, partially settled and fully settled Plans', t => {
+  const cwd = workspace(t);
+  const cases = [
+    '- [ ] First result.\n- [ ] Second result.',
+    '- [x] First result.\n- `[ ]` Second result.',
+    '1. [x] First result.\n2. `[F]` Second result.\n3. [W] Third result.\n4. [-] Fourth result.',
+  ];
+  const files = cases.map((targets, index) => {
+    const path = 'plan-' + index + '.md';
+    writeFileSync(join(cwd, path), fixture('plan').replace('- [ ] Show the result.', targets));
+    return path;
+  });
+  const result = run(cwd, '--type', 'plan', ...files);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split(/\r?\n/u).length, cases.length);
+});
+
+test('rejects malformed or empty Plan target entries and keeps valid results flowing', t => {
+  const cwd = workspace(t);
+  const badTargets = [
+    ['missing', '- Show the result.', /Start each Plan target/u],
+    ['unknown', '- [X] Show the result.', /Start each Plan target/u],
+    ['repeated', '- [x] `[F]` Show the result.', /Keep only one verdict marker/u],
+    ['unknown-second', '- [x] [X] Complete the handover.', /Unknown Plan target verdict marker "\[X\]" after the leading verdict/u],
+    ['unknown-code', '- [x] `[?]` Complete the handover.', /Unknown Plan target verdict marker "\[\?\]"/u],
+    ['unknown-next-paragraph', '- [x]\n\n  [X] Complete the handover.', /Unknown Plan target verdict marker "\[X\]"/u],
+    ['blank', '- [ ]', /Add non-empty result text/u],
+    ['empty-comment', '- [x] <!-- no text -->', /Add non-empty result text/u],
+    ['not-listed', '[ ] Show the result.', /Put each Plan target in a Markdown list item/u],
+    ['nested', '- [x] A result.\n  - Another result.', /without nested target lists/u],
+  ] as const;
+  const files = badTargets.map(([name, text]) => {
+    const file = name + '.md';
+    writeFileSync(join(cwd, file), fixture('plan').replace('- [ ] Show the result.', text));
+    return file;
+  });
+  writeFileSync(join(cwd, 'valid.md'), fixture('plan'));
+  const result = run(cwd, ...files, 'valid.md');
+  assert.equal(result.status, 1, result.stderr);
+  for (const [name, , diagnostic] of badTargets) {
+    const line = result.stderr.split(/\r?\n/u).find(text => text.startsWith(name + '.md:'));
+    assert.ok(line, result.stderr);
+    assert.match(line, diagnostic);
+  }
+  assert.equal(result.stdout.trim(), 'valid.md: Plan structure check passed.');
+});
+
+test('allows bracketed prose and Markdown links after a Plan verdict', t => {
+  const cwd = workspace(t);
+  const targets = [
+    '- [x] [the handover note] is available and the ledger quotes [F].',
+    '- [x] The handover uses mark [X] on the form.',
+    '- [x] [X](handover.md) identifies the filed result.',
+    '- [x] [X][handover] identifies the filed result.',
+    '- [x] [X][] identifies the filed result.',
+    '- [x] [X] identifies the filed result.',
+    '',
+    '[X]: handover.md',
+    '[handover]: handover.md',
+  ].join('\n');
+  writeFileSync(join(cwd, 'plan.md'), fixture('plan').replace('- [ ] Show the result.', targets));
+  const result = run(cwd, 'plan.md');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), 'plan.md: Plan structure check passed.');
+});
+
+test('requires a textual Play description and permits optional voice', t => {
+  const cwd = workspace(t);
+  const source = fixture('play');
+  const cases = {
+    missing: source.replace('description: A sample telling.\n', ''),
+    blank: source.replace('A sample telling.', '"  "'),
+    nontext: source.replace('A sample telling.', '[one, two]'),
+    'with-voice': source.replace('description:', 'voice: Quiet\ndescription:'),
+    'without-voice': source,
+  };
+  for (const [name, content] of Object.entries(cases)) writeFileSync(join(cwd, name + '.md'), content);
+  const result = run(cwd, ...Object.keys(cases).map(name => name + '.md'));
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /missing\.md:1: Add required YAML metadata "description"/u);
+  assert.match(result.stderr, /blank\.md:4: Set YAML metadata "description" to non-empty text/u);
+  assert.match(result.stderr, /nontext\.md:4: Set YAML metadata "description" to non-empty text/u);
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), [
+    'with-voice.md: Play structure check passed.',
+    'without-voice.md: Play structure check passed.',
+  ]);
+});
+
+test('requires a description in the Play reference YAML example', () => {
+  const reference = readFileSync(new URL('../references/play.md', import.meta.url), 'utf8');
+  assert.throws(() => readContract(reference.replace(/^description:.*\r?\n/mu, ''), 'play'), /needs title, type and description/u);
 });

@@ -43,14 +43,19 @@ For a whole Play, deliver the linked set of authored files. The Play file (`play
 
 Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
 
-Before handing off new or revised elementary objects, use the reference for each type: [Persona · TO PAST](references/persona.md), [Place · TO SHOW](references/place.md), or [Piece · TO PLAY](references/piece.md). Give each file a non-empty YAML `title` and its literal `type` (`persona`, `place`, or `piece`). When revising an older file, add any missing required metadata.
+Before handing off new or revised objects, follow the applicable reference. Its headings and metadata define the structure.
 
-Run the [object checker](scripts/check-object.ts) against the authored files from this Skill directory with Node.js 24 or later. It derives the reference for each file from its YAML `type` and accepts a mixed batch. Pass `--type` to challenge every file against the specified type.
+- [Persona · TO PAST](references/persona.md), [Place · TO SHOW](references/place.md), and [Piece · TO PLAY](references/piece.md).
+- [Plot · TO CAST](references/plot.md), [Plan · TO DOIT](references/plan.md), and [Play · ENACTS](references/play.md).
+
+Give each of these files a non-empty YAML `title` and its literal `type` (`persona`, `place`, `piece`, `plot`, `plan`, or `play`). A Play also needs a one-sentence English `description`. Its `voice` field is optional and applies to its prose. Add any missing required metadata when revising an older file to the current contract.
+
+Run the shared [object checker](scripts/check-object.ts) from this Skill directory with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file's YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.
 
 ```sh
 npm ci --ignore-scripts
-node scripts/check-object.ts /path/to/persona.md /path/to/place.md /path/to/piece.md
-node scripts/check-object.ts --type place /path/to/place.md
+node scripts/check-object.ts /path/to/persona.md /path/to/place.md /path/to/piece.md /path/to/plot.md /path/to/plan.md /path/to/play.md
+node scripts/check-object.ts --type plan /path/to/plan.md
 ```
 
-Fix reported structural violations and use each reference to review whether the object can be played from its own file. Existing integrations can still use the [Persona checker](scripts/check-persona.ts) with one or more Persona paths. Run `npm test` for the checker tests.
+The checker validates structure. Use the references to review content, dramatic choices and whether the objects can be played as authored. Existing integrations can still use the [Persona checker](scripts/check-persona.ts) with one or more Persona paths. Run `npm test` for the checker tests and `npm run typecheck` for strict TypeScript checking.

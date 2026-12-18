@@ -1,27 +1,40 @@
 # Plan — TO DOIT
 
-Use these headings in order. Write for a production or for people acting inside a Play. A Play can have shared and individual Plans. Several Plans can be active at once, and they can compete.
+The mapping of intent.
+
+Give the Company enough to understand the undertaking and any authored starting progress from this file alone. The Play casts concrete Personas, Places and Pieces. Plans can coexist, compete or continue across Plots. Performers manage what happens after the opening.
+
+Use these headings in order and begin with this front matter.
+
+```yaml
+---
+title: Plan name
+type: plan
+---
+```
 
 ## Taxonomy
 
-Name the kind of Plan from what it is for.
+Classify the undertaking from general to specific by what it seeks to accomplish.
 
 ## Owner
 
-Name what the Plan is for and link it if it has a file.
+Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
 
 ## Direction
 
-State what the Plan aims to achieve and why now.
+Say what the undertaking seeks to achieve and why it matters.
 
 ## Orders
 
-Assign each move this Plan calls for to a Persona, Position, or role.
+Name what each participant undertakes and who is responsible for each handoff. Express the commitments the cast inherits.
 
 ## Implementation
 
-State the conditions and limits that shape how the work can be done.
+Set what the work depends on, including access, resources, permissions and limits. Give the conditions needed for the approach to work.
 
 ## Targets
 
-List this Plan’s observable results. Start each at `[ ]` (open), then record its verdict from what happens: `[x]` done, `[F]` attempted and missed, `[W]` dropped or overtaken, or `[-]` cut as moot or inapplicable. The Plan closes when every target has a verdict.
+Define each observable result and record any authored starting verdict. Use `[ ]` for open, `[x]` for achieved, `[F]` for failed, `[W]` for withdrawn and `[-]` for inapplicable. Ground settled verdicts in what has happened or been decided. Resolution means every target is settled. Success depends on the results achieved.
+
+The Play can begin at any point in the undertaking. Its casting records the concrete progress and verdicts it inherits. Performers carry that progress forward against the same authored target definitions.
