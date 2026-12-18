@@ -23,6 +23,6 @@ What is retained increases while additions exceed release. Equal rates hold it l
 
 The difference between additions and release sets the rate of buildup. Faster additions or a restricted outlet increase it. Increased release can slow or end it. Available room changes when the excess spills or waits outside. Altering room alone leaves the balance of additions and release unchanged unless it also alters entry or escape.
 
-## Echo
+## Effect
 
 Carry forward what is still retained and where any displaced excess went or what it changed. Ending the buildup can leave the retained amount in place. Effects outside the boundary can persist after that amount is cleared.

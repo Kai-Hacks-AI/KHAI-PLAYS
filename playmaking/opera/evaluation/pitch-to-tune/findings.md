@@ -9,7 +9,7 @@
 | Tenor | Attention and timing can make the same clock check, slide and line feel measured and alert or briskly comic. The fixed beat retains the same dramatic alternatives. |
 | Undertow | Familiar ease under concentration reads through routine handling or a companion's ordinary courtesy. It can coexist with the volunteer's private promise without revealing that Plot Tension. |
 | Nerve | The detail that comes forward can be a log sliding, a narrowing gap or the sound of paper. Each invites close attention. The exercise assigns no guaranteed audience reaction. |
-| Echo | A sound or gesture can stay with the audience after the register has shifted. In the observing example the star's interval of obscuration is an effect of the Process, distinct from what the experience of watching may leave with the audience. |
+| Echo | A sound or gesture can stay with the audience after the register has shifted. In the observing example the star's interval of obscuration is a [Process Effect](../process-to-idle/references/process.md#effect). Pitch Echo concerns what the experience of watching may leave with the audience. |
 
 ## What the applications support
 
@@ -19,9 +19,10 @@
 
 The desk examples cover a Plot and a Piece receiving a local Pitch, a Process running under its own register alongside a Play default, and several other types whose facts or affordances stay fixed in that application. The candidate permits links from any P-type. This exercise leaves direct application to every type, including a Pitch linking another Pitch, and incompatible instructions on the same detail untested. It provides no live evidence of audience response or reliable handling of overlaps.
 
-## For Owner decision
+## Owner decisions
 
-- Confirm the candidate's distinction between the immediate invitation in **Nerve** and the possible residue in **Echo**, including when a local register ends before the telling does.
-- Confirm that the Play's default, the stated local scopes and existing production prose are sufficient guidance for overlap. The examples describe complementary or contrasting contributions to one moment. They leave conflicts over the same expressive choice to the existing Director and Performance Promptbook arrangement.
+The Owner accepted **Nerve** as the immediate invitation and **Echo** as the expressive impression that may linger, including after a local register ends. The Owner also accepted the Play default, stated local scopes and existing production prose for overlap. The examples describe complementary or contrasting contributions to one moment. Conflicts over the same expressive choice remain with the existing Director and Performance Promptbook arrangement. [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/67#pullrequestreview-6419244952)
 
-The proposal retains the six headings, adds the literal YAML type `pitch` in the candidate, and leaves the production Skill, standard Tenors, checker and previously agreed contracts in place.
+The [Process Workshop](../process-to-idle/references/process.md#effect) now calls its final section **Effect**, retaining its causal definition and the E in TO IDLE. Pitch retains **Echo**.
+
+The proposal retains the six headings, adds the literal YAML type `pitch` in the candidate, and leaves the production Skill, standard Tenors and checker in place.
