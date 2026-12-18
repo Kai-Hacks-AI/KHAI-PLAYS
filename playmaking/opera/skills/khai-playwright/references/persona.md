@@ -2,15 +2,9 @@
 
 The waking of awareness.
 
-A Persona must be playable on its own, independently of a Play, Plot, other Personas or scenery.
+Give one performer enough to embody the Persona alone in an empty room, using this file and any props it defines. Link related objects for navigation. Leave the performer room to respond.
 
-A Persona may include its own props without requiring separate object files.
-
-Begin each Persona file with YAML front matter containing
-two mandatory fields:
-
-- `title`: the Persona's name, as non-empty text.
-- `type`: the literal value `persona`.
+Use these headings in order and begin with this front matter.
 
 ```yaml
 ---
@@ -19,75 +13,28 @@ type: persona
 ---
 ```
 
-Use each of the following level-two headings exactly once
-and in the order shown. Put content under each heading.
-
-Give the performer enough to act, then cut what they
-can supply in play.
-
 ## Taxonomy
 
-Classify the Persona hierarchically, from general to specific.
-
-Each category must be a specialisation of its parent.
-
-Prefer single-word category names. Use compound terms
-only where necessary for precise classification.
-
-Long phrases and sentences are a warning that description
-has replaced classification.
+Classify from general to specific. Each category must be a specialisation of its parent.
 
 ## Owner
 
-Identify the work or project responsible for this
-Persona's interpretation.
-
-Distinguish ownership from original authorship
-and source provenance.
-
-Repository membership does not establish ownership.
+Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
 
 ## Projection
 
-Describe what the Persona presents to the room:
-the role, the posture, and the impression others receive
-before anyone speaks.
-
-Make it concrete, perceptible and independent of a particular dramatic situation.
+Show what others can perceive of the Persona, including bearing and speech.
 
 ## Action
 
-Define the one deliberate move the Persona
-characteristically makes.
-
-The Action reveals the Persona through ordinary behaviour.
-
-Define behaviour, not choreography.
+Define one characteristic, deliberate physical move.
 
 ## Shadow
 
-Define what the Persona cannot see about themselves.
-
-The Shadow is not a flaw but a consequence of how
-the Persona sees themselves and the world.
+Define what the Persona does not know about itself.
 
 ## Tell
 
-Define one involuntary physical signal that emerges
-when the Persona comes under pressure.
+Define one involuntary physical signal that emerges under pressure, distinct from Action.
 
-The pressure may originate internally or externally.
-
----
-
-Projection and Shadow are the visible and the blind.
-Action and Tell are the deliberate and the involuntary.
-
-Each stands on its own. Together they form a coherent,
-playable Persona.
-
-Before handing over the Persona, imagine a performer alone in an empty room, equipped only with what the Persona itself defines.
-
-Can the performer embody the Persona?
-
-If not, refine the Persona.
+Projection reaches the room. Shadow stays outside the Persona's awareness. Action is chosen. Tell escapes.

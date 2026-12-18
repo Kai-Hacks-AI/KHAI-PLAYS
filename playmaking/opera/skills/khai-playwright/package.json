@@ -8,8 +8,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test scripts/check-persona.test.ts",
-    "typecheck": "tsc --noEmit --strict --module nodenext --target es2024 --types node scripts/check-persona.ts scripts/check-persona.test.ts"
+    "test": "node --test scripts/check-persona.test.ts scripts/check-object.test.ts",
+    "typecheck": "tsc --noEmit --allowImportingTsExtensions --strict --module nodenext --target es2024 --types node scripts/object-structure.ts scripts/check-persona.ts scripts/check-object.ts scripts/check-persona.test.ts scripts/check-object.test.ts"
   },
   "dependencies": {
     "mdast-util-from-markdown": "2.0.3",

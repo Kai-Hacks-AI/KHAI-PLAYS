@@ -1,27 +1,40 @@
 # Piece — TO PLAY
 
-Use these headings in order and keep each answer as short as the Piece allows.
+The bearing of history.
+
+Give one performer enough to recognise the Piece, enact one concrete interaction, and understand what it changes from this file alone. Describe any fitting or stand-in they need. The performer chooses whether and how to use it. Link related objects for navigation.
+
+Use these headings in order and begin with this front matter.
+
+```yaml
+---
+title: Piece name
+type: piece
+---
+```
 
 ## Taxonomy
 
-Name the immediate group or kit this Piece belongs to and link it if it has a file.
+Classify from general to specific. Each category must be a specialisation of its parent.
 
 ## Owner
 
-Name the project responsible for this Piece.
+Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
 
 ## Place
 
-Say where the Piece is now and link its Place if it has a file.
+Name where the Piece belongs by default. Link its Place if it has a file. That Place links back through Holds. The Play or Plot sets the Piece's actual location or holder at the opening.
 
 ## Load Bearing
 
-Say what would fail in the world if this Piece were removed.
+Name what the Piece enables, what an interaction changes, and what fails or becomes harder without it.
 
 ## Apparent
 
-Show what someone can observe before they know what the Piece carries.
+Describe its perceptible form and available handling.
 
 ## Yearbook
 
-Trace how the Piece came to carry that weight in a few moments placed in time.
+Trace the moments that changed what people could do with the Piece or why they depended on it. Let those moments show how it came to carry its present weight.
+
+Place and Yearbook locate the Piece in space and time. Apparent is what people encounter. Load Bearing is what they come to depend on.
