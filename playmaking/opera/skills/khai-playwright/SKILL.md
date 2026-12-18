@@ -43,11 +43,14 @@ For a whole Play, deliver the linked set of authored files. The Play file (`play
 
 Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
 
-Before handing off new or revised Personas, run the [Persona checker](scripts/check-persona.ts) against the authored files and fix any reported violations of the [Persona template](references/persona.md). Run these commands from this Skill directory with Node.js 24 or later.
+Before handing off new or revised elementary objects, use the reference for each type: [Persona · TO PAST](references/persona.md), [Place · TO SHOW](references/place.md), or [Piece · TO PLAY](references/piece.md). Give each file a non-empty YAML `title` and its literal `type` (`persona`, `place`, or `piece`). When revising an older file, add any missing required metadata.
+
+Run the [object checker](scripts/check-object.ts) against the authored files from this Skill directory with Node.js 24 or later. It derives the reference for each file from its YAML `type` and accepts a mixed batch. Pass `--type` to challenge every file against the specified type.
 
 ```sh
 npm ci --ignore-scripts
-node scripts/check-persona.ts /path/to/persona.md
+node scripts/check-object.ts /path/to/persona.md /path/to/place.md /path/to/piece.md
+node scripts/check-object.ts --type place /path/to/place.md
 ```
 
-Pass one or more Persona paths. The checker prints file and line diagnostics for structural violations and exits nonzero when validation fails. Run `npm test` for the checker tests.
+Fix reported structural violations and use each reference to review whether the object can be played from its own file. Existing integrations can still use the [Persona checker](scripts/check-persona.ts) with one or more Persona paths. Run `npm test` for the checker tests.
