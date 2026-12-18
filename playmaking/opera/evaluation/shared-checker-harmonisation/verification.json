@@ -177,15 +177,15 @@
   },
   "regressions": {
     "baselineCases": 78,
-    "addedCases": 15,
+    "addedCases": 16,
     "LF": {
       "testExitCode": 0,
-      "testsPassed": 93,
+      "testsPassed": 94,
       "typecheckExitCode": 0
     },
     "CRLF": {
       "testExitCode": 0,
-      "testsPassed": 93,
+      "testsPassed": 94,
       "typecheckExitCode": 0
     }
   }

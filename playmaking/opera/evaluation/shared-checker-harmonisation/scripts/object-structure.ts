@@ -11,6 +11,8 @@ type Diagnostic = { line: number; message: string };
 type Contract = { sections: string[] };
 const requiredMetadata = ['title', 'type'] as const;
 const planVerdicts = ['[ ]', '[x]', '[F]', '[W]', '[-]'] as const;
+const targetVerdict = /^(?:`(\[[^\]\n]*\])`|(\[[^\]\n]*\]))(?=\s|$)/u;
+const verdictLike = /^\[(?:[^\[\]\s]|[^\S\n]*)\]$/u;
 
 function splitObject(source: string) {
   const lines = source.replace(/^\uFEFF/u, '').split(/\r?\n/u);
@@ -151,18 +153,30 @@ function hasContent(node: Nodes): boolean {
 function checkTarget(item: ListItem, markdown: string, offset: number): Diagnostic | undefined {
   const line = offset + (item.position?.start.line ?? 1);
   const [first, ...rest] = item.children;
-  const text = first?.type === 'paragraph'
-    ? markdown.slice(first.position?.start.offset, first.position?.end.offset)
-    : '';
-  const marker = /^(?:`(\[[^\]\n]*\])`|(\[[^\]\n]*\]))(?=\s|$)/u.exec(text);
+  const paragraph = first?.type === 'paragraph' ? first : undefined;
+  const end = paragraph?.position?.end.offset;
+  const text = paragraph ? markdown.slice(paragraph.position?.start.offset, end) : '';
+  const marker = targetVerdict.exec(text);
   if (!marker || !planVerdicts.some(verdict => verdict === (marker[1] ?? marker[2]))) {
     return { line, message: `Start each Plan target with one verdict: ${planVerdicts.join(', ')}.` };
   }
 
   const result = text.slice(marker[0].length).trimStart();
-  const remaining = [result, ...rest.map(node => markdown.slice(node.position?.start.offset, node.position?.end.offset))];
-  if (remaining.some(part => /(?:^|\s)(?:`\[[ xFW-]\]`|\[[ xFW-]\])(?=\s|$)/u.test(part))) {
-    return { line, message: 'Keep only one verdict marker on each Plan target.' };
+  const resultParagraph = result ? paragraph : rest[0]?.type === 'paragraph' ? rest[0] : undefined;
+  const resultStart = result && end !== undefined ? end - result.length : resultParagraph?.position?.start.offset;
+  const opening = result || (resultParagraph ? markdown.slice(resultStart, resultParagraph.position?.end.offset) : '');
+  const next = targetVerdict.exec(opening);
+  const nextVerdict = next?.[1] ?? next?.[2];
+  if (nextVerdict && verdictLike.test(nextVerdict)) {
+    // A reference link may look like a bare marker until the full document is parsed.
+    const isLink = resultParagraph?.children.some(node =>
+      (node.type === 'link' || node.type === 'linkReference') && node.position?.start.offset === resultStart);
+    if (!isLink) {
+      const message = planVerdicts.some(verdict => verdict === nextVerdict)
+        ? 'Keep only one verdict marker on each Plan target.'
+        : `Unknown Plan target verdict marker "${nextVerdict}" after the leading verdict.`;
+      return { line, message };
+    }
   }
   if (rest.some(node => node.type === 'list')) {
     return { line, message: 'List Plan targets without nested target lists.' };
@@ -197,7 +211,7 @@ function checkSections(markdown: string, offset: number, sections: string[], typ
             const diagnostic = checkTarget(item, markdown, offset);
             if (diagnostic) diagnostics.push(diagnostic);
           }
-        } else {
+        } else if (node.type !== 'definition') {
           const line = offset + (node.position?.start.line ?? 1);
           diagnostics.push({ line, message: 'Put each Plan target in a Markdown list item.' });
         }

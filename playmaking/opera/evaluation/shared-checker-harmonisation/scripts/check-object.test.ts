@@ -277,7 +277,9 @@ test('rejects malformed or empty Plan target entries and keeps valid results flo
     ['missing', '- Show the result.', /Start each Plan target/u],
     ['unknown', '- [X] Show the result.', /Start each Plan target/u],
     ['repeated', '- [x] `[F]` Show the result.', /Keep only one verdict marker/u],
-    ['late-marker', '- [x] Show the result. [F]', /Keep only one verdict marker/u],
+    ['unknown-second', '- [x] [X] Complete the handover.', /Unknown Plan target verdict marker "\[X\]" after the leading verdict/u],
+    ['unknown-code', '- [x] `[?]` Complete the handover.', /Unknown Plan target verdict marker "\[\?\]"/u],
+    ['unknown-next-paragraph', '- [x]\n\n  [X] Complete the handover.', /Unknown Plan target verdict marker "\[X\]"/u],
     ['blank', '- [ ]', /Add non-empty result text/u],
     ['empty-comment', '- [x] <!-- no text -->', /Add non-empty result text/u],
     ['not-listed', '[ ] Show the result.', /Put each Plan target in a Markdown list item/u],
@@ -297,6 +299,25 @@ test('rejects malformed or empty Plan target entries and keeps valid results flo
     assert.match(line, diagnostic);
   }
   assert.equal(result.stdout.trim(), 'valid.md: Plan structure check passed.');
+});
+
+test('allows bracketed prose and Markdown links after a Plan verdict', t => {
+  const cwd = workspace(t);
+  const targets = [
+    '- [x] [the handover note] is available and the ledger quotes [F].',
+    '- [x] The handover uses mark [X] on the form.',
+    '- [x] [X](handover.md) identifies the filed result.',
+    '- [x] [X][handover] identifies the filed result.',
+    '- [x] [X][] identifies the filed result.',
+    '- [x] [X] identifies the filed result.',
+    '',
+    '[X]: handover.md',
+    '[handover]: handover.md',
+  ].join('\n');
+  writeFileSync(join(cwd, 'plan.md'), fixture('plan').replace('- [ ] Show the result.', targets));
+  const result = run(cwd, 'plan.md');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), 'plan.md: Plan structure check passed.');
 });
 
 test('requires a textual Play description and permits optional voice', t => {
