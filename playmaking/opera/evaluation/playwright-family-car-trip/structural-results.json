@@ -1,0 +1,232 @@
+{
+  "title": "Eight Seconds of the Way Here",
+  "status": "passed",
+  "baseline": "3d07f17b898930059ded365dace2df92208b33b0",
+  "checkerCommands": [
+    {
+      "label": "Canonical mixed batch",
+      "arguments": [],
+      "files": [
+        "personas/jo.md",
+        "personas/dev.md",
+        "personas/nell.md",
+        "personas/kit.md",
+        "personas/bea.md",
+        "personas/sol.md",
+        "places/on-the-drive.md",
+        "places/on-the-move.md",
+        "places/front-step.md",
+        "pieces/birthday-card.md"
+      ],
+      "exitCode": 0,
+      "stdout": "personas/jo.md: Persona structure check passed.\npersonas/dev.md: Persona structure check passed.\npersonas/nell.md: Persona structure check passed.\npersonas/kit.md: Persona structure check passed.\npersonas/bea.md: Persona structure check passed.\npersonas/sol.md: Persona structure check passed.\nplaces/on-the-drive.md: Place structure check passed.\nplaces/on-the-move.md: Place structure check passed.\nplaces/front-step.md: Place structure check passed.\npieces/birthday-card.md: Piece structure check passed.",
+      "stderr": ""
+    },
+    {
+      "label": "Explicit persona",
+      "arguments": [
+        "--type",
+        "persona"
+      ],
+      "files": [
+        "personas/jo.md",
+        "personas/dev.md",
+        "personas/nell.md",
+        "personas/kit.md",
+        "personas/bea.md",
+        "personas/sol.md"
+      ],
+      "exitCode": 0,
+      "stdout": "personas/jo.md: Persona structure check passed.\npersonas/dev.md: Persona structure check passed.\npersonas/nell.md: Persona structure check passed.\npersonas/kit.md: Persona structure check passed.\npersonas/bea.md: Persona structure check passed.\npersonas/sol.md: Persona structure check passed.",
+      "stderr": ""
+    },
+    {
+      "label": "Explicit place",
+      "arguments": [
+        "--type",
+        "place"
+      ],
+      "files": [
+        "places/on-the-drive.md",
+        "places/on-the-move.md",
+        "places/front-step.md"
+      ],
+      "exitCode": 0,
+      "stdout": "places/on-the-drive.md: Place structure check passed.\nplaces/on-the-move.md: Place structure check passed.\nplaces/front-step.md: Place structure check passed.",
+      "stderr": ""
+    },
+    {
+      "label": "Explicit piece",
+      "arguments": [
+        "--type",
+        "piece"
+      ],
+      "files": [
+        "pieces/birthday-card.md"
+      ],
+      "exitCode": 0,
+      "stdout": "pieces/birthday-card.md: Piece structure check passed.",
+      "stderr": ""
+    }
+  ],
+  "materialisationPathRepairs": [
+    {
+      "markerPath": "plots/m many-happy-returns.md",
+      "deliveredPath": "plots/many-happy-returns.md",
+      "reason": "Match the existing links in the authored Play and Plot. File body preserved."
+    }
+  ],
+  "otherReferenceSectionChecks": [
+    {
+      "file": "play.md",
+      "reference": "play",
+      "sectionOrder": true
+    },
+    {
+      "file": "plots/many-happy-returns.md",
+      "reference": "plot",
+      "sectionOrder": true
+    },
+    {
+      "file": "plots/the-singing-bridge.md",
+      "reference": "plot",
+      "sectionOrder": true
+    },
+    {
+      "file": "plots/special-delivery.md",
+      "reference": "plot",
+      "sectionOrder": true
+    },
+    {
+      "file": "processes/eight-seconds.md",
+      "reference": "process",
+      "sectionOrder": true
+    },
+    {
+      "file": "pitches/straight-face.md",
+      "reference": "pitch",
+      "sectionOrder": true
+    }
+  ],
+  "links": {
+    "internal": 72,
+    "external": 0,
+    "reachable": 16,
+    "authoredFiles": 16
+  },
+  "files": [
+    {
+      "path": "play.md",
+      "type": "play",
+      "bytes": 6135,
+      "sha256": "ad5c8bc2ca1df9bf2b2f985a71a9d7c8328c96ab7ccb0cd3bbb19c03a42fc780",
+      "gitBlob": "190f482cebb74a4d9a567ad639ac1bf3437653bf"
+    },
+    {
+      "path": "plots/many-happy-returns.md",
+      "type": "plot",
+      "bytes": 3167,
+      "sha256": "dc745bb003c3ac77e7266b5d07be1d673103dcde9a3774650fba8c48e7d809c0",
+      "gitBlob": "a8ab9f3334beb969db0ad4fa89606a91ceb65875"
+    },
+    {
+      "path": "plots/the-singing-bridge.md",
+      "type": "plot",
+      "bytes": 3610,
+      "sha256": "14e0ebab8f5627f7abc10ba1f4891b3821e050a532fc8598c1435f6c96472b9a",
+      "gitBlob": "3c069c491f8c00f5fab3c6a60365c751e1096e6b"
+    },
+    {
+      "path": "plots/special-delivery.md",
+      "type": "plot",
+      "bytes": 3737,
+      "sha256": "bc40b60b0da3240c7d59060bce9aac5d14a4949ab07a1a22e56afea588d9cbf2",
+      "gitBlob": "6b5ed6212f7855ec7fc02365b42ba2ab238e3909"
+    },
+    {
+      "path": "personas/jo.md",
+      "type": "persona",
+      "bytes": 1370,
+      "sha256": "4508c33e2a0b7fb5eaa67589d4d573d38ea0a8ad249808d7a57ea76fd527bc97",
+      "gitBlob": "7f9b28e6e1b5523acc87eb7574b3728d66ed630e"
+    },
+    {
+      "path": "personas/dev.md",
+      "type": "persona",
+      "bytes": 1251,
+      "sha256": "fbad17ea9fbfd7673692a3721efc4f90bdb48640317fcc641602031ee5b947d3",
+      "gitBlob": "3b4aafca2f4365c9d90c3a2bd7b171d724857aae"
+    },
+    {
+      "path": "personas/nell.md",
+      "type": "persona",
+      "bytes": 1228,
+      "sha256": "731345ca3762972e9fcec6deaccfa2480f94e894f11c775021b221582f531345",
+      "gitBlob": "ab836f5969837fb44f9eb12485eed81d4f73cf8c"
+    },
+    {
+      "path": "personas/kit.md",
+      "type": "persona",
+      "bytes": 1161,
+      "sha256": "5870f68cd0d1305f23b1656035c918070b41ef63943726cea80e5ae7f6a39827",
+      "gitBlob": "f2824b6972cd2a806fc22485a01bf8953cb3647a"
+    },
+    {
+      "path": "personas/bea.md",
+      "type": "persona",
+      "bytes": 1171,
+      "sha256": "81b92af4ef2112eccb974090e329ec025f808841fa33c3f12c0eb8b7323ceeaa",
+      "gitBlob": "4cb14e8982bf26f4a8ad11cf51905a990647dac6"
+    },
+    {
+      "path": "personas/sol.md",
+      "type": "persona",
+      "bytes": 1205,
+      "sha256": "55ec65ae085152b8eb62a73d460d6f65fd373ea11cfd61867a9f4667c57e5f1d",
+      "gitBlob": "9c15a8d5487b6a5e6534aacd9293f8f9609984eb"
+    },
+    {
+      "path": "places/on-the-drive.md",
+      "type": "place",
+      "bytes": 2181,
+      "sha256": "0238ec6924fd34fdb2ec0c558d2cfca0e85f2292cd17f2301da5e3fb51cca164",
+      "gitBlob": "42bfb27c2fe764b13bba9517d77c899a4ad29d2a"
+    },
+    {
+      "path": "places/on-the-move.md",
+      "type": "place",
+      "bytes": 1935,
+      "sha256": "148790123969457e407943cfacdbfcc876ca1b98447631e266fd0c519f5b57ce",
+      "gitBlob": "a3a864853c9b5f15aaef32951e44d172f5528eaa"
+    },
+    {
+      "path": "places/front-step.md",
+      "type": "place",
+      "bytes": 1914,
+      "sha256": "920c78a4d5578f05526b667301e1431b04ef7f8346fcd6eecd87a2b6287a1cee",
+      "gitBlob": "d0acac6a5352fa59188a18ef2751dd5787cb111c"
+    },
+    {
+      "path": "pieces/birthday-card.md",
+      "type": "piece",
+      "bytes": 2779,
+      "sha256": "3a90dd04cd8a9781fd578bb8bfa824c982145cfdbd69c02a6b5b9ef622b398aa",
+      "gitBlob": "c65d5a85a3dbf160e924cd35ec5a709d3167ba35"
+    },
+    {
+      "path": "processes/eight-seconds.md",
+      "type": "process",
+      "bytes": 1504,
+      "sha256": "2d86271c38ede6c2171331e5f64f8a088e638266b8c57e191384f499b309e613",
+      "gitBlob": "074f121ded8f7466c4885ffc5807c3af226fddb4"
+    },
+    {
+      "path": "pitches/straight-face.md",
+      "type": "pitch",
+      "bytes": 873,
+      "sha256": "87cc2ccbac3e6042d13aac2fd6528891c439af631cd6d63d3df049b5163a3c53",
+      "gitBlob": "3a0fab85583954e8edceda33b352730f5663852e"
+    }
+  ],
+  "errors": []
+}

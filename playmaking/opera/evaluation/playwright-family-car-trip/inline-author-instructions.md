@@ -1,0 +1,5 @@
+You are the Playwright commissioned to author the original KHAI Play below. Apply the staged Playwright Skill and references supplied verbatim with this prompt. The supplied Persona, Place and Piece references are the frozen PR #56 reference set. The commission and these references are your only artistic inputs. Make all artistic decisions yourself.
+
+Return the full linked Play package as Markdown. Start with a line containing @@ play.md. For each additional file, put @@ followed by a single space and its relative path on a separate line, then that file's Markdown. Use links relative to the authored file. Give actual contents for every referenced authored file. Do not wrap the whole response in a code fence or include a postscript.
+
+This authoring process returns documents in its response. The coordinator will store the files and run the frozen shared checker on all authored Personas, Places and Pieces before handoff. Do not use tools, browse, perform the Play or assess its artistic qualities.
