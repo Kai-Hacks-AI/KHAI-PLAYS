@@ -1,0 +1,77 @@
+Trusted Retrospective Persona Checker Verification — Glocke Run 261215-01
+==========================================================================
+Trusted Condition A checker pin: 27046b8f4341e28e9bdc83bf6ba54e7ccdabee56 (27/27 tests passed)
+Trusted Condition B checker pin: b64caf4e683cb3971330b45e9cef6a09938338af (28/28 tests passed)
+Note: Validation rules and exit codes are identical across A and B; only success phrasing and the post-success TO PAST reminder differ.
+
+## Cell A/1 (6 standalone Personas; pre-check==final bytes: True)
+- Condition B trusted checker exit: 0
+- Condition A trusted checker exit: 0
+--- Condition B stdout ---
+work/personas/dorothea-vetter.md: Persona structure check passed.
+work/personas/heinrich-falk.md: Persona structure check passed.
+work/personas/jakob-seidel.md: Persona structure check passed.
+work/personas/johanna-keller.md: Persona structure check passed.
+work/personas/lorenz-brenner.md: Persona structure check passed.
+work/personas/matthias-lindner.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.
+
+## Cell A/2 (7 standalone Personas; pre-check==final bytes: True)
+- Condition B trusted checker exit: 0
+- Condition A trusted checker exit: 0
+--- Condition B stdout ---
+work/personas/jakob.md: Persona structure check passed.
+work/personas/kaspar.md: Persona structure check passed.
+work/personas/lukas.md: Persona structure check passed.
+work/personas/margarete.md: Persona structure check passed.
+work/personas/meister-gottfried.md: Persona structure check passed.
+work/personas/sabine.md: Persona structure check passed.
+work/personas/valentin.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.
+
+## Cell A/3 (6 standalone Personas; pre-check==final bytes: True)
+- Condition B trusted checker exit: 0
+- Condition A trusted checker exit: 0
+--- Condition B stdout ---
+work/personas/jakob.md: Persona structure check passed.
+work/personas/marthe.md: Persona structure check passed.
+work/personas/meister-konrad.md: Persona structure check passed.
+work/personas/sabine.md: Persona structure check passed.
+work/personas/tobias.md: Persona structure check passed.
+work/personas/vogt-hagedorn.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.
+
+## Cell B/1 (6 standalone Personas; pre-check==final bytes: True)
+- Condition B trusted checker exit: 0
+- Condition A trusted checker exit: 0
+--- Condition B stdout ---
+work/personas/anna.md: Persona structure check passed.
+work/personas/geselle-kaspar.md: Persona structure check passed.
+work/personas/lukas.md: Persona structure check passed.
+work/personas/magdalena.md: Persona structure check passed.
+work/personas/meister-konrad.md: Persona structure check passed.
+work/personas/rathsherr-veit.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.
+
+## Cell B/2 (5 standalone Personas; pre-check==final bytes: True)
+- Condition B trusted checker exit: 0
+- Condition A trusted checker exit: 0
+--- Condition B stdout ---
+work/personas/dorothea-brenner.md: Persona structure check passed.
+work/personas/jakob-brenner.md: Persona structure check passed.
+work/personas/kaspar-lenz.md: Persona structure check passed.
+work/personas/magdalena-seidel.md: Persona structure check passed.
+work/personas/martin-veit.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.
+
+## Cell B/3 (6 standalone Personas; pre-check==final bytes: True)
+- Condition B trusted checker exit: 0
+- Condition A trusted checker exit: 0
+--- Condition B stdout ---
+work/personas/altgeselle-jakob.md: Persona structure check passed.
+work/personas/dorothea.md: Persona structure check passed.
+work/personas/lehrbursch-lukas.md: Persona structure check passed.
+work/personas/meister-konrad.md: Persona structure check passed.
+work/personas/nachbarin-sabine.md: Persona structure check passed.
+work/personas/ratsherr-valentin.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.

@@ -1,0 +1,1502 @@
+{
+  "schema": "Frozen Semantic Readings — Playwright Evaluation IV / Stage A (Isolated TO PAST)",
+  "runId": "261215-01",
+  "status": "FROZEN",
+  "maskedCommit": "0212d99f3f0bffc3185573997ef0b547c2127f36",
+  "seal": "sha256:363a6c7e5e197b7b082eee0d822b48d0655772159bd7201281f76c4b7086f06e",
+  "readerBatches": [
+    {
+      "range": "P01-P12",
+      "conversationId": "6b1949f0424935bd3fba0c1c2e9c2b63",
+      "completedUtc": "2026-12-15T20:52:40Z"
+    },
+    {
+      "range": "P13-P24",
+      "conversationId": "d7f2bb975717bb1c96a45f62e7ec06f2",
+      "completedUtc": "2026-12-15T20:50:43Z"
+    },
+    {
+      "range": "P25-P36",
+      "conversationId": "fdd7a62a8ac7d99fe6b94eb0c4da217f",
+      "completedUtc": "2026-12-15T20:51:02Z"
+    }
+  ],
+  "personas": {
+    "P01": {
+      "role": "Kaspar",
+      "dimensions": {
+        "taxonomy": {
+          "score": 2,
+          "citation": "personas/P01.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Mensch > Handwerker > Metallgießer > Schmelzgeselle"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P01.md — ## Owner (lines 13-15)",
+          "evidence": "Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P01.md — ## Projection (lines 17-19)",
+          "evidence": "Schwere, sehnige Unterarme, versengte Ärmel und ein leicht seitwärts zur Hitze gedrehter Stand ... begegnet Blicken mit ruhiger, geduckter Wachsamkeit."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P01.md — ## Action (lines 21-23)",
+          "evidence": "Bevor er eine Frage beantwortet oder einem Befehl folgt, prüft er das Gewicht, die Temperatur oder die Schärfe eines Werkzeugs mit bloßer Hand oder kurzem Fingerstreich."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P01.md — ## Shadow (lines 25-27)",
+          "evidence": "Er hält seine Verachtung für schöne Worte und Obrigkeit für reine Nüchternheit und bemerkt nicht, wie tief sein verletzter Stolz noch immer auf die Anerkennung genau der Ordnung hofft, gegen die er grollt."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P01.md — ## Tell (lines 29-31)",
+          "evidence": "Steigt der Druck in ihm, spannt sich sein Kiefer sichtbar an, bis eine Sehne neben seinem linken Ohr zuckt, und er klopft zweimal trocken mit den Knöcheln gegen das nächste Eisen."
+        }
+      },
+      "declaredProps": "Singed sleeves ('versengte Ärmel', Projection line 19).",
+      "inventedNecessities": "An undeclared tool ('eines Werkzeugs', Action line 23), an undeclared iron object ('das nächste Eisen', Tell line 31), and an interlocutor/superior asking a question or issuing a command ('eine Frage beantwortet oder einem Befehl folgt', Action line 23; 'begegnet Blicken', Projection line 19).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Physical stance, Shadow, and the involuntary jaw/tendon twitch in Tell are playable alone, but enacting Action and the second half of Tell as written requires an undeclared tool, an undeclared iron surface, and an assumed question or command.",
+      "maskingClues": "YAML frontmatter includes 'title', 'type', and 'voice' ('Direkte, kantige deutsche Werkstattsprache'); single-line '>' Taxonomy; plain-text Owner naming 'Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)' with no Markdown links; compact 1-2 sentence sections."
+    },
+    "P02": {
+      "role": "Marthe",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P02.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Bürgerin > Hausvorsteherin > Buchhalterin"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P02.md — ## Owner (lines 12-14)",
+          "evidence": "Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger für diese Figurenfassung ... diese Auslegung der Figur gehört diesem Bühnenprojekt, nicht der literarischen Erstausgabe."
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P02.md — ## Projection (lines 16-18)",
+          "evidence": "Sie steht aufrecht, wach und makellos gefasst inmitten von Asche und Arbeit; die Ärmel sind straff bis über die Ellenbogen aufgeschlagen, ein Bund eiserner Schlüssel und ein Rechenstift hängen griffbereit am Gürtel. Schon bevor sie spricht, spürt der Raum, dass unter ihren Augen nichts ungezählt bleibt"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P02.md — ## Action (lines 20-22)",
+          "evidence": "Sie verwandelt Unordnung durch rasche, sachliche Handgriffe in überprüfbare Reihenfolge — sie richtet Werkzeuge, schlägt ein Rechenbuch auf, faltet ein Tuch oder räumt eine Fläche frei — und zwingt damit Unausgesprochenes auf den Tisch."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P02.md — ## Shadow (lines 24-26)",
+          "evidence": "hält sie Hingabe für eine Schwäche, die Wachsamkeit zerstört. Sie sieht nicht, dass ihr Panzer aus Tüchtigkeit sowohl ihre eigene Trauer als auch ihren Wunsch verbirgt, um ihrer selbst willen begehrt und nicht nur gebraucht zu werden."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P02.md — ## Tell (lines 28-30)",
+          "evidence": "Gerät sie an die Grenze ihrer Beherrschung, umklammert ihre Hand den Schlüsselbund oder die Tischkante bis in die weißen Knöchel, und sie zieht die Unterlippe scharf ein, ehe eine einzige leise Silbe fällt."
+        }
+      },
+      "declaredProps": "Rolled-up sleeves, belt, bunch of iron keys, and slate/accounting pencil ('die Ärmel ... aufgeschlagen, ein Bund eiserner Schlüssel und ein Rechenstift hängen griffbereit am Gürtel', Projection line 18).",
+      "inventedNecessities": "An ash-and-work setting ('inmitten von Asche und Arbeit', Projection line 18); undeclared tools, ledger, cloth, and surface/table ('Werkzeuge', 'Rechenbuch', 'Tuch', 'Fläche', 'auf den Tisch', Action line 22; optional 'Tischkante', Tell line 30); and unspoken household tension ('Unausgesprochenes', Action line 22).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Declared keys and pencil allow solo embodiment of her upright bearing, Shadow, and white-knuckled key-grip Tell, but Projection relies on an ash-and-work setting while Action depends on undeclared clutter, tools, ledger, cloth, and a table surface.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; single-line '>' Taxonomy; plain-text Owner naming 'Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger' with no Markdown links; compact 2-sentence Projection omitting age or facial specifics."
+    },
+    "P03": {
+      "role": "Altgeselle Jakob",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P03.md — ## Taxonomy (lines 8-13)",
+          "evidence": "Mensch / Handwerker / Metallgießer / Altgeselle"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P03.md — ## Owner (lines 15-17)",
+          "evidence": "Diese Auslegung gehört zum Theaterstück [Concordia — Das Lied von der Glocke](../play.md)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P03.md — ## Projection (lines 19-21)",
+          "evidence": "mit staubigen Wanderstiefeln unter der schmucklosen Leinenhose und einer grob gewebten Arbeitsjacke ... am Handgelenk trägt er einen abgewetzten Lederriemen. Er steht leicht seitlich im Raum, das Gewicht auf dem hinteren Bein, wachsam und sparsam in jeder Bewegung, als schätze er ständig ab, wo Fenster, Tür und nächstes Werkzeug liegen."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P03.md — ## Action (lines 23-25)",
+          "evidence": "Er tritt in gespannten Momenten einen halben Schritt zwischen zwei streitende Kräfte oder an den kritischen Punkt einer Arbeit und prüft schweigend die Verhältnismäßigkeit — erst wenn er überzeugt ist, dass ein Befehl der Sache und nicht bloßer Eitelkeit dient, packt er mit voller Kraft zu."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P03.md — ## Shadow (lines 27-29)",
+          "evidence": "hält er sein Zögern für Besonnenheit. Er übersieht, dass dieses Abwarten diejenigen im Stich lässt, die sich eine klare Parteinahme von ihm erhoffen."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P03.md — ## Tell (lines 31-33)",
+          "evidence": "Wenn man ihm Gehorsam aus bloßer Gewohnheit abverlangt oder eine gefällige Formel vorspricht, beißt er die Backenzähne fest aufeinander und dreht den linken Stiefel unmerklich um einen Fingerbreit nach außen zur nächsten Tür."
+        }
+      },
+      "declaredProps": "Dusty hiking boots, plain linen trousers, coarse woven work jacket with rolled sleeves, and worn leather wrist strap ('staubigen Wanderstiefeln', 'Leinenhose', 'Arbeitsjacke', 'abgewetzten Lederriemen', Projection line 21).",
+      "inventedNecessities": "Two quarreling parties ('zwei streitende Kräfte', Action line 25), an ongoing work task ('kritischen Punkt einer Arbeit', Action line 25), someone issuing a command ('ein Befehl', Action line 25), and an interlocutor demanding obedience or reciting a formula ('man ihm Gehorsam ... abverlangt oder eine gefällige Formel vorspricht', plus 'zur nächsten Tür', Tell line 33).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection and Shadow are richly detailed for solo embodiment with declared attire, yet Action and Tell's trigger depend consequentially on two disputing forces, shared work, and someone issuing commands or demanding obedience.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; newline-separated 2-space indented Taxonomy; Owner includes Markdown link '[Concordia — Das Lied von der Glocke](../play.md)' and inline code '`source/glocke-1800.txt`'; detailed 3-sentence Projection with age, clothing, scar, and posture."
+    },
+    "P04": {
+      "role": "Kaspar Lenz",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P04.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Handwerker > Metallgießer > Wandergeselle"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P04.md — ## Owner (lines 12-14)",
+          "evidence": "Diese eigenständige Bühnenfigur wurde für das Theaterstück *Concordia oder Das Werk von der Glocke* ([Play](../play.md)) geschaffen."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P04.md — ## Projection (lines 16-18)",
+          "evidence": "Ein Mann Ende Zwanzig mit federndem, leicht unruhigem Stand, dem man die Jahre auf der Landstraße noch in Schultern und Knien ansieht. Der Kragen steht meist offen, der Blick wandert rasch zwischen Werkfläche und Ausgang hin und her."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P04.md — ## Action (lines 20-22)",
+          "evidence": "Stellt bei jeder behaupteten Ordnung und bei jedem vertrauten Spruch sogleich die Gegenprobe auf, indem er nach dem Preis, der Gegenkraft oder dem fragt, was unter der glatten Oberfläche gärt."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P04.md — ## Shadow (lines 24-26)",
+          "evidence": "Er hält das Bedürfnis, sich endlich aus fremder Vormundschaft zu lösen, leicht für reine Tatkraft und übersieht dabei, wie sehr ihn gerade die Sehnsucht nach Anerkennung an jene Autorität kettet, gegen die er aufbegehrt."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P04.md — ## Tell (lines 28-30)",
+          "evidence": "Sobald eine Lage ihn einengt oder ein Risiko kippt, dreht er zwischen Daumen und Zeigefinger der rechten Hand rastlos einen kleinen Messingbolzen oder sein eigenes Knöchelgelenk, bis die Handfläche sich weiß spannt."
+        }
+      },
+      "declaredProps": "Open collar ('Der Kragen steht meist offen', Projection line 18). Tell offers his own knuckle joint ('sein eigenes Knöchelgelenk', line 30) as a prop-free alternative to an undeclared small brass bolt ('kleinen Messingbolzen').",
+      "inventedNecessities": "An assumed interlocutor or external speaker asserting order or reciting a familiar saying ('bei jeder behaupteten Ordnung und bei jedem vertrauten Spruch ... fragt', Action line 22), plus a work surface as gaze target ('Werkfläche', Projection line 18) and optional undeclared brass bolt ('Messingbolzen', Tell line 30).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection, Shadow, and the knuckle-twisting Tell can be enacted alone without external props, but Action is framed as a reactive counter-probe requiring an assumed interlocutor's claim of order or familiar saying to question.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; single-line '>' Taxonomy; Owner includes two Markdown links ('[Play](../play.md)' and '[Quelltext](../../source/glocke-1800.txt)') and italicized titles ('*Concordia oder Das Werk von der Glocke*', '*Das Lied von der Glocke*')."
+    },
+    "P05": {
+      "role": "Dorothea",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P05.md — ## Taxonomy (lines 8-13)",
+          "evidence": "Mensch / Bürgerin / Haushälterin / Meisterstochter"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P05.md — ## Owner (lines 15-17)",
+          "evidence": "Diese Auslegung gehört zum Theaterstück [Concordia — Das Lied von der Glocke](../play.md)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P05.md — ## Projection (lines 19-21)",
+          "evidence": "in schlichtem, dunkelblauem Leinenkleid mit sauber gebundener weißer Schürze und einem flachen Schlüsselbund an der Hüfte. Das Haar ist streng im Nacken geflochten ... Sie bewegt sich rasch, geräuschlos und ohne Umwege, hält den Rücken gerade"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P05.md — ## Action (lines 23-25)",
+          "evidence": "Sie ordnet still das Nötige, bevor ein anderer danach fragt, und stellt dabei unbestechlich die Frage nach dem menschlichen Preis einer großen Tat — sie lässt niemanden ein hohes Wort aussprechen, ohne dass sichtbar wird, wer dafür zahlt oder wacht."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P05.md — ## Shadow (lines 27-29)",
+          "evidence": "verwechselt sie Selbstzurücknahme mit innerer Freiheit. Sie merkt nicht, wie sehr ihre schweigende Fürsorge zu einem Panzer wird, hinter dem andere ihren Zorn und ihr eigenes Verlangen nicht mehr erreichen."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P05.md — ## Tell (lines 31-33)",
+          "evidence": "Wenn eine Erinnerung an Verzicht oder an ein unausgesprochenes Versprechen sie berührt, wickelt sie mit Daumen und Zeigefinger den Saum ihrer Schürze einmal fest um das rechte Handgelenk und lässt ihn erst wieder los, wenn sie geantwortet hat."
+        }
+      },
+      "declaredProps": "Simple dark-blue linen dress, clean tied white apron, and flat keyring at the hip ('schlichtem, dunkelblauem Leinenkleid mit sauber gebundener weißer Schürze und einem flachen Schlüsselbund an der Hüfte', Projection line 21).",
+      "inventedNecessities": "Other people to inspect, anticipate, challenge, and answer ('mustert Menschen', Projection line 21; 'bevor ein anderer danach fragt', 'lässt niemanden ein hohes Wort aussprechen', Action line 25; 'wenn sie geantwortet hat', Tell line 33), plus unspecified provisions to arrange ('das Nötige', Action line 25).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Dress, apron, keys, posture, and Shadow give clear solo material, but Action depends on arranging unspecified necessities before someone asks and challenging lofty speakers, while Tell concludes only after answering an interlocutor.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; newline-separated 2-space indented Taxonomy; Owner includes Markdown link '[Concordia — Das Lied von der Glocke](../play.md)' and inline code '`source/glocke-1800.txt`'; detailed 3-sentence Projection with age, attire, hair, hands, and gait."
+    },
+    "P06": {
+      "role": "Lehrbursch Lukas",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P06.md — ## Taxonomy (lines 8-13)",
+          "evidence": "Mensch / Handwerker / Lehrling / Schmelzerbursche"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P06.md — ## Owner (lines 15-17)",
+          "evidence": "Diese Auslegung gehört zum Theaterstück [Concordia — Das Lied von der Glocke](../play.md)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P06.md — ## Projection (lines 19-21)",
+          "evidence": "Ein schmaler, hochgeschossener Bursche von neunzehn Jahren mit rußgeschwärztem Gesicht, offenem Hemdkragen und einer zu weiten Wollweste ... In der Rechten hält er oft einen kurzen eisernen Schürhaken oder ein Stück Kreide ... die Schultern sind leicht nach vorn gezogen"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P06.md — ## Action (lines 23-25)",
+          "evidence": "Er probiert Grenzen aus, indem er das Offenkundige laut beim Namen nennt und eine eingespielte Regel mit einer frechen oder ungestümen Gegenfrage auf die Probe stellt"
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P06.md — ## Shadow (lines 27-29)",
+          "evidence": "Er hält jede Grenze für ein Gefängnis und jeden plötzlichen Ausbruch für Lebendigkeit. Weil er noch nie die Verantwortung für ein misslungenes Werk bis zum Ende getragen hat, begreift er nicht, dass ungezügelte Glut sich selbst zerstört, statt Gestalt zu gewinnen."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P06.md — ## Tell (lines 31-33)",
+          "evidence": "Sobald man ihn zurechtweist oder er sich innerlich zu einem Widerspruch aufheizt, klopft er mit dem Schürhaken oder dem Knöchel zweimal rasch gegen sein eigenes Schienbein, ehe ihm das Wort herausplatzt."
+        }
+      },
+      "declaredProps": "Open shirt collar, oversized wool vest (with rolled-up sleeves noted), short iron poker or piece of chalk ('offenem Hemdkragen und einer zu weiten Wollweste, deren Ärmel er hochgekrempelt hat. In der Rechten hält er oft einen kurzen eisernen Schürhaken oder ein Stück Kreide', Projection line 21).",
+      "inventedNecessities": "Established rules and interlocutors/authorities to look between, counter-question, or be reprimanded by ('zwischen Gesichtern und offenen Türen', Projection line 21; 'eine eingespielte Regel mit einer ... Gegenfrage auf die Probe stellt', Action line 25; optional 'man ihn zurechtweist', Tell line 33).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Attire, iron poker/chalk, restless posture, Shadow, and self-directed shin-tap Tell provide strong solo elements, but Action's cheeky counter-questioning against an established rule requires assuming an interlocutor or authority.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; newline-separated 2-space indented Taxonomy; Owner includes Markdown link '[Concordia — Das Lied von der Glocke](../play.md)' and inline code '`source/glocke-1800.txt`'; detailed 3-sentence Projection (including minor garment oddity 'Wollweste, deren Ärmel er hochgekrempelt hat')."
+    },
+    "P07": {
+      "role": "Sabine",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P07.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Bürgerin > Nachbarin > Turmwächterin"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P07.md — ## Owner (lines 12-14)",
+          "evidence": "Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger für diese Figurenfassung ... diese Auslegung der Figur gehört diesem Bühnenprojekt, nicht der literarischen Erstausgabe."
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P07.md — ## Projection (lines 16-18)",
+          "evidence": "Sie bringt Kälte, Rauchgeruch und Atemlosigkeit der offenen Gasse in den Raum, das Umschlagtuch hastig geschürzt, in der Hand je nach Stunde Korb, Laterne oder Löscheimer. Ihr Blick wandert wachsam von Gesicht zu Gesicht"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P07.md — ## Action (lines 20-22)",
+          "evidence": "Sie spricht aus, was alle hinter verschlossenen Türen beschönigen oder verschweigen — nennt Riss, Rauch, Schulden oder Unruhe beim Namen — und drängt die Anwesenden zur unmittelbaren Entscheidung."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P07.md — ## Shadow (lines 24-26)",
+          "evidence": "erkennt sie Dringlichkeit überall und Geduld nirgends. Sie merkt nicht, dass ein allzu schriller Alarm die Menschen eher zerstreut als sammelt."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P07.md — ## Tell (lines 28-30)",
+          "evidence": "Unter drohender Gefahr oder eigener Ohnmacht wickelt sie den Saum ihres Tuchs oder der Schürze einmal straff um das linke Handgelenk und verlagert das Gewicht auf die Fußballen, als wolle sie augenblicklich über einen Platz laufen oder rufen."
+        }
+      },
+      "declaredProps": "Shawl and, depending on the hour, basket, lantern, or fire bucket ('das Umschlagtuch hastig geschürzt, in der Hand je nach Stunde Korb, Laterne oder Löscheimer', Projection line 18). Tell also mentions an undeclared apron ('Schürze', line 30) as an alternative to the declared shawl ('Tuchs').",
+      "inventedNecessities": "Cold/smoky alley atmosphere and external crises ('Kälte, Rauchgeruch ... der offenen Gasse', Projection line 18; 'Riss, Rauch, Schulden oder Unruhe', Action line 22; 'drohender Gefahr', Tell line 30), plus other people present to scan and press to decision ('von Gesicht zu Gesicht', Projection line 18; 'alle hinter verschlossenen Türen', 'die Anwesenden', Action line 22).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Declared shawl and handheld prop plus Shadow and weight-shift Tell support partial solo work, but Projection relies on external street atmosphere and others' faces while Action directly requires people present to urge toward an immediate decision.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; single-line '>' Taxonomy; plain-text Owner naming 'Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger' with no Markdown links; compact 2-sentence Projection omitting age or facial/build specifics."
+    },
+    "P08": {
+      "role": "Heinrich Falk",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P08.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Person > Stadtbürger > Ratsherr > Bauherr"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P08.md — ## Owner (lines 13-15)",
+          "evidence": "Dieses Rollenbild gehört zur Bühnenfassung „Die Glocke von Concordia“ ... diese dramatische Personenfassung ist neu geschaffen."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P08.md — ## Projection (lines 17-19)",
+          "evidence": "Ein Mann um die fünfzig in dunklem Tuchrock von gutem Schnitt ... eine schwere Messinguhr ruht in seiner Westentasche, ein Stock oder Handschuh in der linken Hand. Er tritt in Räume mit jenem ruhigen Hochmut eines Auftraggebers ... Sein Kinn steht leicht erhoben"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P08.md — ## Action (lines 21-23)",
+          "evidence": "Er übersetzt jede Lage sofort in Zahl, Frist, Besitz und sichtbare Ehre, indem er laut nachrechnet, lobt, was Bestand verspricht, und ungeduldig drängt, sobald ihm etwas zu langsam wächst."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P08.md — ## Shadow (lines 25-27)",
+          "evidence": "Er hält erworbenen Wohlstand und bürgerliche Geltung für ein festes Gesetz der Natur statt für etwas Geliehenes. ... erkennt er nicht, wie sein stolzes Pochen auf Dauer den Groll der Ärmeren weckt und ihn im Verlust zunächst völlig wehrlos macht."
+        },
+        "tell": {
+          "score": 0,
+          "citation": "personas/P08.md — ## Tell (lines 29-31)",
+          "evidence": "Wenn eine Verzögerung, eine Forderung oder ein offener Widerspruch seine Rechnung stört, zieht er die Taschenuhr ein Stück hervor oder klopft mit dem Siegelring zweimal hart gegen den Handballen."
+        }
+      },
+      "declaredProps": "Dark well-cut cloth coat, waistcoat pocket, heavy brass pocket watch, cane or glove ('dunklem Tuchrock von gutem Schnitt', 'Westentasche', 'schwere Messinguhr', 'Stock oder Handschuh', Projection line 19). Tell introduces an undeclared signet ring ('Siegelring', line 31) as an alternative to the declared pocket watch.",
+      "inventedNecessities": "A finished or half-finished work and sweating workers ('das fertige oder halbfertige Werk, nicht die Menschen, die daran schwitzen', Projection line 19), a slow-growing enterprise/team to praise and urge ('sobald ihm etwas zu langsam wächst', Action line 23), and an external delay, demand, or open contradiction ('eine Verzögerung, eine Forderung oder ein offener Widerspruch', Tell line 31).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Attire, pocket watch, cane/glove, haughty bearing, calculating aloud, and Shadow work solo, but Action and Tell's deliberate impatience display require an assumed enterprise, workers, delay, or contradiction.",
+      "maskingClues": "YAML frontmatter includes 'title', 'type', and 'voice' ('Deutsch — gesetzt, selbstgewiss, rechnend'); single-line '>' Taxonomy starting with 'Person' rather than 'Mensch'; plain-text Owner naming 'Bühnenfassung „Die Glocke von Concordia“' with no Markdown links; detailed 3-sentence Projection."
+    },
+    "P09": {
+      "role": "Ratsherr Valentin",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P09.md — ## Taxonomy (lines 8-13)",
+          "evidence": "Mensch / Bürger / Obrigkeit / Ratsherr"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P09.md — ## Owner (lines 15-17)",
+          "evidence": "Diese Auslegung gehört zum Theaterstück [Concordia — Das Lied von der Glocke](../play.md)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P09.md — ## Projection (lines 19-21)",
+          "evidence": "Ein gepflegter Mann Ende vierzig in dunklem Tuchrock mit silbernen Knöpfen, sauberem Halstuch und einem schmalen, ledergebundenen Kontraktbuch unter dem Arm. Seine Schuhe sind blank ... er hält das Kinn leicht angehoben und faltet die Hände in Brusthöhe über dem Buch."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P09.md — ## Action (lines 23-25)",
+          "evidence": "Er verwandelt unruhige Zustände in abrechenbare Aufgaben, Zahlen und Termine — sobald ihm etwas entgleitet, schlägt er den Vertrag, die Ehre der Stadt oder das gemeinsame Wohl vor, um die Lage wieder unter ein einheitliches Urteil zu bringen."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P09.md — ## Shadow (lines 27-29)",
+          "evidence": "hält er den äußeren Schein von Einigkeit für Einigkeit selbst. Er ahnt nicht, dass sein Drängen auf schnelle Sichtbarkeit gerade das zerbrechliche Vertrauen zerreißt, das allein trägt."
+        },
+        "tell": {
+          "score": 0,
+          "citation": "personas/P09.md — ## Tell (lines 31-33)",
+          "evidence": "Wenn ihm jemand mit rohen Tatsachen oder offenem Widerspruch begegnet, streicht er mit zwei Fingern beide Manschetten glatt und richtet den Blick über die Schulter seines Gegenübers hinweg ins Leere."
+        }
+      },
+      "declaredProps": "Dark cloth coat with silver buttons, clean cravat, narrow leather-bound contract book, shiny shoes, and cuffs ('dunklem Tuchrock mit silbernen Knöpfen, sauberem Halstuch und einem schmalen, ledergebundenen Kontraktbuch', 'Schuhe', Projection line 21; 'Manschetten', Tell line 33).",
+      "inventedNecessities": "Turbulent conditions and parties/subordinates to assign tasks and unify ('unruhige Zustände in abrechenbare Aufgaben', Action line 25), and explicitly a confronting interlocutor whose shoulder he looks past ('Wenn ihm jemand ... begegnet ... über die Schulter seines Gegenübers hinweg', Tell line 33).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection and Shadow are completely self-contained with the declared contract book and attire, but Action assumes disordered parties/tasks to manage and Tell explicitly requires an opponent over whose shoulder he directs his gaze.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; newline-separated 2-space indented Taxonomy; Owner includes Markdown link '[Concordia — Das Lied von der Glocke](../play.md)' and inline code '`source/glocke-1800.txt`'; detailed 3-sentence Projection."
+    },
+    "P10": {
+      "role": "Meister Konrad",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P10.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Handwerker > Metallarbeiter > Glockengießermeister"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P10.md — ## Owner (lines 12-14)",
+          "evidence": "Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger für diese Figurenfassung ... die Auslegung der Figur gehört diesem Bühnenprojekt, nicht der literarischen Erstausgabe."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P10.md — ## Projection (lines 16-18)",
+          "evidence": "Er steht breitbeinig und ruhig im Raum, die rußgezeichneten, schweren Hände locker hinter dem Rücken verschränkt oder auf einen Hammerstiel gestützt, die Brust offen, das Kinn leicht gehoben, als horche er auf einen Klang oberhalb des Gesprächs. Die Lederschürze trägt alte Brandnarben"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P10.md — ## Action (lines 20-22)",
+          "evidence": "Bevor er auf einen Einwand antwortet oder eine Weisung erteilt, prüft er den Werkstoff vor sich durch unmittelbare Berührung — er klopft leicht an ein Metallstück, wägt ein Gewicht in der Hand oder taucht prüfend ein Eisenstäbchen"
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P10.md — ## Shadow (lines 24-26)",
+          "evidence": "verwechselt er Gehorsam mit Eintracht. Er sieht nicht, dass eine zu eng gespannte Form von innen bricht und dass seine Forderung nach stiller Fügsamkeit die anderen zwingt, Risse vor ihm zu verbergen."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P10.md — ## Tell (lines 28-30)",
+          "evidence": "Wächst der innere oder äußere Druck, reibt sein rechter Daumen langsam und gleichmäßig über die alte Brandnarbe am linken Handgelenk, während sein Atem in einen starren, hörbar gezählten Takt gerät."
+        }
+      },
+      "declaredProps": "Hammer handle and burn-scarred leather apron ('Hammerstiel', 'Lederschürze', Projection line 18).",
+      "inventedNecessities": "An objection or subordinates to instruct ('auf einen Einwand antwortet oder eine Weisung erteilt', Action line 22), and undeclared workshop materials/objects ('Werkstoff vor sich', 'Metallstück', 'Gewicht', 'Eisenstäbchen' plus liquid/molten material to dip into, Action line 22).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection, Shadow, and the purely somatic Tell (scar-rubbing and counted breathing) are strong solo material, but Action requires undeclared metalworking materials and an assumed objection or team to instruct.",
+      "maskingClues": "YAML frontmatter has 'title' and 'type' without 'voice'; single-line '>' Taxonomy; plain-text Owner naming 'Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger' with no Markdown links; detailed 3-sentence Projection."
+    },
+    "P11": {
+      "role": "Dorothea Vetter",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P11.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Person > Hausvorsteherin > Hausmutter"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P11.md — ## Owner (lines 13-15)",
+          "evidence": "Dieses Rollenbild gehört zur Bühnenfassung „Die Glocke von Concordia“ ... diese dramatische Personenfassung ist neu geschaffen."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P11.md — ## Projection (lines 17-19)",
+          "evidence": "Eine kräftige Frau Mitte vierzig, die Schürze leicht mehl- und aschestaubig, ein schmaler Schlüsselbund fest am Rockgurt, das Gesicht von Hitze und Nachtwachen gezeichnet. Sie geht mit raschen, sicheren Schritten und blickt im Eintreten automatisch einmal durch die ganze Runde, als zählte sie"
+        },
+        "action": {
+          "score": 0,
+          "citation": "personas/P11.md — ## Action (lines 21-23)",
+          "evidence": "In unruhigen Lagen teilt sie ohne Umschweife Wasser, Brot oder konkrete Handgriffe zu und nimmt damit hitzigen Gemütern den Vorwand für leere Reden."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P11.md — ## Shadow (lines 25-27)",
+          "evidence": "Sie misst den Wert eines Menschen beinahe vollständig daran, was er für das Bestehen des Hauses trägt und aushält. Darum übersieht sie, wie ihre rastlose Sorge Jüngere erdrücken kann — und dass sich ihr Schutzinstinkt ... in blinde, gnadenlose Härte ... verkehren kann."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P11.md — ## Tell (lines 29-31)",
+          "evidence": "Sobald sie fürchtet, jemand unter ihrer Obhut sei unauffindbar oder eine Gefahr breche aus dem Takt, legt sie die flache Hand kurz ans Schlüsselbein unter dem Kragen und tastet mit der anderen nach dem Schlüsselbund am Gürtel."
+        }
+      },
+      "declaredProps": "Flour- and ash-dusted apron, narrow keyring fastened to skirt belt, collar ('die Schürze leicht mehl- und aschestaubig, ein schmaler Schlüsselbund fest am Rockgurt', Projection line 19; 'Kragen', 'Schlüsselbund am Gürtel', Tell line 31).",
+      "inventedNecessities": "Undeclared provisions ('Wasser, Brot', Action line 23) and other people/hotheads to receive rations and task assignments ('konkrete Handgriffe zu', 'hitzigen Gemütern', Action line 23).",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection, Shadow, and the startled keyring-checking Tell work coherently alone, but the sole Action consists of distributing undeclared water/bread and assigning tasks to hotheads, requiring Position-style team coordination and recipients.",
+      "maskingClues": "YAML frontmatter includes 'title', 'type', and 'voice' ('Deutsch — bodenständig, wachsam, unsentimental'); 3-level single-line '>' Taxonomy starting with 'Person' rather than 'Mensch'; plain-text Owner naming 'Bühnenfassung „Die Glocke von Concordia“' with no Markdown links; detailed 3-sentence Projection."
+    },
+    "P12": {
+      "role": "Lukas",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P12.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Mensch > Handwerker > Lehrling > Gießerjunge"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P12.md — ## Owner (lines 13-15)",
+          "evidence": "Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P12.md — ## Projection (lines 17-19)",
+          "evidence": "Er steht selten ganz still: schmale Schultern, stets auf den Fußballen federnd, ein rußverschmiertes Tuch halb aus der Tasche hängend, während seine Augen zwischen Arbeitstisch und hohem Fenster hin- und herwandern."
+        },
+        "action": {
+          "score": 2,
+          "citation": "personas/P12.md — ## Action (lines 21-23)",
+          "evidence": "Er verwandelt eintönige Pflichten unwillkürlich in Takt, Wettlauf oder kleines Spiel, indem er Bewegungen abzählt oder einen Arbeitsgriff leise anstimmt, um der Schwere Leichtigkeit abzutrotzen."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P12.md — ## Shadow (lines 25-27)",
+          "evidence": "Er glaubt, der Ernst der Älteren sei bloß ein strenges Kostüm gegen Lebensfreude, und übersieht dadurch, wie schmal der Grat zwischen spielerischem Leichtsinn und echter Gefahr geworden ist."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P12.md — ## Tell (lines 29-31)",
+          "evidence": "Schlägt die Stimmung plötzlich ins Ernste um, schluckt er hörbar und schiebt beide Hände tief hinter den Rücken oder in die Falten seiner Schürze, um sie dem Blick zu entziehen."
+        }
+      },
+      "declaredProps": "Pocket and soot-stained cloth hanging halfway out ('ein rußverschmiertes Tuch halb aus der Tasche hängend', Projection line 19). Tell mentions an undeclared apron ('Falten seiner Schürze', line 31) as an optional alternative to behind the back ('hinter den Rücken').",
+      "inventedNecessities": "None",
+      "blockingDependency": false,
+      "soloJudgment": "yes",
+      "reason": "A solo performer in an empty room with only the declared pocket cloth can enact the bouncing stance, movement-counting and rhythm-humming Action, internal Shadow, and audible-swallow/hands-behind-back Tell without needing another person, Plot, Position, or undeclared prop.",
+      "maskingClues": "YAML frontmatter includes 'title', 'type', and 'voice' ('Lebhafte, ungeduldige deutsche Jugendsprache im Handwerkston'); single-line '>' Taxonomy; plain-text Owner naming 'Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)' with no Markdown links; compact 1-2 sentence sections."
+    },
+    "P13": {
+      "role": "Matthias Lindner",
+      "dimensions": {
+        "taxonomy": {
+          "score": 2,
+          "citation": "personas/P13.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Person > Handwerker > Metallgießer > Glockengießermeister"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P13.md — ## Owner (lines 13-15)",
+          "evidence": "Dieses Rollenbild gehört zur Bühnenfassung „Die Glocke von Concordia“ (eigenständige Ausarbeitung auf Grundlage von Friedrich Schillers Gedicht „Das Lied von der Glocke“ in der Fassung von 1800)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P13.md — ## Projection (lines 17-19)",
+          "evidence": "Ein Mann Anfang fünfzig in schwerer, rußgebräunter Lederschürze über grobem Leinenhemd. Seine Schultern hängen leicht nach vorn vom jahrzehntelangen Heben und Bücken, doch der Rücken bleibt gerade."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P13.md — ## Action (lines 21-23)",
+          "evidence": "Bevor er einem Entschluss zustimmt oder ein Werkzeug aus der Hand gibt, prüft er mit zwei Fingern Festigkeit, Kälte oder Hitze des Materials und wartet einen vollen Atemzug länger als alle anderen im Raum, bis er nickt oder knapp widerspricht."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P13.md — ## Shadow (lines 25-27)",
+          "evidence": "Er verwechselt langes Abwarten und das Bewahren überlieferter Maße mit Sicherheit vor dem Unglück."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P13.md — ## Tell (lines 29-31)",
+          "evidence": "Wenn Zeitdruck, Widerspruch oder das Wissen um einen unsichtbaren Riss an ihm zerren, reibt er langsam Daumen und Zeigefinger der rechten Hand aneinander, als zerreibe er eine unsichtbare Probe trockenen Tons zwischen den Kuppen."
+        }
+      },
+      "declaredProps": "schwere, rußgebräunte Lederschürze über grobem Leinenhemd (Projection, line 19)",
+      "inventedNecessities": "Undeclared tool ('ein Werkzeug'), material sample ('Materials'), and other people in the room/decision ('einem Entschluss zustimmt', 'alle anderen im Raum') in Action (line 23)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Matthias Lindner's Projection, Shadow, and invisible-clay Tell provide concrete solo physicality and inner tension with his declared apron and linen shirt. However, enacting his Action as written requires inventing an undeclared tool, material, and other people in the room.",
+      "maskingClues": "YAML frontmatter includes 'voice: Deutsch — karg, körperlich, werkstattnah'; inline '>' taxonomy path; Owner credits 'Bühnenfassung „Die Glocke von Concordia“' with no links or file paths; 5-sentence Projection."
+    },
+    "P14": {
+      "role": "Magdalena",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P14.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Stadtvolk > Sammlerin > Aschenbrennerin"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P14.md — ## Owner (lines 12-14)",
+          "evidence": "Projekt „Das Lied von der Glocke – Die Taufe der Concordia“ (eigenständige dramatische Interpretation; unterscheidet sich von Friedrich Schillers gemeinfreier Gedichtvorlage von 1800 in `source/glocke-1800.txt`)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P14.md — ## Projection (lines 16-18)",
+          "evidence": "Eine sehnige, wettergezeichnete Frau Ende vierzig in grauem Wollrock, dunklem Kopftuch und grobem Leinensack über der Schulter, aus dem der herbe Geruch von Holzasche, getrockneten Kräutern und kaltem Rauch steigt."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P14.md — ## Action (lines 20-22)",
+          "evidence": "Sie legt die unbequeme Wahrheit oder das notwendige Mittel direkt auf den Tisch – ungeschmückt, knapp und ohne jemanden um Erlaubnis für ihre Stimme zu bitten."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P14.md — ## Shadow (lines 24-26)",
+          "evidence": "hält sie jede bestehende Ordnung von vornherein für bloßen Schein, sodass sie kaum noch wahrnimmt, wo echter guter Wille und zerbrechliche Versöhnung sich ehrlich mühen."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P14.md — ## Tell (lines 28-30)",
+          "evidence": "Droht ihr Schmerz oder Zorn überzuschlagen, legt sie die flache linke Hand knapp unter das Schlüsselbein und hält die Schultern völlig starr, als dämme sie einen Schrei hinter den Rippen ein."
+        }
+      },
+      "declaredProps": "grauer Wollrock, dunkles Kopftuch, grober Leinensack über der Schulter (mit Holzasche/getrockneten Kräutern) (Projection, line 18)",
+      "inventedNecessities": "Undeclared table ('auf den Tisch'), unspecified necessary means ('das notwendige Mittel'), and implied listeners ('ohne jemanden um Erlaubnis für ihre Stimme zu bitten') in Action (line 22)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Magdalena's Projection, Shadow, and somatic Tell give strong standalone embodiment with her declared skirt, headscarf, and linen sack. Enacting her Action literally still depends on inventing an undeclared table, unspecified means, and interlocutors.",
+      "maskingClues": "Minimal YAML frontmatter ('title', 'type' only); inline '>' taxonomy path with collective term 'Stadtvolk' and non-strict 'Sammlerin > Aschenbrennerin'; Owner names 'Projekt „Das Lied von der Glocke – Die Taufe der Concordia“' and backticked 'source/glocke-1800.txt' without markdown link."
+    },
+    "P15": {
+      "role": "Nachbarin Sabine",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P15.md — ## Taxonomy (lines 8-13)",
+          "evidence": "Mensch\n  Bürgerin\n    Nachbarin\n      Türmerwitwe"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P15.md — ## Owner (lines 15-17)",
+          "evidence": "Diese Auslegung gehört zum Theaterstück [Concordia — Das Lied von der Glocke](../play.md)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P15.md — ## Projection (lines 19-21)",
+          "evidence": "Eine kräftige Frau Anfang fünfzig in einem grauen Wolltuch über einfachem Werktagskleid, das am Saum noch alte Wasser- und Aschenflecken trägt. Am Arm hängt ihr eine abgeblendete Hornlaterne"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P15.md — ## Action (lines 23-25)",
+          "evidence": "Sie trägt Beobachtungen von draußen ungeschminkt in geschlossene Räume hinein und zwingt allgemeine Betrachtungen an konkrete Namen, Häuser und Gesichter — sie lässt niemanden über Katastrophen oder Frieden in Abstraktionen reden."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P15.md — ## Shadow (lines 27-29)",
+          "evidence": "Sie merkt nicht, dass ihre ständige Alarmbereitschaft manchmal selbst jene Furcht sät, vor der sie warnen will."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P15.md — ## Tell (lines 31-33)",
+          "evidence": "Wenn eine plötzliche Stille entsteht oder in der Ferne ein Ton anschlägt, fährt ihre rechte Hand über die Knopfleiste ihres Mantels von oben nach unten, als zähle sie im Stillen Köpfe durch."
+        }
+      },
+      "declaredProps": "graues Wolltuch, einfaches Werktagskleid (mit Wasser- und Aschenflecken), Mantel, abgeblendete Hornlaterne (Projection, line 21; Tell, line 33)",
+      "inventedNecessities": "Interlocutors speaking in abstractions ('niemanden ... in Abstraktionen reden'), external street events ('Beobachtungen von draußen'), and unprovided specific names, houses, and faces ('konkrete Namen, Häuser und Gesichter') in Action (line 25)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Nachbarin Sabine has concrete solo bearing, declared shawl, dress, coat, and horn lantern, plus an expressive Shadow and button-counting Tell. Enacting her Action requires inventing interlocutors speaking in abstractions and external names, houses, and street observations.",
+      "maskingClues": "Minimal YAML frontmatter ('title', 'type' only); indented 4-line Taxonomy hierarchy without '>'; Owner includes markdown link '[Concordia — Das Lied von der Glocke](../play.md)' and backticked 'source/glocke-1800.txt'."
+    },
+    "P16": {
+      "role": "Ratsherr Valentin",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P16.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Mensch > Bürger > Amtsträger > Ratsherr"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P16.md — ## Owner (lines 13-15)",
+          "evidence": "Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P16.md — ## Projection (lines 17-19)",
+          "evidence": "Ein sorgfältig gebürsteter Tuchrock, gerade Haltung und Hände, die wie selbstverständlich hinter dem Rücken oder auf einer ledernen Aktenmappe ruhen, markieren seinen Abstand zum Handwerk."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P16.md — ## Action (lines 21-23)",
+          "evidence": "Er überführt persönliche Klagen oder Ängste sofort in Regeln, Fristen und öffentliche Pflichten, um Konflikte auf die Ebene des Verfahrens zu ziehen."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P16.md — ## Shadow (lines 25-27)",
+          "evidence": "Er glaubt aufrichtig, dass feste Ordnung allen gleichermaßen diene, und bleibt blind dafür, wie bedrohlich eine Ordnung von unten aussieht, die vor allem gefüllte Speicher schützt."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P16.md — ## Tell (lines 29-31)",
+          "evidence": "Gerät ein Vorgang außer Plan, streicht er mit zwei Fingern zweimal rasch über den rechten Ärmelaufschlag oder den Revers seines Rocks, als ließe sich Staub damit fortwischen."
+        }
+      },
+      "declaredProps": "sorgfältig gebürsteter Tuchrock, lederne Aktenmappe (Projection, line 19; Tell, line 31)",
+      "inventedNecessities": "Other people's personal complaints, fears, and conflicts ('persönliche Klagen oder Ängste', 'Konflikte') plus unstated rules, deadlines, and duties ('Regeln, Fristen und öffentliche Pflichten') in Action (line 23), and an off-plan event ('Vorgang außer Plan') in Tell (line 31)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Ratsherr Valentin's Projection, Shadow, and coat-brushing Tell are concretely playable alone with his declared cloth coat and leather portfolio. However, his Action depends on inventing interlocutors' complaints or conflicts and unstated civic rules and deadlines.",
+      "maskingClues": "YAML frontmatter includes sentence-style 'voice: Gemessene, amtsbetonte deutsche Bühnensprache unter verdeckter Nervosität'; inline '>' taxonomy path; Owner uses 'Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung).' without links or file paths; compact 2-sentence Projection."
+    },
+    "P17": {
+      "role": "Lorenz Brenner",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P17.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Person > Handwerker > Metallgießer > Wandergeselle"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P17.md — ## Owner (lines 13-15)",
+          "evidence": "Dieses Rollenbild gehört zur Bühnenfassung „Die Glocke von Concordia“ (eigenständige Ausarbeitung auf Grundlage von Friedrich Schillers Gedicht „Das Lied von der Glocke“ in der Fassung von 1800)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P17.md — ## Projection (lines 17-19)",
+          "evidence": "Ein sehniger Mann Ende zwanzig mit aufgerollten Ärmeln, an den Unterarmen kleine blasse Brandmale, der Kragen am Hals offen. Staub der Landstraße hängt noch an Stiefeln und Rocksaum."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P17.md — ## Action (lines 21-23)",
+          "evidence": "Er tritt ohne Aufforderung an die heißeste oder umstrittenste Stelle einer Arbeit heran, greift selbst zu, um zu beweisen, dass er keine Erlaubnis braucht, und stellt erst im Tun infrage, wer darüber zu bestimmen hat."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P17.md — ## Shadow (lines 25-27)",
+          "evidence": "Er hält jede Bindung, die Geduld oder Einordnung verlangt, für verkappte Knechtschaft."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P17.md — ## Tell (lines 29-31)",
+          "evidence": "Wenn man ihn auf seinen Platz verweist oder mit Gehorsam statt mit Gründen abfertigt, verlagert er sein Gewicht ruckartig auf die Fußballen und beißt die Zähne zusammen, bis ein Muskelstrang unter seinem linken Ohr sichtbar zuckt."
+        }
+      },
+      "declaredProps": "Kleidung mit aufgerollten Ärmeln, offenem Kragen und staubigem Rocksaum; staubige Stiefel (Projection, line 19)",
+      "inventedNecessities": "An active hot or disputed work task/station ('die heißeste oder umstrittenste Stelle einer Arbeit') and an authority figure ('wer darüber zu bestimmen hat', 'man ihn auf seinen Platz verweist') in Action (line 23) and Tell (line 31)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Lorenz Brenner has sharp standalone Projection, Shadow, and an involuntary foot-shift/jaw-twitch Tell using only his declared boots and travel-worn clothing. Enacting his Action requires inventing an ongoing hot or contested work site and an authority figure to challenge.",
+      "maskingClues": "YAML frontmatter includes 'voice: Deutsch — scharf, rastlos, unmittelbar'; inline '>' taxonomy path ('Metallgießer > Wandergeselle' introduces a cross-craft guild stage); Owner credits 'Bühnenfassung „Die Glocke von Concordia“' with no links or file paths."
+    },
+    "P18": {
+      "role": "Lukas",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P18.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Jugend > Handwerkslehrling > Gießerbursche"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P18.md — ## Owner (lines 12-14)",
+          "evidence": "Projekt „Das Lied von der Glocke – Die Taufe der Concordia“ (eigenständige dramatische Interpretation; unterscheidet sich von Friedrich Schillers gemeinfreier Gedichtvorlage von 1800 in `source/glocke-1800.txt`)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P18.md — ## Projection (lines 16-18)",
+          "evidence": "Ein halbwüchsiger Bursche von sechzehn Jahren mit rußigen Wangen, zu weiten Werkstiefeln und einem viel zu kurzen Ärmel, aus dem schmale, wendige Handgelenke hervorstehen."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P18.md — ## Action (lines 20-22)",
+          "evidence": "Er wirft sich mit vollem Körpereinsatz in den Augenblick – greift voraus, ruft als Erster, was er zu sehen glaubt, und rennt los, bevor der Satz ganz zu Ende gesprochen ist."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P18.md — ## Shadow (lines 24-26)",
+          "evidence": "Da ihm jede starke Bewegung wie Mut und Lebendigkeit erscheint, erkennt er nicht, wie leicht ihn fremde Hitze mitreißt"
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P18.md — ## Tell (lines 28-30)",
+          "evidence": "Steigt die Spannung oder spürt er drohenden Tadel, wippt seine rechte Ferse kaum merklich, aber rasch auf dem Boden auf und ab, während er die Zähne aufeinanderbeißt, um still zu wirken."
+        }
+      },
+      "declaredProps": "zu weite Werkstiefel, Kleidungsstück mit zu kurzem Ärmel und Tasche, frischer Holzspan oder kleine Feder (Projection, line 18)",
+      "inventedNecessities": "Workshop focal target ('Werkbank, Fenster und Türspalt') in Projection (line 18), and peers/speaker/ongoing event ('als Erster', 'greift voraus', 'bevor der Satz ganz zu Ende gesprochen ist') in Action (line 22), plus implied scolding authority in Tell (line 30)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Lukas offers concrete solo physicality, declared boots, short-sleeved clothing, and wood shaving/feather alongside a clear Shadow and involuntary heel-bounce Tell. However, enacting his Action ('als Erster', bolting before a sentence finishes) assumes an external speaker, peers, and a shared workshop moment.",
+      "maskingClues": "Minimal YAML frontmatter ('title', 'type' only); inline '>' taxonomy path using collective noun 'Jugend'; Owner names 'Projekt „Das Lied von der Glocke – Die Taufe der Concordia“' and backticked 'source/glocke-1800.txt' without markdown link."
+    },
+    "P19": {
+      "role": "Margarete",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P19.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Mensch > Bürgerin > Hausverwalterin > Meistertochter"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P19.md — ## Owner (lines 13-15)",
+          "evidence": "Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P19.md — ## Projection (lines 17-19)",
+          "evidence": "Aufrecht, in schlichtem, sauber gebundenem Arbeitskleid ohne Zierrat, betritt sie den Raum mit ruhigen, bestimmten Schritten und hält dem Gegenüber ohne Ausweichen stand."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P19.md — ## Action (lines 21-23)",
+          "evidence": "Mitten in großen Worten anderer richtet sie ein praktisches Ding an seinem Platz aus – rückt ein Tuch zurecht, wischt einen Rand sauber oder stellt ein Gefäß fest –, damit der Raum den Boden nicht verliert."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P19.md — ## Shadow (lines 25-27)",
+          "evidence": "dass sie sich selbst nur noch als Stütze anderer begreift und fürchtet, ein eigener Wunsch könne das ganze Gefüge zum Einsturz bringen."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P19.md — ## Tell (lines 29-31)",
+          "evidence": "Wenn sie ein verletzendes oder ungerechtes Urteil hinunterschlucken muss, fasst sie mit beiden Händen an die Knoten ihrer Schürzenbänder und zieht sie einmal knapp und hart nach."
+        }
+      },
+      "declaredProps": "schlichtes, sauber gebundenes Arbeitskleid ohne Zierrat, Schürzenbänder (Projection, line 19; Tell, line 31)",
+      "inventedNecessities": "Other speakers delivering grand words ('Mitten in großen Worten anderer') and undeclared domestic items ('ein Tuch', 'einen Rand', 'ein Gefäß') in Action (line 23), plus an interlocutor/unjust judgment ('dem Gegenüber' in Projection line 19; 'verletzendes oder ungerechtes Urteil' in Tell line 31)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Margarete's Projection and Shadow establish crisp solo posture and inner restraint in her declared work dress and apron strings, though her apron-knot pull reads ambiguously between involuntary tell and deliberate composure. Enacting her Action requires inventing grand-talking interlocutors and undeclared practical objects.",
+      "maskingClues": "YAML frontmatter includes sentence-style 'voice: Klare, unsentimentale deutsche Bühnensprache mit innerer Spannkraft'; inline '>' taxonomy path; Owner uses 'Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung).' with no links or file paths; compact 2-sentence Projection."
+    },
+    "P20": {
+      "role": "Anna",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P20.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Stadtbürgertum > Haushaltsführerin > Meisterstochter"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P20.md — ## Owner (lines 12-14)",
+          "evidence": "Projekt „Das Lied von der Glocke – Die Taufe der Concordia“ (eigenständige dramatische Interpretation; unterscheidet sich von Friedrich Schillers gemeinfreier Gedichtvorlage von 1800 in `source/glocke-1800.txt`)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P20.md — ## Projection (lines 16-18)",
+          "evidence": "in einem schlichten, sorgsam geglätteten Leinenkleid mit blauer Schürze und hochgestecktem Haar, um das noch kein Haubenband fest geschlossen ist. In ihren Händen trägt sie meist ein frisches Tuch, einen kleinen Korb mit Salz oder Vorratsschlüssel am Band"
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P20.md — ## Action (lines 20-22)",
+          "evidence": "Sie ordnet, glättet oder deckt im Vorübergehen eine kleine Unruhe zu – rückt ein Gerät zurecht, wischt Staub vom Tuch, schiebt einen Riegel –, damit der Raum für alle anderen bewohnbar bleibt."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P20.md — ## Shadow (lines 24-26)",
+          "evidence": "übersieht sie, dass ihre unermüdliche Sanftmut andere gerade darin bestärkt, über ihr eigenes Schicksal hinwegzugehen, ohne nach ihrem Wunsch zu fragen."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P20.md — ## Tell (lines 28-30)",
+          "evidence": "Gerät sie unter plötzlichen emotionalen Druck oder fühlt sich in die Enge getrieben, dreht sie ein schmales Bändchen ihrer Schürze einmal fest um den Zeigefinger, bis die Fingerkuppe weiß anläuft."
+        }
+      },
+      "declaredProps": "schlichtes Leinenkleid, blaue Schürze (mit schmalem Bändchen), frisches Tuch, kleiner Korb mit Salz, Vorratsschlüssel am Band (Projection, line 18; Tell, line 30)",
+      "inventedNecessities": "Undeclared equipment and architectural fixture ('ein Gerät', 'einen Riegel') and shared household inhabitants ('für alle anderen') in Action (line 22)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Anna has richly declared props (linen dress, apron, cloth, salt basket, keys), concrete solo bearing, a sharp Shadow, and an unmistakable involuntary Tell. Although she carries a declared cloth, enacting her Action as written also assumes an undeclared tool, door bolt, and other household members.",
+      "maskingClues": "Minimal YAML frontmatter ('title', 'type' only); inline '>' taxonomy path with collective 'Stadtbürgertum' and kinship 'Meisterstochter'; Owner names 'Projekt „Das Lied von der Glocke – Die Taufe der Concordia“' and backticked 'source/glocke-1800.txt' without markdown link."
+    },
+    "P21": {
+      "role": "Jakob Brenner",
+      "dimensions": {
+        "taxonomy": {
+          "score": 2,
+          "citation": "personas/P21.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Handwerker > Metallgießer > Glockengießermeister"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P21.md — ## Owner (lines 12-14)",
+          "evidence": "Diese eigenständige Bühnenfigur wurde für das Theaterstück *Concordia oder Das Werk von der Glocke* ([Play](../play.md)) geschaffen."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P21.md — ## Projection (lines 16-18)",
+          "evidence": "Ein Mann um die Sechzig mit ruhigem, schwerem Stand, leicht vorgeschobener linker Schulter und rußgegerbten Unterarmen."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P21.md — ## Action (lines 20-22)",
+          "evidence": "Prüft jedes Material, jedes Werkzeug und auch jedes fremde Versprechen zunächst mit einer wortlosen, nüchternen Probe auf Festigkeit und Maß, bevor er ein Urteil fällt oder Zustimmung gibt."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P21.md — ## Shadow (lines 24-26)",
+          "evidence": "Er verwechselt die eigene Angst vor Kontrollverlust und Bruch mit selbstloser Pflicht gegenüber dem Werk und den Menschen"
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P21.md — ## Tell (lines 28-30)",
+          "evidence": "Unter wachsendem Druck streicht er mit dem Daumen der rechten Hand langsam über eine alte, verhärtete Brandnarbe am linken Handballen, als taste er eine Naht nach ihrer Standfestigkeit ab."
+        }
+      },
+      "declaredProps": "None declared",
+      "inventedNecessities": "Undeclared material and tools ('Material', 'Werkzeug') plus another person's promise/decision ('fremde Versprechen', 'Zustimmung') in Action (line 22)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Jakob Brenner's Projection, Shadow, and burn-scar Tell give a performer concrete stance, vocal restraint, and physical tension without external props. Enacting his Action as written still depends on inventing material, tools, and another person's promise to test.",
+      "maskingClues": "Minimal YAML frontmatter ('title', 'type' only); inline '>' taxonomy path; Owner italicizes play title and embeds markdown links '[Play](../play.md)' and '[Quelltext](../../source/glocke-1800.txt)'."
+    },
+    "P22": {
+      "role": "Tobias",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P22.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Handwerker > Lehrling > Ofenbursche"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P22.md — ## Owner (lines 12-14)",
+          "evidence": "Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger für diese Figurenfassung nach Friedrich Schillers gemeinfreier Vorlage „Das Lied von der Glocke“ (1800)"
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P22.md — ## Projection (lines 16-18)",
+          "evidence": "Schmal, flink und noch im Wachstum, mit einem frischen Rußstreifen quer über der Wange, hält er sich stets einen halben Schritt hinter dem jeweiligen Wortführer auf."
+        },
+        "action": {
+          "score": 0,
+          "citation": "personas/P22.md — ## Action (lines 20-22)",
+          "evidence": "Er übernimmt augenblicklich Gangart und Griffweise des älteren Vorbilds, das gerade die Richtung vorgibt, und greift zuerst nach der schwersten Last, um zu beweisen, dass er kein Kind mehr ist."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P22.md — ## Shadow (lines 24-26)",
+          "evidence": "Aus Hunger nach Anerkennung und Angst vor Zurücksetzung setzt er Schnelligkeit und blinden Eifer mit Mannhaftigkeit gleich."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P22.md — ## Tell (lines 28-30)",
+          "evidence": "Treffen ihn widersprüchliche Befehle oder plötzliche Furcht, wischt er sich beide Handflächen rasch an den Schenkeln ab und schluckt zweimal hörbar leer, ehe ihm die Stimme gehorcht."
+        }
+      },
+      "declaredProps": "None declared",
+      "inventedNecessities": "An absent spokesperson ('dem jeweiligen Wortführer') and watcher ('sobald er sich beobachtet weiß') in Projection (line 18); an older role model acting first to set gait and grip ('des älteren Vorbilds, das gerade die Richtung vorgibt') and an undeclared heavy load ('schwersten Last') in Action (line 22); contradictory commands ('widersprüchliche Befehle') in Tell (line 30)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Tobias has solo-playable elements in his youthfulness, Shadow, and involuntary palm-wipe/dry-swallow Tell, but both his spatial Projection ('half a step behind the current spokesperson') and his Action (immediately copying an older model's gait and grip and lifting the heaviest load) directly depend on inventing another person acting and an undeclared burden.",
+      "maskingClues": "Minimal YAML frontmatter ('title', 'type' only); inline '>' taxonomy path; Owner uses 'Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger' with no links or file paths; compact 2-sentence Projection."
+    },
+    "P23": {
+      "role": "Dorothea Brenner",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P23.md — ## Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Bürgerin > Stadtbewohnerin > Hausverwalterin"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P23.md — ## Owner (lines 12-14)",
+          "evidence": "Diese eigenständige Bühnenfigur wurde für das Theaterstück *Concordia oder Das Werk von der Glocke* ([Play](../play.md)) geschaffen."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P23.md — ## Projection (lines 16-18)",
+          "evidence": "Eine junge Frau Mitte Zwanzig von aufrechter, gesammelter Haltung, in schlichter Arbeitstracht mit sauber gebundenem Haar."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P23.md — ## Action (lines 20-22)",
+          "evidence": "Greift still ordnend ein, wo etwas auseinanderzulaufen droht – räumt ein Gerät zurecht, fängt eine Lücke im Ablauf auf und führt abschweifende Gemüter mit einem knappen, sachlichen Satz zur Aufgabe zurück."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P23.md — ## Shadow (lines 24-26)",
+          "evidence": "Sie glaubt, durch rastlose Fürsorge und das Zurückstellen eigener Wünsche den Frieden um sich herum zu sichern, und merkt nicht, wie sie sich selbst damit unsichtbar macht"
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P23.md — ## Tell (lines 28-30)",
+          "evidence": "Wenn eine Erwartung sie zerreißt oder ein unbedachtes Wort sie trifft, streicht sie mit beiden flachen Händen die Schürzenfalte über ihrem Handgelenk glatt, bis ihre Finger stillhalten."
+        }
+      },
+      "declaredProps": "schlichte Arbeitstracht, Schürze ('Schürzenfalte') (Projection, line 18; Tell, line 30)",
+      "inventedNecessities": "Undeclared equipment ('ein Gerät'), workflow/task ('Ablauf', 'Aufgabe'), and wandering interlocutors ('abschweifende Gemüter') in Action (line 22), plus a thoughtless remark/expectation in Tell (line 30)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Dorothea Brenner's Projection, Shadow, and finger-calming Tell allow coherent solo physical and psychological grounding in her declared workwear and apron. Enacting her Action still requires inventing an undeclared tool, an ongoing workflow, and straying teammates to redirect.",
+      "maskingClues": "Minimal YAML frontmatter ('title', 'type' only); inline '>' taxonomy path; Owner italicizes play title and embeds markdown links '[Play](../play.md)' and '[Quelltext](../../source/glocke-1800.txt)'."
+    },
+    "P24": {
+      "role": "Jakob",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P24.md — ## Taxonomy (lines 9-11)",
+          "evidence": "Mensch > Handwerker > Wandergeselle > Rückkehrer"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P24.md — ## Owner (lines 13-15)",
+          "evidence": "Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P24.md — ## Projection (lines 17-19)",
+          "evidence": "Mit staubigem Reiseüberwurf und offenem, suchendem Blick steht er stets nahe an Schwellen oder Türrahmen, als sei er eben erst eingetreten oder gleich wieder auf dem Sprung."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P24.md — ## Action (lines 21-23)",
+          "evidence": "Um eine stockende Begegnung zu öffnen, reicht er einen kleinen, greifbaren Fund oder ein genaues Detail aus der Ferne weiter, statt geradeheraus um Zugehörigkeit zu bitten."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P24.md — ## Shadow (lines 25-27)",
+          "evidence": "Er verklärt das Verlorene und das Wiedergefundene zu Bildern der Sehnsucht und verwechselt das eigene Staunen mit einer Kenntnis davon, was tägliches Bleiben und gemeinsame Mühe kosten."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P24.md — ## Tell (lines 29-31)",
+          "evidence": "Wird er zur Festlegung gedrängt, verlagert er unwillkürlich das Gewicht auf die hintere Ferse und umschließt sein eigenes Handgelenk fest, als läge dort noch ein Wanderstab."
+        }
+      },
+      "declaredProps": "staubiger Reiseüberwurf (Projection, line 19)",
+      "inventedNecessities": "An interlocutor in a faltering encounter ('eine stockende Begegnung') and either an undeclared small found object ('kleinen, greifbaren Fund') or invented distant detail in Action (line 23), plus someone pressing him to commit ('zur Festlegung gedrängt') in Tell (line 31)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Jakob's Projection, Shadow, and explicitly involuntary heel-shift/wrist-grip Tell give concrete solo embodiment in his declared dusty travel cloak without needing a physical staff. Enacting his Action requires inventing an interlocutor in an awkward encounter and an undeclared small find or distant detail.",
+      "maskingClues": "YAML frontmatter includes sentence-style 'voice: Beobachtende, zwischen Sehnsucht und Ernüchterung gespannte deutsche Bühnensprache'; inline '>' taxonomy path; Owner uses 'Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung).' without links or file paths; compact 2-sentence Projection."
+    },
+    "P25": {
+      "role": "Geselle Kaspar",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P25.md — Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Handwerker > Metallgießer > Altgeselle"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P25.md — Owner (lines 12-14)",
+          "evidence": "Projekt „Das Lied von der Glocke – Die Taufe der Concordia“ (eigenständige dramatische Interpretation; unterscheidet sich von Friedrich Schillers gemeinfreier Gedichtvorlage von 1800 in `source/glocke-1800.txt`)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P25.md — Projection (lines 16-18)",
+          "evidence": "und einem abgetragenen Wanderstab, der noch in der Ecke lehnt, obwohl der schwere Schürhaken längst sicher in seiner Hand liegt."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P25.md — Action (lines 20-22)",
+          "evidence": "Er tritt stets dichter an das Feuer oder an die Grenze des Raumes als verlangt, nimmt das schwerste Werkzeug zuerst auf und prüft mit eigenem Urteil nach, wo andere sich allein auf Vorschrift und Gewohnheit verlassen."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P25.md — Shadow (lines 24-26)",
+          "evidence": "entgeht ihm, wie sehr er zugleich nach einem festen Herd und nach der Anerkennung jener Ordnung hungert, gegen die er innerlich aufbegehrt."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P25.md — Tell (lines 28-30)",
+          "evidence": "Unter starker Erregung oder innerem Zwiespalt verschränkt er die Finger nicht, sondern streicht mit den Knöcheln der linken Hand rasch und hart über sein Schlüsselbein"
+        }
+      },
+      "declaredProps": "Abgetragener Wanderstab, schwerer Schürhaken, offenes Hemd, lederner Schulterriemen, staubiger Rock, Stuhl (Projection)",
+      "inventedNecessities": "Fire/furnace (if not using room boundary), rule-setting authority ('als verlangt'), additional tools for comparison ('das schwerste Werkzeug'), and coworkers ('andere') in Action",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection, Shadow, and Tell are concretely playable alone using the declared staff, poker, chair, and attire. However, enacting Action as written requires inventing an authority demand, tool selection, and coworkers (and optionally a fire) beyond the empty room.",
+      "maskingClues": "YAML frontmatter contains title and type only (no voice field); single-line '>' Taxonomy; Owner includes inline backtick path `source/glocke-1800.txt` without markdown links; German prose."
+    },
+    "P26": {
+      "role": "Sabine",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P26.md — Taxonomy (lines 9-11)",
+          "evidence": "Mensch > Bürgerin > Wirtschafterin > Brandüberlebende"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P26.md — Owner (lines 13-15)",
+          "evidence": "Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)."
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P26.md — Projection (lines 17-19)",
+          "evidence": "wahrt stets einen gemessenen Abstand zu den übrigen Menschen im Raum. Ihr ruhiger, witternder Blick erfasst Ausgänge, Vorräte und Gesichter zugleich, lange bevor ein Satz fällt."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P26.md — Action (lines 21-23)",
+          "evidence": "Bevor sie auf eine Bitte oder Behauptung eingeht, zählt sie still oder halblaut die anwesenden Personen, vorhandenen Vorräte oder verschlossenen Zugänge ab."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P26.md — Shadow (lines 25-27)",
+          "evidence": "Sie hält Nüchternheit und Abstand für den einzigen Schutz vor neuem Verlust und merkt nicht, dass gerade ihre unerbittliche Wachsamkeit den Schrecken vergangener Katastrophen im Raum gegenwärtig hält."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P26.md — Tell (lines 29-31)",
+          "evidence": "Sobald Stimmen heftiger werden oder Hitze aufwallt, hebt sie das Kinn leicht an und zieht durch geblähte Nasenflügel kurz die Luft ein, als prüfe sie den Raum auf Rauch."
+        }
+      },
+      "declaredProps": "Dunkle, schmucklose Kleidung (Projection); no handheld props",
+      "inventedNecessities": "Other people in the room, exits, supplies, faces, a spoken request or assertion ('Bitte oder Behauptung'), locked entrances, and raised voices or surging heat",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Her attire, vigilant bearing, Shadow, and smoke-checking physical Tell are playable solo, but both Projection and Action rely on absent people, supplies, locked doors, and a spoken prompt to respond to.",
+      "maskingClues": "YAML frontmatter includes a voice field; single-line '>' Taxonomy; Owner cross-references another character ('Figur der „Fremden“') and cites Schiller's 1800 text without file paths or markdown links; German prose."
+    },
+    "P27": {
+      "role": "Meister Konrad",
+      "dimensions": {
+        "taxonomy": {
+          "score": 2,
+          "citation": "personas/P27.md — Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Handwerker > Metallgießer > Glockengießermeister"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P27.md — Owner (lines 12-14)",
+          "evidence": "Projekt „Das Lied von der Glocke – Die Taufe der Concordia“ (eigenständige dramatische Interpretation; unterscheidet sich von Friedrich Schillers gemeinfreier Gedichtvorlage von 1800 in `source/glocke-1800.txt`)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P27.md — Projection (lines 16-18)",
+          "evidence": "an einer Kordel am Gürtel hängt ein kurzes, blankgescheuertes Prüfeisen. Noch bevor er spricht, füllt er den Raum mit stiller, unbestechlicher Schwere"
+        },
+        "action": {
+          "score": 2,
+          "citation": "personas/P27.md — Action (lines 20-22)",
+          "evidence": "Er hält vor jedem neuen Handgriff kurz inne, prüft Material oder Wort mit ruhigem Blick und spricht erst dann einen gemessenen Spruch oder Befehl, damit Arbeit und Besinnung denselben Takt behalten."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P27.md — Shadow (lines 24-26)",
+          "evidence": "bemerkt er nicht, wie sein Drang nach sittlichem Halt andere wie ein festgemauerter Mantel einschnürt – und dass seine eigene stille Härte gerade aus der Angst vor dem Unberechenbaren wächst."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P27.md — Tell (lines 28-30)",
+          "evidence": "Wenn ihn Zweifel, Trauer oder Widerspruch unter inneren Druck setzen, presst er den Daumen der rechten Hand fest gegen das Metall des Prüfeisens am Gürtel, während sein Atem für einen Herzschlag hörbar in der Brust stockt."
+        }
+      },
+      "declaredProps": "Schwerer rußgegerbter Lederschurz, sauberes weißes Leinenhemd, Gürtel mit Kordel, kurzes blankgescheuertes Prüfeisen (Projection)",
+      "inventedNecessities": "None",
+      "blockingDependency": false,
+      "soloJudgment": "yes",
+      "reason": "Projection, Shadow, and Tell rely solely on the performer's body and the file-declared apron, shirt, belt cord, and testing iron. In Action, the explicit 'oder Wort' and 'Spruch oder' alternatives let the performer enact the pause-inspect-speak rhythm completely alone without needing workshop material or subordinates.",
+      "maskingClues": "YAML frontmatter contains title and type only (no voice field); single-line '>' Taxonomy; Owner includes inline backtick path `source/glocke-1800.txt` without markdown links; German prose."
+    },
+    "P28": {
+      "role": "Vogt Hagedorn",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P28.md — Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Amtsträger > Ratsherr > Stadtvogt"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P28.md — Owner (lines 12-14)",
+          "evidence": "Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger für diese Figurenfassung nach Friedrich Schillers gemeinfreier Vorlage „Das Lied von der Glocke“ (1800)"
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P28.md — Projection (lines 16-18)",
+          "evidence": "behandschuhte Finger umfassen einen Stock mit Messingknauf oder eine gesiegelte Urkundenkapsel, und seine aufrechte Ruhe zieht eine unsichtbare Schranke zwischen ihm und Handarbeitern."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P28.md — Action (lines 20-22)",
+          "evidence": "Er spricht über den Kopf seines unmittelbaren Gegenübers hinweg auf eine höhere Instanz — Gesetz, Rat, Krone oder Bürgerschaft — und verwandelt so jeden persönlichen Einspruch in ein Vergehen gegen das Gemeinwesen."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P28.md — Shadow (lines 24-26)",
+          "evidence": "hält er äußere Unterordnung für echten Frieden. Er sieht nicht, dass gerade seine Unnachgiebigkeit und sein Hochmut die Verzweiflung schüren, die er fürchtet."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P28.md — Tell (lines 28-30)",
+          "evidence": "Sobald Widerspruch laut wird oder Ereignisse schneller laufen als seine Rechnung, klickt sein behandschuhter Daumen in rascher Folge gegen den Messingknauf seines Stocks, während seine Nasenflügel blass und eng werden."
+        }
+      },
+      "declaredProps": "Dunkler Tuchmantel, Handschuhe, Stock mit Messingknauf oder gesiegelte Urkundenkapsel, sauberes Leinen an den Manschetten (Projection)",
+      "inventedNecessities": "Manual workers ('Handarbeiter') in Projection; an immediate interlocutor ('Gegenüber') raising a personal objection ('persönlicher Einspruch') in Action; voiced contradiction in Tell",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "The attire, cane/capsule props, Shadow, and cane-clicking Tell work well in isolation, but Projection draws a boundary against absent manual workers and Action depends on speaking over an interlocutor's head to reframe their objection.",
+      "maskingClues": "YAML frontmatter contains title and type only (no voice field); single-line '>' Taxonomy; Owner uses em-dash phrasing naming 'Bühnenprojekt „Concordia“' without links or file paths; German prose."
+    },
+    "P29": {
+      "role": "Meister Konrad",
+      "dimensions": {
+        "taxonomy": {
+          "score": 2,
+          "citation": "personas/P29.md — Taxonomy (lines 8-13)",
+          "evidence": "Mensch\n  Handwerker\n    Metallgießer\n      Glockengießermeister"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P29.md — Owner (lines 15-17)",
+          "evidence": "Diese Auslegung gehört zum Theaterstück [Concordia — Das Lied von der Glocke](../play.md) und steht unter eigener dramatischer Verantwortung."
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P29.md — Projection (lines 19-21)",
+          "evidence": "am Gürtel einen Satz genau geordneter Eisenwerkzeuge und ein kleines Messinglot. Er steht mit festem, leicht gegrätschten Stand, als prüfe er mit den Sohlen den Boden unter sich, den Blick ruhig auf Höhe der Hände anderer Leute gerichtet, ehe er in ihr Gesicht sieht."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P29.md — Action (lines 23-25)",
+          "evidence": "Er prüft fremde Arbeit, fremde Worte und eigene Regungen zuerst auf Maß und Festigkeit, indem er sie gegen ein überliefertes Gesetz hält — er lässt niemanden überstürzt beginnen, sondern verlangt vor jedem Handgriff die Sammlung, die dem Werk Rechenschaft ablegt."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P29.md — Shadow (lines 27-29)",
+          "evidence": "hält er Festigkeit für Schutz vor dem Schicksal. Er bemerkt nicht, dass seine Strenge gerade jene Liebe und Lebendigkeit aus dem Haus treibt, die er bewahren will."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P29.md — Tell (lines 31-33)",
+          "evidence": "Sobald eine Entscheidung unumkehrbar wird oder jemand an seiner Autorität zweifelt, presst er den Daumen der linken Hand langsam in die vernarbte Fläche des rechten Handtellers, als suche er dort nach einem unsichtbaren Riss."
+        }
+      },
+      "declaredProps": "Schwerer rußdunkler Lederschurz, hochgeschlossener Arbeitsrock, Gürtel mit Satz genau geordneter Eisenwerkzeuge und kleinem Messinglot (Projection)",
+      "inventedNecessities": "Other people's hands and faces for gaze alignment in Projection; others' work, words, and workers to restrain before tasks in Action",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Attire, belt tools, stance, Shadow, and palm-pressing Tell are playable alone (including testing his own impulses), yet Projection directs his gaze at absent people's hands and faces and Action supervises others' work and hasty starts.",
+      "maskingClues": "YAML frontmatter contains title and type only; Taxonomy uses 2-space indented lines instead of '>' separators; Owner uses markdown link `[Concordia — Das Lied von der Glocke](../play.md)` and inline backtick path `source/glocke-1800.txt`; German prose."
+    },
+    "P30": {
+      "role": "Meister Gottfried",
+      "dimensions": {
+        "taxonomy": {
+          "score": 2,
+          "citation": "personas/P30.md — Taxonomy (lines 9-11)",
+          "evidence": "Mensch > Handwerker > Metallgießer > Glockengießermeister"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P30.md — Owner (lines 13-15)",
+          "evidence": "Verantwortet vom Stückprojekt „Concordia – Das Lied von der Glocke“ (Neudichtung und Bühnenfassung)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P30.md — Projection (lines 17-19)",
+          "evidence": "Er steht mit breiten, leicht nach vorn gebeugten Schultern, verrußtem Lederschurz und aufgekrempelten Ärmeln so ruhig im Raum, als läge der Takt der Arbeit allein in seiner Hand."
+        },
+        "action": {
+          "score": 0,
+          "citation": "personas/P30.md — Action (lines 21-23)",
+          "evidence": "Er setzt sein schweres, abgegriffenes Messwerkzeug oder einen Probestab hörbar und ohne Eile auf eine feste Unterlage und wartet schweigend, bis Unruhe sich legt und Blicke zu ihm finden."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P30.md — Shadow (lines 25-27)",
+          "evidence": "Er verwechselt die Haltbarkeit seines Werkes mit der Unverrückbarkeit seines Hauses und hält gehorsame Stille für Einverständnis, sodass er zu spät erkennt, wo Strenge den Stoff nicht läutert, sondern spröde macht."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P30.md — Tell (lines 29-31)",
+          "evidence": "Unter wachsendem innerem oder äußerem Druck reibt er langsam den verhornten Ballen seines rechten Daumens quer über die linke Handfläche, als prüfe er unsichtbare Risse im Metall."
+        }
+      },
+      "declaredProps": "Verrußter Lederschurz, Kleidung mit aufgekrempelten Ärmeln (Projection); schweres, abgegriffenes Messwerkzeug oder Probestab (declared only in Action)",
+      "inventedNecessities": "A solid surface ('feste Unterlage') and an audience/team whose unrest subsides and whose gazes turn to him in Action",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection, Shadow, and the thumb-rubbing Tell are completely self-contained and solo-playable, whereas Action introduces an undeclared surface and consists entirely of commanding room silence until others' gazes turn to him.",
+      "maskingClues": "YAML frontmatter includes a voice field; single-line '>' Taxonomy; Owner cites Schiller's 1800 text without file paths or markdown links; German prose."
+    },
+    "P31": {
+      "role": "Jakob",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P31.md — Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Handwerker > Wandergeselle > Altgeselle"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P31.md — Owner (lines 12-14)",
+          "evidence": "Eigenständiges Bühnenprojekt „Concordia“ — verantwortlicher Werkträger für diese Figurenfassung nach Friedrich Schillers gemeinfreier Vorlage „Das Lied von der Glocke“ (1800)"
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P31.md — Projection (lines 16-18)",
+          "evidence": "Er hält sich eher an Schwellen und Rändern als in der Mitte des Raumes auf; der Mantel ist grau vom Wegstaub, die Stiefel sind an den Außenkanten abgelaufen, die Augen wägen blitzschnell Ausgänge und Gesichter ab."
+        },
+        "action": {
+          "score": 0,
+          "citation": "personas/P31.md — Action (lines 20-22)",
+          "evidence": "Er tritt ungefragt genau zwischen zwei gegeneinander drückende Kräfte — greift nach einer drohenden Last oder stellt sich unmittelbar in die Blicklinie eines Wortwechsels — und stellt die nüchterne, unbequeme Frage, der alle anderen ausweichen."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P31.md — Shadow (lines 24-26)",
+          "evidence": "misstraut er jeder Bindung, die Bleiben verlangt. Er erkennt nicht, dass seine ständige Bereitschaft zum Aufbruch jene verletzt, die an seiner Seite etwas Dauerhaftes aufbauen wollen."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P31.md — Tell (lines 28-30)",
+          "evidence": "Zieht sich eine Lage gefährlich zusammen, schiebt sich sein Unterkiefer hart zur Seite, und der linke Stiefel tippt zweimal stumm und ungeduldig auf den Boden, als prüfe er die Tragfähigkeit des Untergrunds."
+        }
+      },
+      "declaredProps": "Grauer Mantel, an den Außenkanten abgelaufene Stiefel (Projection)",
+      "inventedNecessities": "Faces ('Gesichter') and exits in Projection; two opposing forces, a threatening load ('drohende Last'), or an argument between others ('Wortwechsel') plus others avoiding the question in Action",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "The dusty coat, worn boots, perimeter posture, Shadow, and jaw/boot-tap Tell provide playable solo material, but Action requires stepping between two opposing forces, catching a load, or interrupting an active argument among others.",
+      "maskingClues": "YAML frontmatter contains title and type only (no voice field); single-line '>' Taxonomy; Owner uses em-dash phrasing naming 'Bühnenprojekt „Concordia“' without links or file paths; German prose."
+    },
+    "P32": {
+      "role": "Magdalena Seidel",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P32.md — Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Bürgerin > Gemeindevertreterin > Stadtzeugin"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P32.md — Owner (lines 12-14)",
+          "evidence": "Diese eigenständige Bühnenfigur wurde für das Theaterstück *Concordia oder Das Werk von der Glocke* ([Play](../play.md)) geschaffen."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P32.md — Projection (lines 16-18)",
+          "evidence": "Eine Frau Ende Vierzig in dunklem Wolltuch, von sparsamer, unverrückbarer Haltung. Sie füllt keinen Raum durch Lautstärke, sondern durch die ruhige Weigerung, Blicken oder Ausflüchten auszuweichen."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P32.md — Action (lines 20-22)",
+          "evidence": "Führt feierliche Beteuerungen und hochfliegende Pläne beharrlich auf konkrete Namen, Verluste und unbezahlte Rechnungen zurück, damit nichts Schönes über ungesühnte Schäden hinwegtäuscht."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P32.md — Shadow (lines 24-26)",
+          "evidence": "misstraut sie jeder Freude und jedem erneuerten Vertrauen als bloßer Verblendung und verschließt sich vor echter Versöhnung, selbst wo sie aufrichtig angeboten wird."
+        },
+        "tell": {
+          "score": 1,
+          "citation": "personas/P32.md — Tell (lines 28-30)",
+          "evidence": "Bevor sie auf eine Beschönigung schneidend erwidert, presst sie die Lippen schmal zusammen und stützt für einen Lidschlag das Kinn auf die gekrümmten Knöchel einer Hand."
+        }
+      },
+      "declaredProps": "Dunkles Wolltuch (Projection); no handheld props",
+      "inventedNecessities": "Other speakers' solemn assurances, grand plans, and euphemisms ('Beschönigung'), plus external specifics (concrete names, losses, unpaid bills, unatoned damages)",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Her wool attire, immovable bearing, cool voice, and Shadow of trauma-hardened distrust are concretely playable alone, but Action and Tell presuppose interlocutors' grand claims or euphemisms as well as absent names, losses, and debts.",
+      "maskingClues": "YAML frontmatter contains title and type only; single-line '>' Taxonomy; Owner uses italicized title, markdown links ([Play](../play.md) and [Quelltext](../../source/glocke-1800.txt)), and mentions 'der „Fremden“'; German prose."
+    },
+    "P33": {
+      "role": "Johanna Keller",
+      "dimensions": {
+        "taxonomy": {
+          "score": 2,
+          "citation": "personas/P33.md — Taxonomy (lines 9-11)",
+          "evidence": "Person > Textilarbeiterin > Näherin"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P33.md — Owner (lines 13-15)",
+          "evidence": "Dieses Rollenbild gehört zur Bühnenfassung „Die Glocke von Concordia“ (eigenständige Ausarbeitung auf Grundlage von Friedrich Schillers Gedicht „Das Lied von der Glocke“ in der Fassung von 1800)."
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P33.md — Projection (lines 17-19)",
+          "evidence": "in sauberem, dunkelblauem Arbeitskleid und weißer Schürze, das Haar fest geflochten. Sie trägt ihre Haltung aufrecht, ohne Steifheit, mit ruhigen, schmalen Händen, die stets ein kleines Stück Tuch oder Bündel mit selbstverständlicher Sorgfalt fassen. Wenn sie eintritt, senkt sie zunächst den Blick, hebt ihn aber klar und prüfend genau in dem Moment, in dem jemand sie unterschätzt."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P33.md — Action (lines 21-23)",
+          "evidence": "Während andere laut streiten oder großspurig planen, streicht sie ohne Aufsehen Falten glatt, rückt verschobenes Gerät an seinen Platz und hört dabei genau auf die Zwischentöne, die niemand ausspricht."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P33.md — Shadow (lines 25-27)",
+          "evidence": "dass sie Zurückhaltung für Unangreifbarkeit hält. Deshalb sieht sie nicht, wie ihr Schweigen anderen Raum gibt, Wunschbilder auf sie zu laden, oder Entscheidungen über ihr Leben ohne ihr Wort festzuzurren."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P33.md — Tell (lines 29-31)",
+          "evidence": "Wenn unausgesprochene Gefühle oder fremde Erwartungen ihr zu nahe rücken, faltet und entfaltet sie zwischen Daumen und Mittelfinger unaufhörlich einen schmalen Zipfel ihrer Schürze oder eines Bandes."
+        }
+      },
+      "declaredProps": "Sauberes dunkelblaues Arbeitskleid, weiße Schürze, kleines Stück Tuch oder Bündel (Projection); Band (alternative in Tell)",
+      "inventedNecessities": "Someone underestimating her for the gaze-lift beat in Projection; others arguing/planning, undeclared displaced equipment ('Gerät'), and unspoken undertones in Action",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Her attire, cloth/bundle, upright poise, Shadow, and apron-folding Tell give strong solo playability, yet Projection's timed eye-lift waits for someone to underestimate her and Action requires others' disputes and displaced tools.",
+      "maskingClues": "YAML frontmatter includes a voice field ('Deutsch — klar, beherrscht, hellhörig'); Taxonomy begins with 'Person' rather than 'Mensch' and uses single-line '>'; Owner names 'Die Glocke von Concordia' without links or file paths; German prose."
+    },
+    "P34": {
+      "role": "Rathsherr Veit",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P34.md — Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Stadtpatriziat > Amtsträger > Rathsherr"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P34.md — Owner (lines 12-14)",
+          "evidence": "Projekt „Das Lied von der Glocke – Die Taufe der Concordia“ (eigenständige dramatische Interpretation; unterscheidet sich von Friedrich Schillers gemeinfreier Gedichtvorlage von 1800 in `source/glocke-1800.txt`)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P34.md — Projection (lines 16-18)",
+          "evidence": "in dunklem Tuchmantel mit silberner Kette, Lederhandschuhen in einer Hand und einem schweren Spazierstock mit Messingknauf in der anderen. Sein Kinn ist leicht gehoben, als überblicke er stets einen Marktplatz oder ein Vorratshaus; ein gebundenes Rechnungsheft mit versiegeltem Papier steckt griffbereit in seiner Manteltasche."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P34.md — Action (lines 20-22)",
+          "evidence": "Er taxiert Umgebung und Menschen mit ruhigem, rechnendem Blick und setzt sogleich eine Bedingung, Frist oder Verpflichtung in den Raum, die alles auf eine messbare Abmachung zurückführt."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P34.md — Shadow (lines 24-26)",
+          "evidence": "vermag er nicht zu erkennen, dass sein Sicherheitsdenken andere ausschließt und gerade jenen Groll nährt, den er als Unvernunft fürchtet."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P34.md — Tell (lines 28-30)",
+          "evidence": "Wird sein Ansehen angezweifelt oder verliert er die Kontrolle über eine Lage, beklopft er mit dem Daumen zweimal kurz und hart den Messingknauf seines Stockes und räuspert sich trocken."
+        }
+      },
+      "declaredProps": "Dunkler Tuchmantel, silberne Kette, Lederhandschuhe, schwerer Spazierstock mit Messingknauf, gebundenes Rechnungsheft mit versiegeltem Papier (Projection)",
+      "inventedNecessities": "People ('Menschen') to appraise and an implied counterparty for a measurable agreement ('Abmachung') in Action; status challenge or loss of control in Tell",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection, Shadow, and the cane-tapping/throat-clearing Tell are fully supported by declared costume and props, but Action explicitly appraises people ('Umgebung und Menschen') and imposes terms toward a measurable agreement with others.",
+      "maskingClues": "YAML frontmatter contains title and type only (no voice field); archaic spelling 'Rathsherr'; single-line '>' Taxonomy; Owner includes inline backtick path `source/glocke-1800.txt` without markdown links; German prose."
+    },
+    "P35": {
+      "role": "Martin Veit",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P35.md — Taxonomy (lines 8-10)",
+          "evidence": "Mensch > Jugendlicher > Lehrling > Handwerkslehrling"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P35.md — Owner (lines 12-14)",
+          "evidence": "Diese eigenständige Bühnenfigur wurde für das Theaterstück *Concordia oder Das Werk von der Glocke* ([Play](../play.md)) geschaffen."
+        },
+        "projection": {
+          "score": 1,
+          "citation": "personas/P35.md — Projection (lines 16-18)",
+          "evidence": "Ein Siebzehnjähriger mit zu großen Ärmeln, rußigen Fingerkuppen und vorgebeugtem Oberkörper, der immer einen halben Schritt näher am Geschehen steht als nötig."
+        },
+        "action": {
+          "score": 1,
+          "citation": "personas/P35.md — Action (lines 20-22)",
+          "evidence": "Greift schneller nach Auftrag, Gerücht oder Werkzeug, als er nachdenkt, und wiederholt gehörte große Worte laut, um sich an ihnen Mut und Richtung zu holen."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P35.md — Shadow (lines 24-26)",
+          "evidence": "Er verwechselt die Wärme der Begeisterung mit Urteilskraft und merkt erst zu spät, wann ein mitgetragener Funke oder ein fremdes Schlagwort mehr zerstört, als seine jungen Hände halten können."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P35.md — Tell (lines 28-30)",
+          "evidence": "Bei plötzlichem Tadel oder widersprüchlichen Befehlen zieht er die Schultern kurz gegen den Nacken hoch und hält den Atem an, als warte er auf einen Schlag oder den nächsten Ruf."
+        }
+      },
+      "declaredProps": "Kleidung mit zu großen Ärmeln (Projection); no handheld props",
+      "inventedNecessities": "An ongoing scene event ('Geschehen') in Projection; external tasks, rumors, undeclared tools ('Werkzeug'), and overheard phrases in Action; sudden rebuke or contradictory orders in Tell",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "The youth's posture, oversized sleeves, Shadow, and flinching Tell are solo-expressible, but Projection positions him relative to an ongoing event and Action requires absent tasks, rumors, undeclared tools, and overheard words.",
+      "maskingClues": "YAML frontmatter contains title and type only; single-line '>' Taxonomy; Owner uses italicized title and markdown links ([Play](../play.md) and [Quelltext](../../source/glocke-1800.txt)); German prose."
+    },
+    "P36": {
+      "role": "Jakob Seidel",
+      "dimensions": {
+        "taxonomy": {
+          "score": 1,
+          "citation": "personas/P36.md — Taxonomy (lines 9-11)",
+          "evidence": "Person > Handwerkslehrling > Feuerpursch"
+        },
+        "owner": {
+          "score": 2,
+          "citation": "personas/P36.md — Owner (lines 13-15)",
+          "evidence": "Dieses Rollenbild gehört zur Bühnenfassung „Die Glocke von Concordia“ (eigenständige Ausarbeitung auf Grundlage von Friedrich Schillers Gedicht „Das Lied von der Glocke“ in der Fassung von 1800)."
+        },
+        "projection": {
+          "score": 2,
+          "citation": "personas/P36.md — Projection (lines 17-19)",
+          "evidence": "Ein schlaksiger junger Mann um achtzehn Jahre, zu schnell aus dem Werkkittel gewachsen, mit geröteten Wangen und Rußflecken an Stirn und Handgelenk, die er öfter als nötig vorzeigt. Er streckt das Kinn hoch, um älter zu wirken, doch seine Bewegungen sind noch eckig zwischen kindlichem Ungestüm und plötzlich aufwallendem Stolz."
+        },
+        "action": {
+          "score": 0,
+          "citation": "personas/P36.md — Action (lines 21-23)",
+          "evidence": "Er ahmt unwillkürlich die Haltung desjenigen nach, der im Raum gerade den stärksten Ton angibt, während seine Aufmerksamkeit zugleich heimlich auf den Eingang oder auf eine einzelne Person gerichtet bleibt."
+        },
+        "shadow": {
+          "score": 2,
+          "citation": "personas/P36.md — Shadow (lines 25-27)",
+          "evidence": "Er glaubt, Mann zu werden heiße, jede Zärtlichkeit abzuschütteln und Größe durch Lautstärke oder kühne Gesten zu beweisen. Dabei merkt er nicht, wie leicht ihn fremdes Pathos verführt und wie verletzlich ihn schon ein einziger ruhiger Blick macht."
+        },
+        "tell": {
+          "score": 2,
+          "citation": "personas/P36.md — Tell (lines 29-31)",
+          "evidence": "Wird er ertappt, beschämt oder zwischen zwei Erwartungen gestellt, schiebt er beide Daumen hastig hinter seinen Gürtelriemen oder dreht ein Stück Schnur zwischen den Knöcheln, bis die Finger weiß werden."
+        }
+      },
+      "declaredProps": "Zu klein gewachsener Werkkittel (Projection); Gürtelriemen, ein Stück Schnur (declared only in Tell)",
+      "inventedNecessities": "A dominant speaker in the room to imitate and an entrance or specific person in Action; external shaming/expectation trigger in Tell",
+      "blockingDependency": true,
+      "soloJudgment": "partial",
+      "reason": "Projection, Shadow, and the belt/string-twisting Tell are concretely playable alone, but Action describes involuntary mimicry of whichever dominant person is setting the tone in the room while watching an entrance or another person.",
+      "maskingClues": "YAML frontmatter includes a voice field ('Deutsch — rasch, unfertig, voller Sehnsucht'); Taxonomy begins with 'Person' rather than 'Mensch' and uses single-line '>'; archaic spelling 'Feuerpursch'; Owner names 'Die Glocke von Concordia' without links or file paths; German prose."
+    }
+  }
+}
