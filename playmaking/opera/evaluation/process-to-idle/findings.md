@@ -9,7 +9,7 @@
 | Initiated by | Net additions supplied the causal condition in all four cases. A person starting the feeder makes that condition possible. The growing stack makes the onset apparent. In the hollow and dough, observations can establish that change is underway even when the exact onset was missed. |
 | Direction | The same rule accounts for rise, a level held at equal rates, and the end of buildup when release overtakes additions. The lever can change while the mechanism remains the same. |
 | Lever | Debris restricts drainage, feeder settings alter entry, and handling dough releases retained gas. Another panel can increase disposition alongside continued acceptance. The larger tray is a counterexample to treating every intervention as a change in rate. It shifts when a capacity limit is felt. |
-| Echo | The retained amount, displaced excess and secondary effects can persist after the rise stops. A wet path or a backlog can affect another Plot even when no further buildup occurs. |
+| Effect | The retained amount, displaced excess and secondary effects can persist after the rise stops. A wet path or a backlog can affect another Plot even when no further buildup occurs. |
 
 ## What the examples support
 
@@ -22,6 +22,6 @@ These are unperformed casting excerpts for one independently defined mechanism. 
 ## For Owner decision
 
 - Confirm the reading of **Initiated by** as the condition that makes the change operative, with signs of onset allowed to lag. This preserves the original threshold while letting casting prose give only as much precision about time and knowledge as the telling needs.
-- Confirm that **Echo** can express effects inherited while a Process is active, paused or ended, and that **Direction** can use stages, cycles or conditional paths. The current example tests rate and capacity changes. It does not settle how to distinguish a resumed Process from a new occurrence in a casting where that distinction matters.
+- Confirm that **Effect** can express effects inherited while a Process is active, paused or ended, and that **Direction** can use stages, cycles or conditional paths. The current example tests rate and capacity changes. It does not settle how to distinguish a resumed Process from a new occurrence in a casting where that distinction matters.
 
 Retain the six existing headings. The Workshop uses prose and links for opening state, interactions and continuity. Production adoption and any checker support are later decisions.

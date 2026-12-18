@@ -35,6 +35,6 @@ Describe how circumstances develop while the Process operates. Give any stages, 
 
 Name what sustains, accelerates, inhibits or ends the change. Include relevant resistance, constraints or interactions, whether or not anyone intervenes.
 
-## Echo
+## Effect
 
 Describe the effects that can remain as the Process advances, pauses or ends. Give what a later Scene, Plot or Process can inherit, conditional on what has happened.
