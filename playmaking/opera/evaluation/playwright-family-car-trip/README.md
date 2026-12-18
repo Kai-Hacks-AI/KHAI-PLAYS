@@ -20,3 +20,9 @@ The baseline is [`3d07f17`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/3d
 The first fresh process could not read its workspace in noninteractive mode and produced [a blocked handoff](blocked-attempt-handoff.md) with no authored files. The second fresh process received the same commission and the exact Skill and reference text inline. Its response is the source of all delivered file bodies. The coordinator materialised those files and ran the frozen checker from a separate verifier copy. The execution record includes both attempts, the event sequence, the input and response digests, and the recorded tool versions.
 
 This Workshop handoff contains the authored Play and deterministic verification for the Owner's review and performance.
+
+## Performance evidence
+
+[Performance transcript](performance-transcript.md) · [Director interventions](performance-interventions.md) · [Qualitative assessment](performance-assessment.md)
+
+The archived Performance is one exploratory run, separate from the unchanged authored Play and structural verification. The second Director intervention was incorporated partially. Production adoption is a separate decision.
