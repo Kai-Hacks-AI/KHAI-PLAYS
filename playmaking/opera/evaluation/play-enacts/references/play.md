@@ -16,7 +16,7 @@ description: One sentence describing the Play.
 
 ## Estate
 
-Record authorship, ownership or stewardship, and the Play's heritage. Link sources and note their provenance and terms where relevant. Identify lenders of borrowed material.
+Record the Play's authorship, ownership or stewardship, and heritage. Distinguish the Play's ownership or stewardship from that of its sources and borrowed objects. Link sources, identify lenders and note relevant provenance and terms. Casting or reuse preserves their ownership.
 
 ## Name
 
@@ -28,7 +28,7 @@ Link the Plots and show the telling they make together. Say where their pressure
 
 ## Company
 
-Link the available objects. Say which Personas, Places and Pieces answer the requirements of each Plot and Plan. Indicate the required material, the choices available in play, and the Pitch where it matters.
+Link the available Personas, Places, Pieces, Processes, Positions, Plans and Pitches. Say which concrete objects answer the requirements of each Plot and Plan and which material is required or optional. Name the default Pitch and the conditions for any alternative.
 
 ## Triggers
 
