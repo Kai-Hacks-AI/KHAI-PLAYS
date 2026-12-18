@@ -27,14 +27,14 @@ Show what others can perceive of the Persona, including bearing and speech.
 
 ## Action
 
-Give the performer one characteristic, deliberate physical move available in ordinary moments. Let it reveal the Persona's formation and offer a cue in play.
+Define one characteristic, deliberate physical move.
 
 ## Shadow
 
-Name what the Persona does not know about itself and how that blind spot follows from the way it sees the world.
+Define what the Persona does not know about itself.
 
 ## Tell
 
-Give one involuntary physical signal that can surface under pressure, distinct from Action. Root it in the same formation.
+Define one involuntary physical signal that emerges under pressure, distinct from Action.
 
 Projection reaches the room. Shadow stays outside the Persona's awareness. Action is chosen. Tell escapes.

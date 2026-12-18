@@ -4,7 +4,14 @@ The bearing of history.
 
 Give one performer enough to recognise the Piece, enact one concrete interaction, and understand what it changes from this file alone. Describe any fitting or stand-in they need. The performer chooses whether and how to use it. Link related objects for navigation.
 
-Use these headings in order.
+Use these headings in order and begin with this front matter.
+
+```yaml
+---
+title: Piece name
+type: piece
+---
+```
 
 ## Taxonomy
 
@@ -16,7 +23,7 @@ Identify the work or project responsible for this interpretation. Distinguish th
 
 ## Place
 
-Name where the Piece belongs by default. Link its Place if it has a file. The Play or Plot sets its actual location or holder at the opening.
+Name where the Piece belongs by default. Link its Place if it has a file. That Place links back through Holds. The Play or Plot sets the Piece's actual location or holder at the opening.
 
 ## Load Bearing
 
@@ -24,7 +31,7 @@ Name what the Piece enables, what an interaction changes, and what fails or beco
 
 ## Apparent
 
-Show its surface, weight, marks and the handling available to a performer.
+Describe its perceptible form and available handling.
 
 ## Yearbook
 

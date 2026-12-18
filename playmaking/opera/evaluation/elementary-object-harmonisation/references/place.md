@@ -4,7 +4,14 @@ The showing of pressure.
 
 Give one performer enough to find their bearings and take a concrete action from this file alone. Give the Place enough pressure to shape a choice. Different starting conditions at one location can define distinct Places with shared Taxonomy. Performers manage changes during play. Link related objects for navigation.
 
-Use these headings in order.
+The opening Play or Plot sets what is present. Use these headings in order and begin with this front matter.
+
+```yaml
+---
+title: Place name
+type: place
+---
+```
 
 ## Taxonomy
 
@@ -20,7 +27,7 @@ Show what someone senses on arrival. Give the spatial relations that matter to a
 
 ## Holds
 
-Name what is anchored here and what the Place normally accommodates. Link each documented Piece whose default Place is here. The Piece links back through its default Place. The Play or Plot sets what is present at the opening.
+Name what belongs here and what the Place normally accommodates. Link Pieces whose default Place is here.
 
 ## Offers
 
