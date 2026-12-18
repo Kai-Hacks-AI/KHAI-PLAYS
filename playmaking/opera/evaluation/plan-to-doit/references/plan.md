@@ -2,7 +2,7 @@
 
 The mapping of intent.
 
-Give the Company enough to understand the undertaking and its progress from this file alone. The Play casts concrete Personas, Places and Pieces. Plans can coexist, compete or continue across Plots. Performers manage what happens after the opening.
+Give the Company enough to understand the undertaking and any authored starting progress from this file alone. The Play casts concrete Personas, Places and Pieces. Plans can coexist, compete or continue across Plots. Performers manage what happens after the opening.
 
 Use these headings in order and begin with this front matter.
 
@@ -35,4 +35,6 @@ Set what the work depends on, including access, resources, permissions and limit
 
 ## Targets
 
-Give each observable result its current verdict. Use `[ ]` for open, `[x]` for achieved, `[F]` for failed, `[W]` for withdrawn and `[-]` for inapplicable. Ground settled verdicts in what has already happened or been decided. The Plan is resolved when all targets are settled. The Play can begin at any point in that progress.
+Define each observable result and record any authored starting verdict. Use `[ ]` for open, `[x]` for achieved, `[F]` for failed, `[W]` for withdrawn and `[-]` for inapplicable. Ground settled verdicts in what has happened or been decided. Resolution means every target is settled. Success depends on the results achieved.
+
+The Play can begin at any point in the undertaking. Its casting records the concrete progress and verdicts it inherits. Performers carry that progress forward against the same authored target definitions.
