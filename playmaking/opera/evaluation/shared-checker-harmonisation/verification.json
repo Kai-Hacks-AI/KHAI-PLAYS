@@ -1,0 +1,192 @@
+{
+  "baseline": "73d5ddf84402c2d248297860da030f6bd794f788",
+  "node": "v24.20.0",
+  "platform": "win32",
+  "arch": "x64",
+  "files": [
+    {
+      "file": "playmaking/opera/evaluation/plan-to-doit/work/the-next-keeper.md",
+      "type": "plan"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/personas/arden.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/personas/cora.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/personas/neri.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/pieces/route-board.md",
+      "type": "piece"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/places/map-room.md",
+      "type": "place"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/plans/guide-the-walkers.md",
+      "type": "plan"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/play.md",
+      "type": "play"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/plots/rumour-of-a-successor.md",
+      "type": "plot"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/plots/two-claims.md",
+      "type": "plot"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/bea.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/dev.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/jo.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/kit.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/nell.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/sol.md",
+      "type": "persona"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/pieces/birthday-card.md",
+      "type": "piece"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/places/front-step.md",
+      "type": "place"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/places/on-the-drive.md",
+      "type": "place"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/places/on-the-move.md",
+      "type": "place"
+    },
+    {
+      "file": "playmaking/opera/evaluation/plot-to-cast/work/the-closing-window.md",
+      "type": "plot"
+    }
+  ],
+  "runs": {
+    "LF": {
+      "automatic": {
+        "exitCode": 0,
+        "passed": 21
+      },
+      "explicit": {
+        "persona": {
+          "exitCode": 0,
+          "passed": 9
+        },
+        "place": {
+          "exitCode": 0,
+          "passed": 4
+        },
+        "piece": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "plot": {
+          "exitCode": 0,
+          "passed": 3
+        },
+        "plan": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "play": {
+          "exitCode": 0,
+          "passed": 1
+        }
+      },
+      "older": {
+        "exitCode": 1,
+        "stdout": [],
+        "stderr": [
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/play.md:1: Add required YAML metadata \"type\".",
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/many-happy-returns.md:1: Start the file with YAML front matter delimited by ---.",
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/special-delivery.md:1: Start the file with YAML front matter delimited by ---.",
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/the-singing-bridge.md:1: Start the file with YAML front matter delimited by ---."
+        ]
+      }
+    },
+    "CRLF": {
+      "automatic": {
+        "exitCode": 0,
+        "passed": 21
+      },
+      "explicit": {
+        "persona": {
+          "exitCode": 0,
+          "passed": 9
+        },
+        "place": {
+          "exitCode": 0,
+          "passed": 4
+        },
+        "piece": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "plot": {
+          "exitCode": 0,
+          "passed": 3
+        },
+        "plan": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "play": {
+          "exitCode": 0,
+          "passed": 1
+        }
+      },
+      "older": {
+        "exitCode": 1,
+        "stdout": [],
+        "stderr": [
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/play.md:1: Add required YAML metadata \"type\".",
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/many-happy-returns.md:1: Start the file with YAML front matter delimited by ---.",
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/special-delivery.md:1: Start the file with YAML front matter delimited by ---.",
+          "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/the-singing-bridge.md:1: Start the file with YAML front matter delimited by ---."
+        ]
+      }
+    }
+  },
+  "regressions": {
+    "baselineCases": 78,
+    "addedCases": 15,
+    "LF": {
+      "testExitCode": 0,
+      "testsPassed": 93,
+      "typecheckExitCode": 0
+    },
+    "CRLF": {
+      "testExitCode": 0,
+      "testsPassed": 93,
+      "typecheckExitCode": 0
+    }
+  }
+}
