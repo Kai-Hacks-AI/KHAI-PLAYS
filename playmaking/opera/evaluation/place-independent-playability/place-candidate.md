@@ -1,6 +1,6 @@
 # Place — TO SHOW
 
-Make the Place inhabitable on its own. Give one performer enough to enter, orient themselves, and take a concrete action shaped by the space from this file alone. The performer can use the layout, fittings and staging conventions described here. Author the Place's starting conditions and leave its use and changes to play.
+Describe a location under particular starting conditions. The same location can have distinct Places with shared taxonomy. Give one performer enough to enter, orient themselves, and take a concrete action shaped by the space from this file alone. Give the Place enough pressure to shape a choice, and leave changes during Performance to the performers.
 
 Use these headings in order.
 
@@ -18,7 +18,7 @@ Show what someone entering can sense and how they can locate themselves. Give th
 
 ## Holds
 
-Name the fixed features and resources that belong here and what the Place normally accommodates. Link a Piece whose default Place is here if it has a file. The Play or Plot sets what is present at its opening.
+Name what belongs here and what the Place normally accommodates. Link each Piece whose default Place is here if it has a file. The Piece links back through its default Place. The Play or Plot sets what is present at its opening.
 
 ## Offers
 
@@ -26,4 +26,4 @@ Say what the Place makes possible and from where or under what conditions. Give 
 
 ## Withheld
 
-Name what the Place keeps out of reach and the barrier or cost. If the Place allows access, say what has to change to make it possible. Leave the response to the performer.
+Name what the Place keeps out of reach. Make absolute barriers clear. Where access is possible, show the condition or cost. Leave the response to the performer.
