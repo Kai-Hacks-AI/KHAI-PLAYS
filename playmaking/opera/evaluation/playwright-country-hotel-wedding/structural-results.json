@@ -1,0 +1,507 @@
+{
+  "baseline": "dde34a32b15ce3b19f2d8ebfb3a7a3334824e622",
+  "status": "passed",
+  "checker": "playmaking/opera/evaluation/shared-checker-harmonisation/scripts/check-object.ts",
+  "verifiedStagedInputFiles": 21,
+  "workFiles": [
+    {
+      "path": "a-few-words.md",
+      "bytes": 2529,
+      "sha256": "3c1b978134b435dcc3a0e12a710cf2ab748b4177e8a7094c30ab99fb2fbe22c4",
+      "type": "plot",
+      "declared": "plot",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Cue",
+        "Aim",
+        "Stage",
+        "Tension"
+      ]
+    },
+    {
+      "path": "ada.md",
+      "bytes": 944,
+      "sha256": "bc30c9ae3eabe743c3a3b9b52b5bef31e9b5e45ab1de068d4afe53959a0279e4",
+      "type": "persona",
+      "declared": "persona",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ]
+    },
+    {
+      "path": "bakery-key.md",
+      "bytes": 1136,
+      "sha256": "c42350db1a1245c053a507f53030d543d4ed8ebc27306c6bf5e319f32dce6b46",
+      "type": "piece",
+      "declared": "piece",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Place",
+        "Load Bearing",
+        "Apparent",
+        "Yearbook"
+      ]
+    },
+    {
+      "path": "dev.md",
+      "bytes": 942,
+      "sha256": "85957a67fe1fdbebaea2ba16ef6ce860fb941b867d7770796ae94554ee7f6813",
+      "type": "persona",
+      "declared": "persona",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ]
+    },
+    {
+      "path": "dining-room.md",
+      "bytes": 1239,
+      "sha256": "c9be8a82c2b12b6eac2dfd071cee85323da84c71b046ce21dabb1eddc045176e",
+      "type": "place",
+      "declared": "place",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Shown",
+        "Holds",
+        "Offers",
+        "Withheld"
+      ]
+    },
+    {
+      "path": "ellis.md",
+      "bytes": 937,
+      "sha256": "193dd5f022109fb8198dd5ba68b86405bdb6dab3067e4e90c590d73e7848edd1",
+      "type": "persona",
+      "declared": "persona",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ]
+    },
+    {
+      "path": "entrance-hall.md",
+      "bytes": 1296,
+      "sha256": "bb656ff8c00f4dd6577273442e960aee985beb48446b1df7a256693b96e39a76",
+      "type": "place",
+      "declared": "place",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Shown",
+        "Holds",
+        "Offers",
+        "Withheld"
+      ]
+    },
+    {
+      "path": "get-them-under-cover.md",
+      "bytes": 1766,
+      "sha256": "392a00c50ca69865cd300ec0392a6d31ff2fed67927d2e7ed1ac5df5669f7a2f",
+      "type": "plan",
+      "declared": "plan",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Direction",
+        "Orders",
+        "Implementation",
+        "Targets"
+      ]
+    },
+    {
+      "path": "jo.md",
+      "bytes": 936,
+      "sha256": "ec4810aec77ec133c72ae471ccc582c8cdf3bcd909a52812191ea237d6503301",
+      "type": "persona",
+      "declared": "persona",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ]
+    },
+    {
+      "path": "kit.md",
+      "bytes": 902,
+      "sha256": "cac71f90086402d89b5b8fc8388f88a069a12ec4379f2b5bf8ba15a3b2b523cc",
+      "type": "persona",
+      "declared": "persona",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ]
+    },
+    {
+      "path": "little-parlour.md",
+      "bytes": 1159,
+      "sha256": "ff7729584aa3ade57a5735ce0b00898d99f813007c1fce92c8e85a5e04b1f83a",
+      "type": "place",
+      "declared": "place",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Shown",
+        "Holds",
+        "Offers",
+        "Withheld"
+      ]
+    },
+    {
+      "path": "mara.md",
+      "bytes": 971,
+      "sha256": "2e28feef6722968ab0312494722364a8e615ab55a681ee7f7fd4bff3600647eb",
+      "type": "persona",
+      "declared": "persona",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ]
+    },
+    {
+      "path": "nessa.md",
+      "bytes": 1003,
+      "sha256": "cd6aa84d664fe3d28a72873d7efaee98494ee4fd8ee955198ec089de8eef12e3",
+      "type": "persona",
+      "declared": "persona",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ]
+    },
+    {
+      "path": "play.md",
+      "bytes": 6560,
+      "sha256": "e02d4a31ff58844aefb8a9d4c0d99f7496543d3bef28a85f3994c7eda6ee498f",
+      "type": "play",
+      "declared": "play",
+      "inferred": "play",
+      "headings": [
+        "Estate",
+        "Name",
+        "Arc",
+        "Company",
+        "Triggers",
+        "Stakes"
+      ]
+    },
+    {
+      "path": "room-board.md",
+      "bytes": 1179,
+      "sha256": "371cdb741291fd4ddebfaa6d66b84bbc58d36c1cdb3c866ce1b6cb86a4d9b210",
+      "type": "piece",
+      "declared": "piece",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Place",
+        "Load Bearing",
+        "Apparent",
+        "Yearbook"
+      ]
+    },
+    {
+      "path": "separate-the-promises.md",
+      "bytes": 1834,
+      "sha256": "a591ac0e8034fb8728df8828a28142092fbd592b2b8519bb7b2abaef4d86403c",
+      "type": "plan",
+      "declared": "plan",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Direction",
+        "Orders",
+        "Implementation",
+        "Targets"
+      ]
+    },
+    {
+      "path": "tender.md",
+      "bytes": 676,
+      "sha256": "24d7d91ed1a1939854b4e43d340a6be6882ea236e708598ed1e71a4778a13105",
+      "type": "pitch",
+      "declared": "pitch",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Tenor",
+        "Undertow",
+        "Nerve",
+        "Echo"
+      ]
+    },
+    {
+      "path": "the-room-goes.md",
+      "bytes": 2235,
+      "sha256": "926991e6c94ccf1e7e2d01a4e32407aad6c106b32b88fbb7faf54ed6a822eeee",
+      "type": "plot",
+      "declared": "plot",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Cue",
+        "Aim",
+        "Stage",
+        "Tension"
+      ]
+    },
+    {
+      "path": "welcome-card.md",
+      "bytes": 1203,
+      "sha256": "6123ecb2c11d3e76377ba5810d955574b0a7220aa50d721f07aefc3df3193dbd",
+      "type": "piece",
+      "declared": "piece",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Place",
+        "Load Bearing",
+        "Apparent",
+        "Yearbook"
+      ]
+    },
+    {
+      "path": "who-goes-through.md",
+      "bytes": 2046,
+      "sha256": "5773a7093d3bd58a264b190aa0375c29d4038dad772cebd2b274632019615564",
+      "type": "plot",
+      "declared": "plot",
+      "inferred": null,
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Cue",
+        "Aim",
+        "Stage",
+        "Tension"
+      ]
+    }
+  ],
+  "alignedObjects": 19,
+  "automatic": {
+    "arguments": [
+      "a-few-words.md",
+      "ada.md",
+      "bakery-key.md",
+      "dev.md",
+      "dining-room.md",
+      "ellis.md",
+      "entrance-hall.md",
+      "get-them-under-cover.md",
+      "jo.md",
+      "kit.md",
+      "little-parlour.md",
+      "mara.md",
+      "nessa.md",
+      "play.md",
+      "room-board.md",
+      "separate-the-promises.md",
+      "the-room-goes.md",
+      "welcome-card.md",
+      "who-goes-through.md"
+    ],
+    "exitCode": 0,
+    "stdout": [
+      "a-few-words.md: Plot structure check passed.",
+      "ada.md: Persona structure check passed.",
+      "bakery-key.md: Piece structure check passed.",
+      "dev.md: Persona structure check passed.",
+      "dining-room.md: Place structure check passed.",
+      "ellis.md: Persona structure check passed.",
+      "entrance-hall.md: Place structure check passed.",
+      "get-them-under-cover.md: Plan structure check passed.",
+      "jo.md: Persona structure check passed.",
+      "kit.md: Persona structure check passed.",
+      "little-parlour.md: Place structure check passed.",
+      "mara.md: Persona structure check passed.",
+      "nessa.md: Persona structure check passed.",
+      "play.md: Play structure check passed.",
+      "room-board.md: Piece structure check passed.",
+      "separate-the-promises.md: Plan structure check passed.",
+      "the-room-goes.md: Plot structure check passed.",
+      "welcome-card.md: Piece structure check passed.",
+      "who-goes-through.md: Plot structure check passed."
+    ],
+    "stderr": []
+  },
+  "explicit": {
+    "persona": {
+      "arguments": [
+        "--type",
+        "persona",
+        "ada.md",
+        "dev.md",
+        "ellis.md",
+        "jo.md",
+        "kit.md",
+        "mara.md",
+        "nessa.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "ada.md: Persona structure check passed.",
+        "dev.md: Persona structure check passed.",
+        "ellis.md: Persona structure check passed.",
+        "jo.md: Persona structure check passed.",
+        "kit.md: Persona structure check passed.",
+        "mara.md: Persona structure check passed.",
+        "nessa.md: Persona structure check passed."
+      ],
+      "stderr": []
+    },
+    "place": {
+      "arguments": [
+        "--type",
+        "place",
+        "dining-room.md",
+        "entrance-hall.md",
+        "little-parlour.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "dining-room.md: Place structure check passed.",
+        "entrance-hall.md: Place structure check passed.",
+        "little-parlour.md: Place structure check passed."
+      ],
+      "stderr": []
+    },
+    "piece": {
+      "arguments": [
+        "--type",
+        "piece",
+        "bakery-key.md",
+        "room-board.md",
+        "welcome-card.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "bakery-key.md: Piece structure check passed.",
+        "room-board.md: Piece structure check passed.",
+        "welcome-card.md: Piece structure check passed."
+      ],
+      "stderr": []
+    },
+    "plot": {
+      "arguments": [
+        "--type",
+        "plot",
+        "a-few-words.md",
+        "the-room-goes.md",
+        "who-goes-through.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "a-few-words.md: Plot structure check passed.",
+        "the-room-goes.md: Plot structure check passed.",
+        "who-goes-through.md: Plot structure check passed."
+      ],
+      "stderr": []
+    },
+    "plan": {
+      "arguments": [
+        "--type",
+        "plan",
+        "get-them-under-cover.md",
+        "separate-the-promises.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "get-them-under-cover.md: Plan structure check passed.",
+        "separate-the-promises.md: Plan structure check passed."
+      ],
+      "stderr": []
+    },
+    "play": {
+      "arguments": [
+        "--type",
+        "play",
+        "play.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "play.md: Play structure check passed."
+      ],
+      "stderr": []
+    }
+  },
+  "auxiliary": [
+    {
+      "path": "tender.md",
+      "type": "pitch",
+      "expected": [
+        "Taxonomy",
+        "Owner",
+        "Tenor",
+        "Undertow",
+        "Nerve",
+        "Echo"
+      ],
+      "actual": [
+        "Taxonomy",
+        "Owner",
+        "Tenor",
+        "Undertow",
+        "Nerve",
+        "Echo"
+      ],
+      "orderedHeadingsMatch": true
+    }
+  ],
+  "navigation": {
+    "entry": "play.md",
+    "localLinks": 47,
+    "externalLinks": [],
+    "brokenLinks": [],
+    "reachable": 20,
+    "unreachable": [],
+    "unclassified": []
+  }
+}
