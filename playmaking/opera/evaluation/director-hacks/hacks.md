@@ -10,6 +10,12 @@ Keep the existing chapter order and judge each instruction by the question it an
 | Knowledge | Govern access, perception, inference and disclosure. State which material a participant can consult, what a Persona actually knows or believes, what can change that, and who can receive a disclosure. | A document, a claimed fact and a permitted disclosure are different kinds of evidence. A public utterance makes the claim available to those who hear it. It may still be wrong or contested. |
 | System | State binding conditions within which everybody works, including protected outcomes or choices, boundaries on changes, approved cue realizations and mode rules. Use the existing System convention for implementation links, if any. | Keep ordinary authored triggers, rights and affordances in their objects. Use System for the accepted constraint or scoped realization that the Company needs here. |
 
+## Setting the shared world
+
+The same Play can offer participants different ways of being present. Human asks who I am in this world. Agent asks who you are here and what you can bring into experience. Collaboration asks how we shall encounter one another. Knowledge asks what we can know, discover or believe. System asks what laws bind that shared encounter. These are exploratory questions from the [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/74#pullrequestreview-6425980830). The operational questions above make an answer usable in enactment.
+
+A Human can be a witness at a public bench or attend as a ghost who can perceive a private recollection. An Agent can make the distinction apparent through what it shows, who can receive it, and how the Human’s attention changes the telling. The same Personas can keep their standing, knowledge and open choices, under the same Play and Pitch. Name the scope of any law that applies only to the Human’s encounter and the consequences of changing one inside the Company’s fiction. [Contrasting ferry realizations](poetic-realizations.md)
+
 ## Authority and intervention
 
 The Human can commission a run and then watch. A silence at the passage boundary leaves the standing conditions in force. It supplies no permission to revise protected terms. Within delegated discretion, the Director can frame a cue or adjudicate an observable change and the Performer can continue the fiction. A continuation instruction resumes the agreed mode.

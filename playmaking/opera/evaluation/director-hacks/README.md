@@ -7,6 +7,7 @@ HACKS gives the Director five ways to specify how Humans and Agents collaborate 
 | [Current-state assessment](current-state.md) | Existing contracts, responsibility boundaries and evidence for retaining them |
 | [Evidence from existing work](evidence.md) | Family car, wedding, ferry, LORE and earlier HACKS rehearsals |
 | [Proposed HACKS boundaries](hacks.md) | The job of each dimension and how they meet in enactment |
+| [Poetic world-setting](poetic-realizations.md) | Two ways to inhabit the same ferry Play through Human presence and access to a memory |
 | [Production and Performance Promptbooks](promptbooks.md) | What transfers, what stays in preparation and how a run resumes |
 | [Worked examples](worked-examples.md) | An intervention conflict, a paired Promptbook example, a continuation and a multi-role casting |
 | [Owner decisions and evaluation approach](owner-review.md) | Decisions to discuss and proposed matched probes |

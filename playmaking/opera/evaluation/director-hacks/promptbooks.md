@@ -16,6 +16,8 @@ Carry an approved decision when it changes what the Company may do, can know or 
 
 Keep an identifiable baseline and links to the operative Company. Where a Production interpretation changes a linked condition, name the affected scope and the realization used there. Review adjacent cue, state, place and custody dependencies. The authorized interpretation takes effect in that scope. A fresh reader can use the authored Play for the rest. On an unresolved conflict, preserve established play and the binding conditions and return the disputed point for direction. [Existing Promptbook reference](../../skills/khai-director/references/promptbook.md#performance)
 
+A Production Promptbook can authorize a different way of inhabiting the authored world. Carry its concrete enactment terms into the Performance Promptbook: the Human’s presence, the Agent’s manner of encounter, what can become perceptible, how the Human takes part, and what effects that presentation can have. For example, the director can authorize a Human-only impression of an already authored memory. The prepared packet needs to say who receives it and that it leaves the public inscription and the Company’s knowledge alone. [Contrasting ferry realizations](poetic-realizations.md)
+
 ## What survives a passage or session
 
 The Performance Promptbook states the conditions for the run. The state reached at a pause comes from the transcript and any accepted live directions up to that point. A short continuation note can help when a fresh context would otherwise lose material facts. Give it a cutoff and the source of any authorized adjustment. Include only state that matters to what can happen next.
