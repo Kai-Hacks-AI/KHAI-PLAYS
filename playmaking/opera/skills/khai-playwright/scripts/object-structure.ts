@@ -4,7 +4,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import type { Code, Heading, ListItem, Nodes } from 'mdast';
 import { isAlias, isMap, isScalar, LineCounter, parseDocument, visit } from 'yaml';
 
-const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play'] as const;
+const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch'] as const;
 type ObjectType = (typeof objectTypes)[number];
 
 type Diagnostic = { line: number; message: string };
