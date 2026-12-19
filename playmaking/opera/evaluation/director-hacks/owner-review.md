@@ -11,6 +11,12 @@
 | How should responsibilities be distributed? | Describe enough role assignment and information access for the particular Company. Permit a single Agent or a split Company. | A staging dependency that requires a particular allocation for this Production. Record it there and test alternatives separately. |
 | Who decides when declared conditions and play conflict? | The Director can resolve an accepted realization within scope. The Human decides a change across a retained boundary. The Playwright handles canonical revision. | Repeated ambiguous cases at the boundary, with evidence of a concrete missed decision. |
 
+## How much instruction does the encounter need?
+
+Bring the [two short HACKS examples](short-hacks.md) to Owner discussion alongside the [fuller ferry packets](poetic-realizations.md). First read the short examples on their own with the same Play. Ask where the Human belongs, what might bring the Human and Company into contact, and which remaining uncertainty is productive. Add a condition only where a consequential passage would be unclear or a P-type’s contribution would be displaced. This is a desk question before any proposed enactment.
+
+If the Owner commissions a comparison, use the same encounter premise and authored cues in each arm when comparing concise and fuller guidance. Observe whether interaction follows a need arising in the fiction, whether the Human can participate or remain quiet, and where a lack of direction actually blocks play. Assess the two different world invitations separately from the question of instruction length.
+
 ## Proposed evaluation after Owner alignment
 
 Use the existing records as fixtures for a desk pilot. For later trials, compare the current guidance and a clarified HACKS packet with the same authored opening, intervention wording, stopping condition and participant allocation. Each arm gets the same authority and artistic brief. A fresh Company receives its Performance packet and cast material, plus only the appropriate public and private state for its assignment. Withhold the archival outcomes, preparation alternatives and Sourcebooks from enactment inputs. Keep exact commissions, prompts, intervention timing, issued materials, cutoff and transcript for review.

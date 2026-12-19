@@ -16,6 +16,8 @@ The same Play can offer participants different ways of being present. Human asks
 
 A Human can be a witness at a public bench or attend as a ghost who can perceive a private recollection. An Agent can make the distinction apparent through what it shows, who can receive it, and how the Human’s attention changes the telling. The same Personas can keep their standing, knowledge and open choices, under the same Play and Pitch. Name the scope of any law that applies only to the Human’s encounter and the consequences of changing one inside the Company’s fiction. [Contrasting ferry realizations](poetic-realizations.md)
 
+The Owner’s further anchors name ways to establish the encounter: **Invitation** for Human, **Enactment** for Agent, **Encounter** for Collaboration, **Horizon** for Knowledge and **Foundation** for System. Keep the existing headings. Give the Human a relation to the world, give the Agent something to embody, and let the scene create the need to meet. State the horizon and foundation where a boundary matters to the experience. The fuller architecture can sit beside sparse instructions. [Two short HACKS examples](short-hacks.md)
+
 ## Authority and intervention
 
 The Human can commission a run and then watch. A silence at the passage boundary leaves the standing conditions in force. It supplies no permission to revise protected terms. Within delegated discretion, the Director can frame a cue or adjudicate an observable change and the Performer can continue the fiction. A continuation instruction resumes the agreed mode.
