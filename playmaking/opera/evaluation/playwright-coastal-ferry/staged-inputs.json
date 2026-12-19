@@ -1,0 +1,152 @@
+{
+  "baseline": "ec475291abcd20b12b41275dec4978cd2bd42c4b",
+  "stagedInputs": [
+    {
+      "path": ".gitignore",
+      "sourcePath": "playmaking/opera/skills/khai-playwright/.gitignore",
+      "gitBlob": "2ccbe4656c6078ded72491cf2ee9c5ec20219624",
+      "bytes": 15,
+      "sha256": "ca1838cde9e4cfb493f3ea87a08bf973a9d6102aac688fc8828107d5586042aa"
+    },
+    {
+      "path": "SKILL.md",
+      "sourcePath": "playmaking/opera/skills/khai-playwright/SKILL.md",
+      "gitBlob": "b08007d311f22edddd6ac6345509f4a774dc5b54",
+      "bytes": 5916,
+      "sha256": "3edb598fda4250dc8776ec62e75d462a1ec81e543279855260dce8511664435b"
+    },
+    {
+      "path": "package-lock.json",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/package-lock.json",
+      "gitBlob": "3a238c081e702bfc401c53dec8c6f23af7279e8f",
+      "bytes": 24842,
+      "sha256": "871b67f1d8522e6385cd582c885280d1f4361083b7d1bdaf0beb46f403301e8a"
+    },
+    {
+      "path": "package.json",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/package.json",
+      "gitBlob": "6ed46b88e4d6c7ada12643fdff4a3047272a8e04",
+      "bytes": 724,
+      "sha256": "7e27cf07c10a4ea751dea7996577c0e59588b90f750fe74ebec2746933872f3b"
+    },
+    {
+      "path": "references/choosing-material.md",
+      "sourcePath": "playmaking/opera/skills/khai-playwright/references/choosing-material.md",
+      "gitBlob": "7fbd962a9e36b849b20ae1695c7fe58285483dad",
+      "bytes": 2983,
+      "sha256": "1f60418f0c23f9b5dffef179114dedad6b0a3ea30cf3427907c54b4179d941bf"
+    },
+    {
+      "path": "references/persona.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/persona.md",
+      "gitBlob": "b6eeb45c8d8f768dbfed61377d13e87db12720ff",
+      "bytes": 1044,
+      "sha256": "cb40566d05a90ea55b80aff5519718d9d03fa15513acd98e7fe279f08dd97e36"
+    },
+    {
+      "path": "references/piece.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/piece.md",
+      "gitBlob": "5a21f53520901de7d7b2f4adf3a4d717500faa81",
+      "bytes": 1381,
+      "sha256": "ca486c0a9c4af9f0ffecec51d9c2dfb139b362ca7edc7506de89bc14f800fdc7"
+    },
+    {
+      "path": "references/pitch-defaults.md",
+      "sourcePath": "playmaking/opera/skills/khai-playwright/references/pitch-defaults.md",
+      "gitBlob": "af6865848d9ebe3dc5c4834f718e5405678a13a8",
+      "bytes": 2065,
+      "sha256": "c4b2e0836bf97ff4788890bb0ff45eb5b70b46f60290bd61d3ae712cffa0f2ae"
+    },
+    {
+      "path": "references/pitch.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/pitch.md",
+      "gitBlob": "097dc7b5ca9e12f5081ea86110c9f930567c87ce",
+      "bytes": 1869,
+      "sha256": "fc3a39ba3cf8e8dc9d195ab2563dfdd8e44dd4d9a6ebfaa483ba10a39106d7f9"
+    },
+    {
+      "path": "references/place.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/place.md",
+      "gitBlob": "6073d025f7af550652bb6412c8de1d81a87c482d",
+      "bytes": 1385,
+      "sha256": "f85fbcdc1f624542e35eb7b70763f30d91c69205523025a31d05294b4b9fc34b"
+    },
+    {
+      "path": "references/plan.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/plan.md",
+      "gitBlob": "d870b05760a44e3f643edee5f333df3f576dd027",
+      "bytes": 1585,
+      "sha256": "9ff70e2d00202cd3496892e2d7146e3118cb3b49d28674e0813c5ec5408b7c5b"
+    },
+    {
+      "path": "references/play.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/play.md",
+      "gitBlob": "cfa74341bac965f1aa197d9f2465739c62e6e570",
+      "bytes": 1779,
+      "sha256": "783225218c1390cbfb75f4ddf5844783fbb343734be26939d50a4cd60e39725f"
+    },
+    {
+      "path": "references/plot.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/plot.md",
+      "gitBlob": "deede4b5bc6911f6a5b2db5edae5932a0c24deeb",
+      "bytes": 1324,
+      "sha256": "2eacccacdf632edbf1259285419a0a1ba630572ee8ecb1916eb56b7d6f21fc75"
+    },
+    {
+      "path": "references/position.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/position.md",
+      "gitBlob": "9dfbfb7527454d970fb3275358a76f41bca9adaf",
+      "bytes": 1755,
+      "sha256": "594e73bf1169702a6bf94180896997a3050365271ec47608236799ba2bcc407e"
+    },
+    {
+      "path": "references/process.md",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/references/process.md",
+      "gitBlob": "d430467a700ccbeef8af9eb95676179ed4f6f9ea",
+      "bytes": 1768,
+      "sha256": "96d2b63ff55baae5b03ef91127203ca79746e4141921cad7ad88fd97e9ab047c"
+    },
+    {
+      "path": "references/sourcebook.md",
+      "sourcePath": "playmaking/opera/skills/khai-playwright/references/sourcebook.md",
+      "gitBlob": "a186c4b31852f1dff28ac541670eca2c052d6c83",
+      "bytes": 1687,
+      "sha256": "cee8f437fbcd182af6d43dec09407cb17df77f6f3b30593b048fddec85ae6afc"
+    },
+    {
+      "path": "scripts/check-object.test.ts",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/scripts/check-object.test.ts",
+      "gitBlob": "2316502e5bde22493c1cf370c606fa556ede600d",
+      "bytes": 22708,
+      "sha256": "296bd581422d34a228b8f0fea543dc0b5b7b08b6119a8ea6c20e3cddee6a2b24"
+    },
+    {
+      "path": "scripts/check-object.ts",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/scripts/check-object.ts",
+      "gitBlob": "2816ac2a5832c441375e49ef3711b5e3142fbfb2",
+      "bytes": 86,
+      "sha256": "8bd7afcf1a5283504b6e142e17c075bcb23bd48ff6ffff8540da36232400e911"
+    },
+    {
+      "path": "scripts/check-persona.test.ts",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/scripts/check-persona.test.ts",
+      "gitBlob": "9aa641cde8ae560bcd80684d51bf69016a2f56aa",
+      "bytes": 7290,
+      "sha256": "92c2559bf109ab19f9ebb51f51dace6993660c2ba979bc5bc7a167f5747a4c83"
+    },
+    {
+      "path": "scripts/check-persona.ts",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/scripts/check-persona.ts",
+      "gitBlob": "33b6b95b182c775d64a996d316efd93fb1edb12e",
+      "bytes": 95,
+      "sha256": "b948dff7f687e734e6c085fa828dc0a50e3150924265d855851e57691949be81"
+    },
+    {
+      "path": "scripts/object-structure.ts",
+      "sourcePath": "playmaking/opera/evaluation/nine-type-checker-alignment/scripts/object-structure.ts",
+      "gitBlob": "f290e36998f8be06069d95fdfe2483ee77364350",
+      "bytes": 14754,
+      "sha256": "bbeb320d7952f6898cd8fe9242f2e2be1c3707b32abce6043b4efc74cbba7898"
+    }
+  ]
+}
