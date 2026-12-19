@@ -19,3 +19,17 @@ I’ll read the encounter and join when there’s a natural opening.
 Recorded at `2026-12-19T20:46:12.350Z`. This is the exact proposed message from the tool request. It was still awaiting approval at capture and had not been delivered to the Performer.
 
 I start past the bakery, then stop under the dripping edge of the sign. “Is it still the school? They said there’d be somebody here.”
+
+## Delivery and participant close
+
+### Send 1
+
+Queued at `2026-12-19T20:46:12.350Z`. The sender's tool logged success at `2026-12-19T21:19:13.449Z`. The original Performer thread recorded the same text at `2026-12-19T21:19:14.422Z`.
+
+I start past the bakery, then stop under the dripping edge of the sign. “Is it still the school? They said there’d be somebody here.”
+
+### Separate simulated participant reflection
+
+Simulated Human Agent · `2026-12-19T21:19:21.902Z` · Final answer outside the Performance
+
+I felt relieved when Neri stepped out into the rain. He stayed at the bend, watching for whoever might come up after me. That felt like the right place to leave the exchange.

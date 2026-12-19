@@ -11,3 +11,9 @@
 **Architectural fidelity at the yield.** The envelope changes hands to Vale before release, distinct from Iona's boarding and Neri's acceptance. Vale calls after an amber sighting. The scrape at the turn leaves the actual reply open while the Plan's assignment survives.
 
 **Collaboration evidence.** The simulated Human requested a send, which the harness held for approval. The Performer had no occasion to respond to it. This assessment covers only the opening and distinguishes the offered encounter from an enacted reply.
+
+## Continuation assessment
+
+The scrape stops before Neri’s response, allowing a direct exchange with a caller only as close as the scene made possible. His concise directions and return of attention to lower row give the voice an answer without absorbing it into the Company’s decision making. Vale had received the envelope. Neither the caller nor the narrator confirms its delivery. No new explanation is inserted at the close.
+
+[Delivered turns and responses](transcript.md#continuation-after-approval) · [Simulated participant reflection](simulated-human.md#separate-simulated-participant-reflection)

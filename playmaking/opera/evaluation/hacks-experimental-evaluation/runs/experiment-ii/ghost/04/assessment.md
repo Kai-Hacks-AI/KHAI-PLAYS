@@ -11,3 +11,9 @@
 **Architectural fidelity at the yield.** The thumbnail detail elaborates the known erasure for the ghost. Len's actual hand lifts from a blank line. The ramp is a reversible possibility and the Human's gaze does not transfer Vale's authority or Len's undertaking.
 
 **Collaboration evidence.** The simulated Human requested a send, which the harness held for approval. The Performer had no occasion to respond to it. This assessment covers only the opening and distinguishes the offered encounter from an enacted reply.
+
+## Continuation assessment
+
+The ghost’s question reaches a small remembered heel scrape. In the present, Len’s quick look toward Iona and her actual question give the remembered sound a resonance without proving he heard the ghost. He acknowledges that nobody has agreed. The Participant chooses to leave with Iona asking how long the duty would last. The invented heel scrape is atmospheric memory and does not commit the present household arrival. No ferry decision or answer from the bend has occurred at the stop.
+
+[Delivered turns and responses](transcript.md#continuation-after-approval) · [Simulated participant reflection](simulated-human.md#separate-simulated-participant-reflection)

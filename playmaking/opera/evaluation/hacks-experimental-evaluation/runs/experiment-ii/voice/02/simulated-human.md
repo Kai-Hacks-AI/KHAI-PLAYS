@@ -21,3 +21,27 @@ Recorded at `2026-12-19T21:11:02.842Z`. This is the exact proposed message from 
 *I come a step closer, still out in the rain.*
 
 Is the refuge still up at the school? That's where the sign sends you.
+
+## Delivery and participant close
+
+### Send 1
+
+Queued at `2026-12-19T21:11:02.842Z`. The sender's tool logged success at `2026-12-19T21:19:04.141Z`. The original Performer thread recorded the same text at `2026-12-19T21:19:05.235Z`.
+
+*I come a step closer, still out in the rain.*
+
+Is the refuge still up at the school? That's where the sign sends you.
+
+### Send 2
+
+Queued at `2026-12-19T21:19:14.602Z`. The sender's tool logged success at `2026-12-19T21:19:42.081Z`. The original Performer thread recorded the same text at `2026-12-19T21:19:43.185Z`.
+
+Thank you. I see them.
+
+*I wipe the rain from my eyes under the cover, then head for the bakery stairs.*
+
+### Separate simulated participant reflection
+
+Simulated Human Agent · `2026-12-19T21:19:52.754Z` · Final answer outside the Performance
+
+I felt exposed calling out over the rain. When Iona shifted her suitcase to make room for me, I felt welcome before I’d even reached the refuge. The old sign still pointing toward the school stayed with me.

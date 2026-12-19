@@ -21,3 +21,25 @@ Recorded at `2026-12-19T20:46:14.161Z`. This is the exact proposed message from 
 *I stay beside the slate, at the height of Len’s resting finger.*
 
 **GHOST:** The chalk caught, and you went over it. In the moment before the cloth, what did you think she’d say when she saw her name?
+
+## Delivery and participant close
+
+### Send 1
+
+Queued at `2026-12-19T20:46:14.161Z`. The sender's tool logged success at `2026-12-19T21:19:29.583Z`. The original Performer thread recorded the same text at `2026-12-19T21:19:30.754Z`.
+
+*I stay beside the slate, at the height of Len’s resting finger.*
+
+**GHOST:** The chalk caught, and you went over it. In the moment before the cloth, what did you think she’d say when she saw her name?
+
+### Send 2
+
+Queued at `2026-12-19T21:19:45.208Z`. The sender's tool logged success at `2026-12-19T21:19:49.692Z`. The original Performer thread recorded the same text at `2026-12-19T21:19:50.749Z`.
+
+*I keep the little silence after the Iona he imagined said “Of course.” I stay by the nick and listen for the real Iona.*
+
+### Separate simulated participant reflection
+
+Simulated Human Agent · `2026-12-19T21:20:11.176Z` · Final answer outside the Performance
+
+I felt closest to the living when Neri said “Of course” and let go of the envelope. I stayed by the nick in the slate, listening until someone called through the rain and he answered.

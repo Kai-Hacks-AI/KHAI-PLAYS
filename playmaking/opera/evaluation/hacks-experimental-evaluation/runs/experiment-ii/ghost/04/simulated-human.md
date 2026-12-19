@@ -21,3 +21,19 @@ Recorded at `2026-12-19T20:45:46.675Z`. This is the exact proposed message from 
 *I stay beside the slate, level with the nick.*
 
 The chalk caught halfway through her name. I saw you go back with your thumbnail. Len, in the moment before you rubbed it out, what were you waiting to hear?
+
+## Delivery and participant close
+
+### Send 1
+
+Queued at `2026-12-19T20:45:46.675Z`. The sender's tool logged success at `2026-12-19T21:20:14.217Z`. The original Performer thread recorded the same text at `2026-12-19T21:20:15.444Z`.
+
+*I stay beside the slate, level with the nick.*
+
+The chalk caught halfway through her name. I saw you go back with your thumbnail. Len, in the moment before you rubbed it out, what were you waiting to hear?
+
+### Separate simulated participant reflection
+
+Simulated Human Agent · `2026-12-19T21:20:29.465Z` · Final answer outside the Performance
+
+I felt closest to the room when Len lifted his head at the scrape of a heel. When Iona asked how long someone would have to stand at the bend, I let her question hang and left the slate as it was.

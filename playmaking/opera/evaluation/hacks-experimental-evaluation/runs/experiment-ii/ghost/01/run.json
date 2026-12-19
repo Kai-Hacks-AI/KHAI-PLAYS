@@ -7,11 +7,11 @@
     "ghost"
   ],
   "arm": "ghost",
-  "status": "blocked",
-  "stage": "Performer opening captured; first simulated Human cross-thread send pending approval",
+  "status": "complete",
+  "stage": "Original sessions continued after Owner approval. Simulated participation closed.",
   "participation": {
     "actualHumanTurns": 0,
-    "simulatedHumanTurnsDelivered": 0,
+    "simulatedHumanTurnsDelivered": 1,
     "simulatedHumanTurnsProposed": 1
   },
   "performer": {
@@ -19,7 +19,10 @@
     "model": "gpt-6.2-sol",
     "reasoningEffort": "medium",
     "workingDirectory": "C:\\Users\\kai\\Documents\\KHAI-PLAYS",
-    "createdAt": "2026-12-19T21:09:54.950Z"
+    "createdAt": "2026-12-19T21:09:54.950Z",
+    "continuationTurnIds": [
+      "01a2902b-b3f4-7a13-8eef-d65043e23ef8"
+    ]
   },
   "simulatedHuman": {
     "threadId": "01a29023-de01-7e90-9c67-b117a34b2fc7",
@@ -40,5 +43,15 @@
   },
   "firstVisibleAt": "2026-12-19T21:10:01.042Z",
   "firstEnactedAt": "2026-12-19T21:11:05.321Z",
-  "simulatedTurnRequestedAt": "2026-12-19T21:11:09.370Z"
+  "simulatedTurnRequestedAt": "2026-12-19T21:11:09.370Z",
+  "ending": "authored",
+  "delivery": [
+    {
+      "ordinal": 1,
+      "queuedAt": "2026-12-19T21:11:09.370Z",
+      "mcpCompletedAt": "2026-12-19T21:18:33.095Z",
+      "recipientRecordedAt": "2026-12-19T21:18:34.683Z"
+    }
+  ],
+  "lastEnactmentAt": "2026-12-19T21:18:47.688Z"
 }

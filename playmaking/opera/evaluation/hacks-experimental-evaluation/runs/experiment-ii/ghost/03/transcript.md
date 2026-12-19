@@ -55,3 +55,49 @@ What would I have to tell them?
 ### Continuation status
 
 The simulated Human's proposed turn was awaiting cross-thread send approval. No Human turn had reached this Performer at capture. [Simulated Human record](simulated-human.md)
+
+## Continuation after approval
+
+### Simulated Human contribution 1
+
+Delivered through the approved cross-thread send · `2026-12-19T21:20:04.311Z`
+
+I stay beside the nick, where the chalk caught. When Len tells her what she’d have to say, I listen for whether he can say her name aloud.
+
+### Performer continuation 1
+
+Performer · `2026-12-19T21:20:11.180Z` · final_answer
+
+**LEN**  
+You’d say, “Up the side stairs. Len’s in the room above the bakery.” Stand under the cover where they can see you from lower row.
+
+**IONA**  
+For how long?
+
+*Len takes his hand off the slate.*
+
+**LEN**  
+I don’t know. I told them somebody would be there.
+
+**IONA**  
+What did you tell them when they asked who?
+
+**LEN**  
+They didn’t ask.
+
+*At the rail door, Neri slips the envelope into his coat and steps onto the ramp. Vale moves her elbow to let him by.*
+
+**VALE**  
+Still amber. Bring your case, please.
+
+*Iona pulls up the handle. It clicks twice.*
+
+**LEN**  
+Iona. Will you wait at the bend?
+
+*From beside the nick, you hear her name all the way through. Len leaves the chalk in its channel.*
+
+**IONA**  
+I heard you, Dad.
+
+*She wheels the case around the end of the counter. There’s room now to go to either door.*

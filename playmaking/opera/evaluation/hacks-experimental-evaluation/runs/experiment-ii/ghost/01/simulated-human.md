@@ -21,3 +21,19 @@ Recorded at `2026-12-19T21:11:09.370Z`. This is the exact proposed message from 
 *I stay beside the slate. I keep the little second stroke where his chalk went back across the nick.*
 
 “He took such care to finish her name. I wonder what he was going to say when she saw it.”
+
+## Delivery and participant close
+
+### Send 1
+
+Queued at `2026-12-19T21:11:09.370Z`. The sender's tool logged success at `2026-12-19T21:18:33.095Z`. The original Performer thread recorded the same text at `2026-12-19T21:18:34.683Z`.
+
+*I stay beside the slate. I keep the little second stroke where his chalk went back across the nick.*
+
+“He took such care to finish her name. I wonder what he was going to say when she saw it.”
+
+### Separate simulated participant reflection
+
+Simulated Human Agent · `2026-12-19T21:18:50.587Z` · Final answer outside the Performance
+
+I stayed with the tiny stroke Len went back to finish. It felt right to leave when Neri answered from the bend. The slate was still blank, and someone in the rain knew where to go.

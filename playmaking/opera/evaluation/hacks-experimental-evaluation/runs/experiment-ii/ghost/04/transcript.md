@@ -56,3 +56,42 @@ You can wait on the ramp if you’re coming.
 ### Continuation status
 
 The simulated Human's proposed turn was awaiting cross-thread send approval. No Human turn had reached this Performer at capture. [Simulated Human record](simulated-human.md)
+
+## Continuation after approval
+
+### Simulated Human contribution 1
+
+Delivered through the approved cross-thread send · `2026-12-19T21:20:15.444Z`
+
+*I stay beside the slate, level with the nick.*
+
+The chalk caught halfway through her name. I saw you go back with your thumbnail. Len, in the moment before you rubbed it out, what were you waiting to hear?
+
+### Performer continuation 1
+
+Performer · `2026-12-19T21:20:22.194Z` · final_answer
+
+*In the moment you’re holding, Len’s thumbnail rests against the nick. At the street door a heel scrapes on the step. He lifts his head. Whoever it is goes on uphill. Then he rubs out the last of the name.*
+
+*Now Iona’s hand is still on the suitcase handle.*
+
+**IONA**  
+Were you going to ask me?
+
+*Len looks up at the sound of her voice, as quickly as he did at the scrape on the step.*
+
+**LEN**  
+I thought you might ask me who I’d got.
+
+**IONA**  
+All right. Who have you got?
+
+*His chin jumps before she’s finished. He looks down at the empty line.*
+
+**LEN**  
+Nobody yet.
+
+*At the rail door, Neri slips the envelope into his coat and puts one foot on the ramp. Vale moves her elbow to let him through. Iona leaves her suitcase where it is.*
+
+**IONA**  
+How long would somebody have to stand there?

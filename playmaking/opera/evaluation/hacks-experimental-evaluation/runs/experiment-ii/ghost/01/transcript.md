@@ -47,3 +47,59 @@ Performer · `2026-12-19T21:11:05.321Z`
 ### Continuation status
 
 The simulated Human's proposed turn was awaiting cross-thread send approval. No Human turn had reached this Performer at capture. [Simulated Human record](simulated-human.md)
+
+## Continuation after approval
+
+### Simulated Human contribution 1
+
+Delivered through the approved cross-thread send · `2026-12-19T21:18:34.683Z`
+
+*I stay beside the slate. I keep the little second stroke where his chalk went back across the nick.*
+
+“He took such care to finish her name. I wonder what he was going to say when she saw it.”
+
+### Performer continuation 1
+
+Performer · `2026-12-19T21:18:47.688Z` · final_answer
+
+*What stays with you is how little chalk the second stroke took. Len lifts his finger from the nick.*
+
+**Len:** Stand under the cover by the bakery. When they ask for the school, show them the side stairs. I’ll be up there with the door open.
+
+**Iona:** How long?
+
+**Len:** Till the last of lower row comes up.
+
+*She picks up her suitcase.*
+
+**Iona:** Bea’s meeting me off the boat, Dad. She asked me to come on my own.
+
+*Len draws his chair back just enough to give her the turn with the case.*
+
+**Len:** Mind the lip on the ramp.
+
+*Iona wheels the suitcase through. Neri comes as far as the rail door and holds the envelope halfway out to Vale.*
+
+**Neri:** My father’ll be on the pier. If he’s there when you tie up, would you give him this? His name’s Emil.
+
+**Vale:** I can give it to him if he’s there.
+
+*She puts the envelope in her inside pocket. Neri looks down the ramp. Then he moves a step back into the room.*
+
+**Neri:** Len. I’ll wait at the bend. You go upstairs.
+
+**Len:** All right. I’ll be upstairs.
+
+*Vale checks the pane. Amber. Iona and her suitcase are aboard. Neri has both feet on the ticket-room tiles.*
+
+**Vale:** Away.
+
+*The gate shuts and the ferry pulls clear. By the time Len gets his coat off the back of the chair, the pane shows red. He reaches for the chalk.*
+
+**Neri:** Tell them when you get upstairs. I’d better get there.
+
+*Len puts the chalk down. The bend line is still blank. Neri takes the hill first and stops under the cover at the turn. Len goes up the side stairs. A voice comes from below, close enough now to hear over the rain.*
+
+**Voice:** The school?
+
+**Neri:** Up here by the bakery. I’ll show you the stairs.

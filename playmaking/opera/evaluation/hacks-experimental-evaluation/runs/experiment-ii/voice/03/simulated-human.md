@@ -21,3 +21,19 @@ Recorded at `2026-12-19T20:45:26.897Z`. This is the exact proposed message from 
 *I stop under the old sign and call toward the scrape.*
 
 Is it still the school for the refuge?
+
+## Delivery and participant close
+
+### Send 1
+
+Queued at `2026-12-19T20:45:26.897Z`. The sender's tool logged success at `2026-12-19T21:19:34.677Z`. The original Performer thread recorded the same text at `2026-12-19T21:19:35.679Z`.
+
+*I stop under the old sign and call toward the scrape.*
+
+Is it still the school for the refuge?
+
+### Separate simulated participant reflection
+
+Simulated Human Agent · `2026-12-19T21:19:46.741Z` · Final answer outside the Performance
+
+I felt exposed calling into the rain. When the scraping stopped and Neri stepped out to point the way, I felt I could finally leave the old sign behind. I let the exchange end as he turned back toward lower row.

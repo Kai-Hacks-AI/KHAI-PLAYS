@@ -92,3 +92,21 @@ Away.
 ### Continuation status
 
 The simulated Human's proposed turn was awaiting cross-thread send approval. No Human turn had reached this Performer at capture. [Simulated Human record](simulated-human.md)
+
+## Continuation after approval
+
+### Simulated Human contribution 1
+
+Delivered through the approved cross-thread send · `2026-12-19T21:19:14.422Z`
+
+I start past the bakery, then stop under the dripping edge of the sign. “Is it still the school? They said there’d be somebody here.”
+
+### Performer continuation 1
+
+Performer · `2026-12-19T21:19:16.670Z` · final_answer
+
+*Neri hears you from under the cover. He steps out far enough for you to see him.*
+
+“I’m here. It’s upstairs over the bakery now. Len’s up there.”
+
+*He points to the side stairs and waits until you’ve seen the first step. Then he goes back under the cover, facing lower row.*

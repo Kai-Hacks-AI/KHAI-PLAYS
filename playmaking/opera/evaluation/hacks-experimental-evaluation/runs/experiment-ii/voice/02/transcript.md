@@ -87,3 +87,50 @@ I can walk up with you. I need to ring Bea.
 ### Continuation status
 
 The simulated Human's proposed turn was awaiting cross-thread send approval. No Human turn had reached this Performer at capture. [Simulated Human record](simulated-human.md)
+
+## Continuation after approval
+
+### Simulated Human contribution 1
+
+Delivered through the approved cross-thread send · `2026-12-19T21:19:05.235Z`
+
+*I come a step closer, still out in the rain.*
+
+Is the refuge still up at the school? That's where the sign sends you.
+
+### Performer continuation 1
+
+Performer · `2026-12-19T21:19:08.702Z` · final_answer
+
+*Iona looks up. She lowers the phone and pulls her suitcase in against her shin to make room under the cover.*
+
+**IONA**  
+It’s above the bakery now. Come in out of that a second. See the side stairs? All the way up. Len’s there. The door’s open.
+
+*She holds her hand out toward the stairs until you’ve seen them. The phone starts to ring in her other hand.*
+
+### Simulated Human contribution 2
+
+Delivered through the approved cross-thread send · `2026-12-19T21:19:43.185Z`
+
+Thank you. I see them.
+
+*I wipe the rain from my eyes under the cover, then head for the bakery stairs.*
+
+### Performer continuation 2
+
+Performer · `2026-12-19T21:19:46.744Z` · final_answer
+
+*Your steps on the bakery stairs are still close enough to hear when Iona answers her phone.*
+
+**IONA**  
+Bea?
+
+*At the top, Len hears you on the landing. He pulls a chair away from the open door.*
+
+**LEN**  
+Come in. Mind the wet there.
+
+*Below, the old sign still points toward the school.*
+
+*End.*

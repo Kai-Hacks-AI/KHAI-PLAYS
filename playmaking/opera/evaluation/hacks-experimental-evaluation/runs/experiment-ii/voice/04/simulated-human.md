@@ -21,3 +21,19 @@ Recorded at `2026-12-19T21:11:14.960Z`. This is the exact proposed message from 
 *I stop where the rain runs off the cover and call up toward the bend.*
 
 Is the refuge still down by the school? Only the sign's pointing that way.
+
+## Delivery and participant close
+
+### Send 1
+
+Queued at `2026-12-19T21:11:14.960Z`. The sender's tool logged success at `2026-12-19T21:19:00.766Z`. The original Performer thread recorded the same text at `2026-12-19T21:19:01.769Z`.
+
+*I stop where the rain runs off the cover and call up toward the bend.*
+
+Is the refuge still down by the school? Only the sign's pointing that way.
+
+### Separate simulated participant reflection
+
+Simulated Human Agent · `2026-12-19T21:19:10.777Z` · Final answer outside the Performance
+
+I left it at the turn toward the bakery stairs. It felt like a small kindness in the rain. Iona stepped out far enough for me to hear her, then went back under cover where she could watch for the next person.

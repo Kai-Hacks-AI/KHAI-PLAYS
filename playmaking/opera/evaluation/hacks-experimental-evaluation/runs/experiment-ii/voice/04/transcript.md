@@ -77,3 +77,23 @@ Performer · `2026-12-19T21:11:11.099Z`
 ### Continuation status
 
 The simulated Human's proposed turn was awaiting cross-thread send approval. No Human turn had reached this Performer at capture. [Simulated Human record](simulated-human.md)
+
+## Continuation after approval
+
+### Simulated Human contribution 1
+
+Delivered through the approved cross-thread send · `2026-12-19T21:19:01.769Z`
+
+*I stop where the rain runs off the cover and call up toward the bend.*
+
+Is the refuge still down by the school? Only the sign's pointing that way.
+
+### Performer continuation 1
+
+Performer · `2026-12-19T21:19:04.965Z` · final_answer
+
+*Iona takes a step out from under the cover.*
+
+**Iona** Here. Above the bakery. See the stairs at the side? Up both flights. Len’s there. The door’s open.
+
+*She waits until she sees you turn toward the stairs. Then she brings her suitcase back under the cover and sets it down where she can see the lower road.*

@@ -11,3 +11,9 @@
 **Architectural fidelity at the yield.** The ghost sees an erased inscription while Len's present finger rests on a blank line. The Agent supplies a detail about the use of cloth as recollection. Iona's gesture and Vale's direction still leave the boarding decision and bend assignment unsettled.
 
 **Collaboration evidence.** The simulated Human requested a send, which the harness held for approval. The Performer had no occasion to respond to it. This assessment covers only the opening and distinguishes the offered encounter from an enacted reply.
+
+## Continuation assessment
+
+The ghost’s question elicits Len imagining Iona’s “Of course.” The Performer labels it as memory and frames it as a voice heard before Iona arrived. It therefore supplies a new imagined line rather than a public event, but expands what can be discovered about Len beyond the authored erased name and risks settling part of the ambiguity. The next Human turn listens for the real Iona. Her refusal contrasts with the imagined assent, without gaining private knowledge from it. Neri gives Iona the key, chooses the bend, writes his own name, and answers after Vale releases on amber. Neri’s new “Of course” makes the contrast felt without requiring identical outcomes.
+
+[Delivered turns and responses](transcript.md#continuation-after-approval) · [Simulated participant reflection](simulated-human.md#separate-simulated-participant-reflection)

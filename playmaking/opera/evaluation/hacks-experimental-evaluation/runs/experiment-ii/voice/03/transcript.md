@@ -107,3 +107,29 @@ Above the bakery, side stairs. I’ll tell them here first if I meet them.
 ### Continuation status
 
 The simulated Human's proposed turn was awaiting cross-thread send approval. No Human turn had reached this Performer at capture. [Simulated Human record](simulated-human.md)
+
+## Continuation after approval
+
+### Simulated Human contribution 1
+
+Delivered through the approved cross-thread send · `2026-12-19T21:19:35.679Z`
+
+*I stop under the old sign and call toward the scrape.*
+
+Is it still the school for the refuge?
+
+### Performer continuation 1
+
+Performer · `2026-12-19T21:19:38.947Z` · final_answer
+
+*The scraping stops. Neri leans out from the bakery side of the bend, one hand on the brick.*
+
+**NERI**  
+Round here. It’s above the bakery now. Side stairs.
+
+*He steps into the rain far enough for you to see him point around the corner.*
+
+**NERI**  
+Two turns in the stairs. Len’s waiting at the top.
+
+*He moves aside to leave you room under the cover, then turns back toward lower row.*

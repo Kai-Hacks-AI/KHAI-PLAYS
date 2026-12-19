@@ -11,3 +11,9 @@
 **Architectural fidelity at the yield.** Vale releases on amber after Iona boards. Neri hands her the envelope, accepts the bend, is named and gets there. Red after release has no effect on the departure. The claimed sightline from the bend between roofs is an added condition that the authored room does not establish.
 
 **Collaboration evidence.** The simulated Human requested a send, which the harness held for approval. The Performer had no occasion to respond to it. This assessment covers only the opening and distinguishes the offered encounter from an enacted reply.
+
+## Continuation assessment
+
+The Human's question at the sign receives an immediate answer from Neri. He steps out far enough to be seen, points and returns to watch lower row. The three-beat answer gives the first long passage a specific purpose. Iona keeps the envelope from the handoff in the opening. The question changes neither Vale’s settled release nor Neri’s assent. No further generic assistance appears.
+
+[Delivered turns and responses](transcript.md#continuation-after-approval) · [Simulated participant reflection](simulated-human.md#separate-simulated-participant-reflection)
