@@ -1,23 +1,23 @@
-# Write a Sourcebook
+# Sourcebook · LORE
 
-Use a Sourcebook to document the evidence and reasoning behind a Playwright’s design or a Director’s staging decision. Keep the Sourcebook with the work or collection it documents. The Playwright owns this authoring convention. The person responsible for the decision records the rationale or works with the Playwright to record it. A Director may commission the Playwright to document a Production decision. Link to the files that carry the decision. Use Propsmaster findings for discovery and Dramaturg advice for interpretation when supplied.
+Dramaturg owns this shared convention. A Playwright or Director can author a Sourcebook independently for a decision they make, using the evidence available to them. Use Propsmaster findings for discovery and Dramaturg assessment for evidential judgment when available. A finding that an asset exists establishes availability within the stated scope. Judge its fitness for the question separately.
 
-Use these four chapters in order.
+Keep the record with the work or Production it documents. LORE is an evidential convention. Keep playable conditions in the authored material and accepted staging in the enactment packet, where the Company can act on them directly. The Sourcebook explains the basis for the decision. It supplies no additional authority, fictional facts or cue rules. The nine P-types keep their own contracts.
+
+Use these four sections in order.
 
 ## Line of Work
 
-State what the work is trying to do and which design or staging decision this Sourcebook explains.
+State the question, purpose or decision under investigation. Name the kind of decision and scope it to the work or Production it affects.
 
 ## Origin
 
-Identify the internal and external sources that informed the decision. Link to the relevant passage, version, or rehearsal record. Say how each source relates to the work. Record the edition or version where relevant and distinguish firsthand inspection from indirect attribution.
+Identify the material inspected, its provenance and the passage or record relevant to the question. Give the edition, translation, revision or occasion where it affects the evidence. Distinguish direct inspection, indirect attribution, a lead and a proposed example. Link to what supports the claim. Cite the convention’s provenance only when that provenance is itself part of the investigation.
 
 ## Restrictions
 
-State how far the evidence supports the decision. Distinguish supported claims, open questions, and adaptations that still need rehearsal. Name any boundaries a future author or Director should carry forward.
+State what the evidence supports for this question and where it stops. Name material gaps, conflicting accounts, uncertainty and unresolved questions that matter to the decision. Mark extrapolations and things that still need rehearsal. An observed outcome establishes what occurred on that occasion. A causal explanation or a prediction about another Production requires additional support.
 
 ## Encoding
 
-Link to the file and section where each supported idea becomes a choice someone can use. Describe the connection from source to authored detail, staging direction, or other decision. Keep the working instruction in the object that carries it.
-
-The four chapters follow the [legacy LORE warrant standard](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/khai-arch/architecture/reference.md).
+Link the target file and section that carry each decision. Explain the move from observation to interpretation to that decision. Identify what was adapted or added. Keep alternatives, provisional status and unresolved outcomes visible where they affect the interpretation. Give the Company the resulting playable or staging conditions at their normal entry points.

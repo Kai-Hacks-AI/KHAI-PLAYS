@@ -15,9 +15,9 @@ Author the Play from its brief and available material. A House is optional. When
 Use the brief to choose the authoring route.
 
 - For original work, develop the playable possibilities of the brief. Choose which material merits its own object from the full set of references below.
-- For source-based work, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use the Dramaturg’s assessment of what the evidence supports and what can be reused. When working independently, use the sources and evidence at hand, distinguish what you inspected from indirect accounts, and surface gaps before treating the inventory as complete.
+- For source-based work, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use Dramaturg assessment when available. If you assess sources yourself, distinguish what you inspected from indirect accounts and surface gaps before treating the inventory as complete.
 
-Map the available theatrical material to KHAI objects, including possibilities you may leave unused. For source-based work, use the [Sourcebook](references/sourcebook.md) to connect the objects to source passages and explain the mapping. Keep added or inferred material identifiable.
+Map the available theatrical material to KHAI objects, including possibilities you may leave unused. Use the shared [Sourcebook · LORE](references/sourcebook.md) to record the evidence and interpretation behind source-based authoring decisions. You can write the Sourcebook independently. Link the authored file and section that carry each decision, and identify additions and inferences.
 
 Build the Play from this inventory and link the material the telling needs. Make the full authored Play available to the Director with the linked objects it needs. When a Director commissions authored material or Sourcebook documentation for a Production, record the Director’s staging rationale with them and keep the documents with that work.
 
