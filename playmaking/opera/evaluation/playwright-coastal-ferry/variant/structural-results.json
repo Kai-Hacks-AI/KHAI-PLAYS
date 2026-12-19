@@ -1,0 +1,565 @@
+{
+  "baseline": "ec475291abcd20b12b41275dec4978cd2bd42c4b",
+  "status": "passed",
+  "entry": "work/play.md",
+  "title": "A Name on the Door",
+  "inventory": {
+    "persona": 4,
+    "place": 1,
+    "piece": 1,
+    "plot": 2,
+    "plan": 1,
+    "play": 1,
+    "position": 0,
+    "process": 1,
+    "pitch": 1
+  },
+  "files": [
+    {
+      "path": "bend-plan.md",
+      "sha256": "108ce9add9b41ce18e390a3aaa6743b258ff7acf2753d9520138452d896878df",
+      "bytes": 1946,
+      "declared": "plan",
+      "title": "Put someone at the bend",
+      "type": "plan",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Direction",
+        "Orders",
+        "Implementation",
+        "Targets"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "business-as-usual.md",
+      "sha256": "b2d24056670463ac3355ed167505e88c478434524ad9dffb4e88aee8030de434",
+      "bytes": 818,
+      "declared": "pitch",
+      "title": "Business as usual",
+      "type": "pitch",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Tenor",
+        "Undertow",
+        "Nerve",
+        "Echo"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "closing-window.md",
+      "sha256": "ec4028f4111c3dbb3e8233461cca5f4c9f7b33f2c64266d11eb45369444036ca",
+      "bytes": 1644,
+      "declared": "process",
+      "title": "The closing window",
+      "type": "process",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Initiated by",
+        "Direction",
+        "Lever",
+        "Effect"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "iona.md",
+      "sha256": "11ec60fe73ba09cac3b2ec94529c517dee99ee2a4d0d21f42995f1f7e92e238b",
+      "bytes": 1091,
+      "declared": "persona",
+      "title": "Iona",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "last-call.md",
+      "sha256": "c3bf61b66ae9d333cc99d3e8f4dcb6015c492534350cb94a34cdac9b729fa32b",
+      "bytes": 1637,
+      "declared": "plot",
+      "title": "Last call for Pell",
+      "type": "plot",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Cue",
+        "Aim",
+        "Stage",
+        "Tension"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "len.md",
+      "sha256": "caa6d69602ae56db35015fe88c3ad90ce9f0bb24225a1ea2c42df8bd15aa16ff",
+      "bytes": 1067,
+      "declared": "persona",
+      "title": "Len",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "neri.md",
+      "sha256": "837b1279e8f579a250bcdbba25371a37b5b9faaf90e2e0a391a6af90e815cdda",
+      "bytes": 1139,
+      "declared": "persona",
+      "title": "Neri",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "play.md",
+      "sha256": "18df0a2edc164f047209a7a567d49c8ebb5eb383741a6fcaad51721eaf587f73",
+      "bytes": 5398,
+      "declared": "play",
+      "title": "A Name on the Door",
+      "type": "play",
+      "headings": [
+        "Estate",
+        "Name",
+        "Arc",
+        "Company",
+        "Triggers",
+        "Stakes"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "second-name.md",
+      "sha256": "97a9078c0b151879e24ad5440d0449a2e263ae325e264de1df3812fba075f708",
+      "bytes": 1651,
+      "declared": "plot",
+      "title": "The second name",
+      "type": "plot",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Cue",
+        "Aim",
+        "Stage",
+        "Tension"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "slate.md",
+      "sha256": "b0cfc237edd3ba720285455aa7f712d596a2e2b4895fd017b6487a621155227f",
+      "bytes": 1281,
+      "declared": "piece",
+      "title": "The turning slate",
+      "type": "piece",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Place",
+        "Load Bearing",
+        "Apparent",
+        "Yearbook"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "ticket-room.md",
+      "sha256": "b80c4c046225ba49925df156f41dc9ed82131f1f2739782c6931c97286ff4679",
+      "bytes": 1480,
+      "declared": "place",
+      "title": "Mothcombe ticket room",
+      "type": "place",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Shown",
+        "Holds",
+        "Offers",
+        "Withheld"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "vale.md",
+      "sha256": "41580390be2ea56a9bf39e1a0bf7bc3b1f21e497268e16b715eb07e352ebe894",
+      "bytes": 920,
+      "declared": "persona",
+      "title": "Vale",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    }
+  ],
+  "checker": {
+    "mixed": {
+      "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+        "bend-plan.md",
+        "business-as-usual.md",
+        "closing-window.md",
+        "iona.md",
+        "last-call.md",
+        "len.md",
+        "neri.md",
+        "play.md",
+        "second-name.md",
+        "slate.md",
+        "ticket-room.md",
+        "vale.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "bend-plan.md: Plan structure check passed.",
+        "business-as-usual.md: Pitch structure check passed.",
+        "closing-window.md: Process structure check passed.",
+        "iona.md: Persona structure check passed.",
+        "last-call.md: Plot structure check passed.",
+        "len.md: Persona structure check passed.",
+        "neri.md: Persona structure check passed.",
+        "play.md: Play structure check passed.",
+        "second-name.md: Plot structure check passed.",
+        "slate.md: Piece structure check passed.",
+        "ticket-room.md: Place structure check passed.",
+        "vale.md: Persona structure check passed."
+      ],
+      "stderr": []
+    },
+    "explicit": {
+      "persona": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "persona",
+          "iona.md",
+          "len.md",
+          "neri.md",
+          "vale.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "iona.md: Persona structure check passed.",
+          "len.md: Persona structure check passed.",
+          "neri.md: Persona structure check passed.",
+          "vale.md: Persona structure check passed."
+        ],
+        "stderr": []
+      },
+      "place": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "place",
+          "ticket-room.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "ticket-room.md: Place structure check passed."
+        ],
+        "stderr": []
+      },
+      "piece": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "piece",
+          "slate.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "slate.md: Piece structure check passed."
+        ],
+        "stderr": []
+      },
+      "plot": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "plot",
+          "last-call.md",
+          "second-name.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "last-call.md: Plot structure check passed.",
+          "second-name.md: Plot structure check passed."
+        ],
+        "stderr": []
+      },
+      "plan": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "plan",
+          "bend-plan.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "bend-plan.md: Plan structure check passed."
+        ],
+        "stderr": []
+      },
+      "play": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "play",
+          "play.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "play.md: Play structure check passed."
+        ],
+        "stderr": []
+      },
+      "position": {
+        "skipped": "No authored object of this type."
+      },
+      "process": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "process",
+          "closing-window.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "closing-window.md: Process structure check passed."
+        ],
+        "stderr": []
+      },
+      "pitch": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "pitch",
+          "business-as-usual.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "business-as-usual.md: Pitch structure check passed."
+        ],
+        "stderr": []
+      }
+    }
+  },
+  "navigation": {
+    "localCount": 25,
+    "local": [
+      {
+        "from": "bend-plan.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "bend-plan.md",
+        "line": 24,
+        "target": "slate.md",
+        "resolved": "slate.md"
+      },
+      {
+        "from": "business-as-usual.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "closing-window.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "iona.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "last-call.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "len.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "neri.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "play.md",
+        "line": 17,
+        "target": "last-call.md",
+        "resolved": "last-call.md"
+      },
+      {
+        "from": "play.md",
+        "line": 19,
+        "target": "second-name.md",
+        "resolved": "second-name.md"
+      },
+      {
+        "from": "play.md",
+        "line": 23,
+        "target": "vale.md",
+        "resolved": "vale.md"
+      },
+      {
+        "from": "play.md",
+        "line": 24,
+        "target": "iona.md",
+        "resolved": "iona.md"
+      },
+      {
+        "from": "play.md",
+        "line": 25,
+        "target": "neri.md",
+        "resolved": "neri.md"
+      },
+      {
+        "from": "play.md",
+        "line": 26,
+        "target": "len.md",
+        "resolved": "len.md"
+      },
+      {
+        "from": "play.md",
+        "line": 26,
+        "target": "bend-plan.md",
+        "resolved": "bend-plan.md"
+      },
+      {
+        "from": "play.md",
+        "line": 27,
+        "target": "ticket-room.md",
+        "resolved": "ticket-room.md"
+      },
+      {
+        "from": "play.md",
+        "line": 27,
+        "target": "slate.md",
+        "resolved": "slate.md"
+      },
+      {
+        "from": "play.md",
+        "line": 27,
+        "target": "closing-window.md",
+        "resolved": "closing-window.md"
+      },
+      {
+        "from": "play.md",
+        "line": 28,
+        "target": "business-as-usual.md",
+        "resolved": "business-as-usual.md"
+      },
+      {
+        "from": "second-name.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "slate.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "slate.md",
+        "line": 16,
+        "target": "ticket-room.md",
+        "resolved": "ticket-room.md"
+      },
+      {
+        "from": "ticket-room.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "ticket-room.md",
+        "line": 20,
+        "target": "slate.md",
+        "resolved": "slate.md"
+      },
+      {
+        "from": "vale.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      }
+    ],
+    "external": [],
+    "broken": [],
+    "reachable": [
+      "bend-plan.md",
+      "business-as-usual.md",
+      "closing-window.md",
+      "iona.md",
+      "last-call.md",
+      "len.md",
+      "neri.md",
+      "play.md",
+      "second-name.md",
+      "slate.md",
+      "ticket-room.md",
+      "vale.md"
+    ],
+    "unreachable": []
+  }
+}
