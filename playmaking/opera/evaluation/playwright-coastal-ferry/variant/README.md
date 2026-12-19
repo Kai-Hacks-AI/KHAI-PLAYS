@@ -33,4 +33,16 @@ The staged archive contains the full source package. Nineteen of its 21 source f
 
 Both deliveries have 12 authored files. The first passed a mixed batch and seven explicit type challenges, with 32 resolved local links. The variant passed a mixed batch and eight explicit type challenges, with 25 resolved local links. All files in each delivery are reachable from its Play.
 
-This is one fresh session per arm. The different object choices are observations from two separately authored Plays. The comparison cannot establish that the revised guidance caused those choices, that the type boundaries are free of overlap in application, or that either work will perform as intended. Artistic and semantic assessment remains for the Owner. Neither Play was performed.
+This is one fresh session per arm. The different object choices are observations from two separately authored Plays. The comparison cannot establish that the revised guidance caused those choices, that the type boundaries are free of overlap in application, or how the boundaries would hold across Performances. Artistic and semantic assessment remains for the Owner.
+
+## Independent Performance
+
+The Performance of *A Name on the Door* is complete. It used the authored baseline `d07c8ce` and ran in four passages, with a Director intervention after the second.
+
+- [Verbatim Performance transcript](performance-transcript.md)
+- [Exact commission, continuation instructions and Director intervention](performance-interventions.md)
+- [Owner-side assessment and evaluation limits](performance-assessment.md)
+
+The assessment records how Neri's decision to assist, his acceptance of the bend duty and his arrival at the bend made Action, Intent and Achievement separately observable. This is one exploratory Performance. Standalone Position, interacting Processes and concurrent Pitches remain insufficiently exercised.
+
+All 24 authored files were verified against the two recorded deliveries. The staged inputs and existing evidence are preserved. The Position **Obligations** alignment was completed separately. [PR #70](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/70)
