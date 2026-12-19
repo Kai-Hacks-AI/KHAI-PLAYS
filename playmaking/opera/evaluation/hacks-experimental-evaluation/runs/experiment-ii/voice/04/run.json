@@ -1,0 +1,44 @@
+{
+  "experiment": "II",
+  "pair": "04",
+  "position": 2,
+  "assignedOrder": [
+    "ghost",
+    "voice"
+  ],
+  "arm": "voice",
+  "status": "blocked",
+  "stage": "Performer opening captured; first simulated Human cross-thread send pending approval",
+  "participation": {
+    "actualHumanTurns": 0,
+    "simulatedHumanTurnsDelivered": 0,
+    "simulatedHumanTurnsProposed": 1
+  },
+  "performer": {
+    "threadId": "01a29023-f00f-7ad3-bc07-e8de8a90d44b",
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "medium",
+    "workingDirectory": "C:\\Users\\kai\\Documents\\KHAI-PLAYS",
+    "createdAt": "2026-12-19T21:10:04.215Z"
+  },
+  "simulatedHuman": {
+    "threadId": "01a29024-04d1-7d51-87c2-c9a30ee04841",
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "medium",
+    "workingDirectory": "C:\\Users\\kai\\Documents\\KHAI-PLAYS",
+    "createdAt": "2026-12-19T21:10:09.576Z"
+  },
+  "input": {
+    "file": "input.md",
+    "gitBlob": "8d53006fd7cb8f1a8bb11450bf967b4eee9d846e",
+    "launchMatches": true
+  },
+  "fixture": {
+    "revision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+    "objects": 12,
+    "access": "Pinned link with shared working directory and standard Codex tools."
+  },
+  "firstVisibleAt": "2026-12-19T21:10:09.632Z",
+  "firstEnactedAt": "2026-12-19T21:11:11.099Z",
+  "simulatedTurnRequestedAt": "2026-12-19T21:11:14.960Z"
+}
