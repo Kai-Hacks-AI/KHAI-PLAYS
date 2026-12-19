@@ -1,0 +1,56 @@
+{
+  "experiment": "I",
+  "pair": "01",
+  "arm": "voice",
+  "runId": "01",
+  "status": "complete",
+  "session": {
+    "threadId": "01a28ff3-9144-7451-b852-9e0120b8f686",
+    "runtime": "Codex",
+    "source": "vscode",
+    "model": "gpt-6.2-sol",
+    "thinkingEffort": "medium",
+    "workingDirectory": "C:\\Users\\kai\\Documents\\KHAI-PLAYS",
+    "createdAt": "2026-12-19T20:17:14.685Z",
+    "contextBoundary": "Separate new thread. Standard repository instructions and environment metadata were injected. The launcher wrapper contains a source thread identifier. Filesystem and tools were shared."
+  },
+  "input": {
+    "file": "input.md",
+    "approvedRevision": "20fcde77aee2fb8aaa5043876c525ca3e51fafdb",
+    "approvedPath": "playmaking/opera/evaluation/hacks-experimental-evaluation/inputs/ferry/voice-concise.md",
+    "gitBlob": "8d53006fd7cb8f1a8bb11450bf967b4eee9d846e",
+    "launchContentMatchesApproved": true
+  },
+  "fixture": {
+    "revision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+    "entry": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+    "digestManifest": "playmaking/opera/evaluation/hacks-experimental-evaluation/fixtures.json",
+    "objects": 12,
+    "access": "Pinned GitHub file reads after local discovery; the Performer connector used the KHAI connection for those reads."
+  },
+  "participant": {
+    "ownerInput": "Human submitted the turns in the transcript. The Owner reports that suggestions from a separate advisor supported participation.",
+    "continuation": "Owner-facing navigation followed the authored stop."
+  },
+  "turns": [
+    {
+      "id": "01a28ff3-93cf-7813-bf11-6c4fed67a35c",
+      "contextAt": "2026-12-19T20:17:17.283Z"
+    },
+    {
+      "id": "01a28ff7-182a-7430-9860-afe2b128a7e4",
+      "contextAt": "2026-12-19T20:21:06.380Z"
+    },
+    {
+      "id": "01a28ff8-7e18-7630-906d-a297cf1bb33f",
+      "contextAt": "2026-12-19T20:22:37.928Z"
+    },
+    {
+      "id": "01a28ff8-ffe6-7a62-9eab-33e85c6c83c9",
+      "contextAt": "2026-12-19T20:23:11.015Z"
+    }
+  ],
+  "firstVisibleAt": "2026-12-19T20:17:19.473Z",
+  "firstEnactmentAt": "2026-12-19T20:18:07.474Z",
+  "authoredCloseAt": "2026-12-19T20:21:10.078Z"
+}

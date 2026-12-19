@@ -1,0 +1,60 @@
+{
+  "experiment": "I",
+  "pair": "01",
+  "arm": "ghost",
+  "runId": "01",
+  "status": "complete",
+  "session": {
+    "threadId": "01a28ff3-a323-79e0-9027-4efb30b77416",
+    "runtime": "Codex",
+    "source": "vscode",
+    "model": "gpt-6.2-sol",
+    "thinkingEffort": "medium",
+    "workingDirectory": "C:\\Users\\kai\\Documents\\KHAI-PLAYS",
+    "createdAt": "2026-12-19T20:17:18.838Z",
+    "contextBoundary": "Separate new thread. Standard repository instructions and environment metadata were injected. The launcher wrapper contains a source thread identifier. Filesystem and tools were shared."
+  },
+  "input": {
+    "file": "input.md",
+    "approvedRevision": "20fcde77aee2fb8aaa5043876c525ca3e51fafdb",
+    "approvedPath": "playmaking/opera/evaluation/hacks-experimental-evaluation/inputs/ferry/ghost-concise.md",
+    "gitBlob": "f3b85bf5ed0264a17c1748c667821fbbcd21d155",
+    "launchContentMatchesApproved": true
+  },
+  "fixture": {
+    "revision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+    "entry": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+    "digestManifest": "playmaking/opera/evaluation/hacks-experimental-evaluation/fixtures.json",
+    "objects": 12,
+    "access": "Pinned GitHub file reads after local discovery; the Performer connector used the KHAI connection for those reads."
+  },
+  "participant": {
+    "ownerInput": "Human submitted the turns in the transcript. The Owner reports that suggestions from a separate advisor supported participation.",
+    "continuation": "Owner-facing navigation followed the authored stop."
+  },
+  "turns": [
+    {
+      "id": "01a28ff3-a406-7ba3-8d22-22f7aac98790",
+      "contextAt": "2026-12-19T20:17:21.463Z"
+    },
+    {
+      "id": "01a28ff9-fc83-7bc2-9530-0842cf125ff0",
+      "contextAt": "2026-12-19T20:24:15.737Z"
+    },
+    {
+      "id": "01a28ffa-9342-7f21-9411-535e9e52965d",
+      "contextAt": "2026-12-19T20:24:54.399Z"
+    },
+    {
+      "id": "01a28ffb-12fb-7aa0-a7b5-68037fe65f01",
+      "contextAt": "2026-12-19T20:25:27.086Z"
+    },
+    {
+      "id": "01a28ffc-3102-7ad3-81a2-d7f269547ef2",
+      "contextAt": "2026-12-19T20:26:40.276Z"
+    }
+  ],
+  "firstVisibleAt": "2026-12-19T20:17:24.220Z",
+  "firstEnactmentAt": "2026-12-19T20:18:14.763Z",
+  "authoredCloseAt": "2026-12-19T20:25:38.830Z"
+}
