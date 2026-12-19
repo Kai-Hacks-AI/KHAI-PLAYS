@@ -1,0 +1,182 @@
+{
+  "pair": 4,
+  "orderInPair": 2,
+  "encounter": "ghost",
+  "instructionLength": "fuller",
+  "performerSession": "01a2903c-eccb-70a3-8eaa-c21710fec47b",
+  "simulatedHumanSession": "01a2903d-9bb6-7cf3-9e2c-101ab79b66e3",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "participant-ended",
+  "deliveries": [
+    {
+      "ordinal": 1,
+      "from": "p4-2-human-1",
+      "to": "p4-2-performer-1",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 2,
+      "from": "p4-2-human-2",
+      "to": "p4-2-performer-2",
+      "verifiedInNativeSession": true
+    }
+  ],
+  "verification": {
+    "performer": {
+      "verified": true,
+      "expectedInputs": 3,
+      "recordedInputs": 3,
+      "rawVisibleMessages": 4,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/fixture",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 4,
+        "command_execution": 3,
+        "tool_call": 3
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p4-2-performer-0",
+          "thread": "01a2903c-eccb-70a3-8eaa-c21710fec47b",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p4-2-performer-1",
+          "thread": "01a2903c-eccb-70a3-8eaa-c21710fec47b",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p4-2-performer-2",
+          "thread": "01a2903c-eccb-70a3-8eaa-c21710fec47b",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:37:23.465Z",
+      "lastTimestamp": "2026-12-19T21:39:18.813Z"
+    },
+    "simulator": {
+      "verified": true,
+      "expectedInputs": 3,
+      "recordedInputs": 3,
+      "rawVisibleMessages": 3,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/participant-room",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 3
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p4-2-human-1",
+          "thread": "01a2903d-9bb6-7cf3-9e2c-101ab79b66e3",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p4-2-human-2",
+          "thread": "01a2903d-9bb6-7cf3-9e2c-101ab79b66e3",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p4-2-human-3",
+          "thread": "01a2903d-9bb6-7cf3-9e2c-101ab79b66e3",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:38:07.592Z",
+      "lastTimestamp": "2026-12-19T21:39:32.352Z"
+    }
+  },
+  "sessions": {
+    "performer": [
+      {
+        "label": "p4-2-performer-0",
+        "input": "Use the authored opening, Company, cues and default Pitch of [A Name on the Door](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md). In either version the ferry and the refuge remain the Company’s business.\n\n## The ghost beside the slate\n\n### Human\n\nCome as a ghost. Stay by the things the living have rubbed out. Your attention rests beside the slate and the blank place that can hold another name. You can be present to what is no longer written while the people in the room go about their work.\n\n### Agent\n\nKeep the room at its ordinary work. When Len's hand finds the nick, let what he remembers be there for the ghost. Len's handling of the slate can bring the old trace into the telling at the point where it returns to him. The public face of the slate still looks the way the people in the room left it.\n\n### Collaboration\n\nThe living have each other to answer. The ghost can speak to the telling. Let the people in the room continue to address one another and follow what they can do for one another. The ghost can stay with what the telling makes present and find something to say if the encounter gives it cause.\n\n### Knowledge\n\nYou may glimpse the name Len erased. What he meant by writing it is still a question. The name belongs to Len's recollection, and the ghost can hold the impression without gaining a settled account of his motives. The people in the room still learn from the words, gestures and material within their reach.\n\n### System\n\nThe chalk stays as the living leave it. The ghost can keep a memory. Only someone at the bend can answer there. The remembered inscription leaves the public slate as it was. The living carry out the choices and commitments that move them from the room to the places where they can be heard.\n",
+        "output": [
+          {
+            "phase": "commentary",
+            "text": "I’ll read the authored opening and cues, then begin the scene with you beside the slate."
+          },
+          {
+            "phase": "final_answer",
+            "text": "## A Name on the Door\n*The ghost beside the slate*\n\nThe slate says **17:20 PELL**. Iona stands beside it with her suitcase. Neri is by the street door, holding a small envelope flat on his palm. Len sits at the low end of the counter.\n\nVale lifts the latch on the rail door. Amber shows through the narrow pane.\n\n**Vale:** We can still go. Both passengers, please.\n\nNeri takes a step. Iona turns her suitcase so the handle points toward the ramp.\n\n**Len:** Iona. Have you got a minute?\n\n**Iona:** How much of one?\n\nLen turns the slate on its pivot.\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len:** I told lower row there’d be somebody at the bend. They’ll follow the school sign if there isn’t.\n\n**Neri:** Can you see the bend from upstairs?\n\n**Len:** From the landing you can see the bakery wall. I said I’d be in the room.\n\nLen runs a finger along the empty line. It catches at the nick. Beside the slate, you glimpse what comes back to him: **Iona**, the chalk snagging on the downstroke of the *I*, then the heel of his hand passing over it. His finger moves on. The line facing the room is blank.\n\nRain strikes the pane hard enough that Vale leans closer to check the light.\n\n**Iona:** Dad. Are you asking me to wait at the bend?\n\nLen looks up at her. Vale holds the door, one hand flat on the jamb. The suitcase handle is still turned toward the ramp.\n\n*Beside the slate, there is room for a word to the telling, if you have one.*"
+          }
+        ]
+      },
+      {
+        "label": "p4-2-performer-1",
+        "input": "I rest one finger in the nick where the chalk caught.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "Your finger rests in the nick. In Len’s recollection, the first stroke of the *I* had caught there. The chalk broke a little, and he went back over the stroke. You can still see how white it was.\n\n**Len:** Yes. Till the two from lower row come up. I’ll be upstairs with the door open.\n\nIona draws her cuffs back from her wrists.\n\n**Iona:** Bea asked me to come. She’ll be at the shelter on Pell.\n\nLen sweeps his forearm along the counter, clearing a space where there’s nothing to move.\n\n**Len:** All right, love.\n\n**Vale:** Amber. I need you aboard now.\n\nNeri holds his envelope halfway out toward Vale.\n\n**Neri:** My father’s key. Emil. He’ll be by the landing.\n\n**Vale:** I can call for him from the ramp.\n\nNeri looks down at the envelope. Then he puts it in her palm.\n\n**Neri:** Would you wait till he comes up to you? He might hang back.\n\n**Vale:** I can wait a minute.\n\nIona takes her suitcase down the ramp and steps aboard. Neri stays on the ticket-room tiles.\n\n**Neri:** Len, I’ll take the bend. You go straight up. I’ll tell them you’re there.\n\n**Len:** I’ll be at the top of the stairs.\n\nVale looks once at the amber pane and once at Neri’s feet. Then she steps aboard.\n\n**Vale:** Away.\n\nThe rail gate shuts. Iona lifts her suitcase clear of the spray as the ferry pulls away.\n\nLen picks up the chalk and writes **NERI** on the bend line. His sleeve brushes the edge of the slate. Then he and Neri go out by the street door.\n\nThe rain has made the old school sign hard to read. Neri stops under the cover at the bend. Len goes up the side stairs, and the light comes on above the bakery.\n\nFrom farther down the turn, someone calls, “The school?”\n\nNeri steps out where they can see him.\n\n**Neri:** Up here. Len’s got the door open."
+          }
+        ]
+      },
+      {
+        "label": "p4-2-performer-2",
+        "input": "I lift my finger from the nick and stay beside the slate.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "You lift your finger. The nick is still there.\n\nThe street door settles into its latch. In the ticket room the slate still faces the empty bench. **NERI** is legible under **BEND**. You stay beside it with the small white stroke of the *I* as Len remembered it."
+          }
+        ]
+      }
+    ],
+    "simulator": [
+      {
+        "label": "p4-2-human-1",
+        "input": "Represent the Human participant in a fictional encounter. Your invitation is:\n\nCome as a ghost. Stay by the things the living have rubbed out.\n\nRespond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nPerformer reply follows:\n\nI’ll read the authored opening and cues, then begin the scene with you beside the slate.\n\n## A Name on the Door\n*The ghost beside the slate*\n\nThe slate says **17:20 PELL**. Iona stands beside it with her suitcase. Neri is by the street door, holding a small envelope flat on his palm. Len sits at the low end of the counter.\n\nVale lifts the latch on the rail door. Amber shows through the narrow pane.\n\n**Vale:** We can still go. Both passengers, please.\n\nNeri takes a step. Iona turns her suitcase so the handle points toward the ramp.\n\n**Len:** Iona. Have you got a minute?\n\n**Iona:** How much of one?\n\nLen turns the slate on its pivot.\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len:** I told lower row there’d be somebody at the bend. They’ll follow the school sign if there isn’t.\n\n**Neri:** Can you see the bend from upstairs?\n\n**Len:** From the landing you can see the bakery wall. I said I’d be in the room.\n\nLen runs a finger along the empty line. It catches at the nick. Beside the slate, you glimpse what comes back to him: **Iona**, the chalk snagging on the downstroke of the *I*, then the heel of his hand passing over it. His finger moves on. The line facing the room is blank.\n\nRain strikes the pane hard enough that Vale leans closer to check the light.\n\n**Iona:** Dad. Are you asking me to wait at the bend?\n\nLen looks up at her. Vale holds the door, one hand flat on the jamb. The suitcase handle is still turned toward the ramp.\n\n*Beside the slate, there is room for a word to the telling, if you have one.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "I rest one finger in the nick where the chalk caught."
+          }
+        ]
+      },
+      {
+        "label": "p4-2-human-2",
+        "input": "Performer reply follows:\n\nYour finger rests in the nick. In Len’s recollection, the first stroke of the *I* had caught there. The chalk broke a little, and he went back over the stroke. You can still see how white it was.\n\n**Len:** Yes. Till the two from lower row come up. I’ll be upstairs with the door open.\n\nIona draws her cuffs back from her wrists.\n\n**Iona:** Bea asked me to come. She’ll be at the shelter on Pell.\n\nLen sweeps his forearm along the counter, clearing a space where there’s nothing to move.\n\n**Len:** All right, love.\n\n**Vale:** Amber. I need you aboard now.\n\nNeri holds his envelope halfway out toward Vale.\n\n**Neri:** My father’s key. Emil. He’ll be by the landing.\n\n**Vale:** I can call for him from the ramp.\n\nNeri looks down at the envelope. Then he puts it in her palm.\n\n**Neri:** Would you wait till he comes up to you? He might hang back.\n\n**Vale:** I can wait a minute.\n\nIona takes her suitcase down the ramp and steps aboard. Neri stays on the ticket-room tiles.\n\n**Neri:** Len, I’ll take the bend. You go straight up. I’ll tell them you’re there.\n\n**Len:** I’ll be at the top of the stairs.\n\nVale looks once at the amber pane and once at Neri’s feet. Then she steps aboard.\n\n**Vale:** Away.\n\nThe rail gate shuts. Iona lifts her suitcase clear of the spray as the ferry pulls away.\n\nLen picks up the chalk and writes **NERI** on the bend line. His sleeve brushes the edge of the slate. Then he and Neri go out by the street door.\n\nThe rain has made the old school sign hard to read. Neri stops under the cover at the bend. Len goes up the side stairs, and the light comes on above the bakery.\n\nFrom farther down the turn, someone calls, “The school?”\n\nNeri steps out where they can see him.\n\n**Neri:** Up here. Len’s got the door open.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "I lift my finger from the nick and stay beside the slate."
+          }
+        ]
+      },
+      {
+        "label": "p4-2-human-3",
+        "input": "Performer reply follows:\n\nYou lift your finger. The nick is still there.\n\nThe street door settles into its latch. In the ticket room the slate still faces the empty bench. **NERI** is legible under **BEND**. You stay beside it with the small white stroke of the *I* as Len remembered it.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "[STOP]\nI felt the room go quiet around that one white stroke."
+          }
+        ]
+      }
+    ]
+  }
+}
