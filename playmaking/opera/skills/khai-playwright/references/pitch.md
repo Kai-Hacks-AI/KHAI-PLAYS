@@ -1,29 +1,42 @@
 # Pitch — TO TUNE
 
-Use these headings in order. A Pitch tunes the scope that links it. Any KHAI PLAYS type can link a Pitch, including a Play, Plot, Persona, Position, Place, Piece, Process, or Plan. A Play-wide Pitch sets the default register for the whole Play. A Plot can call for a different Pitch for its scene. Pitches linked to individual objects shape how those objects are played or presented within the scene.
+The tuning of tone.
 
-Several objects can share a Pitch or use different Pitches in the same scene. If one scope links several Pitches, say which is the default and when the others apply. The Director can choose another Pitch for a run, including a Pitch from the producing House. Apply it within the Human’s production and enactment instructions. When more than one Pitch is active, state the scope of each and resolve any overlap in the Performance Promptbook.
+Define an expressive register that can be recognised across different material. Give the Company a way to tune pacing, attention, delivery and staging while preserving the material's identity, circumstances and dramatic forces. Leave choices and outcomes to Performance.
+
+Any P-type can link a Pitch for its own scope. The Play names its default. For alternative Pitches at the same scope, say which is the default and when each alternative applies. Local Pitches can reinforce or contrast with the surrounding register, and the active Pitch can change during Performance. Make the intended scopes and their interaction clear where they meet. Related links can also serve navigation.
+
+The authored Pitch supplies the register. The Director can select a different Pitch for a run and applies the active Pitch within the Human's production and enactment instructions, using the existing Performance Promptbook where overlap needs clarification. An optional `voice` governs the prose of the file that carries it.
+
+Use these headings in order and begin with this front matter.
+
+```yaml
+---
+title: Pitch name
+type: pitch
+---
+```
 
 ## Taxonomy
 
-Name the immediate group this Pitch belongs to and link it if it has a file.
+Classify the expressive register from general to specific. Each category must be a specialisation of its parent.
 
 ## Owner
 
-Name the project responsible for this Pitch.
+Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
 
 ## Tenor
 
-Name the one dominant register in which to play the events. Use the [standard Tenors](pitch-defaults.md) as starting points or choose your own.
+Name the dominant expressive register. Use the [standard Tenors](pitch-defaults.md) as starting points or choose your own.
 
 ## Undertow
 
-Name the counter-current that pulls against the Tenor.
+Name the contrasting or underlying current that gives the Tenor depth.
 
 ## Nerve
 
-Name the feeling the Pitch aims to strike in the audience.
+Name what the audience is invited to feel in the immediate experience.
 
 ## Echo
 
-Name what should linger after the run.
+Name what impression, feeling or question may linger afterwards.

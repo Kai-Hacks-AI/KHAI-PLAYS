@@ -133,7 +133,7 @@ test('rejects missing, invalid and unsupported declared types and continues the 
   writeFileSync(join(cwd, 'missing-type.md'), piece.replace('type: piece\n', ''));
   writeFileSync(join(cwd, 'non-text.md'), piece.replace('type: piece', 'type: [piece]'));
   writeFileSync(join(cwd, 'blank.md'), piece.replace('type: piece', 'type: " "'));
-  writeFileSync(join(cwd, 'unsupported.md'), piece.replace('type: piece', 'type: process'));
+  writeFileSync(join(cwd, 'unsupported.md'), piece.replace('type: piece', 'type: sourcebook'));
   writeFileSync(join(cwd, 'malformed.md'), piece.replace('type: piece', 'type: ['));
   writeFileSync(join(cwd, 'valid.md'), fixture('place'));
 
@@ -142,7 +142,7 @@ test('rejects missing, invalid and unsupported declared types and continues the 
   assert.match(result.stderr, /missing-type\.md:1: Add required YAML metadata "type"/u);
   assert.match(result.stderr, /non-text\.md:3: Set YAML metadata "type" to non-empty text/u);
   assert.match(result.stderr, /blank\.md:3: Set YAML metadata "type" to non-empty text/u);
-  assert.match(result.stderr, /unsupported\.md:3: Unsupported YAML metadata "type" "process"/u);
+  assert.match(result.stderr, /unsupported\.md:3: Unsupported YAML metadata "type" "sourcebook"/u);
   assert.match(result.stderr, /malformed\.md:\d+: YAML front matter:/u);
   assert.equal(result.stdout.trim(), 'valid.md: Place structure check passed.');
 });
@@ -176,7 +176,7 @@ test('preserves unreadable and validation exit codes in a mixed automatic batch'
 
 test('rejects an unsupported explicit type and reports normal CLI usage', t => {
   const cwd = workspace(t);
-  const unsupported = run(cwd, '--type', 'process', 'object.md');
+  const unsupported = run(cwd, '--type', 'sourcebook', 'object.md');
   assert.equal(unsupported.status, 3, unsupported.stderr);
   assert.match(unsupported.stderr, /Set --type/u);
 
@@ -196,8 +196,13 @@ const contracts = {
   plot: ['Taxonomy', 'Owner', 'Cue', 'Aim', 'Stage', 'Tension'],
   plan: ['Taxonomy', 'Owner', 'Direction', 'Orders', 'Implementation', 'Targets'],
   play: ['Estate', 'Name', 'Arc', 'Company', 'Triggers', 'Stakes'],
+  position: ['Taxonomy', 'Owner', 'Has', 'Obligations', 'Loses', 'Drives'],
+  process: ['Taxonomy', 'Owner', 'Initiated by', 'Direction', 'Lever', 'Effect'],
+  pitch: ['Taxonomy', 'Owner', 'Tenor', 'Undertow', 'Nerve', 'Echo'],
 } as const;
 const types = Object.keys(contracts) as Array<keyof typeof contracts>;
+const adoptedTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play'] as const;
+const addedTypes = ['position', 'process', 'pitch'] as const;
 
 for (const type of types) {
   test('derives the complete ' + type + ' contract', () => {
@@ -206,7 +211,7 @@ for (const type of types) {
   });
 }
 
-for (const type of ['plot', 'plan', 'play'] as const) {
+for (const type of ['plot', 'plan', 'play', ...addedTypes] as const) {
   const metadata = type === 'play' ? 'description: A sample telling.\n' : '';
   const sections = contracts[type].map(name =>
     '## ' + name + '\n\n' + (name === 'Targets' ? '- [ ] Show the result.' : 'Sample content.') + '\n\n');
@@ -230,7 +235,7 @@ for (const type of ['plot', 'plan', 'play'] as const) {
 
 test('automatically checks all six contracts in a mixed LF and CRLF batch', t => {
   const cwd = workspace(t);
-  const files = types.map((type, index) => {
+  const files = adoptedTypes.map((type, index) => {
     const source = fixture(type);
     const file = 'object-' + index + '.md';
     writeFileSync(join(cwd, file), index % 2 === 0 ? source : source.replaceAll('\n', '\r\n'));
@@ -238,7 +243,7 @@ test('automatically checks all six contracts in a mixed LF and CRLF batch', t =>
   });
   const result = run(cwd, ...files);
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), types.map((type, index) =>
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), adoptedTypes.map((type, index) =>
     files[index] + ': ' + type[0].toUpperCase() + type.slice(1) + ' structure check passed.'));
 });
 
@@ -345,4 +350,103 @@ test('requires a textual Play description and permits optional voice', t => {
 test('requires a description in the Play reference YAML example', () => {
   const reference = readFileSync(new URL('../references/play.md', import.meta.url), 'utf8');
   assert.throws(() => readContract(reference.replace(/^description:.*\r?\n/mu, ''), 'play'), /needs title, type and description/u);
+});
+
+test('automatically checks all nine types in both line endings in one batch', t => {
+  const cwd = workspace(t);
+  const cases = types.flatMap(type => [
+    { type, file: type + '-lf.md', source: fixture(type) },
+    { type, file: type + '-crlf.md', source: fixture(type).replaceAll('\n', '\r\n') },
+  ]);
+  for (const { file, source } of cases) writeFileSync(join(cwd, file), source);
+  const result = run(cwd, ...cases.map(({ file }) => file));
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), cases.map(({ file, type }) =>
+    file + ': ' + type[0].toUpperCase() + type.slice(1) + ' structure check passed.'));
+});
+
+for (const type of addedTypes) {
+  test('requires valid metadata for ' + type + ' in both CLI modes', t => {
+    const cwd = workspace(t);
+    const valid = fixture(type);
+    const cases = [
+      ['missing-title.md', valid.replace('title: Sample object\n', ''), '1: Add required YAML metadata "title".'],
+      ['blank-title.md', valid.replace('Sample object', '" "'), '2: Set YAML metadata "title" to non-empty text.'],
+      ['missing-type.md', valid.replace('type: ' + type + '\n', ''), '1: Add required YAML metadata "type".'],
+      ['invalid-type.md', valid.replace('type: ' + type, 'type: [other]'), '3: Set YAML metadata "type" to non-empty text.'],
+    ] as const;
+    for (const [file, source] of cases) writeFileSync(join(cwd, file), source);
+    const automatic = run(cwd, ...cases.map(([file]) => file));
+    assert.equal(automatic.status, 1, automatic.stderr);
+    assert.equal(automatic.stdout, '');
+    assert.deepEqual(automatic.stderr.trim().split(/\r?\n/u), cases.map(([file, , diagnostic]) =>
+      file + ':' + diagnostic));
+
+    writeFileSync(join(cwd, 'other.md'), valid.replace('type: ' + type, 'type: persona'));
+    const explicit = run(cwd, '--type', type, ...cases.map(([file]) => file), 'other.md');
+    assert.equal(explicit.status, 1, explicit.stderr);
+    assert.equal(explicit.stdout, '');
+    assert.deepEqual(explicit.stderr.trim().split(/\r?\n/u), [
+      ...cases.map(([file, , diagnostic]) => file + ':' + diagnostic),
+      'other.md:3: Set YAML metadata "type" to "' + type + '".',
+    ]);
+  });
+
+  test('rejects missing, empty, duplicate and out-of-order ' + type + ' sections', t => {
+    const cwd = workspace(t);
+    const source = fixture(type);
+    const [first, second] = contracts[type];
+    const content = (name: string) => '## ' + name + '\n\nSample content.\n\n';
+    const cases = [
+      ['missing.md', source.replace(content(first), ''), 'Add the required "## ' + first + '" section in template order.'],
+      ['empty.md', source.replace(content(first), '## ' + first + '\n\n<!-- placeholder -->\n\n'), 'Add content under "## ' + first + '".'],
+      ['duplicate.md', source + content(first), 'Keep only one "## ' + first + '" section.'],
+      ['out-of-order.md', source.replace(content(first) + content(second), content(second) + content(first)),
+        'Move "## ' + first + '" before "## ' + second + '".'],
+    ] as const;
+    for (const [file, invalid] of cases) writeFileSync(join(cwd, file), invalid);
+    const result = run(cwd, ...cases.map(([file]) => file));
+    assert.equal(result.status, 1, result.stderr);
+    assert.equal(result.stdout, '');
+    const diagnostics = result.stderr.trim().split(/\r?\n/u);
+    assert.equal(diagnostics.length, cases.length);
+    for (const [index, [file, , diagnostic]] of cases.entries()) {
+      assert.ok(diagnostics[index].startsWith(file + ':'), result.stderr);
+      assert.ok(diagnostics[index].endsWith(': ' + diagnostic), result.stderr);
+    }
+  });
+}
+
+test('keeps Process Effect and Pitch Echo distinct', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'historical-process.md'), fixture('process').replace('## Effect', '## Echo'));
+  writeFileSync(join(cwd, 'incorrect-pitch.md'), fixture('pitch').replace('## Echo', '## Effect'));
+  const result = run(cwd, 'historical-process.md', 'incorrect-pitch.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.equal(result.stdout, '');
+  assert.match(result.stderr, /historical-process\.md:\d+: Unexpected level-two heading "## Echo"/u);
+  assert.match(result.stderr, /historical-process\.md:\d+: Add the required "## Effect"/u);
+  assert.match(result.stderr, /incorrect-pitch\.md:\d+: Unexpected level-two heading "## Effect"/u);
+  assert.match(result.stderr, /incorrect-pitch\.md:\d+: Add the required "## Echo"/u);
+});
+
+test('keeps Position Obligations and Plan Orders distinct', t => {
+  const cwd = workspace(t);
+  const position = fixture('position');
+  const plan = fixture('plan');
+  writeFileSync(join(cwd, 'position.md'), position);
+  writeFileSync(join(cwd, 'plan.md'), plan);
+  writeFileSync(join(cwd, 'legacy-position.md'), position.replace('## Obligations', '## Orders'));
+  writeFileSync(join(cwd, 'incorrect-plan.md'), plan.replace('## Orders', '## Obligations'));
+  const result = run(cwd, 'legacy-position.md', 'incorrect-plan.md', 'position.md', 'plan.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /legacy-position\.md:\d+: Unexpected level-two heading "## Orders"/u);
+  assert.match(result.stderr, /legacy-position\.md:\d+: Add the required "## Obligations"/u);
+  assert.match(result.stderr, /incorrect-plan\.md:\d+: Unexpected level-two heading "## Obligations"/u);
+  assert.match(result.stderr, /incorrect-plan\.md:\d+: Add the required "## Orders"/u);
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), [
+    'position.md: Position structure check passed.',
+    'plan.md: Plan structure check passed.',
+  ]);
 });

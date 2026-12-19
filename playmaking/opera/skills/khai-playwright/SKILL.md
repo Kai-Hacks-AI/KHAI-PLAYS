@@ -14,18 +14,22 @@ Author the Play from its brief and available material. A House is optional. When
 
 Use the brief to choose the authoring route.
 
-- For original work, generate the Personas, Places, Pieces, actions, situations, and other material that give the Play its possibilities.
+- For original work, develop the playable possibilities of the brief. Choose which material merits its own object from the full set of references below.
 - For source-based work, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use the Dramaturg’s assessment of what the evidence supports and what can be reused. When working independently, use the sources and evidence at hand, distinguish what you inspected from indirect accounts, and surface gaps before treating the inventory as complete.
 
 Map the available theatrical material to KHAI objects, including possibilities you may leave unused. For source-based work, use the [Sourcebook](references/sourcebook.md) to connect the objects to source passages and explain the mapping. Keep added or inferred material identifiable.
 
-Build the Play and Plot files from this inventory. Make the full authored Play available to the Director with the linked objects it needs. When a Director commissions authored material or Sourcebook documentation for a Production, record the Director’s staging rationale with them and keep the documents with that work.
+Build the Play from this inventory and link the material the telling needs. Make the full authored Play available to the Director with the linked objects it needs. When a Director commissions authored material or Sourcebook documentation for a Production, record the Director’s staging rationale with them and keep the documents with that work.
 
 ## Choose the material
 
 Start with the Human’s intended change. Reuse the authored objects that already serve it. Create or revise only the objects the brief calls for.
 
-Use [Choosing material](references/choosing-material.md) to decide which references apply and how their objects fit together.
+Use [Choosing material](references/choosing-material.md) to decide what needs a separate file and how the objects fit together. Choose by what the material contributes in play. A commission can use any combination the work needs.
+
+- [Persona · TO PAST](references/persona.md) for a character’s identity, [Position · TO HOLD](references/position.md) for standing, [Place · TO SHOW](references/place.md) for the environment, and [Piece · TO PLAY](references/piece.md) for material interaction.
+- [Process · TO IDLE](references/process.md) for change, [Plot · TO CAST](references/plot.md) for dramatic forces, [Plan · TO DOIT](references/plan.md) for intent, and [Pitch · TO TUNE](references/pitch.md) for expression.
+- [Play · ENACTS](references/play.md) for the composition that casts and connects the material.
 
 ## Author a Pattern and its host connection
 
@@ -39,22 +43,17 @@ Keep facts and times precise where a choice, consequence, or handoff depends on 
 
 ## Deliver the work
 
-For a whole Play, deliver the linked set of authored files. The Play file (`play.md`) gives the reader an entry point into the work. Link the appropriate Promptbook when the brief specifies one. The Director owns both Promptbooks for their Production. For a House commission, the Director prepares the Performance Promptbook under the Impresario’s commission. Include the Plots and other authored objects the brief needs. Use any applicable reference as many times as needed, and link to existing files where they already serve the Play.
+For a whole Play, deliver the linked set of authored files. The Play file (`play.md`) gives the reader an entry point into the work. Link the appropriate Promptbook when the brief specifies one. The Director owns both Promptbooks for their Production. For a House commission, the Director prepares the Performance Promptbook under the Impresario’s commission. Include the authored objects the brief needs. Use any applicable reference as many times as needed, and link to existing files where they already serve the Play.
 
 Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
 
-Before handing off new or revised objects, follow the applicable reference. Its headings and metadata define the structure.
-
-- [Persona · TO PAST](references/persona.md), [Place · TO SHOW](references/place.md), and [Piece · TO PLAY](references/piece.md).
-- [Plot · TO CAST](references/plot.md), [Plan · TO DOIT](references/plan.md), and [Play · ENACTS](references/play.md).
-
-Give each of these files a non-empty YAML `title` and its literal `type` (`persona`, `place`, `piece`, `plot`, `plan`, or `play`). A Play also needs a one-sentence English `description`. Its `voice` field is optional and applies to its prose. Add any missing required metadata when revising an older file to the current contract.
+Before handing off new or revised objects, follow each selected reference for its ordered headings and metadata. Give each file a non-empty YAML `title` and the literal `type` from its reference. A Play also needs a one-sentence English `description`. Its optional `voice` applies to its prose. Add any missing required metadata when revising an older file to the current contract.
 
 Run the shared [object checker](scripts/check-object.ts) from this Skill directory with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file's YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.
 
 ```sh
 npm ci --ignore-scripts
-node scripts/check-object.ts /path/to/persona.md /path/to/place.md /path/to/piece.md /path/to/plot.md /path/to/plan.md /path/to/play.md
+node scripts/check-object.ts /path/to/first-object.md /path/to/second-object.md
 node scripts/check-object.ts --type plan /path/to/plan.md
 ```
 
