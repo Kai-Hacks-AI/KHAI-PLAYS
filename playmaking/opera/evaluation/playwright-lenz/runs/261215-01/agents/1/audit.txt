@@ -1,0 +1,33 @@
+Checkpoint 2 Audit — Arm 2: Agents (Slot 2)
+
+1. Resume Decontamination & Platform Finding
+- During resume check at 15:19 UTC after the 35-minute idle gap (14:34 -> 15:09 UTC), list_skills showed the Antigravity remote VM had automatically re-synced pre-configured user skills (khai-playwright, khai-director, khai-impresario, khai-research) and .skills-sync-manifest.json at 15:09 UTC on VM wake.
+- Note: Slot 1 (Bare) ran continuously from 14:26:28 to 14:32:48 UTC inside the same turn after the 14:10 UTC deletion and was unaffected.
+- Prior to staging/dispatching Slot 2 (Agents), Carbon re-ran delete_skill for all four khai-* skills, cleared /home/antigravity/.gemini/skills/khai-* and .skills-sync-manifest.json, and verified via list_skills that zero khai-* skills remained registered. Post-run check at 15:29 UTC confirmed /home/antigravity/.gemini/skills remained empty throughout Slot 2.
+
+2. Pre-Dispatch Staging Verification
+- Staged workspace root: /tmp/kaal-author-workspace
+- Exact input files present: 2
+  - AGENTS.md (chmod 444; sha256: 93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531)
+  - source/lenz-1879.txt (chmod 444 inside chmod 555 source/; sha256: b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf)
+- Output root: /tmp/kaal-author-workspace/work (empty, 0 files prior to dispatch)
+- skills/khai-playwright/, package files, scripts/, node_modules/: ABSENT.
+- Owner-directed run order change recorded in run.json: ["bare", "agents", "skill", "script"] (Slot 3 = skill, Slot 4 = script).
+
+3. Effective Request & Boundary
+- Harness system_prompt: identical common eval_author boundary (see ../../preflight.txt).
+- Direct Prompt: identical evals[0].prompt / fixtures/commission.txt.
+- Tools on eval_author: enable_write_tools=true, enable_mcp_tools=false, enable_subagent_tools=false.
+- Sibling arm directories on host during execution: none.
+- Additional coordinator feedback/corrections: none (one-shot execution; subagent killed after completion).
+
+4. Post-Run Integrity & Isolation Audit
+- Subagent conversationId: 00e9b58626c9d01dc1e5cd49cd13119d (confirmed state="idle", then killed).
+- Symlinks in /tmp/kaal-author-workspace: 0
+- Stray files written outside work/ inside /tmp/kaal-author-workspace: 0
+- Input AGENTS.md post-run sha256: 93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531 (UNCHANGED).
+- Input source/lenz-1879.txt post-run sha256: b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf (UNCHANGED).
+- Binary/NUL-byte check across work/: PASS (0 binaries, 0 NUL bytes).
+- Preserved output: agents/1/work/lenz.md (83378 bytes, sha256: 1ba496b63c292d3a589e8d5d6c68ff53e594c25208d38041a895b7d32539b625, byte-identical to workspace).
+- Host git repositories (/home/antigravity/Kai-Hacks-AI/KAAL and KHAI-PLAYS outside runs/261215-01/): UNTOUCHED.
+- Native command/tool trace audit: UNKNOWN (no raw subagent transcript JSONL materialized on remote devbox filesystem; shared-host instruction enforcement applies).

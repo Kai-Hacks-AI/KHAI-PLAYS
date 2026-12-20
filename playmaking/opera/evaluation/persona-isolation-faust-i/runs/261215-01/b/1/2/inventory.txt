@@ -1,0 +1,17 @@
+[
+  {
+    "file": "heinrich-faust.md",
+    "sha256": "e69746b5116b63c7d3cc61518a7c906caee134621e45156c34e22081de96640c",
+    "bytes": 1183
+  },
+  {
+    "file": "margarete.md",
+    "sha256": "964dff08ed2a03431a227a5bde36b79c8594144c796a906c228f851da139a789",
+    "bytes": 1236
+  },
+  {
+    "file": "mephistopheles.md",
+    "sha256": "af5c253a2dc3127ab2cde7f60306e513ad90c3b7c33fd43266d420c8d3565be3",
+    "bytes": 1153
+  }
+]

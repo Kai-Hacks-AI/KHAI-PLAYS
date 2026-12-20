@@ -1,0 +1,15 @@
+{
+  "session": "be80d1be805ec9a2b26ff30a4cdc100c",
+  "arm": "bare",
+  "slot": 1,
+  "startUtc": "2026-12-15T14:26:28.998603+00:00",
+  "endUtc": "2026-12-15T14:32:48.197297+00:00",
+  "durationSeconds": 379.2,
+  "provenance": "Coordinator elapsed time from immediately prior to dispatch through immediately after subagent completion wakeup, including orchestrator dispatch/wakeup overhead.",
+  "orchestrator": "Orchestrator (Carbon)",
+  "subagentModelRequest": "inherit",
+  "resolvedModel": "UNKNOWN",
+  "reasoning": "UNKNOWN",
+  "modelRevision": null,
+  "tokens": null
+}

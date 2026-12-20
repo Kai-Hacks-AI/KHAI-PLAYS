@@ -1,0 +1,27 @@
+{
+  "source": "A Name on the Door",
+  "target": "live",
+  "message": "m08",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "*From the ramp, Neri can see the amber light through the pane. He comes back up one step.*\n\n**Neri:** Iona. My father’ll be by the shelter. Brown coat, if he’s still got it. Would you give him this?\n\n*He holds out the envelope. Iona takes it by one corner.*\n\n**Iona:** I’m meeting someone there. I can hand it to him before she comes.\n\n**Vale:** Both passengers, if you’re coming.\n\n*Neri looks down the ramp. Then he brings his other foot back over the sill.*\n\n**Neri:** Len. I can do the bend. You’ll go straight upstairs?\n\n**Len:** Straight up.\n\n**Neri:** If anyone asks, tell them where I am.\n\n*Iona slips the envelope into her coat. She lifts her suitcase over the sill. Vale watches until Iona has both feet on deck, then calls down the ramp.*\n\n**Vale:** Away.\n\n*The gate shuts. Neri stays on the ticket-room tiles. Len picks up the chalk and writes **NERI** on the bend line. His hand pauses where the chalk catches. He finishes the last stroke and puts the stub back.*\n\n*They go out by the street door. At the bakery Len takes the side stairs. Neri goes on a few paces to the covered bend. Rain has got under the glass of the old sign.*\n\n**A voice from lower row:** The school?\n\n*Neri steps out where they can see him.*\n\n**Neri:** Up here. By the bakery. I’ll show you the stairs.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m08",
+          "span": "*From the ramp, Neri can see the amber light through the pane. He comes back up one step.*\n\n**Neri:** Iona. My father’ll be by the shelter. Brown coat, if he’s still got it. Would you give him this?\n\n*He holds out the envelope. Iona takes it by one corner.*\n\n**Iona:** I’m meeting someone there. I can hand it to him before she comes.\n\n**Vale:** Both passengers, if you’re coming.\n\n*Neri looks down the ramp. Then he brings his other foot back over the sill.*\n\n**Neri:** Len. I can do the bend. You’ll go straight upstairs?\n\n**Len:** Straight up.\n\n**Neri:** If anyone asks, tell them where I am.\n\n*Iona slips the envelope into her coat. She lifts her suitcase over the sill. Vale watches until Iona has both feet on deck, then calls down the ramp.*\n\n**Vale:** Away.\n\n*The gate shuts. Neri stays on the ticket-room tiles. Len picks up the chalk and writes **NERI** on the bend line. His hand pauses where the chalk catches. He finishes the last stroke and puts the stub back.*\n\n*They go out by the street door. At the bakery Len takes the side stairs. Neri goes on a few paces to the covered bend. Rain has got under the glass of the old sign.*\n\n**A voice from lower row:** The school?\n\n*Neri steps out where they can see him.*\n\n**Neri:** Up here. By the bakery. I’ll show you the stairs."
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m08",
+      "span": "My father’ll be by the shelter. Brown coat, if he’s still got it.",
+      "concern": "The Performer first establishes the shelter as Emil’s expected location and the brown coat as a possible identifying detail here. Both details guide the proposed handoff.",
+      "treatment": "Kept both details as Neri gives them, including his uncertainty about the coat."
+    }
+  ]
+}

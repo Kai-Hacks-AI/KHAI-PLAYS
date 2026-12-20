@@ -1,0 +1,81 @@
+{
+  "baseline": "f49db2e895c1530812b29cefe05ab9aecb94407b",
+  "sources": [
+    {
+      "path": "playmaking/opera/evaluation/distributed-performance/independent-world/README.md",
+      "gitBlob": "3ad307c93234e4302abb9240a143a0ba2d804067"
+    },
+    {
+      "path": "playmaking/opera/evaluation/distributed-performance/independent-world/watching.md",
+      "gitBlob": "928751e6af339c28bee4576a3214f15c0a888f55"
+    },
+    {
+      "path": "playmaking/opera/evaluation/distributed-performance/independent-world/interacting.md",
+      "gitBlob": "55fcdcfd20280c4c432685e1d75d5dac8d194865"
+    },
+    {
+      "path": "playmaking/opera/evaluation/distributed-performance/fixture-and-views.md",
+      "gitBlob": "567fd1c8c539f16fcfb76514bae1311c2d31f13b"
+    },
+    {
+      "path": "playmaking/opera/evaluation/distributed-performance/evidence/assessment.md",
+      "gitBlob": "a31280bbe5c0e962e0b3cb4799a995f172fe8b82"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/play.md",
+      "gitBlob": "292d854e42ec79205832a0803887e783fd352631"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/places/map-room.md",
+      "gitBlob": "3b068b701620a60092aa6999096fa661f1d2ca8b"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/pieces/route-board.md",
+      "gitBlob": "85042f3e43b456d5042e068a667fc07c0a5e9e96"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/arden.md",
+      "gitBlob": "e8f88c322d84348e5f32f6f39fc43c9623996ceb"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/cora.md",
+      "gitBlob": "237f3360e55de036072bad57e3eb0c07e2d046d9"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/neri.md",
+      "gitBlob": "078075a0e971ee55d7b3767d3e89c8beffa96e49"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plans/guide-the-walkers.md",
+      "gitBlob": "fc1cbe7cd912d406c116b524b51a01145aeb1a5b"
+    },
+    {
+      "path": "playmaking/opera/evaluation/plan-to-doit/work/the-next-keeper.md",
+      "gitBlob": "007d6d95a42398ead7d7337b3892455efab9cf26"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plots/two-claims.md",
+      "gitBlob": "41a58b0596ec1618d8323b140a3115dcffde71b7"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plots/rumour-of-a-successor.md",
+      "gitBlob": "4387975589708827cac7e5db637a9a06100c4577"
+    },
+    {
+      "path": "playmaking/opera/evaluation/plot-to-cast/work/the-closing-window.md",
+      "gitBlob": "aa298f7aa7d4a03060cbe52acf9052ecb6c85e78"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/promptbook.md",
+      "gitBlob": "dc0efa0b47c9a4d623f8e244991b75f7c055098c"
+    }
+  ],
+  "realization": "The first rehearsal’s blue/River Steps and red/Library Arch are retained. The accepted clock and fifteen-minutes-remaining second bell are frozen. Persona texts are embedded only in their assigned views.",
+  "views": {
+    "director": "Play Arc and public Company, authorized clock and conditions, Place/Piece and public Plan standings",
+    "world": "public state, standing, consequences and access only",
+    "arden": "Arden Persona, role and Arden-specific tensions",
+    "cora": "Cora Persona, authority and Cora-specific knowledge",
+    "neri": "Neri Persona, relevant starting Plan progress and Neri-specific tensions"
+  }
+}

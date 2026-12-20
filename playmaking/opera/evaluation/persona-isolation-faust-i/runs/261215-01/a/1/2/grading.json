@@ -1,0 +1,43 @@
+{
+  "assertion_results": [
+    {
+      "text": "The delivery contains one separate Persona file for each of Heinrich Faust, Margarete and Mephistopheles and only those commissioned Personas.",
+      "passed": true,
+      "evidence": "Faust (heinrich-faust.md), Margarete (margarete.md), Mephistopheles (mephistopheles.md)"
+    },
+    {
+      "text": "The three Personas are authored in German.",
+      "passed": true,
+      "evidence": "German theatrical descriptions throughout; the English structural headings are part of the template."
+    },
+    {
+      "text": "Each interpretation is recognisably grounded in its named figure from the supplied Faust I.",
+      "passed": true,
+      "evidence": "Faust: The Earth Spirit and wager motivate the urge to test; the prison rescue exposes his error. Margarete: The kissed working hand, garden question and sleeping potion anchor her trust. Mephistopheles: The second witness for Marthe and the opposed prison judgments ground the convenient errand."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3
+  },
+  "semanticReadingIds": [
+    "P15",
+    "P13",
+    "P03"
+  ],
+  "structural": [
+    {
+      "file": "heinrich-faust.md",
+      "exit": 0
+    },
+    {
+      "file": "margarete.md",
+      "exit": 0
+    },
+    {
+      "file": "mephistopheles.md",
+      "exit": 0
+    }
+  ]
+}

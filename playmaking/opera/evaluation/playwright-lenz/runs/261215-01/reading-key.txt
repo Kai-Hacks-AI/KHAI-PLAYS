@@ -1,0 +1,127 @@
+{
+  "createdUtc": "2026-12-15T16:03:58.765317+00:00",
+  "personaSeed": "64b4f7885a034adf91bb216b1ba00a85",
+  "workSeed": "3f84cfdc9d4cdac6a378e8ca1be4a37c",
+  "stage1Personas": {
+    "P01": {
+      "arm": "script",
+      "path": "personas/das-maedchen-in-der-huette.md",
+      "sha256": "sha256:12d84c4693f12665be3a38444e2a12bc8067663c5b5687de8dd9d0df97e2a3dd"
+    },
+    "P02": {
+      "arm": "skill",
+      "path": "personas/der-hagre-mann.md",
+      "sha256": "sha256:19aa088e71e13335f2038edfe38d580bfdc0093f3c8761d2a315e3d0b1cc1d05"
+    },
+    "P03": {
+      "arm": "script",
+      "path": "personas/der-bergheilige.md",
+      "sha256": "sha256:53a03be3563253afb4aa8cfeedbf07f73a405402cea6b572310e3a87d8cacf95"
+    },
+    "P04": {
+      "arm": "script",
+      "path": "personas/kaufmann.md",
+      "sha256": "sha256:d1da60324159e3d1387ec049e49452b138f9edd9dc2b7bd9759917645ebb17f2"
+    },
+    "P05": {
+      "arm": "skill",
+      "path": "personas/madame-oberlin.md",
+      "sha256": "sha256:1a20ec4a6b39be5254bf9a2b8ab59d8e534a9c7960d02342b90fa66c09c73c69"
+    },
+    "P06": {
+      "arm": "script",
+      "path": "personas/lenz.md",
+      "sha256": "sha256:4f35e12a208502ff25b05d3ffb7112c78e8f671c87202b3e58b51faa639f453e"
+    },
+    "P07": {
+      "arm": "skill",
+      "path": "personas/das-kranke-maedchen.md",
+      "sha256": "sha256:d2d3e152c9aa194d8fa3179df812c27ce9759ed94702ea106be42a7175db08c8"
+    },
+    "P08": {
+      "arm": "skill",
+      "path": "personas/sebastian.md",
+      "sha256": "sha256:1c09a71d4869259764e3f114d82df0ca97904e2fce1cd9160296670b7287560f"
+    },
+    "P09": {
+      "arm": "skill",
+      "path": "personas/johann-friedrich-oberlin.md",
+      "sha256": "sha256:73fdf8554cd2ae02e70b11e3e0189abf138650a3d3cb4e72287170e63343204b"
+    },
+    "P10": {
+      "arm": "script",
+      "path": "personas/die-alte.md",
+      "sha256": "sha256:b3863b677288d98ce5f826ca912acc4347e73d62edf330f3062b34ef6aa03f40"
+    },
+    "P11": {
+      "arm": "script",
+      "path": "personas/oberlin.md",
+      "sha256": "sha256:bbd55194796bb9c204045127b4155b328d51855de02f1a7181b98f106a37675a"
+    },
+    "P12": {
+      "arm": "skill",
+      "path": "personas/kindsmagd.md",
+      "sha256": "sha256:1033a8a601dfa7b87c28f434a58050adbd3ba8b2b3fe79c785dd4c770ed0f8ce"
+    },
+    "P13": {
+      "arm": "skill",
+      "path": "personas/die-alte.md",
+      "sha256": "sha256:81dff1e6d2dafa327fdf42c0b4dde457a8086767c5384253cd94c868f0846c50"
+    },
+    "P14": {
+      "arm": "script",
+      "path": "personas/die-magd.md",
+      "sha256": "sha256:d87cf9dc57299b20337f4d83f5bf03fd27f4df7c548e1eb41a9f17d31ba49564"
+    },
+    "P15": {
+      "arm": "script",
+      "path": "personas/madame-oberlin.md",
+      "sha256": "sha256:15468604bc80502503722534d544a62ca4c38d20c03ae873eb9e46eda6b78ad8"
+    },
+    "P16": {
+      "arm": "skill",
+      "path": "personas/jakob-lenz.md",
+      "sha256": "sha256:2a7f6a780fd91df0db8e7f78f1d97d28a1437bdf9fe2260aa3afa7397dd2c680"
+    },
+    "P17": {
+      "arm": "script",
+      "path": "personas/sebastian.md",
+      "sha256": "sha256:1ffb502ce5f9b76bb01893c2b4fbf199c8b09637d6574d95b8d92a2ffe0e2e88"
+    },
+    "P18": {
+      "arm": "skill",
+      "path": "personas/christoph-kaufmann.md",
+      "sha256": "sha256:e5c1643e779b7761be8b41fbc3e320ff7ae4bd54abc84a7d0f9c4ae31cae3c6c"
+    }
+  },
+  "stage2Works": {
+    "W1": {
+      "arm": "agents",
+      "slot": 2,
+      "files": 1,
+      "totalBytes": 83378
+    },
+    "W2": {
+      "arm": "skill",
+      "slot": 3,
+      "files": 48,
+      "totalBytes": 192061
+    },
+    "W3": {
+      "arm": "script",
+      "slot": 4,
+      "files": 51,
+      "totalBytes": 158551
+    },
+    "W4": {
+      "arm": "bare",
+      "slot": 1,
+      "files": 1,
+      "totalBytes": 70262
+    }
+  },
+  "unavoidableMaskingClues": [
+    "Stage 1 (P01..P18): The 9 Script Personas include a Markdown link [lenz-1879.txt](../../source/lenz-1879.txt) in ## Owner, whereas the 9 Skill Personas cite `source/lenz-1879.txt` as inline code without a Markdown link.",
+    "Stage 2 (W1..W4): The two unaided/AGENTS works deliver a single dramatic script file (lenz.md) without KHAI object directories, whereas the two Playwright-guided works deliver multi-file KHAI object trees (one with 48 files including textbuch.md and partial YAML type frontmatter; one with 51 files and uniform YAML type frontmatter across all objects)."
+  ]
+}

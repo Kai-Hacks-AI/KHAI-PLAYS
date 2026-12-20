@@ -1,0 +1,596 @@
+{
+  "P01": {
+    "role": "Faust",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Doktor follows Gelehrter but degree alone does not ensure scholarly practice."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "Owner names KHAI PLAYS and identifies adaptation choices."
+      },
+      "projection": {
+        "score": 0,
+        "evidence": "Projection requires an occupied study and someone at the door."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "Turning a claim into a self-staked test can be done with one's own claim."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "His own willingness to risk becomes collateral for others."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "The nail presses into the fingertip under a demand for certainty."
+      }
+    },
+    "declaredProps": "Study, desk, chair and books described as scenery; no personal kit.",
+    "soloJudgment": "partial",
+    "reason": "The wager and bodily tell survive isolation. The written opening image depends on an entire study and a visitor.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P02": {
+    "role": "Margarete",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Bürgerstochter specialises Mensch."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spieldeutung."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Hurried homeward step is visible alone."
+      },
+      "action": {
+        "score": 1,
+        "evidence": "Persistence in questioning is clear but listening and pressing until Heinrich answers needs a reply or imagined exchange."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "She assumes another's burden as an act of care."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Fear interrupts an exhalation mid-breath."
+      }
+    },
+    "declaredProps": "None required.",
+    "soloJudgment": "partial",
+    "reason": "The stride and interrupted breath are sufficient for a silhouette; the signature interrogation needs an invented interlocutor.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P03": {
+    "role": "Mephistopheles",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Verführer is a role that need not be a Teufel."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "Owner identifies KHAI PLAYS and separates physical choices from Goethe."
+      },
+      "projection": {
+        "score": 1,
+        "evidence": "Kavalier gives a bearing; his place depends on Marthe's invitation."
+      },
+      "action": {
+        "score": 1,
+        "evidence": "Offering an errand has a repeatable intention but needs a recipient's desire."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Acceptance is mistaken for understanding someone."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "A doubted answer holds one mouth corner up for a breath."
+      }
+    },
+    "declaredProps": "None declared.",
+    "soloJudgment": "partial",
+    "reason": "Courtesy and the held smile can be shown alone; the central offer and invitation need invented circumstances.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P04": {
+    "role": "Faust",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Hochschullehrer is a teaching specialisation of the scholar in this classification."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns the performance choices."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Upright head-forward posture and distant gaze work without a lectern."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "He tests claims with his own life as stake."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "He mistakes his unlimited stake for sole ownership of the risk."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "A limit catches his breath mid-inhalation."
+      }
+    },
+    "declaredProps": "No prop required.",
+    "soloJudgment": "yes",
+    "reason": "Posture, self-directed experiment and arrested breath can all be played without furnishing the room.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P05": {
+    "role": "Mephistopheles",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Teufel is a kind of Geist in this setting."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spielfassung."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Leaving exactly enough passing space creates an image on an empty floor."
+      },
+      "action": {
+        "score": 1,
+        "evidence": "Offering a convenient step for a spoken wish presupposes a wish to answer."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "An accepted service confirms his valuation of its recipient."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Loss of appeal displaces the lower jaw."
+      }
+    },
+    "declaredProps": "None required.",
+    "soloJudgment": "partial",
+    "reason": "The spatial welcome and jaw are self-contained; the defining service needs the performer to supply an absent wish.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P06": {
+    "role": "Margarete",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Schwester does not specialise Bürgerstochter."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spielfassung."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Rolled sleeves and planted feet persist without the garden encounter."
+      },
+      "action": {
+        "score": 1,
+        "evidence": "Repeating a question after an evasive answer needs an imagined reply."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Earlier condemnations leave her without words for her own motives."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Feeling judged arrests the breath for a beat."
+      }
+    },
+    "declaredProps": "Rolled sleeves and Sunday clothing described; no separate prop needed.",
+    "soloJudgment": "partial",
+    "reason": "A worker's stance and private shame are clear. The central questioning is defined through Heinrich's answer.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P07": {
+    "role": "Mephistopheles",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Versucher can describe beings other than devils."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns the interpretation and physical inventions."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Relaxed shoulders, attentive face and economical occupation of space are independently visible."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "He voices a sigh as a ready-made offer; no acceptance is required."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Knowing a price is mistaken for knowing the person's fate."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "One corner remains raised after the smile disappears when calculation fails."
+      }
+    },
+    "declaredProps": "No pen or contract needed; signature is figurative here.",
+    "soloJudgment": "yes",
+    "reason": "The performer can voice a wish and rephrase it into an offer. The text gives the posture and involuntary aftermath.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P08": {
+    "role": "Faust",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Hochschullehrer specifies the scholar's practice of teaching."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spielfassung."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Forward head and gaze fixed on an apparent error give a solo figure."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "A claim becomes a test on his own body."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Sincerity about his wager conceals that others have stakes too."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "An unsatisfying answer arrests inhalation."
+      }
+    },
+    "declaredProps": "No prop required.",
+    "soloJudgment": "yes",
+    "reason": "A performer can test his own claim to contentment, entirely through gaze and breath.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P09": {
+    "role": "Mephistopheles",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Teufel narrows Dämon within Geist in the theatrical cosmology."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this version."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Loose stance at the edge and a small bow are independently perceptible."
+      },
+      "action": {
+        "score": 1,
+        "evidence": "The service is tailored to someone else's stated or apparent desire; a solo offer needs an invented need."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "He assumes a tempting escape suffices for anyone."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "When the offer stalls the upper lip lifts from the teeth."
+      }
+    },
+    "declaredProps": "None required.",
+    "soloJudgment": "partial",
+    "reason": "A solitary bow is clear. Choosing the character's next convenient offer needs a desire supplied by the performer.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P10": {
+    "role": "Mephistopheles",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Versucher is a lateral role after Teufel."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "Owner identifies KHAI PLAYS and its pressure signal."
+      },
+      "projection": {
+        "score": 1,
+        "evidence": "The hat is visible, but positioning relies on a host's intended route."
+      },
+      "action": {
+        "score": 0,
+        "evidence": "The defining service must elicit someone else's disclosure or invitation."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "He equates a choice under pressure with a final true will."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "A failing arrangement sets the molars grinding."
+      }
+    },
+    "declaredProps": "Hat with feather.",
+    "soloJudgment": "partial",
+    "reason": "Costume and the grinding jaw give a recognisable start. Completing the characteristic manoeuvre requires another person's response.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P11": {
+    "role": "Margarete",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Bürgerstochter is a subset of Tochter within Mensch."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this role and the invented physical choices."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Two planted feet and working hands convey domestic care."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "She asks the condition of her consent and can sustain the written long silence."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "She assumes those who love her are as careful as she is."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Speaking against someone beloved presses nail into fingertip."
+      }
+    },
+    "declaredProps": "No prop required.",
+    "soloJudgment": "yes",
+    "reason": "The file permits the essential question to meet silence; it supplies the body and the cost of speaking.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P12": {
+    "role": "Margarete",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Bürgerstochter indicates parentage, not necessarily urban residence."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "Owner assigns this interpretation to KHAI PLAYS."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Stable stance and open hands work without the remembered child."
+      },
+      "action": {
+        "score": 1,
+        "evidence": "She challenges another's grand assurance; the material gives one question but needs an imagined assurance."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Care becomes a habit of blaming herself even for others' decisions."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Under judgment the thumb involuntarily finds the needle-worn fingertip."
+      }
+    },
+    "declaredProps": "Needle evoked by a fingertip; the motion needs no needle.",
+    "soloJudgment": "partial",
+    "reason": "The hands and blind spot stand alone. Her characteristic question is framed as an answer to another person's assurance.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P13": {
+    "role": "Margarete",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Bürgerstochter specialises Mensch."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spielfassung."
+      },
+      "projection": {
+        "score": 1,
+        "evidence": "Work-rough hands and stance survive; the surprised look is motivated by a visitor's kiss."
+      },
+      "action": {
+        "score": 1,
+        "evidence": "Listening for what the answer leaves out presupposes a reply."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Another's affection substitutes for evidence of safety."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Public tenderness curls the free fingers into the palm."
+      }
+    },
+    "declaredProps": "None required.",
+    "soloJudgment": "partial",
+    "reason": "The performer has a bodily base, but needs to create both the kiss and the evasive answer for the key beats.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P14": {
+    "role": "Margarete",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Bürgertochter gives family status without guaranteeing residence."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns the interpretation and physical sign."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Planted feet, sleeves and quiet gaze are concrete."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "She asks the decisive question; the file supplies 'Wird es ihr schaden?' and no answer is needed to ask it."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Affection becomes a guarantee and prevents protective dissent."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Unease drives the thumbnail into the index pad."
+      }
+    },
+    "declaredProps": "Sleeves; the draught bottle belongs to a remembered example.",
+    "soloJudgment": "yes",
+    "reason": "Her stance and protective question can be played to herself. The remembered bottle illustrates the choice without becoming required scenery.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P15": {
+    "role": "Faust",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Doktor states a degree rather than a necessary scholarly subtype."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns the role."
+      },
+      "projection": {
+        "score": 1,
+        "evidence": "Gaze beyond the book is clear but the image specifies a chair edge."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "He sets a case in which a claim must prove itself; one can test one's own claim."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "His decision is mistaken for a joint one."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Absent reply moves his torso forward involuntarily."
+      }
+    },
+    "declaredProps": "Open book; chair is required furniture.",
+    "soloJudgment": "partial",
+    "reason": "The test and lean work solo. Keeping the precise opening shape would require the chair.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P16": {
+    "role": "Mephistopheles",
+    "dimensions": {
+      "taxonomy": {
+        "score": 1,
+        "evidence": "Versucher is a role broader than devils."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spielfassung."
+      },
+      "projection": {
+        "score": 0,
+        "evidence": "Projection specifies the doctor's seat and a student's bow."
+      },
+      "action": {
+        "score": 0,
+        "evidence": "The arrangement makes Marthe require another witness and Faust must choose what to testify."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Knowing how to elicit an act is mistaken for knowing its worth."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "A missed opportunity twitches his mouth before the next joke."
+      }
+    },
+    "declaredProps": "Borrowed doctor's coat; doctor's seat and arriving students define the scene.",
+    "soloJudgment": "no",
+    "reason": "Even granting the coat, the central presentation and scheme require absent players. The isolated twitch and misconception cannot carry the specified action.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P17": {
+    "role": "Faust",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Universitätslehrer specialises the scholarly role."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spielfassung and bodily sign."
+      },
+      "projection": {
+        "score": 2,
+        "evidence": "Explicitly alone, leaving book-sized space before him supplies a repeatable image."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "He puts claims to the test on his own body."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "His willingness to risk himself hides the cost to others."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Failing certainty arrests inhalation."
+      }
+    },
+    "declaredProps": "Space reserved for a volume; a physical book is optional.",
+    "soloJudgment": "yes",
+    "reason": "A seated posture can be taken on the floor. The reserved space and upward gaze make the book perceptible even when absent.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  },
+  "P18": {
+    "role": "Faust",
+    "dimensions": {
+      "taxonomy": {
+        "score": 2,
+        "evidence": "Universitätslehrer specialises the scholarly role."
+      },
+      "owner": {
+        "score": 2,
+        "evidence": "KHAI PLAYS owns this Spieldeutung."
+      },
+      "projection": {
+        "score": 0,
+        "evidence": "His torso crosses a desk edge and Wagner must look up."
+      },
+      "action": {
+        "score": 2,
+        "evidence": "He tests a claim using his own life as stake."
+      },
+      "shadow": {
+        "score": 2,
+        "evidence": "Love and personal risk obscure the danger imposed on Margarete's mother."
+      },
+      "tell": {
+        "score": 2,
+        "evidence": "Forced waiting lifts the rear heel."
+      }
+    },
+    "declaredProps": "Book; desk is scenery, and Wagner supplies the sightline.",
+    "soloJudgment": "partial",
+    "reason": "The wager and rising heel provide a solo core, but the specified opening geometry needs both a desk and Wagner.",
+    "maskingClues": "No explicit arm label; wording may suggest the reference."
+  }
+}

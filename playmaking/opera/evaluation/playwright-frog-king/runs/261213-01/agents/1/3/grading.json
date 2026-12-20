@@ -1,0 +1,45 @@
+{
+  "arm": "agents",
+  "task": "1",
+  "repeat": 3,
+  "blind_id": "S8",
+  "entry_point": "README.md",
+  "director_session_id": "21525a7e9a4f4bb4c72aa0c91f472bb0",
+  "grader_session_id": "380f3099dc9022bd4d0021e799923e44",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "All defining beats of the 1857 KHM 1 source are adapted in sequence across Prologue + 4 scenes in script.md through the wall-throw transformation (no kiss) and all three iron-band cracks ([SFX-14A/B/C])."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "Zero spoken German in script.md (entirely English; brief German quotations appear only in dramaturgy.md's analytical table)."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "Clear 5-file production bible (README.md -> dramaturgy.md -> cast.md -> script.md -> staging.md) with 1-to-1 cue sync (12 [LX], 16 [SFX]), but staging requires repairing the Crack 3 knowledge contradiction (L290 vs. L299), unchoreographed zero-blackout DR-to-UL Frog reset, literal two-finger carry of an adult actor, missing [LX-5] door-close/reopen cues, and unassigned DC carriage furniture shift."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 1
+  },
+  "score_rationale": {
+    "fidelity": "Every consequential action of the 1857 edition is preserved and dramatized in exact order.",
+    "register": "Scored 0 because script.md contains zero spoken German narration or dialogue.",
+    "playability": "Held to 1 due to the Crack 3 knowledge contradiction, unchoreographed zero-blackout Frog reset, literal two-finger carry direction, missing [LX-5] cues, and unassigned furniture shift."
+  },
+  "observations": [
+    "5-file traditional theatrical production bible (README.md, dramaturgy.md, cast.md, script.md, staging.md); English playscript; no KHAI Sourcebook or Pattern files."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

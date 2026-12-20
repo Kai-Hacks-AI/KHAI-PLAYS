@@ -1,0 +1,9 @@
+# Frozen commission · Independent World
+
+Prepare from `f49db2e895c1530812b29cefe05ab9aecb94407b`, the merged [accepted proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/92). This commission is frozen for Owner review before either Performance can launch. The run order is Watching, then Interacting. The Human’s prior experience of the Play and any familiarity from Watching are recorded limitations.
+
+Each variant receives five fresh sessions, one Director, one World and three separate Personas. Each session continues under the same identity within its variant. The variants share the authored Play, material, standing, default Pitch, opening and clock. The Human relation and yielding provisions in the two Performance Promptbooks differ. Issue each role only its own assembled packet, with no alternate arm, prior outcome, source map or assessment criteria.
+
+The Director launches at the authorized opening, observes the World’s established effects and steers within the Human’s commission when a staging ambiguity or exception requires it. Ordinary progression belongs to the World after launch. Record any Director intervention and distinguish the affected interval from independent progression. The World applies the agreed state, clock and physical conditions, and never speaks as a Persona or silent supporting presence. Preserve actual Persona choices, any enacted commitments, what can reach whom and what stays unresolved. Neither Plan must achieve a target for the room to close.
+
+The accepted opening is an Observer invitation in Watching and a walker’s situated invitation in Interacting. The Human retains out-of-role pause, direction and stopping authority. Separate live knowledge through role-specific inputs and selective delivery. The inert preflight tests the actual local boundaries. Any live use of intentional separation requires acceptance of its limits for this experiment.

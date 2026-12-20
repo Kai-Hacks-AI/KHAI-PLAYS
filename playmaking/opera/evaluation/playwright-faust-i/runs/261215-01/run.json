@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "definition": {
+    "guid": "8f4e3db7-46c1-4f91-a2d7-935b6f0e2c48",
+    "digest": "sha512-d1vOnVwVK0+n3k1fAldG5IDTkqyrzBXGX8GcxE/jsExEkIRkaC23arL6fxBnVn1aeulmo6dh61sUQkiHgkTuXA=="
+  },
+  "digests": {
+    "source": "sha256:fb3a425ac072f943280269d6e7da1dee2b475b92e7c6fe3d2062018af83f420f",
+    "skillManifest": "sha256:271a8d14e76237f528551d05fd069a0fe419e8f17697861d5ddcefcb807a6554",
+    "scriptManifest": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c",
+    "agentInstructions": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531"
+  },
+  "baseline": "0dcba35e04eb13a37a73324122270376f830cbc2",
+  "skillCommit": "4d9b9eff85d406db8ef42bf0ecc2a5c12aceb72a",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "backendRevision": null,
+  "runtime": "Codex Work Mode, fresh spawn_agent sessions with fork_turns=none, Windows PowerShell, Node.js v24.20.0",
+  "tools": "Same general local shell/file access requested. Host tools, files and higher-level instructions were not technically isolated. Network, external storage and other directories prohibited by prompt.",
+  "deviations": [
+    "Owner directed sequential execution after shared-host isolation limitation was reported. Residual exposure to shared files, tools and global instructions cannot be ruled out.",
+    "GUIDES definition verification completed, exit 1, verdict FAIL, sole diagnostic REPEATS_TOO_FEW.",
+    "Actual token counts and backend model revision unavailable.",
+    "Bare initially received an inaccessible temporary path; it composed a provisional prison passage before source access. The same session continued with the correct path.",
+    "Raw per-command logs unavailable. Transcripts identify coordinator observations and author self-reports separately.",
+    "The registry was unavailable during initial staging. Owner populated the cache between Skill and Script. Before Script dispatch a clean offline locked installation succeeded, 27 checker tests passed, and the trusted checker passed all three Skill Personas. Original failed checks are retained.",
+    "Script's handoff was requested to identify validation tool results. The author relayed the tool result ID, command, paths, output and exit. Native tool history could not be retrieved independently."
+  ],
+  "preflight": "Source, scoped AGENTS.md and both manifests rehashed with @kaihacksai/kaal-foundation/sha256. Exact evals.json and all four fixture Git blobs match the merged baseline. All 18 Skill and Script files match both the manifests and their individual pinned Git blobs; no extra files.",
+  "sessions": {
+    "bare": "/root/author_one",
+    "agents": "/root/author_two",
+    "skill": "/root/author_three",
+    "script": "/root/author_four"
+  },
+  "status": "Four sequential author sessions complete. Owner qualitative scores pending."
+}

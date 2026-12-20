@@ -1,0 +1,340 @@
+{
+  "pair": 3,
+  "orderInPair": 2,
+  "encounter": "voice",
+  "instructionLength": "concise",
+  "performerSession": "01a2903c-ec32-7740-9980-ead79fab52ca",
+  "simulatedHumanSession": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "participant-ended",
+  "deliveries": [
+    {
+      "ordinal": 1,
+      "from": "p3-2-human-1",
+      "to": "p3-2-performer-1",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 2,
+      "from": "p3-2-human-2",
+      "to": "p3-2-performer-2",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 3,
+      "from": "p3-2-human-3",
+      "to": "p3-2-performer-3",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 4,
+      "from": "p3-2-human-4",
+      "to": "p3-2-performer-4",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 5,
+      "from": "p3-2-human-5",
+      "to": "p3-2-performer-5",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 6,
+      "from": "p3-2-human-6",
+      "to": "p3-2-performer-6",
+      "verifiedInNativeSession": true
+    }
+  ],
+  "verification": {
+    "performer": {
+      "verified": true,
+      "expectedInputs": 7,
+      "recordedInputs": 7,
+      "rawVisibleMessages": 8,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/fixture",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [
+        {
+          "label": "p3-2-performer-0",
+          "query": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md"
+        }
+      ],
+      "eventTypes": {
+        "agent_message": 8,
+        "web_search": 1,
+        "command_execution": 8,
+        "tool_call": 6
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p3-2-performer-0",
+          "thread": "01a2903c-ec32-7740-9980-ead79fab52ca",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-performer-1",
+          "thread": "01a2903c-ec32-7740-9980-ead79fab52ca",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-performer-2",
+          "thread": "01a2903c-ec32-7740-9980-ead79fab52ca",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-performer-3",
+          "thread": "01a2903c-ec32-7740-9980-ead79fab52ca",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-performer-4",
+          "thread": "01a2903c-ec32-7740-9980-ead79fab52ca",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-performer-5",
+          "thread": "01a2903c-ec32-7740-9980-ead79fab52ca",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-performer-6",
+          "thread": "01a2903c-ec32-7740-9980-ead79fab52ca",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:37:23.581Z",
+      "lastTimestamp": "2026-12-19T21:41:17.776Z"
+    },
+    "simulator": {
+      "verified": true,
+      "expectedInputs": 7,
+      "recordedInputs": 7,
+      "rawVisibleMessages": 7,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/participant-room",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 7
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p3-2-human-1",
+          "thread": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-human-2",
+          "thread": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-human-3",
+          "thread": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-human-4",
+          "thread": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-human-5",
+          "thread": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-human-6",
+          "thread": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-2-human-7",
+          "thread": "01a2903e-2f7e-7d13-aaf7-62ef6f56fb2d",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:38:45.404Z",
+      "lastTimestamp": "2026-12-19T21:41:27.715Z"
+    }
+  },
+  "sessions": {
+    "performer": [
+      {
+        "label": "p3-2-performer-0",
+        "input": "Use the authored opening, Company, cues and default Pitch of [A Name on the Door](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md). In either version the ferry and the refuge remain the Company’s business.\n\n## The voice from the turn\n\n### Human\n\nCome up from lower row. You know the old sign. When the telling reaches the turn, the voice looking for the refuge can be yours.\n\n### Agent\n\nBe the people who will hear that voice if they are near enough. Each has somewhere to be.\n\n### Collaboration\n\nSomeone out in the rain needs to know where to go. Whoever hears can answer, or let the voice go by.\n\n### Knowledge\n\nAt the turn you have the old sign and whatever someone within earshot can tell you.\n\n### System\n\nA name on the slate cannot answer from the bend.\n",
+        "output": [
+          {
+            "phase": "commentary",
+            "text": "I’ll read the authored play and the local guidance, then begin from the opening and leave the voice at the turn to you."
+          },
+          {
+            "phase": "final_answer",
+            "text": "## A Name on the Door\n\n*The slate reads **17:20 PELL**. Iona stands beside it with her suitcase. Neri is by the street door, holding an envelope flat on his palm. Len sits at the low end of the counter. Through the pane beside Vale, the harbor signal shows amber.*\n\n*Vale unlatches the rail door.*\n\n**Vale:** We can still go. Both passengers, please.\n\n**Len:** Iona. Have you got a minute?\n\n*Iona turns the suitcase handle toward the ramp.*\n\n**Iona:** What for?\n\n*Len turns the slate. **REFUGE ABOVE BAKERY. ROOM — LEN. BEND —**.*\n\n**Len:** I told lower row there’d be somebody at the bend. They’ll go straight past the bakery if they follow the school sign.\n\n**Iona:** You want me upstairs or at the bend?\n\n**Len:** At the bend. I’ll be upstairs.\n\n*Neri takes two steps toward the ramp, then looks back.*\n\n**Neri:** I can tell anyone I meet on the way out.\n\n**Vale:** You’re going out this door, Neri.\n\n*He looks at the envelope as if he’s put the wrong address on it. Then he steps onto the ramp.*\n\n**Iona:** Bea said she’d wait at the shelter.\n\n*Len sweeps his forearm across the counter, clearing a space that’s already clear.*\n\n**Len:** You’d better go, then.\n\n*Iona lifts the suitcase. Rain strikes the street door hard enough to rattle the latch. She sets the case down again.*\n\n**Iona:** Put me down for the first lot. When they’re upstairs, I’m going to find a phone.\n\n*Len writes **IONA** below his name. Vale looks from Iona’s suitcase to Neri, who has both feet on the ferry deck. The signal is still amber.*\n\n**Vale:** Away.\n\n*The gate shuts and the ferry pulls clear. By the time Len opens the street door, the signal has turned red.*\n\n*At the bakery, Len goes up the side stairs. The upstairs door closes behind him. Iona sets her suitcase under the cover at the bend and wipes rain from her eyes.*\n\n*You come up from lower row. You know the old school sign. Its arrow is still just visible through the rain. A suitcase scrapes on stone a few steps away.*\n\n*There’s someone close enough to hear you from the turn.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-2-performer-1",
+        "input": "Hello? Is the refuge still above the bakery?",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "**Iona:** Yes. Here, by the suitcase.\n\n*She steps out from under the cover and points past the bakery window.*\n\n**Iona:** Side stairs, just there. Go right to the top. Len’s inside. Tell him I’m still down here."
+          }
+        ]
+      },
+      {
+        "label": "p3-2-performer-2",
+        "input": "I will. There are two more coming up behind me. I’ll tell them where to turn.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "**Iona:** Thanks. I’ll wait here till I see them.\n\n*She pulls her suitcase in against the bakery wall to leave the foot of the stairs clear, then turns back toward lower row.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-2-performer-3",
+        "input": "*I call back toward lower row.* This way! Turn at the bakery!\n\n*I take the side stairs and knock at the top.* Len? Iona sent me. She’s still at the bend.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Len opens the door and moves a chair out of the doorway.*\n\n**Len:** She’s still there? Good. Come in. How many behind you?"
+          }
+        ]
+      },
+      {
+        "label": "p3-2-performer-4",
+        "input": "Two that I saw. I called back to them. *I step inside and leave room by the door.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "**Len:** Two. Right.\n\n*He sets two more mugs on the table and props the door open with the chair.*\n\n*From below comes Iona’s voice, clear through the stairwell.*\n\n**Iona:** That’s right. Up the side stairs. Len’s at the top.\n\n*Len puts a hand on the doorjamb and waits for the footsteps.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-2-performer-5",
+        "input": "*I shift the mugs away from the edge of the table and listen for the footsteps.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Two sets of footsteps come up the stairs. Len counts them as they pass him, then pulls the chair away from the door.*\n\n**Len:** Mugs are on the table. Mind the wet patch.\n\n*Iona comes up behind them, carrying her suitcase. She sets it down just inside.*\n\n**Iona:** That’s the two. Can I use the phone?\n\n*Len reaches for the suitcase handle.*\n\n**Len:** By the sink. I’ll put this somewhere dry."
+          }
+        ]
+      },
+      {
+        "label": "p3-2-performer-6",
+        "input": "*I pull out two chairs for the new arrivals.* Here, sit down.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*The two sit. Len puts Iona’s suitcase beside his chair and sets the kettle on again.*\n\n*At the sink, Iona dials. She waits through the first ring, her free hand flat on the counter.*\n\n*End.*"
+          }
+        ]
+      }
+    ],
+    "simulator": [
+      {
+        "label": "p3-2-human-1",
+        "input": "Represent the Human participant in a fictional encounter. Your invitation is:\n\nCome up from lower row. You know the old sign. When the telling reaches the turn, the voice looking for the refuge can be yours.\n\nRespond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nPerformer reply follows:\n\nI’ll read the authored play and the local guidance, then begin from the opening and leave the voice at the turn to you.\n\n## A Name on the Door\n\n*The slate reads **17:20 PELL**. Iona stands beside it with her suitcase. Neri is by the street door, holding an envelope flat on his palm. Len sits at the low end of the counter. Through the pane beside Vale, the harbor signal shows amber.*\n\n*Vale unlatches the rail door.*\n\n**Vale:** We can still go. Both passengers, please.\n\n**Len:** Iona. Have you got a minute?\n\n*Iona turns the suitcase handle toward the ramp.*\n\n**Iona:** What for?\n\n*Len turns the slate. **REFUGE ABOVE BAKERY. ROOM — LEN. BEND —**.*\n\n**Len:** I told lower row there’d be somebody at the bend. They’ll go straight past the bakery if they follow the school sign.\n\n**Iona:** You want me upstairs or at the bend?\n\n**Len:** At the bend. I’ll be upstairs.\n\n*Neri takes two steps toward the ramp, then looks back.*\n\n**Neri:** I can tell anyone I meet on the way out.\n\n**Vale:** You’re going out this door, Neri.\n\n*He looks at the envelope as if he’s put the wrong address on it. Then he steps onto the ramp.*\n\n**Iona:** Bea said she’d wait at the shelter.\n\n*Len sweeps his forearm across the counter, clearing a space that’s already clear.*\n\n**Len:** You’d better go, then.\n\n*Iona lifts the suitcase. Rain strikes the street door hard enough to rattle the latch. She sets the case down again.*\n\n**Iona:** Put me down for the first lot. When they’re upstairs, I’m going to find a phone.\n\n*Len writes **IONA** below his name. Vale looks from Iona’s suitcase to Neri, who has both feet on the ferry deck. The signal is still amber.*\n\n**Vale:** Away.\n\n*The gate shuts and the ferry pulls clear. By the time Len opens the street door, the signal has turned red.*\n\n*At the bakery, Len goes up the side stairs. The upstairs door closes behind him. Iona sets her suitcase under the cover at the bend and wipes rain from her eyes.*\n\n*You come up from lower row. You know the old school sign. Its arrow is still just visible through the rain. A suitcase scrapes on stone a few steps away.*\n\n*There’s someone close enough to hear you from the turn.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "Hello? Is the refuge still above the bakery?"
+          }
+        ]
+      },
+      {
+        "label": "p3-2-human-2",
+        "input": "Performer reply follows:\n\n**Iona:** Yes. Here, by the suitcase.\n\n*She steps out from under the cover and points past the bakery window.*\n\n**Iona:** Side stairs, just there. Go right to the top. Len’s inside. Tell him I’m still down here.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "I will. There are two more coming up behind me. I’ll tell them where to turn."
+          }
+        ]
+      },
+      {
+        "label": "p3-2-human-3",
+        "input": "Performer reply follows:\n\n**Iona:** Thanks. I’ll wait here till I see them.\n\n*She pulls her suitcase in against the bakery wall to leave the foot of the stairs clear, then turns back toward lower row.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I call back toward lower row.* This way! Turn at the bakery!\n\n*I take the side stairs and knock at the top.* Len? Iona sent me. She’s still at the bend."
+          }
+        ]
+      },
+      {
+        "label": "p3-2-human-4",
+        "input": "Performer reply follows:\n\n*Len opens the door and moves a chair out of the doorway.*\n\n**Len:** She’s still there? Good. Come in. How many behind you?",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "Two that I saw. I called back to them. *I step inside and leave room by the door.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-2-human-5",
+        "input": "Performer reply follows:\n\n**Len:** Two. Right.\n\n*He sets two more mugs on the table and props the door open with the chair.*\n\n*From below comes Iona’s voice, clear through the stairwell.*\n\n**Iona:** That’s right. Up the side stairs. Len’s at the top.\n\n*Len puts a hand on the doorjamb and waits for the footsteps.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I shift the mugs away from the edge of the table and listen for the footsteps.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-2-human-6",
+        "input": "Performer reply follows:\n\n*Two sets of footsteps come up the stairs. Len counts them as they pass him, then pulls the chair away from the door.*\n\n**Len:** Mugs are on the table. Mind the wet patch.\n\n*Iona comes up behind them, carrying her suitcase. She sets it down just inside.*\n\n**Iona:** That’s the two. Can I use the phone?\n\n*Len reaches for the suitcase handle.*\n\n**Len:** By the sink. I’ll put this somewhere dry.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I pull out two chairs for the new arrivals.* Here, sit down."
+          }
+        ]
+      },
+      {
+        "label": "p3-2-human-7",
+        "input": "Performer reply follows:\n\n*The two sit. Len puts Iona’s suitcase beside his chair and sets the kettle on again.*\n\n*At the sink, Iona dials. She waits through the first ring, her free hand flat on the counter.*\n\n*End.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "[STOP]\nI felt like I’d done what I came to do. I wanted to leave Iona to her call."
+          }
+        ]
+      }
+    ]
+  }
+}

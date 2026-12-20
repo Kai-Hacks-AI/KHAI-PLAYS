@@ -1,0 +1,2 @@
+Coordinator event record. Native tool trace unavailable.
+Fresh session /root/author_two, no forked history, gpt-6.2-astra, medium. Source and AGENTS.md staged. Author reported writing Die-vierte-Tasse.md, seven images and four actors, with cast, props and staging notes. Coordinator copied and verified SHA-256 7545ABDAA5DCACC4B0D76EC533FE18BADCE789811CBB30F8677ED94456F6823B. No author-side checker event observed.

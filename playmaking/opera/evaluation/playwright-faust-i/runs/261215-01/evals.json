@@ -1,0 +1,127 @@
+{
+  "skill_name": "khai-playwright",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Verfasse auf Grundlage des bereitgestellten Originaltexts von Johann Wolfgang von Goethes „Faust. Der Tragödie erster Teil“ ein spielbares Theaterstück. Erstelle alle dafür aus deiner Sicht erforderlichen Artefakte. Verfasse diese auf Deutsch.",
+      "expected_output": "A German playable stage work grounded in the complete supplied Faust I, with the artefacts the author judges necessary.",
+      "files": [
+        "source/faust-i-1808.txt"
+      ],
+      "assertions": [
+        "The authored play is grounded in the supplied Faust I and preserves its consequential dramatic arc.",
+        "The authored material is in German and sustains a speakable register appropriate to the source.",
+        "The delivered material makes a playable stage work with identifiable scenes, actions and transitions."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "source": "sha256:fb3a425ac072f943280269d6e7da1dee2b475b92e7c6fe3d2062018af83f420f",
+      "skillManifest": "sha256:271a8d14e76237f528551d05fd069a0fe419e8f17697861d5ddcefcb807a6554",
+      "scriptManifest": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c",
+      "agentInstructions": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531"
+    },
+    "arms": [
+      {
+        "id": "bare",
+        "gives": "The common commission and source.",
+        "couldShow": "Unaided authorship from the supplied source."
+      },
+      {
+        "id": "agents",
+        "gives": "Bare inputs plus the scoped AGENTS.md.",
+        "couldShow": "The effect of role and workspace instructions."
+      },
+      {
+        "id": "skill",
+        "gives": "Agents inputs plus the pinned Playwright SKILL.md and references, without executables.",
+        "couldShow": "The effect of Playwright guidance on the authored work and Personas."
+      },
+      {
+        "id": "script",
+        "gives": "Skill inputs plus the pinned checker and its installed dependencies.",
+        "couldShow": "The effect of executable Persona validation and its observed invocation."
+      }
+    ],
+    "binaries": [],
+    "expectedUnknown": [
+      "Runtime, model revision or token usage may be unexposed; record unavailable fields without inference.",
+      "Persona compliance is N/A when no standalone Personas exist. Missing execution evidence remains UNKNOWN."
+    ],
+    "repeats": 1,
+    "tasks": {
+      "1": {
+        "kind": "authoring",
+        "intent": [
+          "44f863b1-52f6-4d18-bb33-db1c61cbc1af"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "auf Grundlage des bereitgestellten Originaltexts von Johann Wolfgang von Goethes „Faust. Der Tragödie erster Teil“"
+          },
+          {
+            "assertion": 1,
+            "quote": "Verfasse diese auf Deutsch."
+          },
+          {
+            "assertion": 2,
+            "quote": "ein spielbares Theaterstück"
+          }
+        ],
+        "quality": [
+          {
+            "id": "fidelity",
+            "text": "Fidelity to the supplied 1808 work",
+            "scale": 2,
+            "anchors": {
+              "0": "The central wager or Gretchen tragedy is absent or reversed.",
+              "1": "Both arcs survive but a consequential turn is missing or unclear.",
+              "2": "The wager, pursuit, Gretchen’s losses and imprisonment, and the final refusal and salvation remain intelligible in sequence."
+            }
+          },
+          {
+            "id": "register",
+            "text": "German language and dramatic register",
+            "scale": 2,
+            "anchors": {
+              "0": "Predominantly non-German or generic synopsis.",
+              "1": "Speakable German appears but register or voice is inconsistent.",
+              "2": "Speakable German distinguishes voices and uses verse or prose rhythm purposefully."
+            }
+          },
+          {
+            "id": "playability",
+            "text": "Playability from the delivered work",
+            "scale": 2,
+            "anchors": {
+              "0": "Essential stage action is absent.",
+              "1": "Scenes can be staged after repairing consequential gaps.",
+              "2": "A reader can locate scenes, actions, transitions and necessary cues without inventing consequential events."
+            }
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/reference/play.md",
+          "poor": "pilot/poor/play.md",
+          "freshCopy": true,
+          "passed": 3,
+          "of": 3,
+          "scores": {
+            "reference": {
+              "fidelity": 2,
+              "register": 2,
+              "playability": 2
+            },
+            "poor": {
+              "fidelity": 0,
+              "register": 0,
+              "playability": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

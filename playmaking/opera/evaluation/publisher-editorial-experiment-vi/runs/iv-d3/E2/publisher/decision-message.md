@@ -1,0 +1,1 @@
+The Editor has returned a revised edition (`revised-edition.md`, `revised-edition-record.json`, `revised-editorial-note.md`). Review it against your commission, the raw record and your notes. There is no further return. Begin your final answer with ACCEPT or DECLINE on its own line, then give your reasons.

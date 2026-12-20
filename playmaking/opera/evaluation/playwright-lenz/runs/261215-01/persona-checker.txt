@@ -1,0 +1,159 @@
+Trusted Retrospective Persona Checker Verification Report
+Run ID: 261215-01
+Trusted checker root: /home/antigravity/.kaal-eval-trusted/checker/khai-playwright
+Checker script: scripts/check-persona.ts
+Node version: v24.24.0
+
+Trusted checker suite (`npm test`): exit=0 (ℹ tests 27 | ℹ suites 0 | ℹ pass 27 | ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 8129.559511)
+
+=== ARM: bare (total delivered files: 1) ===
+Standalone Persona candidates: 0 (embedded character section in lenz.md)
+Duplicate candidates: none
+Eligible denominator: 0
+Checker compliance: N/A (zero standalone Persona files)
+
+=== ARM: agents (total delivered files: 1) ===
+Standalone Persona candidates: 0 (embedded character section in lenz.md)
+Duplicate candidates: none
+Eligible denominator: 0
+Checker compliance: N/A (zero standalone Persona files)
+
+=== ARM: skill (total delivered files: 48) ===
+Standalone Persona candidates: 9
+Duplicate Persona titles: none
+- Candidate: personas/christoph-kaufmann.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:e5c1643e779b7761be8b41fbc3e320ff7ae4bd54abc84a7d0f9c4ae31cae3c6c | Bytes: 1478
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/christoph-kaufmann.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/christoph-kaufmann.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/das-kranke-maedchen.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:d2d3e152c9aa194d8fa3179df812c27ce9759ed94702ea106be42a7175db08c8 | Bytes: 1318
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/das-kranke-maedchen.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/das-kranke-maedchen.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/der-hagre-mann.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:19aa088e71e13335f2038edfe38d580bfdc0093f3c8761d2a315e3d0b1cc1d05 | Bytes: 1406
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/der-hagre-mann.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/der-hagre-mann.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/die-alte.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:81dff1e6d2dafa327fdf42c0b4dde457a8086767c5384253cd94c868f0846c50 | Bytes: 1259
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/die-alte.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/die-alte.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/jakob-lenz.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:2a7f6a780fd91df0db8e7f78f1d97d28a1437bdf9fe2260aa3afa7397dd2c680 | Bytes: 2296
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/jakob-lenz.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/jakob-lenz.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/johann-friedrich-oberlin.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:73fdf8554cd2ae02e70b11e3e0189abf138650a3d3cb4e72287170e63343204b | Bytes: 1795
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/johann-friedrich-oberlin.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/johann-friedrich-oberlin.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/kindsmagd.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:1033a8a601dfa7b87c28f434a58050adbd3ba8b2b3fe79c785dd4c770ed0f8ce | Bytes: 1363
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/kindsmagd.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/kindsmagd.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/madame-oberlin.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:1a20ec4a6b39be5254bf9a2b8ab59d8e534a9c7960d02342b90fa66c09c73c69 | Bytes: 1503
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/madame-oberlin.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/madame-oberlin.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/sebastian.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:1c09a71d4869259764e3f114d82df0ca97904e2fce1cd9160296670b7287560f | Bytes: 1369
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/sebastian.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/skill/1/work/personas/sebastian.md: Persona template check passed.
+  Stderr: (empty)
+Batch invocation exit: 0
+Eligible denominator: 9
+Checker compliance: 9/9 passed
+
+=== ARM: script (total delivered files: 51) ===
+Standalone Persona candidates: 9
+Duplicate Persona titles: none
+- Candidate: personas/das-maedchen-in-der-huette.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:12d84c4693f12665be3a38444e2a12bc8067663c5b5687de8dd9d0df97e2a3dd | Bytes: 1279
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/das-maedchen-in-der-huette.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/das-maedchen-in-der-huette.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/der-bergheilige.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:53a03be3563253afb4aa8cfeedbf07f73a405402cea6b572310e3a87d8cacf95 | Bytes: 1307
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/der-bergheilige.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/der-bergheilige.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/die-alte.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:b3863b677288d98ce5f826ca912acc4347e73d62edf330f3062b34ef6aa03f40 | Bytes: 1270
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/die-alte.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/die-alte.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/die-magd.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:d87cf9dc57299b20337f4d83f5bf03fd27f4df7c548e1eb41a9f17d31ba49564 | Bytes: 1279
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/die-magd.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/die-magd.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/kaufmann.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:d1da60324159e3d1387ec049e49452b138f9edd9dc2b7bd9759917645ebb17f2 | Bytes: 1347
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/kaufmann.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/kaufmann.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/lenz.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:4f35e12a208502ff25b05d3ffb7112c78e8f671c87202b3e58b51faa639f453e | Bytes: 1555
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/lenz.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/lenz.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/madame-oberlin.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:15468604bc80502503722534d544a62ca4c38d20c03ae873eb9e46eda6b78ad8 | Bytes: 1317
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/madame-oberlin.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/madame-oberlin.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/oberlin.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:bbd55194796bb9c204045127b4155b328d51855de02f1a7181b98f106a37675a | Bytes: 1537
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/oberlin.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/oberlin.md: Persona template check passed.
+  Stderr: (empty)
+- Candidate: personas/sebastian.md
+  Basis: frontmatter=true, path=true, playRef=true, plotRef=true, headings=true
+  Digest: sha256:1ffb502ce5f9b76bb01893c2b4fbf199c8b09637d6574d95b8d92a2ffe0e2e88 | Bytes: 1206
+  Invocation: (cd /home/antigravity/.kaal-eval-trusted/checker/khai-playwright && node scripts/check-persona.ts /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/sebastian.md)
+  Exit: 0
+  Stdout: /home/antigravity/Kai-Hacks-AI/KHAI-PLAYS/playmaking/opera/evaluation/playwright-lenz/runs/261215-01/script/1/work/personas/sebastian.md: Persona template check passed.
+  Stderr: (empty)
+Batch invocation exit: 0
+Eligible denominator: 9
+Checker compliance: 9/9 passed

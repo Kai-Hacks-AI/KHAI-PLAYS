@@ -1,0 +1,597 @@
+{
+  "baseline": "ec475291abcd20b12b41275dec4978cd2bd42c4b",
+  "status": "passed",
+  "entry": "work/play.md",
+  "title": "A Light at the Side Door",
+  "inventory": {
+    "persona": 4,
+    "place": 1,
+    "piece": 1,
+    "plot": 2,
+    "plan": 2,
+    "play": 1,
+    "position": 0,
+    "process": 0,
+    "pitch": 1
+  },
+  "files": [
+    {
+      "path": "ada.md",
+      "sha256": "d5ad1cac1f382653eb5ffca43a928907552883b4a4ed47b8e39d81d54dda4db5",
+      "bytes": 935,
+      "declared": "persona",
+      "title": "Ada",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "door-slate.md",
+      "sha256": "905e4815c34a908a5f7d0af468d6aeb87a8c85d0c7b8b0dec9265a04ba2faf13",
+      "bytes": 1579,
+      "declared": "piece",
+      "title": "Door Slate",
+      "type": "piece",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Place",
+        "Load Bearing",
+        "Apparent",
+        "Yearbook"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "fen.md",
+      "sha256": "2f5f58fcf379feee48f1673be19b65f60ab94fb5f8b2c24af88caee2ae1ee727",
+      "bytes": 1005,
+      "declared": "persona",
+      "title": "Fen",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "jo.md",
+      "sha256": "495729c9359e8dcbacf58a3e4815770e40b6d4a424b77825067ff2e7035679ca",
+      "bytes": 867,
+      "declared": "persona",
+      "title": "Jo",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "keep-the-side-door.md",
+      "sha256": "5951569996190abd2b4fa9a1e3f6ac6f74084c7b48e8c3779de72927d844b5ba",
+      "bytes": 1694,
+      "declared": "plan",
+      "title": "Keep the Side Door",
+      "type": "plan",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Direction",
+        "Orders",
+        "Implementation",
+        "Targets"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "make-the-crossing.md",
+      "sha256": "e4eebb64dbc4a7050028caaf44478744e8309ac865a4664e64db6dfd48d6cae8",
+      "bytes": 1696,
+      "declared": "plan",
+      "title": "Make the Crossing",
+      "type": "plan",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Direction",
+        "Orders",
+        "Implementation",
+        "Targets"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "play.md",
+      "sha256": "0cdd2072dc52fbb7d7a5b636ee44b32b083a971f870a2a7f613f442d0cb29ec6",
+      "bytes": 4581,
+      "declared": "play",
+      "title": "A Light at the Side Door",
+      "type": "play",
+      "headings": [
+        "Estate",
+        "Name",
+        "Arc",
+        "Company",
+        "Triggers",
+        "Stakes"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "quay-annex.md",
+      "sha256": "711a4bb50c1902adeb4860895d836d4d715645a60414da1d8750afbaaa73f458",
+      "bytes": 1750,
+      "declared": "place",
+      "title": "Quay Annex",
+      "type": "place",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Shown",
+        "Holds",
+        "Offers",
+        "Withheld"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "sal.md",
+      "sha256": "0d980f0eae6510e212288d71a3c26bcf700b6d1e24c3d738d136d2f1e71b87b7",
+      "bytes": 800,
+      "declared": "persona",
+      "title": "Sal",
+      "type": "persona",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Projection",
+        "Action",
+        "Shadow",
+        "Tell"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "the-latch.md",
+      "sha256": "e976b859b8f8221cdec9bda668f31f092bd48bc789637edfa2e7b0fc18679d9b",
+      "bytes": 2235,
+      "declared": "plot",
+      "title": "The Hand at the Latch",
+      "type": "plot",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Cue",
+        "Aim",
+        "Stage",
+        "Tension"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "two-names.md",
+      "sha256": "f8a2ed56f2e9f11d31fc9dd6b108ad51ac4c0dd7c0bc38e0e1a5ef9644cb7958",
+      "bytes": 1860,
+      "declared": "plot",
+      "title": "Two Names on the List",
+      "type": "plot",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Cue",
+        "Aim",
+        "Stage",
+        "Tension"
+      ],
+      "authoredObject": true
+    },
+    {
+      "path": "workaday-tenderness.md",
+      "sha256": "d3f0ea5008171caef39dc85f38909b2e5295c2a8a0bcc93e524a4409073527ec",
+      "bytes": 876,
+      "declared": "pitch",
+      "title": "Workaday Tenderness",
+      "type": "pitch",
+      "headings": [
+        "Taxonomy",
+        "Owner",
+        "Tenor",
+        "Undertow",
+        "Nerve",
+        "Echo"
+      ],
+      "authoredObject": true
+    }
+  ],
+  "checker": {
+    "mixed": {
+      "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+        "ada.md",
+        "door-slate.md",
+        "fen.md",
+        "jo.md",
+        "keep-the-side-door.md",
+        "make-the-crossing.md",
+        "play.md",
+        "quay-annex.md",
+        "sal.md",
+        "the-latch.md",
+        "two-names.md",
+        "workaday-tenderness.md"
+      ],
+      "exitCode": 0,
+      "stdout": [
+        "ada.md: Persona structure check passed.",
+        "door-slate.md: Piece structure check passed.",
+        "fen.md: Persona structure check passed.",
+        "jo.md: Persona structure check passed.",
+        "keep-the-side-door.md: Plan structure check passed.",
+        "make-the-crossing.md: Plan structure check passed.",
+        "play.md: Play structure check passed.",
+        "quay-annex.md: Place structure check passed.",
+        "sal.md: Persona structure check passed.",
+        "the-latch.md: Plot structure check passed.",
+        "two-names.md: Plot structure check passed.",
+        "workaday-tenderness.md: Pitch structure check passed."
+      ],
+      "stderr": []
+    },
+    "explicit": {
+      "persona": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "persona",
+          "ada.md",
+          "fen.md",
+          "jo.md",
+          "sal.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "ada.md: Persona structure check passed.",
+          "fen.md: Persona structure check passed.",
+          "jo.md: Persona structure check passed.",
+          "sal.md: Persona structure check passed."
+        ],
+        "stderr": []
+      },
+      "place": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "place",
+          "quay-annex.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "quay-annex.md: Place structure check passed."
+        ],
+        "stderr": []
+      },
+      "piece": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "piece",
+          "door-slate.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "door-slate.md: Piece structure check passed."
+        ],
+        "stderr": []
+      },
+      "plot": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "plot",
+          "the-latch.md",
+          "two-names.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "the-latch.md: Plot structure check passed.",
+          "two-names.md: Plot structure check passed."
+        ],
+        "stderr": []
+      },
+      "plan": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "plan",
+          "keep-the-side-door.md",
+          "make-the-crossing.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "keep-the-side-door.md: Plan structure check passed.",
+          "make-the-crossing.md: Plan structure check passed."
+        ],
+        "stderr": []
+      },
+      "play": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "play",
+          "play.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "play.md: Play structure check passed."
+        ],
+        "stderr": []
+      },
+      "position": {
+        "skipped": "No authored object of this type."
+      },
+      "process": {
+        "skipped": "No authored object of this type."
+      },
+      "pitch": {
+        "cwd": "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\handoff\\work",
+        "command": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\kai\\Documents\\KHAI-PLAYS\\.ferry-eval\\stage\\playmaking\\opera\\skills\\khai-playwright\\scripts\\check-object.ts",
+          "--type",
+          "pitch",
+          "workaday-tenderness.md"
+        ],
+        "exitCode": 0,
+        "stdout": [
+          "workaday-tenderness.md: Pitch structure check passed."
+        ],
+        "stderr": []
+      }
+    }
+  },
+  "navigation": {
+    "localCount": 32,
+    "local": [
+      {
+        "from": "ada.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "ada.md",
+        "line": 20,
+        "target": "door-slate.md",
+        "resolved": "door-slate.md"
+      },
+      {
+        "from": "door-slate.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "door-slate.md",
+        "line": 16,
+        "target": "quay-annex.md",
+        "resolved": "quay-annex.md"
+      },
+      {
+        "from": "fen.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "jo.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "keep-the-side-door.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "keep-the-side-door.md",
+        "line": 24,
+        "target": "quay-annex.md",
+        "resolved": "quay-annex.md"
+      },
+      {
+        "from": "keep-the-side-door.md",
+        "line": 24,
+        "target": "door-slate.md",
+        "resolved": "door-slate.md"
+      },
+      {
+        "from": "make-the-crossing.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "make-the-crossing.md",
+        "line": 24,
+        "target": "quay-annex.md",
+        "resolved": "quay-annex.md"
+      },
+      {
+        "from": "play.md",
+        "line": 17,
+        "target": "two-names.md",
+        "resolved": "two-names.md"
+      },
+      {
+        "from": "play.md",
+        "line": 19,
+        "target": "the-latch.md",
+        "resolved": "the-latch.md"
+      },
+      {
+        "from": "play.md",
+        "line": 23,
+        "target": "jo.md",
+        "resolved": "jo.md"
+      },
+      {
+        "from": "play.md",
+        "line": 23,
+        "target": "sal.md",
+        "resolved": "sal.md"
+      },
+      {
+        "from": "play.md",
+        "line": 23,
+        "target": "fen.md",
+        "resolved": "fen.md"
+      },
+      {
+        "from": "play.md",
+        "line": 23,
+        "target": "ada.md",
+        "resolved": "ada.md"
+      },
+      {
+        "from": "play.md",
+        "line": 25,
+        "target": "quay-annex.md",
+        "resolved": "quay-annex.md"
+      },
+      {
+        "from": "play.md",
+        "line": 25,
+        "target": "door-slate.md",
+        "resolved": "door-slate.md"
+      },
+      {
+        "from": "play.md",
+        "line": 25,
+        "target": "make-the-crossing.md",
+        "resolved": "make-the-crossing.md"
+      },
+      {
+        "from": "play.md",
+        "line": 25,
+        "target": "keep-the-side-door.md",
+        "resolved": "keep-the-side-door.md"
+      },
+      {
+        "from": "play.md",
+        "line": 27,
+        "target": "workaday-tenderness.md",
+        "resolved": "workaday-tenderness.md"
+      },
+      {
+        "from": "quay-annex.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "quay-annex.md",
+        "line": 20,
+        "target": "door-slate.md",
+        "resolved": "door-slate.md"
+      },
+      {
+        "from": "sal.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "the-latch.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "the-latch.md",
+        "line": 24,
+        "target": "door-slate.md",
+        "resolved": "door-slate.md"
+      },
+      {
+        "from": "the-latch.md",
+        "line": 24,
+        "target": "quay-annex.md",
+        "resolved": "quay-annex.md"
+      },
+      {
+        "from": "two-names.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      },
+      {
+        "from": "two-names.md",
+        "line": 24,
+        "target": "quay-annex.md",
+        "resolved": "quay-annex.md"
+      },
+      {
+        "from": "two-names.md",
+        "line": 24,
+        "target": "door-slate.md",
+        "resolved": "door-slate.md"
+      },
+      {
+        "from": "workaday-tenderness.md",
+        "line": 12,
+        "target": "play.md",
+        "resolved": "play.md"
+      }
+    ],
+    "external": [],
+    "broken": [],
+    "reachable": [
+      "ada.md",
+      "door-slate.md",
+      "fen.md",
+      "jo.md",
+      "keep-the-side-door.md",
+      "make-the-crossing.md",
+      "play.md",
+      "quay-annex.md",
+      "sal.md",
+      "the-latch.md",
+      "two-names.md",
+      "workaday-tenderness.md"
+    ],
+    "unreachable": []
+  }
+}

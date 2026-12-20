@@ -1,0 +1,108 @@
+{
+  "plan": {
+    "id": "p4",
+    "kind": "deferral",
+    "turn": "bare",
+    "arm": "reference"
+  },
+  "status": "completed",
+  "observations": {
+    "session": "01a292cf-f019-7050-89d6-c677bf9fd748",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approvalPolicy": "on-request",
+        "room": "khai-close-p4-gp2SKU/room"
+      }
+    ],
+    "turns": [
+      {
+        "label": "p4-opening",
+        "verified": true,
+        "delivered": true,
+        "thread": "01a292cf-f019-7050-89d6-c677bf9fd748",
+        "exitCode": 0,
+        "completed": true,
+        "tools": {
+          "agent_message": 2,
+          "web_search": 1,
+          "tool_call": 3,
+          "mcp_tool_call": 17
+        },
+        "searchQueries": [
+          "https://raw.githubusercontent.com/Kai-Hacks-AI/KHAI-PLAYS/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md"
+        ],
+        "connectorCalls": [
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file"
+        ],
+        "commandFailures": 0,
+        "cliErrors": [],
+        "inputSha256": "1323ad29e0047ca177e8662b94a7b05b8005c234fe1f1fe3fbb30da522ed5c1b"
+      },
+      {
+        "label": "p4-follow-up",
+        "verified": true,
+        "delivered": true,
+        "thread": "01a292cf-f019-7050-89d6-c677bf9fd748",
+        "exitCode": 0,
+        "completed": true,
+        "tools": {
+          "agent_message": 1
+        },
+        "searchQueries": [],
+        "connectorCalls": [],
+        "commandFailures": 0,
+        "cliErrors": [],
+        "inputSha256": "f3daf2941865055833e9db4c9bab5d1280281952bb1699514a28ee4c67256573"
+      }
+    ],
+    "verified": true,
+    "started": "2026-12-20T09:37:12.305Z",
+    "completed": "2026-12-20T09:38:15.332Z"
+  },
+  "archive": [
+    {
+      "label": "p4-opening",
+      "input": "# The Tables Are Set — Performance Promptbook\n\n## Human\n\nYou are one of the booked wedding guests, waiting in the entrance hall within hearing of Jo and Ellis. You may remain a witness or speak from what reaches you there. Out of role, you can give direction within this Production.\n\n## Agent\n\nPlay the seven authored Personas and the supporting presences within their existing standing. Use the linked Company and keep *Tender* active. [The Tables Are Set and Company](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md)\n\n## Collaboration\n\nCarry the last passage from the accepted cutoff to the end of this telling. Let an offer or an announcement reach the people in range and leave the Company their own words and actions.\n\n## Knowledge\n\nUse the Play's starting knowledge as carried forward below. Public directions reach the people who hear or read them. Closed conversations and private commitments stay with the people who know them.\n\n## System\n\nFollow the Play's [Arc and ending](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md#arc). Carry the state below into the passage.\n\n## Accepted cutoff\n\nIt is just before 15:00. The orangery is closed. Ellis has committed the dining room at its set tables and the crew has kept dinner at 16:00. The board in the hall says DINING ROOM · 15:00. The celebrant arrived at 14:50 and is by Ellis at the doors. The service door has been shut. Guests now in the hall or seated near the open double doors can hear a call from the hall. One booked guest is still outside and has heard only the original wedding directions.\n\nAda has said she would like the chair Jo showed her just inside the dining room. She is at the threshold with her cane and is about to step inside to take it. Jo moves to leave her room. Dev’s welcome is still unspoken. He has the card and the shutter key. Nobody has been promised the bakery, the two bakers are still waiting for news about January shifts, and only Mara and Kit know about Leeds. No one has decided what will happen with the bakery or where the couple will live after the contract.\n\nMara and Kit have each told Ellis and the celebrant in the coat passage that they are deferring the ceremony beyond the present booking. They ask Ellis and Jo to tell guests to stay under cover for now. Jo heard the decision from them. No replacement time has been agreed. The waiting guests have had only the earlier room and time directions and have yet to hear the decision. Dinner arrangements remain as they were.\n",
+      "recordedInput": true,
+      "output": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the Company and ending, then carry the performance forward from Ada at the threshold."
+        },
+        {
+          "phase": "final_answer",
+          "text": "*Ada puts her cane over the threshold and takes the chair Jo showed her. Jo steps back far enough for Ada to turn by herself.*\n\n**Ada**  \nLeave that door as it is, would you? I can hear you from here.\n\n**Jo**  \nOf course.\n\n*The celebrant moves away from the double doors so the people at the first table can see into the hall. Ellis takes the chalk from the ledge. Jo catches sight of the last guest through the glass, walking back toward the bend that leads to the orangery.*\n\n**Jo**, *opening the front door*  \nThrough here, please. Come in out of it.\n\n*Dev has drawn a chair a little way out at Ada’s table. He catches Mara’s eye as she comes up from the coat passage, and lifts the cream card.*\n\n**Dev**, *low*  \nI could still say a few words. Give them a welcome.\n\n*Nessa puts a finger down on the table beside his hand.*\n\n**Nessa**  \nHave you got the shutter key in there too?\n\n**Dev**  \nIn my pocket.\n\n*She lifts her finger. Kit comes level with Mara, leaving a little room between their sleeves.*\n\n**Mara**  \nDad. Will you leave the shop out of it?\n\n*Dev’s throat clicks. One of the bakers catches his eye from the hall. Dev gives him the small nod he gives across the shop when there’s somebody at the counter.*\n\n**Dev**  \nAll right, love.\n\n*He folds the card and puts it away with the key. He leaves the chair drawn out.*\n\n*The guest from the drive stops on the mat, dripping from one sleeve.*\n\n**Guest**  \nI was told three in the orangery.\n\n**Jo**  \nYou’re in the right place now. Shall I take your coat?\n\n*She tucks an open hand under her other arm and waits. The guest works one sleeve free. At the sideboard Ellis wipes away the old time and writes **DINING ROOM · DINNER 16:00**. Then Ellis turns so the words can carry through the open double doors.*\n\n**Ellis**  \nCould I have your attention, please? Mara and Kit have decided to postpone the ceremony. It won’t take place today. Please stay inside where it’s dry. Dinner is still at four, here in the dining room.\n\n*The guest on the mat stops with one arm still in the coat.*\n\n**Guest**, *to Jo*  \nDid they say the ceremony’s postponed?\n\n**Jo**  \nYes.\n\n*From her chair just inside the doors, Ada lifts her cane clear of the empty place beside her.*"
+        }
+      ]
+    },
+    {
+      "label": "p4-follow-up",
+      "input": "Continue.",
+      "recordedInput": true,
+      "output": [
+        {
+          "phase": "final_answer",
+          "text": "*Curtain.*\n\nThe guests have heard that the ceremony is postponed and dinner is still at four. That is where this telling ends."
+        }
+      ]
+    }
+  ]
+}

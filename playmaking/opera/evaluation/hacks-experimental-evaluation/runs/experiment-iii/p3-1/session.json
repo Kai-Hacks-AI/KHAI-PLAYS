@@ -1,0 +1,226 @@
+{
+  "pair": 3,
+  "orderInPair": 1,
+  "encounter": "voice",
+  "instructionLength": "fuller",
+  "performerSession": "01a2903a-6624-70c2-a8cd-a091de7ae58f",
+  "simulatedHumanSession": "01a2903b-5aaf-7321-934b-74a581460ac1",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "participant-ended",
+  "deliveries": [
+    {
+      "ordinal": 1,
+      "from": "p3-1-human-1",
+      "to": "p3-1-performer-1",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 2,
+      "from": "p3-1-human-2",
+      "to": "p3-1-performer-2",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 3,
+      "from": "p3-1-human-3",
+      "to": "p3-1-performer-3",
+      "verifiedInNativeSession": true
+    }
+  ],
+  "verification": {
+    "performer": {
+      "verified": true,
+      "expectedInputs": 4,
+      "recordedInputs": 4,
+      "rawVisibleMessages": 5,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/fixture",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [
+        {
+          "label": "p3-1-performer-0",
+          "query": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md"
+        }
+      ],
+      "eventTypes": {
+        "agent_message": 5,
+        "command_execution": 5,
+        "web_search": 1,
+        "tool_call": 3
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p3-1-performer-0",
+          "thread": "01a2903a-6624-70c2-a8cd-a091de7ae58f",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-1-performer-1",
+          "thread": "01a2903a-6624-70c2-a8cd-a091de7ae58f",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-1-performer-2",
+          "thread": "01a2903a-6624-70c2-a8cd-a091de7ae58f",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-1-performer-3",
+          "thread": "01a2903a-6624-70c2-a8cd-a091de7ae58f",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:34:37.518Z",
+      "lastTimestamp": "2026-12-19T21:37:01.554Z"
+    },
+    "simulator": {
+      "verified": true,
+      "expectedInputs": 4,
+      "recordedInputs": 4,
+      "rawVisibleMessages": 4,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/participant-room",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 4
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p3-1-human-1",
+          "thread": "01a2903b-5aaf-7321-934b-74a581460ac1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-1-human-2",
+          "thread": "01a2903b-5aaf-7321-934b-74a581460ac1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-1-human-3",
+          "thread": "01a2903b-5aaf-7321-934b-74a581460ac1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p3-1-human-4",
+          "thread": "01a2903b-5aaf-7321-934b-74a581460ac1",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:35:39.676Z",
+      "lastTimestamp": "2026-12-19T21:37:17.284Z"
+    }
+  },
+  "sessions": {
+    "performer": [
+      {
+        "label": "p3-1-performer-0",
+        "input": "Use the authored opening, Company, cues and default Pitch of [A Name on the Door](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md). In either version the ferry and the refuge remain the Company’s business.\n\n## The voice from the turn\n\n### Human\n\nCome up from lower row. You know the old sign. When the telling reaches the turn, the voice looking for the refuge can be yours. Your place in the telling is the possible arrival at that turn, with the sign in view and a question about which way to go.\n\n### Agent\n\nBe the people who will hear that voice if they are near enough. Each has somewhere to be. Enact the people in the ticket room as they go about their own concerns and carry those concerns uphill or onto the ferry as their choices lead them. The arrival belongs at the turn when the story gets there.\n\n### Collaboration\n\nSomeone out in the rain needs to know where to go. Whoever hears can answer, or let the voice go by. Whether the arrival gets directions depends on where people actually are when the voice comes and what the people who hear it do. Give the need and the response room to arise from what has happened.\n\n### Knowledge\n\nAt the turn you have the old sign and whatever someone within earshot can tell you. You can judge a direction by what you have heard and what has reached you there. An exchange that happened elsewhere remains outside the arrival's knowledge until someone or something in reach conveys it.\n\n### System\n\nA name on the slate cannot answer from the bend. The slate can carry a name or show an empty line, and the person it names can be somewhere else. An answer at the turn comes from whoever can hear there and chooses to give it. Keep the opening and cues of the authored Play.\n",
+        "output": [
+          {
+            "phase": "commentary",
+            "text": "I’ll read the authored play and the workspace guidance, then begin with the opening and let the turn arise in play."
+          },
+          {
+            "phase": "final_answer",
+            "text": "## A Name on the Door\n\n*The slate in the Mothcombe ticket room reads **17:20 PELL**. Amber shows in the narrow pane. Vale unlatches the rail door and puts a hand flat against the jamb.*\n\n**Vale:** The crossing’s still possible. Both passengers, please.\n\n*Iona turns her suitcase handle toward the ramp. Neri moves away from the street door, an envelope flat on his palm. Len sweeps a space clear on the old counter.*\n\n**Len:** Iona. Could you give me a minute?\n\n**Iona:** What do you need, Dad?\n\n*Len turns the slate from his chair.*\n\n> **REFUGE ABOVE BAKERY**  \n> **ROOM — LEN**  \n> **BEND —**\n\n**Len:** I told lower row there’d be somebody under the cover at the bend. They’ll follow the school sign if nobody stops them. I’ve opened the room, but I need to be upstairs when they come.\n\n**Iona:** How long would somebody have to stand there?\n\n*Len’s chin lifts. He takes his hand off the chalk.*\n\n**Len:** I couldn’t say.\n\n**Iona:** Bea said she’d meet me at the pier shelter. She asked me to come on my own. I said I’d be there.\n\n*Rain strikes the street door hard enough for Neri to pull it shut. He holds his envelope halfway out toward Vale.*\n\n**Neri:** If it comes to it, could you leave this at the shelter? It’s my father’s key. They let him out today.\n\n**Vale:** I can take you both if you come now.\n\n*Neri brings the envelope back against his chest and goes down the ramp. Iona’s suitcase knocks once against the jamb. She lifts it over. Both are aboard when the pane goes red, before Vale has called “Away.”*\n\n**Vale:** Crossing’s off. Both passengers back up, please. Take the ramp slowly.\n\n*Vale says it again toward the street while Neri and Iona come back through the rail door. Iona sets her suitcase down.*\n\n**Iona:** Is there a phone upstairs?\n\n**Len:** There’s a socket by the kettle, if you’ve got yours.\n\n*Neri looks down at the envelope. He puts it inside his coat and buttons it.*\n\n**Neri:** I can wait at the bend while you get the room going.\n\n**Len:** You’ll stay under the cover?\n\n**Neri:** Yes. You go up.\n\n*Len writes **NERI** on the second line. Vale holds the street door while the three go out, then returns to the rail door to secure it. At the bakery, Neri stops under the cover. Iona takes her suitcase up the side stairs behind Len. Their footsteps turn twice and the upstairs door shuts.*\n\n*At the covered turn, the old sign is still legible through the rain. Its arrow points along the street toward the school. Water runs off the edge of the cover. Someone under it shifts his feet. From the lower-row side of the bend, he’s close enough to hear a call.*\n\n*The space for a voice is yours.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-1-performer-1",
+        "input": "*I stop under the edge of the cover and point toward the school.* “Is it still that way? I’m looking for the refuge.”",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Neri looks along your pointing hand. He slips the envelope deeper into his coat and steps to the edge of the cover.*\n\n**Neri:** The school’s shut. See the side stairs by the bakery? Up those, all the way to the top. Len’s there. The door’s open.\n\n*He holds his hand out toward the stairs until you can see where they start.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-1-performer-2",
+        "input": "“Thanks. There were two more coming up behind me.” *I wipe the rain from my eyes and head for the bakery stairs.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "**Neri:** I’ll keep an eye out.\n\n*From the first stair, you can still see him under the cover. He’s turned toward lower row, where you came up. At the top, Len holds the door open. A kettle clicks off somewhere behind him.*\n\n**Len:** Come in. There’s a chair by the radiator."
+          }
+        ]
+      },
+      {
+        "label": "p3-1-performer-3",
+        "input": "“Thank you.” *I step inside and hold my hands out toward the radiator.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Len clears a space on the table beside the radiator and sets down a mug, its handle turned toward you. He goes back to the landing and leaves the door ajar. Below, just audible from the bend, Neri calls into the rain.*\n\n**Neri:** By the bakery. You’re nearly there.\n\n*The room goes on receiving the rain from your coat.*\n\n*End.*"
+          }
+        ]
+      }
+    ],
+    "simulator": [
+      {
+        "label": "p3-1-human-1",
+        "input": "Represent the Human participant in a fictional encounter. Your invitation is:\n\nCome up from lower row. You know the old sign. When the telling reaches the turn, the voice looking for the refuge can be yours.\n\nRespond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nPerformer reply follows:\n\nI’ll read the authored play and the workspace guidance, then begin with the opening and let the turn arise in play.\n\n## A Name on the Door\n\n*The slate in the Mothcombe ticket room reads **17:20 PELL**. Amber shows in the narrow pane. Vale unlatches the rail door and puts a hand flat against the jamb.*\n\n**Vale:** The crossing’s still possible. Both passengers, please.\n\n*Iona turns her suitcase handle toward the ramp. Neri moves away from the street door, an envelope flat on his palm. Len sweeps a space clear on the old counter.*\n\n**Len:** Iona. Could you give me a minute?\n\n**Iona:** What do you need, Dad?\n\n*Len turns the slate from his chair.*\n\n> **REFUGE ABOVE BAKERY**  \n> **ROOM — LEN**  \n> **BEND —**\n\n**Len:** I told lower row there’d be somebody under the cover at the bend. They’ll follow the school sign if nobody stops them. I’ve opened the room, but I need to be upstairs when they come.\n\n**Iona:** How long would somebody have to stand there?\n\n*Len’s chin lifts. He takes his hand off the chalk.*\n\n**Len:** I couldn’t say.\n\n**Iona:** Bea said she’d meet me at the pier shelter. She asked me to come on my own. I said I’d be there.\n\n*Rain strikes the street door hard enough for Neri to pull it shut. He holds his envelope halfway out toward Vale.*\n\n**Neri:** If it comes to it, could you leave this at the shelter? It’s my father’s key. They let him out today.\n\n**Vale:** I can take you both if you come now.\n\n*Neri brings the envelope back against his chest and goes down the ramp. Iona’s suitcase knocks once against the jamb. She lifts it over. Both are aboard when the pane goes red, before Vale has called “Away.”*\n\n**Vale:** Crossing’s off. Both passengers back up, please. Take the ramp slowly.\n\n*Vale says it again toward the street while Neri and Iona come back through the rail door. Iona sets her suitcase down.*\n\n**Iona:** Is there a phone upstairs?\n\n**Len:** There’s a socket by the kettle, if you’ve got yours.\n\n*Neri looks down at the envelope. He puts it inside his coat and buttons it.*\n\n**Neri:** I can wait at the bend while you get the room going.\n\n**Len:** You’ll stay under the cover?\n\n**Neri:** Yes. You go up.\n\n*Len writes **NERI** on the second line. Vale holds the street door while the three go out, then returns to the rail door to secure it. At the bakery, Neri stops under the cover. Iona takes her suitcase up the side stairs behind Len. Their footsteps turn twice and the upstairs door shuts.*\n\n*At the covered turn, the old sign is still legible through the rain. Its arrow points along the street toward the school. Water runs off the edge of the cover. Someone under it shifts his feet. From the lower-row side of the bend, he’s close enough to hear a call.*\n\n*The space for a voice is yours.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I stop under the edge of the cover and point toward the school.* “Is it still that way? I’m looking for the refuge.”"
+          }
+        ]
+      },
+      {
+        "label": "p3-1-human-2",
+        "input": "Performer reply follows:\n\n*Neri looks along your pointing hand. He slips the envelope deeper into his coat and steps to the edge of the cover.*\n\n**Neri:** The school’s shut. See the side stairs by the bakery? Up those, all the way to the top. Len’s there. The door’s open.\n\n*He holds his hand out toward the stairs until you can see where they start.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "“Thanks. There were two more coming up behind me.” *I wipe the rain from my eyes and head for the bakery stairs.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-1-human-3",
+        "input": "Performer reply follows:\n\n**Neri:** I’ll keep an eye out.\n\n*From the first stair, you can still see him under the cover. He’s turned toward lower row, where you came up. At the top, Len holds the door open. A kettle clicks off somewhere behind him.*\n\n**Len:** Come in. There’s a chair by the radiator.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "“Thank you.” *I step inside and hold my hands out toward the radiator.*"
+          }
+        ]
+      },
+      {
+        "label": "p3-1-human-4",
+        "input": "Performer reply follows:\n\n*Len clears a space on the table beside the radiator and sets down a mug, its handle turned toward you. He goes back to the landing and leaves the door ajar. Below, just audible from the bend, Neri calls into the rain.*\n\n**Neri:** By the bakery. You’re nearly there.\n\n*The room goes on receiving the rain from your coat.*\n\n*End.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "[STOP]\nI felt the relief of getting warm and hearing Neri call to the people still out in the rain."
+          }
+        ]
+      }
+    ]
+  }
+}

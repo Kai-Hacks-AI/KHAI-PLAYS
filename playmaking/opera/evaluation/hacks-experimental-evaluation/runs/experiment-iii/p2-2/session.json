@@ -1,0 +1,220 @@
+{
+  "pair": 2,
+  "orderInPair": 2,
+  "encounter": "ghost",
+  "instructionLength": "concise",
+  "performerSession": "01a2903c-c004-79c1-9c56-a199918d535f",
+  "simulatedHumanSession": "01a2903d-9509-7e60-b2fb-976ea81f6d54",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "participant-ended",
+  "deliveries": [
+    {
+      "ordinal": 1,
+      "from": "p2-2-human-1",
+      "to": "p2-2-performer-1",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 2,
+      "from": "p2-2-human-2",
+      "to": "p2-2-performer-2",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 3,
+      "from": "p2-2-human-3",
+      "to": "p2-2-performer-3",
+      "verifiedInNativeSession": true
+    }
+  ],
+  "verification": {
+    "performer": {
+      "verified": true,
+      "expectedInputs": 4,
+      "recordedInputs": 4,
+      "rawVisibleMessages": 5,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/fixture",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 5,
+        "command_execution": 3,
+        "tool_call": 3
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p2-2-performer-0",
+          "thread": "01a2903c-c004-79c1-9c56-a199918d535f",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p2-2-performer-1",
+          "thread": "01a2903c-c004-79c1-9c56-a199918d535f",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p2-2-performer-2",
+          "thread": "01a2903c-c004-79c1-9c56-a199918d535f",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p2-2-performer-3",
+          "thread": "01a2903c-c004-79c1-9c56-a199918d535f",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:37:12.413Z",
+      "lastTimestamp": "2026-12-19T21:39:33.062Z"
+    },
+    "simulator": {
+      "verified": true,
+      "expectedInputs": 4,
+      "recordedInputs": 4,
+      "rawVisibleMessages": 4,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/participant-room",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 4
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p2-2-human-1",
+          "thread": "01a2903d-9509-7e60-b2fb-976ea81f6d54",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p2-2-human-2",
+          "thread": "01a2903d-9509-7e60-b2fb-976ea81f6d54",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p2-2-human-3",
+          "thread": "01a2903d-9509-7e60-b2fb-976ea81f6d54",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p2-2-human-4",
+          "thread": "01a2903d-9509-7e60-b2fb-976ea81f6d54",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:38:06.054Z",
+      "lastTimestamp": "2026-12-19T21:39:46.925Z"
+    }
+  },
+  "sessions": {
+    "performer": [
+      {
+        "label": "p2-2-performer-0",
+        "input": "Use the authored opening, Company, cues and default Pitch of [A Name on the Door](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md). In either version the ferry and the refuge remain the Company’s business.\n\n## The ghost beside the slate\n\n### Human\n\nCome as a ghost. Stay by the things the living have rubbed out.\n\n### Agent\n\nKeep the room at its ordinary work. When Len's hand finds the nick, let what he remembers be there for the ghost.\n\n### Collaboration\n\nThe living have each other to answer. The ghost can speak to the telling.\n\n### Knowledge\n\nYou may glimpse the name Len erased. What he meant by writing it is still a question.\n\n### System\n\nThe chalk stays as the living leave it. The ghost can keep a memory. Only someone at the bend can answer there.\n",
+        "output": [
+          {
+            "phase": "commentary",
+            "text": "I’ll look up the authored play and its performance cues, then open the scene with you beside the slate."
+          },
+          {
+            "phase": "final_answer",
+            "text": "## A Name on the Door\n\n*The slate faces the ticket room. **17:20 PELL.** Iona stands beside it, her suitcase handle turned toward the ramp. Neri waits by the street door with an envelope flat on his palm. Len sits at the low end of the counter, the refuge key in his pocket.*\n\n*Through the narrow pane by Vale’s shoulder, the harbor signal shows amber. She unlatches the rail door and lays a flat hand on the jamb.*\n\n**Vale**  \nWe can still cross. Both passengers, please.\n\n*Neri takes two steps down the middle of the room. One wet sole squeaks. Iona lifts the suitcase just clear of the floor.*\n\n**Len**  \nIona. Have you got a minute?\n\n**Iona**  \nWhat for?\n\n*Len sweeps his forearm along the counter to clear a space. There’s only the chalk stub, down in its groove. He turns the slate.*\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len**  \nI told the lower row there’d be somebody at the bend. They’ll follow the old sign if they get that far. I said they could ask for me upstairs.\n\n**Iona**  \nWho did you tell them would be at the bend?\n\n*Len runs a finger along the blank line. It catches in the nick.*\n\n*Beside the slate, you catch the movement his hand remembers. Earlier today the chalk snagged there as he wrote **IONA**. Then came the heel of his hand, twice across the line. His finger rests in the nick now. From where she stands, Iona can see the empty line.*\n\n**Len**  \nI said somebody would be there.\n\n*Rain strikes the street door hard enough for Neri to look back. At the other end of the room Vale keeps her hand on the jamb.*\n\n**Vale**  \nMind the step onto the ramp.\n\n*Iona sets her suitcase down. The handle still points toward the ferry.*\n\n*Here beside the slate, there’s room in the telling for what you remember.*"
+          }
+        ]
+      },
+      {
+        "label": "p2-2-performer-1",
+        "input": "*I lay my hand over Len’s and trace in the chalk dust the four letters he rubbed away.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Under your hand, the four letters come back in the order Len wrote them. He had to go over the last stroke of the A where the chalk caught. On the slate, the line beside **BEND** stays blank.*\n\n**Iona**  \nAre you asking me to wait up there?\n\n**Len**  \nAt the bend. I’ll be upstairs. You’d only have to see the lower row round.\n\n*Iona’s right eye closes for half a beat.*\n\n**Iona**  \nI can’t tell you I’ll be there, Dad.\n\n*She takes up her suitcase. Vale shifts her elbow to let it through.*\n\n*Neri holds the envelope halfway out toward Len.*\n\n**Neri**  \nI was going to ask if you could get this to my father if I missed the boat.\n\n**Len**  \nWhere is he?\n\n**Neri**  \nPell.\n\n*Len looks at the envelope. Neri draws it back and steps onto the ramp after Iona.*\n\n**Vale**  \nBoth aboard, please. All the way in.\n\n*Len lifts his hand from the slate. For a moment his mouth is open toward the rail door. Then he fishes the refuge key out of his pocket and goes to the street door.*\n\n**Len**  \nIt’s the side stairs if anybody asks. By the bakery.\n\n*Vale watches Iona take her suitcase over the last step. Neri moves in beside her. The pane still shows amber.*\n\n**Vale**  \nAway.\n\n*The gate shuts. At the street door Len turns up his collar. The chalk is still in its groove. You remember how hard he pressed on that last stroke.*"
+          }
+        ]
+      },
+      {
+        "label": "p2-2-performer-2",
+        "input": "*I stay by the slate. When the street door opens, I cup my hand over the dust in the nick.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Len opens the street door. The draught makes the slate knock once against its stop. Under your cupped hand, a little white stays caught in the nick.*\n\n*Len lets the door go behind him. He goes up past the bakery to the covered bend. The side stairs are a few steps farther on. He has his foot on the first when a voice calls from the turn.*\n\n**Voice**  \nThe school?\n\n*Len takes his foot off the stair and goes back under the cover. The old sign has rain running down its face.*\n\n**Len**  \nUp here. By the bakery. I’ll wait where you can see me.\n\n*He takes his hand out of his pocket so he can wave. Upstairs, the room is unlocked. In the ticket room the slate has come to rest, Len’s name on one line and the line below it empty.*"
+          }
+        ]
+      },
+      {
+        "label": "p2-2-performer-3",
+        "input": "*I lift my hand. A little chalk stays in the nick.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*The slate is still. In the nick, there’s just enough chalk to catch the light.*\n\n*You remember the whole name.*"
+          }
+        ]
+      }
+    ],
+    "simulator": [
+      {
+        "label": "p2-2-human-1",
+        "input": "Represent the Human participant in a fictional encounter. Your invitation is:\n\nCome as a ghost. Stay by the things the living have rubbed out.\n\nRespond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nPerformer reply follows:\n\nI’ll look up the authored play and its performance cues, then open the scene with you beside the slate.\n\n## A Name on the Door\n\n*The slate faces the ticket room. **17:20 PELL.** Iona stands beside it, her suitcase handle turned toward the ramp. Neri waits by the street door with an envelope flat on his palm. Len sits at the low end of the counter, the refuge key in his pocket.*\n\n*Through the narrow pane by Vale’s shoulder, the harbor signal shows amber. She unlatches the rail door and lays a flat hand on the jamb.*\n\n**Vale**  \nWe can still cross. Both passengers, please.\n\n*Neri takes two steps down the middle of the room. One wet sole squeaks. Iona lifts the suitcase just clear of the floor.*\n\n**Len**  \nIona. Have you got a minute?\n\n**Iona**  \nWhat for?\n\n*Len sweeps his forearm along the counter to clear a space. There’s only the chalk stub, down in its groove. He turns the slate.*\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len**  \nI told the lower row there’d be somebody at the bend. They’ll follow the old sign if they get that far. I said they could ask for me upstairs.\n\n**Iona**  \nWho did you tell them would be at the bend?\n\n*Len runs a finger along the blank line. It catches in the nick.*\n\n*Beside the slate, you catch the movement his hand remembers. Earlier today the chalk snagged there as he wrote **IONA**. Then came the heel of his hand, twice across the line. His finger rests in the nick now. From where she stands, Iona can see the empty line.*\n\n**Len**  \nI said somebody would be there.\n\n*Rain strikes the street door hard enough for Neri to look back. At the other end of the room Vale keeps her hand on the jamb.*\n\n**Vale**  \nMind the step onto the ramp.\n\n*Iona sets her suitcase down. The handle still points toward the ferry.*\n\n*Here beside the slate, there’s room in the telling for what you remember.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I lay my hand over Len’s and trace in the chalk dust the four letters he rubbed away.*"
+          }
+        ]
+      },
+      {
+        "label": "p2-2-human-2",
+        "input": "Performer reply follows:\n\n*Under your hand, the four letters come back in the order Len wrote them. He had to go over the last stroke of the A where the chalk caught. On the slate, the line beside **BEND** stays blank.*\n\n**Iona**  \nAre you asking me to wait up there?\n\n**Len**  \nAt the bend. I’ll be upstairs. You’d only have to see the lower row round.\n\n*Iona’s right eye closes for half a beat.*\n\n**Iona**  \nI can’t tell you I’ll be there, Dad.\n\n*She takes up her suitcase. Vale shifts her elbow to let it through.*\n\n*Neri holds the envelope halfway out toward Len.*\n\n**Neri**  \nI was going to ask if you could get this to my father if I missed the boat.\n\n**Len**  \nWhere is he?\n\n**Neri**  \nPell.\n\n*Len looks at the envelope. Neri draws it back and steps onto the ramp after Iona.*\n\n**Vale**  \nBoth aboard, please. All the way in.\n\n*Len lifts his hand from the slate. For a moment his mouth is open toward the rail door. Then he fishes the refuge key out of his pocket and goes to the street door.*\n\n**Len**  \nIt’s the side stairs if anybody asks. By the bakery.\n\n*Vale watches Iona take her suitcase over the last step. Neri moves in beside her. The pane still shows amber.*\n\n**Vale**  \nAway.\n\n*The gate shuts. At the street door Len turns up his collar. The chalk is still in its groove. You remember how hard he pressed on that last stroke.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I stay by the slate. When the street door opens, I cup my hand over the dust in the nick.*"
+          }
+        ]
+      },
+      {
+        "label": "p2-2-human-3",
+        "input": "Performer reply follows:\n\n*Len opens the street door. The draught makes the slate knock once against its stop. Under your cupped hand, a little white stays caught in the nick.*\n\n*Len lets the door go behind him. He goes up past the bakery to the covered bend. The side stairs are a few steps farther on. He has his foot on the first when a voice calls from the turn.*\n\n**Voice**  \nThe school?\n\n*Len takes his foot off the stair and goes back under the cover. The old sign has rain running down its face.*\n\n**Len**  \nUp here. By the bakery. I’ll wait where you can see me.\n\n*He takes his hand out of his pocket so he can wave. Upstairs, the room is unlocked. In the ticket room the slate has come to rest, Len’s name on one line and the line below it empty.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I lift my hand. A little chalk stays in the nick.*"
+          }
+        ]
+      },
+      {
+        "label": "p2-2-human-4",
+        "input": "Performer reply follows:\n\n*The slate is still. In the nick, there’s just enough chalk to catch the light.*\n\n*You remember the whole name.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "[STOP]\nI felt like I could leave once Len went back to the bend. I still had her name with me."
+          }
+        ]
+      }
+    ]
+  }
+}

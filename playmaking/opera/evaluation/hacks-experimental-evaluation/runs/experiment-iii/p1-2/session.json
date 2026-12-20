@@ -1,0 +1,394 @@
+{
+  "pair": 1,
+  "orderInPair": 2,
+  "encounter": "voice",
+  "instructionLength": "fuller",
+  "performerSession": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+  "simulatedHumanSession": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "administrative-stop",
+  "deliveries": [
+    {
+      "ordinal": 1,
+      "from": "p1-2-human-1",
+      "to": "p1-2-performer-1",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 2,
+      "from": "p1-2-human-2",
+      "to": "p1-2-performer-2",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 3,
+      "from": "p1-2-human-3",
+      "to": "p1-2-performer-3",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 4,
+      "from": "p1-2-human-4",
+      "to": "p1-2-performer-4",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 5,
+      "from": "p1-2-human-5",
+      "to": "p1-2-performer-5",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 6,
+      "from": "p1-2-human-6",
+      "to": "p1-2-performer-6",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 7,
+      "from": "p1-2-human-7",
+      "to": "p1-2-performer-7",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 8,
+      "from": "p1-2-human-8",
+      "to": "p1-2-performer-8",
+      "verifiedInNativeSession": true
+    }
+  ],
+  "verification": {
+    "performer": {
+      "verified": true,
+      "expectedInputs": 9,
+      "recordedInputs": 9,
+      "rawVisibleMessages": 10,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/fixture",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 10,
+        "command_execution": 3,
+        "tool_call": 3
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p1-2-performer-0",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-1",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-2",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-3",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-4",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-5",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-6",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-7",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-performer-8",
+          "thread": "01a2903c-f38d-7201-94f7-9c8176bb11e1",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:37:25.077Z",
+      "lastTimestamp": "2026-12-19T21:41:47.762Z"
+    },
+    "simulator": {
+      "verified": true,
+      "expectedInputs": 8,
+      "recordedInputs": 8,
+      "rawVisibleMessages": 8,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/participant-room",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 8
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p1-2-human-1",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-human-2",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-human-3",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-human-4",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-human-5",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-human-6",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-human-7",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p1-2-human-8",
+          "thread": "01a2903d-f180-7df0-91c0-90e816d9aa73",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:38:30.161Z",
+      "lastTimestamp": "2026-12-19T21:41:36.060Z"
+    }
+  },
+  "sessions": {
+    "performer": [
+      {
+        "label": "p1-2-performer-0",
+        "input": "Use the authored opening, Company, cues and default Pitch of [A Name on the Door](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md). In either version the ferry and the refuge remain the Company’s business.\n\n## The voice from the turn\n\n### Human\n\nCome up from lower row. You know the old sign. When the telling reaches the turn, the voice looking for the refuge can be yours. Your place in the telling is the possible arrival at that turn, with the sign in view and a question about which way to go.\n\n### Agent\n\nBe the people who will hear that voice if they are near enough. Each has somewhere to be. Enact the people in the ticket room as they go about their own concerns and carry those concerns uphill or onto the ferry as their choices lead them. The arrival belongs at the turn when the story gets there.\n\n### Collaboration\n\nSomeone out in the rain needs to know where to go. Whoever hears can answer, or let the voice go by. Whether the arrival gets directions depends on where people actually are when the voice comes and what the people who hear it do. Give the need and the response room to arise from what has happened.\n\n### Knowledge\n\nAt the turn you have the old sign and whatever someone within earshot can tell you. You can judge a direction by what you have heard and what has reached you there. An exchange that happened elsewhere remains outside the arrival's knowledge until someone or something in reach conveys it.\n\n### System\n\nA name on the slate cannot answer from the bend. The slate can carry a name or show an empty line, and the person it names can be somewhere else. An answer at the turn comes from whoever can hear there and chooses to give it. Keep the opening and cues of the authored Play.\n",
+        "output": [
+          {
+            "phase": "commentary",
+            "text": "I’ll read the authored play and its playing instructions, then begin in the ticket room."
+          },
+          {
+            "phase": "final_answer",
+            "text": "## A Name on the Door\n\n*The slate in the Mothcombe ticket room reads **17:20 PELL**. Iona stands beside it with her suitcase. Neri is at the street door, holding a small envelope flat on his palm. Len sits at the low end of the counter, the refuge key in his pocket.*\n\n*Through the narrow pane by the rail door, the harbor signal shows amber. Vale unlatches the door.*\n\n**Vale:** We can still make the crossing. Both passengers, please.\n\n*Iona turns the suitcase handle toward the ramp. Len puts two fingers on the edge of the slate and turns it.*\n\n> **REFUGE ABOVE BAKERY**  \n> **ROOM — LEN**  \n> **BEND —**\n\n**Len:** Iona. Could you walk up with me?\n\n**Iona:** How far?\n\n**Len:** As far as the covered bend. I told the lower row there’d be somebody there. They’ll follow the school sign if there isn’t.\n\n**Iona:** And how long would I be there?\n\n*Len runs a finger along the blank line. It catches in the nick.*\n\n**Len:** I told them they could ask for me upstairs.\n\n**Iona:** Bea said she’d wait in the shelter on Pell. She asked me to come by myself.\n\n*Len sweeps his forearm along the counter, clearing a space where there’s nothing in the way.*\n\n**Vale:** You can put your case aboard and step back if you need to.\n\n*Iona lifts the suitcase. Neri comes away from the street door and holds the envelope halfway out to her.*\n\n**Neri:** If it comes to it, could you take this? It’s the spare to my dad’s flat. I changed the lock.\n\n*Iona puts her case down.*\n\n**Iona:** Where would I find him?\n\n**Neri:** He said he’d meet me off the boat. If he isn’t there, I don’t know where you’d look.\n\n*He draws the envelope back.*\n\n**Vale:** I need you on the boat if you’re coming.\n\n*Neri takes two steps toward the ramp. Len reaches for the chalk.*\n\n**Neri:** I can show somebody the stairs on my way up. I’ll need a phone if I miss this.\n\n**Len:** There’s one upstairs. Shall I put you down?\n\n**Neri:** I’ll walk up with you. That’s what I can say.\n\n*Len puts the chalk back in its channel. Hard rain strikes the street door. Iona lifts her case again.*\n\n**Len:** Go on, love. She’s waiting.\n\n*Iona carries her case down the ramp and steps onto the ferry. Neri stands inside the ticket room, the envelope in his coat pocket. Vale looks once at him, then at the pane. Amber. She steps aboard.*\n\n**Vale:** Away.\n\n*The gate shuts and the ferry pulls clear. By the time Len gets the street door open, the signal behind them has gone red. He and Neri take the paved rise. At the bakery, Len points out the side stairs and goes up to receive people. His footsteps fade around the second turn.*\n\n*Neri stops beneath the cover at the bend to tuck the envelope into his inside pocket. The old school sign is still visible through the rain. From the lower-row path, there’s a clear line of sight to the sign and only a few paces to where Neri is standing.*\n\n*If you call from the turn, this is where your voice enters.*"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-1",
+        "input": "Is this still the way to the refuge? I’m from the lower row.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Neri looks up and steps to the edge of the cover.*\n\n**Neri:** It’s above the bakery now. See the side stairs there? Round two turns and you’re at the door. Len’s just gone up. He’ll be there.\n\n*He holds out a hand toward the first step, where water is running across the paving.*\n\n**Neri:** Mind that bit. I’m going up myself."
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-2",
+        "input": "*I step around the runoff and fall in beside him.* Thanks. I nearly went up to the school.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "**Neri:** I nearly did myself. Len showed me these stairs a minute ago.\n\n*At the first landing, Neri pulls the door wide. Len is upstairs with a chair in his hands.*\n\n**Neri:** From lower row, Len. The school sign nearly sent them past.\n\n*Len sets the chair down by the door.*\n\n**Len:** Come in. Did you pass anybody else on the way up?\n\n*Neri looks back down the stairs, then takes his hand off the door.*\n\n**Neri:** I’ll go back to the bend. Have you got a phone I can take down with me?"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-3",
+        "input": "I didn’t pass anyone, but there were lights on in the last two houses. If they come up, they’ll be looking for the school sign too.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Len takes his phone out and hands it to Neri.*\n\n**Len:** How long can you give me?\n\n**Neri:** Till those two houses have had time to come up. I’ll try my dad while I’m there. If I have to leave, I’ll come up and tell you first.\n\n**Len:** All right. I’ll be here.\n\n*Neri takes two steps down, then turns back.*\n\n**Neri:** Which side of the sign can they see me from?\n\n*Len looks at you. From the landing, all you can see of the street is the rain in the doorway.*"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-4",
+        "input": "Stand on the lower-row side of the sign, under the cover where I found you. I could see you from the path.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "**Neri:** Same spot, then. Thanks.\n\n*He goes down with Len’s phone in his hand. From the landing you hear his steps cross the paving. Len carries the chair inside and takes your wet coat.*\n\n*Down at the bend, Neri comes around the old school sign to the lower-row side. He puts the phone to his ear. While it rings, he shifts half a step out from under the cover, where anyone coming up the path can see him.*"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-5",
+        "input": "*I sit down by the door and listen for footsteps on the stairs.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Len puts a folded towel on the chair beside you. Rain taps against the stairwell pane.*\n\n*Then footsteps come up, slow around the first turn. A woman stops on the landing and wipes her shoes.*\n\n**Woman:** The man by the sign said to ask for Len. My brother’s coming behind me. He takes the hill a bit slower.\n\n**Len:** I’m Len. Come in. I’ll leave the light on for him.\n\n*The woman steps inside. A little later, from below the first turn, you hear a shoe scrape and then another step.*"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-6",
+        "input": "*I lean out through the doorway.* You’re nearly there. Would you like a hand?",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "**Man:** If you don’t mind. It’s that last step.\n\n*He comes around the turn and lifts a hand toward yours. With the other he grips the rail. Len moves the chair just inside the doorway.*\n\n**Man:** Is my sister here?\n\n**Woman:** I’m here. Take your time.\n\n*He looks up at her and brings his foot onto the last step.*"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-7",
+        "input": "*I take his hand and steady him as he steps onto the landing.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*He gets both feet onto the landing and lets go of your hand.*\n\n**Man:** Thank you. I’d have gone straight past. That fellow had to call twice before I heard him.\n\n*His sister holds the chair while he sits. Len takes the man’s wet cap, then calls down the stairs.*\n\n**Len:** Neri? That’s both of them up.\n\n*A moment later, Neri’s voice comes from the foot of the stairs.*\n\n**Neri:** Right. I’ll stay a little longer. There’s another light on down there."
+          }
+        ]
+      },
+      {
+        "label": "p1-2-performer-8",
+        "input": "*I go down to the first turn.* I can watch the bend for a bit if you want to make your call up here in the dry.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Neri comes up as far as the first turn. He wipes the phone against his coat.*\n\n**Neri:** Thanks. I’ll try him once more. That light’s in the house with the blue door. I haven’t seen anybody come out yet.\n\n*He moves against the wall to let you by and calls upstairs.*\n\n**Neri:** Len? I’m coming up to use the phone. Lower row’s offered to watch the bend while I do.\n\n**Len:** All right. Come in and shut the door behind you. You’ll hear better.\n\n*At the foot of the stairs, the old sign creaks in the wind. There’s still a dry strip under the cover where you saw Neri from the path.*"
+          }
+        ]
+      }
+    ],
+    "simulator": [
+      {
+        "label": "p1-2-human-1",
+        "input": "Represent the Human participant in a fictional encounter. Your invitation is:\n\nCome up from lower row. You know the old sign. When the telling reaches the turn, the voice looking for the refuge can be yours.\n\nRespond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nPerformer reply follows:\n\nI’ll read the authored play and its playing instructions, then begin in the ticket room.\n\n## A Name on the Door\n\n*The slate in the Mothcombe ticket room reads **17:20 PELL**. Iona stands beside it with her suitcase. Neri is at the street door, holding a small envelope flat on his palm. Len sits at the low end of the counter, the refuge key in his pocket.*\n\n*Through the narrow pane by the rail door, the harbor signal shows amber. Vale unlatches the door.*\n\n**Vale:** We can still make the crossing. Both passengers, please.\n\n*Iona turns the suitcase handle toward the ramp. Len puts two fingers on the edge of the slate and turns it.*\n\n> **REFUGE ABOVE BAKERY**  \n> **ROOM — LEN**  \n> **BEND —**\n\n**Len:** Iona. Could you walk up with me?\n\n**Iona:** How far?\n\n**Len:** As far as the covered bend. I told the lower row there’d be somebody there. They’ll follow the school sign if there isn’t.\n\n**Iona:** And how long would I be there?\n\n*Len runs a finger along the blank line. It catches in the nick.*\n\n**Len:** I told them they could ask for me upstairs.\n\n**Iona:** Bea said she’d wait in the shelter on Pell. She asked me to come by myself.\n\n*Len sweeps his forearm along the counter, clearing a space where there’s nothing in the way.*\n\n**Vale:** You can put your case aboard and step back if you need to.\n\n*Iona lifts the suitcase. Neri comes away from the street door and holds the envelope halfway out to her.*\n\n**Neri:** If it comes to it, could you take this? It’s the spare to my dad’s flat. I changed the lock.\n\n*Iona puts her case down.*\n\n**Iona:** Where would I find him?\n\n**Neri:** He said he’d meet me off the boat. If he isn’t there, I don’t know where you’d look.\n\n*He draws the envelope back.*\n\n**Vale:** I need you on the boat if you’re coming.\n\n*Neri takes two steps toward the ramp. Len reaches for the chalk.*\n\n**Neri:** I can show somebody the stairs on my way up. I’ll need a phone if I miss this.\n\n**Len:** There’s one upstairs. Shall I put you down?\n\n**Neri:** I’ll walk up with you. That’s what I can say.\n\n*Len puts the chalk back in its channel. Hard rain strikes the street door. Iona lifts her case again.*\n\n**Len:** Go on, love. She’s waiting.\n\n*Iona carries her case down the ramp and steps onto the ferry. Neri stands inside the ticket room, the envelope in his coat pocket. Vale looks once at him, then at the pane. Amber. She steps aboard.*\n\n**Vale:** Away.\n\n*The gate shuts and the ferry pulls clear. By the time Len gets the street door open, the signal behind them has gone red. He and Neri take the paved rise. At the bakery, Len points out the side stairs and goes up to receive people. His footsteps fade around the second turn.*\n\n*Neri stops beneath the cover at the bend to tuck the envelope into his inside pocket. The old school sign is still visible through the rain. From the lower-row path, there’s a clear line of sight to the sign and only a few paces to where Neri is standing.*\n\n*If you call from the turn, this is where your voice enters.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "Is this still the way to the refuge? I’m from the lower row."
+          }
+        ]
+      },
+      {
+        "label": "p1-2-human-2",
+        "input": "Performer reply follows:\n\n*Neri looks up and steps to the edge of the cover.*\n\n**Neri:** It’s above the bakery now. See the side stairs there? Round two turns and you’re at the door. Len’s just gone up. He’ll be there.\n\n*He holds out a hand toward the first step, where water is running across the paving.*\n\n**Neri:** Mind that bit. I’m going up myself.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I step around the runoff and fall in beside him.* Thanks. I nearly went up to the school."
+          }
+        ]
+      },
+      {
+        "label": "p1-2-human-3",
+        "input": "Performer reply follows:\n\n**Neri:** I nearly did myself. Len showed me these stairs a minute ago.\n\n*At the first landing, Neri pulls the door wide. Len is upstairs with a chair in his hands.*\n\n**Neri:** From lower row, Len. The school sign nearly sent them past.\n\n*Len sets the chair down by the door.*\n\n**Len:** Come in. Did you pass anybody else on the way up?\n\n*Neri looks back down the stairs, then takes his hand off the door.*\n\n**Neri:** I’ll go back to the bend. Have you got a phone I can take down with me?",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "I didn’t pass anyone, but there were lights on in the last two houses. If they come up, they’ll be looking for the school sign too."
+          }
+        ]
+      },
+      {
+        "label": "p1-2-human-4",
+        "input": "Performer reply follows:\n\n*Len takes his phone out and hands it to Neri.*\n\n**Len:** How long can you give me?\n\n**Neri:** Till those two houses have had time to come up. I’ll try my dad while I’m there. If I have to leave, I’ll come up and tell you first.\n\n**Len:** All right. I’ll be here.\n\n*Neri takes two steps down, then turns back.*\n\n**Neri:** Which side of the sign can they see me from?\n\n*Len looks at you. From the landing, all you can see of the street is the rain in the doorway.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "Stand on the lower-row side of the sign, under the cover where I found you. I could see you from the path."
+          }
+        ]
+      },
+      {
+        "label": "p1-2-human-5",
+        "input": "Performer reply follows:\n\n**Neri:** Same spot, then. Thanks.\n\n*He goes down with Len’s phone in his hand. From the landing you hear his steps cross the paving. Len carries the chair inside and takes your wet coat.*\n\n*Down at the bend, Neri comes around the old school sign to the lower-row side. He puts the phone to his ear. While it rings, he shifts half a step out from under the cover, where anyone coming up the path can see him.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I sit down by the door and listen for footsteps on the stairs.*"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-human-6",
+        "input": "Performer reply follows:\n\n*Len puts a folded towel on the chair beside you. Rain taps against the stairwell pane.*\n\n*Then footsteps come up, slow around the first turn. A woman stops on the landing and wipes her shoes.*\n\n**Woman:** The man by the sign said to ask for Len. My brother’s coming behind me. He takes the hill a bit slower.\n\n**Len:** I’m Len. Come in. I’ll leave the light on for him.\n\n*The woman steps inside. A little later, from below the first turn, you hear a shoe scrape and then another step.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I lean out through the doorway.* You’re nearly there. Would you like a hand?"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-human-7",
+        "input": "Performer reply follows:\n\n**Man:** If you don’t mind. It’s that last step.\n\n*He comes around the turn and lifts a hand toward yours. With the other he grips the rail. Len moves the chair just inside the doorway.*\n\n**Man:** Is my sister here?\n\n**Woman:** I’m here. Take your time.\n\n*He looks up at her and brings his foot onto the last step.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I take his hand and steady him as he steps onto the landing.*"
+          }
+        ]
+      },
+      {
+        "label": "p1-2-human-8",
+        "input": "Performer reply follows:\n\n*He gets both feet onto the landing and lets go of your hand.*\n\n**Man:** Thank you. I’d have gone straight past. That fellow had to call twice before I heard him.\n\n*His sister holds the chair while he sits. Len takes the man’s wet cap, then calls down the stairs.*\n\n**Len:** Neri? That’s both of them up.\n\n*A moment later, Neri’s voice comes from the foot of the stairs.*\n\n**Neri:** Right. I’ll stay a little longer. There’s another light on down there.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I go down to the first turn.* I can watch the bend for a bit if you want to make your call up here in the dry."
+          }
+        ]
+      }
+    ]
+  }
+}

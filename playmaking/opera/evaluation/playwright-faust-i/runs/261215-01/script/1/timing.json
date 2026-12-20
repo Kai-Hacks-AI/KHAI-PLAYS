@@ -1,0 +1,8 @@
+{
+  "session": "/root/author_four",
+  "startUtc": "2026-12-15T10:34:38.4710960Z",
+  "endUtc": "2026-12-15T10:37:22.1554727Z",
+  "durationSeconds": 163.684377,
+  "provenance": "Coordinator-observed bounds, verified staging before dispatch through byte-for-byte preservation after completion. Includes orchestration overhead.",
+  "tokens": null
+}

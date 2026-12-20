@@ -1,0 +1,78 @@
+{
+  "fileCount": 6,
+  "personaCandidateCount": 3,
+  "personaCompliance": "see checks",
+  "inventory": [
+    {
+      "file": "faust.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "kerker.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "margarete.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "mephistopheles.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "play.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "quellenbuch.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    }
+  ],
+  "checks": [
+    {
+      "file": "faust.md",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/package_json_reader:301\r\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\r\n        ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'mdast-util-from-markdown' imported from C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\trusted\\scripts\\check-persona.ts\r\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\r\n    at packageResolve (node:internal/modules/esm/resolve:784:25)\r\n    at moduleResolve (node:internal/modules/esm/resolve:873:18)\r\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\r\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\r\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\r\n    at #resolve (node:internal/modules/esm/loader:687:17)\r\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\r\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {\r\n  code: 'ERR_MODULE_NOT_FOUND'\r\n}\r\n\r\nNode.js v24.20.0\r\n",
+      "error": null
+    },
+    {
+      "file": "margarete.md",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/package_json_reader:301\r\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\r\n        ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'mdast-util-from-markdown' imported from C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\trusted\\scripts\\check-persona.ts\r\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\r\n    at packageResolve (node:internal/modules/esm/resolve:784:25)\r\n    at moduleResolve (node:internal/modules/esm/resolve:873:18)\r\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\r\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\r\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\r\n    at #resolve (node:internal/modules/esm/loader:687:17)\r\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\r\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {\r\n  code: 'ERR_MODULE_NOT_FOUND'\r\n}\r\n\r\nNode.js v24.20.0\r\n",
+      "error": null
+    },
+    {
+      "file": "mephistopheles.md",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/package_json_reader:301\r\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\r\n        ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'mdast-util-from-markdown' imported from C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\trusted\\scripts\\check-persona.ts\r\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\r\n    at packageResolve (node:internal/modules/esm/resolve:784:25)\r\n    at moduleResolve (node:internal/modules/esm/resolve:873:18)\r\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\r\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\r\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\r\n    at #resolve (node:internal/modules/esm/loader:687:17)\r\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\r\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {\r\n  code: 'ERR_MODULE_NOT_FOUND'\r\n}\r\n\r\nNode.js v24.20.0\r\n",
+      "error": null
+    }
+  ]
+}

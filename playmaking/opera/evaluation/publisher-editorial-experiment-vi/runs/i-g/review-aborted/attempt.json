@@ -1,0 +1,20 @@
+{
+  "status": "aborted by the coordinator before any assessment",
+  "reason": "Coordinator staging error: the Publisher-round files (publisher-round/), which reveal which blind label went through E2·P, were placed in the room before the blind assessment instead of after it. The coordinator stopped the session about a minute after launch and re-ran the Reviewer in a fresh room with the corrected staging. No assessment had been produced.",
+  "thread": "01a29318-add9-7590-a172-afa0ebb09f5e",
+  "nativeSession": "~/.codex/sessions/2026/12/20/rollout-2026-12-20T11-56-37-01a29318-add9-7590-a172-afa0ebb09f5e.jsonl",
+  "startedAt": "2026-12-20T10:56:38.937Z",
+  "lastEventAt": "2026-12-20T10:57:08.108Z",
+  "publisherRoundNamesSeen": false,
+  "toolCalls": [
+    "text(await tools.exec_command({cmd:\"rg --files -- assessment.md catalogue.md human-turns.json experiment-vi.md commissions raw-performance.md source.json promptbook.md play editions\"}))\n",
+    "const r=await Promise.allSettled([\"assessment.md\",\"catalogue.md\",\"human-turns.json\",\"experiment-vi.md\",\"commissions/captured.md\",\"commissions/live.md\"].map(f=>tools.exec_command({cmd:`Get-Content -Raw -Encoding utf8 '${f}'`}))); for(let i=0;i<r.length;i++)text(r[i].value?.output)\n",
+    "const ls=[\"raw-performance.md\",\"editions/M/edition.md\",\"editions/U/edition.md\",\"editions/V/edition.md\",\"editions/L/edition.md\"];const a=await Promise.allSettled(ls.map(f=>tools.exec_command({cmd:`$i=0; Get-Content -Encoding utf8 '${f}' | ForEach-Object { $i++; '{0,3} {1}' -f $i,$_ }`})));a.forEach((v,i)=>{text(ls[i]);text(v.value?.output)})\n"
+  ],
+  "assistantMessages": [
+    {
+      "phase": "commentary",
+      "text": "I’ll read the assessment form and the room’s evidence, then assess U, V, and L against their commissions with citations to the editions and the raw Performance."
+    }
+  ]
+}

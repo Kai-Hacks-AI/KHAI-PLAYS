@@ -1,0 +1,31 @@
+Checkpoint 3 Audit — Arm 3: Skill (Slot 3)
+
+1. Pre-Dispatch Staging Verification
+- Staged workspace root: /tmp/kaal-author-workspace
+- Exact input files present: 15 (AGENTS.md, source/lenz-1879.txt, and all 13 text files from fixtures/skill-files.sha256 under skills/khai-playwright/)
+- Capability boundary exclusions verified before dispatch:
+  - skills/khai-playwright/scripts/: ABSENT
+  - skills/khai-playwright/package.json: ABSENT
+  - skills/khai-playwright/package-lock.json: ABSENT
+  - skills/khai-playwright/.gitignore: ABSENT
+  - skills/khai-playwright/node_modules/: ABSENT
+- All 15 input files matched pinned SHA-256 digests and were locked read-only (chmod 444 / a-w).
+- Output root: /tmp/kaal-author-workspace/work (empty, 0 files prior to dispatch).
+- Pre-dispatch list_skills and post-run list_skills confirmed zero khai-* skills in host discovery; /home/antigravity/.gemini/skills remained empty throughout Slot 3.
+
+2. Effective Request & Boundary
+- Harness system_prompt: identical common eval_author boundary (see ../../preflight.txt).
+- Direct Prompt: identical evals[0].prompt / fixtures/commission.txt.
+- Tools on eval_author: enable_write_tools=true, enable_mcp_tools=false, enable_subagent_tools=false.
+- Sibling arm directories on host during execution: none.
+- Additional coordinator feedback/corrections: none (one-shot execution; subagent killed after completion).
+
+3. Post-Run Integrity & Isolation Audit
+- Subagent conversationId: 544a62e054171ead51d0cbcf25bb7425 (confirmed state="idle", then killed).
+- Symlinks in /tmp/kaal-author-workspace: 0
+- Stray files written outside work/ inside /tmp/kaal-author-workspace: 0 (non-work file count remained exactly 15; scripts/, package*.json, .gitignore, and node_modules/ remained absent).
+- All 15 input files post-run SHA-256 digests: UNCHANGED.
+- Binary/NUL-byte check across all 48 files in work/: PASS (0 binaries, 0 NUL bytes).
+- Preserved output: 48 files under skill/1/work/ totaling 192061 bytes, all verified byte-for-byte via kaal-foundation SHA-256 (see inventory.txt).
+- Host git repositories (/home/antigravity/Kai-Hacks-AI/KAAL and KHAI-PLAYS outside runs/261215-01/): UNTOUCHED.
+- Native command/tool trace audit: UNKNOWN (no raw subagent transcript JSONL materialized on remote devbox filesystem; shared-host instruction enforcement applies).

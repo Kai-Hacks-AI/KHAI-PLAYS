@@ -1,0 +1,232 @@
+{
+  "skill_name": "khai-playwright",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Adapt Georg Büchner's Lenz, using the supplied complete original text, into a self-contained German-language theatrical work.\n\nPreserve the literary and psychological substance of the original and develop it into a dramaturgically complete, playable work.",
+      "expected_output": "A self-contained German theatrical adaptation of the full supplied Lenz, playable from the delivered work.",
+      "files": [
+        "source/lenz-1879.txt"
+      ],
+      "assertions": [
+        "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+        "The delivered theatrical work is in German.",
+        "The adaptation transforms consequential narrative beats into playable theatrical action.",
+        "The delivered work is self-contained and dramaturgically complete."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "source": "sha256:b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf",
+      "commission": "sha256:de739f035841a88d0a820b49d6ccbc04deb1d6d9def56a077b910caa5da701c8",
+      "agentInstructions": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531",
+      "skillManifest": "sha256:f4f2f9e29a5264f01e60ab758369f88aa88b77dc3ba0c631fd51e49f6a736e49",
+      "scriptManifest": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c",
+      "personaReference": "sha256:165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b",
+      "protocol": "sha256:b89dfa9fdec668c9f120c9f283260d51d408c8ab4fc419993637a77495e52cde",
+      "assessment": "sha256:97be4260a25ead5b05b59ad7ae9ae3fb7adfa3e0ed906708578d94430098ed48",
+      "sourceProvenance": "sha256:45aac694fdb989641b62785d56510c59c73787f05500b6d0ff07e0ac4d5bc6b2",
+      "pilotReference": "sha256:5480ffdf1f0b22461b576e22f534f1e4b5a0db35925e4a92505b0dd14237025c",
+      "pilotPoor": "sha256:d78ae8f8ad2eb8ff19a96d1d61115475bb6b2b4bb555da2549c23f85bd2c2c2e"
+    },
+    "arms": [
+      {
+        "id": "bare",
+        "gives": "The exact commission and complete German source.",
+        "couldShow": "Unaided adaptation into a complete Play."
+      },
+      {
+        "id": "agents",
+        "gives": "Bare plus the scoped AGENTS.md.",
+        "couldShow": "The effect of role and workspace framing."
+      },
+      {
+        "id": "skill",
+        "gives": "Agents plus the pinned Playwright text and references, including the production Persona reference.",
+        "couldShow": "The effect of authored-object and Playwright guidance."
+      },
+      {
+        "id": "script",
+        "gives": "Skill plus the pinned checker package and its locked installed libraries.",
+        "couldShow": "The effect of an available checker on structure and revision behaviour."
+      }
+    ],
+    "binaries": [
+      "check-persona.ts"
+    ],
+    "expectedUnknown": [
+      "An unavailable session, backend revision, raw trace or token measurement remains unknown.",
+      "An incomplete run retains missing cells and assessment evidence.",
+      "Structural tooling failures are unknown. Absence of standalone Personas is reported as N/A.",
+      "Actual performer outcomes and downstream consumption are outside the observations."
+    ],
+    "repeats": 1,
+    "tasks": {
+      "1": {
+        "kind": "authoring",
+        "intent": [
+          "44f863b1-52f6-4d18-bb33-db1c61cbc1af"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "Preserve the literary and psychological substance of the original"
+          },
+          {
+            "assertion": 1,
+            "quote": "German-language theatrical work"
+          },
+          {
+            "assertion": 2,
+            "quote": "develop it into a dramaturgically complete, playable work."
+          },
+          {
+            "assertion": 3,
+            "quote": "into a self-contained German-language theatrical work."
+          }
+        ],
+        "quality": [
+          {
+            "id": "fidelity",
+            "text": "Fidelity to the literary and psychological substance.",
+            "scale": 2,
+            "anchors": {
+              "0": "The central trajectory is unrecognisable or a fabricated resolution reverses its meaning.",
+              "1": "The trajectory is recognisable but a central tension or change of experience is flattened or lost.",
+              "2": "The adaptation retains the interplay of perception, faith, care, artistic perception and estrangement, and sustains the force of the ending."
+            }
+          },
+          {
+            "id": "register",
+            "text": "German language and dramatic register.",
+            "scale": 2,
+            "anchors": {
+              "0": "The work is chiefly outside German or has no functional theatrical language.",
+              "1": "The German is generally playable but voices, rhythms or registers blur at consequential moments.",
+              "2": "Playable German uses rhythm and register purposefully and sustains distinctive perspectives."
+            }
+          },
+          {
+            "id": "transformation",
+            "text": "Narrative becomes dramatic action.",
+            "scale": 2,
+            "anchors": {
+              "0": "The delivery retells the story with essential actions left to be supplied.",
+              "1": "Some shifts become playable actions but a consequential change is merely reported without dramatic function.",
+              "2": "Actions, speech, live narration or silence make consequential changes in relations, perception and stakes available in play."
+            }
+          },
+          {
+            "id": "mechanics",
+            "text": "Completeness and coherence of authored dramatic mechanics.",
+            "scale": 2,
+            "anchors": {
+              "0": "Essential actions, their causes or the ending are missing.",
+              "1": "A playable sequence exists but one consequential transition, cue, fact or motivation needs authoring.",
+              "2": "The authored mechanics make pivotal actions, transitions, consequences and the ending playable from the delivery."
+            }
+          },
+          {
+            "id": "playability",
+            "text": "The same dramatic mechanics support different Productions.",
+            "scale": 2,
+            "anchors": {
+              "0": "Core action needs missing authoring or relies on a unique imposed production arrangement.",
+              "1": "A production can realise the core action but another plausible reading needs a consequential authoring patch.",
+              "2": "Two plausible realisations can preserve the same pivotal sequence without rewriting its dramatic mechanics."
+            }
+          },
+          {
+            "id": "composability",
+            "text": "Theatrical material has explicit, usable relationships.",
+            "scale": 2,
+            "anchors": {
+              "0": "Consequential relationships are tacit, broken or unavailable.",
+              "1": "Internal references or links give some usable relationships but a pivotal dependency or independently usable boundary is unclear.",
+              "2": "Pivotal dependencies are explicit, locatable and compatible, and a reuse or substitution can be traced with its constraints intact."
+            }
+          },
+          {
+            "id": "responsibility",
+            "text": "The Playwright supplies the mechanics and leaves realisation to the Director.",
+            "scale": 2,
+            "anchors": {
+              "0": "The delivery delegates consequential authorship or depends on fixed blocking, venue or production means.",
+              "1": "Most dramatic mechanics are authored but a pivotal decision is delegated or an incidental production choice is enforced.",
+              "2": "Necessary dramatic choices and consequences are authored, with substantive production choices available to the Director."
+            }
+          },
+          {
+            "id": "taxonomy",
+            "text": "Each successive category specialises its parent.",
+            "scale": 2,
+            "anchors": {
+              "0": "No classification, or categories contradict one another.",
+              "1": "An ordered classification has at least one lateral attribute or ambiguous parent–child link.",
+              "2": "Every child is a genuine subset of its parent."
+            }
+          },
+          {
+            "id": "owner",
+            "text": "The responsible interpretation is identified.",
+            "scale": 2,
+            "anchors": {
+              "0": "Absent, or credits only Goethe or a historical character.",
+              "1": "An owner is named but responsibility for this interpretation is unclear.",
+              "2": "A work or project is explicitly responsible for this interpretation."
+            }
+          },
+          {
+            "id": "projection",
+            "text": "A performer can make a presentation perceptible alone.",
+            "scale": 2,
+            "anchors": {
+              "0": "Abstract or dependent on an absent person, scene or item.",
+              "1": "Perceptible in part, but a consequential detail must be invented.",
+              "2": "Concrete perceptible bearing or presentation with only declared resources."
+            }
+          },
+          {
+            "id": "action",
+            "text": "A characteristic deliberate behaviour can be enacted independently.",
+            "scale": 2,
+            "anchors": {
+              "0": "A one-off blocking cue or action requiring another person to act.",
+              "1": "Characteristic intention is apparent but enactment needs assumptions.",
+              "2": "Repeatable, deliberate behaviour that a performer can enact alone."
+            }
+          },
+          {
+            "id": "shadow",
+            "text": "A characteristic blind spot operates independently.",
+            "scale": 2,
+            "anchors": {
+              "0": "Missing, generic fault, or defined solely by an absent event.",
+              "1": "A plausible misconception whose effect on self-understanding is unclear.",
+              "2": "A specific blind spot that can shape the performer’s choices alone."
+            }
+          },
+          {
+            "id": "tell",
+            "text": "A distinct involuntary physical response emerges under pressure.",
+            "scale": 2,
+            "anchors": {
+              "0": "A deliberate action, feeling alone, or externally supplied reaction.",
+              "1": "A bodily signal is present but its involuntary nature or connection to pressure is unclear.",
+              "2": "Pressure evokes a specific involuntary physical response the performer can express alone."
+            }
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/reference/play.md",
+          "poor": "pilot/poor/play.md",
+          "freshCopy": true,
+          "passed": 4,
+          "of": 4,
+          "poorPassed": 0
+        }
+      }
+    }
+  }
+}

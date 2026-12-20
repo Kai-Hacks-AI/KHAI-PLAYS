@@ -1,0 +1,50 @@
+{
+  "source": "A Name on the Door · The ghost beside the slate",
+  "target": "live",
+  "message": "m04",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "*In the moment you ask for, Len is standing at the slate with the chalk still in his hand. You hear the answer in Iona’s voice, the way he heard it before she’d even come through the door.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m04",
+          "span": "*In the moment you ask for, Len is standing at the slate with the chalk still in his hand. You hear the answer in Iona’s voice, the way he heard it before she’d even come through the door.*"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "edition": "**IONA, AS LEN IMAGINED HER:** Of course.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m04",
+          "span": "**IONA, IN LEN’S MEMORY:** Of course."
+        }
+      ],
+      "note": "The speaker label follows the preceding direction, which places the voice in Len’s anticipation of Iona’s arrival."
+    },
+    {
+      "n": 3,
+      "edition": "*There’s a little silence after it. His hand stays up as if she might have more to say. Then he takes the cloth.*\n\n*At the slate now, Len lifts his finger out of the nick.*\n\n**LEN:** I told them somebody would be there. I didn’t give them a name.\n\n**IONA:** And what would they be doing?\n\n**LEN:** Standing under the cover by the bakery. When someone comes up from lower row, point them to the side stairs. I’ll be upstairs to let them in.\n\n*Neri has one foot on the ramp. He looks back at Len.*\n\n**NERI:** I can tell the first ones, if they’re coming now.\n\n*Len’s chin lifts before Neri has finished.*\n\n**NERI:** How soon are they coming?\n\n**LEN:** They said when the rain started.\n\n*Rain rattles against the rail door. Vale looks through the pane.*\n\n**VALE:** Still amber. Neri, are you coming aboard?\n\n*Neri closes his hand around the envelope. Iona lifts her suitcase clear of the floor. Len leaves the chalk in its channel.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m04",
+          "span": "*There’s a little silence after it. His hand stays up as if she might have more to say. Then he takes the cloth.*\n\n*At the slate now, Len lifts his finger out of the nick.*\n\n**LEN:** I told them somebody would be there. I didn’t give them a name.\n\n**IONA:** And what would they be doing?\n\n**LEN:** Standing under the cover by the bakery. When someone comes up from lower row, point them to the side stairs. I’ll be upstairs to let them in.\n\n*Neri has one foot on the ramp. He looks back at Len.*\n\n**NERI:** I can tell the first ones, if they’re coming now.\n\n*Len’s chin lifts before Neri has finished.*\n\n**NERI:** How soon are they coming?\n\n**LEN:** They said when the rain started.\n\n*Rain rattles against the rail door. Vale looks through the pane.*\n\n**VALE:** Still amber. Neri, are you coming aboard?\n\n*Neri closes his hand around the envelope. Iona lifts her suitcase clear of the floor. Len leaves the chalk in its channel.*"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m04",
+      "span": "**IONA, IN LEN’S MEMORY:** Of course.",
+      "concern": "The speaker label can suggest that Iona once said these words, though the preceding direction places the reply before her arrival.",
+      "treatment": "Reshaped the label to reflect Len’s anticipation and kept the spoken words."
+    }
+  ]
+}

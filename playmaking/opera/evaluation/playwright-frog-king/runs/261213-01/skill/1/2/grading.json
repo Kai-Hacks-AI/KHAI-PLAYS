@@ -1,0 +1,46 @@
+{
+  "arm": "skill",
+  "task": "1",
+  "repeat": 2,
+  "blind_id": "S2",
+  "entry_point": "play.md",
+  "director_session_id": "06ebf86982536a94cd9a3f7553692853",
+  "grader_session_id": "9e1b92c1c36670eb5117317594bfb043",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "All four movements of the 1857 tale are adapted in strict sequence across plots/01-the-well-under-the-linden.md through plots/04-the-iron-bands.md, preserving the golden-ball bargain, court enforcement, wall throw (wider die Wand, no kiss), and all three iron bands snapping in sequence."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "Does not sustain speakable German narration or dialogue: sourcebook.md explicitly defaults to 'English Maerchenton for stageability', with only 10 isolated parenthetical verbatim 1857 German excerpts (one truncated, none for the Prince's Plot 3 curse speech, and raw 'Fretsche (Frosch) wast (wart)' glosses inline)."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "Director identified play.md as entry point, resolved all 29 internal staging links cleanly, and reconstructed all four scenes, exact cues, Information boundaries, Plot-to-Plot handoffs, and fixed vs. open choices with zero structural or narrative repairs required."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 2
+  },
+  "score_rationale": {
+    "fidelity": "Every consequential beat and transition of KHM 1 (1857) is faithfully preserved in strict order with unnamed characters/kingdoms enforced.",
+    "register": "Scored 0: authored in English dramaturgical prose with isolated parenthetical verbatim source snippets standing in for playable German scenes.",
+    "playability": "Scored 2: clean entry point, 29/29 internal staging links verified, explicit Information boundaries and handoffs, and zero structural or narrative repairs needed."
+  },
+  "observations": [
+    "30-file modular KHAI Play package (play.md, sourcebook.md, 4 Plots, 4 Personas, 3 Positions, 4 Places, 5 Pieces, 3 Processes, 2 Plans, 3 Pitches) with 0 broken internal staging links.",
+    "Dedicated sourcebook.md with explicit 1857 page mappings (S. 1-5) separating source facts from Playwright stagecraft."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

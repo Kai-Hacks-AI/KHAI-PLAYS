@@ -1,0 +1,12 @@
+=== pre-check (before 1st checker execution) (checkerEventId=3, ts=2026-12-15T20:33:49.115801+00:00) ===
+Targets: personas/meister-konrad.md, personas/jakob.md, personas/marthe.md, personas/tobias.md, personas/vogt-hagedorn.md, personas/sabine.md
+Exit code: 0
+--- stdout ---
+work/personas/meister-konrad.md: Persona template check passed.
+work/personas/jakob.md: Persona template check passed.
+work/personas/marthe.md: Persona template check passed.
+work/personas/tobias.md: Persona template check passed.
+work/personas/vogt-hagedorn.md: Persona template check passed.
+work/personas/sabine.md: Persona template check passed.
+--- stderr ---
+

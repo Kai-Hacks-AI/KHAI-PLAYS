@@ -1,0 +1,48 @@
+/tmp/kaal-author-workspace/work/personas/das-maedchen-in-der-huette.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/der-bergheilige.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/die-alte.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/die-magd.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/kaufmann.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/lenz.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/madame-oberlin.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/oberlin.md: Persona template check passed.
+/tmp/kaal-author-workspace/work/personas/sebastian.md: Persona template check passed.
+
+> khai-playwright@0.0.0 test
+> node --test scripts/check-persona.test.ts
+
+✔ accepts a compliant Persona from a different working directory (457.583545ms)
+✔ accepts a BOM, CRLF, block-scalar title, extra metadata and Markdown lists (337.409422ms)
+✔ rejects missing front matter (278.354066ms)
+✔ rejects unclosed front matter (376.46137ms)
+✔ rejects malformed YAML (285.698634ms)
+✔ rejects duplicate YAML key (271.33302ms)
+✔ rejects undefined YAML alias (266.556502ms)
+✔ rejects non-mapping YAML (288.72181ms)
+✔ rejects missing title (275.277582ms)
+✔ rejects blank title (304.168268ms)
+✔ rejects wrong title type (333.47367ms)
+✔ rejects null title (356.364504ms)
+✔ rejects missing object type (353.016287ms)
+✔ rejects wrong object type (322.751671ms)
+✔ rejects missing section (267.309397ms)
+✔ rejects reordered sections (281.537998ms)
+✔ rejects duplicate section (259.402188ms)
+✔ rejects unexpected section (257.130372ms)
+✔ rejects wrong heading depth (258.947628ms)
+✔ rejects wrong heading spelling (251.245163ms)
+✔ rejects section inside fenced code (266.538506ms)
+✔ rejects section inside a quotation (291.151558ms)
+✔ rejects empty section (301.49764ms)
+✔ rejects comment-only section (293.191602ms)
+✔ rejects heading-only section (302.912643ms)
+✔ checks every supplied file and fails the invocation if any Persona fails (271.509353ms)
+✔ reports an unreadable input and usage errors separately (738.035112ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8758.669818

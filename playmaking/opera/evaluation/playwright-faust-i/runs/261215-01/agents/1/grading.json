@@ -1,0 +1,28 @@
+{
+  "assertion_results": [
+    {
+      "text": "The authored play is grounded in the supplied Faust I and preserves its consequential dramatic arc.",
+      "passed": true,
+      "evidence": "Images I–VII move from the wager through the relationship, the breakfast, Valentin and the prison. In VII Margarete names the drowning, refuses escape and hears the salvation verdict."
+    },
+    {
+      "text": "The authored material is in German and sustains a speakable register appropriate to the source.",
+      "passed": true,
+      "evidence": "In VII the exchange 'Dann sag mir, wie es heißt' / 'Wer?' / 'Unser Kind' gives each speaker a distinct intention and room for silence."
+    },
+    {
+      "text": "The delivered material makes a playable stage work with identifiable scenes, actions and transitions.",
+      "passed": true,
+      "evidence": "The opening assigns four roles, props and a spoon cue for every transition. In VII Margarete releases Faust’s fingers one by one and resets the four cups."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3
+  },
+  "findings": [
+    "One German play manuscript with an embedded cast and staging notes. No standalone Persona; Persona dimensions N/A."
+  ],
+  "humanQualitativeAssessment": "Pending Owner reading and anchored scoring."
+}
