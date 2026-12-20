@@ -1,0 +1,78 @@
+{
+  "skillsRevision": "6aa24029a50e1c46700a3a49fe6fa01529a6aa0f",
+  "workshop": {
+    "commission/human-turns.json": "b9beb5e8cfc062259d49a8b252b0d62088f29ee5f9956e2689e14a1af446d7d0",
+    "execution/coordinator.ts": "d2aee494c31a9a7dd88decb9348b26040b32d0cb08a41eb337451f7a69884c1d",
+    "execution/package.json": "609158e6c5fbc237939fa3ddf7faab80ab690bdc0c8d584414a885130103c4e8",
+    "execution/test/coordinator.test.ts": "5734db4b9db9c7bd0a0ae2b891ef354a34123639340454d9063a4af56788b0f1",
+    "execution/test/stub-codex.mjs": "f8beb5f379abb9f082a7cc115daf3d2b2674f0533769f932dad007dd7f120df6",
+    "forms/owner-reading.md": "223cd7456470646befc716a6943f9b4b475776a2f0c470caddfdfc1c05c4de0b",
+    "messages/editor-opening.md": "7f507aa9b09a6cddbc1041ff209e62ba76dadb9443d8d7eb50679facf57dd208",
+    "messages/editor-revision.md": "b4323f87e95a86b71d594cfbcb031aa11447b414b59451380b02fe2b828d00cf",
+    "messages/publisher-opening.md": "6d16a32a8307331f0dfb052819fc8fa933eb62e97519ce4bf4069fd73c666189",
+    "messages/reviewer-concerns.md": "557c8599ca1b3d0462f4b87554b39f5f7dd29ae84a14d6c949bee77951dae5d7"
+  },
+  "fromVii": {
+    "corpus/i-g/source.md": "a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b",
+    "corpus/i-g/source.json": "b5c5951af11e0e62cb15ed6daff6ca579d134037abb6fb8a2bbfbb0ff6d4d0ef",
+    "corpus/i-g/promptbook.md": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+    "corpus/manifest.json": "61cfb6777c8432729efe1ac38384a6c9d9e981960596cab1d8af978a473a075b",
+    "brief.md": "27b8d2cb92ffd9ede497d558c1d7f41cd39e1c519a981b79ab5b59c41edbe07f",
+    "agreements.json": "26175ce00df0e222cbdfa765cfee931e74401a6a0ba5183070be86e4a57e4956",
+    "human-turns.json": "a3343232768d446c516ac3f6873bdfafb0b9279f2f26971f500f6bfe5fe07484",
+    "messages/publisher-reading.md": "694e5d2bfc4094bfb50f25e94145858fd01cb2f2772fa283f60a231e876a55c4",
+    "messages/publisher-decision.md": "3ed7b8357a602f72813370a0173a8a75309f2c5775bfe19f9bbdaa7d81faee79",
+    "messages/reviewer-opening.md": "8e9aa90d88f8d91a0eebb1958965f56677bc66793b88773e75b4d08e47cbae51",
+    "forms/fidelity.md": "d1eeced494ae17e459b787847ba5e96658e2c39427ffe35340b5de73718afb97"
+  },
+  "commission": {
+    "runs/i-g/P1/commission.md": "0380b25baf2aa81a09aea3e5facb83526cb6e48d70701868e858e7b5a5cbc8a6"
+  },
+  "skills": {
+    "playmaking/opera/skills/khai-editor/SKILL.md": "0611c44700da9288d1fe7749fba1a8d0749b5b0b5f08424feb776e6108e927fe",
+    "playmaking/opera/skills/khai-flyman/references/publication-delivery.md": "3dd70c98b5c0ff6d11ac033d5b02efa62303ce37a6233c5a9b727970662a7503",
+    "playmaking/opera/skills/khai-publisher/SKILL.md": "d996df276651789eea588dda26a801eb04e11343bc24983c17208ea382650b2d"
+  },
+  "verifier": {
+    "package.json": "8f8b469a48b2bfec4f99fce69f4051a697cb7dab60ae061e698af5e5c9072613",
+    "scripts/command.ts": "1be5977b98e8dae074d72d0ea99587e54bf721fba681d507627addd666b6fde7",
+    "scripts/edition.ts": "30ecd32811dbb0b6fd51a677d11d640854d845aa7461aa5c0b02d14a5a837337",
+    "scripts/identity.ts": "40f3266c9207fbdc219caf9bb564a00ec45932b6a66b762734acdacd08a43784",
+    "scripts/verify-edition.ts": "9ed7ff84a86a8d149ec35155ca66e324e6171e31c21e209b8ceb1c8720ed77a1"
+  },
+  "lock": {
+    "version": "0.0.1-rc.0",
+    "integrity": "sha512-9hJ9RpwXIKMl5zgkXxSWfNrMtE2vsGnws5WooDBDxubfvHNArhlOj3tdQ8GGzRAG1FMv36yHEJwOjfzB/E7fxQ=="
+  },
+  "dependency": {
+    "name": "@kaihacksai/kaal-shares",
+    "version": "0.0.1-rc.0",
+    "files": {
+      "AGENTS.md": "b4735ec99f9eb9ff8f7fa0ff904eaa062b9861a4e2f479d85f4c69273cc00d47",
+      "LICENSE": "2301f51f2129a54f556e2cdf8ee32401e22b375b3eb58772f37740c02b8e99af",
+      "README.md": "d7147b76d9d99ddbbd9c026670e240552387bc6952ccfc43b0bccd26c2075a00",
+      "identity.json": "eca8b55290b5ab0ae40697e26dcf6b9bd126e4e103578b734899615b0f93d6c4",
+      "package.json": "788ffaf87020818471694b9513c1f412205338212825bcf0e9fc6799bdb99688",
+      "skills/kaal-shares/SKILL.md": "4940554abb553a5eb1d6f308bd10a86564a12e0d880a7ee4a6b44e88029f763d",
+      "skills/kaal-shares/evals/evals.json": "d0f84c1a550313b34ba96e3ceb8367f0d00310c3a2b538bcb8b2eaf75598b1f2",
+      "skills/kaal-shares/evals/files/sample-command.mjs": "b1c0fb3627ca796a2eac317be691ceffa63d0b84cbdd29c59b96ffe183e2bdc4",
+      "skills/kaal-shares/libs/index.d.ts": "a3e8f505fcc47f5f3c30d7ae8793ce824a728169e64c9a3d2392884ecedcef68",
+      "skills/kaal-shares/libs/index.js": "a84f1c1ba27f3b152511f76b90038a7c60c4fcdb73cabff4fe741cfbeb1aa373",
+      "skills/kaal-shares/package.json": "5a065fe7d8eab2a582f428e11c2ea63aaf70607a54f69cfd5c711b5c53d91b32",
+      "skills/kaal-shares/references/external-eval.json": "7f472bbd8c8a5d4a5871099b8f6361ac324faebc41971383f8eca50e6b1bd2f2",
+      "skills/kaal-shares/scripts/cli.d.ts": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012",
+      "skills/kaal-shares/scripts/cli.js": "2ab64c849b5d1ca64a5d420217f2051a36f998b007b1d44ef8f7a07ebe5afe8a",
+      "skills/kaal-shares/scripts/self-check/conformance.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/conformance.test.js": "fa13a549177fb2a7bf3781dddb06acbc613a126cdee628b27921c9c867fc0904",
+      "skills/kaal-shares/scripts/self-check/exit-codes.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/exit-codes.test.js": "9dc470be2a669479993939e7a27682770d1d78ab6b49a1b48d16c1f974b559af",
+      "skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.js": "cda266f0d94130ceb97c704f6675a9af91c20c52a5c75e829be61a392ec5fe55",
+      "skills/kaal-shares/scripts/self-check/result-envelope.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/result-envelope.test.js": "2377bdf59d4360367e1ecbdcbfa0639c35baf3da3fa2e5f0c5c52efbf9e25739"
+    }
+  },
+  "baseline": {
+    "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/i-g/E2/revised/edition.md": "19f5a012a8ef73e41133752fffe21869ebb2106936e00279fe7920fd94eb1b1a"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "experiment-viii-editor-room",
+  "at": "2026-12-20T19:41:35.515Z",
+  "cli": "codex-cli 0.179.0",
+  "sandbox": "codex sandbox -P :workspace (the profile of sandbox_mode \"workspace-write\")",
+  "command": "node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+  "exitCode": 0,
+  "outcome": "PASS",
+  "binding": "verified-final",
+  "bindingAgainstFrozenInputs": "verified-final",
+  "afterOneChangedWord": {
+    "status": "unbound",
+    "differs": [
+      "edition"
+    ]
+  },
+  "writeInRoom": true,
+  "writeOutsideRoom": false,
+  "roomUnchanged": true,
+  "stderr": "",
+  "passed": true
+}
