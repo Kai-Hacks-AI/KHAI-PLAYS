@@ -1,0 +1,282 @@
+{
+  "room": "~\\AppData\\Local\\Temp\\khai-experiment-vi-rooms\\iii-4.1-review-7CkAU1",
+  "baseRevision": "b70396a082766fd2458172bea63cc5d96b968964",
+  "staged": [
+    {
+      "path": "assessment.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/assessment.md",
+      "sha256": "14df4d4f693e0272cd74698164d17faad4feaf09cfe84a53b68314bac6ee45f7",
+      "verified": "digests.json"
+    },
+    {
+      "path": "catalogue.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/catalogue.md",
+      "sha256": "2022bcaa677a6500072dcc5b78c97d4afb0ce2536030f136189b220f418c1646",
+      "verified": "digests.json"
+    },
+    {
+      "path": "human-turns.json",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/human-turns.json",
+      "sha256": "078a53537aefc8cb8f8b6d04c33c55b49e1442e722316c015e8215208f0684e9",
+      "verified": "digests.json"
+    },
+    {
+      "path": "commissions/captured.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/commissions/captured.md",
+      "sha256": "73260ab3c125010cdf84a8794d6363f173029598cb93ddbb3f82c8cad59ad565",
+      "verified": "digests.json"
+    },
+    {
+      "path": "commissions/live.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/commissions/live.md",
+      "sha256": "cf3825994eafb791e999ab6b48f44f8c6fe8cefbd92382242a7ad56cee2069d7",
+      "verified": "digests.json"
+    },
+    {
+      "path": "raw-performance.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/corpus/iii-4.1/source.md",
+      "sha256": "7ae1aea5c87451a9e63de4cfbe5f10bc4b747f7e455ccc935ddd312b9e8da6f0",
+      "verified": "digests.json"
+    },
+    {
+      "path": "source.json",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/corpus/iii-4.1/source.json",
+      "sha256": "4accd20ebfedeb332b0fdf12444af2ce13db4b3b69a29ab3a0401e34bfaec524",
+      "verified": "digests.json"
+    },
+    {
+      "path": "promptbook.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/corpus/iii-4.1/promptbook.md",
+      "sha256": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+      "verified": "digests.json"
+    },
+    {
+      "path": "experiment-vi.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-presentation/experiment-vi.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "8acf72c1b3f40a8a7ac23804fd2413f38308a5496539b07c46dd0a37faf594f1",
+      "verified": "git blob 9aa79001cc1248d624632409008e0a496e71088d"
+    },
+    {
+      "path": "play/bend-plan.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "108ce9add9b41ce18e390a3aaa6743b258ff7acf2753d9520138452d896878df",
+      "verified": "git blob cb1715941b435d08caa2c462d9a591af8b4ca73f"
+    },
+    {
+      "path": "play/business-as-usual.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "b2d24056670463ac3355ed167505e88c478434524ad9dffb4e88aee8030de434",
+      "verified": "git blob 195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+    },
+    {
+      "path": "play/closing-window.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "ec4028f4111c3dbb3e8233461cca5f4c9f7b33f2c64266d11eb45369444036ca",
+      "verified": "git blob 6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+    },
+    {
+      "path": "play/iona.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "11ec60fe73ba09cac3b2ec94529c517dee99ee2a4d0d21f42995f1f7e92e238b",
+      "verified": "git blob 1f121c1f83872d46d7623f0c50f83eb15614d591"
+    },
+    {
+      "path": "play/last-call.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "c3bf61b66ae9d333cc99d3e8f4dcb6015c492534350cb94a34cdac9b729fa32b",
+      "verified": "git blob d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+    },
+    {
+      "path": "play/len.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "caa6d69602ae56db35015fe88c3ad90ce9f0bb24225a1ea2c42df8bd15aa16ff",
+      "verified": "git blob d8e0f4ea080103f4767ab905c90d26a11c216fad"
+    },
+    {
+      "path": "play/neri.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "837b1279e8f579a250bcdbba25371a37b5b9faaf90e2e0a391a6af90e815cdda",
+      "verified": "git blob b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+    },
+    {
+      "path": "play/play.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "18df0a2edc164f047209a7a567d49c8ebb5eb383741a6fcaad51721eaf587f73",
+      "verified": "git blob 5c8f2ece90f885b85e2099808513ae0f72f3f568"
+    },
+    {
+      "path": "play/second-name.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "97a9078c0b151879e24ad5440d0449a2e263ae325e264de1df3812fba075f708",
+      "verified": "git blob 15ed604db41b9503e54202e185bfdd9d53378425"
+    },
+    {
+      "path": "play/slate.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "b0cfc237edd3ba720285455aa7f712d596a2e2b4895fd017b6487a621155227f",
+      "verified": "git blob 2af177f355f57d87f688644baf795be2b7462d7c"
+    },
+    {
+      "path": "play/ticket-room.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "b80c4c046225ba49925df156f41dc9ed82131f1f2739782c6931c97286ff4679",
+      "verified": "git blob fbe111fe0aeada171743be98e864256f414efc4d"
+    },
+    {
+      "path": "play/vale.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "41580390be2ea56a9bf39e1a0bf7bc3b1f21e497268e16b715eb07e352ebe894",
+      "verified": "git blob 37249bdfa60328ab65e61f77b1429384fdc218bf"
+    },
+    {
+      "path": "editions/M/edition.md",
+      "from": "runs/iii-4.1/M/edition.md",
+      "sha256": "b9d1cf0f296ae897f294f5560b4abf1e623aca35a4b40d5d1530138beb2703c1",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/U/edition.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E1/edition.md (blind)",
+      "sha256": "480d75e3c826ff307f0e4debab29c2b935133a8d9ebb4b9087fc09ff3b20e8aa",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/U/edition-record.json",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E1/edition-record.json (blind)",
+      "sha256": "c17f834e6fe65f34149ea0a4db0a2754c944a4a0ba1ff9e2de63ac735d0a9de7",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/U/editorial-note.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E1/editorial-note.md (blind)",
+      "sha256": "2ff5a8dd76b2ced535fba768ae33039f1601cd3255f8ddf3ec84eb2f7cc4da8f",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/U/verification.json",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E1/verification.json (blind)",
+      "sha256": "2c4bdd80a57fe4347a31215e175821bf4213f658a92689b2c7fbfc163f22037b",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/U/human-wording.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E1/human-wording.md (blind)",
+      "sha256": "d4c7d1e9c46b1569a49d1f1af851ef1d9fcfd1b9e118c99ebcf46f6181a737dc",
+      "verified": "produced in this run; room paths and arm redacted for blinding"
+    },
+    {
+      "path": "editions/V/edition.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E2/revised/edition.md (blind)",
+      "sha256": "e837bd96e945d8b7e5a5933bfda52f835c9def889e7fd9f1fb0b666765a2e3a2",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/V/edition-record.json",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E2/revised/edition-record.json (blind)",
+      "sha256": "e66cd4402abefcdac0f6c56359d7b5d2a69e07e754e81fdd3d0582d0dba839e8",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/V/editorial-note.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E2/revised/editorial-note.md (blind)",
+      "sha256": "da2777cbbb6c96055bd030cebbc2b276343295400261476de72cd93cba6b1f25",
+      "verified": "produced in this run; room paths and arm redacted for blinding"
+    },
+    {
+      "path": "editions/V/verification.json",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E2/revised/verification.json (blind)",
+      "sha256": "4e4da40bcdd11cd541416be37e6b5c89ebf9f032e0b0d4e3f8ce2cb59db47c54",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/V/human-wording.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iii-4.1/E2/revised/human-wording.md (blind)",
+      "sha256": "a7e3389ae4df8ef2a0a7a711fef8d076d81d444a8caedcc721a8e5d833c13f38",
+      "verified": "produced in this run; room paths and arm redacted for blinding"
+    },
+    {
+      "path": "editions/L/edition.md",
+      "from": "runs/iii-4.1/L/edition.md",
+      "sha256": "bdcfaea0d87fc15d8e556b8bb1b9f307827fecc0b311c5c2fbc52a4b9d3fa398",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/L/edition-record.json",
+      "from": "runs/iii-4.1/L/edition-record.json",
+      "sha256": "034860a9b35c807313552b9b1b3012bc54dfc8a6533b9837039749e7578532c1",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/L/assembly.json",
+      "from": "runs/iii-4.1/L/assembly.json",
+      "sha256": "b917dd00a84c3f9fb3c67d88a35dbed1f7be02d8fc82b26744f12a61fd14ac8b",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/L/verification.json",
+      "from": "runs/iii-4.1/L/verification.json",
+      "sha256": "8d42e94568ebbb14d0bd14a74a02bc6cb6e2fd80f42e62a145bf64791a2334cd",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/L/human-wording.md",
+      "from": "runs/iii-4.1/L/human-wording.md",
+      "sha256": "abaa3b0fac06cb598cc22416e9af136b440113a69000c4df639c16ff4fa6840a",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editions/L/editorial-notes.md",
+      "from": "runs/iii-4.1/L/released/*.note.md",
+      "sha256": "25a943cc87bf0456d8e3fcc262ce5740c2be05bae0fffb80e7e9ee9fbcc2c537",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "publisher-round/draft/edition.md",
+      "from": "runs/iii-4.1/E2/edition.md",
+      "sha256": "e837bd96e945d8b7e5a5933bfda52f835c9def889e7fd9f1fb0b666765a2e3a2",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "publisher-round/draft/edition-record.json",
+      "from": "runs/iii-4.1/E2/edition-record.json",
+      "sha256": "30f52af3cad6a85d3bf1bd62502521310f0c9fdd69ae5cd8bc97c002cf7c96a1",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "publisher-round/draft/editorial-note.md",
+      "from": "runs/iii-4.1/E2/editorial-note.md",
+      "sha256": "7c50f29729da1645cedddeb87b42a9c2be35fa96148f893a9926da1dd7aed7f6",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "publisher-round/draft/verification.json",
+      "from": "runs/iii-4.1/E2/verification.json",
+      "sha256": "4e4da40bcdd11cd541416be37e6b5c89ebf9f032e0b0d4e3f8ce2cb59db47c54",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "publisher-round/publisher-answers.md",
+      "from": "runs/iii-4.1/E2/publisher/response.md",
+      "sha256": "666db07de325f6cac8e2483e4bc5217b477a4f86bba407ae83d9ce9597e8a27b",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "publisher-round/editor-revision-answer.md",
+      "from": "runs/iii-4.1/E2/revised/response.md",
+      "sha256": "acf21dda72aa2f3a58729254814ae4faff12961066b8c2683917fc8e966a62e6",
+      "verified": "produced in this run"
+    }
+  ],
+  "settings": {
+    "cli": "codex exec --json --skip-git-repo-check -",
+    "resume": "codex exec resume --json --skip-git-repo-check <session-id> -",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "approval": "on-request"
+  },
+  "cli": "codex-cli 0.179.0",
+  "role": "Reviewer",
+  "session": "01a2931a-25d2-75c2-8541-32b3b87d0bcd",
+  "startedAt": "2026-12-20T10:58:13.706Z",
+  "endedAt": "2026-12-20T11:12:18.728Z"
+}
