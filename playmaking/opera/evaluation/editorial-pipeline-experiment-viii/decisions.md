@@ -1,6 +1,6 @@
 # Decisions
 
-The Owner decided D1 and D2 in the preparation session on 2026-12-20. D3 and D4 carry Experiment VII's decisions forward for `i-g`. D5 and D6 are proposed with this preparation and stand for Owner review.
+All six decisions are taken. The Owner decided D1 and D2 in the preparation session on 2026-12-20. D3 and D4 carry Experiment VII's decisions forward for `i-g`. D5 and D6 were proposed with this preparation and accepted in the Owner's review of #124, with two qualifications quoted [below](#the-owners-review-of-d5-and-d6).
 
 ## D1. The commission
 
@@ -17,7 +17,7 @@ The check confirms that:
 
 Each pipeline still has its own fresh Publisher session. That session receives the commission as issued under its imprint, and holds the Editor and itself to it.
 
-**For the Owner's attention.** The commission was written against the Flyman reference before the contract correction. It asks the Editor to "identify source spans by message ID and quote them exactly". `quote` was one of the unsanctioned keys Experiment VII's Editors wrote ([findings](../artistic-transformation-experiment-vii/findings.md)). The corrected reference states the schema, and the Editor can now verify. Whether the wording still misleads is part of what the experiment observes. The commission is not edited, because editing it would make it no longer the Publisher's.
+**For the Owner's attention.** The commission was written against the Flyman reference before the contract correction. It asks the Editor to "identify source spans by message ID and quote them exactly". `quote` was one of the unsanctioned keys Experiment VII's Editors wrote ([findings](../artistic-transformation-experiment-vii/findings.md)). The corrected reference states the schema, and the Editor can now verify. Whether the wording still misleads is part of what the experiment observes. The commission is not edited, because editing it would make it no longer the Publisher's. The Owner's review of #124 confirmed this: "Keep the original commission unchanged. Whether its wording still causes confusion despite the corrected contract is a useful experimental finding."
 
 | Question put to the Owner | The Owner's answer |
 | --- | --- |
@@ -47,7 +47,7 @@ The option declined was "P1 and P2 only".
 
 ## D5. The Editor's sandbox
 
-**Proposed: the Editor's session may write in its own room.** To verify the exact files it delivers, the Editor must write them. Experiment VII's sessions ran read-only, which made that impossible.
+**Decided: the Editor's session may write in its own room.** To verify the exact files it delivers, the Editor must write them. Experiment VII's sessions ran read-only, which made that impossible.
 
 | Role | Sandbox |
 | --- | --- |
@@ -61,11 +61,27 @@ The setting is pinned on every new and resumed turn. It is read back from each t
 - A folder beside the room is not writable.
 - The system temporary folder stays writable in this sandbox whatever the configuration says. So every room and the Coordinator's own verifier lie outside it, in `~/.khai-experiment-viii/`.
 
-**What the sandbox does not prevent.** The Editor can change files staged in its own room, including the verifier. Each such change is reported after every turn. A changed verifier yields a different identity, so a PASS it produces binds to nothing. Reading is not confined, as in Experiment VII: separate rooms reduce exposure but do not prove isolation on a shared host. Commands that name paths outside the room are recorded, without judgement, for the results.
+**What the sandbox does not prevent.** The Editor can change files staged in its own room, including the verifier. Each such change is reported after every turn. A changed verifier yields a different identity, so a PASS it produces binds to nothing. Reading is not confined, as in Experiment VII. On a shared host, separate rooms separate the sessions' contexts. They do not enforce isolation. Commands that name paths outside the room are recorded, without judgement, for the results.
 
 ## D6. Delivery as files
 
-**Proposed: the delivery is the Editor's three files in `delivery/`**, taken whole, byte for byte: `work.md`, `edition-record.json` and `editorial-note.md`.
+**Decided: the delivery is the Editor's three files in `delivery/`**, taken whole, byte for byte: `work.md`, `edition-record.json` and `editorial-note.md`.
 - Nothing is extracted from the answer, so no fence is unwrapped and no whitespace is trimmed.
 - The files are those the Editor verified, so the binding needs no extraction boundary beyond the whole file.
 - A missing file is no delivery. As in Experiment VII, that fails the pipeline and is never repaired.
+
+## The Owner's review of D5 and D6
+
+The Owner's review of #124 accepted both proposals and added two qualifications. The review was given in the preparation session on 2026-12-20, and is quoted verbatim:
+
+> - **D5:** The Editor must be able to write its own Work. The Publisher and Reviewer remain read-only.
+> - **D6:** Delivering complete files is cleaner and more deterministic than extracting them from conversational responses.
+>
+> Two qualifications:
+>
+> - The Flyman verifies the Work and edition record, not the literary quality or content of the editorial note.
+> - The shared-host arrangement provides separation of contexts, not enforced isolation.
+
+**How each qualification is carried:**
+- The Flyman's verification and its binding name the work and the record only. The editorial note is delivered and digested as a file, and never verified.
+- The protocol states the host limit wherever it describes rooms.
