@@ -11,7 +11,7 @@
 | **Owner** | The Owner | First the works only, under blind labels. Then everything. |
 | **Reviewer** | One fresh session, after the Owner's reading | First the final works with their records and Flyman results, under blind labels. Then each pipeline's history. |
 
-The **source material** is the frozen `i-g` Raw Performance (as Markdown, and as data for the Editor), its Promptbook, and the authored Play and Company with the default Pitch. No session sees the other pipeline, Experiment VI or VII's works, or this protocol.
+The **source material** is the frozen `i-g` Raw Performance (as Markdown, and as data for the Editor), its Promptbook, and the authored Play and Company with the default Pitch. No session is given the other pipeline, Experiment VI or VII's works, or this protocol. On a shared host, separate rooms separate the sessions' contexts. They do not enforce isolation ([D5](decisions.md#d5-the-editors-sandbox)).
 
 **Harness.** As in Experiment VII:
 - the Codex CLI 0.179.0, with `gpt-6.2-sol`, medium reasoning and the `on-request` approval policy;
@@ -58,7 +58,7 @@ Each delivery is recorded with the following, all mechanical:
 | **Self-verification** | `verified-final`: the last run on exactly these inputs passed. `not-verified-final`: it did not. `unbound`: runs were made, but none on exactly these inputs, or none whose identity can be read. `not-run`: no run. With every run and the inputs it differed in. |
 | **Room** | Every staged file the Editor changed, and every command that names a path outside the room |
 
-The Publisher's decision follows. A return or decline on a delivery whose independent category is `pass` is a judgement, never a technical failure. The Reviewer then classifies what it concerned.
+The Flyman verifies the work and the edition record only. The editorial note is delivered and digested, but its content and literary quality are never verified mechanically. The Publisher's decision follows. A return or decline on a delivery whose independent category is `pass` is a judgement, never a technical failure. The Reviewer then classifies what it concerned.
 
 ## Artistic validation
 

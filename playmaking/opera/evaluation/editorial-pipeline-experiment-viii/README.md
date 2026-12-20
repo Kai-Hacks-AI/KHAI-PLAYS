@@ -1,6 +1,6 @@
 # Experiment VIII · Editorial Pipeline
 
-**Status: prepared for Owner review. No session has been launched.** Sessions start only after the Owner authorises them.
+**Status: prepared, with all decisions taken. No session has been launched.** Sessions start only after the Owner authorises this experiment, independently of any other.
 
 **Question.** With the corrected edition record contract, can the Editor and the Publisher produce a coherent, publishable literary work from a Raw Performance, with technical correctness and artistic quality assessed independently?
 
@@ -13,7 +13,7 @@ Experiment VII stays frozen as executed. Its `i-g` runs are evidence of the cont
 | File | Contents |
 | --- | --- |
 | [protocol.md](protocol.md) | Roles, rooms, the pipeline, technical and artistic validation, acceptance criteria and records |
-| [decisions.md](decisions.md) | D1–D6: the commission, the blind reading set, the rendering agreement, revision limits, the Editor's sandbox and delivery as files |
+| [decisions.md](decisions.md) | D1–D6, all decided: the commission, the blind reading set, the rendering agreement, revision limits, the Editor's sandbox and delivery as files |
 | [preparation.md](preparation.md) | What is frozen, the Skill revisions, the probe and the tests, and how to launch |
 | [preparation-probe.json](preparation-probe.json) | The probe's result: an Editor room runs the verifier in its sandbox, and the result binds to the exact files |
 
