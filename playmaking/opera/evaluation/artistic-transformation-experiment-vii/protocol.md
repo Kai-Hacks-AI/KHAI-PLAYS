@@ -56,13 +56,14 @@ The brief gives no edits, no examples and no target length. The Publisher writes
 - **Accepted:** the final work.
 - **Declined:** the last delivered work, with the Publisher's reasons.
 - **Escalated:** the pipeline stops, and the escalation is recorded unresolved. It is answered only after the Owner's blind reading, so the reading stays blind.
+- **Failed:** a session or the harness fails, or no work is delivered. The failure is recorded as it happened, and nothing is repaired or relaunched.
 
-Every work is read, whatever its outcome.
+**Every commissioned pipeline is accounted for.** Whatever a pipeline's outcome, its last delivered work, if there is one, is read blind like any other. A pipeline that delivered no work is never left out. During the reading, the source's reading copy states how many commissioned pipelines delivered nothing, without naming them, so no label is given away. The key names them, and the results list them with their outcome and the reason.
 
 ## Owner reading
 
 For each source, the Owner reads, under random labels and in a different order each time:
-- the P1 and P2 final works;
+- the last delivered work of P1 and of P2, whether accepted, declined or escalated;
 - for the comparable sources, Experiment VI's E2-final edition.
 
 The reading copy holds the work alone: no colophon, record, note, Publisher decision or Flyman result. The Owner records for each work:
@@ -70,7 +71,7 @@ The reading copy holds the work alone: no colophon, record, note, Publisher deci
 - **Publishable as it stands:** yes or no;
 - the felt experience, in free notes.
 
-The Coordinator generates the labels at execution and lodges the key only after the Owner's notes. The Owner knows the sources, and has taken part in `i-g`, `i-v` and `wm`. The blinding is therefore between works and pipelines, not of the source.
+**Randomisation key.** The Coordinator generates the labels and their order at execution and writes them to `reading/reading-key.json`, which records each label, each source and pipeline, and each missing delivery. Before the Owner reads, the Coordinator commits only the key's SHA-256 digest, in `reading/reading-key.sha256`. The key itself is committed only after the Owner's notes are lodged, and the published key must match the committed digest. The Owner knows the sources, and has taken part in `i-g`, `i-v` and `wm`. The blinding is therefore between works and pipelines, not of the source.
 
 ## Fidelity review
 
@@ -78,6 +79,7 @@ After the Owner's notes are lodged, one fresh Reviewer per source rates each wor
 - **enacted substance**: every event and its consequence;
 - **agency**: who chose, and the Human's acts and choices;
 - **uncertainty and open outcomes**;
+- **the Pitch**: the Production's tone, register and artistic intent carried into the work, in whatever form the work takes;
 - **knowledge boundaries**: no figure knows what it could not;
 - **protected speech**: the Human's spoken words verbatim, and the Human made a figure only where they enacted a role;
 - **no invention, and no silent repair**;
@@ -92,7 +94,7 @@ corpus/                       frozen sources (comparable ones copied with their 
 brief.md                      the publication brief
 runs/<source>/P1|P2/          commission, each delivery (work, record, note, verification), Publisher readings
                               and decisions, colophon, sessions and native-record comparison
-reading/                      reading copies, the Owner's notes, then the key
+reading/                      reading copies, key digest (before the reading), the Owner's notes, then the key
 review/<source>/              Reviewer form and assessment
 results.md                    per work: Owner verdict, Publisher outcome, fidelity ratings, Flyman result
 ```
@@ -101,6 +103,7 @@ results.md                    per work: Owner verdict, Publisher outcome, fideli
 - each source's answers side by side;
 - comparable and unseen sources as separate groups;
 - the agreement between each Publisher decision and the Owner's verdict;
+- every commissioned pipeline, by name and outcome, including any that delivered nothing;
 - every deviation.
 
 No aggregate score combines the Owner's verdict, fidelity and verification.

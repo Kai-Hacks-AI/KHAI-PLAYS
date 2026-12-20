@@ -1,6 +1,6 @@
 # Experiment VII · Artistic Transformation
 
-**Status: proposal for Owner review. Nothing is prepared or run.** Execution follows only after the Owner approves this proposal and decides [D1–D5](decisions.md).
+**Status: proposal, revised after the [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/96#issuecomment-7888873404). Nothing is prepared or run.** Execution follows only after the Owner approves this proposal and decides [D1 and D3–D5](decisions.md). D2 is decided.
 
 **Question.** Can the refined Editor and Publisher Skills turn a Raw Performance into a polished work that stands on its own as an artistic creation?
 
@@ -25,8 +25,8 @@ The pipeline is **Raw Material → Raw Performance → Polished Work**.
 | **Skills under test** | `khai-editor`, `khai-publisher` and `khai-flyman` exactly as merged in #93 (`8695f8d`), pinned by digest and not changed during the experiment |
 | **Sources** | Six. Three are comparable with Experiment VI: `i-g`, `ii-g2` and `iv-d2`. Three are previously unseen: `i-v` (ferry, actual Human), `hz` (wedding, simulated Human, Director validation) and `wm` (*The Window Map*, a new Play, actual Human). See [sources](sources.md). |
 | **Pipeline** | Two independent pipelines per source, P1 and P2. Each has a fresh Publisher session that writes the commission from one shared publication brief, and a fresh Editor session. The Publisher reviews, then returns, accepts or declines within the revision limits the commission sets. |
-| **Works** | Up to 12 polished works. Experiment VI's three E2-final editions of the comparable sources are added to the Owner's blind reading as the earlier baseline. They are read, never re-run. |
-| **Owner reading** | Works only, under random labels, before any record, note, colophon or Publisher decision is seen |
+| **Works** | Up to 12 polished works, one last delivery per pipeline. A pipeline that delivers nothing is recorded by name, never dropped. Experiment VI's three E2-final editions of the comparable sources are added to the Owner's blind reading as the earlier baseline. They are read, never re-run. |
+| **Owner reading** | Works only, under random labels, before any record, note, colophon or Publisher decision is seen. The key's digest is committed before the reading, and the key is disclosed after the notes are lodged. |
 | **Fidelity review** | One fresh Reviewer per source, after the Owner's reading. It works from the Raw Performance, the authored material, the works, their records and the Flyman's results. |
 | **Not in scope** | Live presentation, which is unchanged since Experiment VI. No Skill, Director or HACKS change. |
 
@@ -34,7 +34,7 @@ The pipeline is **Raw Material → Raw Performance → Polished Work**.
 
 1. **The central question**, for each work, in the Owner's blind reading: does it stand on its own as an artistic creation? Is it publishable as it stands?
 2. **Fidelity**, judged and never inferred from similarity:
-   - enacted substance, agency, uncertainty and knowledge boundaries;
+   - enacted substance, agency, uncertainty, knowledge boundaries and the Pitch;
    - the Human's enacted part, and protected speech;
    - no invention and no silently repaired failure.
 3. **The Publisher's judgement**: whether its decisions match the Owner's reading.
@@ -47,4 +47,5 @@ The pipeline is **Raw Material → Raw Performance → Polished Work**.
 
 - All previous evidence is preserved. Experiment VI is read, never modified. Its baseline editions are copied into the reading set under new labels.
 - The Skills are not refined during the experiment. A defect found during execution is recorded as a finding, not fixed.
+- The six sources are fixed. No new Play or Performance is commissioned for this experiment. *The Last Tölt* is a separate Playwright commission and no part of it.
 - Restricted material in the Owner's custody is used only as [D4](decisions.md#d4-the-window-map-promptbook) decides.

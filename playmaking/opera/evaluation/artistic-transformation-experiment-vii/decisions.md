@@ -1,6 +1,6 @@
 # Decisions for the Owner
 
-Each section gives a recommendation. Preparation starts after these decisions are recorded.
+Each open section gives a recommendation. Preparation starts after these decisions are recorded.
 
 ## D1. Pipelines per source
 
@@ -8,12 +8,7 @@ Each section gives a recommendation. Preparation starts after these decisions ar
 
 ## D2. The unseen wedding source
 
-**Recommended: `hz` (Hazel).** It is rich in ordinary dramatic moments and not dominated by a failure.
-
-Alternatives:
-- **`ash`:** tests flagging a Company failure instead of repairing it.
-- **Both:** seven sources.
-- **A newly commissioned Performance of an unseen Play:** this adds a Director stage to the experiment, and it is better commissioned separately.
+**Decided in the [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/96#issuecomment-7888873404): `hz` (Hazel).** The six proposed sources are kept. `ash` is not used, and no new Play or Performance is commissioned for this experiment.
 
 ## D3. The Human's rendering agreement
 

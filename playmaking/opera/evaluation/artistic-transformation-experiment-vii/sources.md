@@ -30,7 +30,7 @@ The other three Experiment VI sources are left out to keep the experiment small:
 - `wm` is a street-side transcript with `**Human**` and `**Performance**` headings, a format `prepare-sources` does not read. The Flyman Skill is not changed for it. A Workshop-local extraction will produce `source.json` in the same schema, and it must regenerate the committed transcript byte for byte, or the source is not used.
 - The raw record shows only what reached the Human. The roles' restricted material stays in the Owner's custody ([D4](decisions.md#d4-the-window-map-promptbook)).
 
-**Alternate.** `ash`, from the same validation, instead of `hz`. In Ash the Company read Ada's seating as the ceremonial threshold. That tests whether the Editor flags a dramatic failure instead of silently repairing it ([D2](decisions.md#d2-the-unseen-wedding-source)).
+`hz` was chosen over `ash` from the same validation ([D2](decisions.md#d2-the-unseen-wedding-source), decided).
 
 ## Considered and excluded
 
@@ -40,4 +40,4 @@ The other three Experiment VI sources are left out to keep the experiment small:
 | The closure-resumption runs `p1`–`p8` | They are resumptions from a cutoff that test the ending, not complete Performances |
 | The other Experiment II, III and IV runs | They are comparable to the chosen sources. One unseen source per Play is preferred over several near-duplicates. |
 | The Independent World Productions | They are frozen with an inert preflight, and not yet performed |
-| New Performances commissioned for this experiment | Possible, but they would add a Director stage. See [D2](decisions.md#d2-the-unseen-wedding-source). |
+| New Plays or Performances | Not commissioned for this experiment. The six sources are fixed by the Owner's review. *The Last Tölt* is a separate Playwright commission, not a source or a dependency. |
