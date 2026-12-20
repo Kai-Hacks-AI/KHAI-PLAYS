@@ -12,4 +12,4 @@ Use the available KAAL capabilities for the delivery work they cover. Apply the 
 
 ## Technical publication delivery
 
-When Publishing needs the technical layer, deliver it as described in [publication delivery](references/publication-delivery.md). The Publisher owns the acceptance criteria and the Editor owns editorial judgement. The Flyman prepares sources, applies mechanical rules, assembles live editions and reports verification facts. It makes no editorial choice. Take every path, rule and classification from the commissioning material and build none of them into the scripts.
+When Publishing needs the technical layer, deliver it as described in [publication delivery](references/publication-delivery.md). The Publisher owns the acceptance criteria and the Editor owns editorial judgement. The Flyman prepares sources, applies mechanical rules, assembles live editions and reports verification facts. It makes no editorial choice, and its verification covers mechanical properties only: a PASS says nothing of semantic fidelity or artistic quality. Take every path, rule and classification from the commissioning material and build none of them into the scripts.

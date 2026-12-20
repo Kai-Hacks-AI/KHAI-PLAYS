@@ -122,6 +122,23 @@ test('verify-edition captured reports PASS, then FAIL for a reworded Human turn'
   assert.ok(failed.result.diagnostics.some(d => d.code === 'HUMAN_TURNS'));
 });
 
+test('verify-edition captured takes the commission\'s rendering agreement and rejects any other value', t => {
+  const { cwd, source } = corpus(t);
+  const human = source.messages.find(m => m.role === 'Human')!;
+  const passages = source.messages.map(m => ({
+    edition: m.role === 'Human' ? 'The figure answers.' : m.text, treatment: m.role === 'Human' ? 'rendered' : 'kept', from: [{ message: m.id, span: m.text }],
+  }));
+  writeFileSync(join(cwd, 'edition.md'), passages.map(p => p.edition).join('\n\n') + '\n');
+  writeFileSync(join(cwd, 'record.json'), JSON.stringify({ passages, extent: { decision: 'whole record', excluded: [] }, omissions: [], flags: [] }));
+  const args = ['captured', '--source', 'source.json', '--turns', 'turns.json', '--edition', 'edition.md', '--record', 'record.json'];
+  assert.ok(!/["“]/u.test(human.text), 'the sample Human turn quotes no speech');
+  assert.equal(run('verify-edition', cwd, ...args).result.outcome, 'FAIL', 'rendering is not permitted by default');
+  assert.equal(run('verify-edition', cwd, ...args, '--human-rendering', 'permitted').result.outcome, 'PASS');
+  const misused = run('verify-edition', cwd, ...args, '--human-rendering', 'yes');
+  assert.equal(misused.status, 3);
+  assert.equal(misused.result.execution, 'ERROR');
+});
+
 test('render-mechanical and assemble-live feed verify-edition live', t => {
   const { cwd, source } = corpus(t);
   const rendered = run('render-mechanical', cwd, '--source', 'source.json', '--title', 'X', '--drop-phase', 'commentary', '--out', 'm.md');

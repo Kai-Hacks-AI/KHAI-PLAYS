@@ -74,8 +74,65 @@ test('an identity captured edition passes every check', () => {
 
 test('a Human turn may change setting but not wording', () => {
   const record = identity();
-  record.passages![2] = { edition: '> **Participant:** I wait by the slate.\n> "Ask her, Len."', treatment: 'kept', from: [{ message: 'm03', span: text('m03') }] };
+  record.passages![2] = { edition: '> **Participant:** I wait by the slate.\n> "Ask her, Len."', treatment: 'kept', labels: ['Participant'], from: [{ message: 'm03', span: text('m03') }] };
   assert.ok(allOk(check(record)));
+});
+
+test('only the house label and declared labels are setting; any other bold run is wording', () => {
+  const record = identity();
+  record.passages![2] = { edition: '> **Participant:** I wait by the slate.\n> "Ask her, Len."', treatment: 'kept', from: [{ message: 'm03', span: text('m03') }] };
+  assert.equal(status(check(record), 'm03'), 'FAIL-attributed-wording-altered-or-partial', 'an undeclared label is not inferred');
+});
+
+test('declared labels are recognised in every form the heuristic misread', () => {
+  for (const edition of ['**Len**\n\nI wait by the slate. "Ask her, Len."', '**Len.** I wait by the slate. "Ask her, Len."', 'Len: I wait by the slate. "Ask her, Len."', '### LEN\n\nI wait by the slate. "Ask her, Len."']) {
+    const record = identity();
+    record.passages![2] = { edition, treatment: 'kept', labels: ['Len', 'LEN'], from: [{ message: 'm03', span: text('m03') }] };
+    const checks = check(record);
+    assert.equal(status(checks, 'm03'), 'verbatim', edition);
+    const turn = (named(checks, 'human-turns').detail as { turns: Record<string, { labels?: string[] }> }).turns.m03;
+    assert.deepEqual(turn.labels, ['Len', 'LEN'], 'declared labels are reported for review');
+  }
+});
+
+test('rendered: needs the commission\'s agreement, keeps quoted speech verbatim and in order, and is left for judgement', () => {
+  const record = identity();
+  record.passages![2] = { edition: 'The figure waits by the slate. "Ask her, Len."', treatment: 'rendered', from: [{ message: 'm03', span: text('m03') }] };
+  const without = check(record);
+  assert.equal(status(without, 'm03'), 'FAIL-rendered-without-agreement');
+  const agreed = checkCaptured(source, plan, edition(record), record, { humanRendering: true });
+  assert.ok(allOk(agreed), JSON.stringify(agreed));
+  const turn = (named(agreed, 'human-turns').detail as { turns: Record<string, { status: string; judgement?: string }> }).turns.m03;
+  assert.equal(turn.status, 'rendered');
+  assert.match(turn.judgement ?? '', /not verified mechanically/u);
+});
+
+test('rendered: altered, missing or reordered speech fails', () => {
+  for (const body of ['The figure waits by the slate. "Ask him, Len."', 'The figure waits by the slate and says nothing.']) {
+    const record = identity();
+    record.passages![2] = { edition: body, treatment: 'rendered', from: [{ message: 'm03', span: text('m03') }] };
+    assert.equal(status(checkCaptured(source, plan, edition(record), record, { humanRendering: true }), 'm03'), 'FAIL-speech-not-verbatim', body);
+  }
+  const two: Source = { ...source, messages: source.messages.map(m => m.id === 'm03' ? { ...m, text: '"Wait." I turn. "Now go."' } : m) };
+  const record: CapturedRecord = { passages: two.messages.map(m => ({ edition: m.text, treatment: 'kept', from: [{ message: m.id, span: m.text }] })), extent: { decision: 'whole record', excluded: [] }, omissions: [], flags: [] };
+  record.passages![2] = { edition: '"Now go." She turns. "Wait."', treatment: 'rendered', from: [{ message: 'm03', span: '"Wait." I turn. "Now go."' }] };
+  assert.equal(status(checkCaptured(two, plan, edition(record), record, { humanRendering: true }), 'm03'), 'FAIL-speech-not-verbatim');
+});
+
+test('rendered: unquoted speech is protected once declared, and must occur in the cited span', () => {
+  const record = identity();
+  record.passages![4] = { edition: 'She stays beside the name.', treatment: 'rendered', speech: ['I stay beside the name.'], from: [{ message: 'm05', span: text('m05') }] };
+  assert.equal(status(checkCaptured(source, plan, edition(record), record, { humanRendering: true }), 'm05'), 'FAIL-speech-not-verbatim');
+  record.passages![4] = { edition: 'She stays.', treatment: 'rendered', speech: ['never said'], from: [{ message: 'm05', span: text('m05') }] };
+  assert.equal(status(checkCaptured(source, plan, edition(record), record, { humanRendering: true }), 'm05'), 'FAIL-speech-not-verbatim');
+});
+
+test('rendered: the whole message must still be cited, and other treatments still fail', () => {
+  const record = identity();
+  record.passages![2] = { edition: 'The figure waits. "Ask her, Len."', treatment: 'rendered', from: [{ message: 'm03', span: '"Ask her, Len."' }] };
+  assert.equal(status(checkCaptured(source, plan, edition(record), record, { humanRendering: true }), 'm03'), 'FAIL-attributed-wording-altered-or-partial');
+  record.passages![2] = { ...record.passages![2]!, treatment: 'reshaped', from: [{ message: 'm03', span: text('m03') }] };
+  assert.equal(status(checkCaptured(source, plan, edition(record), record, { humanRendering: true }), 'm03'), 'FAIL-human-passage-not-kept');
 });
 
 test('a reworded Human turn fails against its attributed span', () => {
@@ -281,8 +338,10 @@ test('regression 2: a passage attributed to a Human message may not add words', 
   assert.equal(added.status, 'FAIL-attributed-wording-altered-or-partial');
   const boldAdded = orderCheck(around({ edition: 'Do not proceed. Wait for me.\n**I consent**', treatment: 'kept', from: [{ message: 'm02', span: 'Do not proceed. Wait for me.' }] }));
   assert.equal(boldAdded.status, 'FAIL-attributed-wording-altered-or-partial', 'bold text without a colon is wording, not a label');
-  const labelled = orderCheck(around({ edition: '> **You:** *Do not proceed.*\n> Wait for me.', treatment: 'kept', from: [{ message: 'm02', span: 'Do not proceed. Wait for me.' }] }));
-  assert.equal(labelled.status, 'verbatim', 'a speaker label, emphasis and line breaks are setting');
+  const labelled = orderCheck(around({ edition: '> **You:** *Do not proceed.*\n> Wait for me.', treatment: 'kept', labels: ['You'], from: [{ message: 'm02', span: 'Do not proceed. Wait for me.' }] }));
+  assert.equal(labelled.status, 'verbatim', 'a declared speaker label, emphasis and line breaks are setting');
+  const smuggled = orderCheck(around({ edition: '**I consent:** Do not proceed. Wait for me.', treatment: 'kept', from: [{ message: 'm02', span: 'Do not proceed. Wait for me.' }] }));
+  assert.equal(smuggled.status, 'FAIL-attributed-wording-altered-or-partial', 'a short bold run with a colon is no longer assumed to be a label');
 });
 
 test('regression 3: a Human passage must be kept, not reshaped', () => {
@@ -306,4 +365,76 @@ test('regression 5: a live record may not omit or flag another message', () => {
     ? { ...output, record: { ...output.record, flags: [{ message: 'm03', span: text('m03') }] } }
     : output));
   assert.ok(!named(withFlag.checks, 'performer-records').ok);
+});
+
+// Rendered-speech regressions found by an adversarial review of the rendered check.
+function withHuman(texts: Record<string, string>) {
+  const changed: Source = { ...source, messages: source.messages.map(m => (m.id in texts ? { ...m, text: texts[m.id]! } : m)) };
+  const record: CapturedRecord = {
+    passages: changed.messages.map(m => ({ edition: m.text, treatment: 'kept', from: [{ message: m.id, span: m.text }] })),
+    extent: { decision: 'whole record', excluded: [] }, omissions: [], flags: [],
+  };
+  const run = () => checkCaptured(changed, plan, edition(record), record, { humanRendering: true });
+  return { record, run };
+}
+
+test('rendered regression: a repeated or contained quoted run must appear each time', () => {
+  for (const [said, body] of [['"No." I shake my head. "No."', 'She shakes her head. "No."'], ['"Ask her, Len." I point. "Len."', 'She points. "Ask her, Len."']] as const) {
+    const { record, run } = withHuman({ m03: said });
+    record.passages![2] = { edition: body, treatment: 'rendered', from: [{ message: 'm03', span: said }] };
+    assert.equal(status(run(), 'm03'), 'FAIL-speech-not-verbatim', said);
+  }
+});
+
+test('rendered regression: a quote split across spans is still speech', () => {
+  const { record, run } = withHuman({});
+  record.passages![2] = { edition: 'The figure waits. "Ask him, Kai."', treatment: 'rendered', from: [{ message: 'm03', span: '*I wait by the slate.* "Ask' }, { message: 'm03', span: 'her, Len."' }] };
+  assert.equal(status(run(), 'm03'), 'FAIL-speech-not-verbatim');
+});
+
+test('rendered regression: speech matches whole words only', () => {
+  const { record, run } = withHuman({ m03: '*I shake my head.* "no"' });
+  record.passages![2] = { edition: 'She shakes her head and says nothing.', treatment: 'rendered', from: [{ message: 'm03', span: '*I shake my head.* "no"' }] };
+  assert.equal(status(run(), 'm03'), 'FAIL-speech-not-verbatim');
+});
+
+test('rendered regression: two Human messages in one passage cannot share one occurrence', () => {
+  const { record, run } = withHuman({ m03: '"Go."', m05: 'I turn. "Go."' });
+  record.passages![2] = { edition: 'She turns. "Go."', treatment: 'rendered', from: [{ message: 'm03', span: '"Go."' }, { message: 'm05', span: 'I turn. "Go."' }] };
+  record.passages!.splice(4, 1);
+  const checks = run();
+  assert.equal(status(checks, 'm03'), 'FAIL-speech-not-verbatim');
+  assert.equal(status(checks, 'm05'), 'FAIL-speech-not-verbatim');
+});
+
+test('rendered regression: a curly quote closed by a straight one is speech', () => {
+  const said = '“Go now," I say.';
+  const { record, run } = withHuman({ m03: said });
+  record.passages![2] = { edition: '“Stay here," she says.', treatment: 'rendered', from: [{ message: 'm03', span: said }] };
+  assert.equal(status(run(), 'm03'), 'FAIL-speech-not-verbatim');
+});
+
+test('rendered regression: declared speech inside a quoted run is not required twice', () => {
+  const { record, run } = withHuman({});
+  record.passages![2] = { edition: 'The figure waits. "Ask her, Len."', treatment: 'rendered', speech: ['Ask her'], from: [{ message: 'm03', span: text('m03') }] };
+  assert.equal(status(run(), 'm03'), 'rendered');
+});
+
+test('regression: an empty span is rejected, and a cited message may not also be excluded by the extent', () => {
+  const record = identity();
+  record.passages = record.passages!.slice(0, 4);
+  record.extent = { decision: 'end at the authored close', excluded: ['m05', 'm06', 'm07', 'm08'].map(message => ({ message })) };
+  record.flags = [];
+  record.passages.push({ edition: '', treatment: 'kept', from: [{ message: 'm05', span: '' }] });
+  const empty = check(record);
+  assert.ok(!named(empty, 'spans').ok, 'empty span');
+  assert.equal(status(empty, 'm05'), 'FAIL-retained-and-excluded');
+  record.passages[4] = kept('m05');
+  assert.equal(status(check(record), 'm05'), 'FAIL-retained-and-excluded');
+});
+
+test('regression: a declared label alone on a line is removed only as the passage head', () => {
+  const { record, run } = withHuman({ m03: 'Wait.\nAsk her.' });
+  record.passages![2] = { edition: 'Wait.\nWait.\nAsk her.', treatment: 'kept', labels: ['Wait'], from: [{ message: 'm03', span: 'Wait.\nAsk her.' }] };
+  assert.equal(status(run(), 'm03'), 'verbatim');
 });
