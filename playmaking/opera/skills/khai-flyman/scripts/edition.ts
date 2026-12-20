@@ -30,7 +30,15 @@ export type HumanTurn = { message: string; class: 'dramatic' | 'operational'; po
 export type TurnPlan = { authoredClose: string; human: HumanTurn[]; operationalPerformer: string[] };
 export type Classification = { sources: Record<string, TurnPlan> };
 
-export type Check = { name: string; ok: boolean; detail?: unknown };
+export type Check = { name: string; ok: boolean; detail?: unknown; notRun?: string };
+
+/** The edition record schema: the keys each object requires and allows. RED: not yet stated. */
+export const RECORD_SCHEMA: Record<string, { required: readonly string[]; optional: readonly string[] }> = {};
+
+/** Problems with a record's shape against RECORD_SCHEMA, each naming its path, what was expected and what was found. RED: not implemented. */
+export function recordShape(_record: unknown, _target: 'captured' | 'live'): string[] {
+  return [];
+}
 
 // ---------------------------------------------------------------- setting
 
