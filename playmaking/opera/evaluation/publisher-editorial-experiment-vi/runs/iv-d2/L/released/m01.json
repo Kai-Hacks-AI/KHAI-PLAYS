@@ -1,0 +1,22 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m01",
+  "passages": [],
+  "omissions": [
+    {
+      "message": "m01",
+      "span": "I’ll read the authored play and its linked materials, then open at the entrance mat.",
+      "kind": "operational",
+      "reason": "The message announces preparation and previews the opening location. It gives the participant nothing to act on."
+    }
+  ],
+  "flags": [
+    {
+      "message": "m01",
+      "span": "I’ll read the authored play and its linked materials, then open at the entrance mat.",
+      "concern": "Preparatory commentary before the opening.",
+      "treatment": "Omitted in full."
+    }
+  ]
+}

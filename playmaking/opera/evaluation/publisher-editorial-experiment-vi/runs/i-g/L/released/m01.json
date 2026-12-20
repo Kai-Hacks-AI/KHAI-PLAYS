@@ -1,0 +1,22 @@
+{
+  "source": "A Name on the Door",
+  "target": "live",
+  "message": "m01",
+  "passages": [],
+  "omissions": [
+    {
+      "message": "m01",
+      "span": "I’ll read the authored play for its opening, Company, cues, and default Pitch.",
+      "kind": "operational",
+      "reason": "The announcement concerns the Performer’s preparation and gives the participant nothing to act on."
+    }
+  ],
+  "flags": [
+    {
+      "message": "m01",
+      "span": "I’ll read the authored play for its opening, Company, cues, and default Pitch.",
+      "concern": "Preparatory commentary outside the scene.",
+      "treatment": "Omitted in full."
+    }
+  ]
+}

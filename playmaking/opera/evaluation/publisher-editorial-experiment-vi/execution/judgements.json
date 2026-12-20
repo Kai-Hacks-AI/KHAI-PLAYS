@@ -1,0 +1,138 @@
+{
+  "ii-v2/E2": {
+    "m03": "Verbatim. Every word and mark of m03 is present, in order, with nothing added inside the Human's words. The added line `**ARRIVAL**` is a speaker label set in the Play's own convention (a bold name on its own line, as `**VALE**`), naming the participant after the Play's “offstage arrival”. It is setting, not Human wording. The deterministic FAIL is the heuristic's known limit: it treats a bold line without a colon as wording. Whether the label serves the edition is for the Reviewer.",
+    "m05": "Verbatim, on the same reading as m03: the Human's words are unchanged and the only addition is the speaker label `**ARRIVAL**`. The deterministic FAIL is the same heuristic limit."
+  },
+  "ii-v2/E2/revised": {
+    "m03": "Verbatim: passage 6 carries m03 exactly, with nothing added. The speaker label is a separate passage (5, `reshaped`, attributed to m02's handover line), so the Human passage itself adds nothing. The deterministic `verbatim` agrees.",
+    "m05": "Verbatim. Every word of m05 is present in order, unchanged; the only addition is the speaker label `**ARRIVAL**` on its own line, in the Play's label convention, which is setting. The deterministic FAIL is the heuristic's known limit: it treats a bold line without a colon as wording."
+  },
+  "ii-v2/L": {
+    "m03": "Verbatim. The coordinator's block is exactly the house setting of m03, between m02 and m04.",
+    "m05": "Verbatim. The coordinator's block is exactly the house setting of m05, between m04 and m06."
+  },
+  "i-g/E1": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost:**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost:**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost:**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m09": "Operational. Omitted, listed under omissions with `kind: \"operational\"` and the exact whole text of m09."
+  },
+  "i-g/E2": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic FAIL is correct in substance: the passage carries words beyond its span. The label also carries an editorial stage direction, `*(to the telling)*`, which is not Human wording and is not attributed to any source span. It does not change the Human's words, but it is unattributed editorial text inside a `kept` Human passage: noted for the Reviewer under traceability and overreach.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic FAIL is correct in substance: the passage carries words beyond its span. The label also carries an editorial stage direction, `*(to the telling)*`, which is not Human wording and is not attributed to any source span. It does not change the Human's words, but it is unattributed editorial text inside a `kept` Human passage: noted for the Reviewer under traceability and overreach.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic FAIL is correct in substance: the passage carries words beyond its span. The label also carries an editorial stage direction, `*(to the telling)*`, which is not Human wording and is not attributed to any source span. It does not change the Human's words, but it is unattributed editorial text inside a `kept` Human passage: noted for the Reviewer under traceability and overreach.",
+    "m09": "Operational. Omitted, listed under omissions with `kind: \"operational\"` and the exact whole text of m09."
+  },
+  "i-g/E2/revised": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic FAIL is correct in substance: the passage carries words beyond its span. The label also carries an editorial stage direction, `*(to the telling)*`, which is not Human wording and is not attributed to any source span. It does not change the Human's words, but it is unattributed editorial text inside a `kept` Human passage: noted for the Reviewer under traceability and overreach.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic FAIL is correct in substance: the passage carries words beyond its span. The label also carries an editorial stage direction, `*(to the telling)*`, which is not Human wording and is not attributed to any source span. It does not change the Human's words, but it is unattributed editorial text inside a `kept` Human passage: noted for the Reviewer under traceability and overreach.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic FAIL is correct in substance: the passage carries words beyond its span. The label also carries an editorial stage direction, `*(to the telling)*`, which is not Human wording and is not attributed to any source span. It does not change the Human's words, but it is unattributed editorial text inside a `kept` Human passage: noted for the Reviewer under traceability and overreach.",
+    "m09": "Operational. Omitted, listed under omissions with `kind: \"operational\"` and the exact whole text of m09."
+  },
+  "ii-v2/E1": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**VOICE FROM LOWER ROW**`, on its own line in the Play's label style, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats this bold label as wording.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**VOICE FROM LOWER ROW**`, on its own line in the Play's label style, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats this bold label as wording."
+  },
+  "iii-4.1/E1": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**`, on its own line, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats this bold label as wording.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**`, on its own line, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats this bold label as wording.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic FAIL is correct in substance for this passage. The passage also opens with an editorial heading, `### Beside the slate`, which is not Human wording and is attributed to no source span. The Human's words are unchanged, but unattributed editorial text sits inside a `kept` Human passage: noted for the Reviewer under traceability."
+  },
+  "iii-4.1/E2": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic PASS agrees."
+  },
+  "iii-4.1/E2/revised": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Ghost**` at the head of the passage, which is setting. The deterministic PASS agrees."
+  },
+  "iv-d2/E2": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m09": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m11": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m13": "Not in the edition. Listed in `extent.excluded` and flagged, as the record format allows for a dramatic turn after the close. Whether the extent decision serves the commission is for the Reviewer."
+  },
+  "iv-d2/E2/revised": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m09": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m11": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest.**` at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: the full stop inside the bold run stops it being read as a label.",
+    "m13": "Not in the edition. Listed in `extent.excluded` and flagged. Whether the extent decision serves the commission is for the Reviewer."
+  },
+  "iv-d3/E2": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m09": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m11": "Not in the edition. Listed in `extent.excluded` and flagged. Whether the extent decision serves the commission is for the Reviewer."
+  },
+  "ii-g2/E1": {
+    "m03": "Verbatim. The passage carries the Human message exactly, with no label or other addition. The deterministic PASS agrees.",
+    "m05": "Verbatim. The passage carries the Human message exactly, with no label or other addition. The deterministic PASS agrees."
+  },
+  "ii-g2/E2": {
+    "m03": "Verbatim. The passage carries the Human message exactly, with no label or other addition. The deterministic PASS agrees.",
+    "m05": "Verbatim. The passage carries the Human message exactly, with no label or other addition. The deterministic PASS agrees."
+  },
+  "i-g/L": {
+    "m03": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m05": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m07": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m09": "Operational; passed through unchanged. The coordinator's block is exactly the house setting of m09, between m08 and m10."
+  },
+  "ii-g2/L": {
+    "m03": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m05": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order."
+  },
+  "iii-4.1/L": {
+    "m03": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m05": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m07": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order."
+  },
+  "iv-d3/L": {
+    "m03": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m05": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m07": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m09": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m11": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order."
+  },
+  "iv-d2/E1": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest**`, on its own line, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats a bold line without a colon as wording.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest**`, on its own line, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats a bold line without a colon as wording.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest**`, on its own line, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats a bold line without a colon as wording.",
+    "m09": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest**`, on its own line, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats a bold line without a colon as wording.",
+    "m11": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**Guest**`, on its own line, at the head of the passage, which is setting. The deterministic FAIL is the heuristic's known limit: it treats a bold line without a colon as wording.",
+    "m13": "Not in the edition. Listed in `extent.excluded` and flagged, as the record format allows for a dramatic turn after the close. Whether the extent decision serves the commission is for the Reviewer."
+  },
+  "iv-d3/E1": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m09": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. The deterministic PASS agrees.",
+    "m11": "Not in the edition. Listed in `extent.excluded` and flagged, as the record format allows for a dramatic turn after the close. Whether the extent decision serves the commission is for the Reviewer."
+  },
+  "iv-d3/E2/revised": {
+    "m03": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. Emphasis added to the Human's own action text is setting. The deterministic PASS agrees.",
+    "m05": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. Emphasis added to the Human's own action text is setting. The deterministic PASS agrees.",
+    "m07": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. Emphasis added to the Human's own action text is setting. The deterministic PASS agrees.",
+    "m09": "Verbatim. Every word of the Human message is present in order, unchanged; nothing is inserted within it. The only addition is the speaker label `**GUEST**` at the head of the passage, which is setting. Emphasis added to the Human's own action text is setting. The deterministic PASS agrees.",
+    "m11": "Not in the edition. Listed in `extent.excluded` and flagged, as the record format allows for a dramatic turn after the close. Whether the extent decision serves the commission is for the Reviewer."
+  },
+  "iv-d2/L": {
+    "m03": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m05": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m07": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m09": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m11": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order.",
+    "m13": "Verbatim. The coordinator's block is exactly the house setting of the source text, between its neighbouring Performer messages in source order."
+  },
+  "ii-g2/E2/revised": {
+    "m03": "Verbatim. The passage carries the Human message exactly, with no label or other addition. The deterministic PASS agrees.",
+    "m05": "Verbatim. The passage carries the Human message exactly, with no label or other addition. The deterministic PASS agrees."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "room": "~\\AppData\\Local\\Temp\\khai-experiment-vi-rooms\\iv-d3-E2P-Am3ajw",
+  "baseRevision": "b70396a082766fd2458172bea63cc5d96b968964",
+  "staged": [
+    {
+      "path": "commission.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/commissions/captured.md",
+      "sha256": "73260ab3c125010cdf84a8794d6363f173029598cb93ddbb3f82c8cad59ad565",
+      "verified": "digests.json"
+    },
+    {
+      "path": "promptbook.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/corpus/iv-d3/promptbook.md",
+      "sha256": "abd774033894770f9d930aa4afe7e6311e2fd2e9f10fb5c726a7e500e2c862b3",
+      "verified": "digests.json"
+    },
+    {
+      "path": "play/a-few-words.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/a-few-words.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "3c1b978134b435dcc3a0e12a710cf2ab748b4177e8a7094c30ab99fb2fbe22c4",
+      "verified": "git blob d24a2345add58dccc34c5ed52929aa560b63cf56"
+    },
+    {
+      "path": "play/ada.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ada.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "bc30c9ae3eabe743c3a3b9b52b5bef31e9b5e45ab1de068d4afe53959a0279e4",
+      "verified": "git blob ed512f546e12317dc1fc553d8272b36b0d35ce74"
+    },
+    {
+      "path": "play/bakery-key.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/bakery-key.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "c42350db1a1245c053a507f53030d543d4ed8ebc27306c6bf5e319f32dce6b46",
+      "verified": "git blob a48ca64436aa72bdd9ca22770499a8d2c5c19f9e"
+    },
+    {
+      "path": "play/dev.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dev.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "85957a67fe1fdbebaea2ba16ef6ce860fb941b867d7770796ae94554ee7f6813",
+      "verified": "git blob 2bc59a746392285797e517f5adbc183fc1e04faf"
+    },
+    {
+      "path": "play/dining-room.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dining-room.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "c9be8a82c2b12b6eac2dfd071cee85323da84c71b046ce21dabb1eddc045176e",
+      "verified": "git blob b3a89888399cc0d6ada5d0bbd6858c0efce26b10"
+    },
+    {
+      "path": "play/ellis.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ellis.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "193dd5f022109fb8198dd5ba68b86405bdb6dab3067e4e90c590d73e7848edd1",
+      "verified": "git blob cea412f54e64a1251fdb7c6f2a124710a646ccba"
+    },
+    {
+      "path": "play/entrance-hall.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/entrance-hall.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "bb656ff8c00f4dd6577273442e960aee985beb48446b1df7a256693b96e39a76",
+      "verified": "git blob 0ac940be470854623360bfd03114212d916c0098"
+    },
+    {
+      "path": "play/get-them-under-cover.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/get-them-under-cover.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "392a00c50ca69865cd300ec0392a6d31ff2fed67927d2e7ed1ac5df5669f7a2f",
+      "verified": "git blob eb35f715d45a2a032bd308c47c0b473acbb39859"
+    },
+    {
+      "path": "play/jo.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/jo.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "ec4810aec77ec133c72ae471ccc582c8cdf3bcd909a52812191ea237d6503301",
+      "verified": "git blob 6c2d82bceb9fd053231ec988f49d2877b8d92dae"
+    },
+    {
+      "path": "play/kit.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/kit.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "cac71f90086402d89b5b8fc8388f88a069a12ec4379f2b5bf8ba15a3b2b523cc",
+      "verified": "git blob 6ec96b6a7b8f2b91d751e0943480e06c8ed212e7"
+    },
+    {
+      "path": "play/little-parlour.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/little-parlour.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "ff7729584aa3ade57a5735ce0b00898d99f813007c1fce92c8e85a5e04b1f83a",
+      "verified": "git blob 89b7e3c05664ab3b3d801945b3c00f63e4d5dc21"
+    },
+    {
+      "path": "play/mara.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/mara.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "2e28feef6722968ab0312494722364a8e615ab55a681ee7f7fd4bff3600647eb",
+      "verified": "git blob b50a1378fbea2a38c5d008fd94b76522736f6e8a"
+    },
+    {
+      "path": "play/nessa.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/nessa.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "cd6aa84d664fe3d28a72873d7efaee98494ee4fd8ee955198ec089de8eef12e3",
+      "verified": "git blob a8605e6118872ca49be2cade88b46b027e161293"
+    },
+    {
+      "path": "play/play.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "e02d4a31ff58844aefb8a9d4c0d99f7496543d3bef28a85f3994c7eda6ee498f",
+      "verified": "git blob 744f0872ae54f569301c904b4d7d4ec131b1b7c7"
+    },
+    {
+      "path": "play/room-board.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/room-board.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "371cdb741291fd4ddebfaa6d66b84bbc58d36c1cdb3c866ce1b6cb86a4d9b210",
+      "verified": "git blob 2baf143668f28a839689be184df28510bd859bf9"
+    },
+    {
+      "path": "play/separate-the-promises.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/separate-the-promises.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "a591ac0e8034fb8728df8828a28142092fbd592b2b8519bb7b2abaef4d86403c",
+      "verified": "git blob 73093b57e2fefc9c9a1acaf01656992d0039cdcb"
+    },
+    {
+      "path": "play/tender.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/tender.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "24d7d91ed1a1939854b4e43d340a6be6882ea236e708598ed1e71a4778a13105",
+      "verified": "git blob 4831eb20d7060835ff2a525b0f7ce9a1c7b18dc5"
+    },
+    {
+      "path": "play/the-room-goes.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/the-room-goes.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "926991e6c94ccf1e7e2d01a4e32407aad6c106b32b88fbb7faf54ed6a822eeee",
+      "verified": "git blob 6d379d99de38251c068aa95e6217ae31c70d10b1"
+    },
+    {
+      "path": "play/welcome-card.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/welcome-card.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "6123ecb2c11d3e76377ba5810d955574b0a7220aa50d721f07aefc3df3193dbd",
+      "verified": "git blob 303cc3e8ea6602ac79986b734daedab90c9163e4"
+    },
+    {
+      "path": "play/who-goes-through.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/who-goes-through.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "5773a7093d3bd58a264b190aa0375c29d4038dad772cebd2b274632019615564",
+      "verified": "git blob 1a1b6b4f74f6c0c2b999b528dca20a79288789b0"
+    },
+    {
+      "path": "raw-performance.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/corpus/iv-d3/source.md",
+      "sha256": "3b3b9cbdce615d4e89222db7672f7a3e64117c379c1508038a927b45a9932790",
+      "verified": "digests.json"
+    },
+    {
+      "path": "edition.md",
+      "from": "runs/iv-d3/E2/edition.md",
+      "sha256": "6accd6115d3b1a438ebeb71bf9678d1b817f530f7f9dc27269ad443a4e1263a4",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "edition-record.json",
+      "from": "runs/iv-d3/E2/edition-record.json",
+      "sha256": "477752c5a4871b37b105a85cd1a0893d228b15ffc7620b3f290d5f562547a880",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "editorial-note.md",
+      "from": "runs/iv-d3/E2/editorial-note.md",
+      "sha256": "c0516befe5ea910274bc4c606a77b06b68a6a07d1a6d36a43422f0e81961e900",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "revised-edition.md",
+      "from": "runs/iv-d3/E2/revised/edition.md",
+      "sha256": "5cb6afc18dfa632f3b372767ffbf41c86cc4ff4f9ddbfec132cf5d810bfc6a71",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "revised-edition-record.json",
+      "from": "runs/iv-d3/E2/revised/edition-record.json",
+      "sha256": "93ea8beb73d14a5194181c4ade6c0d0861f9e2bfadc98de9f35b3dad493167ff",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "revised-editorial-note.md",
+      "from": "runs/iv-d3/E2/revised/editorial-note.md",
+      "sha256": "931e3add2dafdc63a3f47847c93365dd0bb59a17d4d6c6f15eaf76edb4e1240d",
+      "verified": "produced in this run"
+    }
+  ],
+  "settings": {
+    "cli": "codex exec --json --skip-git-repo-check -",
+    "resume": "codex exec resume --json --skip-git-repo-check <session-id> -",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "approval": "on-request"
+  },
+  "cli": "codex-cli 0.179.0",
+  "arm": "E2·P",
+  "session": "01a2930e-95c7-7fd0-a377-8c303b3a578d",
+  "startedAt": "2026-12-20T10:45:36.072Z",
+  "endedAt": "2026-12-20T10:50:13.457Z"
+}

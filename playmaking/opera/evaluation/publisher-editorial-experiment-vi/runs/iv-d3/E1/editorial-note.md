@@ -1,0 +1,3 @@
+I set the performance as a stage scene, with speaker cues and short directions, and gave the chalkboard and the card their own space on the page. The coat, the cane and the key give the offers of help time to be answered. The Guest’s directions to the other arrivals stay in their own words, so readers can follow how a change on the board reaches the drive.
+
+I chose Ellis’s invitation as the close, after Mara and Kit each answer. That cut excludes the Guest’s entrance and seating in m11, which I’ve flagged, and the Performer’s closing line in m12. I also flagged the unconfirmed Leeds disclosure. The closed parlour door leaves that conversation private, while Dev’s revised welcome remains visible and audible in the hall.

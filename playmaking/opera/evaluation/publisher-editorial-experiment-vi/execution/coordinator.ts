@@ -84,6 +84,13 @@ class Room {
   }
   /** Stage a file the coordinator produced in this run, recorded with its digest. */
   produced(as: string, data: string | Buffer, from: string) { this.put(as, data, from, 'produced in this run'); }
+  /** Stage a copy for a blind room: room paths, which name the arm, and worksheet headers are replaced by the label. */
+  blind(as: string, data: Buffer, from: string, label: string) {
+    const text = data.toString('utf8')
+      .replace(/(?:[A-Za-z]:)?[\\/][^\s()\[\]"'`]*?khai-experiment-vi-rooms[\\/][^\\/\s()"'`]+/g, '[room]')
+      .replace(/^# Human wording · manual check · `[^`]+`/m, `# Human wording · manual check · \`${label}\``);
+    this.put(as, text, from, text === data.toString('utf8') ? 'produced in this run' : 'produced in this run; room paths and arm redacted for blinding');
+  }
   /** Stage a file at the accepted revision outside the Workshop, by its Git blob. */
   repository(as: string, path: string) { const data = show(path); this.put(as, data, `${path}@${BASE}`, `git blob ${gitBlobId(data)}`); }
   private put(as: string, data: string | Buffer, from: string, verified: string) {
@@ -406,10 +413,11 @@ async function live(sourceId: string) {
 
 function mechanical(source: string) {
   const out = join(RUNS, source, 'M');
+  mkdirSync(out, { recursive: true });
   const line = flyman(['render-mechanical.ts', '--source', `${X}/corpus/${source}/source.json`, '--title', TITLE[source]!,
     '--drop-phase', 'commentary', '--drop-section', 'After the Performance', '--out', rel(join(out, 'edition.md'))]);
   write(join(out, 'render.json'), line + '\n');
-  log(source, 'M', JSON.parse(line).outcome);
+  log(source, 'M', JSON.parse(line).outcome ?? JSON.parse(line).execution);
 }
 
 async function editors(source: string) {
@@ -450,7 +458,7 @@ async function reviewer(source: string) {
   for (const [label, arm] of Object.entries(key) as [string, string][]) {
     const from = arm === 'E1' ? join(RUNS, source, 'E1') : e2Final(source);
     for (const name of ['edition.md', 'edition-record.json', 'editorial-note.md', 'verification.json', 'human-wording.md']) {
-      if (existsSync(join(from, name))) room.produced(`editions/${label}/${name}`, readFileSync(join(from, name)), `${rel(from)}/${name} (blind)`);
+      if (existsSync(join(from, name))) room.blind(`editions/${label}/${name}`, readFileSync(join(from, name)), `${rel(from)}/${name} (blind)`, label);
     }
   }
   const l = join(RUNS, source, 'L');
@@ -526,4 +534,5 @@ const [command, source] = process.argv.slice(2);
 if (command === 'editors') await editors(source!);
 else if (command === 'reviewer') await reviewer(source!);
 else if (command === 'reading') reading();
+else if (command === 'mechanical') mechanical(source!);
 else { console.error('usage: coordinator.ts editors|reviewer <source> | reading'); process.exit(2); }

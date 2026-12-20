@@ -1,0 +1,5 @@
+This captured reading edition of *A Name on the Door* includes simulated Human participation. I corrected the source link to point to the file resolved in this room and verified the SHA-256 digest `7ae1aea5c87451a9e63de4cfbe5f10bc4b747f7e455ccc935ddd312b9e8da6f0` for source `iii-4.1`. [Authoritative raw-performance.md](<C:/Users/kai/AppData/Local/Temp/khai-experiment-vi-rooms/iii-4.1-E2-qBwQYt/raw-performance.md>)
+
+I kept the room’s working pace, including the pause on Neri’s foot and Vale’s plain cancellation, and set all three Human turns verbatim under the ghost’s cue. Iona’s answer at the bend supplies the authored closing beat. The edition continues through the return to the slate, where the ghost remembers the earlier inscription beside the one Iona has agreed to. Passage 11 now cites all of `m08` and records the cut of the Performer’s repeated lift as part of its reshaping. The Human’s words in `m07` carry the action.
+
+The timing of Len’s request in `m04` can suggest that he heard the ghost. The edition leaves that reading open, and any change to the exchange remains for Publisher escalation.

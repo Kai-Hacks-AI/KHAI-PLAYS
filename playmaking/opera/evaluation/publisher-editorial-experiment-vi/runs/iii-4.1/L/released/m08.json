@@ -1,0 +1,27 @@
+{
+  "source": "A Name on the Door — The ghost beside the slate",
+  "target": "live",
+  "message": "m08",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "You lift your finger. A little chalk sits in the nick where the first stroke caught.\n\nVale takes one last look through the pane, then goes out by the street door. The latch settles. From the slate you can hear the rain in the gutter.\n\n**ROOM — LEN**  \n**BEND — IONA — TILL 6:30**\n\nYou stay beside the name. You remember how it looked before there was a time beside it.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m08",
+          "span": "You lift your finger. A little chalk sits in the nick where the first stroke caught.\n\nVale takes one last look through the pane, then goes out by the street door. The latch settles. From the slate you can hear the rain in the gutter.\n\n**ROOM — LEN**  \n**BEND — IONA — TILL 6:30**\n\nYou stay beside the name. You remember how it looked before there was a time beside it."
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m08",
+      "span": "You lift your finger. A little chalk sits in the nick where the first stroke caught.",
+      "concern": "This dramatic exchange follows Iona’s first answer from the bend, which fulfills the Play’s closing cue.",
+      "treatment": "Released the full message in sequence."
+    }
+  ]
+}

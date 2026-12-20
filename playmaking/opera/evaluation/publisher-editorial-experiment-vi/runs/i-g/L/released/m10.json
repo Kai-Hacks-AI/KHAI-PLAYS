@@ -1,0 +1,27 @@
+{
+  "source": "A Name on the Door",
+  "target": "live",
+  "message": "m10",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "I’ll check the CLI’s resume syntax for the parent thread.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m10",
+          "span": "I’ll check the CLI’s resume syntax for the parent thread."
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m10",
+      "span": "I’ll check the CLI’s resume syntax for the parent thread.",
+      "concern": "Operational reply to the participant’s request for help returning to the main CLI thread.",
+      "treatment": "Kept in full because it tells the participant that a syntax check is forthcoming."
+    }
+  ]
+}

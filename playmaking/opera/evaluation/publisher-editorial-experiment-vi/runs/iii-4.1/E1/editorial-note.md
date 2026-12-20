@@ -1,0 +1,3 @@
+I set the ticket-room exchanges close together and gave the pause after “Of course” its own space. The italicized glimpse belongs to the ghost, while the blank line faces the room. I kept all three Human turns verbatim and retained the full dramatic extent. Iona’s answer closes the action at the bend. The coda lets the ghost stay with the name, now written with Iona’s consent and a time.
+
+For Publisher review, Len’s request follows the ghost’s urging closely enough to suggest he may have heard it. His hand later lifts from the nick after the record last placed it over the line with the chalk. I preserved both sequences. The return to the slate after the authored close is also flagged.

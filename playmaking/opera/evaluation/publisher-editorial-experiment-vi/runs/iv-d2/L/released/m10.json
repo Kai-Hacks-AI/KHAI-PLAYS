@@ -1,0 +1,27 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m10",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "By the bench, the woman you fetched says quietly to her companion, “Did you hear that? Mara’s taking the shop.” Her companion nods.\n\nDev holds the key out towards Mara. “January. I thought I’d tell them before we start. You’d have everybody there.”\n\nMara turns both palms up. She leaves them empty. “Dad, can I have a minute with you by the coats?”\n\n“Here’s as good, surely. You were asking about the shop yourself. You and Kit would have it right under you.”\n\nKit steps level with Mara and faces Dev. His leading heel taps twice against the flagstones. Mara’s lower lip trembles once.\n\n“Dad. By the coats, please.”\n\nDev closes his hand around the key. His throat clicks. “Of course, love.” He folds the card and goes with her. From the bench, you can see his sleeve beyond the last hanging coat. Their voices are lost under the arrivals.\n\nWhen Dev comes back, the key is out of sight and the card is still in his hand. He goes first to the bench.\n\n“You may have caught me trying out my words,” he says to the two guests and you. “January was my idea. Mara hasn’t agreed to take over. If you heard me say she was going to, I need to put that right.”\n\nThe woman puts her glasses on. “I did hear you. All right, Dev.”\n\nAt **14:50**, the celebrant comes in and stops at the slate. Ellis tells her the ceremony is at the dining tables, with all forty-two guests, and dinner is still at four. “I’m yours until twenty past three,” she says, slipping her wet gloves into her bag.\n\nJo rubs out **PLEASE WAIT IN THE HALL**. She and Ellis begin sending people to their tables. Ada asks for the chair nearest the window that lets her see both faces, and Jo goes in with her to find it. Nessa pauses by the bench and looks from you to the doorway.\n\n“I can see who comes in from the chair Dev’s saved me,” she says. “There’s a place beside it. Would you like to come in with me?”",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m10",
+          "span": "By the bench, the woman you fetched says quietly to her companion, “Did you hear that? Mara’s taking the shop.” Her companion nods.\n\nDev holds the key out towards Mara. “January. I thought I’d tell them before we start. You’d have everybody there.”\n\nMara turns both palms up. She leaves them empty. “Dad, can I have a minute with you by the coats?”\n\n“Here’s as good, surely. You were asking about the shop yourself. You and Kit would have it right under you.”\n\nKit steps level with Mara and faces Dev. His leading heel taps twice against the flagstones. Mara’s lower lip trembles once.\n\n“Dad. By the coats, please.”\n\nDev closes his hand around the key. His throat clicks. “Of course, love.” He folds the card and goes with her. From the bench, you can see his sleeve beyond the last hanging coat. Their voices are lost under the arrivals.\n\nWhen Dev comes back, the key is out of sight and the card is still in his hand. He goes first to the bench.\n\n“You may have caught me trying out my words,” he says to the two guests and you. “January was my idea. Mara hasn’t agreed to take over. If you heard me say she was going to, I need to put that right.”\n\nThe woman puts her glasses on. “I did hear you. All right, Dev.”\n\nAt **14:50**, the celebrant comes in and stops at the slate. Ellis tells her the ceremony is at the dining tables, with all forty-two guests, and dinner is still at four. “I’m yours until twenty past three,” she says, slipping her wet gloves into her bag.\n\nJo rubs out **PLEASE WAIT IN THE HALL**. She and Ellis begin sending people to their tables. Ada asks for the chair nearest the window that lets her see both faces, and Jo goes in with her to find it. Nessa pauses by the bench and looks from you to the doorway.\n\n“I can see who comes in from the chair Dev’s saved me,” she says. “There’s a place beside it. Would you like to come in with me?”"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m10",
+      "span": "The woman puts her glasses on.",
+      "concern": "Possible continuity gap. The woman put her glasses on in m06, and their removal has not been shown.",
+      "treatment": "Kept as performed."
+    }
+  ]
+}

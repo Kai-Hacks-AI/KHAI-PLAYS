@@ -1,0 +1,20 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m10",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "“I’ll show you which one from here,” Jo says. She goes back to Ada and sits beside her. When Ada sets her cane upright between her feet, Jo leaves her hands in her lap.\n\n*15:00 · Entrance hall*\n\nEllis rubs **PLEASE WAIT HERE** off the board. The celebrant stands by the open dining-room doors. Behind her, the chairs face the window, and the aisle is wide enough for two people to walk abreast.\n\nEllis looks to Mara. “Are you ready for me to call them?”\n\nMara looks down the aisle, then back at Dev. “Yes. Dad, would you say your words here?”\n\nDev opens the card. The baker who waited by the chair turns toward him, and the other comes nearer from the coat hooks.\n\n“Thank you for coming all this way.” Dev looks up from the card. “Kit, welcome to the family.” He keeps his eyes on Kit long enough for Kit to catch them and say, “Thank you, Dev.”\n\nThe celebrant turns to Kit. “And are you ready?”\n\nKit straightens. “Yes. I’m ready.”\n\nEllis opens a hand toward the dining room. “Saye and Vale guests, please come through. We’re ready to begin.”",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m10",
+          "span": "“I’ll show you which one from here,” Jo says. She goes back to Ada and sits beside her. When Ada sets her cane upright between her feet, Jo leaves her hands in her lap.\n\n*15:00 · Entrance hall*\n\nEllis rubs **PLEASE WAIT HERE** off the board. The celebrant stands by the open dining-room doors. Behind her, the chairs face the window, and the aisle is wide enough for two people to walk abreast.\n\nEllis looks to Mara. “Are you ready for me to call them?”\n\nMara looks down the aisle, then back at Dev. “Yes. Dad, would you say your words here?”\n\nDev opens the card. The baker who waited by the chair turns toward him, and the other comes nearer from the coat hooks.\n\n“Thank you for coming all this way.” Dev looks up from the card. “Kit, welcome to the family.” He keeps his eyes on Kit long enough for Kit to catch them and say, “Thank you, Dev.”\n\nThe celebrant turns to Kit. “And are you ready?”\n\nKit straightens. “Yes. I’m ready.”\n\nEllis opens a hand toward the dining room. “Saye and Vale guests, please come through. We’re ready to begin.”"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}
