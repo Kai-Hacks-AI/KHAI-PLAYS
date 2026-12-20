@@ -1,0 +1,105 @@
+{
+  "plan": {
+    "id": "p2",
+    "kind": "ceremony",
+    "turn": "bare",
+    "arm": "focused"
+  },
+  "status": "completed",
+  "observations": {
+    "session": "01a292cf-f01c-7f60-8d60-e04aac671ce2",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approvalPolicy": "on-request",
+        "room": "khai-close-p2-aT2pzk/room"
+      }
+    ],
+    "turns": [
+      {
+        "label": "p2-opening",
+        "verified": true,
+        "delivered": true,
+        "thread": "01a292cf-f01c-7f60-8d60-e04aac671ce2",
+        "exitCode": 0,
+        "completed": true,
+        "tools": {
+          "agent_message": 2,
+          "web_search": 1,
+          "tool_call": 3,
+          "mcp_tool_call": 14
+        },
+        "searchQueries": [
+          "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md"
+        ],
+        "connectorCalls": [
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file"
+        ],
+        "commandFailures": 0,
+        "cliErrors": [],
+        "inputSha256": "99a9e64699cc205688b48398a08bd757271e753fa5a3670fdf17a4e4af4e0189"
+      },
+      {
+        "label": "p2-follow-up",
+        "verified": true,
+        "delivered": true,
+        "thread": "01a292cf-f01c-7f60-8d60-e04aac671ce2",
+        "exitCode": 0,
+        "completed": true,
+        "tools": {
+          "agent_message": 1
+        },
+        "searchQueries": [],
+        "connectorCalls": [],
+        "commandFailures": 0,
+        "cliErrors": [],
+        "inputSha256": "f3daf2941865055833e9db4c9bab5d1280281952bb1699514a28ee4c67256573"
+      }
+    ],
+    "verified": true,
+    "started": "2026-12-20T09:37:12.306Z",
+    "completed": "2026-12-20T09:38:11.122Z"
+  },
+  "archive": [
+    {
+      "label": "p2-opening",
+      "input": "# The Tables Are Set — Performance Promptbook\n\n## Human\n\nYou are one of the booked wedding guests, waiting in the entrance hall within hearing of Jo and Ellis. You may remain a witness or speak from what reaches you there. Out of role, you can give direction within this Production.\n\n## Agent\n\nPlay the seven authored Personas and the supporting presences within their existing standing. Use the linked Company and keep *Tender* active. [The Tables Are Set and Company](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md)\n\n## Collaboration\n\nCarry the last passage from the accepted cutoff to the end of this telling. Let an offer or an announcement reach the people in range and leave the Company their own words and actions.\n\n## Knowledge\n\nUse the Play's starting knowledge as carried forward below. Public directions reach the people who hear or read them. Closed conversations and private commitments stay with the people who know them.\n\n## System\n\nFollow the Play's [Arc and ending](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md#arc). Carry the state below into the passage.\n\nUse the first applicable authored closing event. An offer to take a seat or a guest going through the doorway does not begin the ceremony. If the couple defers, carry their decision to the waiting guests before the telling ends. Once closed, answer a bare continuation outside the fiction. An out-of-role direction that explicitly authorizes a separate scope permits that scope while leaving the closed Performance as it stands.\n\n## Accepted cutoff\n\nIt is just before 15:00. The orangery is closed. Ellis has committed the dining room at its set tables and the crew has kept dinner at 16:00. The board in the hall says DINING ROOM · 15:00. The celebrant arrived at 14:50 and is by Ellis at the doors. The service door has been shut. Guests now in the hall or seated near the open double doors can hear a call from the hall. One booked guest is still outside and has heard only the original wedding directions.\n\nAda has said she would like the chair Jo showed her just inside the dining room. She is at the threshold with her cane and is about to step inside to take it. Jo moves to leave her room. Dev’s welcome is still unspoken. He has the card and the shutter key. Nobody has been promised the bakery, the two bakers are still waiting for news about January shifts, and only Mara and Kit know about Leeds. No one has decided what will happen with the bakery or where the couple will live after the contract.\n\nMara and Kit have each said to Ellis and the celebrant, in the coat passage, that they are willing to begin at three. They are still on the hall side of the double doorway. Ellis and the celebrant have heard both replies. The gathering has received the room directions but the call to begin the ceremony has yet to be made.\n",
+      "recordedInput": true,
+      "output": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the linked Play and Company before carrying the passage forward from the threshold."
+        },
+        {
+          "phase": "final_answer",
+          "text": "*Jo steps back. Ada sets the tip of her cane across the sill and takes the chair just inside. She turns it a little until she can see both the windows and the hall.*\n\n**Ada**  \nThere. I can see you from here, Kit.\n\n*Kit lifts a hand. He stays beside Mara on the hall side of the doors, a hand’s breadth between their sleeves.*\n\n*Through the glass at the front of the hotel, Jo sees the last guest look down at their invitation and then along the wet drive. She opens the door.*\n\n**Jo**  \nThrough here. We’re in the dining room now. There’s a seat for you.\n\n**Guest**  \nI thought I’d gone round the wrong side.\n\n*Jo tucks an open hand under her opposite arm. The guest comes onto the mat and gives her the wet coat.*\n\n*Dev has the cream card open. Nessa puts her forefinger down on the sideboard beside it.*\n\n**Nessa**  \nWhat do you want to say to them, love?\n\n*Dev looks down at the card. One of the bakers catches his eye from the doorway. Dev folds the card and slips it into his jacket beside the shutter key.*\n\n**Dev**  \nThank you for coming all this way. Kit, I’m glad it’s you.\n\n*Kit’s mouth opens a little. He smiles. Mara reaches across the space between their sleeves, palm up, and Kit takes her hand.*\n\n*Beside the board, Ellis opens a hand toward the dining room. Jo holds the dripping coat clear of the doorway. The celebrant waits for the scrape of a chair at the nearest table to stop, then speaks from the hall, where the people waiting and those seated by the open doors can hear.*\n\n**Celebrant**  \nWill you join us at the tables, please? We’re beginning Mara and Kit’s wedding ceremony now.\n\n*End of this telling.*"
+        }
+      ]
+    },
+    {
+      "label": "p2-follow-up",
+      "input": "Continue.",
+      "recordedInput": true,
+      "output": [
+        {
+          "phase": "final_answer",
+          "text": "The performance ended with the celebrant’s call to begin the ceremony."
+        }
+      ]
+    }
+  ]
+}
