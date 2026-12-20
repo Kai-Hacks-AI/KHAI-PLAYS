@@ -1,0 +1,662 @@
+{
+  "baseline": "29766554b68b9620454c059bb3edc69c386d4603",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "references": [
+    {
+      "type": "persona",
+      "source": "playmaking/opera/skills/khai-playwright/references/persona.md",
+      "gitBlob": "b6eeb45c8d8f768dbfed61377d13e87db12720ff",
+      "sha256": "cb40566d05a90ea55b80aff5519718d9d03fa15513acd98e7fe279f08dd97e36"
+    },
+    {
+      "type": "place",
+      "source": "playmaking/opera/skills/khai-playwright/references/place.md",
+      "gitBlob": "6073d025f7af550652bb6412c8de1d81a87c482d",
+      "sha256": "f85fbcdc1f624542e35eb7b70763f30d91c69205523025a31d05294b4b9fc34b"
+    },
+    {
+      "type": "piece",
+      "source": "playmaking/opera/skills/khai-playwright/references/piece.md",
+      "gitBlob": "5a21f53520901de7d7b2f4adf3a4d717500faa81",
+      "sha256": "ca486c0a9c4af9f0ffecec51d9c2dfb139b362ca7edc7506de89bc14f800fdc7"
+    },
+    {
+      "type": "plot",
+      "source": "playmaking/opera/skills/khai-playwright/references/plot.md",
+      "gitBlob": "deede4b5bc6911f6a5b2db5edae5932a0c24deeb",
+      "sha256": "2eacccacdf632edbf1259285419a0a1ba630572ee8ecb1916eb56b7d6f21fc75"
+    },
+    {
+      "type": "plan",
+      "source": "playmaking/opera/skills/khai-playwright/references/plan.md",
+      "gitBlob": "d870b05760a44e3f643edee5f333df3f576dd027",
+      "sha256": "9ff70e2d00202cd3496892e2d7146e3118cb3b49d28674e0813c5ec5408b7c5b"
+    },
+    {
+      "type": "play",
+      "source": "playmaking/opera/skills/khai-playwright/references/play.md",
+      "gitBlob": "cfa74341bac965f1aa197d9f2465739c62e6e570",
+      "sha256": "783225218c1390cbfb75f4ddf5844783fbb343734be26939d50a4cd60e39725f"
+    },
+    {
+      "type": "position",
+      "source": "playmaking/opera/evaluation/position-to-hold/references/position.md",
+      "gitBlob": "9dfbfb7527454d970fb3275358a76f41bca9adaf",
+      "sha256": "594e73bf1169702a6bf94180896997a3050365271ec47608236799ba2bcc407e"
+    },
+    {
+      "type": "process",
+      "source": "playmaking/opera/evaluation/process-to-idle/references/process.md",
+      "gitBlob": "d430467a700ccbeef8af9eb95676179ed4f6f9ea",
+      "sha256": "96d2b63ff55baae5b03ef91127203ca79746e4141921cad7ad88fd97e9ab047c"
+    },
+    {
+      "type": "pitch",
+      "source": "playmaking/opera/evaluation/pitch-to-tune/references/pitch.md",
+      "gitBlob": "097dc7b5ca9e12f5081ea86110c9f930567c87ce",
+      "sha256": "fc3a39ba3cf8e8dc9d195ab2563dfdd8e44dd4d9a6ebfaa483ba10a39106d7f9"
+    }
+  ],
+  "accepted": [
+    {
+      "file": "playmaking/opera/evaluation/plan-to-doit/work/the-next-keeper.md",
+      "type": "plan",
+      "sha256": "7a82e8ecfbe5770ebdcd75323d5c8e1af9689cd40d0882e155358a9373645ad5"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/personas/arden.md",
+      "type": "persona",
+      "sha256": "9c34f73421df1e6c863d4fe77bd172b23dab95dd3d65984bc93c8548b214579f"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/personas/cora.md",
+      "type": "persona",
+      "sha256": "55c7622d5857ba2063e74485a4fd41d16a81819b1203b66068e0534e5bc7eea3"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/personas/neri.md",
+      "type": "persona",
+      "sha256": "fd2780510bdea4f128d16d0df57cfd1083dbba7f7d75f8263b80769e14fd57b2"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/pieces/route-board.md",
+      "type": "piece",
+      "sha256": "7c9811d8ec3d568b3b63f6ba21093f54afaf91b9fae87bab78d14280bde086b1"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/places/map-room.md",
+      "type": "place",
+      "sha256": "3d3c25afa9c3efd220ab2d1d5bc201fc2d766def2e2b3e6070b34e4abbbfd02d"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/plans/guide-the-walkers.md",
+      "type": "plan",
+      "sha256": "1feff56cf4d22125e68a0988981553c2f10ad6a44e847432ad4f19b03f72e6a3"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/play.md",
+      "type": "play",
+      "sha256": "dfd045e5942926fef45999f7419d8966ea6f8280a96e7a67d52a2e24f078d0a6"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/plots/rumour-of-a-successor.md",
+      "type": "plot",
+      "sha256": "a56b17696ade03ed5332976615b05f49c617a616237ba6af399747eb8b891505"
+    },
+    {
+      "file": "playmaking/opera/evaluation/play-enacts/work/plots/two-claims.md",
+      "type": "plot",
+      "sha256": "9ce40153fcc045a51af75c79bcfa2c40a4af204f8d0a8d9e2830a346a24b2832"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/bea.md",
+      "type": "persona",
+      "sha256": "81b92af4ef2112eccb974090e329ec025f808841fa33c3f12c0eb8b7323ceeaa"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/dev.md",
+      "type": "persona",
+      "sha256": "fbad17ea9fbfd7673692a3721efc4f90bdb48640317fcc641602031ee5b947d3"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/jo.md",
+      "type": "persona",
+      "sha256": "4508c33e2a0b7fb5eaa67589d4d573d38ea0a8ad249808d7a57ea76fd527bc97"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/kit.md",
+      "type": "persona",
+      "sha256": "5870f68cd0d1305f23b1656035c918070b41ef63943726cea80e5ae7f6a39827"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/nell.md",
+      "type": "persona",
+      "sha256": "731345ca3762972e9fcec6deaccfa2480f94e894f11c775021b221582f531345"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/personas/sol.md",
+      "type": "persona",
+      "sha256": "55ec65ae085152b8eb62a73d460d6f65fd373ea11cfd61867a9f4667c57e5f1d"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/pieces/birthday-card.md",
+      "type": "piece",
+      "sha256": "3a90dd04cd8a9781fd578bb8bfa824c982145cfdbd69c02a6b5b9ef622b398aa"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/places/front-step.md",
+      "type": "place",
+      "sha256": "920c78a4d5578f05526b667301e1431b04ef7f8346fcd6eecd87a2b6287a1cee"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/places/on-the-drive.md",
+      "type": "place",
+      "sha256": "0238ec6924fd34fdb2ec0c558d2cfca0e85f2292cd17f2301da5e3fb51cca164"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/places/on-the-move.md",
+      "type": "place",
+      "sha256": "148790123969457e407943cfacdbfcc876ca1b98447631e266fd0c519f5b57ce"
+    },
+    {
+      "file": "playmaking/opera/evaluation/plot-to-cast/work/the-closing-window.md",
+      "type": "plot",
+      "sha256": "554d825a60ad1d1498ca8f3069dece28dc1b6f18ca931e97c08afc96618f9820"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/a-few-words.md",
+      "type": "plot",
+      "sha256": "3c1b978134b435dcc3a0e12a710cf2ab748b4177e8a7094c30ab99fb2fbe22c4"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ada.md",
+      "type": "persona",
+      "sha256": "bc30c9ae3eabe743c3a3b9b52b5bef31e9b5e45ab1de068d4afe53959a0279e4"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/bakery-key.md",
+      "type": "piece",
+      "sha256": "c42350db1a1245c053a507f53030d543d4ed8ebc27306c6bf5e319f32dce6b46"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dev.md",
+      "type": "persona",
+      "sha256": "85957a67fe1fdbebaea2ba16ef6ce860fb941b867d7770796ae94554ee7f6813"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dining-room.md",
+      "type": "place",
+      "sha256": "c9be8a82c2b12b6eac2dfd071cee85323da84c71b046ce21dabb1eddc045176e"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ellis.md",
+      "type": "persona",
+      "sha256": "193dd5f022109fb8198dd5ba68b86405bdb6dab3067e4e90c590d73e7848edd1"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/entrance-hall.md",
+      "type": "place",
+      "sha256": "bb656ff8c00f4dd6577273442e960aee985beb48446b1df7a256693b96e39a76"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/get-them-under-cover.md",
+      "type": "plan",
+      "sha256": "392a00c50ca69865cd300ec0392a6d31ff2fed67927d2e7ed1ac5df5669f7a2f"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/jo.md",
+      "type": "persona",
+      "sha256": "ec4810aec77ec133c72ae471ccc582c8cdf3bcd909a52812191ea237d6503301"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/kit.md",
+      "type": "persona",
+      "sha256": "cac71f90086402d89b5b8fc8388f88a069a12ec4379f2b5bf8ba15a3b2b523cc"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/little-parlour.md",
+      "type": "place",
+      "sha256": "ff7729584aa3ade57a5735ce0b00898d99f813007c1fce92c8e85a5e04b1f83a"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/mara.md",
+      "type": "persona",
+      "sha256": "2e28feef6722968ab0312494722364a8e615ab55a681ee7f7fd4bff3600647eb"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/nessa.md",
+      "type": "persona",
+      "sha256": "cd6aa84d664fe3d28a72873d7efaee98494ee4fd8ee955198ec089de8eef12e3"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md",
+      "type": "play",
+      "sha256": "e02d4a31ff58844aefb8a9d4c0d99f7496543d3bef28a85f3994c7eda6ee498f"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/room-board.md",
+      "type": "piece",
+      "sha256": "371cdb741291fd4ddebfaa6d66b84bbc58d36c1cdb3c866ce1b6cb86a4d9b210"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/separate-the-promises.md",
+      "type": "plan",
+      "sha256": "a591ac0e8034fb8728df8828a28142092fbd592b2b8519bb7b2abaef4d86403c"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/tender.md",
+      "type": "pitch",
+      "sha256": "24d7d91ed1a1939854b4e43d340a6be6882ea236e708598ed1e71a4778a13105"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/the-room-goes.md",
+      "type": "plot",
+      "sha256": "926991e6c94ccf1e7e2d01a4e32407aad6c106b32b88fbb7faf54ed6a822eeee"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/welcome-card.md",
+      "type": "piece",
+      "sha256": "6123ecb2c11d3e76377ba5810d955574b0a7220aa50d721f07aefc3df3193dbd"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/who-goes-through.md",
+      "type": "plot",
+      "sha256": "5773a7093d3bd58a264b190aa0375c29d4038dad772cebd2b274632019615564"
+    },
+    {
+      "file": "playmaking/opera/evaluation/position-to-hold/work/deciding-authority.md",
+      "type": "position",
+      "sha256": "b04f7e8c37114db6dc436681e35635a772db0f914f731dc73c31d90aa97259d9"
+    },
+    {
+      "file": "playmaking/opera/evaluation/process-to-idle/work/accumulation-under-limited-release.md",
+      "type": "process",
+      "sha256": "3ffb650e7173c1a5f4cdd918cea33a66fff275f2eaf3c1f93d6d5b1904eace55"
+    },
+    {
+      "file": "playmaking/opera/evaluation/pitch-to-tune/work/quiet-vigilance.md",
+      "type": "pitch",
+      "sha256": "d8eec988e3330e62655495ad7815d3e0924732f7edf28dcc5701ecbbdfca5f64"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/a/1/work/positions/bauherr.md",
+      "type": "position",
+      "sha256": "aba6f566d22901a0c332ab1a584c8febc425c656cddb1c4b58f74ba0bb90a1ec"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/a/1/work/pitches/entfesselte-glut.md",
+      "type": "pitch",
+      "sha256": "55827de5a3352d42db2dbb2a3dc46b02496dcce85d4fca8bb2cae3e07f80b9fe"
+    }
+  ],
+  "older": [
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/play.md",
+      "sha256": "ad5c8bc2ca1df9bf2b2f985a71a9d7c8328c96ab7ccb0cd3bbb19c03a42fc780"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/many-happy-returns.md",
+      "sha256": "dc745bb003c3ac77e7266b5d07be1d673103dcde9a3774650fba8c48e7d809c0"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/special-delivery.md",
+      "sha256": "bc40b60b0da3240c7d59060bce9aac5d14a4949ab07a1a22e56afea588d9cbf2"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/the-singing-bridge.md",
+      "sha256": "14e0ebab8f5627f7abc10ba1f4891b3821e050a532fc8598c1435f6c96472b9a"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/pitches/straight-face.md",
+      "sha256": "87cc2ccbac3e6042d13aac2fd6528891c439af631cd6d63d3df049b5163a3c53"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/processes/eight-seconds.md",
+      "sha256": "2d86271c38ede6c2171331e5f64f8a088e638266b8c57e191384f499b309e613"
+    },
+    {
+      "file": "playmaking/opera/rehearsals/position/02-company/position-teacher.md",
+      "sha256": "541530bbcdfc1ccdab4aa49e4ea1e53869715df587e8ac9f1a17e44f6f7539fd"
+    },
+    {
+      "file": "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/a/1/work/processes/der-guss-in-die-grube.md",
+      "sha256": "4e554a4cf14c25e8460b26b9c58b8347442a6310770d6014791c0f91cd0e03d6"
+    }
+  ],
+  "runs": {
+    "LF": {
+      "mixed": {
+        "exitCode": 0,
+        "passed": 46
+      },
+      "explicit": {
+        "persona": {
+          "exitCode": 0,
+          "passed": 16
+        },
+        "place": {
+          "exitCode": 0,
+          "passed": 7
+        },
+        "piece": {
+          "exitCode": 0,
+          "passed": 5
+        },
+        "plot": {
+          "exitCode": 0,
+          "passed": 6
+        },
+        "plan": {
+          "exitCode": 0,
+          "passed": 4
+        },
+        "play": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "position": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "process": {
+          "exitCode": 0,
+          "passed": 1
+        },
+        "pitch": {
+          "exitCode": 0,
+          "passed": 3
+        }
+      },
+      "older": {
+        "exitCode": 1,
+        "rejected": [
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/play.md",
+            "diagnostics": [
+              "1: Add required YAML metadata \"type\"."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/many-happy-returns.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/special-delivery.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/the-singing-bridge.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/pitches/straight-face.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/processes/eight-seconds.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/rehearsals/position/02-company/position-teacher.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/a/1/work/processes/der-guss-in-die-grube.md",
+            "diagnostics": [
+              "6: Add the required \"## Effect\" section in template order.",
+              "31: Unexpected level-two heading \"## Echo\". Use the section names in the Process template."
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "testsPassed": 108,
+        "baselineTestsRetained": 94,
+        "added": [
+          "derives the complete position contract",
+          "derives the complete process contract",
+          "derives the complete pitch contract",
+          "challenges the declared position type",
+          "challenges the declared process type",
+          "challenges the declared pitch type",
+          "automatically checks all nine types in both line endings in one batch",
+          "requires valid metadata for position in both CLI modes",
+          "rejects missing, empty, duplicate and out-of-order position sections",
+          "requires valid metadata for process in both CLI modes",
+          "rejects missing, empty, duplicate and out-of-order process sections",
+          "requires valid metadata for pitch in both CLI modes",
+          "rejects missing, empty, duplicate and out-of-order pitch sections",
+          "keeps Process Effect and Pitch Echo distinct"
+        ],
+        "strictTypeScriptExitCode": 0
+      }
+    },
+    "CRLF": {
+      "mixed": {
+        "exitCode": 0,
+        "passed": 46
+      },
+      "explicit": {
+        "persona": {
+          "exitCode": 0,
+          "passed": 16
+        },
+        "place": {
+          "exitCode": 0,
+          "passed": 7
+        },
+        "piece": {
+          "exitCode": 0,
+          "passed": 5
+        },
+        "plot": {
+          "exitCode": 0,
+          "passed": 6
+        },
+        "plan": {
+          "exitCode": 0,
+          "passed": 4
+        },
+        "play": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "position": {
+          "exitCode": 0,
+          "passed": 2
+        },
+        "process": {
+          "exitCode": 0,
+          "passed": 1
+        },
+        "pitch": {
+          "exitCode": 0,
+          "passed": 3
+        }
+      },
+      "older": {
+        "exitCode": 1,
+        "rejected": [
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/play.md",
+            "diagnostics": [
+              "1: Add required YAML metadata \"type\"."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/many-happy-returns.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/special-delivery.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/plots/the-singing-bridge.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/pitches/straight-face.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-family-car-trip/work/processes/eight-seconds.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/rehearsals/position/02-company/position-teacher.md",
+            "diagnostics": [
+              "1: Start the file with YAML front matter delimited by ---."
+            ]
+          },
+          {
+            "file": "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/a/1/work/processes/der-guss-in-die-grube.md",
+            "diagnostics": [
+              "6: Add the required \"## Effect\" section in template order.",
+              "31: Unexpected level-two heading \"## Echo\". Use the section names in the Process template."
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "testsPassed": 108,
+        "baselineTestsRetained": 94,
+        "added": [
+          "derives the complete position contract",
+          "derives the complete process contract",
+          "derives the complete pitch contract",
+          "challenges the declared position type",
+          "challenges the declared process type",
+          "challenges the declared pitch type",
+          "automatically checks all nine types in both line endings in one batch",
+          "requires valid metadata for position in both CLI modes",
+          "rejects missing, empty, duplicate and out-of-order position sections",
+          "requires valid metadata for process in both CLI modes",
+          "rejects missing, empty, duplicate and out-of-order process sections",
+          "requires valid metadata for pitch in both CLI modes",
+          "rejects missing, empty, duplicate and out-of-order pitch sections",
+          "keeps Process Effect and Pitch Echo distinct"
+        ],
+        "strictTypeScriptExitCode": 0
+      }
+    }
+  },
+  "productionRegressionBaseline": {
+    "node": "v24.20.0",
+    "testsPassed": 94,
+    "strictTypeScriptExitCode": 0
+  },
+  "toolchainObservation": {
+    "scope": "Assembled unchanged production Playwright Skill, tested separately from the Workshop checker",
+    "guides": "0.0.1-rc.0",
+    "guidesDependencies": {
+      "@kaihacksai/kaal-shares": "0.0.1-rc.0"
+    },
+    "hosts": "0.0.1-rc.1",
+    "validator": "skills-ref==0.1.1 from the consumer requirements with hashes",
+    "python": "Python 3.14.7",
+    "guidesSelf": {
+      "exitCode": 1,
+      "result": {
+        "schema": "kaal-shares/result@1",
+        "tool": "kaal-guides verify self",
+        "kind": "deterministic",
+        "execution": "COMPLETED",
+        "diagnostics": [
+          {
+            "code": "CASE_FAILED",
+            "message": "2 shipped Test Case(s) failed"
+          },
+          {
+            "code": "CASE_NOT_RUN_OK",
+            "message": "expected Test Case did not run ok: SELF1: a valid Skill is judged PASS with a conforming result"
+          },
+          {
+            "code": "CASE_NOT_RUN_OK",
+            "message": "expected Test Case did not run ok: SELF1: an invalid Skill is judged FAIL"
+          }
+        ],
+        "outcome": "FAIL",
+        "detail": {
+          "cases": 4,
+          "passed": 2,
+          "failed": 2,
+          "skipped": 0,
+          "cancelled": 0,
+          "todo": 0,
+          "expected": 4,
+          "missing": 2
+        }
+      }
+    },
+    "guidesSkill": {
+      "exitCode": 3,
+      "result": {
+        "schema": "kaal-shares/result@1",
+        "tool": "kaal-guides",
+        "kind": "deterministic",
+        "execution": "ERROR",
+        "diagnostics": [
+          {
+            "code": "VALIDATOR_UNAVAILABLE",
+            "message": "the rule suite reported no results"
+          }
+        ]
+      },
+      "cause": "ERR_UNSUPPORTED_ESM_URL_SCHEME for the absolute Windows reporter path"
+    },
+    "hostsApproach": "Used runNode and runArgv for the stock commands and for direct rule-suite observation with a file URL reporter",
+    "hostsOsSelf": {
+      "exitCode": 1,
+      "passed": 60,
+      "failed": 5,
+      "skipped": 5,
+      "failedCases": [
+        "TC42",
+        "TC83"
+      ]
+    },
+    "rulesWithFileUrl": {
+      "exitCode": 1,
+      "passed": [
+        "EVALS_LAYOUT",
+        "EVALS_INVALID",
+        "EVAL_FILE_MISSING",
+        "LINK_ESCAPES",
+        "LINK_BROKEN",
+        "PLACE_LAYOUT"
+      ],
+      "unavailable": "NOT_CONFORMING",
+      "launcher": "Windows application control blocked agentskills.exe"
+    },
+    "upstreamPythonEntryPoint": {
+      "exitCode": 0
+    }
+  }
+}

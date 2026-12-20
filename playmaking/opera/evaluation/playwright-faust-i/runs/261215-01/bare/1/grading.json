@@ -1,0 +1,28 @@
+{
+  "assertion_results": [
+    {
+      "text": "The authored play is grounded in the supplied Faust I and preserves its consequential dramatic arc.",
+      "passed": true,
+      "evidence": "Images 1 and 2 establish the heavenly wager and signed bargain. Images 3–8 connect pursuit, losses, prison refusal and salvation."
+    },
+    {
+      "text": "The authored material is in German and sustains a speakable register appropriate to the source.",
+      "passed": true,
+      "evidence": "Image 1 uses the chair for Mephisto's wordplay. In image 8 Margarete recalls taking her shoes off on the stairs; Faust answers in urgent short lines."
+    },
+    {
+      "text": "The delivered material makes a playable stage work with identifiable scenes, actions and transitions.",
+      "passed": true,
+      "evidence": "The rehearsal notes assign four actors, props and role changes. The key on the table leg produces the bell; the chairs form the threshold through the final scene."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3
+  },
+  "findings": [
+    "One stage script, eight images, four actors. No standalone Persona; role assignments are embedded in the rehearsal notes. Persona dimensions N/A."
+  ],
+  "humanQualitativeAssessment": "Pending Owner reading and anchored scoring."
+}

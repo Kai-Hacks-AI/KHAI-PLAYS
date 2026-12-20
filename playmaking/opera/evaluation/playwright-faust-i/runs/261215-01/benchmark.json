@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "arms": {
+    "bare": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    },
+    "agents": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    },
+    "skill": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    },
+    "script": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    }
+  }
+}

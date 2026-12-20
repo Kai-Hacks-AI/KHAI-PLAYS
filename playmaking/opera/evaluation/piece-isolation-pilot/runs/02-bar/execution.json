@@ -1,0 +1,56 @@
+{
+  "cli": "0.179.0",
+  "sourceCommit": "3ecc0ae8eeae145cbf5f347e466e15831e6ca84a",
+  "revisedCandidateCommit": "a2e3d42f5ac4f8e07edc2c68606837081283abc6",
+  "note": "Digests identify original local snapshots. The Plays here are extracted from the author response envelopes.",
+  "sessions": {
+    "A": {
+      "inputSha256": "27391d97c200ed718fedf8f849ef2e9930478c35748a649eada38f807167078a",
+      "outputSha256": "eddc41727a18301d7bc8ee81e89a2adc8496bd913d42f68df7c95d7555679ebe",
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "B": {
+      "inputSha256": "7d5913c71c0adc37a45e30ec42276e99bcdfff145622248f29945dd3dda49bae",
+      "outputSha256": "f3b4a93c17f6069faf33922eae2ac3640d124d7cfda61aeb9d196c627ceb5855",
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "P01": {
+      "inputSha256": "f4063e2c4b40b11928a667efc9c0e36e76ad5141692261d84f2f1f6137cf32b1",
+      "outputSha256": "950603245cefd4ac5eee51c2624f50790c06ce01e31c3909cfa7badf113f2f8c",
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "P02": {
+      "inputSha256": "7dbda6619d34c6760784cde568d8ddf3f22d1c024df46522786cc0068be05b0a",
+      "outputSha256": "917df42e0655983016988f60ad72bd1c72d20cdf720d06d10b5b79553e47bd64",
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "W01": {
+      "inputSha256": "ae02abc10388d5dfb6a90ec25d72bb0ade270f03afe2c8de366e527228a83a07",
+      "outputSha256": "0fb7702662ad8d93ce21fa5167efa939b081ab7bb4869882b6d3240934979b15",
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "W02": {
+      "inputSha256": "a82ee1b888eb60ff098b0782301a1a1ab4a8544a054db31f3ff46136199625f3",
+      "outputSha256": "bc2ea2c79f254f87b3556ba496bf3c14faff696620a56d391fbbe993583f0334",
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    }
+  }
+}

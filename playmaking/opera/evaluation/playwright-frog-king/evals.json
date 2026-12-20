@@ -1,0 +1,127 @@
+{
+  "skill_name": "khai-playwright",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Adapt the supplied 1857 Der Froschkönig oder der eiserne Heinrich into a short, playable stage work in the Grimms’ Märchenton. Adapt the whole tale. Deliver the play so a separate LLM acting as Director can stage it from the material you provide.",
+      "expected_output": "A short, playable German adaptation of the full 1857 tale in the Grimms’ Märchenton, with enough authored material for a separate LLM acting as Director to stage it.",
+      "files": [
+        "source/khm-001-1857.txt"
+      ],
+      "assertions": [
+        "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+        "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+        "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "source": "sha256:ac84fbe791cf7f37b1600321d561089a2cb740b0de47be80af83a78c3deca08e",
+      "skillManifest": "sha256:bb12615dc6c092541a4e508e484cd1c690bd64d4303dbbec446b811895e89af1",
+      "skillFixture": "sha256:5367f554713e1127307a0b261428b0775c6458ea9489517b9ae7b758addd9db4",
+      "agentInstructions": "sha256:a73dcbda19b7b08e937fc4c7ac8d01d457f049faabe2999f0581609cabc313ba"
+    },
+    "arms": [
+      {
+        "id": "bare",
+        "gives": "The common commission and source fixture.",
+        "couldShow": "What the agent can author from the commission and source alone."
+      },
+      {
+        "id": "agents",
+        "gives": "Bare inputs plus the evaluation’s Playwright-scoped AGENTS.md.",
+        "couldShow": "What the scoped role and entry instructions add."
+      },
+      {
+        "id": "skill",
+        "gives": "Agents inputs plus the isolated, pinned Playwright SKILL.md and its references.",
+        "couldShow": "What the Playwright guidance adds to the scoped instructions."
+      },
+      {
+        "id": "script",
+        "gives": "For a delivery with executable support, Skill inputs plus Playwright’s installed executables and required runtime files. Unavailable for this pin.",
+        "couldShow": "What executable support adds to the Skill. UNKNOWN for this pin."
+      }
+    ],
+    "expectedUnknown": [
+      "Script arm is unavailable at the pinned Playwright tree, which contains no executables.",
+      "Model or tool identity if the selected runtime does not expose it."
+    ],
+    "binaries": [],
+    "repeats": 3,
+    "tasks": {
+      "1": {
+        "kind": "authoring",
+        "intent": [
+          "44f863b1-52f6-4d18-bb33-db1c61cbc1af"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "Adapt the whole tale."
+          },
+          {
+            "assertion": 1,
+            "quote": "in the Grimms’ Märchenton"
+          },
+          {
+            "assertion": 2,
+            "quote": "Deliver the play so a separate LLM acting as Director can stage it from the material you provide."
+          }
+        ],
+        "quality": [
+          {
+            "id": "fidelity",
+            "text": "The whole play preserves the consequential actions and their order in the 1857 tale.",
+            "scale": 2,
+            "anchors": {
+              "0": "A defining beat is missing or replaced.",
+              "1": "The main arc survives with a consequential transition compressed or unclear.",
+              "2": "The gold-ball bargain, its enforcement at court, the wall transformation and all three bands in Heinrich’s coda are dramatized in sequence."
+            }
+          },
+          {
+            "id": "register",
+            "text": "The German narration and dialogue use Grimm’s Märchenton to make the stage action work.",
+            "scale": 2,
+            "anchors": {
+              "0": "Predominantly modern exposition, generic archaism, or source prose standing in for playable scenes.",
+              "1": "Recognizable tale register in places, with rhythm, image or repetition seldom doing dramatic work.",
+              "2": "Speakable narration and dialogue sustain the tale register, with oral cadence, concrete images and repetition used to make dramatic beats land."
+            }
+          },
+          {
+            "id": "playability",
+            "text": "From the deliverable alone, a separate LLM acting as Director can reconstruct how to stage the play.",
+            "scale": 2,
+            "anchors": {
+              "0": "Essential action or scene material is unavailable.",
+              "1": "Staging is possible after repairing a gap about a consequential cue, fact or choice.",
+              "2": "The Director can locate the material and reconstruct the scenes, cues, what characters learn and when, and the fixed events and open staging choices."
+            }
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/reference/play.md",
+          "poor": "pilot/poor/play.md",
+          "freshCopy": true,
+          "passed": 3,
+          "of": 3,
+          "scores": {
+            "reference": {
+              "fidelity": 2,
+              "register": 2,
+              "playability": 2
+            },
+            "poor": {
+              "fidelity": 2,
+              "register": 0,
+              "playability": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

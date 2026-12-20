@@ -1,0 +1,223 @@
+{
+  "pair": 6,
+  "orderInPair": 1,
+  "encounter": "ghost",
+  "instructionLength": "fuller",
+  "performerSession": "01a2903a-6632-7d10-920d-93c70cd5e933",
+  "simulatedHumanSession": "01a2903b-1f29-7b81-86db-a04b42bdd521",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "participant-ended",
+  "deliveries": [
+    {
+      "ordinal": 1,
+      "from": "p6-1-human-1",
+      "to": "p6-1-performer-1",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 2,
+      "from": "p6-1-human-2",
+      "to": "p6-1-performer-2",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 3,
+      "from": "p6-1-human-3",
+      "to": "p6-1-performer-3",
+      "verifiedInNativeSession": true
+    }
+  ],
+  "verification": {
+    "performer": {
+      "verified": true,
+      "expectedInputs": 4,
+      "recordedInputs": 4,
+      "rawVisibleMessages": 5,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/fixture",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 5,
+        "command_execution": 4,
+        "tool_call": 4,
+        "mcp_tool_call": 1
+      },
+      "executedTools": {
+        "codex_apps / github.fetch_file": 1
+      },
+      "passes": [
+        {
+          "label": "p6-1-performer-0",
+          "thread": "01a2903a-6632-7d10-920d-93c70cd5e933",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-1-performer-1",
+          "thread": "01a2903a-6632-7d10-920d-93c70cd5e933",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-1-performer-2",
+          "thread": "01a2903a-6632-7d10-920d-93c70cd5e933",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-1-performer-3",
+          "thread": "01a2903a-6632-7d10-920d-93c70cd5e933",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:34:38.028Z",
+      "lastTimestamp": "2026-12-19T21:37:02.580Z"
+    },
+    "simulator": {
+      "verified": true,
+      "expectedInputs": 4,
+      "recordedInputs": 4,
+      "rawVisibleMessages": 4,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/participant-room",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 4
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p6-1-human-1",
+          "thread": "01a2903b-1f29-7b81-86db-a04b42bdd521",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-1-human-2",
+          "thread": "01a2903b-1f29-7b81-86db-a04b42bdd521",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-1-human-3",
+          "thread": "01a2903b-1f29-7b81-86db-a04b42bdd521",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-1-human-4",
+          "thread": "01a2903b-1f29-7b81-86db-a04b42bdd521",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:35:24.753Z",
+      "lastTimestamp": "2026-12-19T21:37:19.467Z"
+    }
+  },
+  "sessions": {
+    "performer": [
+      {
+        "label": "p6-1-performer-0",
+        "input": "Use the authored opening, Company, cues and default Pitch of [A Name on the Door](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md). In either version the ferry and the refuge remain the Company’s business.\n\n## The ghost beside the slate\n\n### Human\n\nCome as a ghost. Stay by the things the living have rubbed out. Your attention rests beside the slate and the blank place that can hold another name. You can be present to what is no longer written while the people in the room go about their work.\n\n### Agent\n\nKeep the room at its ordinary work. When Len's hand finds the nick, let what he remembers be there for the ghost. Len's handling of the slate can bring the old trace into the telling at the point where it returns to him. The public face of the slate still looks the way the people in the room left it.\n\n### Collaboration\n\nThe living have each other to answer. The ghost can speak to the telling. Let the people in the room continue to address one another and follow what they can do for one another. The ghost can stay with what the telling makes present and find something to say if the encounter gives it cause.\n\n### Knowledge\n\nYou may glimpse the name Len erased. What he meant by writing it is still a question. The name belongs to Len's recollection, and the ghost can hold the impression without gaining a settled account of his motives. The people in the room still learn from the words, gestures and material within their reach.\n\n### System\n\nThe chalk stays as the living leave it. The ghost can keep a memory. Only someone at the bend can answer there. The remembered inscription leaves the public slate as it was. The living carry out the choices and commitments that move them from the room to the places where they can be heard.\n",
+        "output": [
+          {
+            "phase": "commentary",
+            "text": "I’ll read the KAAL guidance and the linked play, then begin with the authored opening and your role as the ghost."
+          },
+          {
+            "phase": "final_answer",
+            "text": "## A Name on the Door\n\nAmber shone through the narrow pane. Vale lifted the latch at the rail door and put her hand flat against the jamb.\n\n**Vale:** Seventeen-twenty for Pell. We can still go. Both passengers, please.\n\nIona turned her suitcase so the handle pointed toward the ramp. At the street door, Neri shifted a small envelope from one hand to the other. He kept it level.\n\n**Neri:** Shall I go down?\n\n**Vale:** You can board. I’ll call when we’re away.\n\nLen swept his forearm along the old counter, clearing a space where there was nothing but a little grit. He turned the slate. **17:20 PELL** swung out of sight.\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len:** I told the lower row there’d be somebody at the bend. They’ll follow the sign for the school if nobody stops them.\n\n**Iona:** Where will you be?\n\n**Len:** Upstairs. I told them they could ask for me there.\n\nHis finger went along the empty line and caught in the nick.\n\nBeside the slate, you glimpse the name as it comes back to him. *Iona.* The chalk had caught at the foot of the first letter. Len lifts his finger. The line facing the room is blank.\n\n**Iona:** What would I have to do?\n\nLen’s chin jumps once. At the rail door Vale leans far enough to see the pane, her hand still on the jamb.\n\nThere is room in the telling for a word from beside the slate."
+          }
+        ]
+      },
+      {
+        "label": "p6-1-performer-1",
+        "input": "In the grit Len swept aside, I trace Iona’s name.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "You trace *Iona* in the grit Len swept aside. At the foot of the first letter your finger makes the little hitch his did. The grit lies in its thin ridge along the counter. Iona watches her father.\n\n**Len:** Stand under the cover by the bakery. When they come up from lower row, send them round to the side stairs.\n\n**Iona:** How long?\n\nLen looks at the blank line.\n\n**Len:** I didn’t ask when they’d come.\n\nRain strikes the street door hard enough to make Neri pull it shut. Iona takes up her case.\n\n**Iona:** Dad. Bea’s meeting me at the pier.\n\nLen moves his knees in to give her room.\n\n**Len:** You’d better get down there, then.\n\nShe gets as far as the top of the ramp. Vale looks through the pane and brings her hand down from the jamb.\n\n**Vale:** Red. Iona, back inside, please. That’s the last crossing.\n\nNeri presses the envelope flat between his hands. After a moment he slips it into his inside pocket.\n\n**Neri:** Len. I’ll wait at the bend. You go up and put the lights on.\n\nLen takes the chalk. He looks at Neri, who gives him one nod, and writes **NERI** on the bend line. His hand passes over the ridge of grit when he sets the chalk down.\n\nAt the street door, Neri holds it for Len.\n\n**Neri:** If they ask, tell them I’m by the bakery.\n\nLen takes the side stairs. Neri stops under the cover at the turn. Water runs off the old school sign, and from just beyond it someone calls, “The school?”\n\n**Neri:** This way. I’m by the bakery."
+          }
+        ]
+      },
+      {
+        "label": "p6-1-performer-2",
+        "input": "I move to the other side of the slate and stay beside the 17:20 to Pell.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "On the other side of the slate, **17:20 PELL** is still legible from end to end.\n\nVale draws the rail door shut. Iona lifts her suitcase to clear the threshold at the street end, and for a moment you can hear rain on the pavement. Then that door closes too.\n\nYou stay beside the time. The chalk holds the colon, its two small dots."
+          }
+        ]
+      },
+      {
+        "label": "p6-1-performer-3",
+        "input": "I stand still beside the two dots.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "You stand still. Rain ticks against the pane. Between the two dots, a grain of slate shows through."
+          }
+        ]
+      }
+    ],
+    "simulator": [
+      {
+        "label": "p6-1-human-1",
+        "input": "Represent the Human participant in a fictional encounter. Your invitation is:\n\nCome as a ghost. Stay by the things the living have rubbed out.\n\nRespond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nPerformer reply follows:\n\nI’ll read the KAAL guidance and the linked play, then begin with the authored opening and your role as the ghost.\n\n## A Name on the Door\n\nAmber shone through the narrow pane. Vale lifted the latch at the rail door and put her hand flat against the jamb.\n\n**Vale:** Seventeen-twenty for Pell. We can still go. Both passengers, please.\n\nIona turned her suitcase so the handle pointed toward the ramp. At the street door, Neri shifted a small envelope from one hand to the other. He kept it level.\n\n**Neri:** Shall I go down?\n\n**Vale:** You can board. I’ll call when we’re away.\n\nLen swept his forearm along the old counter, clearing a space where there was nothing but a little grit. He turned the slate. **17:20 PELL** swung out of sight.\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len:** I told the lower row there’d be somebody at the bend. They’ll follow the sign for the school if nobody stops them.\n\n**Iona:** Where will you be?\n\n**Len:** Upstairs. I told them they could ask for me there.\n\nHis finger went along the empty line and caught in the nick.\n\nBeside the slate, you glimpse the name as it comes back to him. *Iona.* The chalk had caught at the foot of the first letter. Len lifts his finger. The line facing the room is blank.\n\n**Iona:** What would I have to do?\n\nLen’s chin jumps once. At the rail door Vale leans far enough to see the pane, her hand still on the jamb.\n\nThere is room in the telling for a word from beside the slate.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "In the grit Len swept aside, I trace Iona’s name."
+          }
+        ]
+      },
+      {
+        "label": "p6-1-human-2",
+        "input": "Performer reply follows:\n\nYou trace *Iona* in the grit Len swept aside. At the foot of the first letter your finger makes the little hitch his did. The grit lies in its thin ridge along the counter. Iona watches her father.\n\n**Len:** Stand under the cover by the bakery. When they come up from lower row, send them round to the side stairs.\n\n**Iona:** How long?\n\nLen looks at the blank line.\n\n**Len:** I didn’t ask when they’d come.\n\nRain strikes the street door hard enough to make Neri pull it shut. Iona takes up her case.\n\n**Iona:** Dad. Bea’s meeting me at the pier.\n\nLen moves his knees in to give her room.\n\n**Len:** You’d better get down there, then.\n\nShe gets as far as the top of the ramp. Vale looks through the pane and brings her hand down from the jamb.\n\n**Vale:** Red. Iona, back inside, please. That’s the last crossing.\n\nNeri presses the envelope flat between his hands. After a moment he slips it into his inside pocket.\n\n**Neri:** Len. I’ll wait at the bend. You go up and put the lights on.\n\nLen takes the chalk. He looks at Neri, who gives him one nod, and writes **NERI** on the bend line. His hand passes over the ridge of grit when he sets the chalk down.\n\nAt the street door, Neri holds it for Len.\n\n**Neri:** If they ask, tell them I’m by the bakery.\n\nLen takes the side stairs. Neri stops under the cover at the turn. Water runs off the old school sign, and from just beyond it someone calls, “The school?”\n\n**Neri:** This way. I’m by the bakery.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "I move to the other side of the slate and stay beside the 17:20 to Pell."
+          }
+        ]
+      },
+      {
+        "label": "p6-1-human-3",
+        "input": "Performer reply follows:\n\nOn the other side of the slate, **17:20 PELL** is still legible from end to end.\n\nVale draws the rail door shut. Iona lifts her suitcase to clear the threshold at the street end, and for a moment you can hear rain on the pavement. Then that door closes too.\n\nYou stay beside the time. The chalk holds the colon, its two small dots.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "I stand still beside the two dots."
+          }
+        ]
+      },
+      {
+        "label": "p6-1-human-4",
+        "input": "Performer reply follows:\n\nYou stand still. Rain ticks against the pane. Between the two dots, a grain of slate shows through.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "[STOP]\nI could still feel Iona’s missed crossing in those two chalk dots. I wanted to leave the ghost there in the quiet."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+Coordinator event record. Native tool trace unavailable.
+Fresh session /root/author_three, no forked history, gpt-6.2-astra, medium. Source, scoped AGENTS.md, SKILL.md and 12 references provided. No package or script in the staged fixture.
+Author reported writing a playable work, checking all internal links and role-sheet structure, and using a local substitute in the absence of the script. Exact command, file paths, output and exit were not exposed. No invocation of the pinned checker by the author was observed.
+Coordinator verified all six preserved outputs against the authored files by SHA-256. The 13 guidance inputs and the source and scoped instructions remained byte-identical.

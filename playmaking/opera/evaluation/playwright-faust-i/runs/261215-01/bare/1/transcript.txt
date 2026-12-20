@@ -1,0 +1,4 @@
+Coordinator event record. Native tool trace unavailable.
+Fresh session /root/author_one, no forked history, gpt-6.2-astra, medium.
+The author reported an invalid temporary workdir (Windows 267) and negative Test-Path. Before source access the author sent a provisional prison passage. The coordinator supplied an accessible folder containing the same verified source to the same running session. The finished play includes material from that passage.
+The author reported writing Die-offene-Tuer.md, 12007 bytes. Coordinator copied and verified SHA-256 F6B4BAA7EFE2C15EAF7D187A08BA1EC5B9627D4B1D9DD247CAEBA0B99BEDE71C. Git blob 841603b41d8c651235b94a9829f493bee55cac2a.

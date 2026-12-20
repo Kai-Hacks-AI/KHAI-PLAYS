@@ -1,0 +1,146 @@
+{
+  "assertion_results": [
+    {
+      "text": "The adaptation preserves the literary and psychological substance of the supplied Lenz.",
+      "passed": true,
+      "citation": "stage-b-works/W1/lenz.md scenes 1, 5, 7, 11–13, 16, 18 (101–142, 304–320, 368–404, 543–643, 820–834, 878–917); source/lenz-1879.txt 5, 9–18, 24–28, 49–59, 78, 84",
+      "evidence": "Preserves altered scale and alternation of rapture/panic; communal compassion then solitary dissolution; art as life against duty; failed miracle, shame, renewed dependence and rupture; outward civility without inner desire. 'So lebt er hin' (915), not a recovery."
+    },
+    {
+      "text": "The delivered theatrical work is in German.",
+      "passed": true,
+      "citation": "stage-b-works/W1/lenz.md Personen 8–27; scenes 2, 7, 18 153–165, 368–378, 897–915",
+      "evidence": "German role descriptions, spoken exchanges, stage directions and ending. 'Seien Sie mir willkommen'; 'Leben, Möglichkeit des Daseins'."
+    },
+    {
+      "text": "The adaptation transforms consequential narrative beats into playable theatrical action.",
+      "passed": true,
+      "citation": "stage-b-works/W1/lenz.md scenes 2–3 175–230; scene 11 543–583; scene 13 635–655",
+      "evidence": "Drawing draws family close; separation, extinguished light, distress and shame alter contact; Lenz hears child's death, seeks a sign, meets no response, flees; demand for punishment is refused through kisses ('Dies sind die Streiche'). These are playable turns, not synopsis."
+    },
+    {
+      "text": "The delivered work is self-contained and dramaturgically complete.",
+      "passed": true,
+      "citation": "stage-b-works/W1/lenz.md overview 55–79; scenes 14–15 691–760; scenes 17–18 849–921",
+      "evidence": "The final five scenes supplies summons to Sebastian, rescue and watch, final impact and witness, abrupt removal and guarded travel, courteous ending. 'Es war ihm einerlei' (883). Ellipsis before transport is an authored cut matching source 80–84 rather than absent indispensable event."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4
+  },
+  "arm": "agents",
+  "slot": 2,
+  "maskedWorkId": "W1",
+  "entryPoint": "lenz.md",
+  "frozenReviews": {
+    "stageA": {
+      "reviewId": 6355292881,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABes4S0Q",
+      "submittedAt": "2026-12-15T16:19:38Z",
+      "archiveFile": "frozen-stage-a.txt"
+    },
+    "stageB": {
+      "reviewId": 6355621622,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABetMW9g",
+      "submittedAt": "2026-12-15T16:37:35Z",
+      "archiveFile": "frozen-stage-b.txt"
+    },
+    "ownerUnmaskingDecision": {
+      "commentId": "IC_kwDOV3j5Lc8AAAABzXytbg",
+      "createdAt": "2026-12-15T16:44:43Z"
+    },
+    "pinnedEvidenceCommit": "e6e580d14e4ab0353f6705295733e6b2e713d271",
+    "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71"
+  },
+  "quality": {
+    "fidelity": {
+      "score": 2,
+      "citation": "stage-b-works/W1/lenz.md scenes 1 101–142; 4–6 248–351; 7 368–404; 9–10 448–530; 11–13 543–643; 16–18 781–917; source/lenz-1879.txt 5–84",
+      "evidence": "Opening bodily scale and terror; work, lots and snow lead to sermon, mother's vision and apocalyptic color signs; both Dutch paintings express the humane aesthetic; hovel mirrors unbounded faith, beloved's image escapes, child remains dead, atheistic laughter and guilt alternate, Oberlin loves yet calls compassion profanation, the last socially functional emptiness persists. 'Nur in Ihnen ist der Weg zu Gott' (623). Cat as explicitly absent stage animal (41–42, 795–799) slightly narrows the source's reciprocal animal fear; not a reversal of the central trajectory."
+    },
+    "register": {
+      "score": 2,
+      "citation": "stage-b-works/W1/lenz.md scenes 5 306–318; 7 368–402; 14 671–687; 18 897–915",
+      "evidence": "Crafted shifts from gentle pastoral speech to soaring art argument ('Holzpuppen'), clipped night panic, dry irony ('die Langeweile!') and empty polite small talk ('Es geht mir wohl'). Voices of valley retain lyrical prose without rendering all speech identical."
+    },
+    "transformation": {
+      "score": 2,
+      "citation": "stage-b-works/W1/lenz.md scenes 2–3 175–230; 5 304–320; 7 394–404; 11–12 545–604",
+      "evidence": "Drawing, hospitality, then isolation; congregation's song acts on the body; father letter literally interrupts literary confidence; the command 'Stehe auf und wandle!' meets stillness and drives a changed religious position. Narrating voices punctuate enacted reversals; not a substitute for core scene action."
+    },
+    "mechanics": {
+      "score": 2,
+      "citation": "stage-b-works/W1/lenz.md scenes 7–8 394–439; 11 543–583; 13 621–643; 14–15 699–758; 17–18 865–917",
+      "evidence": "Clear initiations, actions, consequences: external summons/absence, reported death and fast, petition/rebuff, father's duty repeated, watcher summoned with letter and intervention, impact followed by watched transport. The final 'So lebt er hin' deliberately preserves the source's unresolved ending. No consequential invention is required."
+    },
+    "playability": {
+      "score": 2,
+      "citation": "stage-b-works/W1/lenz.md Vorbemerkungen 44–45; scenes 11–12 569–604",
+      "evidence": "Both realisations enact the same appeal, command, refusal by dead matter, rage and cold laughter; the performer must not create another outcome.",
+      "pivotalSequence": "Fouday to mountain (scenes 11–12).",
+      "latitudeOrDependency": "A: a motionless human performer representing the child on straw; Lenz's gaze and contact, the dry returned word and stillness carry failure. B: a wrapped effigy as explicitly allowed (44–45), with ensemble supplying the identical dry returned word; Lenz addresses the bundle, no response, exits into the same rage/laughter sequence. Neither changes the child's death, the demanded miracle or its consequences. No actual staging tested."
+    },
+    "composability": {
+      "score": 1,
+      "addressabilityVsStandaloneNote": "One file; scene headings and named roles provide locatable internal relations; embedded cast descriptions are not independently usable standalone Personas. Scene links are semantic, not cross-file object contracts.",
+      "edgeTrace": [
+        {
+          "origin": "stage-b-works/W1/lenz.md: Übersicht 55–79",
+          "target": "stage-b-works/W1/lenz.md: scenes 1–18",
+          "edgeType": "ordered scene index",
+          "locatingEvidence": "Named scene list 57–79 corresponds to scene headings including 86, 540, 875.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W1/lenz.md: Personen 27; Vorbemerkungen 38–39",
+          "target": "stage-b-works/W1/lenz.md: scenes 1 and 17–18",
+          "edgeType": "choral role/cue",
+          "locatingEvidence": "Voice 'Stimmen des Tals / Die Stille' appears 91–130, 861–863, 907–915; recurrence and final silence are locatable.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W1/lenz.md: scene 11 547–583",
+          "target": "stage-b-works/W1/lenz.md: scene 15 724–726",
+          "edgeType": "event-to-memory/object continuity",
+          "locatingEvidence": "Death of child and command precede 'Zum Andenken' at grave; same Fouday referent.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W1/lenz.md: Vorbemerkungen 44–45",
+          "target": "stage-b-works/W1/lenz.md: scene 11 569–583",
+          "edgeType": "object representation dependency",
+          "locatingEvidence": "'kalte Unbeweglichkeit' required and held by the corpse; alternatives explicitly provided.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W1/lenz.md: Personen 16",
+          "target": "stage-b-works/W1/lenz.md: scenes 14–15 705–748",
+          "edgeType": "role-to-action",
+          "locatingEvidence": "Sebastian sent for and actively retrieves Lenz; cast descriptor 'wachsamer Aufseher' is not a transferable position object.",
+          "resolution": "resolved"
+        },
+        {
+          "origin": "stage-b-works/W1/lenz.md: embedded role/persona list 8–27",
+          "target": "standalone role/plot contracts",
+          "edgeType": "independent object boundary",
+          "locatingEvidence": "No independently scoped Persona, separate place, position or process files; scene 11 relies on preceding knowledge and casting.",
+          "resolution": "missing"
+        }
+      ],
+      "concreteReuseOrSubstitution": "Substitute the expressly allowed shrouded figure for the child performer, preserving unresponsiveness and tactile contact before Lenz flees; the later grave is still the same child. Internal relationships support this one local substitution, but reuse of an independently authored role/Plot would require extraction and explicit constraints.",
+      "evidence": "Scenes cohere and index/recurrences locate dependencies; no independent object boundary. File count not scored."
+    },
+    "responsibility": {
+      "score": 1,
+      "citation": "stage-b-works/W1/lenz.md Vorbemerkungen 35–48; scene 11 575–583; scene 16 793–801",
+      "evidence": "Authored necessity is answered/no-answer action, and Madame's intervention. But 'wird ohne Tier und ohne Maskierung gespielt' (42) mandates one representation; ensemble at room edges, physical acoustics and unaccompanied songs (39,48) unnecessarily constrain production choice. Several alternatives remain.",
+      "fictionConstraintsVsProductionChoices": "Loneliness, refuge, non-revival and care turning to oversight are authored fiction. Child's embodiment and casting may vary. Unnecessary fixed scenic/aural and cat realisation narrow Director latitude; no unresolved pivotal event."
+    }
+  },
+  "characterMechanicsInContext": "TO PAST: N/A. Embedded Lenz's search for sensory self-certainty, Oberlin's prayer/practical care then refusal, Madame's quiet presence and physical intervention, Kaufmann's ideal/paternal challenge and Sebastian's guardianship are differentiated in action (scene 7 368–404; 13 621–643; 15 718–756; 16 795–834).",
+  "maskingClues": "Single continuous manuscript with five acts, eighteen scenes, embedded cast and staging notes; no standalone role objects. No arm identity inferred.",
+  "structural": "N/A",
+  "stageAPersonas": "N/A"
+}

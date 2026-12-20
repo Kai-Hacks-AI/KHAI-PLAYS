@@ -1,0 +1,27 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m12",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "*The Tables Are Set ends at the doorway.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m12",
+          "span": "*The Tables Are Set ends at the doorway.*"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m12",
+      "span": "*The Tables Are Set ends at the doorway.*",
+      "concern": "The Performer steps out of the scene to mark the close after the guest’s response to Ellis’s call.",
+      "treatment": "Kept the closing cue as delivered."
+    }
+  ]
+}

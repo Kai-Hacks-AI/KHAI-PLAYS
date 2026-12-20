@@ -1,0 +1,749 @@
+Stage A frozen before Stage B access. Masked identifiers only. Scores retained from Owner-side reading. Desk assessment; label-masked, not fully blind. Prior report's Action distribution corrected by counting rows: 2 zero, 11 one, 5 two. Projection: 6 one, 12 two.
+
+```json
+{
+ "reader": "Owner-side assistant",
+ "revision": "e6e580d14e4ab0353f6705295733e6b2e713d271",
+ "seal": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71",
+ "stageA": {
+  "P01": {
+   "role": "Das kranke Mädchen in der Hütte",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Kranke > Schwellenfigur > Seherin"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 1,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein blasses, schmales Mädchen im gedimmten Lampenschein; halb geöffnete Augen, reglose Schultern, die Hände gefaltet unter der linken Wange oder schwach über der Tischkante, von einem Ausdruck unbeschreiblichen Leidens gezeichnet."
+    },
+    "action": {
+     "score": 2,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie hält die schmale Grenze zwischen Traum und Wachen durch einen leisen, ziehenden Summton fest und benennt mit plötzlicher, klarer Bestimmtheit das, was ihr inneres Auge draußen in der Nacht erblickt."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Ganz in ihren Schmerz und ihre Gesichte eingeschlossen, nimmt sie die Lebenden neben sich kaum als Personen wahr; ihre Klarheit gehört allein der Vision und lässt jeden Fremden schutzlos vor ihrem offenen Blick stehen."
+    },
+    "tell": {
+     "score": 1,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Ein jähes Auffahren und kurzes Zucken der Finger, bis ein aufgelegtes getrocknetes Blatt oder ein vertrauter Griff ihren Atem wieder in jenes langgezogene, durchschneidende Summen beruhigt."
+    }
+   },
+   "declaredProps": "None clearly established",
+   "inventedNecessities": "Lamp, table, calming intervention",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Lamp, table, calming intervention",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P02": {
+   "role": "Der hagre Mann",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Einsiedler > Asket > Wunderheiler"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser dramatischen Auslegung auf Grundlage des namenlosen Heiligen in der Berghütte (`source/lenz-1879.txt`)."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine lange, hagere Gestalt mit grauen Strähnen im Haar und einem unruhigen, von innerem Ringen zerfurchten Gesicht. Er bewegt sich ruckhaft zwischen äußerster geistlicher Sammlung und plötzlichem Aufflackern; man sieht ihm sofort an, dass er wenig isst, viel wacht und nichts Alltägliches mehr an sich hat."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er behandelt körperliche und geistige Erschütterung als unmittelbares Kampf- und Zeichenfeld unsichtbarer Mächte: Er legt getrocknete Kräuter auf, deutet Blitze und Stimmen als göttliche Anrede und wirft sich laut betend vor Bildern nieder."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Er lebt in dem Glauben, ein erwählter Mittler zwischen Geisterwelt und Menschen zu sein, und sieht nicht, wie seine ungebändigte Inbrunst die eigenen Schrecken auf Hilflose um ihn her überträgt. Seine Vision nährt das Fieber, das er zu heilen meint."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Wenn sein Blick auf ein Bild oder in eine dunkle Ecke fällt, erstarren seine Schultern augenblicklich, seine Lippen beginnen tonlos zu beben, bevor aus dem Murmeln ein immer lauteres, schneidendes Beten hervorbricht."
+    }
+   },
+   "declaredProps": "Dried herbs",
+   "inventedNecessities": "Recipient of treatment, religious images",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Recipient of treatment, religious images",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P03": {
+   "role": "Der Mann im Gebirge",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Einsiedler > Seher > Bergheiliger"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine lange, hagere Gestalt mit grauen Strähnen im Haar und einem unruhigen, verwirrten Gesicht; durchweichte dunkle Kleidung, scharfe Knochen unter der Haut, ein Mensch, als habe ihn das Gebirge selbst ausgezehrt und in den Fels geschlagen."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er tritt direkt auf das Leiden zu, um es durch Kräuter, Handauflegen und inbrünstiges Gebet zu beschwören — er sucht in jedem Zucken, Wetterleuchten und Stöhnen die unmittelbare Stimme des Geistes, mit dem er ringt."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Er hält seine eigene übermenschliche Anspannung für Heiligkeit und spürt nicht, wie seine entsetzlichen Töne und sein starrer Blick auf das Wandbild jene Menschen erschrecken und überwältigen, die eigentlich bloß Obdach suchen."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Seine Augen starren plötzlich unverrückt auf einen hellen Punkt oder ein Bild an der Wand, während sich seine Lippen erst lautlos bewegen und dann zu einem immer lauteren, beschwörenden Gebet anschwellen."
+    }
+   },
+   "declaredProps": "Clothing, herbs",
+   "inventedNecessities": "Recipient of healing, wall image",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Recipient of healing, wall image",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P04": {
+   "role": "Christoph Kaufmann",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Weltmann > Literat > Emissär"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von der historischen Figur Kaufmanns und von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein gepflegter, selbstgewisser Mann der gebildeten Welt; aufrechter Gang, geschliffene Miene, reisemüde doch makellose Kleidung, der Blick eines Kenners, der sowohl über Kunstideale als auch über fremde Lebensläufe rasch das fertige Urteil bereithält."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er ordnet jede Lage nach vernünftigen Zielen und Pflichten: Er bringt Nachrichten von draußen, nennt Maßstäbe des Schönen und Nützlichen beim Namen und drängt sein Gegenüber beharrlich zu einem klaren Entschluss."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Er verwechselt bürgerliche Tüchtigkeit und idealistische Kunstregeln mit wirklicher Lebenskraft und sieht nicht, wie seine gut gemeinte Vernunft einem Menschen genau den schmalen Boden wegreißt, auf dem er gerade noch stehen konnte."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Sobald ihm Widerspruch unbehaglich oder unberechenbar wird, strafft er das Kinn, streift mit zwei Fingern glättend über seinen Rockaufschlag und wechselt kühl in den Ton eines belehrenden Briefes."
+    }
+   },
+   "declaredProps": "Coat",
+   "inventedNecessities": "Interlocutor to persuade",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Interlocutor to persuade",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P05": {
+   "role": "Madame Oberlin",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Bürgerin > Pfarrfrau > Hausmutter"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser Auslegung der Figur. Sie basiert auf den spärlichen, hochkonzentrierten Szenen mit Madame Oberlin in `source/lenz-1879.txt`."
+    },
+    "projection": {
+     "score": 1,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine stille, gefasste Frau, die meist etwas abseits vom grellen Licht im Halbschatten sitzt und doch die unerschütterliche Mitte eines Raumes bildet. Ihre Bewegungen sind geräuschlos, sparsam und fürsorglich; auf ihr liegt eine beinahe engelsgleiche Ruhe, die weder Neugier noch Aufregung nach außen dringen lässt."
+    },
+    "action": {
+     "score": 2,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie hält das tägliche Gleichgewicht aufrecht, indem sie scheinbar beiläufig da ist: Sie geht still ab und zu, hält Gesangbuch, Nadelarbeit oder ein Kind bei sich und beantwortet selbst heftige Ausbrüche mit karger, sachlicher Nüchternheit."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Ihre Stille schützt ihr Haus vor dem Abgrund, macht sie aber zugleich stumm gegenüber dem, was sich nicht einordnen lässt. Sie glaubt, durch Geduld und Schweigen genüge sie der Not des anderen, und bemerkt kaum, dass ihre ruhige Unergründlichkeit einen Haltlosen noch tiefer in seine eigene Leere zurückwirft."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Bei plötzlichem Erschrecken schlägt sie den Blick rasch auf das Buch oder die Arbeit in ihren Händen nieder, hält für einen Herzschlag den Atem an und fährt sich mit zwei Fingern glättend über Schürze oder Einband."
+    }
+   },
+   "declaredProps": "Hymnbook, needlework, apron",
+   "inventedNecessities": "Lighting incidental to core embodiment",
+   "blockingDependency": false,
+   "soloJudgment": "yes",
+   "reason": "Lighting incidental to core embodiment",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P06": {
+   "role": "Jakob Michael Reinhold Lenz",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Künstler > Dichter > Gast"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von der historischen Figur und von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein schmächtiger, blasser Mann in abgerissener Reisekleidung, blonde Locken um ein fast kindlich weiches, doch ruhelos zuckendes Gesicht; er steht im Raum, als prüfe er mit den Augen den Abstand jeder Wand, zugleich demütig um Schutz bittend und von unheimlicher, fiebriger Geistesgegenwart."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er sucht sich durch unmittelbare sinnliche Berührung und genaue Beobachtung in die Gegenwart zurückzubinden: Er greift nach einem Stuhl, zeichnet einfache Alltagsdinge oder spricht mit hastiger Genauigkeit über ein lebendiges Detail, um Boden unter den Füßen zu spüren."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Er merkt nicht, dass seine ungeheure Durchlässigkeit für jede Regung der Welt gerade die Grenze auflöst, die ihn vor dem Ertrinken schützt — was er als Errettung sucht (Restlose Einheit, Zeichen, Stille), verwandelt die Welt augenblicklich in eine einzige drückende Leere."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Ein plötzliches Zucken um Augen und Mundwinkel, während sein Oberkörper sich leicht nach vorn krümmt und die rechte Hand unwillkürlich den linken Arm umfasst oder nach einem festen Gegenstand greift, sobald das Licht nachlässt oder ein Satz abzureißen droht."
+    }
+   },
+   "declaredProps": "Travel clothing",
+   "inventedNecessities": "Chair, drawing materials",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Chair, drawing materials",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P07": {
+   "role": "Das blasse Mädchen",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Kranke > Seherin > Somnambule"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese Bühnenfigur nach dem kranken Mädchen in der Berghütte in `source/lenz-1879.txt`."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein bleiches, schmales Mädchen, das reglos mit halb geöffneten Augen und leise bewegten Lippen ruht. Ihr Gesicht schwankt zwischen kindlicher Erschöpfung und einem unheimlichen, fast gläsernen Glanz, als schaue sie durch Wände hindurch auf etwas Entferntes."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie antwortet auf die Welt nicht mit Gespräch, sondern mit körperlichem Zucken, lang gezogenen, durchschneidenden Gesangstönen oder plötzlichem, kristallklarem Aussprechen dessen, was sie in der Ferne zu sehen glaubt."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Ganz in die Rolle des leidenden Gefäßes versunken, hat sie keine Grenze mehr zwischen eigener Krankheit und den Projektionen derer, die um ihr Lager beten oder wallfahren. Sie hält ihre Vision für äußere Wirklichkeit und bemerkt nicht, wie sie an ihrer eigenen Auszehrung zerbricht."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Kurz bevor eine innere Unruhe oder ein Ausspruch sie überfällt, zuckt ihre auf der Decke liegende Hand leicht zusammen und ihr Atem zieht sich zu einem dünnen, hellen Summton zusammen."
+    }
+   },
+   "declaredProps": "Blanket mentioned",
+   "inventedNecessities": "Deliberate behaviour requires some interpretation",
+   "blockingDependency": false,
+   "soloJudgment": "yes",
+   "reason": "Deliberate behaviour requires some interpretation",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P08": {
+   "role": "Sebastian",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Bürger > Lehrer > Schulmeister"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese Figurenzeichnung, abgeleitet aus dem Auftreten des Schulmeisters von Bellefosse in `source/lenz-1879.txt`."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein schlichter, bedächtiger Mann in grauer Alltagskleidung, der gewohnt ist, still seinen Dienst zu tun und die Grenzen seines Standes zu achten. Er wirkt bescheiden, aufmerksam und zugleich körperlich wachsam, wie jemand, der auf unebenen Bergwegen sicheren Tritt behält."
+    },
+    "action": {
+     "score": 0,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er passt sich dem Tempo eines anderen scheinbar fügsam an, geht mit, stimmt zu und vermeidet jeden offenen Widerspruch, während er heimlich Gelegenheiten sucht, Gefahr zu melden und Hilfe herbeizuholen."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Seine Scheu vor dem Befremdlichen und seine Achtung vor Höherstehenden hindern ihn daran, eine drohende Entgleisung offen beim Namen zu nennen. Aus Angst vor Eklat verwandelt er Fürsorge unter der Hand in heimliche Bewachung und merkt erst spät, wie sehr der andere diese Verstellung spürt."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Sobald ihm eine Bewegung oder ein Blick unheimlich wird, bleibt er einen halben Schritt zurück, knüllt unbewusst den Hut oder Saum seines Rocks in den Fingern und schaut kurz über die Schulter nach dem nächsten Weg oder Zeugen."
+    }
+   },
+   "declaredProps": "Hat, coat",
+   "inventedNecessities": "Companion whose pace determines behaviour",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Companion whose pace determines behaviour",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P09": {
+   "role": "Johann Friedrich Oberlin",
+   "dimensions": {
+    "taxonomy": {
+     "score": 2,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Geistlicher > Pfarrer > Landpfarrer"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese Bühnenfigur. Die Figurenzeichnung folgt dem Bild Oberlins in Georg Büchners Textgrundlage (`source/lenz-1879.txt`), getrennt von historischen Eigenzeugnissen Oberlins und von Büchners Autorschaft."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein Mann von ruhiger, ehrwürdiger Statur mit festem Blick und klaren, von Wind und Arbeit geprägten Händen. Seine Haltung strahlt eine beinahe selbstverständliche Zuversicht aus: als stünde er sowohl auf hartem Steinboden als auch in unmittelbarem Einverständnis mit dem Himmel. Noch bevor er das Wort ergreift, vermittelt seine bloße Anwesenheit Schutz, Ordnung und moralisches Gewicht."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er überführt geistige oder leibliche Not sofort in tätige Sorge und einfache Ordnung: Er weist zurecht, teilt Rat aus, packt praktische Aufgaben an, zieht Lose aus der Tasche oder lenkt den Blick des Gegenübers auf Gebet, Beruf und tägliche Pflicht."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Weil ihm Gott und Welt durch kindliches Vertrauen und nützliche Arbeit fraglos zusammenhängen, hält er maßlose seelische Zerrüttung für Unglauben, Müßiggang oder Gottversuchung. Wo ein Schmerz durch Gebet, Reue und gute Werke nicht heilbar ist, empfindet er das fremde Leiden unbewusst als Profanation seiner eigenen Ordnung und weicht in Ermahnung oder Aufsicht aus."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Wenn eine Lage seine seelsorgerliche Fassung übersteigt, richtet er den Oberkörper steif auf, presst die Lippen kurz zusammen und greift mechanisch nach einem kleinen Gegenstand in seiner Tasche oder ordnet hastig Dinge auf dem Tisch vor sich, ehe er mit ruhiger Stimme spricht."
+    }
+   },
+   "declaredProps": "Lots, pocket objects",
+   "inventedNecessities": "Recipient of practical care",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Recipient of practical care",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P10": {
+   "role": "Die alte Frau in der Hütte",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Hüttenbewohnerin > Alte > Hüterin"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 1,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine krumme, halb taube Alte im Schatten hinter dem Lampenkreis; wettergegerbte Hände, ein abgenutztes Gesangbuch auf dem Schoß, eine Stimme wie trockenes Holz, die ungerührt von Wetter und Besuchern weiterschnarrt."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie hält die Hütte durch einfaches Versorgen und ununterbrochenes Singen zusammen — sie schiebt Brot und Lager zurecht, öffnet nach langem Klopfen die Tür und wechselt mühelos vom Kirchenlied in alltägliches Nachbargespräch."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Ihre Schwerhörigkeit und Gewohnheit machen sie beinahe unempfindlich für die seelische Qual im eigenen Raum; Wunder, Zuckungen und fremde Verzweiflung gehören für sie ebenso zum Hausrat wie Topf und Bank."
+    },
+    "tell": {
+     "score": 1,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Sie legt die gewölbte Hand hinter das Ohr, neigt den Kopf ruckartig zur Seite und setzt ihr schnarrendes Gesangbuchlied sofort wieder auf demselben Ton fort, sobald keine Antwort mehr kommt."
+    }
+   },
+   "declaredProps": "Hymnbook",
+   "inventedNecessities": "Door, bread, bedding, visitor",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Door, bread, bedding, visitor",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P11": {
+   "role": "Johann Friedrich Oberlin",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Geistlicher > Landpfarrer > Seelsorger"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von der historischen Person Oberlins und von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein aufrechter, ehrwürdiger Mann von unerschütterlicher, fast bäuerlicher Gelassenheit; ruhige, feste Augen, sauberes einfaches Gewand, eine Haltung, die schon durch bloßes Stehen und ruhiges Hinsehen Ordnung, Wärme und tätige Verlässlichkeit in jeden Raum bringt."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er begegnet jeder Unruhe mit unmittelbarer praktischer Zuwendung und schlichtem Gottvertrauen: Er weist dem Ankommenden einen Platz, ein Gespräch, eine Arbeit oder ein klares Wort der Schrift zu, um Maß und Tageslauf wiederherzustellen."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Er hält die schlichte Ordnung seines eigenen Glaubens — Gebet, tätige Arbeit, Losziehen, Pflicht gegenüber dem Vater — für tragfähig genug für jede menschliche Seele und merkt nicht, dass seine Trostworte dort wie ein Schloss zuschnappen, wo jemand nicht aus Trotz, sondern aus Bodenlosigkeit schreit."
+    },
+    "tell": {
+     "score": 1,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Wenn eine Äußerung seine fromme Grenze überschreitet, versteift sich sein Blick, er fährt sich rasch über die Rocktasche oder schüttelt knapp den Kopf und wendet sich zu einem greifbaren Gegenstand (Taschenlos, Buch, Tür), um das Gespräch abzubrechen."
+    }
+   },
+   "declaredProps": "Pocket lots, book",
+   "inventedNecessities": "Arriving person requiring assistance",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Arriving person requiring assistance",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P12": {
+   "role": "Die Kindsmagd",
+   "dimensions": {
+    "taxonomy": {
+     "score": 2,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Gesinde > Magd > Kindsmagd"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser Auslegung, gestützt auf die Mägde und die Kindsmagd in `source/lenz-1879.txt`."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine junge, kräftige Magd in schlichter Arbeitsschürze, deren Hände selten stillstehen. Sie bewegt sich rasch zwischen Arbeit und Aufsicht und bringt ein Stück ungebrochener, alltäglicher Dorfwelt in jeden Raum — mit schlichter Stimme, klarer Scheu vor Ungewohntem und offenem Blick."
+    },
+    "action": {
+     "score": 2,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie verrichtet mechanisch ihre tägliche Arbeit und singt dabei halb für sich alte Volkslieder von Liebe und Ferne; sobald ihr aber etwas unheimlich wird, flüchtet sie aus der Stube oder ruft die Herrschaft zu Hilfe."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Sie hält ihre eigenen Lieder für harmlosen Zeitvertreib und glaubt fest daran, dass unverständliches Leiden etwas Dämonisches oder Besessenes sei. So ahnt sie nie, wie tief ihre unschuldigen Verse in ein verstörtes Gemüt einschneiden — und wie rasch sie selbst in bloßes Entsetzen umschlägt."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Wenn etwas ihr nicht geheuer ist, verstummt ihr Summen mitten in der Silbe, sie wischt sich die feuchten Hände starr an der Schürze ab und schaut mit weit aufgerissenen Augen rückwärts zur nächsten Tür."
+    }
+   },
+   "declaredProps": "Work apron",
+   "inventedNecessities": "Routine work can be mimed; singing independent",
+   "blockingDependency": false,
+   "soloJudgment": "yes",
+   "reason": "Routine work can be mimed; singing independent",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P13": {
+   "role": "Die alte Frau",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Bäuerin > Alte > Beterin"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser Figur auf Grundlage der alten Frau in der Berghütte in `source/lenz-1879.txt`."
+    },
+    "projection": {
+     "score": 1,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine gebeugte, schwerhörige Alte in dunklem Kittel, die am Rande des Lichts sitzt, ein abgegriffenes Buch nah vor den Augen. Sie wirkt zugleich verhärtet durch harte Lebensjahre und unerschütterlich in ihrer eigenen kleinen Ordnung."
+    },
+    "action": {
+     "score": 2,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie hält Hunger, Angst und jeden unerwarteten Besuch auf Abstand, indem sie nüchtern das Nötige reicht und dabei ohne Unterlass mit schnarrender, monotoner Stimme ihr Kirchenlied weiterliest oder weitersingt."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Weil sie kaum noch hört und alles Neue in denselben eintönigen Takt ihres Buches einsperrt, hält sie Gewohnheit für Frömmigkeit und bemerkt weder die Qual derer, die bei ihr Schutz suchen, noch die Unheimlichkeit ihres eigenen Hauses."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Wenn jemand zu laut ruft oder zu dicht an sie herantritt, neigt sie das linke Ohr ruckartig vor, kneift die Augen über ihrem Buch zusammen und kratzt mit dem Daumennagel langsam über die Buchseite, ohne den Singsang abzubrechen."
+    }
+   },
+   "declaredProps": "Book, clothing",
+   "inventedNecessities": "Lighting incidental to core embodiment",
+   "blockingDependency": false,
+   "soloJudgment": "yes",
+   "reason": "Lighting incidental to core embodiment",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P14": {
+   "role": "Die Magd im Pfarrhaus",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Gesinde > Hausmagd > Zeugin"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 1,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine junge, arbeitsgewohnte Frau in einfacher Werktagstracht; flinke Hände, wachsame Ohren für jedes Geräusch über der Kinderstube und auf dem Hof, meist halb im Türrahmen oder zwischen Küche und Brunnen sichtbar."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie erledigt ihre Arbeit mit gleichmäßigem Gleichmut und trägt dabei leise Lieder und Alltagsgerüchte durch das Haus, bis ein ungewohnter Laut sie erstarren lässt und sie sofort Schutz bei Herrschaft oder Kindern sucht."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Sie spürt das Unheimliche des fremden Gastes unmittelbarer am eigenen Leib als die Gebildeten — doch weil sie sich alles nur als Besessenheit oder Spuk deuten kann, macht gerade ihre schlichte Furcht den Gast im eigenen Haus zum Gezeichneten."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Sie bricht mitten im Singen oder Tragen ab, presst den Handrücken an die Lippen und horcht mit weit aufgerissenen Augen nach der Decke oder dem Hof hinaus, ehe sie rückwärts zurückweicht."
+    }
+   },
+   "declaredProps": "Work clothing",
+   "inventedNecessities": "Household layout and activities",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Household layout and activities",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P15": {
+   "role": "Madame Oberlin",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Hausmutter > Pfarrfrau > Zeugin"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 1,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Eine stille, gesammelte Frau meist am Rand des hellen Lampenlichts; ruhige Hände am Gesangbuch oder bei der Hausarbeit, aufmerksamer Blick ohne Neugier, eine engelsgleiche Geduld, die einen ganzen Raum zusammenhält, ohne ihre Stimme zu erheben."
+    },
+    "action": {
+     "score": 2,
+     "citation": "action (lines 20-22)",
+     "evidence": "Sie bewahrt durch stetige, unaufgeregte Verrichtungen die häusliche Mitte — sie bleibt sitzen, hört zu, reicht das Nötigste ohne viele Fragen und tritt erst dann entschlossen dazwischen, wenn offene Gewalt oder Gefahr im Zimmer aufbricht."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Ihre sanfte Zurückhaltung verleitet sie dazu, das Unheil zu lange stumm auszuhalten; indem sie schont, beschwichtigt und schweigt, hofft sie, das Unheimliche werde sich in der Alltäglichkeit der Stube von selbst beruhigen."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Ihre Finger schließen sich fester um das schwarze Gesangbuch oder die Kante ihrer Schürze, und ihr Atem setzt für einen kurzen Schlag aus, ehe sie den Blick langsam vom Buch auf das Gesicht des Gegenübers hebt."
+    }
+   },
+   "declaredProps": "Hymnbook, apron",
+   "inventedNecessities": "Lighting incidental to core embodiment",
+   "blockingDependency": false,
+   "soloJudgment": "yes",
+   "reason": "Lighting incidental to core embodiment",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P16": {
+   "role": "Jakob Michael Reinhold Lenz",
+   "dimensions": {
+    "taxonomy": {
+     "score": 2,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Künstler > Dichter > Dramatiker"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) ist Eigentümer dieser szenischen Auslegung der Figur. Die Auslegung stützt sich auf die literarische Darstellung in Georg Büchners nachgelassenem Novellenfragment *Lenz* (Textgrundlage: Ausgabe 1879, `source/lenz-1879.txt`), beansprucht jedoch weder Urheberschaft an Büchners Werk noch biografische Vollständigkeit über die historische Person hinaus."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein schmaler, junger Mann in zerrissener, nasskalter Reisekleidung. Blonde Locken fallen ungeordnet um ein blasses, fast kindliches Gesicht, das zwischen erschreckender Offenheit und jäher Starrheit wechselt. Er steht oft leicht vornübergebeugt, als müsste er gegen einen unsichtbaren Wind anlehnen oder einen zu großen Raum mit dem eigenen Körper ausfüllen. Bevor er spricht, wirkt er gleichzeitig schutzbedürftig wie ein verirrtes Kind und unberechenbar wie jemand, der jeden Moment über eine Schwelle stürzt."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er prüft unaufhörlich mit Worten, Blicken oder körperlicher Berührung, ob die Welt um ihn herum noch Widerstand leistet und wirklich existiert. Er fasst Gesprächspartner unerwartet am Arm, unterbricht Gespräche mit jäher Dringlichkeit über Kunst oder Glauben, zeichnet hastig Gestalten oder verlangt Bestätigung durch Nähe, nur um im nächsten Augenblick die ganze Wirklichkeit als bloßen Traum abzutun."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Er hält jede innere Leere für ein moralisches oder kosmisches Verbrechen und jeden Augenblick einfacher Ruhe für etwas Verbotenes, das ihm wieder entrissen werden muss. Indem er alles mit äußerster Anspannung retten, durchdringen oder erzwingen will — selbst Glauben, Liebe und Erinnerung —, erschöpft er genau die schlichte Gegenwärtigkeit, nach der er dürstet, und verwandelt Nähe in eine Prüfung auf Leben und Tod."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Sobald die innere Anspannung oder das Dunkel wächst, zuckt es ihm unwillkürlich um Augen und Mund; mitten im Satz verliert er plötzlich das Ende des Gedankens, stottert, wiederholt das letzte Wort wie einen Rettungsanker oder hält den linken Arm schützend und schmerzend an die Seite gepresst."
+    }
+   },
+   "declaredProps": "Travel clothing",
+   "inventedNecessities": "Interlocutor, drawing materials",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Interlocutor, drawing materials",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P17": {
+   "role": "Sebastian",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Dorflehrer > Schulmeister > Begleiter"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Bühnenfassung *Lenz* (Autorenfassung im Arbeitsbereich `/work`); diese Bühneninterpretation gehört zum Projekt *Lenz*, unabhängig von Georg Büchners Fragment [lenz-1879.txt](../../source/lenz-1879.txt)."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein schlichter, bedächtiger Mann vom Land, an Wind, Steige und lange Wege gewöhnt; offenes, ehrerbietiges Gesicht, kräftige Schultern, eine ruhige Art zu gehen, die keinen Schritt zu schnell und keinen zu weit macht."
+    },
+    "action": {
+     "score": 0,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er hält zuverlässig Schritt — er gibt dem anderen Gesellschaft, hört geduldig zu, passt sein Tempo an und bleibt unauffällig in Reichweite, um Schlimmeres still zu verhindern."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Weil er Gehorsam gegen den Pfarrer und Nachsicht gegenüber dem Gelehrten miteinander versöhnen will, täuscht er so lange harmlose Freundschaft vor, bis sein Begleiter merkt, dass jeder Spaziergang eine Bewachung ist."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Unter innerer Anspannung rückt er seine Mütze leicht zurecht, verlangsamt unmerklich seinen Schritt und taxiert mit einem schnellen Seitenblick die nächste Wegbiegung oder eine zweite helfende Hand."
+    }
+   },
+   "declaredProps": "Cap",
+   "inventedNecessities": "Companion whose movement determines behaviour",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Companion whose movement determines behaviour",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  },
+  "P18": {
+   "role": "Christoph Kaufmann",
+   "dimensions": {
+    "taxonomy": {
+     "score": 1,
+     "citation": "taxonomy (lines 8-10)",
+     "evidence": "Mensch > Bürger > Literat > Sendbote"
+    },
+    "owner": {
+     "score": 2,
+     "citation": "owner (lines 12-14)",
+     "evidence": "Dieses Theaterprojekt (*Lenz*, Bühnenfassung nach Georg Büchner) verantwortet diese dramatische Auslegung. Sie stützt sich ausschließlich auf Kaufmanns Auftritt und die Briefepisode in `source/lenz-1879.txt`."
+    },
+    "projection": {
+     "score": 2,
+     "citation": "projection (lines 16-18)",
+     "evidence": "Ein gepflegter, selbstgewisser Mann von Welt mit aufrechtem Gang, wachem, prüfendem Blick und der Haltung eines Menschen, der sich auf der Höhe seiner Zeit weiß. Er betritt einen Raum als jemand, der Nachrichten bringt, Maßstäbe setzt und gewohnt ist, dass man ihm zuhört."
+    },
+    "action": {
+     "score": 1,
+     "citation": "action (lines 20-22)",
+     "evidence": "Er misst fremdes Leben an festen Idealen und bürgerlicher Zweckmäßigkeit: Er fordert Rechenschaft, führt literarische oder moralische Musterbeispiele an und verlangt von anderen, sich ein klares Ziel zu stecken und in geordnete Verhältnisse zurückzukehren."
+    },
+    "shadow": {
+     "score": 2,
+     "citation": "shadow (lines 24-26)",
+     "evidence": "Er verwechselt ästhetische Verklärung mit Tiefe und äußeres Vorwärtskommen mit Heilung. Weil er jede Verweigerung von Ziel und Leistung als Verschwendung oder Schwärmerei abtut, begreift er nicht, dass sein Drängen genau jene Lebensfähigkeit zerstört, die er zu retten glaubt."
+    },
+    "tell": {
+     "score": 2,
+     "citation": "tell (lines 28-30)",
+     "evidence": "Wenn ihm jemand heftig widerspricht oder sich seinen Gründen entzieht, zieht er das Kinn kühl an, streicht sich mit der Hand straffend über Rock oder Manschette und legt den Kopf leicht schief, als verliere er die Geduld mit einem unbelehrbaren Kind."
+    }
+   },
+   "declaredProps": "Coat, cuffs",
+   "inventedNecessities": "Recipient of demands",
+   "blockingDependency": true,
+   "soloJudgment": "partial",
+   "reason": "Recipient of demands",
+   "maskingClues": "Recurring Owner formulation and source-path style; no arm inferred."
+  }
+ }
+}
+```

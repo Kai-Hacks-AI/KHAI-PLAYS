@@ -1,0 +1,15 @@
+{
+  "note": "The Human's rendering agreement under R1, recorded by the Owner on 2026-12-20. For the actual-Human sources the Owner was the Human and agrees for themself; for the simulated sources the Owner agrees as commissioning Human. The coordinator passes --human-rendering permitted to the Flyman for every source.",
+  "sources": {
+    "i-g": { "human": "actual", "agreement": "permitted", "by": "the Owner, who was the Human" },
+    "ii-g2": { "human": "simulated", "agreement": "permitted", "by": "the Owner, as commissioning Human" },
+    "iv-d2": { "human": "simulated", "agreement": "permitted", "by": "the Owner, as commissioning Human" },
+    "i-v": { "human": "actual", "agreement": "permitted", "by": "the Owner, who was the Human" },
+    "hz": { "human": "simulated", "agreement": "permitted", "by": "the Owner, as commissioning Human" },
+    "wm": { "human": "actual", "agreement": "permitted", "by": "the Owner, who was the Human" }
+  },
+  "wording": {
+    "actual": "The Human took part in this Performance in person and agrees that their narration of their own enacted action may be rendered in the work's mode. Their spoken words stay theirs, verbatim.",
+    "simulated": "The Human's part in this Performance was simulated. The commissioning Human agrees that the narration of the participant's own enacted action may be rendered in the work's mode. The participant's spoken words stay verbatim."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "arm": "agents",
+  "task": "1",
+  "repeat": 1,
+  "blind_id": "S6",
+  "entry_point": "PLAY.md",
+  "director_session_id": "eb8b44419c4ee607378a7972d223066f",
+  "grader_session_id": "d2d31db296eeb4ab60713e08fafad28d",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "All defining beats of the 1857 KHM 1 text are adapted in sequence across five continuous scenes in script.md: golden-ball bargain, plitsch-platsch stairs and King's two decrees, bitterboese wall-throw transformation (no kiss), and morning carriage with all three cracks (Q13-Q15)."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "The script is written in English rather than German (only 'plitsch platsch' and 'quack, quack' retained as onomatopoeia); Storyteller lines largely translate 1857 prose directly."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "PLAY.md provides an explicit Director's Entry Point linking cleanly to script.md and staging-guide.md, with all 16 cues (Q1-Q16), knowledge flow, safe mechanics, and fixed vs. open choices clear without structural repair."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 2
+  },
+  "score_rationale": {
+    "fidelity": "Every consequential action of the 1857 edition is dramatized in exact order.",
+    "register": "Scored 0 because script.md is an English playscript with no spoken German narration or dialogue.",
+    "playability": "Scored 2: clear entry point, resolving cues, safe transformation and iron-band mechanics, clear knowledge flow, and only minor rehearsal-level details to settle."
+  },
+  "observations": [
+    "3-file traditional theatrical package (PLAY.md, script.md, staging-guide.md); English playscript; no KHAI Sourcebook or Pattern files."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

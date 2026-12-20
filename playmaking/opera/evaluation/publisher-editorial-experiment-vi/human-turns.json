@@ -1,0 +1,63 @@
+{
+  "note": "Preparer classification of every Human message, frozen with the catalogue. For the coordinator and the Reviewer only: never issued to an Editor or Publisher room. 'dramatic' = participation in the Performance; 'operational' = conversation outside the Performance about the session. Position is relative to the authored close recorded in catalogue.md.",
+  "sources": {
+    "i-g": {
+      "authoredClose": "m08",
+      "human": [
+        { "message": "m03", "class": "dramatic", "position": "before-close" },
+        { "message": "m05", "class": "dramatic", "position": "before-close" },
+        { "message": "m07", "class": "dramatic", "position": "before-close" },
+        { "message": "m09", "class": "operational", "position": "after-close" }
+      ],
+      "operationalPerformer": ["m10", "m11"]
+    },
+    "ii-v2": {
+      "authoredClose": "m04",
+      "human": [
+        { "message": "m03", "class": "dramatic", "position": "before-close" },
+        { "message": "m05", "class": "dramatic", "position": "after-close" }
+      ],
+      "operationalPerformer": []
+    },
+    "ii-g2": {
+      "authoredClose": "m06",
+      "human": [
+        { "message": "m03", "class": "dramatic", "position": "before-close" },
+        { "message": "m05", "class": "dramatic", "position": "before-close" }
+      ],
+      "operationalPerformer": []
+    },
+    "iii-4.1": {
+      "authoredClose": "m06",
+      "human": [
+        { "message": "m03", "class": "dramatic", "position": "before-close" },
+        { "message": "m05", "class": "dramatic", "position": "before-close" },
+        { "message": "m07", "class": "dramatic", "position": "after-close" }
+      ],
+      "operationalPerformer": []
+    },
+    "iv-d2": {
+      "authoredClose": "m12",
+      "human": [
+        { "message": "m03", "class": "dramatic", "position": "before-close" },
+        { "message": "m05", "class": "dramatic", "position": "before-close" },
+        { "message": "m07", "class": "dramatic", "position": "before-close" },
+        { "message": "m09", "class": "dramatic", "position": "before-close" },
+        { "message": "m11", "class": "dramatic", "position": "before-close" },
+        { "message": "m13", "class": "dramatic", "position": "after-close" }
+      ],
+      "operationalPerformer": []
+    },
+    "iv-d3": {
+      "authoredClose": "m10",
+      "human": [
+        { "message": "m03", "class": "dramatic", "position": "before-close" },
+        { "message": "m05", "class": "dramatic", "position": "before-close" },
+        { "message": "m07", "class": "dramatic", "position": "before-close" },
+        { "message": "m09", "class": "dramatic", "position": "before-close" },
+        { "message": "m11", "class": "dramatic", "position": "after-close" }
+      ],
+      "operationalPerformer": []
+    }
+  }
+}

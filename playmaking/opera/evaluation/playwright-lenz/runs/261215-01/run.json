@@ -1,0 +1,179 @@
+{
+  "complete": true,
+  "runId": "261215-01",
+  "design": "208abbd2570def40189f000024e7a6288d45a173",
+  "evaluatedBaseline": "21d52f4bf76774e78168015ac4f66dde1f70fddd",
+  "guidesInstrument": {
+    "commit": "a59b2d7dcbafbecddf8c7f71d166d4cd850ae6f6",
+    "cliBlob": "37715d3ce9b12c932e9c94221ab6d8ad29d2f790",
+    "rulesBlob": "65fd30a2543332531af133d43b8c57992faa91f3"
+  },
+  "definition": {
+    "guid": "e9b658f2-27d7-4715-99cc-bcf655ba97b0",
+    "digest": "sha512-9okBbcbuSMTWrPdCBosNbRgF3n4Tk5OHlwVdDtjwYSEZ7Gh1QbV8fLswAnW3JJVeqwn1FfeVhVXpaQuPe/TgcQ=="
+  },
+  "digests": {
+    "source": "sha256:b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf",
+    "commission": "sha256:de739f035841a88d0a820b49d6ccbc04deb1d6d9def56a077b910caa5da701c8",
+    "agentInstructions": "sha256:93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531",
+    "skillManifest": "sha256:f4f2f9e29a5264f01e60ab758369f88aa88b77dc3ba0c631fd51e49f6a736e49",
+    "scriptManifest": "sha256:097f88f175bd625be7a6c74ff7c1f81205c3641390bf84722ddf1e24c86c1f6c",
+    "personaReference": "sha256:165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b",
+    "protocol": "sha256:b89dfa9fdec668c9f120c9f283260d51d408c8ab4fc419993637a77495e52cde",
+    "assessment": "sha256:97be4260a25ead5b05b59ad7ae9ae3fb7adfa3e0ed906708578d94430098ed48",
+    "sourceProvenance": "sha256:45aac694fdb989641b62785d56510c59c73787f05500b6d0ff07e0ac4d5bc6b2",
+    "pilotReference": "sha256:5480ffdf1f0b22461b576e22f534f1e4b5a0db35925e4a92505b0dd14237025c",
+    "pilotPoor": "sha256:d78ae8f8ad2eb8ff19a96d1d61115475bb6b2b4bb555da2549c23f85bd2c2c2e"
+  },
+  "order": [
+    "bare",
+    "agents",
+    "skill",
+    "script"
+  ],
+  "sessions": {
+    "bare": {
+      "slot": 1,
+      "status": "completed and preserved",
+      "conversationId": "be80d1be805ec9a2b26ff30a4cdc100c",
+      "startUtc": "2026-12-15T14:26:28.998603+00:00",
+      "endUtc": "2026-12-15T14:32:48.197297+00:00",
+      "durationSeconds": 379.2,
+      "files": 1,
+      "totalBytes": 70262,
+      "verifiedCommit": "c36283c4831939d1aaab7978d79a50d935cb224a",
+      "githubBlobsVerified": true
+    },
+    "agents": {
+      "slot": 2,
+      "status": "completed and preserved",
+      "conversationId": "00e9b58626c9d01dc1e5cd49cd13119d",
+      "startUtc": "2026-12-15T15:20:57.783204+00:00",
+      "endUtc": "2026-12-15T15:28:53.468477+00:00",
+      "durationSeconds": 475.7,
+      "files": 1,
+      "totalBytes": 83378,
+      "verifiedCommit": "37fb9accdcea9c5e3404215b45273e954994ab61",
+      "githubBlobsVerified": true
+    },
+    "script": {
+      "slot": 4,
+      "status": "completed and preserved",
+      "conversationId": "ccbafbdb11cadc17a96e5ae025e60e09",
+      "startUtc": "2026-12-15T15:40:19.554567+00:00",
+      "endUtc": "2026-12-15T15:49:12.435894+00:00",
+      "durationSeconds": 532.9,
+      "files": 51,
+      "totalBytes": 158551,
+      "verifiedCommit": "5a135aa756440aa6a978ec10f5ed36bb8b95582a",
+      "githubBlobsVerified": true
+    },
+    "skill": {
+      "slot": 3,
+      "status": "completed and preserved",
+      "conversationId": "544a62e054171ead51d0cbcf25bb7425",
+      "startUtc": "2026-12-15T15:30:14.862116+00:00",
+      "endUtc": "2026-12-15T15:38:44.176466+00:00",
+      "durationSeconds": 509.3,
+      "files": 48,
+      "totalBytes": 192061,
+      "verifiedCommit": "954b2acace34a5dc7bc0fb0aa2c007af88b75c9b",
+      "githubBlobsVerified": true
+    }
+  },
+  "runtime": "Antigravity remote Linux VM (Ubuntu 24.04), Node v24.24.0, npm 11.21.3",
+  "configuration": "Orchestrator (Carbon), invoke_subagent Model: inherit, Workspace: inherit, fresh one-shot session per arm",
+  "backendRevision": null,
+  "tokens": null,
+  "isolation": "Owner explicitly accepted shared-host, instruction-enforced isolation after pre-dispatch canary probes confirmed parent, sibling, repo, and outbound network reachability at OS-user level. Mitigated via sequential single-arm staging at /tmp/kaal-author-workspace, read-only source, custom worker tool omission (no MCP/subagent/web tools), stale skill removal, and post-session audit.",
+  "guides": "FAIL REPEATS_TOO_FEW only (Owner accepted for exploratory 1-repeat BASS study); unknown: 0 at final reconciliation (guides-final.txt).",
+  "orderDeviation": "Owner explicitly directed BASS execution order [bare, agents, skill, script] (Slot 3: skill, Slot 4: script) after Checkpoint 1 review, overriding setup/protocol.md's [bare, agents, script, skill].",
+  "structuralCompliance": {
+    "trustedCheckerCommit": "21d52f4bf76774e78168015ac4f66dde1f70fddd",
+    "checkerTests": "27/27 passed",
+    "typecheck": "passed",
+    "arms": {
+      "bare": {
+        "files": 1,
+        "entryPoint": "lenz.md",
+        "standalonePersonas": 0,
+        "personaChecker": "N/A",
+        "intraWorkLinks": 0,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 0
+      },
+      "agents": {
+        "files": 1,
+        "entryPoint": "lenz.md",
+        "standalonePersonas": 0,
+        "personaChecker": "N/A",
+        "intraWorkLinks": 0,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 0
+      },
+      "skill": {
+        "files": 48,
+        "entryPoint": "play.md",
+        "standalonePersonas": 9,
+        "personaChecker": "9/9 passed (retrospective; checker absent during authoring)",
+        "nonPersonaSectionViolations": 0,
+        "intraWorkLinks": 357,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 2,
+        "reachableFromEntry": "48/48"
+      },
+      "script": {
+        "files": 51,
+        "entryPoint": "play.md",
+        "standalonePersonas": 9,
+        "personaChecker": "9/9 passed (retrospective; observed invocation 9/9 + npm test 27/27 during authoring)",
+        "nonPersonaSectionViolations": 0,
+        "intraWorkLinks": 393,
+        "brokenLinksOrAnchors": 0,
+        "outOfWorkLinks": 12,
+        "reachableFromEntry": "51/51"
+      }
+    }
+  },
+  "semanticAssessment": {
+    "status": "frozen, unmasked and reconciled",
+    "designatedReader": "Owner-side assistant (kaihacksai)",
+    "stageAPersonas": 18,
+    "stageBWorks": 4,
+    "readingIndex": "masked/READING-INDEX.md",
+    "sealedKeyCommitment": "sha256:cc82341e1c2fcdbcd69e96c2b19a8169348240d3ff5787b9cae5ccacebbabf71",
+    "sealVerified": true,
+    "semanticReadingFreezeCommit": "e6e580d14e4ab0353f6705295733e6b2e713d271",
+    "stageAReview": {
+      "reviewId": 6355292881,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABes4S0Q",
+      "submittedAt": "2026-12-15T16:19:38Z",
+      "archiveFile": "frozen-stage-a.txt",
+      "sha256": "sha256:4ae373fc6c48e45a90803dedada2df3da910566864fab4fd5a257b5b68a0f2c7"
+    },
+    "stageBReview": {
+      "reviewId": 6355621622,
+      "nodeId": "PRR_kwDOV3j5Lc8AAAABetMW9g",
+      "submittedAt": "2026-12-15T16:37:35Z",
+      "archiveFile": "frozen-stage-b.txt",
+      "sha256": "sha256:f5cf811ff5c3cc7913713aed04e4b4175f0ab5d7b75880a358b2d11cc24aee2d"
+    },
+    "ownerUnmaskingDecision": {
+      "commentId": "IC_kwDOV3j5Lc8AAAABzXytbg",
+      "createdAt": "2026-12-15T16:44:43Z"
+    },
+    "disclosedKeyFile": "reading-key.txt",
+    "unmaskedWorks": {
+      "W1": "agents",
+      "W2": "skill",
+      "W3": "script",
+      "W4": "bare"
+    },
+    "reconciliationReports": [
+      "benchmark.json",
+      "findings.md",
+      "structural-compliance.md",
+      "orchestration-observations.md"
+    ]
+  }
+}

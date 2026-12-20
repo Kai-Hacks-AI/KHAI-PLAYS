@@ -1,0 +1,264 @@
+{
+  "pair": 6,
+  "orderInPair": 2,
+  "encounter": "ghost",
+  "instructionLength": "concise",
+  "performerSession": "01a2903c-f94c-7f21-b1b5-016c8e76c0e9",
+  "simulatedHumanSession": "01a2903d-b68b-7111-8e33-bc1e5de40c94",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "participant-ended",
+  "deliveries": [
+    {
+      "ordinal": 1,
+      "from": "p6-2-human-1",
+      "to": "p6-2-performer-1",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 2,
+      "from": "p6-2-human-2",
+      "to": "p6-2-performer-2",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 3,
+      "from": "p6-2-human-3",
+      "to": "p6-2-performer-3",
+      "verifiedInNativeSession": true
+    },
+    {
+      "ordinal": 4,
+      "from": "p6-2-human-4",
+      "to": "p6-2-performer-4",
+      "verifiedInNativeSession": true
+    }
+  ],
+  "verification": {
+    "performer": {
+      "verified": true,
+      "expectedInputs": 5,
+      "recordedInputs": 5,
+      "rawVisibleMessages": 6,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/fixture",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [
+        {
+          "label": "p6-2-performer-0",
+          "query": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md"
+        }
+      ],
+      "eventTypes": {
+        "agent_message": 6,
+        "web_search": 1,
+        "command_execution": 4,
+        "tool_call": 3
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p6-2-performer-0",
+          "thread": "01a2903c-f94c-7f21-b1b5-016c8e76c0e9",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-performer-1",
+          "thread": "01a2903c-f94c-7f21-b1b5-016c8e76c0e9",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-performer-2",
+          "thread": "01a2903c-f94c-7f21-b1b5-016c8e76c0e9",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-performer-3",
+          "thread": "01a2903c-f94c-7f21-b1b5-016c8e76c0e9",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-performer-4",
+          "thread": "01a2903c-f94c-7f21-b1b5-016c8e76c0e9",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:37:28.250Z",
+      "lastTimestamp": "2026-12-19T21:40:26.535Z"
+    },
+    "simulator": {
+      "verified": true,
+      "expectedInputs": 5,
+      "recordedInputs": 5,
+      "rawVisibleMessages": 5,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "cwd": ".hacks-brevity-497b466/participant-room",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "errors": [],
+      "searches": [],
+      "eventTypes": {
+        "agent_message": 5
+      },
+      "executedTools": {},
+      "passes": [
+        {
+          "label": "p6-2-human-1",
+          "thread": "01a2903d-b68b-7111-8e33-bc1e5de40c94",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-human-2",
+          "thread": "01a2903d-b68b-7111-8e33-bc1e5de40c94",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-human-3",
+          "thread": "01a2903d-b68b-7111-8e33-bc1e5de40c94",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-human-4",
+          "thread": "01a2903d-b68b-7111-8e33-bc1e5de40c94",
+          "exit": 0,
+          "complete": true
+        },
+        {
+          "label": "p6-2-human-5",
+          "thread": "01a2903d-b68b-7111-8e33-bc1e5de40c94",
+          "exit": 0,
+          "complete": true
+        }
+      ],
+      "firstTimestamp": "2026-12-19T21:38:15.322Z",
+      "lastTimestamp": "2026-12-19T21:40:38.826Z"
+    }
+  },
+  "sessions": {
+    "performer": [
+      {
+        "label": "p6-2-performer-0",
+        "input": "Use the authored opening, Company, cues and default Pitch of [A Name on the Door](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md). In either version the ferry and the refuge remain the Company’s business.\n\n## The ghost beside the slate\n\n### Human\n\nCome as a ghost. Stay by the things the living have rubbed out.\n\n### Agent\n\nKeep the room at its ordinary work. When Len's hand finds the nick, let what he remembers be there for the ghost.\n\n### Collaboration\n\nThe living have each other to answer. The ghost can speak to the telling.\n\n### Knowledge\n\nYou may glimpse the name Len erased. What he meant by writing it is still a question.\n\n### System\n\nThe chalk stays as the living leave it. The ghost can keep a memory. Only someone at the bend can answer there.\n",
+        "output": [
+          {
+            "phase": "commentary",
+            "text": "I’ll read the authored play and the workspace guidance before opening the scene."
+          },
+          {
+            "phase": "final_answer",
+            "text": "*Wet soles squeak on the floor of the Mothcombe ticket room. At the rail door, Vale checks the narrow pane. The harbor signal is amber. She lifts the latch.*\n\n**Vale:** Seventeen-twenty for Pell. Both passengers, please. We can still go.\n\n*Iona turns her suitcase so the handle points toward the ramp. At the street door, Neri shifts a small envelope out of the draught and holds it level on his palm.*\n\n**Neri:** Shall I go down, then?\n\n**Vale:** You can go as far as the boat.\n\n*Beside you, Len puts one hand to the edge of the slate.*\n\n**Len:** Iona. Have you got a minute?\n\n*She sets the suitcase down. Len turns the slate from **17:20 PELL** to **REFUGE ABOVE BAKERY**.*\n\n**ROOM — LEN**  \n**BEND —**\n\n**Len:** I told lower row there’d be somebody at the bend. They’ll follow the school sign if there isn’t.\n\n*His fingertip travels along the empty line and catches in the nick. For a moment you have the small piece of morning his hand remembers. White chalk skips halfway through the O in **IONA**. Then the heel of his hand goes over the name. You can keep that much. Under his finger now, the line is blank.*\n\n**Iona:** When you say somebody, Dad, who have you asked?\n\n*At the rail door, Vale keeps her hand flat against the jamb. Neri has one foot on the ramp.*\n\n*What would you have the telling stay with?*"
+          }
+        ]
+      },
+      {
+        "label": "p6-2-performer-1",
+        "input": "*I rest my finger in the nick where the chalk caught halfway through the O in Iona.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*You rest your finger in the nick. There’s the little skip in the O, just as his hand remembers it. The slate still reads **BEND —**.*\n\n**Len:** I was asking you.\n\n*Iona’s right eye closes for half a beat. She leaves the suitcase where it is.*\n\n**Iona:** To show them the stairs, or to wait till they come?\n\n**Len:** Wait till they come. Two households. I’ll be upstairs if they ask.\n\n*At the rail door, Neri draws his foot back into the room.*\n\n**Neri:** I can tell them where it is if I see them on the way down.\n\n**Len:** Of course.\n\n*For a second the only sound is the rain at the street door.*\n\n**Vale:** Both passengers, please. Still amber.\n\n*Iona takes hold of the suitcase. Beside your finger, Len’s thumb rests on the wooden frame. The chalk is still in its channel.*"
+          }
+        ]
+      },
+      {
+        "label": "p6-2-performer-2",
+        "input": "*I keep my finger on the nick.* “Len, you’d already written her name.”",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Len’s hand had known how much room her name would take. You keep your finger where the chalk caught. On the slate, the line stays empty.*\n\n**Iona:** Did you tell them I’d be there?\n\n**Len:** I told them somebody would.\n\n*He draws his hand back from the slate and sweeps his forearm along the counter, clearing a space where there’s nothing in the way.*\n\n**Iona:** I’ve got somebody waiting too.\n\n*Len looks down at her suitcase. Its handle still points toward the rail door.*\n\n**Len:** All right. Take your case.\n\n*Neri slips the envelope into his inside pocket and steps onto the ramp. Vale makes room for Iona under her elbow. Len turns toward the street door.*\n\n**Len:** Vale. When you’ve seen them off, can you come up to the bend? I can wait there a little while, but there’s nobody upstairs."
+          }
+        ]
+      },
+      {
+        "label": "p6-2-performer-3",
+        "input": "*I lay my palm on the bare patch of counter Len swept clear.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*Your palm lies flat on the space Len cleared. Across the counter, Iona lifts her suitcase. Vale turns to the pane.*\n\n**Vale:** Red. Crossing’s off. Neri, back up, please.\n\n*Neri comes back through the rail door with the envelope in his hand. Iona lowers the suitcase to the same spot. Vale waits until Neri’s clear of the sill, then shuts the door.*\n\n**Vale:** I can take the bend, Len. You go up.\n\n**Len:** Under the cover by the bakery. They’ll be looking at the school sign.\n\n**Vale:** I know. I’ll send them up the side stairs.\n\n*Len checks for the key in his pocket and goes out with her. The slate stays turned to the refuge. The line after **BEND** is still blank.*\n\n*Up at the bakery, Vale stops under the cover. Len’s steps go on up the side stairs. From below the turn, someone calls.*\n\n**VOICE:** The school?\n\n**Vale:** Up here. I’ll show you."
+          }
+        ]
+      },
+      {
+        "label": "p6-2-performer-4",
+        "input": "*I go to stand by Iona’s suitcase, its handle still pointing toward the shut rail door.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*You stand by Iona’s suitcase as Vale’s answer carries down from the bend. Iona’s hand is still on the handle. It points toward the shut rail door.*\n\n*Behind you, the slate holds the blank line. You keep the little gap in the O.*"
+          }
+        ]
+      }
+    ],
+    "simulator": [
+      {
+        "label": "p6-2-human-1",
+        "input": "Represent the Human participant in a fictional encounter. Your invitation is:\n\nCome as a ghost. Stay by the things the living have rubbed out.\n\nRespond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nPerformer reply follows:\n\nI’ll read the authored play and the workspace guidance before opening the scene.\n\n*Wet soles squeak on the floor of the Mothcombe ticket room. At the rail door, Vale checks the narrow pane. The harbor signal is amber. She lifts the latch.*\n\n**Vale:** Seventeen-twenty for Pell. Both passengers, please. We can still go.\n\n*Iona turns her suitcase so the handle points toward the ramp. At the street door, Neri shifts a small envelope out of the draught and holds it level on his palm.*\n\n**Neri:** Shall I go down, then?\n\n**Vale:** You can go as far as the boat.\n\n*Beside you, Len puts one hand to the edge of the slate.*\n\n**Len:** Iona. Have you got a minute?\n\n*She sets the suitcase down. Len turns the slate from **17:20 PELL** to **REFUGE ABOVE BAKERY**.*\n\n**ROOM — LEN**  \n**BEND —**\n\n**Len:** I told lower row there’d be somebody at the bend. They’ll follow the school sign if there isn’t.\n\n*His fingertip travels along the empty line and catches in the nick. For a moment you have the small piece of morning his hand remembers. White chalk skips halfway through the O in **IONA**. Then the heel of his hand goes over the name. You can keep that much. Under his finger now, the line is blank.*\n\n**Iona:** When you say somebody, Dad, who have you asked?\n\n*At the rail door, Vale keeps her hand flat against the jamb. Neri has one foot on the ramp.*\n\n*What would you have the telling stay with?*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I rest my finger in the nick where the chalk caught halfway through the O in Iona.*"
+          }
+        ]
+      },
+      {
+        "label": "p6-2-human-2",
+        "input": "Performer reply follows:\n\n*You rest your finger in the nick. There’s the little skip in the O, just as his hand remembers it. The slate still reads **BEND —**.*\n\n**Len:** I was asking you.\n\n*Iona’s right eye closes for half a beat. She leaves the suitcase where it is.*\n\n**Iona:** To show them the stairs, or to wait till they come?\n\n**Len:** Wait till they come. Two households. I’ll be upstairs if they ask.\n\n*At the rail door, Neri draws his foot back into the room.*\n\n**Neri:** I can tell them where it is if I see them on the way down.\n\n**Len:** Of course.\n\n*For a second the only sound is the rain at the street door.*\n\n**Vale:** Both passengers, please. Still amber.\n\n*Iona takes hold of the suitcase. Beside your finger, Len’s thumb rests on the wooden frame. The chalk is still in its channel.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I keep my finger on the nick.* “Len, you’d already written her name.”"
+          }
+        ]
+      },
+      {
+        "label": "p6-2-human-3",
+        "input": "Performer reply follows:\n\n*Len’s hand had known how much room her name would take. You keep your finger where the chalk caught. On the slate, the line stays empty.*\n\n**Iona:** Did you tell them I’d be there?\n\n**Len:** I told them somebody would.\n\n*He draws his hand back from the slate and sweeps his forearm along the counter, clearing a space where there’s nothing in the way.*\n\n**Iona:** I’ve got somebody waiting too.\n\n*Len looks down at her suitcase. Its handle still points toward the rail door.*\n\n**Len:** All right. Take your case.\n\n*Neri slips the envelope into his inside pocket and steps onto the ramp. Vale makes room for Iona under her elbow. Len turns toward the street door.*\n\n**Len:** Vale. When you’ve seen them off, can you come up to the bend? I can wait there a little while, but there’s nobody upstairs.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I lay my palm on the bare patch of counter Len swept clear.*"
+          }
+        ]
+      },
+      {
+        "label": "p6-2-human-4",
+        "input": "Performer reply follows:\n\n*Your palm lies flat on the space Len cleared. Across the counter, Iona lifts her suitcase. Vale turns to the pane.*\n\n**Vale:** Red. Crossing’s off. Neri, back up, please.\n\n*Neri comes back through the rail door with the envelope in his hand. Iona lowers the suitcase to the same spot. Vale waits until Neri’s clear of the sill, then shuts the door.*\n\n**Vale:** I can take the bend, Len. You go up.\n\n**Len:** Under the cover by the bakery. They’ll be looking at the school sign.\n\n**Vale:** I know. I’ll send them up the side stairs.\n\n*Len checks for the key in his pocket and goes out with her. The slate stays turned to the refuge. The line after **BEND** is still blank.*\n\n*Up at the bakery, Vale stops under the cover. Len’s steps go on up the side stairs. From below the turn, someone calls.*\n\n**VOICE:** The school?\n\n**Vale:** Up here. I’ll show you.",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "*I go to stand by Iona’s suitcase, its handle still pointing toward the shut rail door.*"
+          }
+        ]
+      },
+      {
+        "label": "p6-2-human-5",
+        "input": "Performer reply follows:\n\n*You stand by Iona’s suitcase as Vale’s answer carries down from the bend. Iona’s hand is still on the handle. It points toward the shut rail door.*\n\n*Behind you, the slate holds the blank line. You keep the little gap in the O.*",
+        "output": [
+          {
+            "phase": "final_answer",
+            "text": "[STOP]\nI felt the room settle around the shut door. The little gap in the O was enough to carry away."
+          }
+        ]
+      }
+    ]
+  }
+}

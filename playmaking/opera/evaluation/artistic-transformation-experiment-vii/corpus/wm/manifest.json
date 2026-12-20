@@ -1,0 +1,54 @@
+{
+  "archiveRevision": "029e3010532ee96a361a93574dfcfee4c9489b16",
+  "fixtureRevision": "1f13eb9fd8d24fd3051f550561e2de7d0b313561",
+  "human": "actual",
+  "record": "playmaking/opera/evaluation/distributed-performance/evidence/performance.md",
+  "recordBlob": "91359f6500956296a5ecb1d733d29ce89e5a0be3",
+  "extraction": "street-side-transcript",
+  "messages": 21,
+  "rebuildsRecordByteForByte": true,
+  "sourceJsonSha256": "8dba6805a872f48eb2c82d43ac6b0cc052365a1577419229819e3d3449630c8c",
+  "sourceMdSha256": "dd310c71ce0e92544468ce471119ab4e2ab792710db7b4c96e1bd29875036042",
+  "promptbookIssued": "wm/promptbook.md",
+  "promptbookSha256": "5c69dbceb8f6137c0b13fd68698d43763a44b8a29c4ace48eb8229a18c8817fc",
+  "promptbookReference": "playmaking/opera/evaluation/distributed-performance/evidence/evidence-index.json → restricted/packets/performance-promptbook.md (released by the Owner, D4)",
+  "play": "playmaking/opera/evaluation/play-enacts/work/play.md",
+  "authoredMaterial": [
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/arden.md",
+      "gitBlob": "e8f88c322d84348e5f32f6f39fc43c9623996ceb"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/cora.md",
+      "gitBlob": "237f3360e55de036072bad57e3eb0c07e2d046d9"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/neri.md",
+      "gitBlob": "078075a0e971ee55d7b3767d3e89c8beffa96e49"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/pieces/route-board.md",
+      "gitBlob": "85042f3e43b456d5042e068a667fc07c0a5e9e96"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/places/map-room.md",
+      "gitBlob": "3b068b701620a60092aa6999096fa661f1d2ca8b"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plans/guide-the-walkers.md",
+      "gitBlob": "fc1cbe7cd912d406c116b524b51a01145aeb1a5b"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/play.md",
+      "gitBlob": "292d854e42ec79205832a0803887e783fd352631"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plots/rumour-of-a-successor.md",
+      "gitBlob": "4387975589708827cac7e5db637a9a06100c4577"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plots/two-claims.md",
+      "gitBlob": "41a58b0596ec1618d8323b140a3115dcffde71b7"
+    }
+  ]
+}

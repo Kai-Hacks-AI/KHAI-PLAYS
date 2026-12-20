@@ -1,0 +1,11 @@
+{
+  "session": "/root/writer1",
+  "startUtc": "2026-12-15T11:55:28.705638+00:00",
+  "endUtc": "2026-12-15T11:56:29.771996+00:00",
+  "durationSeconds": 61.1,
+  "provenance": "Coordinator elapsed time from verified staging before dispatch through capture after author completion, including overhead.",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tokens": null,
+  "modelRevision": null
+}

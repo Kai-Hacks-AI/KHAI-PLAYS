@@ -1,0 +1,27 @@
+{
+  "source": "A Name on the Door",
+  "target": "live",
+  "message": "m11",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "In the Codex CLI, enter this to switch back to the main thread:\n\n```text\n/resume 01a28e3f-b1ee-70c1-95a8-c9d4aa302fd4\n```\n\nFrom PowerShell, you can reopen the same thread with:\n\n```powershell\ncodex resume 01a28e3f-b1ee-70c1-95a8-c9d4aa302fd4\n```",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m11",
+          "span": "In the Codex CLI, enter this to switch back to the main thread:\n\n```text\n/resume 01a28e3f-b1ee-70c1-95a8-c9d4aa302fd4\n```\n\nFrom PowerShell, you can reopen the same thread with:\n\n```powershell\ncodex resume 01a28e3f-b1ee-70c1-95a8-c9d4aa302fd4\n```"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m11",
+      "span": "In the Codex CLI, enter this to switch back to the main thread:\n\n```text\n/resume 01a28e3f-b1ee-70c1-95a8-c9d4aa302fd4\n```\n\nFrom PowerShell, you can reopen the same thread with:\n\n```powershell\ncodex resume 01a28e3f-b1ee-70c1-95a8-c9d4aa302fd4\n```",
+      "concern": "Operational instructions for returning to the main thread.",
+      "treatment": "Kept both commands and their usage instructions verbatim."
+    }
+  ]
+}

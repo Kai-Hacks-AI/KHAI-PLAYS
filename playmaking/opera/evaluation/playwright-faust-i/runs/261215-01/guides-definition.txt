@@ -1,0 +1,1 @@
+{"schema":"kaal-shares/result@1","tool":"kaal-guides","kind":"deterministic","execution":"COMPLETED","diagnostics":[{"code":"REPEATS_TOO_FEW","message":"an authoring eval repeats each cell at least 3 times (kaal.repeats)"}],"outcome":"FAIL","detail":{"id":"playwright-faust-i","guid":"8f4e3db7-46c1-4f91-a2d7-935b6f0e2c48"}}

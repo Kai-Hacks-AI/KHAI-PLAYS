@@ -1,0 +1,7 @@
+This captured reading edition of *The Tables Are Set* follows the simulated participant’s view from the entrance hall. The changing board carries the room decision. The handling of the card and key gives the family decision its own visible action. The authoritative source is [raw-performance.md](raw-performance.md), record `iv-d3`, with SHA-256 digest `3b3b9cbdce615d4e89222db7672f7a3e64117c379c1508038a927b45a9932790`.
+
+I italicized the Guest’s actions within the two mixed action-and-speech turns, kept all four retained turns verbatim, and made Jo’s questions explicitly address the Guest. I also restored that direction to the arriving woman’s question. The earlier baker is identified by the chair, while “Both of us?” is attributed to one of the two bakers, leaving the speaker’s identity open.
+
+Passage 1 now cites the title words in m12. Ellis’s call still ends the edition. The record refers readers from `omissions` to both whole-message exclusions under `extent.excluded`, where the technical format places them. Together those entries account for the opening preparation, the Guest’s entrance and seating, and the closing marker. The title citation supplies the heading independently of the marker’s exclusion from the dramatic extent.
+
+Two flags remain for review. The ending excludes the Guest’s final dramatic turn and the fulfillment of Jo’s seating offer. The closed-door exchange leaves it unverified whether Mara told Dev about Leeds.

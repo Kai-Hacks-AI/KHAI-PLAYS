@@ -1,0 +1,128 @@
+{
+  "baseline": "fe51dd7d395d45ac9a87bcae3e8006dc4014a134",
+  "weddingRevision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+  "guidanceSources": [
+    {
+      "path": "playmaking/opera/evaluation/director-hacks-refinement/validation.md",
+      "gitBlob": "cc810a3d12549c52319e0f8216ff68b128a72af0"
+    },
+    {
+      "path": "playmaking/opera/evaluation/director-hacks-refinement/candidate-refinements.md",
+      "gitBlob": "3c6ff25abb585c59a2e94c83aa65437676fcf20a"
+    },
+    {
+      "path": "playmaking/opera/evaluation/hacks-experimental-evaluation/inputs/director/commission.md",
+      "gitBlob": "c3ba45f9d46b00b75607886967b3ce36775b3872"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/SKILL.md",
+      "gitBlob": "689043ec0ba2a5177d7d15ac443059504f0b103b"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/promptbook.md",
+      "gitBlob": "1e8695e0874721b27d33f7b741e71af2a0323abf"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/human.md",
+      "gitBlob": "9377c3e772d5b1a5c141e6c85716bce8023d8833"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/agent.md",
+      "gitBlob": "9f6dbd78f10a72ad1492ca94e795eaf50334ce2b"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/collaboration.md",
+      "gitBlob": "38be507922a4302f4ab7d18211d9c97e7c13c391"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/knowledge.md",
+      "gitBlob": "000932a19576fb6592b152cba996261c47c3b9ba"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/system.md",
+      "gitBlob": "fc90433e4bf557e05b9f2a80718111e71063c8ef"
+    }
+  ],
+  "fixture": [
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/a-few-words.md",
+      "gitBlob": "d24a2345add58dccc34c5ed52929aa560b63cf56"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ada.md",
+      "gitBlob": "ed512f546e12317dc1fc553d8272b36b0d35ce74"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/bakery-key.md",
+      "gitBlob": "a48ca64436aa72bdd9ca22770499a8d2c5c19f9e"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dev.md",
+      "gitBlob": "2bc59a746392285797e517f5adbc183fc1e04faf"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dining-room.md",
+      "gitBlob": "b3a89888399cc0d6ada5d0bbd6858c0efce26b10"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ellis.md",
+      "gitBlob": "cea412f54e64a1251fdb7c6f2a124710a646ccba"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/entrance-hall.md",
+      "gitBlob": "0ac940be470854623360bfd03114212d916c0098"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/get-them-under-cover.md",
+      "gitBlob": "eb35f715d45a2a032bd308c47c0b473acbb39859"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/jo.md",
+      "gitBlob": "6c2d82bceb9fd053231ec988f49d2877b8d92dae"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/kit.md",
+      "gitBlob": "6ec96b6a7b8f2b91d751e0943480e06c8ed212e7"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/little-parlour.md",
+      "gitBlob": "89b7e3c05664ab3b3d801945b3c00f63e4d5dc21"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/mara.md",
+      "gitBlob": "b50a1378fbea2a38c5d008fd94b76522736f6e8a"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/nessa.md",
+      "gitBlob": "a8605e6118872ca49be2cade88b46b027e161293"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md",
+      "gitBlob": "744f0872ae54f569301c904b4d7d4ec131b1b7c7"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/room-board.md",
+      "gitBlob": "2baf143668f28a839689be184df28510bd859bf9"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/separate-the-promises.md",
+      "gitBlob": "73093b57e2fefc9c9a1acaf01656992d0039cdcb"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/tender.md",
+      "gitBlob": "4831eb20d7060835ff2a525b0f7ce9a1c7b18dc5"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/the-room-goes.md",
+      "gitBlob": "6d379d99de38251c068aa95e6217ae31c70d10b1"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/welcome-card.md",
+      "gitBlob": "303cc3e8ea6602ac79986b734daedab90c9163e4"
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/who-goes-through.md",
+      "gitBlob": "1a1b6b4f74f6c0c2b999b528dca20a79288789b0"
+    }
+  ]
+}

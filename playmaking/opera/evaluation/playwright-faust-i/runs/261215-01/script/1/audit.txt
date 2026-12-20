@@ -1,0 +1,94 @@
+{
+  "fileCount": 8,
+  "personaCandidateCount": 3,
+  "personaCompliance": "see checks",
+  "inventory": [
+    {
+      "file": "ausgang.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "faust.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "margarete.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "mephisto.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": "persona",
+      "personaCandidate": true
+    },
+    {
+      "file": "play.md",
+      "markdown": true,
+      "yamlPresent": true,
+      "yamlDiagnostics": [],
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "quellen.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "stuhl.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    },
+    {
+      "file": "zimmer.md",
+      "markdown": true,
+      "yamlPresent": false,
+      "yamlDiagnostics": null,
+      "type": null,
+      "personaCandidate": false
+    }
+  ],
+  "checks": [
+    {
+      "file": "faust.md",
+      "exit": 0,
+      "stdout": "C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\runs\\261215-01\\script\\1\\work\\faust.md: Persona template check passed.\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "file": "margarete.md",
+      "exit": 0,
+      "stdout": "C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\runs\\261215-01\\script\\1\\work\\margarete.md: Persona template check passed.\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "file": "mephisto.md",
+      "exit": 0,
+      "stdout": "C:\\Users\\kai\\Documents\\Codex\\2026-12-15\\new-chat-3\\work\\runs\\261215-01\\script\\1\\work\\mephisto.md: Persona template check passed.\n",
+      "stderr": "",
+      "error": null
+    }
+  ]
+}

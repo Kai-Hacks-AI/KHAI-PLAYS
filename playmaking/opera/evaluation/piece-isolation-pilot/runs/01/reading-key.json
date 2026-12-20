@@ -1,0 +1,12 @@
+{
+    "pieces":  {
+                   "P01":  "B/register.md",
+                   "P02":  "A/handle.md",
+                   "P03":  "B/handle.md",
+                   "P04":  "A/register.md"
+               },
+    "works":  {
+                  "W01":  "B",
+                  "W02":  "A"
+              }
+}

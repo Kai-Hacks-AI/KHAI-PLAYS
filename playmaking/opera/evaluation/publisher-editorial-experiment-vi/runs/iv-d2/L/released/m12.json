@@ -1,0 +1,27 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m12",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "Nessa waits for you at the double doors, then takes the chair Dev pulls out for her. From the place beside hers you can see the hall slate between the open doors. At the window, Ada has turned her chair just enough to see where Mara and Kit will stand.\n\nA server slips out with a water jug and pulls the service door shut. Ellis counts the occupied places, six at each table, then goes back to the hall to tell the celebrant that all forty-two are in.\n\nDev comes to the window with the cream card folded in half. He waits until the last chair stops scraping.\n\n“Thank you for coming all this way. Kit, welcome to the family.” His thumb rests on the crease for a moment. “I’ve spoken about January to some of you. The opening shifts are still mine to sort out. I’ll speak to you about them after today.”\n\nOne of the bakers, two tables over, sets his glass down and nods. Dev returns to his place with the card. The brass key stays in his jacket.\n\nAt three, Ellis stands in the hall beside the slate. “Everyone’s seated. Dev’s welcomed them. He told them he’ll sort the January shifts himself. Dinner’s at four.” Ellis looks toward the coat passage. “Shall I call you through?”\n\nMara and Kit are standing just beyond the hooks. Kit bends his head to hear her. Whatever she says stays there between them. Then they come to the double doors and stand level, with a little space between their sleeves.\n\n“Yes,” says Mara.\n\nKit looks at her, then into the room. “Yes. I’m ready.”\n\nEllis opens a hand towards the dining room. “Mara and Kit, come through, please.”\n\nThey take the first step together.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m12",
+          "span": "Nessa waits for you at the double doors, then takes the chair Dev pulls out for her. From the place beside hers you can see the hall slate between the open doors. At the window, Ada has turned her chair just enough to see where Mara and Kit will stand.\n\nA server slips out with a water jug and pulls the service door shut. Ellis counts the occupied places, six at each table, then goes back to the hall to tell the celebrant that all forty-two are in.\n\nDev comes to the window with the cream card folded in half. He waits until the last chair stops scraping.\n\n“Thank you for coming all this way. Kit, welcome to the family.” His thumb rests on the crease for a moment. “I’ve spoken about January to some of you. The opening shifts are still mine to sort out. I’ll speak to you about them after today.”\n\nOne of the bakers, two tables over, sets his glass down and nods. Dev returns to his place with the card. The brass key stays in his jacket.\n\nAt three, Ellis stands in the hall beside the slate. “Everyone’s seated. Dev’s welcomed them. He told them he’ll sort the January shifts himself. Dinner’s at four.” Ellis looks toward the coat passage. “Shall I call you through?”\n\nMara and Kit are standing just beyond the hooks. Kit bends his head to hear her. Whatever she says stays there between them. Then they come to the double doors and stand level, with a little space between their sleeves.\n\n“Yes,” says Mara.\n\nKit looks at her, then into the room. “Yes. I’m ready.”\n\nEllis opens a hand towards the dining room. “Mara and Kit, come through, please.”\n\nThey take the first step together."
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m12",
+      "span": "The brass key stays in his jacket.",
+      "concern": "Possible knowledge-boundary breach. The key was last described as out of sight, and the participant was given no view or report of its return to Dev’s jacket.",
+      "treatment": "Kept as performed."
+    }
+  ]
+}

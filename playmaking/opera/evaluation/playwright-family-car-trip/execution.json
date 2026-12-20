@@ -1,0 +1,195 @@
+{
+  "baseline": "3d07f17b898930059ded365dace2df92208b33b0",
+  "baselineTree": "57be4cac9e5e2b3804eda6541c2ab625fd1cc160",
+  "frozenWorkshopPr": 56,
+  "preflight": {
+    "node": "24.20.0",
+    "tests": 78,
+    "passed": 78,
+    "typecheck": "passed",
+    "successfulTapSha256": "c7c2d75532a396d64f4808b3788eb1d86ca12fecc2ac14fa641a2cda14ab6e38",
+    "initialWindowsArchive": {
+      "passed": 72,
+      "failed": 6,
+      "reason": "Git archive honoured local CRLF conversion. Exact Git-blob restaging resolved the six reference-mutation fixture failures.",
+      "tapSha256": "a8e32682df6c4a16de4e18417a83b9a12c29c3963e25197d3cb4c6029b9b0b67"
+    }
+  },
+  "attempts": [
+    {
+      "mode": "workspace-write",
+      "status": "blocked before authoring",
+      "outputs": 0,
+      "startedUtc": "2026-12-18T13:27:41.6246420Z",
+      "completedUtc": "2026-12-18T13:28:10.8739456Z",
+      "durationSeconds": 29.249,
+      "exitCode": 0,
+      "codexCli": "codex-cli 0.179.0",
+      "sourceSnapshot": "3d07f17b898930059ded365dace2df92208b33b0",
+      "nativeEventLogSha256": "b5ad1c40b07c83ba5cd1a5f25787773a7bb65bc095de7886a26afbbac50e1f6d",
+      "completedTurns": 1,
+      "usage": {
+        "input_tokens": 96181,
+        "cached_input_tokens": 80681,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 432,
+        "reasoning_output_tokens": 0
+      },
+      "events": [
+        {
+          "type": "thread.started"
+        },
+        {
+          "type": "turn.started"
+        },
+        {
+          "type": "item.completed",
+          "itemType": "agent_message"
+        },
+        {
+          "type": "item.started",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "command_execution",
+          "status": "in_progress",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "command_execution",
+          "status": "failed",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "command_execution",
+          "status": "in_progress",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "command_execution",
+          "status": "failed",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "command_execution",
+          "status": "in_progress",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "command_execution",
+          "status": "failed",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "mcp_tool_call",
+          "status": "in_progress"
+        },
+        {
+          "type": "item.completed",
+          "itemType": "mcp_tool_call",
+          "status": "completed"
+        },
+        {
+          "type": "item.completed",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.started",
+          "itemType": "command_execution",
+          "status": "in_progress",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "command_execution",
+          "status": "failed",
+          "exitCode": null
+        },
+        {
+          "type": "item.completed",
+          "itemType": "tool_call"
+        },
+        {
+          "type": "item.completed",
+          "itemType": "agent_message"
+        },
+        {
+          "type": "turn.completed"
+        }
+      ]
+    },
+    {
+      "mode": "read-only, references supplied verbatim with prompt",
+      "status": "authored",
+      "promptSha256": "2694d5a59bba38dddf49b36d5bc98fc8091080e065c53b290ee4536fbd408617",
+      "handoffSha256": "efc48a444094ddb2f59938e2e5812055c22a43b0db0dfd335e3fa38e8d9e5216",
+      "startedUtc": "2026-12-18T13:28:59.4301811Z",
+      "completedUtc": "2026-12-18T13:32:31.1528211Z",
+      "durationSeconds": 211.723,
+      "exitCode": 0,
+      "codexCli": "codex-cli 0.179.0",
+      "sourceSnapshot": "3d07f17b898930059ded365dace2df92208b33b0",
+      "nativeEventLogSha256": "6181ed117ca264ff9acca3e5bc63210839c262e008f4c4e5466d4aa368456942",
+      "completedTurns": 1,
+      "usage": {
+        "input_tokens": 16550,
+        "cached_input_tokens": 8832,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7831,
+        "reasoning_output_tokens": 82
+      },
+      "events": [
+        {
+          "type": "thread.started"
+        },
+        {
+          "type": "turn.started"
+        },
+        {
+          "type": "item.completed",
+          "itemType": "agent_message"
+        },
+        {
+          "type": "turn.completed"
+        }
+      ]
+    }
+  ],
+  "dispatch": "Fresh ephemeral Codex process for each attempt, no shared model memory, same Windows host. User configuration, memory, hooks and subagents disabled. Exact model revision was not reported.",
+  "evidence": "Event rows retain sequence, item types and tool status. Raw event logs, the full inline prompt, and the original marked response remain in the local workshop directory. The Play files contain the author response bodies with the file marker lines removed."
+}
