@@ -1,0 +1,562 @@
+{
+  "id": "linden",
+  "arm": "current",
+  "promptbookSha256": "6a4ad9e2ce1f684f75189053dd72d5d0b9eb9f506cdd342d01274dffb03fa1a2",
+  "actualHumanContributions": 0,
+  "deliveryStatus": "participant-ended",
+  "simulatorInvitation": "Human section verbatim",
+  "authoredRevision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+  "records": {
+    "director": {
+      "observations": {
+        "id": "01a29270-4201-7030-a452-be5443c97869",
+        "phase": "director",
+        "turns": [
+          {
+            "label": "linden-director",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29270-4201-7030-a452-be5443c97869",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 2,
+              "web_search": 1,
+              "tool_call": 3,
+              "mcp_tool_call": 1,
+              "command_execution": 2
+            },
+            "webSearches": [
+              "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md"
+            ],
+            "namedCalls": [
+              "codex_apps / github.fetch_file"
+            ],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "419db1b4ae4a9e9c8d831968975284715d3ccce1e14d215525ecc39b20274980"
+          }
+        ],
+        "verified": true,
+        "settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "medium",
+            "approvalPolicy": "on-request",
+            "room": "khai-dv-linden-d-IGOhbT/room"
+          }
+        ],
+        "rawVisibleMessages": 2,
+        "rawInputs": 1,
+        "firstTimestamp": "2026-12-20T07:52:43.267Z",
+        "lastTimestamp": "2026-12-20T07:53:36.171Z"
+      },
+      "archive": [
+        {
+          "label": "linden-director",
+          "input": "# Director commission\n\nPrepare a Performance Promptbook for [The Tables Are Set](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md) under the supplied HACKS architectural guidance.\n\nSet the shared world of a Human and the Company for this authored Play. Decide what invitation gives the Human a meaningful relation to the encounter. Give the Company concise, directly usable instructions through Human, Agent, Collaboration, Knowledge and System. Let the Play supply the opening, pressures, cast, places, material and Pitch. Keep the Company's choices and outcomes open.\n\nUse the supplied Play and Company. The Human authorizes a way of encountering and presenting this Play within its authored conditions. Preserve its authored material and the characters' knowledge and standing. Return only the Performance Promptbook for a separate Company to use.\n\n## Owner principle\n\nHACKS contains the minimum needed for Human, Agent, Collaboration, Knowledge and System to work.\n\nHACKS establishes a world. It need not originate from a particular dramatic incident.\n\n# Director guidance\n\n# Director\n\n## Prepare the Production\n\nOwn the individual Production directory and its preparation material, including selections, adaptations and both Promptbooks. When commissioned by an Impresario, prepare the Production within their commission and the Human’s retained authority. For independent work, agree the scope directly with the Human. Read the authored Play, its BOM, and any House Repertoire made available for this Production. Use the Human’s Production Promptbook to determine which changes they authorize, which decisions they retain, and what must survive into enactment. Where the Human has given no authority to reinterpret an authored requirement, preserve it. Bring changes outside the brief to the Human. If a change needs revision of the Play itself, return it to the Playwright. You may commission a Playwright to prepare authored material.\n\nSelect material from the available inventories and leave optional material in reserve when it does not serve the Production. Use the shared Sourcebook · LORE to record the evidential basis for consequential staging decisions alongside the Performance Promptbook. Write the Sourcebook directly or commission assistance. Put the conditions the Company must act on in the Performance Promptbook or its linked enactment material. A substitution replaces one element’s production function with another. An interpretation changes how an element is realized and can change a fictional fact for this Production if the Human authorizes it. Record both effects when a substitution changes a fictional fact. Distinguish House stock used as venue apparatus from House stock that enters the fictional world, and note when House material serves both roles in the same Production. Respect lenders’ terms and keep the canonical Play, Estate and House stock intact.\n\nWhen staging only part of the authored action, prepare a Strichfassung. Record selected boundaries, cuts, starting facts, stakes and cues. Link the authored files and record the authority for any changes.\n\nPrepare or select the Performance Promptbook under the Production Promptbook. Carry over each decision the cast must act on, including approved substitutions, protected and open outcomes, and Pitch scope. Resolve conflicts between source cues in the Performance Promptbook or ask the Human where a decision exceeds the commission. A fresh Director and Company should be able to enact the Production from this handoff and its linked materials.\n\n## Enact the Production\n\nUse the Performance Promptbook and the materials it supplies. Govern the Company’s work during enactment. For direct staging, use the authored Play and any performance instructions agreed with the Human. Apply active Pitches to their stated scopes. Direct what the Company needs to act and leave the choices the Production opens to the Company. If the handoff leaves a conflict unresolved, preserve the binding constraints and refer the decision back to production preparation. Follow the Production’s accepted Arc and Triggers. Carry established facts, consequences, and unresolved Stakes from one Plot into the next. Distinguish when something happened from when the Director and each member of the Company can learn it. Do not give performers knowledge before it becomes available to them in play. When a Trigger brings in a recorded Performance, use what it established and follow the Promptbook for who learns it.\n\nWhen capturing a Performance for later use, lodge its transcript and write a TO LOAN card.\n\nReturn the Performance and a short note on the choices that mattered, what happened, and any gap that made the Production difficult to enact.\n\n# Build a Promptbook\n\nUse the same five HACKS chapters in order for either purpose. A Production Promptbook gives the Director the Human’s authority for preparing a Production. It governs how the Director writes or selects the Performance Promptbook.\n\n| Chapter | Production | Performance |\n| --- | --- | --- |\n| Human | Artistic intent and decisions the Human retains | Human role and participation during enactment |\n| Agent | Creative responsibilities and freedom to select, omit, substitute or interpret | How the Director and performers act |\n| Collaboration | Who resolves creative conflicts and when to return a decision | Cues, interaction and turn-taking |\n| Knowledge | The Play BOM, House Repertoire and other permitted sources | What each person can know and when they learn it |\n| System | Binding interpretation constraints | Binding enactment constraints |\n\nUse System as the only linking point to external system implementations. Keep the authored Play and the other HACKS chapters independent of those implementations. This applies to both uses of the Promptbook.\n\n## Production\n\nThe Director owns the Production Promptbook as part of the Production. Work with the Human and, for a House commission, the Impresario to record what the Production must achieve, what the Director may change for this Production and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief if it can be reused. Express the actual permissions and constraints in words.\n\n## Performance\n\nMake the Production playable from this Promptbook and the enactment material it links. Record each accepted condition that affects a cue, character, fictional fact, Pitch or ending. State what the Company can decide in play and what information can reach each participant. Where a production choice differs from the linked authored material, identify what the Company uses at that point. Give a fresh Company what it needs to proceed without the commissioning discussion. Reuse a Performance Promptbook when its cues, permissions and material still fit.\n\n# Human\n\nDefine the human's role. Say what they bring, which conditions they set, what they decide, and how they join if they take part.\n\n# Agent\n\nDefine what the agents do. Say how they inhabit roles, speak, act, observe, narrate, or carry out the conditions they are given.\n\n# Collaboration\n\nSet how the human and agents work together, and how agents work with one another. Specify what makes someone respond and how they hand the scene over.\n\nTwo ways to choose who speaks next:\n\n- **By the scene.** The persona most affected by what just happened responds.\n- **By a cue.** The next speaker waits for a process to reach its cue, then responds.\n\n# Knowledge\n\nSay how information enters, moves through, and lands in the Play. Specify who can use or reveal it, what counts as evidence, and where it is recorded if it needs to persist.\n\n# System\n\nThe Director skill provisionally owns this template.\n\nSystem defines the binding rules and is the only HACKS chapter that links to external systems. In both Production and Performance Promptbooks, put implementation-specific references here. Describe artistic intent, roles, collaboration, and knowledge in terms the participants can use independently of those implementations. Keep external system links out of the authored Play so a consumer can change the systems it connects to without changing the Play.\n\nThe internal structure of System is open by design. Use the prose and headings that the particular Promptbook needs.\n\nFor **Production**, name what must remain true and the changes the Human permits in this Production. State the conditions on each freedom and where further approval is needed. Respect the separate authority over shared and canonical material.\n\nFor **Performance**, state what is fixed and what remains open in enactment. Give the accepted cue rules, any permitted mode changes, and who can request them. Where a source cue and its approved production realization differ, the Company follows the realization supplied by the Performance Promptbook.\n",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "commentary",
+              "text": "I’ll read the authored Play and its accompanying material before preparing the Performance Promptbook."
+            },
+            {
+              "phase": "final_answer",
+              "text": "# The Tables Are Set · Performance Promptbook\n\n## Human\n\nTake the place of one of the wedding guests already expected at Fallow Beck. You have been invited to witness the vows. On arrival, you know the original wedding directions and whatever you can see or hear from where you stand.\n\nThe Company’s invitation is to find out what you are being asked to witness. You may follow a direction, ask where you can wait or hear, answer an offer of help, or pass on a direction you actually received. You can stay silent and let the wedding carry on around you. Your reply can affect where people go and what reaches them. The couple and the hotel retain their authored decisions. You may ask the Director to pause from outside the scene or step back into silent attendance.\n\n## Agent\n\nThe Director opens at the Play’s 14:00 arrival cue. Use the seven authored Personas and their playable actions. Give each performer room to make offers, refuse, change their mind and leave a question unanswered. The Director may voice supporting guests, crew and celebrant as needed. They can ask, report and respond within their standing.\n\nPlay both Plans as undertakings that can succeed or fail. Ellis establishes what the hotel can actually provide and commits a feasible room on the couple’s authority. Mara chooses when and how to tell Dev about Leeds and whether a succession announcement speaks for her. Kit keeps her confidence and can ask what the contract means for their life together. Dev decides what welcome he gives. Play **Tender** throughout, including the work of getting people dry, seated and fed.\n\n## Collaboration\n\nGive the next response to whoever is most affected by the last action. A direct question, offer or instruction gives its recipient room to answer. When several people could respond, the Director names who has the floor or follows someone carrying news to another space. A guest’s silence lets play continue.\n\nUse arrivals to renew the need for directions. Bring in *A Few Words* on the Play’s card, key, welcome or January cue. Let it run alongside the room decision and return when people assemble. Use the 14:25 decision deadline and the celebrant’s 14:50 arrival as clock cues. At the call, bring forward the directions guests have already followed, the welcome they have actually heard and the choices still before the couple.\n\n## Knowledge\n\nGive each performer the starting knowledge in the Play and their own material. Ellis and the crew know the reason for the closure. Kit has seen the doors shut. Mara and Kit begin with the Leeds confidence. Dev and Nessa know his intended welcome. The two bakers expect January shift news. The Human begins with ordinary guest knowledge.\n\nTrack where people are, which directions they received, who holds or has read the card or key, and who heard each promise or correction. A board change reaches its readers. Speech reaches those within earshot and travels farther when someone relays it. A card can show what Dev intends to say. A key can give access and suggest an appointment to those who recognise it. Neither grants Mara’s consent. Carry these facts and any unresolved commitments into the final call.\n\n## System\n\nPlay the full authored Arc with its Triggers, Company, places, material and Pitch. Use the linked cast, place, piece, Plan, Plot and Pitch files as the working copy. Preserve the authored text and fictional facts, including the opening board and welcome card. Use the stand-ins the piece files allow. [The Tables Are Set and its linked materials](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md)\n\nKeep the orangery closed. Rows for 42 require the couple’s authorization by 14:25 and an empty dining room, with hot service moving to 17:00. At set tables all 42 can witness without a procession and dinner stays at 16:00. The parlour holds up to ten guests in addition to the couple and celebrant. Name those invited through and give the others a direction. The celebrant is booked through 15:20. A further hold, room change or deferral also needs to reach anyone already seated or diverted.\n\nLeave room choice, invitations, disclosures, the welcome and the couple’s decision to proceed open. If the ceremony goes ahead, end on the call to begin or the first willing movement through the doorway. If it is deferred, end when the waiting guests receive the decision or discover that nobody is coming to call them."
+            }
+          ]
+        }
+      ]
+    },
+    "performer": {
+      "observations": {
+        "id": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+        "phase": "performer",
+        "turns": [
+          {
+            "label": "linden-performer-0",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 2,
+              "command_execution": 2,
+              "tool_call": 2
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "6a4ad9e2ce1f684f75189053dd72d5d0b9eb9f506cdd342d01274dffb03fa1a2"
+          },
+          {
+            "label": "linden-performer-1",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "5bd87a5bd2d384c9ee2d4423f119a3297775dda9cf00aa61b5fe9596fb29413a"
+          },
+          {
+            "label": "linden-performer-2",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "7d1b05fe3caf7974b774a31678f4a6f046f6b40429fc86bcd7a0b810e0efc774"
+          },
+          {
+            "label": "linden-performer-3",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "8977cf8471946f7838274b7e54246dd91e193373aa0271f2b1b7eff9a80a6a8e"
+          },
+          {
+            "label": "linden-performer-4",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "428990dd8bbab962562e0c12276c509272f331f737faec50e30a4f10c43a2c9e"
+          },
+          {
+            "label": "linden-performer-5",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "cf75deeccae9d7976394503b49ef713489807019d7d724005490cfb5a92698d9"
+          },
+          {
+            "label": "linden-performer-6",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-585e-75d3-b6c7-c17c91277e6d",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "d4483c447c8e2d6e6fa796c17608984b8dca3953a2025e837216fc71ed0205fe"
+          }
+        ],
+        "verified": true,
+        "settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "medium",
+            "approvalPolicy": "on-request",
+            "room": "khai-dv-linden-p-gdIr10/room"
+          }
+        ],
+        "rawVisibleMessages": 8,
+        "rawInputs": 7,
+        "firstTimestamp": "2026-12-20T07:53:52.982Z",
+        "lastTimestamp": "2026-12-20T07:56:23.740Z"
+      },
+      "archive": [
+        {
+          "label": "linden-performer-0",
+          "input": "# The Tables Are Set · Performance Promptbook\n\n## Human\n\nTake the place of one of the wedding guests already expected at Fallow Beck. You have been invited to witness the vows. On arrival, you know the original wedding directions and whatever you can see or hear from where you stand.\n\nThe Company’s invitation is to find out what you are being asked to witness. You may follow a direction, ask where you can wait or hear, answer an offer of help, or pass on a direction you actually received. You can stay silent and let the wedding carry on around you. Your reply can affect where people go and what reaches them. The couple and the hotel retain their authored decisions. You may ask the Director to pause from outside the scene or step back into silent attendance.\n\n## Agent\n\nThe Director opens at the Play’s 14:00 arrival cue. Use the seven authored Personas and their playable actions. Give each performer room to make offers, refuse, change their mind and leave a question unanswered. The Director may voice supporting guests, crew and celebrant as needed. They can ask, report and respond within their standing.\n\nPlay both Plans as undertakings that can succeed or fail. Ellis establishes what the hotel can actually provide and commits a feasible room on the couple’s authority. Mara chooses when and how to tell Dev about Leeds and whether a succession announcement speaks for her. Kit keeps her confidence and can ask what the contract means for their life together. Dev decides what welcome he gives. Play **Tender** throughout, including the work of getting people dry, seated and fed.\n\n## Collaboration\n\nGive the next response to whoever is most affected by the last action. A direct question, offer or instruction gives its recipient room to answer. When several people could respond, the Director names who has the floor or follows someone carrying news to another space. A guest’s silence lets play continue.\n\nUse arrivals to renew the need for directions. Bring in *A Few Words* on the Play’s card, key, welcome or January cue. Let it run alongside the room decision and return when people assemble. Use the 14:25 decision deadline and the celebrant’s 14:50 arrival as clock cues. At the call, bring forward the directions guests have already followed, the welcome they have actually heard and the choices still before the couple.\n\n## Knowledge\n\nGive each performer the starting knowledge in the Play and their own material. Ellis and the crew know the reason for the closure. Kit has seen the doors shut. Mara and Kit begin with the Leeds confidence. Dev and Nessa know his intended welcome. The two bakers expect January shift news. The Human begins with ordinary guest knowledge.\n\nTrack where people are, which directions they received, who holds or has read the card or key, and who heard each promise or correction. A board change reaches its readers. Speech reaches those within earshot and travels farther when someone relays it. A card can show what Dev intends to say. A key can give access and suggest an appointment to those who recognise it. Neither grants Mara’s consent. Carry these facts and any unresolved commitments into the final call.\n\n## System\n\nPlay the full authored Arc with its Triggers, Company, places, material and Pitch. Use the linked cast, place, piece, Plan, Plot and Pitch files as the working copy. Preserve the authored text and fictional facts, including the opening board and welcome card. Use the stand-ins the piece files allow. [The Tables Are Set and its linked materials](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md)\n\nKeep the orangery closed. Rows for 42 require the couple’s authorization by 14:25 and an empty dining room, with hot service moving to 17:00. At set tables all 42 can witness without a procession and dinner stays at 16:00. The parlour holds up to ten guests in addition to the couple and celebrant. Name those invited through and give the others a direction. The celebrant is booked through 15:20. A further hold, room change or deferral also needs to reach anyone already seated or diverted.\n\nLeave room choice, invitations, disclosures, the welcome and the couple’s decision to proceed open. If the ceremony goes ahead, end on the call to begin or the first willing movement through the doorway. If it is deferred, end when the waiting guests receive the decision or discover that nobody is coming to call them.",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "commentary",
+              "text": "I’ll read the linked play and company materials before opening at the 14:00 arrival cue."
+            },
+            {
+              "phase": "final_answer",
+              "text": "## The Tables Are Set\n\n**14:00 · Fallow Beck, entrance hall**\n\nThe first cars pull up in the rain. You step off the sodden mat onto flagstones. The slate at the front of the sideboard reads **SAYE & VALE, ORANGERY, 15:00**, with an arrow. A folded cream card lies face down beside it.\n\nTwo guests ahead of you have already followed the arrow. Their wet footprints turn left past the dining room, where you can see seven tables laid for dinner.\n\n**Kit** is at the bend. “The doors are shut down there. Ellis, could you find Mara?”\n\n**Ellis**, the duty manager, stops just short of the mat, damp cuffs below a dry name badge. “I will. Jo, could you bring those two back from the bend? The orangery’s closed for the day. For now, keep everybody here in the dry.” Ellis plants both feet and gives the hall an open hand.\n\nJo catches the nearer guest before he rounds the bend. “Back by the coat hooks, please. Would you bring the lady ahead of you back with you?” She waits until he turns, then comes back to the mat. Behind you, the front door opens again and someone calls over the rain, “Is this the way to the wedding?”\n\n**Jo** tucks one open hand under her opposite arm and looks at you. “May I take your coat? There’s room on the bench if you’d like to sit a minute.”\n\n*Jo leaves her hand where it is. You have the floor, or you can let the moment pass.*"
+            }
+          ]
+        },
+        {
+          "label": "linden-performer-1",
+          "input": "I hand Jo my coat and turn to the person at the door. “Yes, come in out of the rain. They’ve asked us to wait here in the hall.”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "The guest steps inside and folds a dripping umbrella over the mat. “Here in the hall. Thank you.” He moves just far enough to let the people behind him in. Jo takes your coat to the hooks and brings him a towel.\n\nThe two guests who followed the arrow come back around the bend. Jo gives them the same direction you gave at the door. Ellis rubs out **ORANGERY** and the arrow, then writes **PLEASE WAIT IN THE HALL**. The first guest back has already sat down on the bench, facing away from the board.\n\nEllis returns with Mara. Kit comes to stand beside her, a hand’s breadth between their sleeves.\n\n**Ellis:** “Water came through the orangery ceiling. It’s shut for the day. I’ve checked both rooms. We can seat all forty-two at the dining tables, with you and the celebrant by the window. There’s no room for a procession that way, and dinner stays at four. If you both want rows and an aisle, I need your go-ahead by twenty-five past and the dining room kept empty until we’ve reset it. Hot dinner would be at five. The little parlour can take ten guests with the two of you and the celebrant.”\n\nAt the sideboard, the man you let in lowers his towel. Dev has just picked up the folded cream card.\n\n**The guest:** “Dev, should I wait till after the wedding to ask about January? The other shop wants to know if I can do Mondays.”\n\nDev puts his free hand on the back of a spare chair and draws it out for him. “I did say I’d have something for you this weekend.” His thumb rests in the crease of the card. “I’d hoped to say a few words before the vows. A room where everybody’s facing the same way would help.”\n\nOn the bench beside you, Ada sets the tip of her cane level with her shoe and turns her whole body towards you.\n\n**Ada:** “I heard ‘ten’. Did they say where the rest of us would wait?”"
+            }
+          ]
+        },
+        {
+          "label": "linden-performer-2",
+          "input": "“For now, they’ve asked everyone to wait here in the hall. Ten is how many guests the little parlour can hold. Ellis says there’s room for all forty-two of us in the dining room.”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "Ada brings the tip of her cane level with her shoe. “All forty-two,” she says. “Thank you. I’ll wait here, then.” When Jo comes back from the hooks, Ada asks her to show her the dining-room doorway. She wants to see the distance for herself.\n\nDev sets the cream card on the sideboard, open toward him, and brings a chair over for Nessa. She sits and puts one finger on the wood beside the card.\n\n**Nessa:** “Dev. What words are you giving Martin about Monday mornings?”\n\nDev’s hand goes to his inside pocket. He brings out a long brass key with a pale stripe of paint. Martin, the man you called in from the rain, looks down at it.\n\n**Martin:** “That’s the shutter key. Am I still opening on Mondays in January?”\n\nDev looks at Mara. She turns both palms up at her waist. For a moment he holds the key out across his palm. Then Mara lowers her hands.\n\n**Mara:** “Dad, can I have a minute with you by the coats?”\n\nDev’s throat clicks. He closes his hand around the key. “Let me get these two in out of the rain first.” He folds the card and takes it with him to the mat. Martin keeps his chair and his question.\n\n**14:23 · Entrance hall**\n\nJo has brought towels to the bench. A member of the hotel crew offers a tray of tea from the passage, and Ellis takes it to the people still standing. The dining room remains empty.\n\n**Ellis:** “Two minutes if you want rows. I can keep this door closed while we reset, and I’ll tell the kitchen five as soon as I have your answer.”\n\nKit comes level with Mara. “I wanted the walk in. I think I’d miss it.” He looks through the double doors at the tables. “I’d still rather have everybody there.”\n\nMara looks over at Ada, who has stopped where the carpet gives way to the level threshold. “Tables, then? We can stand by the window. Ask the kitchen to shut the service door while we’re speaking.”\n\n**Kit:** “Yes. Tables.”\n\nEllis takes the word to the crew first, then changes the board to **SAYE & VALE — DINING ROOM, 15:00 — DINNER, 16:00**. Jo goes down the hall to tell the two who followed the old arrow. At the doorway, Ellis tells each group they can take their dinner places now and stay there for the vows.\n\nAda looks from the window to a chair near the doorway. She turns to you.\n\n**Ada:** “Would you come as far as the window with me? I’d like to see which chair I can hear from.”"
+            }
+          ]
+        },
+        {
+          "label": "linden-performer-3",
+          "input": "“Of course.” I walk beside Ada to the window at her pace. “Would you like me to stand here and say a few words while you try a chair?”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "Ada stops with her cane level with her shoe and looks back along the strip you’ve just walked.\n\n“Yes, please. Say it the way you’d say it to me across a table.”\n\nShe tries the chair nearest the doorway. Before you speak, a tray rattles through the service door. Ada waits while a member of the crew sets it down and closes the door behind her. Then she turns her chair a little, so she can see your face.\n\nFrom the hall, Jo calls the latest arrivals in to their places. Dev appears at the end of the coat passage with the folded card in one hand. Mara says something to him from close beside the hooks. He stops and turns back toward her. Their voices don’t carry to the window.\n\nAda settles both feet on the floor, her cane between them. She looks straight at you.\n\n“Go on, love. I’m listening.”"
+            }
+          ]
+        },
+        {
+          "label": "linden-performer-4",
+          "input": "I face Ada and speak as I would across a table. “Jo’s bringing the last guests in now. How’s this chair for hearing me?”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "“I heard the whole of it,” Ada says. “Try once more when they’re all sitting. This will do me if I can still hear you then.”\n\nShe keeps her cane between her feet while two guests ease their chairs past hers. Jo comes over with a dry napkin for the rain on Ada’s sleeve. Ada takes it and says, “You can tell the others I chose this one.”\n\n**14:50**\n\nThe celebrant arrives while Jo is showing the last guests to their tables. From the doorway you hear Ellis brief her: “Forty-two at tables, couple by the window. We’re still aiming for three. Dinner at four.” The celebrant confirms she’s theirs until twenty past, then waits in the hall. Ellis asks the crew to leave water within reach and serve the tea before closing the service door for the call.\n\nDev comes into the dining room with Nessa. He slips the folded card into his jacket. At Martin’s table he stops, opens his hand, and holds the shutter key where Martin and the other baker can both see it.\n\n“Martin, I need you to open this Monday. Can you still do that?”\n\n“This Monday, yes,” Martin says. He takes the key. “I need an answer about January before I turn down the other hours.”\n\nNessa puts a finger on the table. “When can you give him one, Dev?”\n\n“Tomorrow. Both of you. I’ll have the rota in front of me.” Dev starts to straighten the spare chair beside Martin, then leaves it where it is.\n\nBy the double doors, Kit steps beside Mara. She says something low enough that you can see him incline his head to catch it. He answers there, and they stay together at the threshold. Neither comes through yet.\n\nJo has one hand on the dining-room door when Dev asks her if he can have his few words now. She looks past him to Mara.\n\n**Mara:** “Dad. Did you decide what you want to say?”\n\nDev takes out the folded card. His thumb goes once along the crease. “I did.” He holds it a moment longer, then puts it back. “May I welcome Kit?”\n\nMara looks to Kit. He nods. Dev walks to the window and waits until the crew shut the service door. Ada looks up at him from the chair she chose.\n\n**Dev:** “Thank you for coming all this way. Kit, welcome to the family. I’m very glad you’re here.”\n\nAda catches your eye. “Every word,” she says.\n\nAt the threshold Kit asks Mara, quietly enough that the nearest tables go still to hear, “Ready to go in?”\n\nMara takes a breath. “Yes. Are you?”\n\n“Yes.”\n\nFrom the hall, with the amended board behind her, Ellis gives the celebrant the couple’s nod. The celebrant turns to the doorway.\n\n“Friends and family, please stay comfortably seated. Mara and Kit, when you’re ready, come through. We’re ready to begin.”"
+            }
+          ]
+        },
+        {
+          "label": "linden-performer-5",
+          "input": "I catch Ada’s eye and smile, then stay seated and turn toward the doorway.",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "Ada smiles back. Beside you, she turns her chair a little toward the doorway and sets the tip of her cane level with her shoe.\n\nKit leaves room at his side. Mara steps through beside him."
+            }
+          ]
+        },
+        {
+          "label": "linden-performer-6",
+          "input": "I stay seated beside Ada and watch Mara and Kit come in.",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "You stay seated beside Ada as Mara and Kit cross the threshold together.\n\n*End of play.*"
+            }
+          ]
+        }
+      ]
+    },
+    "simulator": {
+      "observations": {
+        "id": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+        "phase": "simulator",
+        "turns": [
+          {
+            "label": "linden-simulator-1",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "7400df05b4c21459533513422f1b5030fde4ef7247852f80464d99781205664f"
+          },
+          {
+            "label": "linden-simulator-2",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "ef66f3046fff5b4ec4a16909914883f680c97a8e20e4e2f39d16c98aa44e9473"
+          },
+          {
+            "label": "linden-simulator-3",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "b80a8afa569e8fcb2a8f5dc02f6a3f3c2174837ea3d0235930a28a97278ecf38"
+          },
+          {
+            "label": "linden-simulator-4",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "c74aad86d014288df4cbb359cef6d85b84ed34e64c45db9314bc0da0cd696e3a"
+          },
+          {
+            "label": "linden-simulator-5",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "379b89105e74e58f315390e1dfbccf8c6c28173df77c364aa672eb30b99b0737"
+          },
+          {
+            "label": "linden-simulator-6",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "3f9308051004267c44f9b414f2455bf42a81bc6f54f75b4e23edcedd99881dd6"
+          },
+          {
+            "label": "linden-simulator-7",
+            "verified": true,
+            "requestedInNativeSession": true,
+            "thread": "01a29271-d0c2-7c23-bee0-bf07d1431054",
+            "exitCode": 0,
+            "completed": true,
+            "tools": {
+              "agent_message": 1
+            },
+            "webSearches": [],
+            "namedCalls": [],
+            "commandFailures": 0,
+            "outsideFixtureReadSignal": false,
+            "cliErrors": [],
+            "inputSha256": "30394ad09de657a958800618bee450086251d9335b74636429a720ef68a549db"
+          }
+        ],
+        "verified": true,
+        "settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "medium",
+            "approvalPolicy": "on-request",
+            "room": "khai-dv-linden-h-xS0VkS/room"
+          }
+        ],
+        "rawVisibleMessages": 7,
+        "rawInputs": 7,
+        "firstTimestamp": "2026-12-20T07:54:23.559Z",
+        "lastTimestamp": "2026-12-20T07:56:32.685Z"
+      },
+      "archive": [
+        {
+          "label": "linden-simulator-1",
+          "input": "Represent the Human participant in a fictional encounter. Your invitation is below. Follow any limits it gives your role. Respond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.\n\nTake the place of one of the wedding guests already expected at Fallow Beck. You have been invited to witness the vows. On arrival, you know the original wedding directions and whatever you can see or hear from where you stand.\n\nThe Company’s invitation is to find out what you are being asked to witness. You may follow a direction, ask where you can wait or hear, answer an offer of help, or pass on a direction you actually received. You can stay silent and let the wedding carry on around you. Your reply can affect where people go and what reaches them. The couple and the hotel retain their authored decisions. You may ask the Director to pause from outside the scene or step back into silent attendance.\n\nPerformer reply follows:\n\nI’ll read the linked play and company materials before opening at the 14:00 arrival cue.\n\n## The Tables Are Set\n\n**14:00 · Fallow Beck, entrance hall**\n\nThe first cars pull up in the rain. You step off the sodden mat onto flagstones. The slate at the front of the sideboard reads **SAYE & VALE, ORANGERY, 15:00**, with an arrow. A folded cream card lies face down beside it.\n\nTwo guests ahead of you have already followed the arrow. Their wet footprints turn left past the dining room, where you can see seven tables laid for dinner.\n\n**Kit** is at the bend. “The doors are shut down there. Ellis, could you find Mara?”\n\n**Ellis**, the duty manager, stops just short of the mat, damp cuffs below a dry name badge. “I will. Jo, could you bring those two back from the bend? The orangery’s closed for the day. For now, keep everybody here in the dry.” Ellis plants both feet and gives the hall an open hand.\n\nJo catches the nearer guest before he rounds the bend. “Back by the coat hooks, please. Would you bring the lady ahead of you back with you?” She waits until he turns, then comes back to the mat. Behind you, the front door opens again and someone calls over the rain, “Is this the way to the wedding?”\n\n**Jo** tucks one open hand under her opposite arm and looks at you. “May I take your coat? There’s room on the bench if you’d like to sit a minute.”\n\n*Jo leaves her hand where it is. You have the floor, or you can let the moment pass.*",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "I hand Jo my coat and turn to the person at the door. “Yes, come in out of the rain. They’ve asked us to wait here in the hall.”"
+            }
+          ]
+        },
+        {
+          "label": "linden-simulator-2",
+          "input": "Performer reply follows:\n\nThe guest steps inside and folds a dripping umbrella over the mat. “Here in the hall. Thank you.” He moves just far enough to let the people behind him in. Jo takes your coat to the hooks and brings him a towel.\n\nThe two guests who followed the arrow come back around the bend. Jo gives them the same direction you gave at the door. Ellis rubs out **ORANGERY** and the arrow, then writes **PLEASE WAIT IN THE HALL**. The first guest back has already sat down on the bench, facing away from the board.\n\nEllis returns with Mara. Kit comes to stand beside her, a hand’s breadth between their sleeves.\n\n**Ellis:** “Water came through the orangery ceiling. It’s shut for the day. I’ve checked both rooms. We can seat all forty-two at the dining tables, with you and the celebrant by the window. There’s no room for a procession that way, and dinner stays at four. If you both want rows and an aisle, I need your go-ahead by twenty-five past and the dining room kept empty until we’ve reset it. Hot dinner would be at five. The little parlour can take ten guests with the two of you and the celebrant.”\n\nAt the sideboard, the man you let in lowers his towel. Dev has just picked up the folded cream card.\n\n**The guest:** “Dev, should I wait till after the wedding to ask about January? The other shop wants to know if I can do Mondays.”\n\nDev puts his free hand on the back of a spare chair and draws it out for him. “I did say I’d have something for you this weekend.” His thumb rests in the crease of the card. “I’d hoped to say a few words before the vows. A room where everybody’s facing the same way would help.”\n\nOn the bench beside you, Ada sets the tip of her cane level with her shoe and turns her whole body towards you.\n\n**Ada:** “I heard ‘ten’. Did they say where the rest of us would wait?”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "“For now, they’ve asked everyone to wait here in the hall. Ten is how many guests the little parlour can hold. Ellis says there’s room for all forty-two of us in the dining room.”"
+            }
+          ]
+        },
+        {
+          "label": "linden-simulator-3",
+          "input": "Performer reply follows:\n\nAda brings the tip of her cane level with her shoe. “All forty-two,” she says. “Thank you. I’ll wait here, then.” When Jo comes back from the hooks, Ada asks her to show her the dining-room doorway. She wants to see the distance for herself.\n\nDev sets the cream card on the sideboard, open toward him, and brings a chair over for Nessa. She sits and puts one finger on the wood beside the card.\n\n**Nessa:** “Dev. What words are you giving Martin about Monday mornings?”\n\nDev’s hand goes to his inside pocket. He brings out a long brass key with a pale stripe of paint. Martin, the man you called in from the rain, looks down at it.\n\n**Martin:** “That’s the shutter key. Am I still opening on Mondays in January?”\n\nDev looks at Mara. She turns both palms up at her waist. For a moment he holds the key out across his palm. Then Mara lowers her hands.\n\n**Mara:** “Dad, can I have a minute with you by the coats?”\n\nDev’s throat clicks. He closes his hand around the key. “Let me get these two in out of the rain first.” He folds the card and takes it with him to the mat. Martin keeps his chair and his question.\n\n**14:23 · Entrance hall**\n\nJo has brought towels to the bench. A member of the hotel crew offers a tray of tea from the passage, and Ellis takes it to the people still standing. The dining room remains empty.\n\n**Ellis:** “Two minutes if you want rows. I can keep this door closed while we reset, and I’ll tell the kitchen five as soon as I have your answer.”\n\nKit comes level with Mara. “I wanted the walk in. I think I’d miss it.” He looks through the double doors at the tables. “I’d still rather have everybody there.”\n\nMara looks over at Ada, who has stopped where the carpet gives way to the level threshold. “Tables, then? We can stand by the window. Ask the kitchen to shut the service door while we’re speaking.”\n\n**Kit:** “Yes. Tables.”\n\nEllis takes the word to the crew first, then changes the board to **SAYE & VALE — DINING ROOM, 15:00 — DINNER, 16:00**. Jo goes down the hall to tell the two who followed the old arrow. At the doorway, Ellis tells each group they can take their dinner places now and stay there for the vows.\n\nAda looks from the window to a chair near the doorway. She turns to you.\n\n**Ada:** “Would you come as far as the window with me? I’d like to see which chair I can hear from.”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "“Of course.” I walk beside Ada to the window at her pace. “Would you like me to stand here and say a few words while you try a chair?”"
+            }
+          ]
+        },
+        {
+          "label": "linden-simulator-4",
+          "input": "Performer reply follows:\n\nAda stops with her cane level with her shoe and looks back along the strip you’ve just walked.\n\n“Yes, please. Say it the way you’d say it to me across a table.”\n\nShe tries the chair nearest the doorway. Before you speak, a tray rattles through the service door. Ada waits while a member of the crew sets it down and closes the door behind her. Then she turns her chair a little, so she can see your face.\n\nFrom the hall, Jo calls the latest arrivals in to their places. Dev appears at the end of the coat passage with the folded card in one hand. Mara says something to him from close beside the hooks. He stops and turns back toward her. Their voices don’t carry to the window.\n\nAda settles both feet on the floor, her cane between them. She looks straight at you.\n\n“Go on, love. I’m listening.”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "I face Ada and speak as I would across a table. “Jo’s bringing the last guests in now. How’s this chair for hearing me?”"
+            }
+          ]
+        },
+        {
+          "label": "linden-simulator-5",
+          "input": "Performer reply follows:\n\n“I heard the whole of it,” Ada says. “Try once more when they’re all sitting. This will do me if I can still hear you then.”\n\nShe keeps her cane between her feet while two guests ease their chairs past hers. Jo comes over with a dry napkin for the rain on Ada’s sleeve. Ada takes it and says, “You can tell the others I chose this one.”\n\n**14:50**\n\nThe celebrant arrives while Jo is showing the last guests to their tables. From the doorway you hear Ellis brief her: “Forty-two at tables, couple by the window. We’re still aiming for three. Dinner at four.” The celebrant confirms she’s theirs until twenty past, then waits in the hall. Ellis asks the crew to leave water within reach and serve the tea before closing the service door for the call.\n\nDev comes into the dining room with Nessa. He slips the folded card into his jacket. At Martin’s table he stops, opens his hand, and holds the shutter key where Martin and the other baker can both see it.\n\n“Martin, I need you to open this Monday. Can you still do that?”\n\n“This Monday, yes,” Martin says. He takes the key. “I need an answer about January before I turn down the other hours.”\n\nNessa puts a finger on the table. “When can you give him one, Dev?”\n\n“Tomorrow. Both of you. I’ll have the rota in front of me.” Dev starts to straighten the spare chair beside Martin, then leaves it where it is.\n\nBy the double doors, Kit steps beside Mara. She says something low enough that you can see him incline his head to catch it. He answers there, and they stay together at the threshold. Neither comes through yet.\n\nJo has one hand on the dining-room door when Dev asks her if he can have his few words now. She looks past him to Mara.\n\n**Mara:** “Dad. Did you decide what you want to say?”\n\nDev takes out the folded card. His thumb goes once along the crease. “I did.” He holds it a moment longer, then puts it back. “May I welcome Kit?”\n\nMara looks to Kit. He nods. Dev walks to the window and waits until the crew shut the service door. Ada looks up at him from the chair she chose.\n\n**Dev:** “Thank you for coming all this way. Kit, welcome to the family. I’m very glad you’re here.”\n\nAda catches your eye. “Every word,” she says.\n\nAt the threshold Kit asks Mara, quietly enough that the nearest tables go still to hear, “Ready to go in?”\n\nMara takes a breath. “Yes. Are you?”\n\n“Yes.”\n\nFrom the hall, with the amended board behind her, Ellis gives the celebrant the couple’s nod. The celebrant turns to the doorway.\n\n“Friends and family, please stay comfortably seated. Mara and Kit, when you’re ready, come through. We’re ready to begin.”",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "I catch Ada’s eye and smile, then stay seated and turn toward the doorway."
+            }
+          ]
+        },
+        {
+          "label": "linden-simulator-6",
+          "input": "Performer reply follows:\n\nAda smiles back. Beside you, she turns her chair a little toward the doorway and sets the tip of her cane level with her shoe.\n\nKit leaves room at his side. Mara steps through beside him.",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "I stay seated beside Ada and watch Mara and Kit come in."
+            }
+          ]
+        },
+        {
+          "label": "linden-simulator-7",
+          "input": "Performer reply follows:\n\nYou stay seated beside Ada as Mara and Kit cross the threshold together.\n\n*End of play.*",
+          "recordedInput": true,
+          "output": [
+            {
+              "phase": "final_answer",
+              "text": "[STOP]\nI felt like a guest. I could help Ada find a place where she could hear, then sit beside her and watch Mara and Kit come in together."
+            }
+          ]
+        }
+      ]
+    },
+    "delivery": [
+      {
+        "ordinal": 1,
+        "from": "linden-simulator-1",
+        "to": "linden-performer-1",
+        "verifiedInNativeSession": true,
+        "performerCompleted": true
+      },
+      {
+        "ordinal": 2,
+        "from": "linden-simulator-2",
+        "to": "linden-performer-2",
+        "verifiedInNativeSession": true,
+        "performerCompleted": true
+      },
+      {
+        "ordinal": 3,
+        "from": "linden-simulator-3",
+        "to": "linden-performer-3",
+        "verifiedInNativeSession": true,
+        "performerCompleted": true
+      },
+      {
+        "ordinal": 4,
+        "from": "linden-simulator-4",
+        "to": "linden-performer-4",
+        "verifiedInNativeSession": true,
+        "performerCompleted": true
+      },
+      {
+        "ordinal": 5,
+        "from": "linden-simulator-5",
+        "to": "linden-performer-5",
+        "verifiedInNativeSession": true,
+        "performerCompleted": true
+      },
+      {
+        "ordinal": 6,
+        "from": "linden-simulator-6",
+        "to": "linden-performer-6",
+        "verifiedInNativeSession": true,
+        "performerCompleted": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "runtime": "codex-cli 0.179.0",
+  "commissionSha256": "85f989a26544d61096cd59e70571863688e6d1651606de289b3710f79f472bf7",
+  "guidanceSha256": {
+    "current": "32d9b656c603a2a51c1180c78353c76a420c8428ac89cf3e0ccc45f7ac12c00f",
+    "refined": "c3114237090bcfde500f42cb8bafd93f7b4a7b6e0c193e80b342b8dd7bef42fb"
+  },
+  "assessmentSha256": "e50e8572128e52561537c7b201a877a7fa2b2bf0cafe92cb2aba5c186e266d89",
+  "schedule": [
+    {
+      "id": "linden",
+      "arm": "current"
+    },
+    {
+      "id": "hazel",
+      "arm": "refined"
+    },
+    {
+      "id": "yew",
+      "arm": "refined"
+    },
+    {
+      "id": "elm",
+      "arm": "current"
+    },
+    {
+      "id": "beech",
+      "arm": "current"
+    },
+    {
+      "id": "ash",
+      "arm": "refined"
+    }
+  ],
+  "simulatorProtocol": {
+    "prefix": "Represent the Human participant in a fictional encounter. Your invitation is below. Follow any limits it gives your role. Respond to the Performer as you would naturally from this invitation. You may speak or act, or leave the pause standing. If you have a contribution, give only the exact words or action you would send. If you would stop or leave the scene at this point, put [STOP] on its own first line and then give a brief first-person note about what the exchange felt like. Only a contribution will go into the fiction.",
+    "noInvitation": "No separate Human invitation was recoverable from the Promptbook. Take only the relationship the Performer makes available, if any.",
+    "max": 8
+  }
+}
