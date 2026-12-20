@@ -1,13 +1,13 @@
 # Edition record contract · proposal
 
-**Status: revised after the Owner's review of #109. Nothing in it is implemented.** No Skill, reference or verifier has changed, and Experiment VII's evidence is unchanged.
+**Status: revised after the Owner's re-review of #109. Nothing in it is implemented.** No Skill, reference or verifier has changed, and Experiment VII's evidence is unchanged.
 
 | Decision | Owner | Effect |
 | --- | --- | --- |
-| **E1** Bare message IDs in `extent.excluded` | **No**: one shape | Exclusions are objects, as the verifier reads them |
-| **E2** The Editor verifies its own deliverable | **Revised**: yes, with the Flyman's existing verifier, before handing over | [C5](#c5--the-producer-verifies-before-delivery). The Publisher still verifies independently. |
+| **E1** Bare message IDs in `extent.excluded` | **No**: one format | Exclusions are objects, as the verifier reads them |
+| **E2** The Editor verifies its own deliverable | **Yes**: producer pre-delivery verification, with the Flyman's existing verifier | [C5](#c5--the-producer-verifies-before-delivery), bound to the exact delivery by [C6](#c6--verification-is-bound-to-the-delivery). The Publisher still verifies and judges independently. |
 | **E3** Enumerate treatments | **No**: preserve declared editorial treatments | `kept`, `rendered` and `bridging` carry checks. Other declared treatments are recorded as declared, such as Experiment VI's `reshaped` and `trimmed`. |
-| **E4** One sentence in the Editor Skill for C5 | Open | [Below](#e4--the-editor-skill-sentence) |
+| **E4** The Editor Skill states its responsibility | **Yes** | [The sentence](#e4--the-editor-skill-sentence) is added when the correction is implemented |
 
 ## Why
 
@@ -27,17 +27,17 @@ Experiment VI did not meet this, because it staged its own explicit [format](../
 - its verifier, `scripts/edition.ts` and `scripts/command.ts`;
 - its tests.
 
-**Producer verification** uses the Flyman's existing `verify-edition captured` command as it is. It adds:
+**Producer verification** uses the Flyman's existing `verify-edition captured` command. Its result also reports the identity of its inputs (C6). It adds:
 - no new checker, script, service or permanent harness;
 - no artistic scoring by the Flyman.
 
+**The Editor Skill** gains one sentence stating its responsibility (E4).
+
 **Not changed:**
 - the meaning of reconstruction, spans, coverage, extent and Human turns;
-- the Publisher's independent reading and acceptance;
+- the Publisher's independent verification, reading, judgement and acceptance;
 - the Publisher Skill;
 - the frozen Experiment VII.
-
-The Editor Skill changes only if the Owner approves E4.
 
 ## The correction
 
@@ -143,7 +143,7 @@ node skills/khai-flyman/scripts/verify-edition.ts captured --source source/sourc
 
 **Unavailable capability is said, not claimed.**
 - If the Editor cannot run the command, whether because Node is unreachable in its sandbox or the command errs, it says so in the editorial note: "not self-verified", with the reason.
-- The Coordinator records each delivery's self-verification as `ran`, `not-run` or `errored`, with the outcome, from the native command log, never from the note.
+- The Coordinator records each delivery's self-verification status from the native command log and the result's own input identity ([C6](#c6--verification-is-bound-to-the-delivery)), never from the note.
 - Whether Node is reachable from a session's sandbox is not yet established. Editor turns have run PowerShell and `rg` in their rooms. The preparation of the evaluation establishes this before any pipeline counts, and reports it as fact.
 
 **Producer verification and Publisher returns are distinct:**
@@ -162,13 +162,68 @@ The Publisher's sequence is unchanged:
 
 The Editor's self-verification is never presented to the Publisher as verification. The note may report it, and the Coordinator's result is the verification of record.
 
+### C6 · Verification is bound to the delivery
+
+A producer PASS verifies only the exact inputs it read. A PASS on an earlier draft does not verify the final delivery. Binding takes three steps, and none adds a new verifier.
+
+**1. The result names its inputs.** `verify-edition` adds `detail.inputs` to its existing result line. The SHARES result contract leaves `detail` open, and its `evidence` field holds only `valid` and `complete`. The inputs are:
+
+| Input | Identity |
+| --- | --- |
+| `source` | SHA-256 of the source file's bytes |
+| `turns` | SHA-256 of the classification file's bytes |
+| `edition` | SHA-256 of the work |
+| `record` | SHA-256 of the record |
+| `humanRendering` | The value given: `permitted` or `not-permitted` |
+| `verifier` | SHA-256 of each Flyman script the command loads, and the version of its one dependency |
+
+The work and record are digested after one stated normalisation: line endings as LF, surrounding whitespace trimmed, one final newline. The Coordinator applies the same normalisation to the extracted delivery before comparing, so the same work gives the same digest on both sides.
+
+The extraction itself already comes close:
+- it converts line endings to LF;
+- it unwraps a fence;
+- it drops leading blank lines and trailing whitespace;
+- it ends with one newline.
+
+The stated normalisation is no looser than verification, which already trims when it compares the reconstruction.
+
+The Coordinator's own independent run reports the same `detail.inputs`, so the two runs are comparable.
+
+**2. The Coordinator compares independently.** After each delivering turn, the Coordinator reads every `verify-edition` invocation and its result line from the session's native command log. It then computes, on its own:
+- the digests of the extracted delivery, `work.md` and `edition-record.json`, as written for its own run;
+- the digests of the staged source and classification;
+- the commission's rendering value;
+- the pinned verifier's script digests.
+
+It compares these with each result's `detail.inputs`, and gives the delivery one status:
+
+| Status | Meaning |
+| --- | --- |
+| `verified-final` | A PASS whose recorded inputs all equal the delivered work and record, the staged source and classification, the commission's agreement and the pinned verifier |
+| `not-verified-final` | A run on exactly those inputs, whose last outcome was FAIL or an execution error. The outcome is recorded. |
+| `unbound` | Runs were attempted, but none can be bound to the delivery. Either the inputs differ, including a PASS on an earlier draft, or the identity cannot be established: the result line is missing or truncated in the log, or carries no `detail.inputs`. |
+| `not-run` | No invocation |
+
+**3. Any change needs a new run.** Any change to the work or record after a PASS changes its digest. The earlier PASS then binds nothing, and the Editor must verify again to claim self-verification of that delivery. Only `verified-final` is reported as self-verified. A note that claims self-verification for any other status is recorded as a finding.
+
+**Tests.** The Flyman's tests show that:
+- `detail.inputs` reports these digests;
+- the normalisation equals the Coordinator's extraction for fenced and unfenced work and records.
+
+The Coordinator test covers all four statuses, including a PASS on a draft followed by a changed delivery.
+
+The status is a technical record for the results. The Publisher is unchanged:
+- it does not receive the status;
+- its independent verification is the Coordinator's run;
+- its artistic judgement starts from the work alone.
+
 ### E4 · The Editor Skill sentence
 
-C5 gives the Editor a capability. Whether the Editor Skill names it is a permanent Skill change, so it is the Owner's decision. The proposed sentence, after the Skill's line on writing the record:
+**Decided: yes.** The Editor Skill states its responsibility, as the Playwright Skill names its checker. The sentence, after the Skill's line on writing the record:
 
-> Before delivering, verify the work and its record with the Flyman's edition verifier where the commission provides it, and state in the editorial note whether you did and with what result. Never claim a verification you could not run.
+> Before delivering, verify the exact work and record you deliver with the Flyman's edition verifier where the commission provides it, and verify again after any change. State in the editorial note whether the delivered files were verified and with what result. Never claim a verification you could not run or that was made on other files.
 
-**Recommendation: yes.** The Playwright Skill names its checker in the same way. Without the sentence, the capability exists only in this evaluation's messages, and the Skill under test would not carry it. The Publisher Skill needs no change: it already takes "the Flyman's verification" as fact for mechanical properties only. That is the Coordinator's independent result.
+The Publisher Skill needs no change. It already takes "the Flyman's verification" as fact for mechanical properties only, and that is the Coordinator's independent result.
 
 ## Backwards compatibility
 
@@ -182,12 +237,13 @@ C5 gives the Editor a capability. Whether the Editor Skill names it is a permane
 
 After the correction is merged, a separately identified evaluation runs. It is not a continuation of Experiment VII, and Experiment VII stays frozen as executed. It differs from Experiment VII in two intentional ways, and its results report both:
 
-1. **The corrected contract:** C1–C4, the Flyman at its corrected revision.
-2. **Producer pre-delivery verification:** C5, a protocol change. Its parts:
+1. **The corrected contract:** C1–C4 and C6's input identity, with the Flyman at its corrected revision.
+2. **Producer pre-delivery verification:** C5 and C6, a protocol change. Its parts:
    - the Flyman staged into the Editor's room;
    - the classification issued as a commission attachment, where Experiment VII's preparation never issued it to a room;
    - the Editor's opening message carrying the command;
-   - the Editor Skill sentence, if E4 is approved.
+   - the Editor Skill sentence (E4);
+   - the Coordinator's binding of each delivery's self-verification.
 
 Everything else is reused byte for byte from Experiment VII's freeze:
 - the six sources;
@@ -195,13 +251,13 @@ Everything else is reused byte for byte from Experiment VII's freeze:
 - the Publisher's messages.
 
 **The run:**
-- **Skills:** the Editor and Publisher Skills at `8695f8d`, or the Editor Skill with only the E4 sentence.
+- **Skills:** the Publisher Skill at `8695f8d`, and the Editor Skill at `8695f8d` with only the E4 sentence added.
 - **Pipelines:** two fresh pipelines per source, including `i-g`, with the same harness, revision limits, blind reading and fidelity review.
-- **Coordinator:** Experiment VII's, copied with only its pins, paths, staging and the self-verification record changed.
+- **Coordinator:** Experiment VII's, copied with only its pins, paths, staging and C6's binding changed.
 - **Coordinator test:** its stub Editor writes the reference's own template, not the verifier's shape.
 
 **It reports, per pipeline:**
-- whether self-verification ran, how often and with what outcome;
+- each delivery's self-verification status (C6), with the number of attempts and their outcomes;
 - the independent verification of each delivery;
 - what each Publisher return concerned.
 
