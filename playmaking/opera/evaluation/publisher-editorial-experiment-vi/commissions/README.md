@@ -18,7 +18,35 @@ The brief gave the Publisher four kinds of material:
 
 Those requirements are: Human contributions verbatim; quality rather than quantity; captured and live kept distinct; the raw record authoritative; and the invariants. The brief also described the two targets and the Editor’s deliverables. It forbade the Publisher from prescribing individual edits or drawing examples from either Play.
 
-## Workshop check before freezing
+## Revision after Owner review
+
+The Owner reviewed this PR on 2026-12-20 and accepted both commissions. They asked for two corrections before execution:
+
+- separate the Human’s participation in the Performance from operational conversation after it;
+- assemble the live edition from unchanged Human turns interleaved with the released Performer messages.
+
+A second fresh general-purpose session took the Publisher role to make those corrections. It was told to read exactly three files and nothing else:
+
+- the brief below;
+- the two frozen commissions.
+
+It also received the Owner’s two corrections verbatim, with a short neutral explanation of the terms “operational conversation”, “authored close” and “coordinator”. It was asked to revise only as far as the corrections required. Its two documents replace the earlier ones verbatim, and the Git history keeps the first versions.
+
+What changed:
+
+- **Captured.**
+  - Operational conversation is distinguished from participation, and it may be omitted traceably.
+  - Ending at the authored close is now an *extent decision*. It must be declared and must list the messages it excludes. Any dramatic Human turn it excludes must be flagged.
+  - Dramatic Human contributions after the close are verbatim.
+  - The Publisher’s review checks both.
+- **Live.**
+  - The coordinator places Human messages unchanged, and the combined sequence is the edition.
+  - The Editor’s record covers only its Performer message, and the Editor makes no extent decision.
+  - Review works from the combined edition and the coordinator’s check.
+
+**Reading of one phrase.** The captured deliverables ask the Editor to list every omission, “stating whether it is operational conversation or excluded by an extent decision”. Read literally, that leaves out ordinary editorial omissions of the Performer’s material, which the same commission permits. The [record format](../messages/edition-record-format.md) places each case: operational and editorial omissions go in `omissions`, and extent exclusions go in `extent.excluded`. The Workshop has not changed the Publisher’s wording.
+
+## Workshop check before freezing (first version)
 
 | Requirement | Captured | Live |
 | --- | --- | --- |

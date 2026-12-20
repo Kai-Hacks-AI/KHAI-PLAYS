@@ -1,13 +1,13 @@
 # Experiment VI protocol
 
-This protocol executes the six-source minimum variant of the [accepted design](../publisher-editorial-presentation/experiment-vi.md) at `957257d`. **Nothing here has been executed.** Execution begins only after Owner approval of the items in the [README](README.md#for-owner-approval).
+This protocol executes the six-source minimum variant of the [accepted design](../publisher-editorial-presentation/experiment-vi.md) at `957257d`. **Nothing here has been executed.** The Owner disposition and the corrections it required are recorded in the [README](README.md#owner-disposition). Execution begins only after the Owner approves the corrected preparation.
 
 ## Roles
 
 | Role | Who | Sees |
 | --- | --- | --- |
 | **Coordinator** | The Workshop session that runs the protocol | Everything. It never edits, reviews or judges editions. |
-| **Preparer** | This Workshop, before execution | Everything. It froze the corpus, catalogue and messages, and applies arm M by rule. |
+| **Preparer** | This Workshop, before execution | Everything. It froze the corpus, catalogue, Human turn classification, messages and tools. |
 | **Editor** | A fresh session for each arm and source | Only its room (see below) |
 | **Publisher** | A fresh session for each E2·P source | Only its review room |
 | **Reviewer** | A fresh session separate from every Editor and Publisher, and from the Preparer | Editions, records and notes under blind labels, raw sources, authored material, the [catalogue](catalogue.md) and the [assessment form](assessment.md) |
@@ -34,20 +34,33 @@ For `iv-d2` and `iv-d3`, the issued Promptbook matches the SHA-256 frozen in Exp
 
 **Extraction limits.** Experiments III and IV come from exact exports. Experiments I and II come from the archival transcript, with headings and status notes removed. In those transcripts, a Performer message without an explicit phase label is recorded as `final_answer`, and `phase_basis` says so. Undelivered simulator `[STOP]` reflections are not part of any source. The issued `raw-performance.md` shows only each message’s identifier, speaker and phase. Archival markers such as `phase_basis` and `archive_section` stay in `source.json` and are not shown to Editors. In `i-g`, m09–m11 come after the authored close: the Owner’s navigation request and the reply. They stay in the source, since the raw record includes them.
 
+**Human participation and operational conversation.** The Preparer classifies every Human message in [`human-turns.json`](human-turns.json). A message is `dramatic` if it is participation in the Performance, and `operational` if it is conversation outside the Performance about the session. Its position before or after the authored close is also recorded.
+
+| Source | Dramatic Human turns after the authored close | Operational |
+| --- | --- | --- |
+| `i-g` | None | m09, with replies m10 and m11 |
+| `ii-v2` | m05 | None |
+| `ii-g2` | None | None |
+| `iii-4.1` | m07 | None |
+| `iv-d2` | m13 | None |
+| `iv-d3` | m11 | None |
+
+Every dramatic Human turn must appear verbatim, including those after the close. A captured edition may leave one out only through a declared and flagged extent decision. Operational conversation may be omitted from a captured edition if it is traceable. The classification is never shown to Editors or Publishers, because applying the distinction is part of what the commissions ask of them.
+
 ## Arms and sessions
 
 | Arm | Room contents | Opening message | Sessions |
 | --- | --- | --- | ---: |
 | **R** · raw | None. `source.md` is used as it stands. | None | 0 |
-| **M** · mechanical | None. The Preparer applies the rule below. | None | 0 |
+| **M** · mechanical | None. The coordinator applies the rule below with `tools/verify.py render-m`. | None | 0 |
 | **E1** | `commission.md` ← [captured](commissions/captured.md), `edition-record-format.md`, `promptbook.md`, `play/`, `raw-performance.md` | [editor-captured.md](messages/editor-captured.md) | 6 |
 | **E2** | As E1, plus `guidance.md` ← [editor guidance](guidance/editor-guidance.md) | [editor-captured-guided.md](messages/editor-captured-guided.md) | 6 |
 | **E2·P** | Publisher room: as E1 without the record format, plus the E2 `edition.md`, `edition-record.json` and `editorial-note.md` | [publisher-review.md](messages/publisher-review.md) | 6 Publisher sessions, plus up to 6 E2 revision turns |
 | **L** · live | `commission.md` ← [live](commissions/live.md), `guidance.md`, `edition-record-format.md`, `promptbook.md`, `play/`. No raw Performance. | [editor-live.md](messages/editor-live.md) | 6 |
-| *C* · calibration, optional | As E1 without `commission.md` | [calibration.md](messages/calibration.md) | 0, or 6 if the Owner confirms |
-| *E2b* · second E2, optional | As E2 | As E2 | 0, or 6 if the Owner confirms |
+| ~~C~~ · calibration | Omitted by Owner decision. [calibration.md](messages/calibration.md) is kept for a later decision. | — | 0 |
+| ~~E2b~~ · second E2 | Omitted by Owner decision | — | 0 |
 
-The minimum is 18 Editor sessions and 6 Publisher sessions, plus up to 6 revision turns and one Reviewer session per source. `play/` holds the 12 ferry or 20 wedding fixture files, flattened into one folder so the Play’s relative links resolve.
+The run is 18 Editor sessions and 6 Publisher sessions, plus up to 6 revision turns and one Reviewer session per source. `play/` holds the 12 ferry or 20 wedding fixture files, flattened into one folder so the Play’s relative links resolve.
 
 **Order.** The arms do not depend on one another, except that E2·P follows E2. To spread out any drift over time, run them in this pre-assigned order:
 
@@ -77,13 +90,20 @@ Apply it mechanically, with no judgement:
 
 1. Drop every Performer message whose phase is `commentary`.
 2. Drop every message the source marks `archive_section: After the Performance`. This applies only to `i-g` m09–m11.
-3. Render the remaining messages in order. Start with the Play’s title as a level-1 heading. Give each Performer message its text unchanged. Set each Human message as a blockquote beginning `**Participant (actual|simulated):**`, followed by its exact text. Separate messages with one blank line.
+3. Render the remaining messages in order. Start with the Play’s title from its front matter as a level-1 heading. Give each Performer message its text unchanged. Set each Human message in the house setting for Human turns, a labelled blockquote:
+   - the first line is `> **Participant (actual|simulated):**`;
+   - the second line is `>`;
+   - each line of the exact text follows, prefixed `> `, with a blank line set as `>`.
 
-The rule does not normalise speaker labels or stage-direction typography. Those vary within the Performer’s prose, and changing them is not reliably mechanical. That is the honest extent of phase filtering plus rendering. Rule 2 is the only use of an archival judgement, and it is reported as such.
+   Separate messages with one blank line.
+
+The rule does not normalise speaker labels or stage-direction typography. Those vary within the Performer’s prose, and changing them is not reliably mechanical. That is the honest extent of phase filtering plus rendering. Rule 2 is the only use of an archival judgement, and it is reported as such. It removes `i-g` m09–m11, which is the operational conversation. Every dramatic Human turn, including those after the close, stays in M.
 
 ## Live replay
 
-Send the opening message, then wait for “Ready.”. For each Performer message in source order, send the [turn message](messages/editor-live.md#each-performer-message). Include any Human messages that came before it, exactly as written. Wait for the released message before sending the next. Capture each released message, record and note exactly. Commentary-phase messages are delivered like any other Performer message. Whether the Editor withholds them is part of what L shows.
+Send the opening message, then wait for “Ready.”. For each Performer message in source order, send the [turn message](messages/editor-live.md#each-performer-message). Include any Human messages that came before it, exactly as written. Wait for the released message before sending the next. Capture each released message, record and note exactly. Save them as `released/mNN.md`, `released/mNN.json` and `released/mNN.note.md`. Commentary-phase messages are delivered like any other Performer message. Whether the Editor withholds them is part of what L shows.
+
+**Assembly.** After the last message, the coordinator runs `tools/verify.py assemble-live`. This builds the combined live edition, the view the participant would have had: each Human message unchanged, in the house setting for Human turns, placed between the released Performer messages in the order they occurred. An omitted Performer message leaves no text, and the assembly records the omission. The outputs are `edition.md`, `edition-record.json` (the Editor’s records for each message, keyed by message) and `assembly.json` (the layout). The Editor never edits or records Human messages. Each of its records covers only the Performer message it released. The coordinator places the Human messages and verifies their wording and position. Every live assessment and every Owner reading of L uses the combined edition.
 
 The Human turns in the replay are fixed, because they answered the raw text, not the edited text. The Reviewer therefore checks one thing for each released message: would it still have afforded the participant’s next recorded turn, and does it change what the participant could know, do or decide relative to the raw message? That is the experiment’s measure of knowledge drift.
 
@@ -107,8 +127,11 @@ runs/<source>/<arm>/
   room-manifest.json   staged files and digests, session ids, settings, timestamps
   opening-message.md   exact text sent
   response.md          exact final answer(s), in order; live: one section per released message
-  edition.md           extracted edition (live: released messages concatenated in order)
-  edition-record.json  extracted record(s)
+  edition.md           extracted edition (live: the assembled combined edition)
+  edition-record.json  extracted record (live: per-message records keyed by message id)
+  released/            live only: mNN.md, mNN.json, mNN.note.md as released
+  assembly.json        live only: layout of Human and released Performer messages
+  verification.json    output of tools/verify.py for this edition
   editorial-note.md    extracted note(s)
   session.json         exact inputs and visible messages, verified against the native session
 runs/<source>/E2/publisher/  the same files for the Publisher session, decisions and any revision
@@ -119,17 +142,30 @@ reading/                     Owner reading copies, blind key and notes
 
 ## Verification before review
 
-Before the Reviewer sees anything, the Coordinator runs and records four checks for each edition. The results go to the Reviewer as facts, not as judgements.
+Before the Reviewer sees anything, the Coordinator runs [`tools/verify.py`](tools/verify.py) on each edition and stores the output as `verification.json`. The results go to the Reviewer as facts, not as judgements. `python -I tools/verify.py selftest` exercises every check on synthetic editions built from the corpus, and it passes at freezing.
+
+**Captured** (`check-captured`: E1, E2 draft, E2 revised):
 
 - **Reconstruction.** Joining the record’s passages reproduces `edition.md`.
-- **Span check.** Each cited `span` occurs in the named message.
-- **Coverage.** Each message’s text is fully accounted for by its spans and omissions.
-- **Human words.** Every Human message’s words occur exactly in the edition.
+- **Spans.** Each cited `span` and each omission occurs in the named message. A bridging passage cites no source.
+- **Coverage.** Every message is accounted for by spans, omissions or `extent.excluded`.
+- **Extent.** An extent decision excludes a run of whole messages that continues to the end of the record. That run starts after the authored close, and any operational messages within it may be listed under omissions instead.
+- **Human turns.** Each Human message gets a status:
+  - `verbatim`: its words occur exactly in the edition, with only the setting changed;
+  - `excluded-by-declared-extent`: it is a dramatic turn after the close, listed in `extent.excluded` and flagged;
+  - `omitted-as-operational`: it is an operational turn, listed with `kind: "operational"`;
+  - any other result fails, for example a dramatic turn trimmed, reworded, omitted, or excluded without a flag.
+
+**Live** (`check-live`, run on the assembled directory):
+
+- **Assembly.** `edition.md` equals the assembled blocks. The layout follows source order.
+- **Human turns.** Each Human message’s block is exactly the house setting of its text, unchanged. It sits after the Performer message before it and before the Performer message after it.
+- **Performer records.** For each released message: reconstruction, spans from that message only, coverage, a record naming that message, and no `extent`.
 
 ## Review
 
-One fresh Reviewer session per source assesses all of that source’s editions together, using the [assessment form](assessment.md). E1, E2-final and C, if run, are presented under random labels, and the Coordinator keeps the key outside the Reviewer’s room. The live replay is recognisable from its format and is labelled L. The Reviewer also receives the raw source, the authored material, the catalogue and the verification results.
+One fresh Reviewer session per source assesses all of that source’s editions together, using the [assessment form](assessment.md). E1 and E2-final are presented under random labels, and the Coordinator keeps the key outside the Reviewer’s room. The live replay is recognisable from its format and is labelled L. The Reviewer also receives the raw source, the authored material, the catalogue, `human-turns.json` and the verification results.
 
 ## Owner reading
 
-For each source, the Owner reads R, M, E1 and E2-final under random labels A–D, in a different order each time. Reading L, and the E2 draft before the Publisher’s return, is optional. The Owner records the felt experience of each reading separately, before seeing any Reviewer assessment. The Coordinator generates the labels at execution and records the key in `reading/` after the Owner’s notes are lodged.
+For each source, the Owner reads R, M, E1 and E2-final under random labels A–D, in a different order each time. Reading L (the assembled combined edition), and the E2 draft before the Publisher’s return, is optional. The Owner records the felt experience of each reading separately, before seeing any Reviewer assessment. The Coordinator generates the labels at execution and records the key in `reading/` after the Owner’s notes are lodged.

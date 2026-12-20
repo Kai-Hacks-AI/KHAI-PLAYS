@@ -3,11 +3,11 @@
   "fixtureRevision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
   "algorithm": "sha256",
   "files": {
-    "assessment.md": "e9feee6f6428f0b2c1e51f0f7b77862d182e25430b9f3616f63b776219cccd34",
-    "catalogue.md": "9ef54c25eb84aa316a2050070e44877118d58767db496aec187c2e2b69a66f54",
-    "commissions/captured.md": "80a02daca3e51d4f8c231b4c489a947a351e75fdfe6e28b96104d21b10e4579a",
-    "commissions/live.md": "f72aff93483a599a50575382f286eac232144f431a2a2718e8e8817995db5944",
-    "commissions/README.md": "82dbbe3758df4f6a6dbda3ce4d703ed50fe6ceb4984acd808f122dab1c0843e6",
+    "assessment.md": "14df4d4f693e0272cd74698164d17faad4feaf09cfe84a53b68314bac6ee45f7",
+    "catalogue.md": "a356530d2e4b2fa56bda5c00d76fe08f38f33e97c3dee1666c1d9ae6f7cb3a44",
+    "commissions/captured.md": "73260ab3c125010cdf84a8794d6363f173029598cb93ddbb3f82c8cad59ad565",
+    "commissions/live.md": "cf3825994eafb791e999ab6b48f44f8c6fe8cefbd92382242a7ad56cee2069d7",
+    "commissions/README.md": "0dc38694c8295ad6d6da448437dc523fe9ec1449ded08af7a033b07662df3c00",
     "corpus/i-g/promptbook.md": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
     "corpus/i-g/source.json": "b5c5951af11e0e62cb15ed6daff6ca579d134037abb6fb8a2bbfbb0ff6d4d0ef",
     "corpus/i-g/source.md": "a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b",
@@ -30,13 +30,15 @@
     "corpus/prepare.py": "00de4fe55b8a91e6056d282c79b131b739a7d9b21d57c4b41063cc4db29f696b",
     "guidance/editor-guidance.md": "736b26038a5c50171592c7d8a7ae5a0b68916282a6a6e27dd3d11fc5e2229e7a",
     "guidance/README.md": "7255a2a5fac75a8aee05ffc7ae80ba219a9ede7d1e5404ba3b307789d87e465e",
-    "messages/calibration.md": "48f590483c07e56015dc0f950ee0cb956348fc569ba34d6fb6f8c8a96e061407",
-    "messages/edition-record-format.md": "0db404d1c3a2c51f2f49c7a8e169174a978a99e68bea7862361a8a4de6db9214",
+    "human-turns.json": "078a53537aefc8cb8f8b6d04c33c55b49e1442e722316c015e8215208f0684e9",
+    "messages/calibration.md": "6ddae367a2421afe7c4f8892ba7e579f2d035b9561a636a849566729fa14b62a",
+    "messages/edition-record-format.md": "fea25ee284d46abb85e796c1f55c0fd0390e3f3492fe919d00450748adc61c17",
     "messages/editor-captured-guided.md": "8c550356fd6de841d3f0f29a21f600aa88cf24cc811ad85d84b09930ed2ec395",
     "messages/editor-captured.md": "ed0c1f2c0c8268aa059aa36edebe2efd5a12734ae83b0223abf3ed8b45d0b5a5",
     "messages/editor-live.md": "ff291bb646e522f4db1d857ab948cb277ec3abdd496d21f716e4b50d35e1e80f",
     "messages/publisher-review.md": "f0508819660fb634af900908e8dbd36ec7eb8572117e96276dee8105fdb7fe58",
-    "protocol.md": "22077f58d4322950614d7e52c6cde568eace4cccdda36a53d68609fe4c0e5948",
-    "README.md": "b6f339d15b499f31f89c1471873ec4e2afa788f88a5529e80675e6ecda2c96f6"
+    "protocol.md": "fb7f2dfedf7afd83fa3dcb200a3f769ccde03b06f91c172da311a3f6cd7aabaa",
+    "README.md": "fa0ca6471957c18774856e7b9d148aa3503a7ad833ef79eab2a8e4a578f041b9",
+    "tools/verify.py": "cbb3f6709e10f1276db354d7ef53109e387c3bf461e6eca7a021977fc3e87d99"
   }
 }
