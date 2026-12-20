@@ -6,12 +6,12 @@ process.exitCode = run({
   command: 'verify-edition',
   purpose: 'report deterministic facts about an edition against its raw source: reconstruction, spans, coverage, extent and Human turns',
   usage: [
-    'node scripts/verify-edition.ts captured --source <source.json> --turns <human-turns.json> --edition <edition.md> --record <edition-record.json>',
+    'node scripts/verify-edition.ts captured --source <source.json> --turns <human-turns.json> --edition <edition.md> --record <edition-record.json> [--human-rendering permitted|not-permitted]',
     'node scripts/verify-edition.ts live --source <source.json> --assembled <folder from assemble-live>',
   ],
 }, {
   source: { type: 'string' }, turns: { type: 'string' }, edition: { type: 'string' },
-  record: { type: 'string' }, assembled: { type: 'string' },
+  record: { type: 'string' }, assembled: { type: 'string' }, 'human-rendering': { type: 'string' },
 }, (values, positionals) => {
   const target = positionals[0];
   const source = readSource(required(values, 'source'));
@@ -21,7 +21,9 @@ process.exitCode = run({
     if (!plan) throw new MissingEvidence(`The Human turn classification has no entry for ${source.source}.`);
     const edition = readText(required(values, 'edition'));
     const record = readJson<CapturedRecord>(required(values, 'record'));
-    return reportChecks(checkCaptured(source, plan, edition, record));
+    const rendering = values['human-rendering'] ?? 'not-permitted';
+    if (rendering !== 'permitted' && rendering !== 'not-permitted') throw new UsageError('--human-rendering is permitted or not-permitted, as the commission records.');
+    return reportChecks(checkCaptured(source, plan, edition, record, { humanRendering: rendering === 'permitted' }));
   }
   if (target === 'live') {
     const folder = required(values, 'assembled');

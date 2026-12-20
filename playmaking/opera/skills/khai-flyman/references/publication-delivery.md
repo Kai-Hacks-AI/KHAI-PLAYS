@@ -7,7 +7,7 @@ The Flyman delivers four technical capabilities. Each takes its inputs by path a
 | Source preparation | Derives each raw Performance from a committed archive record. Writes the exact messages, a neutral rendering, the Performer’s exact opening Promptbook and a manifest of digests. Can check frozen sources against a fresh derivation. | Change the archive, or read the working tree instead of Git |
 | Mechanical rendering | Applies a Publisher policy that drops messages by runtime phase or archival section. Renders the rest in the house setting. | Edit anything inside a message |
 | Live assembly | Places each unchanged Human message between the Performer messages that a live Editor released, in source order | Edit or record Human messages |
-| Edition verification | Reports reconstruction, spans, coverage, extent and Human turn facts for a captured or live edition | Judge artistic quality, immersion or overreach |
+| Edition verification | Reports reconstruction, spans, coverage, extent and Human turn facts for a captured or live edition | Judge artistic quality, immersion, overreach or whether a rendered action is faithful |
 
 ## Inputs
 
@@ -35,9 +35,9 @@ All record paths are relative to the repository root. In a transcript, a message
 
 The Publisher, or a Workshop acting under the Publisher, owns this classification. The Flyman only applies it.
 
-**Edition record.** The format the commission attaches:
+**Edition record.** Technical traceability, not an artistic text. A passage is a unit of accounting, not of correspondence: one passage may draw on many messages, in any order, and the work need not follow the source's turns or wording. The format the commission attaches:
 
-- `passages`, each with `edition`, `treatment` and the source spans it comes `from`;
+- `passages`, each with `edition`, `treatment` and the source spans it comes `from`. A passage that sets speaker labels names them in `labels`, each as written without its bold marks or closing colon or full stop. A `rendered` Human passage may list in `speech` any spoken words of its spans that are not in quotation marks;
 - `extent`, with `decision` and the whole messages it `excluded`;
 - `omissions`, each with an exact `span` and a `kind` of `operational` or `editorial`;
 - `flags`.
@@ -54,14 +54,21 @@ A labelled blockquote with the wording untouched:
 
 ## Verification facts
 
+Every fact is mechanical. A PASS is not evidence of semantic fidelity or artistic quality.
+
 **Captured:**
 
 - **Reconstruction.** Joining the passages, with a blank line between them, reproduces the edition.
-- **Spans.** Every cited span and every omission occurs in its message. A bridging passage cites nothing.
+- **Spans.** Every cited span and every omission is non-empty and occurs in its message. A bridging passage cites nothing.
 - **Coverage.** Every message is accounted for by spans, omissions or the extent.
 - **Extent.** The extent excludes whole messages from after the authored close through to the end of the record. Operational messages may be listed under omissions instead.
-- **Human turns.** Wording is checked against the attributed source spans, setting aside only the setting (speaker labels, emphasis, quote and heading marks, line breaks and spacing). Every passage that cites a Human message must be `kept`, and its whole wording must equal the wording of its cited spans in the order cited, so it can add nothing. Taken in passage order, the message’s spans must reproduce its whole wording, so nothing is reordered or left out. A cited message may not also be listed under omissions. Words found elsewhere in the edition do not count. A speaker label is a bold run of at most 40 characters without sentence punctuation at the start of a line. Either text follows it on the same line, or it stands alone and ends in a colon. Any other bold run is wording. Each Human turn gets one of these statuses:
+- **Human turns.** Only the passages that cite a Human message count; words found elsewhere in the edition do not. Taken in passage order, the message's spans must reproduce its whole wording, so nothing is reordered or left out, and a cited message may not also be listed under omissions or excluded by the extent. Each citing passage is either:
+  - `kept`: its whole wording equals the wording of its cited spans in the order cited, so it adds nothing. Only the setting is set aside: speaker labels, emphasis, blockquote and heading marks, line breaks and spacing;
+  - `rendered`: allowed only where the commission records the Human's agreement. Protected speech belongs to the message, not the passage. That is every quoted run in the whole message, and every declared `speech` string it contains, at each occurrence. Each must stand whole and verbatim, as whole words, inside one of the passages that cite the message, in source order. Each occurrence in a passage serves one utterance only. A quotation split over two passages therefore fails, because it cannot be checked whole. A `speech` entry must be a string containing a letter or digit, and one that is not fails. A quotation opened by “ or " closes at the next ” or "; quotation marks pair in order, so speech that nests quotes must be declared. Nothing else about the rendering is checked: its fidelity is reported as a matter for judgement.
+
+  Speaker labels are never inferred. Only the house label and the labels a passage declares are setting, at the start of a line as `**Name**`, `**Name:**`, `**Name.**`, `**Name**:` or `Name:`, or alone as the first line of the passage. Any other bold run is wording. The declared labels are reported with each turn, because a declaration is trusted and the Publisher reviews it. Each Human turn gets one of these statuses:
   - `verbatim`;
+  - `rendered`, which passes mechanically and still needs judgement;
   - `excluded-by-declared-extent`, for a dramatic turn after the close that is listed in the extent and flagged;
   - `omitted-as-operational`;
   - anything else is a failure.
@@ -80,10 +87,10 @@ Run the commands from this Skill’s directory with Node.js 24 or later, after `
 node scripts/prepare-sources.ts --config <sources.json> --out <corpus folder> [--check]
 node scripts/render-mechanical.ts --source <source.json> --title <title> --out <edition.md> [--drop-phase <phase>]... [--drop-section <section>]...
 node scripts/assemble-live.ts --source <source.json> --released <folder of mNN.md and mNN.json> --out <folder>
-node scripts/verify-edition.ts captured --source <source.json> --turns <classification.json> --edition <edition.md> --record <record.json>
+node scripts/verify-edition.ts captured --source <source.json> --turns <classification.json> --edition <edition.md> --record <record.json> [--human-rendering permitted|not-permitted]
 node scripts/verify-edition.ts live --source <source.json> --assembled <folder from assemble-live>
 ```
 
-`prepare-sources --check` writes nothing. It fails if any frozen file differs from its derivation.
+`--human-rendering` states the agreement the commission records; without it, a `rendered` Human passage fails. `prepare-sources --check` writes nothing. It fails if any frozen file differs from its derivation.
 
 Run `npm test` for the tests and `npm run typecheck` for strict TypeScript checking. To check a frozen corpus, also set `FLYMAN_CORPUS` to the folder that holds its `sources.json` and `FLYMAN_HUMAN_TURNS` to its classification. That adds a byte-identical regeneration test and the per-source verification cases.
