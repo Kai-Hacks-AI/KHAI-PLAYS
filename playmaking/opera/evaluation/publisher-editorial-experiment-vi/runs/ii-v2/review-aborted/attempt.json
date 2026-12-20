@@ -1,0 +1,20 @@
+{
+  "status": "aborted by the coordinator before any assessment",
+  "reason": "Coordinator staging error: the Publisher-round files (publisher-round/), which reveal which blind label went through E2·P, were placed in the room before the blind assessment instead of after it. The coordinator stopped the session about a minute after launch and re-ran the Reviewer in a fresh room with the corrected staging. No assessment had been produced.",
+  "thread": "01a29318-add6-7783-bd88-e14d910a0394",
+  "nativeSession": "~/.codex/sessions/2026/12/20/rollout-2026-12-20T11-56-37-01a29318-add6-7783-bd88-e14d910a0394.jsonl",
+  "startedAt": "2026-12-20T10:56:38.815Z",
+  "lastEventAt": "2026-12-20T10:57:08.862Z",
+  "publisherRoundNamesSeen": true,
+  "toolCalls": [
+    "text(await tools.exec_command({cmd:\"rg --files\"}))\n",
+    "const r=await Promise.allSettled([\"Get-Content assessment.md, catalogue.md, human-turns.json, commissions/captured.md, commissions/live.md\",\"Get-Content experiment-vi.md\",\"Get-Item raw-performance.md, source.json, promptbook.md, play/*, editions/*/* | Select-Object Name,Length\"].map(cmd=>tools.exec_command({cmd,max_output_tokens:14000})));r.forEach(x=>text(x.value.output))\n",
+    "const r=await Promise.allSettled([\"Get-Content -Encoding utf8 raw-performance.md,source.json,promptbook.md,commissions/captured.md\",\"Get-ChildItem editions -Recurse -Include edition.md,editorial-note*,verification.json,human-wording.md | ForEach-Object { $_.FullName; Get-Content -Encoding utf8 $_ }\",\"Get-Content -Encoding utf8 play/*.md\"].map(cmd=>tools.exec_command({cmd,max_output_tokens:13000})));r.forEach(x=>text(x.value.output))\n"
+  ],
+  "assistantMessages": [
+    {
+      "phase": "commentary",
+      "text": "I’ll read the assessment form and room files, then assess U, V, and L against their commissions using R and M as baselines."
+    }
+  ]
+}

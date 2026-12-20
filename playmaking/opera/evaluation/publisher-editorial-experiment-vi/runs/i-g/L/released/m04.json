@@ -1,0 +1,27 @@
+{
+  "source": "A Name on the Door",
+  "target": "live",
+  "message": "m04",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "The ghost saw him write **IONA** and rub it out. Len’s reason is still his to give.\n\nThe memory leaves a question hanging beside the slate. When he wrote her name, was he asking her to stay, or had he already counted on her?",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m04",
+          "span": "The ghost saw him write **IONA** and rub it out. Len’s reason is still his to give. The memory leaves a question hanging beside the slate. When he wrote her name, was he asking her to stay, or had he already counted on her?"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m04",
+      "span": "The ghost saw him write **IONA** and rub it out.",
+      "concern": "The opening showed the ghost the chalk catching, the name and its erasure. Saying the ghost saw Len write the name makes that glimpse more explicit and may extend what the ghost witnessed.",
+      "treatment": "Kept the Performer’s wording and flagged the possible shift in what the ghost witnessed."
+    }
+  ]
+}

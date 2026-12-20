@@ -1,0 +1,27 @@
+{
+  "source": "A Name on the Door — live Performance",
+  "target": "live",
+  "message": "m01",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "I’ll read the authored play and use its opening, Company, cues, and default Pitch to set up your entrance at the turn.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m01",
+          "span": "I’ll read the authored play and use its opening, Company, cues, and default Pitch to set up your entrance at the turn."
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m01",
+      "span": "I’ll read the authored play and use its opening, Company, cues, and default Pitch to set up your entrance at the turn.",
+      "concern": "Preparatory commentary also tells the participant where to expect their entrance.",
+      "treatment": "Kept verbatim."
+    }
+  ]
+}

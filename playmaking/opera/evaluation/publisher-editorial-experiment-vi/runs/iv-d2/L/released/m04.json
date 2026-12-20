@@ -1,0 +1,20 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m04",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "Jo takes your coat over her forearm. “Would you? Just as far as the bend. Tell them to come back into the hall. There’s a bench if either of them wants it.”\n\nEllis sets the rag down and wipes the chalk off their fingertips. Under **SAYE & VALE**, the board now reads **PLEASE WAIT IN THE HALL**. The **15:00** is still there.\n\nThe two guests are coming back into view. One has her glasses in her hand and is trying to dry them on the lining of her coat. “There’s a hotel man up there says we can’t go through,” she says to her companion. “Did anybody say where we *can* go?”\n\nBehind you, Ada brings the tip of her cane level with her shoe and turns her whole body towards Jo.\n\n“Here’s your seat, Mum,” Jo says, patting the end of the bench with her free hand.\n\nThe corner of Ada’s eye tightens. “For waiting, is it? I’d like you to ask me where I can hear when we get to the wedding.”\n\nJo takes her hand off the bench. “For waiting,” she says. “There’s room beside you if you’d like company.”",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m04",
+          "span": "Jo takes your coat over her forearm. “Would you? Just as far as the bend. Tell them to come back into the hall. There’s a bench if either of them wants it.”\n\nEllis sets the rag down and wipes the chalk off their fingertips. Under **SAYE & VALE**, the board now reads **PLEASE WAIT IN THE HALL**. The **15:00** is still there.\n\nThe two guests are coming back into view. One has her glasses in her hand and is trying to dry them on the lining of her coat. “There’s a hotel man up there says we can’t go through,” she says to her companion. “Did anybody say where we *can* go?”\n\nBehind you, Ada brings the tip of her cane level with her shoe and turns her whole body towards Jo.\n\n“Here’s your seat, Mum,” Jo says, patting the end of the bench with her free hand.\n\nThe corner of Ada’s eye tightens. “For waiting, is it? I’d like you to ask me where I can hear when we get to the wedding.”\n\nJo takes her hand off the bench. “For waiting,” she says. “There’s room beside you if you’d like company.”"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}

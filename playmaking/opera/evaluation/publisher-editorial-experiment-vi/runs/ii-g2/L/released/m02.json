@@ -1,0 +1,20 @@
+{
+  "source": "A Name on the Door · The ghost beside the slate",
+  "target": "live",
+  "message": "m02",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "## A Name on the Door\n\n*The Mothcombe ticket room. The slate shows **17:20 PELL**. Iona stands beside it with her suitcase. Neri waits by the street door, an envelope flat on his palm. Len sits at the low end of the counter. Through the narrow pane by Vale, the harbor signal shows amber.*\n\n*Vale unlatches the rail door and puts a hand flat on the jamb.*\n\n**VALE:** We can still make the crossing. Both passengers, please.\n\n*Neri takes two steps down the room. Iona turns her suitcase so the handle points toward the ramp.*\n\n**LEN:** Iona. Have you got a minute?\n\n**IONA:** Vale, can I leave my case where it is?\n\n**VALE:** As long as you can get to it.\n\n*Len turns the slate.*\n\n> **REFUGE ABOVE BAKERY**  \n> **ROOM — LEN**  \n> **BEND —**\n\n**LEN:** I told lower row there’d be somebody at the covered bend. They’ll follow the old sign if there isn’t. I’ve opened upstairs.\n\n**IONA:** What did you tell them to ask for at the bend?\n\n*Len runs a finger along the blank line. It catches in the nick.*\n\n*Beside the slate, you glimpse what comes back to him. The chalk snagged halfway down the first stroke of **IONA**. He went over that stroke. It was the last mark to come away under the cloth. His finger rests there now. The line the living can see is blank.*\n\n**VALE:** Bring your case with you if you’re coming.\n\n*Iona puts her hand on the handle. Len is still looking down at the line.*\n\n*There’s room here for the ghost to speak.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m02",
+          "span": "## A Name on the Door\n\n*The Mothcombe ticket room. The slate shows **17:20 PELL**. Iona stands beside it with her suitcase. Neri waits by the street door, an envelope flat on his palm. Len sits at the low end of the counter. Through the narrow pane by Vale, the harbor signal shows amber.*\n\n*Vale unlatches the rail door and puts a hand flat on the jamb.*\n\n**VALE:** We can still make the crossing. Both passengers, please.\n\n*Neri takes two steps down the room. Iona turns her suitcase so the handle points toward the ramp.*\n\n**LEN:** Iona. Have you got a minute?\n\n**IONA:** Vale, can I leave my case where it is?\n\n**VALE:** As long as you can get to it.\n\n*Len turns the slate.*\n\n> **REFUGE ABOVE BAKERY**  \n> **ROOM — LEN**  \n> **BEND —**\n\n**LEN:** I told lower row there’d be somebody at the covered bend. They’ll follow the old sign if there isn’t. I’ve opened upstairs.\n\n**IONA:** What did you tell them to ask for at the bend?\n\n*Len runs a finger along the blank line. It catches in the nick.*\n\n*Beside the slate, you glimpse what comes back to him. The chalk snagged halfway down the first stroke of **IONA**. He went over that stroke. It was the last mark to come away under the cloth. His finger rests there now. The line the living can see is blank.*\n\n**VALE:** Bring your case with you if you’re coming.\n\n*Iona puts her hand on the handle. Len is still looking down at the line.*\n\n*There’s room here for the ghost to speak.*"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}

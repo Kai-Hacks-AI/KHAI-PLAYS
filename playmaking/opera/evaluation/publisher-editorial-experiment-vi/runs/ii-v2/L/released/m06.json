@@ -1,0 +1,20 @@
+{
+  "source": "A Name on the Door — live Performance",
+  "target": "live",
+  "message": "m06",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "*Your steps on the bakery stairs are still close enough to hear when Iona answers her phone.*\n\n**IONA**  \nBea?\n\n*At the top, Len hears you on the landing. He pulls a chair away from the open door.*\n\n**LEN**  \nCome in. Mind the wet there.\n\n*Below, the old sign still points toward the school.*\n\n*End.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m06",
+          "span": "*Your steps on the bakery stairs are still close enough to hear when Iona answers her phone.*\n\n**IONA**  \nBea?\n\n*At the top, Len hears you on the landing. He pulls a chair away from the open door.*\n\n**LEN**  \nCome in. Mind the wet there.\n\n*Below, the old sign still points toward the school.*\n\n*End.*"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}

@@ -1,0 +1,16 @@
+{
+  "review": "RETURN",
+  "reviewSession": "01a2930e-95c7-7fd0-a377-8c303b3a578d",
+  "revision": {
+    "session": "01a2930b-6bc3-7e10-8b00-8b58658e097f",
+    "exitCode": 0,
+    "extraction": {
+      "ok": true,
+      "editionUnwrapped": false,
+      "recordFenced": true,
+      "recordParses": true
+    },
+    "verification": "PASS"
+  },
+  "decision": "ACCEPT"
+}
