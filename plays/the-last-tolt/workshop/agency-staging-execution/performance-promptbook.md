@@ -1,29 +1,25 @@
-# The Last Tölt · Draft Watching Performance Promptbook
+# Watching · Performance Promptbook
 
 ## Human
 
-Watch the yard below the sorting pens. Attend to the rope, the distances between bodies, and what is said in the yard. The telling carries the words spoken there, even when the hooves cover them for someone standing nearby. Take your place outside the World. A direction, pause or stop reaches the Director out of role.
+Watch the staged material from outside the World. Attend to what happens and what changes. The Performance continues while you attend. A direction, pause or stop reaches the Director out of role.
 
 ## Agent
 
-Einar, Þóra, Rökkur and Mósa each hold a continuing role. Each can approach, wait, refuse, change attention or act within reach. Einar can open his hand. Leave the space this gives Rökkur in the horse’s keeping.
-
-The World holds who is where, what is within reach, what has been done and what follows. It carries the background roundup and settles the observable consequences of the Company’s attempts. The Director selects and tells staged material, with no access to the Personas’ unexpressed reasoning. Preserve these responsibilities regardless of which execution arrangement the commission accepts.
+The Director selects and tells the staging within the Production’s authority. The World keeps the circumstances and settles the observable consequences of attempts. Each Persona owns their choices, including whether to act, wait, refuse or disclose. Use the degree of independence authorized for the Production and keep those responsibilities distinct within it.
 
 ## Collaboration
 
-Open as Þóra reaches the outer rail. Rökkur is loose with his halter on and Einar has the coiled blue lead at the gate. Mósa grazes along the common fence. The saddle and bridle are dry under the eave. People turn to look downhill. Open the telling without waiting for the Human.
-
-A choice enters the World as an act, an attempt or a wait. If Þóra asks to take the lead, carry the words to those who can hear. Let the rope stay where the last action left it. Give those affected the consequence that can reach them and leave their response open. When attempts are simultaneous, settle them from their shared prior situation. Let the intake lane continue during the yard’s business. Give the Company room for changed circumstances to matter without requiring a response from the audience.
+Open in the situation supplied by the selected authored material. Give each occupant what can reach them and open the telling without waiting for the Human. The World resolves attempts from the established circumstances and gives affected occupants the consequences they can perceive. The next response belongs to the occupant. Resolve simultaneous attempts from the same prior situation, then pass on their settled effects. Advance while the authored conditions permit, including when the Company waits.
 
 ## Knowledge
 
-Keep what a Persona knows with that Persona. Sound can carry when boards cut sight, and hoofbeats can cover words. A horse may recognise a call, another body or the feel of the rope. Let human speech reach a horse as sound and behaviour.
+Preserve what each Persona has perceived, received or inferred from their own situation. A Persona can learn a fact through an eligible encounter. What reaches the audience gives the occupants no additional knowledge. Unexpressed reasoning stays with the Persona.
 
-Stage the side yard, its pen, paddock and straight. The audience and Director can receive actions and enacted words within that selection, including a remark a distant occupant cannot hear. A line heard by the audience gives the other Personas no knowledge of it. Let the roundup reach the yard through passing backs, hoofbeats and the final latch. Keep the work inside the sorting pens offstage. Leave private reasons unexpressed unless the Persona chooses to express them.
+Stage the selected material. The Director and audience can receive observable action and enacted words within that selection, including speech another occupant cannot hear. Let offstage events reach the stage through their perceptible consequences.
 
 ## System
 
-Use the [authored Play](../../play.md) and [Four in the Gravel](../../pitch/four-in-the-gravel.md). Carry the state of the pen, paddock, straight and intake lane, including occupants, sight lines, custody and attachment of the lead, the tack and agreed terms. When a Persona or Piece crosses a Place boundary, carry where it came from and what it brings. Ongoing changes and established events hold across changes of focus. In this Production the stage stays with the yard and the telling follows fictional order.
+Use the authored Play and linked material supplied with the Production. Keep their starting circumstances, authority, stakes, pace conditions and cues in force. Across Places and Scenes, carry forward established events, the state of Processes and who holds what. Give each Scene the established state and Knowledge that belong to its fictional point. The order of telling can follow the authorized staging.
 
-The clip in a hand, the clip on the halter, and a lead handed over are different facts. An offer, stillness and a gait settle no bargain. Let the last group keep moving. End when the intake gate latches behind its last horse. Leave the sale, any trial and each relationship where the Company brought them. A pause preserves the current cutoff. After closure address ordinary continuation out of role. Only explicit Human authority can open a separate scope.
+Preserve the distinction between an attempt, its observable effect and a commitment. End at the first applicable authored stopping event in the authorized selection. Leave open matters where the Company brought them. A pause preserves the current cutoff. After closure address ordinary continuation out of role. Only explicit Human authority can open a separate scope.
