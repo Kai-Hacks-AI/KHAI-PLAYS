@@ -4,11 +4,18 @@
 // the committed transcript byte for byte.
 //   node extract-window-map.ts --promptbook <released performance-promptbook.md>   write corpus/wm
 //   node extract-window-map.ts --check                                              re-derive and compare, write nothing
+// With KHAI_VII_FLYMAN set, the Flyman code is loaded from that folder.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { Git, number, renderRaw, sha256, type Draft, type Source } from '../../../skills/khai-flyman/scripts/archive.ts';
+import type { Draft, Source } from '../../../skills/khai-flyman/scripts/archive.ts';
+
+// The coordinator runs this with KHAI_VII_FLYMAN set to its digest-verified copy of the Flyman at #93, so the derivation
+// it checks uses the pinned Flyman code, not the working tree.
+const FLYMAN = process.env.KHAI_VII_FLYMAN ?? join(import.meta.dirname, '..', '..', '..', 'skills', 'khai-flyman');
+const { Git, number, renderRaw, sha256 } = await import(pathToFileURL(join(FLYMAN, 'scripts', 'archive.ts')).href) as typeof import('../../../skills/khai-flyman/scripts/archive.ts');
 
 const REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const X = 'playmaking/opera/evaluation/artistic-transformation-experiment-vii';
