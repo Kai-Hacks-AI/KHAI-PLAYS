@@ -469,9 +469,10 @@ async function reviewer(source: string) {
     .map(name => `## ${name.replace('.note.md', '')}\n\n${readFileSync(join(l, 'released', name), 'utf8').trim()}\n`).join('\n');
   room.produced('editions/L/editorial-notes.md', notes, `runs/${source}/L/released/*.note.md`);
   const opening = frozenReviewerMessage(source);
-  const second = reviewerPublisherMessage(source, key, room);
   log(source, 'review', 'start', room.dir);
   const first = await codex(room.dir, ['--json', '--skip-git-repo-check', '-'], opening, `${source}-review-0`);
+  // The Publisher round reveals which blind label is E2, so it enters the room only after the blind assessment.
+  const second = reviewerPublisherMessage(source, key, room);
   const then = await codex(room.dir, ['resume', '--json', '--skip-git-repo-check', first.thread!, '-'], second, `${source}-review-publisher`);
   write(join(dir, 'opening-message.md'), opening);
   write(join(dir, 'publisher-round-message.md'), second);

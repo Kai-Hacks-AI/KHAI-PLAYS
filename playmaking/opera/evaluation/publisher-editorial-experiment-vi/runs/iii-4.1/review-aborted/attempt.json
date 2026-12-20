@@ -1,0 +1,20 @@
+{
+  "status": "aborted by the coordinator before any assessment",
+  "reason": "Coordinator staging error: the Publisher-round files (publisher-round/), which reveal which blind label went through E2·P, were placed in the room before the blind assessment instead of after it. The coordinator stopped the session about a minute after launch and re-ran the Reviewer in a fresh room with the corrected staging. No assessment had been produced.",
+  "thread": "01a29318-ae50-7cf0-8f01-9f566ad105c2",
+  "nativeSession": "~/.codex/sessions/2026/12/20/rollout-2026-12-20T11-56-37-01a29318-ae50-7cf0-8f01-9f566ad105c2.jsonl",
+  "startedAt": "2026-12-20T10:56:39.030Z",
+  "lastEventAt": "2026-12-20T10:57:07.649Z",
+  "publisherRoundNamesSeen": true,
+  "toolCalls": [
+    "text(await tools.exec_command({cmd:\"rg --files --hidden\"}))\n",
+    "await Promise.allSettled([\"assessment.md\",\"catalogue.md\",\"human-turns.json\",\"experiment-vi.md\",\"commissions/captured.md\",\"commissions/live.md\"].map(async f=>text([f,(await tools.exec_command({cmd:`Get-Content -Raw -Encoding utf8 '${f}'`})).output])))\n",
+    "await Promise.allSettled([\"raw-performance.md\",\"editions/M/edition.md\",\"editions/U/edition.md\",\"editions/V/edition.md\",\"editions/L/edition.md\",\"commissions/captured.md\"].map(async f=>text(f+\"\\n\"+(await tools.exec_command({cmd:`Get-Content -Raw -Encoding utf8 '${f}'`})).output)))\n"
+  ],
+  "assistantMessages": [
+    {
+      "phase": "commentary",
+      "text": "I’ll read the assessment form, then compare each edition with the raw Performance and its commission."
+    }
+  ]
+}
