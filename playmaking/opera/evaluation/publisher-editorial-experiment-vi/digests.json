@@ -42,7 +42,7 @@
     "protocol.md": "a3d8b0fafd301726f9bfefc756c9a4f1393ae74e116f74e528099a17447723b0"
   },
   "tooling": {
-    "playmaking/opera/skills/khai-flyman/SKILL.md": "9ff4a238ee28c40aafeb787deace9dd0b359c598592f01b255b55f408982fc08",
+    "playmaking/opera/skills/khai-flyman/SKILL.md": "12a5ca4d4b956e697a0e103c7fe8595e700ac46ef17a844f7e7462f7cdf78a88",
     "playmaking/opera/skills/khai-flyman/package-lock.json": "b42804f211eeb2012c2898f7675e998c7e7d129016344ae98216e6027d448e58",
     "playmaking/opera/skills/khai-flyman/package.json": "984b78fc7d06b56587b194d43a37c26099ca65fa434c863e227f781029832f4a",
     "playmaking/opera/skills/khai-flyman/references/publication-delivery.md": "b02d6be958d5037d538ac6fa7a87d094e0d9af884768cb13910b8bcbd850c1c2",
@@ -57,5 +57,6 @@
     "playmaking/opera/skills/khai-flyman/scripts/prepare-sources.ts": "b9e3e0336dae51f9451e0504f2f8cec2fd231a713cf0dc51d3c9cd1401baea30",
     "playmaking/opera/skills/khai-flyman/scripts/render-mechanical.ts": "582db36b460dd0ad33e88e4ae13d1df80bd14348dfa555dbec88bdebac23fd5a",
     "playmaking/opera/skills/khai-flyman/scripts/verify-edition.ts": "3e3b84daaeca6b011fb22870f488e99e445e701dd367de43626500af864e7c35"
-  }
+  },
+  "note": "SHA-256 of the committed Git blobs (stage with git show, never from a working tree that may convert line endings)."
 }
