@@ -1,6 +1,8 @@
 # Experiment VII · Artistic Transformation
 
-**Status: prepared for Owner review. No experimental session has been launched.** The proposal was merged in #96. The [preparation](preparation.md) freezes the sources and Skills, records the [decisions](decisions.md), and gives the coordinator that will run the sessions only after the Owner approves.
+**Status: halted after 2 of 12 pipelines, on a contract defect.** The proposal was merged in #96. The [preparation](preparation.md) froze the sources and Skills, recorded the [decisions](decisions.md), and gave the coordinator. Execution was authorised after the OPERA Opening (#104).
+
+Both `i-g` pipelines ran and were declined. Every delivery failed edition verification because the edition record's format is not explicit between the Editor, Publisher and Flyman. The Owner halted the experiment there. The [findings](findings.md) record what ran, preserved as executed in [`runs/i-g/`](runs/i-g). A Flyman [contract correction](../edition-record-contract/proposal.md) is proposed for Owner review, with a separately identified evaluation to follow under it.
 
 **Question.** Can the refined Editor and Publisher Skills turn a Raw Performance into a polished work that stands on its own as an artistic creation?
 
@@ -18,6 +20,7 @@ The pipeline is **Raw Material → Raw Performance → Polished Work**.
 | [sources.md](sources.md) | Three comparable sources from Experiment VI and three previously unseen Performances, with the reasons for each and for every exclusion |
 | [decisions.md](decisions.md) | D1–D5, all decided |
 | [preparation.md](preparation.md) | What is frozen, the pipeline and reading as prepared, the verification and how to launch |
+| [findings.md](findings.md) | The execution halted after `i-g`: what ran, the edition record contract defect and the deviations |
 
 ## Design in brief
 
