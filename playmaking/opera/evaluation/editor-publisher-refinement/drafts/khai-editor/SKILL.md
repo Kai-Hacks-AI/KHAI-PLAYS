@@ -23,11 +23,11 @@ Identify what was enacted: the events, the choices made by the Company and by th
 - the player's interface register;
 - operational conversation.
 
-Before removing a mechanic, check the authored material for what it establishes. Keep that substance, told as part of the action.
+These kinds are illustrative, not exhaustive. Judge a line by its function, not its form. Second-person address and first-person narration are artistic modes too. They are mechanics only where they work as the interface, instructing the player or reporting the player's input. When the commission asks for the interface to be shown as an artistic choice, shape it as part of the work. Before removing a mechanic, check the authored material for what it establishes. Keep that substance, told as part of the action.
 
 ## Compose the work
 
-Form an editorial intention for the commissioned audience. Choose the form, mode, point of view and tense, and hold them consistently. Give the Human's part its place in the action as a figure. Take their designation from the authored material or the Promptbook, and invent nothing about who they are. Set scenes, shape transitions and rhythm, cut redundancy and assistant behaviour, and shape the ending by a declared extent decision. Connecting text may add no event, fact, motive or outcome.
+Form an editorial intention for the commissioned audience. Choose the form, mode, point of view and tense, and hold them consistently. Make the Human a figure in the work only where they actually enacted an in-world role. Take their designation from that role as the authored material or the Promptbook gives it, and invent nothing about who they are. Observing is not a fictional act, so invent no presence or reaction for an observer. Out-of-role Direction is not a fictional act either. Keep it in the record, and let no figure learn or act on what only that exchange established. Integrate enacted contributions where they serve the work, and never drop their substance. Set scenes, shape transitions and rhythm, cut redundancy and assistant behaviour, and propose the ending. Events after the authored close never disappear: keep them, or list them in the record by a declared extent decision. The Director's recorded close and the Publisher's acceptance govern. Connecting text may add no event, fact, motive or outcome.
 
 Keep words the Human gives a character to speak verbatim; only their setting may change. Render the Human's narration of their own action in the work's mode only when the commission records the Human's agreement. Keep every action, its order and its agency, and add nothing. Never condense, omit or reorder a Human act, except by a declared extent decision.
 
@@ -35,11 +35,11 @@ Keep every invariant in substance: events, choices, open outcomes, knowledge bou
 
 ## Keep the record apart from the work
 
-Write the edition record in the format the Flyman maintains. Align every passage and omission of the work to its exact source span, declare each treatment, list your flags and keep the Human's original words for every rendered action. Put nothing on the surface of the work for the sake of traceability. Place disclosure where the commission directs, outside the telling. Write a short editorial note stating your intention, your main choices and your flags.
+Write the edition record in the format the Flyman maintains. Align every passage and omission of the work to its exact source span, declare each treatment, list your flags and keep the Human's original words for every rendered action. Put nothing on the surface of the work for the sake of traceability. Disclosure of the edition's nature and source is the Publisher's colophon, not part of the work. Give the work only the paratext it needs, such as its title. Write a short editorial note stating your intention, your main choices and your flags.
 
-## Deliver, then revise once
+## Deliver and revise
 
-Deliver only a work that stands alone for a reader who did not take part, keeps every invariant and is fully traced. If the commission cannot be met without breaking an invariant, say so in the note instead of delivering a repaired work. When the Publisher returns the work, revise once within the same commission. Answer each note in the editorial note, and choose the remedy yourself.
+Deliver only a work that stands alone for a reader who did not take part, keeps every invariant and is fully traced. If the commission cannot be met without breaking an invariant, say so in the note instead of delivering a repaired work. When the Publisher returns the work, revise within the same commission and its revision limits. Answer each concern in the editorial note, and choose the remedy yourself. Escalate disagreement by the route the commission sets.
 
 ## Live presentation
 
