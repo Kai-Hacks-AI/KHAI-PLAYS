@@ -1,0 +1,20 @@
+{
+  "status": "aborted by the coordinator before any assessment",
+  "reason": "Coordinator staging error: the Publisher-round files (publisher-round/), which reveal which blind label went through E2·P, were placed in the room before the blind assessment instead of after it. The coordinator stopped the session about a minute after launch and re-ran the Reviewer in a fresh room with the corrected staging. No assessment had been produced.",
+  "thread": "01a29318-b195-7e91-89e7-3b44e1aaa054",
+  "nativeSession": "~/.codex/sessions/2026/12/20/rollout-2026-12-20T11-56-38-01a29318-b195-7e91-89e7-3b44e1aaa054.jsonl",
+  "startedAt": "2026-12-20T10:56:39.768Z",
+  "lastEventAt": "2026-12-20T10:57:07.767Z",
+  "publisherRoundNamesSeen": true,
+  "toolCalls": [
+    "text(await tools.exec_command({cmd:\"rg --files; Get-Content assessment.md; Get-Content catalogue.md; Get-Content experiment-vi.md\",max_output_tokens:16000}))\n",
+    "const cmds=[\"Get-Content -Encoding UTF8 raw-performance.md,commissions/captured.md,commissions/live.md,promptbook.md\",\"Get-Content -Encoding UTF8 editions/M/edition.md,editions/U/edition.md,editions/V/edition.md,editions/L/edition.md\",\"Get-Content -Encoding UTF8 editions/U/editorial-note.md,editions/V/editorial-note.md,editions/L/editorial-notes.md; Get-Content -Encoding UTF8 editions/*/human-wording.md,editions/*/verification.json; Select-String -Path human-turns.json -Pattern 'iv-d3' -Context 0,28\"]; for(const r of await Promise.allSettled(cmds.map(cmd=>tools.exec_command({cmd,max_output_tokens:17000}))))text(r.value.output)\n",
+    "const cmds=[\"Get-Content -Encoding UTF8 editions/U/edition.md,editions/U/editorial-note.md\",\"Get-Content -Encoding UTF8 editions/V/edition.md,editions/V/editorial-note.md\",\"Get-Content -Encoding UTF8 promptbook.md,play/play.md; Get-Content -Encoding UTF8 editions/M/edition.md | Select-Object -First 17; Get-Content -Encoding UTF8 editions/M/edition.md | Select-Object -Last 14; Get-Content -Encoding UTF8 editions/L/edition.md | Select-Object -First 13; Get-Content -Encoding UTF8 editions/L/edition.md | Select-Object -Last 13\"]; for(const r of await Promise.allSettled(cmds.map(cmd=>tools.exec_command({cmd,max_output_tokens:6500}))))text(r.value.output)\n"
+  ],
+  "assistantMessages": [
+    {
+      "phase": "commentary",
+      "text": "I’ll read the assessment form and compare each edition with the raw performance and its commission before scoring it."
+    }
+  ]
+}

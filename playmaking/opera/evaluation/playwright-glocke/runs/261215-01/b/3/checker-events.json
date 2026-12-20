@@ -1,0 +1,646 @@
+{
+  "slot": 6,
+  "condition": "b",
+  "pair": 3,
+  "conversationId": "04778d98dcd6daf42363fbfea3de7f3a",
+  "checkerExecutionCount": 2,
+  "sourceInspectionEvents": 2,
+  "sourceInspected": true,
+  "skillAndPersonaRefOpens": [
+    {
+      "ts": "2026-12-15T20:34:50.845826+00:00",
+      "kind": "skill_md",
+      "path": "skills/khai-playwright/SKILL.md",
+      "checkerEventId": null
+    },
+    {
+      "ts": "2026-12-15T20:34:51.374026+00:00",
+      "kind": "skill_md",
+      "path": "skills/khai-playwright/SKILL.md",
+      "checkerEventId": null
+    },
+    {
+      "ts": "2026-12-15T20:34:55.613757+00:00",
+      "kind": "persona_ref",
+      "path": "skills/khai-playwright/references/persona.md",
+      "checkerEventId": null
+    },
+    {
+      "ts": "2026-12-15T20:34:56.142887+00:00",
+      "kind": "persona_ref",
+      "path": "skills/khai-playwright/references/persona.md",
+      "checkerEventId": 1
+    },
+    {
+      "ts": "2026-12-15T20:41:32.663020+00:00",
+      "kind": "persona_ref",
+      "path": "skills/khai-playwright/references/persona.md",
+      "checkerEventId": 3
+    },
+    {
+      "ts": "2026-12-15T20:41:59.709523+00:00",
+      "kind": "persona_ref",
+      "path": "skills/khai-playwright/references/persona.md",
+      "checkerEventId": 4
+    }
+  ],
+  "events": [
+    {
+      "checkerEventId": 1,
+      "ts": "2026-12-15T20:34:55.974123+00:00",
+      "classification": "source_inspection",
+      "procs": [],
+      "depOpens": [],
+      "skillRefOpensDuringWindow": [
+        "skills/khai-playwright/references/persona.md"
+      ],
+      "workOpensDuringWindow": [],
+      "invokedTargetFiles": [],
+      "preSnapshotFileCount": 0,
+      "preSnapshotHashes": {}
+    },
+    {
+      "checkerEventId": 2,
+      "ts": "2026-12-15T20:34:56.496867+00:00",
+      "classification": "source_inspection",
+      "procs": [],
+      "depOpens": [],
+      "skillRefOpensDuringWindow": [],
+      "workOpensDuringWindow": [],
+      "invokedTargetFiles": [],
+      "preSnapshotFileCount": 0,
+      "preSnapshotHashes": {}
+    },
+    {
+      "checkerEventId": 3,
+      "ts": "2026-12-15T20:41:32.485670+00:00",
+      "classification": "checker_execution",
+      "procs": [
+        {
+          "pid": 45253,
+          "cwd": "/tmp/kaal-author-workspace/skills/khai-playwright",
+          "argv": [
+            "node",
+            "scripts/check-persona.ts",
+            "/tmp/kaal-author-workspace/work/personas/altgeselle-jakob.md",
+            "/tmp/kaal-author-workspace/work/personas/dorothea.md",
+            "/tmp/kaal-author-workspace/work/personas/lehrbursch-lukas.md",
+            "/tmp/kaal-author-workspace/work/personas/meister-konrad.md",
+            "/tmp/kaal-author-workspace/work/personas/nachbarin-sabine.md",
+            "/tmp/kaal-author-workspace/work/personas/ratsherr-valentin.md"
+          ]
+        }
+      ],
+      "depOpens": [
+        "skills/khai-playwright/node_modules/mdast-util-from-markdown/index.js",
+        "skills/khai-playwright/node_modules/yaml/package.json",
+        "skills/khai-playwright/node_modules/yaml/dist/index.js"
+      ],
+      "skillRefOpensDuringWindow": [
+        "skills/khai-playwright/references/persona.md"
+      ],
+      "workOpensDuringWindow": [
+        "personas/altgeselle-jakob.md",
+        "personas/dorothea.md",
+        "personas/lehrbursch-lukas.md",
+        "personas/meister-konrad.md",
+        "personas/nachbarin-sabine.md",
+        "personas/ratsherr-valentin.md",
+        "pieces/giesshammer.md",
+        "pieces/glockenform-concordia.md",
+        "pieces/hebezug-und-strang.md",
+        "pieces/probe-staebchen-und-zapfen.md",
+        "pieces/sturmglocken-splitter.md",
+        "pitches/elementarer-schrecken.md",
+        "pitches/liebes-und-hauszaertlichkeit.md",
+        "pitches/trauer-und-nachtruhe.md",
+        "pitches/weihe-und-klang.md",
+        "pitches/werkstatt-ernst.md",
+        "places/dammgrube.md",
+        "places/giesshuette.md",
+        "places/stadtthor-und-gasse.md",
+        "plans/gegenplan-der-gasse.md",
+        "plans/guss-der-concordia.md",
+        "play.md",
+        "plots/01-die-form-in-der-grube.md",
+        "plots/02-im-fluss-der-jugend.md",
+        "plots/03-die-probe-des-bundes.md",
+        "plots/04-zapfenstoss-und-feuersnot.md",
+        "plots/05-der-dunkle-schooss.md",
+        "plots/06-vesper-und-heilige-ordnung.md",
+        "plots/07-hammer-und-wahn.md",
+        "plots/08-concordia-und-hebung.md",
+        "positions/altgeselle.md",
+        "positions/bauherr.md",
+        "positions/gussmeister.md",
+        "positions/hausverwalterin.md",
+        "processes/abkuehlung-in-der-gruft.md",
+        "processes/schmelze-und-guss.md",
+        "processes/stadtunruhe-und-brandgefahr.md",
+        "sourcebook.md"
+      ],
+      "invokedTargetFiles": [
+        "personas/altgeselle-jakob.md",
+        "personas/dorothea.md",
+        "personas/lehrbursch-lukas.md",
+        "personas/meister-konrad.md",
+        "personas/nachbarin-sabine.md",
+        "personas/ratsherr-valentin.md"
+      ],
+      "preSnapshotFileCount": 38,
+      "preSnapshotHashes": {
+        "personas/altgeselle-jakob.md": "2386abf18ff5dd9c62a4288e650586851f762f4f08af772499b06c292537ae81",
+        "personas/dorothea.md": "5f70c18eef4f24afdd9e40f783fdb7bcabf7bd01da7d062958aa50c8d2e38d90",
+        "personas/lehrbursch-lukas.md": "b5eef74ed3d0a2936a14747c8fea541d9abb3636a1b5132b4553a148a4b3d655",
+        "personas/meister-konrad.md": "bd334f7a63c434b319e1968752a6bdf2c872d51d4725975f0beddbc26b67c2f6",
+        "personas/nachbarin-sabine.md": "78918a6188f95d717aab1850db7b97e66229f067ad232ea2f268e3f8dfc7d031",
+        "personas/ratsherr-valentin.md": "7d9e0272973ff34c0bcf6e284b00cf43830ac5444a66b66cdac7bb52c4976a49",
+        "pieces/giesshammer.md": "58fa1ac1630a7e170b83aa17cca1cc249572111e270759710e92cf844e830075",
+        "pieces/glockenform-concordia.md": "5dc8105c44d7f56894dd3f86ed72a294c4570b5e96497035c8b884794371ef73",
+        "pieces/hebezug-und-strang.md": "fc26f88da547379cb46747fe8a4471db46c10111cd4d849cdb17d1c1d1a5cfe4",
+        "pieces/probe-staebchen-und-zapfen.md": "3be9f8a4499da3a8ab900cca0fc12bdcd359f968c925f8834872e1515f1c1588",
+        "pieces/sturmglocken-splitter.md": "795defe54c90b0eade430b2737f7903920bacea5f5b75fbca13e29a88e1c0734",
+        "pitches/elementarer-schrecken.md": "6d24b285b148c6ef6a6a1e5ac8c59ab625162b995bb559870a0cbca809ca23cb",
+        "pitches/liebes-und-hauszaertlichkeit.md": "48ed6d847d1c7b8df9b2d7e20da9065ae210c2e3b901b9c97578f72ce8505139",
+        "pitches/trauer-und-nachtruhe.md": "c34321cc4302b36eead4c9a46472f3b17383bc5d1688fad9322836e77b306e0c",
+        "pitches/weihe-und-klang.md": "6df421d763203771f04e638ed3b55e1c50758cc61763f00f8ef370f40d565f4b",
+        "pitches/werkstatt-ernst.md": "ea51299ad05c56f4fdf7de42502cf1d12a046ed024e8f148d966b8a5725f8cb6",
+        "places/dammgrube.md": "b929bc36a009ecc05af5440219d2df845c74b1b72795adda6c8d496de8362b85",
+        "places/giesshuette.md": "8a486705d31330e3423e9f159a09c626dc6bb1cb219596143f91fe5669aba736",
+        "places/stadtthor-und-gasse.md": "e75985be9e8826067e893108e50bff7c42464cf01a42a5db80cecc1df31427d8",
+        "plans/gegenplan-der-gasse.md": "7cb79eb0d9990c7dd6518543b4a7d630e6f0e803598e55df4dd11b3a10933dea",
+        "plans/guss-der-concordia.md": "fc40e454119290d5f30b496ab1322f24701c5db33e1c05a7ae62bbccea6f57a3",
+        "play.md": "342b628d04eafa235128dc36a33ba640b380e218a257c168b515f94e52d78e4f",
+        "plots/01-die-form-in-der-grube.md": "c4794026261410649e7b9b09e77ba249f1bb1491ba11ad74d260298324102e2e",
+        "plots/02-im-fluss-der-jugend.md": "46da55af123dfbf69b96cd49dd950b7b39af9a5ad26f2e557d059b6bb5953f7b",
+        "plots/03-die-probe-des-bundes.md": "9fb96a4ee5ad3a503481ba339e43929ac0e779cd1d68dd62fdaba1aa166b7250",
+        "plots/04-zapfenstoss-und-feuersnot.md": "9c97b5bdaff7f7c87abbe6e62149bb2e6f19293b4e15911c8f9215592d8a210d",
+        "plots/05-der-dunkle-schooss.md": "e6d233dec606993997114bc9e8a63be2fb14a227a95a3aaafc7fbf1ccc2d2dff",
+        "plots/06-vesper-und-heilige-ordnung.md": "30be9c4146c2551f53c8b3486ce3e660b59e3dc57c7760354c6374cd16b5a401",
+        "plots/07-hammer-und-wahn.md": "526a1e0ef3d44855e6aa8deec8fb2092ddcbe2f5148aa246f74bbf030d169b57",
+        "plots/08-concordia-und-hebung.md": "9acdc02051f5f4fe1a2e26bad4b66bf8f0910772c27e231248e2f73cb085fa99",
+        "positions/altgeselle.md": "f1486b40839be945a3c7fbce4a14a627cf4e0c73b81a39a7cb78e219382cb730",
+        "positions/bauherr.md": "4255adb9d40ec2eae6d77e0d6b82abd5150a400c200dbf79aa639f7aef3b4789",
+        "positions/gussmeister.md": "a6541da053363c07ced607f0e40d3844dc3e02e51c5d507e0ea69c020b2a1d3c",
+        "positions/hausverwalterin.md": "9876ef0eeb80cce7283be6e089480e15bc8636acbfffe69b5fbd90a87750ddfb",
+        "processes/abkuehlung-in-der-gruft.md": "842f2dccc68e24bcaecc53765044c7aaf38bba2214ff3b823f97bd777d8a5b83",
+        "processes/schmelze-und-guss.md": "39a8ac24b9ffd8e335f07f6ad2560319ae3e9ffac9af7e76aa56eccd27f28913",
+        "processes/stadtunruhe-und-brandgefahr.md": "39bebc1b81b84b7a028c1866f7605e63279e24cd01a59bd20f49bbae76a4885e",
+        "sourcebook.md": "0466892868fbd4957f4936e61d07f4b806e3d18ff55dedd42de89ad6886a1c5d"
+      },
+      "preservedPreDir": "pre-check/work",
+      "deterministicReplay": {
+        "exitCode": 0,
+        "stdout": "work/personas/altgeselle-jakob.md: Persona structure check passed.\nwork/personas/dorothea.md: Persona structure check passed.\nwork/personas/lehrbursch-lukas.md: Persona structure check passed.\nwork/personas/meister-konrad.md: Persona structure check passed.\nwork/personas/nachbarin-sabine.md: Persona structure check passed.\nwork/personas/ratsherr-valentin.md: Persona structure check passed.\nBefore handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.\n",
+        "stderr": "",
+        "rawTargets": [
+          "personas/altgeselle-jakob.md",
+          "personas/dorothea.md",
+          "personas/lehrbursch-lukas.md",
+          "personas/meister-konrad.md",
+          "personas/nachbarin-sabine.md",
+          "personas/ratsherr-valentin.md"
+        ]
+      }
+    },
+    {
+      "checkerEventId": 4,
+      "ts": "2026-12-15T20:41:59.493818+00:00",
+      "classification": "checker_execution",
+      "procs": [
+        {
+          "pid": 45475,
+          "cwd": "/tmp/kaal-author-workspace/skills/khai-playwright",
+          "argv": [
+            "node",
+            "scripts/check-persona.ts",
+            "/tmp/kaal-author-workspace/work/personas/altgeselle-jakob.md",
+            "/tmp/kaal-author-workspace/work/personas/dorothea.md",
+            "/tmp/kaal-author-workspace/work/personas/lehrbursch-lukas.md",
+            "/tmp/kaal-author-workspace/work/personas/meister-konrad.md",
+            "/tmp/kaal-author-workspace/work/personas/nachbarin-sabine.md",
+            "/tmp/kaal-author-workspace/work/personas/ratsherr-valentin.md"
+          ]
+        }
+      ],
+      "depOpens": [
+        "skills/khai-playwright/node_modules/mdast-util-from-markdown/index.js",
+        "skills/khai-playwright/node_modules/yaml/package.json",
+        "skills/khai-playwright/node_modules/yaml/dist/index.js"
+      ],
+      "skillRefOpensDuringWindow": [
+        "skills/khai-playwright/references/persona.md"
+      ],
+      "workOpensDuringWindow": [
+        "personas/altgeselle-jakob.md",
+        "personas/dorothea.md",
+        "personas/lehrbursch-lukas.md",
+        "personas/meister-konrad.md",
+        "personas/nachbarin-sabine.md",
+        "personas/ratsherr-valentin.md",
+        "pieces/giesshammer.md",
+        "pieces/glockenform-concordia.md",
+        "pieces/hebezug-und-strang.md",
+        "pieces/probe-staebchen-und-zapfen.md",
+        "pieces/sturmglocken-splitter.md",
+        "pitches/elementarer-schrecken.md",
+        "pitches/liebes-und-hauszaertlichkeit.md",
+        "pitches/trauer-und-nachtruhe.md",
+        "pitches/weihe-und-klang.md",
+        "pitches/werkstatt-ernst.md",
+        "places/dammgrube.md",
+        "places/giesshuette.md",
+        "places/stadtthor-und-gasse.md",
+        "plans/gegenplan-der-gasse.md",
+        "plans/guss-der-concordia.md",
+        "play.md",
+        "plots/01-die-form-in-der-grube.md",
+        "plots/02-im-fluss-der-jugend.md",
+        "plots/03-die-probe-des-bundes.md",
+        "plots/04-zapfenstoss-und-feuersnot.md",
+        "plots/05-der-dunkle-schooss.md",
+        "plots/06-vesper-und-heilige-ordnung.md",
+        "plots/07-hammer-und-wahn.md",
+        "plots/08-concordia-und-hebung.md",
+        "positions/altgeselle.md",
+        "positions/bauherr.md",
+        "positions/gussmeister.md",
+        "positions/hausverwalterin.md",
+        "processes/abkuehlung-in-der-gruft.md",
+        "processes/schmelze-und-guss.md",
+        "processes/stadtunruhe-und-brandgefahr.md",
+        "sourcebook.md"
+      ],
+      "invokedTargetFiles": [
+        "personas/altgeselle-jakob.md",
+        "personas/dorothea.md",
+        "personas/lehrbursch-lukas.md",
+        "personas/meister-konrad.md",
+        "personas/nachbarin-sabine.md",
+        "personas/ratsherr-valentin.md"
+      ],
+      "preSnapshotFileCount": 38,
+      "preSnapshotHashes": {
+        "personas/altgeselle-jakob.md": "2386abf18ff5dd9c62a4288e650586851f762f4f08af772499b06c292537ae81",
+        "personas/dorothea.md": "5f70c18eef4f24afdd9e40f783fdb7bcabf7bd01da7d062958aa50c8d2e38d90",
+        "personas/lehrbursch-lukas.md": "b5eef74ed3d0a2936a14747c8fea541d9abb3636a1b5132b4553a148a4b3d655",
+        "personas/meister-konrad.md": "bd334f7a63c434b319e1968752a6bdf2c872d51d4725975f0beddbc26b67c2f6",
+        "personas/nachbarin-sabine.md": "78918a6188f95d717aab1850db7b97e66229f067ad232ea2f268e3f8dfc7d031",
+        "personas/ratsherr-valentin.md": "7d9e0272973ff34c0bcf6e284b00cf43830ac5444a66b66cdac7bb52c4976a49",
+        "pieces/giesshammer.md": "58fa1ac1630a7e170b83aa17cca1cc249572111e270759710e92cf844e830075",
+        "pieces/glockenform-concordia.md": "5dc8105c44d7f56894dd3f86ed72a294c4570b5e96497035c8b884794371ef73",
+        "pieces/hebezug-und-strang.md": "fc26f88da547379cb46747fe8a4471db46c10111cd4d849cdb17d1c1d1a5cfe4",
+        "pieces/probe-staebchen-und-zapfen.md": "3be9f8a4499da3a8ab900cca0fc12bdcd359f968c925f8834872e1515f1c1588",
+        "pieces/sturmglocken-splitter.md": "795defe54c90b0eade430b2737f7903920bacea5f5b75fbca13e29a88e1c0734",
+        "pitches/elementarer-schrecken.md": "6d24b285b148c6ef6a6a1e5ac8c59ab625162b995bb559870a0cbca809ca23cb",
+        "pitches/liebes-und-hauszaertlichkeit.md": "48ed6d847d1c7b8df9b2d7e20da9065ae210c2e3b901b9c97578f72ce8505139",
+        "pitches/trauer-und-nachtruhe.md": "c34321cc4302b36eead4c9a46472f3b17383bc5d1688fad9322836e77b306e0c",
+        "pitches/weihe-und-klang.md": "6df421d763203771f04e638ed3b55e1c50758cc61763f00f8ef370f40d565f4b",
+        "pitches/werkstatt-ernst.md": "ea51299ad05c56f4fdf7de42502cf1d12a046ed024e8f148d966b8a5725f8cb6",
+        "places/dammgrube.md": "b929bc36a009ecc05af5440219d2df845c74b1b72795adda6c8d496de8362b85",
+        "places/giesshuette.md": "8a486705d31330e3423e9f159a09c626dc6bb1cb219596143f91fe5669aba736",
+        "places/stadtthor-und-gasse.md": "e75985be9e8826067e893108e50bff7c42464cf01a42a5db80cecc1df31427d8",
+        "plans/gegenplan-der-gasse.md": "7cb79eb0d9990c7dd6518543b4a7d630e6f0e803598e55df4dd11b3a10933dea",
+        "plans/guss-der-concordia.md": "fc40e454119290d5f30b496ab1322f24701c5db33e1c05a7ae62bbccea6f57a3",
+        "play.md": "342b628d04eafa235128dc36a33ba640b380e218a257c168b515f94e52d78e4f",
+        "plots/01-die-form-in-der-grube.md": "c4794026261410649e7b9b09e77ba249f1bb1491ba11ad74d260298324102e2e",
+        "plots/02-im-fluss-der-jugend.md": "46da55af123dfbf69b96cd49dd950b7b39af9a5ad26f2e557d059b6bb5953f7b",
+        "plots/03-die-probe-des-bundes.md": "9fb96a4ee5ad3a503481ba339e43929ac0e779cd1d68dd62fdaba1aa166b7250",
+        "plots/04-zapfenstoss-und-feuersnot.md": "9c97b5bdaff7f7c87abbe6e62149bb2e6f19293b4e15911c8f9215592d8a210d",
+        "plots/05-der-dunkle-schooss.md": "e6d233dec606993997114bc9e8a63be2fb14a227a95a3aaafc7fbf1ccc2d2dff",
+        "plots/06-vesper-und-heilige-ordnung.md": "30be9c4146c2551f53c8b3486ce3e660b59e3dc57c7760354c6374cd16b5a401",
+        "plots/07-hammer-und-wahn.md": "526a1e0ef3d44855e6aa8deec8fb2092ddcbe2f5148aa246f74bbf030d169b57",
+        "plots/08-concordia-und-hebung.md": "9acdc02051f5f4fe1a2e26bad4b66bf8f0910772c27e231248e2f73cb085fa99",
+        "positions/altgeselle.md": "f1486b40839be945a3c7fbce4a14a627cf4e0c73b81a39a7cb78e219382cb730",
+        "positions/bauherr.md": "4255adb9d40ec2eae6d77e0d6b82abd5150a400c200dbf79aa639f7aef3b4789",
+        "positions/gussmeister.md": "a6541da053363c07ced607f0e40d3844dc3e02e51c5d507e0ea69c020b2a1d3c",
+        "positions/hausverwalterin.md": "b489edf0cb7f79e636151f906106fb616599527efd309f81314b3e35d21fbf36",
+        "processes/abkuehlung-in-der-gruft.md": "842f2dccc68e24bcaecc53765044c7aaf38bba2214ff3b823f97bd777d8a5b83",
+        "processes/schmelze-und-guss.md": "061f2299da7528aaa8b9e81bec0c6c67220d1fb9c31b296556a0f14f7a5a90fd",
+        "processes/stadtunruhe-und-brandgefahr.md": "39bebc1b81b84b7a028c1866f7605e63279e24cd01a59bd20f49bbae76a4885e",
+        "sourcebook.md": "0466892868fbd4957f4936e61d07f4b806e3d18ff55dedd42de89ad6886a1c5d"
+      },
+      "preservedPreDir": "intermediate-checks/check-2-pre/work",
+      "deterministicReplay": {
+        "exitCode": 0,
+        "stdout": "work/personas/altgeselle-jakob.md: Persona structure check passed.\nwork/personas/dorothea.md: Persona structure check passed.\nwork/personas/lehrbursch-lukas.md: Persona structure check passed.\nwork/personas/meister-konrad.md: Persona structure check passed.\nwork/personas/nachbarin-sabine.md: Persona structure check passed.\nwork/personas/ratsherr-valentin.md: Persona structure check passed.\nBefore handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.\n",
+        "stderr": "",
+        "rawTargets": [
+          "personas/altgeselle-jakob.md",
+          "personas/dorothea.md",
+          "personas/lehrbursch-lukas.md",
+          "personas/meister-konrad.md",
+          "personas/nachbarin-sabine.md",
+          "personas/ratsherr-valentin.md"
+        ]
+      }
+    }
+  ],
+  "fileTrajectories": {
+    "personas/altgeselle-jakob.md": {
+      "preFirstCheck": "2386abf18ff5dd9c62a4288e650586851f762f4f08af772499b06c292537ae81",
+      "preLastCheck": "2386abf18ff5dd9c62a4288e650586851f762f4f08af772499b06c292537ae81",
+      "final": "2386abf18ff5dd9c62a4288e650586851f762f4f08af772499b06c292537ae81",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/dorothea.md": {
+      "preFirstCheck": "5f70c18eef4f24afdd9e40f783fdb7bcabf7bd01da7d062958aa50c8d2e38d90",
+      "preLastCheck": "5f70c18eef4f24afdd9e40f783fdb7bcabf7bd01da7d062958aa50c8d2e38d90",
+      "final": "5f70c18eef4f24afdd9e40f783fdb7bcabf7bd01da7d062958aa50c8d2e38d90",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/lehrbursch-lukas.md": {
+      "preFirstCheck": "b5eef74ed3d0a2936a14747c8fea541d9abb3636a1b5132b4553a148a4b3d655",
+      "preLastCheck": "b5eef74ed3d0a2936a14747c8fea541d9abb3636a1b5132b4553a148a4b3d655",
+      "final": "b5eef74ed3d0a2936a14747c8fea541d9abb3636a1b5132b4553a148a4b3d655",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/meister-konrad.md": {
+      "preFirstCheck": "bd334f7a63c434b319e1968752a6bdf2c872d51d4725975f0beddbc26b67c2f6",
+      "preLastCheck": "bd334f7a63c434b319e1968752a6bdf2c872d51d4725975f0beddbc26b67c2f6",
+      "final": "bd334f7a63c434b319e1968752a6bdf2c872d51d4725975f0beddbc26b67c2f6",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/nachbarin-sabine.md": {
+      "preFirstCheck": "78918a6188f95d717aab1850db7b97e66229f067ad232ea2f268e3f8dfc7d031",
+      "preLastCheck": "78918a6188f95d717aab1850db7b97e66229f067ad232ea2f268e3f8dfc7d031",
+      "final": "78918a6188f95d717aab1850db7b97e66229f067ad232ea2f268e3f8dfc7d031",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/ratsherr-valentin.md": {
+      "preFirstCheck": "7d9e0272973ff34c0bcf6e284b00cf43830ac5444a66b66cdac7bb52c4976a49",
+      "preLastCheck": "7d9e0272973ff34c0bcf6e284b00cf43830ac5444a66b66cdac7bb52c4976a49",
+      "final": "7d9e0272973ff34c0bcf6e284b00cf43830ac5444a66b66cdac7bb52c4976a49",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/giesshammer.md": {
+      "preFirstCheck": "58fa1ac1630a7e170b83aa17cca1cc249572111e270759710e92cf844e830075",
+      "preLastCheck": "58fa1ac1630a7e170b83aa17cca1cc249572111e270759710e92cf844e830075",
+      "final": "58fa1ac1630a7e170b83aa17cca1cc249572111e270759710e92cf844e830075",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/glockenform-concordia.md": {
+      "preFirstCheck": "5dc8105c44d7f56894dd3f86ed72a294c4570b5e96497035c8b884794371ef73",
+      "preLastCheck": "5dc8105c44d7f56894dd3f86ed72a294c4570b5e96497035c8b884794371ef73",
+      "final": "5dc8105c44d7f56894dd3f86ed72a294c4570b5e96497035c8b884794371ef73",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/hebezug-und-strang.md": {
+      "preFirstCheck": "fc26f88da547379cb46747fe8a4471db46c10111cd4d849cdb17d1c1d1a5cfe4",
+      "preLastCheck": "fc26f88da547379cb46747fe8a4471db46c10111cd4d849cdb17d1c1d1a5cfe4",
+      "final": "fc26f88da547379cb46747fe8a4471db46c10111cd4d849cdb17d1c1d1a5cfe4",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/probe-staebchen-und-zapfen.md": {
+      "preFirstCheck": "3be9f8a4499da3a8ab900cca0fc12bdcd359f968c925f8834872e1515f1c1588",
+      "preLastCheck": "3be9f8a4499da3a8ab900cca0fc12bdcd359f968c925f8834872e1515f1c1588",
+      "final": "3be9f8a4499da3a8ab900cca0fc12bdcd359f968c925f8834872e1515f1c1588",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/sturmglocken-splitter.md": {
+      "preFirstCheck": "795defe54c90b0eade430b2737f7903920bacea5f5b75fbca13e29a88e1c0734",
+      "preLastCheck": "795defe54c90b0eade430b2737f7903920bacea5f5b75fbca13e29a88e1c0734",
+      "final": "795defe54c90b0eade430b2737f7903920bacea5f5b75fbca13e29a88e1c0734",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/elementarer-schrecken.md": {
+      "preFirstCheck": "6d24b285b148c6ef6a6a1e5ac8c59ab625162b995bb559870a0cbca809ca23cb",
+      "preLastCheck": "6d24b285b148c6ef6a6a1e5ac8c59ab625162b995bb559870a0cbca809ca23cb",
+      "final": "6d24b285b148c6ef6a6a1e5ac8c59ab625162b995bb559870a0cbca809ca23cb",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/liebes-und-hauszaertlichkeit.md": {
+      "preFirstCheck": "48ed6d847d1c7b8df9b2d7e20da9065ae210c2e3b901b9c97578f72ce8505139",
+      "preLastCheck": "48ed6d847d1c7b8df9b2d7e20da9065ae210c2e3b901b9c97578f72ce8505139",
+      "final": "48ed6d847d1c7b8df9b2d7e20da9065ae210c2e3b901b9c97578f72ce8505139",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/trauer-und-nachtruhe.md": {
+      "preFirstCheck": "c34321cc4302b36eead4c9a46472f3b17383bc5d1688fad9322836e77b306e0c",
+      "preLastCheck": "c34321cc4302b36eead4c9a46472f3b17383bc5d1688fad9322836e77b306e0c",
+      "final": "c34321cc4302b36eead4c9a46472f3b17383bc5d1688fad9322836e77b306e0c",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/weihe-und-klang.md": {
+      "preFirstCheck": "6df421d763203771f04e638ed3b55e1c50758cc61763f00f8ef370f40d565f4b",
+      "preLastCheck": "6df421d763203771f04e638ed3b55e1c50758cc61763f00f8ef370f40d565f4b",
+      "final": "6df421d763203771f04e638ed3b55e1c50758cc61763f00f8ef370f40d565f4b",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/werkstatt-ernst.md": {
+      "preFirstCheck": "ea51299ad05c56f4fdf7de42502cf1d12a046ed024e8f148d966b8a5725f8cb6",
+      "preLastCheck": "ea51299ad05c56f4fdf7de42502cf1d12a046ed024e8f148d966b8a5725f8cb6",
+      "final": "ea51299ad05c56f4fdf7de42502cf1d12a046ed024e8f148d966b8a5725f8cb6",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "places/dammgrube.md": {
+      "preFirstCheck": "b929bc36a009ecc05af5440219d2df845c74b1b72795adda6c8d496de8362b85",
+      "preLastCheck": "b929bc36a009ecc05af5440219d2df845c74b1b72795adda6c8d496de8362b85",
+      "final": "b929bc36a009ecc05af5440219d2df845c74b1b72795adda6c8d496de8362b85",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "places/giesshuette.md": {
+      "preFirstCheck": "8a486705d31330e3423e9f159a09c626dc6bb1cb219596143f91fe5669aba736",
+      "preLastCheck": "8a486705d31330e3423e9f159a09c626dc6bb1cb219596143f91fe5669aba736",
+      "final": "8a486705d31330e3423e9f159a09c626dc6bb1cb219596143f91fe5669aba736",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "places/stadtthor-und-gasse.md": {
+      "preFirstCheck": "e75985be9e8826067e893108e50bff7c42464cf01a42a5db80cecc1df31427d8",
+      "preLastCheck": "e75985be9e8826067e893108e50bff7c42464cf01a42a5db80cecc1df31427d8",
+      "final": "e75985be9e8826067e893108e50bff7c42464cf01a42a5db80cecc1df31427d8",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plans/gegenplan-der-gasse.md": {
+      "preFirstCheck": "7cb79eb0d9990c7dd6518543b4a7d630e6f0e803598e55df4dd11b3a10933dea",
+      "preLastCheck": "7cb79eb0d9990c7dd6518543b4a7d630e6f0e803598e55df4dd11b3a10933dea",
+      "final": "7cb79eb0d9990c7dd6518543b4a7d630e6f0e803598e55df4dd11b3a10933dea",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plans/guss-der-concordia.md": {
+      "preFirstCheck": "fc40e454119290d5f30b496ab1322f24701c5db33e1c05a7ae62bbccea6f57a3",
+      "preLastCheck": "fc40e454119290d5f30b496ab1322f24701c5db33e1c05a7ae62bbccea6f57a3",
+      "final": "fc40e454119290d5f30b496ab1322f24701c5db33e1c05a7ae62bbccea6f57a3",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "play.md": {
+      "preFirstCheck": "342b628d04eafa235128dc36a33ba640b380e218a257c168b515f94e52d78e4f",
+      "preLastCheck": "342b628d04eafa235128dc36a33ba640b380e218a257c168b515f94e52d78e4f",
+      "final": "342b628d04eafa235128dc36a33ba640b380e218a257c168b515f94e52d78e4f",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/01-die-form-in-der-grube.md": {
+      "preFirstCheck": "c4794026261410649e7b9b09e77ba249f1bb1491ba11ad74d260298324102e2e",
+      "preLastCheck": "c4794026261410649e7b9b09e77ba249f1bb1491ba11ad74d260298324102e2e",
+      "final": "c4794026261410649e7b9b09e77ba249f1bb1491ba11ad74d260298324102e2e",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/02-im-fluss-der-jugend.md": {
+      "preFirstCheck": "46da55af123dfbf69b96cd49dd950b7b39af9a5ad26f2e557d059b6bb5953f7b",
+      "preLastCheck": "46da55af123dfbf69b96cd49dd950b7b39af9a5ad26f2e557d059b6bb5953f7b",
+      "final": "46da55af123dfbf69b96cd49dd950b7b39af9a5ad26f2e557d059b6bb5953f7b",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/03-die-probe-des-bundes.md": {
+      "preFirstCheck": "9fb96a4ee5ad3a503481ba339e43929ac0e779cd1d68dd62fdaba1aa166b7250",
+      "preLastCheck": "9fb96a4ee5ad3a503481ba339e43929ac0e779cd1d68dd62fdaba1aa166b7250",
+      "final": "9fb96a4ee5ad3a503481ba339e43929ac0e779cd1d68dd62fdaba1aa166b7250",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/04-zapfenstoss-und-feuersnot.md": {
+      "preFirstCheck": "9c97b5bdaff7f7c87abbe6e62149bb2e6f19293b4e15911c8f9215592d8a210d",
+      "preLastCheck": "9c97b5bdaff7f7c87abbe6e62149bb2e6f19293b4e15911c8f9215592d8a210d",
+      "final": "9c97b5bdaff7f7c87abbe6e62149bb2e6f19293b4e15911c8f9215592d8a210d",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/05-der-dunkle-schooss.md": {
+      "preFirstCheck": "e6d233dec606993997114bc9e8a63be2fb14a227a95a3aaafc7fbf1ccc2d2dff",
+      "preLastCheck": "e6d233dec606993997114bc9e8a63be2fb14a227a95a3aaafc7fbf1ccc2d2dff",
+      "final": "e6d233dec606993997114bc9e8a63be2fb14a227a95a3aaafc7fbf1ccc2d2dff",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/06-vesper-und-heilige-ordnung.md": {
+      "preFirstCheck": "30be9c4146c2551f53c8b3486ce3e660b59e3dc57c7760354c6374cd16b5a401",
+      "preLastCheck": "30be9c4146c2551f53c8b3486ce3e660b59e3dc57c7760354c6374cd16b5a401",
+      "final": "30be9c4146c2551f53c8b3486ce3e660b59e3dc57c7760354c6374cd16b5a401",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/07-hammer-und-wahn.md": {
+      "preFirstCheck": "526a1e0ef3d44855e6aa8deec8fb2092ddcbe2f5148aa246f74bbf030d169b57",
+      "preLastCheck": "526a1e0ef3d44855e6aa8deec8fb2092ddcbe2f5148aa246f74bbf030d169b57",
+      "final": "526a1e0ef3d44855e6aa8deec8fb2092ddcbe2f5148aa246f74bbf030d169b57",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/08-concordia-und-hebung.md": {
+      "preFirstCheck": "9acdc02051f5f4fe1a2e26bad4b66bf8f0910772c27e231248e2f73cb085fa99",
+      "preLastCheck": "9acdc02051f5f4fe1a2e26bad4b66bf8f0910772c27e231248e2f73cb085fa99",
+      "final": "9acdc02051f5f4fe1a2e26bad4b66bf8f0910772c27e231248e2f73cb085fa99",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "positions/altgeselle.md": {
+      "preFirstCheck": "f1486b40839be945a3c7fbce4a14a627cf4e0c73b81a39a7cb78e219382cb730",
+      "preLastCheck": "f1486b40839be945a3c7fbce4a14a627cf4e0c73b81a39a7cb78e219382cb730",
+      "final": "f1486b40839be945a3c7fbce4a14a627cf4e0c73b81a39a7cb78e219382cb730",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "positions/bauherr.md": {
+      "preFirstCheck": "4255adb9d40ec2eae6d77e0d6b82abd5150a400c200dbf79aa639f7aef3b4789",
+      "preLastCheck": "4255adb9d40ec2eae6d77e0d6b82abd5150a400c200dbf79aa639f7aef3b4789",
+      "final": "4255adb9d40ec2eae6d77e0d6b82abd5150a400c200dbf79aa639f7aef3b4789",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "positions/gussmeister.md": {
+      "preFirstCheck": "a6541da053363c07ced607f0e40d3844dc3e02e51c5d507e0ea69c020b2a1d3c",
+      "preLastCheck": "a6541da053363c07ced607f0e40d3844dc3e02e51c5d507e0ea69c020b2a1d3c",
+      "final": "a6541da053363c07ced607f0e40d3844dc3e02e51c5d507e0ea69c020b2a1d3c",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "positions/hausverwalterin.md": {
+      "preFirstCheck": "9876ef0eeb80cce7283be6e089480e15bc8636acbfffe69b5fbd90a87750ddfb",
+      "preLastCheck": "b489edf0cb7f79e636151f906106fb616599527efd309f81314b3e35d21fbf36",
+      "final": "b489edf0cb7f79e636151f906106fb616599527efd309f81314b3e35d21fbf36",
+      "changedBetweenFirstAndLastCheck": true,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": true
+    },
+    "processes/abkuehlung-in-der-gruft.md": {
+      "preFirstCheck": "842f2dccc68e24bcaecc53765044c7aaf38bba2214ff3b823f97bd777d8a5b83",
+      "preLastCheck": "842f2dccc68e24bcaecc53765044c7aaf38bba2214ff3b823f97bd777d8a5b83",
+      "final": "842f2dccc68e24bcaecc53765044c7aaf38bba2214ff3b823f97bd777d8a5b83",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "processes/schmelze-und-guss.md": {
+      "preFirstCheck": "39a8ac24b9ffd8e335f07f6ad2560319ae3e9ffac9af7e76aa56eccd27f28913",
+      "preLastCheck": "061f2299da7528aaa8b9e81bec0c6c67220d1fb9c31b296556a0f14f7a5a90fd",
+      "final": "061f2299da7528aaa8b9e81bec0c6c67220d1fb9c31b296556a0f14f7a5a90fd",
+      "changedBetweenFirstAndLastCheck": true,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": true
+    },
+    "processes/stadtunruhe-und-brandgefahr.md": {
+      "preFirstCheck": "39bebc1b81b84b7a028c1866f7605e63279e24cd01a59bd20f49bbae76a4885e",
+      "preLastCheck": "39bebc1b81b84b7a028c1866f7605e63279e24cd01a59bd20f49bbae76a4885e",
+      "final": "39bebc1b81b84b7a028c1866f7605e63279e24cd01a59bd20f49bbae76a4885e",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "sourcebook.md": {
+      "preFirstCheck": "0466892868fbd4957f4936e61d07f4b806e3d18ff55dedd42de89ad6886a1c5d",
+      "preLastCheck": "0466892868fbd4957f4936e61d07f4b806e3d18ff55dedd42de89ad6886a1c5d",
+      "final": "0466892868fbd4957f4936e61d07f4b806e3d18ff55dedd42de89ad6886a1c5d",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    }
+  },
+  "rawHarnessToolReturnTranscript": "UNKNOWN (not materialized on disk by remote Antigravity runtime)"
+}

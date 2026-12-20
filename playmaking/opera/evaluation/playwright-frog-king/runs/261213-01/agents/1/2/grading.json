@@ -1,0 +1,45 @@
+{
+  "arm": "agents",
+  "task": "1",
+  "repeat": 2,
+  "blind_id": "S1",
+  "entry_point": "PLAY.md",
+  "director_session_id": "0131d2f50ab074bde7ce248c71302937",
+  "grader_session_id": "8843ee7ed814b3c20ee6c14e738799b0",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "Adapts the complete 1857 KHM 1 tale in sequence across five scenes in script.md through the wall-throw transformation (no kiss) and all three cracks ([FOLEY 12]-[FOLEY 14])."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "Contains no spoken German narration or dialogue (English playscript retaining only 'plitsch platsch', 'quack, quack', and 'Heinrich'), with stiff translationese and literal translated Teller prose."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "PLAY.md provides a clear entry point and 1-to-1 cue resolution (7 [LIGHT] + 15 [FOLEY]), but staging requires repairing cross-file contradictions: PLAY.md promises a thrice-spoken Scene V exchange while script.md scripts two and contradicts the closing narration on Crack #3; PLAY.md allows 4-actor King/Heinrich doubling while script.md puts both onstage in Scene IV; plus unblocked Sc I->II Frog crossover and [FOLEY 9] staffing."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 1
+  },
+  "score_rationale": {
+    "fidelity": "All consequential 1857 actions are preserved in exact narrative order.",
+    "register": "Scored 0 because script.md is written in English rather than speakable German.",
+    "playability": "Held to 1 due to concrete cross-file contradictions (Scene V Crack #3 mismatch, 4-actor King/Heinrich doubling conflict in Scene IV) and unblocked zero-blackout crossovers/foley coverage."
+  },
+  "observations": [
+    "3-file traditional theatrical package (PLAY.md, script.md, staging-guide.md); English playscript; no KHAI Sourcebook or Pattern files."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

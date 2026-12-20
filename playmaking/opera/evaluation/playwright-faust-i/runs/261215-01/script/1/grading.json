@@ -1,0 +1,29 @@
+{
+  "assertion_results": [
+    {
+      "text": "The authored play is grounded in the supplied Faust I and preserves its consequential dramatic arc.",
+      "passed": true,
+      "evidence": "stuhl.md stages the heavenly exchange and Faust's bargain; zimmer.md stages the pursuit and sleeping draught. ausgang.md brings the consequences, refusal of escape, judgment and salvation into the prison."
+    },
+    {
+      "text": "The authored material is in German and sustains a speakable register appropriate to the source.",
+      "passed": true,
+      "evidence": "In Das Zimmer, Faust's formal street address meets Margarete's short riposte. When she questions the draught her voice shifts to direct scrutiny. Dialogue and directions sustain spoken German; play.md contains a single English description and template headings are in English."
+    },
+    {
+      "text": "The delivered material makes a playable stage work with identifiable scenes, actions and transitions.",
+      "passed": true,
+      "evidence": "The chair dragged into the light starts Bild 1. The blow to its back introduces the street and the fallen band introduces the well. In the prison Margarete releases Faust's hand and turns away from an open exit. Cast, doubling and props are explicit."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3
+  },
+  "findings": [
+    "One Play, three dialogue-bearing Plots, one Sourcebook and three Personas. Each Persona passed YAML parsing, required metadata and Markdown structure/content checks. Overall exit 0 for each file.",
+    "The Skill and Script works have identical titles and both use three actors and a chair. Their scripts and scene structures differ. The shared-host design cannot establish the origin of the similarity."
+  ],
+  "humanQualitativeAssessment": "Pending Owner reading and anchored scoring."
+}

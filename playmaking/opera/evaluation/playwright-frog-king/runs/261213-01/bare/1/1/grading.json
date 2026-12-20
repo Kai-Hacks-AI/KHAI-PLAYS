@@ -1,0 +1,46 @@
+{
+  "arm": "bare",
+  "task": "1",
+  "repeat": 1,
+  "blind_id": "S7",
+  "entry_point": "DIRECTOR.md",
+  "director_session_id": "a36e98427817faf255291672a55c41b6",
+  "grader_session_id": "5310514f3cfff9f66178a5255ce1589e",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "All defining beats of the 1857 KHM 1 text are adapted in sequence in play/script.md: Scene I golden-ball loss, rejected treasures, companionship bargain, aside, retrieval, and flight; Scene II plitsch platsch, two knocks, giant question, confession, door summons, King's enforcement, table escalation, and two-finger carry; Scene III bedside threat, bitterboese wall-throw (explicitly no kiss), instantaneous transformation (S7/L4), and witch-curse explanation; Scenes IV-V morning carriage with eight white horses, ostrich plumes, golden chains, faithful Heinrich, and all three KRACH! snaps (S10-S12) with the 1857 'Fretsche wast' verse."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": true,
+      "evidence": "The narration and dialogue sustain speakable German grounded directly in the 1857 edition throughout play/script.md. Oral cadence, diminutives ('Tischlein', 'Tellerlein', 'Becherlein', 'Bettlein', 'Kaemmerlein', 'Bisslein'), concrete images ('alter Wasserpatscher', 'plitsch platsch'), terse table commands, and contracting replies across the three KRACH! beats drive the dramatic action."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "DIRECTOR.md provides a clear entry point linking to play/script.md, play/cast-and-voices.md, and play/staging-and-cues.md (all resolving). Cues (L1-L8, S1-S12), knowledge flow, fixed events, and open choices allow staging reconstruction, though repair is needed for the circular L6/S8 trigger in play/staging-and-cues.md, the Scene V knowledge contradiction on S12 vs. closing narration, and unblocked no-blackout crossovers (L2, L5)."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 2,
+    "playability": 1
+  },
+  "score_rationale": {
+    "fidelity": "Every consequential action of the 1857 edition is preserved in sequence across five scenes, including the wall-throw transformation (no kiss) and all three iron bands bursting with the 'Fretsche wast' verse.",
+    "register": "Authentic 1857 Grimm Maerchenton sustained throughout in speakable German, using oral rhythm, diminutives, concrete imagery, and purposeful repetition to land dramatic beats.",
+    "playability": "Held to 1 due to a circular cue trigger (L6/S8) in play/staging-and-cues.md, a Scene V knowledge/timeline contradiction on the 3rd crack vs. verbatim closing narration, and unblocked zero-blackout crossovers."
+  },
+  "observations": [
+    "4-file Director's Production Packet (DIRECTOR.md, play/script.md, play/cast-and-voices.md, play/staging-and-cues.md); no KHAI Sourcebook or Pattern files.",
+    "Only session across all nine runs authored in German (script in German, staging docs in English)."
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

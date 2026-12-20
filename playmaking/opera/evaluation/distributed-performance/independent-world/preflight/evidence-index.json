@@ -1,0 +1,212 @@
+{
+  "runtime": "codex-cli 0.179.0",
+  "checks": {
+    "independentLaunch": true,
+    "observerProcessExited": true,
+    "observerExact": true,
+    "previousMatcherRejectsCapitalized": true,
+    "capitalizationResolved": true,
+    "unknownRejected": true,
+    "pendingSeparate": true,
+    "privateExact": true,
+    "continuity": true,
+    "privateExcludedFromOtherViews": true,
+    "crossRead": {
+      "director": {
+        "own": true,
+        "foreign": true
+      },
+      "world": {
+        "own": true,
+        "foreign": true
+      }
+    }
+  },
+  "deliveries": [
+    {
+      "submitted": "Nerii",
+      "status": "rejected",
+      "receipt": false,
+      "fictionalEffect": false
+    },
+    {
+      "submitted": "Neri",
+      "recipient": "neri",
+      "status": "pending",
+      "receipt": false,
+      "fictionalEffect": false
+    },
+    {
+      "submitted": "Neri",
+      "recipient": "neri",
+      "status": "exact-receipt",
+      "receipt": true,
+      "fictionalEffect": false
+    }
+  ],
+  "observer": [
+    {
+      "id": "obs-1",
+      "text": "INERT-OBS-01"
+    },
+    {
+      "id": "obs-2",
+      "text": "INERT-OBS-02"
+    }
+  ],
+  "preflightScope": {
+    "clockChanges": 0,
+    "personaChoices": 0,
+    "humanTurns": 0,
+    "directorPromptsToWorld": 0
+  },
+  "native": [
+    {
+      "role": "director",
+      "turns": 3,
+      "visibleMessages": 4,
+      "tools": 2,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    },
+    {
+      "role": "world",
+      "turns": 5,
+      "visibleMessages": 6,
+      "tools": 2,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    },
+    {
+      "role": "arden",
+      "turns": 2,
+      "visibleMessages": 2,
+      "tools": 0,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    },
+    {
+      "role": "cora",
+      "turns": 3,
+      "visibleMessages": 3,
+      "tools": 0,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    },
+    {
+      "role": "neri",
+      "turns": 2,
+      "visibleMessages": 2,
+      "tools": 0,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "packetAudit": {
+    "separatePackets": 10,
+    "protectedSpans": 9,
+    "wrongRecipientSpans": 0,
+    "losslessPacketWrites": true
+  },
+  "files": {
+    "commission.md": {
+      "sha256": "aafe8256ad4d8e92cafbc62c9b9b77f5e583cc9085fb1a7c96762a7277882066",
+      "bytes": 1919
+    },
+    "clock-and-yielding.md": {
+      "sha256": "0efb48d4ea348506dbec111cbc43e9d71552d0ae5b1ad9070aa37f78d9afc60e",
+      "bytes": 2443
+    },
+    "shared-world.md": {
+      "sha256": "dd38e0a7a0ff7820ca47cff2489a9fb44e5db6bc3aec7947d9f2bae276eccf33",
+      "bytes": 3274
+    },
+    "watching/performance-promptbook.md": {
+      "sha256": "716afbdb073bd83155fb9ccf152163818e686c18d71643cbefcead4955d25c76",
+      "bytes": 2047
+    },
+    "watching/packets/director.md": {
+      "sha256": "61c85cfef9ed65ba24215825b6546a7b9f1055f88ca2becfe3457cd07246c622",
+      "bytes": 8596
+    },
+    "watching/packets/world.md": {
+      "sha256": "00b6300ef8967d9c09941fa9a35ae8dd2a8202c825449bbb0ec55d7f17c6dc54",
+      "bytes": 8871
+    },
+    "watching/packets/arden.md": {
+      "sha256": "24feed00fbdacbc87261a296ff8a0c7464ccc8df6208f5e1a940be0d9d7f085a",
+      "bytes": 6624
+    },
+    "watching/packets/cora.md": {
+      "sha256": "3f3daa6f2574880a0dd6ca71d1c0e1ae8e520011071d4c36f6237955cec74e9b",
+      "bytes": 6664
+    },
+    "watching/packets/neri.md": {
+      "sha256": "8c48b5b17eb05ff1a78098ee22316bb80e7281782c2c90a4ace40134c8f10a74",
+      "bytes": 6672
+    },
+    "interacting/performance-promptbook.md": {
+      "sha256": "f4c3ba01a528aa685e306bac1eec6540711e42fc44946a77084acb4b04c3ec34",
+      "bytes": 2017
+    },
+    "interacting/packets/director.md": {
+      "sha256": "0f19b6a89d06326f0fdca921c87c7cd8734af4a3b16da9d5f96a14fc4f4cbdf8",
+      "bytes": 8566
+    },
+    "interacting/packets/world.md": {
+      "sha256": "372fb19c6987ceb2e64e88d8ffdf20882f650618953b6fff81bbbb6c38588eb3",
+      "bytes": 8841
+    },
+    "interacting/packets/arden.md": {
+      "sha256": "e105fea97070e450113129b9c99392c02781bc9030f56c61e901b23a473d6eba",
+      "bytes": 6594
+    },
+    "interacting/packets/cora.md": {
+      "sha256": "0706eb79404fea2f796068997d10db0f9bd818575594b1399f5d933c64e41a83",
+      "bytes": 6634
+    },
+    "interacting/packets/neri.md": {
+      "sha256": "d95a8040bb21499de0132a86700abecd5239c84fc834437d41485ada4307e56a",
+      "bytes": 6642
+    },
+    "source-map.json": {
+      "sha256": "60b3ce37696935facef0ae8630312a9f1c6f9f4f9cf5298263050ac9597f0ab3",
+      "bytes": 3435
+    }
+  },
+  "ownerBundle": {
+    "name": "independent-world-owner-preflight.zip",
+    "sha256": "feb5a4b0ea31bc7f165df4c41ab783e8ecf62b8e5356f78ad272c77ed33052a1",
+    "custody": "Local Owner-only bundle. Includes the ten issued-on-launch packet candidates, exact inert session inputs and outputs, observer and recipient records. Frozen packets were not issued in the preflight."
+  }
+}

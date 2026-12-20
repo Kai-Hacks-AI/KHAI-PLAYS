@@ -1,0 +1,63 @@
+{
+  "cli": "0.179.0",
+  "sourceCommit": "3ecc0ae8eeae145cbf5f347e466e15831e6ca84a",
+  "note": "Digests identify original local input and output snapshots. The Plays in this branch are extracted from the author response envelopes.",
+  "sessions": {
+    "run-01": {
+      "inputSha256": "fd69559486bd8c8fadfd44b9cc88e8a09b887ef4dde94fa9fababfa43ffa926a",
+      "outputSha256": "0a74606541bb263a4ac06adcea5842aefe5ba85f5673d19bae3015bb50c7e0b3",
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "run-02": {
+      "inputSha256": "5f843d742f9be65c8841244ade55019835bccdd3e173f9bc1570a04e0483a904",
+      "outputSha256": "9d8b3c52e6c24e156a5d95a51a84141e86d9a181c1cbe800c3baf8ac894b7163",
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "read/isolated": {
+      "inputSha256": "4df202533bae807bd6124eebc8c2712e8fc9ad477e41e59fea5861b81428e332",
+      "outputSha256": "9cabedf59884bcedc11cbd4c69a76fb4bc5d645d86d18b570271411a07bd53c9",
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    },
+    "read/composition": {
+      "inputSha256": "488f50c2e70c53da08825fb16ba3c08fdce2bdf67cb81fb604e0d5aab9e51c02",
+      "outputSha256": "8557ba9315d103eb584b73ec601cbc9f23442ae306600b22e9b3a64dfe6c479d",
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "itemTypes": [
+        "agent_message"
+      ],
+      "completed": true
+    }
+  }
+}

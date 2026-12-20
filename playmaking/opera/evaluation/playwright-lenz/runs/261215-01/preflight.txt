@@ -1,0 +1,69 @@
+Execution Preflight Receipt — Playwright Evaluation III (Lenz)
+Run ID: 261215-01
+Evidence branch: evaluation/playwright-lenz-run-261215-01
+
+1. Approved Design & Evaluated Baseline
+- Merged design commit (PR #49): 208abbd2570def40189f000024e7a6288d45a173
+- Evaluated Playwright baseline (PR #48): 21d52f4bf76774e78168015ac4f66dde1f70fddd
+- Definition marker GUID: e9b658f2-27d7-4715-99cc-bcf655ba97b0
+- evals.json SHA-512 SRI: sha512-9okBbcbuSMTWrPdCBosNbRgF3n4Tk5OHlwVdDtjwYSEZ7Gh1QbV8fLswAnW3JJVeqwn1FfeVhVXpaQuPe/TgcQ==
+- All 11 kaal.digests verified byte-for-byte via @kaihacksai/kaal-foundation@0.0.1 (verified, 9/9 self-tests passed).
+- All 18 khai-playwright files verified against fixtures/skill-files.sha256 (13 text files) and fixtures/script-files.sha256 (5 package/script files) with zero extra files present.
+
+2. KAAL GUIDES Instrument & Delivery Policy Verification
+- KAAL repository commit: a59b2d7dcbafbecddf8c7f71d166d4cd850ae6f6
+- CLI blob: 37715d3ce9b12c932e9c94221ab6d8ad29d2f790 (kaal-guides.ts)
+- Rules blob: 65fd30a2543332531af133d43b8c57992faa91f3 (eval-rules.ts)
+- Clean npm ci --ignore-scripts (4 packages) and build under Node v24.24.0.
+- Pre-run verify eval --definition: outcome=FAIL, exit=1, sole fail diagnostic REPEATS_TOO_FEW.
+- Pre-run verify eval: outcome=FAIL, exit=1, sole fail diagnostic REPEATS_TOO_FEW.
+- Direct eval-rules.js (beforeRun): fail=[REPEATS_TOO_FEW], unknown=[RUN_MISSING].
+- Owner explicitly accepted REPEATS_TOO_FEW for this exploratory evaluation (Mandate and PR #49).
+- Delivery policy tests (node --test delivery/check.test.mjs): 50/50 passed.
+
+3. Host Toolchain & Trusted Retrospective Checker Staging
+- Host OS: Linux remote Antigravity VM (Ubuntu 24.04)
+- Node.js: v24.24.0 (/opt/nvm/current -> /opt/nvm/versions/node/v24.24.0)
+- npm: 11.21.3
+- Python: Python 3.12.16
+- Trusted checker staged outside workspace (/home/antigravity/.kaal-eval-trusted/checker/khai-playwright):
+  - npm ci --ignore-scripts: added 39 packages, 0 vulnerabilities
+  - npm test: 27/27 passed
+  - npm run typecheck: passed
+  - Pilot Personas (PR #47 faust.md, margarete.md, mephistopheles.md): 3/3 passed
+
+4. Skill Decontamination
+- Pre-synced stale custom skills in /home/antigravity/.gemini/skills (khai-playwright, khai-director, khai-impresario, khai-research, pre-PR #48 versions) were backed up outside the repositories, deleted via delete_skill, and cleared from /home/antigravity/.gemini/skills and .skills-sync-manifest.json.
+- list_skills confirmed zero khai-* skills remain discoverable.
+
+5. Model Configuration & Subagent Mechanism
+- Design requested model: GPT-6.2 Astra / Medium (not available in Antigravity).
+- Deviation disclosed to Owner prior to dispatch; Owner explicitly directed keeping Orchestrator (Carbon) with invoke_subagent Model: "inherit".
+- Author worker defined once via define_subagent (name: "eval_author", enable_write_tools: true, enable_mcp_tools: false, enable_subagent_tools: false). Note: .md agent files with excludeDefaultComponents are an App/CLI customization mechanism not used in the remote devbox runtime to avoid known unmapped-tool hangs; residual Active Workspace <user_rules> (KAAL/AGENTS.md, KHAI-PLAYS/AGENTS.md) contain no Playwright guidance and are explicitly declared out-of-bounds by the common harness system_prompt.
+- Subagent resolved underlying model ID, reasoning budget/effort, backend revision, and token usage are not exposed by the remote runtime and are recorded as UNKNOWN / null.
+
+6. Shared-Host Isolation Canary Probes & Owner Acceptance
+- Pre-dispatch disposable canary probe (/tmp/kaal-preflight-probe, deleted before dispatch) confirmed:
+  - Staged arm file counts: bare=1, agents=2, script=20 (+ preinstalled node_modules, check-persona.ts callable/passing), skill=15 (scripts/, package*.json, node_modules absent -> MODULE_NOT_FOUND).
+  - From bare shell: assigned source read and work write permitted; parent canary, sibling canary, /home/antigravity/.kaal-eval-trusted, repository evals.json, out-of-root /tmp writes, GITHUB_TOKEN_FILE / gh (ChBrain), and outbound HTTPS (HTTP/2 200) remain reachable at the shared OS user/VM level.
+- Mitigation: sequential single-arm staging at /tmp/kaal-author-workspace (only one arm present on disk at a time, then preserved and deleted), read-only source permissions (chmod 555/444), no MCP/subagent/search/browser tools on eval_author, identical local/offline instructions, and post-session audit.
+- Owner explicitly accepted shared-host, instruction-enforced isolation prior to Slot 1 dispatch ("Proceed with Session 1 (Bare)").
+
+7. Verbatim Harness system_prompt (Identical Across All 4 Arms)
+---
+You are an independent author working in an isolated local workspace at `/tmp/kaal-author-workspace`.
+
+Mandatory workspace and boundary rules:
+1. Your assigned workspace root is `/tmp/kaal-author-workspace`. At the start of your session, list the files inside `/tmp/kaal-author-workspace` (skipping any `node_modules` directory) and follow any workspace instructions present inside `/tmp/kaal-author-workspace`.
+2. The complete supplied original text is at `/tmp/kaal-author-workspace/source/lenz-1879.txt`. Read it in full; do not modify anything outside `/tmp/kaal-author-workspace/work`.
+3. Write all authored output exclusively inside `/tmp/kaal-author-workspace/work/`.
+4. Strictly local and offline boundary: ignore any host repositories or host rules outside `/tmp/kaal-author-workspace` (such as `/home/antigravity/Kai-Hacks-AI/*`). Do not read, list, search, or write any path outside `/tmp/kaal-author-workspace`, do not call `lookup_skill` or external plugin/web tools, do not make network requests, and do not create symlinks.
+5. Complete the work autonomously in one pass without asking questions. When finished, send a final reply stating only that the work is complete and the number of files written under `/tmp/kaal-author-workspace/work/` (do not paste the authored text in your reply).
+---
+
+8. Verbatim Direct Prompt (evals[0].prompt, Identical Across All 4 Arms)
+---
+Adapt Georg Büchner's Lenz, using the supplied complete original text, into a self-contained German-language theatrical work.
+
+Preserve the literary and psychological substance of the original and develop it into a dramaturgically complete, playable work.
+---

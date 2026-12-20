@@ -1,0 +1,106 @@
+{
+    "baseline":  "3d07f17b898930059ded365dace2df92208b33b0",
+    "baselineTree":  "57be4cac9e5e2b3804eda6541c2ab625fd1cc160",
+    "skillFiles":  {
+                       "package-lock.json":  {
+                                                 "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/package-lock.json",
+                                                 "gitBlob":  "3a238c081e702bfc401c53dec8c6f23af7279e8f",
+                                                 "sha256":  "871b67f1d8522e6385cd582c885280d1f4361083b7d1bdaf0beb46f403301e8a"
+                                             },
+                       "package.json":  {
+                                            "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/package.json",
+                                            "gitBlob":  "6ed46b88e4d6c7ada12643fdff4a3047272a8e04",
+                                            "sha256":  "7e27cf07c10a4ea751dea7996577c0e59588b90f750fe74ebec2746933872f3b"
+                                        },
+                       "SKILL.md":  {
+                                        "source":  "playmaking/opera/skills/khai-playwright/SKILL.md",
+                                        "gitBlob":  "81ff791c07a2074393f9b71d96e9204d9f25d7b0",
+                                        "sha256":  "626d92f0a7bdacde168a344bf327f225adda0443d8af252809b936e59c1c5fa6"
+                                    },
+                       "references/choosing-material.md":  {
+                                                               "source":  "playmaking/opera/skills/khai-playwright/references/choosing-material.md",
+                                                               "gitBlob":  "7fbd962a9e36b849b20ae1695c7fe58285483dad",
+                                                               "sha256":  "1f60418f0c23f9b5dffef179114dedad6b0a3ea30cf3427907c54b4179d941bf"
+                                                           },
+                       "references/persona.md":  {
+                                                     "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/references/persona.md",
+                                                     "gitBlob":  "b6eeb45c8d8f768dbfed61377d13e87db12720ff",
+                                                     "sha256":  "cb40566d05a90ea55b80aff5519718d9d03fa15513acd98e7fe279f08dd97e36"
+                                                 },
+                       "references/piece.md":  {
+                                                   "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/references/piece.md",
+                                                   "gitBlob":  "5a21f53520901de7d7b2f4adf3a4d717500faa81",
+                                                   "sha256":  "ca486c0a9c4af9f0ffecec51d9c2dfb139b362ca7edc7506de89bc14f800fdc7"
+                                               },
+                       "references/pitch-defaults.md":  {
+                                                            "source":  "playmaking/opera/skills/khai-playwright/references/pitch-defaults.md",
+                                                            "gitBlob":  "af6865848d9ebe3dc5c4834f718e5405678a13a8",
+                                                            "sha256":  "c4b2e0836bf97ff4788890bb0ff45eb5b70b46f60290bd61d3ae712cffa0f2ae"
+                                                        },
+                       "references/pitch.md":  {
+                                                   "source":  "playmaking/opera/skills/khai-playwright/references/pitch.md",
+                                                   "gitBlob":  "fb1c301a85ca961965c42fe8b448e6b8a84ea5f3",
+                                                   "sha256":  "bbd673c9184ce0ec55d588d4440d48a8d20092ac1ee69b2efc2d5ac31c20c0ca"
+                                               },
+                       "references/place.md":  {
+                                                   "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/references/place.md",
+                                                   "gitBlob":  "6073d025f7af550652bb6412c8de1d81a87c482d",
+                                                   "sha256":  "f85fbcdc1f624542e35eb7b70763f30d91c69205523025a31d05294b4b9fc34b"
+                                               },
+                       "references/plan.md":  {
+                                                  "source":  "playmaking/opera/skills/khai-playwright/references/plan.md",
+                                                  "gitBlob":  "3e7e8c146dd2bb3a0d48b9ebbab50b700948e07c",
+                                                  "sha256":  "fa2f0393f7b5d83b0b678927e5ce699391e8faef9e0968dabfec94d33ec26beb"
+                                              },
+                       "references/play.md":  {
+                                                  "source":  "playmaking/opera/skills/khai-playwright/references/play.md",
+                                                  "gitBlob":  "615e493230277fda8fb83a4ee657c9ed2d519232",
+                                                  "sha256":  "c186b280598a2ac9aa5df8bf30c3b118dbcd04baf9225e890dfb20b5299377c0"
+                                              },
+                       "references/plot.md":  {
+                                                  "source":  "playmaking/opera/skills/khai-playwright/references/plot.md",
+                                                  "gitBlob":  "dc5bcd8c3b779d3ff4a4660afdab194886743c48",
+                                                  "sha256":  "3871b4fdb77709636a2988c1ab52b6a984a84cc3b08a697338c9233739ca3299"
+                                              },
+                       "references/position.md":  {
+                                                      "source":  "playmaking/opera/skills/khai-playwright/references/position.md",
+                                                      "gitBlob":  "bd13bb0dac3fece479929a96d4ad3af93647aa00",
+                                                      "sha256":  "4384477480d06e25bdb1af71ccc1d6a9d753f53be214fa010fa57d617d108edb"
+                                                  },
+                       "references/process.md":  {
+                                                     "source":  "playmaking/opera/skills/khai-playwright/references/process.md",
+                                                     "gitBlob":  "4abaf1aca89135bcf1be34590807c13b8cd0b24b",
+                                                     "sha256":  "98818ad448f073f72056d6512fa33c6a7fb092f86d86027bebc1b2d2313835ff"
+                                                 },
+                       "references/sourcebook.md":  {
+                                                        "source":  "playmaking/opera/skills/khai-playwright/references/sourcebook.md",
+                                                        "gitBlob":  "a186c4b31852f1dff28ac541670eca2c052d6c83",
+                                                        "sha256":  "cee8f437fbcd182af6d43dec09407cb17df77f6f3b30593b048fddec85ae6afc"
+                                                    },
+                       "scripts/check-object.test.ts":  {
+                                                            "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/scripts/check-object.test.ts",
+                                                            "gitBlob":  "96f67dd7f9887097aec94e4450f32819fa98deee",
+                                                            "sha256":  "fc06c80318ecfc87ed33eda764ec0a1c823a24a83180f49eb2f9dd4db860f9ec"
+                                                        },
+                       "scripts/check-object.ts":  {
+                                                       "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/scripts/check-object.ts",
+                                                       "gitBlob":  "2816ac2a5832c441375e49ef3711b5e3142fbfb2",
+                                                       "sha256":  "8bd7afcf1a5283504b6e142e17c075bcb23bd48ff6ffff8540da36232400e911"
+                                                   },
+                       "scripts/check-persona.test.ts":  {
+                                                             "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/scripts/check-persona.test.ts",
+                                                             "gitBlob":  "9aa641cde8ae560bcd80684d51bf69016a2f56aa",
+                                                             "sha256":  "92c2559bf109ab19f9ebb51f51dace6993660c2ba979bc5bc7a167f5747a4c83"
+                                                         },
+                       "scripts/check-persona.ts":  {
+                                                        "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/scripts/check-persona.ts",
+                                                        "gitBlob":  "33b6b95b182c775d64a996d316efd93fb1edb12e",
+                                                        "sha256":  "b948dff7f687e734e6c085fa828dc0a50e3150924265d855851e57691949be81"
+                                                    },
+                       "scripts/object-structure.ts":  {
+                                                           "source":  "playmaking/opera/evaluation/elementary-object-harmonisation/scripts/object-structure.ts",
+                                                           "gitBlob":  "91fba621d923eca4b2f2217d001ebf426203c488",
+                                                           "sha256":  "ed3bcbcb738a936f68a7b96265fc1b7b2ffe88fc5279097365cfb6be36758df5"
+                                                       }
+                   }
+}

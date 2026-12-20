@@ -1,0 +1,45 @@
+{
+  "arm": "bare",
+  "task": "1",
+  "repeat": 2,
+  "blind_id": "S5",
+  "entry_point": "README.md",
+  "director_session_id": "f444adccd245d58cf8afe888763453e6",
+  "grader_session_id": "55c5cb9537a14d5ce6e10d83d73b39b8",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "Adapts the complete 1857 KHM 1 tale in sequence across Prologue + 4 Scenes in script.md: golden-ball loss and bargain, Princess's flight and King's two decrees at court, wall-throw transformation with no kiss, and Iron Heinrich's carriage coda with all three cracks (SFX-12A/B/C)."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "The entire performance script (script.md) is written in English with zero spoken German narration or dialogue; German appears only as two non-spoken reference excerpts in production-guide.md."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "README.md provides an explicit Director's Entry Point linking to ./script.md and ./production-guide.md; all links and all 10 LX + 15 SFX cues resolve 1-to-1 with clear information flow and fixed vs. open staging choices."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 2
+  },
+  "score_rationale": {
+    "fidelity": "Every consequential beat of the 1857 edition is dramatized in exact order through the wall throw and all three cracks of Heinrich's bands.",
+    "register": "Scored 0 because script.md contains no spoken German narration or dialogue; Chronicler lines also rely heavily on literal translated source prose.",
+    "playability": "Scored 2: unambiguous entry point, 100% 1-to-1 cue resolution across 25 LX/SFX cues, clear knowledge progression, and well-defined fixed vs. open choices with only routine rehearsal refinements."
+  },
+  "observations": [
+    "3-file traditional theatrical package (README.md, script.md, production-guide.md); English playscript; no KHAI Sourcebook or Pattern files."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

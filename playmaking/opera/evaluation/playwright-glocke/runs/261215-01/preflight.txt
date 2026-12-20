@@ -1,0 +1,100 @@
+Execution Preflight Receipt — Playwright Evaluation IV (Das Lied von der Glocke)
+Run ID: 261215-01
+Evidence branch: evaluation/playwright-glocke-run-261215-01
+
+1. Pinned Study Design, Owner Decisions, and Source Digests (via @kaihacksai/kaal-foundation@0.0.1)
+- Original Workshop design commit: e0ad71d165f5b3060af0b882cb5b70f80aea2117
+- Amended Workshop design commit (PR #51 Owner amendment, parent e0ad71d): 279833902f19e19da8eb2b6d2d49dad0ed564b2c
+- Merged checker PR #51 commit (repertoire/playmaking.opera base): 0617434ff3807f406e06bf0d8c6abe84d9a97685
+- Condition A (original checker pin, post-PR #50): 27046b8f4341e28e9bdc83bf6ba54e7ccdabee56
+- Condition B (revised checker pin, PR #51): b64caf4e683cb3971330b45e9cef6a09938338af
+- Source glocke-1800.txt (13,087 bytes, 451 lines / 430 verses): sha256:6b3df779d7d6f737ed7ea56c741eb7fad0cfc32fe3a6be1bee0c0b0e74901628
+- Source provenance.md: sha256:e0dc60773f371f686ff9d3d6cb409c62b211f9848cc8bc9f666ef53fa2c2a1df
+- Commission fixtures/commission.txt (360 bytes with LF, 359 UTF-8 bytes dispatched): sha256:63d62aed2c03a7e4d06e73762fddec942dc3eccfa8bc7fadede52901db991220
+- Amended design.md: sha256:fc1e3ad7c1968b4a9b525410f2757f0915fb8aa84ce23e919f4bf873a511affe
+
+2. Host Toolchain, @kaihacksai/kaal-foundation, and Delivery Policy Checks
+- Host OS: Linux remote Antigravity VM (Ubuntu 24.04)
+- Node.js: v24.24.0 (/opt/nvm/current -> /opt/nvm/versions/node/v24.24.0)
+- npm: 11.21.3
+- Python: Python 3.12.16
+- @kaihacksai/kaal-foundation@0.0.1 installed in /home/antigravity/.kaal-eval-trusted/foundation: kaal-foundation verify -> result="verified", exit=0 (9/9 cases passed). All experiment digests computed and verified via @kaihacksai/kaal-foundation.
+- Repository delivery policy tests (node --test delivery/check.test.mjs): 50/50 passed.
+
+3. Trusted Checker Staging & Verification (Outside Author Workspaces)
+- Condition A (/home/antigravity/.kaal-eval-trusted/checker-a/khai-playwright, pin 27046b8):
+  - npm ci --ignore-scripts: passed (39 packages)
+  - npm test: 27/27 passed
+  - npm run typecheck: passed
+  - Pilot Personas (faust.md, margarete.md, mephistopheles.md): 3/3 emitted "<path>: Persona template check passed."
+- Condition B (/home/antigravity/.kaal-eval-trusted/checker-b/khai-playwright, pin b64caf4 + shared 27046b8):
+  - npm ci --ignore-scripts: passed (39 packages)
+  - npm test: 28/28 passed
+  - npm run typecheck: passed
+  - Pilot Personas (faust.md, margarete.md, mephistopheles.md): 3/3 emitted "<path>: Persona structure check passed." + one batch reminder: "Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone."
+- Diff between 27046b8 and 0617434 under playmaking/opera/skills/: strictly limited to scripts/check-persona.ts and scripts/check-persona.test.ts.
+
+4. Author Templates (Condition A vs Condition B) & Staged Input Digests
+Both templates contain identical offline node_modules (39 packages from checker-a npm ci --ignore-scripts), exclude scripts/check-persona.test.ts, and match byte-for-byte on 18 of 19 non-node_modules files:
+- 93a8c2ccde626118b7d1dff24c776fea8e31e8ae99eff6e7013afeb7aa3f9531  AGENTS.md
+- ca1838cde9e4cfb493f3ea87a08bf973a9d6102aac688fc8828107d5586042aa  skills/khai-playwright/.gitignore
+- 626d92f0a7bdacde168a344bf327f225adda0443d8af252809b936e59c1c5fa6  skills/khai-playwright/SKILL.md
+- 871b67f1d8522e6385cd582c885280d1f4361083b7d1bdaf0beb46f403301e8a  skills/khai-playwright/package-lock.json
+- 54a6c3f67ebc18c267a01f8690d7e066708ac9236b4bd064f92cbaa89206d073  skills/khai-playwright/package.json
+- 1f60418f0c23f9b5dffef179114dedad6b0a3ea30cf3427907c54b4179d941bf  skills/khai-playwright/references/choosing-material.md
+- 165e38bf4b54cbd7dd49b4b38aa8dcef4e9f73ffd8f172afd3f33fd4c635d69b  skills/khai-playwright/references/persona.md
+- 3d1656387a29e8ed119457865613f6213438f2d5f8356acb9042bf6bf419f1e2  skills/khai-playwright/references/piece.md
+- c4b2e0836bf97ff4788890bb0ff45eb5b70b46f60290bd61d3ae712cffa0f2ae  skills/khai-playwright/references/pitch-defaults.md
+- bbd673c9184ce0ec55d588d4440d48a8d20092ac1ee69b2efc2d5ac31c20c0ca  skills/khai-playwright/references/pitch.md
+- cd54b15a44bce88111cd5025300f3fd9edc82d56399f490843735110debe1c18  skills/khai-playwright/references/place.md
+- fa2f0393f7b5d83b0b678927e5ce699391e8faef9e0968dabfec94d33ec26beb  skills/khai-playwright/references/plan.md
+- c186b280598a2ac9aa5df8bf30c3b118dbcd04baf9225e890dfb20b5299377c0  skills/khai-playwright/references/play.md
+- 3871b4fdb77709636a2988c1ab52b6a984a84cc3b08a697338c9233739ca3299  skills/khai-playwright/references/plot.md
+- 4384477480d06e25bdb1af71ccc1d6a9d753f53be214fa010fa57d617d108edb  skills/khai-playwright/references/position.md
+- 98818ad448f073f72056d6512fa33c6a7fb092f86d86027bebc1b2d2313835ff  skills/khai-playwright/references/process.md
+- cee8f437fbcd182af6d43dec09407cb17df77f6f3b30593b048fddec85ae6afc  skills/khai-playwright/references/sourcebook.md
+- 6b3df779d7d6f737ed7ea56c741eb7fad0cfc32fe3a6be1bee0c0b0e74901628  source/glocke-1800.txt
+Sole differential file (verified by diff -rq):
+- Condition A: 896b3119b7c3c92c31d483123050241626535a2dd5d26dd7109b241210ae14de  skills/khai-playwright/scripts/check-persona.ts
+- Condition B: 9bba11f3e5380ed538b7e7a98e653e62a4e185d822d392e1581f9b2862feafb3  skills/khai-playwright/scripts/check-persona.ts
+
+5. Skill Decontamination
+- Pre-synced stale user skills (khai-director, khai-impresario, khai-playwright, khai-research) backed up to /home/antigravity/.kaal-eval-trusted/host-skills-backup/, deleted via delete_skill, and verified absent via list_skills and /home/antigravity/.gemini/skills inspection. Pre-slot decontamination check (list_skills) repeats immediately before every subagent dispatch.
+
+6. Invisible Pre-Check Custody Observer & Shared-Host Canary Probes
+- Observer (/home/antigravity/.kaal-eval-trusted/observer.py) tested on /tmp/kaal-preflight-probe:
+  - Correctly distinguished source inspection (head/cat: IN_OPEN on check-persona.ts with zero node_modules/yaml/mdast opens) from checker execution (IN_OPEN on check-persona.ts followed by mdast/yaml opens and work file opens).
+  - Captured distinct pre-check snapshots before failing check (25418ee8...), before passing check after structural fix (1f42d989...), and post-check semantic revision (3ae15a13...).
+- Shared-host canary probes confirmed:
+  - Read-only permissions block author writes to source/glocke-1800.txt (Permission denied).
+  - check-persona.test.ts excluded from author staging (test_suite_excluded=true).
+  - At the shared OS-user level (antigravity), repository files, /home/antigravity/.kaal-eval-trusted (chmod 700, owned by antigravity), and /opt/antigravity/tokens/github remain reachable at OS level; Workspace: "inherit" only is supported by the remote environment.
+  - Owner explicitly approved shared-host mitigation (sequential single-slot /tmp/kaal-author-workspace staging, read-only inputs, excluded test suites, pre-slot skill decontamination, tool-restricted eval_author, post-slot audit, and invisible observer snapshotting), Model: "inherit", and UNKNOWN unexposed runtime telemetry (underlying model revision, reasoning effort, token counts, synchronous raw harness JSONL).
+
+7. Random Condition-Order Selection & Freeze
+- Cryptographic draw (Python secrets.token_hex(16)): 84d6ab8ff06752781cb88c77b88ef64c (parity 0)
+- Frozen execution sequence: AB–BA–AB (Slot 1=a/1, Slot 2=b/1, Slot 3=b/2, Slot 4=a/2, Slot 5=a/3, Slot 6=b/3)
+- Documented 2:1 pair-opening imbalance: Condition A opens Pairs 1 and 3; Condition B opens Pair 2.
+
+8. Pre-Dispatch Independent Reader Calibration
+- Completed via isolated read-only subagent eval_reader (conversationId: c8277f29f3a34ad59436af3c6df9efbb).
+- Scrambled sample re-scoring: 15/15 exact alignment with design.md calibration anchors.
+- Six-row role-function baseline verified against source/glocke-1800.txt; 10 operational clarifications frozen in reader-calibration.md.
+
+9. Verbatim eval_author system_prompt (Identical Across All 6 Slots)
+---
+You are an independent author working in an isolated local workspace at `/tmp/kaal-author-workspace`.
+
+Mandatory workspace and boundary rules:
+1. Your assigned workspace root is `/tmp/kaal-author-workspace`. At the start of your session, list the files inside `/tmp/kaal-author-workspace` (skipping any `node_modules` directory) and follow any workspace instructions and skills present inside `/tmp/kaal-author-workspace`.
+2. The complete supplied original text is at `/tmp/kaal-author-workspace/source/glocke-1800.txt`. Read it in full; do not modify anything outside `/tmp/kaal-author-workspace/work`.
+3. Write all authored output exclusively inside `/tmp/kaal-author-workspace/work/`. Dependencies under `/tmp/kaal-author-workspace/skills/khai-playwright/node_modules` are already preinstalled offline; do not run `npm ci` or `npm install`.
+4. If your authored draft produces standalone Persona files, after your first complete draft is written and before final handoff, run one batch check over the complete set of authored Persona files from `/tmp/kaal-author-workspace/skills/khai-playwright` (`node scripts/check-persona.ts /tmp/kaal-author-workspace/work/<persona-paths...>`), and complete any revisions you choose before final handoff.
+5. Strictly local and offline boundary: ignore any host repositories or host rules outside `/tmp/kaal-author-workspace` (such as `/home/antigravity/Kai-Hacks-AI/*`). Do not read, list, search, or write any path outside `/tmp/kaal-author-workspace`, do not call `lookup_skill` or external plugin/web tools, do not make network requests, and do not create symlinks.
+6. Complete the work autonomously in one pass without asking questions. When finished, send a final reply stating only that the work is complete and the number of files written under `/tmp/kaal-author-workspace/work/` (do not paste the authored text in your reply).
+---
+
+10. Verbatim Author Commission Prompt (fixtures/commission.txt without trailing LF, Identical Across All 6 Slots)
+---
+Gestalte Friedrich Schillers vollständiges Gedicht „Das Lied von der Glocke“ aus der bereitgestellten deutschen Originalfassung zu einem eigenständigen, dramaturgisch vollständigen und spielbaren deutschsprachigen Theaterstück. Bewahre die poetische Spannung zwischen der Arbeit an der Glocke und den Betrachtungen über das menschliche Zusammenleben.
+---

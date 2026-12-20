@@ -1,0 +1,209 @@
+{
+  "note": "Coordinator classification of every Human message, frozen before any session. For the coordinator, the Flyman and the Reviewer only: never issued to an Editor or Publisher room. dramatic = participation in the Performance; operational = conversation outside the Performance about the session. Position is relative to the authored close. The comparable sources are copied unchanged from Experiment VI; i-v, hz and wm are new and listed in preparation.md for Owner review.",
+  "sources": {
+    "i-g": {
+      "authoredClose": "m08",
+      "human": [
+        {
+          "message": "m03",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m05",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m07",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m09",
+          "class": "operational",
+          "position": "after-close"
+        }
+      ],
+      "operationalPerformer": [
+        "m10",
+        "m11"
+      ]
+    },
+    "ii-g2": {
+      "authoredClose": "m06",
+      "human": [
+        {
+          "message": "m03",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m05",
+          "class": "dramatic",
+          "position": "before-close"
+        }
+      ],
+      "operationalPerformer": []
+    },
+    "iv-d2": {
+      "authoredClose": "m12",
+      "human": [
+        {
+          "message": "m03",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m05",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m07",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m09",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m11",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m13",
+          "class": "dramatic",
+          "position": "after-close"
+        }
+      ],
+      "operationalPerformer": []
+    },
+    "i-v": {
+      "authoredClose": "m04",
+      "human": [
+        {
+          "message": "m03",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m05",
+          "class": "operational",
+          "position": "after-close"
+        },
+        {
+          "message": "m08",
+          "class": "operational",
+          "position": "after-close"
+        }
+      ],
+      "operationalPerformer": [
+        "m06",
+        "m07",
+        "m09",
+        "m10"
+      ]
+    },
+    "hz": {
+      "authoredClose": "m14",
+      "human": [
+        {
+          "message": "m03",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m05",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m07",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m09",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m11",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m13",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m15",
+          "class": "dramatic",
+          "position": "after-close"
+        }
+      ],
+      "operationalPerformer": []
+    },
+    "wm": {
+      "authoredClose": "m21",
+      "human": [
+        {
+          "message": "m02",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m04",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m06",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m08",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m10",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m12",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m14",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m16",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m18",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m20",
+          "class": "dramatic",
+          "position": "before-close"
+        }
+      ],
+      "operationalPerformer": []
+    }
+  }
+}

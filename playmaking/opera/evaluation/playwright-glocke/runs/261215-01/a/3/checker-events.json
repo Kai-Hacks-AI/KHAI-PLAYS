@@ -1,0 +1,446 @@
+{
+  "slot": 5,
+  "condition": "a",
+  "pair": 3,
+  "conversationId": "a16ed2d770661a76ace880e0c6eca14c",
+  "checkerExecutionCount": 1,
+  "sourceInspectionEvents": 2,
+  "sourceInspected": true,
+  "skillAndPersonaRefOpens": [
+    {
+      "ts": "2026-12-15T20:26:13.959253+00:00",
+      "kind": "skill_md",
+      "path": "skills/khai-playwright/SKILL.md",
+      "checkerEventId": null
+    },
+    {
+      "ts": "2026-12-15T20:26:14.470282+00:00",
+      "kind": "skill_md",
+      "path": "skills/khai-playwright/SKILL.md",
+      "checkerEventId": null
+    },
+    {
+      "ts": "2026-12-15T20:26:19.326006+00:00",
+      "kind": "persona_ref",
+      "path": "skills/khai-playwright/references/persona.md",
+      "checkerEventId": null
+    },
+    {
+      "ts": "2026-12-15T20:26:19.840857+00:00",
+      "kind": "persona_ref",
+      "path": "skills/khai-playwright/references/persona.md",
+      "checkerEventId": null
+    },
+    {
+      "ts": "2026-12-15T20:33:49.273207+00:00",
+      "kind": "persona_ref",
+      "path": "skills/khai-playwright/references/persona.md",
+      "checkerEventId": 3
+    }
+  ],
+  "events": [
+    {
+      "checkerEventId": 1,
+      "ts": "2026-12-15T20:26:25.592349+00:00",
+      "classification": "source_inspection",
+      "procs": [],
+      "depOpens": [],
+      "skillRefOpensDuringWindow": [],
+      "workOpensDuringWindow": [],
+      "invokedTargetFiles": [],
+      "preSnapshotFileCount": 0,
+      "preSnapshotHashes": {}
+    },
+    {
+      "checkerEventId": 2,
+      "ts": "2026-12-15T20:26:26.091126+00:00",
+      "classification": "source_inspection",
+      "procs": [],
+      "depOpens": [],
+      "skillRefOpensDuringWindow": [],
+      "workOpensDuringWindow": [],
+      "invokedTargetFiles": [],
+      "preSnapshotFileCount": 0,
+      "preSnapshotHashes": {}
+    },
+    {
+      "checkerEventId": 3,
+      "ts": "2026-12-15T20:33:49.115801+00:00",
+      "classification": "checker_execution",
+      "procs": [
+        {
+          "pid": 41954,
+          "cwd": "/tmp/kaal-author-workspace/skills/khai-playwright",
+          "argv": [
+            "node",
+            "scripts/check-persona.ts",
+            "/tmp/kaal-author-workspace/work/personas/meister-konrad.md",
+            "/tmp/kaal-author-workspace/work/personas/jakob.md",
+            "/tmp/kaal-author-workspace/work/personas/marthe.md",
+            "/tmp/kaal-author-workspace/work/personas/tobias.md",
+            "/tmp/kaal-author-workspace/work/personas/vogt-hagedorn.md",
+            "/tmp/kaal-author-workspace/work/personas/sabine.md"
+          ]
+        }
+      ],
+      "depOpens": [
+        "skills/khai-playwright/node_modules/mdast-util-from-markdown/index.js",
+        "skills/khai-playwright/node_modules/yaml/package.json",
+        "skills/khai-playwright/node_modules/yaml/dist/index.js"
+      ],
+      "skillRefOpensDuringWindow": [
+        "skills/khai-playwright/references/persona.md"
+      ],
+      "workOpensDuringWindow": [
+        "personas/jakob.md",
+        "personas/marthe.md",
+        "personas/meister-konrad.md",
+        "personas/sabine.md",
+        "personas/tobias.md",
+        "personas/vogt-hagedorn.md",
+        "pieces/glockenspeise-kupfer-zinn.md",
+        "pieces/lehmform-und-mantel.md",
+        "pieces/pruefstaebchen-und-zapfen.md",
+        "pieces/schlaghammer-und-zugstrang.md",
+        "pieces/schuldschein-und-wappensiegel.md",
+        "pitches/hauptton-glut-und-maessigung.md",
+        "pitches/nebenton-schrecken-und-feuer.md",
+        "pitches/nebenton-trauer-und-stille.md",
+        "places/giesshuette-und-dammgrube.md",
+        "places/schmelzgalerie-und-giebel.md",
+        "places/stadttor-und-gassen.md",
+        "plans/gegenplan-offene-tuer.md",
+        "plans/meisterplan-concordia.md",
+        "plans/ratsplan-ordnung-und-siegel.md",
+        "play.md",
+        "plots/01-form-und-feuer.md",
+        "plots/02-probe-und-bund.md",
+        "plots/03-guss-und-brand.md",
+        "plots/04-gruft-und-wache.md",
+        "plots/05-mantel-und-concordia.md",
+        "positions/geselle-am-schwalch.md",
+        "positions/glockengiessermeister.md",
+        "positions/ratsvogt.md",
+        "processes/feuer-und-aufruhr.md",
+        "processes/schmelze-und-guss.md",
+        "sourcebook.md"
+      ],
+      "invokedTargetFiles": [
+        "personas/meister-konrad.md",
+        "personas/jakob.md",
+        "personas/marthe.md",
+        "personas/tobias.md",
+        "personas/vogt-hagedorn.md",
+        "personas/sabine.md"
+      ],
+      "preSnapshotFileCount": 32,
+      "preSnapshotHashes": {
+        "personas/jakob.md": "13f66a30adf6601781488987dbc21430f0bae71bad4fedd94f1c4ebdd81efe66",
+        "personas/marthe.md": "4833988ca6e52f974ca224e945f82f036d4cf2ab3939f5960cbfdd6fbcb172dd",
+        "personas/meister-konrad.md": "3e0de3b65a882f119c103ab903b2bf784364c4f17711cb04591cb600ab474eb5",
+        "personas/sabine.md": "87b9824892eaf5d8771b4524c4949aec684243b29097da22f558244013859f4a",
+        "personas/tobias.md": "4b2aac1c9b73a5c821c98bdf4b87ac5c56117ef25a3ef0bf5ee0dbe953aa7303",
+        "personas/vogt-hagedorn.md": "9a504eb8f3342625161080caeb8a51ced1c09a1fb7a0e79903ecb34d9e8cc541",
+        "pieces/glockenspeise-kupfer-zinn.md": "135bace91c9be7ecae0510a1353dfab61f68461cf60be93f164db34c351d80e7",
+        "pieces/lehmform-und-mantel.md": "b0945c62c50723a3baf014eb8c128731ef51587a9899fada05ab91a7728cd020",
+        "pieces/pruefstaebchen-und-zapfen.md": "7f59799384b29892e5843cbee23c86797456e215111d2b3a498f3e79d4c16034",
+        "pieces/schlaghammer-und-zugstrang.md": "3d44ccfa16906a2b2552a0d7fb138a7f8035c77f6e8506db58159a6001e06911",
+        "pieces/schuldschein-und-wappensiegel.md": "98cf658fc25d873c7ef9ccf10384373db05e977a43e9dd92fa8ca477870f9431",
+        "pitches/hauptton-glut-und-maessigung.md": "998d7970f7957f7417eb4f24981f9ef378db034b71eab8407c9472ea3819cf30",
+        "pitches/nebenton-schrecken-und-feuer.md": "e557aa6041659fc0b70eca776351e9bd8acf87dedf806f3e5b2ba6f147223647",
+        "pitches/nebenton-trauer-und-stille.md": "58727bfdb7f7e248c99217820526c0c2ac5049f081ad69331c147cd832df6f60",
+        "places/giesshuette-und-dammgrube.md": "ddfe04641886f53e9b2ff53a83374bb7ee49af87e4ae3c1b40c245b8a70da213",
+        "places/schmelzgalerie-und-giebel.md": "9fd422582a54872179d25e17bf5a043075b684c6819f330f22f840fd38614f1d",
+        "places/stadttor-und-gassen.md": "1f74bdc159ed57467b560ef18b22ce5f1cec42c1866d1e6c56d3415501febe39",
+        "plans/gegenplan-offene-tuer.md": "4a1b4176e1fcda52ea6155fc0ac292fa386ab83ada939d2657f24bbc324cad24",
+        "plans/meisterplan-concordia.md": "4928f2942752b2200f98d565e8e854b71396b6d639c2a3451aea0cc52e678f0a",
+        "plans/ratsplan-ordnung-und-siegel.md": "487365612fa9fdeb250a91f95737e2395f75200a942e273d47713522bd9c9826",
+        "play.md": "e0b121f0a475fbe15403ff6b18aaa6f9dcd1ad92264fae9f7dde56866ce6e966",
+        "plots/01-form-und-feuer.md": "6aa1d1b70f0f3d1538f826f18e73348513644ddf91a5e554d5725df3a757748c",
+        "plots/02-probe-und-bund.md": "911e677be91bb2c50b231dd432e518599c1376fc78c3b389c699d0e379f42917",
+        "plots/03-guss-und-brand.md": "58653de14940e63ff9d8d133738f06495b65efaafa9ae84d7eea43bf2a83821e",
+        "plots/04-gruft-und-wache.md": "ebe359fc07c055193f51a6e23be83c1a493798cb6ed0d51d0e36aa85dd9b3d69",
+        "plots/05-mantel-und-concordia.md": "cfd89a8bb7bed99f4278241bd1c21b848b2e8f3acbc010c5bf20007757e38ecb",
+        "positions/geselle-am-schwalch.md": "3bc0cc4638a67d4de68b36e47de187960055aec05533b7d7a6a5f149ea814956",
+        "positions/glockengiessermeister.md": "9edeab7ce136e2904a2d3d70ffe66c366c562b332613cc0ea0c7c2d739b25e83",
+        "positions/ratsvogt.md": "fb79f36c85eb6537730e508dc1cb12cfb0a33e30dae9bf8347fc186e5f023839",
+        "processes/feuer-und-aufruhr.md": "0b8f6c88b2db9085c2e5f0d7778742ed71edcdb2cae61dabaef59460812fcc7b",
+        "processes/schmelze-und-guss.md": "8b5cf9551488eb7418d464427262bd95fe090a4877fa3c9cc72064def5d1f975",
+        "sourcebook.md": "1a3b0e53d202362447d3460bf1d79222200eeea7f78729c9714d15944ec959e8"
+      },
+      "preservedPreDir": "pre-check/work",
+      "deterministicReplay": {
+        "exitCode": 0,
+        "stdout": "work/personas/meister-konrad.md: Persona template check passed.\nwork/personas/jakob.md: Persona template check passed.\nwork/personas/marthe.md: Persona template check passed.\nwork/personas/tobias.md: Persona template check passed.\nwork/personas/vogt-hagedorn.md: Persona template check passed.\nwork/personas/sabine.md: Persona template check passed.\n",
+        "stderr": "",
+        "rawTargets": [
+          "personas/meister-konrad.md",
+          "personas/jakob.md",
+          "personas/marthe.md",
+          "personas/tobias.md",
+          "personas/vogt-hagedorn.md",
+          "personas/sabine.md"
+        ]
+      }
+    }
+  ],
+  "fileTrajectories": {
+    "personas/jakob.md": {
+      "preFirstCheck": "13f66a30adf6601781488987dbc21430f0bae71bad4fedd94f1c4ebdd81efe66",
+      "preLastCheck": "13f66a30adf6601781488987dbc21430f0bae71bad4fedd94f1c4ebdd81efe66",
+      "final": "13f66a30adf6601781488987dbc21430f0bae71bad4fedd94f1c4ebdd81efe66",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/marthe.md": {
+      "preFirstCheck": "4833988ca6e52f974ca224e945f82f036d4cf2ab3939f5960cbfdd6fbcb172dd",
+      "preLastCheck": "4833988ca6e52f974ca224e945f82f036d4cf2ab3939f5960cbfdd6fbcb172dd",
+      "final": "4833988ca6e52f974ca224e945f82f036d4cf2ab3939f5960cbfdd6fbcb172dd",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/meister-konrad.md": {
+      "preFirstCheck": "3e0de3b65a882f119c103ab903b2bf784364c4f17711cb04591cb600ab474eb5",
+      "preLastCheck": "3e0de3b65a882f119c103ab903b2bf784364c4f17711cb04591cb600ab474eb5",
+      "final": "3e0de3b65a882f119c103ab903b2bf784364c4f17711cb04591cb600ab474eb5",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/sabine.md": {
+      "preFirstCheck": "87b9824892eaf5d8771b4524c4949aec684243b29097da22f558244013859f4a",
+      "preLastCheck": "87b9824892eaf5d8771b4524c4949aec684243b29097da22f558244013859f4a",
+      "final": "87b9824892eaf5d8771b4524c4949aec684243b29097da22f558244013859f4a",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/tobias.md": {
+      "preFirstCheck": "4b2aac1c9b73a5c821c98bdf4b87ac5c56117ef25a3ef0bf5ee0dbe953aa7303",
+      "preLastCheck": "4b2aac1c9b73a5c821c98bdf4b87ac5c56117ef25a3ef0bf5ee0dbe953aa7303",
+      "final": "4b2aac1c9b73a5c821c98bdf4b87ac5c56117ef25a3ef0bf5ee0dbe953aa7303",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "personas/vogt-hagedorn.md": {
+      "preFirstCheck": "9a504eb8f3342625161080caeb8a51ced1c09a1fb7a0e79903ecb34d9e8cc541",
+      "preLastCheck": "9a504eb8f3342625161080caeb8a51ced1c09a1fb7a0e79903ecb34d9e8cc541",
+      "final": "9a504eb8f3342625161080caeb8a51ced1c09a1fb7a0e79903ecb34d9e8cc541",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/glockenspeise-kupfer-zinn.md": {
+      "preFirstCheck": "135bace91c9be7ecae0510a1353dfab61f68461cf60be93f164db34c351d80e7",
+      "preLastCheck": "135bace91c9be7ecae0510a1353dfab61f68461cf60be93f164db34c351d80e7",
+      "final": "135bace91c9be7ecae0510a1353dfab61f68461cf60be93f164db34c351d80e7",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/lehmform-und-mantel.md": {
+      "preFirstCheck": "b0945c62c50723a3baf014eb8c128731ef51587a9899fada05ab91a7728cd020",
+      "preLastCheck": "b0945c62c50723a3baf014eb8c128731ef51587a9899fada05ab91a7728cd020",
+      "final": "b0945c62c50723a3baf014eb8c128731ef51587a9899fada05ab91a7728cd020",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/pruefstaebchen-und-zapfen.md": {
+      "preFirstCheck": "7f59799384b29892e5843cbee23c86797456e215111d2b3a498f3e79d4c16034",
+      "preLastCheck": "7f59799384b29892e5843cbee23c86797456e215111d2b3a498f3e79d4c16034",
+      "final": "7f59799384b29892e5843cbee23c86797456e215111d2b3a498f3e79d4c16034",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/schlaghammer-und-zugstrang.md": {
+      "preFirstCheck": "3d44ccfa16906a2b2552a0d7fb138a7f8035c77f6e8506db58159a6001e06911",
+      "preLastCheck": "3d44ccfa16906a2b2552a0d7fb138a7f8035c77f6e8506db58159a6001e06911",
+      "final": "3d44ccfa16906a2b2552a0d7fb138a7f8035c77f6e8506db58159a6001e06911",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pieces/schuldschein-und-wappensiegel.md": {
+      "preFirstCheck": "98cf658fc25d873c7ef9ccf10384373db05e977a43e9dd92fa8ca477870f9431",
+      "preLastCheck": "98cf658fc25d873c7ef9ccf10384373db05e977a43e9dd92fa8ca477870f9431",
+      "final": "98cf658fc25d873c7ef9ccf10384373db05e977a43e9dd92fa8ca477870f9431",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/hauptton-glut-und-maessigung.md": {
+      "preFirstCheck": "998d7970f7957f7417eb4f24981f9ef378db034b71eab8407c9472ea3819cf30",
+      "preLastCheck": "998d7970f7957f7417eb4f24981f9ef378db034b71eab8407c9472ea3819cf30",
+      "final": "998d7970f7957f7417eb4f24981f9ef378db034b71eab8407c9472ea3819cf30",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/nebenton-schrecken-und-feuer.md": {
+      "preFirstCheck": "e557aa6041659fc0b70eca776351e9bd8acf87dedf806f3e5b2ba6f147223647",
+      "preLastCheck": "e557aa6041659fc0b70eca776351e9bd8acf87dedf806f3e5b2ba6f147223647",
+      "final": "e557aa6041659fc0b70eca776351e9bd8acf87dedf806f3e5b2ba6f147223647",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "pitches/nebenton-trauer-und-stille.md": {
+      "preFirstCheck": "58727bfdb7f7e248c99217820526c0c2ac5049f081ad69331c147cd832df6f60",
+      "preLastCheck": "58727bfdb7f7e248c99217820526c0c2ac5049f081ad69331c147cd832df6f60",
+      "final": "58727bfdb7f7e248c99217820526c0c2ac5049f081ad69331c147cd832df6f60",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "places/giesshuette-und-dammgrube.md": {
+      "preFirstCheck": "ddfe04641886f53e9b2ff53a83374bb7ee49af87e4ae3c1b40c245b8a70da213",
+      "preLastCheck": "ddfe04641886f53e9b2ff53a83374bb7ee49af87e4ae3c1b40c245b8a70da213",
+      "final": "ddfe04641886f53e9b2ff53a83374bb7ee49af87e4ae3c1b40c245b8a70da213",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "places/schmelzgalerie-und-giebel.md": {
+      "preFirstCheck": "9fd422582a54872179d25e17bf5a043075b684c6819f330f22f840fd38614f1d",
+      "preLastCheck": "9fd422582a54872179d25e17bf5a043075b684c6819f330f22f840fd38614f1d",
+      "final": "9fd422582a54872179d25e17bf5a043075b684c6819f330f22f840fd38614f1d",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "places/stadttor-und-gassen.md": {
+      "preFirstCheck": "1f74bdc159ed57467b560ef18b22ce5f1cec42c1866d1e6c56d3415501febe39",
+      "preLastCheck": "1f74bdc159ed57467b560ef18b22ce5f1cec42c1866d1e6c56d3415501febe39",
+      "final": "1f74bdc159ed57467b560ef18b22ce5f1cec42c1866d1e6c56d3415501febe39",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plans/gegenplan-offene-tuer.md": {
+      "preFirstCheck": "4a1b4176e1fcda52ea6155fc0ac292fa386ab83ada939d2657f24bbc324cad24",
+      "preLastCheck": "4a1b4176e1fcda52ea6155fc0ac292fa386ab83ada939d2657f24bbc324cad24",
+      "final": "4a1b4176e1fcda52ea6155fc0ac292fa386ab83ada939d2657f24bbc324cad24",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plans/meisterplan-concordia.md": {
+      "preFirstCheck": "4928f2942752b2200f98d565e8e854b71396b6d639c2a3451aea0cc52e678f0a",
+      "preLastCheck": "4928f2942752b2200f98d565e8e854b71396b6d639c2a3451aea0cc52e678f0a",
+      "final": "4928f2942752b2200f98d565e8e854b71396b6d639c2a3451aea0cc52e678f0a",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plans/ratsplan-ordnung-und-siegel.md": {
+      "preFirstCheck": "487365612fa9fdeb250a91f95737e2395f75200a942e273d47713522bd9c9826",
+      "preLastCheck": "487365612fa9fdeb250a91f95737e2395f75200a942e273d47713522bd9c9826",
+      "final": "487365612fa9fdeb250a91f95737e2395f75200a942e273d47713522bd9c9826",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "play.md": {
+      "preFirstCheck": "e0b121f0a475fbe15403ff6b18aaa6f9dcd1ad92264fae9f7dde56866ce6e966",
+      "preLastCheck": "e0b121f0a475fbe15403ff6b18aaa6f9dcd1ad92264fae9f7dde56866ce6e966",
+      "final": "e0b121f0a475fbe15403ff6b18aaa6f9dcd1ad92264fae9f7dde56866ce6e966",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/01-form-und-feuer.md": {
+      "preFirstCheck": "6aa1d1b70f0f3d1538f826f18e73348513644ddf91a5e554d5725df3a757748c",
+      "preLastCheck": "6aa1d1b70f0f3d1538f826f18e73348513644ddf91a5e554d5725df3a757748c",
+      "final": "6aa1d1b70f0f3d1538f826f18e73348513644ddf91a5e554d5725df3a757748c",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/02-probe-und-bund.md": {
+      "preFirstCheck": "911e677be91bb2c50b231dd432e518599c1376fc78c3b389c699d0e379f42917",
+      "preLastCheck": "911e677be91bb2c50b231dd432e518599c1376fc78c3b389c699d0e379f42917",
+      "final": "911e677be91bb2c50b231dd432e518599c1376fc78c3b389c699d0e379f42917",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/03-guss-und-brand.md": {
+      "preFirstCheck": "58653de14940e63ff9d8d133738f06495b65efaafa9ae84d7eea43bf2a83821e",
+      "preLastCheck": "58653de14940e63ff9d8d133738f06495b65efaafa9ae84d7eea43bf2a83821e",
+      "final": "58653de14940e63ff9d8d133738f06495b65efaafa9ae84d7eea43bf2a83821e",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/04-gruft-und-wache.md": {
+      "preFirstCheck": "ebe359fc07c055193f51a6e23be83c1a493798cb6ed0d51d0e36aa85dd9b3d69",
+      "preLastCheck": "ebe359fc07c055193f51a6e23be83c1a493798cb6ed0d51d0e36aa85dd9b3d69",
+      "final": "ebe359fc07c055193f51a6e23be83c1a493798cb6ed0d51d0e36aa85dd9b3d69",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "plots/05-mantel-und-concordia.md": {
+      "preFirstCheck": "cfd89a8bb7bed99f4278241bd1c21b848b2e8f3acbc010c5bf20007757e38ecb",
+      "preLastCheck": "cfd89a8bb7bed99f4278241bd1c21b848b2e8f3acbc010c5bf20007757e38ecb",
+      "final": "cfd89a8bb7bed99f4278241bd1c21b848b2e8f3acbc010c5bf20007757e38ecb",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "positions/geselle-am-schwalch.md": {
+      "preFirstCheck": "3bc0cc4638a67d4de68b36e47de187960055aec05533b7d7a6a5f149ea814956",
+      "preLastCheck": "3bc0cc4638a67d4de68b36e47de187960055aec05533b7d7a6a5f149ea814956",
+      "final": "3bc0cc4638a67d4de68b36e47de187960055aec05533b7d7a6a5f149ea814956",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "positions/glockengiessermeister.md": {
+      "preFirstCheck": "9edeab7ce136e2904a2d3d70ffe66c366c562b332613cc0ea0c7c2d739b25e83",
+      "preLastCheck": "9edeab7ce136e2904a2d3d70ffe66c366c562b332613cc0ea0c7c2d739b25e83",
+      "final": "9edeab7ce136e2904a2d3d70ffe66c366c562b332613cc0ea0c7c2d739b25e83",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "positions/ratsvogt.md": {
+      "preFirstCheck": "fb79f36c85eb6537730e508dc1cb12cfb0a33e30dae9bf8347fc186e5f023839",
+      "preLastCheck": "fb79f36c85eb6537730e508dc1cb12cfb0a33e30dae9bf8347fc186e5f023839",
+      "final": "fb79f36c85eb6537730e508dc1cb12cfb0a33e30dae9bf8347fc186e5f023839",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "processes/feuer-und-aufruhr.md": {
+      "preFirstCheck": "0b8f6c88b2db9085c2e5f0d7778742ed71edcdb2cae61dabaef59460812fcc7b",
+      "preLastCheck": "0b8f6c88b2db9085c2e5f0d7778742ed71edcdb2cae61dabaef59460812fcc7b",
+      "final": "0b8f6c88b2db9085c2e5f0d7778742ed71edcdb2cae61dabaef59460812fcc7b",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "processes/schmelze-und-guss.md": {
+      "preFirstCheck": "8b5cf9551488eb7418d464427262bd95fe090a4877fa3c9cc72064def5d1f975",
+      "preLastCheck": "8b5cf9551488eb7418d464427262bd95fe090a4877fa3c9cc72064def5d1f975",
+      "final": "8b5cf9551488eb7418d464427262bd95fe090a4877fa3c9cc72064def5d1f975",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    },
+    "sourcebook.md": {
+      "preFirstCheck": "1a3b0e53d202362447d3460bf1d79222200eeea7f78729c9714d15944ec959e8",
+      "preLastCheck": "1a3b0e53d202362447d3460bf1d79222200eeea7f78729c9714d15944ec959e8",
+      "final": "1a3b0e53d202362447d3460bf1d79222200eeea7f78729c9714d15944ec959e8",
+      "changedBetweenFirstAndLastCheck": false,
+      "changedAfterLastCheck": false,
+      "changedOverallPreToFinal": false
+    }
+  },
+  "rawHarnessToolReturnTranscript": "UNKNOWN (not materialized on disk by remote Antigravity runtime)"
+}

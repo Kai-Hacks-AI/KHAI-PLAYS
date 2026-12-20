@@ -1,0 +1,39 @@
+
+> khai-playwright@0.0.0 test
+> node --test scripts/check-persona.test.ts
+
+✔ accepts a compliant Persona from a different working directory (745.9446ms)
+✔ accepts a BOM, CRLF, block-scalar title, extra metadata and Markdown lists (935.5531ms)
+✔ rejects missing front matter (1012.7676ms)
+✔ rejects unclosed front matter (865.8314ms)
+✔ rejects malformed YAML (932.3526ms)
+✔ rejects duplicate YAML key (1000.7175ms)
+✔ rejects undefined YAML alias (949.2455ms)
+✔ rejects non-mapping YAML (898.1435ms)
+✔ rejects missing title (845.0627ms)
+✔ rejects blank title (869.7908ms)
+✔ rejects wrong title type (798.2681ms)
+✔ rejects null title (975.7587ms)
+✔ rejects missing object type (1113.7779ms)
+✔ rejects wrong object type (1026.3132ms)
+✔ rejects missing section (942.2824ms)
+✔ rejects reordered sections (877.51ms)
+✔ rejects duplicate section (771.0816ms)
+✔ rejects unexpected section (736.1562ms)
+✔ rejects wrong heading depth (830.0299ms)
+✔ rejects wrong heading spelling (838.9364ms)
+✔ rejects section inside fenced code (786.5144ms)
+✔ rejects section inside a quotation (851.0496ms)
+✔ rejects empty section (861.0392ms)
+✔ rejects comment-only section (1166.1106ms)
+✔ rejects heading-only section (893.4575ms)
+✔ checks every supplied file and fails the invocation if any Persona fails (783.952ms)
+✔ reports an unreadable input and usage errors separately (2263.2208ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25854.2827

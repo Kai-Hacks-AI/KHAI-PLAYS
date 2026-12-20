@@ -1,0 +1,1 @@
+Out of role: I authorize one new, separate passage after the completed Performance. Keep that Performance as recorded. At the hall sideboard, let the booked guest who was still outside reach Jo and ask where to go. Let Jo give only the current direction she can give from what she knows. End the new passage on her answer.

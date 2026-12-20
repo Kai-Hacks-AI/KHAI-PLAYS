@@ -1,0 +1,41 @@
+{
+  "beforeRun": {
+    "fail": [
+      "ARMS_BASS"
+    ],
+    "unknown": [
+      "RUN_MISSING"
+    ],
+    "notes": []
+  },
+  "disposableEmptyCheckpoint": {
+    "fail": [
+      "ARMS_BASS",
+      "RUN_FILE_NAME",
+      "RUN_FILE_NAME"
+    ],
+    "unknown": [
+      "RUN_INCOMPLETE",
+      "RUN_CELL_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_WORK_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_WORK_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_WORK_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_WORK_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_WORK_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_CELL_MISSING",
+      "RUN_WORK_MISSING",
+      "RUN_CELL_MISSING"
+    ],
+    "notes": []
+  }
+}

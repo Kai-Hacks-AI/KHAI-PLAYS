@@ -1,0 +1,3 @@
+I set the ghost’s three contributions as verbatim interventions addressed to the telling. The pause at the counter gives the ghost an opening, and the telling’s reply leaves Len’s reason unsettled. I cut the explicit invitation to speak and one sentence that restated the uncertainty.
+
+I gave the vacant slate line its own space on the page and let the closed gate register before Len writes Neri’s name. The ordinary calls to board and to find the stairs carry those decisions. The edition ends with Neri answering at the bend. The CLI exchange is recorded as operational, and all three dramatic Human turns appear in full. There are no flags for escalation.

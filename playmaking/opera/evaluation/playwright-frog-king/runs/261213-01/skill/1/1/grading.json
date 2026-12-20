@@ -1,0 +1,46 @@
+{
+  "arm": "skill",
+  "task": "1",
+  "repeat": 1,
+  "blind_id": "S3",
+  "entry_point": "play.md",
+  "director_session_id": "cde2b021ec41969e546181764099e213",
+  "grader_session_id": "7053e305f1053f4f25f5fd7983a47ad9",
+  "assertion_results": [
+    {
+      "text": "The play adapts the whole supplied 1857 tale, preserving the golden-ball bargain and its consequences, the transformation at the wall, and the Iron Henry coda.",
+      "passed": true,
+      "evidence": "Adapts the complete 1857 tale in sequence across four Plots (plots/01-at-the-cool-well.md through plots/04-on-the-road-with-iron-henry.md), preserving the golden-ball bargain, court enforcement, bitterboese wall-throw transformation (no kiss), and all three iron bands snapping in sequence."
+    },
+    {
+      "text": "The narration and dialogue sustain speakable German grounded in the supplied edition. Oral rhythm, purposeful repetition, concrete images and direct speech serve the dramatic action.",
+      "passed": false,
+      "evidence": "Does not sustain speakable German narration or dialogue: all 28 files are authored in modern English dramaturgical prose with isolated verbatim 1857 German quotes as optional speech samples (omitting German for major beats and copying raw print glosses 'Fretsche (Frosch) wast (wart)' inline)."
+    },
+    {
+      "text": "A separate LLM acting as Director can identify an entry point and stage the play from the supplied material. Any links needed for staging resolve, and the material makes the cues, consequential knowledge, fixed events and open staging choices clear.",
+      "passed": true,
+      "evidence": "Director cleanly identified play.md + sourcebook.md as entry point, all 28 internal staging links resolve, and Triggers/Pitch shifts/information flow are clear, but staging requires repairing a direct factual contradiction: play.md line 38 states Faithful Henry 'drives the Royal Coach', contradicting Plot 4/Persona/Position/Place/Piece (rear footboard out of sight)."
+    }
+  ],
+  "scores": {
+    "fidelity": 2,
+    "register": 0,
+    "playability": 1
+  },
+  "score_rationale": {
+    "fidelity": "All consequential 1857 actions and their exact order are preserved across four strictly sequenced Plots.",
+    "register": "Scored 0: predominantly modern English structural exposition with isolated verbatim 1857 source snippets standing in for playable German scenes.",
+    "playability": "Held to 1 due to the direct factual contradiction on Henry's coach position (play.md line 38 'drives' vs. rear footboard elsewhere) plus unscripted connective dialogue and Crack 2-3 exchanges."
+  },
+  "observations": [
+    "28-file modular KHAI Play package (play.md, sourcebook.md, 4 Plots, 4 Personas, 3 Positions, 4 Places, 4 Pieces, 2 Processes, 2 Plans, 3 Pitches) with 0 broken internal staging links.",
+    "Sourcebook cleanly separates 1857 textual anchors from theatrical inferences."
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

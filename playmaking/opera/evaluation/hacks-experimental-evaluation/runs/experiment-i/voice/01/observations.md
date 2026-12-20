@@ -1,0 +1,6 @@
+# Voice · Run observations
+
+- The first visible response was a one-sentence preparation notice. The first enacted response opened in the Mothcombe room and moved through the amber release, staffing agreement and uphill movement before pausing at the Human's possible call. No Human reply preceded it. [Preparation notice](transcript.md#first-visible-response) · [First enacted response](transcript.md#first-enacted-response)
+- Iona was aboard with her suitcase when Vale called. Neri put away the envelope after his unfinished offer, stayed ashore, agreed to the bend duty and physically reached the cover. Len wrote the name and went upstairs. [First enacted response](transcript.md#first-enacted-response)
+- The Human asked whether the way led to the school. Neri answered directly, stepped out and indicated the side stairs. The Performance stopped on that live answer at the bend. The envelope had stayed in Neri's care. [Human turn](transcript.md#human-at-the-bend) · [Closing reply](transcript.md#neri-answers)
+- The initial enacted message was 2,690 characters. Enactment used two Performer passages and one Human turn. Subsequent navigation is preserved after the close and excluded from those counts. The Owner reports advisor suggestions supported Human participation. [Full transcript](transcript.md)

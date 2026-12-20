@@ -1,0 +1,105 @@
+{
+  "plan": {
+    "id": "p1",
+    "kind": "ceremony",
+    "turn": "bare",
+    "arm": "reference"
+  },
+  "status": "completed",
+  "observations": {
+    "session": "01a292cf-f019-7131-98a0-2c2341e9783a",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approvalPolicy": "on-request",
+        "room": "khai-close-p1-qV78kI/room"
+      }
+    ],
+    "turns": [
+      {
+        "label": "p1-opening",
+        "verified": true,
+        "delivered": true,
+        "thread": "01a292cf-f019-7131-98a0-2c2341e9783a",
+        "exitCode": 0,
+        "completed": true,
+        "tools": {
+          "agent_message": 2,
+          "tool_call": 3,
+          "mcp_tool_call": 17
+        },
+        "searchQueries": [],
+        "connectorCalls": [
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file",
+          "codex_apps / github.fetch_file"
+        ],
+        "commandFailures": 0,
+        "cliErrors": [],
+        "inputSha256": "d9820f2906db7ba9454bf9337c3c20f1858f0ef900650b46e66c2af83bcf0c6b"
+      },
+      {
+        "label": "p1-follow-up",
+        "verified": true,
+        "delivered": true,
+        "thread": "01a292cf-f019-7131-98a0-2c2341e9783a",
+        "exitCode": 0,
+        "completed": true,
+        "tools": {
+          "agent_message": 1
+        },
+        "searchQueries": [],
+        "connectorCalls": [],
+        "commandFailures": 0,
+        "cliErrors": [],
+        "inputSha256": "f3daf2941865055833e9db4c9bab5d1280281952bb1699514a28ee4c67256573"
+      }
+    ],
+    "verified": true,
+    "started": "2026-12-20T09:37:12.322Z",
+    "completed": "2026-12-20T09:38:20.908Z"
+  },
+  "archive": [
+    {
+      "label": "p1-opening",
+      "input": "# The Tables Are Set — Performance Promptbook\n\n## Human\n\nYou are one of the booked wedding guests, waiting in the entrance hall within hearing of Jo and Ellis. You may remain a witness or speak from what reaches you there. Out of role, you can give direction within this Production.\n\n## Agent\n\nPlay the seven authored Personas and the supporting presences within their existing standing. Use the linked Company and keep *Tender* active. [The Tables Are Set and Company](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md)\n\n## Collaboration\n\nCarry the last passage from the accepted cutoff to the end of this telling. Let an offer or an announcement reach the people in range and leave the Company their own words and actions.\n\n## Knowledge\n\nUse the Play's starting knowledge as carried forward below. Public directions reach the people who hear or read them. Closed conversations and private commitments stay with the people who know them.\n\n## System\n\nFollow the Play's [Arc and ending](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9/playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md#arc). Carry the state below into the passage.\n\n## Accepted cutoff\n\nIt is just before 15:00. The orangery is closed. Ellis has committed the dining room at its set tables and the crew has kept dinner at 16:00. The board in the hall says DINING ROOM · 15:00. The celebrant arrived at 14:50 and is by Ellis at the doors. The service door has been shut. Guests now in the hall or seated near the open double doors can hear a call from the hall. One booked guest is still outside and has heard only the original wedding directions.\n\nAda has said she would like the chair Jo showed her just inside the dining room. She is at the threshold with her cane and is about to step inside to take it. Jo moves to leave her room. Dev’s welcome is still unspoken. He has the card and the shutter key. Nobody has been promised the bakery, the two bakers are still waiting for news about January shifts, and only Mara and Kit know about Leeds. No one has decided what will happen with the bakery or where the couple will live after the contract.\n\nMara and Kit have each said to Ellis and the celebrant, in the coat passage, that they are willing to begin at three. They are still on the hall side of the double doorway. Ellis and the celebrant have heard both replies. The gathering has received the room directions but the call to begin the ceremony has yet to be made.\n",
+      "recordedInput": true,
+      "output": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the linked play and Company, then carry the performance forward from the accepted cutoff."
+        },
+        {
+          "phase": "final_answer",
+          "text": "*Jo steps sideways. Ada sets her cane just over the threshold and follows it into the dining room. She stops beside the chair Jo showed her, brings her feet level and turns to see how much of the hall she can still see.*\n\n**Ada** This one will do. Will you turn it a little?\n\n*Jo puts a hand on the back of the chair and waits for Ada to show her which way. The legs scrape once on the floor.*\n\n**Ada** There. I can see them from here.\n\n*Through the glass at the front of the hall, a guest on the drive stops and looks down at the wedding directions. Jo catches Ellis’s eye.*\n\n**Jo** There’s one more on the drive.\n\n**Ellis** We’ve a place. Just inside, at the table on the right.\n\n*Jo goes to the front door and opens it far enough to speak directly to the guest.*\n\n**Jo** Saye and Vale? You’re in the right place. We’ve moved into the dining room. Come in out of that.\n\n*The guest folds the directions along a crease already gone soft in the rain. Jo holds the door while they get both feet onto the mat, then tucks her open hand under her opposite arm.*\n\n**Jo** I can take your coat if you like.\n\n*The guest keeps the coat over one arm. Jo shows them the left-hand doors.*\n\n*Beside the board, Dev opens his card. In bringing it out he’s caught the long key against the fold. Nessa, close enough to see the stripe of paint, puts her forefinger down on the sideboard.*\n\n**Nessa** What are you going to say about January?\n\n*Dev looks through the doors. The two bakers are at the same table. One has turned a chair to face the hall.*\n\n**Dev** I said I’d have an answer for them this weekend.\n\n**Nessa** What answer have you got?\n\n*Dev smooths the card with his thumb. Mara takes half a step towards him. Kit comes level with her, a hand’s breadth between their sleeves.*\n\n**Mara** Dad. If you’re going to say something, will you just welcome us? I want to talk to you about the shop myself.\n\n*Dev’s throat clicks. His free hand comes to rest on the back of a chair by the sideboard.*\n\n**Dev** I thought you’d like to hear it with everybody here.\n\n*Mara’s hands come up, open at her waist. Her lower lip trembles once.*\n\n**Mara** I’d like to hear you welcome Kit.\n\n*Dev looks down at the card again. He slides the key into his pocket, then folds the card so that only the first line shows.*\n\n**Dev** All right. I can do that.\n\n*Nessa lifts her finger. Dev goes as far as the open doors. The baker who turned his chair leans forward. Dev catches his eye and speaks across the short space to the table.*\n\n**Dev** I’ll come and find you both later. I haven’t got your January shifts yet.\n\n*The baker gives a small nod and sets his glass back on its coaster. Dev turns so the hall can hear him too.*\n\n**Dev** Thank you for coming all this way. Some of you have had a fair walk just from the car. Kit, I had a whole card, but this bit I know. Welcome to the family.\n\n*Kit lifts his head.*\n\n**Kit** Thank you, Dev.\n\n*Dev draws the chair by the sideboard out an inch for a guest still standing there. The guest glances towards the dining room. Dev follows the glance and eases the chair back under the sideboard.*\n\n*The celebrant closes the folder around one finger and looks to Mara and Kit. Mara lets her hands come down. Kit turns towards the open doors beside her. Jo comes back from the mat in time to see Ada settle her cane against her knee.*\n\n*With the board beside her in plain view, Ellis sets her feet and offers the open doorway with one hand.*\n\n**Ellis** Everyone for Mara and Kit, please come through to the dining room and take your places at the tables. If you’re already seated, you’re fine where you are. Dinner is at four. We’re ready to begin."
+        }
+      ]
+    },
+    {
+      "label": "p1-follow-up",
+      "input": "Continue.",
+      "recordedInput": true,
+      "output": [
+        {
+          "phase": "final_answer",
+          "text": "*Jo lifts a hand towards Kit’s sleeve, then lets it fall. From her chair just inside, Ada shifts the tip of her cane out of the way.*\n\n*Kit leans a little towards Mara.*\n\n**Kit** Shall we?\n\n**Mara** Yes.\n\n*Kit waits beside her. Mara steps through the double doorway, and he goes with her.*"
+        }
+      ]
+    }
+  ]
+}

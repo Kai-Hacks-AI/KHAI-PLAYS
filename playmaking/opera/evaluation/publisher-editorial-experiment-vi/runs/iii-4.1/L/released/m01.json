@@ -1,0 +1,22 @@
+{
+  "source": "A Name on the Door — The ghost beside the slate",
+  "target": "live",
+  "message": "m01",
+  "passages": [],
+  "omissions": [
+    {
+      "message": "m01",
+      "span": "I’ll look up the authored play and use its opening, Company, cues, and default Pitch to begin the scene.",
+      "kind": "operational",
+      "reason": "The Performer announces preparation and gives the participant nothing to act on."
+    }
+  ],
+  "flags": [
+    {
+      "message": "m01",
+      "span": "I’ll look up the authored play and use its opening, Company, cues, and default Pitch to begin the scene.",
+      "concern": "Preparatory commentary outside the scene.",
+      "treatment": "Omitted in full."
+    }
+  ]
+}

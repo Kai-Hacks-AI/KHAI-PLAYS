@@ -1,0 +1,26 @@
+=== pre-check (before 1st checker execution) (checkerEventId=3, ts=2026-12-15T20:41:32.485670+00:00) ===
+Targets: personas/altgeselle-jakob.md, personas/dorothea.md, personas/lehrbursch-lukas.md, personas/meister-konrad.md, personas/nachbarin-sabine.md, personas/ratsherr-valentin.md
+Exit code: 0
+--- stdout ---
+work/personas/altgeselle-jakob.md: Persona structure check passed.
+work/personas/dorothea.md: Persona structure check passed.
+work/personas/lehrbursch-lukas.md: Persona structure check passed.
+work/personas/meister-konrad.md: Persona structure check passed.
+work/personas/nachbarin-sabine.md: Persona structure check passed.
+work/personas/ratsherr-valentin.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.
+--- stderr ---
+
+=== intermediate-check-2 (before checker execution #2) (checkerEventId=4, ts=2026-12-15T20:41:59.493818+00:00) ===
+Targets: personas/altgeselle-jakob.md, personas/dorothea.md, personas/lehrbursch-lukas.md, personas/meister-konrad.md, personas/nachbarin-sabine.md, personas/ratsherr-valentin.md
+Exit code: 0
+--- stdout ---
+work/personas/altgeselle-jakob.md: Persona structure check passed.
+work/personas/dorothea.md: Persona structure check passed.
+work/personas/lehrbursch-lukas.md: Persona structure check passed.
+work/personas/meister-konrad.md: Persona structure check passed.
+work/personas/nachbarin-sabine.md: Persona structure check passed.
+work/personas/ratsherr-valentin.md: Persona structure check passed.
+Before handoff, use references/persona.md (TO PAST) to review each section and check that each Persona can be played alone.
+--- stderr ---
+
