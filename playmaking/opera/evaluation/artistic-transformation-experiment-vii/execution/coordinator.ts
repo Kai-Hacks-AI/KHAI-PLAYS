@@ -696,9 +696,13 @@ export function disclose() {
   if (g('status', '--porcelain', '--', 'reading-key.sha256', 'owner-notes.md')) throw new Error('the digest or the notes differ from what was committed: the key stays closed');
   if (digestCommit === notesCommit) throw new Error('the notes were committed together with the digest, not after it: the key stays closed');
   try { g('merge-base', '--is-ancestor', digestCommit, notesCommit); } catch { throw new Error('the notes were not committed after the digest: the key stays closed'); }
+  // The key answers to the digest as it was first committed, before the reading. A digest committed again later, as a
+  // replacement, is refused outright rather than compared.
+  const digestCommits = g('log', '--format=%H', '--', 'reading-key.sha256').split('\n').filter(Boolean);
+  if (digestCommits.length !== 1) throw new Error('the key digest was committed again after the original: the key stays closed');
   const keyText = readFileSync(join(SECRETS, 'reading-key.json'));
-  const committed = g('show', `HEAD:./reading-key.sha256`).split(/\s+/)[0];
-  if (sha256(keyText) !== committed) throw new Error('the held key does not match the committed digest');
+  const committed = g('show', `${digestCommit}:./reading-key.sha256`).split(/\s+/)[0];
+  if (sha256(keyText) !== committed) throw new Error('the held key does not match the original committed digest');
   write(join(READING, 'reading-key.json'), keyText);
   log('key disclosed with its nonce; it matches', committed, 'committed in', digestCommit.slice(0, 12), 'before the notes in', notesCommit.slice(0, 12));
 }

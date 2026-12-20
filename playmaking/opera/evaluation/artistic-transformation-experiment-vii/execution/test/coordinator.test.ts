@@ -191,6 +191,41 @@ test('reading: works only, a nonce-bearing key behind a digest, and missing deli
   assert.notEqual(run(['reading']).status, 0, 'a key is never regenerated');
 });
 
+test('a replacement key and digest committed after the original are refused', () => {
+  const keyFile = join(secrets, 'reading-key.json');
+  const digestFile = join(reading, 'reading-key.sha256');
+  const original = { key: readFileSync(keyFile), digest: readFileSync(digestFile) };
+  baseGit('init', '-q');
+  baseGit('add', 'reading');
+  baseGit('commit', '-q', '-m', 'reading copies and key digest');
+  const forged = original.key.toString().replace(/"nonce": "[0-9a-f]+"/, `"nonce": "${'0'.repeat(64)}"`);
+  writeFileSync(keyFile, forged);
+  writeFileSync(digestFile, `${sha256(forged)}  reading-key.json\n`);
+  baseGit('commit', '-q', '-am', 'replacement digest');
+  writeFileSync(join(reading, 'owner-notes.md'), '# Notes\n');
+  baseGit('add', 'reading/owner-notes.md');
+  baseGit('commit', '-q', '-m', 'Owner notes');
+  const refused = run(['disclose']);
+  assert.notEqual(refused.status, 0);
+  assert.match(refused.out, /committed again after the original/);
+  assert.ok(!existsSync(join(reading, 'reading-key.json')), 'nothing is disclosed');
+  // Against the original digest, a replaced key alone is refused as well.
+  rmSync(join(base, '.git'), { recursive: true, force: true });
+  rmSync(join(reading, 'owner-notes.md'));
+  writeFileSync(digestFile, original.digest);
+  baseGit('init', '-q');
+  baseGit('add', 'reading');
+  baseGit('commit', '-q', '-m', 'reading copies and key digest');
+  writeFileSync(join(reading, 'owner-notes.md'), '# Notes\n');
+  baseGit('add', 'reading/owner-notes.md');
+  baseGit('commit', '-q', '-m', 'Owner notes');
+  assert.match(run(['disclose']).out, /does not match the original committed digest/);
+  // Restore the genuine key and a fresh history for the next case.
+  writeFileSync(keyFile, original.key);
+  rmSync(join(base, '.git'), { recursive: true, force: true });
+  rmSync(join(reading, 'owner-notes.md'));
+});
+
 test('the key is disclosed only after the notes are committed after the digest, and the Reviewer waits for it', () => {
   baseGit('init', '-q');
   assert.match(run(['disclose']).out, /digest was never committed/);
