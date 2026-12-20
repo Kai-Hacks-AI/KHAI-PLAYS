@@ -1,5 +1,7 @@
 # Owner reading copies
 
+**The blind-reading phase is concluded.** The key is published as [`reading-key.json`](reading-key.json), and its digest is verified in [`unblinding.md`](unblinding.md). The text below is kept as it stood during the blind phase.
+
 For each source, four reading copies under labels A–D, in a different order for each source. Read them before any Reviewer assessment and record the felt experience of each reading separately. The key stays outside the repository until your notes are lodged; its SHA-256 is recorded below.
 
 To keep the blind, do not open `../runs/`, `../results.md` or any `assessment.md` until your notes are lodged: the copies are byte copies of the run files. Lodge your notes as `notes/<source>.md` in this folder, one section per label. The coordinator then adds `reading-key.json` here and you can check it against the digest.

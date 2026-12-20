@@ -1,8 +1,8 @@
 # Experiment VI · results
 
-**Status: executed on 2026-12-20 under the [accepted protocol](protocol.md) at `b70396a`, with the [Owner acceptance](owner-acceptance.md). Returned for Owner assessment.**
+**Status: executed on 2026-12-20 under the [accepted protocol](protocol.md) at `b70396a`, with the [Owner acceptance](owner-acceptance.md). The blind-reading phase is concluded and the key is published and verified ([unblinding](reading/unblinding.md)). Returned for Owner assessment.**
 
-> **Owner: read [`reading/`](reading/README.md) first.** The 24 blind reading copies are there. This page, `runs/` and every `assessment.md` reveal which arm is which, and the protocol asks for your felt reading of each copy before you see any Reviewer assessment.
+> **The blind-reading phase is concluded.** The [independent assistant notes](reading/notes/assistant-advisor-notes.md) and the [Owner observation](reading/notes/owner-observation.md) were lodged before the key was published. The key’s SHA-256 matches the digest committed in advance: see [unblinding](reading/unblinding.md).
 
 The frozen inputs are unchanged. The corpus, commissions, guidance, messages, catalogue, assessment form, Human turn classification and the Flyman Skill all match `b70396a` byte for byte. [`digests.json`](digests.json) still holds for every file it lists. No Skill or tooling was refined during execution. The coordinator's own scripts are in [`execution/`](execution/), outside the Skill.
 
@@ -115,6 +115,14 @@ These observations come from the Reviewer assessments and the records. The answe
 - **Decision D4 (L against E2).** L kept fidelity in every source, with no drift. It gained little over M, because the live Editors left most releases unchanged. Reviewers relate the captured editions’ further gains to freedoms only the captured commission grants (`i-g`, `iv-d2` and `iv-d3`).
 - **Traceability is the weakest dimension in the captured arms.** Most defects are record-level: speaker labels bundled into `kept` Human passages, omission kinds, and unattributed headings or directions.
 
+## Owner reading
+
+The [unblinding record](reading/unblinding.md) holds the published key, the check of its digest and the lodged notes.
+
+- **The Owner observation.** “The Editor is not yet consistently producing a publishable work. The central issue is that the output exposes the Human–AI interaction instead of standing on its own as a coherent artistic text.” It is recorded as an artistic acceptance concern, not a request to revise the frozen experiment. Production Editor and Publisher refinement will be a separate commission.
+- **The advisor's preferences.** Mapped by the key, the advisor's audience preference falls on E1 or E2-final in every source, never on R or M. The advisor names E2-final in three sources, E1 in two, and calls the two equal in `iii-4.1`. Its notes are AI advisor notes, not the Owner's reading.
+- **Nothing was repaired or relaunched.** No edition was repaired, relaunched or modified after the reading.
+
 ## Incidents and deviations
 
 Each one is recorded in place.
@@ -132,7 +140,7 @@ Each one is recorded in place.
 - **Shared host and harness.** Separate rooms reduce exposure but do not prove isolation. The harness kept its access to local and online tools; no session used the web.
 - **One model throughout.** The Reviewers ran on the same model and harness as the Editors and Publishers, so a shared model preference cannot be ruled out. There is one session per arm and source, and different results may reflect ordinary model variation.
 - **Simulated participants.** Five sources have simulated participants. The live replay shows that each recorded Human turn was still afforded by the released text, not how a participant would have responded to it.
-- **Owner blinding.** The reading copies are byte copies of files in `runs/`, and this PR contains the key's mapping indirectly through those files. The blind holds only if `runs/`, this page and the assessments are left unread until the reading notes are lodged.
+- **Owner blinding.** The reading copies are byte copies of files in `runs/`, so the PR contained the mapping indirectly. The advisor reports reading only the A–D copies, and states that headings and setting disclose some presentation methods.
 
 ## Records
 
@@ -142,7 +150,7 @@ Each one is recorded in place.
   - `E2/revised/` and `E2/publisher/`: the Publisher round;
   - `L/replay.json` and `L/turn-messages.md`: the live replay.
 - `runs/<source>/assessment.md`: the Reviewer's two answers, verbatim. The session record is in `runs/<source>/review/`.
-- `reading/`: the Owner's blind reading copies. The key is held outside the repository; its SHA-256 is in [`reading/README.md`](reading/README.md).
+- `reading/`: the Owner's blind reading copies, the lodged [notes](reading/notes/) and the published [key](reading/reading-key.json), verified in [`unblinding.md`](reading/unblinding.md).
 - `execution/`:
   - `coordinator.ts`: the coordinator;
   - `human-wording.ts` and `judgements.json`: the manual check;
