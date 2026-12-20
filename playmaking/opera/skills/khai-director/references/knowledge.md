@@ -1,3 +1,3 @@
 # Knowledge
 
-Say how information enters, moves through, and lands in the Play. Specify who can use or reveal it, what counts as evidence, and where it is recorded if it needs to persist.
+Establish what each participant can know, discover, infer or disclose, and how it reaches them. Distinguish access to the telling from what a character has learned within it. Keep private, public and contested knowledge within their agreed boundaries.

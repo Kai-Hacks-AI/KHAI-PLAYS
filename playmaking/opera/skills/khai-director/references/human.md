@@ -1,3 +1,3 @@
 # Human
 
-Define the human's role. Say what they bring, which conditions they set, what they decide, and how they join if they take part.
+Establish who the Human is in the experience, how they may participate and which decisions they retain. Distinguish the Human’s authority over the Production from the agency and standing of any role they inhabit.

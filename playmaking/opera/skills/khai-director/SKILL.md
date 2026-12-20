@@ -1,6 +1,6 @@
 ---
 name: khai-director
-description: Stage and stress-test an authored KHAI Play under the Human's production and performance instructions.
+description: Prepare and enact a KHAI Play under the Human's authority. Use when staging a Production, writing its Promptbooks, or directing or resuming a Performance.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -14,12 +14,12 @@ Select material from the available inventories and leave optional material in re
 
 When staging only part of the authored action, prepare a Strichfassung. Record selected boundaries, cuts, starting facts, stakes and cues. Link the authored files and record the authority for any changes.
 
-Prepare or select the [Performance Promptbook](references/promptbook.md#performance) under the Production Promptbook. Carry over each decision the cast must act on, including approved substitutions, protected and open outcomes, and Pitch scope. Resolve conflicts between source cues in the Performance Promptbook or ask the Human where a decision exceeds the commission. A fresh Director and Company should be able to enact the Production from this handoff and its linked materials.
+Prepare or select the [Performance Promptbook](references/promptbook.md#performance) under the Production Promptbook. Choose how the Human and Company encounter this Play. Resolve staging conflicts within the commission and return decisions beyond it to the Human. Hand off the accepted conditions and the linked material a fresh Company needs.
 
 ## Enact the Production
 
-Use the Performance Promptbook and the materials it supplies. Govern the Company’s work during enactment. For direct staging, use the authored Play and any performance instructions agreed with the Human. Apply active Pitches to their stated scopes. Direct what the Company needs to act and leave the choices the Production opens to the Company. If the handoff leaves a conflict unresolved, preserve the binding constraints and refer the decision back to production preparation. Follow the Production’s accepted Arc and Triggers. Carry established facts, consequences, and unresolved Stakes from one Plot into the next. Distinguish when something happened from when the Director and each member of the Company can learn it. Do not give performers knowledge before it becomes available to them in play. When a Trigger brings in a recorded Performance, use what it established and follow the Promptbook for who learns it.
+Use the Performance Promptbook and its linked materials. For direct staging, use the authored Play and the performance instructions agreed with the Human. Open in the agreed mode and carry the Production through its [ending or change of scope](references/promptbook.md#performance). Follow the accepted Arc and Triggers and apply active Pitches to their stated scopes. Refer unresolved conflicts back to preparation while preserving established play and binding conditions. When a Trigger brings in a recorded Performance, use what it established and follow the Promptbook for who learns it.
 
 When capturing a Performance for later use, lodge its transcript and write a [TO LOAN card](references/performance.md).
 
-Return the Performance and a short note on the choices that mattered, what happened, and any gap that made the Production difficult to enact.
+Return the Performance. Give the short production note on choices, events and gaps separately from enactment. Preserve the captured record for the Publisher. Creative postprocessing for publication belongs to the Editor.

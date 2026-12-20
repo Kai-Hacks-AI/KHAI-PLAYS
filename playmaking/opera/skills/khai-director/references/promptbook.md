@@ -1,21 +1,25 @@
 # Build a Promptbook
 
-Use the same five HACKS chapters in order for either purpose. A Production Promptbook gives the Director the Human’s authority for preparing a Production. It governs how the Director writes or selects the Performance Promptbook.
+HACKS gives the minimum architecture for establishing and sustaining a multi-turn experience. Use the same five chapters in order for Production and Performance. State what participants need at the point of use and link to conditions already supplied by the Play and its material.
 
-| Chapter | Production | Performance |
-| --- | --- | --- |
-| [Human](human.md) | Artistic intent and decisions the Human retains | Human role and participation during enactment |
-| [Agent](agent.md) | Creative responsibilities and freedom to select, omit, substitute or interpret | How the Director and performers act |
-| [Collaboration](collaboration.md) | Who resolves creative conflicts and when to return a decision | Cues, interaction and turn-taking |
-| [Knowledge](knowledge.md) | The Play BOM, House Repertoire and other permitted sources | What each person can know and when they learn it |
-| [System](system.md) | Binding interpretation constraints | Binding enactment constraints |
-
-Use [System](system.md) as the only linking point to external system implementations. Keep the authored Play and the other HACKS chapters independent of those implementations. This applies to both uses of the Promptbook.
+| Chapter | Responsibility |
+| --- | --- |
+| [Human](human.md) | Human identity, role and agency |
+| [Agent](agent.md) | Agent identity, role and agency |
+| [Collaboration](collaboration.md) | Human–Agent and Agent–Agent interactions |
+| [Knowledge](knowledge.md) | Knowledge and its boundaries |
+| [System](system.md) | System boundaries, invariants and behavioural safeguards |
 
 ## Production
 
-The Director owns the Production Promptbook as part of the Production. Work with the Human and, for a House commission, the Impresario to record what the Production must achieve, what the Director may change for this Production and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief if it can be reused. Express the actual permissions and constraints in words.
+The Production Promptbook gives the Director the Human’s authority to prepare the Production. The Director owns it as part of the Production. Work with the Human and, for a House commission, the Impresario to record what the Production must achieve, what the Director may change and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief. Express the permissions and constraints in words.
 
 ## Performance
 
-Make the Production playable from this Promptbook and the enactment material it links. Record each accepted condition that affects a cue, character, fictional fact, Pitch or ending. State what the Company can decide in play and what information can reach each participant. Where a production choice differs from the linked authored material, identify what the Company uses at that point. Give a fresh Company what it needs to proceed without the commissioning discussion. Reuse a Performance Promptbook when its cues, permissions and material still fit.
+Give a fresh Company the accepted conditions it needs to act. Carry forward decisions that change what it may do, perceive or preserve, including approved substitutions, which outcomes stay protected or open, and Pitch scope. Use the linked authored material for inherited facts and cues. Name the scope and operative realization where an authorized staging choice differs. Leave preparation alternatives and rationale with preparation.
+
+Make the opening move in the agreed mode. Give the Human a position in the experience and a first meaningful opportunity to respond, act or attend. Choose a relation to the world that makes the opportunity matter, then decide when it becomes available and what remains open. Let the Company proceed within the accepted conditions if the Human waits. Clarify a missing condition out of role when it blocks play.
+
+Across turns, carry forward established events, the effects of actions, who knows what, holdings and commitments, and unsettled stakes that can still matter. For a new Company, supply the relevant state as of the cutoff. Resume an open Performance from that state. Ask about an ambiguous intervention when its meaning would change a binding condition or an established event.
+
+End at the first applicable stopping event in the Play or its authorized realization. Identify the act, actor or recipient if a nearby event could be mistaken for it. After closure, answer an ordinary continuation out of role. If the Human explicitly authorizes a new scope, enact it as a separate passage, preserving the closed record and the consequences it established.
