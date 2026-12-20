@@ -3,7 +3,7 @@
   "fixtureRevision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
   "algorithm": "sha256",
   "files": {
-    "README.md": "604f0b84e60f6f48239db74ad261db29c0ddf8ae747d27a24fb82251770866bb",
+    "README.md": "35faf69163c53744ce6bb1218c109a0256e50b856a3b5cd2b16ff68ec757e896",
     "assessment.md": "14df4d4f693e0272cd74698164d17faad4feaf09cfe84a53b68314bac6ee45f7",
     "catalogue.md": "2022bcaa677a6500072dcc5b78c97d4afb0ce2536030f136189b220f418c1646",
     "commissions/README.md": "0dc38694c8295ad6d6da448437dc523fe9ec1449ded08af7a033b07662df3c00",
@@ -40,21 +40,21 @@
     "messages/editor-captured.md": "ed0c1f2c0c8268aa059aa36edebe2efd5a12734ae83b0223abf3ed8b45d0b5a5",
     "messages/editor-live.md": "ff291bb646e522f4db1d857ab948cb277ec3abdd496d21f716e4b50d35e1e80f",
     "messages/publisher-review.md": "f0508819660fb634af900908e8dbd36ec7eb8572117e96276dee8105fdb7fe58",
-    "protocol.md": "a3d8b0fafd301726f9bfefc756c9a4f1393ae74e116f74e528099a17447723b0"
+    "protocol.md": "41f519c2daa7509aaeddb858b5e3e9c2893df533e0a60e7ea5ab7c0fcbc73af9"
   },
   "tooling": {
     "playmaking/opera/skills/khai-flyman/SKILL.md": "12a5ca4d4b956e697a0e103c7fe8595e700ac46ef17a844f7e7462f7cdf78a88",
     "playmaking/opera/skills/khai-flyman/package-lock.json": "b42804f211eeb2012c2898f7675e998c7e7d129016344ae98216e6027d448e58",
     "playmaking/opera/skills/khai-flyman/package.json": "984b78fc7d06b56587b194d43a37c26099ca65fa434c863e227f781029832f4a",
-    "playmaking/opera/skills/khai-flyman/references/publication-delivery.md": "b02d6be958d5037d538ac6fa7a87d094e0d9af884768cb13910b8bcbd850c1c2",
+    "playmaking/opera/skills/khai-flyman/references/publication-delivery.md": "18b20d3770287f2e77e9ac1235069e15e31a6fdd14000896723a6066194b27b0",
     "playmaking/opera/skills/khai-flyman/scripts/archive.test.ts": "7233fb1c32f1a85628eca61f244449126d1f701389a21284cbad74a57cc6c0f4",
     "playmaking/opera/skills/khai-flyman/scripts/archive.ts": "efdd08986a23ae72a321e4b6403ac169e386b20f89e3b344e0562a9843d72a70",
     "playmaking/opera/skills/khai-flyman/scripts/assemble-live.ts": "73404a0c8cb888eef17492e5415e5f9c57dd4dd987a900e5eec49d1a47780dff",
     "playmaking/opera/skills/khai-flyman/scripts/cli.test.ts": "972b2a1c4d4f954784a54cb1ce2a4e0b1c0b65d0a2bc57a678dda8a245d4f943",
     "playmaking/opera/skills/khai-flyman/scripts/command.ts": "aea105003805c6ae15b25d5e9e859ba6a1ef2f0bd308517966f95754ae71eac9",
     "playmaking/opera/skills/khai-flyman/scripts/corpus.test.ts": "dd2e0a66c086c9c138b6e6c080309b0a101637d73c8a08ca2af28ffb9346c3fc",
-    "playmaking/opera/skills/khai-flyman/scripts/edition.test.ts": "c2e98f7489861da0bf1a0419b18f4f007a6b8e2fdc1087a5822a8fa26d38e985",
-    "playmaking/opera/skills/khai-flyman/scripts/edition.ts": "0093f5ad252ac4b263b996dc4fa7f059e5ea4c503ee24ee0a51d1e3a7494b589",
+    "playmaking/opera/skills/khai-flyman/scripts/edition.test.ts": "4c4acdf9bb7ded7986690b3827158958d07b962ca798e400a5e50dd4135045ef",
+    "playmaking/opera/skills/khai-flyman/scripts/edition.ts": "33927b51e8b90e3dc58355acf9ff48beb5b896acfbb09afe153d2a7b6bda5634",
     "playmaking/opera/skills/khai-flyman/scripts/prepare-sources.ts": "b9e3e0336dae51f9451e0504f2f8cec2fd231a713cf0dc51d3c9cd1401baea30",
     "playmaking/opera/skills/khai-flyman/scripts/render-mechanical.ts": "582db36b460dd0ad33e88e4ae13d1df80bd14348dfa555dbec88bdebac23fd5a",
     "playmaking/opera/skills/khai-flyman/scripts/verify-edition.ts": "3e3b84daaeca6b011fb22870f488e99e445e701dd367de43626500af864e7c35"
