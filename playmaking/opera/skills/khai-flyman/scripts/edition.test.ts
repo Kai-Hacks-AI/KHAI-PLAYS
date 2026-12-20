@@ -229,7 +229,7 @@ test('reconstruction, spans, bridging and coverage are reported', () => {
   assert.ok(!named(check(badSpan), 'spans').ok);
   const bridging = identity();
   bridging.passages!.push({ edition: 'Night falls.', treatment: 'bridging', from: [{ message: 'm02', span: 'The ferry is due.' }] });
-  assert.ok(!named(check(bridging), 'spans').ok);
+  assert.ok(!named(check(bridging), 'record-shape').ok);
   const gap = identity();
   gap.passages![5] = { edition: 'You stay.', treatment: 'trimmed', from: [{ message: 'm06', span: 'You stay.' }] };
   assert.ok(!named(check(gap), 'coverage').ok);
@@ -475,11 +475,21 @@ test('Owner regression 1: a quotation split across passages is still protected s
 
 test('Owner regression 2: empty or malformed speech declarations are rejected, promptly', () => {
   const run = oneHuman('I nod and say yes.');
-  for (const speech of [[''], ['   '], ['...'], [42], 'yes'] as unknown[]) {
+  for (const speech of [[''], ['   '], ['...']] as unknown[]) {
     const started = Date.now();
     const checks = run([kept_('m01', 'The hall is cold.'), { edition: 'She nods and says yes.', treatment: 'rendered', speech: speech as string[], from: [{ message: 'm02', span: 'I nod and say yes.' }] }, kept_('m03', 'The door closes.')]);
     assert.ok(Date.now() - started < 1000, JSON.stringify(speech));
     assert.equal(status(checks, 'm02'), 'FAIL-speech-not-verbatim', JSON.stringify(speech));
+  }
+  // A declaration that is not a list of strings is malformed before it is wrong: the record shape names it.
+  for (const [speech, problem] of [[[42], 'passages[1].speech[0]: expected a string; found the number 42'], ['yes', 'passages[1].speech: expected a list; found the string "yes"']] as [unknown, string][]) {
+    const started = Date.now();
+    const checks = run([kept_('m01', 'The hall is cold.'), { edition: 'She nods and says yes.', treatment: 'rendered', speech: speech as string[], from: [{ message: 'm02', span: 'I nod and say yes.' }] }, kept_('m03', 'The door closes.')]);
+    assert.ok(Date.now() - started < 1000, JSON.stringify(speech));
+    const shape = named(checks, 'record-shape');
+    assert.equal(shape.ok, false, JSON.stringify(speech));
+    assert.ok((shape.detail as string[]).includes(problem), JSON.stringify(shape.detail));
+    assert.equal(named(checks, 'human-turns').notRun, 'record-shape');
   }
 });
 

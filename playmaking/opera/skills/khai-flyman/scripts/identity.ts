@@ -9,6 +9,8 @@ export type Inputs = {
   source: string; turns: string; edition: string; record: string; humanRendering: 'permitted' | 'not-permitted';
   verifier: { scripts: Record<string, string>; dependency: { name: string; version: string } };
 };
+/** The bytes of a captured verification's inputs, read once. */
+export type Snapshot = { source: Buffer; turns: Buffer; edition: Buffer; record: Buffer };
 /** One verification run as found: whether its input identity could be read, its outcome, and which inputs differ. */
 export type Attempt = { identity: 'established' | 'not-established'; outcome?: string; differs?: string[] };
 export type Binding = { status: 'verified-final' | 'not-verified-final' | 'unbound' | 'not-run'; outcome?: string; attempts: Attempt[] };
@@ -64,6 +66,11 @@ export function expectedInputs(files: { source: string; turns: string; edition: 
     humanRendering: files.humanRendering,
     verifier: verifierIdentity(),
   };
+}
+
+/** The identity of a snapshot. RED: not implemented. */
+export function identityOf(_snapshot: Snapshot, _humanRendering: Inputs['humanRendering']): Inputs | undefined {
+  return undefined;
 }
 
 function attempt(line: string, expected: Inputs): Attempt {

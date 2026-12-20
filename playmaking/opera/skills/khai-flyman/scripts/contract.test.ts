@@ -9,8 +9,9 @@ import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import type { Source } from './archive.ts';
-import { checkCaptured, RECORD_SCHEMA, recordShape, renderHuman, type CapturedRecord, type Check, type TurnPlan } from './edition.ts';
-import { bind, delivered, expectedInputs, type Inputs } from './identity.ts';
+import { readCaptured, verifyCaptured } from './command.ts';
+import { checkCaptured, checkLive, RECORD_SCHEMA, recordShape, renderHuman, type Assembly, type CapturedRecord, type Check, type LiveRecord, type TurnPlan } from './edition.ts';
+import { bind, delivered, expectedInputs, identityOf, type Inputs } from './identity.ts';
 
 const source: Source = {
   source: 'sample', human: 'simulated', derivedFrom: 'record', derivedFromBlob: 'blob', extraction: 'transcript',
@@ -93,6 +94,20 @@ test('C4: a record built from the reference\'s captured template, filled for a s
   assert.ok(checks.every(c => c.ok), JSON.stringify(checks));
 });
 
+test('C1: the reference\'s live template, filled for a sample message, verifies in a live assembly', () => {
+  const [, live] = templates();
+  const record = structuredClone(live) as LiveRecord;
+  const passage = record.passages![0]!;
+  const omission = record.omissions![0]!;
+  // A Performer message holding exactly the template's cited and omitted spans; the template's released text is its block.
+  const message = { id: record.message!, role: 'Performer' as const, phase: 'final_answer', text: `${passage.from[0]!.span} ${omission.span}` };
+  const sample: Source = { ...source, messages: [{ id: 'm03', role: 'Human', phase: null, text: text('m03') }, message] };
+  const blocks = [renderHuman(text('m03'), 'simulated'), passage.edition];
+  const assembly: Assembly = { source: 'sample', layout: [{ message: 'm03', role: 'Human', block: 0 }, { message: message.id, role: 'Performer', block: 1 }], blocks };
+  const checks = checkLive(sample, assembly, blocks.join('\n\n') + '\n', { [message.id]: record });
+  assert.ok(checks.every(c => c.ok), JSON.stringify(checks));
+});
+
 // ---------------------------------------------------------------- C2: the shape check, first
 
 test('C2: every shape the Experiment VII Editors wrote fails record-shape, naming the path, what was expected and what was found', () => {
@@ -154,6 +169,78 @@ test('C2: a conforming record passes record-shape, with every optional key, and 
   assert.deepEqual(recordShape({ ...live, message: 'm02' }, 'live'), []);
 });
 
+/** A record holding every key the schema names, each with a conforming value. */
+function everyKey(): CapturedRecord {
+  const full = identity();
+  full.source = 'sample';
+  full.target = 'captured';
+  full.passages![2] = { ...full.passages![2]!, n: 3, note: 'the Human turn', labels: ['Participant (simulated)'], speech: ['Ask her, Len.'] };
+  full.passages!.push({ edition: 'Night falls.', treatment: 'bridging', from: [] });
+  full.extent = { decision: 'whole record', excluded: [{ message: 'm05', reason: 'none' }] };
+  full.omissions = [{ message: 'm01', span: text('m01'), kind: 'operational', reason: 'set-up' }];
+  full.flags = [{ message: 'm03', span: text('m03'), concern: 'none', treatment: 'kept' }];
+  return full;
+}
+
+/** Every value in a record with the path its problems name, down to list elements. */
+function paths(value: unknown, path: string, out: [string, (root: Record<string, unknown>) => [Record<string, unknown> | unknown[], string | number]][] = [], walk: (string | number)[] = []) {
+  const at = (key: string | number) => typeof key === 'number' ? `${path}[${key}]` : path === 'record' ? key : `${path}.${key}`;
+  const entries: [string | number, unknown][] = Array.isArray(value) ? value.map((v, i) => [i, v]) : Object.entries(value as object);
+  for (const [key, child] of entries) {
+    const steps = [...walk, key];
+    out.push([at(key), root => [steps.slice(0, -1).reduce<any>((node, step) => node[step], root), key]]);
+    if (child && typeof child === 'object') paths(child, at(key), out, steps);
+  }
+  return out;
+}
+
+const wrong = (value: unknown) => typeof value === 'string' ? 42 : typeof value === 'number' ? 'one' : 'not this';
+
+test('C2: every documented key of every object is enforced, with its type, in captured and live records', () => {
+  const full = everyKey();
+  assert.deepEqual(recordShape(full, 'captured'), [], 'the record with every key conforms');
+  const live: LiveRecord = { message: 'm03', source: 'sample', target: 'live', passages: [full.passages![2]!], omissions: [], flags: [full.flags![0]!] };
+  assert.deepEqual(recordShape(live, 'live'), [], 'its live counterpart conforms');
+  for (const [record, target] of [[full, 'captured'], [live, 'live']] as const) {
+    const all = paths(record, 'record');
+    assert.ok(all.length > 30, 'every key and element is reached');
+    for (const [path, locate] of all) {
+      const changed = structuredClone(record) as unknown as Record<string, unknown>;
+      const [parent, key] = locate(changed);
+      (parent as any)[key] = wrong((parent as any)[key]);
+      const problems = recordShape(changed, target);
+      assert.ok(problems.some(p => p.startsWith(`${path}: expected `)), `${target} ${path} = ${JSON.stringify((parent as any)[key])}:\n${problems.join('\n')}`);
+    }
+  }
+});
+
+test('C2: from is empty for a bridging passage and only for it', () => {
+  const unsourced = identity();
+  unsourced.passages![1]!.from = [];
+  assert.ok(recordShape(unsourced, 'captured').includes('passages[1].from: expected at least one span, as the treatment is not bridging; found an empty list'));
+  const sourced = identity();
+  sourced.passages!.push({ edition: 'Night falls.', treatment: 'bridging', from: [{ message: 'm02', span: 'The ferry is due.' }] });
+  assert.ok(recordShape(sourced, 'captured').includes('passages[4].from: expected no spans, as the treatment is bridging; found 1 span'));
+  const live = { message: 'm02', passages: [{ edition: text('m02'), treatment: 'kept', from: [] }] };
+  assert.ok(recordShape(live, 'live').includes('passages[0].from: expected at least one span, as the treatment is not bridging; found an empty list'));
+});
+
+test('C2: malformed speech fails the shape wherever it is declared, including where no Human-turn check would read it', () => {
+  for (const speech of ['yes', [42], ['yes', null]] as unknown[]) {
+    const performer = identity() as unknown as { passages: Record<string, unknown>[] };
+    performer.passages[1]!.speech = speech;
+    const checks = verify(performer);
+    assert.equal(named(checks, 'record-shape').ok, false, `captured ${JSON.stringify(speech)}`);
+    const live = { message: 'm02', passages: [{ edition: text('m02'), treatment: 'kept', from: [{ message: 'm02', span: text('m02') }], speech }] };
+    const blocks = [text('m02')];
+    const sample: Source = { ...source, messages: [source.messages[1]!] };
+    const assembly: Assembly = { source: 'sample', layout: [{ message: 'm02', role: 'Performer', block: 0 }], blocks };
+    const performers = named(checkLive(sample, assembly, blocks.join('\n\n') + '\n', { m02: live as unknown as LiveRecord }), 'performer-records');
+    assert.equal(performers.ok, false, `live ${JSON.stringify(speech)}`);
+    assert.equal(((performers.detail as Record<string, Check[]>).m02!).find(c => c.name === 'record-shape')?.ok, false);
+  }
+});
+
 // ---------------------------------------------------------------- C3 and C6, through the command
 
 const script = fileURLToPath(new URL('./verify-edition.ts', import.meta.url));
@@ -206,7 +293,7 @@ test('C6: the result names the identity of every input, digested after the state
   deliver(dir, identity());
   const inputs = verifyRun(dir).result.detail?.inputs;
   const sha = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
-  const normal = (value: string) => value.replace(/\r\n/gu, '\n').trim() + '\n';
+  const normal = (value: string) => { const lf = value.replace(/\r\n/gu, '\n'); return lf.endsWith('\n') ? lf : lf + '\n'; };
   assert.deepEqual(inputs && {
     source: inputs.source, turns: inputs.turns, edition: inputs.edition, record: inputs.record, humanRendering: inputs.humanRendering,
   }, {
@@ -221,13 +308,59 @@ test('C6: the result names the identity of every input, digested after the state
   assert.deepEqual(expected(dir), inputs, 'the comparing side computes the same identity from the delivered files');
 });
 
-test('C6: the normalisation is the delivery\'s, not a looser one', () => {
+test('C6: only transport is normalised: CRLF line endings and a missing final newline', () => {
   const work = 'The ferry is due.\n\nLen asks.\n';
-  for (const variant of ['The ferry is due.\r\n\r\nLen asks.\r\n', '\n\nThe ferry is due.\n\nLen asks.', 'The ferry is due.\n\nLen asks.  \n\n\n']) {
+  for (const variant of [work, 'The ferry is due.\r\n\r\nLen asks.\r\n', 'The ferry is due.\n\nLen asks.', 'The ferry is due.\r\n\r\nLen asks.']) {
     assert.equal(delivered(variant), work, JSON.stringify(variant));
   }
-  assert.notEqual(delivered('The ferry is due.\n\nLen asked.\n'), work, 'a changed word is a different delivery');
-  assert.notEqual(delivered('The ferry is due.\nLen asks.\n'), work, 'a changed line break inside the work is a different delivery');
+  const different: [string, string][] = [
+    ['    The ferry is due.\n\nLen asks.\n', 'leading indentation: a code block, not a paragraph'],
+    ['\nThe ferry is due.\n\nLen asks.\n', 'a leading blank line'],
+    ['The ferry is due.\n\nLen asks.\n\n', 'a trailing blank line'],
+    ['The ferry is due.\n\nLen asks.  \n', 'trailing spaces'],
+    ['The ferry is due.\n\n    Len asks.\n', 'an indented paragraph'],
+    ['The ferry is due.\nLen asks.\n', 'a changed line break inside the work'],
+    ['The ferry is due.\n\nLen asked.\n', 'a changed word'],
+  ];
+  for (const [variant, why] of different) assert.notEqual(delivered(variant), work, why);
+});
+
+test('C6: Markdown that reads differently never binds to the same identity, and does not verify against the same record', t => {
+  const dir = room(t);
+  const record = identity();
+  deliver(dir, record);
+  const plain = verifyRun(dir);
+  assert.equal(plain.result.outcome, 'PASS');
+  for (const variant of ['    ' + editionOf(record), '\n' + editionOf(record), editionOf(record) + '\n']) {
+    deliver(dir, record, variant);
+    assert.equal(bind([plain.line], expected(dir)).status, 'unbound', JSON.stringify(variant.slice(0, 8)));
+    const rerun = verifyRun(dir);
+    assert.equal(rerun.result.outcome, 'FAIL', 'the record no longer reconstructs the work');
+    assert.ok(rerun.result.diagnostics.some(d => d.code === 'RECONSTRUCTION'));
+  }
+});
+
+test('C6: the identity reported is that of the bytes verified, even if a file changes after it was read', t => {
+  const dir = room(t);
+  const draft = identity();
+  deliver(dir, draft);
+  const files = { source: join(dir, 'source.json'), turns: join(dir, 'turns.json'), edition: join(dir, 'work.md'), record: join(dir, 'record.json') };
+  const snapshot = readCaptured(files);
+  const draftIdentity = expected(dir);
+  // The delivery changes after the verifier read it and before the result is made.
+  const changed = identity();
+  changed.passages![1] = { edition: 'The ferry is due.', treatment: 'trimmed', from: [{ message: 'm02', span: 'The ferry is due.' }] };
+  changed.omissions = [{ message: 'm02', span: 'You may speak to the telling.', kind: 'operational' }];
+  deliver(dir, changed);
+  const report = verifyCaptured(snapshot, 'permitted');
+  assert.equal(report.ok, true, 'the snapshot verified is the draft');
+  const inputs = (report.detail as { inputs: Inputs }).inputs;
+  assert.deepEqual(inputs, identityOf(snapshot, 'permitted'));
+  assert.deepEqual(inputs, draftIdentity, 'the identity is the draft\'s, as verified');
+  const line = JSON.stringify({ outcome: 'PASS', detail: report.detail });
+  const binding = bind([line], expected(dir));
+  assert.equal(binding.status, 'unbound', 'the result never binds to the changed delivery');
+  assert.deepEqual(binding.attempts[0]!.differs, ['edition', 'record']);
 });
 
 test('C6: verification binds only to the exact delivery: verified-final, not-verified-final, unbound and not-run', t => {
