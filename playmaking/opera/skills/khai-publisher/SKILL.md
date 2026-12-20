@@ -14,7 +14,7 @@ Commission an Editor with the capabilities the actual target requires. State the
 
 ## Review the work as its audience meets it
 
-Read the work alone, before its record. First decide whether it stands on its own as a coherent artistic text that achieves the commissioned experience. A technically faithful edition that still reads as a record of interaction, or that is tidy without being alive, fails. Then check its fidelity to the raw record:
+Read the work alone, before its record. First decide whether it stands on its own as a coherent artistic text that achieves the commissioned experience. A technically faithful edition that still reads as a record of interaction, or that is tidy without being alive, fails. Then check its fidelity to the raw record. Fidelity is not textual similarity: the work may depart freely in form, length, structure and wording. Check that it keeps:
 - the events, choices and agency;
 - open outcomes and knowledge boundaries;
 - the Pitch;

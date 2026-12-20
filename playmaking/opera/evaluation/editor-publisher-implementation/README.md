@@ -1,6 +1,6 @@
 # Workshop · Editor and Publisher implementation
 
-**Status: implementation for Owner review.** This Workshop implements the refinement accepted in PR #91 ([proposal](../editor-publisher-refinement/proposal.md), [decisions R1–R5](../editor-publisher-refinement/decisions.md)) as production Skills. No experiment is run. Experiment VII will be commissioned separately after acceptance.
+**Status: implementation for Owner review, corrected after the [first review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/93).** This Workshop implements the refinement accepted in PR #91 ([proposal](../editor-publisher-refinement/proposal.md), [decisions R1–R5](../editor-publisher-refinement/decisions.md)) as production Skills. No experiment is run. Experiment VII will be commissioned separately after acceptance.
 
 ## What changes
 
@@ -12,13 +12,22 @@
 
 Director and HACKS are unchanged, and so are the Dramaturg, Impresario, Playwright and Propsmaster. The Director Skill already hands creative postprocessing to the Editor. The PR #91 drafts stay as the accepted record and are not edited.
 
+## Artistic freedom
+
+Raw Material becomes the Raw Performance, and the Raw Performance becomes the Polished Work.
+- **The Raw Performance stays complete**, with Human interaction marked and original words intact.
+- **The work may differ radically** in form, length, rhythm, structure and expression. Fidelity is not textual similarity. It is the enacted substance, agency and uncertainty, and protected speech, under the commission.
+- **The edition record is technical traceability**, not a third artistic work.
+
+The Editor and Publisher Skills say so. The Flyman reference states that a passage is a unit of accounting, not of correspondence: one passage may draw on many messages, in any order. A regression test proves that a work of radically different form, length, rhythm, structure and order passes when it is properly accounted for. That test is a short poem that opens on the ending, folds six messages into two passages and renders the Human's narration. Changing its one protected spoken line still fails.
+
 ## Flyman: what it now verifies
 
 Implemented in TypeScript under the Flyman Skill ([`edition.ts`](../../skills/khai-flyman/scripts/edition.ts), [`verify-edition.ts`](../../skills/khai-flyman/scripts/verify-edition.ts)), and described in its [publication delivery reference](../../skills/khai-flyman/references/publication-delivery.md#verification-facts). The reference states every fact in prose, so it can be applied with the Skill alone. The scripts make that application deterministic, which is the BASS `skill` to `script` step.
 
 **Rendered Human actions (R1).**
 - A passage citing a Human message may be `rendered` only when the commission records the Human's agreement. On the command line that is `--human-rendering permitted`. Without it, a rendered passage fails.
-- Spoken words are protected: every quoted run in the cited spans, and every unquoted spoken string the Editor declares in `speech`, must appear verbatim, as whole words, in source order and once for each time it is spoken. Quotation marks pair in order, so speech with nested quotes must be declared.
+- Spoken words are protected per message, not per passage. That is every quoted run in the whole Human message, and every unquoted string the Editor declares in `speech`. Each must stand whole and verbatim inside one of the passages that cite the message, in source order, with each occurrence serving one utterance. A quotation split over passages therefore fails. Malformed `speech` entries fail at once. Quotation marks pair in order, so speech with nested quotes must be declared.
 - The whole message must still be cited, in order, and may not also be omitted or excluded by the extent. Empty spans are rejected. A `rendered` turn passes as `rendered`, with a note that its fidelity is not verified mechanically.
 - Any other treatment of a Human passage still fails.
 
@@ -32,10 +41,11 @@ Implemented in TypeScript under the Flyman Skill ([`edition.ts`](../../skills/kh
 | Check | Result |
 | --- | --- |
 | `npm run typecheck` (strict) | Clean |
-| `npm test` | 51 pass, 0 fail. 2 skipped: the corpus suite, run below. |
+| `npm test` | 54 pass, 0 fail. 2 skipped: the corpus suite, run below. |
 | Corpus suite on the frozen Experiment VI corpus | 8 pass, 0 fail |
 | `prepare-sources --check` on the frozen corpus | PASS: the frozen sources still match the archive byte for byte |
-| Skill front matter: name, description, license | Checked by hand for all three Skills. `kaal-guides verify skill` returned ERROR `VALIDATOR_UNAVAILABLE`, because the upstream `agentskills` validator is not installed here. |
+| `agentskills validate` (upstream `skills-ref` 0.1.1, from the KAAL consumer's `.kaal/.venv`) | Valid skill: `khai-editor`, `khai-publisher`, `khai-flyman` |
+| `kaal-guides verify skill` | ERROR `VALIDATOR_UNAVAILABLE` on Windows even with the validator on `PATH`, and `verify self` fails 2 cases: the open reporter bug [KAAL#5272](https://github.com/Kai-Hacks-AI/KAAL/issues/5272). The first submission wrongly said the validator was not installed; it was installed but not on `PATH`. |
 | Independent adversarial review of the verifier | 7 false PASSes reproduced and fixed, below |
 | Experiment VI archive | Unchanged: no file under it is in the diff |
 
@@ -58,6 +68,12 @@ New tests cover:
 - an empty span that bypassed the extent-flag rule;
 - a message both cited and excluded by the extent;
 - a curly quote closed by a straight one.
+
+**Owner review.** Two more reproduced defects are fixed, each with a regression test:
+- a quotation split across passages, whose speech was lost while the check passed;
+- an empty `speech` declaration, which hung the check.
+
+A third test covers the general freedom, under [Artistic freedom](#artistic-freedom).
 
 Two false FAILs were also removed: declared speech inside a quoted run, and a label equal to a Human line. Two limits remain by design. Speech with nested straight quotes must be declared. A declared label is trusted, which is why labels are reported for the Publisher.
 

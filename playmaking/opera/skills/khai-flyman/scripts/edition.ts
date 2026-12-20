@@ -213,46 +213,73 @@ function findWords(body: string, said: string, from: number) {
   return found ? { start: found.index, end: found.index + found[0].length } : null;
 }
 
-/**
- * The spoken words a rendered passage must carry, in source order: each quoted run of its Human spans, and each declared
- * `speech` string. Spans of one message are joined in cited order, so a quote may run across spans. An entry contained in
- * another is dropped. Messages follow the order in which the passage cites them.
- */
-function spokenWords(passage: Passage, humans: Map<string, Message>) {
-  const problems: string[] = [];
-  const entries: string[] = [];
-  const ids = [...new Set((passage.from ?? []).filter(span => humans.has(span.message)).map(span => span.message))];
-  const declared = [...(passage.speech ?? [])];
-  for (const id of ids) {
-    const joined = (passage.from ?? []).filter(span => span.message === id).map(span => span.span ?? '').join('\n');
-    const ranges = quotedRuns(joined).map(run => ({ text: run.text, start: run.start, end: run.end }));
-    for (const said of [...declared]) {
-      let at = joined.indexOf(said);
-      if (at < 0) continue;
-      declared.splice(declared.indexOf(said), 1);
-      while (at >= 0) {
-        ranges.push({ text: said, start: at, end: at + said.length });
-        at = joined.indexOf(said, at + said.length);
-      }
-    }
-    const kept = ranges.filter((range, index) => !ranges.some((other, j) => j !== index && other.start <= range.start && other.end >= range.end
-      && (other.end - other.start > range.end - range.start || j < index)));
-    entries.push(...kept.sort((x, y) => x.start - y.start).map(range => range.text));
-  }
-  for (const said of declared) problems.push(`declares speech that is not in its Human spans: ${said.slice(0, 80)}`);
-  return { entries, problems };
+/** A declared `speech` entry must be a string with at least one letter or digit; anything else is malformed. */
+function wellFormed(said: unknown): said is string {
+  return typeof said === 'string' && /[\p{L}\p{N}]/u.test(said);
 }
 
-/** For a rendered passage: every spoken word of its Human spans, verbatim, in order, each occurrence consumed once. */
-export function renderedSpeech(passage: Passage, humans: Map<string, Message>): string[] {
-  const { entries, problems } = spokenWords(passage, humans);
-  const body = wording(passage.edition ?? '', passage.labels ?? []);
+/**
+ * The words a Human message speaks, in source order: each quoted run of the whole message, and each well-formed `speech`
+ * string that a citing passage declares and the message contains, at every occurrence. An entry contained in another is
+ * dropped. Speech belongs to the message, not to a passage, so splitting a quotation across spans or passages cannot hide it.
+ */
+function spokenWords(message: Message, citing: Passage[]) {
+  const ranges = quotedRuns(message.text).map(run => ({ text: run.text, start: run.start, end: run.end }));
+  for (const said of new Set(citing.flatMap(passage => (Array.isArray(passage.speech) ? passage.speech : []).filter(wellFormed)))) {
+    for (let at = message.text.indexOf(said); at >= 0; at = message.text.indexOf(said, at + said.length)) {
+      ranges.push({ text: said, start: at, end: at + said.length });
+    }
+  }
+  return ranges
+    .filter((range, index) => !ranges.some((other, j) => j !== index && other.start <= range.start && other.end >= range.end
+      && (other.end - other.start > range.end - range.start || j < index)))
+    .sort((x, y) => x.start - y.start)
+    .map(range => words(range.text))
+    .filter(Boolean);
+}
+
+/** Problems with a passage's `speech` declarations: malformed entries, and entries no Human message it cites contains. */
+function speechDeclarationProblems(passage: Passage, humans: Map<string, Message>) {
+  const problems: string[] = [];
+  if (passage.speech !== undefined && !Array.isArray(passage.speech)) return ['declares speech that is not a list'];
+  const cited = [...new Set((passage.from ?? []).map(span => span.message))].map(id => humans.get(id)).filter(m => m !== undefined);
+  for (const said of passage.speech ?? []) {
+    if (!wellFormed(said)) problems.push(`declares malformed speech: ${JSON.stringify(said)}`);
+    else if (!cited.some(message => message.text.includes(said))) problems.push(`declares speech that no cited Human message contains: ${said.slice(0, 80)}`);
+  }
+  return problems;
+}
+
+/**
+ * Every word a Human message speaks must stand, whole and verbatim, inside one of the passages that cite it, in source order.
+ * Each occurrence in a passage serves one utterance only, shared across all the Human messages the passage cites.
+ */
+function protectedSpeech(message: Message, citing: Passage[], consumed: Map<Passage, { start: number; end: number }[]>) {
+  const problems: string[] = [];
+  const bodies = citing.map(passage => wording(passage.edition ?? '', passage.labels ?? []));
+  let passageAt = 0;
   let from = 0;
-  for (const entry of entries) {
-    const said = words(entry);
-    const found = findWords(body, said, from);
-    if (!found) problems.push(`does not carry the Human's speech verbatim and in order: ${said.slice(0, 80)}`);
-    else from = found.end;
+  for (const said of spokenWords(message, citing)) {
+    let found: { start: number; end: number } | null = null;
+    for (let i = passageAt; i < citing.length && !found; i++) {
+      const taken = consumed.get(citing[i]!) ?? [];
+      for (let start = i === passageAt ? from : 0; ;) {
+        const hit = findWords(bodies[i]!, said, start);
+        if (!hit) break;
+        if (!taken.some(range => hit.start < range.end && range.start < hit.end)) {
+          found = hit;
+          passageAt = i;
+          break;
+        }
+        start = hit.start + 1;
+      }
+    }
+    if (!found) {
+      problems.push(`does not carry the Human's speech whole, verbatim and in order within a citing passage: ${said.slice(0, 80)}`);
+      continue;
+    }
+    consumed.set(citing[passageAt]!, [...(consumed.get(citing[passageAt]!) ?? []), found]);
+    from = found.end;
   }
   return problems;
 }
@@ -260,13 +287,14 @@ export function renderedSpeech(passage: Passage, humans: Map<string, Message>): 
 /**
  * A Human message stands in the edition only through the passages that cite it:
  * - a `kept` passage's whole wording equals the wording of its cited spans in the order cited, so it adds nothing;
- * - a `rendered` passage needs the commission's agreement, and carries every spoken word of its spans verbatim and in
- *   order: each quoted run, and each declared `speech` string. Whether the rest renders the action faithfully is a
+ * - a `rendered` passage needs the commission's agreement. Where one is used, every word the message speaks stands whole,
+ *   verbatim and in source order within the citing passages. Whether the rest renders the action faithfully is a
  *   judgement this check does not make;
  * - the message's spans, in passage order, reproduce the message's wording exactly, so nothing is reordered or left out;
  * - the message is not also listed as omitted.
  */
-function attributedWording(record: CapturedRecord, message: Message, humans: Map<string, Message>, options: VerifyOptions) {
+function attributedWording(record: CapturedRecord, message: Message, humans: Map<string, Message>, options: VerifyOptions,
+  consumed: Map<Passage, { start: number; end: number }[]>) {
   const citing = (record.passages ?? []).filter(passage => (passage.from ?? []).some(span => span.message === message.id));
   if (!citing.length) return { cited: false as const };
   const wordingProblems: string[] = [];
@@ -285,9 +313,10 @@ function attributedWording(record: CapturedRecord, message: Message, humans: Map
       if (wording(passage.edition ?? '', labels) !== expected) wordingProblems.push(`passage ${label} carries wording its cited spans do not`);
     } else if (passage.treatment === 'rendered') {
       rendered.push(label);
-      for (const problem of renderedSpeech(passage, humans)) speechProblems.push(`passage ${label} ${problem}`);
+      for (const problem of speechDeclarationProblems(passage, humans)) speechProblems.push(`passage ${label} ${problem}`);
     } else notKept.push(label);
   });
+  if (rendered.length) speechProblems.push(...protectedSpeech(message, citing, consumed));
   if (ordered.join(' ') !== '' && wording(ordered.join('\n')) !== wording(message.text)) {
     wordingProblems.push('the attributed spans, in passage order, do not reproduce the whole message');
   }
@@ -334,6 +363,7 @@ export function checkCaptured(source: Source, plan: TurnPlan, edition: string, r
   checks.push({ name: 'extent', ok: extentProblems.length === 0, ...(extentProblems.length ? { detail: extentProblems } : {}) });
   checks.push(coverage(record, messages, order, new Set(excluded)));
 
+  const consumed = new Map<Passage, { start: number; end: number }[]>();
   const humanMessages = new Map(source.messages.filter(m => m.role === 'Human').map(m => [m.id, m]));
   const flagged = new Set((record.flags ?? []).map(flag => flag.message));
   const omitted = new Map((record.omissions ?? []).map(omission => [omission.message, omission]));
@@ -346,7 +376,7 @@ export function checkCaptured(source: Source, plan: TurnPlan, edition: string, r
       failed = true;
       continue;
     }
-    const attributed = attributedWording(record, message, humanMessages, options);
+    const attributed = attributedWording(record, message, humanMessages, options, consumed);
     const unattributed = !attributed.cited && words(edition).includes(words(message.text));
     let status: string;
     if (attributed.cited) status = attributed.status === 'verbatim' || attributed.status === 'rendered'

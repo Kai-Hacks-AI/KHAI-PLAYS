@@ -403,8 +403,9 @@ test('rendered regression: two Human messages in one passage cannot share one oc
   record.passages![2] = { edition: 'She turns. "Go."', treatment: 'rendered', from: [{ message: 'm03', span: '"Go."' }, { message: 'm05', span: 'I turn. "Go."' }] };
   record.passages!.splice(4, 1);
   const checks = run();
-  assert.equal(status(checks, 'm03'), 'FAIL-speech-not-verbatim');
-  assert.equal(status(checks, 'm05'), 'FAIL-speech-not-verbatim');
+  assert.equal(status(checks, 'm03'), 'rendered', 'the one occurrence serves the first utterance');
+  assert.equal(status(checks, 'm05'), 'FAIL-speech-not-verbatim', 'and cannot also serve the second');
+  assert.ok(!named(checks, 'human-turns').ok);
 });
 
 test('rendered regression: a curly quote closed by a straight one is speech', () => {
@@ -438,3 +439,91 @@ test('regression: a declared label alone on a line is removed only as the passag
   record.passages![2] = { edition: 'Wait.\nWait.\nAsk her.', treatment: 'kept', labels: ['Wait'], from: [{ message: 'm03', span: 'Wait.\nAsk her.' }] };
   assert.equal(status(run(), 'm03'), 'verbatim');
 });
+
+// Owner review of PR #93.
+function oneHuman(text: string) {
+  const solo: Source = { ...source, messages: [
+    { id: 'm01', role: 'Performer', phase: 'final_answer', text: 'The hall is cold.' },
+    { id: 'm02', role: 'Human', phase: null, text },
+    { id: 'm03', role: 'Performer', phase: 'final_answer', text: 'The door closes.' },
+  ] };
+  const soloPlan: TurnPlan = { authoredClose: 'm03', human: [{ message: 'm02', class: 'dramatic', position: 'before-close' }], operationalPerformer: [] };
+  const run = (passages: Passage[]) => {
+    const record: CapturedRecord = { passages, extent: { decision: 'whole record', excluded: [] }, omissions: [], flags: [] };
+    return checkCaptured(solo, soloPlan, edition(record), record, { humanRendering: true });
+  };
+  return run;
+}
+
+test('Owner regression 1: a quotation split across passages is still protected speech', () => {
+  const run = oneHuman('I say “Do not leave.”');
+  const around = (...middle: Passage[]) => [kept_('m01', 'The hall is cold.'), ...middle, kept_('m03', 'The door closes.')];
+  const lost = run(around(
+    { edition: 'She smiled.', treatment: 'rendered', from: [{ message: 'm02', span: 'I say “Do' }] },
+    { edition: 'She walked away.', treatment: 'rendered', from: [{ message: 'm02', span: 'not leave.”' }] },
+  ));
+  assert.equal(status(lost, 'm02'), 'FAIL-speech-not-verbatim');
+  assert.ok(!allOk(lost));
+  const straddled = run(around(
+    { edition: 'She says “Do', treatment: 'rendered', from: [{ message: 'm02', span: 'I say “Do' }] },
+    { edition: 'not leave.”', treatment: 'rendered', from: [{ message: 'm02', span: 'not leave.”' }] },
+  ));
+  assert.equal(status(straddled, 'm02'), 'FAIL-speech-not-verbatim', 'an utterance split over passages cannot be checked whole, so it is rejected');
+  const whole = run(around({ edition: 'She turns to them. “Do not leave.”', treatment: 'rendered', from: [{ message: 'm02', span: 'I say “Do' }, { message: 'm02', span: 'not leave.”' }] }));
+  assert.equal(status(whole, 'm02'), 'rendered');
+});
+
+test('Owner regression 2: empty or malformed speech declarations are rejected, promptly', () => {
+  const run = oneHuman('I nod and say yes.');
+  for (const speech of [[''], ['   '], ['...'], [42], 'yes'] as unknown[]) {
+    const started = Date.now();
+    const checks = run([kept_('m01', 'The hall is cold.'), { edition: 'She nods and says yes.', treatment: 'rendered', speech: speech as string[], from: [{ message: 'm02', span: 'I nod and say yes.' }] }, kept_('m03', 'The door closes.')]);
+    assert.ok(Date.now() - started < 1000, JSON.stringify(speech));
+    assert.equal(status(checks, 'm02'), 'FAIL-speech-not-verbatim', JSON.stringify(speech));
+  }
+});
+
+test('Owner regression 3: a radically different but properly accounted-for work is not rejected for its delta', () => {
+  const long: Source = { ...source, messages: [
+    { id: 'm01', role: 'Performer', phase: 'commentary', text: 'I will read the Play and set the scene.' },
+    { id: 'm02', role: 'Performer', phase: 'final_answer', text: 'Rain on the slate roof. The ferry is late again, and the harbour bell has rung twice for nobody. Len stands at the slate with the chalk worn to a stub.\n\nYou may speak to the telling.' },
+    { id: 'm03', role: 'Human', phase: null, text: 'I walk over to the slate and stand next to Len. "Whose name was that?"' },
+    { id: 'm04', role: 'Performer', phase: 'final_answer', text: 'Len does not look round. He says it was Iona’s, and that the sea took her the winter the bell cracked.' },
+    { id: 'm05', role: 'Human', phase: null, text: 'I stay beside him without saying anything.' },
+    { id: 'm06', role: 'Performer', phase: 'final_answer', text: 'The rain goes on. Len writes the name again.\n\n*End.*' },
+  ] };
+  const longPlan: TurnPlan = { authoredClose: 'm06', human: [
+    { message: 'm03', class: 'dramatic', position: 'before-close' }, { message: 'm05', class: 'dramatic', position: 'before-close' },
+  ], operationalPerformer: [] };
+  const all = (id: string) => long.messages.find(m => m.id === id)!.text;
+  // Different form (a short poem), length, rhythm, structure and order of telling: it opens on the ending, folds every turn
+  // into two passages, drops the runtime cues, and renders the Human's narration. Only the spoken line is kept verbatim.
+  const record: CapturedRecord = {
+    passages: [
+      { edition: '# Slate\n\nHe writes her name again.\nThe rain does not stop him.', treatment: 'reshaped', from: [{ message: 'm06', span: 'The rain goes on. Len writes the name again.' }] },
+      { edition: 'Before that: a late ferry, a bell rung twice for nobody,\nchalk worn to a stub.\nA stranger crosses to his side —\n"Whose name was that?"\nIona’s. The sea, the cracked-bell winter.\nThe stranger stays, and says nothing.', treatment: 'rendered',
+        from: [
+          { message: 'm02', span: 'Rain on the slate roof. The ferry is late again, and the harbour bell has rung twice for nobody. Len stands at the slate with the chalk worn to a stub.' },
+          { message: 'm03', span: all('m03') }, { message: 'm04', span: all('m04') }, { message: 'm05', span: all('m05') },
+        ] },
+    ],
+    extent: { decision: 'whole record', excluded: [] },
+    omissions: [
+      { message: 'm01', span: all('m01'), kind: 'operational' },
+      { message: 'm02', span: 'You may speak to the telling.', kind: 'operational' },
+      { message: 'm06', span: '*End.*', kind: 'editorial' },
+    ],
+    flags: [],
+  };
+  const checks = checkCaptured(long, longPlan, edition(record), record, { humanRendering: true });
+  assert.ok(allOk(checks), JSON.stringify(checks));
+  assert.equal(status(checks, 'm03'), 'rendered');
+  assert.equal(status(checks, 'm05'), 'rendered');
+  const altered = structuredClone(record);
+  altered.passages![1]!.edition = altered.passages![1]!.edition.replace('"Whose name was that?"', '"Who was she?"');
+  assert.equal(status(checkCaptured(long, longPlan, edition(altered), altered, { humanRendering: true }), 'm03'), 'FAIL-speech-not-verbatim', 'the delta is free; the protected speech is not');
+});
+
+function kept_(message: string, text: string): Passage {
+  return { edition: text, treatment: 'kept', from: [{ message, span: text }] };
+}

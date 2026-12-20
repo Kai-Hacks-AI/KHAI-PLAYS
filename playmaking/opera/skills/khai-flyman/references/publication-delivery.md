@@ -35,7 +35,7 @@ All record paths are relative to the repository root. In a transcript, a message
 
 The Publisher, or a Workshop acting under the Publisher, owns this classification. The Flyman only applies it.
 
-**Edition record.** The format the commission attaches:
+**Edition record.** Technical traceability, not an artistic text. A passage is a unit of accounting, not of correspondence: one passage may draw on many messages, in any order, and the work need not follow the source's turns or wording. The format the commission attaches:
 
 - `passages`, each with `edition`, `treatment` and the source spans it comes `from`. A passage that sets speaker labels names them in `labels`, each as written without its bold marks or closing colon or full stop. A `rendered` Human passage may list in `speech` any spoken words of its spans that are not in quotation marks;
 - `extent`, with `decision` and the whole messages it `excluded`;
@@ -64,7 +64,7 @@ Every fact is mechanical. A PASS is not evidence of semantic fidelity or artisti
 - **Extent.** The extent excludes whole messages from after the authored close through to the end of the record. Operational messages may be listed under omissions instead.
 - **Human turns.** Only the passages that cite a Human message count; words found elsewhere in the edition do not. Taken in passage order, the message's spans must reproduce its whole wording, so nothing is reordered or left out, and a cited message may not also be listed under omissions or excluded by the extent. Each citing passage is either:
   - `kept`: its whole wording equals the wording of its cited spans in the order cited, so it adds nothing. Only the setting is set aside: speaker labels, emphasis, blockquote and heading marks, line breaks and spacing;
-  - `rendered`: allowed only where the commission records the Human's agreement. Every quoted run in its Human spans, and every declared `speech` string, appears in the passage verbatim, as whole words and in source order, once for each time it is spoken. A quotation opened by “ or " closes at the next ” or ", even across spans; quotation marks pair in order, so speech that nests quotes must be declared. Nothing else about the rendering is checked: its fidelity is reported as a matter for judgement.
+  - `rendered`: allowed only where the commission records the Human's agreement. Protected speech belongs to the message, not the passage. That is every quoted run in the whole message, and every declared `speech` string it contains, at each occurrence. Each must stand whole and verbatim, as whole words, inside one of the passages that cite the message, in source order. Each occurrence in a passage serves one utterance only. A quotation split over two passages therefore fails, because it cannot be checked whole. A `speech` entry must be a string containing a letter or digit, and one that is not fails. A quotation opened by “ or " closes at the next ” or "; quotation marks pair in order, so speech that nests quotes must be declared. Nothing else about the rendering is checked: its fidelity is reported as a matter for judgement.
 
   Speaker labels are never inferred. Only the house label and the labels a passage declares are setting, at the start of a line as `**Name**`, `**Name:**`, `**Name.**`, `**Name**:` or `Name:`, or alone as the first line of the passage. Any other bold run is wording. The declared labels are reported with each turn, because a declaration is trusted and the Publisher reviews it. Each Human turn gets one of these statuses:
   - `verbatim`;
