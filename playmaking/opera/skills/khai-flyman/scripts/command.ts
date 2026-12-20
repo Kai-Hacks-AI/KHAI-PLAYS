@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { parseArgs, type ParseArgsConfig } from 'node:util';
 import { createResult, exitCodeOf, helpText, isHelpRequest, serialize, type Diagnostic } from '@kaihacksai/kaal-shares';
 import type { Source } from './archive.ts';
-import { diagnosticOf, type Check } from './edition.ts';
-import type { Inputs, Snapshot } from './identity.ts';
+import { checkCaptured, diagnosticOf, type CapturedRecord, type Check, type Classification } from './edition.ts';
+import { identityOf, type Inputs, type Snapshot } from './identity.ts';
 
 export type Help = { command: string; purpose: string; usage: string[]; examples?: string[] };
 
@@ -59,8 +59,7 @@ export function readText(path: string): string {
   }
 }
 
-export function readJson<T>(path: string): T {
-  const text = readText(path);
+function parseJson<T>(text: string, path: string): T {
   try {
     return JSON.parse(text) as T;
   } catch (error) {
@@ -68,10 +67,18 @@ export function readJson<T>(path: string): T {
   }
 }
 
-export function readSource(path: string): Source {
-  const source = readJson<Source>(path);
-  if (!Array.isArray(source.messages) || typeof source.source !== 'string') throw new MissingEvidence(`${path} is not a raw Performance source.`);
+export function readJson<T>(path: string): T {
+  return parseJson<T>(readText(path), path);
+}
+
+function parseSource(text: string, path: string): Source {
+  const source = parseJson<Source>(text, path);
+  if (!Array.isArray(source?.messages) || typeof source.source !== 'string') throw new MissingEvidence(`${path} is not a raw Performance source.`);
   return source;
+}
+
+export function readSource(path: string): Source {
+  return parseSource(readText(path), path);
 }
 
 /**
@@ -91,12 +98,30 @@ export function reportChecks(checks: Check[]): Report {
   };
 }
 
-/** The captured inputs, each read once. RED: not implemented. */
-export function readCaptured(_files: { source: string; turns: string; edition: string; record: string }): Snapshot {
-  return { source: Buffer.alloc(0), turns: Buffer.alloc(0), edition: Buffer.alloc(0), record: Buffer.alloc(0) };
+type CapturedFiles = { source: string; turns: string; edition: string; record: string };
+
+/** The captured inputs, each file read once, as bytes. Verification and its identity both come from this one snapshot. */
+export function readCaptured(files: CapturedFiles): Snapshot & { files: CapturedFiles } {
+  const read = (path: string) => {
+    try {
+      return readFileSync(path);
+    } catch {
+      throw new MissingEvidence(`Cannot read ${path}.`);
+    }
+  };
+  return { source: read(files.source), turns: read(files.turns), edition: read(files.edition), record: read(files.record), files };
 }
 
-/** Verify a captured edition from one snapshot, and name that snapshot's identity. RED: not implemented. */
-export function verifyCaptured(_snapshot: Snapshot, _rendering: Inputs['humanRendering']): Report {
-  return { ok: false, diagnostics: [], detail: {} };
+/**
+ * Verify a captured edition from one snapshot, and name the identity of exactly that snapshot, so that a result can never
+ * describe files other than those it verified, even if they change while it runs.
+ */
+export function verifyCaptured(snapshot: Snapshot & { files?: CapturedFiles }, rendering: Inputs['humanRendering']): Report {
+  const name = (key: keyof CapturedFiles) => snapshot.files?.[key] ?? `the ${key}`;
+  const source = parseSource(snapshot.source.toString('utf8'), name('source'));
+  const plan = parseJson<Classification>(snapshot.turns.toString('utf8'), name('turns')).sources?.[source.source];
+  if (!plan) throw new MissingEvidence(`The Human turn classification has no entry for ${source.source}.`);
+  const record = parseJson<CapturedRecord>(snapshot.record.toString('utf8'), name('record'));
+  const report = reportChecks(checkCaptured(source, plan, snapshot.edition.toString('utf8'), record, { humanRendering: rendering === 'permitted' }));
+  return { ...report, detail: { ...(report.detail as object), inputs: identityOf(snapshot, rendering) } };
 }

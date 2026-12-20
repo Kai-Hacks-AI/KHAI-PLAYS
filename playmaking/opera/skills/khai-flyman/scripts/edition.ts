@@ -1,4 +1,5 @@
 // Mechanical rendering, live assembly and deterministic verification of editions. No editorial judgement.
+import { delivered } from './identity.ts';
 import type { Message, Source } from './archive.ts';
 
 export type Span = { message: string; span: string };
@@ -84,68 +85,82 @@ function shapeOf(value: unknown, kind: Shaped, path: string, problems: string[])
   return object;
 }
 
+/** The path of a key: top-level keys by name, nested ones by their object's path. */
+const keyPath = (path: string, key: string) => (path === 'record' ? key : `${path}.${key}`);
+
 function expectString(object: Record<string, unknown>, key: string, path: string, problems: string[]) {
-  if (key in object && typeof object[key] !== 'string') problems.push(`${path}.${key}: expected a string; found ${found(object[key])}`);
+  if (key in object && typeof object[key] !== 'string') problems.push(`${keyPath(path, key)}: expected a string; found ${found(object[key])}`);
 }
 
-function expectList(object: Record<string, unknown>, key: string, path: string, problems: string[]) {
-  if (key in object && !Array.isArray(object[key])) {
-    problems.push(`${path}.${key}: expected a list; found ${found(object[key])}`);
-    return [];
+/** A list, if the key holds one; its problems named. Returns the list to check further, or null. */
+function expectList(object: Record<string, unknown>, key: string, path: string, problems: string[]): unknown[] | null {
+  if (!(key in object)) return [];
+  if (!Array.isArray(object[key])) {
+    problems.push(`${keyPath(path, key)}: expected a list; found ${found(object[key])}`);
+    return null;
   }
-  return (object[key] ?? []) as unknown[];
+  return object[key] as unknown[];
+}
+
+function expectStrings(object: Record<string, unknown>, key: string, path: string, problems: string[]) {
+  (expectList(object, key, path, problems) ?? []).forEach((value, i) => {
+    if (typeof value !== 'string') problems.push(`${keyPath(path, key)}[${i}]: expected a string; found ${found(value)}`);
+  });
 }
 
 function spanShape(value: unknown, kind: 'span' | 'omission' | 'flag', path: string, problems: string[]) {
   const object = shapeOf(value, kind, path, problems);
   if (!object) return;
-  expectString(object, 'message', path, problems);
-  expectString(object, 'span', path, problems);
-  for (const key of ['reason', 'concern', 'treatment']) expectString(object, key, path, problems);
+  for (const key of ['message', 'span', 'reason', 'concern', 'treatment']) expectString(object, key, path, problems);
   if (kind === 'omission' && 'kind' in object && object.kind !== 'operational' && object.kind !== 'editorial') {
     problems.push(`${path}.kind: expected "operational" or "editorial"; found ${found(object.kind)}`);
   }
 }
 
+function passageShape(value: unknown, path: string, problems: string[]) {
+  const passage = shapeOf(value, 'passage', path, problems);
+  if (!passage) return;
+  expectString(passage, 'edition', path, problems);
+  if ('treatment' in passage && (typeof passage.treatment !== 'string' || !passage.treatment)) {
+    problems.push(`${path}.treatment: expected a declared treatment; found ${found(passage.treatment)}`);
+  }
+  if ('n' in passage && typeof passage.n !== 'number') problems.push(`${path}.n: expected a number; found ${found(passage.n)}`);
+  expectString(passage, 'note', path, problems);
+  expectStrings(passage, 'labels', path, problems);
+  // The shape of a speech declaration is checked here, in every passage; whether its words are spoken is a Human-turn fact.
+  expectStrings(passage, 'speech', path, problems);
+  const from = 'from' in passage ? expectList(passage, 'from', path, problems) : null;
+  if (!from) return;
+  const bridging = passage.treatment === 'bridging';
+  if (bridging && from.length) problems.push(`${path}.from: expected no spans, as the treatment is bridging; found ${from.length} span${from.length === 1 ? '' : 's'}`);
+  if (!bridging && !from.length) problems.push(`${path}.from: expected at least one span, as the treatment is not bridging; found an empty list`);
+  from.forEach((span, j) => spanShape(span, 'span', `${path}.from[${j}]`, problems));
+}
+
 /**
- * Problems with a record's shape against RECORD_SCHEMA, each naming its path, what was expected and what was found.
- * Only the shape: whether a span occurs in its message, or covers it, is for the checks that follow.
+ * Problems with a record's shape against RECORD_SCHEMA, each naming its path, what was expected and what was found: every
+ * key the schema names, with its type, in every object. Only the shape: whether a span occurs in its message, or covers
+ * it, is for the checks that follow.
  */
 export function recordShape(record: unknown, target: 'captured' | 'live'): string[] {
   const problems: string[] = [];
   const top = shapeOf(record, target, 'record', problems);
   if (!top) return problems;
-  if (target === 'live') expectString(top, 'message', 'record', problems);
-  for (const key of ['source', 'target']) expectString(top, key, 'record', problems);
-  expectList(top, 'passages', 'passages', problems).forEach((value, i) => {
-    const path = `passages[${i}]`;
-    const passage = shapeOf(value, 'passage', path, problems);
-    if (!passage) return;
-    expectString(passage, 'edition', path, problems);
-    if ('treatment' in passage && (typeof passage.treatment !== 'string' || !passage.treatment)) {
-      problems.push(`${path}.treatment: expected a declared treatment; found ${found(passage.treatment)}`);
-    }
-    if ('n' in passage && typeof passage.n !== 'number') problems.push(`${path}.n: expected a number; found ${found(passage.n)}`);
-    expectString(passage, 'note', path, problems);
-    for (const label of expectList(passage, 'labels', path, problems)) {
-      if (typeof label !== 'string') problems.push(`${path}.labels: expected strings; found ${found(label)}`);
-    }
-    // `speech` is checked with the Human turns, which report a malformed declaration as unverifiable speech.
-    expectList(passage, 'from', path, problems).forEach((span, j) => spanShape(span, 'span', `${path}.from[${j}]`, problems));
-  });
+  for (const key of ['message', 'source', 'target']) expectString(top, key, 'record', problems);
+  (expectList(top, 'passages', 'record', problems) ?? []).forEach((value, i) => passageShape(value, `passages[${i}]`, problems));
   if ('extent' in top) {
     const extent = shapeOf(top.extent, 'extent', 'extent', problems);
     if (extent) {
       expectString(extent, 'decision', 'extent', problems);
-      expectList(extent, 'excluded', 'extent', problems).forEach((value, i) => {
+      (expectList(extent, 'excluded', 'extent', problems) ?? []).forEach((value, i) => {
         const path = `extent.excluded[${i}]`;
         const exclusion = shapeOf(value, 'exclusion', path, problems);
         if (exclusion) for (const key of ['message', 'reason']) expectString(exclusion, key, path, problems);
       });
     }
   }
-  expectList(top, 'omissions', 'record', problems).forEach((value, i) => spanShape(value, 'omission', `omissions[${i}]`, problems));
-  expectList(top, 'flags', 'record', problems).forEach((value, i) => spanShape(value, 'flag', `flags[${i}]`, problems));
+  (expectList(top, 'omissions', 'record', problems) ?? []).forEach((value, i) => spanShape(value, 'omission', `omissions[${i}]`, problems));
+  (expectList(top, 'flags', 'record', problems) ?? []).forEach((value, i) => spanShape(value, 'flag', `flags[${i}]`, problems));
   return problems;
 }
 
@@ -157,9 +172,9 @@ function notRun(names: string[]): Check[] {
 function reconstruction(record: { passages?: unknown } | null, edition: string): Check {
   const passages = Array.isArray(record?.passages) ? record.passages as unknown[] : [];
   const joined = passages.map(p => (p && typeof p === 'object' && typeof (p as Passage).edition === 'string' ? (p as Passage).edition : '')).join('\n\n');
-  const ok = joined.trim() === edition.trim();
+  const [a, b] = [delivered(joined), delivered(edition)];
+  const ok = a === b;
   if (ok) return { name: 'reconstruction', ok };
-  const [a, b] = [joined.trim(), edition.trim()];
   let at = 0;
   while (at < a.length && at < b.length && a[at] === b[at]) at++;
   return { name: 'reconstruction', ok, detail: { firstDifference: at, passages: passages.length } };
@@ -177,7 +192,6 @@ function spanProblem(p: SpanProblem) {
     case 'empty-span': return `${p.at} cites ${p.message} with an empty span`;
     case 'span-not-found': return `${p.at}: the span is not in ${p.message}: ${json(p.span)}`;
     case 'span-outside-message': return `${p.at} cites ${p.message}, outside the message this record covers`;
-    case 'bridging-with-source': return `${p.at} is bridging and cites a source`;
     case 'empty-omission-span': return `${p.at} omits from ${p.message} with an empty span`;
     case 'omission-span-not-found': return `${p.at}: the omitted span is not in ${p.message}: ${json(p.span)}`;
     case 'omission-outside-message': return `${p.at} omits from ${p.message}, outside the message this record covers`;
@@ -194,7 +208,7 @@ export function problemsOf(check: Check): string[] {
   const detail = check.detail as any;
   switch (check.name) {
     case 'record-shape': return detail as string[];
-    case 'reconstruction': return [`joining the passages with blank lines does not reproduce the edition; they first differ at character ${detail?.firstDifference ?? 0}`];
+    case 'reconstruction': return [`joining the passages with blank lines does not reproduce the edition exactly; they first differ at character ${detail?.firstDifference ?? 0}`];
     case 'spans': return (detail as SpanProblem[]).map(spanProblem);
     case 'extent': return (detail as { problem: string; messages?: string[]; message?: string }[]).map(p =>
       p.problem === 'unknown-message' ? `extent.excluded names messages not in the source: ${json(p.messages)}`
@@ -322,7 +336,6 @@ function passageChecks(record: CapturedRecord, edition: string, messages: Map<st
   const problems: SpanProblem[] = [];
   const excerpt = (span: unknown) => (typeof span === 'string' ? span.slice(0, 80) : json(span));
   passages.forEach((passage, i) => {
-    if (passage.treatment === 'bridging' && (passage.from ?? []).length) problems.push({ problem: 'bridging-with-source', at: `passages[${i}]`, passage: passage.n } as SpanProblem);
     (passage.from ?? []).forEach((span, j) => {
       const at = `passages[${i}].from[${j}]`;
       if (!span.span) problems.push({ problem: 'empty-span', at, message: span.message, passage: passage.n } as SpanProblem);

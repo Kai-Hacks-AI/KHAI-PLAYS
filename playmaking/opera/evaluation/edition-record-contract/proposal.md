@@ -177,15 +177,9 @@ A producer PASS verifies only the exact inputs it read. A PASS on an earlier dra
 | `humanRendering` | The value given: `permitted` or `not-permitted` |
 | `verifier` | SHA-256 of each Flyman script the command loads, and the version of its one dependency |
 
-The work and record are digested after one stated normalisation: line endings as LF, surrounding whitespace trimmed, one final newline. The Coordinator applies the same normalisation to the extracted delivery before comparing, so the same work gives the same digest on both sides.
+The work and record are digested after transport normalisation only: CRLF line endings become LF, and a final newline is added if there is none. *(Amended in the #116 review. This replaces "surrounding whitespace trimmed": in Markdown, initial indentation and boundary blank lines are content, so a trim could bind a code block and a paragraph to one identity.)* Verification's reconstruction compares under the same normalisation, so a PASS means the record reproduces exactly the work identified. The result reports the identity of the bytes it read and verified, each file read once, never of the files read again.
 
-The extraction itself already comes close:
-- it converts line endings to LF;
-- it unwraps a fence;
-- it drops leading blank lines and trailing whitespace;
-- it ends with one newline.
-
-The stated normalisation is no looser than verification, which already trims when it compares the reconstruction.
+**Extraction boundary.** A delivered file is identified whole, from its first byte to its last. Experiment VII's extraction dropped leading blank lines and trailing whitespace. For the separately identified evaluation it must give the file exactly: inside a fence, every line between the opening and closing fence lines. A delivery that cannot be extracted exactly is `unbound`.
 
 The Coordinator's own independent run reports the same `detail.inputs`, so the two runs are comparable.
 
@@ -208,7 +202,8 @@ It compares these with each result's `detail.inputs`, and gives the delivery one
 
 **Tests.** The Flyman's tests show that:
 - `detail.inputs` reports these digests;
-- the normalisation equals the Coordinator's extraction for fenced and unfenced work and records.
+- only transport is normalised: indented, padded or differently spaced Markdown never binds to the same identity;
+- the identity reported is that of the bytes verified, even if a file changes after it was read.
 
 The Coordinator test covers all four statuses, including a PASS on a draft followed by a changed delivery.
 

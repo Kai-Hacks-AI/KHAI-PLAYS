@@ -201,9 +201,11 @@ test('C2: every documented key of every object is enforced, with its type, in ca
   assert.deepEqual(recordShape(full, 'captured'), [], 'the record with every key conforms');
   const live: LiveRecord = { message: 'm03', source: 'sample', target: 'live', passages: [full.passages![2]!], omissions: [], flags: [full.flags![0]!] };
   assert.deepEqual(recordShape(live, 'live'), [], 'its live counterpart conforms');
+  const reached = new Set([...paths(full, 'record'), ...paths(live, 'record')].map(([path]) => path.replace(/\[\d+\]$/u, '').split('.').at(-1)!));
+  const documented = new Set(Object.values(RECORD_SCHEMA).flatMap(entry => [...entry.required, ...entry.optional]));
+  assert.deepEqual([...documented].filter(key => !reached.has(key)), [], 'every documented key is changed at least once');
   for (const [record, target] of [[full, 'captured'], [live, 'live']] as const) {
     const all = paths(record, 'record');
-    assert.ok(all.length > 30, 'every key and element is reached');
     for (const [path, locate] of all) {
       const changed = structuredClone(record) as unknown as Record<string, unknown>;
       const [parent, key] = locate(changed);

@@ -23,12 +23,17 @@ const FIELDS = ['source', 'turns', 'edition', 'record', 'humanRendering', 'verif
 const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
 
 /**
- * A delivered text as it is compared: LF line endings, surrounding whitespace trimmed, one final newline. This is the
- * Coordinator's extraction of a delivery, made exact, and no looser than verification, which trims when it reconstructs.
+ * A delivered text as it is identified. Only transport is normalised: CRLF line endings become LF, and a final newline is
+ * added if there is none. Everything else is content, as Markdown reads it: indentation, blank lines and spaces at either
+ * end of the work, and anywhere in it, all count.
  */
 export function delivered(text: string): string {
-  return text.replace(/\r\n/gu, '\n').trim() + '\n';
+  const lf = text.replace(/\r\n/gu, '\n');
+  return lf.endsWith('\n') ? lf : `${lf}\n`;
 }
+
+/** The same normalisation on bytes, without decoding them: CR and LF never occur inside a multi-byte UTF-8 character. */
+const deliveredBytes = (bytes: Buffer) => Buffer.from(delivered(bytes.toString('latin1')), 'latin1');
 
 function dependencyVersion() {
   let dir = dirname(fileURLToPath(import.meta.resolve(DEPENDENCY)));
@@ -54,23 +59,27 @@ export function verifierIdentity(): Inputs['verifier'] {
 }
 
 /**
- * The identity of a verification's inputs, read from the files. `verify-edition` reports it for the files it verified, and
- * the comparing side computes it for the files that were delivered, so the two can be compared without trusting either.
+ * The identity of a verification's inputs, from the bytes that were read: `verify-edition` reports the identity of exactly
+ * the bytes it verified, never of the files read again.
  */
-export function expectedInputs(files: { source: string; turns: string; edition: string; record: string; humanRendering: 'permitted' | 'not-permitted' }): Inputs {
+export function identityOf(snapshot: Snapshot, humanRendering: Inputs['humanRendering']): Inputs {
   return {
-    source: sha256(readFileSync(files.source)),
-    turns: sha256(readFileSync(files.turns)),
-    edition: sha256(delivered(readFileSync(files.edition, 'utf8'))),
-    record: sha256(delivered(readFileSync(files.record, 'utf8'))),
-    humanRendering: files.humanRendering,
+    source: sha256(snapshot.source),
+    turns: sha256(snapshot.turns),
+    edition: sha256(deliveredBytes(snapshot.edition)),
+    record: sha256(deliveredBytes(snapshot.record)),
+    humanRendering,
     verifier: verifierIdentity(),
   };
 }
 
-/** The identity of a snapshot. RED: not implemented. */
-export function identityOf(_snapshot: Snapshot, _humanRendering: Inputs['humanRendering']): Inputs | undefined {
-  return undefined;
+/**
+ * The identity of a delivery, computed by the comparing side from the delivered files: the whole of each file, from its
+ * first byte to its last. Compared with a result's identity, neither side has to be trusted.
+ */
+export function expectedInputs(files: { source: string; turns: string; edition: string; record: string; humanRendering: Inputs['humanRendering'] }): Inputs {
+  const read = (path: string) => readFileSync(path);
+  return identityOf({ source: read(files.source), turns: read(files.turns), edition: read(files.edition), record: read(files.record) }, files.humanRendering);
 }
 
 function attempt(line: string, expected: Inputs): Attempt {
