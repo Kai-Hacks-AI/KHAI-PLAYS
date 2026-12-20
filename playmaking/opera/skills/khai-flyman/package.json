@@ -8,8 +8,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/corpus.test.ts",
-    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/corpus.test.ts"
+    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts",
+    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/identity.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts"
   },
   "dependencies": {
     "@kaihacksai/kaal-shares": "0.0.1-rc.0"

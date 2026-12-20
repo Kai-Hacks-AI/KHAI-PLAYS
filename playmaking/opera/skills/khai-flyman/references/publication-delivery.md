@@ -35,14 +35,54 @@ All record paths are relative to the repository root. In a transcript, a message
 
 The Publisher, or a Workshop acting under the Publisher, owns this classification. The Flyman only applies it.
 
-**Edition record.** Technical traceability, not an artistic text. A passage is a unit of accounting, not of correspondence: one passage may draw on many messages, in any order, and the work need not follow the source's turns or wording. The format the commission attaches:
+**Edition record.** Technical traceability, not an artistic text. A passage is a unit of accounting, not of correspondence: one passage may draw on many messages, in any order, and the work need not follow the source's turns or wording. Its exact shape is the [edition record schema](#edition-record-schema) below.
 
-- `passages`, each with `edition`, `treatment` and the source spans it comes `from`. A passage that sets speaker labels names them in `labels`, each as written without its bold marks or closing colon or full stop. A `rendered` Human passage may list in `speech` any spoken words of its spans that are not in quotation marks;
-- `extent`, with `decision` and the whole messages it `excluded`;
-- `omissions`, each with an exact `span` and a `kind` of `operational` or `editorial`;
-- `flags`.
+## Edition record schema
 
-A live record covers one Performer message, names it in `message`, and has no `extent`.
+The templates and the key table are the contract. Write the record as one JSON object of exactly this shape. Each `<…>` value stands for your own, and the treatment and kind shown are one of the allowed values. A captured record:
+
+```json
+{
+  "passages": [
+    {
+      "edition": "<the exact text of this passage in the work>",
+      "treatment": "rendered",
+      "from": [ { "message": "m02", "span": "<exact text copied from m02>" } ],
+      "labels": ["<a speaker label this passage sets, as written>"],
+      "speech": ["<spoken words in a cited Human message that are not in quotation marks>"]
+    }
+  ],
+  "extent": { "decision": "<where the work ends and why>", "excluded": [ { "message": "m09", "reason": "<why>" } ] },
+  "omissions": [ { "message": "m01", "span": "<exact text omitted>", "kind": "operational" } ],
+  "flags": [ { "message": "m05", "span": "<exact text>", "concern": "<what needs the Publisher>" } ]
+}
+```
+
+A live record covers one Performer message, names it in `message`, and has no `extent`:
+
+```json
+{
+  "message": "m04",
+  "passages": [ { "edition": "<the exact released text>", "treatment": "kept", "from": [ { "message": "m04", "span": "<exact text of m04>" } ] } ],
+  "omissions": [ { "message": "m04", "span": "<exact text omitted>", "kind": "editorial" } ],
+  "flags": []
+}
+```
+
+| Object | Required | Optional | What each holds |
+| --- | --- | --- | --- |
+| Captured record | `passages` | `extent`, `omissions`, `flags`, `source`, `target` | Lists, and strings for the source and target. A missing list is empty. |
+| Live record | `message`, `passages` | `omissions`, `flags`, `source`, `target` | The message it covers. No extent. |
+| Passage | `edition`, `treatment`, `from` | `n`, `note`, `labels`, `speech` | `edition` is the passage's exact text. `treatment` is a declared treatment. `from` lists its spans, and is empty for a `bridging` passage and only for it. `n` is a number, `note` a string, and `labels` and `speech` lists of strings. Whether declared speech is spoken is a Human-turn fact. |
+| Span | `message`, `span` | none | Each source span is an object: the message ID and the exact text, as a string. |
+| Extent | `decision` | `excluded` | The decision as a string, and the excluded messages as a list of objects |
+| Exclusion | `message` | `reason` | An object naming a whole message, never a bare message ID |
+| Omission | `message`, `span`, `kind` | `reason` | `kind` is `operational` or `editorial`. |
+| Flag | `message`, `span`, `concern` | `treatment` | An object, never a bare string |
+
+Any other key, a missing required key or a value of another kind fails the record shape, in every record and every passage. That includes a `from` that is empty when the treatment is not `bridging`, or not empty when it is. The failure names its path, what was expected and what was found.
+
+**Treatments.** `kept` and `rendered` carry the Human-turn checks below, and `bridging` cites nothing. Any other treatment you declare, such as `reshaped` or `trimmed`, is recorded as declared and carries no check of its own.
 
 ## House setting for a Human message
 
@@ -58,7 +98,8 @@ Every fact is mechanical. A PASS is not evidence of semantic fidelity or artisti
 
 **Captured:**
 
-- **Reconstruction.** Joining the passages, with a blank line between them, reproduces the edition.
+- **Record shape.** First, the record matches the [schema](#edition-record-schema). If it does not, spans, extent, coverage and Human turns are not run, because their results would be effects of the shape and not findings. Reconstruction still runs.
+- **Reconstruction.** Joining the passages, with a blank line between them, reproduces the edition exactly. Only transport is normalised, as for the [input identity](#verifying-before-delivery): indentation and blank lines at either end of the work count.
 - **Spans.** Every cited span and every omission is non-empty and occurs in its message. A bridging passage cites nothing.
 - **Coverage.** Every message is accounted for by spans, omissions or the extent.
 - **Extent.** The extent excludes whole messages from after the authored close through to the end of the record. Operational messages may be listed under omissions instead.
@@ -77,7 +118,36 @@ Every fact is mechanical. A PASS is not evidence of semantic fidelity or artisti
 
 - **Assembly.** The edition equals the assembled blocks in source order.
 - **Human turns.** Each Human block is exactly the house setting of its message. It sits after the preceding Performer message and before the following one.
-- **Performer records.** Each record reconstructs its released text and covers it. Its spans, omissions and flags name only its own message, and it has no extent.
+- **Performer records.** Each record matches the live schema, reconstructs its released text and covers it. Its spans, omissions and flags name only its own message, and it has no extent.
+
+**Diagnostics.** Each failed check gives one diagnostic line, naming how many problems it found and the first, for example `spans: 1 problem; first: passages[1].from[0] cites m02 with an empty span`. The detail lists every problem.
+
+## Verifying before delivery
+
+Whoever produces an edition verifies it before handing it over: the Editor, with this verifier, where the commission provides it. The command, its inputs and the result are the same as in any other verification. The commission supplies the source, the Human-turn classification for that source and the rendering agreement. The producer supplies the work and the record exactly as they will be delivered.
+
+A producer's verification is the producer's own evidence. It gives no authority over acceptance. The receiving side verifies the delivered files independently, and judges the work itself.
+
+**The result names its inputs.** A captured result reports `detail.inputs`:
+
+| Input | Identity |
+| --- | --- |
+| `source`, `turns` | SHA-256 of the file's bytes |
+| `edition`, `record` | SHA-256 of the file's bytes after transport normalisation only: CRLF line endings become LF, and a final newline is added if there is none |
+| `humanRendering` | `permitted` or `not-permitted`, as given |
+| `verifier` | SHA-256 of each script the command loads, and the version of its one dependency |
+
+**Only transport is normalised.** Indentation, blank lines and spaces are content wherever they occur, including at either end of the work. A paragraph and the same words indented as a code block are different deliveries. The identity reported is that of the bytes the command read and verified, each file read once.
+
+**The extraction boundary.** A delivered file is identified whole, from its first byte to its last. Where a delivery is taken from a response rather than from a file, the extraction must give the file exactly: inside a fence, every line between the opening and closing fence lines, with nothing dropped or trimmed. A delivery that cannot be extracted exactly cannot bind.
+
+**A verification binds only to the exact delivery.** The receiving side computes the same identity for the delivered files and compares it with each result. A PASS on an earlier draft verifies nothing about a changed delivery, so after any change, verify again. `scripts/identity.ts` gives the comparison. For each delivery it reports one of:
+- `verified-final`: the last run on exactly the delivered inputs passed;
+- `not-verified-final`: the last run on exactly those inputs did not pass;
+- `unbound`: runs were made, but none on exactly these inputs, or none whose identity can be read;
+- `not-run`: no run.
+
+A run that errs before reading its inputs carries no identity. Only `verified-final` is self-verification. If the verifier cannot be run, say so rather than claim it.
 
 ## Commands
 
