@@ -1,0 +1,38 @@
+{
+  "source": "i-g",
+  "pipeline": "P1",
+  "stub": false,
+  "freeze": {
+    "digestsSha256": "bc3dade5d293562409c723817ce68553b90712e51b08947f686116c360a1d51d",
+    "skillsRevision": "8695f8d8879c59ed4f2623c1054504fe1ec62b17",
+    "flyman": "playmaking/opera/skills/khai-flyman@8695f8d8879c59ed4f2623c1054504fe1ec62b17"
+  },
+  "startedAt": "2026-12-20T17:47:28.888Z",
+  "rounds": [
+    {
+      "round": 1,
+      "delivered": true,
+      "verification": "FAIL",
+      "reading": true,
+      "decision": "RETURN"
+    },
+    {
+      "round": 2,
+      "delivered": true,
+      "verification": "FAIL",
+      "reading": true,
+      "decision": "RETURN"
+    },
+    {
+      "round": 3,
+      "delivered": true,
+      "verification": "FAIL",
+      "reading": true,
+      "decision": "DECLINE"
+    }
+  ],
+  "returnsUsed": 2,
+  "lastDelivery": 3,
+  "outcome": "declined",
+  "endedAt": "2026-12-20T17:54:49.931Z"
+}

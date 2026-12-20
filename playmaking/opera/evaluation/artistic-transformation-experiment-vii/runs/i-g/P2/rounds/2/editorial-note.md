@@ -1,0 +1,3 @@
+I changed all eight passage spans and all four omission spans to use `quote` for the exact source wording. The record accounts for m01–m11, including the full operational Human turn at m09. The Flyman setting is `--human-rendering permitted`. Mechanical verification of this revision is pending.
+
+The ghost now addresses the reader directly at the erased name and again before Neri returns. The next paragraph puts the amber signal in Neri’s sight before he moves, restoring the crossing window as the immediate pressure on his choice. The three ghost utterances retain their wording and order. The work ends with Neri answering at the bend, leaving Len’s reason and the encounters across the water open.
