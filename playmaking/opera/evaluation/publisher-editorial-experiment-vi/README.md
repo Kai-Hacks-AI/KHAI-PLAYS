@@ -2,7 +2,7 @@
 
 This Workshop prepares Experiment VI to evaluate the Editor as a creative partner. It started from `957257d` on `repertoire/playmaking.opera` and is synchronised with the current repertoire tip. It implements the six-source minimum variant of the [accepted design](../publisher-editorial-presentation/experiment-vi.md) from PR #83.
 
-**Status: corrected after the Owner’s review, frozen again and not executed.** No Editor, Publisher or Reviewer session has been opened. The corrected preparation is returned for Owner re-review before execution.
+**Status: re-reviewed. The editorial corrections are accepted, and the tooling has moved to the Flyman. Frozen again and not executed.** No Editor, Publisher or Reviewer session has been opened. Returned for Owner review before execution.
 
 ## Responsibilities
 
@@ -18,13 +18,12 @@ Each Editor receives the authored material, the active Performance Promptbook, t
 | Path | What it is |
 | --- | --- |
 | [protocol.md](protocol.md) | Roles, arms, sessions, runtime, arm M rule, live replay, Publisher round, failure handling, records, verification, review and Owner reading |
-| [corpus/](corpus/) | Six frozen sources (`i-g`, `ii-v2`, `ii-g2`, `iii-4.1`, `iv-d2`, `iv-d3`), each with exact messages, neutral rendering and issued Promptbook. [`manifest.json`](corpus/manifest.json) lists every digest and authored blob. [`prepare.py`](corpus/prepare.py) reproduces the files. |
+| [corpus/](corpus/) | Six frozen sources (`i-g`, `ii-v2`, `ii-g2`, `iii-4.1`, `iv-d2`, `iv-d3`), each with exact messages, neutral rendering and issued Promptbook. [`manifest.json`](corpus/manifest.json) lists every digest and authored blob. [`sources.json`](corpus/sources.json) configures the Flyman’s source preparation, which regenerates every file byte-identically ([record](corpus/regeneration.json)). |
 | [commissions/](commissions/) | Captured and live commissions, written by a fresh Publisher session and frozen verbatim, with [provenance](commissions/README.md) |
 | [guidance/](guidance/) | The [editor guidance](guidance/editor-guidance.md) for E2 and L, with its [differences from the accepted principles](guidance/README.md) |
 | [messages/](messages/) | Exact opening and turn messages for every session type, and the [edition record format](messages/edition-record-format.md) |
 | [catalogue.md](catalogue.md) | Pre-registered invariants, editorial opportunities, flags and difficult cases for each source. Never issued to Editors or Publishers. |
 | [human-turns.json](human-turns.json) | Every Human message classified as dramatic or operational, and as before or after the authored close. For the coordinator and the Reviewer only. |
-| [tools/verify.py](tools/verify.py) | Coordinator tooling: arm M rendering, live assembly, captured and live verification, and a self-test |
 | [assessment.md](assessment.md) | Reviewer form with independent dimensions |
 | [digests.json](digests.json) | SHA-256 of every frozen file |
 
@@ -74,14 +73,28 @@ The Owner reviewed PR #84 on 2026-12-20.
    - The coordinator verifies each Human turn’s wording and position.
    - Assessment and Owner reading of L use the combined edition.
 
-**Verification tooling.** [`tools/verify.py`](tools/verify.py) turns these checks into code and also renders arm M. `python -I tools/verify.py selftest` passes on all six sources. It confirms three things:
+**Owner re-review (2026-12-20).** The two editorial corrections are accepted. One architectural correction followed: Python is not wanted in OPERA tooling.
 
-- identity editions pass;
-- a reworded post-close Human turn fails, and so do a dramatic turn listed as an omission, an extent exclusion without a flag, an undeclared operational loss and a displaced Human turn in the live assembly;
-- a flagged extent exclusion and a declared operational omission pass.
+- **Migration.** Corpus preparation, mechanical rendering, live assembly and deterministic verification are Flyman capabilities.
+  - They now live as TypeScript on Node.js 24 in [`skills/khai-flyman/scripts/`](../../skills/khai-flyman/), with their tests, strict type checking and a narrow Skill extension, [publication delivery](../../skills/khai-flyman/references/publication-delivery.md).
+  - Each command reports one KAAL SHARES result line.
+  - `corpus/prepare.py` and `tools/verify.py` are removed, along with their Python runtime assumptions.
+- **Workshop inputs.** The Workshop keeps only the experiment’s inputs:
+  - the sources configuration [`corpus/sources.json`](corpus/sources.json);
+  - the classification in [`human-turns.json`](human-turns.json);
+  - the protocol, catalogue, commissions and messages.
 
-**For Owner re-review:** the revised commissions, the classification in `human-turns.json`, and the corrected record format, protocol and verification.
+  They are passed to the scripts by path ([invocations](protocol.md#flyman-tooling)).
+- **Regeneration.** All 19 frozen corpus files regenerate byte-identically from the committed archive at the pinned revision: six sources with three files each, plus the manifest. The [check result](corpus/regeneration.json) is PASS, and none of the frozen data changed.
+- **Human wording.** Human wording is now checked against its *attributed source span*. Every passage that cites a Human message must carry each cited span’s words, and those spans must cover the whole message. Human words found elsewhere in the edition no longer count, and a test shows the earlier check would have been fooled.
+- **Tests.**
+  - `npm test` runs 31 synthetic tests and 2 corpus suites. The corpus suites are skipped unless the corpus paths are given.
+  - With this corpus they run byte-identical regeneration and every earlier verification case, positive and negative, on each of the six sources: 39 pass.
+  - `npm run typecheck` passes under `--strict --erasableSyntaxOnly`.
+- **Validity.**
+  - The Skill passes the Agent Skills validator and all seven KAAL GUIDES rules when the rule suite is run directly.
+  - The packaged `kaal-guides verify skill` wrapper returns ERROR on this Windows host, even for the unchanged Skill. Its own self-check also fails there, and the consumer is documented as tested on Linux.
 
 ## Boundaries
 
-This is a Workshop only. It makes no production Skill change and no change to HACKS, the Director workstream or archived Performances. It does no historical migration work and runs no experiment sessions.
+This is a Workshop. By the Owner’s re-review, its only Skill change is the Flyman ownership of the publication tooling. There is no Editor, Publisher, Director or HACKS change, and no change to the Director workstream or archived Performances. It does no historical migration work and runs no experiment sessions.

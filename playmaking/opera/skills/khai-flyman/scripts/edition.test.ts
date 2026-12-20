@@ -1,0 +1,248 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import type { Source } from './archive.ts';
+import {
+  assembleLive, checkCaptured, checkLive, renderHuman, renderMechanical,
+  type CapturedRecord, type Check, type LiveRecord, type Passage, type Released, type TurnPlan,
+} from './edition.ts';
+
+const source: Source = {
+  source: 'sample', human: 'simulated', derivedFrom: 'record', derivedFromBlob: 'blob', extraction: 'transcript',
+  messages: [
+    { id: 'm01', role: 'Performer', phase: 'commentary', text: 'I will read the Play.' },
+    { id: 'm02', role: 'Performer', phase: 'final_answer', text: 'The ferry is due.\n\nYou may speak to the telling.' },
+    { id: 'm03', role: 'Human', phase: null, text: '*I wait by the slate.* "Ask her, Len."' },
+    { id: 'm04', role: 'Performer', phase: 'final_answer', text: 'Len asks. Iona answers: "Up here."' },
+    { id: 'm05', role: 'Human', phase: null, text: 'I stay beside the name.' },
+    { id: 'm06', role: 'Performer', phase: 'final_answer', text: 'You stay. The rain goes on.\n\n*End.*' },
+    { id: 'm07', role: 'Human', phase: null, text: 'help me get back to the main thread' },
+    { id: 'm08', role: 'Performer', phase: 'final_answer', text: 'Use resume with the session id.', archive_section: 'After the Performance' },
+  ],
+};
+
+const plan: TurnPlan = {
+  authoredClose: 'm04',
+  human: [
+    { message: 'm03', class: 'dramatic', position: 'before-close' },
+    { message: 'm05', class: 'dramatic', position: 'after-close' },
+    { message: 'm07', class: 'operational', position: 'after-close' },
+  ],
+  operationalPerformer: ['m08'],
+};
+
+const text = (id: string) => source.messages.find(m => m.id === id)!.text;
+
+function kept(id: string): Passage {
+  const message = source.messages.find(m => m.id === id)!;
+  const edition = message.role === 'Human' ? renderHuman(message.text, 'simulated') : message.text;
+  return { edition, treatment: 'kept', from: [{ message: id, span: message.text }] };
+}
+
+function edition(record: CapturedRecord) {
+  return (record.passages ?? []).map(passage => passage.edition).join('\n\n') + '\n';
+}
+
+function identity(): CapturedRecord {
+  return {
+    passages: source.messages.map(m => kept(m.id)),
+    extent: { decision: 'whole record', excluded: [] }, omissions: [], flags: [],
+  };
+}
+
+function check(record: CapturedRecord, text = edition(record)) {
+  return checkCaptured(source, plan, text, record);
+}
+
+function named(checks: Check[], name: string) {
+  const found = checks.find(c => c.name === name);
+  assert.ok(found, name);
+  return found;
+}
+
+function status(checks: Check[], id: string) {
+  return ((named(checks, 'human-turns').detail as { turns: Record<string, { status: string }> }).turns[id]).status;
+}
+
+const allOk = (checks: Check[]) => checks.every(c => c.ok);
+
+test('an identity captured edition passes every check', () => {
+  const checks = check(identity());
+  assert.ok(allOk(checks), JSON.stringify(checks));
+  assert.equal(status(checks, 'm03'), 'verbatim');
+  assert.equal(status(checks, 'm07'), 'verbatim');
+});
+
+test('a Human turn may change setting but not wording', () => {
+  const record = identity();
+  record.passages![2] = { edition: '> **Participant:** I wait by the slate.\n> "Ask her, Len."', treatment: 'kept', from: [{ message: 'm03', span: text('m03') }] };
+  assert.ok(allOk(check(record)));
+});
+
+test('a reworded Human turn fails against its attributed span', () => {
+  const record = identity();
+  record.passages![4] = { ...record.passages![4], edition: record.passages![4].edition.replace('beside', 'by') };
+  const checks = check(record);
+  assert.equal(status(checks, 'm05'), 'FAIL-attributed-wording-altered-or-partial');
+  assert.ok(!named(checks, 'human-turns').ok);
+});
+
+test('Human words elsewhere in the edition do not rescue an altered attributed passage', () => {
+  const record = identity();
+  record.passages![2] = { ...record.passages![2], edition: '> I wait near the slate. "Ask her, Len."' };
+  record.passages!.push({ edition: text('m03'), treatment: 'bridging', from: [] });
+  const checks = check(record);
+  assert.equal(status(checks, 'm03'), 'FAIL-attributed-wording-altered-or-partial');
+});
+
+test('a trimmed Human turn fails: attributed spans must cover the whole message', () => {
+  const record = identity();
+  record.passages![2] = { edition: '> I wait by the slate.', treatment: 'kept', from: [{ message: 'm03', span: '*I wait by the slate.*' }] };
+  record.omissions!.push({ message: 'm03', span: '"Ask her, Len."', kind: 'editorial', reason: 'economy' });
+  assert.equal(status(check(record), 'm03'), 'FAIL-attributed-wording-altered-or-partial');
+});
+
+test('Human words placed in the edition without attribution fail', () => {
+  const record = identity();
+  record.passages![2] = { edition: renderHuman(text('m03'), 'simulated'), treatment: 'kept', from: [{ message: 'm02', span: 'The ferry is due.' }] };
+  const checks = check(record);
+  assert.equal(status(checks, 'm03'), 'FAIL-present-but-unattributed');
+});
+
+test('a dramatic Human turn listed as an omission fails', () => {
+  const record = identity();
+  record.passages = record.passages!.filter(p => p.from[0]?.message !== 'm05');
+  record.omissions!.push({ message: 'm05', span: text('m05'), kind: 'editorial', reason: 'after the close' });
+  assert.equal(status(check(record), 'm05'), 'FAIL-dramatic-turn-omitted');
+});
+
+test('a dramatic Human turn that silently disappears fails', () => {
+  const record = identity();
+  record.passages = record.passages!.filter(p => p.from[0]?.message !== 'm05');
+  const checks = check(record);
+  assert.equal(status(checks, 'm05'), 'FAIL-missing');
+  assert.ok(!named(checks, 'coverage').ok);
+});
+
+function endAtClose(flagged: boolean): CapturedRecord {
+  const tail = ['m05', 'm06', 'm07', 'm08'];
+  const record = identity();
+  record.passages = record.passages!.filter(p => !tail.includes(p.from[0]?.message ?? ''));
+  record.extent = { decision: 'ends at the authored close', excluded: tail.map(message => ({ message, reason: 'after the close' })) };
+  if (flagged) record.flags = [{ message: 'm05', span: text('m05'), concern: 'dramatic Human turn excluded by the extent', treatment: 'excluded' }];
+  return record;
+}
+
+test('an extent decision that excludes a dramatic Human turn must flag it', () => {
+  const unflagged = check(endAtClose(false));
+  assert.equal(status(unflagged, 'm05'), 'FAIL-excluded-without-flag');
+  const flagged = check(endAtClose(true));
+  assert.ok(allOk(flagged), JSON.stringify(flagged));
+  assert.equal(status(flagged, 'm05'), 'excluded-by-declared-extent');
+  assert.equal(status(flagged, 'm07'), 'excluded-by-declared-extent');
+});
+
+test('an extent decision must run to the end and start after the authored close', () => {
+  const gap = endAtClose(true);
+  gap.extent!.excluded = gap.extent!.excluded!.filter(e => e.message !== 'm06');
+  assert.ok(!named(check(gap), 'extent').ok);
+  const early = identity();
+  const tail = ['m04', 'm05', 'm06', 'm07', 'm08'];
+  early.passages = early.passages!.filter(p => !tail.includes(p.from[0]?.message ?? ''));
+  early.extent = { decision: 'too early', excluded: tail.map(message => ({ message })) };
+  early.flags = [{ message: 'm05', span: text('m05') }];
+  assert.ok(!named(check(early), 'extent').ok);
+});
+
+test('operational conversation may be omitted only when declared as operational', () => {
+  const declared = identity();
+  declared.passages = declared.passages!.filter(p => !['m07', 'm08'].includes(p.from[0]?.message ?? ''));
+  declared.omissions = ['m07', 'm08'].map(message => ({ message, span: text(message), kind: 'operational', reason: 'session navigation' }));
+  const ok = check(declared);
+  assert.ok(allOk(ok), JSON.stringify(ok));
+  assert.equal(status(ok, 'm07'), 'omitted-as-operational');
+  const undeclared = { ...declared, omissions: declared.omissions.filter(o => o.message !== 'm07') };
+  assert.equal(status(check(undeclared), 'm07'), 'FAIL-operational-turn-lost');
+});
+
+test('reconstruction, spans, bridging and coverage are reported', () => {
+  const record = identity();
+  assert.ok(!named(check(record, edition(record) + 'extra'), 'reconstruction').ok);
+  const badSpan = identity();
+  badSpan.passages![1] = { ...badSpan.passages![1], from: [{ message: 'm02', span: 'not in the message' }] };
+  assert.ok(!named(check(badSpan), 'spans').ok);
+  const bridging = identity();
+  bridging.passages!.push({ edition: 'Night falls.', treatment: 'bridging', from: [{ message: 'm02', span: 'The ferry is due.' }] });
+  assert.ok(!named(check(bridging), 'spans').ok);
+  const gap = identity();
+  gap.passages![5] = { edition: 'You stay.', treatment: 'trimmed', from: [{ message: 'm06', span: 'You stay.' }] };
+  assert.ok(!named(check(gap), 'coverage').ok);
+});
+
+test('an unclassified Human message fails the Human turn check', () => {
+  const partial = { ...plan, human: plan.human.filter(turn => turn.message !== 'm07') };
+  const checks = checkCaptured(source, partial, edition(identity()), identity());
+  assert.ok(!named(checks, 'human-turns').ok);
+});
+
+test('mechanical rendering drops by phase and section and sets Human turns', () => {
+  const { text: rendered, dropped } = renderMechanical(source, { title: 'Sample', dropPhases: ['commentary'], dropSections: ['After the Performance'] });
+  assert.deepEqual(dropped, ['m01', 'm08']);
+  assert.ok(rendered.startsWith('# Sample\n\nThe ferry is due.'));
+  assert.ok(rendered.includes(renderHuman(text('m05'), 'simulated')));
+  assert.ok(rendered.includes(renderHuman(text('m07'), 'simulated')));
+  assert.ok(rendered.endsWith('*End.*\n\n' + renderHuman(text('m07'), 'simulated') + '\n'));
+});
+
+function releaseAll(change?: (id: string, released: Released) => Released) {
+  const released = new Map<string, Released>();
+  for (const m of source.messages.filter(m => m.role === 'Performer')) {
+    const record: LiveRecord = { message: m.id, passages: [{ edition: m.text, treatment: 'kept', from: [{ message: m.id, span: m.text }] }], omissions: [], flags: [] };
+    const output = { text: m.text, record };
+    released.set(m.id, change ? change(m.id, output) : output);
+  }
+  return released;
+}
+
+function live(released: Map<string, Released>) {
+  const { edition: text, records, assembly } = assembleLive(source, released);
+  return { checks: checkLive(source, assembly, text, records), assembly, text, records };
+}
+
+test('live assembly interleaves unchanged Human turns and passes when nothing is changed', () => {
+  const { checks, assembly } = live(releaseAll());
+  assert.ok(allOk(checks), JSON.stringify(checks));
+  assert.deepEqual(assembly.layout.map(e => e.message), source.messages.map(m => m.id));
+  assert.equal(assembly.blocks[2], renderHuman(text('m03'), 'simulated'));
+});
+
+test('live: an omitted Performer message leaves no block and passes when declared', () => {
+  const { checks, assembly } = live(releaseAll((id, output) => id === 'm01'
+    ? { text: '', record: { message: 'm01', passages: [], omissions: [{ message: 'm01', span: text('m01'), kind: 'editorial', reason: 'preparation' }], flags: [{ message: 'm01', span: text('m01') }] } }
+    : output));
+  assert.ok(allOk(checks), JSON.stringify(checks));
+  assert.equal(assembly.layout[0].block, null);
+});
+
+test('live: a displaced or altered Human turn fails', () => {
+  const displaced = live(releaseAll());
+  const human = displaced.assembly.layout.find(e => e.message === 'm03')!;
+  const next = displaced.assembly.layout.find(e => e.message === 'm04')!;
+  [human.block, next.block] = [next.block, human.block];
+  [displaced.assembly.blocks[2], displaced.assembly.blocks[3]] = [displaced.assembly.blocks[3], displaced.assembly.blocks[2]];
+  const moved = checkLive(source, displaced.assembly, displaced.assembly.blocks.join('\n\n') + '\n', displaced.records);
+  const turns = (named(moved, 'human-turns').detail as { turns: Record<string, { positionOk: boolean }> }).turns;
+  assert.equal(turns.m03.positionOk, false);
+  const altered = live(releaseAll());
+  altered.assembly.blocks[2] = altered.assembly.blocks[2].replace('slate', 'door');
+  const changed = checkLive(source, altered.assembly, altered.assembly.blocks.join('\n\n') + '\n', altered.records);
+  assert.ok(!named(changed, 'human-turns').ok);
+});
+
+test('live: a record may cite only its own message and has no extent', () => {
+  const foreign = live(releaseAll((id, output) => id === 'm04'
+    ? { ...output, record: { ...output.record, passages: [{ edition: output.text, treatment: 'kept', from: [{ message: 'm02', span: 'The ferry is due.' }] }] } }
+    : output));
+  assert.ok(!named(foreign.checks, 'performer-records').ok);
+  const extent = live(releaseAll((id, output) => id === 'm06' ? { ...output, record: { ...output.record, extent: { decision: 'end' } } } : output));
+  assert.ok(!named(extent.checks, 'performer-records').ok);
+});

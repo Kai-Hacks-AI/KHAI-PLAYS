@@ -1,0 +1,47 @@
+{
+  "archiveRevision": "957257d14cbeab23b7060b146a035e73dff87272",
+  "fixtureRevision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+  "fixtures": "playmaking/opera/evaluation/hacks-experimental-evaluation/fixtures.json",
+  "transcript": {
+    "performer": "Performer",
+    "human": ["Human", "Delivered through the approved cross-thread send"],
+    "cuts": ["### Continuation status", "## Continuation after approval", "## After the Performance"],
+    "afterPerformanceSection": "After the Performance"
+  },
+  "sources": [
+    {
+      "id": "i-g", "extraction": "transcript", "format": "transcript", "human": "actual", "play": "ferry",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/ghost/01/transcript.md",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/ghost/01/input.md",
+      "afterPerformanceHeading": "## After the Performance"
+    },
+    {
+      "id": "ii-v2", "extraction": "transcript", "format": "transcript", "human": "simulated", "play": "ferry",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/voice/02/transcript.md",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/voice/02/input.md"
+    },
+    {
+      "id": "ii-g2", "extraction": "transcript", "format": "transcript", "human": "simulated", "play": "ferry",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/ghost/02/transcript.md",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/ghost/02/input.md"
+    },
+    {
+      "id": "iii-4.1", "extraction": "session-iii", "format": "codex-session", "turns": ["sessions", "performer"],
+      "human": "simulated", "play": "ferry",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iii/p4-1/session.json",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/inputs/ferry/ghost-concise.md"
+    },
+    {
+      "id": "iv-d2", "extraction": "session-iv", "format": "codex-session", "turns": ["records", "performer", "archive"],
+      "human": "simulated", "play": "wedding",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d2/session.json",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d2/promptbook.md"
+    },
+    {
+      "id": "iv-d3", "extraction": "session-iv", "format": "codex-session", "turns": ["records", "performer", "archive"],
+      "human": "simulated", "play": "wedding",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d3/session.json",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d3/promptbook.md"
+    }
+  ]
+}

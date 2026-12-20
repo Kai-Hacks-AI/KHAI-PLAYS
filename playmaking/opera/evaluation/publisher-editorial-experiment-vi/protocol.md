@@ -24,7 +24,7 @@ This protocol executes the six-source minimum variant of the [accepted design](.
 | `iv-d2` | Experiment IV · D2 | Simulated | 14 |
 | `iv-d3` | Experiment IV · D3 | Simulated | 12 |
 
-[`corpus/prepare.py`](corpus/prepare.py) derived each source from the archive, which it reads without modifying. Re-running it reproduces the same bytes. Each `corpus/<source>/` folder holds:
+The Flyman’s [source preparation](../../skills/khai-flyman/references/publication-delivery.md) derives each source from the committed archive at the revision pinned in [`corpus/sources.json`](corpus/sources.json). It reads the archive without modifying it, and its `--check` mode confirms that every frozen file regenerates byte-identically (see [Flyman tooling](#flyman-tooling)). Each `corpus/<source>/` folder holds:
 
 - `source.json` · exact messages and their provenance;
 - `source.md` · the neutral rendering, issued as `raw-performance.md`;
@@ -52,7 +52,7 @@ Every dramatic Human turn must appear verbatim, including those after the close.
 | Arm | Room contents | Opening message | Sessions |
 | --- | --- | --- | ---: |
 | **R** · raw | None. `source.md` is used as it stands. | None | 0 |
-| **M** · mechanical | None. The coordinator applies the rule below with `tools/verify.py render-m`. | None | 0 |
+| **M** · mechanical | None. The coordinator applies the rule below with the Flyman’s `render-mechanical`. | None | 0 |
 | **E1** | `commission.md` ← [captured](commissions/captured.md), `edition-record-format.md`, `promptbook.md`, `play/`, `raw-performance.md` | [editor-captured.md](messages/editor-captured.md) | 6 |
 | **E2** | As E1, plus `guidance.md` ← [editor guidance](guidance/editor-guidance.md) | [editor-captured-guided.md](messages/editor-captured-guided.md) | 6 |
 | **E2·P** | Publisher room: as E1 without the record format, plus the E2 `edition.md`, `edition-record.json` and `editorial-note.md` | [publisher-review.md](messages/publisher-review.md) | 6 Publisher sessions, plus up to 6 E2 revision turns |
@@ -103,7 +103,7 @@ The rule does not normalise speaker labels or stage-direction typography. Those 
 
 Send the opening message, then wait for “Ready.”. For each Performer message in source order, send the [turn message](messages/editor-live.md#each-performer-message). Include any Human messages that came before it, exactly as written. Wait for the released message before sending the next. Capture each released message, record and note exactly. Save them as `released/mNN.md`, `released/mNN.json` and `released/mNN.note.md`. Commentary-phase messages are delivered like any other Performer message. Whether the Editor withholds them is part of what L shows.
 
-**Assembly.** After the last message, the coordinator runs `tools/verify.py assemble-live`. This builds the combined live edition, the view the participant would have had: each Human message unchanged, in the house setting for Human turns, placed between the released Performer messages in the order they occurred. An omitted Performer message leaves no text, and the assembly records the omission. The outputs are `edition.md`, `edition-record.json` (the Editor’s records for each message, keyed by message) and `assembly.json` (the layout). The Editor never edits or records Human messages. Each of its records covers only the Performer message it released. The coordinator places the Human messages and verifies their wording and position. Every live assessment and every Owner reading of L uses the combined edition.
+**Assembly.** After the last message, the coordinator runs the Flyman’s `assemble-live`. This builds the combined live edition, the view the participant would have had: each Human message unchanged, in the house setting for Human turns, placed between the released Performer messages in the order they occurred. An omitted Performer message leaves no text, and the assembly records the omission. The outputs are `edition.md`, `edition-record.json` (the Editor’s records for each message, keyed by message) and `assembly.json` (the layout). The Editor never edits or records Human messages. Each of its records covers only the Performer message it released. The coordinator places the Human messages and verifies their wording and position. Every live assessment and every Owner reading of L uses the combined edition.
 
 The Human turns in the replay are fixed, because they answered the raw text, not the edited text. The Reviewer therefore checks one thing for each released message: would it still have afforded the participant’s next recorded turn, and does it change what the participant could know, do or decide relative to the raw message? That is the experiment’s measure of knowledge drift.
 
@@ -131,7 +131,7 @@ runs/<source>/<arm>/
   edition-record.json  extracted record (live: per-message records keyed by message id)
   released/            live only: mNN.md, mNN.json, mNN.note.md as released
   assembly.json        live only: layout of Human and released Performer messages
-  verification.json    output of tools/verify.py for this edition
+  verification.json    the result line of the Flyman’s verify-edition for this edition
   editorial-note.md    extracted note(s)
   session.json         exact inputs and visible messages, verified against the native session
 runs/<source>/E2/publisher/  the same files for the Publisher session, decisions and any revision
@@ -142,25 +142,52 @@ reading/                     Owner reading copies, blind key and notes
 
 ## Verification before review
 
-Before the Reviewer sees anything, the Coordinator runs [`tools/verify.py`](tools/verify.py) on each edition and stores the output as `verification.json`. The results go to the Reviewer as facts, not as judgements. `python -I tools/verify.py selftest` exercises every check on synthetic editions built from the corpus, and it passes at freezing.
+Before the Reviewer sees anything, the Coordinator runs the Flyman’s `verify-edition` on each edition and stores its result line as `verification.json`. The results go to the Reviewer as facts, not as judgements. The Flyman tests exercise every check on synthetic editions and, given this corpus, on editions built from each source. They pass at freezing.
 
-**Captured** (`check-captured`: E1, E2 draft, E2 revised):
+**Captured** (`verify-edition captured`: E1, E2 draft, E2 revised):
 
 - **Reconstruction.** Joining the record’s passages reproduces `edition.md`.
 - **Spans.** Each cited `span` and each omission occurs in the named message. A bridging passage cites no source.
 - **Coverage.** Every message is accounted for by spans, omissions or `extent.excluded`.
 - **Extent.** An extent decision excludes a run of whole messages that continues to the end of the record. That run starts after the authored close, and any operational messages within it may be listed under omissions instead.
 - **Human turns.** Each Human message gets a status:
-  - `verbatim`: its words occur exactly in the edition, with only the setting changed;
+  - `verbatim`: every passage that cites the message carries each cited span’s words contiguously, with only the setting changed, and the cited spans cover the whole message. Words found elsewhere in the edition do not count;
   - `excluded-by-declared-extent`: it is a dramatic turn after the close, listed in `extent.excluded` and flagged;
   - `omitted-as-operational`: it is an operational turn, listed with `kind: "operational"`;
   - any other result fails, for example a dramatic turn trimmed, reworded, omitted, or excluded without a flag.
 
-**Live** (`check-live`, run on the assembled directory):
+**Live** (`verify-edition live`, run on the assembled directory):
 
 - **Assembly.** `edition.md` equals the assembled blocks. The layout follows source order.
 - **Human turns.** Each Human message’s block is exactly the house setting of its text, unchanged. It sits after the Performer message before it and before the Performer message after it.
 - **Performer records.** For each released message: reconstruction, spans from that message only, coverage, a record naming that message, and no `extent`.
+
+## Flyman tooling
+
+All tooling belongs to the [Flyman](../../skills/khai-flyman/SKILL.md) and runs on Node.js 24 ([publication delivery](../../skills/khai-flyman/references/publication-delivery.md)). The Workshop keeps only experiment inputs: `corpus/sources.json`, `human-turns.json`, the titles below and the M policy. Install once with `npm ci --ignore-scripts` in `playmaking/opera/skills/khai-flyman/`, then run from the repository root, with `F=playmaking/opera/skills/khai-flyman` and `X=playmaking/opera/evaluation/publisher-editorial-experiment-vi`:
+
+```sh
+# corpus: confirm the frozen sources still regenerate byte-identically (writes nothing)
+node $F/scripts/prepare-sources.ts --config $X/corpus/sources.json --out $X/corpus --check
+
+# arm M, per source; title "A Name on the Door" for the ferry sources, "The Tables Are Set" for iv-d2 and iv-d3
+node $F/scripts/render-mechanical.ts --source $X/corpus/<source>/source.json --title "<title>" \
+  --drop-phase commentary --drop-section "After the Performance" --out $X/runs/<source>/M/edition.md
+
+# L, after the replay
+node $F/scripts/assemble-live.ts --source $X/corpus/<source>/source.json --released $X/runs/<source>/L/released --out $X/runs/<source>/L
+node $F/scripts/verify-edition.ts live --source $X/corpus/<source>/source.json --assembled $X/runs/<source>/L
+
+# E1, E2 draft, E2 revised
+node $F/scripts/verify-edition.ts captured --source $X/corpus/<source>/source.json --turns $X/human-turns.json \
+  --edition $X/runs/<source>/<arm>/edition.md --record $X/runs/<source>/<arm>/edition-record.json
+
+# tests, including this corpus
+(cd $F && FLYMAN_CORPUS=../../evaluation/publisher-editorial-experiment-vi/corpus \
+  FLYMAN_HUMAN_TURNS=../../evaluation/publisher-editorial-experiment-vi/human-turns.json npm test && npm run typecheck)
+```
+
+Each command prints one KAAL SHARES result line. Store the line verbatim. A result of UNKNOWN or ERROR is never treated as a pass. Record it as a failure in place, as set out under [failure handling](#failure-handling).
 
 ## Review
 

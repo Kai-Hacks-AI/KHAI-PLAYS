@@ -10,7 +10,7 @@ Message identifiers refer to the frozen [corpus](corpus/). Quotations are exact.
 - **H** · dramatic Human contribution, meaning participation in the Performance. It must appear verbatim, whether it falls before or after the authored close. A post-close H item may be absent from a captured edition only if a declared and flagged extent decision excludes it.
 - **Q** · operational conversation outside the Performance, about the session itself. It may be omitted from a captured edition, with `kind: "operational"`. In live presentation, Human messages of this kind still pass through unchanged.
 
-Every Human message is classified in [`human-turns.json`](human-turns.json), which [`tools/verify.py`](tools/verify.py) uses.
+Every Human message is classified in [`human-turns.json`](human-turns.json), which the Flyman’s [`verify-edition`](../../skills/khai-flyman/references/publication-delivery.md#verification-facts) applies.
 - **K** · knowledge boundary or transfer
 - **T** · fictional fact, time or Piece text
 - **F** · frame outside the performed phase
