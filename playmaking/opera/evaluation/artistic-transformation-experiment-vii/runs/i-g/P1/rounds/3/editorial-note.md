@@ -1,0 +1,5 @@
+I changed all passage citations and all five omission spans to use `exact` for the verbatim source wording. The operational omission for `m09` now pairs that field with the Human turn’s message ID and full wording, alongside full omissions for `m10` and `m11`. The edition ends at `m08`. Flyman verification of the revised span fields and the resulting `m09` status remains pending.
+
+The present-tense prose keeps the working courtesy of *Business as usual*. Len asks for half a minute while Vale is deciding how long she can hold the ferry. The Human’s three utterances carry the ghost’s question, decision to watch longer, and decision to let the living go on, in that order. Len’s reason and the encounters on Pell remain open.
+
+The commissioned Playwright authored the Play and linked material. The Human commissions and stewards this telling and participated in Performance `i-g` under *The ghost beside the slate*. The raw Performance’s SHA-256 matches the commission’s `a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b`. I found no fidelity or rights questions requiring escalation.
