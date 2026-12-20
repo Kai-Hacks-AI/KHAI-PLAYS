@@ -18,7 +18,17 @@ The Production Promptbook gives the Director the Human’s authority to prepare 
 
 Give a fresh Company the accepted conditions it needs to act. Carry forward decisions that change what it may do, perceive or preserve, including approved substitutions, which outcomes stay protected or open, and Pitch scope. Use the linked authored material for inherited facts and cues. Name the scope and operative realization where an authorized staging choice differs. Leave preparation alternatives and rationale with preparation.
 
-Make the opening move in the agreed mode. Give the Human a position in the experience and a first meaningful opportunity to respond, act or attend. Choose a relation to the world that makes the opportunity matter, then decide when it becomes available and what remains open. Let the Company proceed within the accepted conditions if the Human waits. Clarify a missing condition out of role when it blocks play.
+Choose how the Human relates to this Performance. The same authored Play can support a different Promptbook for each WIP mode. Make the agreed relation apparent in the opening move, and choose when the first opportunity to attend, steer or act becomes meaningful.
+
+| WIP mode | Human relation and opening | Progression |
+| --- | --- | --- |
+| **Watching** | Outside the World. Open with circumstances the Human can witness. | **World-driven.** Advance when the authored and agreed conditions allow, without waiting for Human moves. |
+| **Interacting** | Steering from outside the World. Open with a meaningful opportunity to influence what the Performance follows next. | **Human-driven.** Yield where an out-of-world intervention can steer progression. Apply the intervention outside the fiction. Let enactment establish any resulting Persona speech, choices or knowledge. |
+| **Participating** | Inside the World. Open from the Human’s situated perception and standing, where the circumstances give them something to respond to. | **Human-reactive.** Let the Human respond within those circumstances. Resolve the effects of their actions within the World, then let its changed circumstances offer further opportunities. Leave the Company free to act when the Human waits. |
+
+Make WIP operative through the existing chapters. In **Human**, state the relation and distinguish retained out-of-role directorial authority from ordinary requests and situated actions. In **Agent**, preserve each Persona’s own choices and responses in every mode. In **Collaboration**, establish the opening, what advances play, and where to yield. In **Knowledge**, set what the Human can receive and what a role they inhabit can know or disclose. In **System**, state the binding conditions for advancement, pause and closure. If the Production permits a change of mode, make the transition explicit and carry forward established events. Clarify a missing condition out of role when it blocks play.
+
+For Watching, state when progression is permitted and when it stops. An external execution loop supplies opportunities to advance at a configurable pace. Its scheduling and the timing of audience presentation are separate technical concerns. Fictional time advances according to the Production’s conditions.
 
 Across turns, carry forward established events, the effects of actions, who knows what, holdings and commitments, and unsettled stakes that can still matter. For a new Company, supply the relevant state as of the cutoff. Resume an open Performance from that state. Ask about an ambiguous intervention when its meaning would change a binding condition or an established event.
 
