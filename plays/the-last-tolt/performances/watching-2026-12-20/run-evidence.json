@@ -1,0 +1,398 @@
+{
+  "baseline": "0358f1b5b85d1e31ea491f4465419830094a9380",
+  "sessions": 6,
+  "nativeTurns": 43,
+  "invocations": {
+    "world": 7,
+    "director": 8,
+    "einar": 7,
+    "thora": 7,
+    "rokkur": 7,
+    "mosa": 7
+  },
+  "cycles": 7,
+  "passages": 7,
+  "closureCycle": 7,
+  "humanDirections": 0,
+  "humanPauses": 0,
+  "rawSha256": "7e644136e952d9c24990cc6eb0775d86056d6bb368287bdd7cf42ad53211f4e6",
+  "relay": [
+    {
+      "at": "2026-12-20T17:33:12.398Z",
+      "type": "eligible-routes",
+      "cycle": 1,
+      "recipients": {}
+    },
+    {
+      "at": "2026-12-20T17:33:12.445Z",
+      "type": "world-committed",
+      "cycle": 1,
+      "id": 1,
+      "authoredClosure": false
+    },
+    {
+      "at": "2026-12-20T17:33:22.817Z",
+      "type": "audience-delivered",
+      "cycle": 1,
+      "id": 1
+    },
+    {
+      "at": "2026-12-20T17:33:32.853Z",
+      "type": "observation-delivery",
+      "to": "einar",
+      "cycle": 2,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:33:32.891Z",
+      "type": "observation-delivery",
+      "to": "thora",
+      "cycle": 2,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:33:32.919Z",
+      "type": "observation-delivery",
+      "to": "rokkur",
+      "cycle": 2,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:33:32.948Z",
+      "type": "observation-delivery",
+      "to": "mosa",
+      "cycle": 2,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:33:57.981Z",
+      "type": "eligible-routes",
+      "cycle": 2,
+      "recipients": {
+        "2-einar": [
+          "thora",
+          "director"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-20T17:33:58.046Z",
+      "type": "world-committed",
+      "cycle": 2,
+      "id": 2,
+      "authoredClosure": false
+    },
+    {
+      "at": "2026-12-20T17:34:07.239Z",
+      "type": "audience-delivered",
+      "cycle": 2,
+      "id": 2
+    },
+    {
+      "at": "2026-12-20T17:34:17.271Z",
+      "type": "observation-delivery",
+      "to": "einar",
+      "cycle": 3,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:34:17.303Z",
+      "type": "observation-delivery",
+      "to": "thora",
+      "cycle": 3,
+      "speechIds": [
+        "2-einar"
+      ]
+    },
+    {
+      "at": "2026-12-20T17:34:17.342Z",
+      "type": "observation-delivery",
+      "to": "rokkur",
+      "cycle": 3,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:34:17.367Z",
+      "type": "observation-delivery",
+      "to": "mosa",
+      "cycle": 3,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:34:42.065Z",
+      "type": "eligible-routes",
+      "cycle": 3,
+      "recipients": {
+        "3-thora": [
+          "einar"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-20T17:34:42.100Z",
+      "type": "world-committed",
+      "cycle": 3,
+      "id": 3,
+      "authoredClosure": false
+    },
+    {
+      "at": "2026-12-20T17:34:51.248Z",
+      "type": "audience-delivered",
+      "cycle": 3,
+      "id": 3
+    },
+    {
+      "at": "2026-12-20T17:35:01.261Z",
+      "type": "observation-delivery",
+      "to": "einar",
+      "cycle": 4,
+      "speechIds": [
+        "3-thora"
+      ]
+    },
+    {
+      "at": "2026-12-20T17:35:01.290Z",
+      "type": "observation-delivery",
+      "to": "thora",
+      "cycle": 4,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:35:01.316Z",
+      "type": "observation-delivery",
+      "to": "rokkur",
+      "cycle": 4,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:35:01.339Z",
+      "type": "observation-delivery",
+      "to": "mosa",
+      "cycle": 4,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:35:27.396Z",
+      "type": "eligible-routes",
+      "cycle": 4,
+      "recipients": {
+        "4-einar": [
+          "thora"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-20T17:35:27.424Z",
+      "type": "world-committed",
+      "cycle": 4,
+      "id": 4,
+      "authoredClosure": false
+    },
+    {
+      "at": "2026-12-20T17:35:36.751Z",
+      "type": "audience-delivered",
+      "cycle": 4,
+      "id": 4
+    },
+    {
+      "at": "2026-12-20T17:35:46.780Z",
+      "type": "observation-delivery",
+      "to": "einar",
+      "cycle": 5,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:35:46.811Z",
+      "type": "observation-delivery",
+      "to": "thora",
+      "cycle": 5,
+      "speechIds": [
+        "4-einar"
+      ]
+    },
+    {
+      "at": "2026-12-20T17:35:46.844Z",
+      "type": "observation-delivery",
+      "to": "rokkur",
+      "cycle": 5,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:35:46.867Z",
+      "type": "observation-delivery",
+      "to": "mosa",
+      "cycle": 5,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:36:11.401Z",
+      "type": "eligible-routes",
+      "cycle": 5,
+      "recipients": {}
+    },
+    {
+      "at": "2026-12-20T17:36:11.438Z",
+      "type": "world-committed",
+      "cycle": 5,
+      "id": 5,
+      "authoredClosure": false
+    },
+    {
+      "at": "2026-12-20T17:36:20.151Z",
+      "type": "audience-delivered",
+      "cycle": 5,
+      "id": 5
+    },
+    {
+      "at": "2026-12-20T17:36:30.183Z",
+      "type": "observation-delivery",
+      "to": "einar",
+      "cycle": 6,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:36:30.216Z",
+      "type": "observation-delivery",
+      "to": "thora",
+      "cycle": 6,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:36:30.241Z",
+      "type": "observation-delivery",
+      "to": "rokkur",
+      "cycle": 6,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:36:30.264Z",
+      "type": "observation-delivery",
+      "to": "mosa",
+      "cycle": 6,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:36:56.539Z",
+      "type": "eligible-routes",
+      "cycle": 6,
+      "recipients": {
+        "6-thora": [
+          "einar"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-20T17:36:56.589Z",
+      "type": "world-committed",
+      "cycle": 6,
+      "id": 6,
+      "authoredClosure": false
+    },
+    {
+      "at": "2026-12-20T17:37:05.298Z",
+      "type": "audience-delivered",
+      "cycle": 6,
+      "id": 6
+    },
+    {
+      "at": "2026-12-20T17:37:15.318Z",
+      "type": "observation-delivery",
+      "to": "einar",
+      "cycle": 7,
+      "speechIds": [
+        "6-thora"
+      ]
+    },
+    {
+      "at": "2026-12-20T17:37:15.362Z",
+      "type": "observation-delivery",
+      "to": "thora",
+      "cycle": 7,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:37:15.390Z",
+      "type": "observation-delivery",
+      "to": "rokkur",
+      "cycle": 7,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:37:15.413Z",
+      "type": "observation-delivery",
+      "to": "mosa",
+      "cycle": 7,
+      "speechIds": []
+    },
+    {
+      "at": "2026-12-20T17:37:38.124Z",
+      "type": "eligible-routes",
+      "cycle": 7,
+      "recipients": {
+        "7-einar": [
+          "thora"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-20T17:37:38.163Z",
+      "type": "world-committed",
+      "cycle": 7,
+      "id": 7,
+      "authoredClosure": true
+    },
+    {
+      "at": "2026-12-20T17:37:47.082Z",
+      "type": "audience-delivered",
+      "cycle": 7,
+      "id": 7
+    }
+  ],
+  "audienceControl": [
+    {
+      "at": "2026-12-20T17:32:52.608Z",
+      "kind": "running",
+      "cutoff": null
+    },
+    {
+      "at": "2026-12-20T17:33:22.812Z",
+      "kind": "published",
+      "id": 1
+    },
+    {
+      "at": "2026-12-20T17:34:07.225Z",
+      "kind": "published",
+      "id": 2
+    },
+    {
+      "at": "2026-12-20T17:34:51.235Z",
+      "kind": "published",
+      "id": 3
+    },
+    {
+      "at": "2026-12-20T17:35:36.744Z",
+      "kind": "published",
+      "id": 4
+    },
+    {
+      "at": "2026-12-20T17:36:20.135Z",
+      "kind": "published",
+      "id": 5
+    },
+    {
+      "at": "2026-12-20T17:37:05.292Z",
+      "kind": "published",
+      "id": 6
+    },
+    {
+      "at": "2026-12-20T17:37:38.161Z",
+      "kind": "closed",
+      "cutoff": 7
+    },
+    {
+      "at": "2026-12-20T17:37:47.074Z",
+      "kind": "published",
+      "id": 7
+    }
+  ]
+}
