@@ -32,7 +32,7 @@ Candidate opening and body for the proposed reference.
 
 > HACKS establishes the shared world in which the Human and Agents encounter the authored Play. Use Human, Agent, Collaboration, Knowledge and System, in that order. Invitation, Enactment, Encounter, Horizon and Foundation are ways to find the duties of those chapters.
 >
-> Start with a moment where the Play calls for attention, a response, or a decision. Consider what it would mean for the Human to be implicated in it in more than one way. Could a changed relation alter what the Human notices, what can answer them, or what their presence can affect? Would it change what the Company has to offer or wait for? Compare the consequences of those choices before selecting one. An ordinary role can carry a distinctive relation if the encounter changes what it asks of the participant. Keep the exploration with preparation.
+> Look for what can give the Human and Company a shared way of being and acting. A premise, ritual, philosophy, relationship or law can shape the encounter across the whole telling. A particular dramatic moment can also offer a way in. Before choosing, consider how a different relation would change what the Human notices, what can answer them, or what their presence can affect. Would it change what the Company has to offer or wait for? An ordinary role can carry a distinctive relation if the encounter changes what it asks of the participant. Keep this exploration with preparation.
 >
 > **Human — Invitation.** Give the Human a place in relation to this world, a reason to attend and a meaningful way to respond or wait. Make retained authority legible when it matters. Fictional standing follows the authored or accepted Production conditions.
 >
