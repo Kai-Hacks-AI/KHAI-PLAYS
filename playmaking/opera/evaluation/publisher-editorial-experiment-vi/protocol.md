@@ -67,7 +67,7 @@ Use the same harness as Experiments III and IV: the Codex CLI with `gpt-6.2-sol`
 - Start each session with `codex exec --json --skip-git-repo-check -`, sending the opening message on stdin.
 - Resume a session with `codex exec resume --json --skip-git-repo-check <session-id> -`.
 - Create each room as a fresh empty directory outside the repository.
-- Before launch, verify every staged file against its digest in [`digests.json`](digests.json) and the fixture blobs.
+- Stage every file from Git with `git show <commit>:<path>`, not from a working tree, because a checkout may convert line endings. Before launch, verify every staged file against its digest in [`digests.json`](digests.json) and the fixture blobs.
 
 Record the CLI version, model, settings, session ID and timestamps for each session. Separate rooms reduce exposure. They do not prove isolation on a shared host and harness, and that limit is reported.
 
