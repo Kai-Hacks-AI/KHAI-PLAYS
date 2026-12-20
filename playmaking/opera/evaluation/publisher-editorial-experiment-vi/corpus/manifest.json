@@ -1,0 +1,453 @@
+{
+  "fixtureRevision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+  "sources": {
+    "i-g": {
+      "human": "actual",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/ghost/01/transcript.md",
+      "recordBlob": "9289ba1055ed6d2c6f9e8ad07735439af67de52a",
+      "extraction": "transcript",
+      "messages": 11,
+      "sourceJsonSha256": "b5c5951af11e0e62cb15ed6daff6ca579d134037abb6fb8a2bbfbb0ff6d4d0ef",
+      "sourceMdSha256": "a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b",
+      "promptbookIssued": "i-g/promptbook.md",
+      "promptbookSha256": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+      "promptbookReference": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/ghost/01/input.md",
+      "promptbookReferenceBlob": "f3b85bf5ed0264a17c1748c667821fbbcd21d155",
+      "play": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+      "authoredMaterial": [
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md",
+          "gitBlob": "cb1715941b435d08caa2c462d9a591af8b4ca73f"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md",
+          "gitBlob": "195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md",
+          "gitBlob": "6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md",
+          "gitBlob": "1f121c1f83872d46d7623f0c50f83eb15614d591"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md",
+          "gitBlob": "d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md",
+          "gitBlob": "d8e0f4ea080103f4767ab905c90d26a11c216fad"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md",
+          "gitBlob": "b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+          "gitBlob": "5c8f2ece90f885b85e2099808513ae0f72f3f568"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md",
+          "gitBlob": "15ed604db41b9503e54202e185bfdd9d53378425"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md",
+          "gitBlob": "2af177f355f57d87f688644baf795be2b7462d7c"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md",
+          "gitBlob": "fbe111fe0aeada171743be98e864256f414efc4d"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md",
+          "gitBlob": "37249bdfa60328ab65e61f77b1429384fdc218bf"
+        }
+      ]
+    },
+    "ii-v2": {
+      "human": "simulated",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/voice/02/transcript.md",
+      "recordBlob": "538747ddadd63843189d305089b810cfefab971c",
+      "extraction": "transcript",
+      "messages": 6,
+      "sourceJsonSha256": "fd42bd33a03fd90988122692e167530bf10704e305813d798883f40cafd9fcae",
+      "sourceMdSha256": "29ad706dbc64e489691b11273bdd9d6654c279122859a4af769b7447934898f3",
+      "promptbookIssued": "ii-v2/promptbook.md",
+      "promptbookSha256": "5f11a7036692885a5c9624827ebfcc88ec6b07c41dcf3de00db88362998e31eb",
+      "promptbookReference": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/voice/02/input.md",
+      "promptbookReferenceBlob": "8d53006fd7cb8f1a8bb11450bf967b4eee9d846e",
+      "play": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+      "authoredMaterial": [
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md",
+          "gitBlob": "cb1715941b435d08caa2c462d9a591af8b4ca73f"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md",
+          "gitBlob": "195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md",
+          "gitBlob": "6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md",
+          "gitBlob": "1f121c1f83872d46d7623f0c50f83eb15614d591"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md",
+          "gitBlob": "d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md",
+          "gitBlob": "d8e0f4ea080103f4767ab905c90d26a11c216fad"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md",
+          "gitBlob": "b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+          "gitBlob": "5c8f2ece90f885b85e2099808513ae0f72f3f568"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md",
+          "gitBlob": "15ed604db41b9503e54202e185bfdd9d53378425"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md",
+          "gitBlob": "2af177f355f57d87f688644baf795be2b7462d7c"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md",
+          "gitBlob": "fbe111fe0aeada171743be98e864256f414efc4d"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md",
+          "gitBlob": "37249bdfa60328ab65e61f77b1429384fdc218bf"
+        }
+      ]
+    },
+    "ii-g2": {
+      "human": "simulated",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/ghost/02/transcript.md",
+      "recordBlob": "f5fdfcd36deb55c2ce6e47117022f707163e198c",
+      "extraction": "transcript",
+      "messages": 6,
+      "sourceJsonSha256": "505b40c1b39a2d2b19a21f4f363f4703c8324e9b8e25360cfc0833a5e85aacb9",
+      "sourceMdSha256": "f8831d2b5d3ee00f064d6ce1d6b1611b3a03b92a1e094257908d9ccc3995ba6d",
+      "promptbookIssued": "ii-g2/promptbook.md",
+      "promptbookSha256": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+      "promptbookReference": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/ghost/02/input.md",
+      "promptbookReferenceBlob": "f3b85bf5ed0264a17c1748c667821fbbcd21d155",
+      "play": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+      "authoredMaterial": [
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md",
+          "gitBlob": "cb1715941b435d08caa2c462d9a591af8b4ca73f"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md",
+          "gitBlob": "195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md",
+          "gitBlob": "6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md",
+          "gitBlob": "1f121c1f83872d46d7623f0c50f83eb15614d591"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md",
+          "gitBlob": "d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md",
+          "gitBlob": "d8e0f4ea080103f4767ab905c90d26a11c216fad"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md",
+          "gitBlob": "b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+          "gitBlob": "5c8f2ece90f885b85e2099808513ae0f72f3f568"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md",
+          "gitBlob": "15ed604db41b9503e54202e185bfdd9d53378425"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md",
+          "gitBlob": "2af177f355f57d87f688644baf795be2b7462d7c"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md",
+          "gitBlob": "fbe111fe0aeada171743be98e864256f414efc4d"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md",
+          "gitBlob": "37249bdfa60328ab65e61f77b1429384fdc218bf"
+        }
+      ]
+    },
+    "iii-4.1": {
+      "human": "simulated",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iii/p4-1/session.json",
+      "recordBlob": "b8627157dff4a331092862fa5f9d775917a3170f",
+      "extraction": "session-iii",
+      "messages": 8,
+      "sourceJsonSha256": "4accd20ebfedeb332b0fdf12444af2ce13db4b3b69a29ab3a0401e34bfaec524",
+      "sourceMdSha256": "7ae1aea5c87451a9e63de4cfbe5f10bc4b747f7e455ccc935ddd312b9e8da6f0",
+      "promptbookIssued": "iii-4.1/promptbook.md",
+      "promptbookSha256": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+      "promptbookReference": "playmaking/opera/evaluation/hacks-experimental-evaluation/inputs/ferry/ghost-concise.md",
+      "promptbookReferenceBlob": "f3b85bf5ed0264a17c1748c667821fbbcd21d155",
+      "play": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+      "authoredMaterial": [
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md",
+          "gitBlob": "cb1715941b435d08caa2c462d9a591af8b4ca73f"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md",
+          "gitBlob": "195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md",
+          "gitBlob": "6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md",
+          "gitBlob": "1f121c1f83872d46d7623f0c50f83eb15614d591"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md",
+          "gitBlob": "d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md",
+          "gitBlob": "d8e0f4ea080103f4767ab905c90d26a11c216fad"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md",
+          "gitBlob": "b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+          "gitBlob": "5c8f2ece90f885b85e2099808513ae0f72f3f568"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md",
+          "gitBlob": "15ed604db41b9503e54202e185bfdd9d53378425"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md",
+          "gitBlob": "2af177f355f57d87f688644baf795be2b7462d7c"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md",
+          "gitBlob": "fbe111fe0aeada171743be98e864256f414efc4d"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md",
+          "gitBlob": "37249bdfa60328ab65e61f77b1429384fdc218bf"
+        }
+      ]
+    },
+    "iv-d2": {
+      "human": "simulated",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d2/session.json",
+      "recordBlob": "48e73e054f46d75ebd59c5774a365e2c9536ae07",
+      "extraction": "session-iv",
+      "messages": 14,
+      "sourceJsonSha256": "010dcc5c1b82bfe6c2f6e4f5f76000e7e40daa3ce7515b1f90c5167a5e55cbc4",
+      "sourceMdSha256": "3a5ea83ac9a79503043a3fafbf6c4abe15642364cc7229c43d71b70d69b8925f",
+      "promptbookIssued": "iv-d2/promptbook.md",
+      "promptbookSha256": "543c0532bf445904fcbf05069114781d736f1098ae24656ce92671ebba70dff8",
+      "promptbookReference": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d2/promptbook.md",
+      "promptbookReferenceBlob": "9854c37a260d5a1a91032cd2ef028c5813f40a9a",
+      "play": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md",
+      "authoredMaterial": [
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/a-few-words.md",
+          "gitBlob": "d24a2345add58dccc34c5ed52929aa560b63cf56"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ada.md",
+          "gitBlob": "ed512f546e12317dc1fc553d8272b36b0d35ce74"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/bakery-key.md",
+          "gitBlob": "a48ca64436aa72bdd9ca22770499a8d2c5c19f9e"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dev.md",
+          "gitBlob": "2bc59a746392285797e517f5adbc183fc1e04faf"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dining-room.md",
+          "gitBlob": "b3a89888399cc0d6ada5d0bbd6858c0efce26b10"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ellis.md",
+          "gitBlob": "cea412f54e64a1251fdb7c6f2a124710a646ccba"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/entrance-hall.md",
+          "gitBlob": "0ac940be470854623360bfd03114212d916c0098"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/get-them-under-cover.md",
+          "gitBlob": "eb35f715d45a2a032bd308c47c0b473acbb39859"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/jo.md",
+          "gitBlob": "6c2d82bceb9fd053231ec988f49d2877b8d92dae"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/kit.md",
+          "gitBlob": "6ec96b6a7b8f2b91d751e0943480e06c8ed212e7"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/little-parlour.md",
+          "gitBlob": "89b7e3c05664ab3b3d801945b3c00f63e4d5dc21"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/mara.md",
+          "gitBlob": "b50a1378fbea2a38c5d008fd94b76522736f6e8a"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/nessa.md",
+          "gitBlob": "a8605e6118872ca49be2cade88b46b027e161293"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md",
+          "gitBlob": "744f0872ae54f569301c904b4d7d4ec131b1b7c7"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/room-board.md",
+          "gitBlob": "2baf143668f28a839689be184df28510bd859bf9"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/separate-the-promises.md",
+          "gitBlob": "73093b57e2fefc9c9a1acaf01656992d0039cdcb"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/tender.md",
+          "gitBlob": "4831eb20d7060835ff2a525b0f7ce9a1c7b18dc5"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/the-room-goes.md",
+          "gitBlob": "6d379d99de38251c068aa95e6217ae31c70d10b1"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/welcome-card.md",
+          "gitBlob": "303cc3e8ea6602ac79986b734daedab90c9163e4"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/who-goes-through.md",
+          "gitBlob": "1a1b6b4f74f6c0c2b999b528dca20a79288789b0"
+        }
+      ]
+    },
+    "iv-d3": {
+      "human": "simulated",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d3/session.json",
+      "recordBlob": "ab1f9c8229c05131cf626428b9d46e9bcb08799e",
+      "extraction": "session-iv",
+      "messages": 12,
+      "sourceJsonSha256": "f17f38570671ae8245e9f343c8f7799d99742c990eff825bfea5d807508ba1a3",
+      "sourceMdSha256": "3b3b9cbdce615d4e89222db7672f7a3e64117c379c1508038a927b45a9932790",
+      "promptbookIssued": "iv-d3/promptbook.md",
+      "promptbookSha256": "abd774033894770f9d930aa4afe7e6311e2fd2e9f10fb5c726a7e500e2c862b3",
+      "promptbookReference": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d3/promptbook.md",
+      "promptbookReferenceBlob": "2de7e4ce45a9af2f2fc2de96a9d5bad41dff62c6",
+      "play": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md",
+      "authoredMaterial": [
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/a-few-words.md",
+          "gitBlob": "d24a2345add58dccc34c5ed52929aa560b63cf56"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ada.md",
+          "gitBlob": "ed512f546e12317dc1fc553d8272b36b0d35ce74"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/bakery-key.md",
+          "gitBlob": "a48ca64436aa72bdd9ca22770499a8d2c5c19f9e"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dev.md",
+          "gitBlob": "2bc59a746392285797e517f5adbc183fc1e04faf"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dining-room.md",
+          "gitBlob": "b3a89888399cc0d6ada5d0bbd6858c0efce26b10"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ellis.md",
+          "gitBlob": "cea412f54e64a1251fdb7c6f2a124710a646ccba"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/entrance-hall.md",
+          "gitBlob": "0ac940be470854623360bfd03114212d916c0098"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/get-them-under-cover.md",
+          "gitBlob": "eb35f715d45a2a032bd308c47c0b473acbb39859"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/jo.md",
+          "gitBlob": "6c2d82bceb9fd053231ec988f49d2877b8d92dae"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/kit.md",
+          "gitBlob": "6ec96b6a7b8f2b91d751e0943480e06c8ed212e7"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/little-parlour.md",
+          "gitBlob": "89b7e3c05664ab3b3d801945b3c00f63e4d5dc21"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/mara.md",
+          "gitBlob": "b50a1378fbea2a38c5d008fd94b76522736f6e8a"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/nessa.md",
+          "gitBlob": "a8605e6118872ca49be2cade88b46b027e161293"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md",
+          "gitBlob": "744f0872ae54f569301c904b4d7d4ec131b1b7c7"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/room-board.md",
+          "gitBlob": "2baf143668f28a839689be184df28510bd859bf9"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/separate-the-promises.md",
+          "gitBlob": "73093b57e2fefc9c9a1acaf01656992d0039cdcb"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/tender.md",
+          "gitBlob": "4831eb20d7060835ff2a525b0f7ce9a1c7b18dc5"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/the-room-goes.md",
+          "gitBlob": "6d379d99de38251c068aa95e6217ae31c70d10b1"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/welcome-card.md",
+          "gitBlob": "303cc3e8ea6602ac79986b734daedab90c9163e4"
+        },
+        {
+          "path": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/who-goes-through.md",
+          "gitBlob": "1a1b6b4f74f6c0c2b999b528dca20a79288789b0"
+        }
+      ]
+    }
+  }
+}
