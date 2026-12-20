@@ -1,0 +1,5 @@
+Every passage citation and omission now pairs its message ID with the exact source wording in `text`. The extent records the authored close at `m08`. Each post-close message has a full operational omission, including the Human’s `m09`. The revised record still needs a Flyman verification run.
+
+The present-tense prose keeps the working courtesy of *Business as usual*. Len’s request for half a minute comes as Vale is deciding how much time the passengers have. The Human’s three utterances retain their wording and their places in the action. The ghost can question the telling, watch longer, and let the living go on. Len’s reason and the encounters on Pell remain open.
+
+The commissioned Playwright authored the Play and linked material. The Human commissions and stewards this telling and participated in Performance `i-g` under *The ghost beside the slate*. The raw Performance’s SHA-256 matches the commission’s `a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b`. I found no unresolved fidelity or rights questions requiring escalation.
