@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs, type ParseArgsConfig } from 'node:util';
 import { createResult, exitCodeOf, helpText, isHelpRequest, serialize, type Diagnostic } from '@kaihacksai/kaal-shares';
 import type { Source } from './archive.ts';
-import type { Check } from './edition.ts';
+import { diagnosticOf, type Check } from './edition.ts';
 
 export type Help = { command: string; purpose: string; usage: string[]; examples?: string[] };
 
@@ -73,11 +73,19 @@ export function readSource(path: string): Source {
   return source;
 }
 
+/**
+ * One diagnostic per failed check, naming how many problems it found and the first. A check that a failed record shape
+ * left unrun raises none of its own: the shape diagnostic names it.
+ */
 export function reportChecks(checks: Check[]): Report {
   const failed = checks.filter(check => !check.ok);
   return {
     ok: failed.length === 0,
-    diagnostics: failed.map(check => ({ code: check.name.toUpperCase().replace(/-/gu, '_'), message: `${check.name} failed` })),
-    detail: { checks: Object.fromEntries(checks.map(check => [check.name, { ok: check.ok, ...(check.detail === undefined ? {} : { detail: check.detail }) }])) },
+    diagnostics: failed.filter(check => !check.notRun).map(check => ({ code: check.name.toUpperCase().replace(/-/gu, '_'), message: diagnosticOf(check, checks) })),
+    detail: {
+      checks: Object.fromEntries(checks.map(check => [check.name, {
+        ok: check.ok, ...(check.notRun ? { notRun: check.notRun } : {}), ...(check.detail === undefined ? {} : { detail: check.detail }),
+      }])),
+    },
   };
 }

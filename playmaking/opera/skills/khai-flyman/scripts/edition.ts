@@ -32,12 +32,207 @@ export type Classification = { sources: Record<string, TurnPlan> };
 
 export type Check = { name: string; ok: boolean; detail?: unknown; notRun?: string };
 
-/** The edition record schema: the keys each object requires and allows. RED: not yet stated. */
-export const RECORD_SCHEMA: Record<string, { required: readonly string[]; optional: readonly string[] }> = {};
+// ---------------------------------------------------------------- record shape
 
-/** Problems with a record's shape against RECORD_SCHEMA, each naming its path, what was expected and what was found. RED: not implemented. */
-export function recordShape(_record: unknown, _target: 'captured' | 'live'): string[] {
-  return [];
+/**
+ * The edition record schema: the keys each object requires and allows. The reference states the same keys in its
+ * template and key table, and a test holds the two together. Any other key is a shape error.
+ */
+export const RECORD_SCHEMA = {
+  captured: { required: ['passages'], optional: ['extent', 'omissions', 'flags', 'source', 'target'] },
+  live: { required: ['message', 'passages'], optional: ['omissions', 'flags', 'source', 'target'] },
+  passage: { required: ['edition', 'treatment', 'from'], optional: ['n', 'note', 'labels', 'speech'] },
+  span: { required: ['message', 'span'], optional: [] },
+  extent: { required: ['decision'], optional: ['excluded'] },
+  exclusion: { required: ['message'], optional: ['reason'] },
+  omission: { required: ['message', 'span', 'kind'], optional: ['reason'] },
+  flag: { required: ['message', 'span', 'concern'], optional: ['treatment'] },
+} as const satisfies Record<string, { required: readonly string[]; optional: readonly string[] }>;
+
+type Shaped = keyof typeof RECORD_SCHEMA;
+
+/** What was found, in words: never `[object Object]`. */
+function found(value: unknown): string {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return 'a list';
+  if (typeof value === 'object') {
+    const keys = Object.keys(value).sort();
+    return keys.length ? `an object with keys ${keys.join(', ')}` : 'an empty object';
+  }
+  if (typeof value === 'string') return `the string ${JSON.stringify(value.length > 60 ? `${value.slice(0, 60)}…` : value)}`;
+  return `the ${typeof value} ${JSON.stringify(value)}`;
+}
+
+const keysOf = (kind: Shaped) => {
+  const { required, optional } = RECORD_SCHEMA[kind];
+  return `keys ${required.join(', ')}${optional.length ? ` (optional: ${optional.join(', ')})` : ''}`;
+};
+
+/** An object of the given kind: its keys, exactly; returns the object to check further, or null if it is not one. */
+function shapeOf(value: unknown, kind: Shaped, path: string, problems: string[]): Record<string, unknown> | null {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    problems.push(`${path}: expected an object with ${keysOf(kind)}; found ${found(value)}`);
+    return null;
+  }
+  const object = value as Record<string, unknown>;
+  const { required, optional } = RECORD_SCHEMA[kind];
+  const allowed = new Set<string>([...required, ...optional]);
+  const keys = Object.keys(object);
+  if (required.some(key => !(key in object)) || keys.some(key => !allowed.has(key))) {
+    problems.push(`${path}: expected ${keysOf(kind)}; found keys ${[...keys].sort().join(', ')}`);
+  }
+  return object;
+}
+
+function expectString(object: Record<string, unknown>, key: string, path: string, problems: string[]) {
+  if (key in object && typeof object[key] !== 'string') problems.push(`${path}.${key}: expected a string; found ${found(object[key])}`);
+}
+
+function expectList(object: Record<string, unknown>, key: string, path: string, problems: string[]) {
+  if (key in object && !Array.isArray(object[key])) {
+    problems.push(`${path}.${key}: expected a list; found ${found(object[key])}`);
+    return [];
+  }
+  return (object[key] ?? []) as unknown[];
+}
+
+function spanShape(value: unknown, kind: 'span' | 'omission' | 'flag', path: string, problems: string[]) {
+  const object = shapeOf(value, kind, path, problems);
+  if (!object) return;
+  expectString(object, 'message', path, problems);
+  expectString(object, 'span', path, problems);
+  for (const key of ['reason', 'concern', 'treatment']) expectString(object, key, path, problems);
+  if (kind === 'omission' && 'kind' in object && object.kind !== 'operational' && object.kind !== 'editorial') {
+    problems.push(`${path}.kind: expected "operational" or "editorial"; found ${found(object.kind)}`);
+  }
+}
+
+/**
+ * Problems with a record's shape against RECORD_SCHEMA, each naming its path, what was expected and what was found.
+ * Only the shape: whether a span occurs in its message, or covers it, is for the checks that follow.
+ */
+export function recordShape(record: unknown, target: 'captured' | 'live'): string[] {
+  const problems: string[] = [];
+  const top = shapeOf(record, target, 'record', problems);
+  if (!top) return problems;
+  if (target === 'live') expectString(top, 'message', 'record', problems);
+  for (const key of ['source', 'target']) expectString(top, key, 'record', problems);
+  expectList(top, 'passages', 'passages', problems).forEach((value, i) => {
+    const path = `passages[${i}]`;
+    const passage = shapeOf(value, 'passage', path, problems);
+    if (!passage) return;
+    expectString(passage, 'edition', path, problems);
+    if ('treatment' in passage && (typeof passage.treatment !== 'string' || !passage.treatment)) {
+      problems.push(`${path}.treatment: expected a declared treatment; found ${found(passage.treatment)}`);
+    }
+    if ('n' in passage && typeof passage.n !== 'number') problems.push(`${path}.n: expected a number; found ${found(passage.n)}`);
+    expectString(passage, 'note', path, problems);
+    for (const label of expectList(passage, 'labels', path, problems)) {
+      if (typeof label !== 'string') problems.push(`${path}.labels: expected strings; found ${found(label)}`);
+    }
+    // `speech` is checked with the Human turns, which report a malformed declaration as unverifiable speech.
+    expectList(passage, 'from', path, problems).forEach((span, j) => spanShape(span, 'span', `${path}.from[${j}]`, problems));
+  });
+  if ('extent' in top) {
+    const extent = shapeOf(top.extent, 'extent', 'extent', problems);
+    if (extent) {
+      expectString(extent, 'decision', 'extent', problems);
+      expectList(extent, 'excluded', 'extent', problems).forEach((value, i) => {
+        const path = `extent.excluded[${i}]`;
+        const exclusion = shapeOf(value, 'exclusion', path, problems);
+        if (exclusion) for (const key of ['message', 'reason']) expectString(exclusion, key, path, problems);
+      });
+    }
+  }
+  expectList(top, 'omissions', 'record', problems).forEach((value, i) => spanShape(value, 'omission', `omissions[${i}]`, problems));
+  expectList(top, 'flags', 'record', problems).forEach((value, i) => spanShape(value, 'flag', `flags[${i}]`, problems));
+  return problems;
+}
+
+/** The checks a failed shape leaves unrun, so that their effects are not reported as findings. */
+function notRun(names: string[]): Check[] {
+  return names.map(name => ({ name, ok: false, notRun: 'record-shape' }));
+}
+
+function reconstruction(record: { passages?: unknown } | null, edition: string): Check {
+  const passages = Array.isArray(record?.passages) ? record.passages as unknown[] : [];
+  const joined = passages.map(p => (p && typeof p === 'object' && typeof (p as Passage).edition === 'string' ? (p as Passage).edition : '')).join('\n\n');
+  const ok = joined.trim() === edition.trim();
+  if (ok) return { name: 'reconstruction', ok };
+  const [a, b] = [joined.trim(), edition.trim()];
+  let at = 0;
+  while (at < a.length && at < b.length && a[at] === b[at]) at++;
+  return { name: 'reconstruction', ok, detail: { firstDifference: at, passages: passages.length } };
+}
+
+// ---------------------------------------------------------------- problems in words
+
+const json = (value: unknown) => JSON.stringify(value);
+const and = (items: string[]) => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items.join('');
+
+type SpanProblem = { problem: string; at?: string; message?: string; span?: unknown };
+
+function spanProblem(p: SpanProblem) {
+  switch (p.problem) {
+    case 'empty-span': return `${p.at} cites ${p.message} with an empty span`;
+    case 'span-not-found': return `${p.at}: the span is not in ${p.message}: ${json(p.span)}`;
+    case 'span-outside-message': return `${p.at} cites ${p.message}, outside the message this record covers`;
+    case 'bridging-with-source': return `${p.at} is bridging and cites a source`;
+    case 'empty-omission-span': return `${p.at} omits from ${p.message} with an empty span`;
+    case 'omission-span-not-found': return `${p.at}: the omitted span is not in ${p.message}: ${json(p.span)}`;
+    case 'omission-outside-message': return `${p.at} omits from ${p.message}, outside the message this record covers`;
+    case 'flag-outside-message': return `${p.at} flags ${p.message}, outside the message this record covers`;
+    default: return json(p);
+  }
+}
+
+/**
+ * A failed check's problems, in words, first problem first. This is the text a producer, a Publisher and, through a
+ * return, an Editor read, so it names what to fix without the Flyman's code.
+ */
+export function problemsOf(check: Check): string[] {
+  const detail = check.detail as any;
+  switch (check.name) {
+    case 'record-shape': return detail as string[];
+    case 'reconstruction': return [`joining the passages with blank lines does not reproduce the edition; they first differ at character ${detail?.firstDifference ?? 0}`];
+    case 'spans': return (detail as SpanProblem[]).map(spanProblem);
+    case 'extent': return (detail as { problem: string; messages?: string[]; message?: string }[]).map(p =>
+      p.problem === 'unknown-message' ? `extent.excluded names messages not in the source: ${json(p.messages)}`
+        : p.problem === 'extent-not-contiguous-to-end' ? `the extent must exclude every message from its first exclusion to the end; not excluded: ${(p.messages ?? []).join(', ')}`
+          : p.problem === 'extent-cuts-before-or-at-authored-close' ? `the extent starts at ${p.message}, at or before the authored close`
+            : json(p));
+    case 'coverage': return Object.entries(detail as Record<string, string>).map(([id, rest]) => `${id} is not fully accounted for by spans, omissions or the extent; left over: ${json(rest)}`);
+    case 'human-turns': {
+      const turns = Object.entries((detail?.turns ?? {}) as Record<string, { status?: string; problems?: string[]; wordingExact?: boolean; positionOk?: boolean }>);
+      return [
+        ...turns.filter(([, t]) => t.status?.startsWith('FAIL')).map(([id, t]) => `${id} ${t.status}${t.problems?.length ? `: ${t.problems[0]}` : ''}`),
+        ...turns.filter(([, t]) => t.wordingExact === false).map(([id]) => `${id}: the Human block is not the house setting of its message`),
+        ...turns.filter(([, t]) => t.positionOk === false).map(([id]) => `${id}: the Human block is out of place`),
+        ...((detail?.unclassified ?? []) as string[]).map(id => `Human message ${id} is not in the classification`),
+        ...((detail?.missing ?? []) as string[]).map(id => `Human message ${id} is missing from the assembly`),
+      ];
+    }
+    case 'performer-records': return Object.entries(detail as Record<string, Check[]>).flatMap(([id, checks]) =>
+      checks.filter(c => !c.ok && !c.notRun).map(c => `${id}: ${summary(c)}`));
+    case 'assembly-matches-edition': return ['the edition is not the assembled blocks joined with blank lines'];
+    case 'source-order': return [`the assembly is not in source order: ${(detail as string[]).join(', ')}`];
+    case 'record-names-message': return ['the record does not name its message'];
+    case 'no-extent-in-live': return ['a live record has no extent'];
+    default: return detail === undefined ? [`${check.name} failed`] : [json(detail).slice(0, 200)];
+  }
+}
+
+/** One line for a failed check: how many problems, and the first. */
+export function summary(check: Check): string {
+  const problems = problemsOf(check);
+  const count = problems.length || 1;
+  return `${check.name}: ${count} problem${count === 1 ? '' : 's'}; first: ${problems[0] ?? 'see the detail'}`;
+}
+
+/** The diagnostic line for a failed check, naming any checks its failure left unrun. */
+export function diagnosticOf(check: Check, checks: Check[]): string {
+  const unrun = check.name === 'record-shape' ? checks.filter(c => c.notRun === 'record-shape').map(c => c.name) : [];
+  return unrun.length ? `${summary(check)}; ${and(unrun)} were not run` : summary(check);
 }
 
 // ---------------------------------------------------------------- setting
@@ -124,30 +319,28 @@ function residue(text: string, spans: string[]) {
 
 function passageChecks(record: CapturedRecord, edition: string, messages: Map<string, Message>, only?: string): Check[] {
   const passages = record.passages ?? [];
-  const joined = passages.map(passage => passage.edition ?? '').join('\n\n');
-  const problems: unknown[] = [];
-  for (const passage of passages) {
-    if (passage.treatment === 'bridging' && (passage.from ?? []).length) problems.push({ problem: 'bridging-with-source', passage: passage.n });
-    for (const span of passage.from ?? []) {
-      if (!span.span) problems.push({ problem: 'empty-span', message: span.message, passage: passage.n });
-      else if (only !== undefined && span.message !== only) problems.push({ problem: 'span-outside-message', message: span.message });
-      else if (!messages.get(span.message)?.text.includes(span.span ?? '')) {
-        problems.push({ problem: 'span-not-found', message: span.message, span: String(span.span ?? '').slice(0, 80) });
-      }
-    }
-  }
-  for (const omission of record.omissions ?? []) {
-    if (!omission.span) problems.push({ problem: 'empty-omission-span', message: omission.message });
-    else if (only !== undefined && omission.message !== only) problems.push({ problem: 'omission-outside-message', message: omission.message });
-    else if (!messages.get(omission.message)?.text.includes(omission.span ?? '')) {
-      problems.push({ problem: 'omission-span-not-found', message: omission.message, span: String(omission.span ?? '').slice(0, 80) });
-    }
-  }
-  for (const flag of record.flags ?? []) {
-    if (only !== undefined && flag.message !== only) problems.push({ problem: 'flag-outside-message', message: flag.message });
-  }
+  const problems: SpanProblem[] = [];
+  const excerpt = (span: unknown) => (typeof span === 'string' ? span.slice(0, 80) : json(span));
+  passages.forEach((passage, i) => {
+    if (passage.treatment === 'bridging' && (passage.from ?? []).length) problems.push({ problem: 'bridging-with-source', at: `passages[${i}]`, passage: passage.n } as SpanProblem);
+    (passage.from ?? []).forEach((span, j) => {
+      const at = `passages[${i}].from[${j}]`;
+      if (!span.span) problems.push({ problem: 'empty-span', at, message: span.message, passage: passage.n } as SpanProblem);
+      else if (only !== undefined && span.message !== only) problems.push({ problem: 'span-outside-message', at, message: span.message });
+      else if (!messages.get(span.message)?.text.includes(span.span)) problems.push({ problem: 'span-not-found', at, message: span.message, span: excerpt(span.span) });
+    });
+  });
+  (record.omissions ?? []).forEach((omission, i) => {
+    const at = `omissions[${i}]`;
+    if (!omission.span) problems.push({ problem: 'empty-omission-span', at, message: omission.message });
+    else if (only !== undefined && omission.message !== only) problems.push({ problem: 'omission-outside-message', at, message: omission.message });
+    else if (!messages.get(omission.message)?.text.includes(omission.span)) problems.push({ problem: 'omission-span-not-found', at, message: omission.message, span: excerpt(omission.span) });
+  });
+  (record.flags ?? []).forEach((flag, i) => {
+    if (only !== undefined && flag.message !== only) problems.push({ problem: 'flag-outside-message', at: `flags[${i}]`, message: flag.message });
+  });
   return [
-    { name: 'reconstruction', ok: joined.trim() === edition.trim() },
+    reconstruction(record, edition),
     { name: 'spans', ok: problems.length === 0, ...(problems.length ? { detail: problems } : {}) },
   ];
 }
@@ -354,9 +547,13 @@ function attributedWording(record: CapturedRecord, message: Message, humans: Map
 // ---------------------------------------------------------------- captured
 
 export function checkCaptured(source: Source, plan: TurnPlan, edition: string, record: CapturedRecord, options: VerifyOptions = {}): Check[] {
+  const shape = recordShape(record, 'captured');
+  if (shape.length) {
+    return [{ name: 'record-shape', ok: false, detail: shape }, reconstruction(record, edition), ...notRun(['spans', 'extent', 'coverage', 'human-turns'])];
+  }
   const messages = byId(source);
   const order = source.messages.map(message => message.id);
-  const checks = passageChecks(record, edition, messages);
+  const checks: Check[] = [{ name: 'record-shape', ok: true }, ...passageChecks(record, edition, messages)];
   const excluded = (record.extent?.excluded ?? []).map(entry => entry.message);
   const operational = new Set((record.omissions ?? []).filter(o => o.kind === 'operational').map(o => o.message));
   const extentProblems: unknown[] = [];
@@ -447,9 +644,12 @@ export function checkLive(source: Source, assembly: Assembly, edition: string, r
     } else {
       const record = records[entry.message] ?? {};
       const text = entry.block === null ? '' : assembly.blocks[entry.block] ?? '';
+      const shape = recordShape(record, 'live');
       performers[entry.message] = [
-        ...passageChecks(record, text, messages, entry.message),
-        coverage(record, messages, [entry.message]),
+        { name: 'record-shape', ok: shape.length === 0, ...(shape.length ? { detail: shape } : {}) },
+        ...(shape.length
+          ? [reconstruction(record, text), ...notRun(['spans', 'coverage'])]
+          : [...passageChecks(record, text, messages, entry.message), coverage(record, messages, [entry.message])]),
         { name: 'record-names-message', ok: record.message === entry.message },
         { name: 'no-extent-in-live', ok: record.extent === undefined },
       ];

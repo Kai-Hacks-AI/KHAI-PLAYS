@@ -206,7 +206,7 @@ test('an extent decision must run to the end and start after the authored close'
   const tail = ['m04', 'm05', 'm06', 'm07', 'm08'];
   early.passages = early.passages!.filter(p => !tail.includes(p.from[0]?.message ?? ''));
   early.extent = { decision: 'too early', excluded: tail.map(message => ({ message })) };
-  early.flags = [{ message: 'm05', span: text('m05') }];
+  early.flags = [{ message: 'm05', span: text('m05'), concern: 'dramatic Human turn excluded by the extent' }];
   assert.ok(!named(check(early), 'extent').ok);
 });
 
@@ -274,7 +274,7 @@ test('live assembly interleaves unchanged Human turns and passes when nothing is
 
 test('live: an omitted Performer message leaves no block and passes when declared', () => {
   const { checks, assembly } = live(releaseAll((id, output) => id === 'm01'
-    ? { text: '', record: { message: 'm01', passages: [], omissions: [{ message: 'm01', span: text('m01'), kind: 'editorial', reason: 'preparation' }], flags: [{ message: 'm01', span: text('m01') }] } }
+    ? { text: '', record: { message: 'm01', passages: [], omissions: [{ message: 'm01', span: text('m01'), kind: 'editorial', reason: 'preparation' }], flags: [{ message: 'm01', span: text('m01'), concern: 'omitted from the live edition' }] } }
     : output));
   assert.ok(allOk(checks), JSON.stringify(checks));
   assert.equal(assembly.layout[0].block, null);
@@ -362,7 +362,7 @@ test('regression 5: a live record may not omit or flag another message', () => {
     : output));
   assert.ok(!named(withOmission.checks, 'performer-records').ok);
   const withFlag = live(releaseAll((id, output) => id === 'm04'
-    ? { ...output, record: { ...output.record, flags: [{ message: 'm03', span: text('m03') }] } }
+    ? { ...output, record: { ...output.record, flags: [{ message: 'm03', span: text('m03'), concern: 'another message' }] } }
     : output));
   assert.ok(!named(withFlag.checks, 'performer-records').ok);
 });

@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { MissingEvidence, readJson, readSource, readText, reportChecks, required, run, UsageError } from './command.ts';
+import { expectedInputs } from './identity.ts';
 import { checkCaptured, checkLive, type Assembly, type CapturedRecord, type Classification, type LiveRecord } from './edition.ts';
 
 process.exitCode = run({
@@ -19,11 +20,16 @@ process.exitCode = run({
     const classification = readJson<Classification>(required(values, 'turns'));
     const plan = classification.sources?.[source.source];
     if (!plan) throw new MissingEvidence(`The Human turn classification has no entry for ${source.source}.`);
-    const edition = readText(required(values, 'edition'));
-    const record = readJson<CapturedRecord>(required(values, 'record'));
+    const editionPath = required(values, 'edition');
+    const recordPath = required(values, 'record');
+    const edition = readText(editionPath);
+    const record = readJson<CapturedRecord>(recordPath);
     const rendering = values['human-rendering'] ?? 'not-permitted';
     if (rendering !== 'permitted' && rendering !== 'not-permitted') throw new UsageError('--human-rendering is permitted or not-permitted, as the commission records.');
-    return reportChecks(checkCaptured(source, plan, edition, record, { humanRendering: rendering === 'permitted' }));
+    const report = reportChecks(checkCaptured(source, plan, edition, record, { humanRendering: rendering === 'permitted' }));
+    // The identity of what was verified, so that a PASS can be bound to the delivery it was made on, and to no other.
+    const inputs = expectedInputs({ source: required(values, 'source'), turns: required(values, 'turns'), edition: editionPath, record: recordPath, humanRendering: rendering });
+    return { ...report, detail: { ...(report.detail as object), inputs } };
   }
   if (target === 'live') {
     const folder = required(values, 'assembled');

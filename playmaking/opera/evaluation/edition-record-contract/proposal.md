@@ -1,6 +1,6 @@
 # Edition record contract · proposal
 
-**Status: revised after the Owner's re-review of #109. Nothing in it is implemented.** No Skill, reference or verifier has changed, and Experiment VII's evidence is unchanged.
+**Status: approved in #109. Implemented in the Flyman and the Editor Skill.** C1–C4, the Flyman's part of C5, C6's input identity and binding, and E4 are implemented. The Editor's room staging (C5) and the Coordinator's use of the binding (C6) are prepared with the separately identified evaluation, Experiment VIII. Experiment VII's evidence is unchanged.
 
 | Decision | Owner | Effect |
 | --- | --- | --- |
