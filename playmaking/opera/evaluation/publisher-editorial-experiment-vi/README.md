@@ -88,8 +88,8 @@ The Owner reviewed PR #84 on 2026-12-20.
 - **Regeneration.** All 19 frozen corpus files regenerate byte-identically from the committed archive at the pinned revision: six sources with three files each, plus the manifest. The [check result](corpus/regeneration.json) is PASS, and none of the frozen data changed. A [`.gitattributes`](corpus/.gitattributes) rule makes Git check the corpus out byte-for-byte, so the check also passes on a fresh Windows checkout. This was confirmed in a fresh worktree on this host.
 - **Human wording.** Human wording is now checked against its *attributed source span*. Every passage that cites a Human message must carry each cited span’s words, and those spans must cover the whole message. Human words found elsewhere in the edition no longer count, and a test shows the earlier check would have been fooled.
 - **Tests.**
-  - `npm test` runs 31 synthetic tests and 2 corpus suites. The corpus suites are skipped unless the corpus paths are given.
-  - With this corpus they run byte-identical regeneration and every earlier verification case, positive and negative, on each of the six sources: 39 pass.
+  - `npm test` runs 36 synthetic tests, including the five regressions from the Owner-side review, and 2 corpus suites. The corpus suites are skipped unless the corpus paths are given.
+  - With this corpus they run byte-identical regeneration and every earlier verification case, positive and negative, on each of the six sources: 44 pass.
   - `npm run typecheck` passes under `--strict --erasableSyntaxOnly`.
 - **Validity.**
   - The Skill passes the Agent Skills validator and all seven KAAL GUIDES rules when the rule suite is run directly.

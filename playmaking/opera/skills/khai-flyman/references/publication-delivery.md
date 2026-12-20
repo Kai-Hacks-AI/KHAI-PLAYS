@@ -60,7 +60,7 @@ A labelled blockquote with the wording untouched:
 - **Spans.** Every cited span and every omission occurs in its message. A bridging passage cites nothing.
 - **Coverage.** Every message is accounted for by spans, omissions or the extent.
 - **Extent.** The extent excludes whole messages from after the authored close through to the end of the record. Operational messages may be listed under omissions instead.
-- **Human turns.** Wording is checked against the attributed source span. Every passage that cites a Human message must carry each cited span’s words contiguously, and the cited spans must cover the whole message. Only setting may differ: emphasis, quote and heading marks, line breaks and spacing. Words found elsewhere in the edition do not count. Each Human turn gets one of these statuses:
+- **Human turns.** Wording is checked against the attributed source spans, setting aside only the setting (speaker labels, emphasis, quote and heading marks, line breaks and spacing). Every passage that cites a Human message must be `kept`, and its whole wording must equal the wording of its cited spans in the order cited, so it can add nothing. Taken in passage order, the message’s spans must reproduce its whole wording, so nothing is reordered or left out. A cited message may not also be listed under omissions. Words found elsewhere in the edition do not count. A speaker label is a bold run of at most 40 characters without sentence punctuation at the start of a line. Either text follows it on the same line, or it stands alone and ends in a colon. Any other bold run is wording. Each Human turn gets one of these statuses:
   - `verbatim`;
   - `excluded-by-declared-extent`, for a dramatic turn after the close that is listed in the extent and flagged;
   - `omitted-as-operational`;
@@ -70,7 +70,7 @@ A labelled blockquote with the wording untouched:
 
 - **Assembly.** The edition equals the assembled blocks in source order.
 - **Human turns.** Each Human block is exactly the house setting of its message. It sits after the preceding Performer message and before the following one.
-- **Performer records.** Each record reconstructs its released text, cites only its own message, covers it and has no extent.
+- **Performer records.** Each record reconstructs its released text and covers it. Its spans, omissions and flags name only its own message, and it has no extent.
 
 ## Commands
 

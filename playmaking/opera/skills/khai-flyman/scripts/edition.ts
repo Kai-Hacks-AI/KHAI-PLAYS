@@ -120,9 +120,13 @@ function passageChecks(record: CapturedRecord, edition: string, messages: Map<st
     }
   }
   for (const omission of record.omissions ?? []) {
-    if (!messages.get(omission.message)?.text.includes(omission.span ?? '')) {
+    if (only !== undefined && omission.message !== only) problems.push({ problem: 'omission-outside-message', message: omission.message });
+    else if (!messages.get(omission.message)?.text.includes(omission.span ?? '')) {
       problems.push({ problem: 'omission-span-not-found', message: omission.message, span: String(omission.span ?? '').slice(0, 80) });
     }
+  }
+  for (const flag of record.flags ?? []) {
+    if (only !== undefined && flag.message !== only) problems.push({ problem: 'flag-outside-message', message: flag.message });
   }
   return [
     { name: 'reconstruction', ok: joined.trim() === edition.trim() },
@@ -148,26 +152,60 @@ function coverage(record: CapturedRecord, messages: Map<string, Message>, ids: s
   return { name: 'coverage', ok, ...(ok ? {} : { detail: gaps }) };
 }
 
+const inlineLabel = /^([>\s]*)\*\*[^*\n.!?]{1,40}\*\*:?[ \t]+(?=\S)/u;
+const lineLabel = /^([>\s]*)\*\*(?:[^*\n.!?]{1,40}:\*\*|[^*\n.!?]{1,40}\*\*:)[ \t]*$/u;
+
 /**
- * A Human message is kept verbatim only through its attributed spans: every passage that cites it must carry each cited
- * span's wording contiguously, and the cited spans together must cover the whole message exactly.
+ * Remove speaker labels, which are setting. A label is a bold run of at most 40 characters without sentence punctuation at
+ * the start of a line, after any quote marks, in one of two forms:
+ * - followed by text on the same line, such as `**Neri:** Up here.`;
+ * - alone on its line and ending in a colon, such as the house setting's `> **Participant (simulated):**`.
+ * Anything else, including a bold run that stands alone without a colon, stays wording.
+ */
+export function stripLabels(text: string): string {
+  return text.split('\n').map(line => line.replace(inlineLabel, '$1').replace(lineLabel, '$1')).join('\n');
+}
+
+/** The wording of a text once its setting is set aside: labels, emphasis, quote and heading marks, line breaks and spacing. */
+export function wording(text: string): string {
+  return words(stripLabels(text));
+}
+
+/**
+ * A Human message is kept verbatim only through the passages that cite it:
+ * - each such passage is `kept`, and its whole wording equals the wording of its cited spans in the order cited, so a
+ *   passage can add nothing to a Human span;
+ * - the message's spans, in passage order, reproduce the message's wording exactly, so nothing is reordered or left out;
+ * - the message is not also listed as omitted.
  */
 function attributedWording(record: CapturedRecord, message: Message) {
   const citing = (record.passages ?? []).filter(passage => (passage.from ?? []).some(span => span.message === message.id));
   if (!citing.length) return { cited: false as const };
-  const problems: string[] = [];
-  const spans: string[] = [];
-  for (const passage of citing) {
-    for (const span of (passage.from ?? []).filter(entry => entry.message === message.id)) {
-      spans.push(span.span);
-      if (!message.text.includes(span.span)) problems.push(`span not in ${message.id}`);
-      else if (!words(passage.edition).includes(words(span.span))) problems.push(`passage ${passage.n ?? '?'} does not carry the span's wording`);
-    }
+  const wordingProblems: string[] = [];
+  const notKept: (number | string)[] = [];
+  const ordered: string[] = [];
+  citing.forEach((passage, index) => {
+    const label = passage.n ?? index + 1;
+    if (passage.treatment !== 'kept') notKept.push(label);
+    const from = passage.from ?? [];
+    for (const span of from) if (span.message === message.id) ordered.push(span.span ?? '');
+    const expected = from.map(span => wording(span.span ?? '')).filter(Boolean).join(' ');
+    if (wording(passage.edition ?? '') !== expected) wordingProblems.push(`passage ${label} carries wording its cited spans do not`);
+  });
+  if (ordered.join(' ') !== '' && wording(ordered.join('\n')) !== wording(message.text)) {
+    wordingProblems.push('the attributed spans, in passage order, do not reproduce the whole message');
   }
-  let rest = message.text;
-  for (const span of [...spans].sort((a, b) => b.length - a.length)) if (span && rest.includes(span)) rest = rest.replace(span, '');
-  if (rest.trim()) problems.push(`not covered by attributed spans: ${words(rest).slice(0, 80)}`);
-  return { cited: true as const, ok: problems.length === 0, problems, treatments: citing.map(passage => passage.treatment) };
+  const omitted = (record.omissions ?? []).filter(omission => omission.message === message.id).length > 0;
+  const status = wordingProblems.length ? 'FAIL-attributed-wording-altered-or-partial'
+    : notKept.length ? 'FAIL-human-passage-not-kept'
+    : omitted ? 'FAIL-retained-and-omitted'
+    : 'verbatim';
+  const problems = [
+    ...wordingProblems,
+    ...(notKept.length ? [`not kept: passage ${notKept.join(', ')}`] : []),
+    ...(omitted ? ['also listed under omissions'] : []),
+  ];
+  return { cited: true as const, status, problems, treatments: citing.map(passage => passage.treatment) };
 }
 
 // ---------------------------------------------------------------- captured
@@ -201,10 +239,10 @@ export function checkCaptured(source: Source, plan: TurnPlan, edition: string, r
       failed = true;
       continue;
     }
-    const wording = attributedWording(record, message);
-    const unattributed = !wording.cited && words(edition).includes(words(message.text));
+    const attributed = attributedWording(record, message);
+    const unattributed = !attributed.cited && words(edition).includes(words(message.text));
     let status: string;
-    if (wording.cited) status = wording.ok ? 'verbatim' : 'FAIL-attributed-wording-altered-or-partial';
+    if (attributed.cited) status = attributed.status;
     else if (unattributed) status = 'FAIL-present-but-unattributed';
     else if (turn.class === 'dramatic') {
       if (excluded.includes(turn.message)) {
@@ -217,7 +255,7 @@ export function checkCaptured(source: Source, plan: TurnPlan, edition: string, r
     if (status.startsWith('FAIL')) failed = true;
     turns[turn.message] = {
       class: turn.class, position: turn.position, status,
-      ...(wording.cited ? { treatments: wording.treatments, ...(wording.problems.length ? { problems: wording.problems } : {}) } : {}),
+      ...(attributed.cited ? { treatments: attributed.treatments, ...(attributed.problems.length ? { problems: attributed.problems } : {}) } : {}),
     };
   }
   const humans = source.messages.filter(message => message.role === 'Human').map(message => message.id);

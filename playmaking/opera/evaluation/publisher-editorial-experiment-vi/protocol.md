@@ -151,7 +151,7 @@ Before the Reviewer sees anything, the Coordinator runs the Flyman’s `verify-e
 - **Coverage.** Every message is accounted for by spans, omissions or `extent.excluded`.
 - **Extent.** An extent decision excludes a run of whole messages that continues to the end of the record. That run starts after the authored close, and any operational messages within it may be listed under omissions instead.
 - **Human turns.** Each Human message gets a status:
-  - `verbatim`: every passage that cites the message carries each cited span’s words contiguously, with only the setting changed, and the cited spans cover the whole message. Words found elsewhere in the edition do not count;
+  - `verbatim`: every passage that cites the message is `kept`, and its wording equals that of its cited spans in order, with only the setting changed. The spans, in passage order, reproduce the whole message, and the message is not also listed under omissions. Words found elsewhere in the edition do not count. Failures are reported as `FAIL-attributed-wording-altered-or-partial`, `FAIL-human-passage-not-kept` or `FAIL-retained-and-omitted`;
   - `excluded-by-declared-extent`: it is a dramatic turn after the close, listed in `extent.excluded` and flagged;
   - `omitted-as-operational`: it is an operational turn, listed with `kind: "operational"`;
   - any other result fails, for example a dramatic turn trimmed, reworded, omitted, or excluded without a flag.
@@ -160,7 +160,7 @@ Before the Reviewer sees anything, the Coordinator runs the Flyman’s `verify-e
 
 - **Assembly.** `edition.md` equals the assembled blocks. The layout follows source order.
 - **Human turns.** Each Human message’s block is exactly the house setting of its text, unchanged. It sits after the Performer message before it and before the Performer message after it.
-- **Performer records.** For each released message: reconstruction, spans from that message only, coverage, a record naming that message, and no `extent`.
+- **Performer records.** For each released message: reconstruction and coverage, with spans, omissions and flags from that message only, a record naming that message, and no `extent`.
 
 ## Flyman tooling
 

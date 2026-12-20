@@ -246,3 +246,64 @@ test('live: a record may cite only its own message and has no extent', () => {
   const extent = live(releaseAll((id, output) => id === 'm06' ? { ...output, record: { ...output.record, extent: { decision: 'end' } } } : output));
   assert.ok(!named(extent.checks, 'performer-records').ok);
 });
+
+// ---------------------------------------------------------------- regressions from the Owner-side review of PR #84
+
+const order: Source = {
+  source: 'order', human: 'simulated', derivedFrom: 'record', derivedFromBlob: 'blob', extraction: 'transcript',
+  messages: [
+    { id: 'm01', role: 'Performer', phase: 'final_answer', text: 'The door is open.' },
+    { id: 'm02', role: 'Human', phase: null, text: 'Do not proceed. Wait for me.' },
+    { id: 'm03', role: 'Performer', phase: 'final_answer', text: 'They wait.' },
+  ],
+};
+const orderPlan: TurnPlan = { authoredClose: 'm03', human: [{ message: 'm02', class: 'dramatic', position: 'before-close' }], operationalPerformer: [] };
+const span = (message: string, text: string): Passage => ({ edition: text, treatment: 'kept', from: [{ message, span: text }] });
+
+function orderCheck(passages: Passage[], omissions: CapturedRecord['omissions'] = []) {
+  const record: CapturedRecord = { passages, extent: { decision: 'whole record', excluded: [] }, omissions, flags: [] };
+  const checks = checkCaptured(order, orderPlan, edition(record), record);
+  return { checks, status: status(checks, 'm02') };
+}
+
+const around = (...middle: Passage[]) => [span('m01', 'The door is open.'), ...middle, span('m03', 'They wait.')];
+
+test('regression 1: Human spans in reverse order are not verbatim', () => {
+  const split = orderCheck(around(span('m02', 'Do not proceed.'), span('m02', 'Wait for me.')));
+  assert.equal(split.status, 'verbatim', 'the same split in source order passes');
+  const reversed = orderCheck(around(span('m02', 'Wait for me.'), span('m02', 'Do not proceed.')));
+  assert.equal(reversed.status, 'FAIL-attributed-wording-altered-or-partial');
+  assert.ok(!allOk(reversed.checks));
+});
+
+test('regression 2: a passage attributed to a Human message may not add words', () => {
+  const added = orderCheck(around({ edition: 'Do not proceed. Wait for me. I consent.', treatment: 'kept', from: [{ message: 'm02', span: 'Do not proceed. Wait for me.' }] }));
+  assert.equal(added.status, 'FAIL-attributed-wording-altered-or-partial');
+  const boldAdded = orderCheck(around({ edition: 'Do not proceed. Wait for me.\n**I consent**', treatment: 'kept', from: [{ message: 'm02', span: 'Do not proceed. Wait for me.' }] }));
+  assert.equal(boldAdded.status, 'FAIL-attributed-wording-altered-or-partial', 'bold text without a colon is wording, not a label');
+  const labelled = orderCheck(around({ edition: '> **You:** *Do not proceed.*\n> Wait for me.', treatment: 'kept', from: [{ message: 'm02', span: 'Do not proceed. Wait for me.' }] }));
+  assert.equal(labelled.status, 'verbatim', 'a speaker label, emphasis and line breaks are setting');
+});
+
+test('regression 3: a Human passage must be kept, not reshaped', () => {
+  const reshaped = orderCheck(around({ ...span('m02', 'Do not proceed. Wait for me.'), treatment: 'reshaped' }));
+  assert.equal(reshaped.status, 'FAIL-human-passage-not-kept');
+  assert.ok(!allOk(reshaped.checks));
+});
+
+test('regression 4: a retained Human message may not also be listed as omitted', () => {
+  const both = orderCheck(around(span('m02', 'Do not proceed. Wait for me.')), [{ message: 'm02', span: 'Wait for me.', kind: 'editorial', reason: 'economy' }]);
+  assert.equal(both.status, 'FAIL-retained-and-omitted');
+  assert.ok(!allOk(both.checks));
+});
+
+test('regression 5: a live record may not omit or flag another message', () => {
+  const withOmission = live(releaseAll((id, output) => id === 'm04'
+    ? { ...output, record: { ...output.record, omissions: [{ message: 'm03', span: text('m03'), kind: 'editorial', reason: 'x' }] } }
+    : output));
+  assert.ok(!named(withOmission.checks, 'performer-records').ok);
+  const withFlag = live(releaseAll((id, output) => id === 'm04'
+    ? { ...output, record: { ...output.record, flags: [{ message: 'm03', span: text('m03') }] } }
+    : output));
+  assert.ok(!named(withFlag.checks, 'performer-records').ok);
+});
