@@ -1,38 +1,30 @@
-# Decisions for the Owner
+# Decisions
 
-Each open section gives a recommendation. Preparation starts after these decisions are recorded.
+All five decisions are taken. D2 was decided in the [proposal review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/96#issuecomment-7888873404). D1 and D5 follow the preparation handover after #96 merged, and the Owner confirmed D3 and D4 explicitly on 2026-12-20.
 
 ## D1. Pipelines per source
 
-**Recommended: two independent pipelines, P1 and P2.** One work per source cannot tell the Skills apart from a single session's luck. Two works show whether a standalone result repeats. A third pipeline on the unseen sources only would add three readings.
+**Decided: two independent pipelines, P1 and P2,** for each of the six sources: twelve in all.
 
 ## D2. The unseen wedding source
 
-**Decided in the [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/96#issuecomment-7888873404): `hz` (Hazel).** The six proposed sources are kept. `ash` is not used, and no new Play or Performance is commissioned for this experiment.
+**Decided: `hz` (Hazel).** The six proposed sources are kept. `ash` is not used, and no new Play or Performance is commissioned for this experiment.
 
 ## D3. The Human's rendering agreement
 
-R1 makes rendering conditional on the Human's agreement in the commission.
+**Decided: rendering is agreed for all six sources** ([`agreements.json`](agreements.json)).
+- **`i-g`, `i-v` and `wm`:** the Owner was the Human and agrees that their enacted narration of their own action may be rendered. Their spoken words stay verbatim.
+- **`ii-g2`, `iv-d2` and `hz`:** the Human was simulated. The Owner agrees as commissioning Human.
 
-**Recommended:**
-- **`i-g`, `i-v` and `wm`:** the Owner was the Human and records their own agreement or refusal for each source.
-- **`ii-g2`, `iv-d2` and `hz`:** the Human was simulated. The Owner, as commissioning Human, agrees to rendering for all three.
-
-With agreement granted, the Editor can transform the Human's narration. Refusing agreement for one actual-Human source would add a contrast, but it is not needed for the central question.
+The brief states the agreement in the Publisher's room, and the Flyman verifies every delivery with `--human-rendering permitted`.
 
 ## D4. The Window Map Promptbook
 
-The Performance Promptbook and the role packets for `wm` are in restricted custody.
-
-**Recommended: the Editor and Publisher receive only the public material:**
-- the Play;
-- the street-side Raw Performance;
-- the public evidence README.
-
-The Editor's Skill expects a Promptbook where one exists. Its absence is stated in the commission and reported. The alternative is for the Owner to release the Performance Promptbook alone into the experiment.
+**Decided: the Performance Promptbook alone is released.** No Persona packet, role view, Production Promptbook, session or routing record is released.
+- The released file matches, byte for byte, the digest that the public [evidence index](../distributed-performance/evidence/evidence-index.json) records for `restricted/packets/performance-promptbook.md`.
+- It is frozen as [`corpus/wm/promptbook.md`](corpus/wm/promptbook.md).
+- It contains only the Company-level Human, Agent, Collaboration, Knowledge and System sections.
 
 ## D5. Revision limits and escalation
 
-**Recommended: up to two returns.** Escalation goes to the Owner as the Human. It stops the pipeline and is answered after the blind reading.
-
-Experiment VI's single return was a control. Two returns let the collaboration work without being open-ended. The alternative is one return, which is more comparable with Experiment VI's E2.
+**Decided: up to two returns.** Escalation goes to the Owner as the Human. It stops the pipeline and is answered only after the blind reading.

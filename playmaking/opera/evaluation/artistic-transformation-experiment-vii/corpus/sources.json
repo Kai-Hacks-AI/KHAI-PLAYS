@@ -1,0 +1,77 @@
+{
+  "archiveRevision": "029e3010532ee96a361a93574dfcfee4c9489b16",
+  "fixtureRevision": "190ba7ef5f58f0fd916b44e8fcf951ea65c95dd9",
+  "fixtures": "playmaking/opera/evaluation/hacks-experimental-evaluation/fixtures.json",
+  "transcript": {
+    "performer": "Performer",
+    "human": [
+      "Human",
+      "Delivered through the approved cross-thread send"
+    ],
+    "cuts": [
+      "### Continuation status",
+      "## Continuation after approval",
+      "## After the Performance"
+    ],
+    "afterPerformanceSection": "After the Performance"
+  },
+  "sources": [
+    {
+      "id": "i-g",
+      "extraction": "transcript",
+      "format": "transcript",
+      "human": "actual",
+      "play": "ferry",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/ghost/01/transcript.md",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/ghost/01/input.md",
+      "afterPerformanceHeading": "## After the Performance"
+    },
+    {
+      "id": "ii-g2",
+      "extraction": "transcript",
+      "format": "transcript",
+      "human": "simulated",
+      "play": "ferry",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/ghost/02/transcript.md",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-ii/ghost/02/input.md"
+    },
+    {
+      "id": "iv-d2",
+      "extraction": "session-iv",
+      "format": "codex-session",
+      "turns": [
+        "records",
+        "performer",
+        "archive"
+      ],
+      "human": "simulated",
+      "play": "wedding",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d2/session.json",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-iv/d2/promptbook.md"
+    },
+    {
+      "id": "i-v",
+      "extraction": "transcript",
+      "format": "transcript",
+      "human": "actual",
+      "play": "ferry",
+      "record": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/voice/01/transcript.md",
+      "promptbook": "playmaking/opera/evaluation/hacks-experimental-evaluation/runs/experiment-i/voice/01/input.md",
+      "afterPerformanceHeading": "## After the Performance"
+    },
+    {
+      "id": "hz",
+      "extraction": "session-validation",
+      "format": "codex-session",
+      "turns": [
+        "records",
+        "performer",
+        "archive"
+      ],
+      "human": "simulated",
+      "play": "wedding",
+      "record": "playmaking/opera/evaluation/director-hacks-validation/runs/hazel/session.json",
+      "promptbook": "playmaking/opera/evaluation/director-hacks-validation/runs/hazel/promptbook.md"
+    }
+  ]
+}

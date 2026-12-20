@@ -1,6 +1,6 @@
 # Experiment VII · Artistic Transformation
 
-**Status: proposal, revised after the [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/96#issuecomment-7888873404). Nothing is prepared or run.** Execution follows only after the Owner approves this proposal and decides [D1 and D3–D5](decisions.md). D2 is decided.
+**Status: prepared for Owner review. No experimental session has been launched.** The proposal was merged in #96. The [preparation](preparation.md) freezes the sources and Skills, records the [decisions](decisions.md), and gives the coordinator that will run the sessions only after the Owner approves.
 
 **Question.** Can the refined Editor and Publisher Skills turn a Raw Performance into a polished work that stands on its own as an artistic creation?
 
@@ -16,7 +16,8 @@ The pipeline is **Raw Material → Raw Performance → Polished Work**.
 | --- | --- |
 | [protocol.md](protocol.md) | Roles, pipeline, verification, the Owner's reading, fidelity review and records |
 | [sources.md](sources.md) | Three comparable sources from Experiment VI and three previously unseen Performances, with the reasons for each and for every exclusion |
-| [decisions.md](decisions.md) | What the Owner decides before preparation |
+| [decisions.md](decisions.md) | D1–D5, all decided |
+| [preparation.md](preparation.md) | What is frozen, the pipeline and reading as prepared, the verification and how to launch |
 
 ## Design in brief
 
