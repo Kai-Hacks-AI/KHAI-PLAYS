@@ -13,7 +13,7 @@ Human → rider → prospective buyer for riding out alone.
 
 ## Projection
 
-Road grit dries white on her boots. She has ridden on the levee near her home, where the others turn back before the exposed stretch. She asks where a horse was going when the seller says what he did. When she listens she looks from the speaker to the space the horse would have to cross.
+Road grit dries white on her boots. She drove up from Borgarfjörður yesterday for the roundup. At home the others turn back before the exposed stretch of her usual ride. She asks where a horse was going when the seller says what he did. When she listens she looks from the speaker to the space the horse would have to cross.
 
 ## Action
 

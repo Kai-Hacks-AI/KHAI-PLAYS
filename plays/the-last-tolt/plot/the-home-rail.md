@@ -13,7 +13,7 @@ Proximity → interrupted companionship → a familiar pair separated by a turn.
 
 ## Cue
 
-Rökkur starts on one side of the common rail and Mósa grazes along the other. The person with the lead can offer a way toward the straight. Either horse may move before a person takes a step.
+Rökkur starts on one side of the common rail and Mósa grazes along the other. They have stood in this yard together at earlier roundups. The person with the lead can offer a way toward the straight. Either horse may move before a person takes a step. The approaching group can reach both horses by sound before any of it is visible.
 
 ## Aim
 
@@ -25,4 +25,4 @@ The horses start in sight of one another. The boards permit some contact across 
 
 ## Tension
 
-Einar has often ridden Rökkur out from this yard while Mósa stayed at pasture. He has rarely stood back while someone else took Rökkur out. Þóra cannot draw the same conclusion from a gelding standing at slack lead with the mare in view as she might from him seeking contact after the mare has moved away. A horse's approach can have several objects in the same line of sight. A horse can change direction before either human has decided what the move meant.
+At home Einar has often ridden Rökkur out while Mósa stayed at pasture. He has rarely stood back while someone else took Rökkur out. Here Þóra, Mósa and the last of the roundup can all be in much the same direction from where Rökkur stands. He can change direction before either human has decided what a step meant. Mósa may keep her attention on the familiar gelding, orient to the lane or keep cropping where she is.

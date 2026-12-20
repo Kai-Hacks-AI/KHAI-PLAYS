@@ -17,7 +17,7 @@ Tender. Attend to small accommodations worn smooth by repetition. Give a clear s
 
 ## Undertow
 
-A buyer is listening to the same hoofbeats as the man who has put the saddle there. Rainwater keeps hitting the barrel at its own rate.
+A buyer is listening to the same hoofbeats as the man who has put the saddle there. Beyond the fence more feet are going uphill. Rainwater keeps hitting the barrel at its own rate.
 
 ## Nerve
 

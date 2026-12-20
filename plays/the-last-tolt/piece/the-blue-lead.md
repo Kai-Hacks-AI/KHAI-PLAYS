@@ -13,7 +13,7 @@ Equipment → stable tack → detachable lead rope.
 
 ## Place
 
-The pen gate of [The Sale Yard](../place/the-sale-yard.md).
+The pen gate of [The Side Yard](../place/the-sale-yard.md).
 
 ## Load Bearing
 

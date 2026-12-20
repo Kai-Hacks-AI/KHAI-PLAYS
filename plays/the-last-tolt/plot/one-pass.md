@@ -5,7 +5,7 @@ type: plot
 
 ## Taxonomy
 
-Exchange → private sale → trial of a familiar horse by a stranger.
+Exchange → prospective sale → trial of a familiar horse by a stranger.
 
 ## Owner
 
@@ -13,7 +13,7 @@ Exchange → private sale → trial of a familiar horse by a stranger.
 
 ## Cue
 
-Þóra has come to look at the horse Einar has offered for sale. The two have agreed to a half-hour viewing. She can watch him handle or ride Rökkur, and an independent trial is possible if conditions and both humans allow it. They can discuss price, a later visit or a sale subject to an independent veterinary check. The horse remains on the farm through the viewing.
+Þóra has come to the roundup from Borgarfjörður. Einar said she could see Rökkur in the yard below the sorting pens. The last group is still outside the intake gate. She can watch him handle or ride Rökkur, and a trial with her is possible if conditions and both humans allow it. They can discuss price, a later visit or a sale subject to an independent veterinary check.
 
 ## Aim
 
@@ -21,7 +21,7 @@ Einar is prepared to show how Rökkur goes on the straight and wants an offer he
 
 ## Stage
 
-Þóra begins outside the holding pen. Einar stands at its gate with the blue lead. Rökkur is loose within the pen. The common rail and the opening onto the straight give the gelding different directions to face as each person approaches. The humans can speak across the rail, look at the horse in place, or make room for a change of handler. Any pass down the straight has to come from conditions and responses in the yard. In tölt, if shown, four evenly spaced footfalls make up each stride, with no moment when all four feet are off the ground.
+Þóra begins outside the holding pen. Einar stands at its gate with the blue lead. Rökkur is loose within the pen. The humans can speak across the rail, look at the horse in place, or make room for a change of handler. Any pass down the straight depends on the footing, the passing horses and Rökkur's response. The sounds from the intake lane can cover the footfalls they are trying to hear. In tölt, if shown, four evenly spaced footfalls make up each stride, with no moment when all four feet are off the ground.
 
 ## Tension
 
