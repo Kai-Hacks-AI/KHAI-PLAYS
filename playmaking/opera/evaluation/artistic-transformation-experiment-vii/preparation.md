@@ -92,7 +92,7 @@ Each record also gives the rounds, the returns used and the last delivery.
   - `reading/owner-notes.md` is committed, in a later commit that descends from the commit that added the digest;
   - neither file differs from what was committed.
 
-  It then publishes the key, nonce included, only if the key matches the committed digest.
+  It then publishes the key, nonce included, only if the key matches the digest as it was first committed, before the reading. If the digest file was committed again later, as a replacement, the key stays closed.
 - **`reviewer <source>`** refuses until the key is disclosed. It gives one fresh Reviewer the Experiment VII works of that source under new blind labels, each with its commission, record, note and Flyman result, and the [fidelity form](forms/fidelity.md), which includes the Pitch.
   - **For Owner review:** the Reviewer rates only the Experiment VII works. Experiment VI's baselines already have their Experiment VI fidelity assessments, which the results cite.
 
@@ -101,7 +101,7 @@ Each record also gives the rounds, the returns used and the last delivery.
 | Check | Result |
 | --- | --- |
 | `node execution/coordinator.ts check` | No problems: 38 Workshop files, 3 Skill files, 12 Flyman files, 22 dependency files and 3 baselines. The pinned Flyman's `prepare-sources --check` regeneration and `wm` derivation also pass. |
-| `node --test execution/test/coordinator.test.ts` | 11 pass, 0 fail, against the stub; no model session launched |
+| `node --test execution/test/coordinator.test.ts` | 12 pass, 0 fail, against the stub; no model session launched |
 | Experiment VI and all other earlier evidence | Unchanged: nothing outside this Workshop is in the diff |
 
 The test drives the coordinator end to end against [`stub-codex.mjs`](execution/test/stub-codex.mjs), which launches no model and writes only to a temporary folder. It covers:
@@ -116,6 +116,7 @@ The test drives the coordinator end to end against [`stub-codex.mjs`](execution/
 - the work-before-record order;
 - the reading copies, the key's nonce and digest, and the count of missing deliveries;
 - disclosure only after the digest and then the notes are committed: refused before the digest commit, before the notes, and with uncommitted notes;
+- a replacement key and digest committed after the original are refused, and so is a replaced key checked against the original digest;
 - the Reviewer waiting for the key.
 
 ## To launch, after approval
