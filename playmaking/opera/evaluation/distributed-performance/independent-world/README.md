@@ -28,9 +28,29 @@ The World agent realizes the authority of the conditions it was given. It can re
 
 Before launch, freeze a common fictional clock as a scoped realization of the Play’s last hour. The proposed landmarks are the first bell five fictional minutes after the opening, the second with fifteen minutes remaining and room closure at the end of the hour. The Owner can accept or adjust these production times before the packets are frozen. They set an opportunity and a limit. They supply no response to the bells.
 
-Give Personas an occasion to act as the current circumstances allow. After established actions and their effects, or an available opportunity that participants actually let pass, the World can continue toward the next applicable landmark. Technical waiting, unknown receipt and elected fictional waiting are recorded separately. A slow or undelivered response cannot be entered as silence or permission. Keep the same opportunities to act on a change of state in both arms. In Interacting, let a usable invitation stand long enough to make a Human contribution possible. If the Human elects to wait, the available choices remain with the Company.
+### Pacing and yielding contract
+
+| Condition | How it affects progression |
+| --- | --- |
+| **Fictional time** | The World advances toward the agreed landmarks under the authored conditions. Resolve outstanding relevant moves before advancing past the point where they could have an effect. |
+| **Processing or transport time** | Record delays, unresolved delivery and late responses separately. A pending or unreceived move supplies neither a fictional wait nor consent. If delivery or response status is uncertain, hold the affected transition or record the attempt as blocked. |
+| **Available opportunity to act** | Establish what can be done from the participant’s standing and verify that the cue reached them. When a Persona’s choice governs an effect, obtain their action or elected wait before settling that effect. In Watching, an observation reaching the Human is complete without any reply or acknowledgement from them. |
+| **Elected fictional wait** | Record the participant’s expressed choice to wait. The World may continue within the accepted conditions while the relevant decision remains available or expires under the Play. |
+| **Human or Director pause** | An explicit out-of-role pause holds the agreed scope and its fictional time. Record the cutoff and resume from it. Approval or processing latency is a separate technical state. |
+
+Watching advances from launch without Human commands and without routine Director prompts. In Interacting, make a usable opening perceptible before a dependent cue closes it, and give the Human a pre-agreed practical response interval once the opening has reached them. That interval gives the Human a chance to act and does not advance fictional time. The World can progress under the authored conditions once that opportunity has passed, even if the Human submits no message. The absence of a reply supplies no Human action or assent. A Human or Director can explicitly pause before a consequential transition. Freeze the shared fictional clock and these yielding conditions, including the response interval and treatment of overdue or uncertain responses, before launch.
 
 At the first bell the walkers’ window opens. Cora still decides whether to open the shutter. A group can hear or see only what the room, access and positions allow. At the second bell the window ends and the handover comes forward. The board remains where it actually is until someone moves it under the authored standing. At closing time the World ends the open period and records the authored closure. Any trial, undertaking, custody decision or acknowledgment can remain unresolved. No additional reply is required to complete the Performance.
+
+## Supporting presences
+
+The walkers and volunteers remain uncast, silent presences in both arms. They can gather, wait and become perceptible from the street side as the Play provides. In Interacting, the Human is commissioned to speak and act for their own walker. Arden, Cora and Neri can address the people within reach in their own voices. Any future speaking part for another walker or a volunteer would need explicit authority and an assigned Performer before the packets are frozen. The World makes the supporting presences and their observable circumstances available. The Director’s launch does not commit them to supplying ordinary dialogue. Neither version requires supporting dialogue, selection of a meeting point or a successor.
+
+## Preparation and preflight
+
+Prepare and check a separate packet for each session. The World packet supplies the authorized clock, shared state, cast standing, affordances and perceptual limits through scoped excerpts or staging notes. Exclude Persona sheets, private motives and unshared facts. The Director view establishes authority and staging scope. Each Persona view carries only its own private material and the observations and disclosures available to it. Keep the source map in the review record.
+
+After the Owner accepts the clarified commission and before launching either Performance, use inert material to test that an eligible public observation actually arrives on the Watching surface without a Human turn. Check exact delivery to a designated recipient, absence from unrelated views and what happens to an unresolved address. Include the capitalization mismatch from the previous rehearsal as a test case. Require a verified receipt or a visible delivery failure, with no silent loss treated as receipt. Check how a delayed or unreceived input is reported. Preserve failed checks and the limits of knowledge separation. The preflight tests delivery and access, with no authored scene enacted.
 
 ## Evidence and judgment
 
@@ -44,4 +64,4 @@ At the first bell the walkers’ window opens. Cora still decides whether to ope
 
 Preserve the exact Promptbooks, authorized clock and issued role views, observable session records, the Human-facing account, and the provenance and recipients of consequential events. Keep private role evidence separately for Owner review. Verify continuous session identity and exposure of each role’s inputs. An independent session can support deliberate knowledge separation. Enforced isolation requires separate evidence. Record any interaction that never had an occasion to occur.
 
-Return the choice of fixture, trial clock, Human invitations and intervention conditions for Owner agreement before launch. The [settled Director Promptbook guidance](../../../skills/khai-director/references/promptbook.md#performance) and the [merged conceptual protocol](../protocol-proposal.md) remain the references. This proposal starts no sessions and supplies no runtime implementation.
+Return the fixture, frozen clock and yielding conditions, Human invitations, supporting cast assignment and preflight findings for Owner review before launch. The [settled Director Promptbook guidance](../../../skills/khai-director/references/promptbook.md#performance) and the [merged conceptual protocol](../protocol-proposal.md) remain the references. This proposal starts no sessions and supplies no runtime implementation.

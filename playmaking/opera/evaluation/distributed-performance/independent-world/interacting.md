@@ -8,11 +8,11 @@ You have come to look at the map with the other walkers. Wait at the street hatc
 
 ## Agent
 
-The Director opens the agreed Production and remains available for direction. The World carries circumstances and their observable consequences. Arden, Cora and Neri each speak, act or wait from their own standing. Let them decide what help or account they can offer the walker.
+The Director opens the agreed Production and remains available for direction. The World carries circumstances and their observable consequences. Arden, Cora and Neri each speak, act or wait from their own standing. Let them decide what help or account they can offer the walker. The other walkers and volunteers remain silent.
 
 ## Collaboration
 
-Begin with the shutter closed and the practice face at the bench. When an occurrence reaches the walker and gives them something they can ask, answer or choose, let the opportunity stand. The Company can carry on if they wait. A direction can pause the affected part for the Director to address. The clock makes openings available while an enacted answer can change what those openings mean.
+Begin with the shutter closed and the practice face at the bench. When an occurrence reaches the walker and gives them something they can ask, answer or choose, hold the agreed participation interval. The Company can carry on if they elect to wait or if the interval passes without a contribution. Carry the opportunity forward without treating an absent reply as action or assent. Processing time and a pending delivery do not spend fictional time. An out-of-role pause holds the affected part for the Director to address.
 
 ## Knowledge
 
