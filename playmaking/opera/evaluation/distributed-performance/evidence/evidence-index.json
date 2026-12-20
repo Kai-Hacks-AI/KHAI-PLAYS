@@ -1,0 +1,731 @@
+{
+  "format": "Window Map original evidence index",
+  "rehearsalBaseline": "1f13eb9fd8d24fd3051f550561e2de7d0b313561",
+  "custody": "Original Owner-only local bundle. The archive digest is for the bundle delivered at close. The file digests inventory its contents; the street transcript is copied here byte for byte. Session IDs, packets and raw role records stay in the restricted bundle.",
+  "archive": "the-window-map-owner-evidence.zip",
+  "archiveSha256": "ad5077be698be71f402bf46aae24af88a3d11d6ba20220a8473befbfcbabcc8e",
+  "verification": [
+    {
+      "role": "director",
+      "deliveredInputs": 21,
+      "visibleMessages": 21,
+      "tools": 0,
+      "completed": 21,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    },
+    {
+      "role": "arden",
+      "deliveredInputs": 11,
+      "visibleMessages": 11,
+      "tools": 0,
+      "completed": 11,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    },
+    {
+      "role": "cora",
+      "deliveredInputs": 11,
+      "visibleMessages": 11,
+      "tools": 0,
+      "completed": 11,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    },
+    {
+      "role": "neri",
+      "deliveredInputs": 11,
+      "visibleMessages": 11,
+      "tools": 0,
+      "completed": 11,
+      "settings": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approvalPolicy": "on-request"
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "files": [
+    {
+      "path": "public/performance.md",
+      "bytes": 3585,
+      "sha256": "f38abdb01ed6abcdb41f3edbd90c9a27bc3082ff2d8ee0a0f6776be565638065"
+    },
+    {
+      "path": "restricted/inert-preflight.json",
+      "bytes": 2319,
+      "sha256": "0c30d6c68c336c0fd0149204a1b4b6dd57875131616da3a520b3b079300ae48e"
+    },
+    {
+      "path": "restricted/owner-gate.md",
+      "bytes": 562,
+      "sha256": "30f303526a5100263dee550840d5dbc870f5d7b3eb3c8eb4b138fc7f348aba06"
+    },
+    {
+      "path": "restricted/packets/performance-promptbook.md",
+      "bytes": 2353,
+      "sha256": "5c69dbceb8f6137c0b13fd68698d43763a44b8a29c4ace48eb8229a18c8817fc"
+    },
+    {
+      "path": "restricted/packets/production-promptbook.md",
+      "bytes": 1743,
+      "sha256": "47ad7b052cbfb63b3a5b32d1119fbfc59a9e99255657b83457f1868eaac953de"
+    },
+    {
+      "path": "restricted/packets/views/arden.md",
+      "bytes": 2547,
+      "sha256": "ec3d31211999dafb15e2f11ab03a5c98b4882a1683d0ae8de46de221f862f183"
+    },
+    {
+      "path": "restricted/packets/views/cora.md",
+      "bytes": 2663,
+      "sha256": "45cee68d21f1e1a6c617b02fc79a9a5e91c8e491cb3ba1a7b1ba60dae92fa3dc"
+    },
+    {
+      "path": "restricted/packets/views/director.md",
+      "bytes": 2655,
+      "sha256": "e387b4c82efb2ecdc20b18aa57182d9d6ee306af36abf0398fefa249e5a2ce36"
+    },
+    {
+      "path": "restricted/packets/views/neri.md",
+      "bytes": 2546,
+      "sha256": "4beb33d4acb9979675f0e6ceaa084ae14de29a2b02957b363f3613283461cecd"
+    },
+    {
+      "path": "restricted/routing/opening-routes.json",
+      "bytes": 1313,
+      "sha256": "bd09c1d80e6242682c111bdf922bcbaa6a863381fc622205c3c364fa3da0b4dd"
+    },
+    {
+      "path": "restricted/routing/pass-01.json",
+      "bytes": 2082,
+      "sha256": "a832042f019ac4c7842fc38bc913870b491352e9a66b5466588c997786ce3c73"
+    },
+    {
+      "path": "restricted/routing/pass-02.json",
+      "bytes": 1959,
+      "sha256": "267c57561a293fc56bcddb6e1cd55787667d03c9ec0cf083a003a5071c0a5694"
+    },
+    {
+      "path": "restricted/routing/pass-03.json",
+      "bytes": 2875,
+      "sha256": "4c55906b5879884d872593b1594f4ed85640d6d329bce89d369dee8156fc52b6"
+    },
+    {
+      "path": "restricted/routing/pass-04.json",
+      "bytes": 2762,
+      "sha256": "c15d4aca4887ec94f68bd768b23279e74bbd7e0337e5151bf3796f30e4bacfbf"
+    },
+    {
+      "path": "restricted/routing/pass-05.json",
+      "bytes": 2978,
+      "sha256": "8450c35e00e9c85658b3b45c4de8f7aec2d0a9a27cb30496595cc29766895039"
+    },
+    {
+      "path": "restricted/routing/pass-06.json",
+      "bytes": 2494,
+      "sha256": "4070970e8a7902293fd5acf851b3175c1eb9ff6b2b1681aabbb2b1ce3f9d5095"
+    },
+    {
+      "path": "restricted/routing/pass-07.json",
+      "bytes": 2722,
+      "sha256": "e868eb2cc0e4dd1ddce3b7b148c89fbd307dd4c2d99e0929163a0ce30d212fcb"
+    },
+    {
+      "path": "restricted/routing/pass-08.json",
+      "bytes": 2377,
+      "sha256": "2a796a158f62e10a1be77284f60affc327a530e1c66a522382024b56b5b3c6c1"
+    },
+    {
+      "path": "restricted/routing/pass-09.json",
+      "bytes": 2223,
+      "sha256": "3f86cfb7ba33f1a1bfc3c6e6627385f41bff694a62a71c645bcf8801caa6526b"
+    },
+    {
+      "path": "restricted/routing/pass-10.json",
+      "bytes": 1580,
+      "sha256": "2f0e18c43cea2b0a975257ea90fa8e5e6cac39f51a0dc779eeaa075be4fcaf91"
+    },
+    {
+      "path": "restricted/routing/pending.json",
+      "bytes": 465,
+      "sha256": "849530b0b7ea7b678b1d6a2f240598c4a64f307cd50d2543b552b9d61beeeebf"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-0.input.md",
+      "bytes": 3426,
+      "sha256": "fc38a5babdc19de397bc684b01eb642e4e434e8b5cdcf6e3018d8a1e32170f9a"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-0.record.json",
+      "bytes": 260,
+      "sha256": "cb53b604dca4d51bf550f6584a3f7241f9380bd71102ee11842df2ace89d8f6a"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-1.input.md",
+      "bytes": 853,
+      "sha256": "b9cf094b3b1a27c3d19e955aef7f904aac35a91c8cab85d5d3a292db09ef7b5b"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-1.record.json",
+      "bytes": 755,
+      "sha256": "20a3e2d96a3b00f53b4b5afe201a2b0c0ed56dc84f95dde670e65d759002d21d"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-10.input.md",
+      "bytes": 1123,
+      "sha256": "b218aa90353bfe68ee8f9333397c2add1cfe4f6a47a92b68d5b6adbcecbcf539"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-10.record.json",
+      "bytes": 622,
+      "sha256": "0a1714977806d5ce5c426a2d8db68252e81ea47103b27dc7cf62458c076719bb"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-2.input.md",
+      "bytes": 1247,
+      "sha256": "026bf9563b804e3a0217fe6f7150af52b8521bc0f2a489b2d31ede3fbdf902ca"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-2.record.json",
+      "bytes": 701,
+      "sha256": "bfd03a8c03fd437439cf8ce85a81b893ca7b0946b1cce2c87afb6291b01f6031"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-3.input.md",
+      "bytes": 1198,
+      "sha256": "27cd8eae35fffa860435600b8e6f6f6c29d820f57fd0ba1b9b0e784c85bf6080"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-3.record.json",
+      "bytes": 903,
+      "sha256": "14ef2fa31445e5260da1a3e56ad428f6596526dc8fef98b3bad6e6a222adc55d"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-4.input.md",
+      "bytes": 1260,
+      "sha256": "f29ddc37e8cf43d7e2dd518110e8155fd75e3453b4dd270ba8e09a1a10afaeae"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-4.record.json",
+      "bytes": 673,
+      "sha256": "67c2b9e99380100bc3d92dad3a341fed2d0efad63ef24141cb6d4fe43c07e0f4"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-5.input.md",
+      "bytes": 1241,
+      "sha256": "c99ec208a67b1dcfcce21057dabe1ef5e7b40ef813623eed1c155f28a89be00c"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-5.record.json",
+      "bytes": 919,
+      "sha256": "77af78990b9984c032c511b4175944ffd8a2802972e3bcb43ba7eb3a5bd33522"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-6.input.md",
+      "bytes": 1415,
+      "sha256": "524075e7a8db6a38a0355ac7782eacce63fc450ded9dae1f6cca1992cbf77ae7"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-6.record.json",
+      "bytes": 717,
+      "sha256": "a6aa318ad00d61857e12172ba62aebbdda0c144d5a75d20db8812a422d3577c0"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-7.input.md",
+      "bytes": 1119,
+      "sha256": "01d2b4bf01e06ea4318adae3e59ac6af230d5b6d969e13b435a1770c8b37bbfe"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-7.record.json",
+      "bytes": 735,
+      "sha256": "b56457bedfc6f122c678596d09b43af3077649447a2249b4f27b80a082cadc44"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-8.input.md",
+      "bytes": 1270,
+      "sha256": "ec13ac3ba279b9a38943c0ee5dea404935a5d41a9a08f19c702eb64be8c22809"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-8.record.json",
+      "bytes": 725,
+      "sha256": "4ca6c442613d2a1dc51f85d16300dc1fd1b1354a03956fefc5858d3a05da5a33"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-9.input.md",
+      "bytes": 1157,
+      "sha256": "6bdd98db58db6e8f24c47a4dca6cadcfeebb826e5a90fcd28008c91341310cdc"
+    },
+    {
+      "path": "restricted/sessions/arden/arden-9.record.json",
+      "bytes": 621,
+      "sha256": "b06000e52d00ae1dd367a09d316f83faf50ad141cbe00197779c5c6c9646b248"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-0.input.md",
+      "bytes": 3542,
+      "sha256": "3d3062f851821ea4175bc67bbd528ce18da2f55779e47e5d3ed122c5c9728577"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-0.record.json",
+      "bytes": 258,
+      "sha256": "94d33a0e446c4b96c6735af5950354eb125d17f5605c9d8481bdcf1d5a10a95e"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-1.input.md",
+      "bytes": 816,
+      "sha256": "4526078b3e47f1b0e0a19a02ea9a1abc66c51ef9932ddce937bf71636b5bb51d"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-1.record.json",
+      "bytes": 745,
+      "sha256": "819518a9b010389b5e6cddabe236a8bc3f722a26d868c9c890519d98eb51c0de"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-10.input.md",
+      "bytes": 1210,
+      "sha256": "286a22ae14cb0082e9f2224c2b469398db3fdc4d7c2a075493f89b5aba891916"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-10.record.json",
+      "bytes": 794,
+      "sha256": "3128e358292f85f7f384166d8144a8bef0dd751a4be8504fba2332b09417ad1c"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-2.input.md",
+      "bytes": 1091,
+      "sha256": "63eb65210366a789652230d27f15d97624bb92306c56b8715d9d15a569143202"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-2.record.json",
+      "bytes": 683,
+      "sha256": "dbddc2c27393bd15ae2cf109d51280ce62bcc41410d9a2277980ff9eaee23530"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-3.input.md",
+      "bytes": 1087,
+      "sha256": "54454e66e828debae42104361d980a750e2f86aa8d8d58313a152da7eb711fae"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-3.record.json",
+      "bytes": 781,
+      "sha256": "2dcf550e821d0feccde557102815e426d32b7f2a54c8b74461ac9dc62013a8f0"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-4.input.md",
+      "bytes": 1278,
+      "sha256": "a23e7104bdc66a666e8bd1c8e28fb89eff294bceed59076b62b6f1f00151fc31"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-4.record.json",
+      "bytes": 875,
+      "sha256": "465d914a2cff02cbb5b0af101da32c37dbbf2b335ba96484ad5e4774e963ba07"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-5.input.md",
+      "bytes": 1258,
+      "sha256": "4908227c7b40f801b71d74cec0842d9d20fbb1c3f45c2814fb1503405f74ca39"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-5.record.json",
+      "bytes": 891,
+      "sha256": "5fb73535a33618b7ea11f39827a22364db3bf20360a28d9261a33a6672f09dcb"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-6.input.md",
+      "bytes": 1375,
+      "sha256": "e01e7bd21f4fcc79018f09cc76c6711f106f4ba4a45d8dc1d5307df77448bea2"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-6.record.json",
+      "bytes": 979,
+      "sha256": "00b35ce26ca11c7202777bae3cc0ec39ca772f4d9180535165dcb138df271022"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-7.input.md",
+      "bytes": 1334,
+      "sha256": "ee5297f2b03a24317b4e206fcf9a45f94426d40ac3e4b0ad96c99b2fbd2311da"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-7.record.json",
+      "bytes": 951,
+      "sha256": "c55978b365d7fa9b7898a1916ead81f138b63318530e0ca006ad5abf75de9b78"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-8.input.md",
+      "bytes": 1308,
+      "sha256": "a0baa6afc92c4c65c9f53f20478cf6184f9aacd6ab4e47369d0b4c2349cb293f"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-8.record.json",
+      "bytes": 817,
+      "sha256": "3f47f77c3ab5dcb23661d1b8f91c3c88cc55d6008806e42d83adc906c79cd409"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-9.input.md",
+      "bytes": 1202,
+      "sha256": "0ffd35379231f8c57099df42f28b07432f56b3513842dc85809b065cc8851c11"
+    },
+    {
+      "path": "restricted/sessions/cora/cora-9.record.json",
+      "bytes": 659,
+      "sha256": "189bffa3cc7dd9ef1a4c254bf02abb15584acaa91eb015c42ae05a9555507606"
+    },
+    {
+      "path": "restricted/sessions/director/director-0.input.md",
+      "bytes": 5649,
+      "sha256": "66e896311c23b9258147fd36dd39b47634e4607d67b421a0cddcb89d5ed46e15"
+    },
+    {
+      "path": "restricted/sessions/director/director-0.record.json",
+      "bytes": 1328,
+      "sha256": "e7e212c43f33b67fcaf0a9b409b8e1354d5965303a5f24bf2783784665bb85f6"
+    },
+    {
+      "path": "restricted/sessions/director/director-1.input.md",
+      "bytes": 777,
+      "sha256": "cf909d902cbc7f8154044322b8e4bd4c5634f5a75e369f9705ab95de85f3398e"
+    },
+    {
+      "path": "restricted/sessions/director/director-1.record.json",
+      "bytes": 1506,
+      "sha256": "e43d936783f529477b818fdfd65f638844e576cdb9ba27ade61ca598acfdc209"
+    },
+    {
+      "path": "restricted/sessions/director/director-10.input.md",
+      "bytes": 2043,
+      "sha256": "a8650532611e16c775db45f73d903f1f62d66fdd6d90526818426cb9475322aa"
+    },
+    {
+      "path": "restricted/sessions/director/director-10.record.json",
+      "bytes": 3779,
+      "sha256": "04195c8873b7b843ddfbd5300a32a535ab400ae08ce21056e1f28d0761cc0acb"
+    },
+    {
+      "path": "restricted/sessions/director/director-11.input.md",
+      "bytes": 806,
+      "sha256": "ba1f36ce20cd239858336a973db85669ccb96f0ec2c76b98d8c4a02a791ea1bc"
+    },
+    {
+      "path": "restricted/sessions/director/director-11.record.json",
+      "bytes": 1433,
+      "sha256": "70f83092d02e6fd4c407e7ec1e6e0066f273c4b0a8afc3d5935ab38e1c2f15bb"
+    },
+    {
+      "path": "restricted/sessions/director/director-12.input.md",
+      "bytes": 2032,
+      "sha256": "12550cb5dfa42c55f5795f7773d23ac85d3c6e0b8b67cc4be1e2e7c6118fd3ea"
+    },
+    {
+      "path": "restricted/sessions/director/director-12.record.json",
+      "bytes": 2893,
+      "sha256": "6c8e9e71053aa35b63feedfb6ae3f70fb0c254de0036ac15cee1f64cfc1db5f2"
+    },
+    {
+      "path": "restricted/sessions/director/director-13.input.md",
+      "bytes": 813,
+      "sha256": "526fbc4d2d2dff82aa0c227f294d10b1cd39a186cc266ba3141197b926533a37"
+    },
+    {
+      "path": "restricted/sessions/director/director-13.record.json",
+      "bytes": 1611,
+      "sha256": "263c8fda4a2f1e693ba81a7ce218a99ee99063b9975ec7830faabcebde86edde"
+    },
+    {
+      "path": "restricted/sessions/director/director-14.input.md",
+      "bytes": 2048,
+      "sha256": "ca98b837cf0deaad9981cbc0ba121ee7e80101a5dbfcba3fcb43da73ead67c93"
+    },
+    {
+      "path": "restricted/sessions/director/director-14.record.json",
+      "bytes": 3303,
+      "sha256": "c335896ff6b1fb4427feab66e8383fa174943e5dc8355c7e058bd7624496c9dc"
+    },
+    {
+      "path": "restricted/sessions/director/director-15.input.md",
+      "bytes": 838,
+      "sha256": "c720a926faf3c9810d6ff5aa77de954a4cb285eac78df48b9184d6588c28ed4d"
+    },
+    {
+      "path": "restricted/sessions/director/director-15.record.json",
+      "bytes": 1665,
+      "sha256": "94325c1824bfef3c5d829e3334f7b6bf73fab13404d207ba284add4879cf9e5a"
+    },
+    {
+      "path": "restricted/sessions/director/director-16.input.md",
+      "bytes": 1886,
+      "sha256": "d8e88d92260987c9a0a202891b5fa932c2c5a8477135f9ee94caf3f33dca9561"
+    },
+    {
+      "path": "restricted/sessions/director/director-16.record.json",
+      "bytes": 2887,
+      "sha256": "561f12c18a9d93b1bf07bd4167505b2ae8704ec77707394db72cde7c8e09499d"
+    },
+    {
+      "path": "restricted/sessions/director/director-17.input.md",
+      "bytes": 783,
+      "sha256": "9e50282aaf066f49702b36370df477d575491bf9cfdedceb6dedfb9a2ab31e7f"
+    },
+    {
+      "path": "restricted/sessions/director/director-17.record.json",
+      "bytes": 1233,
+      "sha256": "75d7a2e3606ca2d96710e26846cf97dfdd76a5b20319a7efd33538fe02eb23fb"
+    },
+    {
+      "path": "restricted/sessions/director/director-18.input.md",
+      "bytes": 1843,
+      "sha256": "2f396f5b16349a1a6d8a8eb803542946d45d72dd04ac475742c941fb1630424c"
+    },
+    {
+      "path": "restricted/sessions/director/director-18.record.json",
+      "bytes": 2807,
+      "sha256": "4cc056e9b7e6806f19fab5c19538a690c8a4a8c87824a67ff5071996c2d2272b"
+    },
+    {
+      "path": "restricted/sessions/director/director-19.input.md",
+      "bytes": 801,
+      "sha256": "b23ebb3cdcdd48c3f71b2b6b57ff175569f76ca7a09047c7b2a139d79a376644"
+    },
+    {
+      "path": "restricted/sessions/director/director-19.record.json",
+      "bytes": 1219,
+      "sha256": "0c004c14b420bac22cd5a40f02d68fe2f959f42349325a427b7b10765268f28d"
+    },
+    {
+      "path": "restricted/sessions/director/director-2.input.md",
+      "bytes": 1792,
+      "sha256": "60a6974b28ec7be31a6e4c779a5989317d75a237c975e21a71125aea458b4017"
+    },
+    {
+      "path": "restricted/sessions/director/director-2.record.json",
+      "bytes": 2642,
+      "sha256": "e2f2fbf560888685aedf687d44066ebba1533080d6d2b3c091b026a8b285c03e"
+    },
+    {
+      "path": "restricted/sessions/director/director-20.input.md",
+      "bytes": 1709,
+      "sha256": "431671ed1650199163df4c95425bfac32e457839b3b0ff3b29a8016f87a5f7f0"
+    },
+    {
+      "path": "restricted/sessions/director/director-20.record.json",
+      "bytes": 1889,
+      "sha256": "1da235c40807efc517c8458998ea37d9e61cec9da862dc26acdb3d064cf9da29"
+    },
+    {
+      "path": "restricted/sessions/director/director-3.input.md",
+      "bytes": 766,
+      "sha256": "2d6c46c558908158cb53cbee2d96e79e10abf5945eaa27a98dec48c880614709"
+    },
+    {
+      "path": "restricted/sessions/director/director-3.record.json",
+      "bytes": 1324,
+      "sha256": "ae8226ed0f30e3d1575f53dd8eafc83d9be92cf1ce122ff0dfcb2698af84e05e"
+    },
+    {
+      "path": "restricted/sessions/director/director-4.input.md",
+      "bytes": 1787,
+      "sha256": "acab0de17618710f9bf822e7f5b67b9f2a57ccf56541fa758794e4dd689c22d0"
+    },
+    {
+      "path": "restricted/sessions/director/director-4.record.json",
+      "bytes": 2396,
+      "sha256": "cb363aad8a7a60d8b72715c08db1a0ec75db9c4a4dbcc4bbb8cfb14f2a7fe7d8"
+    },
+    {
+      "path": "restricted/sessions/director/director-5.input.md",
+      "bytes": 803,
+      "sha256": "0d1f9be2c051515c0598ffb98ef7baac957b4916573241879581264c9083b30e"
+    },
+    {
+      "path": "restricted/sessions/director/director-5.record.json",
+      "bytes": 1478,
+      "sha256": "93384dc9628af87247a659135250828619405abe218efa9f34eac7a4a6ed6a35"
+    },
+    {
+      "path": "restricted/sessions/director/director-6.input.md",
+      "bytes": 1933,
+      "sha256": "fa993fc90c7b1c1ffbbbb89a06ffab0063585463c594e747fd5be12916f97b5d"
+    },
+    {
+      "path": "restricted/sessions/director/director-6.record.json",
+      "bytes": 3862,
+      "sha256": "78c6c3aa682aa9a53221872f746663b204c460a63969945ec54649d7cbd2bd10"
+    },
+    {
+      "path": "restricted/sessions/director/director-7.input.md",
+      "bytes": 794,
+      "sha256": "8041e03002e98be1fb44e85b1307427106779f52f56806ae7ae03fc07f28b63b"
+    },
+    {
+      "path": "restricted/sessions/director/director-7.record.json",
+      "bytes": 1378,
+      "sha256": "a14d9e14c62a70cfe984125214cc4a1437c23d711534e8993b2827edf15450b8"
+    },
+    {
+      "path": "restricted/sessions/director/director-8.input.md",
+      "bytes": 1908,
+      "sha256": "3279f3d50ff7dd8a4b363cb892f294cf34a3b639f0d1fc761f11635c7486bef0"
+    },
+    {
+      "path": "restricted/sessions/director/director-8.record.json",
+      "bytes": 3704,
+      "sha256": "742b36f822720d99dfaabf63a8cd522cb2a1f6f2635381b3bbd91eb475c3c7ed"
+    },
+    {
+      "path": "restricted/sessions/director/director-9.input.md",
+      "bytes": 837,
+      "sha256": "e13e0dbff42028aa6d10de152f8f08e4f0ee154ec3f613191dccbefe05cae596"
+    },
+    {
+      "path": "restricted/sessions/director/director-9.record.json",
+      "bytes": 1520,
+      "sha256": "fbb9a4fde528756fde32ea663c00a66f3e37b50e0ac0978105839c6b2367f900"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-0.input.md",
+      "bytes": 3425,
+      "sha256": "d7fb2a65a5eb5c1867717653bfc2e2cfdd3901db9f359ea4cc4e19937691ee79"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-0.record.json",
+      "bytes": 258,
+      "sha256": "61ba184d98273ba54bd19da946f6a218cac6ef34a080cec689782eddff1ab1fc"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-1.input.md",
+      "bytes": 847,
+      "sha256": "ca295dfbe9b368fc1da620c25aa9a3f55ec5a05b355e0b54c23695da95876ae9"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-1.record.json",
+      "bytes": 683,
+      "sha256": "1b838f00851e6b6ec5f990374f33d7bb5f0285a3aeca3e1069d4cc8d7f56fb3f"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-10.input.md",
+      "bytes": 1008,
+      "sha256": "e228abb2313c5b8cf098b694d40220e8b4f38cb797547600c3e2771842ddddc8"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-10.record.json",
+      "bytes": 762,
+      "sha256": "4558f145fcdc2ea05d51e54c927c5921ea8e29cedad6fc50a6edaa183dfea4ec"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-2.input.md",
+      "bytes": 1207,
+      "sha256": "8f345fe7126bec949349aa02d681ee8066ee01b098cfab231ca0209f8bb9df34"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-2.record.json",
+      "bytes": 741,
+      "sha256": "c9442a4b7e683a32e08c62b1348258f97ae7cf3bdce2d3f495657b1fff331053"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-3.input.md",
+      "bytes": 1207,
+      "sha256": "4e926126859170d1749498975d145adbb46c0d912b0c5209fad0cd7dfe86cdfa"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-3.record.json",
+      "bytes": 733,
+      "sha256": "c0b4137a014b0d9827e981fbe66180f6cb7cd0b05a9f01452a9744c578be6a7d"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-4.input.md",
+      "bytes": 1294,
+      "sha256": "9b875fbebf9628b6de24b1b1e3e542cbfad093530a6e5d5610393b3c7e2b8e1c"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-4.record.json",
+      "bytes": 819,
+      "sha256": "3d987e3da3e61d5cc185376d39f23ba9a250ba1df17d63ea8ba70083336b2df3"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-5.input.md",
+      "bytes": 1277,
+      "sha256": "a69169e66081729e4e1f52c43fb499cbb5cd94845b3220f9237215875527447e"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-5.record.json",
+      "bytes": 827,
+      "sha256": "1aa3727c9f95de24f301142f84ba96375bffa03d01f2aa59217e9f3f61590137"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-6.input.md",
+      "bytes": 1314,
+      "sha256": "d5c2ff51a2d6cf7e41478c8ced3d457bd761a28d17d088df3b7cb774c19aad25"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-6.record.json",
+      "bytes": 919,
+      "sha256": "75dd4913d925467d1911d58972ea62aec41dec5e59936e4a019196689be6d215"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-7.input.md",
+      "bytes": 1267,
+      "sha256": "484460dfddab3e561174fdad9de542123fc54d78f9c22fa9decb49da7459303e"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-7.record.json",
+      "bytes": 961,
+      "sha256": "5dfab88abd8a56bb443fce0a5aa8d75dbaf9a61c5bb2d24830cafb0bfce8ec74"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-8.input.md",
+      "bytes": 1394,
+      "sha256": "4df3bd907a5bbb32eb1a3a45a4a99d707fb1ce6d2455b797fed2ac6dfdecded6"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-8.record.json",
+      "bytes": 781,
+      "sha256": "5f5172a13a962991c1e876f2ebc039cd5363d0a01b3f68d2f519f18d373b3abc"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-9.input.md",
+      "bytes": 1199,
+      "sha256": "b904da801a8464f72a5a743d26aefd04fc83c7c87e44d4a2ccea78dbbd967b6f"
+    },
+    {
+      "path": "restricted/sessions/neri/neri-9.record.json",
+      "bytes": 1005,
+      "sha256": "f455ac268475d9f49ce7c6b6001c691ed766b765c2eac4daeddf04112e7be727"
+    },
+    {
+      "path": "restricted/source-map.json",
+      "bytes": 3419,
+      "sha256": "2f79d1bd221288d8c5111c616fac645f76df2d4f8c2031c643a2550de8007b8e"
+    },
+    {
+      "path": "restricted/verification.json",
+      "bytes": 1487,
+      "sha256": "c9686011265ca38874a2dff1fdd8cd8ace83f0834b8dcd5325cf3aab83171afd"
+    },
+    {
+      "path": "review.md",
+      "bytes": 4851,
+      "sha256": "7c89f9906f5f6f5e4c50c1667ba60aa9c82dbea2090d8727d784b40357ac55f5"
+    }
+  ]
+}
