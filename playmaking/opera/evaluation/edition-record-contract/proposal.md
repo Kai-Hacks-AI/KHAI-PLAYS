@@ -1,6 +1,13 @@
 # Edition record contract · proposal
 
-**Status: proposal for Owner review. Nothing in it is implemented.** No Skill, reference or verifier has changed.
+**Status: revised after the Owner's review of #109. Nothing in it is implemented.** No Skill, reference or verifier has changed, and Experiment VII's evidence is unchanged.
+
+| Decision | Owner | Effect |
+| --- | --- | --- |
+| **E1** Bare message IDs in `extent.excluded` | **No**: one shape | Exclusions are objects, as the verifier reads them |
+| **E2** The Editor verifies its own deliverable | **Revised**: yes, with the Flyman's existing verifier, before handing over | [C5](#c5--the-producer-verifies-before-delivery). The Publisher still verifies independently. |
+| **E3** Enumerate treatments | **No**: preserve declared editorial treatments | `kept`, `rendered` and `bridging` carry checks. Other declared treatments are recorded as declared, such as Experiment VI's `reshaped` and `trimmed`. |
+| **E4** One sentence in the Editor Skill for C5 | Open | [Below](#e4--the-editor-skill-sentence) |
 
 ## Why
 
@@ -9,128 +16,215 @@ Experiment VII was halted after `i-g` ([findings](../artistic-transformation-exp
 - The Flyman reference describes that format only in prose.
 - The verifier reads a precise shape that the prose never states.
 
-The Editors wrote six records. None used the span key the verifier reads. The verifier's feedback named effects, such as `empty-span` and `[object Object]`, never the cause, so two returns per pipeline were spent on mechanics. Experiment VI did not meet this, because it staged its own explicit [format](../publisher-editorial-experiment-vi/messages/edition-record-format.md). That template was not carried into the Flyman when #93 made the format the Flyman's.
+None of the six records used the span key the verifier reads. The feedback named effects, never the cause, so both returns in each pipeline went to mechanics. And the Editor could not check its own record before handing it over.
+
+Experiment VI did not meet this, because it staged its own explicit [format](../publisher-editorial-experiment-vi/messages/edition-record-format.md). That template was not carried into the Flyman when #93 made the format the Flyman's.
 
 ## Scope
 
-**In scope:** the Flyman only, which owns the format:
-- its reference, [`publication-delivery.md`](../../skills/khai-flyman/references/publication-delivery.md);
+**The contract** stays with the Flyman. It changes in:
+- its [reference](../../skills/khai-flyman/references/publication-delivery.md);
 - its verifier, `scripts/edition.ts` and `scripts/command.ts`;
 - its tests.
 
-**Out of scope:**
-- **Editor and Publisher Skills.** They already defer to the Flyman's format and are not changed.
-- **Verification semantics.** What reconstruction, spans, coverage, extent and Human turns mean is unchanged.
+**Producer verification** uses the Flyman's existing `verify-edition captured` command as it is. It adds:
+- no new checker, script, service or permanent harness;
+- no artistic scoring by the Flyman.
 
-A well-formed record verifies exactly as it does today. Every record that passes now must still pass, and the implementation proves this against the existing tests and Experiment VI's 55 record files that cite source spans.
+**Not changed:**
+- the meaning of reconstruction, spans, coverage, extent and Human turns;
+- the Publisher's independent reading and acceptance;
+- the Publisher Skill;
+- the frozen Experiment VII.
+
+The Editor Skill changes only if the Owner approves E4.
 
 ## The correction
 
 ### C1 · The record schema, stated in the reference
 
-Add an **Edition record schema** section to the reference. It gives a complete JSON template for a captured record and one for a live record, with a field table. The template is the contract. The prose that follows only explains it.
+The reference gains an **Edition record schema** section: one JSON template for a captured record and one for a live record, with the key table below. The template is the contract, and the prose explains it.
 
 ```json
 {
   "passages": [
     {
       "edition": "<the exact text of this passage in the work>",
-      "treatment": "kept | rendered | bridging | <other declared treatment>",
+      "treatment": "kept | rendered | bridging | <another declared treatment>",
       "from": [ { "message": "m02", "span": "<exact text copied from m02>" } ],
-      "labels": ["<speaker label, optional>"],
-      "speech": ["<spoken words not in quotation marks, rendered Human passages only>"]
+      "labels": ["<speaker label as written>"],
+      "speech": ["<spoken words not in quotation marks>"]
     }
   ],
-  "extent": {
-    "decision": "<where the work ends and why>",
-    "excluded": [ { "message": "m09", "reason": "<optional>" } ]
-  },
+  "extent": { "decision": "<where the work ends and why>", "excluded": [ { "message": "m09", "reason": "<why>" } ] },
   "omissions": [ { "message": "m01", "span": "<exact text omitted>", "kind": "operational | editorial" } ],
   "flags": [ { "message": "m05", "span": "<exact text>", "concern": "<what needs the Publisher>" } ]
 }
 ```
 
-The field table states plainly:
-- every span is a **string** under the key `span`, beside its `message`;
-- `extent.excluded` holds **objects**, not bare message IDs;
-- `flags` hold objects;
-- which keys are optional: `n`, `note`, `reason`, `treatment` on flags, `source` and `target`;
-- treatments other than `kept`, `rendered` and `bridging` are allowed and recorded as declared, but carry no checks of their own.
+**Required and optional keys:**
 
-The reference also says plainly that the Flyman's verification is run on the delivery and its result returned. The commands section is for whoever runs the Flyman, not for the Editor's room. This answers [finding 3](../artistic-transformation-experiment-vii/findings.md#finding-3--the-editor-reads-about-checks-it-cannot-run).
+| Object | Required | Optional | Notes |
+| --- | --- | --- | --- |
+| Captured record | `passages` | `extent`, `omissions`, `flags`, `source`, `target` | Arrays default to empty. |
+| Live record | `message`, `passages` | `omissions`, `flags`, `source`, `target` | `extent` is not allowed. |
+| Passage | `edition` (string), `treatment` (string), `from` (array) | `n` (number), `note` (string), `labels` (strings), `speech` (strings) | `from` is empty for `bridging` and only for it. |
+| Span, in `from` | `message` (string), `span` (non-empty string) | none | |
+| Extent | `decision` (string) | `excluded` (array) | |
+| Exclusion | `message` (string) | `reason` (string) | An object, never a bare ID (E1) |
+| Omission | `message`, `span` (non-empty string), `kind` (`operational` or `editorial`) | `reason` (string) | |
+| Flag | `message`, `span` (string), `concern` (string) | `treatment` (string) | |
+
+Any other key is a shape error naming the allowed keys. One shape is stated once (E1). Unknown keys therefore do not pass silently, because an unrecognised key is how this defect showed itself: `exact` in place of `span`.
 
 ### C2 · A record-shape check, first
 
-`verify-edition` gains a `record-shape` check that runs before the others. It checks the record against the schema in C1. It reports each problem with:
-- its JSON path;
-- what was expected;
-- what was found.
-
-For example:
+`verify-edition` gains a `record-shape` check that runs before the others. It reports each problem with its JSON path, what was expected and what was found. For example:
 
 ```text
-passages[2].from[0]: expected { "message", "span" } with "span" a string; found keys "message", "exact"
-omissions[0].span: expected a string; found an object
-extent.excluded[0]: expected { "message" }; found the string "m09"
-flags[0]: expected { "message", "span", "concern" }; found a string
+passages[2].from[0]: expected keys message, span; found message, exact
+omissions[0].span: expected a non-empty string; found an object
+extent.excluded[0]: expected an object with message; found the string "m09"
+flags[0]: expected an object with message, span, concern; found a string
 ```
 
-When the shape fails, the checks that depend on it are reported as `not-run: record-shape` instead of a cascade of effects: spans, coverage, extent and Human turns. Reconstruction, which needs only `passages[].edition`, still runs.
-
-An unknown extra key is reported as a note, not a failure, so that no record that passes today fails.
+When the shape fails, the checks that depend on it are reported as `not-run: record-shape`. That covers spans, coverage, extent and Human turns, and replaces a cascade of misleading effects. Reconstruction, which needs only `passages[].edition`, still runs.
 
 ### C3 · Diagnostics that say what to fix
 
-The diagnostic line for each failed check names the number of problems and the first one in words, in place of `spans failed`. For example: `spans: 9 problems; first: passages[2].from[0] cites m02 with an empty span`.
+Each failed check's diagnostic line gives the number of problems and the first one in words, in place of `spans failed`. Values in the detail are rendered as JSON, never as `[object Object]`.
 
-Values in the detail are rendered as JSON, never as `[object Object]`.
+The line is read by:
+- the producer verifying its own work;
+- the Publisher;
+- through the Publisher's return, the Editor.
 
-This is the text the Publisher passes on, so it must be actionable for the Editor without the Flyman's code.
+So it must be actionable without the Flyman's code.
 
 ### C4 · The contract is executable
 
-A Flyman test extracts the JSON templates from the reference itself, fills them for the test's sample source, and runs them through `verify-edition`, expecting PASS. The documented contract and the verifier can then no longer drift apart unnoticed.
+A Flyman test extracts the two templates from the reference itself, fills them for the test's sample source, and expects PASS. The documented contract and the verifier then cannot drift apart unnoticed.
 
-Regression cases add every record shape the Experiment VII Editors actually wrote. Each must give a `record-shape` FAIL naming the path, expected and found:
+Regression cases add every shape the Experiment VII Editors wrote. Each must give a `record-shape` FAIL naming the path, what was expected and what was found:
 - spans keyed `quote`, `text` and `exact`;
-- nested omission spans;
+- object omission spans;
 - bare IDs in the extent;
 - string flags.
 
-## Decisions for the Owner
+### C5 · The producer verifies before delivery
 
-| | Question | Recommendation |
+The principle, as the Owner states it: a Skill that produces an artifact verifies it against its applicable contract before handing it over. The Playwright already does this with its [object checker](../../skills/khai-playwright/SKILL.md). The Editor will be able to do the same with the Flyman's existing edition verifier. The contract and its implementation stay with the Flyman. The Editor gains no acceptance authority.
+
+**The minimum capability.** Two things are staged, read-only, into the Editor's room:
+- the pinned Flyman's `scripts/`, `package.json` and `package-lock.json`;
+- its one installed dependency.
+
+These are the same digest-verified bytes the Coordinator already assembles for its own verification runs. Nothing else is added.
+
+**The exact inputs.** Each is commission-owned, and each is the same input the Coordinator's verification uses:
+
+| Input | Where | Owner |
 | --- | --- | --- |
-| **E1** | Accept bare message IDs in `extent.excluded` as well as objects? | **No.** One shape, stated once. The shape check names the fix. |
-| **E2** | Give the Editor's room the verifier to check its own record before delivery? | **No, not in this correction.** It changes the roles and the protocol, not only the Flyman's contract. C2 and C3 make the returned result actionable. Self-checking can be proposed separately if the corrected evaluation still shows rounds lost to mechanics. |
-| **E3** | Enumerate the treatment vocabulary? | **No.** Document the three checked treatments and allow others as declared, as the verifier does today. The Editors used `rendered` for transformed Performer passages, which the verifier accepts. |
+| The source | `source/source.json`, already staged | The frozen corpus |
+| The Human-turn classification | `commission/human-turns.json`, holding this source's entry only, byte for byte the frozen entry | The Publisher. The Workshop issues the frozen entry with the brief, and the Publisher attaches it to the commission unchanged, or escalates if it disagrees. |
+| The rendering agreement | The `--human-rendering` value stated in the commission | The Human, through the Publisher (D3) |
+| The work and the record | The Editor's own files in the room | The Editor |
 
-## The evaluation under the corrected contract
+The Editor's opening message gives the one command, with only the work and record paths left to the Editor:
 
-After the correction is merged, a separately identified evaluation runs. It is not a continuation of Experiment VII:
-- **Sources and inputs:** the same six sources and the same brief, agreements, messages, forms and Human-turn classification, reused byte for byte from Experiment VII's freeze.
-- **Skills:**
-  - Editor and Publisher at `8695f8d`, unchanged;
-  - the Flyman, its reference included, at the corrected revision;
-  - both recorded in a new freeze.
-- **Process:** two fresh pipelines per source, including `i-g`, with the same harness, revision limits, blind reading and fidelity review.
-- **Coordinator:** Experiment VII's coordinator, copied with only its revision pins and paths changed, so the reviewed code runs.
-- **Its test:** the stub Editor writes the reference's own template, so the test exercises the contract and not only the coordinator.
-- **Experiment VII's `i-g` runs** stay as evidence of the defect. They are not read blind, reviewed or counted.
+```sh
+node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition <work.md> --record <edition-record.json> --human-rendering <the commission's value>
+```
 
-The corrected evaluation's preparation is returned for Owner review before any session is launched.
+**Constrained to what is staged.**
+- The room holds one source, one classification entry and the Editor's own work. So the verifier can see nothing beyond the Editor's existing knowledge boundary.
+- The classification names only the message IDs, classes and authored close of this source. Experiment VII's Publishers already stated the same facts to the Editors in prose: P1's commission matches the frozen entry exactly.
+- The Coordinator reads every `verify-edition` invocation from the session's native command log. It records any invocation with a different source or classification as a deviation.
 
-## Beyond this proposal · validate inter-Skill handoff contracts
+**Unavailable capability is said, not claimed.**
+- If the Editor cannot run the command, whether because Node is unreachable in its sandbox or the command errs, it says so in the editorial note: "not self-verified", with the reason.
+- The Coordinator records each delivery's self-verification as `ran`, `not-run` or `errored`, with the outcome, from the native command log, never from the note.
+- Whether Node is reachable from a session's sandbox is not yet established. Editor turns have run PowerShell and `rg` in their rooms. The preparation of the evaluation establishes this before any pipeline counts, and reports it as fact.
 
-This defect sat between Skills that each looked sound alone. The verifier's tests passed, the Editor Skill deferred correctly, and the coordinator's test passed, because its stub wrote the shape the verifier expects.
+**Producer verification and Publisher returns are distinct:**
 
-The Owner has added a standing item to the work list: **validate inter-Skill handoff contracts, not merely individual Skills.** C4 is its first instance.
+| | Producer pre-delivery verification | Publisher review and return |
+| --- | --- | --- |
+| Who | The Editor, in its own turn, before handing over | The Publisher, after delivery |
+| Against | The Flyman contract, mechanically | The commission, as a judgement: the work alone first, then the record, note and verification |
+| Verification it relies on | Its own run, as the producer's evidence | The Coordinator's independent Flyman run on the delivered files (unchanged) |
+| Limit | Any number of runs within the turn. It uses no return. | Two returns (D5) |
+| Authority | None over acceptance | Accept, return, decline or escalate |
 
-The same check applies wherever one Skill's documented output is another's input. The consumer is run on the producer's documented format, and nothing is written from knowledge of the consumer. Each of these handoffs would need its own case:
-- the Playwright's Play to the Director;
+The Publisher's sequence is unchanged:
+1. It reads the work alone.
+2. Then it receives the record, the note and the Coordinator's independent result.
+
+The Editor's self-verification is never presented to the Publisher as verification. The note may report it, and the Coordinator's result is the verification of record.
+
+### E4 · The Editor Skill sentence
+
+C5 gives the Editor a capability. Whether the Editor Skill names it is a permanent Skill change, so it is the Owner's decision. The proposed sentence, after the Skill's line on writing the record:
+
+> Before delivering, verify the work and its record with the Flyman's edition verifier where the commission provides it, and state in the editorial note whether you did and with what result. Never claim a verification you could not run.
+
+**Recommendation: yes.** The Playwright Skill names its checker in the same way. Without the sentence, the capability exists only in this evaluation's messages, and the Skill under test would not carry it. The Publisher Skill needs no change: it already takes "the Flyman's verification" as fact for mechanical properties only. That is the Coordinator's independent result.
+
+## Backwards compatibility
+
+| Records | Today | After the correction |
+| --- | --- | --- |
+| **Conforming:** all 88 records of Experiment VI (18 captured, 70 live), surveyed key by key; every one has exactly the required keys and only the optional keys above | Verified as they are | **Same verdict for every record.** The implementation proves this by re-running verification on all 88 and comparing outcomes. |
+| **Malformed and accepted by the former checker:** flags of any shape (checked only for their message); omissions with no `kind` or an unknown one; passages with no `treatment`, or no `from` while not `bridging`; an extent with no `decision`; unknown extra keys anywhere | Could PASS | **`record-shape` FAIL**, naming the fix. None of these appears in Experiment VI's records. |
+| **Malformed and rejected:** the Experiment VII `i-g` records | FAIL, with misleading effects | FAIL, with a `record-shape` diagnostic. Their committed `verification.json` files are evidence as executed and are not re-verified or rewritten. |
+
+## The separately identified evaluation
+
+After the correction is merged, a separately identified evaluation runs. It is not a continuation of Experiment VII, and Experiment VII stays frozen as executed. It differs from Experiment VII in two intentional ways, and its results report both:
+
+1. **The corrected contract:** C1–C4, the Flyman at its corrected revision.
+2. **Producer pre-delivery verification:** C5, a protocol change. Its parts:
+   - the Flyman staged into the Editor's room;
+   - the classification issued as a commission attachment, where Experiment VII's preparation never issued it to a room;
+   - the Editor's opening message carrying the command;
+   - the Editor Skill sentence, if E4 is approved.
+
+Everything else is reused byte for byte from Experiment VII's freeze:
+- the six sources;
+- the brief, agreements, forms and classification;
+- the Publisher's messages.
+
+**The run:**
+- **Skills:** the Editor and Publisher Skills at `8695f8d`, or the Editor Skill with only the E4 sentence.
+- **Pipelines:** two fresh pipelines per source, including `i-g`, with the same harness, revision limits, blind reading and fidelity review.
+- **Coordinator:** Experiment VII's, copied with only its pins, paths, staging and the self-verification record changed.
+- **Coordinator test:** its stub Editor writes the reference's own template, not the verifier's shape.
+
+**It reports, per pipeline:**
+- whether self-verification ran, how often and with what outcome;
+- the independent verification of each delivery;
+- what each Publisher return concerned.
+
+These are technical results, kept apart from the artistic ones. Two factors change at once, so no difference from Experiment VII is attributed to either alone.
+
+Experiment VII's `i-g` runs stay as evidence of the defect. They are not read blind, reviewed or counted. The evaluation's preparation is returned for Owner review before any session.
+
+## Standing work item · handoff contracts
+
+**Owner's item:** validate inter-Skill handoff contracts, not merely individual Skills. For each owning Skill, identify:
+- its deliverables;
+- the contract owner;
+- its verification capability;
+- the receiving Skill's independent acceptance.
+
+There are no scripts merely for the sake of scripts. A verification capability is added only where a contract can be checked mechanically and a producer needs it.
+
+This proposal settles one row and records the precedent. The other handoffs are for that separate work:
+- the Play to the Director;
 - the Raw Performance to the Editor;
-- the edition record to the Flyman;
-- the Flyman's result to the Publisher;
 - the Publisher's returns to the Editor.
 
-That is separate work, listed here so it is not lost.
+| Producer → receiver | Deliverable | Contract owner | Producer's verification | Receiver's independent acceptance |
+| --- | --- | --- | --- | --- |
+| Playwright → Director | Play objects | Playwright | Its object checker | To be identified |
+| Editor → Publisher | Work, edition record, editorial note | Flyman, for the record | `verify-edition`, before delivery (C5) | The Publisher's reading of the work alone, then the Coordinator's independent Flyman run |
