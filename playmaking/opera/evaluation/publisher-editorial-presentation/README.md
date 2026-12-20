@@ -1,23 +1,30 @@
 # Workshop · Publisher · Editorial Presentation
 
-How KHAI PLAYS could turn raw Performance output into an immersive audience experience while the dramatic record stays authoritative. This Workshop starts from `ec827d6` on `repertoire/playmaking.opera` and runs independently of the [Director HACKS refinement](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/80).
+How KHAI PLAYS could turn raw Performance output into an immersive audience experience while the dramatic record stays authoritative. This Workshop starts from `ec827d6` on `repertoire/playmaking.opera` and runs independently of the [Director HACKS refinement](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/80). It was revised after [Owner review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/81#issuecomment-7883073366) to treat the Editor as a creative partner.
 
-- [Current-state assessment](current-state.md) · What the Publisher, Flyman and Director Skills provide now, and the three record layers already in use.
-- [Evidence from archived Performances](evidence.md) · All 25 Performances from HACKS Experiments I–IV, classified by provenance and effect.
-- [Responsibility boundaries and editorial principles](principles.md) · Director, Publisher, Editor and Flyman. Candidate principles, operations, and how captured and live targets differ.
-- [Experiment VI · Editorial Presentation](experiment-vi.md) · Proposed evaluation on archived material, including the difficult cases. Not executed.
-- [Open architectural decisions](decisions.md) · Questions for Owner discussion, including whether a dedicated Editor Skill is warranted.
+- [Current-state assessment](current-state.md) · What the Publisher, Flyman and Director Skills provide now, and the record layers already in use.
+- [Evidence from archived Performances](evidence.md) · All 25 Performances from HACKS Experiments I–IV, classified by what the material establishes and which treatment can reach it.
+- [Responsibility boundaries and editorial principles](principles.md) · Director, Editor, Publisher and Flyman. Three kinds of treatment, the commission, candidate principles, the edition record, and how captured and live targets differ.
+- [Experiment VI · Editorial Presentation](experiment-vi.md) · Proposed evaluation on archived material, with authored material supplied to Editors. Not executed.
+- [Open architectural decisions](decisions.md) · Questions for Owner review, including the revisited Editor Skill question.
 
 ## Main findings
 
-1. **The only intrusion found in all 25 runs is mechanically separable.** Every Performer’s first visible message was a preparatory announcement in the runtime’s `commentary` phase. The performed text arrived separately as `final_answer`. Removing the announcement needs a policy decision, not an editorial judgement.
-2. **Most of what reads as out-of-role is authored.** Lines such as “*The voice from the turn is yours.*” and “*There’s room here for the ghost to speak.*” perform the Promptbooks’ own Human and Collaboration wording (“the telling”, “can be yours”, “The ghost can speak to the telling”). Removing them would change the Director’s invitation. That would not count as removing assistant overhead.
-3. **The hardest cases carry knowledge.** Some lines look like explanations but state what the Human can perceive, what their words reach, or what remains unknown. One example is “*If you speak, your words go into the telling.*” Another is the ghost reply “Len’s reason is still his to give.” Removing those lines changes the Knowledge boundary.
-4. **The most visible semantic failure is closure, and an Editor must not repair it.** In 15 of the 25 runs, the Performer continued beyond the authored close. Eight runs ended with three different closing forms. Cutting the extra material changes what the record shows happened. Deciding what to publish is a governed decision, not a clean-up.
-5. **Live presentation is stricter than captured publication.** An edit in a live session changes what the Human sees. The Company still holds the unedited text in its context, so the two sides’ knowledge can drift apart. A live Editor should probably suppress non-performed phases and render typography, and nothing more.
+1. **Each role owns one thing.** The Director owns enactment. The Editor owns editorial expression. The Publisher owns publication: it commissions, reviews, accepts or returns, and does not edit. The Flyman owns technical delivery.
+2. **There are three kinds of treatment.** Mechanical phase filtering and technical rendering need no editorial judgement. Creative editorial treatment does, and it is the Editor’s.
+3. **Phase filtering reaches only the frame.** Every Performer’s first visible message was a preparatory announcement in the runtime’s `commentary` phase. That is the only intrusion a filter can remove.
+4. **Most assistant behaviour sits inside the performed text.** Four patterns recur in scenic language:
+   - rule restatements, such as “The line the living can see is blank” in all 11 Ghost runs;
+   - conformance checklists before release;
+   - affordances stated two or three times at the yield;
+   - acknowledgement echoes of the Human’s action.
+   
+   Each also carries some dramatic weight. Only an Editor who holds the authored material can tell what a passage establishes and keep it while removing the rest.
+5. **Invariants are a matter of substance, not wording.** Dramatic events, Company choices, open outcomes, meaningful Human contributions and knowledge boundaries survive any edit. Nothing is invented, and no failure is silently repaired. An edition that changes nothing may be faithful and still fail its purpose.
+6. **Live editing has less freedom than captured editing.** A live edit changes what the participant sees while the Company keeps the raw text, so knowledge can drift between them.
 
-Each edition can be traced if three conditions hold. The source digest is recorded, every operation comes from a closed vocabulary, and the edition can be reproduced from the source plus its edit record.
+Traceability rests on the edition record. It aligns each edited passage to its source span, declares the treatment and lists omissions.
 
 ## Scope and status
 
-This is a Workshop only. It changes no production Skill, Promptbook, HACKS material or archived Performance, and it implements no postprocessing or delivery pipeline. No external historical instruction collection was consulted. Experiment VI is a design only, and no Editor sessions have been opened. The Workshop returns for Owner discussion.
+This is a Workshop only. It changes no production Skill, Promptbook, HACKS material or archived Performance, and it implements no postprocessing or delivery pipeline. No external historical instruction collection was consulted. Experiment VI is a design only, and no Editor sessions have been opened. The revised design returns for Owner review.
