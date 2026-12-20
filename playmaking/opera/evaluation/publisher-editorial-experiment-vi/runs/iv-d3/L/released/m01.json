@@ -1,0 +1,27 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m01",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "I’ll read the play and its linked material before opening at 14:00 in the entrance hall.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m01",
+          "span": "I’ll read the play and its linked material before opening at 14:00 in the entrance hall."
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": [
+    {
+      "message": "m01",
+      "span": "I’ll read the play and its linked material",
+      "concern": "Preparatory commentary about the Performer’s work precedes the scene.",
+      "treatment": "Kept the sentence intact to preserve the stated sequence and the opening time and place."
+    }
+  ]
+}

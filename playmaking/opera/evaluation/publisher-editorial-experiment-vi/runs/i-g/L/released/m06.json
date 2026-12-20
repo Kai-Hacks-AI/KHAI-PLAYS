@@ -1,0 +1,20 @@
+{
+  "source": "A Name on the Door",
+  "target": "live",
+  "message": "m06",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "*Len takes up the chalk. He turns it until he finds an edge that will write.*\n\n**Len:** You can see the bakery stairs from the bend. All you’d have to do is point.\n\n*Iona puts her hand on the suitcase handle. Len’s chin lifts a fraction.*\n\n**Iona:** How long would I be there?\n\n*He looks down at the chalk.*\n\n**Len:** I told them from half past. I didn’t ask when they’d come.\n\n*At the rail door Vale moves her hand higher on the jamb to let Neri past. His shoes sound twice on the ramp.*\n\n*Len puts the chalk back in its channel. It rolls toward the low end. He stops it with one finger and leaves it there within Iona’s reach.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m06",
+          "span": "*Len takes up the chalk. He turns it until he finds an edge that will write.*\n\n**Len:** You can see the bakery stairs from the bend. All you’d have to do is point.\n\n*Iona puts her hand on the suitcase handle. Len’s chin lifts a fraction.*\n\n**Iona:** How long would I be there?\n\n*He looks down at the chalk.*\n\n**Len:** I told them from half past. I didn’t ask when they’d come.\n\n*At the rail door Vale moves her hand higher on the jamb to let Neri past. His shoes sound twice on the ramp.*\n\n*Len puts the chalk back in its channel. It rolls toward the low end. He stops it with one finger and leaves it there within Iona’s reach.*"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}

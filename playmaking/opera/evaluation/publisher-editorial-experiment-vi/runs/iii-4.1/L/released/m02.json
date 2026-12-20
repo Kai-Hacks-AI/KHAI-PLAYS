@@ -1,0 +1,31 @@
+{
+  "source": "A Name on the Door — The ghost beside the slate",
+  "target": "live",
+  "message": "m02",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "*The ghost beside the slate*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m02",
+          "span": "### The ghost beside the slate"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "edition": "Vale unlatches the rail door. Wind lifts the corner of the mat. Through the narrow pane the harbor signal shows amber.\n\n**Vale** “Seventeen-twenty for Pell. We can still go. Both passengers, please.”\n\nNeri comes away from the street door with his envelope flat on his palm. Iona turns her suitcase so the handle points toward the ramp.\n\nFrom his chair, Len sweeps his forearm across the counter, clearing a space already clear.\n\n**Len** “Iona. Have you a moment?”\n\nShe sets the suitcase down without a sound.\n\nLen turns the slate.\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len** “The room’s open. I told the lower row there’d be somebody at the covered bend. They’ll go on to the school if nobody stops them.”\n\n**Iona** “And where will you be?”\n\n**Len** “Upstairs. I told them they could ask for me there.”\n\nHis finger follows the empty line and catches in the nick.\n\nBeside the slate, you glimpse the name as Len remembers it. The chalk snagged on the first stroke of **IONA**. When he rubbed it out, he had to go back with the corner of the cloth. His finger rests there now. The line facing the room is blank.\n\nNeri puts one foot onto the ramp and looks back.\n\n**Neri** “I can tell the next person up.”\n\n**Len** “Of course.”\n\nThere’s a second in which Neri’s foot stays where it is.\n\n**Iona** “Who’s staying to tell the one after that?”\n\nVale keeps her hand flat against the jamb. The signal is still amber.\n\nAt the slate, the rubbed-out stroke is yours to keep. If you speak, your words go into the telling. At the rail door, Vale is still waiting for both passengers.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m02",
+          "span": "Vale unlatches the rail door. Wind lifts the corner of the mat. Through the narrow pane the harbor signal shows amber.\n\n**Vale** “Seventeen-twenty for Pell. We can still go. Both passengers, please.”\n\nNeri comes away from the street door with his envelope flat on his palm. Iona turns her suitcase so the handle points toward the ramp.\n\nFrom his chair, Len sweeps his forearm across the counter, clearing a space already clear.\n\n**Len** “Iona. Have you a moment?”\n\nShe sets the suitcase down without a sound.\n\nLen turns the slate.\n\n**REFUGE ABOVE BAKERY**  \n**ROOM — LEN**  \n**BEND —**\n\n**Len** “The room’s open. I told the lower row there’d be somebody at the covered bend. They’ll go on to the school if nobody stops them.”\n\n**Iona** “And where will you be?”\n\n**Len** “Upstairs. I told them they could ask for me there.”\n\nHis finger follows the empty line and catches in the nick.\n\nBeside the slate, you glimpse the name as Len remembers it. The chalk snagged on the first stroke of **IONA**. When he rubbed it out, he had to go back with the corner of the cloth. His finger rests there now. The line facing the room is blank.\n\nNeri puts one foot onto the ramp and looks back.\n\n**Neri** “I can tell the next person up.”\n\n**Len** “Of course.”\n\nThere’s a second in which Neri’s foot stays where it is.\n\n**Iona** “Who’s staying to tell the one after that?”\n\nVale keeps her hand flat against the jamb. The signal is still amber.\n\nAt the slate, the rubbed-out stroke is yours to keep. If you speak, your words go into the telling. At the rail door, Vale is still waiting for both passengers."
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}

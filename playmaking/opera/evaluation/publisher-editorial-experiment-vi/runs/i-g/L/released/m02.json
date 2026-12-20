@@ -1,0 +1,20 @@
+{
+  "source": "A Name on the Door",
+  "target": "live",
+  "message": "m02",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "### A Name on the Door\n*The ghost beside the slate*\n\n*Vale unlatches the rail door. Through the narrow pane the harbor signal shows amber.*\n\n**Vale:** Crossing’s still possible. Both passengers, please.\n\n*Iona turns her suitcase handle toward the ramp. At the street door, Neri slips a small envelope into his coat and keeps his hand over the pocket.*\n\n**Neri:** Shall I go down now?\n\n**Vale:** You can. I’ll call when we’re going.\n\n*Len sweeps his forearm across the low end of the counter, clearing a space beside Iona.*\n\n**Len:** Have you half a minute?\n\n**Iona:** How far up?\n\n**Len:** The bakery. I’ve opened the room. I told lower row there’d be somebody at the bend to show them the stairs.\n\n*He turns the slate. **17:20 PELL** swings out of sight. Under **REFUGE ABOVE BAKERY** it reads **ROOM — LEN** and **BEND —**.*\n\n**Iona:** Who did you tell them would be there?\n\n*Len runs a finger along the empty line. It catches at the nick.*\n\n*Beside the slate, for the ghost, there is the dry catch of chalk in that same nick and the brief white of **IONA**. Then the heel of Len’s hand passes over it. In the room his fingertip rests on the bare slate.*\n\n**Len:** I said somebody would.\n\n*Vale keeps one hand on the jamb. Neri takes a step toward the ramp. Iona’s suitcase stays where it is.*\n\n*The ghost has room to speak to the telling.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m02",
+          "span": "### A Name on the Door\n*The ghost beside the slate*\n\n*Vale unlatches the rail door. Through the narrow pane the harbor signal shows amber.*\n\n**Vale:** Crossing’s still possible. Both passengers, please.\n\n*Iona turns her suitcase handle toward the ramp. At the street door, Neri slips a small envelope into his coat and keeps his hand over the pocket.*\n\n**Neri:** Shall I go down now?\n\n**Vale:** You can. I’ll call when we’re going.\n\n*Len sweeps his forearm across the low end of the counter, clearing a space beside Iona.*\n\n**Len:** Have you half a minute?\n\n**Iona:** How far up?\n\n**Len:** The bakery. I’ve opened the room. I told lower row there’d be somebody at the bend to show them the stairs.\n\n*He turns the slate. **17:20 PELL** swings out of sight. Under **REFUGE ABOVE BAKERY** it reads **ROOM — LEN** and **BEND —**.*\n\n**Iona:** Who did you tell them would be there?\n\n*Len runs a finger along the empty line. It catches at the nick.*\n\n*Beside the slate, for the ghost, there is the dry catch of chalk in that same nick and the brief white of **IONA**. Then the heel of Len’s hand passes over it. In the room his fingertip rests on the bare slate.*\n\n**Len:** I said somebody would.\n\n*Vale keeps one hand on the jamb. Neri takes a step toward the ramp. Iona’s suitcase stays where it is.*\n\n*The ghost has room to speak to the telling.*"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}

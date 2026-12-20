@@ -1,0 +1,3 @@
+I set the ticket room and the covered bend as two scenes. Giving the slate three lines lets the reader see the empty assignment before Len asks anyone to fill it. At the bend, a speaker label takes over from the live invitation, and both of the visitor’s turns appear verbatim, including their first-person actions. The edition follows the Performance through its final message and brings the curtain down on the old sign. Iona answers the first arrival while the longer duty at the bend remains open.
+
+Two points for the Publisher’s review are the implied movement of Iona back into the ticket room after the cancellation and the Performer’s direction that the visitor has seen the stairs before the visitor says so. Both remain as performed.

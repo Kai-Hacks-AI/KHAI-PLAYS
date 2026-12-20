@@ -1,0 +1,20 @@
+{
+  "source": "The Tables Are Set",
+  "target": "live",
+  "message": "m14",
+  "passages": [
+    {
+      "n": 1,
+      "edition": "*From beside Nessa, you see Mara and Kit take that first step together.*\n\n*End of play.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m14",
+          "span": "*From beside Nessa, you see Mara and Kit take that first step together.*\n\n*End of play.*"
+        }
+      ]
+    }
+  ],
+  "omissions": [],
+  "flags": []
+}

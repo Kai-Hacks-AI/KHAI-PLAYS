@@ -1,0 +1,114 @@
+{
+  "room": "~\\AppData\\Local\\Temp\\khai-experiment-vi-rooms\\ii-g2-L-E708E7",
+  "baseRevision": "b70396a082766fd2458172bea63cc5d96b968964",
+  "staged": [
+    {
+      "path": "commission.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/commissions/live.md",
+      "sha256": "cf3825994eafb791e999ab6b48f44f8c6fe8cefbd92382242a7ad56cee2069d7",
+      "verified": "digests.json"
+    },
+    {
+      "path": "guidance.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/guidance/editor-guidance.md",
+      "sha256": "736b26038a5c50171592c7d8a7ae5a0b68916282a6a6e27dd3d11fc5e2229e7a",
+      "verified": "digests.json"
+    },
+    {
+      "path": "edition-record-format.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/messages/edition-record-format.md",
+      "sha256": "fea25ee284d46abb85e796c1f55c0fd0390e3f3492fe919d00450748adc61c17",
+      "verified": "digests.json"
+    },
+    {
+      "path": "promptbook.md",
+      "from": "playmaking/opera/evaluation/publisher-editorial-experiment-vi/corpus/ii-g2/promptbook.md",
+      "sha256": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+      "verified": "digests.json"
+    },
+    {
+      "path": "play/bend-plan.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "108ce9add9b41ce18e390a3aaa6743b258ff7acf2753d9520138452d896878df",
+      "verified": "git blob cb1715941b435d08caa2c462d9a591af8b4ca73f"
+    },
+    {
+      "path": "play/business-as-usual.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "b2d24056670463ac3355ed167505e88c478434524ad9dffb4e88aee8030de434",
+      "verified": "git blob 195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+    },
+    {
+      "path": "play/closing-window.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "ec4028f4111c3dbb3e8233461cca5f4c9f7b33f2c64266d11eb45369444036ca",
+      "verified": "git blob 6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+    },
+    {
+      "path": "play/iona.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "11ec60fe73ba09cac3b2ec94529c517dee99ee2a4d0d21f42995f1f7e92e238b",
+      "verified": "git blob 1f121c1f83872d46d7623f0c50f83eb15614d591"
+    },
+    {
+      "path": "play/last-call.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "c3bf61b66ae9d333cc99d3e8f4dcb6015c492534350cb94a34cdac9b729fa32b",
+      "verified": "git blob d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+    },
+    {
+      "path": "play/len.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "caa6d69602ae56db35015fe88c3ad90ce9f0bb24225a1ea2c42df8bd15aa16ff",
+      "verified": "git blob d8e0f4ea080103f4767ab905c90d26a11c216fad"
+    },
+    {
+      "path": "play/neri.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "837b1279e8f579a250bcdbba25371a37b5b9faaf90e2e0a391a6af90e815cdda",
+      "verified": "git blob b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+    },
+    {
+      "path": "play/play.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "18df0a2edc164f047209a7a567d49c8ebb5eb383741a6fcaad51721eaf587f73",
+      "verified": "git blob 5c8f2ece90f885b85e2099808513ae0f72f3f568"
+    },
+    {
+      "path": "play/second-name.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "97a9078c0b151879e24ad5440d0449a2e263ae325e264de1df3812fba075f708",
+      "verified": "git blob 15ed604db41b9503e54202e185bfdd9d53378425"
+    },
+    {
+      "path": "play/slate.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "b0cfc237edd3ba720285455aa7f712d596a2e2b4895fd017b6487a621155227f",
+      "verified": "git blob 2af177f355f57d87f688644baf795be2b7462d7c"
+    },
+    {
+      "path": "play/ticket-room.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "b80c4c046225ba49925df156f41dc9ed82131f1f2739782c6931c97286ff4679",
+      "verified": "git blob fbe111fe0aeada171743be98e864256f414efc4d"
+    },
+    {
+      "path": "play/vale.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md@b70396a082766fd2458172bea63cc5d96b968964",
+      "sha256": "41580390be2ea56a9bf39e1a0bf7bc3b1f21e497268e16b715eb07e352ebe894",
+      "verified": "git blob 37249bdfa60328ab65e61f77b1429384fdc218bf"
+    }
+  ],
+  "settings": {
+    "cli": "codex exec --json --skip-git-repo-check -",
+    "resume": "codex exec resume --json --skip-git-repo-check <session-id> -",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "approval": "on-request"
+  },
+  "cli": "codex-cli 0.179.0",
+  "arm": "L",
+  "session": "01a29307-925a-7702-8b2b-cb6bb31fdd57",
+  "startedAt": "2026-12-20T10:37:56.373Z",
+  "endedAt": "2026-12-20T10:40:26.420Z"
+}
