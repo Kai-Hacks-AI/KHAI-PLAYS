@@ -82,7 +82,7 @@ test('every source: classification, mechanical rendering, captured and live veri
         const cut: CapturedRecord = { ...structuredClone(record), extent: { decision: 'ends at the authored close', excluded: tail.map(message => ({ message })) } };
         cut.passages = cut.passages!.filter(p => !tail.includes(p.from[0].message));
         assert.equal(status(checkCaptured(source, plan, rejoin(cut), cut), after.message), 'FAIL-excluded-without-flag');
-        cut.flags = [{ message: after.message, span: text }];
+        cut.flags = [{ message: after.message, span: text, concern: 'dramatic Human turn excluded by the extent' }];
         assert.ok(ok(checkCaptured(source, plan, rejoin(cut), cut)), 'flagged extent passes');
 
         const omitted = structuredClone(record);
