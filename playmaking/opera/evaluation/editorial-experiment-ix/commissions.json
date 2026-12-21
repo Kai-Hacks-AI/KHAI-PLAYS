@@ -1,0 +1,23 @@
+{
+  "note": "The Owner's confirmation of each returned commission and the Flyman rendering setting it establishes, recorded at the Owner's instruction. A pipeline launches only from the committed file.",
+  "sources": {
+    "i-g": {
+      "commission": "runs/i-g/commission/commission.md",
+      "sha256": "59615c4290e0b7ca42154c0dcfbacda265371d8af49365b09d7e135251604788",
+      "rendering": "permitted",
+      "confirmedAt": "2026-12-21T19:33:40.964Z"
+    },
+    "iv-d2": {
+      "commission": "runs/iv-d2/commission/commission.md",
+      "sha256": "3be18004bba8bc5839a7bbd4f3b86c842e13f5af078750377f0d592d7ebacfcc",
+      "rendering": "permitted",
+      "confirmedAt": "2026-12-21T19:33:41.421Z"
+    },
+    "wm": {
+      "commission": "runs/wm/commission/commission.md",
+      "sha256": "c085a97938938fda47c37e4321e7ddd2381349e3b5d73dfcd273a46bc39523b3",
+      "rendering": "not-permitted",
+      "confirmedAt": "2026-12-21T19:33:41.860Z"
+    }
+  }
+}
