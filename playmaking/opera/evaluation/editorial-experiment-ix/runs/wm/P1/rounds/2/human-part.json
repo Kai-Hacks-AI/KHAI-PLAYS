@@ -1,0 +1,148 @@
+{
+  "readable": true,
+  "note": "Mechanical: quoted runs of each Human message, and the treatment and declared speech of every passage citing it. Not a judgement.",
+  "turns": [
+    {
+      "message": "m02",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 3,
+          "treatment": "kept",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m04",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 5,
+          "treatment": "kept",
+          "speech": [
+            "Is anyone in there?"
+          ]
+        }
+      ]
+    },
+    {
+      "message": "m06",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 7,
+          "treatment": "kept",
+          "speech": [
+            "We haven't decided yet. Where would you suggest we meet?"
+          ]
+        }
+      ]
+    },
+    {
+      "message": "m08",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 9,
+          "treatment": "kept",
+          "speech": [
+            "Is there a reason you all prefer the red route?"
+          ]
+        }
+      ]
+    },
+    {
+      "message": "m10",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 11,
+          "treatment": "kept",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m12",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 13,
+          "treatment": "kept",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m14",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [
+        "Will someone be here tomorrow who knows how to use it?"
+      ],
+      "citing": [
+        {
+          "passage": 15,
+          "treatment": "kept",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m16",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [
+        "Isn't there someone learning to take over from you? Perhaps they could show us."
+      ],
+      "citing": [
+        {
+          "passage": 17,
+          "treatment": "kept",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m18",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [
+        "Please do."
+      ],
+      "citing": [
+        {
+          "passage": 19,
+          "treatment": "kept",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m20",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 21,
+          "treatment": "kept",
+          "speech": []
+        }
+      ]
+    }
+  ]
+}

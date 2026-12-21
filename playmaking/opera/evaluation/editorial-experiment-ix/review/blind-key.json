@@ -1,0 +1,21 @@
+{
+  "labels": {
+    "U": {
+      "source": "iv-d2",
+      "pipeline": "P1"
+    },
+    "V": {
+      "source": "i-g",
+      "pipeline": "P1"
+    },
+    "W": {
+      "source": "wm",
+      "pipeline": "P1"
+    },
+    "X": {
+      "source": "i-g",
+      "pipeline": "P2"
+    }
+  },
+  "missing": []
+}

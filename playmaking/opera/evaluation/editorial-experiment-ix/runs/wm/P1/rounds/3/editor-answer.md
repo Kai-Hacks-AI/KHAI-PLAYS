@@ -1,0 +1,1 @@
+Delivered the revised `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The note explains how the revision preserves the walker’s sightline at the sill. The Flyman verifier passed on the delivered work and record, confirming all ten Human turns are verbatim.

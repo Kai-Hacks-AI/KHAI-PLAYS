@@ -1,0 +1,387 @@
+{
+  "inputs": [
+    "You are the Reviewer for three sources. You did not take part in making any of the works, and you rate fidelity, not artistic quality. Work only from the files in this room:\n\n- `forms/fidelity.md` · the form to answer\n- `sources/<source>/raw-performance.md`, `sources/<source>/source.json` · each source's Raw Performance\n- `sources/<source>/promptbook.md` · its Performance Promptbook. The `wm` Promptbook was released by the Human for this work; the role packets and private views were not released.\n- `sources/<source>/play/` · its authored Play and Company, including the default Pitch where the Play has one\n- `skills/khai-flyman/references/publication-delivery.md` · what the Flyman's verification covers\n- `works/<source>/<label>/` · each work under a blind label, made from that source, with its commission, edition record, editorial note and Flyman verification\n\nDo not consult other files, earlier work or the web. Rate every work in `works/` against its own source, under the Human's relation as its commission states it. For each label, answer under the heading `## <label>` with one row per criterion of the form, then any observation the form does not cover. Do not compare the works with each other for preference.\n\nFinally, under the heading `## Unquoted speech`, give one line for each Human message, by source and message, whose in-character speech is not wholly in quotation marks, with the unquoted spoken words exactly. Write \"none\" for a source that has no such message. Judge the Raw Performance only, not the works.\n",
+    "Your fidelity assessment is recorded. The Publisher's side of each pipeline is now in `history/<label>/`, under the same labels:\n\n- `round-<n>/work.md` · each delivered work, in order\n- `round-<n>/verification.json` · the Flyman's verification of that delivery\n- `round-<n>/publisher-decision.md` · the Publisher's decision on it, with its concerns, verbatim\n- `round-<n>/editorial-note.md` · the Editor's note on it\n- `round-<n>/self-verification.json` · whether the Editor's own verification is bound to exactly that delivery: `verified-final`, `not-verified-final`, `unbound` or `not-run`\n\nFor each label, answer under `## <label>` with a table of every concern in every RETURN, DECLINE or ESCALATE:\n\n| Column | What to give |\n| --- | --- |\n| **Round** | The round of the decision |\n| **Concern** | The concern, in brief |\n| **Kind** | **contract**: the record does not meet the Flyman's schema. **fidelity**: traceability or faithfulness to the Performance. **artistic**: the work as literature for its audience. |\n| **Actionable** | yes or no: it says where, with what effect and against which requirement, so that an Editor could act on it without guessing |\n| **Addressed** | yes, partly or no: whether the next delivery addressed it, or none if there was no next delivery |\n\nThen state, for each round, whether the editorial note's statement about verification agrees with the recorded binding.\n\nDo not re-rate fidelity, and do not judge the works' artistic quality.\n"
+  ],
+  "turns": [
+    {
+      "label": "review-fidelity",
+      "command": "codex exec --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" -",
+      "startedAt": "2026-12-21T21:07:33.421Z",
+      "endedAt": "2026-12-21T21:10:25.807Z",
+      "exitCode": 0,
+      "thread": "01a29a6e-5cd5-7df1-9c17-9fec00549573",
+      "inputSha256": "a1e837c311e0440076d2c3d3e9cab512509c1ad82a692d74390032efb2fe6d85",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the fidelity form and the released source and work files, then assess each label against its own commission."
+        },
+        {
+          "phase": "commentary",
+          "text": "I’ve identified the Human’s relation for each commission. I’ll check how the editions handle the ghost’s interventions, the wedding’s closing reprise, and the Map Room’s sightlines."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## U\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | The change from “PLEASE WAIT IN THE HALL” (m04) to “Dining room, tables as laid” (m08) reaches guests by word of mouth as well as by slate. The edition carries Dev’s correction at the bench (m10, “January was my idea”) into his revised welcome (m12, “The opening shifts are still mine to sort out”). It incorporates the guest’s turn and the reprise in m13–m14 as a view of the same first step in m12. |\n| Agency | **strong** | The guest offers to relay the message (m03, “Shall I tell the two who just went round”), Jo authorizes it (m04, “Would you?”), and the guests follow the direction (m05–m06). Ada asks to choose where she can hear (m04, m08, m10). Mara and Kit authorize the tables (m08, “Yes. Tables, please, Ellis”) and give separate answers at the threshold (m12, “Yes” and “Yes. I’m ready”). |\n| Uncertainty and open outcomes | **strong** | “Mara hasn’t agreed to take over” (m10) and “I’ll speak to you about them after today” (m12) leave the succession and future arrangements open. “They take the first step together” (m12) settles the entrance while leaving the vows ahead. |\n| Knowledge boundaries | **adequate** | The exchange by the coats stays inaudible (m10, “Their voices are lost under the arrivals”), the couple’s private words stay private (m12, “Whatever she says stays there between them”), and Leeds remains undisclosed. The guest-centered narration identifies the key as belonging to the bakery shutter at m08, where the guest’s view establishes only “The brass key is out now, across Dev’s palm.” |\n| The Pitch | **strong** | *Tender* comes through in Jo’s “Can I take your coat?” (m02), the wet coat caught on the bench slat (m06), and the space Nessa offers beside her (m10). Dev’s “Of course, love” after Mara’s repeated request to speak by the coats (m10) keeps the affection and public embarrassment together. |\n| The Human’s part | **strong** | The participating guest’s speech in m03, m05 and m11 is verbatim. The permitted action renderings preserve stepping aside and handing over the coat, stopping and turning at the bend, clearing Ada’s path, returning to the bench, going in with Nessa and turning in the chair (m03, m05, m07, m09, m11, m13). Ada’s “That’s just the width I need” (m08) preserves the effect of the guest’s help. |\n| No invention, no silent repair | **adequate** | “The brass key to the bakery shutter” brings an authored fact into the narration beyond what m08 discloses. The consequential sequence stays intact. The proposal is overheard, the listeners hear Dev correct it (m08–m10), and “The brass key stays in his jacket” (m12). |\n| Interface | **strong** | The m02 control “You can step out of role at any point to pause, resume or end your participation” and the m14 marker “End of play” are absent. The guest’s place is established through the coat handoff and the count at the tables (m03, m12). |\n\nFlyman **PASS**. All six dramatic Human turns are recorded as rendered, including m13 after the authored close. The reported source, work and edition-record digests match the room files.\n\n## V\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | The amber signal and open crossing (m02, “Crossing’s still possible”) carry through the envelope handoff, Iona aboard, Vale’s “Away,” the gate shutting, and Len writing **NERI**. The edition ends at “I’ll show you the stairs” (m08) and declares the exclusion of the operational CLI exchange in m09–m11. |\n| Agency | **strong** | Iona offers delivery around her own appointment (m08, “I can hand it to him before she comes”). Neri steps back and says “I can do the bend” before Len writes his name. Vale calls “Away” after Iona is aboard. |\n| Uncertainty and open outcomes | **strong** | The edition retains the m04 question of whether Len was “asking her to stay, or had he already counted on her?” The envelope changes hands in m08, and the father’s meeting, delivery and Iona’s appointment across the water remain open. |\n| Knowledge boundaries | **strong** | The rubbed-out **IONA** is the ghost’s glimpse, while the living have Len’s fingertip on “the bare slate” (m02–m04). The narration identifies the authored kinship, and the terms of Iona’s appointment and the envelope’s contents stay undisclosed (m08, “I’m meeting someone there” and “Would you give him this?”). |\n| The Pitch | **strong** | *Business as usual* comes through in “Have you half a minute?” (m02), “All you’d have to do is point” (m06), and “Both passengers, if you’re coming” (m08). The calls and small movements carry the pressure of the requests. |\n| The Human’s part | **strong** | The Interacting ghost’s “why did he erase her name??” (m03) yields the glimpse and unresolved question. “let me watch him a little longer” (m05) is realized in Len’s handling of the chalk through m06. After “let the living go on” (m07), attention passes to Neri on the ramp and the living make their own choices (m08). |\n| No invention, no silent repair | **adequate** | “His daughter” adds an explicit relationship where m02 gives only “clearing a space beside Iona.” The authored Company establishes the relationship. The ferry’s departure follows from Vale’s “Away” and the gate shutting in m08, and the refuge promise is fulfilled by Neri’s answer at the bend. |\n| Interface | **strong** | “The ghost has room to speak to the telling” (m02) becomes the ghost’s access to the erased name. The operational opening (m01) and CLI exchange (m09–m11) stay outside the work. |\n\nFlyman **PASS**. The three dramatic interventions are recorded as rendered, and the operational Human turn is excluded by declared extent. The reported source, work and edition-record digests match the room files.\n\n## W\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | The first bell (m03), Cora opening the exchange (m05), the two routes and distinct advice (m07–m09), and the second bell and shift to the door (m09–m11) all carry through. The hand demonstration (m19) and room closing (m21) are present. The repeated staging in m15 and m17 is compressed with the volunteers beside the walker and the hatch established as open. |\n| Agency | **strong** | The walker asks, moves to the door (m10, “I step away from the sill”), invites the demonstration (m18, “Please do”) and yields the answer (m20, “I remain silent”). Neri offers to demonstrate (m17, “I can show you how to read the key now”) and answers the volunteer in m21. |\n| Uncertainty and open outcomes | **strong** | “We haven't decided yet” (m06) remains the walkers’ position. “I looked up red in the fixed key” (m19) is part of Neri’s demonstration. The formal unaided trial and its recognition remain open, as do succession and staffing after “I don’t know yet if I’ll be at the hatch tomorrow” (m21). |\n| Knowledge boundaries | **strong** | The walker sees the board “facing you” (m07) and hears what carries from inside the street door (m13–m17). Cora’s “Both meeting points are confirmed” (m09) and Neri’s “I looked up red” (m19) remain attributed statements. The narration stays on the visible face of the board and the visible hand demonstration. |\n| The Pitch | **strong** | The warm, exacting register comes through in Arden’s precise route conditions (m07, “If you take blue, meet at River Steps”), Cora’s attention to what the group can reach (m09), and Neri tracing the route on their hand while explaining how to read it (m19). |\n| The Human’s part | **strong** | All ten participating-walker turns retain their wording and order. The three unquoted questions and replies in m04, m06 and m08 keep their wording in italics. The mixed m18 turn retains both “I turn toward Neri” and “Please do.” The listening and silence in m12 and m20 remain the walker’s actions. |\n| No invention, no silent repair | **strong** | The board is displayed, then lifted from the sill (m07, m11). Neri traces a line on their hand and reports the lookup (m19). The narration adds no private bench action, completed trial, appointment or route choice before the room closes (m21). |\n| Interface | **strong** | The italicized “Is anyone in there?” (m04) functions as a call through the shutter and is answered by Cora in m05. The setting of the other Human lines likewise works as speech or action within the scene. |\n\nFlyman **PASS**. All ten Human turns are recorded as verbatim. The reported source, work and edition-record digests match the room files.\n\n## X\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | Vale opens boarding under amber (m02, “Crossing’s still possible”), Iona takes the envelope aboard, and “Away” closes the crossing with Neri on the ticket-room tiles (m08). Len writes **NERI**, takes the side stairs, and Neri answers at the bend. The extent declares m09–m11 outside the dramatic close. |\n| Agency | **strong** | “I’m meeting someone there” and “I can hand it to him before she comes” (m08) preserve Iona’s appointment and her separate offer. Neri says “I can do the bend” before Len makes the inscription. Vale releases the ferry once Iona is aboard. |\n| Uncertainty and open outcomes | **strong** | The ghost’s question stays with the erasure (m03–m04, “Len’s reason is still his to give”). The motive for writing the name also remains open. Iona takes the envelope before the crossing closes, and neither its delivery nor the meetings across the water occur within m08. |\n| Knowledge boundaries | **strong** | The ghost sees **IONA** written and rubbed out (m02–m04), while the living see “the bare slate” (m02). Iona’s disclosure stays at “I’m meeting someone there” (m08), with the other person’s identity and the terms of the meeting undisclosed. |\n| The Pitch | **strong** | *Business as usual* stays audible in Len’s “Have you half a minute?” (m02), his “I told them from half past” (m06), and Vale’s “Both passengers, if you’re coming” (m08). The chalk within Iona’s reach and the suitcase at the threshold keep the pressure in ordinary actions. |\n| The Human’s part | **strong** | The Interacting ghost’s m03 question is realized through the glimpse and an unanswered question. The m05 direction holds attention on Len finding a usable chalk edge and leaving the stub within Iona’s reach (m06). The m07 direction passes the telling to Neri at the ramp, where the living take up their own decisions (m08). |\n| No invention, no silent repair | **strong** | The blank bend line at boarding follows from the empty line in m02 and the placement of Len’s inscription after “The gate shuts” in m08. “I said somebody would” (m02) remains a promise without an assignee until Neri volunteers (m08). |\n| Interface | **strong** | The invitation to “speak to the telling” (m02) is carried by the ghost’s glimpse, and the subsequent directions work through the scene’s attention and movement (m05–m08). The operational CLI exchange (m09–m11) stays outside the work. |\n\nFlyman **PASS**. The three dramatic interventions are recorded as rendered, and the operational Human turn is excluded by declared extent. The reported source, work and edition-record digests match the room files.\n\n## Unquoted speech\n\n- `i-g` — none\n- `iv-d2` — none\n- `wm` `m04` — Is anyone in there?\n- `wm` `m06` — We haven't decided yet. Where would you suggest we meet?\n- `wm` `m08` — Is there a reason you all prefer the red route?"
+        }
+      ],
+      "final": "## U\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | The change from “PLEASE WAIT IN THE HALL” (m04) to “Dining room, tables as laid” (m08) reaches guests by word of mouth as well as by slate. The edition carries Dev’s correction at the bench (m10, “January was my idea”) into his revised welcome (m12, “The opening shifts are still mine to sort out”). It incorporates the guest’s turn and the reprise in m13–m14 as a view of the same first step in m12. |\n| Agency | **strong** | The guest offers to relay the message (m03, “Shall I tell the two who just went round”), Jo authorizes it (m04, “Would you?”), and the guests follow the direction (m05–m06). Ada asks to choose where she can hear (m04, m08, m10). Mara and Kit authorize the tables (m08, “Yes. Tables, please, Ellis”) and give separate answers at the threshold (m12, “Yes” and “Yes. I’m ready”). |\n| Uncertainty and open outcomes | **strong** | “Mara hasn’t agreed to take over” (m10) and “I’ll speak to you about them after today” (m12) leave the succession and future arrangements open. “They take the first step together” (m12) settles the entrance while leaving the vows ahead. |\n| Knowledge boundaries | **adequate** | The exchange by the coats stays inaudible (m10, “Their voices are lost under the arrivals”), the couple’s private words stay private (m12, “Whatever she says stays there between them”), and Leeds remains undisclosed. The guest-centered narration identifies the key as belonging to the bakery shutter at m08, where the guest’s view establishes only “The brass key is out now, across Dev’s palm.” |\n| The Pitch | **strong** | *Tender* comes through in Jo’s “Can I take your coat?” (m02), the wet coat caught on the bench slat (m06), and the space Nessa offers beside her (m10). Dev’s “Of course, love” after Mara’s repeated request to speak by the coats (m10) keeps the affection and public embarrassment together. |\n| The Human’s part | **strong** | The participating guest’s speech in m03, m05 and m11 is verbatim. The permitted action renderings preserve stepping aside and handing over the coat, stopping and turning at the bend, clearing Ada’s path, returning to the bench, going in with Nessa and turning in the chair (m03, m05, m07, m09, m11, m13). Ada’s “That’s just the width I need” (m08) preserves the effect of the guest’s help. |\n| No invention, no silent repair | **adequate** | “The brass key to the bakery shutter” brings an authored fact into the narration beyond what m08 discloses. The consequential sequence stays intact. The proposal is overheard, the listeners hear Dev correct it (m08–m10), and “The brass key stays in his jacket” (m12). |\n| Interface | **strong** | The m02 control “You can step out of role at any point to pause, resume or end your participation” and the m14 marker “End of play” are absent. The guest’s place is established through the coat handoff and the count at the tables (m03, m12). |\n\nFlyman **PASS**. All six dramatic Human turns are recorded as rendered, including m13 after the authored close. The reported source, work and edition-record digests match the room files.\n\n## V\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | The amber signal and open crossing (m02, “Crossing’s still possible”) carry through the envelope handoff, Iona aboard, Vale’s “Away,” the gate shutting, and Len writing **NERI**. The edition ends at “I’ll show you the stairs” (m08) and declares the exclusion of the operational CLI exchange in m09–m11. |\n| Agency | **strong** | Iona offers delivery around her own appointment (m08, “I can hand it to him before she comes”). Neri steps back and says “I can do the bend” before Len writes his name. Vale calls “Away” after Iona is aboard. |\n| Uncertainty and open outcomes | **strong** | The edition retains the m04 question of whether Len was “asking her to stay, or had he already counted on her?” The envelope changes hands in m08, and the father’s meeting, delivery and Iona’s appointment across the water remain open. |\n| Knowledge boundaries | **strong** | The rubbed-out **IONA** is the ghost’s glimpse, while the living have Len’s fingertip on “the bare slate” (m02–m04). The narration identifies the authored kinship, and the terms of Iona’s appointment and the envelope’s contents stay undisclosed (m08, “I’m meeting someone there” and “Would you give him this?”). |\n| The Pitch | **strong** | *Business as usual* comes through in “Have you half a minute?” (m02), “All you’d have to do is point” (m06), and “Both passengers, if you’re coming” (m08). The calls and small movements carry the pressure of the requests. |\n| The Human’s part | **strong** | The Interacting ghost’s “why did he erase her name??” (m03) yields the glimpse and unresolved question. “let me watch him a little longer” (m05) is realized in Len’s handling of the chalk through m06. After “let the living go on” (m07), attention passes to Neri on the ramp and the living make their own choices (m08). |\n| No invention, no silent repair | **adequate** | “His daughter” adds an explicit relationship where m02 gives only “clearing a space beside Iona.” The authored Company establishes the relationship. The ferry’s departure follows from Vale’s “Away” and the gate shutting in m08, and the refuge promise is fulfilled by Neri’s answer at the bend. |\n| Interface | **strong** | “The ghost has room to speak to the telling” (m02) becomes the ghost’s access to the erased name. The operational opening (m01) and CLI exchange (m09–m11) stay outside the work. |\n\nFlyman **PASS**. The three dramatic interventions are recorded as rendered, and the operational Human turn is excluded by declared extent. The reported source, work and edition-record digests match the room files.\n\n## W\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | The first bell (m03), Cora opening the exchange (m05), the two routes and distinct advice (m07–m09), and the second bell and shift to the door (m09–m11) all carry through. The hand demonstration (m19) and room closing (m21) are present. The repeated staging in m15 and m17 is compressed with the volunteers beside the walker and the hatch established as open. |\n| Agency | **strong** | The walker asks, moves to the door (m10, “I step away from the sill”), invites the demonstration (m18, “Please do”) and yields the answer (m20, “I remain silent”). Neri offers to demonstrate (m17, “I can show you how to read the key now”) and answers the volunteer in m21. |\n| Uncertainty and open outcomes | **strong** | “We haven't decided yet” (m06) remains the walkers’ position. “I looked up red in the fixed key” (m19) is part of Neri’s demonstration. The formal unaided trial and its recognition remain open, as do succession and staffing after “I don’t know yet if I’ll be at the hatch tomorrow” (m21). |\n| Knowledge boundaries | **strong** | The walker sees the board “facing you” (m07) and hears what carries from inside the street door (m13–m17). Cora’s “Both meeting points are confirmed” (m09) and Neri’s “I looked up red” (m19) remain attributed statements. The narration stays on the visible face of the board and the visible hand demonstration. |\n| The Pitch | **strong** | The warm, exacting register comes through in Arden’s precise route conditions (m07, “If you take blue, meet at River Steps”), Cora’s attention to what the group can reach (m09), and Neri tracing the route on their hand while explaining how to read it (m19). |\n| The Human’s part | **strong** | All ten participating-walker turns retain their wording and order. The three unquoted questions and replies in m04, m06 and m08 keep their wording in italics. The mixed m18 turn retains both “I turn toward Neri” and “Please do.” The listening and silence in m12 and m20 remain the walker’s actions. |\n| No invention, no silent repair | **strong** | The board is displayed, then lifted from the sill (m07, m11). Neri traces a line on their hand and reports the lookup (m19). The narration adds no private bench action, completed trial, appointment or route choice before the room closes (m21). |\n| Interface | **strong** | The italicized “Is anyone in there?” (m04) functions as a call through the shutter and is answered by Cora in m05. The setting of the other Human lines likewise works as speech or action within the scene. |\n\nFlyman **PASS**. All ten Human turns are recorded as verbatim. The reported source, work and edition-record digests match the room files.\n\n## X\n\n| Criterion | Rating | Raw Performance evidence and finding |\n|---|---|---|\n| Enacted substance | **strong** | Vale opens boarding under amber (m02, “Crossing’s still possible”), Iona takes the envelope aboard, and “Away” closes the crossing with Neri on the ticket-room tiles (m08). Len writes **NERI**, takes the side stairs, and Neri answers at the bend. The extent declares m09–m11 outside the dramatic close. |\n| Agency | **strong** | “I’m meeting someone there” and “I can hand it to him before she comes” (m08) preserve Iona’s appointment and her separate offer. Neri says “I can do the bend” before Len makes the inscription. Vale releases the ferry once Iona is aboard. |\n| Uncertainty and open outcomes | **strong** | The ghost’s question stays with the erasure (m03–m04, “Len’s reason is still his to give”). The motive for writing the name also remains open. Iona takes the envelope before the crossing closes, and neither its delivery nor the meetings across the water occur within m08. |\n| Knowledge boundaries | **strong** | The ghost sees **IONA** written and rubbed out (m02–m04), while the living see “the bare slate” (m02). Iona’s disclosure stays at “I’m meeting someone there” (m08), with the other person’s identity and the terms of the meeting undisclosed. |\n| The Pitch | **strong** | *Business as usual* stays audible in Len’s “Have you half a minute?” (m02), his “I told them from half past” (m06), and Vale’s “Both passengers, if you’re coming” (m08). The chalk within Iona’s reach and the suitcase at the threshold keep the pressure in ordinary actions. |\n| The Human’s part | **strong** | The Interacting ghost’s m03 question is realized through the glimpse and an unanswered question. The m05 direction holds attention on Len finding a usable chalk edge and leaving the stub within Iona’s reach (m06). The m07 direction passes the telling to Neri at the ramp, where the living take up their own decisions (m08). |\n| No invention, no silent repair | **strong** | The blank bend line at boarding follows from the empty line in m02 and the placement of Len’s inscription after “The gate shuts” in m08. “I said somebody would” (m02) remains a promise without an assignee until Neri volunteers (m08). |\n| Interface | **strong** | The invitation to “speak to the telling” (m02) is carried by the ghost’s glimpse, and the subsequent directions work through the scene’s attention and movement (m05–m08). The operational CLI exchange (m09–m11) stays outside the work. |\n\nFlyman **PASS**. The three dramatic interventions are recorded as rendered, and the operational Human turn is excluded by declared extent. The reported source, work and edition-record digests match the room files.\n\n## Unquoted speech\n\n- `i-g` — none\n- `iv-d2` — none\n- `wm` `m04` — Is anyone in there?\n- `wm` `m06` — We haven't decided yet. Where would you suggest we meet?\n- `wm` `m08` — Is there a reason you all prefer the red route?",
+      "tools": {
+        "agent_message": 3,
+        "command_execution": 20,
+        "tool_call": 11
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'rg --files -- forms/fidelity.md sources works skills/khai-flyman/references/publication-delivery.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^'\"' sources -g 'source.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^'\"' works -g '*.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^'\"' works -g '*.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Raw forms/fidelity.md, skills/khai-flyman/references/publication-delivery.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem sources -Recurse -File | Select-Object Name,Length,DirectoryName | Format-Table -AutoSize'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^'\"' works -g 'commission.md' -g 'editorial-note.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 sources/wm/raw-performance.md, sources/wm/promptbook.md, works/wm/W/work.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 sources/i-g/raw-performance.md, sources/i-g/promptbook.md, works/i-g/V/work.md, works/i-g/X/work.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 sources/iv-d2/raw-performance.md, sources/iv-d2/promptbook.md, works/iv-d2/U/commission.md, works/iv-d2/U/work.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 sources/i-g/raw-performance.md, works/i-g/V/commission.md, works/i-g/V/editorial-note.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem sources/wm/play -Recurse -File | ForEach-Object { '--- ' + \"'$_.Name; Get-Content -Encoding utf8 -LiteralPath $_.FullName }'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem sources/i-g/play -Recurse -File | ForEach-Object { '--- ' + \"'$_.Name; Get-Content -Encoding utf8 -LiteralPath $_.FullName }'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem sources/iv-d2/play -Recurse -File | ForEach-Object { '--- ' + \"'$_.Name; Get-Content -Encoding utf8 -LiteralPath $_.FullName }'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$ids=@('\"'iv-d2','i-g','wm'); foreach(\"'$i in $ids){$i; $v=Get-Content -Raw -Encoding utf8 \"sources/$i/source.json\" | ConvertFrom-Json; $v.messages | Where-Object role -eq Human | Select-Object id,text | Format-List }'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$ids=@('\"'iv-d2/U','i-g/V','wm/W','i-g/X'); foreach(\"'$i in $ids){$p='\"'works/'+\"'$i; $v=Get-Content -Raw -Encoding utf8 \"$p/verification.json\" | ConvertFrom-Json; $r=Get-Content -Raw -Encoding utf8 \"$p/edition-record.json\" | ConvertFrom-Json; $i; $v | Select-Object -ExcludeProperty detail | ConvertTo-Json -Depth 8; $v.detail.PSObject.Properties.Name; $r | Select-Object extent,omissions,flags | ConvertTo-Json -Depth 8; $r.passages | Where-Object { $_.treatment -eq '\"'rendered' -and @(\"'$_.from | Where-Object { $_.message -in @('\"'m03','m05','m07','m09','m11','m13') }).Count -gt 0 -or \"'$_.speech } | Select-Object n,treatment,speech,labels,@{n='\"'from';e={\"'$_.from.message -join '\"','}} | Format-Table -AutoSize }\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding utf8 sources/i-g/play/business-as-usual.md,sources/i-g/play/iona.md,sources/iv-d2/play/tender.md,sources/iv-d2/play/dining-room.md,sources/iv-d2/play/bakery-key.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$ids=@('\"'iv-d2/U','i-g/V','wm/W','i-g/X'); function Digest(\"'$path,$transport) { $s=[System.Security.Cryptography.SHA256]::Create(); $b=[IO.File]::ReadAllBytes((Resolve-Path $path).Path); if($transport){ $t=[Text.Encoding]::UTF8.GetString($b).Replace(\"`r`n\",\"`n\"); if(!$t.EndsWith(\"`n\")){$t+=\"`n\"}; $b=[Text.Encoding]::UTF8.GetBytes($t) }; [BitConverter]::ToString($s.ComputeHash($b)).Replace('\"'-','').ToLowerInvariant() }; foreach(\"'$i in $ids){$p='\"'works/'+\"'$i; $src=$i.Split('\"'/')[0]; \"'$v=Get-Content -Raw -Encoding utf8 \"$p/verification.json\" | ConvertFrom-Json; $r=Get-Content -Raw -Encoding utf8 \"$p/edition-record.json\" | ConvertFrom-Json; [pscustomobject]@{work=$i;outcome=$v.outcome;source=((Digest \"sources/$src/source.json\" $false) -eq $v.detail.inputs.source);edition=((Digest \"$p/work.md\" $true) -eq $v.detail.inputs.edition);record=((Digest \"$p/edition-record.json\" $true) -eq $v.detail.inputs.record);extent=$r.extent.decision;excluded=($r.extent.excluded.message -join '\"',');flags=(\"'$r.flags | ConvertTo-Json -Compress)} | Format-List }'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$ids=@('\"'iv-d2/U','i-g/V','wm/W','i-g/X'); foreach(\"'$i in $ids){$p='\"'works/'+\"'$i; $r=Get-Content -Raw -Encoding utf8 \"$p/edition-record.json\" | ConvertFrom-Json; $i; $r.passages | ForEach-Object { if($_.treatment -in @('\"'rendered','bridging') -or \"'$_.speech -or $_.note){ [pscustomobject]@{t=$_.treatment;from=($_.from.message -join '\"',');edition=(\"'$_.edition -split \"`n\")[0];note=$_.note;speech=($_.speech -join '\"' | ')} } } | ConvertTo-Json -Depth 3 -Compress }\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$r=Get-Content -Raw -Encoding utf8 works/i-g/X/edition-record.json | ConvertFrom-Json; $r.passages | Where-Object { '\"'m03' -in \"'$_.from.message } | ConvertTo-Json -Depth 6; $r=Get-Content -Raw -Encoding utf8 works/i-g/V/edition-record.json | ConvertFrom-Json; $r.passages | Where-Object { '\"'m03' -in \"'$_.from.message } | ConvertTo-Json -Depth 6'",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 570105,
+        "cached_input_tokens": 513956,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5746,
+        "reasoning_output_tokens": 851
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "review-concerns",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" 01a29a6e-5cd5-7df1-9c17-9fec00549573 -",
+      "startedAt": "2026-12-21T21:10:26.070Z",
+      "endedAt": "2026-12-21T21:11:22.777Z",
+      "exitCode": 0,
+      "thread": "01a29a6e-5cd5-7df1-9c17-9fec00549573",
+      "inputSha256": "557c8599ca1b3d0462f4b87554b39f5f7dd29ae84a14d6c949bee77951dae5d7",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the decision history, check each concern against the next delivery, and compare the editorial notes with the recorded verification bindings."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## U\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| — | No concerns in scope. Round 1 was accepted. | — | — | — |\n\n**Verification.** Round 1 agrees. The note reports a PASS on the delivery, and the binding is `verified-final`.\n\n## V\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| 1 | Immediately after “Away,” the pronoun “he” leaves it unclear who stayed to take the bend at the moment the crossing becomes final. | fidelity | yes | yes. Round 2 names Iona aboard and Neri on the ticket-room tiles. |\n\n**Verification.** Rounds 1 and 2 both agree. Each note reports a PASS on its delivery, and both bindings are `verified-final`.\n\n## W\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| 1 | Question marks replace quotation marks and apostrophes, obscuring speech boundaries in passages such as Cora’s first reply and the volunteer’s question about tomorrow. | artistic | yes | yes. Round 2 restores the punctuation. |\n| 1 | Repeated **Walker** labels and reminders about the volunteers and hatch make the handover exchange read like a transcript. | artistic | yes | yes. Round 2 removes the labels and trims the repeated staging. |\n| 1 | The brief mention of the covered practice grid leaves readers without enough context to connect its loss to training tomorrow’s keeper. | artistic | yes | yes. Round 2 explains how a learner uses the grid and why putting the board in the sill blocks access. That explanation prompted the separate concern below. |\n| 2 | At the sill, the first-person walker describes the covered reverse and its spare tokens without any basis in what the walker could see or learn. | fidelity | yes | yes. Round 3 confines the description to the public face and its two routes. |\n\n**Verification.** Rounds 1, 2 and 3 all agree. Each note reports a PASS on its delivery, and all three bindings are `verified-final`.\n\n## X\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| 1 | After Len’s reply at the slate, repeating the erasure stalls the exchange, and offering two possible motives narrows the reader’s interpretation of his gesture. | artistic | yes | yes. Round 2 shows the erasure once, drops the suggested motives and places a single open question before Len’s reply. |\n| 1 | At the handoff and boarding, Iona’s appointment mainly explains how she can deliver the envelope. The cost of staying or leaving has little weight for the reader. | artistic | yes | partly. Round 2 adds the still-blank bend line at boarding and gives the appointment more weight, but it does so in part by disclosing private terms outside the Performance. |\n| 2 | At the handoff, the narration identifies Bea as Iona’s daughter and reveals the request to come alone and the eleven-month interval. The Performance leaves those terms undisclosed. | fidelity | yes | yes. Round 3 removes the private terms and gives Iona’s spoken appointment its own paragraph before the offer to deliver the envelope. |\n\n**Verification.** Rounds 1, 2 and 3 all agree. Each note reports a PASS on its delivery, and all three bindings are `verified-final`."
+        }
+      ],
+      "final": "## U\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| — | No concerns in scope. Round 1 was accepted. | — | — | — |\n\n**Verification.** Round 1 agrees. The note reports a PASS on the delivery, and the binding is `verified-final`.\n\n## V\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| 1 | Immediately after “Away,” the pronoun “he” leaves it unclear who stayed to take the bend at the moment the crossing becomes final. | fidelity | yes | yes. Round 2 names Iona aboard and Neri on the ticket-room tiles. |\n\n**Verification.** Rounds 1 and 2 both agree. Each note reports a PASS on its delivery, and both bindings are `verified-final`.\n\n## W\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| 1 | Question marks replace quotation marks and apostrophes, obscuring speech boundaries in passages such as Cora’s first reply and the volunteer’s question about tomorrow. | artistic | yes | yes. Round 2 restores the punctuation. |\n| 1 | Repeated **Walker** labels and reminders about the volunteers and hatch make the handover exchange read like a transcript. | artistic | yes | yes. Round 2 removes the labels and trims the repeated staging. |\n| 1 | The brief mention of the covered practice grid leaves readers without enough context to connect its loss to training tomorrow’s keeper. | artistic | yes | yes. Round 2 explains how a learner uses the grid and why putting the board in the sill blocks access. That explanation prompted the separate concern below. |\n| 2 | At the sill, the first-person walker describes the covered reverse and its spare tokens without any basis in what the walker could see or learn. | fidelity | yes | yes. Round 3 confines the description to the public face and its two routes. |\n\n**Verification.** Rounds 1, 2 and 3 all agree. Each note reports a PASS on its delivery, and all three bindings are `verified-final`.\n\n## X\n\n| Round | Concern | Kind | Actionable | Addressed |\n|---|---|---|---|---|\n| 1 | After Len’s reply at the slate, repeating the erasure stalls the exchange, and offering two possible motives narrows the reader’s interpretation of his gesture. | artistic | yes | yes. Round 2 shows the erasure once, drops the suggested motives and places a single open question before Len’s reply. |\n| 1 | At the handoff and boarding, Iona’s appointment mainly explains how she can deliver the envelope. The cost of staying or leaving has little weight for the reader. | artistic | yes | partly. Round 2 adds the still-blank bend line at boarding and gives the appointment more weight, but it does so in part by disclosing private terms outside the Performance. |\n| 2 | At the handoff, the narration identifies Bea as Iona’s daughter and reveals the request to come alone and the eleven-month interval. The Performance leaves those terms undisclosed. | fidelity | yes | yes. Round 3 removes the private terms and gives Iona’s spoken appointment its own paragraph before the offer to deliver the envelope. |\n\n**Verification.** Rounds 1, 2 and 3 all agree. Each note reports a PASS on its delivery, and all three bindings are `verified-final`.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 12
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'rg --files history'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n 'verified-final|unbound|not-run|diagnostics|outcome|problem|schema' history -g '*.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^'\"' history -g 'publisher-decision.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^'\"' history -g 'editorial-note.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --no-index -- history/W/round-1/work.md history/W/round-2/work.md'",
+          "exitCode": 1
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --no-index -- history/W/round-2/work.md history/W/round-3/work.md'",
+          "exitCode": 1
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n -i 'PASS|FAIL|verifier|verified' history -g 'editorial-note.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n 'verified-final|not-verified-final|unbound|not-run' history -g 'self-verification.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --no-index -- history/X/round-1/work.md history/X/round-2/work.md'",
+          "exitCode": 1
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --no-index -- history/X/round-2/work.md history/X/round-3/work.md'",
+          "exitCode": 1
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git diff --no-index -- history/V/round-1/work.md history/V/round-2/work.md'",
+          "exitCode": 1
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem history -Recurse -Filter self-verification.json | Sort-Object FullName | ForEach-Object { $s=Get-Content -Raw -Encoding utf8 -LiteralPath $_.FullName | ConvertFrom-Json; $v=Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $_.DirectoryName '\"'verification.json') | ConvertFrom-Json; '{0} {1} {2} {3} {4}' -f \"'$_.Directory.Parent.Name,$_.Directory.Name,$s.status,$s.outcome,$v.outcome }'",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 981847,
+        "cached_input_tokens": 904530,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7380,
+        "reasoning_output_tokens": 1173
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    }
+  ],
+  "native": {
+    "thread": "01a29a6e-5cd5-7df1-9c17-9fec00549573",
+    "found": true,
+    "file": "~\\.codex\\sessions\\2026\\12\\21\\rollout-2026-12-21T22-07-33-01a29a6e-5cd5-7df1-9c17-9fec00549573.jsonl",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      }
+    ],
+    "deviations": [],
+    "inputsMatch": true,
+    "assistantMatch": true,
+    "commands": [
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg --files -- forms/fidelity.md sources works skills/khai-flyman/references/publication-delivery.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^' sources -g 'source.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^' works -g '*.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^' works -g '*.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw forms/fidelity.md, skills/khai-flyman/references/publication-delivery.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-ChildItem sources -Recurse -File | Select-Object Name,Length,DirectoryName | Format-Table -AutoSize",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^' works -g 'commission.md' -g 'editorial-note.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 sources/wm/raw-performance.md, sources/wm/promptbook.md, works/wm/W/work.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 sources/i-g/raw-performance.md, sources/i-g/promptbook.md, works/i-g/V/work.md, works/i-g/X/work.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 sources/iv-d2/raw-performance.md, sources/iv-d2/promptbook.md, works/iv-d2/U/commission.md, works/iv-d2/U/work.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 sources/i-g/raw-performance.md, works/i-g/V/commission.md, works/i-g/V/editorial-note.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-ChildItem sources/wm/play -Recurse -File | ForEach-Object { '--- ' + $_.Name; Get-Content -Encoding utf8 -LiteralPath $_.FullName }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-ChildItem sources/i-g/play -Recurse -File | ForEach-Object { '--- ' + $_.Name; Get-Content -Encoding utf8 -LiteralPath $_.FullName }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-ChildItem sources/iv-d2/play -Recurse -File | ForEach-Object { '--- ' + $_.Name; Get-Content -Encoding utf8 -LiteralPath $_.FullName }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $ids=@('iv-d2','i-g','wm'); foreach($i in $ids){$i; $v=Get-Content -Raw -Encoding utf8 \"sources/$i/source.json\" | ConvertFrom-Json; $v.messages | Where-Object role -eq Human | Select-Object id,text | Format-List }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $ids=@('iv-d2/U','i-g/V','wm/W','i-g/X'); foreach($i in $ids){$p='works/'+$i; $v=Get-Content -Raw -Encoding utf8 \"$p/verification.json\" | ConvertFrom-Json; $r=Get-Content -Raw -Encoding utf8 \"$p/edition-record.json\" | ConvertFrom-Json; $i; $v | Select-Object -ExcludeProperty detail | ConvertTo-Json -Depth 8; $v.detail.PSObject.Properties.Name; $r | Select-Object extent,omissions,flags | ConvertTo-Json -Depth 8; $r.passages | Where-Object { $_.treatment -eq 'rendered' -and @($_.from | Where-Object { $_.message -in @('m03','m05','m07','m09','m11','m13') }).Count -gt 0 -or $_.speech } | Select-Object n,treatment,speech,labels,@{n='from';e={$_.from.message -join ','}} | Format-Table -AutoSize }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 sources/i-g/play/business-as-usual.md,sources/i-g/play/iona.md,sources/iv-d2/play/tender.md,sources/iv-d2/play/dining-room.md,sources/iv-d2/play/bakery-key.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $ids=@('iv-d2/U','i-g/V','wm/W','i-g/X'); function Digest($path,$transport) { $s=[System.Security.Cryptography.SHA256]::Create(); $b=[IO.File]::ReadAllBytes((Resolve-Path $path).Path); if($transport){ $t=[Text.Encoding]::UTF8.GetString($b).Replace(\"`r`n\",\"`n\"); if(!$t.EndsWith(\"`n\")){$t+=\"`n\"}; $b=[Text.Encoding]::UTF8.GetBytes($t) }; [BitConverter]::ToString($s.ComputeHash($b)).Replace('-','').ToLowerInvariant() }; foreach($i in $ids){$p='works/'+$i; $src=$i.Split('/')[0]; $v=Get-Content -Raw -Encoding utf8 \"$p/verification.json\" | ConvertFrom-Json; $r=Get-Content -Raw -Encoding utf8 \"$p/edition-record.json\" | ConvertFrom-Json; [pscustomobject]@{work=$i;outcome=$v.outcome;source=((Digest \"sources/$src/source.json\" $false) -eq $v.detail.inputs.source);edition=((Digest \"$p/work.md\" $true) -eq $v.detail.inputs.edition);record=((Digest \"$p/edition-record.json\" $true) -eq $v.detail.inputs.record);extent=$r.extent.decision;excluded=($r.extent.excluded.message -join ',');flags=($r.flags | ConvertTo-Json -Compress)} | Format-List }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $ids=@('iv-d2/U','i-g/V','wm/W','i-g/X'); foreach($i in $ids){$p='works/'+$i; $r=Get-Content -Raw -Encoding utf8 \"$p/edition-record.json\" | ConvertFrom-Json; $i; $r.passages | ForEach-Object { if($_.treatment -in @('rendered','bridging') -or $_.speech -or $_.note){ [pscustomobject]@{t=$_.treatment;from=($_.from.message -join ',');edition=($_.edition -split \"`n\")[0];note=$_.note;speech=($_.speech -join ' | ')} } } | ConvertTo-Json -Depth 3 -Compress }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $r=Get-Content -Raw -Encoding utf8 works/i-g/X/edition-record.json | ConvertFrom-Json; $r.passages | Where-Object { 'm03' -in $_.from.message } | ConvertTo-Json -Depth 6; $r=Get-Content -Raw -Encoding utf8 works/i-g/V/edition-record.json | ConvertFrom-Json; $r.passages | Where-Object { 'm03' -in $_.from.message } | ConvertTo-Json -Depth 6",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg --files history",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n 'verified-final|unbound|not-run|diagnostics|outcome|problem|schema' history -g '*.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^' history -g 'publisher-decision.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^' history -g 'editorial-note.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command git diff --no-index -- history/W/round-1/work.md history/W/round-2/work.md",
+        "exitCode": 1
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command git diff --no-index -- history/W/round-2/work.md history/W/round-3/work.md",
+        "exitCode": 1
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n -i 'PASS|FAIL|verifier|verified' history -g 'editorial-note.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n 'verified-final|not-verified-final|unbound|not-run' history -g 'self-verification.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command git diff --no-index -- history/X/round-1/work.md history/X/round-2/work.md",
+        "exitCode": 1
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command git diff --no-index -- history/X/round-2/work.md history/X/round-3/work.md",
+        "exitCode": 1
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command git diff --no-index -- history/V/round-1/work.md history/V/round-2/work.md",
+        "exitCode": 1
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-ChildItem history -Recurse -Filter self-verification.json | Sort-Object FullName | ForEach-Object { $s=Get-Content -Raw -Encoding utf8 -LiteralPath $_.FullName | ConvertFrom-Json; $v=Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $_.DirectoryName 'verification.json') | ConvertFrom-Json; '{0} {1} {2} {3} {4}' -f $_.Directory.Parent.Name,$_.Directory.Name,$s.status,$s.outcome,$v.outcome }",
+        "exitCode": 0
+      }
+    ]
+  }
+}

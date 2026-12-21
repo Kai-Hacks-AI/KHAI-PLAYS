@@ -1,0 +1,1 @@
+Delivered the three revised files in `delivery/`. The release now names Iona aboard the ferry and Neri still in the ticket room. The editorial note addresses the Publisher’s concern, and the Flyman verifier returned **PASS** on the revised work and edition record.

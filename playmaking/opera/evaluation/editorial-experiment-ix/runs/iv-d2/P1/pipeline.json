@@ -1,0 +1,44 @@
+{
+  "source": "iv-d2",
+  "pipeline": "P1",
+  "stub": false,
+  "freeze": {
+    "digestsSha256": "39e3933fdd2efb0754f3c7e001d7ce970265ee69968a62af202463a54d32b63c",
+    "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+    "commissionSha256": "3be18004bba8bc5839a7bbd4f3b86c842e13f5af078750377f0d592d7ebacfcc",
+    "rendering": "permitted"
+  },
+  "rendering": "permitted",
+  "startedAt": "2026-12-21T20:39:13.800Z",
+  "rounds": [
+    {
+      "round": 1,
+      "delivered": true,
+      "roomChanged": [],
+      "files": {
+        "work.md": {
+          "sha256": "a3222db20a065256ab7fba0aea6b6b3e42b5c34704eebab48df97a6a28ed43f3",
+          "bytes": 9269
+        },
+        "edition-record.json": {
+          "sha256": "e3e2d3edde6827568e3385c4e248c858367b19191a0e71b790571330d55828a4",
+          "bytes": 27666
+        },
+        "editorial-note.md": {
+          "sha256": "4dfbccd3e3c72eedf0fe8bf99f0f685e16f1404fecc7e729cd06cc5c9c0dd28f",
+          "bytes": 1491
+        }
+      },
+      "selfVerification": "verified-final",
+      "selfVerificationRuns": 3,
+      "verification": "PASS",
+      "technical": "pass",
+      "reading": true,
+      "decision": "ACCEPT"
+    }
+  ],
+  "returnsUsed": 0,
+  "lastDelivery": 1,
+  "outcome": "accepted",
+  "endedAt": "2026-12-21T20:44:14.937Z"
+}
