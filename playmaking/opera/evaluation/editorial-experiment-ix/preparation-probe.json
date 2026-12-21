@@ -1,6 +1,6 @@
 {
   "probe": "experiment-ix-editor-rooms",
-  "at": "2026-12-21T17:41:33.837Z",
+  "at": "2026-12-21T17:55:31.602Z",
   "cli": "codex-cli 0.179.0",
   "sandbox": "codex sandbox -P :workspace (the profile of sandbox_mode \"workspace-write\")",
   "sources": [
