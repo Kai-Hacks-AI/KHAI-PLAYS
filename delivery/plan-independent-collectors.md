@@ -104,6 +104,21 @@ The new checker refuses two-segment collectors. Git also cannot hold `repertoire
 
    If any check fails, the activation waits.
 
+### Cutover amendment (exceptional)
+
+**Approved by the Owner on 2026-12-21.** The legacy OPERA collector could not finish under the existing route:
+- #147 landed a Rigging file on `main`, so the strict up-to-date rule required the collector to sync before its Opening.
+- The collector's own checker refuses a sync carrying only Rigging content as Rigging delivered into a collector. The live refusal is #153.
+- New route support could not reach the collector, because a PR is judged by its base's checker.
+
+So instead:
+1. The collector was archived at `recovery/playmaking.opera-bc21454`. All eight files are verified byte-identical to the approved heads of #148, #149 and #150.
+2. The SCIENCE draft #151 was preserved at `recovery/scientific-provenance-32c4f80` and closed with its review history.
+3. #153 was closed unmerged, and the legacy collector was retired.
+4. After activation, the eight files are rehearsed again, byte-identically, on `repertoire/playmaking.opera/ferry-human-relations` for fresh approval. SCIENCE is re-raised separately on `repertoire/playmaking.opera/scientific-provenance`.
+
+**This sets no precedent.** It applies to this one-time cutover, where the route itself changed under a legacy collector. Under the new routes, a collector that falls behind `main` is synchronized, never re-established.
+
 ## Migration
 
 The Flyman owns delivery, not classification. The PLAN does not decide how former Engines, Composites or Misfits become Solution folders, which folder owns which material, or how collectors map to migrated units. The Dramaturg, the Playwright and the Owner assess classification, folder ownership and dependencies.
