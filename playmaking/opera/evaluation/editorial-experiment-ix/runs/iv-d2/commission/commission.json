@@ -1,0 +1,11 @@
+{
+  "source": "iv-d2",
+  "outcome": "written",
+  "sha256": "3be18004bba8bc5839a7bbd4f3b86c842e13f5af078750377f0d592d7ebacfcc",
+  "freeze": {
+    "digestsSha256": "39e3933fdd2efb0754f3c7e001d7ce970265ee69968a62af202463a54d32b63c",
+    "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f"
+  },
+  "startedAt": "2026-12-21T19:07:44.382Z",
+  "endedAt": "2026-12-21T19:08:47.855Z"
+}

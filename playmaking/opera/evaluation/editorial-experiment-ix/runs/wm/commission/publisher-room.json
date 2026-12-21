@@ -1,0 +1,98 @@
+{
+  "room": "~\\.khai-experiment-ix\\rooms\\wm-commission-azxFpI",
+  "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+  "staged": [
+    {
+      "path": "brief.md",
+      "from": "playmaking/opera/evaluation/editorial-experiment-ix/brief.md with permissions.json (wm)",
+      "sha256": "170a80b742a447acd2d256631cd00c579e24fc9e007476788a47c114e494af1a",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "skills/khai-flyman/references/publication-delivery.md",
+      "from": "playmaking/opera/skills/khai-flyman/references/publication-delivery.md@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "b80e6e8d2401dedf99b29aba877c948be6fb8e683db108ffe724ea615628e3e2",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-publisher/SKILL.md",
+      "from": "playmaking/opera/skills/khai-publisher/SKILL.md@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "0a990fd4b423e0b0bfb274f97ea24df623e77ea3b7f17046916fa1eaf0e1f049",
+      "verified": "digests.json"
+    },
+    {
+      "path": "source/raw-performance.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/wm/source.md",
+      "sha256": "dd310c71ce0e92544468ce471119ab4e2ab792710db7b4c96e1bd29875036042",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "source/promptbook.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/wm/promptbook.md",
+      "sha256": "5c69dbceb8f6137c0b13fd68698d43763a44b8a29c4ace48eb8229a18c8817fc",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "play/personas/arden.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/personas/arden.md",
+      "sha256": "9c34f73421df1e6c863d4fe77bd172b23dab95dd3d65984bc93c8548b214579f",
+      "verified": "git blob e8f88c322d84348e5f32f6f39fc43c9623996ceb"
+    },
+    {
+      "path": "play/personas/cora.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/personas/cora.md",
+      "sha256": "55c7622d5857ba2063e74485a4fd41d16a81819b1203b66068e0534e5bc7eea3",
+      "verified": "git blob 237f3360e55de036072bad57e3eb0c07e2d046d9"
+    },
+    {
+      "path": "play/personas/neri.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/personas/neri.md",
+      "sha256": "fd2780510bdea4f128d16d0df57cfd1083dbba7f7d75f8263b80769e14fd57b2",
+      "verified": "git blob 078075a0e971ee55d7b3767d3e89c8beffa96e49"
+    },
+    {
+      "path": "play/pieces/route-board.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/pieces/route-board.md",
+      "sha256": "7c9811d8ec3d568b3b63f6ba21093f54afaf91b9fae87bab78d14280bde086b1",
+      "verified": "git blob 85042f3e43b456d5042e068a667fc07c0a5e9e96"
+    },
+    {
+      "path": "play/places/map-room.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/places/map-room.md",
+      "sha256": "3d3c25afa9c3efd220ab2d1d5bc201fc2d766def2e2b3e6070b34e4abbbfd02d",
+      "verified": "git blob 3b068b701620a60092aa6999096fa661f1d2ca8b"
+    },
+    {
+      "path": "play/plans/guide-the-walkers.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/plans/guide-the-walkers.md",
+      "sha256": "1feff56cf4d22125e68a0988981553c2f10ad6a44e847432ad4f19b03f72e6a3",
+      "verified": "git blob fc1cbe7cd912d406c116b524b51a01145aeb1a5b"
+    },
+    {
+      "path": "play/play.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/play.md",
+      "sha256": "dfd045e5942926fef45999f7419d8966ea6f8280a96e7a67d52a2e24f078d0a6",
+      "verified": "git blob 292d854e42ec79205832a0803887e783fd352631"
+    },
+    {
+      "path": "play/plots/rumour-of-a-successor.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/plots/rumour-of-a-successor.md",
+      "sha256": "a56b17696ade03ed5332976615b05f49c617a616237ba6af399747eb8b891505",
+      "verified": "git blob 4387975589708827cac7e5db637a9a06100c4577"
+    },
+    {
+      "path": "play/plots/two-claims.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/plots/two-claims.md",
+      "sha256": "9ce40153fcc045a51af75c79bcfa2c40a4af204f8d0a8d9e2830a346a24b2832",
+      "verified": "git blob 41a58b0596ec1618d8323b140a3115dcffde71b7"
+    }
+  ],
+  "settings": {
+    "cli": "codex-cli 0.179.0",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "approval": "on-request",
+    "sandbox": "read-only"
+  },
+  "cli": "codex-cli 0.179.0"
+}

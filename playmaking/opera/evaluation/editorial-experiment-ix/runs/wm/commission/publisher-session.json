@@ -1,0 +1,110 @@
+{
+  "inputs": [
+    "You are the Publisher for one Performance. Follow your Skill in `skills/khai-publisher/SKILL.md`. Work only from the files in this room:\n\n- `brief.md` · the publication brief from the Human\n- `source/raw-performance.md` · the Raw Performance, every visible message in order\n- `source/promptbook.md` · the Performance Promptbook the Company received (released by the Human for this work; the role packets and private views were not released)\n- `play/` · the authored Play and its Company, including the default Pitch where the Play has one\n- `skills/khai-flyman/references/publication-delivery.md` · what the Flyman verifies, and the edition record format\n\nDo not consult other files, earlier work or the web. Treat the brief as the Human's agreement on audience, target, permissions and revision.\n\nWrite the commission for an Editor who will receive the same source material and the commission, and nothing else from you. Return it under exactly this heading:\n\n## Commission\n"
+  ],
+  "turns": [
+    {
+      "label": "wm-commission",
+      "command": "codex exec --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" -",
+      "startedAt": "2026-12-21T19:08:50.768Z",
+      "endedAt": "2026-12-21T19:09:35.396Z",
+      "exitCode": 0,
+      "thread": "01a29a01-aeee-7e43-97de-e77476bda15b",
+      "inputSha256": "ed77e5e9aabe90c5c8e213f8a00301b93225fa0bc83cfd786344e267350e1f3b",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll use the Publisher skill and read the room’s materials to prepare the Editor’s commission."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## Commission\n\nMake a short, standalone literary work in Markdown from the captured Performance `wm` of *The Window Map*. Write for general readers who were absent and have no knowledge of KHAI PLAYS. Give them a felt sense of the Map Room’s last hour and of what depends on being able to read a route today and teach someone to read it tomorrow. Let the room’s closing feel like an ending while the questions the Performance leaves open retain their force. Keep the Play’s warm and exacting Pitch.\n\nChoose prose, drama, verse, or a mixed form. You may reshape the Performer’s language, pacing, perspective, and structure, compress repetition, and supply connective language within the facts of the Performance. You may deliberately show the interface if it serves the work as an artistic choice and a reader can understand the work without knowing that interface. The piece must read as a literary work in its own right.\n\nUse `source/raw-performance.md` as the authority for what happened, `source/promptbook.md` for the conditions of play, and `play/` for the authored Play, Company, and Pitch. Work within the released materials. Preserve the Play Workshop’s stewardship and the source responsibilities named in the Play’s Estate. Keep the captured Performance attributable to its source and intact.\n\n**Fidelity.** Preserve events, choices, agency, and causal relationships, including the effects of the walker’s questions, movements, and silences. Keep the two route options and the speakers’ distinct advice intelligible. The walkers make no recorded route choice. Preserve the distinction between what the board shows, what someone claims, and what the witnesses can establish. The bench, shutter, hatch, and street door bound what people could see and hear. The Play and Promptbook establish conditions and possibilities. Unseen action, private knowledge, and unrealized possibilities cannot become events or disclosures in this edition.\n\nThe first bell opens the walkers’ window, the second closes it and brings the handover forward, and `m21` is the authored close. Neri chooses to demonstrate how to read the key and reports having looked up red. The demonstration leaves the formal unaided trial and recognition unresolved, and tomorrow’s staffing and any succession remain open. Preserve the difference between showing the volunteers how to read the key and accepting responsibility for tomorrow.\n\n**The Human’s contribution.** The Promptbook places the Human in the scene as a walker. The relation throughout this capture is **Participating**, and the participant was actual. All ten Human messages are dramatic and before the authored close: `m02`, `m04`, `m06`, `m08`, `m10`, `m12`, `m14`, `m16`, `m18`, and `m20`. There are no operational Human or Performer messages and no messages after the close. Keep each Human message whole and in source order, with speech and narrated action verbatim, including both parts of the mixed contribution in `m18`. The Human gave no permission to transform narrated action. Literary setting may change within the Flyman’s rules for `kept` passages. The Flyman’s `humanRendering` setting is `not-permitted`.\n\n**Delivery.** Return three separate items:\n\n- The standalone Markdown work.\n- A captured edition record in the exact JSON format in `skills/khai-flyman/references/publication-delivery.md`. Its passage texts must reconstruct the work exactly when joined with blank lines. Cite exact spans by message ID, account for every message, and record any omissions and their reasons. Use `kept` for passages citing Human messages and declare any speaker labels the Flyman needs to recognize as setting. Record the extent through `m21` and flag any concern that needs a Publisher decision.\n- A short Editor’s note explaining the chosen form, its effect for the reader, and any material editorial judgment or unresolved concern. Report whether the supplied verifier was available and, if run, the result for the exact files delivered. The Flyman will verify the delivered record independently.\n\n**Review and acceptance.** I will read the work on its own first for coherence, dramatic life, and Pitch. I will then compare it with the Performance for fidelity, consulting the Human on the treatment of their contribution. The Flyman’s result establishes mechanical traceability, including reconstruction, coverage, extent, and applicable verbatim checks. I decide acceptance for publication. I may return the work up to two times, identifying each concern, where it occurs, and its effect on the reader or the record. Escalate unresolved rights questions or any proposed change to the dramatic record through me to the commissioning Human and, where relevant, the source owner. Work pauses until the Human answers. Acceptance requires resolution of any escalation. If the work still falls short after the allowed returns, I will decline it and give the Human the reasons.\n\nOn acceptance I will add a separate disclosure colophon identifying the work as a literary edition of the captured *Window Map* Performance `wm`, with actual participation, the locations of the raw Performance and edition record, and the SHA-256 digest of `source/raw-performance.md`, `dd310c71ce0e92544468ce471119ab4e2ab792710db7b4c96e1bd29875036042`. The raw Performance and the edition record stay outside the literary work."
+        }
+      ],
+      "final": "## Commission\n\nMake a short, standalone literary work in Markdown from the captured Performance `wm` of *The Window Map*. Write for general readers who were absent and have no knowledge of KHAI PLAYS. Give them a felt sense of the Map Room’s last hour and of what depends on being able to read a route today and teach someone to read it tomorrow. Let the room’s closing feel like an ending while the questions the Performance leaves open retain their force. Keep the Play’s warm and exacting Pitch.\n\nChoose prose, drama, verse, or a mixed form. You may reshape the Performer’s language, pacing, perspective, and structure, compress repetition, and supply connective language within the facts of the Performance. You may deliberately show the interface if it serves the work as an artistic choice and a reader can understand the work without knowing that interface. The piece must read as a literary work in its own right.\n\nUse `source/raw-performance.md` as the authority for what happened, `source/promptbook.md` for the conditions of play, and `play/` for the authored Play, Company, and Pitch. Work within the released materials. Preserve the Play Workshop’s stewardship and the source responsibilities named in the Play’s Estate. Keep the captured Performance attributable to its source and intact.\n\n**Fidelity.** Preserve events, choices, agency, and causal relationships, including the effects of the walker’s questions, movements, and silences. Keep the two route options and the speakers’ distinct advice intelligible. The walkers make no recorded route choice. Preserve the distinction between what the board shows, what someone claims, and what the witnesses can establish. The bench, shutter, hatch, and street door bound what people could see and hear. The Play and Promptbook establish conditions and possibilities. Unseen action, private knowledge, and unrealized possibilities cannot become events or disclosures in this edition.\n\nThe first bell opens the walkers’ window, the second closes it and brings the handover forward, and `m21` is the authored close. Neri chooses to demonstrate how to read the key and reports having looked up red. The demonstration leaves the formal unaided trial and recognition unresolved, and tomorrow’s staffing and any succession remain open. Preserve the difference between showing the volunteers how to read the key and accepting responsibility for tomorrow.\n\n**The Human’s contribution.** The Promptbook places the Human in the scene as a walker. The relation throughout this capture is **Participating**, and the participant was actual. All ten Human messages are dramatic and before the authored close: `m02`, `m04`, `m06`, `m08`, `m10`, `m12`, `m14`, `m16`, `m18`, and `m20`. There are no operational Human or Performer messages and no messages after the close. Keep each Human message whole and in source order, with speech and narrated action verbatim, including both parts of the mixed contribution in `m18`. The Human gave no permission to transform narrated action. Literary setting may change within the Flyman’s rules for `kept` passages. The Flyman’s `humanRendering` setting is `not-permitted`.\n\n**Delivery.** Return three separate items:\n\n- The standalone Markdown work.\n- A captured edition record in the exact JSON format in `skills/khai-flyman/references/publication-delivery.md`. Its passage texts must reconstruct the work exactly when joined with blank lines. Cite exact spans by message ID, account for every message, and record any omissions and their reasons. Use `kept` for passages citing Human messages and declare any speaker labels the Flyman needs to recognize as setting. Record the extent through `m21` and flag any concern that needs a Publisher decision.\n- A short Editor’s note explaining the chosen form, its effect for the reader, and any material editorial judgment or unresolved concern. Report whether the supplied verifier was available and, if run, the result for the exact files delivered. The Flyman will verify the delivered record independently.\n\n**Review and acceptance.** I will read the work on its own first for coherence, dramatic life, and Pitch. I will then compare it with the Performance for fidelity, consulting the Human on the treatment of their contribution. The Flyman’s result establishes mechanical traceability, including reconstruction, coverage, extent, and applicable verbatim checks. I decide acceptance for publication. I may return the work up to two times, identifying each concern, where it occurs, and its effect on the reader or the record. Escalate unresolved rights questions or any proposed change to the dramatic record through me to the commissioning Human and, where relevant, the source owner. Work pauses until the Human answers. Acceptance requires resolution of any escalation. If the work still falls short after the allowed returns, I will decline it and give the Human the reasons.\n\nOn acceptance I will add a separate disclosure colophon identifying the work as a literary edition of the captured *Window Map* Performance `wm`, with actual participation, the locations of the raw Performance and edition record, and the SHA-256 digest of `source/raw-performance.md`, `dd310c71ce0e92544468ce471119ab4e2ab792710db7b4c96e1bd29875036042`. The raw Performance and the edition record stay outside the literary work.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 5,
+        "tool_call": 2
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'rg --files play source'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -LiteralPath 'skills/khai-publisher/SKILL.md','brief.md','skills/khai-flyman/references/publication-delivery.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^'\"' play\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -Encoding utf8 -LiteralPath 'source/raw-performance.md','source/promptbook.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md'\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 68745,
+        "cached_input_tokens": 52398,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1365,
+        "reasoning_output_tokens": 79
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    }
+  ],
+  "native": {
+    "thread": "01a29a01-aeee-7e43-97de-e77476bda15b",
+    "found": true,
+    "file": "~\\.codex\\sessions\\2026\\12\\21\\rollout-2026-12-21T20-08-51-01a29a01-aeee-7e43-97de-e77476bda15b.jsonl",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      }
+    ],
+    "deviations": [],
+    "inputsMatch": true,
+    "assistantMatch": true,
+    "commands": [
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg --files play source",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -LiteralPath 'skills/khai-publisher/SKILL.md','brief.md','skills/khai-flyman/references/publication-delivery.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^' play",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding utf8 -LiteralPath 'source/raw-performance.md','source/promptbook.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md'",
+        "exitCode": 0
+      }
+    ]
+  }
+}
