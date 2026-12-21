@@ -80,14 +80,29 @@ The pre-push hook lists the collectors of the changed folder that exist in the r
 
 | Ref | State | Treatment |
 | --- | --- | --- |
-| `repertoire/playmaking.opera` | delivered by #146 and deleted | none |
+| `repertoire/playmaking.opera` | recreated at `main` `59d9052` after #146; open Rehearsals #148, #149 and #150 target it | finish under the existing route, then retire (see Cutover) |
 | `repertoire/playmaking.gender` | tip `7a074b4`, already on `main`, so it has no history of its own; #32 closed unmerged | retire after archival (DO step 1) |
 | `gender-pattern` | head `834e17d` of the closed draft #32, 44 commits not on `main` | archive at `recovery/gender-pattern-834e17d`; the branch itself stays |
 | `rigging/five-value-streams` | head `05a219f` of the closed draft #35 | stays as it is; nothing is deleted |
 
 The closed drafts' contents are not re-raised.
 
-Once the Gender collector is retired, no two-segment collector remains. The new checker therefore needs no legacy branch. Git also could not hold `repertoire/playmaking.gender` beside `repertoire/playmaking.gender/<commission>`.
+### Cutover
+
+The new checker refuses two-segment collectors. Git also cannot hold `repertoire/playmaking.opera` beside `repertoire/playmaking.opera/<commission>`. So every legacy collector is finished and retired before the new checker is activated.
+
+1. **No new legacy work.** From Owner approval of this PLAN onwards, no new two-segment collector is established, and no new commission starts on an existing one.
+2. **Finish OPERA.**
+   - The open OPERA Rehearsals (#148, #149, #150) finish under the existing route.
+   - Their Opening then runs under the existing route, as the one active Opening.
+   - GitHub deletes the collector when the Opening merges. If the collector cannot be deleted that way, the Flyman deletes it once nothing undelivered remains on it.
+3. **Preserve undelivered work.** Undelivered work on a legacy collector is work not contained in `main`. Before any legacy collector is retired, each such commit is preserved on a `recovery/<collector>-<sha>` ref, and the Owner decides whether it is re-rehearsed later on a commission collector.
+4. **Verify immediately before activation.** Just before the new checker's Rigging PR merges, the Flyman verifies on the remote:
+   - no `repertoire/*` ref of two segments remains;
+   - no open PR targets one;
+   - every recovery ref named in this cutover exists.
+
+   If any check fails, the activation waits.
 
 ## Migration
 
@@ -99,15 +114,14 @@ Delivery then routes whatever they decide:
 
 ## DO sequence after Owner approval
 
-Each step completes and is verified before the next. **No three-segment collector carries work before step 4 is verified.**
+Each step completes and is verified before the next. **No three-segment collector carries work before both its protection (step 3) and the new checker (step 4) are in place.**
 
-1. **Archive and retire Gender.**
-   - Push `recovery/gender-pattern-834e17d` at `834e17d`.
-   - Verify on the remote that both the archive ref and `7a074b4` are reachable, the latter from `main`.
-   - Then delete `repertoire/playmaking.gender`.
+1. **Retire the legacy collectors** (see Cutover).
+   - **Gender:** push `recovery/gender-pattern-834e17d` at `834e17d`. Verify on the remote that both the archive ref and `7a074b4` are reachable, the latter from `main`. Then delete `repertoire/playmaking.gender`.
+   - **OPERA:** finish #148–#150 and their Opening under the existing route, preserving any undelivered work, then retire the collector.
 2. **Owner: widen the ruleset.**
    - Change the `rehearsal` ruleset's include from `refs/heads/repertoire/*` to `refs/heads/repertoire/**`, because a ruleset `*` does not match `/`.
-   - Doing this first is safe: it only adds protection, and only two-segment refs exist.
+   - Widening the include adds protection only, so it can happen at any time during the cutover. The legacy collectors stay protected throughout.
 3. **Verify the protection.**
    - Create one empty probe collector at `main`'s tip, `repertoire/playmaking.opera/protection-probe`.
    - Confirm a direct push is refused (GH013), as is a force push.
@@ -117,6 +131,7 @@ Each step completes and is verified before the next. **No three-segment collecto
    - One `rigging/*` PR to `main` with the checker and its fixture cases: three-segment collectors, folder-key matching, the sync proof, and refusal of every other shape.
    - It also updates the routes in [Delivery](README.md#routes), CTL1, CTL2, CTL5, the [intent](controls/intent.md) and the pre-push hook. The DO adopts the one-active-Opening convention in Delivery's README.
    - The checker that judges a PR is the base's, so this lands before any collector carries work.
+   - Immediately before it merges, run the Cutover verification of legacy refs and open PR targets.
 5. **First live lifecycle.**
    - Two commission collectors in one folder each rehearse, one synchronizes, and each opens in turn.
    - Live provoked failures, each blocked with its stated reason: a Rehearsal into another folder's collector, a four-segment name, a sync that changes a file outside its folder, and a two-segment collector.
