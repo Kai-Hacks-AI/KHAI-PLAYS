@@ -5,7 +5,7 @@ Deliver each Play or playmaking unit independently, while giving agents feedback
 ## Requirements
 
 - A Solution change stays within one `plays/<play>/` or `playmaking/<unit>/` folder. Any npm manifest and lockfile travel with that folder.
-- Rehearsal and Opening use the repertoire derived from that folder. Delivery infrastructure moves separately through Rigging.
+- Each independently deliverable commission has its own collector, bound to that folder by its folder key. Rehearsal, Sync and Opening use it, so commissions in one folder deliver independently. Delivery infrastructure moves separately through Rigging.
 - GitHub requires the Delivery route verdict and approval for merges into protected targets. Missing merge evidence cannot pass the check.
 
 ## Architecture

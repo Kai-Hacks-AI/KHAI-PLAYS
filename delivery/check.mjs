@@ -7,6 +7,9 @@ const commit = /^[a-f0-9]{40}$/;
 const foundingBase = 'ef6e9fe384565961315c57052707cad3cad6e6ee';
 const deliveryPath = /^(?:\.github|\.kaal|delivery)\/.+/s;
 const kaalObservationPath = /^kaal\/observations\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+const collectorName = new RegExp(`^repertoire/((?:playmaking\\.)?${slug})/(${slug})$`);
+const mainRef = 'refs/remotes/origin/main';
+const collectorShape = 'A collector is named repertoire/<folder-key>/<commission>, for example repertoire/playmaking.opera/experiment-ix.';
 
 function git(...args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
@@ -51,8 +54,54 @@ function scopeBetween(base, candidate) {
 
   const [family, name] = folder.split('/');
   const isPlay = family === 'plays';
-  const collector = `repertoire/${isPlay ? name : `playmaking.${name}`}`;
-  return { folder, name, isPlay, collector };
+  const key = isPlay ? name : `playmaking.${name}`;
+  return { folder, name, isPlay, key, pattern: `repertoire/${key}/<commission>` };
+}
+
+// A collector's folder, or null for a branch outside repertoire/*. A malformed repertoire name is refused.
+function collectorFolder(branch) {
+  if (!branch.startsWith('repertoire/')) return null;
+  const parts = collectorName.exec(branch);
+  if (!parts) reject(`${JSON.stringify(branch)} is not a collector name.`, collectorShape);
+  const key = parts[1];
+  return key.startsWith('playmaking.') ? `playmaking/${key.slice('playmaking.'.length)}` : `plays/${key}`;
+}
+
+function isAncestor(ancestor, descendant) {
+  try {
+    git('merge-base', '--is-ancestor', ancestor, descendant);
+    return true;
+  } catch (error) {
+    if (error.status === 1) return false;
+    throw error;
+  }
+}
+
+// A Sync brings a main commit into the collector unchanged: the head merges a main commit into the base,
+// and outside the collector's folder the head's tree equals that main commit's tree.
+function syncRoute({ from, to, baseSha, headSha, sameRepository }) {
+  const folder = collectorFolder(to);
+  if (!folder || !sameRepository) return null;
+  const parents = git('show', '-s', '--format=%P', headSha).trim().split(' ');
+  if (parents.length !== 2 || parents[0] !== baseSha) return null;
+  const incoming = parents[1];
+  let main;
+  try {
+    main = git('rev-parse', '--verify', '--quiet', `${mainRef}^{commit}`).trim();
+  } catch {
+    reject('The main branch is not available to judge a Sync.', 'Rerun the check with the full history of main.');
+  }
+  if (!isAncestor(incoming, main)) return null;
+  if (from === 'main' || from.startsWith('repertoire/') || from.startsWith('rigging/') || from.startsWith('hotfix/')) {
+    reject('A Sync requires a Workshop branch holding the merge.', `Merge main into a working branch made from ${to}.`);
+  }
+  const outside = git('diff', '--no-ext-diff', '--no-renames', '--name-only', '-z', incoming, headSha, '--', '.', `:(exclude)${folder}/`)
+    .split('\0').filter(Boolean);
+  if (outside.length) {
+    reject(`This Sync changes ${JSON.stringify(outside[0])} outside ${folder}/ relative to main.`,
+      `Take main's content unchanged outside ${folder}/ and resolve conflicts only inside the folder.`);
+  }
+  return 'Sync';
 }
 
 function checkRoute(scope, { from, to, baseSha, sameRepository, number }) {
@@ -64,25 +113,25 @@ function checkRoute(scope, { from, to, baseSha, sameRepository, number }) {
     reject('Delivery changes require a same-repository rigging/* PR into main.', 'Move the delivery changes onto a rigging/* branch and target main.');
   }
 
-  const { folder, name, isPlay, collector } = scope;
+  const { folder, name, isPlay, pattern } = scope;
   if (to === 'main') {
-    if (sameRepository && from === collector) return 'Opening';
-    reject(`Opening for ${folder} requires the same-repository ${collector} branch.`, `Rehearse the change into ${collector}, then open its PR to main.`);
+    if (sameRepository && collectorFolder(from) === folder) return 'Opening';
+    reject(`Opening for ${folder} requires a same-repository ${pattern} collector.`, `Rehearse the change into a ${pattern} collector, then open its PR to main.`);
   }
 
-  if (to !== collector) {
-    reject(`A change for ${folder} cannot rehearse into ${JSON.stringify(to)}.`, `Retarget the PR to ${collector}.`);
+  if (collectorFolder(to) !== folder) {
+    reject(`A change for ${folder} cannot rehearse into ${JSON.stringify(to)}.`, `Retarget the PR to a ${pattern} collector.`);
   }
   if (from === 'main' || from.startsWith('repertoire/') || from.startsWith('rigging/')) {
-    reject('Rehearsal requires a Workshop or hotfix/* branch.', `Move the Solution change onto a working branch and target ${collector}.`);
+    reject('Rehearsal requires a Workshop or hotfix/* branch.', `Move the Solution change onto a working branch and target ${to}.`);
   }
   if (from.startsWith('hotfix/')) {
     if (!isPlay) {
-      reject('Hotfix is reserved for existing Plays.', `Use a Workshop branch and target ${collector}.`);
+      reject('Hotfix is reserved for existing Plays.', `Use a Workshop branch and target ${to}.`);
     }
     const directory = git('ls-tree', '-d', '--name-only', '-z', baseSha, '--', folder);
     if (!directory) {
-      reject(`Hotfix requires ${name} to exist in ${collector}.`, 'Use a Workshop branch for a new Play.');
+      reject(`Hotfix requires ${name} to exist in ${to}.`, 'Use a Workshop branch for a new Play.');
     }
     return 'Hotfix Rehearsal';
   }
@@ -100,11 +149,12 @@ function check(event, merge) {
     reject('The test merge commit does not match the PR base and head.', 'Update the branch or rerun CI on the current PR.');
   }
 
-  return checkRoute(scopeBetween(base.sha, merge), {
-    from: head.ref, to: base.ref, baseSha: base.sha,
+  const route = {
+    from: head.ref, to: base.ref, baseSha: base.sha, headSha: head.sha,
     sameRepository: Number.isInteger(base.repo?.id) && head.repo?.id === base.repo.id,
     number: event.number,
-  });
+  };
+  return syncRoute(route) ?? checkRoute(scopeBetween(base.sha, merge), route);
 }
 
 function advise(remote, ref, head) {
@@ -115,9 +165,16 @@ function advise(remote, ref, head) {
   const base = git('merge-base', trackingMain, head).trim();
   const scope = scopeBetween(base, head);
   const from = ref.slice('refs/heads/'.length);
-  const to = !scope || from.startsWith('repertoire/') ? 'main' : scope.collector;
-  const route = checkRoute(scope, { from, to, baseSha: base, sameRepository: true });
-  console.log(`Delivery guidance: ${scope?.folder ?? 'Delivery infrastructure'} → ${to} (${route}).`);
+  if (!scope || from.startsWith('repertoire/')) {
+    const route = checkRoute(scope, { from, to: 'main', baseSha: base, sameRepository: true });
+    console.log(`Delivery guidance: ${scope?.folder ?? 'Delivery infrastructure'} → main (${route}).`);
+    return;
+  }
+  const prefix = `refs/remotes/${remote}/repertoire/${scope.key}/`;
+  const collectors = git('for-each-ref', '--format=%(refname)', prefix).split('\n').filter(Boolean)
+    .map(ref => ref.slice(`refs/remotes/${remote}/`.length));
+  const known = collectors.length ? `Collectors: ${collectors.join(', ')}.` : `No collector exists yet: establish one at main's tip.`;
+  console.log(`Delivery guidance: ${scope.folder} → ${scope.pattern} (Rehearsal). ${known}`);
 }
 
 try {

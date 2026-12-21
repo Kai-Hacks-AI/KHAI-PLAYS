@@ -1,7 +1,7 @@
 ---
 id: delivery/CTL2
 title: verify Scope
-description: Identify which folders a proposed change touches and whether it uses the matching repertoire route.
+description: Identify which folders a proposed change touches and whether it uses a matching commission collector, or is a structural Sync.
 type: detective
 status: implemented
 has: [delivery/I1]
