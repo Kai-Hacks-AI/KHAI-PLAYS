@@ -10,7 +10,7 @@ Work with the Human to agree the audience, target, deliverable, permissions and 
 
 ## Commission the work
 
-Commission an Editor with the capabilities the actual target requires. State the audience and the experience the work must give them. State the target, the authorised scope of changes, the invariants, the deliverables and how you will review. Do not list edits. Record whether the Human agrees that their narration of their own action may be rendered in the work's mode, and give that agreement to the Flyman for verification. Their spoken words always stay theirs. Set the revision limits and the escalation route for your collaboration with the Editor. Say whether the work may deliberately show the interface as an artistic choice. Give the Editor the source material and the target's requirements. Agree who reviews and accepts the result for publication.
+Commission an Editor with the capabilities the actual target requires. State the audience and the experience the work must give them. State the target, the authorised scope of changes, the invariants, the deliverables and how you will review. Do not list edits. State the Human's relation as the Performance Promptbook gives it, and the editorial permissions that follow from it. Under Interacting, a direction may be realised through its consequences. Under Participating, the Human's whole in-character contribution stays verbatim, speech and narrated action alike. Record whether the Human explicitly permits the wording of their narrated action to be transformed in the work's mode; without that permission it stays verbatim. Classify individual contributions only where the record mixes relations or a contribution is ambiguous. Give the Flyman the rendering setting the commission establishes. Words the Human speaks in character always stay theirs. Set the revision limits and the escalation route for your collaboration with the Editor. Say whether the work may deliberately show the interface as an artistic choice. Give the Editor the source material and the target's requirements. Agree who reviews and accepts the result for publication.
 
 ## Review the work as its audience meets it
 
@@ -18,7 +18,7 @@ Read the work alone, before its record. First decide whether it stands on its ow
 - the events, choices and agency;
 - open outcomes and knowledge boundaries;
 - the Pitch;
-- every Human act and spoken line.
+- the Human's in-character contribution, verbatim unless the commission permits rendering their narrated action, and the consequences of every direction.
 
 Take the Flyman's verification of the edition record as fact for its mechanical properties only: provenance, span alignment, coverage, extent and verbatim text where applicable. A mechanical PASS says nothing about whether a rendered action is faithful or whether the work succeeds as art. Judge both yourself, with the Human where their contribution is concerned. Read the record to understand any treatment you question.
 
