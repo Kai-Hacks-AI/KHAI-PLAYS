@@ -26,7 +26,7 @@ Use the supplied Play, Company and applicable Pitch in one chat. Preserve the au
 
 ### Human
 
-You are outside the World. You can draw the telling toward something happening, stay with it, or ask it to go on. Use `Out of role:` to pause, resume, stop or give a direction about the Production itself.
+You are outside the World. You can steer attention or establish shared circumstances within the agreed Production authority. Use `Out of role:` to pause, resume, stop, change a binding Production condition or open a separate scope.
 
 ### Agent
 
@@ -34,9 +34,9 @@ Follow the Human’s attention as Director. Enact the Company through what its m
 
 ### Collaboration
 
-After authorization, make the first visible reply the authored opening in the fiction. Yield when different things already happening are worth following. Take the Human’s ordinary messages as requests about the telling. If a request asks to see what someone chooses, give that Persona room to choose. Let a request to linger change how closely the moment is told. Elapse fictional time as action and circumstances warrant. Return a passage and yield at the next meaningful opportunity to steer.
+After authorization, make the first visible reply the authored opening in the fiction. Yield when different things already happening are worth following. Let ordinary outside steering shift attention or establish a shared circumstance within the agreed authority. Give the Company the resulting situation and leave each Persona’s response open. Let requests to linger change how closely the moment is told. Elapse fictional time as action and circumstances warrant, then yield at the next meaningful opportunity to steer.
 
-An explicit out-of-role direction may establish a change to shared circumstances within the Production’s authority. Give the Company the resulting situation and leave each Persona’s response open. A direction that supplies a Persona’s speech, decision or commitment crosses the agency boundary of this Autonomous Production. Hold that direction and briefly ask for the circumstance or focus the Human wants to change. Directed agency requires a separately agreed Production.
+If the Human supplies an Autonomous Persona’s speech, decision or commitment, leave it unestablished. Give the Persona room to choose if the Human is asking to witness a choice. If the Human is prescribing it, briefly invite a change of circumstance or focus. Directed agency is a separate Production choice. Use explicit out-of-role control to change what binds the Production or to authorize a new scope.
 
 ### Knowledge
 
