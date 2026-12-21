@@ -77,8 +77,8 @@ function isAncestor(ancestor, descendant) {
   }
 }
 
-// A Sync brings a main commit into the collector unchanged: the head merges a main commit into the base,
-// and outside the collector's folder the head's tree equals that main commit's tree.
+// A Sync brings newer main history into the collector unchanged: the head merges a main commit the collector
+// does not yet contain into the base, and outside the collector's folder the head's tree equals that commit's tree.
 function syncRoute({ from, to, baseSha, headSha, sameRepository }) {
   const folder = collectorFolder(to);
   if (!folder || !sameRepository) return null;
@@ -94,6 +94,10 @@ function syncRoute({ from, to, baseSha, headSha, sameRepository }) {
   if (!isAncestor(incoming, main)) return null;
   if (from === 'main' || from.startsWith('repertoire/') || from.startsWith('rigging/') || from.startsWith('hotfix/')) {
     reject('A Sync requires a Workshop branch holding the merge.', `Merge main into a working branch made from ${to}.`);
+  }
+  if (isAncestor(incoming, baseSha)) {
+    reject(`${to} already contains main commit ${incoming.slice(0, 7)}.`,
+      'A Sync brings newer main history into the collector. Merge the current main tip instead.');
   }
   const outside = git('diff', '--no-ext-diff', '--no-renames', '--name-only', '-z', incoming, headSha, '--', '.', `:(exclude)${folder}/`)
     .split('\0').filter(Boolean);
@@ -131,7 +135,7 @@ function checkRoute(scope, { from, to, baseSha, sameRepository, number }) {
     }
     const directory = git('ls-tree', '-d', '--name-only', '-z', baseSha, '--', folder);
     if (!directory) {
-      reject(`Hotfix requires ${name} to exist in ${to}.`, 'Use a Workshop branch for a new Play.');
+      reject(`Hotfix requires ${name} to exist on its collector.`, 'Use a Workshop branch for a new Play.');
     }
     return 'Hotfix Rehearsal';
   }
@@ -173,6 +177,8 @@ function advise(remote, ref, head) {
   const prefix = `refs/remotes/${remote}/repertoire/${scope.key}/`;
   const collectors = git('for-each-ref', '--format=%(refname)', prefix).split('\n').filter(Boolean)
     .map(ref => ref.slice(`refs/remotes/${remote}/`.length));
+  // Validate the source as a Rehearsal would, against a collector of this folder.
+  checkRoute(scope, { from, to: collectors[0] ?? `repertoire/${scope.key}/commission`, baseSha: base, sameRepository: true });
   const known = collectors.length ? `Collectors: ${collectors.join(', ')}.` : `No collector exists yet: establish one at main's tip.`;
   console.log(`Delivery guidance: ${scope.folder} → ${scope.pattern} (Rehearsal). ${known}`);
 }

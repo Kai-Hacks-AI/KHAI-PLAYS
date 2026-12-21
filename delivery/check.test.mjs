@@ -161,6 +161,27 @@ test('guides the agent to establish a collector when none exists', t => {
   assert.match(result.stdout, /No collector exists yet: establish one at main's tip\./);
 });
 
+const refusedAdvice = [
+  ['a Play pushed on a Rigging branch', { from: 'rigging/scene' }, /Rehearsal requires a Workshop or hotfix/],
+  ['a Play pushed on main', { from: 'main' }, /Rehearsal requires a Workshop or hotfix/],
+  ['a hotfix carrying a playmaking unit', { from: 'hotfix/repair', changes: [dramaturgy], existing: [dramaturgy] }, /Hotfix is reserved for existing Plays/],
+  ['a hotfix for a new Play', { from: 'hotfix/repair' }, /Hotfix requires alpha to exist.*Use a Workshop branch/],
+];
+
+for (const [name, fixture, finding] of refusedAdvice) {
+  test(`guidance refuses ${name}`, t => {
+    const result = run(t, { ...fixture, advice: true });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, finding);
+  });
+}
+
+test('guides an existing Play hotfix to its collector', t => {
+  const result = run(t, { from: 'hotfix/repair', existing: [alpha], advice: true, collectors: [alphaRef] });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /plays\/alpha → repertoire\/alpha\/<commission> \(Rehearsal\)\. Collectors: repertoire\/alpha\/scene\./);
+});
+
 test('guides the agent to split a mixed change', t => {
   const result = run(t, { changes: [alpha, dramaturgy], advice: true });
   assert.equal(result.status, 1, result.stdout);
@@ -168,7 +189,7 @@ test('guides the agent to split a mixed change', t => {
 });
 
 // Case delivery/T2 tests: delivery/CTL2 (structural Sync)
-function runSync(t, { from = 'work/sync', to = alphaRef, outside = [], inside = [], offMain = false, withMain = true }) {
+function runSync(t, { from = 'work/sync', to = alphaRef, outside = [], inside = [], offMain = false, withMain = true, rollback = false }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-sync-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -209,12 +230,20 @@ function runSync(t, { from = 'work/sync', to = alphaRef, outside = [], inside = 
   for (const path of [...outside, ...inside]) put(path, 'resolution');
   git('add', '-A');
   git('commit', '-qm', 'sync');
-  const head = git('rev-parse', 'HEAD');
+  let prBase = base;
+  let head = git('rev-parse', 'HEAD');
+  if (rollback) {
+    // The collector has already synchronized with main. A constructed merge of an older main commit
+    // restores that commit's content outside the folder.
+    prBase = head;
+    git('rm', '-q', '-r', '--', beta, 'delivery');
+    head = git('commit-tree', git('write-tree'), '-p', prBase, '-p', root, '-m', 'rollback');
+  }
   if (withMain) git('update-ref', 'refs/remotes/origin/main', incoming);
-  const merge = git('commit-tree', 'HEAD^{tree}', '-p', base, '-p', head, '-m', 'test merge');
+  const merge = git('commit-tree', `${head}^{tree}`, '-p', prBase, '-p', head, '-m', 'test merge');
   const event = {
     number: 3,
-    pull_request: { base: { ref: to, sha: base, repo: { id: 1 } }, head: { ref: from, sha: head, repo: { id: 1 } } },
+    pull_request: { base: { ref: to, sha: prBase, repo: { id: 1 } }, head: { ref: from, sha: head, repo: { id: 1 } } },
   };
   const eventPath = join(cwd, 'event.json');
   writeFileSync(eventPath, JSON.stringify(event));
@@ -242,6 +271,7 @@ const refusedSyncs = [
   ['a merge of a commit not on main', { offMain: true }, /plays\/beta cannot rehearse into/],
   ['a Sync without main to judge it', { withMain: false }, /main branch is not available/],
   ['a Sync into a legacy collector', { to: 'repertoire/alpha' }, /not a collector name/],
+  ['a merge of a main commit the collector already contains', { rollback: true }, /already contains .*A Sync brings newer main history/],
 ];
 
 for (const [name, fixture, finding] of refusedSyncs) {
