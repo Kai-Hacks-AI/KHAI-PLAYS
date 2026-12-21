@@ -104,6 +104,32 @@ The new checker refuses two-segment collectors. Git also cannot hold `repertoire
 
    If any check fails, the activation waits.
 
+### Cutover amendment (exceptional)
+
+**Approved by the Owner on 2026-12-21.** The legacy OPERA collector could not finish under the existing route:
+- #147 landed a Rigging file on `main`, so the strict up-to-date rule required the collector to sync before its Opening.
+- The collector's own checker refuses a sync carrying only Rigging content as Rigging delivered into a collector. The live refusal is #153.
+- New route support could not reach the collector, because a PR is judged by its base's checker.
+
+So instead:
+1. The collector was archived at `recovery/playmaking.opera-bc21454`. All eight files are verified byte-identical to the approved heads of #148, #149 and #150.
+2. The SCIENCE draft #151 was preserved at `recovery/scientific-provenance-32c4f80` and closed with its review history.
+3. #153 was closed unmerged, and the legacy collector was retired.
+4. After activation, the eight files are rehearsed again, byte-identically, on `repertoire/playmaking.opera/ferry-human-relations` for fresh approval. SCIENCE is re-raised separately on `repertoire/playmaking.opera/scientific-provenance`.
+
+**This sets no precedent.** It applies to this one-time cutover, where the route itself changed under a legacy collector. Under the new routes, a collector that falls behind `main` is synchronized, never re-established.
+
+### Protection evidence
+
+Recorded on 2026-12-21 for ruleset `rehearsal` (27847925). It was executed by the Flyman with the Owner's authorization. Each change was compared field by field with the original configuration: only `conditions.ref_name.include` changed, apart from GitHub's `updated_at`. The rules, `active` enforcement and the empty bypass list are unchanged.
+
+| Include | GitHub's effective rules for `repertoire/playmaking.opera/protection-probe` | Direct push | Force push | Verdict |
+| --- | --- | --- | --- | --- |
+| `refs/heads/repertoire/**` | none | accepted | accepted | **failed**: a trailing `**` does not match nested names. The probe was deleted at once. |
+| `refs/heads/repertoire/**/*` | `non_fast_forward`, `pull_request`, `required_status_checks` | refused (GH013) | refused (GH013) | **passed** |
+
+With `refs/heads/repertoire/**/*`, a PR into the probe (#154) was blocked: it needed review and the Delivery route check, and GitHub refused the merge. The probe collector and its Workshop branch were deleted afterwards, and no collector carried work.
+
 ## Migration
 
 The Flyman owns delivery, not classification. The PLAN does not decide how former Engines, Composites or Misfits become Solution folders, which folder owns which material, or how collectors map to migrated units. The Dramaturg, the Playwright and the Owner assess classification, folder ownership and dependencies.
@@ -120,7 +146,7 @@ Each step completes and is verified before the next. **No three-segment collecto
    - **Gender:** push `recovery/gender-pattern-834e17d` at `834e17d`. Verify on the remote that both the archive ref and `7a074b4` are reachable, the latter from `main`. Then delete `repertoire/playmaking.gender`.
    - **OPERA:** finish #148–#150 and their Opening under the existing route, preserving any undelivered work, then retire the collector.
 2. **Owner: widen the ruleset.**
-   - Change the `rehearsal` ruleset's include from `refs/heads/repertoire/*` to `refs/heads/repertoire/**`, because a ruleset `*` does not match `/`.
+   - Change the `rehearsal` ruleset's include from `refs/heads/repertoire/*` to `refs/heads/repertoire/**/*`, because a ruleset `*` does not match `/`. See Protection evidence.
    - Widening the include adds protection only, so it can happen at any time during the cutover. The legacy collectors stay protected throughout.
 3. **Verify the protection.**
    - Create one empty probe collector at `main`'s tip, `repertoire/playmaking.opera/protection-probe`.

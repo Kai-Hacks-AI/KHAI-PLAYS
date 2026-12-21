@@ -9,5 +9,5 @@ has: [delivery/I1]
 
 # restore Folders
 
-If an out-of-scope change reaches `main`, revert the affected changes through separate PRs, one per folder. If a repertoire is contaminated, preserve the intended changes on a recovery ref, recreate the repertoire from `main`, and rehearse again.
+If an out-of-scope change reaches `main`, revert the affected changes through separate PRs, one per folder. If a collector is contaminated, preserve the intended changes on a recovery ref, recreate the collector from `main`, and rehearse again. A collector that is merely behind `main` is synchronized, not recreated.
 

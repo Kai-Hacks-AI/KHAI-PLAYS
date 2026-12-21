@@ -9,5 +9,5 @@ has: [delivery/I1]
 
 # define Scope
 
-The [branch and folder rules](../../README.md#routes) state what can travel together.
+The [branch and folder rules](../../README.md#routes) state what can travel together and how a commission collector is named.
 
