@@ -1,0 +1,90 @@
+{
+  "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+  "workshop": {
+    "brief.md": "ce75c3eb362b6cef9811b2f11d47be6e81580e0ce293769a5a4a1db8aa7ac035",
+    "classification/i-g.json": "b9beb5e8cfc062259d49a8b252b0d62088f29ee5f9956e2689e14a1af446d7d0",
+    "classification/iv-d2.json": "7532417ec87b0c739de33dba9065c47d6d1364f12a7fee6ade4f30961409a79c",
+    "classification/wm.json": "7524b8e76f3ba1f03a51ca152326baca5445206dcf4895ba901c8d9eedea90f5",
+    "execution/coordinator.ts": "e99c6f5b722a90028b976db76b38be2b88544231de0094cc976000e4e506d09c",
+    "execution/package.json": "609158e6c5fbc237939fa3ddf7faab80ab690bdc0c8d584414a885130103c4e8",
+    "execution/test/coordinator.test.ts": "0ffdade8d2b26a84454f6403ad40d31e49fd9f16adff75979704b0a6f46fed4a",
+    "execution/test/stub-codex.mjs": "446a3583a6a8a2ec64f9370951a858d9911384b2343a3a09410390700614a5e6",
+    "forms/fidelity.md": "fd6f672e94094b83f073411ce0c3307254aa0fb730ceaf13a231e3571f77be7a",
+    "forms/owner-reading.md": "e0fbeeba60e0321fed8d8cf15020697c7c46b9c8499326669e3c677835f4b9d6",
+    "messages/editor-opening.md": "8cef2b6cc625a62d75d2d22bd043785cdbab2351e488a5ddb9065a2c78bbcd7e",
+    "messages/reviewer-opening.md": "a1e837c311e0440076d2c3d3e9cab512509c1ad82a692d74390032efb2fe6d85",
+    "permissions.json": "6d788b5be00a43d5d3e1da3d358de65891f40e3ecfcaa2f9bde3457ea948212d"
+  },
+  "fromVii": {
+    "corpus/i-g/source.md": "a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b",
+    "corpus/i-g/source.json": "b5c5951af11e0e62cb15ed6daff6ca579d134037abb6fb8a2bbfbb0ff6d4d0ef",
+    "corpus/i-g/promptbook.md": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+    "corpus/iv-d2/source.md": "3a5ea83ac9a79503043a3fafbf6c4abe15642364cc7229c43d71b70d69b8925f",
+    "corpus/iv-d2/source.json": "010dcc5c1b82bfe6c2f6e4f5f76000e7e40daa3ce7515b1f90c5167a5e55cbc4",
+    "corpus/iv-d2/promptbook.md": "543c0532bf445904fcbf05069114781d736f1098ae24656ce92671ebba70dff8",
+    "corpus/wm/source.md": "dd310c71ce0e92544468ce471119ab4e2ab792710db7b4c96e1bd29875036042",
+    "corpus/wm/source.json": "8dba6805a872f48eb2c82d43ac6b0cc052365a1577419229819e3d3449630c8c",
+    "corpus/wm/promptbook.md": "5c69dbceb8f6137c0b13fd68698d43763a44b8a29c4ace48eb8229a18c8817fc",
+    "corpus/manifest.json": "61cfb6777c8432729efe1ac38384a6c9d9e981960596cab1d8af978a473a075b",
+    "corpus/wm/manifest.json": "3e4896e1b4a0e8bcfd839d715360c235c69ea2e96803b78b013bb311a2e512dc",
+    "human-turns.json": "a3343232768d446c516ac3f6873bdfafb0b9279f2f26971f500f6bfe5fe07484",
+    "messages/publisher-commission.md": "6017f6d6050162f2cdc5661b0214aa4e3ccd3a1cc83da960908a591b841a9bd9",
+    "messages/publisher-reading.md": "694e5d2bfc4094bfb50f25e94145858fd01cb2f2772fa283f60a231e876a55c4",
+    "messages/publisher-decision.md": "3ed7b8357a602f72813370a0173a8a75309f2c5775bfe19f9bbdaa7d81faee79"
+  },
+  "fromViii": {
+    "messages/publisher-opening.md": "6d16a32a8307331f0dfb052819fc8fa933eb62e97519ce4bf4069fd73c666189",
+    "messages/editor-revision.md": "b4323f87e95a86b71d594cfbcb031aa11447b414b59451380b02fe2b828d00cf",
+    "messages/reviewer-concerns.md": "557c8599ca1b3d0462f4b87554b39f5f7dd29ae84a14d6c949bee77951dae5d7"
+  },
+  "skills": {
+    "playmaking/opera/skills/khai-editor/SKILL.md": "9730b18651a58133091af32e578b105ad3a9aca35996dfde4913b1f707625520",
+    "playmaking/opera/skills/khai-flyman/references/publication-delivery.md": "b80e6e8d2401dedf99b29aba877c948be6fb8e683db108ffe724ea615628e3e2",
+    "playmaking/opera/skills/khai-publisher/SKILL.md": "0a990fd4b423e0b0bfb274f97ea24df623e77ea3b7f17046916fa1eaf0e1f049"
+  },
+  "verifier": {
+    "package.json": "8f8b469a48b2bfec4f99fce69f4051a697cb7dab60ae061e698af5e5c9072613",
+    "scripts/command.ts": "1be5977b98e8dae074d72d0ea99587e54bf721fba681d507627addd666b6fde7",
+    "scripts/edition.ts": "30ecd32811dbb0b6fd51a677d11d640854d845aa7461aa5c0b02d14a5a837337",
+    "scripts/identity.ts": "40f3266c9207fbdc219caf9bb564a00ec45932b6a66b762734acdacd08a43784",
+    "scripts/verify-edition.ts": "9ed7ff84a86a8d149ec35155ca66e324e6171e31c21e209b8ceb1c8720ed77a1"
+  },
+  "lock": {
+    "version": "0.0.1-rc.0",
+    "integrity": "sha512-9hJ9RpwXIKMl5zgkXxSWfNrMtE2vsGnws5WooDBDxubfvHNArhlOj3tdQ8GGzRAG1FMv36yHEJwOjfzB/E7fxQ=="
+  },
+  "dependency": {
+    "name": "@kaihacksai/kaal-shares",
+    "version": "0.0.1-rc.0",
+    "files": {
+      "AGENTS.md": "b4735ec99f9eb9ff8f7fa0ff904eaa062b9861a4e2f479d85f4c69273cc00d47",
+      "LICENSE": "2301f51f2129a54f556e2cdf8ee32401e22b375b3eb58772f37740c02b8e99af",
+      "README.md": "d7147b76d9d99ddbbd9c026670e240552387bc6952ccfc43b0bccd26c2075a00",
+      "identity.json": "eca8b55290b5ab0ae40697e26dcf6b9bd126e4e103578b734899615b0f93d6c4",
+      "package.json": "788ffaf87020818471694b9513c1f412205338212825bcf0e9fc6799bdb99688",
+      "skills/kaal-shares/SKILL.md": "4940554abb553a5eb1d6f308bd10a86564a12e0d880a7ee4a6b44e88029f763d",
+      "skills/kaal-shares/evals/evals.json": "d0f84c1a550313b34ba96e3ceb8367f0d00310c3a2b538bcb8b2eaf75598b1f2",
+      "skills/kaal-shares/evals/files/sample-command.mjs": "b1c0fb3627ca796a2eac317be691ceffa63d0b84cbdd29c59b96ffe183e2bdc4",
+      "skills/kaal-shares/libs/index.d.ts": "a3e8f505fcc47f5f3c30d7ae8793ce824a728169e64c9a3d2392884ecedcef68",
+      "skills/kaal-shares/libs/index.js": "a84f1c1ba27f3b152511f76b90038a7c60c4fcdb73cabff4fe741cfbeb1aa373",
+      "skills/kaal-shares/package.json": "5a065fe7d8eab2a582f428e11c2ea63aaf70607a54f69cfd5c711b5c53d91b32",
+      "skills/kaal-shares/references/external-eval.json": "7f472bbd8c8a5d4a5871099b8f6361ac324faebc41971383f8eca50e6b1bd2f2",
+      "skills/kaal-shares/scripts/cli.d.ts": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012",
+      "skills/kaal-shares/scripts/cli.js": "2ab64c849b5d1ca64a5d420217f2051a36f998b007b1d44ef8f7a07ebe5afe8a",
+      "skills/kaal-shares/scripts/self-check/conformance.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/conformance.test.js": "fa13a549177fb2a7bf3781dddb06acbc613a126cdee628b27921c9c867fc0904",
+      "skills/kaal-shares/scripts/self-check/exit-codes.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/exit-codes.test.js": "9dc470be2a669479993939e7a27682770d1d78ab6b49a1b48d16c1f974b559af",
+      "skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.js": "cda266f0d94130ceb97c704f6675a9af91c20c52a5c75e829be61a392ec5fe55",
+      "skills/kaal-shares/scripts/self-check/result-envelope.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "skills/kaal-shares/scripts/self-check/result-envelope.test.js": "2377bdf59d4360367e1ecbdcbfa0639c35baf3da3fa2e5f0c5c52efbf9e25739"
+    }
+  },
+  "comparisons": {
+    "playmaking/opera/evaluation/editorial-pipeline-experiment-viii/reading/i-g/C.md": "1ebb1bbf523b7dfe56486cf609c819da7c5011ebb3a0befa729b034da7c87e1e",
+    "playmaking/opera/evaluation/publisher-editorial-experiment-vi/runs/iv-d2/E2/revised/edition.md": "05669e55426a98f85b547d03701a5b221a98697f7b53953fde5a7af95729e358",
+    "playmaking/opera/evaluation/editorial-pipeline-experiment-viii/reading/reading-key.json": "84b97e842f645bbad64f4495afb31f8abbaa75bbb2ac0afefcc129f6f12040fb",
+    "playmaking/opera/evaluation/editorial-pipeline-experiment-viii/reading/reading-key.sha256": "ddc207a6a6b7c4a64e177e516cd0381b9e908f6b8191ef216e3fdabab1b4df0b"
+  }
+}
