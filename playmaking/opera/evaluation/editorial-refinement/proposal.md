@@ -1,15 +1,15 @@
 # Editorial refinement: proposal
 
-**Status: revised after the Owner's review on #130. Nothing is implemented.** No Skill, reference or script is changed by this proposal. Experiments VI, VII and VIII, their frozen sources and their results stay as they are. The evaluation is proposed separately, as [Experiment IX](experiment-ix.md). It is not prepared and not launched.
+**Status: revised after the Owner's two reviews on #130. Nothing is implemented.** No Skill, reference or script is changed by this proposal. Experiments VI, VII and VIII, their frozen sources and their results stay as they are. The evaluation is proposed separately, as [Experiment IX](experiment-ix.md). It is not prepared and not launched.
 
 | Decision | The Owner's direction (#130) | Section |
 | --- | --- | --- |
-| **R-A** Where the editorial obligation comes from | Primarily from the Human's relation in the Performance Promptbook. Classification is per contribution only for genuinely ambiguous contributions or legacy mixed evidence. | [R1](#r1--the-humans-relation-decides), [R2](#r2--classification-only-where-the-relation-does-not-settle-it) |
+| **R-A** Where the editorial obligation comes from | Primarily from the Human's relation in the Performance Promptbook. Under Participating, the whole in-character contribution is verbatim by default, narrated action as well as speech. Classification is per contribution only for genuinely ambiguous contributions or legacy mixed evidence. | [R1](#r1--the-humans-relation-decides), [R2](#r2--classification-only-where-the-relation-does-not-settle-it) |
 | **R-B** The Flyman | No code change now. Its limited mechanical guarantees are documented expressly. | [R4](#r4--the-flyman-no-code-change-limits-documented) |
 | **R-C** Editorial permissions | Established through the commission. Ordinary external direction needs no separate special permission to be realised through its effect. | [R3](#r3--permissions-come-through-the-commission) |
 | **R-D** The evaluation | Experiment IX is accepted in principle, after its commissions, criteria and reading of legacy sources are adjusted to this distinction | [Experiment IX](experiment-ix.md) |
 
-The Owner's review is quoted in full [at the end](#the-owners-review).
+Both of the Owner's reviews are quoted in full [at the end](#the-owners-review).
 
 ## Why
 
@@ -51,7 +51,7 @@ The Performance Promptbook's **Human** chapter states the Human's relation (Watc
 | --- | --- | --- |
 | **Watching** | Outside the World, witnessing | Nothing on the surface. Their reactions need not appear in the work, and the work invents no presence for them. |
 | **Interacting** | Steering from outside the World | The actual dramatic consequences of each direction: what the Performance then did, followed, held or let go. Not necessarily its words, and no sentence announcing that a direction was given. |
-| **Participating** | Inside the World, in character | Their in-character contribution, verbatim. Their speech is kept word for word, with only its setting changed. Their narration of their own action is rendered in the work's mode only where the commission permits, keeping its substance, order and agency. A Participating Performance ordinarily has no switches between character and out-of-role interaction. |
+| **Participating** | Inside the World, in character | **By default, their whole in-character contribution, verbatim: speech and narrated action alike.** Its literary presentation may change: setting, placement, labels, emphasis, paragraphing. Its wording does not. **The one exception:** the wording of narrated action may be transformed into the work's mode only where the commission records the Human's explicit permission, keeping its substance, order and agency. In-character speech stays verbatim in every case. A Participating Performance ordinarily has no switches between character and out-of-role interaction. |
 
 **In every relation:**
 - The Company's fictional speech and action owe their substance, not their wording (unchanged).
@@ -89,9 +89,11 @@ The Publisher's commission establishes the editorial permissions, with the Human
 - **The relation.** The commission states it, and the permissions that follow from it.
 - **Ordinary external direction.** Under Interacting, it may be realised through its consequences without a separate special permission: that follows from the relation.
 - **In-character speech.** Under Participating, it always stays verbatim.
-- **Narration of the Human's own action.** Whether it may be rendered stays an agreement the commission records, as today.
+- **Narration of the Human's own action.** Under Participating it is verbatim by default. Its wording may be transformed only where the commission records the Human's explicit permission. That exception is never assumed, and never carried over from another commission or experiment.
 
-The commission also gives the Flyman its rendering setting. That setting is `permitted` wherever the commission allows any Human contribution to be realised other than verbatim: rendered action, or a direction realised through its consequences.
+The commission also gives the Flyman its rendering setting. That setting is `permitted` wherever the commission allows any Human contribution to be realised other than verbatim: action under an explicit permission, or a direction realised through its consequences. Otherwise it is `not-permitted`.
+
+**Legacy permissions are distinct from the default.** Experiment VII's [agreements](../artistic-transformation-experiment-vii/agreements.json) gave `permitted` for every source, under the earlier contract. They belong to that frozen evidence. They are neither the new default nor carried into any later commission, and they are unchanged. A later commission records its own permission, explicitly, or none.
 
 ## R4 · The Flyman: no code change, limits documented
 
@@ -111,7 +113,9 @@ The test was run in scratch, and no evidence was changed. It is a mechanical tes
 
 **Proposed addition to the Flyman reference**, under "Verification facts", as a paragraph headed **What the Human-turn check guarantees, and what it does not**:
 
-> The verifier guarantees that every Human message is accounted for: each dramatic turn is cited whole and in order, or excluded by a declared extent after the close, and each operational turn is omitted as operational or excluded. It guarantees that quoted runs and declared `speech` stand verbatim, and that a `rendered` passage appears only where the commission's setting permits it. It does not classify a contribution, and it does not know the Human's relation. Words that are not quoted are protected only if the record declares them, so whether in-character speech is complete is the Publisher's review against the commission. A `rendered` passage passes whatever it contains: whether a direction's consequences are present, or an action is faithfully rendered, is a matter for judgement.
+> The verifier guarantees that every Human message is accounted for: each dramatic turn is cited whole and in order, or excluded by a declared extent after the close, and each operational turn is omitted as operational or excluded. It guarantees that quoted runs and declared `speech` stand verbatim, and that a `rendered` passage appears only where the commission's setting permits it. It does not classify a contribution, and it does not know the Human's relation. Words that are not quoted are protected only if the record declares them, so whether in-character speech is complete is the Publisher's review against the commission. The rendering setting is one switch for the whole delivery: `not-permitted` holds every Human contribution to its wording, while `permitted` cannot distinguish an in-character action from an external direction. A `rendered` passage passes whatever it contains: whether a direction's consequences are present, or an action is faithfully rendered, is a matter for judgement.
+
+**The setting is one switch for a whole delivery.** Under a Participating commission without an action permission, `not-permitted` makes the verbatim default mechanical: any Human passage not `kept` fails. Where a delivery needs `permitted` for another reason, such as an external direction in a legacy mixed record, the switch cannot also hold in-character action to its wording. That check is then the Publisher's review. The reference says so.
 
 **In "Human turn classification"**, after the classes. Proposed addition:
 
@@ -131,7 +135,7 @@ This is the wording for implementation after approval. Every change is to existi
 
 The proposed text:
 
-> Take your obligation to the Human's contributions from their relation in the Performance Promptbook, as the commission states it. When the Human is Watching, their reactions need not appear in the work. When they are Interacting, realise the actual dramatic consequences of each direction: its words need not appear, and no sentence need announce it. When they are Participating, keep their in-character speech verbatim, changing only its setting, and render their narration of their own action in the work's mode only where the commission permits. A reserved System control, such as a safeword, is not fictional dialogue. Where the record mixes relations or a contribution is ambiguous, follow the commission's classification and flag what you read differently. Keep every Human act and choice, its order and its agency, and the consequences of every direction, and add nothing. Never condense, omit or reorder them, except by a declared extent decision.
+> Take your obligation to the Human's contributions from their relation in the Performance Promptbook, as the commission states it. When the Human is Watching, their reactions need not appear in the work. When they are Interacting, realise the actual dramatic consequences of each direction: its words need not appear, and no sentence need announce it. When they are Participating, keep their whole in-character contribution verbatim, speech and narrated action alike, changing only its presentation. Transform the wording of their narrated action only where the commission records the Human's explicit permission, and never the wording of their speech. A reserved System control, such as a safeword, is not fictional dialogue. Where the record mixes relations or a contribution is ambiguous, follow the commission's classification and flag what you read differently. Keep every Human act and choice, its order and its agency, and the consequences of every direction, and add nothing. Never condense, omit or reorder them, except by a declared extent decision.
 
 **In the same section**, the sentence on Direction. The current text:
 
@@ -157,7 +161,7 @@ The proposed text:
 
 The proposed text:
 
-> State the Human's relation as the Performance Promptbook gives it, and the editorial permissions that follow from it. Under Interacting, a direction may be realised through its consequences; under Participating, in-character speech stays verbatim. Record whether the Human agrees that their narration of their own action may be rendered in the work's mode. Classify individual contributions only where the record mixes relations or a contribution is ambiguous. Give the Flyman the rendering setting the commission establishes. Words the Human speaks in character always stay theirs.
+> State the Human's relation as the Performance Promptbook gives it, and the editorial permissions that follow from it. Under Interacting, a direction may be realised through its consequences. Under Participating, the Human's whole in-character contribution stays verbatim, speech and narrated action alike. Record whether the Human explicitly permits the wording of their narrated action to be transformed in the work's mode; without that permission it stays verbatim. Classify individual contributions only where the record mixes relations or a contribution is ambiguous. Give the Flyman the rendering setting the commission establishes. Words the Human speaks in character always stay theirs.
 
 **In "Review the work as its audience meets it"**, in the list of what the work keeps. The current text:
 
@@ -165,7 +169,7 @@ The proposed text:
 
 The proposed text:
 
-> every Human act and in-character line, and the consequences of every direction
+> the Human's in-character contribution, verbatim unless the commission permits rendering their narrated action, and the consequences of every direction
 
 The Publisher's existing test already fails "a technically faithful edition that still reads as a record of interaction". This refinement gives that test its basis in the contract.
 
@@ -173,7 +177,7 @@ The Publisher's existing test already fails "a technically faithful edition that
 
 The frozen forms of Experiments VII and VIII are unchanged. For Experiment IX, the criterion "Protected speech and the Human's part" becomes **"The Human's part"**:
 
-> Judged under the Human's relation as the commission states it. In-character speech is verbatim. The dramatic consequences of every direction are present, without its words or a sentence announcing it being required. No presence is invented for an observer. Every Human act keeps its substance, order and agency. A System control does not appear as dialogue.
+> Judged under the Human's relation as the commission states it. In-character speech is verbatim. In-character narrated action is verbatim unless the commission records the Human's explicit permission to render it, and then it keeps its substance, order and agency. The dramatic consequences of every direction are present, without its words or a sentence announcing it being required. No presence is invented for an observer. Every Human act keeps its substance, order and agency. A System control does not appear as dialogue.
 
 A new rule is added under **Never rate down**: never rate a work down for realising a direction through its consequences without a textual surrogate.
 
@@ -181,7 +185,7 @@ A new rule is added under **Never rate down**: never rate a work down for realis
 
 | Rule | Restricts legitimate transformation? | Proposed |
 | --- | --- | --- |
-| "Spoken words" stay verbatim, undefined and regardless of relation | **Yes.** It took in directions from outside the World. | In-character speech under Participating (R1) |
+| "Spoken words" stay verbatim, undefined and regardless of relation | **Yes.** It took in directions from outside the World. | The whole in-character contribution under Participating, with the explicit action exception (R1) |
 | Two categories, speech and narrated action | **Yes.** Directions, observers' reactions and System controls have no place. | The relation decides (R1). Classification for mixed and ambiguous evidence (R2). |
 | Out-of-role Direction "kept in the record" | **Partly.** Right for its words, silent on its consequences | Tell what it changed, not that it was given |
 | An explanatory surrogate for each direction, which is implied by the commission and the form, and done by every Editor | **Yes.** It exposes the telling. | Consequences, not surrogates |
@@ -193,6 +197,8 @@ A new rule is added under **Never rate down**: never rate a work down for realis
 ## Legacy sources
 
 Every frozen source predates this distinction. Their Promptbooks mix relations, or leave them implicit, so the Performances are not evidence of what a Promptbook written for one relation would produce. Editing a legacy source under this refinement tests the Editor's treatment of the evidence the source actually holds.
+
+Their permissions are legacy too. Experiment VII's agreements allowed rendering for every source under the earlier contract, and a later commission does not inherit them.
 
 That cannot show sustained immersion in a Participating Performance. A legacy mixed-role replay does not claim it. That would need a new Performance under a Participating Promptbook. The frozen sources stay unchanged.
 
@@ -217,6 +223,10 @@ That cannot show sustained immersion in a Participating Performance. A legacy mi
 
 ## The Owner's review
 
-Review by `kaihacksai` on #130, 2026-12-21, changes requested. Verbatim:
+**First review.** By `kaihacksai` on #130, 2026-12-21, changes requested. Verbatim:
 
 > Good diagnosis. Please refine against the Owner's WIP and immersion decision. R-A: derive the editorial obligation primarily from the Performance Promptbook's Human relation. Watching: reactions need not appear in the work. Interacting: preserve the actual dramatic consequences of direction, not necessarily its words. Participating: preserve the Human's in-character contribution verbatim; ordinarily no switches between character and out-of-role interaction. A reserved System control (e.g. safeword) may suspend immersion and is not fictional dialogue. Do not make per-message classification a universal prerequisite; use it for genuinely ambiguous or legacy mixed evidence. R-B: accept no Flyman code change now, with its limited mechanical guarantees expressly documented (quoted and declared speech, not independent classification). R-C: establish editorial permissions through the commission; ordinary external direction need not require separate special permission to realize it through its effect. Preserve the full Raw Performance and exact provenance throughout. An important artistic distinction: rewriting m05 as 'The telling stayed with Len a while longer' still exposes the telling. The Editor can instead allow the scene with Len to breathe, with no explanatory sentence announcing the direction. Fidelity to dramatic consequences does not require an explicit textual surrogate for each external command. R-D: accept Experiment IX in principle after adjusting the commissions, criteria and legacy-source interpretation to this distinction. Frozen sources remain unchanged, and do not claim a legacy mixed-role replay proves sustained Participating immersion. Keep the Editor a creative partner rather than a sophisticated transcript processor. No launch or Opening authorized.
+
+**Second review.** By `kaihacksai` on #130, 2026-12-21. Verbatim:
+
+> The WIP-based revision resolves the earlier conceptual findings. Confirm the remaining authorship distinction: under Participating the entire in-character contribution, including narrated action as well as speech, is verbatim by default. Literary presentation may change; wording of narrated action may be transformed only through an explicit Human permission in the commission. In-character speech remains verbatim. Make this default and the optional action-rendering exception explicit consistently in the proposal, implementation wording and assessment criteria. Keep legacy permissions distinct from the default, with no change to frozen evidence. Please also synchronize the PR description, which still describes the earlier function-first proposal and obsolete stand-in example. Otherwise ready for approval; no new tooling or experiment launch requested.

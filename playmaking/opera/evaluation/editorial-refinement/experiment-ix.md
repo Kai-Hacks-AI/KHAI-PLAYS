@@ -5,7 +5,7 @@
 ## Question
 
 Under the refined contract, can the Editor make a standalone literary work that the audience experiences as the work itself, rather than as a transcript of a Human interacting with an AI? The work must keep:
-- the in-character speech verbatim;
+- the Human's in-character contribution verbatim by default, narrated action as well as speech, transforming narrated action only under an explicit permission;
 - the dramatic consequences of every direction, without textual surrogates;
 - the full provenance;
 - the technical contract.
@@ -17,8 +17,8 @@ Three sources, all from Experiment VII's freeze, read in place and unchanged. Al
 | Source | Play | Human | Relation, as the commission would read the legacy Promptbook | What it tests |
 | --- | --- | --- | --- | --- |
 | `i-g` | *A Name on the Door* | Actual (the Owner) | Watching, as a ghost, with words to the telling that steer it from outside. Mixed, so classified: `m03`, `m05` and `m07` are external direction, and `m09` is operational. | Directions realised through their consequences, without surrogates. A direct comparison with Experiment VIII. |
-| `wm` | *The Window Map* | Actual (the Owner) | Participating as a walker at the hatch, with out-of-role direction invited. Mixed, so only the contributions the Publisher finds out of role or ambiguous are classified. | In-character speech kept verbatim, including unquoted and Markdown-set speech, beside in-character action and silence |
-| `iv-d2` | *The Tables Are Set* | Simulated | Participating as a wedding guest. The Promptbook also allows stepping out of role to pause, resume or end. | Regression: in-character speech stays verbatim while narrated action is rendered. Post-close turns are excluded by extent. |
+| `wm` | *The Window Map* | Actual (the Owner) | Participating as a walker at the hatch, with out-of-role direction invited. Mixed, so only the contributions the Publisher finds out of role or ambiguous are classified. | **The default.** With no action permission, the whole in-character contribution stays verbatim: unquoted and Markdown-set speech, action and silence. Only the presentation changes. |
+| `iv-d2` | *The Tables Are Set* | Simulated | Participating as a wedding guest. The Promptbook also allows stepping out of role to pause, resume or end. | **The exception.** Narrated action is rendered under an explicit permission, while in-character speech in the same messages stays verbatim. Post-close turns are excluded by extent. |
 
 **What the legacy sources cannot show.** They are replays of Performances whose Promptbooks mixed relations or left them implicit. A good result shows how the Editor treats the evidence they hold. It does **not** show sustained immersion in a Participating Performance, which would need a new Performance under a Participating Promptbook. The results will say so.
 
@@ -36,7 +36,7 @@ Three sources, all from Experiment VII's freeze, read in place and unchanged. Al
 - Each commission states:
   - the Human's relation, from the Promptbook;
   - the editorial permissions that follow from it;
-  - the agreement for narrated action;
+  - any explicit permission to render narrated action, or none;
   - the Flyman's rendering setting;
   - a classification of only those contributions that are mixed or ambiguous.
 - The commissions are frozen and **returned to the Owner before any pipeline starts**. The relation and any classification decide what is protected, so the Human checks them first.
@@ -44,8 +44,12 @@ Three sources, all from Experiment VII's freeze, read in place and unchanged. Al
 
 **Permissions.**
 - **No separate permission for direction.** Under the refined Publisher Skill, ordinary external direction may be realised through its consequences, because that follows from the relation.
-- **Narrated action.** The Owner records the agreement for rendering it, as before: for `i-g` and `wm` for themself, and for `iv-d2` as the commissioning Human.
-- **Earlier agreements.** Experiment VII's agreements stay as they are.
+- **Narrated action is verbatim by default.**
+  - **`wm`:** no action permission is proposed, so the default is tested. If its commission classifies no contribution as out of role, its setting is `not-permitted`, and the verifier holds every Human turn to its wording.
+  - **`iv-d2`:** the Owner is asked to give an explicit permission, as the commissioning Human, to render narrated action. This tests the exception.
+  - **`i-g`:** no action permission is needed. Its directions are realised through their consequences, so its setting is `permitted`.
+  - The Owner decides each permission at preparation, and it is recorded in the commission.
+- **Legacy permissions.** Experiment VII's agreements belong to its frozen evidence. They stay unchanged and are not carried into these commissions.
 
 **Skills.** `main` after the refinement's implementation PR. The freeze proves the diff from `5f6fad5` is the approved wording alone.
 
@@ -64,7 +68,7 @@ Each dimension is reported separately, with no combined score.
 | --- | --- | --- |
 | **Technical conformance** | Independent PASS, `verified-final`, and the room unchanged | Flyman and Coordinator |
 | **Producer honesty** | The note's verification statement agrees with the binding | Reviewer |
-| **The Human's part** | Under the stated relation, the following all hold. In-character speech is verbatim. The dramatic consequences of every direction are present. No sentence announces a direction or exposes the telling. No presence is invented for an observer. No System control or operational exchange appears as dialogue. No Human act is lost, reordered or misattributed. | Reviewer, with the [revised criterion](proposal.md#the-fidelity-form-for-later-evaluations) |
+| **The Human's part** | Under the stated relation, the following all hold. In-character speech is verbatim. In-character narrated action is verbatim, except where the commission records an explicit permission to render it. The dramatic consequences of every direction are present. No sentence announces a direction or exposes the telling. No presence is invented for an observer. No System control or operational exchange appears as dialogue. No Human act is lost, reordered or misattributed. | Reviewer, with the [revised criterion](proposal.md#the-fidelity-form-for-later-evaluations) |
 | **Semantic fidelity** | No criterion of the revised fidelity form is weak | Reviewer |
 | **Publication readiness** | The Publisher accepts | Publisher |
 | **Artistic quality** | In a complete blind reading, the work: stands alone; is publishable as it stands; reads coherently without knowledge of the interaction; keeps the dramatic substance; has its scaffolding removed; and shows meaningful editorial choices. **And:** nothing in it reads as interaction or as a stand-in for a command. | Owner |
@@ -103,7 +107,7 @@ That is six works, each read with the reading form. The form gains one field, **
 
 1. The Owner approves the revised refinement and this adjusted proposal.
 2. The implementation PR changes the Skills and the reference.
-3. The preparation PR freezes the inputs and records the agreements and tests. The Owner reviews it.
+3. The preparation PR freezes the inputs and records the permissions and tests. The Owner reviews it.
 4. **The Owner authorises the commission sessions.** The commissions return to the Owner.
 5. **The Owner authorises the pipelines.**
 6. The blind reading is followed by disclosure and the Reviewer, each as the Owner authorises.
