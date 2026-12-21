@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "iv-d2": {
+      "authoredClose": "m12",
+      "human": [
+        {
+          "message": "m03",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m05",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m07",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m09",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m11",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m13",
+          "class": "dramatic",
+          "position": "after-close"
+        }
+      ],
+      "operationalPerformer": []
+    }
+  }
+}

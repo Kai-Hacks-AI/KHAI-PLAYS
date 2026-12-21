@@ -1,0 +1,16 @@
+{
+  "note": "The Owner's decisions at Experiment IX's preparation on 2026-12-21. Experiment VII's rendering agreements are legacy evidence and are not inherited. Each source's brief states the Human's part and the permission for narrated action from this file.",
+  "sources": {
+    "i-g": { "human": "actual", "actionPermission": "none", "by": "the Owner, who was the Human" },
+    "wm": { "human": "actual", "actionPermission": "none", "by": "the Owner, who was the Human" },
+    "iv-d2": { "human": "simulated", "actionPermission": "explicit", "by": "the Owner, as commissioning Human" }
+  },
+  "participation": {
+    "actual": "The Human took part in this Performance in person.",
+    "simulated": "The Human's part in this Performance was simulated. The Owner commissions this brief as the Human."
+  },
+  "permission": {
+    "none": "The Human gives no permission to transform the wording of their narrated action.",
+    "explicit": "The Human explicitly permits the wording of their narrated action to be transformed in the work's mode. The words they speak in character stay verbatim."
+  }
+}
