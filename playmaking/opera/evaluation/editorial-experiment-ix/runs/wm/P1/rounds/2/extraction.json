@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "from": "delivery/ in the Editor's room, whole files",
+  "files": {
+    "work.md": {
+      "sha256": "be4c1b0aba32ddd1a82bb5a718d6951f947038dfb88eb1ec4fabeaec44335e24",
+      "bytes": 3352
+    },
+    "edition-record.json": {
+      "sha256": "fafe7e1f89ad068d50051539d498e80322f613b9c3c0f254b7544bc5cce901d9",
+      "bytes": 10814
+    },
+    "editorial-note.md": {
+      "sha256": "405551784fd75802f97351b035bfa2916233b730a85ee112f0848c6d32df5131",
+      "bytes": 1856
+    }
+  },
+  "missing": []
+}

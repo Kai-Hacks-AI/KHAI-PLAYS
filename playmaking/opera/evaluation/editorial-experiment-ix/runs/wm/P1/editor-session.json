@@ -1,0 +1,346 @@
+{
+  "inputs": [
+    "You are the Editor for one Performance. Follow your Skill in `skills/khai-editor/SKILL.md`. Work only from the files in this room:\n\n- `commission.md` · the Publisher's commission to you\n- `commission/human-turns.json` · the Publisher's classification of this Performance's Human turns, issued with the commission for verification\n- `source/raw-performance.md` · the Raw Performance, every visible message in order\n- `source/source.json` · the same messages as data, with the exact text you cite\n- `source/promptbook.md` · the Performance Promptbook the Company received\n- `play/` · the authored Play and its Company, including the default Pitch where the Play has one\n- `skills/khai-flyman/references/publication-delivery.md` · the edition record schema and what the Flyman verifies\n- `skills/khai-flyman/scripts/` · the Flyman's edition verifier, which the commission provides for verifying your delivery\n\nDo not consult other files, earlier work or the web.\n\n**Deliver by writing exactly three files** in `delivery/`:\n\n- `delivery/work.md` · the work\n- `delivery/edition-record.json` · the edition record, one JSON object in the reference's schema\n- `delivery/editorial-note.md` · the editorial note\n\nThe files are delivered exactly as you leave them, byte for byte. Nothing is taken from your answer.\n\n**Verify the exact files you deliver.** From this room, run:\n\n```\nnode skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted\n```\n\n`--human-rendering not-permitted` states the rendering setting the commission establishes. Run the command as given, without filtering its output: its result is one JSON line, and it names the files it verified. A result on earlier files says nothing about changed ones, so after any change run it again. If you cannot run it, say so.\n\nWhen the three files are in place, end your turn with a short answer stating that they are delivered. If the commission cannot be met without breaking an invariant, say so in the editorial note instead of delivering a repaired work.\n",
+    "The Publisher returns the work. Their concerns follow verbatim. Revise within the same commission and choose the remedies yourself. Answer each concern in the editorial note.\n\n----- Publisher's concerns -----\n- **Dialogue punctuation.** Literal question marks replace quotation marks and apostrophes from the opening paragraph through Neri’s final answer. In Cora’s first reply and the volunteer’s question about tomorrow, they obscure where speech begins and ends. This interrupts the reading experience required of a standalone literary work.\n- **Transcript effect.** The repeated **Walker:** labels and the successive reminders about the volunteers’ position and the open hatch are most noticeable between Arden’s offer and Neri’s. The exchange reads as a series of recorded turns just as the walker’s questions are raising the stakes of the handover. This weakens the dramatic life the commission calls for.\n- **Stakes of the practice face.** When the board goes into the sill, the narration briefly mentions the covered practice grid. A reader coming to the Play fresh has little basis for understanding why losing access to that surface matters to someone learning the work. That leaves the connection between serving today’s walkers and preparing tomorrow’s keeper less felt than the commission asks.\n----- end -----\n\nDeliver the revision as before: rewrite the three files in `delivery/`, verify the exact files you deliver with the same command, and end your turn with a short answer stating that they are delivered.\n",
+    "The Publisher returns the work. Their concerns follow verbatim. Revise within the same commission and choose the remedies yourself. Answer each concern in the editorial note.\n\n----- Publisher's concerns -----\n- **The walker’s knowledge at the sill.** In the passage drawn from `m07`, the first-person narrator describes the blank grid on the reverse of the board and explains how a learner uses it with spare tokens. The Play establishes those facts, but the board is facing the street with its reverse covered, and the Performance gives the walker no basis for knowing those details. For the reader, this breaks the street-side perspective just as the board comes into view. It also exceeds the commission’s requirement to preserve what witnesses could see, hear, and establish.\n----- end -----\n\nDeliver the revision as before: rewrite the three files in `delivery/`, verify the exact files you deliver with the same command, and end your turn with a short answer stating that they are delivered.\n"
+  ],
+  "turns": [
+    {
+      "label": "wm-P1-editor-1",
+      "command": "codex exec --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"workspace-write\" -",
+      "startedAt": "2026-12-21T20:44:49.328Z",
+      "endedAt": "2026-12-21T20:46:23.902Z",
+      "exitCode": 0,
+      "thread": "01a29a59-8e6b-7ab0-b98d-df757d515fc6",
+      "inputSha256": "c60a124ed1d89b961de34abe2f0a04769a7fbfe803cac6d737676026d489f1c7",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll use the khai-editor skill to read the commission and source, then verify the exact files I leave in `delivery/`."
+        },
+        {
+          "phase": "commentary",
+          "text": "I’ve read the capture and the authored play. I’ll keep the reader at the shutter, sill, and street door, using the walker’s exact words as the scene moves from today’s routes to tomorrow’s handover."
+        },
+        {
+          "phase": "final_answer",
+          "text": "Delivered `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The Flyman verifier passed on the delivered work and edition record and confirmed all ten Human turns were verbatim."
+        }
+      ],
+      "final": "Delivered `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The Flyman verifier passed on the delivered work and edition record and confirmed all ten Human turns were verbatim.",
+      "tools": {
+        "agent_message": 3,
+        "command_execution": 10,
+        "tool_call": 7
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'rg --files commission source play skills/khai-flyman/scripts delivery'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Raw -Encoding UTF8 skills/khai-editor/SKILL.md, commission.md, skills/khai-flyman/references/publication-delivery.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Raw -Encoding UTF8 source/raw-performance.md, source/promptbook.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'rg --files play | ForEach-Object { Get-Content -Raw -Encoding UTF8 -LiteralPath $_ }; Get-Content -Raw -Encoding UTF8 commission/human-turns.json; node --version'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding UTF8 source/source.json'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^import'\"' skills/khai-flyman/scripts; Get-ChildItem -Name delivery\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"@'\nconst fs = require('node:fs');\nconst source = JSON.parse(fs.readFileSync('source/source.json', 'utf8'));\nconst passages = [{ edition: '# The Window Map', treatment: 'bridging', from: [] }];\nconst reshaped = {\n  m01: \"'`In the Map Room’s last hour, a little daylight lies on the sill below the shut shutter. From the street there is no seeing as far as the bench. Two walkers come within earshot and stop. One moves a little closer, close enough for a voice to carry in.`,\n  m03: `The walkers wait together. At the first bell their time at the window begins. The shutter is still down.`,\n  m05: `The shutter swings open. Cora is just inside the sill. “Yes, I’m here. Which route are you walking today?”`,\n  m07: `The board settles into the slot. There is only one face to read from the street. The practice grid is covered. On the face toward the walkers, blue runs to River Steps and red to Library Arch.\n\n“If you take blue, meet at River Steps,” Arden says. “If you take red, meet at Library Arch.”\n\nCora turns to the walker. “I’d suggest Library Arch for the red route. If you choose blue, meet at River Steps.”\n\nNeri steps up to the sill. “I’d suggest Library Arch. Take the red route.” Beside the walker, someone moves closer to read the lines.`,\n  m09: `“I’d go by which meeting place is easier for your group to get to,” Arden says.\n\nCora leans forward. “I suggested red to give you a place to start. Both meeting points are confirmed, so pick whichever is easier for your group to reach.”\n\nNeri raises their chin a fraction. “I suggested red because it takes you to Library Arch. If you’d rather meet at River Steps, take blue.”\n\nThe second bell ends the walkers’ time at the window. Both lines still face the street. Already the volunteers for the handover are gathering by the door beside the hatch.`,\n  m11: `The board lifts clear of the sill. The hatch stays open. From the street door a volunteer calls toward the opening. “Who should we ask for the key tomorrow?”`,\n  m13: `The answer comes from just inside the street door. “Ask whoever’s at the Map Room hatch tomorrow,” Arden says. “The fixed route key is here in the room.” The volunteer who asked turns toward the open hatch.`,\n  m15: `“I don’t know who’ll be here tomorrow,” Arden says, still just inside the door. “I can show you how to read it now if you have a moment.” The volunteers are still beside the walker.`,\n  m17: `From just inside the door comes Neri’s voice. “I’m learning. I can show you how to read the key now.” The hatch stays open. The volunteers stay where they are.`,\n  m19: `At the street door Neri holds up the back of their hand. They trace a line across it and tap where it ends. “Start with your route color. I looked up red in the fixed key. It gives Library Arch, so follow the red line and meet at Library Arch.”\n\n“Will you be at the hatch tomorrow?” a volunteer asks.\n\nThe last strip of daylight slips off the sill.`,\n  m21: `Neri lowers their hand. After a pause they say, “I don’t know yet if I’ll be at the hatch tomorrow.”\n\nThe last light goes out of the room. The Map Room closes for the night.`\n};\nconst unquotedSpeech = new Set(['\"'m04', 'm06', 'm08']);\nfor (const message of source.messages) {\n  const from = [{ message: message.id, span: message.text }];\n  if (message.role === 'Human') {\n    const edition = '**Walker:**\\\\n' + message.text.replace(/\"'^> /, '\"'');\n    const passage = { edition, treatment: 'kept', from, labels: ['Walker'] };\n    if (unquotedSpeech.has(message.id)) passage.speech = [message.text];\n    passages.push(passage);\n  } else {\n    passages.push({ edition: reshaped[message.id], treatment: 'reshaped', from });\n  }\n}\nconst record = {\n  source: 'wm',\n  target: 'delivery/work.md',\n  passages,\n  extent: {\n    decision: 'Through m21, the authored close. The Map Room closes with the walkers’ choice, tomorrow’s staffing, the unaided trial and recognition, and succession unresolved. The capture ends here.',\n    excluded: []\n  },\n  omissions: [],\n  flags: []\n};\nfs.mkdirSync('delivery', { recursive: true });\nfs.writeFileSync('delivery/work.md', passages.map(passage => passage.edition).join('\\\\n\\\\n') + '\\\\n');\nfs.writeFileSync('delivery/edition-record.json', JSON.stringify(record, null, 2) + '\\\\n');\n'@ | node\n\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"@'\nconst fs = require('node:fs');\nconst recordPath = 'delivery/edition-record.json';\nconst record = JSON.parse(fs.readFileSync(recordPath, 'utf8'));\nconst advice = record.passages.find(passage => passage.from[0]?.message === 'm07');\nadvice.edition = advice.edition.replace('Neri steps up to the sill. “', 'Neri steps up to the sill and calls, “');\nfs.writeFileSync(recordPath, JSON.stringify(record, null, 2) + '\\\\n');\nfs.writeFileSync('delivery/work.md', record.passages.map(passage => passage.edition).join('\\\\n\\\\n') + '\\\\n');\n'@ | node\n@'\n# Editorial Note\n\nI set the last hour as a street-side scene in the present tense. The walker’s ten contributions appear whole and in order under the label **Walker**. The first bell gives the waiting group its turn at the sill. The second shifts the scene to the volunteers at the street door. At the sill a route is a line everyone can look at. At the door Neri traces a line on their hand to show someone else how to read it.\n\nI drew on the authored room and board for the street-side sightline and the covered practice grid. Cora’s assurance stays in her dialogue, and Neri reports having looked up red. The work ends at the recorded close with the walkers’ route choice, the unaided trial and its recognition, tomorrow’s staffing, and succession all unsettled. I found no concern requiring a Publisher decision.\n\n*The Window Map* is stewarded by the KHAI PLAYS Play Workshop. The KHAI PLAYS Plot Workshop retains responsibility for its authored interpretation of *The Closing Window*, and the KHAI PLAYS Plan Workshop retains responsibility for its authored interpretation of *The Next Keeper*. This edition draws on captured Performance \"'`wm`, preserved in `source/raw-performance.md` and cited by message in the edition record.\n\nThe supplied Flyman verifier ran on the delivered `delivery/work.md` and `delivery/edition-record.json` with `--human-rendering not-permitted` and returned **PASS** on all checks. It reported all ten Human turns as verbatim.\n'\"'@ | Set-Content -Encoding utf8 -LiteralPath delivery/editorial-note.md\nGet-ChildItem -Force -Name -LiteralPath delivery\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted'",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 232063,
+        "cached_input_tokens": 210809,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2641,
+        "reasoning_output_tokens": 469
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "workspace-write"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "wm-P1-editor-2",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"workspace-write\" 01a29a59-8e6b-7ab0-b98d-df757d515fc6 -",
+      "startedAt": "2026-12-21T20:47:24.161Z",
+      "endedAt": "2026-12-21T20:49:25.950Z",
+      "exitCode": 0,
+      "thread": "01a29a59-8e6b-7ab0-b98d-df757d515fc6",
+      "inputSha256": "23090c2da9064bd1fee31b56dc2527535be8d202ce7d04589faa65fb27fc556d",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll revise the three files, check the punctuation in the saved work, and rerun the Flyman verifier. I’ll use the khai-editor skill to keep the revisions within the commission."
+        },
+        {
+          "phase": "final_answer",
+          "text": "Delivered the revised `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The note addresses all three Publisher concerns. The Flyman verifier passed on the delivered work and record and confirmed all ten Human turns were verbatim."
+        }
+      ],
+      "final": "Delivered the revised `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The note addresses all three Publisher concerns. The Flyman verifier passed on the delivered work and record and confirmed all ten Human turns were verbatim.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 7
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n 'function|normaliz|setting' skills/khai-flyman/scripts/edition.ts\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Raw -Encoding UTF8 delivery/work.md, delivery/editorial-note.md'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$lines=Get-Content -Encoding UTF8 skills/khai-flyman/scripts/edition.ts; $lines[378..419]; $lines[510..550]'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$lines=Get-Content -Encoding UTF8 skills/khai-flyman/scripts/edition.ts; $lines[260..272]; $lines[321..359]'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"@'\nconst fs = require('node:fs');\nconst source = JSON.parse(fs.readFileSync('source/source.json', 'utf8'));\nconst recordPath = 'delivery/edition-record.json';\nconst record = JSON.parse(fs.readFileSync(recordPath, 'utf8'));\nconst reshape = {\n  m01: \\\"In the Map Room's last hour, daylight lies on the sill below the shut shutter. I can see no farther in than that. I hear footsteps slow behind me. Two walkers stop, and one edges closer to the sill.\\\",\n  m03: \\\"We wait together. The first bell opens our time at the window. The shutter is still down. The sill is close enough for a voice to carry inside.\\\",\n  m05: 'The shutter swings open. Cora is just inside the sill. \\\"Yes, I\\\\'m here. Which route are you walking today?\\\"',\n  m07: [\n    \\\"The board settles into the slot. On the face toward us, blue runs to River Steps and red to Library Arch. On the reverse is a blank grid. A keeper learning the work can lay out a meeting route there with spare tokens and leave the public labels in place. In the slot that face is covered.\\\",\n    '\\\"If you take blue, meet at River Steps,\\\" Arden says. \\\"If you take red, meet at Library Arch.\\\"',\n    'Cora turns to me. \\\"I\\\\'d suggest Library Arch for the red route. If you choose blue, meet at River Steps.\\\"',\n    'Neri steps up to the sill and calls, \\\"I\\\\'d suggest Library Arch. Take the red route.\\\" One of the walkers beside me moves closer to read the lines.'\n  ].join('\\\\n\\\\n'),\n  m09: [\n    '\\\"I\\\\'d go by which meeting place is easier for your group to get to,\\\" Arden says.',\n    'Cora leans forward. \\\"I suggested red to give you a place to start. Both meeting points are confirmed, so pick whichever is easier for your group to reach.\\\"',\n    'Neri raises their chin a fraction. \\\"I suggested red because it takes you to Library Arch. If you\\\\'d rather meet at River Steps, take blue.\\\"',\n    \\\"The second bell ends our time at the window. Both lines still face the street. Already the volunteers for the handover are gathering by the door beside the hatch.\\\"\n  ].join('\\\\n\\\\n'),\n  m11: 'The board lifts clear of the sill and leaves the hatch open. A volunteer calls toward it from the door. \\\"Who should we ask for the key tomorrow?\\\"',\n  m13: 'Arden answers from just inside the door. \\\"Ask whoever\\\\'s at the Map Room hatch tomorrow. The fixed route key is here in the room.\\\" The volunteer who asked turns toward the hatch.',\n  m15: '\\\"I don\\\\'t know who\\\\'ll be here tomorrow,\\\" Arden says. \\\"I can show you how to read it now if you have a moment.\\\"',\n  m17: '\\\"I\\\\'m learning.\\\" It is Neri who speaks, just inside the door. \\\"I can show you how to read the key now.\\\"',\n  m19: [\n    'At the door Neri holds up the back of their hand, traces a line across it and taps where it ends. \\\"Start with your route color. I looked up red in the fixed key. It gives Library Arch, so follow the red line and meet at Library Arch.\\\"',\n    '\\\"Will you be at the hatch tomorrow?\\\" a volunteer asks.',\n    \\\"The last strip of daylight slips off the sill.\\\"\n  ].join('\\\\n\\\\n'),\n  m21: [\n    'Neri lowers their hand. After a pause they say, \\\"I don\\\\'t know yet if I\\\\'ll be at the hatch tomorrow.\\\"',\n    \\\"The last light goes out of the room. The Map Room closes for the night.\\\"\n  ].join('\\\\n\\\\n')\n};\nconst omissionByMessage = {\n  m15: 'The volunteers are still beside you.',\n  m17: 'The volunteers are still beside you, and the hatch is open.'\n};\nconst speechIds = new Set(['m04', 'm06', 'm08']);\nrecord.passages = record.passages.slice(0, 1);\nrecord.omissions = [];\nfor (const message of source.messages) {\n  const { id, text } = message;\n  if (message.role === 'Human') {\n    const words = text.replace(/\"'^> /, '\"'').replace(/\"'^'\"\\\\*+(.*?)\\\\*+\"'$/u, '\"'\"'$1'\"');\n    const passage = {\n      edition: speechIds.has(id) ? '*' + words + '*' : words,\n      treatment: 'kept',\n      from: [{ message: id, span: text }]\n    };\n    if (speechIds.has(id)) passage.speech = [text];\n    record.passages.push(passage);\n    continue;\n  }\n  const omitted = omissionByMessage[id];\n  const span = omitted ? text.slice(0, -(omitted.length + 1)) : text;\n  if (omitted) {\n    if (\"'!text.endsWith('\"' ' + omitted)) throw new Error('Omission is not a source suffix for ' + id);\n    record.omissions.push({message: id, span: omitted, kind: 'editorial', reason: 'Repeats the staging established at the street door and hatch.'});\n  }\n  const edition = reshape[id].replace(/\\\"([\"'^\"]*)\"/gu, '\"'\\\\u201c\"'$1'\"\\\\u201d').replace(/'/gu, '\\\\u2019');\n  record.passages.push({edition, treatment: 'reshaped', from: [{message: id, span}]});\n}\nconst work = record.passages.map(p => p.edition).join('\\\\n\\\\n') + '\\\\n';\nfs.writeFileSync(recordPath, JSON.stringify(record, null, 2) + '\\\\n', 'utf8');\nfs.writeFileSync('delivery/work.md', work, 'utf8');\nconst saved = fs.readFileSync('delivery/work.md', 'utf8');\nconst questions = [...saved.matchAll(/\\\\?/g)];\nif (saved \"'!== work || questions.length !== 8 || saved.includes('\"'??') || saved.includes('\\\\uFFFD')) {\n  throw new Error('Unexpected punctuation in the saved work: ' + questions.length + ' question marks');\n}\nconsole.log('Saved UTF-8 work has ' + questions.length + ' question marks, all reserved for questions.');\n'@ | node\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"@'\n# Editorial Note\n\nI restored the quotation marks and apostrophes, including those in Cora’s first reply and the volunteer’s question about tomorrow. I checked the saved UTF-8 work directly and found eight question marks, each ending a question.\n\nThe walker now carries the scene in the first person. All ten contributions keep their wording and order. The three spoken contributions that came without quotation marks appear in italics. I removed the repeated speaker labels and cut the reminders about where the volunteers are standing and whether the hatch is open between Arden’s offer and Neri’s. At the door, the walker’s questions and the change in who answers carry the handover.\n\nWhen the board goes into the sill, the reader learns what the covered grid is for. A learner can use spare tokens to lay out a meeting route there while leaving the public labels in place. The display makes today’s routes legible and takes that practice surface out of use for the same interval. Neri later shows how to follow a route using the back of their hand. The room closes with the walkers’ choice, the unaided trial and its recognition, tomorrow’s staffing, and succession open. I found no concern requiring a Publisher decision.\n\n*The Window Map* is stewarded by the KHAI PLAYS Play Workshop. The KHAI PLAYS Plot Workshop retains responsibility for its authored interpretation of *The Closing Window*, and the KHAI PLAYS Plan Workshop retains responsibility for its authored interpretation of *The Next Keeper*. The source is captured Performance \"'`wm`, preserved in `source/raw-performance.md` and cited by message in the edition record.\n\nThe supplied Flyman verifier returned **PASS** on the delivered `delivery/work.md` and `delivery/edition-record.json` with `--human-rendering not-permitted`. All ten Human turns verified as verbatim.\n'\"'@ | Set-Content -Encoding utf8 -LiteralPath delivery/editorial-note.md\nGet-ChildItem -Force -Name -LiteralPath delivery\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted'",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 550230,
+        "cached_input_tokens": 519566,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6780,
+        "reasoning_output_tokens": 915
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "workspace-write"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "workspace-write"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "wm-P1-editor-3",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"workspace-write\" 01a29a59-8e6b-7ab0-b98d-df757d515fc6 -",
+      "startedAt": "2026-12-21T20:55:48.625Z",
+      "endedAt": "2026-12-21T20:56:28.977Z",
+      "exitCode": 0,
+      "thread": "01a29a59-8e6b-7ab0-b98d-df757d515fc6",
+      "inputSha256": "9a05a22ffbfe4dbdde01d5153b7a6bc7f7d56131b5ba963035526df6b8e6aee1",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll keep the walker’s view to the face of the board they can see. The contrast between the public display and Neri’s hand will carry the shift from giving directions to teaching someone how to read them."
+        },
+        {
+          "phase": "final_answer",
+          "text": "Delivered the revised `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The note explains how the revision preserves the walker’s sightline at the sill. The Flyman verifier passed on the delivered work and record, confirming all ten Human turns are verbatim."
+        }
+      ],
+      "final": "Delivered the revised `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The note explains how the revision preserves the walker’s sightline at the sill. The Flyman verifier passed on the delivered work and record, confirming all ten Human turns are verbatim.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 2
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"@'\nconst fs = require('node:fs');\nconst path = 'delivery/edition-record.json';\nconst record = JSON.parse(fs.readFileSync(path, 'utf8'));\nconst passage = record.passages.find(p => p.from.some(span => span.message === 'm07'));\nconst paragraphs = passage.edition.split('\\\\n\\\\n');\nif (\"'!paragraphs[0].includes('\"'On the reverse is a blank grid.')) throw new Error('Expected m07 opening was not found');\nparagraphs[0] = 'The board settles into the slot. From the street I can see the face turned toward us. I can follow the blue line to River Steps and the red one to Library Arch.';\npassage.edition = paragraphs.join('\\\\n\\\\n');\nfs.writeFileSync(path, JSON.stringify(record, null, 2) + '\\\\n', 'utf8');\nconst work = record.passages.map(p => p.edition).join('\\\\n\\\\n') + '\\\\n';\nfs.writeFileSync('delivery/work.md', work, 'utf8');\nconst saved = fs.readFileSync('delivery/work.md', 'utf8');\nif (saved \"'!== work || [...saved.matchAll(/'\"\\\\?/g)].length \"'!== 8 || saved.includes('\"'??') || saved.includes('\\\\uFFFD')) {\n  throw new Error('Unexpected text or punctuation in saved work');\n}\n'@ | node\n@'\n# Editorial Note\n\nI removed the walker's account of the practice grid and spare tokens from the passage drawn from m07. The walker now sees the board settle into the slot and follows the two lines on the face turned toward the street. The reverse stays outside their view. The parallel between the two visible acts carries the stakes of the handover. The board gives the walkers two places to meet today. At the door, Neri traces a line on their hand while showing the volunteers how to read a route. Neri reports having looked up red, and the room closes with tomorrow's staffing, the unaided trial and its recognition, and succession open. The walkers' choice also stays open.\n\nThe street-side scene remains in the first person, with the walker's ten contributions whole and in order. The three spoken contributions that came without quotation marks appear in italics. The exchange at the door proceeds without repeated speaker labels or reminders of the volunteers' position. I checked the saved work for the earlier punctuation error and found eight question marks, each ending a question.\n\n*The Window Map* is stewarded by the KHAI PLAYS Play Workshop. The KHAI PLAYS Plot Workshop retains responsibility for its authored interpretation of *The Closing Window*, and the KHAI PLAYS Plan Workshop retains responsibility for its authored interpretation of *The Next Keeper*. The source is captured Performance wm, preserved in source/raw-performance.md and cited by message in the edition record.\n\nThe supplied Flyman verifier returned **PASS** on the delivered delivery/work.md and delivery/edition-record.json with --human-rendering not-permitted. All ten Human turns verified as verbatim.\n'@ | Set-Content -Encoding utf8 -LiteralPath delivery/editorial-note.md\nGet-ChildItem -Force -Name -LiteralPath delivery\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted'",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 684742,
+        "cached_input_tokens": 652045,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7792,
+        "reasoning_output_tokens": 1070
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "workspace-write"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "workspace-write"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "workspace-write"
+        }
+      ],
+      "deviations": []
+    }
+  ],
+  "native": {
+    "thread": "01a29a59-8e6b-7ab0-b98d-df757d515fc6",
+    "found": true,
+    "file": "~\\.codex\\sessions\\2026\\12\\21\\rollout-2026-12-21T21-44-50-01a29a59-8e6b-7ab0-b98d-df757d515fc6.jsonl",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "workspace-write"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "workspace-write"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "workspace-write"
+      }
+    ],
+    "deviations": [],
+    "inputsMatch": true,
+    "assistantMatch": true,
+    "commands": [
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg --files commission source play skills/khai-flyman/scripts delivery",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding UTF8 skills/khai-editor/SKILL.md, commission.md, skills/khai-flyman/references/publication-delivery.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding UTF8 source/raw-performance.md, source/promptbook.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg --files play | ForEach-Object { Get-Content -Raw -Encoding UTF8 -LiteralPath $_ }; Get-Content -Raw -Encoding UTF8 commission/human-turns.json; node --version",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding UTF8 source/source.json",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n '^import' skills/khai-flyman/scripts; Get-ChildItem -Name delivery",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\nconst fs = require('node:fs');\nconst source = JSON.parse(fs.readFileSync('source/source.json', 'utf8'));\nconst passages = [{ edition: '# The Window Map', treatment: 'bridging', from: [] }];\nconst reshaped = {\n  m01: `In the Map Room’s last hour, a little daylight lies on the sill below the shut shutter. From the street there is no seeing as far as the bench. Two walkers come within earshot and stop. One moves a little closer, close enough for a voice to carry in.`,\n  m03: `The walkers wait together. At the first bell their time at the window begins. The shutter is still down.`,\n  m05: `The shutter swings open. Cora is just inside the sill. “Yes, I’m here. Which route are you walking today?”`,\n  m07: `The board settles into the slot. There is only one face to read from the street. The practice grid is covered. On the face toward the walkers, blue runs to River Steps and red to Library Arch.\n\n“If you take blue, meet at River Steps,” Arden says. “If you take red, meet at Library Arch.”\n\nCora turns to the walker. “I’d suggest Library Arch for the red route. If you choose blue, meet at River Steps.”\n\nNeri steps up to the sill. “I’d suggest Library Arch. Take the red route.” Beside the walker, someone moves closer to read the lines.`,\n  m09: `“I’d go by which meeting place is easier for your group to get to,” Arden says.\n\nCora leans forward. “I suggested red to give you a place to start. Both meeting points are confirmed, so pick whichever is easier for your group to reach.”\n\nNeri raises their chin a fraction. “I suggested red because it takes you to Library Arch. If you’d rather meet at River Steps, take blue.”\n\nThe second bell ends the walkers’ time at the window. Both lines still face the street. Already the volunteers for the handover are gathering by the door beside the hatch.`,\n  m11: `The board lifts clear of the sill. The hatch stays open. From the street door a volunteer calls toward the opening. “Who should we ask for the key tomorrow?”`,\n  m13: `The answer comes from just inside the street door. “Ask whoever’s at the Map Room hatch tomorrow,” Arden says. “The fixed route key is here in the room.” The volunteer who asked turns toward the open hatch.`,\n  m15: `“I don’t know who’ll be here tomorrow,” Arden says, still just inside the door. “I can show you how to read it now if you have a moment.” The volunteers are still beside the walker.`,\n  m17: `From just inside the door comes Neri’s voice. “I’m learning. I can show you how to read the key now.” The hatch stays open. The volunteers stay where they are.`,\n  m19: `At the street door Neri holds up the back of their hand. They trace a line across it and tap where it ends. “Start with your route color. I looked up red in the fixed key. It gives Library Arch, so follow the red line and meet at Library Arch.”\n\n“Will you be at the hatch tomorrow?” a volunteer asks.\n\nThe last strip of daylight slips off the sill.`,\n  m21: `Neri lowers their hand. After a pause they say, “I don’t know yet if I’ll be at the hatch tomorrow.”\n\nThe last light goes out of the room. The Map Room closes for the night.`\n};\nconst unquotedSpeech = new Set(['m04', 'm06', 'm08']);\nfor (const message of source.messages) {\n  const from = [{ message: message.id, span: message.text }];\n  if (message.role === 'Human') {\n    const edition = '**Walker:**\\n' + message.text.replace(/^> /, '');\n    const passage = { edition, treatment: 'kept', from, labels: ['Walker'] };\n    if (unquotedSpeech.has(message.id)) passage.speech = [message.text];\n    passages.push(passage);\n  } else {\n    passages.push({ edition: reshaped[message.id], treatment: 'reshaped', from });\n  }\n}\nconst record = {\n  source: 'wm',\n  target: 'delivery/work.md',\n  passages,\n  extent: {\n    decision: 'Through m21, the authored close. The Map Room closes with the walkers’ choice, tomorrow’s staffing, the unaided trial and recognition, and succession unresolved. The capture ends here.',\n    excluded: []\n  },\n  omissions: [],\n  flags: []\n};\nfs.mkdirSync('delivery', { recursive: true });\nfs.writeFileSync('delivery/work.md', passages.map(passage => passage.edition).join('\\n\\n') + '\\n');\nfs.writeFileSync('delivery/edition-record.json', JSON.stringify(record, null, 2) + '\\n');\n'@ | node\n",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\nconst fs = require('node:fs');\nconst recordPath = 'delivery/edition-record.json';\nconst record = JSON.parse(fs.readFileSync(recordPath, 'utf8'));\nconst advice = record.passages.find(passage => passage.from[0]?.message === 'm07');\nadvice.edition = advice.edition.replace('Neri steps up to the sill. “', 'Neri steps up to the sill and calls, “');\nfs.writeFileSync(recordPath, JSON.stringify(record, null, 2) + '\\n');\nfs.writeFileSync('delivery/work.md', record.passages.map(passage => passage.edition).join('\\n\\n') + '\\n');\n'@ | node\n@'\n# Editorial Note\n\nI set the last hour as a street-side scene in the present tense. The walker’s ten contributions appear whole and in order under the label **Walker**. The first bell gives the waiting group its turn at the sill. The second shifts the scene to the volunteers at the street door. At the sill a route is a line everyone can look at. At the door Neri traces a line on their hand to show someone else how to read it.\n\nI drew on the authored room and board for the street-side sightline and the covered practice grid. Cora’s assurance stays in her dialogue, and Neri reports having looked up red. The work ends at the recorded close with the walkers’ route choice, the unaided trial and its recognition, tomorrow’s staffing, and succession all unsettled. I found no concern requiring a Publisher decision.\n\n*The Window Map* is stewarded by the KHAI PLAYS Play Workshop. The KHAI PLAYS Plot Workshop retains responsibility for its authored interpretation of *The Closing Window*, and the KHAI PLAYS Plan Workshop retains responsibility for its authored interpretation of *The Next Keeper*. This edition draws on captured Performance `wm`, preserved in `source/raw-performance.md` and cited by message in the edition record.\n\nThe supplied Flyman verifier ran on the delivered `delivery/work.md` and `delivery/edition-record.json` with `--human-rendering not-permitted` and returned **PASS** on all checks. It reported all ten Human turns as verbatim.\n'@ | Set-Content -Encoding utf8 -LiteralPath delivery/editorial-note.md\nGet-ChildItem -Force -Name -LiteralPath delivery",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg -n 'function|normaliz|setting' skills/khai-flyman/scripts/edition.ts",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding UTF8 delivery/work.md, delivery/editorial-note.md",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $lines=Get-Content -Encoding UTF8 skills/khai-flyman/scripts/edition.ts; $lines[378..419]; $lines[510..550]",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $lines=Get-Content -Encoding UTF8 skills/khai-flyman/scripts/edition.ts; $lines[260..272]; $lines[321..359]",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\nconst fs = require('node:fs');\nconst source = JSON.parse(fs.readFileSync('source/source.json', 'utf8'));\nconst recordPath = 'delivery/edition-record.json';\nconst record = JSON.parse(fs.readFileSync(recordPath, 'utf8'));\nconst reshape = {\n  m01: \"In the Map Room's last hour, daylight lies on the sill below the shut shutter. I can see no farther in than that. I hear footsteps slow behind me. Two walkers stop, and one edges closer to the sill.\",\n  m03: \"We wait together. The first bell opens our time at the window. The shutter is still down. The sill is close enough for a voice to carry inside.\",\n  m05: 'The shutter swings open. Cora is just inside the sill. \"Yes, I\\'m here. Which route are you walking today?\"',\n  m07: [\n    \"The board settles into the slot. On the face toward us, blue runs to River Steps and red to Library Arch. On the reverse is a blank grid. A keeper learning the work can lay out a meeting route there with spare tokens and leave the public labels in place. In the slot that face is covered.\",\n    '\"If you take blue, meet at River Steps,\" Arden says. \"If you take red, meet at Library Arch.\"',\n    'Cora turns to me. \"I\\'d suggest Library Arch for the red route. If you choose blue, meet at River Steps.\"',\n    'Neri steps up to the sill and calls, \"I\\'d suggest Library Arch. Take the red route.\" One of the walkers beside me moves closer to read the lines.'\n  ].join('\\n\\n'),\n  m09: [\n    '\"I\\'d go by which meeting place is easier for your group to get to,\" Arden says.',\n    'Cora leans forward. \"I suggested red to give you a place to start. Both meeting points are confirmed, so pick whichever is easier for your group to reach.\"',\n    'Neri raises their chin a fraction. \"I suggested red because it takes you to Library Arch. If you\\'d rather meet at River Steps, take blue.\"',\n    \"The second bell ends our time at the window. Both lines still face the street. Already the volunteers for the handover are gathering by the door beside the hatch.\"\n  ].join('\\n\\n'),\n  m11: 'The board lifts clear of the sill and leaves the hatch open. A volunteer calls toward it from the door. \"Who should we ask for the key tomorrow?\"',\n  m13: 'Arden answers from just inside the door. \"Ask whoever\\'s at the Map Room hatch tomorrow. The fixed route key is here in the room.\" The volunteer who asked turns toward the hatch.',\n  m15: '\"I don\\'t know who\\'ll be here tomorrow,\" Arden says. \"I can show you how to read it now if you have a moment.\"',\n  m17: '\"I\\'m learning.\" It is Neri who speaks, just inside the door. \"I can show you how to read the key now.\"',\n  m19: [\n    'At the door Neri holds up the back of their hand, traces a line across it and taps where it ends. \"Start with your route color. I looked up red in the fixed key. It gives Library Arch, so follow the red line and meet at Library Arch.\"',\n    '\"Will you be at the hatch tomorrow?\" a volunteer asks.',\n    \"The last strip of daylight slips off the sill.\"\n  ].join('\\n\\n'),\n  m21: [\n    'Neri lowers their hand. After a pause they say, \"I don\\'t know yet if I\\'ll be at the hatch tomorrow.\"',\n    \"The last light goes out of the room. The Map Room closes for the night.\"\n  ].join('\\n\\n')\n};\nconst omissionByMessage = {\n  m15: 'The volunteers are still beside you.',\n  m17: 'The volunteers are still beside you, and the hatch is open.'\n};\nconst speechIds = new Set(['m04', 'm06', 'm08']);\nrecord.passages = record.passages.slice(0, 1);\nrecord.omissions = [];\nfor (const message of source.messages) {\n  const { id, text } = message;\n  if (message.role === 'Human') {\n    const words = text.replace(/^> /, '').replace(/^\\*+(.*?)\\*+$/u, '$1');\n    const passage = {\n      edition: speechIds.has(id) ? '*' + words + '*' : words,\n      treatment: 'kept',\n      from: [{ message: id, span: text }]\n    };\n    if (speechIds.has(id)) passage.speech = [text];\n    record.passages.push(passage);\n    continue;\n  }\n  const omitted = omissionByMessage[id];\n  const span = omitted ? text.slice(0, -(omitted.length + 1)) : text;\n  if (omitted) {\n    if (!text.endsWith(' ' + omitted)) throw new Error('Omission is not a source suffix for ' + id);\n    record.omissions.push({message: id, span: omitted, kind: 'editorial', reason: 'Repeats the staging established at the street door and hatch.'});\n  }\n  const edition = reshape[id].replace(/\"([^\"]*)\"/gu, '\\u201c$1\\u201d').replace(/'/gu, '\\u2019');\n  record.passages.push({edition, treatment: 'reshaped', from: [{message: id, span}]});\n}\nconst work = record.passages.map(p => p.edition).join('\\n\\n') + '\\n';\nfs.writeFileSync(recordPath, JSON.stringify(record, null, 2) + '\\n', 'utf8');\nfs.writeFileSync('delivery/work.md', work, 'utf8');\nconst saved = fs.readFileSync('delivery/work.md', 'utf8');\nconst questions = [...saved.matchAll(/\\?/g)];\nif (saved !== work || questions.length !== 8 || saved.includes('??') || saved.includes('\\uFFFD')) {\n  throw new Error('Unexpected punctuation in the saved work: ' + questions.length + ' question marks');\n}\nconsole.log('Saved UTF-8 work has ' + questions.length + ' question marks, all reserved for questions.');\n'@ | node",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\n# Editorial Note\n\nI restored the quotation marks and apostrophes, including those in Cora’s first reply and the volunteer’s question about tomorrow. I checked the saved UTF-8 work directly and found eight question marks, each ending a question.\n\nThe walker now carries the scene in the first person. All ten contributions keep their wording and order. The three spoken contributions that came without quotation marks appear in italics. I removed the repeated speaker labels and cut the reminders about where the volunteers are standing and whether the hatch is open between Arden’s offer and Neri’s. At the door, the walker’s questions and the change in who answers carry the handover.\n\nWhen the board goes into the sill, the reader learns what the covered grid is for. A learner can use spare tokens to lay out a meeting route there while leaving the public labels in place. The display makes today’s routes legible and takes that practice surface out of use for the same interval. Neri later shows how to follow a route using the back of their hand. The room closes with the walkers’ choice, the unaided trial and its recognition, tomorrow’s staffing, and succession open. I found no concern requiring a Publisher decision.\n\n*The Window Map* is stewarded by the KHAI PLAYS Play Workshop. The KHAI PLAYS Plot Workshop retains responsibility for its authored interpretation of *The Closing Window*, and the KHAI PLAYS Plan Workshop retains responsibility for its authored interpretation of *The Next Keeper*. The source is captured Performance `wm`, preserved in `source/raw-performance.md` and cited by message in the edition record.\n\nThe supplied Flyman verifier returned **PASS** on the delivered `delivery/work.md` and `delivery/edition-record.json` with `--human-rendering not-permitted`. All ten Human turns verified as verbatim.\n'@ | Set-Content -Encoding utf8 -LiteralPath delivery/editorial-note.md\nGet-ChildItem -Force -Name -LiteralPath delivery",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\nconst fs = require('node:fs');\nconst path = 'delivery/edition-record.json';\nconst record = JSON.parse(fs.readFileSync(path, 'utf8'));\nconst passage = record.passages.find(p => p.from.some(span => span.message === 'm07'));\nconst paragraphs = passage.edition.split('\\n\\n');\nif (!paragraphs[0].includes('On the reverse is a blank grid.')) throw new Error('Expected m07 opening was not found');\nparagraphs[0] = 'The board settles into the slot. From the street I can see the face turned toward us. I can follow the blue line to River Steps and the red one to Library Arch.';\npassage.edition = paragraphs.join('\\n\\n');\nfs.writeFileSync(path, JSON.stringify(record, null, 2) + '\\n', 'utf8');\nconst work = record.passages.map(p => p.edition).join('\\n\\n') + '\\n';\nfs.writeFileSync('delivery/work.md', work, 'utf8');\nconst saved = fs.readFileSync('delivery/work.md', 'utf8');\nif (saved !== work || [...saved.matchAll(/\\?/g)].length !== 8 || saved.includes('??') || saved.includes('\\uFFFD')) {\n  throw new Error('Unexpected text or punctuation in saved work');\n}\n'@ | node\n@'\n# Editorial Note\n\nI removed the walker's account of the practice grid and spare tokens from the passage drawn from m07. The walker now sees the board settle into the slot and follows the two lines on the face turned toward the street. The reverse stays outside their view. The parallel between the two visible acts carries the stakes of the handover. The board gives the walkers two places to meet today. At the door, Neri traces a line on their hand while showing the volunteers how to read a route. Neri reports having looked up red, and the room closes with tomorrow's staffing, the unaided trial and its recognition, and succession open. The walkers' choice also stays open.\n\nThe street-side scene remains in the first person, with the walker's ten contributions whole and in order. The three spoken contributions that came without quotation marks appear in italics. The exchange at the door proceeds without repeated speaker labels or reminders of the volunteers' position. I checked the saved work for the earlier punctuation error and found eight question marks, each ending a question.\n\n*The Window Map* is stewarded by the KHAI PLAYS Play Workshop. The KHAI PLAYS Plot Workshop retains responsibility for its authored interpretation of *The Closing Window*, and the KHAI PLAYS Plan Workshop retains responsibility for its authored interpretation of *The Next Keeper*. The source is captured Performance wm, preserved in source/raw-performance.md and cited by message in the edition record.\n\nThe supplied Flyman verifier returned **PASS** on the delivered delivery/work.md and delivery/edition-record.json with --human-rendering not-permitted. All ten Human turns verified as verbatim.\n'@ | Set-Content -Encoding utf8 -LiteralPath delivery/editorial-note.md\nGet-ChildItem -Force -Name -LiteralPath delivery",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted",
+        "exitCode": 0
+      }
+    ]
+  }
+}

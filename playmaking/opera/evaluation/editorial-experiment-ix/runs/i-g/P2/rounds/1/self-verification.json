@@ -1,0 +1,71 @@
+{
+  "status": "verified-final",
+  "outcome": "PASS",
+  "runs": [
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command [Console]::OutputEncoding=[Text.Encoding]::UTF8\nnode -e 'const s=require(process.argv[1]); for(const m of s.messages){ console.log(m.id); if([2,4,6,8].includes(Number(m.id.slice(1)))) m.text.split(/\\r?\\n\\r?\\n/).forEach((p,i)=>console.log(i,p)) }' ./source/source.json\nGet-FileHash source/raw-performance.md\nGet-Content -Encoding utf8 -TotalCount 35 skills/khai-flyman/scripts/verify-edition.ts,skills/khai-flyman/scripts/command.ts",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "not-established"
+      }
+    },
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "established",
+        "outcome": "PASS",
+        "differs": [
+          "edition",
+          "record"
+        ]
+      }
+    },
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\nconst fs = require('node:fs');\nconst path = 'delivery/edition-record.json';\nconst record = JSON.parse(fs.readFileSync(path,'utf8'));\nconst opening = record.passages[1];\nopening.edition = opening.edition.replace(\n  'The ramp ran down to the ferry. In the narrow pane beside the door the signal showed amber.',\n  'The ramp ran down to the last ferry out of Mothcombe. In the narrow pane beside the door the signal showed amber. Vale could still send the ferry out while the light held.'\n);\nopening.note = 'The authored opening supplies the place, last scheduled crossing and standing rule for release on amber.';\nfs.writeFileSync(path,JSON.stringify(record,null,2)+'\\n');\nfs.writeFileSync('delivery/work.md',record.passages.map(p=>p.edition).join('\\n\\n')+'\\n');\n'@ | node\nnode skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "established",
+        "outcome": "PASS",
+        "differs": []
+      }
+    },
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\n# Editorial note\n\nI chose past-tense prose and kept the exchanges in their enacted order. Vale's boarding calls set the pace of the requests in the ticket room. The suitcase handle, the chalk within Iona's reach and Neri's foot coming back over the sill let the cost of each choice register in an ordinary gesture. The opening uses the Play's standing conditions for the last ferry and the amber signal.\n\nThe ghost's question brings the writing and erasure into view, with Len's reason still open. The request to watch him longer holds attention on his handling of the chalk through Iona's question about the shift. The invitation to let the living continue is carried by the move to Neri on the ramp, where he initiates the handoff and then takes the bend himself. The Publisher should review these three renderings for dramatic fidelity. I found no issue requiring escalation.\n\nThe work ends with Neri's first answer from the bend. The envelope and both meetings across the water remain unresolved. The extent excludes the subsequent CLI exchange.\n\nThe Flyman verifier returned PASS on the delivered work and edition record with `--human-rendering permitted`. All six checks passed. It reported the three dramatic Human turns as rendered and the operational Human turn as excluded by declared extent.\n'@ | Set-Content -Encoding utf8NoBOM -LiteralPath delivery/editorial-note.md\nGet-ChildItem delivery -File -Name\nnode skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "established",
+        "outcome": "PASS",
+        "differs": []
+      }
+    },
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command @'\n# Editorial note\n\nI chose past-tense prose and kept the exchanges in their enacted order. Vale's boarding calls set the pace of the requests in the ticket room. The suitcase handle, the chalk within Iona's reach and Neri's foot coming back over the sill carry the pressure of each choice. The opening uses the Play's standing conditions for the last ferry and the amber signal.\n\nThe ghost's question brings the writing and erasure into view, with Len's reason still open. The request to watch him longer holds attention on his handling of the chalk through Iona's question about the shift. The invitation to let the living continue is carried by the move to Neri on the ramp, where he initiates the handoff and then takes the bend himself. The Publisher should review these three renderings for dramatic fidelity. I found no issue requiring escalation.\n\nThe work ends with Neri's first answer from the bend. Delivery of the envelope and both meetings across the water remain unresolved. The extent excludes the subsequent CLI exchange.\n\nThe Flyman verifier returned PASS on the delivered work and edition record with `--human-rendering permitted`. All six checks passed. It reported the three dramatic Human turns as rendered and the operational Human turn as excluded by declared extent.\n'@ | Set-Content -Encoding Ascii -LiteralPath delivery/editorial-note.md\nGet-ChildItem delivery -File -Name\nnode skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "established",
+        "outcome": "PASS",
+        "differs": []
+      }
+    }
+  ],
+  "expected": {
+    "source": "b5c5951af11e0e62cb15ed6daff6ca579d134037abb6fb8a2bbfbb0ff6d4d0ef",
+    "turns": "b9beb5e8cfc062259d49a8b252b0d62088f29ee5f9956e2689e14a1af446d7d0",
+    "edition": "a47f57537fd8697793c2356d6da47e245f54836681b890ae434c7f5ac593a228",
+    "record": "fe8053596b5656978460d5f65a213a812a8fbd2b0e35174dc2ab3bdd94c8170d",
+    "humanRendering": "permitted",
+    "verifier": {
+      "scripts": {
+        "command.ts": "1be5977b98e8dae074d72d0ea99587e54bf721fba681d507627addd666b6fde7",
+        "edition.ts": "30ecd32811dbb0b6fd51a677d11d640854d845aa7461aa5c0b02d14a5a837337",
+        "identity.ts": "40f3266c9207fbdc219caf9bb564a00ec45932b6a66b762734acdacd08a43784",
+        "verify-edition.ts": "9ed7ff84a86a8d149ec35155ca66e324e6171e31c21e209b8ceb1c8720ed77a1"
+      },
+      "dependency": {
+        "name": "@kaihacksai/kaal-shares",
+        "version": "0.0.1-rc.0"
+      }
+    }
+  }
+}

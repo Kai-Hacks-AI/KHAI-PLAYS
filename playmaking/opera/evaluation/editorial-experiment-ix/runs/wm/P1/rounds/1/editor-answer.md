@@ -1,0 +1,1 @@
+Delivered `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The Flyman verifier passed on the delivered work and edition record and confirmed all ten Human turns were verbatim.

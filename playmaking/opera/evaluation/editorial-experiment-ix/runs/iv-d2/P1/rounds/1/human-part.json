@@ -1,0 +1,90 @@
+{
+  "readable": true,
+  "note": "Mechanical: quoted runs of each Human message, and the treatment and declared speech of every passage citing it. Not a judgement.",
+  "turns": [
+    {
+      "message": "m03",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [
+        "Thanks. Shall I tell the two who just went round that we’re waiting here?"
+      ],
+      "citing": [
+        {
+          "passage": 3,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m05",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [
+        "Jo asked me to tell you to come back into the hall. We’re waiting there for now. There’s a bench if either of you would like to sit."
+      ],
+      "citing": [
+        {
+          "passage": 5,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m07",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 7,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m09",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 9,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m11",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [
+        "Yes, thanks."
+      ],
+      "citing": [
+        {
+          "passage": 12,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m13",
+      "class": "dramatic",
+      "position": "after-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 14,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    }
+  ]
+}

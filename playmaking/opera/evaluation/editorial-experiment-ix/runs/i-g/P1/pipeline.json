@@ -1,0 +1,69 @@
+{
+  "source": "i-g",
+  "pipeline": "P1",
+  "stub": false,
+  "freeze": {
+    "digestsSha256": "39e3933fdd2efb0754f3c7e001d7ce970265ee69968a62af202463a54d32b63c",
+    "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+    "commissionSha256": "59615c4290e0b7ca42154c0dcfbacda265371d8af49365b09d7e135251604788",
+    "rendering": "permitted"
+  },
+  "rendering": "permitted",
+  "startedAt": "2026-12-21T20:28:36.260Z",
+  "rounds": [
+    {
+      "round": 1,
+      "delivered": true,
+      "roomChanged": [],
+      "files": {
+        "work.md": {
+          "sha256": "01bfca3c1cae8abf0c2487e66410345f86d3dfd0e9207293dd7322c579f031ea",
+          "bytes": 3301
+        },
+        "edition-record.json": {
+          "sha256": "c79ed66714772f7d275601b13bb4a9d3a5b11add44730fb6c53be95c2b052301",
+          "bytes": 11318
+        },
+        "editorial-note.md": {
+          "sha256": "77a92ba54210c1c57f5ad7c36ef810fec7d97a3cd86656b8a5c64c90aa2e8512",
+          "bytes": 1092
+        }
+      },
+      "selfVerification": "verified-final",
+      "selfVerificationRuns": 4,
+      "verification": "PASS",
+      "technical": "pass",
+      "reading": true,
+      "decision": "RETURN"
+    },
+    {
+      "round": 2,
+      "delivered": true,
+      "roomChanged": [],
+      "files": {
+        "work.md": {
+          "sha256": "aee024ec872315f0951182b7b17f5fdeb11ef7bbc9ad0156e03389a0aa86dabb",
+          "bytes": 3320
+        },
+        "edition-record.json": {
+          "sha256": "3392a4e0057b0c19afae938c4a6c0c7c85904e3c90e77d5c4cd46fcf46ea1827",
+          "bytes": 11479
+        },
+        "editorial-note.md": {
+          "sha256": "d54cc6c68a742595e49695a4166480933b3ab34ca18a7993e6e959e65472069e",
+          "bytes": 1315
+        }
+      },
+      "selfVerification": "verified-final",
+      "selfVerificationRuns": 5,
+      "verification": "PASS",
+      "technical": "pass",
+      "reading": true,
+      "decision": "ACCEPT"
+    }
+  ],
+  "returnsUsed": 1,
+  "lastDelivery": 2,
+  "outcome": "accepted",
+  "endedAt": "2026-12-21T20:32:39.109Z"
+}

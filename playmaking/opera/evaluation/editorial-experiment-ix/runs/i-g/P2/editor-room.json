@@ -1,0 +1,290 @@
+{
+  "room": "~\\.khai-experiment-ix\\rooms\\i-g-P2-editor-4AVSL1",
+  "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+  "staged": [
+    {
+      "path": "skills/khai-editor/SKILL.md",
+      "from": "playmaking/opera/skills/khai-editor/SKILL.md@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "9730b18651a58133091af32e578b105ad3a9aca35996dfde4913b1f707625520",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/references/publication-delivery.md",
+      "from": "playmaking/opera/skills/khai-flyman/references/publication-delivery.md@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "b80e6e8d2401dedf99b29aba877c948be6fb8e683db108ffe724ea615628e3e2",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/package.json",
+      "from": "playmaking/opera/skills/khai-flyman/package.json@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "8f8b469a48b2bfec4f99fce69f4051a697cb7dab60ae061e698af5e5c9072613",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/scripts/command.ts",
+      "from": "playmaking/opera/skills/khai-flyman/scripts/command.ts@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "1be5977b98e8dae074d72d0ea99587e54bf721fba681d507627addd666b6fde7",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/scripts/edition.ts",
+      "from": "playmaking/opera/skills/khai-flyman/scripts/edition.ts@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "30ecd32811dbb0b6fd51a677d11d640854d845aa7461aa5c0b02d14a5a837337",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/scripts/identity.ts",
+      "from": "playmaking/opera/skills/khai-flyman/scripts/identity.ts@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "40f3266c9207fbdc219caf9bb564a00ec45932b6a66b762734acdacd08a43784",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/scripts/verify-edition.ts",
+      "from": "playmaking/opera/skills/khai-flyman/scripts/verify-edition.ts@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "9ed7ff84a86a8d149ec35155ca66e324e6171e31c21e209b8ceb1c8720ed77a1",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/AGENTS.md",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/AGENTS.md",
+      "sha256": "b4735ec99f9eb9ff8f7fa0ff904eaa062b9861a4e2f479d85f4c69273cc00d47",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/LICENSE",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/LICENSE",
+      "sha256": "2301f51f2129a54f556e2cdf8ee32401e22b375b3eb58772f37740c02b8e99af",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/README.md",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/README.md",
+      "sha256": "d7147b76d9d99ddbbd9c026670e240552387bc6952ccfc43b0bccd26c2075a00",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/identity.json",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/identity.json",
+      "sha256": "eca8b55290b5ab0ae40697e26dcf6b9bd126e4e103578b734899615b0f93d6c4",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/package.json",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/package.json",
+      "sha256": "788ffaf87020818471694b9513c1f412205338212825bcf0e9fc6799bdb99688",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/SKILL.md",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/SKILL.md",
+      "sha256": "4940554abb553a5eb1d6f308bd10a86564a12e0d880a7ee4a6b44e88029f763d",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/evals/evals.json",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/evals/evals.json",
+      "sha256": "d0f84c1a550313b34ba96e3ceb8367f0d00310c3a2b538bcb8b2eaf75598b1f2",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/evals/files/sample-command.mjs",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/evals/files/sample-command.mjs",
+      "sha256": "b1c0fb3627ca796a2eac317be691ceffa63d0b84cbdd29c59b96ffe183e2bdc4",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/libs/index.d.ts",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/libs/index.d.ts",
+      "sha256": "a3e8f505fcc47f5f3c30d7ae8793ce824a728169e64c9a3d2392884ecedcef68",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/libs/index.js",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/libs/index.js",
+      "sha256": "a84f1c1ba27f3b152511f76b90038a7c60c4fcdb73cabff4fe741cfbeb1aa373",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/package.json",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/package.json",
+      "sha256": "5a065fe7d8eab2a582f428e11c2ea63aaf70607a54f69cfd5c711b5c53d91b32",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/references/external-eval.json",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/references/external-eval.json",
+      "sha256": "7f472bbd8c8a5d4a5871099b8f6361ac324faebc41971383f8eca50e6b1bd2f2",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/cli.d.ts",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/cli.d.ts",
+      "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/cli.js",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/cli.js",
+      "sha256": "2ab64c849b5d1ca64a5d420217f2051a36f998b007b1d44ef8f7a07ebe5afe8a",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/conformance.test.d.ts",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/conformance.test.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/conformance.test.js",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/conformance.test.js",
+      "sha256": "fa13a549177fb2a7bf3781dddb06acbc613a126cdee628b27921c9c867fc0904",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/exit-codes.test.d.ts",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/exit-codes.test.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/exit-codes.test.js",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/exit-codes.test.js",
+      "sha256": "9dc470be2a669479993939e7a27682770d1d78ab6b49a1b48d16c1f974b559af",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.d.ts",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.js",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/inconclusive-evidence.test.js",
+      "sha256": "cda266f0d94130ceb97c704f6675a9af91c20c52a5c75e829be61a392ec5fe55",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/result-envelope.test.d.ts",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/result-envelope.test.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "verified": "digests.json"
+    },
+    {
+      "path": "skills/khai-flyman/node_modules/@kaihacksai/kaal-shares/skills/kaal-shares/scripts/self-check/result-envelope.test.js",
+      "from": "@kaihacksai/kaal-shares@0.0.1-rc.0/skills/kaal-shares/scripts/self-check/result-envelope.test.js",
+      "sha256": "2377bdf59d4360367e1ecbdcbfa0639c35baf3da3fa2e5f0c5c52efbf9e25739",
+      "verified": "digests.json"
+    },
+    {
+      "path": "commission.md",
+      "from": "playmaking/opera/evaluation/editorial-experiment-ix/runs/i-g/commission/commission.md",
+      "sha256": "59615c4290e0b7ca42154c0dcfbacda265371d8af49365b09d7e135251604788",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "commission/human-turns.json",
+      "from": "playmaking/opera/evaluation/editorial-experiment-ix/classification/i-g.json",
+      "sha256": "b9beb5e8cfc062259d49a8b252b0d62088f29ee5f9956e2689e14a1af446d7d0",
+      "verified": "digests.json"
+    },
+    {
+      "path": "source/raw-performance.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/i-g/source.md",
+      "sha256": "a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "source/promptbook.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/i-g/promptbook.md",
+      "sha256": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "source/source.json",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/i-g/source.json",
+      "sha256": "b5c5951af11e0e62cb15ed6daff6ca579d134037abb6fb8a2bbfbb0ff6d4d0ef",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "play/bend-plan.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md",
+      "sha256": "108ce9add9b41ce18e390a3aaa6743b258ff7acf2753d9520138452d896878df",
+      "verified": "git blob cb1715941b435d08caa2c462d9a591af8b4ca73f"
+    },
+    {
+      "path": "play/business-as-usual.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md",
+      "sha256": "b2d24056670463ac3355ed167505e88c478434524ad9dffb4e88aee8030de434",
+      "verified": "git blob 195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+    },
+    {
+      "path": "play/closing-window.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md",
+      "sha256": "ec4028f4111c3dbb3e8233461cca5f4c9f7b33f2c64266d11eb45369444036ca",
+      "verified": "git blob 6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+    },
+    {
+      "path": "play/iona.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md",
+      "sha256": "11ec60fe73ba09cac3b2ec94529c517dee99ee2a4d0d21f42995f1f7e92e238b",
+      "verified": "git blob 1f121c1f83872d46d7623f0c50f83eb15614d591"
+    },
+    {
+      "path": "play/last-call.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md",
+      "sha256": "c3bf61b66ae9d333cc99d3e8f4dcb6015c492534350cb94a34cdac9b729fa32b",
+      "verified": "git blob d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+    },
+    {
+      "path": "play/len.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md",
+      "sha256": "caa6d69602ae56db35015fe88c3ad90ce9f0bb24225a1ea2c42df8bd15aa16ff",
+      "verified": "git blob d8e0f4ea080103f4767ab905c90d26a11c216fad"
+    },
+    {
+      "path": "play/neri.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md",
+      "sha256": "837b1279e8f579a250bcdbba25371a37b5b9faaf90e2e0a391a6af90e815cdda",
+      "verified": "git blob b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+    },
+    {
+      "path": "play/play.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+      "sha256": "18df0a2edc164f047209a7a567d49c8ebb5eb383741a6fcaad51721eaf587f73",
+      "verified": "git blob 5c8f2ece90f885b85e2099808513ae0f72f3f568"
+    },
+    {
+      "path": "play/second-name.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md",
+      "sha256": "97a9078c0b151879e24ad5440d0449a2e263ae325e264de1df3812fba075f708",
+      "verified": "git blob 15ed604db41b9503e54202e185bfdd9d53378425"
+    },
+    {
+      "path": "play/slate.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md",
+      "sha256": "b0cfc237edd3ba720285455aa7f712d596a2e2b4895fd017b6487a621155227f",
+      "verified": "git blob 2af177f355f57d87f688644baf795be2b7462d7c"
+    },
+    {
+      "path": "play/ticket-room.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md",
+      "sha256": "b80c4c046225ba49925df156f41dc9ed82131f1f2739782c6931c97286ff4679",
+      "verified": "git blob fbe111fe0aeada171743be98e864256f414efc4d"
+    },
+    {
+      "path": "play/vale.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md",
+      "sha256": "41580390be2ea56a9bf39e1a0bf7bc3b1f21e497268e16b715eb07e352ebe894",
+      "verified": "git blob 37249bdfa60328ab65e61f77b1429384fdc218bf"
+    }
+  ],
+  "settings": {
+    "cli": "codex-cli 0.179.0",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "approval": "on-request",
+    "sandbox": "workspace-write"
+  },
+  "cli": "codex-cli 0.179.0"
+}

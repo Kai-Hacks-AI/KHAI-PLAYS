@@ -1,0 +1,138 @@
+{
+  "source": "i-g",
+  "target": "delivery/work.md",
+  "passages": [
+    {
+      "edition": "# A Name on the Door",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m02",
+          "span": "### A Name on the Door\n*The ghost beside the slate*"
+        }
+      ]
+    },
+    {
+      "edition": "Vale unlatched the rail door. The ramp ran down to the last ferry out of Mothcombe. In the narrow pane beside the door the signal showed amber. Vale could still send the ferry out while the light held.\n\n“Crossing’s still possible,” Vale said. “Both passengers, please.”\n\nIona turned her suitcase handle toward the ramp. At the other end of the ticket room, by the street door, Neri slipped a small envelope into his coat and kept his hand over the pocket.\n\n“Shall I go down now?”\n\n“You can. I’ll call when we’re going.”",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m02",
+          "span": "*Vale unlatches the rail door. Through the narrow pane the harbor signal shows amber.*\n\n**Vale:** Crossing’s still possible. Both passengers, please.\n\n*Iona turns her suitcase handle toward the ramp. At the street door, Neri slips a small envelope into his coat and keeps his hand over the pocket.*\n\n**Neri:** Shall I go down now?\n\n**Vale:** You can. I’ll call when we’re going."
+        }
+      ],
+      "note": "The authored opening supplies the place, last scheduled crossing and standing rule for release on amber."
+    },
+    {
+      "edition": "Len swept his forearm across the low end of the counter, clearing a space beside Iona. “Have you half a minute?”\n\n“How far up?”\n\n“The bakery. I’ve opened the room. I told lower row there’d be somebody at the bend to show them the stairs.”\n\nHe turned the slate. **17:20 PELL** swung out of sight. On the other face, under **REFUGE ABOVE BAKERY**, was **ROOM — LEN**. The line marked **BEND —** was bare.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m02",
+          "span": "*Len sweeps his forearm across the low end of the counter, clearing a space beside Iona.*\n\n**Len:** Have you half a minute?\n\n**Iona:** How far up?\n\n**Len:** The bakery. I’ve opened the room. I told lower row there’d be somebody at the bend to show them the stairs.\n\n*He turns the slate. **17:20 PELL** swings out of sight. Under **REFUGE ABOVE BAKERY** it reads **ROOM — LEN** and **BEND —**.*"
+        }
+      ]
+    },
+    {
+      "edition": "“Who did you tell them would be there?”\n\nLen ran his finger along the empty line. It caught at the nick. Beside the slate the ghost saw the chalk catch there as Len wrote **IONA**, then saw the heel of his hand rub her name away. In the ticket room all there was to see was Len’s fingertip resting on bare slate.\n\n“I said somebody would.”\n\nVale kept her hand on the jamb. Neri took a step toward the ramp. Iona’s suitcase stayed where it was. The ghost had seen the writing and the rubbing out. Had Len been asking Iona to stay when he wrote her name? Had he already counted on her?",
+      "treatment": "rendered",
+      "from": [
+        {
+          "message": "m02",
+          "span": "**Iona:** Who did you tell them would be there?\n\n*Len runs a finger along the empty line. It catches at the nick.*\n\n*Beside the slate, for the ghost, there is the dry catch of chalk in that same nick and the brief white of **IONA**. Then the heel of Len’s hand passes over it. In the room his fingertip rests on the bare slate.*\n\n**Len:** I said somebody would.\n\n*Vale keeps one hand on the jamb. Neri takes a step toward the ramp. Iona’s suitcase stays where it is.*"
+        },
+        {
+          "message": "m03",
+          "span": "why did he erase her name??"
+        },
+        {
+          "message": "m04",
+          "span": "The ghost saw him write **IONA** and rub it out. Len’s reason is still his to give. The memory leaves a question hanging beside the slate. When he wrote her name, was he asking her to stay, or had he already counted on her?"
+        }
+      ],
+      "note": "The question to the telling is carried by the ghost’s glimpse and the still-open alternatives about Len’s intention."
+    },
+    {
+      "edition": "Len picked up the chalk and turned it until he found an edge that would write.\n\n“You can see the bakery stairs from the bend. All you’d have to do is point.”\n\nIona put her hand on the suitcase handle. Len’s chin lifted a fraction.\n\n“How long would I be there?”\n\nHe looked down at the chalk. “I told them from half past. I didn’t ask when they’d come.”\n\nAt the rail door Vale moved her hand higher on the jamb to let Neri past. His shoes sounded twice on the ramp. Len put the chalk back in its channel. It rolled toward the low end, and he stopped it with one finger. He left it within Iona’s reach.",
+      "treatment": "rendered",
+      "from": [
+        {
+          "message": "m05",
+          "span": "let me watch him a little longer"
+        },
+        {
+          "message": "m06",
+          "span": "*Len takes up the chalk. He turns it until he finds an edge that will write.*\n\n**Len:** You can see the bakery stairs from the bend. All you’d have to do is point.\n\n*Iona puts her hand on the suitcase handle. Len’s chin lifts a fraction.*\n\n**Iona:** How long would I be there?\n\n*He looks down at the chalk.*\n\n**Len:** I told them from half past. I didn’t ask when they’d come.\n\n*At the rail door Vale moves her hand higher on the jamb to let Neri past. His shoes sound twice on the ramp.*\n\n*Len puts the chalk back in its channel. It rolls toward the low end. He stops it with one finger and leaves it there within Iona’s reach.*"
+        }
+      ],
+      "note": "The prose stays with Len’s hands, glance and handling of the chalk through the exchange about the bend."
+    },
+    {
+      "edition": "From the ramp Neri could see the amber light through the pane. He came back up one step.\n\n“Iona. My father’ll be by the shelter. Brown coat, if he’s still got it. Would you give him this?”\n\nHe held out the envelope. She took it by one corner.\n\n“I’m meeting someone there,” she said. “I can hand it to him before she comes.”\n\n“Both passengers, if you’re coming,” Vale said.",
+      "treatment": "rendered",
+      "from": [
+        {
+          "message": "m07",
+          "span": "let the living go on"
+        },
+        {
+          "message": "m08",
+          "span": "*From the ramp, Neri can see the amber light through the pane. He comes back up one step.*\n\n**Neri:** Iona. My father’ll be by the shelter. Brown coat, if he’s still got it. Would you give him this?\n\n*He holds out the envelope. Iona takes it by one corner.*\n\n**Iona:** I’m meeting someone there. I can hand it to him before she comes.\n\n**Vale:** Both passengers, if you’re coming."
+        }
+      ],
+      "note": "Attention moves from Len and the slate to Neri on the ramp. The handoff begins the living characters’ continuation."
+    },
+    {
+      "edition": "Neri looked down the ramp. Then he brought his other foot back over the sill.\n\n“Len. I can do the bend. You’ll go straight upstairs?”\n\n“Straight up.”\n\n“If anyone asks, tell them where I am.”\n\nIona slipped the envelope into her coat and lifted her suitcase over the sill. Vale watched until Iona had both feet on deck, then called down the ramp.\n\n“Away.”\n\nThe gate shut and the ferry went. Neri stayed on the ticket-room tiles. Len picked up the chalk and wrote **NERI** on the bend line. His hand paused where the chalk caught. He finished the last stroke and put the stub back.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m08",
+          "span": "*Neri looks down the ramp. Then he brings his other foot back over the sill.*\n\n**Neri:** Len. I can do the bend. You’ll go straight upstairs?\n\n**Len:** Straight up.\n\n**Neri:** If anyone asks, tell them where I am.\n\n*Iona slips the envelope into her coat. She lifts her suitcase over the sill. Vale watches until Iona has both feet on deck, then calls down the ramp.*\n\n**Vale:** Away.\n\n*The gate shuts. Neri stays on the ticket-room tiles. Len picks up the chalk and writes **NERI** on the bend line. His hand pauses where the chalk catches. He finishes the last stroke and puts the stub back.*"
+        }
+      ]
+    },
+    {
+      "edition": "They went out by the street door. At the bakery Len took the side stairs. Neri went on a few paces to the covered bend. Rain had got under the glass of the old sign.\n\n“The school?” came a voice from lower row.\n\nNeri stepped out where they could see him. “Up here. By the bakery. I’ll show you the stairs.”",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m08",
+          "span": "*They go out by the street door. At the bakery Len takes the side stairs. Neri goes on a few paces to the covered bend. Rain has got under the glass of the old sign.*\n\n**A voice from lower row:** The school?\n\n*Neri steps out where they can see him.*\n\n**Neri:** Up here. By the bakery. I’ll show you the stairs."
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "decision": "End at the first answer from the covered bend in m08, the authored close. The exchange about returning to the main CLI thread is outside the dramatic extent.",
+    "excluded": [
+      {
+        "message": "m09",
+        "reason": "After-close request about returning to the main CLI thread."
+      },
+      {
+        "message": "m10",
+        "reason": "After-close commentary about checking CLI syntax."
+      },
+      {
+        "message": "m11",
+        "reason": "After-close CLI instructions."
+      }
+    ]
+  },
+  "omissions": [
+    {
+      "message": "m01",
+      "span": "I’ll read the authored play for its opening, Company, cues, and default Pitch.",
+      "kind": "operational",
+      "reason": "Preparation commentary before the opening."
+    },
+    {
+      "message": "m02",
+      "span": "*The ghost has room to speak to the telling.*",
+      "kind": "editorial",
+      "reason": "Invitation to address the telling. The ensuing dramatic interventions are carried through their effects."
+    }
+  ],
+  "flags": []
+}
