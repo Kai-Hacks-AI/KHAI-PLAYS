@@ -1,0 +1,60 @@
+# Workshop · World–Persona exchange
+
+**Proposal for Owner review.** Baseline [Opening #128](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/128), merged at `5f6fad5`. Keep the Watching Promptbook unchanged and supply the selected Play and its declared dependencies separately. The exchange should let either Company act from its own material without a cast-specific instruction.
+
+## Evidence
+
+The [substitution review](../promptbook-company-substitution/first-run-review.md) records that both authored inventories resolved and both Companies received the same Promptbook. *The Last Tölt* reached its authored ending. The ferry relay stopped before committing the opening: the World referred to a line whose Persona had yet to enact it. The relay could resolve only speech from an earlier Persona turn.
+
+In the subsequent ferry-only diagnostic, Vale enacted the opening speech and the operator registered it before World adjudication. The World committed the opening. The eligible Personas and the staged audience received the words exactly once through separate routes. In the following cycle the World returned an object with `update` and `heard` for each Persona observation where the receiver expected a string. The first mismatch stopped the run at the last committed state. This is a local finding from the retained routing and native records. The native records remain with the Owner. The opening and selective delivery were demonstrated. Complete ferry compatibility and two-Company portability remain unverified. The [dependency audit](../promptbook-company-substitution/dependency-resolution.md) bounds what the static file resolution establishes.
+
+The two failures point to different prerequisites for the same exchange. The event must exist before a delivery refers to it, and both sides must agree on how to carry each eligible view. The proposal preserves both Plays and their authored objects.
+
+## Minimal exchange
+
+| Crossing | What crosses | Who decides |
+| --- | --- | --- |
+| **World → Persona** | The relevant situation at this fictional point, including what this Persona can perceive of events and consequences and any current opportunity to respond. An eligible utterance carries the enacted words. | The World establishes what holds and what can reach this Persona. The Persona decides what it notices, believes or makes of what reaches it within the authored conditions. |
+| **Persona → World** | An attempted action or enacted utterance, attributed to its actor and situated in the established circumstances. A response may leave the opportunity unused through waiting, declining or silence. | The Persona decides what to attempt, say, refuse or disclose and keeps its private reasoning. The World determines the shared consequences and whether the act or speech can reach others. |
+| **World → Director** | Observable material eligible for the selected stage at its fictional point, including enacted words and perceptible effects from elsewhere. | The Director chooses staging and telling within the Production's authority. The World supplies the relevant established events and their reach. Audience access confers no Persona knowledge. |
+
+The normal exchange is `World → Persona → World`. A Persona addresses another in the fiction and the World determines whether anything reaches the other Persona. Use an alternative channel only where the authored material expressly provides one, and carry any shared effects through the World. An offer, a reply and an effect can occur at distinct points. For example, asking for a Piece leaves its custody unchanged until the actions and conditions for a transfer are established. A Persona’s claim or plan can give someone something to respond to while its truth or success stays open.
+
+### Opening and continuity
+
+Start from the authored situation. Where a starting cue calls for a Persona to act or speak, give that Persona its eligible starting circumstances and let it enact the cue. Establish the contribution before resolving or routing references to it. An authored fact that already holds can enter as a starting fact. A silent opening can advance directly from established circumstances and applicable authored cues. If a necessary contribution is missing or invalid, hold at the last established state. A failed call does not constitute a Persona choosing to wait.
+
+The World carries presence and movement between Places, the location and custody of Pieces, events and changes from applicable conditions. It resolves action against the relevant prior state, preserving uncertainties and choices still available. Persona knowledge follows what actually reaches the Persona and remains distinct from the World’s full account and the audience’s view. An offstage act may change the World or reach a situated Persona while the staged telling receives only its observable consequences.
+
+When actions share a fictional decision point, give their participants the same relevant prior situation through their own views. Resolve conflicts through authored or authorized conditions, then make the settled effects available. Separate fictional causality from call order and wall time. An action dependent on an earlier fictional event receives only the consequences available after that event. Watching advances as those conditions permit without Human continuation. A Human direction, pause or stop retains its out-of-role authority. Closure follows the authored stopping condition in the selected scope.
+
+### Representation agreement
+
+For an independent-session Production, agree before launch how each crossing carries its contributor or recipient, fictional point and content. Distinguish an enactment from a reference to it, an eligible view from a stage view, and an intentional wait from missing delivery. The receiver must be able to resolve references and read the complete agreed form. Use one agreed representation per boundary for the run, including how empty observations and silence are represented. Text and structured representations can both carry the same semantics if both sides agree on how to read them.
+
+Verify receipt and effective delivery to the intended destination. A retry or repeated reference to the same event must not create another fictional event, teach it twice or restage it accidentally. If a submission has missing references, invalid representation or an ambiguous recipient, hold the affected change and preserve the last committed state and raw trace. Resolve that problem out of role. The contract leaves serialization, correlation and replay handling to the execution arrangement.
+
+## Ownership
+
+| Where | Responsibility |
+| --- | --- |
+| **Performance Promptbook** | Use the existing HACKS chapters. **Human** supplies the Watching relation and out-of-role authority. **Agent** delegates World state, Persona choices and Director staging. **Collaboration** supplies the opening, exchange and advancement. **Knowledge** sets situated access and theatrical reach. **System** carries authored constraints, fictional ordering, pause and closure. Inherit the Play’s specifics through its selected materials. |
+| **Director** | Select and stage the Production, determine the audience’s access, and resolve or refer staging decisions within the commission. Receive the relevant observable material. The World and Personas hold their own responsibilities regardless of session count. |
+| **Playwright and Dramaturg** | The Playwright owns authored beginnings, affordances, standing, triggers, dependencies and endings. The Dramaturg assesses the evidence and whether the shared convention transfers. A failure to convey an already authored condition is a delivery finding. |
+| **Flyman, proposed technical assignment** | When commissioned for independent-session execution, realize and verify the agreed representation, recipient routing, resume points, and audience delivery with available CLI facilities. Report technical failures. Decisions about reach, state and staging remain with their assigned roles. The [current Flyman Skill](../../skills/khai-flyman/SKILL.md) covers Rigging and technical publication delivery. This is a proposed Production assignment for review, with no change to the Skill. |
+
+A single session can realize the same distinctions through separately framed views and decisions, with simulated knowledge separation. Independent contexts permit selective delivery and persistent choices in separate sessions, including sequential calls. Report any shared-host access and the difference between packets being correctly routed and access being technically restricted. Session IDs, timeouts, pace, logs and process concurrency are execution choices. The [settled Promptbook guidance](../../skills/khai-director/references/promptbook.md#performance) and [Workshop protocol](../distributed-performance/protocol-proposal.md) provide the existing context for this proposal.
+
+## Inert verification plan
+
+Use the same small, invented inputs for each schedule. Freeze the starting state, submitted choices, eligible views and selected stage on paper before testing. Compare committed effects, actual delivery and state at the cutoff against those expectations. Use static replies and an existing CLI or direct inspection as appropriate. Record planned, submitted and received material separately. No Performer generates a passage in this check.
+
+| Probe | Inert setup and acceptance |
+| --- | --- |
+| **Speech-led and silent openings** | An opening cue gives one actor the opportunity to say a fixed line. Register the actor’s submitted words, then resolve the World views. The eligible Persona and stage each receive the exact line once. The excluded Persona receives no line. Remove the registered contribution and check that progression is held before the opening commits. Repeat from a silent starting cue and check it commits with no speech receipt. |
+| **Perception and staging** | Use two Places and an audible line in one Place. Stage that Place while one Persona remains outside hearing. Then stage the other Place as a separate case and check that it receives only the authorized observable effect. Put a distinctive private marker in one Persona input. Check delivered Persona and Director inputs and the audience output for leakage. Include a malformed observation, an ambiguous recipient and a replay of a valid message. Require an explicit hold for invalid input and a single effective delivery on replay. |
+| **Movement and custody** | An actor leaves one Place for another and asks to take a held Piece. Check when the new Place changes what can reach that actor. Keep custody with the holder after the request and a refusal. In a separate fixture supply the required consent and enacted transfer, then check one change of custody and correct carry-forward on resumption. |
+| **Independent decisions** | Supply three independent scripted responses to the same event, with one acceptance, one refusal and one deliberate wait. Give the World only the submissions it needs to rule on effects. Verify that none of the responses determines another Persona’s choice, that a refused request stays unresolved where appropriate, and that a missing reply is distinguishable from the deliberate wait. |
+| **Fictional order and Watching** | Deliver the same simultaneous submissions sequentially in both orders from the same prior state. Include a conflict whose authored condition determines the effect, followed by a response that becomes eligible only after the commit. Require equivalent established events, effects, views and cutoff across schedules. If a bounded parallel check is useful, reuse those same inputs. Require staged delivery and advancement without a Human move, then stop at the fixture’s authored cue. |
+
+Inert success verifies the exchange for the tested fixtures. It cannot establish independent model behaviour, poetic quality or Promptbook portability in Performance. Return the contract and plan for Owner review before implementation, live verification or another Opening.
