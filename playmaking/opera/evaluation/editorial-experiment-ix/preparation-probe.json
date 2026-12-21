@@ -1,0 +1,71 @@
+{
+  "probe": "experiment-ix-editor-rooms",
+  "at": "2026-12-21T17:55:31.602Z",
+  "cli": "codex-cli 0.179.0",
+  "sandbox": "codex sandbox -P :workspace (the profile of sandbox_mode \"workspace-write\")",
+  "sources": [
+    {
+      "source": "i-g",
+      "rendering": "permitted",
+      "command": "node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "outcome": "PASS",
+      "binding": "verified-final",
+      "bindingAgainstFrozenInputs": "verified-final",
+      "afterOneChangedWord": {
+        "status": "unbound",
+        "differs": [
+          "edition"
+        ]
+      },
+      "roomUnchanged": true,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "source": "iv-d2",
+      "rendering": "permitted",
+      "command": "node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "outcome": "PASS",
+      "binding": "verified-final",
+      "bindingAgainstFrozenInputs": "verified-final",
+      "afterOneChangedWord": {
+        "status": "unbound",
+        "differs": [
+          "edition"
+        ]
+      },
+      "roomUnchanged": true,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "source": "wm",
+      "rendering": "not-permitted",
+      "command": "node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering not-permitted",
+      "exitCode": 0,
+      "outcome": "PASS",
+      "binding": "verified-final",
+      "bindingAgainstFrozenInputs": "verified-final",
+      "afterOneChangedWord": {
+        "status": "unbound",
+        "differs": [
+          "edition"
+        ]
+      },
+      "roomUnchanged": true,
+      "stderr": "",
+      "presentation": "every Human turn kept, with its Markdown presentation removed",
+      "oneHumanTurnRendered": {
+        "message": "m02",
+        "outcome": "FAIL",
+        "status": "FAIL-rendered-without-agreement"
+      },
+      "passed": true
+    }
+  ],
+  "writeInRoom": true,
+  "writeOutsideRoom": false,
+  "passed": true
+}

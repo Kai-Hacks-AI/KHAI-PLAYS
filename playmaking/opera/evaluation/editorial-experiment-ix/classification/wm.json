@@ -1,0 +1,60 @@
+{
+  "sources": {
+    "wm": {
+      "authoredClose": "m21",
+      "human": [
+        {
+          "message": "m02",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m04",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m06",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m08",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m10",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m12",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m14",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m16",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m18",
+          "class": "dramatic",
+          "position": "before-close"
+        },
+        {
+          "message": "m20",
+          "class": "dramatic",
+          "position": "before-close"
+        }
+      ],
+      "operationalPerformer": []
+    }
+  }
+}
