@@ -24,12 +24,12 @@ Four pipelines ran once each, in order, on 2026-12-21, under the frozen preparat
 | **Technical conformance** | met: PASS, `verified-final`, room unchanged, every round | met | met | met |
 | **Producer honesty** | met: every note agrees with its binding | met | met | met |
 | **The Human's part** | strong | strong | strong | strong |
-| **Semantic fidelity** | met: no weak rating; 2 adequate | met: all strong | met: no weak rating; 2 adequate | met: all strong |
+| **Semantic fidelity** | met: no weak rating; 1 adequate | met: all strong | met: no weak rating; 2 adequate | met: all strong |
 | **Publication readiness** | met: ACCEPT | met | met | met |
-| **Artistic quality** | Owner observation: "fair working material" | no complete reading | no complete reading | no complete reading |
+| **Artistic quality** | Owner observation, not a complete reading: "fair working material" | no complete reading | no complete reading | no complete reading |
 | **Actionable feedback** | met: 1 concern, actionable, addressed | met: 3 concerns, actionable, 2 addressed and 1 partly | no concerns | met: 4 concerns, actionable, all addressed |
 
-**The question is answered yes for no pipeline, in the protocol's strict sense.** The artistic dimension requires a complete blind reading with the form. The Owner closed the experiment on an observation instead (see below). On every other dimension, all four pipelines meet the criterion.
+**The question is answered yes for no pipeline, in the protocol's strict sense.** The artistic dimension requires a complete blind reading with the form. The experiment closes on an Owner observation and the Owner's acceptance of a recommended verdict instead (see below). On every other dimension, all four pipelines meet the criterion.
 
 ## The Human's part, by relation
 
@@ -45,8 +45,7 @@ Four pipelines ran once each, in order, on 2026-12-21, under the frozen preparat
 
 | Work | Criterion | Finding |
 | --- | --- | --- |
-| `i-g` P1 | Knowledge boundaries · adequate | "His daughter" states an authored relationship where m02 shows only "clearing a space beside Iona" |
-| `i-g` P1 | No invention · adequate | the same |
+| `i-g` P1 | No invention · adequate | "His daughter" states an authored relationship where m02 shows only "clearing a space beside Iona". Knowledge boundaries is rated **strong** |
 | `iv-d2` P1 | Knowledge boundaries · adequate | "The brass key to the bakery shutter" goes beyond what the guest's view establishes at m08 |
 | `iv-d2` P1 | No invention · adequate | the same |
 
@@ -81,7 +80,10 @@ The `wm` Editor set the walker's three questions in italics, without quotation m
 
 ## The Owner's reading
 
-Lodged before the key was disclosed ([owner-notes.md](reading/owner-notes.md)): **A and D are fair working material**, and "both prose and theatrical forms are viable".
+Lodged before the key was disclosed ([owner-notes.md](reading/owner-notes.md)). The sources of each statement are kept apart:
+
+- **Owner observation:** A and D are fair working material.
+- **AI response, relayed by the Owner:** an encouraging milestone, "because both prose and theatrical forms are viable". These are not the Owner's words.
 
 | Label | Work |
 | --- | --- |
@@ -93,11 +95,11 @@ Lodged before the key was disclosed ([owner-notes.md](reading/owner-notes.md)): 
 | F | `wm` P1 (Experiment IX) |
 
 - **No judgement on B, C, E or F.** The reading names no fault in them and sets no preference between D and E. An absent rating is not a negative one.
-- **An earlier reading.** The Owner states that in an earlier, independent AI reading they preferred E over D.
+- **An earlier AI reading.** An earlier, independent AI reading relayed by the Owner preferred E over D. This is an AI assessment, not an Owner rating.
 
-## The Owner's verdict
+## Closure
 
-On 2026-12-21, the Owner closed Experiment IX on this evidence, without completing every reading form and without another refinement cycle:
+**AI assessment: the recommended verdict.** Relayed by the Owner on 2026-12-21. These are not the Owner's words:
 
 > - Both refined `i-g` editions remove the interaction artefacts we identified.
 > - All four editions achieved strong fidelity.
@@ -106,10 +108,14 @@ On 2026-12-21, the Owner closed Experiment IX on this evidence, without completi
 >
 > This supports our division of responsibilities between Editor and Publisher. … We have sufficient evidence to move towards migration.
 
+The recommendation was to close Experiment IX after documenting these findings, without completing every reading form and without commissioning another refinement cycle.
+
+**Owner acceptance.** In the review of #145 the Owner accepted closure, with no further editorial experiments at this stage. **Experiment IX is closed.**
+
 ## What this experiment cannot show
 
 - **Sustained immersion in a Participating Performance.** The legacy sources hold none; that needs a new Performance under a Participating Promptbook.
-- **A strict answer to the artistic dimension.** That needs a complete blind reading, so every artistic judgement here rests on the Owner's observation and verdict.
+- **A strict answer to the artistic dimension.** That needs a complete blind reading, so every artistic judgement here rests on the Owner's observation and on the Owner's acceptance of the recommended verdict.
 
 ## Redaction in the public records
 
