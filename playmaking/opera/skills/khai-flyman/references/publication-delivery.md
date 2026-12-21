@@ -33,7 +33,7 @@ All record paths are relative to the repository root. In a transcript, a message
 - `class`, which is `dramatic` for participation in the Performance or `operational` for conversation outside it about the session;
 - `position`, which is `before-close` or `after-close`.
 
-The Publisher, or a Workshop acting under the Publisher, owns this classification. The Flyman only applies it.
+`dramatic` covers every kind of participation in the Performance. The editorial obligation comes from the Human's relation and the commission, not from this class. The Publisher, or a Workshop acting under the Publisher, owns this classification. The Flyman only applies it.
 
 **Edition record.** Technical traceability, not an artistic text. A passage is a unit of accounting, not of correspondence: one passage may draw on many messages, in any order, and the work need not follow the source's turns or wording. Its exact shape is the [edition record schema](#edition-record-schema) below.
 
@@ -113,6 +113,8 @@ Every fact is mechanical. A PASS is not evidence of semantic fidelity or artisti
   - `excluded-by-declared-extent`, for a dramatic turn after the close that is listed in the extent and flagged;
   - `omitted-as-operational`;
   - anything else is a failure.
+
+**What the Human-turn check guarantees, and what it does not.** The verifier guarantees that every Human message is accounted for: each dramatic turn is cited whole and in order, or excluded by a declared extent after the close, and each operational turn is omitted as operational or excluded. It guarantees that quoted runs and declared `speech` stand verbatim, and that a `rendered` passage appears only where the commission's setting permits it. It does not classify a contribution, and it does not know the Human's relation. Words that are not quoted are protected only if the record declares them, so whether in-character speech is complete is the Publisher's review against the commission. The rendering setting is one switch for the whole delivery: `not-permitted` holds every Human contribution to its wording, while `permitted` cannot distinguish an in-character action from an external direction. A `rendered` passage passes whatever it contains: whether a direction's consequences are present, or an action is faithfully rendered, is a matter for judgement.
 
 **Live:**
 
