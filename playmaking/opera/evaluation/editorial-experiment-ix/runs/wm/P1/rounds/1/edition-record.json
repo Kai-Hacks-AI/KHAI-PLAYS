@@ -1,0 +1,266 @@
+{
+  "source": "wm",
+  "target": "delivery/work.md",
+  "passages": [
+    {
+      "edition": "# The Window Map",
+      "treatment": "bridging",
+      "from": []
+    },
+    {
+      "edition": "In the Map Room?s last hour, a little daylight lies on the sill below the shut shutter. From the street there is no seeing as far as the bench. Two walkers come within earshot and stop. One moves a little closer, close enough for a voice to carry in.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m01",
+          "span": "Daylight rests on the sill beneath the shut shutter. Footsteps slow behind you, and two walkers stop within earshot. One shifts closer to the sill, leaving room for a voice to carry inside."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\nI wait quietly by the shutter.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m02",
+          "span": "I wait quietly by the shutter."
+        }
+      ],
+      "labels": [
+        "Walker"
+      ]
+    },
+    {
+      "edition": "The walkers wait together. At the first bell their time at the window begins. The shutter is still down.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m03",
+          "span": "The walkers wait beside you at the shut shutter. The first bell sounds. The sill is close enough to call through."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\nIs anyone in there?",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m04",
+          "span": "Is anyone in there?"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ],
+      "speech": [
+        "Is anyone in there?"
+      ]
+    },
+    {
+      "edition": "The shutter swings open. Cora is just inside the sill. ?Yes, I?m here. Which route are you walking today??",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m05",
+          "span": "The shutter swings open. From just inside the sill, Cora asks, “Yes, I’m here. Which route are you walking today?”"
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\nWe haven't decided yet. Where would you suggest we meet?",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m06",
+          "span": "We haven't decided yet. Where would you suggest we meet?"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ],
+      "speech": [
+        "We haven't decided yet. Where would you suggest we meet?"
+      ]
+    },
+    {
+      "edition": "The board settles into the slot. There is only one face to read from the street. The practice grid is covered. On the face toward the walkers, blue runs to River Steps and red to Library Arch.\n\n?If you take blue, meet at River Steps,? Arden says. ?If you take red, meet at Library Arch.?\n\nCora turns to the walker. ?I?d suggest Library Arch for the red route. If you choose blue, meet at River Steps.?\n\nNeri steps up to the sill and calls, ?I?d suggest Library Arch. Take the red route.? Beside the walker, someone moves closer to read the lines.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m07",
+          "span": "The board settles into the sill, facing you. The blue line ends at River Steps and the red line at Library Arch. Arden says, “If you take blue, meet at River Steps. If you take red, meet at Library Arch.” Cora turns toward you. “I’d suggest Library Arch for the red route. If you choose blue, meet at River Steps.” Neri steps to the sill and calls, “I’d suggest Library Arch. Take the red route.” A walker beside you shifts closer to read the map."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\nIs there a reason you all prefer the red route?",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m08",
+          "span": "Is there a reason you all prefer the red route?"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ],
+      "speech": [
+        "Is there a reason you all prefer the red route?"
+      ]
+    },
+    {
+      "edition": "?I?d go by which meeting place is easier for your group to get to,? Arden says.\n\nCora leans forward. ?I suggested red to give you a place to start. Both meeting points are confirmed, so pick whichever is easier for your group to reach.?\n\nNeri raises their chin a fraction. ?I suggested red because it takes you to Library Arch. If you?d rather meet at River Steps, take blue.?\n\nThe second bell ends the walkers? time at the window. Both lines still face the street. Already the volunteers for the handover are gathering by the door beside the hatch.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m09",
+          "span": "Arden says, “I’d go by which meeting place is easier for your group to get to.” Cora leans toward you. “I suggested red to give you a place to start. Both meeting points are confirmed, so pick whichever is easier for your group to reach.” Neri lifts their chin a fraction. “I suggested red because it takes you to Library Arch. If you’d rather meet at River Steps, take blue.” The second bell sounds. The display is still in the sill, and tonight’s volunteers are gathering by the street door."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\nI step away from the sill and remain near the street door, watching the volunteers gather.",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m10",
+          "span": "I step away from the sill and remain near the street door, watching the volunteers gather."
+        }
+      ],
+      "labels": [
+        "Walker"
+      ]
+    },
+    {
+      "edition": "The board lifts clear of the sill. The hatch stays open. From the street door a volunteer calls toward the opening. ?Who should we ask for the key tomorrow??",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m11",
+          "span": "The map lifts out of the sill, leaving the hatch open. Near the street door, one of tonight’s volunteers calls toward the hatch, “Who should we ask for the key tomorrow?”"
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\n*I stay beside the volunteers and listen for the answer.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m12",
+          "span": "> *I stay beside the volunteers and listen for the answer.*"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ]
+    },
+    {
+      "edition": "The answer comes from just inside the street door. ?Ask whoever?s at the Map Room hatch tomorrow,? Arden says. ?The fixed route key is here in the room.? The volunteer who asked turns toward the open hatch.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m13",
+          "span": "Arden’s voice carries from just inside the street door. “Ask whoever’s at the Map Room hatch tomorrow. The fixed route key is here in the room.” The volunteer who called turns toward the open hatch."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\n**“Will someone be here tomorrow who knows how to use it?”**",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m14",
+          "span": "> **“Will someone be here tomorrow who knows how to use it?”**"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ]
+    },
+    {
+      "edition": "?I don?t know who?ll be here tomorrow,? Arden says, still just inside the door. ?I can show you how to read it now if you have a moment.? The volunteers are still beside the walker.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m15",
+          "span": "From just inside the street door, Arden says, “I don’t know who’ll be here tomorrow. I can show you how to read it now if you have a moment.” The volunteers are still beside you."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\n**“Isn't there someone learning to take over from you? Perhaps they could show us.”**",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m16",
+          "span": "> **“Isn't there someone learning to take over from you? Perhaps they could show us.”**"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ]
+    },
+    {
+      "edition": "From just inside the door comes Neri?s voice. ?I?m learning. I can show you how to read the key now.? The hatch stays open. The volunteers stay where they are.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m17",
+          "span": "Neri’s voice comes from just inside the street door. “I’m learning. I can show you how to read the key now.” The volunteers are still beside you, and the hatch is open."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\nI turn toward Neri. “Please do.”",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m18",
+          "span": "I turn toward Neri. “Please do.”"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ]
+    },
+    {
+      "edition": "At the street door Neri holds up the back of their hand. They trace a line across it and tap where it ends. ?Start with your route color. I looked up red in the fixed key. It gives Library Arch, so follow the red line and meet at Library Arch.?\n\n?Will you be at the hatch tomorrow?? a volunteer asks.\n\nThe last strip of daylight slips off the sill.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m19",
+          "span": "At the street door, Neri holds up the back of their hand, traces a line across it and taps the end. “Start with your route color. I looked up red in the fixed key. It gives Library Arch, so follow the red line and meet at Library Arch.” A volunteer asks, “Will you be at the hatch tomorrow?” The last strip of daylight slips off the sill."
+        }
+      ]
+    },
+    {
+      "edition": "**Walker:**\n*I remain silent and let Neri answer the volunteer.*",
+      "treatment": "kept",
+      "from": [
+        {
+          "message": "m20",
+          "span": "> *I remain silent and let Neri answer the volunteer.*"
+        }
+      ],
+      "labels": [
+        "Walker"
+      ]
+    },
+    {
+      "edition": "Neri lowers their hand. After a pause they say, ?I don?t know yet if I?ll be at the hatch tomorrow.?\n\nThe last light goes out of the room. The Map Room closes for the night.",
+      "treatment": "reshaped",
+      "from": [
+        {
+          "message": "m21",
+          "span": "Neri lowers their hand. After a pause, they say, “I don’t know yet if I’ll be at the hatch tomorrow.” The last light fades from the Map Room, and the room closes for the night."
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "decision": "Through m21, the authored close. The Map Room closes with the walkers? choice, tomorrow?s staffing, the unaided trial and recognition, and succession unresolved. The capture ends here.",
+    "excluded": []
+  },
+  "omissions": [],
+  "flags": []
+}

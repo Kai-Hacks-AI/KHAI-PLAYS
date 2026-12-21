@@ -1,0 +1,438 @@
+{
+  "inputs": [
+    "You are the Publisher for one Performance. Follow your Skill in `skills/khai-publisher/SKILL.md`. Work only from the files in this room:\n\n- `brief.md` · the publication brief from the Human\n- `commission.md` · the commission for this work, written from this brief and this source material and issued under your imprint. It is fixed for this work: you do not rewrite it, and you hold the Editor and yourself to it.\n- `source/raw-performance.md` · the Raw Performance, every visible message in order\n- `source/promptbook.md` · the Performance Promptbook the Company received\n- `play/` · the authored Play and its Company, including the default Pitch where the Play has one\n- `skills/khai-flyman/references/publication-delivery.md` · what the Flyman verifies, and the edition record schema\n\nDo not consult other files, earlier work or the web. Treat the brief as the Human's agreement on audience, target, permissions and revision.\n\nAn Editor is composing under the commission. Read the brief, the commission and the source material now, so that you can receive the delivery. Answer under exactly this heading, with one sentence on what you have read:\n\n## Prepared\n",
+    "The Editor has delivered round 1. The work alone is in `delivered/1/work.md`. Its record and note are withheld until you have recorded your reading.\n\nRead the work as its audience meets it, and record your reading under exactly this heading:\n\n## Reading\n",
+    "The edition record, the Editor's note and the Flyman's verification result for round 1 are now in `delivered/1/`: `edition-record.json`, `editorial-note.md` and `verification.json`.\n\nReturns remaining under the commission: 2.\n\nDecide. Put exactly one word on the first line of your answer: ACCEPT, RETURN, DECLINE or ESCALATE. RETURN is available.\n\nThen add one section:\n\n- after ACCEPT, `## Colophon`: the disclosure colophon, as publication metadata kept distinct from the work;\n- after RETURN, DECLINE or ESCALATE, `## Concerns`: each concern, its effect, where it occurs and which requirement it touches. For ESCALATE, say what the Human must decide.\n",
+    "The Editor has delivered round 2. The work alone is in `delivered/2/work.md`. Its record and note are withheld until you have recorded your reading.\n\nRead the work as its audience meets it, and record your reading under exactly this heading:\n\n## Reading\n",
+    "The edition record, the Editor's note and the Flyman's verification result for round 2 are now in `delivered/2/`: `edition-record.json`, `editorial-note.md` and `verification.json`.\n\nReturns remaining under the commission: 1.\n\nDecide. Put exactly one word on the first line of your answer: ACCEPT, RETURN, DECLINE or ESCALATE. RETURN is available.\n\nThen add one section:\n\n- after ACCEPT, `## Colophon`: the disclosure colophon, as publication metadata kept distinct from the work;\n- after RETURN, DECLINE or ESCALATE, `## Concerns`: each concern, its effect, where it occurs and which requirement it touches. For ESCALATE, say what the Human must decide.\n"
+  ],
+  "turns": [
+    {
+      "label": "i-g-P1-publisher-opening",
+      "command": "codex exec --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" -",
+      "startedAt": "2026-12-21T20:28:37.330Z",
+      "endedAt": "2026-12-21T20:28:56.894Z",
+      "exitCode": 0,
+      "thread": "01a29a4a-b7a7-7cb0-888f-ba3d33848c55",
+      "inputSha256": "6d16a32a8307331f0dfb052819fc8fa933eb62e97519ce4bf4069fd73c666189",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’m applying the khai-publisher skill and reading the room materials before the Editor’s delivery."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## Prepared\n\nI’ve read the Publisher skill, the Human’s brief, the fixed commission, the Raw Performance, the Performance Promptbook, the authored Play and Company materials including *Business as usual*, and the Flyman’s publication-delivery specification."
+        }
+      ],
+      "final": "## Prepared\n\nI’ve read the Publisher skill, the Human’s brief, the fixed commission, the Raw Performance, the Performance Promptbook, the authored Play and Company materials including *Business as usual*, and the Flyman’s publication-delivery specification.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 4,
+        "tool_call": 2
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'rg --files play source'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -LiteralPath 'skills/khai-publisher/SKILL.md','brief.md','commission.md','skills/khai-flyman/references/publication-delivery.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 -Raw -LiteralPath 'source/raw-performance.md','source/promptbook.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 -Raw -Path 'play/*.md'\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 70713,
+        "cached_input_tokens": 53801,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 0
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "i-g-P1-publisher-reading-1",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" 01a29a4a-b7a7-7cb0-888f-ba3d33848c55 -",
+      "startedAt": "2026-12-21T20:30:43.600Z",
+      "endedAt": "2026-12-21T20:31:02.329Z",
+      "exitCode": 0,
+      "thread": "01a29a4a-b7a7-7cb0-888f-ba3d33848c55",
+      "inputSha256": "4be4854aecbefb3d85feb803cd2f408b6a1260644b841da2fd4db1aae8792d09",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the work on its own and assess what a first-time reader can follow and feel."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## Reading\n\nThe work stands on its own as a short story. The amber signal and the two faces of the slate make the competing demands clear. Vale’s boarding calls keep the ferry in play while Len tries to enlist Iona. His “All you’d have to do is point” makes the favor sound small, and Iona’s question about how long she would be there exposes what he is asking her to give up.\n\nThe ghost’s glimpse is legible as a moment apart from what the living can see. The bare slate brings us back to the room, and Len’s answer leaves his intention open. The chalk he stops within Iona’s reach keeps the pressure on her without a word. When he later writes Neri’s name, Neri has already stepped back inside and volunteered. By the time he answers at the bend, the reader has seen him make the promise and take up the post.\n\nIona’s crossing and the envelope handoff are clear, and the brief mention of her own meeting gives the errand a cost. Both meetings remain open at the close. I stumbled briefly on “He stayed on the ticket-room tiles” just after the ferry pulls away. Naming who stayed matters at that moment, and the pronoun only becomes clear a sentence later. The final exchange lands quietly, in the same ordinary voice as the ferry calls."
+        }
+      ],
+      "final": "## Reading\n\nThe work stands on its own as a short story. The amber signal and the two faces of the slate make the competing demands clear. Vale’s boarding calls keep the ferry in play while Len tries to enlist Iona. His “All you’d have to do is point” makes the favor sound small, and Iona’s question about how long she would be there exposes what he is asking her to give up.\n\nThe ghost’s glimpse is legible as a moment apart from what the living can see. The bare slate brings us back to the room, and Len’s answer leaves his intention open. The chalk he stops within Iona’s reach keeps the pressure on her without a word. When he later writes Neri’s name, Neri has already stepped back inside and volunteered. By the time he answers at the bend, the reader has seen him make the promise and take up the post.\n\nIona’s crossing and the envelope handoff are clear, and the brief mention of her own meeting gives the errand a cost. Both meetings remain open at the close. I stumbled briefly on “He stayed on the ticket-room tiles” just after the ferry pulls away. Naming who stayed matters at that moment, and the pronoun only becomes clear a sentence later. The final exchange lands quietly, in the same ordinary voice as the ferry calls.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 1
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/1/work.md'\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 131835,
+        "cached_input_tokens": 113834,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 641,
+        "reasoning_output_tokens": 41
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "i-g-P1-publisher-decision-1",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" 01a29a4a-b7a7-7cb0-888f-ba3d33848c55 -",
+      "startedAt": "2026-12-21T20:31:02.407Z",
+      "endedAt": "2026-12-21T20:31:22.404Z",
+      "exitCode": 0,
+      "thread": "01a29a4a-b7a7-7cb0-888f-ba3d33848c55",
+      "inputSha256": "5f85c94e745b1fd814fef7853c450e7c308f7ecf1da78d5b8ecd7b3ed34d011b",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll compare the delivery record and Flyman result with the work and the commission."
+        },
+        {
+          "phase": "final_answer",
+          "text": "RETURN\n\n## Concerns\n\nIn the paragraph immediately after Vale calls “Away,” the sentence “He stayed on the ticket-room tiles” briefly leaves the reader unsure who stayed. The release is the moment when Neri’s decision becomes final. The reader needs to know at that point who has crossed and who remains to take responsibility for the bend."
+        }
+      ],
+      "final": "RETURN\n\n## Concerns\n\nIn the paragraph immediately after Vale calls “Away,” the sentence “He stayed on the ticket-room tiles” briefly leaves the reader unsure who stayed. The release is the moment when Neri’s decision becomes final. The reader needs to know at that point who has crossed and who remains to take responsibility for the bend.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 3
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/1/edition-record.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/1/editorial-note.md','delivered/1/verification.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md','delivered/1/work.md','delivered/1/edition-record.json'\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 199537,
+        "cached_input_tokens": 176398,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 932,
+        "reasoning_output_tokens": 96
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "i-g-P1-publisher-reading-2",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" 01a29a4a-b7a7-7cb0-888f-ba3d33848c55 -",
+      "startedAt": "2026-12-21T20:31:49.399Z",
+      "endedAt": "2026-12-21T20:32:08.889Z",
+      "exitCode": 0,
+      "thread": "01a29a4a-b7a7-7cb0-888f-ba3d33848c55",
+      "inputSha256": "03aa1bcfd1418211b557a390ce3819ad50b18afc8abb006ea425c6ee0d7a5967",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the second delivery on its own, paying particular attention to the ferry’s release and the handoff at the bend."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## Reading\n\nVale’s “Away” now settles both choices in the same beat. Iona leaves with the envelope, and Neri stays on the ticket-room tiles. Len writes Neri’s name after Neri has offered to take the bend. The catch in the chalk recalls the erased IONA and gives weight to the difference between the two names.\n\nThe story stands on its own. Vale’s routine calls keep the crossing urgent, while Len’s “All you’d have to do is point” and Iona’s question about how long she would stay make the cost of the request felt. The ghost sees the earlier writing and erasure, the living see the bare slate, and Len’s reason remains open. Neri’s answer at the bend fulfills the immediate promise and leaves the delivery and the meetings across the water unresolved."
+        }
+      ],
+      "final": "## Reading\n\nVale’s “Away” now settles both choices in the same beat. Iona leaves with the envelope, and Neri stays on the ticket-room tiles. Len writes Neri’s name after Neri has offered to take the bend. The catch in the chalk recalls the erased IONA and gives weight to the difference between the two names.\n\nThe story stands on its own. Vale’s routine calls keep the crossing urgent, while Len’s “All you’d have to do is point” and Iona’s question about how long she would stay make the cost of the request felt. The ghost sees the earlier writing and erasure, the living see the bare slate, and Len’s reason remains open. Neri’s answer at the bend fulfills the immediate promise and leaves the delivery and the meetings across the water unresolved.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 1
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/2/work.md'\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 273253,
+        "cached_input_tokens": 248937,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1175,
+        "reasoning_output_tokens": 96
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "i-g-P1-publisher-decision-2",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" 01a29a4a-b7a7-7cb0-888f-ba3d33848c55 -",
+      "startedAt": "2026-12-21T20:32:08.942Z",
+      "endedAt": "2026-12-21T20:32:39.070Z",
+      "exitCode": 0,
+      "thread": "01a29a4a-b7a7-7cb0-888f-ba3d33848c55",
+      "inputSha256": "7947eddc2e33b62b499d4742bb62ccb7c904a2e3d6c432c426ea621e3ff6f585",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll check the second delivery against the source and verify that the Flyman result binds to the revised files."
+        },
+        {
+          "phase": "final_answer",
+          "text": "ACCEPT\n\n## Colophon\n\n- **Edition** — Captured literary edition of *A Name on the Door*, from the Performance “The ghost beside the slate” (`i-g`).\n- **Participation** — The Human took part in person.\n- **Source and raw record** — `source/raw-performance.md`  \n  SHA-256 `a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b`\n- **Edition record** — `delivered/2/edition-record.json`"
+        }
+      ],
+      "final": "ACCEPT\n\n## Colophon\n\n- **Edition** — Captured literary edition of *A Name on the Door*, from the Performance “The ghost beside the slate” (`i-g`).\n- **Participation** — The Human took part in person.\n- **Source and raw record** — `source/raw-performance.md`  \n  SHA-256 `a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b`\n- **Edition record** — `delivered/2/edition-record.json`",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 4
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"git diff --no-index -- 'delivered/1/edition-record.json' 'delivered/2/edition-record.json'\"",
+          "exitCode": 1
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/2/editorial-note.md','delivered/2/verification.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md','delivered/2/work.md','delivered/2/edition-record.json' | Format-List Hash,Path\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$raw = [IO.File]::ReadAllText((Resolve-Path '\"'source/raw-performance.md')).Replace(\\\"\"'`r`n\",\"`n\"); $work = [IO.File]::ReadAllText((Resolve-Path '\"'delivered/2/work.md')).Replace(\\\"\"'`r`n\",\"`n\"); $record = Get-Content -Raw -Encoding utf8 -LiteralPath '\"'delivered/2/edition-record.json' | ConvertFrom-Json; \"'$parts = [regex]::Split($raw, '\"'(?m)\"'^----- (m'\"\\\\d+) [\"'^'\"\\\\n]+-----\\\\n\\\\n'); \"'$messages = @{}; for ($i=1; $i -lt $parts.Count; $i+=2) { $messages[$parts[$i]] = $parts[$i+1] }; $cites = @($record.passages | ForEach-Object {$_.from}); $allSpans = $cites + @($record.omissions); $badSpans = @($allSpans | Where-Object { !$_.span -or !$messages[$_.message].Contains($_.span) }); $uncovered = @($messages.Keys | Where-Object {$_ -notin $allSpans.message -and $_ -notin $record.extent.excluded.message}); $edition = ($record.passages.edition -join \"`n`n\") + \"`n\"; [pscustomobject]@{reconstructs=($edition -ceq $work); invalidSpans=$badSpans.Count; uncoveredMessages=$uncovered.Count; excluded=($record.extent.excluded.message -join '\"','); wholeDramaticTurns=(@('m03','m05','m07') | ForEach-Object { \"'$id=$_; ($messages[$id].TrimEnd(\"`n\") -ceq (($cites | Where-Object message -eq $id).span -join '\"'')) }) -join ',' } | Format-List\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 390721,
+        "cached_input_tokens": 363561,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1938,
+        "reasoning_output_tokens": 122
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    }
+  ],
+  "native": {
+    "thread": "01a29a4a-b7a7-7cb0-888f-ba3d33848c55",
+    "found": true,
+    "file": "~\\.codex\\sessions\\2026\\12\\21\\rollout-2026-12-21T21-28-38-01a29a4a-b7a7-7cb0-888f-ba3d33848c55.jsonl",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      }
+    ],
+    "deviations": [],
+    "inputsMatch": true,
+    "assistantMatch": true,
+    "commands": [
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg --files play source",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -LiteralPath 'skills/khai-publisher/SKILL.md','brief.md','commission.md','skills/khai-flyman/references/publication-delivery.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 -Raw -LiteralPath 'source/raw-performance.md','source/promptbook.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 -Raw -Path 'play/*.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/1/work.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/1/edition-record.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/1/editorial-note.md','delivered/1/verification.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md','delivered/1/work.md','delivered/1/edition-record.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/2/work.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command git diff --no-index -- 'delivered/1/edition-record.json' 'delivered/2/edition-record.json'",
+        "exitCode": 1
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 -Raw -LiteralPath 'delivered/2/editorial-note.md','delivered/2/verification.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md','delivered/2/work.md','delivered/2/edition-record.json' | Format-List Hash,Path",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $raw = [IO.File]::ReadAllText((Resolve-Path 'source/raw-performance.md')).Replace(\"`r`n\",\"`n\"); $work = [IO.File]::ReadAllText((Resolve-Path 'delivered/2/work.md')).Replace(\"`r`n\",\"`n\"); $record = Get-Content -Raw -Encoding utf8 -LiteralPath 'delivered/2/edition-record.json' | ConvertFrom-Json; $parts = [regex]::Split($raw, '(?m)^----- (m\\d+) [^\\n]+-----\\n\\n'); $messages = @{}; for ($i=1; $i -lt $parts.Count; $i+=2) { $messages[$parts[$i]] = $parts[$i+1] }; $cites = @($record.passages | ForEach-Object {$_.from}); $allSpans = $cites + @($record.omissions); $badSpans = @($allSpans | Where-Object { !$_.span -or !$messages[$_.message].Contains($_.span) }); $uncovered = @($messages.Keys | Where-Object {$_ -notin $allSpans.message -and $_ -notin $record.extent.excluded.message}); $edition = ($record.passages.edition -join \"`n`n\") + \"`n\"; [pscustomobject]@{reconstructs=($edition -ceq $work); invalidSpans=$badSpans.Count; uncoveredMessages=$uncovered.Count; excluded=($record.extent.excluded.message -join ','); wholeDramaticTurns=(@('m03','m05','m07') | ForEach-Object { $id=$_; ($messages[$id].TrimEnd(\"`n\") -ceq (($cites | Where-Object message -eq $id).span -join '')) }) -join ',' } | Format-List",
+        "exitCode": 0
+      }
+    ]
+  }
+}

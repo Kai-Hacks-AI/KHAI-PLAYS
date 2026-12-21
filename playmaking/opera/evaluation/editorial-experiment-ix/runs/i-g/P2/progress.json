@@ -1,0 +1,94 @@
+{
+  "source": "i-g",
+  "pipeline": "P2",
+  "stub": false,
+  "freeze": {
+    "digestsSha256": "39e3933fdd2efb0754f3c7e001d7ce970265ee69968a62af202463a54d32b63c",
+    "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+    "commissionSha256": "59615c4290e0b7ca42154c0dcfbacda265371d8af49365b09d7e135251604788",
+    "rendering": "permitted"
+  },
+  "rendering": "permitted",
+  "startedAt": "2026-12-21T20:32:41.590Z",
+  "rounds": [
+    {
+      "round": 1,
+      "delivered": true,
+      "roomChanged": [],
+      "files": {
+        "work.md": {
+          "sha256": "a47f57537fd8697793c2356d6da47e245f54836681b890ae434c7f5ac593a228",
+          "bytes": 3520
+        },
+        "edition-record.json": {
+          "sha256": "fe8053596b5656978460d5f65a213a812a8fbd2b0e35174dc2ab3bdd94c8170d",
+          "bytes": 10364
+        },
+        "editorial-note.md": {
+          "sha256": "901e154ec07349e6c3c2ed726691539f7cf52654716fc7b94ee2ab270e5526e8",
+          "bytes": 1290
+        }
+      },
+      "selfVerification": "verified-final",
+      "selfVerificationRuns": 5,
+      "verification": "PASS",
+      "technical": "pass",
+      "reading": true,
+      "decision": "RETURN"
+    },
+    {
+      "round": 2,
+      "delivered": true,
+      "roomChanged": [],
+      "files": {
+        "work.md": {
+          "sha256": "8d3a4889be76103823d9da58d5671ad9e1eacaddb80e0c1dcff08b1ecc480b5f",
+          "bytes": 3556
+        },
+        "edition-record.json": {
+          "sha256": "73800479c61397ffe4cf81709ad6c7c4f4a3f29411d1ad989ace0a29c885d7a5",
+          "bytes": 10656
+        },
+        "editorial-note.md": {
+          "sha256": "076fa40a072d9b91c840e7be3ae2957057a3da34cd3c4b2b103e0b5b8a5e2632",
+          "bytes": 1661
+        }
+      },
+      "selfVerification": "verified-final",
+      "selfVerificationRuns": 6,
+      "verification": "PASS",
+      "technical": "pass",
+      "reading": true,
+      "decision": "RETURN"
+    },
+    {
+      "round": 3,
+      "delivered": true,
+      "roomChanged": [],
+      "files": {
+        "work.md": {
+          "sha256": "9be19206a2e46935ec8a22ed34f9963673090d4c37af5d82f0e4b982dff9ce4d",
+          "bytes": 3435
+        },
+        "edition-record.json": {
+          "sha256": "b69d51eb6ce12c3aea0a75e584c8d0570aec8f2d7388116785b1eaa10c5c4f13",
+          "bytes": 10441
+        },
+        "editorial-note.md": {
+          "sha256": "a420f18ee8a457274e88bd1d1c6618b2a6205eb2124eb52761051584da124dde",
+          "bytes": 1622
+        }
+      },
+      "selfVerification": "verified-final",
+      "selfVerificationRuns": 7,
+      "verification": "PASS",
+      "technical": "pass",
+      "reading": true,
+      "decision": "ACCEPT"
+    }
+  ],
+  "returnsUsed": 2,
+  "lastDelivery": 3,
+  "outcome": "accepted",
+  "endedAt": "2026-12-21T20:39:07.292Z"
+}

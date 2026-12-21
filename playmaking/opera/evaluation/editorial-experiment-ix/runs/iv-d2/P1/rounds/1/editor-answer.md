@@ -1,0 +1,1 @@
+Delivered `work.md`, `edition-record.json`, and `editorial-note.md` in `delivery/`. The Flyman verifier returned **PASS** on the final work and edition record. The edition folds the guest’s final turn in the chair into the couple’s first step.

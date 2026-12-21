@@ -1,0 +1,1 @@
+Delivered the revised work, edition record, and editorial note in `delivery/`. The note addresses the removal of Iona’s undisclosed meeting details. The Flyman verifier returned **PASS** on the final work and record.
