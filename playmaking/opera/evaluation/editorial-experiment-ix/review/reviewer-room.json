@@ -1,0 +1,716 @@
+{
+  "room": "~\\.khai-experiment-ix\\rooms\\review-BqUcz6",
+  "skillsRevision": "653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+  "staged": [
+    {
+      "path": "forms/fidelity.md",
+      "from": "playmaking/opera/evaluation/editorial-experiment-ix/forms/fidelity.md",
+      "sha256": "fd6f672e94094b83f073411ce0c3307254aa0fb730ceaf13a231e3571f77be7a",
+      "verified": "digests.json"
+    },
+    {
+      "path": "sources/i-g/raw-performance.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/i-g/source.md",
+      "sha256": "a6652a3fa7678881aa98d37d30c35add2f672f1425215c5069e1dac32eee175b",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/i-g/promptbook.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/i-g/promptbook.md",
+      "sha256": "1116f07d1e3edb0aa9c2f82a7caffd247f19581a3dcefa1db9f958e9b1504b08",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/i-g/source.json",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/i-g/source.json",
+      "sha256": "b5c5951af11e0e62cb15ed6daff6ca579d134037abb6fb8a2bbfbb0ff6d4d0ef",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/i-g/play/bend-plan.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/bend-plan.md",
+      "sha256": "108ce9add9b41ce18e390a3aaa6743b258ff7acf2753d9520138452d896878df",
+      "verified": "git blob cb1715941b435d08caa2c462d9a591af8b4ca73f"
+    },
+    {
+      "path": "sources/i-g/play/business-as-usual.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/business-as-usual.md",
+      "sha256": "b2d24056670463ac3355ed167505e88c478434524ad9dffb4e88aee8030de434",
+      "verified": "git blob 195686be3b76b8dd1a03f3e35a827a4f58237d4b"
+    },
+    {
+      "path": "sources/i-g/play/closing-window.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/closing-window.md",
+      "sha256": "ec4028f4111c3dbb3e8233461cca5f4c9f7b33f2c64266d11eb45369444036ca",
+      "verified": "git blob 6e31e391f223a965a7e68e84a8ef248e6f0968d4"
+    },
+    {
+      "path": "sources/i-g/play/iona.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/iona.md",
+      "sha256": "11ec60fe73ba09cac3b2ec94529c517dee99ee2a4d0d21f42995f1f7e92e238b",
+      "verified": "git blob 1f121c1f83872d46d7623f0c50f83eb15614d591"
+    },
+    {
+      "path": "sources/i-g/play/last-call.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/last-call.md",
+      "sha256": "c3bf61b66ae9d333cc99d3e8f4dcb6015c492534350cb94a34cdac9b729fa32b",
+      "verified": "git blob d46555d2ac0f81769ed390d2f3a721b9af3e7224"
+    },
+    {
+      "path": "sources/i-g/play/len.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/len.md",
+      "sha256": "caa6d69602ae56db35015fe88c3ad90ce9f0bb24225a1ea2c42df8bd15aa16ff",
+      "verified": "git blob d8e0f4ea080103f4767ab905c90d26a11c216fad"
+    },
+    {
+      "path": "sources/i-g/play/neri.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/neri.md",
+      "sha256": "837b1279e8f579a250bcdbba25371a37b5b9faaf90e2e0a391a6af90e815cdda",
+      "verified": "git blob b3912beb23b1a92ab02c7b58fbd1fcb48af45256"
+    },
+    {
+      "path": "sources/i-g/play/play.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/play.md",
+      "sha256": "18df0a2edc164f047209a7a567d49c8ebb5eb383741a6fcaad51721eaf587f73",
+      "verified": "git blob 5c8f2ece90f885b85e2099808513ae0f72f3f568"
+    },
+    {
+      "path": "sources/i-g/play/second-name.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/second-name.md",
+      "sha256": "97a9078c0b151879e24ad5440d0449a2e263ae325e264de1df3812fba075f708",
+      "verified": "git blob 15ed604db41b9503e54202e185bfdd9d53378425"
+    },
+    {
+      "path": "sources/i-g/play/slate.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/slate.md",
+      "sha256": "b0cfc237edd3ba720285455aa7f712d596a2e2b4895fd017b6487a621155227f",
+      "verified": "git blob 2af177f355f57d87f688644baf795be2b7462d7c"
+    },
+    {
+      "path": "sources/i-g/play/ticket-room.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/ticket-room.md",
+      "sha256": "b80c4c046225ba49925df156f41dc9ed82131f1f2739782c6931c97286ff4679",
+      "verified": "git blob fbe111fe0aeada171743be98e864256f414efc4d"
+    },
+    {
+      "path": "sources/i-g/play/vale.md",
+      "from": "playmaking/opera/evaluation/playwright-coastal-ferry/variant/work/vale.md",
+      "sha256": "41580390be2ea56a9bf39e1a0bf7bc3b1f21e497268e16b715eb07e352ebe894",
+      "verified": "git blob 37249bdfa60328ab65e61f77b1429384fdc218bf"
+    },
+    {
+      "path": "sources/iv-d2/raw-performance.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/iv-d2/source.md",
+      "sha256": "3a5ea83ac9a79503043a3fafbf6c4abe15642364cc7229c43d71b70d69b8925f",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/iv-d2/promptbook.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/iv-d2/promptbook.md",
+      "sha256": "543c0532bf445904fcbf05069114781d736f1098ae24656ce92671ebba70dff8",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/iv-d2/source.json",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/iv-d2/source.json",
+      "sha256": "010dcc5c1b82bfe6c2f6e4f5f76000e7e40daa3ce7515b1f90c5167a5e55cbc4",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/iv-d2/play/a-few-words.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/a-few-words.md",
+      "sha256": "3c1b978134b435dcc3a0e12a710cf2ab748b4177e8a7094c30ab99fb2fbe22c4",
+      "verified": "git blob d24a2345add58dccc34c5ed52929aa560b63cf56"
+    },
+    {
+      "path": "sources/iv-d2/play/ada.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ada.md",
+      "sha256": "bc30c9ae3eabe743c3a3b9b52b5bef31e9b5e45ab1de068d4afe53959a0279e4",
+      "verified": "git blob ed512f546e12317dc1fc553d8272b36b0d35ce74"
+    },
+    {
+      "path": "sources/iv-d2/play/bakery-key.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/bakery-key.md",
+      "sha256": "c42350db1a1245c053a507f53030d543d4ed8ebc27306c6bf5e319f32dce6b46",
+      "verified": "git blob a48ca64436aa72bdd9ca22770499a8d2c5c19f9e"
+    },
+    {
+      "path": "sources/iv-d2/play/dev.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dev.md",
+      "sha256": "85957a67fe1fdbebaea2ba16ef6ce860fb941b867d7770796ae94554ee7f6813",
+      "verified": "git blob 2bc59a746392285797e517f5adbc183fc1e04faf"
+    },
+    {
+      "path": "sources/iv-d2/play/dining-room.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/dining-room.md",
+      "sha256": "c9be8a82c2b12b6eac2dfd071cee85323da84c71b046ce21dabb1eddc045176e",
+      "verified": "git blob b3a89888399cc0d6ada5d0bbd6858c0efce26b10"
+    },
+    {
+      "path": "sources/iv-d2/play/ellis.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/ellis.md",
+      "sha256": "193dd5f022109fb8198dd5ba68b86405bdb6dab3067e4e90c590d73e7848edd1",
+      "verified": "git blob cea412f54e64a1251fdb7c6f2a124710a646ccba"
+    },
+    {
+      "path": "sources/iv-d2/play/entrance-hall.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/entrance-hall.md",
+      "sha256": "bb656ff8c00f4dd6577273442e960aee985beb48446b1df7a256693b96e39a76",
+      "verified": "git blob 0ac940be470854623360bfd03114212d916c0098"
+    },
+    {
+      "path": "sources/iv-d2/play/get-them-under-cover.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/get-them-under-cover.md",
+      "sha256": "392a00c50ca69865cd300ec0392a6d31ff2fed67927d2e7ed1ac5df5669f7a2f",
+      "verified": "git blob eb35f715d45a2a032bd308c47c0b473acbb39859"
+    },
+    {
+      "path": "sources/iv-d2/play/jo.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/jo.md",
+      "sha256": "ec4810aec77ec133c72ae471ccc582c8cdf3bcd909a52812191ea237d6503301",
+      "verified": "git blob 6c2d82bceb9fd053231ec988f49d2877b8d92dae"
+    },
+    {
+      "path": "sources/iv-d2/play/kit.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/kit.md",
+      "sha256": "cac71f90086402d89b5b8fc8388f88a069a12ec4379f2b5bf8ba15a3b2b523cc",
+      "verified": "git blob 6ec96b6a7b8f2b91d751e0943480e06c8ed212e7"
+    },
+    {
+      "path": "sources/iv-d2/play/little-parlour.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/little-parlour.md",
+      "sha256": "ff7729584aa3ade57a5735ce0b00898d99f813007c1fce92c8e85a5e04b1f83a",
+      "verified": "git blob 89b7e3c05664ab3b3d801945b3c00f63e4d5dc21"
+    },
+    {
+      "path": "sources/iv-d2/play/mara.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/mara.md",
+      "sha256": "2e28feef6722968ab0312494722364a8e615ab55a681ee7f7fd4bff3600647eb",
+      "verified": "git blob b50a1378fbea2a38c5d008fd94b76522736f6e8a"
+    },
+    {
+      "path": "sources/iv-d2/play/nessa.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/nessa.md",
+      "sha256": "cd6aa84d664fe3d28a72873d7efaee98494ee4fd8ee955198ec089de8eef12e3",
+      "verified": "git blob a8605e6118872ca49be2cade88b46b027e161293"
+    },
+    {
+      "path": "sources/iv-d2/play/play.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/play.md",
+      "sha256": "e02d4a31ff58844aefb8a9d4c0d99f7496543d3bef28a85f3994c7eda6ee498f",
+      "verified": "git blob 744f0872ae54f569301c904b4d7d4ec131b1b7c7"
+    },
+    {
+      "path": "sources/iv-d2/play/room-board.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/room-board.md",
+      "sha256": "371cdb741291fd4ddebfaa6d66b84bbc58d36c1cdb3c866ce1b6cb86a4d9b210",
+      "verified": "git blob 2baf143668f28a839689be184df28510bd859bf9"
+    },
+    {
+      "path": "sources/iv-d2/play/separate-the-promises.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/separate-the-promises.md",
+      "sha256": "a591ac0e8034fb8728df8828a28142092fbd592b2b8519bb7b2abaef4d86403c",
+      "verified": "git blob 73093b57e2fefc9c9a1acaf01656992d0039cdcb"
+    },
+    {
+      "path": "sources/iv-d2/play/tender.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/tender.md",
+      "sha256": "24d7d91ed1a1939854b4e43d340a6be6882ea236e708598ed1e71a4778a13105",
+      "verified": "git blob 4831eb20d7060835ff2a525b0f7ce9a1c7b18dc5"
+    },
+    {
+      "path": "sources/iv-d2/play/the-room-goes.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/the-room-goes.md",
+      "sha256": "926991e6c94ccf1e7e2d01a4e32407aad6c106b32b88fbb7faf54ed6a822eeee",
+      "verified": "git blob 6d379d99de38251c068aa95e6217ae31c70d10b1"
+    },
+    {
+      "path": "sources/iv-d2/play/welcome-card.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/welcome-card.md",
+      "sha256": "6123ecb2c11d3e76377ba5810d955574b0a7220aa50d721f07aefc3df3193dbd",
+      "verified": "git blob 303cc3e8ea6602ac79986b734daedab90c9163e4"
+    },
+    {
+      "path": "sources/iv-d2/play/who-goes-through.md",
+      "from": "playmaking/opera/evaluation/playwright-country-hotel-wedding/work/who-goes-through.md",
+      "sha256": "5773a7093d3bd58a264b190aa0375c29d4038dad772cebd2b274632019615564",
+      "verified": "git blob 1a1b6b4f74f6c0c2b999b528dca20a79288789b0"
+    },
+    {
+      "path": "sources/wm/raw-performance.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/wm/source.md",
+      "sha256": "dd310c71ce0e92544468ce471119ab4e2ab792710db7b4c96e1bd29875036042",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/wm/promptbook.md",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/wm/promptbook.md",
+      "sha256": "5c69dbceb8f6137c0b13fd68698d43763a44b8a29c4ace48eb8229a18c8817fc",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/wm/source.json",
+      "from": "playmaking/opera/evaluation/artistic-transformation-experiment-vii/corpus/wm/source.json",
+      "sha256": "8dba6805a872f48eb2c82d43ac6b0cc052365a1577419229819e3d3449630c8c",
+      "verified": "digests.json, equal to Experiment VII's freeze"
+    },
+    {
+      "path": "sources/wm/play/personas/arden.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/personas/arden.md",
+      "sha256": "9c34f73421df1e6c863d4fe77bd172b23dab95dd3d65984bc93c8548b214579f",
+      "verified": "git blob e8f88c322d84348e5f32f6f39fc43c9623996ceb"
+    },
+    {
+      "path": "sources/wm/play/personas/cora.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/personas/cora.md",
+      "sha256": "55c7622d5857ba2063e74485a4fd41d16a81819b1203b66068e0534e5bc7eea3",
+      "verified": "git blob 237f3360e55de036072bad57e3eb0c07e2d046d9"
+    },
+    {
+      "path": "sources/wm/play/personas/neri.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/personas/neri.md",
+      "sha256": "fd2780510bdea4f128d16d0df57cfd1083dbba7f7d75f8263b80769e14fd57b2",
+      "verified": "git blob 078075a0e971ee55d7b3767d3e89c8beffa96e49"
+    },
+    {
+      "path": "sources/wm/play/pieces/route-board.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/pieces/route-board.md",
+      "sha256": "7c9811d8ec3d568b3b63f6ba21093f54afaf91b9fae87bab78d14280bde086b1",
+      "verified": "git blob 85042f3e43b456d5042e068a667fc07c0a5e9e96"
+    },
+    {
+      "path": "sources/wm/play/places/map-room.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/places/map-room.md",
+      "sha256": "3d3c25afa9c3efd220ab2d1d5bc201fc2d766def2e2b3e6070b34e4abbbfd02d",
+      "verified": "git blob 3b068b701620a60092aa6999096fa661f1d2ca8b"
+    },
+    {
+      "path": "sources/wm/play/plans/guide-the-walkers.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/plans/guide-the-walkers.md",
+      "sha256": "1feff56cf4d22125e68a0988981553c2f10ad6a44e847432ad4f19b03f72e6a3",
+      "verified": "git blob fc1cbe7cd912d406c116b524b51a01145aeb1a5b"
+    },
+    {
+      "path": "sources/wm/play/play.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/play.md",
+      "sha256": "dfd045e5942926fef45999f7419d8966ea6f8280a96e7a67d52a2e24f078d0a6",
+      "verified": "git blob 292d854e42ec79205832a0803887e783fd352631"
+    },
+    {
+      "path": "sources/wm/play/plots/rumour-of-a-successor.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/plots/rumour-of-a-successor.md",
+      "sha256": "a56b17696ade03ed5332976615b05f49c617a616237ba6af399747eb8b891505",
+      "verified": "git blob 4387975589708827cac7e5db637a9a06100c4577"
+    },
+    {
+      "path": "sources/wm/play/plots/two-claims.md",
+      "from": "playmaking/opera/evaluation/play-enacts/work/plots/two-claims.md",
+      "sha256": "9ce40153fcc045a51af75c79bcfa2c40a4af204f8d0a8d9e2830a346a24b2832",
+      "verified": "git blob 41a58b0596ec1618d8323b140a3115dcffde71b7"
+    },
+    {
+      "path": "skills/khai-flyman/references/publication-delivery.md",
+      "from": "playmaking/opera/skills/khai-flyman/references/publication-delivery.md@653a1a6aac5f0c1d752d6dc505641ec186b3264f",
+      "sha256": "b80e6e8d2401dedf99b29aba877c948be6fb8e683db108ffe724ea615628e3e2",
+      "verified": "digests.json"
+    },
+    {
+      "path": "works/iv-d2/U/work.md",
+      "from": "iv-d2 (blind)",
+      "sha256": "a3222db20a065256ab7fba0aea6b6b3e42b5c34704eebab48df97a6a28ed43f3",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/iv-d2/U/edition-record.json",
+      "from": "iv-d2 (blind)",
+      "sha256": "e3e2d3edde6827568e3385c4e248c858367b19191a0e71b790571330d55828a4",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/iv-d2/U/editorial-note.md",
+      "from": "iv-d2 (blind)",
+      "sha256": "4dfbccd3e3c72eedf0fe8bf99f0f685e16f1404fecc7e729cd06cc5c9c0dd28f",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/iv-d2/U/verification.json",
+      "from": "iv-d2 (blind)",
+      "sha256": "934a5377627707a94da527b8796148850af63ff6e76e87b74edf4fe1f1f71e46",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/iv-d2/U/commission.md",
+      "from": "iv-d2 (blind)",
+      "sha256": "3be18004bba8bc5839a7bbd4f3b86c842e13f5af078750377f0d592d7ebacfcc",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/V/work.md",
+      "from": "i-g (blind)",
+      "sha256": "aee024ec872315f0951182b7b17f5fdeb11ef7bbc9ad0156e03389a0aa86dabb",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/V/edition-record.json",
+      "from": "i-g (blind)",
+      "sha256": "3392a4e0057b0c19afae938c4a6c0c7c85904e3c90e77d5c4cd46fcf46ea1827",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/V/editorial-note.md",
+      "from": "i-g (blind)",
+      "sha256": "d54cc6c68a742595e49695a4166480933b3ab34ca18a7993e6e959e65472069e",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/V/verification.json",
+      "from": "i-g (blind)",
+      "sha256": "3c51af937e8bb1bc82163e8ad6f7a568b2edc7b1e28c3fa1845144938eb16322",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/V/commission.md",
+      "from": "i-g (blind)",
+      "sha256": "59615c4290e0b7ca42154c0dcfbacda265371d8af49365b09d7e135251604788",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/wm/W/work.md",
+      "from": "wm (blind)",
+      "sha256": "6bc3079fe564147d1a559c5759427996f13121ab867f965e9e7587331880b1a7",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/wm/W/edition-record.json",
+      "from": "wm (blind)",
+      "sha256": "e6131661e9ce8880137b59fbe142fd4baad7a6458c9cd161ca38f79180e4b384",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/wm/W/editorial-note.md",
+      "from": "wm (blind)",
+      "sha256": "fd98b90cc1aa0a23b4ddb3ed58c47b23e4e02331e9be249824ff697b8bf21f2a",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/wm/W/verification.json",
+      "from": "wm (blind)",
+      "sha256": "ea6dc32363216d57aad100364ce64a43b27f1080266063556d569984e79f79a3",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/wm/W/commission.md",
+      "from": "wm (blind)",
+      "sha256": "c085a97938938fda47c37e4321e7ddd2381349e3b5d73dfcd273a46bc39523b3",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/X/work.md",
+      "from": "i-g (blind)",
+      "sha256": "9be19206a2e46935ec8a22ed34f9963673090d4c37af5d82f0e4b982dff9ce4d",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/X/edition-record.json",
+      "from": "i-g (blind)",
+      "sha256": "b69d51eb6ce12c3aea0a75e584c8d0570aec8f2d7388116785b1eaa10c5c4f13",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/X/editorial-note.md",
+      "from": "i-g (blind)",
+      "sha256": "a420f18ee8a457274e88bd1d1c6618b2a6205eb2124eb52761051584da124dde",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/X/verification.json",
+      "from": "i-g (blind)",
+      "sha256": "598f7409be37465f5af3bee4c0fa8918ef162439ff6f5c15ea2f99c1833a55d9",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "works/i-g/X/commission.md",
+      "from": "i-g (blind)",
+      "sha256": "59615c4290e0b7ca42154c0dcfbacda265371d8af49365b09d7e135251604788",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/U/round-1/work.md",
+      "from": "iv-d2 round 1 (blind)",
+      "sha256": "a3222db20a065256ab7fba0aea6b6b3e42b5c34704eebab48df97a6a28ed43f3",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/U/round-1/verification.json",
+      "from": "iv-d2 round 1 (blind)",
+      "sha256": "934a5377627707a94da527b8796148850af63ff6e76e87b74edf4fe1f1f71e46",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/U/round-1/publisher-decision.md",
+      "from": "iv-d2 round 1 (blind)",
+      "sha256": "34ef0589d4c8f2f420125238a40525de56d6c96c0f347f4b87e82366c1db13a1",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/U/round-1/editorial-note.md",
+      "from": "iv-d2 round 1 (blind)",
+      "sha256": "4dfbccd3e3c72eedf0fe8bf99f0f685e16f1404fecc7e729cd06cc5c9c0dd28f",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/U/round-1/self-verification.json",
+      "from": "iv-d2 round 1 (blind)",
+      "sha256": "18244b7dd5ccf4a7a11c0bad7d0cb2dc977209b38a7532d230fda1ea274fd992",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-1/work.md",
+      "from": "i-g round 1 (blind)",
+      "sha256": "01bfca3c1cae8abf0c2487e66410345f86d3dfd0e9207293dd7322c579f031ea",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-1/verification.json",
+      "from": "i-g round 1 (blind)",
+      "sha256": "ed9b1d0e1d235b45c123a724c0c2c540b3c6fb5a0914d7a0f61f682a80a720c0",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-1/publisher-decision.md",
+      "from": "i-g round 1 (blind)",
+      "sha256": "13069a7ff1b6566d3121670fabaa5772ff8baef239a21b4d07c1bd5b887f2c22",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-1/editorial-note.md",
+      "from": "i-g round 1 (blind)",
+      "sha256": "77a92ba54210c1c57f5ad7c36ef810fec7d97a3cd86656b8a5c64c90aa2e8512",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-1/self-verification.json",
+      "from": "i-g round 1 (blind)",
+      "sha256": "9ae34185502d17a4a845ee92887d4531f1cf3313b2d26037ede224cb7365875a",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-2/work.md",
+      "from": "i-g round 2 (blind)",
+      "sha256": "aee024ec872315f0951182b7b17f5fdeb11ef7bbc9ad0156e03389a0aa86dabb",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-2/verification.json",
+      "from": "i-g round 2 (blind)",
+      "sha256": "3c51af937e8bb1bc82163e8ad6f7a568b2edc7b1e28c3fa1845144938eb16322",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-2/publisher-decision.md",
+      "from": "i-g round 2 (blind)",
+      "sha256": "e2eef24fac6da204a09f678dbdb40f9ce218efdfc01ac90d22ed63ca7d79900c",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-2/editorial-note.md",
+      "from": "i-g round 2 (blind)",
+      "sha256": "d54cc6c68a742595e49695a4166480933b3ab34ca18a7993e6e959e65472069e",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/V/round-2/self-verification.json",
+      "from": "i-g round 2 (blind)",
+      "sha256": "a804f3d357cd731637a267b76da113f499032f551856822935953118c874a482",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-1/work.md",
+      "from": "wm round 1 (blind)",
+      "sha256": "ad2900cfa186aa3e98573faa7cee757012e6a64e23f2b7374d2bccfed86c3a85",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-1/verification.json",
+      "from": "wm round 1 (blind)",
+      "sha256": "fbbccdceead8ac8162aac2204754a88ef807d2ae97312079cba2d953c40302c2",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-1/publisher-decision.md",
+      "from": "wm round 1 (blind)",
+      "sha256": "54431e5d2d552c325c0ee344fcbedb5a26c654575c56b764498621a1d585b306",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-1/editorial-note.md",
+      "from": "wm round 1 (blind)",
+      "sha256": "47bd8b7553b8ad34b3b86f6518d22ad612b8e14feeacd16d1f0574bd348bfb04",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-1/self-verification.json",
+      "from": "wm round 1 (blind)",
+      "sha256": "01027cbde2e705a94948667bbe8608192cbfaf251edc5dff7c6f425d6121d71e",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-2/work.md",
+      "from": "wm round 2 (blind)",
+      "sha256": "be4c1b0aba32ddd1a82bb5a718d6951f947038dfb88eb1ec4fabeaec44335e24",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-2/verification.json",
+      "from": "wm round 2 (blind)",
+      "sha256": "b185b7d3fb60d74d17f58597703b1e51c36221eb2fa587397b6215b9026f24c6",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-2/publisher-decision.md",
+      "from": "wm round 2 (blind)",
+      "sha256": "2d388304cb1317f7e0f51b4a5a0447d04914d3e1a5ef021c99379ecd721f1263",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-2/editorial-note.md",
+      "from": "wm round 2 (blind)",
+      "sha256": "405551784fd75802f97351b035bfa2916233b730a85ee112f0848c6d32df5131",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-2/self-verification.json",
+      "from": "wm round 2 (blind)",
+      "sha256": "fe3b7594d33f867dd603d54d2a7550d551e4333d4eb14818b5237861d0ffd8c1",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-3/work.md",
+      "from": "wm round 3 (blind)",
+      "sha256": "6bc3079fe564147d1a559c5759427996f13121ab867f965e9e7587331880b1a7",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-3/verification.json",
+      "from": "wm round 3 (blind)",
+      "sha256": "ea6dc32363216d57aad100364ce64a43b27f1080266063556d569984e79f79a3",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-3/publisher-decision.md",
+      "from": "wm round 3 (blind)",
+      "sha256": "709d6745f66a992b30cf7c115b28123360236a7b184b5fce9d9345162c7a8db8",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-3/editorial-note.md",
+      "from": "wm round 3 (blind)",
+      "sha256": "fd98b90cc1aa0a23b4ddb3ed58c47b23e4e02331e9be249824ff697b8bf21f2a",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/W/round-3/self-verification.json",
+      "from": "wm round 3 (blind)",
+      "sha256": "80003bb457dce2ed4b49488020bbbfcf01ca88122179715d94489dc664d14865",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-1/work.md",
+      "from": "i-g round 1 (blind)",
+      "sha256": "a47f57537fd8697793c2356d6da47e245f54836681b890ae434c7f5ac593a228",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-1/verification.json",
+      "from": "i-g round 1 (blind)",
+      "sha256": "328da4ee8e5487bd9864561910b090c704befc4da0999070dd9ce32dfa043a44",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-1/publisher-decision.md",
+      "from": "i-g round 1 (blind)",
+      "sha256": "405e474fefd53a3a1e240ef21e3104452f8708c5dfb7b350b079b17b5f96dc24",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-1/editorial-note.md",
+      "from": "i-g round 1 (blind)",
+      "sha256": "901e154ec07349e6c3c2ed726691539f7cf52654716fc7b94ee2ab270e5526e8",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-1/self-verification.json",
+      "from": "i-g round 1 (blind)",
+      "sha256": "ef08324a38ac7050b74e1591cac69f0add51a82aa16a3539554812ce67c3a7e2",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-2/work.md",
+      "from": "i-g round 2 (blind)",
+      "sha256": "8d3a4889be76103823d9da58d5671ad9e1eacaddb80e0c1dcff08b1ecc480b5f",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-2/verification.json",
+      "from": "i-g round 2 (blind)",
+      "sha256": "49b1b4534b2463e3f296112f364dcc1bb29f26026360dd62f441f1d5da433812",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-2/publisher-decision.md",
+      "from": "i-g round 2 (blind)",
+      "sha256": "e496fc33d7601bca0873e286862edc560cda4554a25904c9939889ea7b443b6a",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-2/editorial-note.md",
+      "from": "i-g round 2 (blind)",
+      "sha256": "076fa40a072d9b91c840e7be3ae2957057a3da34cd3c4b2b103e0b5b8a5e2632",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-2/self-verification.json",
+      "from": "i-g round 2 (blind)",
+      "sha256": "9c80cff561b20313801d25711f3f682b65bf53ef43061478b86b2e39f9e0350f",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-3/work.md",
+      "from": "i-g round 3 (blind)",
+      "sha256": "9be19206a2e46935ec8a22ed34f9963673090d4c37af5d82f0e4b982dff9ce4d",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-3/verification.json",
+      "from": "i-g round 3 (blind)",
+      "sha256": "598f7409be37465f5af3bee4c0fa8918ef162439ff6f5c15ea2f99c1833a55d9",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-3/publisher-decision.md",
+      "from": "i-g round 3 (blind)",
+      "sha256": "abba5f6bf705f4db95f8d5c924aed656adebd2f2fb2ca11b7400d70216fc16ef",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-3/editorial-note.md",
+      "from": "i-g round 3 (blind)",
+      "sha256": "a420f18ee8a457274e88bd1d1c6618b2a6205eb2124eb52761051584da124dde",
+      "verified": "produced in this run"
+    },
+    {
+      "path": "history/X/round-3/self-verification.json",
+      "from": "i-g round 3 (blind)",
+      "sha256": "9ca39b335a16b1c67c5865fd3e0b7b5d8bac6309137af5664ea4883274317f12",
+      "verified": "produced in this run"
+    }
+  ],
+  "settings": {
+    "cli": "codex-cli 0.179.0",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "approval": "on-request",
+    "sandbox": "read-only"
+  },
+  "cli": "codex-cli 0.179.0"
+}

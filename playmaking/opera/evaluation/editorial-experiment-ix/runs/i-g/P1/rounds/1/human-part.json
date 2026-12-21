@@ -1,0 +1,52 @@
+{
+  "readable": true,
+  "note": "Mechanical: quoted runs of each Human message, and the treatment and declared speech of every passage citing it. Not a judgement.",
+  "turns": [
+    {
+      "message": "m03",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 6,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m05",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 8,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m07",
+      "class": "dramatic",
+      "position": "before-close",
+      "quoted": [],
+      "citing": [
+        {
+          "passage": 10,
+          "treatment": "rendered",
+          "speech": []
+        }
+      ]
+    },
+    {
+      "message": "m09",
+      "class": "operational",
+      "position": "after-close",
+      "quoted": [],
+      "citing": []
+    }
+  ]
+}

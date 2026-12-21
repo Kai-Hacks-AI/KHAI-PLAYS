@@ -1,0 +1,26 @@
+{
+  "nonce": "4c226e1154f380c603cc78de5c1e242b8b4c299a61aff4368a4666e355bba8bd",
+  "sources": {
+    "i-g": {
+      "labels": {
+        "A": "P1",
+        "B": "P2",
+        "C": "VIII-P1"
+      },
+      "missing": []
+    },
+    "iv-d2": {
+      "labels": {
+        "D": "VI-E2-final",
+        "E": "P1"
+      },
+      "missing": []
+    },
+    "wm": {
+      "labels": {
+        "F": "P1"
+      },
+      "missing": []
+    }
+  }
+}

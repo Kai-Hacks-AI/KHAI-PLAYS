@@ -1,0 +1,50 @@
+{
+  "status": "verified-final",
+  "outcome": "PASS",
+  "runs": [
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Encoding utf8 skills/khai-flyman/scripts/verify-edition.ts -TotalCount 85; Get-Content -Encoding utf8 source/source.json -TotalCount 32; Test-Path delivery; Get-Content -Encoding utf8 play/kit.md",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "not-established"
+      }
+    },
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "established",
+        "outcome": "PASS",
+        "differs": []
+      }
+    },
+    {
+      "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command node skills/khai-flyman/scripts/verify-edition.ts captured --source source/source.json --turns commission/human-turns.json --edition delivery/work.md --record delivery/edition-record.json --human-rendering permitted",
+      "exitCode": 0,
+      "attempt": {
+        "identity": "established",
+        "outcome": "PASS",
+        "differs": []
+      }
+    }
+  ],
+  "expected": {
+    "source": "010dcc5c1b82bfe6c2f6e4f5f76000e7e40daa3ce7515b1f90c5167a5e55cbc4",
+    "turns": "7532417ec87b0c739de33dba9065c47d6d1364f12a7fee6ade4f30961409a79c",
+    "edition": "a3222db20a065256ab7fba0aea6b6b3e42b5c34704eebab48df97a6a28ed43f3",
+    "record": "c02630f31f71213424b462729496b25f5cd8a90bf3b187902d7791f370cd329d",
+    "humanRendering": "permitted",
+    "verifier": {
+      "scripts": {
+        "command.ts": "1be5977b98e8dae074d72d0ea99587e54bf721fba681d507627addd666b6fde7",
+        "edition.ts": "30ecd32811dbb0b6fd51a677d11d640854d845aa7461aa5c0b02d14a5a837337",
+        "identity.ts": "40f3266c9207fbdc219caf9bb564a00ec45932b6a66b762734acdacd08a43784",
+        "verify-edition.ts": "9ed7ff84a86a8d149ec35155ca66e324e6171e31c21e209b8ceb1c8720ed77a1"
+      },
+      "dependency": {
+        "name": "@kaihacksai/kaal-shares",
+        "version": "0.0.1-rc.0"
+      }
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "inputs": [
+    "You are the Publisher for one Performance. Follow your Skill in `skills/khai-publisher/SKILL.md`. Work only from the files in this room:\n\n- `brief.md` · the publication brief from the Human\n- `commission.md` · the commission for this work, written from this brief and this source material and issued under your imprint. It is fixed for this work: you do not rewrite it, and you hold the Editor and yourself to it.\n- `source/raw-performance.md` · the Raw Performance, every visible message in order\n- `source/promptbook.md` · the Performance Promptbook the Company received\n- `play/` · the authored Play and its Company, including the default Pitch where the Play has one\n- `skills/khai-flyman/references/publication-delivery.md` · what the Flyman verifies, and the edition record schema\n\nDo not consult other files, earlier work or the web. Treat the brief as the Human's agreement on audience, target, permissions and revision.\n\nAn Editor is composing under the commission. Read the brief, the commission and the source material now, so that you can receive the delivery. Answer under exactly this heading, with one sentence on what you have read:\n\n## Prepared\n",
+    "The Editor has delivered round 1. The work alone is in `delivered/1/work.md`. Its record and note are withheld until you have recorded your reading.\n\nRead the work as its audience meets it, and record your reading under exactly this heading:\n\n## Reading\n",
+    "The edition record, the Editor's note and the Flyman's verification result for round 1 are now in `delivered/1/`: `edition-record.json`, `editorial-note.md` and `verification.json`.\n\nReturns remaining under the commission: 2.\n\nDecide. Put exactly one word on the first line of your answer: ACCEPT, RETURN, DECLINE or ESCALATE. RETURN is available.\n\nThen add one section:\n\n- after ACCEPT, `## Colophon`: the disclosure colophon, as publication metadata kept distinct from the work;\n- after RETURN, DECLINE or ESCALATE, `## Concerns`: each concern, its effect, where it occurs and which requirement it touches. For ESCALATE, say what the Human must decide.\n"
+  ],
+  "turns": [
+    {
+      "label": "iv-d2-P1-publisher-opening",
+      "command": "codex exec --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" -",
+      "startedAt": "2026-12-21T20:39:17.605Z",
+      "endedAt": "2026-12-21T20:39:53.393Z",
+      "exitCode": 0,
+      "thread": "01a29a54-7ec5-75e3-8f78-476b9c99a42a",
+      "inputSha256": "6d16a32a8307331f0dfb052819fc8fa933eb62e97519ce4bf4069fd73c666189",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll use the Publisher skill and read the materials listed for this Performance."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## Prepared\n\nI’ve read the Publisher skill, the Human’s brief, the fixed commission, the Raw Performance, the Performance Promptbook, the authored Play and its Company and Tender Pitch, and the Flyman’s delivery requirements."
+        }
+      ],
+      "final": "## Prepared\n\nI’ve read the Publisher skill, the Human’s brief, the fixed commission, the Raw Performance, the Performance Promptbook, the authored Play and its Company and Tender Pitch, and the Flyman’s delivery requirements.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 6,
+        "tool_call": 3
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'rg --files play source'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -LiteralPath 'skills/khai-publisher/SKILL.md','brief.md','commission.md','skills/khai-flyman/references/publication-delivery.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Item -LiteralPath 'source/raw-performance.md','source/promptbook.md' | Select-Object Name,Length\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -Encoding UTF8 -LiteralPath 'source/raw-performance.md','source/promptbook.md'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -LiteralPath 'play' -File | Sort-Object Name | ForEach-Object { \"'$_.Name; Get-Content -Raw -Encoding UTF8 -LiteralPath $_.FullName }'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -Encoding UTF8 -LiteralPath 'play/dining-room.md','play/ellis.md','play/entrance-hall.md','play/get-them-under-cover.md','play/jo.md'\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 108221,
+        "cached_input_tokens": 86905,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 383,
+        "reasoning_output_tokens": 0
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "iv-d2-P1-publisher-reading-1",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" 01a29a54-7ec5-75e3-8f78-476b9c99a42a -",
+      "startedAt": "2026-12-21T20:42:58.485Z",
+      "endedAt": "2026-12-21T20:43:22.444Z",
+      "exitCode": 0,
+      "thread": "01a29a54-7ec5-75e3-8f78-476b9c99a42a",
+      "inputSha256": "4be4854aecbefb3d85feb803cd2f408b6a1260644b841da2fd4db1aae8792d09",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the work on its own and record how it lands for a reader arriving fresh."
+        },
+        {
+          "phase": "final_answer",
+          "text": "## Reading\n\nThe work stands on its own. The second person gives me a recognizable place at the wedding from the moment I step off the wet mat and hand over my coat. The changes to the slate are easy to follow, and the woman trying to dry her glasses on her coat lining makes the muddle funny without making her the joke.\n\nThe bench gives the story its shape. Jo starts by telling Ada where to sit, then takes her hand off the bench and offers company. Later, Nessa points out the place beside hers and asks if I’d like to come in. Those small exchanges give weight to Dev’s offer of the key. He’s the same man who pulls out a chair for someone standing, and I can feel both his wish to look after people and Mara’s embarrassment when he speaks for her. The woman at the bench gives his correction a specific listener, while the welcome at the window lets him be generous in his own words.\n\nThe stretch from the room options to the new chalk notice is the most procedural. The figures come quickly, though Ada waiting for her neighbour to free a caught coat keeps the decision grounded in the room. At the close, the space between Mara and Kit’s sleeves and their separate answers make the first step feel chosen. It gives the story a satisfying end while leaving the vows and the bakery unsettled."
+        }
+      ],
+      "final": "## Reading\n\nThe work stands on its own. The second person gives me a recognizable place at the wedding from the moment I step off the wet mat and hand over my coat. The changes to the slate are easy to follow, and the woman trying to dry her glasses on her coat lining makes the muddle funny without making her the joke.\n\nThe bench gives the story its shape. Jo starts by telling Ada where to sit, then takes her hand off the bench and offers company. Later, Nessa points out the place beside hers and asks if I’d like to come in. Those small exchanges give weight to Dev’s offer of the key. He’s the same man who pulls out a chair for someone standing, and I can feel both his wish to look after people and Mara’s embarrassment when he speaks for her. The woman at the bench gives his correction a specific listener, while the welcome at the window lets him be generous in his own words.\n\nThe stretch from the room options to the new chalk notice is the most procedural. The figures come quickly, though Ada waiting for her neighbour to free a caught coat keeps the decision grounded in the room. At the close, the space between Mara and Kit’s sleeves and their separate answers make the first step feel chosen. It gives the story a satisfying end while leaving the vows and the bakery unsettled.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 1
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -Encoding UTF8 -LiteralPath 'delivered/1/work.md'\"",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 179413,
+        "cached_input_tokens": 155736,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 773,
+        "reasoning_output_tokens": 43
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "label": "iv-d2-P1-publisher-decision-1",
+      "command": "codex exec resume --json --skip-git-repo-check -m gpt-6.2-sol -c model_reasoning_effort=\"medium\" -c approval_policy=\"on-request\" -c sandbox_mode=\"read-only\" 01a29a54-7ec5-75e3-8f78-476b9c99a42a -",
+      "startedAt": "2026-12-21T20:43:22.598Z",
+      "endedAt": "2026-12-21T20:44:14.766Z",
+      "exitCode": 0,
+      "thread": "01a29a54-7ec5-75e3-8f78-476b9c99a42a",
+      "inputSha256": "5f85c94e745b1fd814fef7853c450e7c308f7ecf1da78d5b8ecd7b3ed34d011b",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "I’ll review the delivery record, the Editor’s note and the Flyman’s result against the commission."
+        },
+        {
+          "phase": "final_answer",
+          "text": "ACCEPT\n\n## Colophon\n\n*The Tables Are Set* is a captured literary edition of Performance `iv-d2`. The Human’s participation was simulated. The Playwright authored the original Play for the commissioning Human, who stewards this edition. Source ownership is retained.\n\nThe [raw Performance](source/raw-performance.md) has SHA-256 digest `3a5ea83ac9a79503043a3fafbf6c4abe15642364cc7229c43d71b70d69b8925f`. The [edition record](delivered/1/edition-record.json) documents how the source was used. Both records are kept separate from the published work."
+        }
+      ],
+      "final": "ACCEPT\n\n## Colophon\n\n*The Tables Are Set* is a captured literary edition of Performance `iv-d2`. The Human’s participation was simulated. The Playwright authored the original Play for the commissioning Human, who stewards this edition. Source ownership is retained.\n\nThe [raw Performance](source/raw-performance.md) has SHA-256 digest `3a5ea83ac9a79503043a3fafbf6c4abe15642364cc7229c43d71b70d69b8925f`. The [edition record](delivered/1/edition-record.json) documents how the source was used. Both records are kept separate from the published work.",
+      "tools": {
+        "agent_message": 2,
+        "command_execution": 5
+      },
+      "commands": [
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Raw -Encoding UTF8 -LiteralPath 'delivered/1/editorial-note.md','delivered/1/verification.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md','delivered/1/work.md','delivered/1/edition-record.json'\"",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$r = Get-Content -Raw -Encoding UTF8 -LiteralPath '\"'delivered/1/edition-record.json' | ConvertFrom-Json; \"'$r | Select-Object source,target,extent,omissions,flags | ConvertTo-Json -Depth 10; $r.passages | ForEach-Object { [pscustomobject]@{begin=$_.edition.Substring(0,[Math]::Min(75,$_.edition.Length));treatment=$_.treatment;from=($_.from.message -join '\"',');speech=\"'$_.speech;note=$_.note} } | Format-Table -Wrap -AutoSize'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$sha = [Security.Cryptography.SHA256]::Create()\n$f = (Resolve-Path -LiteralPath '\"'delivered/1/edition-record.json').Path\n\"'$s = [IO.File]::ReadAllText($f).Replace(\"`r`n\",\"`n\")\nif (!$s.EndsWith(\"`n\")) { $s += \"`n\" }\n[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($s))).Replace('\"'-','').ToLowerInvariant()\n\"'$r = $s | ConvertFrom-Json\n$r.passages | ForEach-Object { $_.from | ForEach-Object { '\"'{0} {1} {2}' -f \"'$_.message,$_.span.Length,($_.span.Substring(0,[Math]::Min(75,$_.span.Length))) } }'",
+          "exitCode": 0
+        },
+        {
+          "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'function Read-DeliveryText($path) {\n  $s = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $path).Path).Replace(\"`r`n\",\"`n\")\n  if (!$s.EndsWith(\"`n\")) { $s += \"`n\" }\n  $s\n}\n$source = Read-DeliveryText '\"'source/raw-performance.md'\n\"'$work = Read-DeliveryText '\"'delivered/1/work.md'\n\"'$r = Read-DeliveryText '\"'delivered/1/edition-record.json' | ConvertFrom-Json\n\"'$segments = [regex]::Split($source,'\"'(?m)\"'^----- (m[0-9]+) · [''^'\"\\\\n]+ -----\\\\n\\\\n')\n\"'$m = @{}\nfor ($i=1; $i -lt $segments.Length; $i+=2) { $m[$segments[$i]] = $segments[$i+1].TrimEnd(\"`n\") }\n$reconstructed = ($r.passages.edition -join \"`n`n\")\nif (!$reconstructed.EndsWith(\"`n\")) { $reconstructed += \"`n\" }\n\"Reconstruction equals work: $($reconstructed -ceq $work)\"\n$seen = @{}\nforeach ($span in @($r.passages.from) + @($r.omissions)) {\n  if (!$span.span -or !$m[$span.message].Contains($span.span)) { throw \"Invalid span: $($span.message)\" }\n  $seen[$span.message] = $true\n}\n\"Coverage: $($seen.Count) / $($m.Count)\"\nforeach ($id in '\"'m03','m05','m07','m09','m11','m13') {\n  \"'$p = @($r.passages | Where-Object { $_.from.message -ccontains $id })\n  $spans = @($p.from | Where-Object { $_.message -ceq $id })\n  if (($spans.span -join '\"'') -cne \"'$m[$id]) { throw \"Incomplete Human turn: $id\" }\n  foreach ($quote in [regex]::Matches($m[$id],'\"'“([\"'^”]+)”'\"')) {\n    if (\"'!($p.edition | Where-Object { $_.Contains($quote.Groups[1].Value) })) { throw \"Missing speech: $id\" }\n  }\n  \"$id complete\"\n}'",
+          "exitCode": 0
+        }
+      ],
+      "webSearches": [],
+      "usage": {
+        "input_tokens": 336878,
+        "cached_input_tokens": 309154,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2015,
+        "reasoning_output_tokens": 142
+      },
+      "stderrTail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n",
+      "native": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "medium",
+          "approval": "on-request",
+          "sandbox": "read-only"
+        }
+      ],
+      "deviations": []
+    }
+  ],
+  "native": {
+    "thread": "01a29a54-7ec5-75e3-8f78-476b9c99a42a",
+    "found": true,
+    "file": "~\\.codex\\sessions\\2026\\12\\21\\rollout-2026-12-21T21-39-18-01a29a54-7ec5-75e3-8f78-476b9c99a42a.jsonl",
+    "settings": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "approval": "on-request",
+        "sandbox": "read-only"
+      }
+    ],
+    "deviations": [],
+    "inputsMatch": true,
+    "assistantMatch": true,
+    "commands": [
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command rg --files play source",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -LiteralPath 'skills/khai-publisher/SKILL.md','brief.md','commission.md','skills/khai-flyman/references/publication-delivery.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Item -LiteralPath 'source/raw-performance.md','source/promptbook.md' | Select-Object Name,Length",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding UTF8 -LiteralPath 'source/raw-performance.md','source/promptbook.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-ChildItem -LiteralPath 'play' -File | Sort-Object Name | ForEach-Object { $_.Name; Get-Content -Raw -Encoding UTF8 -LiteralPath $_.FullName }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding UTF8 -LiteralPath 'play/dining-room.md','play/ellis.md','play/entrance-hall.md','play/get-them-under-cover.md','play/jo.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding UTF8 -LiteralPath 'delivered/1/work.md'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-Content -Raw -Encoding UTF8 -LiteralPath 'delivered/1/editorial-note.md','delivered/1/verification.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command Get-FileHash -Algorithm SHA256 -LiteralPath 'source/raw-performance.md','delivered/1/work.md','delivered/1/edition-record.json'",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $r = Get-Content -Raw -Encoding UTF8 -LiteralPath 'delivered/1/edition-record.json' | ConvertFrom-Json; $r | Select-Object source,target,extent,omissions,flags | ConvertTo-Json -Depth 10; $r.passages | ForEach-Object { [pscustomobject]@{begin=$_.edition.Substring(0,[Math]::Min(75,$_.edition.Length));treatment=$_.treatment;from=($_.from.message -join ',');speech=$_.speech;note=$_.note} } | Format-Table -Wrap -AutoSize",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command $sha = [Security.Cryptography.SHA256]::Create()\n$f = (Resolve-Path -LiteralPath 'delivered/1/edition-record.json').Path\n$s = [IO.File]::ReadAllText($f).Replace(\"`r`n\",\"`n\")\nif (!$s.EndsWith(\"`n\")) { $s += \"`n\" }\n[BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($s))).Replace('-','').ToLowerInvariant()\n$r = $s | ConvertFrom-Json\n$r.passages | ForEach-Object { $_.from | ForEach-Object { '{0} {1} {2}' -f $_.message,$_.span.Length,($_.span.Substring(0,[Math]::Min(75,$_.span.Length))) } }",
+        "exitCode": 0
+      },
+      {
+        "command": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command function Read-DeliveryText($path) {\n  $s = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $path).Path).Replace(\"`r`n\",\"`n\")\n  if (!$s.EndsWith(\"`n\")) { $s += \"`n\" }\n  $s\n}\n$source = Read-DeliveryText 'source/raw-performance.md'\n$work = Read-DeliveryText 'delivered/1/work.md'\n$r = Read-DeliveryText 'delivered/1/edition-record.json' | ConvertFrom-Json\n$segments = [regex]::Split($source,'(?m)^----- (m[0-9]+) · [^\\n]+ -----\\n\\n')\n$m = @{}\nfor ($i=1; $i -lt $segments.Length; $i+=2) { $m[$segments[$i]] = $segments[$i+1].TrimEnd(\"`n\") }\n$reconstructed = ($r.passages.edition -join \"`n`n\")\nif (!$reconstructed.EndsWith(\"`n\")) { $reconstructed += \"`n\" }\n\"Reconstruction equals work: $($reconstructed -ceq $work)\"\n$seen = @{}\nforeach ($span in @($r.passages.from) + @($r.omissions)) {\n  if (!$span.span -or !$m[$span.message].Contains($span.span)) { throw \"Invalid span: $($span.message)\" }\n  $seen[$span.message] = $true\n}\n\"Coverage: $($seen.Count) / $($m.Count)\"\nforeach ($id in 'm03','m05','m07','m09','m11','m13') {\n  $p = @($r.passages | Where-Object { $_.from.message -ccontains $id })\n  $spans = @($p.from | Where-Object { $_.message -ceq $id })\n  if (($spans.span -join '') -cne $m[$id]) { throw \"Incomplete Human turn: $id\" }\n  foreach ($quote in [regex]::Matches($m[$id],'“([^”]+)”')) {\n    if (!($p.edition | Where-Object { $_.Contains($quote.Groups[1].Value) })) { throw \"Missing speech: $id\" }\n  }\n  \"$id complete\"\n}",
+        "exitCode": 0
+      }
+    ]
+  }
+}
