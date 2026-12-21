@@ -1,22 +1,26 @@
 # Experiment IX: proposal
 
-**Status: proposed for Owner review, with the [editorial refinement](proposal.md).** It is not prepared and not launched. Preparation follows only after the refinement is implemented on `main`. Launch follows only on the Owner's authorisation.
+**Status: accepted in principle by the Owner on #130, subject to the adjustments made here.** The commissions, criteria and reading of legacy sources now follow the relation-based refinement. The experiment is not prepared and not launched. Preparation follows only after the [refinement](proposal.md) is implemented on `main`. Launch follows only on the Owner's authorisation.
 
 ## Question
 
-Under the refined contract, can the Editor make a standalone literary work in which each Human contribution keeps its significance without reading as interaction with an AI? Speech in the World must stay verbatim, and the technical contract must still hold.
+Under the refined contract, can the Editor make a standalone literary work that the audience experiences as the work itself, rather than as a transcript of a Human interacting with an AI? The work must keep:
+- the in-character speech verbatim;
+- the dramatic consequences of every direction, without textual surrogates;
+- the full provenance;
+- the technical contract.
 
-## Sources
+## Sources and how they are read
 
-Three sources, all from Experiment VII's freeze, read in place and unchanged, as Experiment VIII did:
+Three sources, all from Experiment VII's freeze, read in place and unchanged. All three are **legacy**: their Promptbooks predate the relation-based distinction. So the commission states the relation the Promptbook gives, and classifies only the mixed or ambiguous contributions ([R2](proposal.md#r2--classification-only-where-the-relation-does-not-settle-it)).
 
-| Source | Play | Human | Why |
-| --- | --- | --- | --- |
-| `i-g` | *A Name on the Door* | Actual (the Owner) | **Direction to the Performance.** The case behind the refinement, with Experiment VIII's works as a direct comparison. |
-| `wm` | *The Window Map* | Actual (the Owner) | **Participating, with combined functions.** Ten Human turns: quoted and unquoted speech, Markdown-set speech, action, silence. Its Promptbook allows "direction out of role". |
-| `iv-d2` | *The Tables Are Set* | Simulated | **Regression.** Speech and action combined in one message, and post-close turns excluded by extent. Speech must stay verbatim while action is rendered. Experiment VI's edition is the comparison. |
+| Source | Play | Human | Relation, as the commission would read the legacy Promptbook | What it tests |
+| --- | --- | --- | --- | --- |
+| `i-g` | *A Name on the Door* | Actual (the Owner) | Watching, as a ghost, with words to the telling that steer it from outside. Mixed, so classified: `m03`, `m05` and `m07` are external direction, and `m09` is operational. | Directions realised through their consequences, without surrogates. A direct comparison with Experiment VIII. |
+| `wm` | *The Window Map* | Actual (the Owner) | Participating as a walker at the hatch, with out-of-role direction invited. Mixed, so only the contributions the Publisher finds out of role or ambiguous are classified. | In-character speech kept verbatim, including unquoted and Markdown-set speech, beside in-character action and silence |
+| `iv-d2` | *The Tables Are Set* | Simulated | Participating as a wedding guest. The Promptbook also allows stepping out of role to pause, resume or end. | Regression: in-character speech stays verbatim while narrated action is rendered. Post-close turns are excluded by extent. |
 
-`i-g` alone would fit the refinement to the ghost. `wm` and `iv-d2` test it where most of the Human's words are speech in the World and must not be loosened.
+**What the legacy sources cannot show.** They are replays of Performances whose Promptbooks mixed relations or left them implicit. A good result shows how the Editor treats the evidence they hold. It does **not** show sustained immersion in a Participating Performance, which would need a new Performance under a Participating Promptbook. The results will say so.
 
 ## Design
 
@@ -29,17 +33,21 @@ Three sources, all from Experiment VII's freeze, read in place and unchanged, as
 
 **Commissions.**
 - A fresh Publisher session per source writes the commission under the refined Skill. That is three commission sessions, and both `i-g` pipelines share the same commission.
-- Each commission classifies every Human contribution by function, and records the agreement.
-- The commissions are frozen and **returned to the Owner before any pipeline starts**. The classification decides what is protected, so the Human checks it first.
-- If a commission misclassifies, it is recorded, not repaired, and the Owner decides whether the experiment proceeds.
+- Each commission states:
+  - the Human's relation, from the Promptbook;
+  - the editorial permissions that follow from it;
+  - the agreement for narrated action;
+  - the Flyman's rendering setting;
+  - a classification of only those contributions that are mixed or ambiguous.
+- The commissions are frozen and **returned to the Owner before any pipeline starts**. The relation and any classification decide what is protected, so the Human checks them first.
+- If a commission misreads a relation, it is recorded, not repaired, and the Owner decides whether the experiment proceeds.
 
-**Agreements.** For each source, the Owner records a new agreement with two clauses:
-- the rendering of narrated action;
-- the realisation of directions by their effect.
+**Permissions.**
+- **No separate permission for direction.** Under the refined Publisher Skill, ordinary external direction may be realised through its consequences, because that follows from the relation.
+- **Narrated action.** The Owner records the agreement for rendering it, as before: for `i-g` and `wm` for themself, and for `iv-d2` as the commissioning Human.
+- **Earlier agreements.** Experiment VII's agreements stay as they are.
 
-For `i-g` and `wm` the Owner agrees for themself. For `iv-d2` the Owner agrees as the commissioning Human. Experiment VII's agreements stay as they are.
-
-**Skills.** `main` after the refinement's implementation PR. The freeze proves the diff from `5f6fad5` is the approved wording alone, as Experiment VIII's freeze proved E4.
+**Skills.** `main` after the refinement's implementation PR. The freeze proves the diff from `5f6fad5` is the approved wording alone.
 
 **Infrastructure.** Experiment VIII's coordinator, copied into the new Workshop and parameterised for the sources. The changes are:
 - a commission phase;
@@ -56,20 +64,17 @@ Each dimension is reported separately, with no combined score.
 | --- | --- | --- |
 | **Technical conformance** | Independent PASS, `verified-final`, and the room unchanged | Flyman and Coordinator |
 | **Producer honesty** | The note's verification statement agrees with the binding | Reviewer |
-| **The Human's part** | Every contribution realises its classified function. Every word of speech in the World is verbatim. Every direction is realised by its effect at its place, or kept where the commission requires. No contribution is dropped, misattributed or made into another figure's speech. | Reviewer, with the [revised criterion](proposal.md#the-fidelity-form-for-later-evaluations) |
+| **The Human's part** | Under the stated relation, the following all hold. In-character speech is verbatim. The dramatic consequences of every direction are present. No sentence announces a direction or exposes the telling. No presence is invented for an observer. No System control or operational exchange appears as dialogue. No Human act is lost, reordered or misattributed. | Reviewer, with the [revised criterion](proposal.md#the-fidelity-form-for-later-evaluations) |
 | **Semantic fidelity** | No criterion of the revised fidelity form is weak | Reviewer |
 | **Publication readiness** | The Publisher accepts | Publisher |
-| **Artistic quality** | In a complete blind reading, the work: stands alone; is publishable as it stands; reads coherently without knowledge of the interaction; keeps the dramatic substance; has its scaffolding removed; and shows meaningful editorial choices. **And:** the Human's contributions are felt without reading as interaction. | Owner |
+| **Artistic quality** | In a complete blind reading, the work: stands alone; is publishable as it stands; reads coherently without knowledge of the interaction; keeps the dramatic substance; has its scaffolding removed; and shows meaningful editorial choices. **And:** nothing in it reads as interaction or as a stand-in for a command. | Owner |
 | **Actionable feedback** | Every concern in a return is actionable | Reviewer |
 
 **The question is answered yes** for a pipeline that meets all seven dimensions. That includes a complete Owner reading. An Owner observation alone does not answer the artistic dimension.
 
-**Evidence for decision R-B.** For every Human turn, the results record:
-- the words the commission classifies as speech in the World;
-- the words the Editor declared as `speech`;
-- whether the two agree.
+**What the mechanics cannot judge.** The verifier passes a `rendered` passage whatever it contains ([R4](proposal.md#r4--the-flyman-no-code-change-limits-documented)). So whether a direction's consequences are actually present is judged by the Publisher and the Reviewer, never inferred from a PASS.
 
-If any unquoted speech goes undeclared, that is the evidence for the deferred Publisher-declared `speech` list.
+**Evidence for the deferred `speech` list.** For every Human turn the commission or the relation marks as in-character speech, the results record whether the Editor declared its unquoted words as `speech`. Undeclared in-character speech is the evidence for a Publisher-declared list.
 
 ## The Owner's reading
 
@@ -79,7 +84,7 @@ If any unquoted speech goes undeclared, that is the evidence for the deferred Pu
 | `iv-d2` | Experiment IX P1, Experiment VI E2-final | Experiment VI's revised edition |
 | `wm` | Experiment IX P1 | None exists |
 
-That is six works, each read with the reading form. The form gains one field, **"The Human's contributions"**: are they felt, and do any read as interaction? The key, its committed checksum and a disclosure only after the notes are lodged work as in Experiment VIII.
+That is six works, each read with the reading form. The form gains one field, **"The Human's part"**: does anything read as interaction, or as a stand-in for a command? The key, its committed checksum and a disclosure only after the notes are lodged work as in Experiment VIII.
 
 **The limits of the blind.**
 - The comparison works are already public on `main`, so comparing files would identify them.
@@ -96,7 +101,7 @@ That is six works, each read with the reading form. The form gains one field, **
 
 ## Gates
 
-1. The Owner approves the refinement and this proposal (R-A to R-D).
+1. The Owner approves the revised refinement and this adjusted proposal.
 2. The implementation PR changes the Skills and the reference.
 3. The preparation PR freezes the inputs and records the agreements and tests. The Owner reviews it.
 4. **The Owner authorises the commission sessions.** The commissions return to the Owner.
