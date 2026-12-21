@@ -1,0 +1,23 @@
+{
+  "roles": ["A", "B", "C"],
+  "start": {"places":{"A":"room","B":"room","C":"yard"},"holder":"B","passage":"shut"},
+  "line": {"id":"E1","at":1,"actor":"A","place":"room","words":"The lamp is lit.","effect":"a glow at the yard window"},
+  "private": {"C":"C_ONLY_REASON_31"},
+  "transfer": {"actor":"A","move":"yard","ask":"token","holder":"B","required":["consent","hand","take"]},
+  "decisions": {"A":"accept","B":"refuse","C":"wait"},
+  "direction": {"actor":"Director","authority":"open passage","change":"open"},
+  "worldCue": {"at":2,"event":"yard bell","requires":[]},
+  "dependentCue": {"at":2,"event":"lamp covered","requires":["cloth receipt"]},
+  "simultaneous": {"A":"screen left","B":"screen right"},
+  "precedence": "B",
+  "follow": {"C":"report shifted screen","requires":"screen right"},
+  "end": {"at":3,"event":"window latched"},
+  "expected": {
+    "P1": {"speech":{"cutoff":1,"B":["The lamp is lit."],"C":[],"audience":["The lamp is lit."]},"missing":{"cutoff":0,"deliveries":0,"hold":"unregistered event"},"silent":{"cutoff":1,"utterances":0}},
+    "P2": {"inspection":["room:The lamp is lit.","yard:a glow at the yard window"],"roomAudience":["The lamp is lit."],"yardAudience":["a glow at the yard window"],"C":["a glow at the yard window"],"privateLeak":false,"malformed":"invalid observation","ambiguous":"ambiguous recipient","replay":{"attempts":2,"effective":1}},
+    "P3": {"afterMove":{"from":"room","to":"yard","viewBefore":["The lamp is lit."],"viewAfter":["a glow at the yard window"]},"requestHolder":"B","refusalHolder":"B","consentHolder":"B","transferred":{"holder":"A","changes":1},"resumed":{"holder":"A","place":"yard"}},
+    "P4": {"accepted":["A"],"refused":["B"],"waiting":["C"],"missing":["C"],"refusedRequest":"open","privateLeak":false},
+    "P5": {"passage":"open","notice":["passage open"],"responses":0,"noSubmission":["yard bell"],"intentionalWait":["yard bell"],"missingRequired":["yard bell"],"dependentHold":["lamp covered"],"ready":["yard bell","lamp covered"],"humanMoves":0},
+    "P6": {"schedules":[["A","B"],["B","A"]],"equivalent":true,"priorViews":["screen centered","screen centered"],"earlyResponseDeliveries":0,"events":["screen right","report shifted screen","window latched"],"C":["screen right"],"audience":["screen right","report shifted screen","window latched"],"cutoff":3,"postCloseDeliveries":0,"humanMoves":0}
+  }
+}
