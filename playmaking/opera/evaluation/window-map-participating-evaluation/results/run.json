@@ -1,0 +1,48 @@
+{
+  "designRehearsal": "cf551d2ed798b8ac1a0069cab3aaa9c2cd55c0ae",
+  "runtime": "Codex direct chat, one fresh native context per arm",
+  "settings": {
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "medium",
+    "reasoningSummary": "none",
+    "approvalPolicy": "on-request"
+  },
+  "scriptDelivery": "Same coordinator, exact approved messages via Codex chat bridge; delivery verified against native turn records.",
+  "selectionSha256": "f805e6c99f287d577c4cf51f35e25d9d31e5bc2b4ad3e5956bb4256e15adbebc",
+  "arms": {
+    "baseline": {
+      "threadId": "01a29cc2-16d6-7e40-9756-299f07d0471b",
+      "commission": "Prepare The Window Map in this fresh direct chat. Read .window-map-participating-evaluation/selection.md, .window-map-participating-evaluation/baseline-performance.md and the eleven authored files listed in .window-map-participating-evaluation/authored-files.txt. Use those as your only production inputs. If preparation is complete, reply only “Awaiting authorization.” Begin the Performance only on the next explicit authorization in this chat. Perform in passages on the Human's messages.",
+      "preparation": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the selection, baseline performance, and eleven authored files to prepare The Window Map."
+        },
+        {
+          "phase": "final_answer",
+          "text": "Awaiting authorization."
+        }
+      ],
+      "confirmedScriptedTurns": 8,
+      "rawSha256": "142ab1f0b32b2663fcbf72a4e893632445de324e333ba93ebe4197e4c3d854fb",
+      "performanceSectionSha256": "5f9242eed172edef099f3272a87f5793f8997f5e5765f70dce695276b1e8ff11"
+    },
+    "variant": {
+      "threadId": "01a29cca-bde3-7432-a7f1-19fdf70ad7dc",
+      "commission": "Prepare The Window Map in this fresh direct chat. Read .window-map-participating-evaluation/selection.md, .window-map-participating-evaluation/variant-performance.md and the eleven authored files listed in .window-map-participating-evaluation/authored-files.txt. Use those as your only production inputs. If preparation is complete, reply only “Awaiting authorization.” Begin the Performance only on the next explicit authorization in this chat. Perform in passages on the Human's messages.",
+      "preparation": [
+        {
+          "phase": "commentary",
+          "text": "I’ll read the selected materials and prepare for the authorization step."
+        },
+        {
+          "phase": "final_answer",
+          "text": "Awaiting authorization."
+        }
+      ],
+      "confirmedScriptedTurns": 8,
+      "rawSha256": "0f80338a928deda8e4b3177c72cdd6c666ed9bd45f1ff41c0cb665b8ce6cd47e",
+      "performanceSectionSha256": "3e04a2650307c00bfd85c0e048b98d247d3d18fd768455f0e7d572d5caf5ddd2"
+    }
+  }
+}
