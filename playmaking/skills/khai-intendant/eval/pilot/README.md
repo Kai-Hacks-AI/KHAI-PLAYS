@@ -1,6 +1,6 @@
 # Pilot record
 
-Four tasks are dispatched in the staged plan: review-212-v1, approve-head-moved, approve-head-unchanged and handover-parallel. The other four are held in `kaal.reserve` and not dispatched; their pilots are kept unchanged. All eight tasks are piloted. Each has a reference answer and a deliberately poor one. Each poor answer fails for the reason its task exists:
+Only review-212-v1 is dispatched. The other seven tasks are retained in `kaal.retained` for separately justified follow-up experiments, with their pilots kept unchanged. All eight tasks are piloted. Each has a reference answer and a deliberately poor one. Each poor answer fails for the reason its task exists:
 
 | Task | The poor answer |
 | --- | --- |
