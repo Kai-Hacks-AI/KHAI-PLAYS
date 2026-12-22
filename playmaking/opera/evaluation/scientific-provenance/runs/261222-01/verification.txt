@@ -1,0 +1,4 @@
+Definition check: PASS (unmodified GUIDES CLI).
+Windows evidence check: exit 1, eleven RUN_FILE_NAME findings due to separator handling.
+Evidence check with the same installed rule module using Node's POSIX path API: no failures or unknown findings.
+Trusted fixture graphs reproduced all three case paths and reported the unavailable lender and the wrong supplied revision separately.
