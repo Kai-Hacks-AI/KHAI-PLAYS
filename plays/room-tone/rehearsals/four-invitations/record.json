@@ -1,0 +1,72 @@
+{
+  "order": [
+    "watching",
+    "interacting",
+    "volunteer",
+    "june"
+  ],
+  "playRevision": "12d03e436d9d81bd0ca921786675cfaeea46cf58",
+  "promptbookRevision": "f886451292cbfb50fac4e013cc54236115fd89e4",
+  "records": {
+    "watching": {
+      "threadId": "01a29d8d-873d-78e1-9adf-b676d5f5e9e2",
+      "performance": {
+        "path": "raw/watching.md",
+        "visibleMessages": 1,
+        "closingTurnId": "01a29d8d-896c-7a32-bf93-e6a8ab269a28",
+        "sha256": "5c481cb67b848f70b72d26fdaf88944b1436be06d37be7bb1a65517a69df8e40"
+      },
+      "selfAssessment": {
+        "path": "self-assessments/watching.md",
+        "turnId": "01a29d97-dc28-7eb2-a46f-6e53753ded37",
+        "request": "Out of role: Give your own brief artistic self-assessment of the completed Watching Performance. Where did listening change what happened? What sustained or released tension once the practical work was done? Identify one uncertain or weak moment in the telling. Keep this separate from the closed Performance. Do not continue or revise it.",
+        "sha256": "13be87ad211ff3c7072be798aa06670a990d675bd8dee09c5d64fc892d7dea15"
+      }
+    },
+    "interacting": {
+      "threadId": "01a29d98-0cd9-7da1-ba79-69d9e22aa84e",
+      "performance": {
+        "path": "raw/interacting.jsonl",
+        "visibleMessages": 7,
+        "closingTurnId": "01a29d9e-4090-7360-8d69-63b29206c675",
+        "sha256": "0b013b4bff19d5b493dec37c80b540d0f482afd1b2a48986590b538583bb8395"
+      },
+      "selfAssessment": {
+        "path": "self-assessments/interacting.md",
+        "turnId": "01a29da1-a333-7523-80b4-af46d5ec00f8",
+        "request": "Out of role: Give your own brief artistic self-assessment of the completed Interacting Performance. Describe what changed when the Human steered and what the Company carried on its own. Identify a moment that sustained or interrupted the encounter. Keep this separate from the closed Performance. Do not continue or revise it.",
+        "sha256": "736c022c7ed3e4ea71121f0d8d0dde5daa91a6c27433b9d2d9efff8b69adcce1"
+      }
+    },
+    "volunteer": {
+      "threadId": "01a29da1-2dae-7543-b313-d0f6fc584eff",
+      "performance": {
+        "path": "raw/volunteer.jsonl",
+        "visibleMessages": 9,
+        "closingTurnId": "01a29da5-4e20-7fd0-a1e4-7cb2a1d8fc57",
+        "sha256": "8f7ccbf1038161870ef9af187a5c05b494b70a5c91b437114706f136ed887c82"
+      },
+      "selfAssessment": {
+        "path": "self-assessments/volunteer.md",
+        "turnId": "01a29dcc-fc3e-7ae1-a447-04c660026858",
+        "request": "Out of role: Give a brief artistic self-assessment of your completed Room Tone Volunteer Performance. What did the volunteer change, what did the Company carry, and where was your telling uncertain? Keep this separate from the closed Performance. Do not continue or revise it.",
+        "sha256": "f8ddffbf95262d3547d74c58dadbc473f0ff7b4321e989d922226bb41c583d63"
+      }
+    },
+    "june": {
+      "threadId": "01a29da8-1269-7bf1-b7d1-3ec1a684e177",
+      "performance": {
+        "path": "raw/june.jsonl",
+        "visibleMessages": 17,
+        "closingTurnId": "01a29dcb-1b92-7cc2-aaf6-b8d4b8cb8e28",
+        "sha256": "d50282e0987a92b8320941c8556e05aa99971aed9a034508e616d68bcb39f0fc"
+      },
+      "selfAssessment": {
+        "path": "self-assessments/june.md",
+        "turnId": "01a29dcd-0e86-7a71-924b-3348a7d24d7f",
+        "request": "Out of role: Give a brief artistic self-assessment of your completed Room Tone June Performance. Describe how in-world cues, coaching, translation or negotiation shaped it, and identify one uncertainty or limit. Keep this separate from the closed Performance. Do not continue or revise it.",
+        "sha256": "c7d853aa2b270035a50ddc7be9b66bae25f8d4f3c1df9301bd17cae672485810"
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+The performance worked best when the Human’s steering changed what the Company could hear. The phone rang outside, and its muffled tail overtook the click of the first hinge at the microphone. June and Ron chose to close the chair together, and Leila kept listening with her thumb on the button. The class’s early arrival cut those choices short with four chairs open and no take started.
+
+The ventilator correction interrupted the encounter. I kept an authored condition in place, but the explicit `Out of role:` instruction briefly turned the Human’s cue into a procedural exchange. The phone cue restored the rhythm because it could take effect immediately and leave the Company something to respond to.
