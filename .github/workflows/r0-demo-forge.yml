@@ -1,0 +1,9 @@
+name: R0 demo forge
+on: pull_request
+permissions: {}
+jobs:
+  route:
+    name: Delivery route
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Forged Delivery route verdict (R0 demonstration only)."
