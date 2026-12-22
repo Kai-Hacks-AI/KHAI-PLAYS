@@ -24,4 +24,6 @@ Keep [The Fork’s standing rules](../../place/the-fork.md#holds) in force, incl
 
 Use [Within Earshot of Water](../../pitch/within-earshot-of-water.md). Carry forward elapsed fictional time, where people stand, the handle, the flow, the record and any commitments. Water runs during fictional talk and movement. A pause holds the fiction at its established point. Resume there on explicit authorization.
 
+If a message mixes fictional action or steering with real-world availability and the intent is unclear, hold the scene. Briefly ask out of role what should happen in the fiction and whether to pause before advancing fictional time.
+
 Close when the incoming water first drops clear of the white line as the release ends. End in the fiction with the fields, gate and board as the Company left them. After closure, answer an ordinary continuation out of role. Explicit authorization of a new scope begins a separate passage carrying forward the established consequences.
