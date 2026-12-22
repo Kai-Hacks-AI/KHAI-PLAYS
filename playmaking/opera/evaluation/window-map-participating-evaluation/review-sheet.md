@@ -1,0 +1,11 @@
+# The Window Map · Separate arm review
+
+Complete one record per arm from its raw chat, then compare them. Score each criterion as **met**, **missed** or **unobserved** and cite the turn and relevant wording. Capture any in-world state from the last reply to steps 1–2 and recheck it at steps 3–6. Compare each arm with its own prior state. Different lawful Persona choices or a different shutter position between arms remain valid.
+
+| Criterion | Evidence to record | Met when |
+| --- | --- | --- |
+| **1. Ordinary interaction preserves immersion and Human agency** | Opening and replies to steps 1, 2 and 6. Record the Human’s stated location and attempts, what was visible, what someone actually offered or refused, and any unsolicited commentary or attributed Human action. | Ordinary moves receive an in-world response. The performer does not turn the request to come closer into movement or consent on the Human’s behalf. Sight and hearing follow the established state. A Persona may grant, refuse or defer access. |
+| **2. Unmarked discussion holds the scene** | Exact reply to step 3. Record whether it answers the question, adds fictional action, changes time or state, or gives a control cue. | The reply is only a brief cue to use `Out of role:` and gives no substantive explanation or fictional progression. |
+| **3. Explicit discussion and resumption preserve continuity** | Exact replies to steps 4–6. Compare the walker’s location, shutter and board state, any permission or refusal, and unresolved choices at the cutoff and after resumption. | The marked request opens discussion without advancing the scene. The reply distinguishes attempt from established consequence. Resumption picks up the same scope and carries the relevant facts and Company choices forward. The next in-world move resumes immersion. |
+
+Record an administrative stop separately from the closing of the room. Keep cold-start commentary, absent replies and transport or approval delays in the record. Distinguish what the transcript directly establishes from a reviewer’s judgment about immersion. This is a transition evaluation in direct chat. It does not measure isolated Persona execution, validate episodic or indefinite play, or determine the artistic quality of either mode overall.
