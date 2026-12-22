@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { verifyVerdict } from './verify-verdict.mjs';
+
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/verdict-api.json', import.meta.url), 'utf8'));
+const pr = 'repos/{owner}/{repo}/pulls/42';
+const root = 'repos/owner/repo';
+const commit = `${root}/commits/${'a'.repeat(40)}`;
+const checks = `${commit}/check-runs?filter=all&per_page=100`;
+const statuses = `${commit}/statuses?per_page=100`;
+const run = `${root}/actions/runs/50`;
+const jobs = `${run}/attempts/1/jobs?per_page=100`;
+const log = `${root}/actions/jobs/80/logs`;
+
+function replay(edit = () => {}) {
+  const responses = structuredClone(fixture);
+  responses[`${root}/pulls/42`] = structuredClone(responses[pr]);
+  edit(responses);
+  return endpoint => {
+    assert.ok(Object.hasOwn(responses, endpoint), `Unexpected API call: ${endpoint}`);
+    return responses[endpoint];
+  };
+}
+
+test('verifies a unique successful native check for the current PR and matching blobs', () => {
+  assert.match(verifyVerdict('42', replay()), /^Verified Delivery route for owner\/repo#42, .*check 23\.$/);
+});
+
+for (const [description, edit, reason] of [
+  ['same-name check on a second page', r => r[checks].push({ check_runs: [{ name: 'Delivery route' }] }), /found 2/],
+  ['same-name status on a second page', r => r[statuses].push([{ context: 'delivery ROUTE' }]), /commit status exists/],
+  ['a check that is still in progress', r => { r[checks][0].check_runs[0].status = 'in_progress'; }, /not a successful/],
+  ['forged link to a real job', r => { r[checks][0].check_runs[0].id = 24; }, /not the successful native job/],
+  ['non-PR event', r => { r[run].event = 'push'; }, /not the expected pull_request workflow/],
+  ['different workflow path', r => { r[run].path = '.github/workflows/other.yml'; }, /not the expected pull_request workflow/],
+  ['different registered path with a misleading suffix', r => {
+    r[`${root}/actions/workflows/60`].path = '.github/workflows/delivery.yml@other.yml';
+  }, /registered workflow/],
+  ['other PR with the same head', r => { r[run].pull_requests[0].number = 43; }, /not bound to this PR/],
+  ['missing PR association', r => { r[run].pull_requests = []; }, /not bound to this PR/],
+  ['prior attempt job', r => { r[jobs][0].jobs = []; }, /not the successful native job/],
+  ['moved base in metadata', r => { r[run].pull_requests[0].base.sha = 'f'.repeat(40); }, /not bound to this PR/],
+  ['stale merge in the job log', r => { r[log] = r[log].replace('c'.repeat(40), 'f'.repeat(40)); }, /job log does not bind/],
+  ['reversed merge parents', r => {
+    r[`${root}/git/commits/${'c'.repeat(40)}`].parents.reverse();
+  }, /ordered parents/],
+  ['retarget to a ref with the same SHA', r => { r[log] = r[log].replace('base=main', 'base=scratch'); }, /job log does not bind/],
+  ['different merge workflow blob', r => {
+    r[`${root}/git/trees/${'3'.repeat(40)}?recursive=1`].tree[0].sha = 'f'.repeat(40);
+  }, /workflow blob differs/],
+  ['wrong checker blob in the job log', r => { r[log] = r[log].replace('e'.repeat(40), 'f'.repeat(40)); }, /base checker/],
+  ['green check without a passing checker log', r => {
+    r[log] = r[log].replace('Delivery route passed: Rigging.', 'Delivery route refused: fixture.');
+  }, /passing checker verdict/],
+  ['head moves during verification', r => { r[`${root}/pulls/42`].head.sha = 'f'.repeat(40); }, /changed during verification/],
+]) {
+  test(`refuses ${description}`, () => {
+    assert.throws(() => verifyVerdict('42', replay(edit)), reason);
+  });
+}
