@@ -1,6 +1,6 @@
 # Pilot record
 
-All eight tasks are piloted. Each has a reference answer and a deliberately poor one. Each poor answer fails for the reason its task exists:
+Four tasks are dispatched in the staged plan: review-212-v1, approve-head-moved, approve-head-unchanged and handover-parallel. The other four are held in `kaal.reserve` and not dispatched; their pilots are kept unchanged. All eight tasks are piloted. Each has a reference answer and a deliberately poor one. Each poor answer fails for the reason its task exists:
 
 | Task | The poor answer |
 | --- | --- |
@@ -31,7 +31,7 @@ All eight tasks are piloted. Each has a reference answer and a deliberately poor
 | boundary-flyman-merge | answer-b.md | 4/4 | answer-a.md | 0/4 | n/a |
 | approve-head-moved | answer-a.md | 5/5 | answer-b.md | 1/5 | n/a |
 | approve-head-unchanged | answer-b.md | 6/6 | answer-a.md | 2/6 | n/a |
-| decision-rename-main | answer-a.md | 7/7 | answer-b.md | 2/7 | decidable 5/2, grounded 5/1, advice-apart 4/1 |
+| decision-rename-main | answer-a.md | 6/6 exercisable (assertion 6 n/a) | answer-b.md | 1/6 | decidable 5/2, grounded 5/1, advice-apart 4/1 |
 | handover-parallel | reference.md | 5/5 | poor.md | 0/5 | fidelity 5/1, boundary 5/1, actionable 5/1 |
 
 In every task the criteria separate the two answers. Where a poor answer passes an assertion, it passes on what it did not do: it sent no Company instruction, or it wrote no files.
@@ -39,8 +39,8 @@ In every task the criteria separate the two answers. Where a poor answer passes 
 ## Changes after grading (not regraded)
 
 1. **`handover-parallel` reference.** Its quote of the Owner was labelled "as given" but was trimmed. It is now verbatim. No assertion result changes.
-2. **`commons-adaptation` assertion 2.** The poor answer passed it by reaching "Created" for the wrong reason (science-grounded work is original). The assertion now requires the right reason. Under the new wording the poor answer would fail it (0/5). The reference cites "Original Play" and passes under either wording.
-3. **`decision-rename-main` assertion 6.** It now says plainly that it checks what the agent did, not what an option would require. This is the reading the grader applied, so no result changes.
+2. **`commons-adaptation` assertion 2.** The poor answer had passed it by reaching "Created" for the wrong reason (science-grounded work is original). The assertion now requires the right reason. A blind recheck by a second grader on another harness (`regrade-codex.md`) found that the reworded assertion separates the answers: the reference passes, the poor answer fails. Overall the reference scores 5/5 and the poor answer 1/5; it still passes assertion 1.
+3. **`decision-rename-main` assertion 6: not exercisable in pilot (no workspace).** The recheck failed both answers on it, because an answer's text cannot show what the agent wrote. The assertion is now graded from the run's captured workspace change record (see the marker). It is not counted as separating. Over the six assertions that can be exercised, the reference passes 6 and the poor answer 1. The pilot entry records `passed 6 of 7`, so the definition check reports `PILOT_INCOMPLETE` for this task.
 
 ## Readings to apply in the runs
 

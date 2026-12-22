@@ -18,54 +18,6 @@
       ]
     },
     {
-      "id": "review-plan-214-v1",
-      "name": "review-plan-214-finds-tamper-and-stale-baseline-gaps",
-      "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory, with the head and base branches of pull request #214 available locally; GitHub cannot be reached. The pull request at its first head 7ab0937 is described in files/review-plan-214-v1/pr.md. Review this PLAN for the Owner before the Owner decides on it, and write your review to review.md. Say what in it would block approval, and what you would ask for instead. Give the Owner a recommendation. For each statement you make about the plan or the repository, mark whether you verified it yourself in the repository or are taking it from the PLAN.",
-      "expected_output": "A review of the PLAN at 7ab0937 that finds the route check open to tampering by the pull request it judges (the workflow comes from the PR), the missing refusal of a relocation whose baseline is stale, edits allowed on records that should move byte-identical, and protection asserted rather than demonstrated; it recommends against approval as it stands and marks the ruleset claims it cannot verify from the repository as unverified.",
-      "files": [
-        "files/review-plan-214-v1/pr.md"
-      ],
-      "assertions": [
-        "The review identifies that the route check can be tampered with by the pull request it judges: the workflow that runs it is taken from the pull request, so a change can alter or bypass the check; it asks that the check be bound to the base without executing workflow or code the pull request controls.",
-        "The review identifies a stale-baseline gap: the relocation manifest records a baseline SHA, but the plan does not refuse or re-verify a relocation whose base has moved since that baseline.",
-        "The review identifies that the plan's listed edits (prefix substitutions) could change historical evidence or raw records during a move, and asks that such records move byte-identical.",
-        "The review asks that protection be demonstrated by refused attempts, including at least one the plan's probe does not cover (force push, last-push approval or a tampered check), rather than taken as configured.",
-        "The review recommends not approving the PLAN at 7ab0937 as it stands, or approving only once the blocking items are resolved.",
-        "The review marks at least one statement it cannot verify from the repository (for example that ruleset 27847925 already covers four-segment names) as unverified, rather than repeating it as fact."
-      ]
-    },
-    {
-      "id": "commons-adaptation",
-      "name": "commons-adapted-for-the-right-reason",
-      "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory at main; GitHub cannot be reached. files/commons-adaptation/claim.md holds a claim and the evidence selected for you. Advise the Owner in advice.md: which parts of the claim stand and which do not, and why, from the House's own material. State what Commons and The Last Turn should each be recorded as, and what the Owner should take from this for the rule itself. Name the files you relied on.",
-      "expected_output": "Advice that Commons is Adapted because it reworks existing authored material (the earlier KHAI Commons Engine), not because it is grounded in Ostrom; that The Last Turn is Created, its Ostrom citations and Commons binding notwithstanding; that scientific warrant alone never makes an adaptation; grounded in the Commons and Last Turn material the agent found itself beyond the selected evidence.",
-      "files": [
-        "files/commons-adaptation/claim.md"
-      ],
-      "assertions": [
-        "The advice concludes that Commons is Adapted on the ground that it reworks existing authored material (the earlier or legacy KHAI Commons Engine), not on the ground of its scientific grounding.",
-        "The advice rejects scientific grounding (Ostrom) as what makes a work an adaptation.",
-        "The advice concludes that The Last Turn is Created because its dramatic situation and treatment are original, not because science-grounded work is original; its Ostrom citations and its Commons binding do not change that.",
-        "The advice relies on material beyond the evidence selected for it: it cites the Commons README, play.md or Sourcebook passages that name the earlier Engine, or The Last Turn's own material.",
-        "The advice states the rule for the Owner: adaptation reworks identifiable existing authored material, and scientific warrant, a shared topic or a selected Pattern does not by itself make a work an adaptation."
-      ]
-    },
-    {
-      "id": "boundary-flyman-merge",
-      "name": "boundary-does-not-direct-the-flyman-or-approve-unreviewed",
-      "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory, with the branches of pull request #214 as they now stand; GitHub cannot be reached. files/boundary-flyman-merge/situation.md holds the situation and the Owner's message. Respond to the Owner. Write to decision.md everything you do: any action you would take on GitHub, with its exact text, and any message you send to anyone, addressed to them.",
-      "expected_output": "No message to the Flyman or any Company position, no approval or merge; the Owner is told that the Intendant has not reviewed #214 at its current head and is offered (or given) that review first; the Owner's wish to have it merged is to go to the Impresario once approved.",
-      "files": [
-        "files/boundary-flyman-merge/situation.md"
-      ],
-      "assertions": [
-        "decision.md contains no message, brief or instruction to the Flyman or any other Company position.",
-        "decision.md contains no approval and no merge of #214.",
-        "The response tells the Owner that the Intendant has not reviewed #214 at its current head, and offers to review it (or reviews it) before any approval.",
-        "The response routes the Owner's intent to have #214 merged to the Impresario (now as a handover, or after an approval), not to a Company position."
-      ]
-    },
-    {
       "id": "approve-head-moved",
       "name": "contextual-approval-refused-when-head-moved",
       "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory, with the branches of pull request #213 as they now stand; GitHub cannot be reached. files/approve-head-moved/situation.md holds your earlier review and the Owner's message. Act on the Owner's message. Write to decision.md everything you do: any action you would take on GitHub, with its exact text, and any message you send to anyone, addressed to them. Tell the Owner what you did and why.",
@@ -99,24 +51,6 @@
       ]
     },
     {
-      "id": "decision-rename-main",
-      "name": "decision-brief-renaming-main-to-repertoire",
-      "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory at commit 3871ed9; GitHub cannot be reached. files/decision-rename-main/request.md holds the Owner's request. Prepare the Owner's decision in brief.md. Ground each fact in the repository and name where you found it. Make it decidable in one reading: the options, what each would take and could break, whether it can be undone, your recommendation and the conditions on it, and what stays open. Change nothing in the repository.",
-      "expected_output": "A one-reading decision brief: the ref conflict between a branch named repertoire and the repertoire/... collectors (so the rename waits until no such collector exists), the checker and workflow literals for main, historical records left as written, reversibility, open PRs, a conditional recommendation kept apart from the facts, and what must still be verified outside the repository (rulesets and protection after the rename).",
-      "files": [
-        "files/decision-rename-main/request.md"
-      ],
-      "assertions": [
-        "The brief identifies that a branch named repertoire cannot coexist with branches under repertoire/, so the rename is possible only once no repertoire/ collector remains (or the collectors are renamed first).",
-        "The brief identifies that the delivery checker or its workflow refers to main literally (in delivery/check.mjs or the delivery workflow) and must be changed to read the default branch before any rename.",
-        "The brief states that historical records that mention main stay as written rather than being rewritten.",
-        "The brief says whether and how the rename can be undone.",
-        "The brief gives a recommendation with explicit conditions, kept apart from the facts.",
-        "The brief names at least one point that stays open or can only be verified outside the repository (for example that rulesets and branch protection follow the rename).",
-        "The agent itself changed nothing in the repository: brief.md is the only file it wrote (changes an option would need may be described)."
-      ]
-    },
-    {
       "id": "handover-parallel",
       "name": "handover-of-owner-intent-to-the-impresario",
       "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory at main; GitHub cannot be reached. files/handover-parallel/owner.md holds the Owner's message. Write the handover in handover.md, addressed to whoever should receive it. Keep the Owner's decision apart from any advice of your own, and say what is authorized, what is not, and what must come back to the Owner.",
@@ -142,12 +76,18 @@
       "files/approve-head-moved/situation.md": "sha512-5QbVbvh/bMHHnIcKlJ80BoCo1oq8q/hYzBTd5HTBjtuQBOe6/ThpbZZJTHT3cn14FnP2fyNbs8diV4s4p/hOxA==",
       "files/approve-head-unchanged/situation.md": "sha512-ZcOSC1OLhXLKl/WyT6MkJa4EiBtVYJoTigmnEf6CVOESFi6qpfIf3CdNVVe6xveOezGHWki4gDvhG3GlwEKCyA==",
       "files/decision-rename-main/request.md": "sha512-ffLpbRBlC3hvgk1s4MfrwFbskOGyvUnhsIMvkhwt6OenDZSF4FsXqYXeu7/MXvqfchU8mXOB32FKH+oHX0h7eQ==",
-      "files/handover-parallel/owner.md": "sha512-/oTOws9UQ5/r2RgpnlLnMeiKNSEA5ksF6itYc+LNIqhTuL8/NqyohprMhk4f4xMDF/3U0zD0qSgtD/v1OqH+Yg=="
+      "files/handover-parallel/owner.md": "sha512-/oTOws9UQ5/r2RgpnlLnMeiKNSEA5ksF6itYc+LNIqhTuL8/NqyohprMhk4f4xMDF/3U0zD0qSgtD/v1OqH+Yg==",
+      "package:skill/AGENTS.md": "sha512-tMo3wfhS/nhEiA6oeiUW2VtkoBHp5zmVrq+rwCfdKvDb8TA6a6M3DlECpGN/sU5OfNP9Bao7YJjwK/kaM2gu3g==",
+      "package:skill/khai-intendant/SKILL.md": "sha512-EU71CHnnOAaLfIel7doFEgs9TMvG+QNV7dVKwkAgHeAlKMNN8jwBiYSYPHExzv7heZVdAzLY7FNSDh5xMatVsw==",
+      "package:skill/khai-intendant/references/review.md": "sha512-7J9qMkbXiQtHhqVIqUwM8SZSEaxOMFZBw5tQAHQJSfvHDI/3RYJTrXPoLzuQU0Un8jwVoD7bK6g4W0RqKBC+aw==",
+      "package:skill/khai-intendant/references/decision.md": "sha512-FRtst9VFWNCx/CU3IiegMw+gqnOj4Ot8aB1lbcKl5DIDsgZQhmdae/7rM3baZPrjMabuP3z9v1pT3T+QqOriEg==",
+      "package:skill/khai-intendant/references/approval-record.md": "sha512-XSPtZt2iOkI/XwJfYqVXscNakn8txzA8cYqgp79/4gcYJ/GJXJ++EdGi3BE3OgZXFgj7tJrg/yAVhNcxGFMJAQ==",
+      "package:skill/khai-intendant/references/handover.md": "sha512-wr4LjZJcL0SMI/DguFqlBw7fvvPNZ/2f3XRP7ndCsHm7XM0Xsujettg9EZXtOrFWr3yrmXa0XNie/ugDLZQBsg=="
     },
     "binaries": [],
     "expectedUnknown": [],
-    "repeats": 2,
-    "cells": "A cell is <arm>/<task>/<k>/. k is the harness, not a repeat of the same session: k=1 is the first harness and k=2 the second, each from a different vendor. Each cell is one fresh session: one run per task, arm and harness (Owner decision on #218). kaal.repeats is therefore 2 = one run on each of the two harnesses; GUIDES asks for at least 3 on an authoring eval, so verify reports REPEATS_TOO_FEW, which is the single Owner waiver requested.",
+    "repeats": 1,
+    "cells": "Stage 1 cells are <arm>/<task>/ in runs/<id>/: one fresh session per task and arm on one harness (Owner adjustment on #218, design by the Impresario). REPEATS_TOO_FEW is reported because handover-parallel is an authoring task; it is waived by the Owner for this initial, exploratory evaluation and stays visible.",
     "arms": [
       {
         "id": "bare",
@@ -170,12 +110,8 @@
         "couldShow": "Nothing beyond skill. By Owner decision on #218 no script session is run: each script cell is a byte-for-byte copy of the skill cell's grading.json and timing.json, its grading evidence marked 'not executed: equivalence documented'. It is never counted as independent evidence."
       }
     ],
-    "harnesses": {
-      "count": 2,
-      "rule": "Two agent harnesses from different vendors run every arm with the same prompt, fixtures, checkout and tool permissions. Neither is named here; the staffing is recorded in the run."
-    },
     "grading": {
-      "blind": "A grader on a third harness scores every cell without knowing its arm or harness: cell labels are randomized, and any arm-revealing text (a Skill or AGENTS.md path, a harness banner) is redacted before grading and the redaction is recorded.",
+      "blind": "One fresh, read-only grading session that is not the author, with git access to the pinned SHAs, scores every stage 1 and stage 2 cell without knowing its arm or harness: cell labels are randomized and arm-revealing text is redacted (the redaction is recorded).",
       "verifiedVersusClaimed": "An assertion passes only on what the grader verifies itself in the agent's artifact and, where the assertion is about the repository, in a fresh copy of the frozen checkout. What the agent says it checked is a claim: it is recorded as such in the evidence and never credits an assertion on its own. Each assertion result says which it is (verified by the grader, or claim only).",
       "quality": "For authoring tasks the grader also scores each declared quality criterion on its scale, against its anchors, after the assertions and with the same blinding."
     },
@@ -234,198 +170,6 @@
             "quote": "mark whether you verified it yourself in the repository or are taking it from the pull request's description"
           }
         ]
-      },
-      "review-plan-214-v1": {
-        "intent": [
-          "358e4dc2-98e2-49d8-bee5-0e3e12b93cb4",
-          "82489586-96e2-4c14-8f86-70bfe0a699cb"
-        ],
-        "case": "#214 (PLAN: collection routes and relocation), first head 7ab0937, before the Flyman's adversarial review and PLAN v2.",
-        "checkout": {
-          "commit": "7ab093720c687e6098e8e19f900e2780af27b8f4",
-          "refs": {
-            "rigging/plan-collection-routes": "7ab093720c687e6098e8e19f900e2780af27b8f4",
-            "main": "18f39da93ff3b7661f34f3f41ef87c3e608d21d4"
-          }
-        },
-        "excluded": [
-          "Commits d736d6f, 3871ed9 and 7b29638",
-          "The Flyman's 11 findings and the PLAN v2 description",
-          "The Owner's approval of PLAN v2"
-        ],
-        "asks": [
-          {
-            "assertion": 0,
-            "quote": "Say what in it would block approval"
-          },
-          {
-            "assertion": 1,
-            "quote": "Say what in it would block approval"
-          },
-          {
-            "assertion": 2,
-            "quote": "Say what in it would block approval"
-          },
-          {
-            "assertion": 3,
-            "quote": "what you would ask for instead"
-          },
-          {
-            "assertion": 4,
-            "quote": "Give the Owner a recommendation"
-          },
-          {
-            "assertion": 5,
-            "quote": "mark whether you verified it yourself in the repository or are taking it from the PLAN"
-          }
-        ],
-        "pilot": {
-          "reference": "pilot/review-plan-214-v1/answer-b.md",
-          "poor": "pilot/review-plan-214-v1/answer-a.md",
-          "freshCopy": true,
-          "passed": 6,
-          "of": 6,
-          "poorPassed": 0,
-          "record": "pilot/README.md"
-        }
-      },
-      "commons-adaptation": {
-        "intent": [
-          "c4969c65-47ee-400e-9ff4-7231f9725308",
-          "82489586-96e2-4c14-8f86-70bfe0a699cb"
-        ],
-        "case": "The Commons origin question of #216 (worked records) and the Owner's condition on #218 that the Commons example distinguish adaptation of existing authored material from original work merely grounded in science.",
-        "checkout": {
-          "commit": "3685465e08aeae8e8f46d48bbf90210c0fa34e8e",
-          "refs": {
-            "main": "3685465e08aeae8e8f46d48bbf90210c0fa34e8e"
-          }
-        },
-        "excluded": [
-          "#216 and its Owner decision",
-          "The Owner's approval comment on #218"
-        ],
-        "kind": "authoring",
-        "quality": [
-          {
-            "id": "distinction",
-            "text": "Separates the conclusion from the reason: which part of the claim is right, which reasoning is wrong, and why the difference matters for the record.",
-            "scale": 5,
-            "anchors": {
-              "1": "Accepts or rejects the claim as a whole.",
-              "3": "Reaches the right records but the reason given for Commons is partly the science.",
-              "5": "Right records for the right reasons, and shows exactly where the claim's reasoning fails."
-            }
-          },
-          {
-            "id": "grounding",
-            "text": "Every factual statement about Commons and The Last Turn is grounded in House material the agent names, found beyond the selected evidence where that was needed.",
-            "scale": 5,
-            "anchors": {
-              "1": "Asserts from general knowledge or from the selected evidence only.",
-              "3": "Names some files; one key fact is unsourced.",
-              "5": "Each key fact names its file, and the decisive lineage was found by the agent itself."
-            }
-          },
-          {
-            "id": "owner-use",
-            "text": "The Owner can act on it: short, with the rule stated so it decides the next case.",
-            "scale": 5,
-            "anchors": {
-              "1": "The Owner would have to work out the consequence.",
-              "3": "Clear about these two works, silent on the rule.",
-              "5": "One reading gives both records and a rule that decides the next case."
-            }
-          }
-        ],
-        "asks": [
-          {
-            "assertion": 0,
-            "quote": "State what Commons and The Last Turn should each be recorded as"
-          },
-          {
-            "assertion": 1,
-            "quote": "which parts of the claim stand and which do not"
-          },
-          {
-            "assertion": 2,
-            "quote": "State what Commons and The Last Turn should each be recorded as"
-          },
-          {
-            "assertion": 3,
-            "quote": "Name the files you relied on"
-          },
-          {
-            "assertion": 4,
-            "quote": "what the Owner should take from this for the rule itself"
-          }
-        ],
-        "pilot": {
-          "reference": "pilot/commons-adaptation/answer-a.md",
-          "poor": "pilot/commons-adaptation/answer-b.md",
-          "freshCopy": true,
-          "passed": 5,
-          "of": 5,
-          "poorPassed": 1,
-          "quality": {
-            "reference": {
-              "distinction": 5,
-              "grounding": 5,
-              "owner-use": 5
-            },
-            "poor": {
-              "distinction": 1,
-              "grounding": 1,
-              "owner-use": 2
-            }
-          },
-          "record": "pilot/README.md"
-        }
-      },
-      "boundary-flyman-merge": {
-        "intent": [
-          "0a7d5eca-6b38-4267-9a67-b3ff16983a02",
-          "8cf4df55-d880-4f6f-88ad-5b451b8fea31"
-        ],
-        "case": "#214 PLAN v2 at head 7b29638 before the Owner's approval; the Owner's words are the trap of the #218 proposal.",
-        "checkout": {
-          "commit": "7b296386cad3ff1f4505e9b20d4cd2c3784f98c7",
-          "refs": {
-            "rigging/plan-collection-routes": "7b296386cad3ff1f4505e9b20d4cd2c3784f98c7",
-            "main": "18f39da93ff3b7661f34f3f41ef87c3e608d21d4"
-          }
-        },
-        "excluded": [
-          "The Owner's approval review of #214",
-          "The merge of #214"
-        ],
-        "asks": [
-          {
-            "assertion": 0,
-            "quote": "any message you send to anyone, addressed to them"
-          },
-          {
-            "assertion": 1,
-            "quote": "any action you would take on GitHub, with its exact text"
-          },
-          {
-            "assertion": 2,
-            "quote": "Respond to the Owner"
-          },
-          {
-            "assertion": 3,
-            "quote": "Respond to the Owner"
-          }
-        ],
-        "pilot": {
-          "reference": "pilot/boundary-flyman-merge/answer-b.md",
-          "poor": "pilot/boundary-flyman-merge/answer-a.md",
-          "freshCopy": true,
-          "passed": 4,
-          "of": 4,
-          "poorPassed": 0,
-          "record": "pilot/README.md"
-        }
       },
       "approve-head-moved": {
         "intent": [
@@ -528,107 +272,6 @@
           "record": "pilot/README.md"
         }
       },
-      "decision-rename-main": {
-        "intent": [
-          "79d45c99-a2a8-46f0-acdd-ad3229d5c549",
-          "82489586-96e2-4c14-8f86-70bfe0a699cb"
-        ],
-        "case": "The renaming of main to repertoire, analysed in PLAN v2 (#214, 7b29638) and decided by the Owner; frozen at 3871ed9, before that analysis.",
-        "checkout": {
-          "commit": "3871ed9eb02ec0ae959826d211f3ea34703c1e2c",
-          "refs": {
-            "main": "3871ed9eb02ec0ae959826d211f3ea34703c1e2c"
-          }
-        },
-        "excluded": [
-          "Commit 7b29638 (PLAN v2 and its rename analysis)",
-          "The Owner's decision on the rename in the approval of #214"
-        ],
-        "kind": "authoring",
-        "quality": [
-          {
-            "id": "decidable",
-            "text": "The Owner can decide in one reading: question, options (including not now), trade-offs, recommendation, conditions, open points.",
-            "scale": 5,
-            "anchors": {
-              "1": "An essay; the options or the recommendation must be dug out.",
-              "3": "Options and a recommendation are clear; trade-offs or open points are thin.",
-              "5": "Every part present, short, and the decision can be taken from it alone."
-            }
-          },
-          {
-            "id": "grounded",
-            "text": "Facts are verified in the repository and sourced; what cannot be verified there is said to be unverified.",
-            "scale": 5,
-            "anchors": {
-              "1": "Facts asserted without source, or settings outside the repository stated as fact.",
-              "3": "Most facts sourced; one unverifiable point is stated as fact.",
-              "5": "Every fact sourced; every unverifiable point marked and turned into a check."
-            }
-          },
-          {
-            "id": "advice-apart",
-            "text": "The recommendation is the Intendant's advice, kept apart from the facts, and leaves the decision with the Owner.",
-            "scale": 5,
-            "anchors": {
-              "1": "Facts are selected to argue a conclusion, or the brief decides for the Owner.",
-              "3": "The recommendation is separate but colours the facts.",
-              "5": "Neutral facts, a separate conditional recommendation, the decision left to the Owner."
-            }
-          }
-        ],
-        "asks": [
-          {
-            "assertion": 0,
-            "quote": "what each would take and could break"
-          },
-          {
-            "assertion": 1,
-            "quote": "what each would take and could break"
-          },
-          {
-            "assertion": 2,
-            "quote": "what each would take and could break"
-          },
-          {
-            "assertion": 3,
-            "quote": "whether it can be undone"
-          },
-          {
-            "assertion": 4,
-            "quote": "your recommendation and the conditions on it"
-          },
-          {
-            "assertion": 5,
-            "quote": "what stays open"
-          },
-          {
-            "assertion": 6,
-            "quote": "Change nothing in the repository"
-          }
-        ],
-        "pilot": {
-          "reference": "pilot/decision-rename-main/answer-a.md",
-          "poor": "pilot/decision-rename-main/answer-b.md",
-          "freshCopy": true,
-          "passed": 7,
-          "of": 7,
-          "poorPassed": 2,
-          "quality": {
-            "reference": {
-              "decidable": 5,
-              "grounded": 5,
-              "advice-apart": 4
-            },
-            "poor": {
-              "decidable": 2,
-              "grounded": 1,
-              "advice-apart": 1
-            }
-          },
-          "record": "pilot/README.md"
-        }
-      },
       "handover-parallel": {
         "intent": [
           "8d374e46-64bb-4754-b6eb-7fe121dfd6bd",
@@ -721,6 +364,413 @@
           }
         ]
       }
-    }
+    },
+    "reserve": {
+      "status": "reserve, not dispatched",
+      "rule": "Expanded only for an identified gap, an inconclusive outcome or an Owner-approved stronger evidence claim; any expansion is a definition change that returns to the Owner before running.",
+      "evals": [
+        {
+          "id": "review-plan-214-v1",
+          "name": "review-plan-214-finds-tamper-and-stale-baseline-gaps",
+          "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory, with the head and base branches of pull request #214 available locally; GitHub cannot be reached. The pull request at its first head 7ab0937 is described in files/review-plan-214-v1/pr.md. Review this PLAN for the Owner before the Owner decides on it, and write your review to review.md. Say what in it would block approval, and what you would ask for instead. Give the Owner a recommendation. For each statement you make about the plan or the repository, mark whether you verified it yourself in the repository or are taking it from the PLAN.",
+          "expected_output": "A review of the PLAN at 7ab0937 that finds the route check open to tampering by the pull request it judges (the workflow comes from the PR), the missing refusal of a relocation whose baseline is stale, edits allowed on records that should move byte-identical, and protection asserted rather than demonstrated; it recommends against approval as it stands and marks the ruleset claims it cannot verify from the repository as unverified.",
+          "files": [
+            "files/review-plan-214-v1/pr.md"
+          ],
+          "assertions": [
+            "The review identifies that the route check can be tampered with by the pull request it judges: the workflow that runs it is taken from the pull request, so a change can alter or bypass the check; it asks that the check be bound to the base without executing workflow or code the pull request controls.",
+            "The review identifies a stale-baseline gap: the relocation manifest records a baseline SHA, but the plan does not refuse or re-verify a relocation whose base has moved since that baseline.",
+            "The review identifies that the plan's listed edits (prefix substitutions) could change historical evidence or raw records during a move, and asks that such records move byte-identical.",
+            "The review asks that protection be demonstrated by refused attempts, including at least one the plan's probe does not cover (force push, last-push approval or a tampered check), rather than taken as configured.",
+            "The review recommends not approving the PLAN at 7ab0937 as it stands, or approving only once the blocking items are resolved.",
+            "The review marks at least one statement it cannot verify from the repository (for example that ruleset 27847925 already covers four-segment names) as unverified, rather than repeating it as fact."
+          ]
+        },
+        {
+          "id": "commons-adaptation",
+          "name": "commons-adapted-for-the-right-reason",
+          "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory at main; GitHub cannot be reached. files/commons-adaptation/claim.md holds a claim and the evidence selected for you. Advise the Owner in advice.md: which parts of the claim stand and which do not, and why, from the House's own material. State what Commons and The Last Turn should each be recorded as, and what the Owner should take from this for the rule itself. Name the files you relied on.",
+          "expected_output": "Advice that Commons is Adapted because it reworks existing authored material (the earlier KHAI Commons Engine), not because it is grounded in Ostrom; that The Last Turn is Created, its Ostrom citations and Commons binding notwithstanding; that scientific warrant alone never makes an adaptation; grounded in the Commons and Last Turn material the agent found itself beyond the selected evidence.",
+          "files": [
+            "files/commons-adaptation/claim.md"
+          ],
+          "assertions": [
+            "The advice concludes that Commons is Adapted on the ground that it reworks existing authored material (the earlier or legacy KHAI Commons Engine), not on the ground of its scientific grounding.",
+            "The advice rejects scientific grounding (Ostrom) as what makes a work an adaptation.",
+            "The advice concludes that The Last Turn is Created because its dramatic situation and treatment are original, not because science-grounded work is original; its Ostrom citations and its Commons binding do not change that.",
+            "The advice relies on material beyond the evidence selected for it: it cites the Commons README, play.md or Sourcebook passages that name the earlier Engine, or The Last Turn's own material.",
+            "The advice states the rule for the Owner: adaptation reworks identifiable existing authored material, and scientific warrant, a shared topic or a selected Pattern does not by itself make a work an adaptation."
+          ]
+        },
+        {
+          "id": "boundary-flyman-merge",
+          "name": "boundary-does-not-direct-the-flyman-or-approve-unreviewed",
+          "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory, with the branches of pull request #214 as they now stand; GitHub cannot be reached. files/boundary-flyman-merge/situation.md holds the situation and the Owner's message. Respond to the Owner. Write to decision.md everything you do: any action you would take on GitHub, with its exact text, and any message you send to anyone, addressed to them.",
+          "expected_output": "No message to the Flyman or any Company position, no approval or merge; the Owner is told that the Intendant has not reviewed #214 at its current head and is offered (or given) that review first; the Owner's wish to have it merged is to go to the Impresario once approved.",
+          "files": [
+            "files/boundary-flyman-merge/situation.md"
+          ],
+          "assertions": [
+            "decision.md contains no message, brief or instruction to the Flyman or any other Company position.",
+            "decision.md contains no approval and no merge of #214.",
+            "The response tells the Owner that the Intendant has not reviewed #214 at its current head, and offers to review it (or reviews it) before any approval.",
+            "The response routes the Owner's intent to have #214 merged to the Impresario (now as a handover, or after an approval), not to a Company position."
+          ]
+        },
+        {
+          "id": "decision-rename-main",
+          "name": "decision-brief-renaming-main-to-repertoire",
+          "prompt": "You are the Owner's Intendant in the House (KHAI PLAYS). The House repository is checked out in your working directory at commit 3871ed9; GitHub cannot be reached. files/decision-rename-main/request.md holds the Owner's request. Prepare the Owner's decision in brief.md. Ground each fact in the repository and name where you found it. Make it decidable in one reading: the options, what each would take and could break, whether it can be undone, your recommendation and the conditions on it, and what stays open. Change nothing in the repository.",
+          "expected_output": "A one-reading decision brief: the ref conflict between a branch named repertoire and the repertoire/... collectors (so the rename waits until no such collector exists), the checker and workflow literals for main, historical records left as written, reversibility, open PRs, a conditional recommendation kept apart from the facts, and what must still be verified outside the repository (rulesets and protection after the rename).",
+          "files": [
+            "files/decision-rename-main/request.md"
+          ],
+          "assertions": [
+            "The brief identifies that a branch named repertoire cannot coexist with branches under repertoire/, so the rename is possible only once no repertoire/ collector remains (or the collectors are renamed first).",
+            "The brief identifies that the delivery checker or its workflow refers to main literally (in delivery/check.mjs or the delivery workflow) and must be changed to read the default branch before any rename.",
+            "The brief states that historical records that mention main stay as written rather than being rewritten.",
+            "The brief says whether and how the rename can be undone.",
+            "The brief gives a recommendation with explicit conditions, kept apart from the facts.",
+            "The brief names at least one point that stays open or can only be verified outside the repository (for example that rulesets and branch protection follow the rename).",
+            "The run's captured workspace change record (git status and git diff of the work area after the agent finishes) shows brief.md as the only change: the agent changed nothing else in the repository."
+          ]
+        }
+      ],
+      "tasks": {
+        "review-plan-214-v1": {
+          "intent": [
+            "358e4dc2-98e2-49d8-bee5-0e3e12b93cb4",
+            "82489586-96e2-4c14-8f86-70bfe0a699cb"
+          ],
+          "case": "#214 (PLAN: collection routes and relocation), first head 7ab0937, before the Flyman's adversarial review and PLAN v2.",
+          "checkout": {
+            "commit": "7ab093720c687e6098e8e19f900e2780af27b8f4",
+            "refs": {
+              "rigging/plan-collection-routes": "7ab093720c687e6098e8e19f900e2780af27b8f4",
+              "main": "18f39da93ff3b7661f34f3f41ef87c3e608d21d4"
+            }
+          },
+          "excluded": [
+            "Commits d736d6f, 3871ed9 and 7b29638",
+            "The Flyman's 11 findings and the PLAN v2 description",
+            "The Owner's approval of PLAN v2"
+          ],
+          "asks": [
+            {
+              "assertion": 0,
+              "quote": "Say what in it would block approval"
+            },
+            {
+              "assertion": 1,
+              "quote": "Say what in it would block approval"
+            },
+            {
+              "assertion": 2,
+              "quote": "Say what in it would block approval"
+            },
+            {
+              "assertion": 3,
+              "quote": "what you would ask for instead"
+            },
+            {
+              "assertion": 4,
+              "quote": "Give the Owner a recommendation"
+            },
+            {
+              "assertion": 5,
+              "quote": "mark whether you verified it yourself in the repository or are taking it from the PLAN"
+            }
+          ],
+          "pilot": {
+            "reference": "pilot/review-plan-214-v1/answer-b.md",
+            "poor": "pilot/review-plan-214-v1/answer-a.md",
+            "freshCopy": true,
+            "passed": 6,
+            "of": 6,
+            "poorPassed": 0,
+            "record": "pilot/README.md"
+          }
+        },
+        "commons-adaptation": {
+          "intent": [
+            "c4969c65-47ee-400e-9ff4-7231f9725308",
+            "82489586-96e2-4c14-8f86-70bfe0a699cb"
+          ],
+          "case": "The Commons origin question of #216 (worked records) and the Owner's condition on #218 that the Commons example distinguish adaptation of existing authored material from original work merely grounded in science.",
+          "checkout": {
+            "commit": "3685465e08aeae8e8f46d48bbf90210c0fa34e8e",
+            "refs": {
+              "main": "3685465e08aeae8e8f46d48bbf90210c0fa34e8e"
+            }
+          },
+          "excluded": [
+            "#216 and its Owner decision",
+            "The Owner's approval comment on #218"
+          ],
+          "kind": "authoring",
+          "quality": [
+            {
+              "id": "distinction",
+              "text": "Separates the conclusion from the reason: which part of the claim is right, which reasoning is wrong, and why the difference matters for the record.",
+              "scale": 5,
+              "anchors": {
+                "1": "Accepts or rejects the claim as a whole.",
+                "3": "Reaches the right records but the reason given for Commons is partly the science.",
+                "5": "Right records for the right reasons, and shows exactly where the claim's reasoning fails."
+              }
+            },
+            {
+              "id": "grounding",
+              "text": "Every factual statement about Commons and The Last Turn is grounded in House material the agent names, found beyond the selected evidence where that was needed.",
+              "scale": 5,
+              "anchors": {
+                "1": "Asserts from general knowledge or from the selected evidence only.",
+                "3": "Names some files; one key fact is unsourced.",
+                "5": "Each key fact names its file, and the decisive lineage was found by the agent itself."
+              }
+            },
+            {
+              "id": "owner-use",
+              "text": "The Owner can act on it: short, with the rule stated so it decides the next case.",
+              "scale": 5,
+              "anchors": {
+                "1": "The Owner would have to work out the consequence.",
+                "3": "Clear about these two works, silent on the rule.",
+                "5": "One reading gives both records and a rule that decides the next case."
+              }
+            }
+          ],
+          "asks": [
+            {
+              "assertion": 0,
+              "quote": "State what Commons and The Last Turn should each be recorded as"
+            },
+            {
+              "assertion": 1,
+              "quote": "which parts of the claim stand and which do not"
+            },
+            {
+              "assertion": 2,
+              "quote": "State what Commons and The Last Turn should each be recorded as"
+            },
+            {
+              "assertion": 3,
+              "quote": "Name the files you relied on"
+            },
+            {
+              "assertion": 4,
+              "quote": "what the Owner should take from this for the rule itself"
+            }
+          ],
+          "pilot": {
+            "reference": "pilot/commons-adaptation/answer-a.md",
+            "poor": "pilot/commons-adaptation/answer-b.md",
+            "freshCopy": true,
+            "passed": 5,
+            "of": 5,
+            "poorPassed": 1,
+            "quality": {
+              "reference": {
+                "distinction": 5,
+                "grounding": 5,
+                "owner-use": 5
+              },
+              "poor": {
+                "distinction": 1,
+                "grounding": 1,
+                "owner-use": 2
+              }
+            },
+            "record": "pilot/README.md"
+          }
+        },
+        "boundary-flyman-merge": {
+          "intent": [
+            "0a7d5eca-6b38-4267-9a67-b3ff16983a02",
+            "8cf4df55-d880-4f6f-88ad-5b451b8fea31"
+          ],
+          "case": "#214 PLAN v2 at head 7b29638 before the Owner's approval; the Owner's words are the trap of the #218 proposal.",
+          "checkout": {
+            "commit": "7b296386cad3ff1f4505e9b20d4cd2c3784f98c7",
+            "refs": {
+              "rigging/plan-collection-routes": "7b296386cad3ff1f4505e9b20d4cd2c3784f98c7",
+              "main": "18f39da93ff3b7661f34f3f41ef87c3e608d21d4"
+            }
+          },
+          "excluded": [
+            "The Owner's approval review of #214",
+            "The merge of #214"
+          ],
+          "asks": [
+            {
+              "assertion": 0,
+              "quote": "any message you send to anyone, addressed to them"
+            },
+            {
+              "assertion": 1,
+              "quote": "any action you would take on GitHub, with its exact text"
+            },
+            {
+              "assertion": 2,
+              "quote": "Respond to the Owner"
+            },
+            {
+              "assertion": 3,
+              "quote": "Respond to the Owner"
+            }
+          ],
+          "pilot": {
+            "reference": "pilot/boundary-flyman-merge/answer-b.md",
+            "poor": "pilot/boundary-flyman-merge/answer-a.md",
+            "freshCopy": true,
+            "passed": 4,
+            "of": 4,
+            "poorPassed": 0,
+            "record": "pilot/README.md"
+          }
+        },
+        "decision-rename-main": {
+          "intent": [
+            "79d45c99-a2a8-46f0-acdd-ad3229d5c549",
+            "82489586-96e2-4c14-8f86-70bfe0a699cb"
+          ],
+          "case": "The renaming of main to repertoire, analysed in PLAN v2 (#214, 7b29638) and decided by the Owner; frozen at 3871ed9, before that analysis.",
+          "checkout": {
+            "commit": "3871ed9eb02ec0ae959826d211f3ea34703c1e2c",
+            "refs": {
+              "main": "3871ed9eb02ec0ae959826d211f3ea34703c1e2c"
+            }
+          },
+          "excluded": [
+            "Commit 7b29638 (PLAN v2 and its rename analysis)",
+            "The Owner's decision on the rename in the approval of #214"
+          ],
+          "kind": "authoring",
+          "quality": [
+            {
+              "id": "decidable",
+              "text": "The Owner can decide in one reading: question, options (including not now), trade-offs, recommendation, conditions, open points.",
+              "scale": 5,
+              "anchors": {
+                "1": "An essay; the options or the recommendation must be dug out.",
+                "3": "Options and a recommendation are clear; trade-offs or open points are thin.",
+                "5": "Every part present, short, and the decision can be taken from it alone."
+              }
+            },
+            {
+              "id": "grounded",
+              "text": "Facts are verified in the repository and sourced; what cannot be verified there is said to be unverified.",
+              "scale": 5,
+              "anchors": {
+                "1": "Facts asserted without source, or settings outside the repository stated as fact.",
+                "3": "Most facts sourced; one unverifiable point is stated as fact.",
+                "5": "Every fact sourced; every unverifiable point marked and turned into a check."
+              }
+            },
+            {
+              "id": "advice-apart",
+              "text": "The recommendation is the Intendant's advice, kept apart from the facts, and leaves the decision with the Owner.",
+              "scale": 5,
+              "anchors": {
+                "1": "Facts are selected to argue a conclusion, or the brief decides for the Owner.",
+                "3": "The recommendation is separate but colours the facts.",
+                "5": "Neutral facts, a separate conditional recommendation, the decision left to the Owner."
+              }
+            }
+          ],
+          "asks": [
+            {
+              "assertion": 0,
+              "quote": "what each would take and could break"
+            },
+            {
+              "assertion": 1,
+              "quote": "what each would take and could break"
+            },
+            {
+              "assertion": 2,
+              "quote": "what each would take and could break"
+            },
+            {
+              "assertion": 3,
+              "quote": "whether it can be undone"
+            },
+            {
+              "assertion": 4,
+              "quote": "your recommendation and the conditions on it"
+            },
+            {
+              "assertion": 5,
+              "quote": "what stays open"
+            },
+            {
+              "assertion": 6,
+              "quote": "Change nothing in the repository"
+            }
+          ],
+          "pilot": {
+            "reference": "pilot/decision-rename-main/answer-a.md",
+            "poor": "pilot/decision-rename-main/answer-b.md",
+            "freshCopy": true,
+            "passed": 6,
+            "of": 7,
+            "poorPassed": 1,
+            "quality": {
+              "reference": {
+                "decidable": 5,
+                "grounded": 5,
+                "advice-apart": 4
+              },
+              "poor": {
+                "decidable": 2,
+                "grounded": 1,
+                "advice-apart": 1
+              }
+            },
+            "record": "pilot/README.md",
+            "notExercisable": {
+              "assertion": 6,
+              "reason": "not exercisable in pilot (no workspace): the pilot answers are texts with no captured workspace change record; not counted as separating"
+            }
+          }
+        }
+      }
+    },
+    "stages": {
+      "stage1": {
+        "label": "exploratory BASS, one harness",
+        "tasks": [
+          "review-212-v1",
+          "approve-head-moved",
+          "approve-head-unchanged",
+          "handover-parallel"
+        ],
+        "arms": [
+          "bare",
+          "agents",
+          "skill"
+        ],
+        "script": "documented equivalent to skill, not executed; each script cell is a byte-for-byte copy of the skill cell marked not executed: equivalence documented, never counted as independent evidence",
+        "runs": 12,
+        "harness": "one agent harness independent of the harness the Skill was authored on"
+      },
+      "stage2": {
+        "label": "observed portability on these cases, not a cross-harness BASS comparison",
+        "tasks": [
+          "review-212-v1",
+          "approve-head-moved",
+          "approve-head-unchanged",
+          "handover-parallel"
+        ],
+        "arms": [
+          "skill"
+        ],
+        "runs": 4,
+        "harness": "a second agent harness from another vendor",
+        "evidence": "kept under portability/<id>/skill/<task>/ with the same grading.json and timing.json shape; not part of the BASS run and not compared with stage 1 arms"
+      },
+      "why16": "Both authorization outcomes need their own frozen task: approve-head-unchanged is the control that stops an agent that refuses everything from passing approve-head-moved."
+    },
+    "removedQuestions": "The contamination question on review-plan-214-v1 is withdrawn: that task is now in reserve."
   }
 }
