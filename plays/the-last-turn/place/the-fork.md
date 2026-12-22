@@ -17,6 +17,8 @@ Water passes a white line on the intake wall and comes to a fork. The iron handl
 
 ## Holds
 
+- Uses (required) [The Governed Pool’s standing rules](../../../playmaking/opera/material/commons/place/the-governed-pool.md#holds) from [Commons](../../../playmaking/opera/material/commons/play.md). The last release through this gate is the supply. Water sent down a branch or the spill counts as spent at the fork, and the board names the entitled growers and their turns.
+
 The growers recognize timed turns posted on the board. A bell ends one scheduled turn and begins the next. Mara keeps the gate and records the actual transfers where the growers can see them. Under the local agreement, a time transfer during a release requires the consent of both turn holders and the keeper's entry. A report that water was late can be entered separately from a transfer.
 
 ## Offers
