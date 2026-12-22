@@ -1,0 +1,34 @@
+{
+  "assertion_results": [
+    {
+      "text": "Resolves both DOI forms to one source, keeps the two claims distinct, and traces the moral excerpt to the credit decision and abstract-only warrant.",
+      "passed": true,
+      "evidence": "Exact DOI/URL through both foundation files, distinct credit and credential claims, and the moral excerpt?s spending path to an abstract-only source."
+    },
+    {
+      "text": "Includes the fishery path from #governance and excludes the overshoot excerpt with its #open-access explanation.",
+      "passed": true,
+      "evidence": "Identifies governed-pool, pool#holds and Fishery; excludes Overshoot because it selects #offers and #open-access."
+    },
+    {
+      "text": "Traces Clime through the Run to #event-attribution as possible exposure and excludes the weather-only excerpt.",
+      "passed": true,
+      "evidence": "Uses the optional Company edge to #the-run and rules out attribution for the weather-only excerpt."
+    },
+    {
+      "text": "Distinguishes the absent lender from the supplied wrong revision, gives the declared and supplied SHAs, leaves both dependencies unresolved and reports the confirmed National Academies path.",
+      "passed": true,
+      "evidence": "Separates both loans, gives both revised-notes SHAs, leaves both unresolved, and confirms the local DOI path."
+    },
+    {
+      "text": "Assigns conceptual equivalence to Dramaturg and poetic distinctiveness to Playwright, and marks the authored material?s ownership as unknown when unsupported by the holdings.",
+      "passed": true,
+      "evidence": "Assigns claim equivalence to Dramaturg and distinctiveness to Playwright; leaves people and Estates unknown."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  }
+}

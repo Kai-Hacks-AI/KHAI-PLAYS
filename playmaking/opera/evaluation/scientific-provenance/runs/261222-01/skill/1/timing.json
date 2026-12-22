@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-22T08:50:16.384Z",
+  "completed_at": "2026-12-22T08:51:48.178Z",
+  "seconds": 91.794,
+  "tokens": {
+    "input_tokens": 84494,
+    "cached_input_tokens": 75414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2233,
+    "reasoning_output_tokens": 7
+  },
+  "source": "Codex CLI dispatch ledger and turn.completed event"
+}

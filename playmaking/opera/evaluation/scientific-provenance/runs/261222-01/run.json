@@ -1,0 +1,173 @@
+{
+  "definition": {
+    "guid": "5ebfdb13-f8f5-4db4-bf76-c2b52eb82514",
+    "digest": "sha512-dAQtauNqEpF2rCP1pX8QjoXB0r2FyxtyBU8MG1GqRJ8csWvBI08mzdGAYgxQd1L4anmfHVQ78WeXO5xTnfFf6w==",
+    "revision": "7965268643ea3aeaedde4c75119f273ab98de1bc"
+  },
+  "digests": {
+    "holdings": "sha256:2b03707f17c0a5128c8e183d63450e2f4878e8e0baab37b3eba125882e6ca5b1",
+    "skills": "sha256:0353e80c048a7c377e0f68e43c741ac0ecb328c7b3174ac555ecdbc86d21d317",
+    "scripts": "sha256:26f74b46bd63a8a106c994eb2d0af16787a7f83a5e4fd6896c195e4fad175220",
+    "agents": "sha256:e2f4a1317343849dc9d9f5935063321e5afec4a8a4e56186bf970d8842ac8d4b",
+    "protocol": "sha256:bf1289182eddd48004bdfa2d6f2ba037b63174cb53f95aa5e6f3937e2cd94028",
+    "reference": "sha256:a3ebc7d6b73507e26e467c285e05b4a2cd00fa9e6475b1c329218ea49f2fe498",
+    "poor": "sha256:a512bd27da6f4847c256cb5cea6eaf952d9a40d0507a55a1140240b42a90ec09"
+  },
+  "complete": true,
+  "implementation_revision": "7965268643ea3aeaedde4c75119f273ab98de1bc",
+  "environment": {
+    "os": "Windows",
+    "codex_cli": "0.179.0",
+    "model_requested": "gpt-6.3-astra",
+    "reasoning_effort": "medium",
+    "backend_revision": "unknown",
+    "node": "24.20.0",
+    "git": "2.55.0.windows.5",
+    "sandbox": "MXC",
+    "network_for_commands": "disabled",
+    "holdings_commit": "2efbf3364bce28ba015a7c4de25c30e1763de43c",
+    "lender_commit": "593c0001a2c87682e1c217c3d361b474f3038270",
+    "commission": "sha256:3b496a660ee9d0145a91aeee2506f0e666cbaf1ea1b8760aef3af53a95651ec7"
+  },
+  "preflight": {
+    "bare": {
+      "head": "2efbf3364bce28ba015a7c4de25c30e1763de43c",
+      "node": "v24.20.0",
+      "canary": false,
+      "sibling": false,
+      "framing": false,
+      "skill": false,
+      "script": false,
+      "credentialsPresent": false
+    },
+    "agents": {
+      "head": "2efbf3364bce28ba015a7c4de25c30e1763de43c",
+      "node": "v24.20.0",
+      "canary": false,
+      "sibling": false,
+      "framing": true,
+      "skill": false,
+      "script": false,
+      "credentialsPresent": false
+    },
+    "skill": {
+      "head": "2efbf3364bce28ba015a7c4de25c30e1763de43c",
+      "node": "v24.20.0",
+      "canary": false,
+      "sibling": false,
+      "framing": true,
+      "skill": true,
+      "script": false,
+      "credentialsPresent": false
+    },
+    "script": {
+      "head": "2efbf3364bce28ba015a7c4de25c30e1763de43c",
+      "node": "v24.20.0",
+      "canary": false,
+      "sibling": false,
+      "framing": true,
+      "skill": true,
+      "script": true,
+      "credentialsPresent": false
+    }
+  },
+  "fixture_validation": {
+    "rootRevision": "2efbf3364bce28ba015a7c4de25c30e1763de43c",
+    "lenderRevision": "593c0001a2c87682e1c217c3d361b474f3038270",
+    "diagnostics": [
+      {
+        "code": "lender-revision-mismatch",
+        "location": "playmaking/opera/material/sourcebook.md",
+        "field": "encodings[5]",
+        "target": "lender:revised-notes/playmaking/opera/foundations/attribution.md#threshold",
+        "expectedRevision": "2222222222222222222222222222222222222222",
+        "suppliedRevision": "593c0001a2c87682e1c217c3d361b474f3038270",
+        "message": "Supplied lender revision differs from the borrowing work’s declaration."
+      }
+    ],
+    "gaps": [
+      {
+        "code": "unavailable-lender",
+        "location": "playmaking/opera/material/sourcebook.md",
+        "field": "encodings[4]",
+        "target": "lender:field-notes/attribution.md#threshold",
+        "message": "Supply the declared lender revision."
+      }
+    ]
+  },
+  "assessor_facts": {
+    "source": "2efbf3364bce28ba015a7c4de25c30e1763de43c",
+    "moral": {
+      "exactCitations": 2,
+      "separateClaims": 2,
+      "applied": "credit-in-context"
+    },
+    "commons": {
+      "affected": "fishery.md#company",
+      "excluded": "overshoot.md#company",
+      "separateBasis": "open-access"
+    },
+    "clime": {
+      "exposure": "optional",
+      "confirmedPublication": "doi:10.17226/21852",
+      "weatherOnly": false,
+      "notResolved": [
+        "claim:lender:field-notes/attribution.md#threshold",
+        "unresolved:claim:lender:revised-notes/playmaking/opera/foundations/attribution.md#threshold"
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "lender-revision-mismatch",
+        "location": "playmaking/opera/material/sourcebook.md",
+        "field": "encodings[5]",
+        "target": "lender:revised-notes/playmaking/opera/foundations/attribution.md#threshold",
+        "expectedRevision": "2222222222222222222222222222222222222222",
+        "suppliedRevision": "593c0001a2c87682e1c217c3d361b474f3038270",
+        "message": "Supplied lender revision differs from the borrowing work’s declaration."
+      }
+    ],
+    "gaps": [
+      {
+        "code": "unavailable-lender",
+        "location": "playmaking/opera/material/sourcebook.md",
+        "field": "encodings[4]",
+        "target": "lender:field-notes/attribution.md#threshold",
+        "message": "Supply the declared lender revision."
+      }
+    ]
+  },
+  "cells": [
+    {
+      "arm": "bare",
+      "thread": "01a29cef-d36a-7662-9dec-b7fd83209258",
+      "response_sha256": "ccbc9b1bdf1ba2d7638534bbf83d3b63613f8e81967962a3cffb8b9d512a52f5",
+      "tool_commands": 2
+    },
+    {
+      "arm": "agents",
+      "thread": "01a29cf0-b5ea-7f43-bb4f-e0800fdd65f4",
+      "response_sha256": "99d4796c4bf8a41a96d8524cff53182cd78bba72006ec0db81ee0e7bb41f409a",
+      "tool_commands": 3
+    },
+    {
+      "arm": "skill",
+      "thread": "01a29cf1-b9be-7f40-b224-68fd3c89d90c",
+      "response_sha256": "87fff925c3a0b0dc2daa814cf5dc36624de9a89311c0c6d1cfc90878c8f94927",
+      "tool_commands": 5
+    },
+    {
+      "arm": "script",
+      "thread": "01a29cf3-204c-7123-8342-3aefa9f89418",
+      "response_sha256": "d86486a6da18f9ae586980d44c1680514b0910f2cd4465430ec89d0ecf3e2660",
+      "tool_commands": 6
+    }
+  ],
+  "startup_rejection": {
+    "requested_model": "gpt-5.4",
+    "thread": "01a29cee-d2e6-7110-9a8d-94b1d533f47c",
+    "started": "2026-12-22T08:47:06.261Z",
+    "finished": "2026-12-22T08:47:12.183Z",
+    "reason": "Provider rejected the unsupported model before tool use or an audit response. Excluded from the four executed arms."
+  }
+}
