@@ -148,7 +148,7 @@ Recorded on 2026-12-22. The routes were activated by #152 at `main` `4fd0399`. *
 | Independent approval | ChBrain was the last pusher on each Opening: the Sync merges #161 and #165 restored it without adding content (see the #160 note) | passed |
 | Collectors retire after Opening | GitHub deleted both commission collectors when their Openings merged. The unused, empty `repertoire/playmaking.opera/window-map` was verified to have its tip on `main` and no PR, then deleted. | passed |
 
-Every probe PR was closed unmerged, and its probe collectors and branches were deleted. A third commission, `repertoire/playmaking.opera/window-map-participating`, was established by its own track and is protected by the same rules.
+Every probe PR was closed unmerged, and its probe collectors and branches were deleted. Two further commission collectors were established by their own tracks and are protected by the same rules: `repertoire/playmaking.opera/window-map-participating` and `repertoire/playmaking.opera/scientific-provenance-implementation`.
 
 ## Migration
 
