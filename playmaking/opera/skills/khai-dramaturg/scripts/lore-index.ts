@@ -1,0 +1,382 @@
+import { posix } from 'node:path';
+import GithubSlugger from 'github-slugger';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import type { Nodes } from 'mdast';
+import { parseDocument } from 'yaml';
+import { bibliography, fields, list, normalizeText, orcid, publicationKey, record, requiredText } from './lore-identity.ts';
+import { defaultScope, readSnapshot, type Document, type Snapshot } from './lore-snapshot.ts';
+
+type Declaration = { location: string; field: string };
+type Diagnostic = Declaration & { code: string; message: string; target?: string };
+type Edge = { from: string; to: string; kind: string; location: string };
+type Heading = { fragment: string; parents: string[]; depth: number };
+type Use = { section: string; optional: boolean; url: string; location: string };
+type Parsed = Document & { address: string; headings: Heading[]; uses: Use[]; metadata: unknown };
+type Author = { name: string; key?: string };
+type Citation = Declaration & { key: string; fallback: string; title: string; year: number; authors: Author[] };
+
+function compare(left: string, right: string) {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function ordered<T>(items: Iterable<T>, key: (item: T) => string) {
+  return Array.from(items).sort((a, b) => compare(key(a), key(b)));
+}
+
+function textOf(node: Nodes): string {
+  if ('value' in node) return node.value;
+  if ('alt' in node) return node.alt ?? '';
+  return 'children' in node ? node.children.map(textOf).join('') : '';
+}
+
+function namespace(scope: string) {
+  return scope ? `lender:${scope}/` : '';
+}
+
+function parseMarkdown(doc: Document): Parsed {
+  const { text } = doc;
+  const address = namespace(doc.scope) + doc.path;
+  const frontmatter = /^(?:\uFEFF)?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m.exec(text);
+  const header = frontmatter?.index === 0 ? frontmatter[0] : '';
+  const metadata = header ? frontmatter![1] : undefined;
+  const body = text.slice(header.length);
+  const lineOffset = header.split('\n').length - 1;
+  const headings: Heading[] = [];
+  const uses: Use[] = [];
+  const ancestors: Heading[] = [];
+  const slugger = new GithubSlugger();
+  for (const node of fromMarkdown(body).children) {
+    if (node.type === 'heading') {
+      while (ancestors.length && ancestors.at(-1)!.depth >= node.depth) ancestors.pop();
+      const heading = {
+        fragment: slugger.slug(textOf(node)), parents: ancestors.map(parent => parent.fragment), depth: node.depth,
+      };
+      headings.push(heading);
+      ancestors.push(heading);
+    }
+    if (node.type !== 'list' || node.ordered) continue;
+    for (const item of node.children) {
+      const paragraph = item.children[0];
+      if (paragraph?.type !== 'paragraph') continue;
+      const start = /^Uses \((required|optional)\)(?:\s|$)/.exec(textOf(paragraph));
+      if (!start) continue;
+      const leading = paragraph.children[0];
+      const target = paragraph.children[1];
+      uses.push({
+        section: ancestors.at(-1)?.fragment ?? '',
+        optional: start[1] === 'optional',
+        url: leading.type === 'text' && /^Uses \((required|optional)\)\s+$/.test(leading.value)
+          && target?.type === 'link' ? target.url : '',
+        location: `${address}:${lineOffset + (item.position?.start.line ?? 1)}`,
+      });
+    }
+  }
+  return { ...doc, address, headings, uses, metadata };
+}
+
+function targetAddress(doc: Parsed, value: string, relative: boolean): string {
+  const source = /^lender:([a-z0-9]+(?:-[a-z0-9]+)*)\/(.+)$/.exec(value);
+  if (!source && /^[a-z][a-z0-9+.-]*:/i.test(value)) throw new Error('expected a repository address');
+  const [rawPath, rawFragment, ...rest] = (source?.[2] ?? value).split('#');
+  if (rest.length || rawPath.includes('?')) throw new Error('invalid path or fragment');
+  const path = relative ? decodeURIComponent(rawPath) : rawPath;
+  const fragment = rawFragment === undefined ? undefined : decodeURIComponent(rawFragment);
+  if (fragment === '' || fragment?.includes('#') || /[\\\u0000-\u001f]/u.test(path) || path.startsWith('/')) {
+    throw new Error('invalid path or fragment');
+  }
+  let resolved = path;
+  if (relative && !source) resolved = path ? posix.normalize(posix.join(posix.dirname(doc.path), path)) : doc.path;
+  if (!resolved.endsWith('.md') || resolved.split('/').some(part => !part || part === '..' || part === '.')) {
+    throw new Error('target escapes the repository or does not name Markdown');
+  }
+  return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
+}
+
+function compatible(left: Citation, right: Citation): boolean {
+  return left.year === right.year && normalizeText(left.title) === normalizeText(right.title)
+    && left.authors.length === right.authors.length
+    && left.authors.every((author, index) => {
+      const other = right.authors[index];
+      return author.key && other.key ? author.key === other.key
+        : normalizeText(author.name) === normalizeText(other.name);
+    });
+}
+
+function localSlug(value: unknown): string {
+  const slug = requiredText(value);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('expected a lowercase kebab-case ID');
+  return slug;
+}
+
+export function buildIndex(snapshots: Snapshot[]) {
+  const diagnostics: Diagnostic[] = [];
+  const gaps: Diagnostic[] = [];
+  const documents = new Map<string, Parsed>();
+  const nodes = new Set<string>();
+  const edges: Edge[] = [];
+  const citations = new Map<string, Citation[]>();
+  const researchers: (Declaration & { key: string; name: string })[] = [];
+  const unresolvedSnapshots = new Set<string>();
+  const claims = new Set<string>();
+  const claimedEdges: (Declaration & { from: string; target: string; kind: 'evidence' | 'basis' | 'depends-on' })[] = [];
+  const declaredUses = new Map<string, Set<string>>();
+  function edge(from: string, to: string, kind: string, location: string) {
+    edges.push({ from, to, kind, location });
+  }
+
+  function attempt(location: string, field: string, evaluate: () => void) {
+    try { evaluate(); } catch (error) {
+      diagnostics.push({ code: 'invalid-declaration', location, field, message: (error as Error).message });
+    }
+  }
+
+  for (const snapshot of snapshots) {
+    try {
+      for (const document of readSnapshot(snapshot).map(parseMarkdown)) documents.set(document.address, document);
+    } catch (error) {
+      if (!snapshot.name) throw error;
+      unresolvedSnapshots.add(snapshot.name);
+      gaps.push({ code: 'unavailable-lender', location: namespace(snapshot.name), field: 'snapshot',
+        message: 'Cannot read the supplied lender snapshot.', target: snapshot.revision });
+    }
+  }
+
+  function missing(location: string, field: string, target: string) {
+    const lender = /^lender:([^/]+)\//.exec(target)?.[1];
+    if (lender && (!snapshots.some(snapshot => snapshot.name === lender) || unresolvedSnapshots.has(lender))) {
+      gaps.push({ code: 'unavailable-lender', location, field, target, message: 'Supply the declared lender revision.' });
+    } else {
+      diagnostics.push({ code: 'missing-target', location, field, target, message: 'Target is absent from the indexed scope.' });
+    }
+  }
+
+  for (const doc of documents.values()) {
+    const file = 'authored:' + doc.address;
+    nodes.add(file);
+    for (const heading of doc.headings) {
+      nodes.add(file + '#' + heading.fragment);
+      edge(file, file + '#' + heading.fragment, 'section', doc.address);
+    }
+  }
+
+  for (const doc of documents.values()) {
+    const { address } = doc;
+    for (const use of doc.uses) attempt(use.location, 'Uses', () => {
+      if (!use.url) throw new Error('expected one direct Markdown link immediately after the Uses label');
+      const target = targetAddress(doc, use.url, true);
+      const from = 'authored:' + address + (use.section ? '#' + use.section : '');
+      const to = 'authored:' + target;
+      if (!nodes.has(to)) missing(use.location, 'Uses', target);
+      const kind = use.optional ? 'uses-optional' : 'uses-required';
+      const selection = JSON.stringify([from, to]);
+      const kinds = declaredUses.get(selection) ?? new Set<string>();
+      if (kinds.size && !kinds.has(kind)) {
+        diagnostics.push({ code: 'conflicting-use', location: use.location, field: 'Uses', target,
+          message: 'The same selection is both required and optional.' });
+      }
+      kinds.add(kind);
+      declaredUses.set(selection, kinds);
+      edge(from, to, kind, use.location);
+      if (!use.section) {
+        for (const heading of doc.headings) edge(from + '#' + heading.fragment, to, kind, use.location);
+      }
+    });
+
+    const header = doc.metadata;
+    const loreHeadings = ['line-of-work', 'origin', 'restrictions', 'encoding'];
+    const isSourcebook = /(^|\/)sourcebook(?:-[^/]+)?\.md$/i.test(doc.path)
+      || loreHeadings.every(fragment => doc.headings.some(heading => heading.fragment === fragment));
+    const yaml = typeof header === 'string' ? parseDocument(header, { uniqueKeys: true }) : undefined;
+    if (!yaml?.has('lore') && (typeof header !== 'string' || !/(?:^|[{,])\s*['"]?lore['"]?\s*:/m.test(header))) {
+      if (isSourcebook) gaps.push({ code: 'legacy-lore', location: address, field: 'lore',
+        message: 'Sourcebook has no LORE metadata declaration.' });
+      continue;
+    }
+    attempt(address, 'frontmatter', () => {
+      if (!yaml) throw new Error('expected YAML frontmatter');
+      if (yaml.errors.length) throw new Error(yaml.errors[0].message);
+      const metadata = record(yaml.toJS({ maxAliasCount: 0 }));
+      fields(metadata, ['lore', 'researchers', 'publications', 'claims', 'encodings']);
+      if (metadata.lore !== 1) throw new Error('expected lore: 1');
+      let prior = -1;
+      for (const fragment of loreHeadings) {
+        const index = doc.headings.findIndex(heading => heading.fragment === fragment);
+        if (index <= prior || index < 0) throw new Error('expected Line of Work, Origin, Restrictions and Encoding in order');
+        prior = index;
+      }
+      const ownResearchers = new Map<string, string>();
+      const ownPublications = new Set<string>();
+      const ownDecisions = new Set<string>();
+      function entries(key: string, visit: (entry: Record<string, unknown>, field: string) => void) {
+        if (!(key in metadata)) return;
+        attempt(address, key, () => list(metadata[key]).forEach((value, index) => {
+          const field = `${key}[${index}]`;
+          attempt(address, field, () => visit(record(value), field));
+        }));
+      }
+      entries('researchers', (entry, field) => {
+        fields(entry, ['orcid', 'name']);
+        const key = orcid(requiredText(entry.orcid));
+        const name = requiredText(entry.name);
+        if (ownResearchers.has(key)) throw new Error(`duplicate researcher ${key}`);
+        ownResearchers.set(key, name);
+        researchers.push({ key, name, location: address, field });
+        nodes.add('researcher:' + key);
+      });
+      entries('publications', (entry, field) => {
+        fields(entry, ['id', 'title', 'year', 'authors']);
+        const title = requiredText(entry.title);
+        const authors = list(entry.authors).map(value => {
+          const author = record(value);
+          fields(author, ['name', 'researcher']);
+          if ('name' in author && !('researcher' in author)) return { name: requiredText(author.name) };
+          if ('name' in author) throw new Error('use either name or researcher in an author credit');
+          const key = orcid(requiredText(author.researcher));
+          const name = ownResearchers.get(key);
+          if (!name) throw new Error(`missing local researcher ${key}`);
+          return { name, key };
+        });
+        const fallback = bibliography(authors.map(author => author.name), title, entry.year);
+        const key = 'id' in entry ? publicationKey(requiredText(entry.id)) : fallback;
+        if ('id' in entry && key.startsWith('bib:')) throw new Error('omit id to derive a bibliographic fallback');
+        if (ownPublications.has(key)) throw new Error(`duplicate publication declaration ${key}`);
+        ownPublications.add(key);
+        const citation = { key, fallback, title, year: entry.year as number, authors, location: address, field };
+        const group = citations.get(key) ?? [];
+        group.push(citation);
+        citations.set(key, group);
+        nodes.add('publication:' + key);
+        authors.forEach((author: Author, index) => {
+          const credit = `credit:${JSON.stringify([key, index + 1])}`;
+          nodes.add('researcher:' + credit);
+          researchers.push({ key: credit, name: author.name, location: address, field: `${field}.authors[${index}]` });
+          edge('publication:' + key, 'researcher:' + credit, 'author-credit', address);
+          if (author.key) edge('researcher:' + credit, 'researcher:' + author.key, 'verified-researcher', address);
+        });
+      });
+      function headingFor(slug: string, chapter: string) {
+        if (!doc.headings.some(heading => heading.fragment === slug && heading.parents.includes(chapter))) {
+          throw new Error(`missing #${slug} under ${chapter}`);
+        }
+      }
+      entries('claims', (entry, field) => {
+        fields(entry, ['id', 'evidence', 'depends_on']);
+        const slug = localSlug(entry.id);
+        headingFor(slug, 'restrictions');
+        const from = 'claim:' + address + '#' + slug;
+        if (claims.has(from)) throw new Error(`duplicate claim ID ${slug}`);
+        const evidence = list(entry.evidence).map(value => publicationKey(requiredText(value)));
+        const upstream = ('depends_on' in entry ? list(entry.depends_on) : []).map(value => targetAddress(doc, requiredText(value), false));
+        if (!evidence.length && !upstream.length) throw new Error('declare evidence or upstream claims');
+        claims.add(from);
+        nodes.add(from);
+        for (const target of evidence) claimedEdges.push({ from, target, kind: 'evidence', field, location: address });
+        for (const target of upstream) claimedEdges.push({ from, target, kind: 'depends-on', field, location: address });
+      });
+      entries('encodings', (entry, field) => {
+        fields(entry, ['id', 'target', 'basis']);
+        const slug = localSlug(entry.id);
+        headingFor(slug, 'encoding');
+        if (ownDecisions.has(slug)) throw new Error(`duplicate Encoding ID ${slug}`);
+        const target = targetAddress(doc, requiredText(entry.target), false);
+        const basis = list(entry.basis).map(value => targetAddress(doc, requiredText(value), false));
+        if (!basis.length) throw new Error('declare at least one basis claim');
+        ownDecisions.add(slug);
+        const decision = 'decision:' + address + '#' + slug;
+        nodes.add(decision);
+        const authored = 'authored:' + target;
+        if (!nodes.has(authored)) missing(address, field, target);
+        edge(authored, decision, 'encoding', address);
+        if (nodes.has(authored) && !target.includes('#')) {
+          for (const heading of documents.get(target)!.headings) {
+            edge(authored + '#' + heading.fragment, decision, 'encoding', address);
+          }
+        }
+        for (const claim of basis) claimedEdges.push({ from: decision, target: claim, kind: 'basis', field, location: address });
+      });
+    });
+  }
+
+  const ambiguous = new Set<string>();
+  for (const [key, group] of citations) {
+    if (group.length > 1 && (key.startsWith('bib:') ||
+        group.some(citation => group.some(other => !compatible(citation, other))))) {
+      ambiguous.add(key);
+      for (const { location, field } of group) diagnostics.push({
+        code: 'ambiguous-publication', location, field, target: key,
+        message: 'Resolve conflicting identity or repeated unverified bibliography before relying on this key.',
+      });
+    }
+  }
+  for (const { from, target, kind, location, field } of claimedEdges) {
+    const to = (kind === 'evidence' ? 'publication:' : 'claim:') + target;
+    if (!nodes.has(to)) missing(location, field, target);
+    if (kind === 'evidence' && ambiguous.has(target)) diagnostics.push({
+      code: 'ambiguous-reference', location, field, target, message: 'Publication key has ambiguous declarations.',
+    });
+    edge(from, to, kind, location);
+  }
+  for (const [code, kinds] of [
+    ['required-use-cycle', ['section', 'uses-required']],
+    ['claim-cycle', ['depends-on']],
+  ] as const) {
+    for (const cycle of cycles(edges.filter(edge => (kinds as readonly string[]).includes(edge.kind)))) {
+      diagnostics.push({ code, location: cycle.location, field: cycle.kind,
+        target: cycle.to, message: `Cycle reaches ${cycle.to} from ${cycle.from}.` });
+    }
+  }
+  const unique = <T>(items: T[]) => ordered(new Map(items.map(item => [JSON.stringify(item), item])).values(), JSON.stringify);
+  return {
+    version: 1,
+    snapshots: ordered(snapshots.map(({ name, revision, scope }) => ({
+      name, revision, scope: scope.length ? scope : defaultScope, defaultScope: !scope.length,
+    })), snapshot => snapshot.name),
+    documents: ordered(documents.keys(), address => address),
+    nodes: ordered(nodes, node => node),
+    edges: unique(edges),
+    publications: unique(Array.from(citations.values()).flat()),
+    researchers: unique(researchers),
+    diagnostics: unique(diagnostics),
+    gaps: unique(gaps),
+  };
+}
+
+function cycles(edges: Edge[]): Edge[] {
+  const outgoing = groupEdges(edges, 'from');
+  const active = new Set<string>();
+  const finished = new Set<string>();
+  const found: Edge[] = [];
+  for (const start of ordered(outgoing.keys(), key => key)) {
+    if (finished.has(start)) continue;
+    active.add(start);
+    const pending = [{ node: start, remaining: (outgoing.get(start) ?? [])[Symbol.iterator]() }];
+    while (pending.length) {
+      const frame = pending.at(-1)!;
+      const next = frame.remaining.next();
+      if (next.done) {
+        active.delete(frame.node);
+        finished.add(frame.node);
+        pending.pop();
+      } else if (active.has(next.value.to)) {
+        found.push(next.value);
+      } else if (!finished.has(next.value.to)) {
+        active.add(next.value.to);
+        pending.push({ node: next.value.to, remaining: (outgoing.get(next.value.to) ?? [])[Symbol.iterator]() });
+      }
+    }
+  }
+  return found;
+}
+
+export function groupEdges(edges: Edge[], direction: 'from' | 'to') {
+  const result = new Map<string, Edge[]>();
+  for (const edge of edges) {
+    const key = edge[direction];
+    let matches = result.get(key);
+    if (!matches) result.set(key, matches = []);
+    matches.push(edge);
+  }
+  return result;
+}
+
+export type Index = ReturnType<typeof buildIndex>;
