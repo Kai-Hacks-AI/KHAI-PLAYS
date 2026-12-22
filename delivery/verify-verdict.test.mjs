@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { verifyVerdict } from './verify-verdict.mjs';
+import { ghArgs, verifyVerdict } from './verify-verdict.mjs';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/verdict-api.json', import.meta.url), 'utf8'));
 const pr = 'repos/{owner}/{repo}/pulls/42';
@@ -59,3 +59,9 @@ for (const [description, edit, reason] of [
     assert.throws(() => verifyVerdict('42', replay(edit)), reason);
   });
 }
+
+test('job logs are fetched with escape sequences allowed; JSON calls are not', () => {
+  assert.ok(ghArgs('repos/o/r/actions/jobs/1/logs', 'text').includes('--allow-escape-sequences'));
+  assert.ok(!ghArgs('repos/o/r/pulls/1').includes('--allow-escape-sequences'));
+  assert.deepEqual(ghArgs('x', 'text').slice(0, 5), ['api', '--hostname', 'github.com', '--method', 'GET']);
+});

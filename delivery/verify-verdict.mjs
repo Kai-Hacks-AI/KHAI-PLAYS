@@ -12,10 +12,18 @@ function requireEvidence(condition, reason) {
   if (!condition) throw new Error(reason);
 }
 
-function ghApi(endpoint, format = 'json') {
+export function ghArgs(endpoint, format = 'json') {
   const args = ['api', '--hostname', 'github.com', '--method', 'GET'];
   if (format === 'pages') args.push('--paginate', '--slurp');
+  // Job logs carry ANSI colour codes; gh refuses to emit them without this flag. The text goes to this
+  // process, never to a terminal, and is only matched against expected lines (R0 demonstration, PR #229).
+  if (format === 'text') args.push('--allow-escape-sequences');
   args.push(endpoint);
+  return args;
+}
+
+function ghApi(endpoint, format = 'json') {
+  const args = ghArgs(endpoint, format);
   const body = execFileSync('gh', args, { encoding: 'utf8', timeout: 60000, maxBuffer: 32 * 1024 * 1024 });
   return format === 'text' ? body : JSON.parse(body);
 }
