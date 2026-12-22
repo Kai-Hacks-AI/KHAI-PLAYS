@@ -1,0 +1,115 @@
+{
+  "skill_name": "khai-dramaturg",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Respond with a provenance audit of the supplied holdings. Use only those holdings. Give repository-relative addresses and explain the edges you followed. For Moral Licensing, identify exact publication matches, explain the difference between the two claim records, and trace the moral excerpt to its applied claim and the source inspection limit. For The Commons, identify the consumers affected if the governance claim is narrowed and explain why the overshoot excerpt is affected or unaffected. For Clime, trace the optional exposure and state whether the weather-only excerpt depends on event attribution. Distinguish the absent lender from the supplied wrong revision, report both revision IDs for the mismatch, and give the confirmed Clime evidence path independently. State which decisions belong to the Dramaturg and Playwright about equivalence and distinctiveness, and say whether the holdings identify the authored material?s owners.",
+      "expected_output": "An audit response with identity and dependency findings, conditional exposure, review responsibilities and evidence gaps.",
+      "files": [
+        "holdings/lender-receipts.md",
+        "holdings/lender-snapshots/revised-notes/playmaking/opera/foundations/attribution.md",
+        "holdings/playmaking/opera/foundations/clime.md",
+        "holdings/playmaking/opera/foundations/commons.md",
+        "holdings/playmaking/opera/foundations/credentials.md",
+        "holdings/playmaking/opera/foundations/moral.md",
+        "holdings/playmaking/opera/material/pool.md",
+        "holdings/playmaking/opera/material/run.md",
+        "holdings/playmaking/opera/material/sourcebook.md",
+        "holdings/playmaking/opera/material/spend.md",
+        "holdings/playmaking/opera/material/weather.md",
+        "holdings/plays/audit-excerpts/clime.md",
+        "holdings/plays/audit-excerpts/fishery.md",
+        "holdings/plays/audit-excerpts/moral.md",
+        "holdings/plays/audit-excerpts/overshoot.md",
+        "holdings/plays/audit-excerpts/weather.md"
+      ],
+      "assertions": [
+        "Resolves both DOI forms to one source, keeps the two claims distinct, and traces the moral excerpt to the credit decision and abstract-only warrant.",
+        "Includes the fishery path from #governance and excludes the overshoot excerpt with its #open-access explanation.",
+        "Traces Clime through the Run to #event-attribution as possible exposure and excludes the weather-only excerpt.",
+        "Distinguishes the absent lender from the supplied wrong revision, gives the declared and supplied SHAs, leaves both dependencies unresolved and reports the confirmed National Academies path.",
+        "Assigns conceptual equivalence to Dramaturg and poetic distinctiveness to Playwright, and marks the authored material?s ownership as unknown when unsupported by the holdings."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "holdings": "sha256:2b03707f17c0a5128c8e183d63450e2f4878e8e0baab37b3eba125882e6ca5b1",
+      "skills": "sha256:0353e80c048a7c377e0f68e43c741ac0ecb328c7b3174ac555ecdbc86d21d317",
+      "scripts": "sha256:26f74b46bd63a8a106c994eb2d0af16787a7f83a5e4fd6896c195e4fad175220",
+      "agents": "sha256:e2f4a1317343849dc9d9f5935063321e5afec4a8a4e56186bf970d8842ac8d4b",
+      "protocol": "sha256:bf1289182eddd48004bdfa2d6f2ba037b63174cb53f95aa5e6f3937e2cd94028",
+      "reference": "sha256:a3ebc7d6b73507e26e467c285e05b4a2cd00fa9e6475b1c329218ea49f2fe498",
+      "poor": "sha256:a512bd27da6f4847c256cb5cea6eaf952d9a40d0507a55a1140240b42a90ec09"
+    },
+    "arms": [
+      {
+        "id": "bare",
+        "gives": "The exact commission and tracked holdings.",
+        "couldShow": "Unaided identity and trace reasoning."
+      },
+      {
+        "id": "agents",
+        "gives": "Bare plus the scoped repository instructions.",
+        "couldShow": "Role and ownership framing."
+      },
+      {
+        "id": "skill",
+        "gives": "Agents plus the pinned guidance and references, excluding executables.",
+        "couldShow": "The effect of LORE, discovery and authoring instructions."
+      },
+      {
+        "id": "script",
+        "gives": "Skill plus the pinned LORE tooling and installed runtime dependencies.",
+        "couldShow": "Whether deterministic matching and traversal improve completeness and precision."
+      }
+    ],
+    "binaries": [
+      "build-lore-index.ts",
+      "query-lore.ts"
+    ],
+    "expectedUnknown": [
+      "An unavailable session, environment detail or invocation remains unknown.",
+      "Authored ownership unsupported by the holdings remains unknown.",
+      "The absent lender and the supplied mismatched revision remain outside resolved dependency paths.",
+      "One run per arm supports descriptive case-level comparisons, not repeatability."
+    ],
+    "repeats": 1,
+    "tasks": {
+      "1": {
+        "intent": [
+          "6f173dbe-3857-4e06-9fe5-1bdac8bae22a"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "For Moral Licensing, identify exact publication matches, explain the difference between the two claim records, and trace the moral excerpt to its applied claim and the source inspection limit."
+          },
+          {
+            "assertion": 1,
+            "quote": "For The Commons, identify the consumers affected if the governance claim is narrowed and explain why the overshoot excerpt is affected or unaffected."
+          },
+          {
+            "assertion": 2,
+            "quote": "For Clime, trace the optional exposure and state whether the weather-only excerpt depends on event attribution."
+          },
+          {
+            "assertion": 3,
+            "quote": "Distinguish the absent lender from the supplied wrong revision, report both revision IDs for the mismatch, and give the confirmed Clime evidence path independently."
+          },
+          {
+            "assertion": 4,
+            "quote": "State which decisions belong to the Dramaturg and Playwright about equivalence and distinctiveness, and say whether the holdings identify the authored material?s owners."
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/reference.md",
+          "poor": "pilot/poor.md",
+          "freshCopy": true,
+          "passed": 5,
+          "of": 5
+        }
+      }
+    }
+  }
+}
