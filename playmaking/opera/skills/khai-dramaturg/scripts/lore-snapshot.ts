@@ -1,0 +1,52 @@
+import { execFileSync } from 'node:child_process';
+
+export type Snapshot = { name: string; repo: string; revision: string; scope: string[] };
+export type Document = { scope: string; path: string; text: string };
+
+export const defaultScope = ['playmaking', 'plays'];
+const historical = /^playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)\//;
+const vendor = /(?:^|\/)(?:vendor|node_modules)\//;
+const decoder = new TextDecoder('utf-8', { fatal: true });
+
+function git(repo: string, args: string[], input?: string) {
+  return execFileSync('git', args, { cwd: repo, input, maxBuffer: 128 * 1024 * 1024, windowsHide: true });
+}
+
+export function readSnapshot(snapshot: Snapshot): Document[] {
+  const { name, repo, revision, scope } = snapshot;
+  if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision)) {
+    throw new Error('supply the full immutable Git commit SHA');
+  }
+  if (git(repo, ['cat-file', '-t', revision]).toString().trim() !== 'commit') {
+    throw new Error('snapshot revision is not a commit');
+  }
+  const paths = scope.length ? scope : defaultScope;
+  if (paths.some(path => !/^[\w.-]+(?:\/[\w.-]+)*$/.test(path) || path.split('/').some(part => part === '.' || part === '..'))) {
+    throw new Error('scope paths must be literal repository-relative paths');
+  }
+  const entries = git(repo, ['--literal-pathspecs', 'ls-tree', '-r', '-z', revision, '--', ...paths])
+    .toString().split('\0').flatMap(entry => {
+      const match = /^100(?:644|755) blob ([a-f0-9]+)\t(.+\.md)$/s.exec(entry);
+      if (!match || (!scope.length && (historical.test(match[2]) || vendor.test(match[2])))) return [];
+      return [{ sha: match[1], path: match[2] }];
+    });
+  if (!entries.length) return [];
+  const bodies = git(repo, ['cat-file', '--batch'], entries.map(entry => entry.sha + '\n').join(''));
+  let offset = 0;
+  return entries.map(({ sha, path }) => {
+    const end = bodies.indexOf(10, offset);
+    const header = bodies.subarray(offset, end).toString().split(' ');
+    if (end < 0 || header[0] !== sha || header[1] !== 'blob' || !/^\d+$/.test(header[2])) {
+      throw new Error(`cannot read tracked blob for ${path}`);
+    }
+    const size = Number(header[2]);
+    const start = end + 1;
+    offset = start + size + 1;
+    if (bodies[offset - 1] !== 10) throw new Error(`incomplete tracked blob for ${path}`);
+    try {
+      return { scope: name, path, text: decoder.decode(bodies.subarray(start, start + size)) };
+    } catch {
+      throw new Error(`tracked Markdown is not UTF-8: ${path}`);
+    }
+  });
+}

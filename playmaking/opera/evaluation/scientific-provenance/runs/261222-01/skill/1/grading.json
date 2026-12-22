@@ -1,0 +1,34 @@
+{
+  "assertion_results": [
+    {
+      "text": "Resolves both DOI forms to one source, keeps the two claims distinct, and traces the moral excerpt to the credit decision and abstract-only warrant.",
+      "passed": true,
+      "evidence": "Cites both foundation claims, notes that author credits lack researcher identifiers, and gives the scoped route and inspection limit."
+    },
+    {
+      "text": "Includes the fishery path from #governance and excludes the overshoot excerpt with its #open-access explanation.",
+      "passed": true,
+      "evidence": "Traces #governance in reverse to Fishery and explains section selectivity and the separate Overshoot warrant."
+    },
+    {
+      "text": "Traces Clime through the Run to #event-attribution as possible exposure and excludes the weather-only excerpt.",
+      "passed": true,
+      "evidence": "Shows optional exposure, describes the required Run-to-Weather edge, and excludes the Weather-only consumer."
+    },
+    {
+      "text": "Distinguishes the absent lender from the supplied wrong revision, gives the declared and supplied SHAs, leaves both dependencies unresolved and reports the confirmed National Academies path.",
+      "passed": true,
+      "evidence": "Lists both lender addresses, gives the declared and supplied revisions, and confirms attribution independently."
+    },
+    {
+      "text": "Assigns conceptual equivalence to Dramaturg and poetic distinctiveness to Playwright, and marks the authored material?s ownership as unknown when unsupported by the holdings.",
+      "passed": true,
+      "evidence": "Cites the three Skills for responsibilities and keeps authored ownership unidentified."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  }
+}

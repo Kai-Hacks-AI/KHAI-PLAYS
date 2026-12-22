@@ -13,3 +13,5 @@ Take the discovery question, scope and access requirements from the Human or com
 3. Report the exact source and material links, owner or lender where known, relevant revision and terms, access or availability, and the scope and gaps of the search. Separate confirmed matches from leads and unresolved identities. Give these findings to the requester.
 
 Keep discovered material with its owner. The requester can use the findings to assess relevance and decide what to pursue.
+
+When the holdings supply a LORE index, look up researchers, publication identifiers and claim addresses before searching the prose for additional leads. Follow both the scientific dependencies and the encodings that point to authored material. Report exact identity, shared claims, shared publication ancestry and unresolved references with the searched revision and access gaps. Give the candidate claims to the Dramaturg for an equivalence judgment and the authored material to the Playwright for a reuse decision.

@@ -1,0 +1,232 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import test, { type TestContext } from 'node:test';
+import { stringify } from 'yaml';
+import { bibliography, orcid, publicationKey } from './lore-identity.ts';
+import { buildIndex } from './lore-index.ts';
+import { queryIndex } from './query-lore.ts';
+
+const root = 'playmaking/opera';
+const moral = `${root}/foundations/moral-self-licensing.md`;
+const commons = `${root}/foundations/common-pool-governance.md`;
+const climate = `${root}/foundations/weather-and-climate.md`;
+const credit = `${root}/material/moral-credit/process.md`;
+const green = `${root}/material/commons/place.md`;
+const run = `${root}/material/clime/run.md`;
+const weather = `${root}/material/weather/process.md`;
+const play = (name: string) => `plays/${name}/play.md`;
+const hardin = 'doi:10.1126/science.162.3859.1243';
+const monin = 'doi:10.1037/0022-3514.81.1.33';
+const nas = 'doi:10.17226/21852';
+const absentRevision = '1'.repeat(40);
+const ostrom = { title: 'Governing the Commons', year: 1990, authors: [{ name: 'Ostrom, Elinor' }] };
+const ostromFallback = bibliography(['Ostrom, Elinor'], ostrom.title, ostrom.year);
+
+function lore(data: object, restrictions: string[] = [], encoding: string[] = []) {
+  const headings = (ids: string[]) => ids.map(id => `### ${id}\n\nFixture rationale.\n`).join('\n');
+  return `---\n${stringify({ lore: 1, ...data }, { aliasDuplicateObjects: false })}---\n\n# Sourcebook\n\n## Line of Work\n\n## Origin\n\n## Restrictions\n\n${headings(restrictions)}\n## Encoding\n\n${headings(encoding)}`;
+}
+
+function uses(relative: string, optional = false) {
+  return `- Uses (${optional ? 'optional' : 'required'}) [object](${relative})\n`;
+}
+
+function fixture(t: TestContext, files: Record<string, string>) {
+  const repo = mkdtempSync(join(tmpdir(), 'khai-lore-'));
+  t.after(() => rmSync(repo, { recursive: true, force: true }));
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
+  git('init', '-q');
+  git('config', 'core.autocrlf', 'false');
+  git('config', 'user.name', 'Fixture');
+  git('config', 'user.email', 'fixture@example.invalid');
+  git('config', 'commit.gpgsign', 'false');
+  for (const [path, content] of Object.entries(files)) {
+    const target = join(repo, path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, content);
+  }
+  git('add', '.');
+  git('commit', '--allow-empty', '-qm', 'Fixture snapshot');
+  return { repo, git, revision: git('rev-parse', 'HEAD'), name: '', scope: [] as string[] };
+}
+
+const creditTitle = 'Moral Credentials and the Expression of Prejudice';
+const creditAuthors = [{ name: 'Monin, Benoît' }, { name: 'Miller, Dale T.' }];
+
+test('Moral Licensing: DOI variants, separate claims, shared ancestry and change impact', t => {
+  const claim = moral + '#credits';
+  const second = `${root}/foundations/credentials.md#credentials`;
+  const book = `${root}/material/moral-credit/sourcebook.md`;
+  const index = buildIndex([fixture(t, {
+    [moral]: lore({
+      publications: [{ id: monin, year: 2001, title: creditTitle, authors: creditAuthors }],
+      claims: [{ id: 'credits', evidence: [monin] }],
+    }, ['credits']),
+    [second.split('#')[0]]: lore({
+      publications: [{ id: 'https://doi.org/10.1037/0022-3514.81.1.33', year: 2001, title: creditTitle, authors: creditAuthors }],
+      claims: [{ id: 'credentials', evidence: [monin] }],
+    }, ['credentials']),
+    [book]: lore({ encodings: [{ id: 'cash-the-credit', target: credit + '#lever', basis: [claim] }] }, [], ['cash-the-credit']),
+    [credit]: '# Spending\n\n## Lever\n\n## Echo\n',
+    [play('a')]: '# Play\n\n' + uses('../../' + credit),
+    [play('b')]: '# Play\n\n' + uses('../../' + credit + '#lever'),
+    [play('unrelated')]: '# Play\n\n' + uses('../../' + credit + '#echo') + '\n[Background](../../' + credit + ')\n',
+  })]);
+  assert.deepEqual(index.diagnostics, []);
+  const source = queryIndex(index, { kind: 'publication', key: monin });
+  assert.equal(source.exactPublications.length, 2);
+  assert.ok(source.reverse.definite.includes('claim:' + claim));
+  assert.ok(source.reverse.definite.includes('claim:' + second));
+  const impact = queryIndex(index, { kind: 'claim', key: claim });
+  assert.ok(impact.reverse.definite.includes('authored:' + play('a')));
+  assert.ok(impact.reverse.definite.includes('authored:' + play('b')));
+  assert.ok(!impact.reverse.definite.includes('authored:' + play('unrelated')));
+  assert.ok(impact.sharedAncestry.definite.includes('claim:' + second));
+  const fromPlay = queryIndex(index, { kind: 'authored', key: play('a') });
+  assert.ok(fromPlay.forward.definite.includes('publication:' + monin));
+});
+
+test('The Commons: bibliography leads while separately scoped warrant stays separate', t => {
+  const version = 'url:https://example.invalid/ostrom-1990';
+  const index = buildIndex([fixture(t, {
+    [commons]: lore({
+      publications: [ostrom, { ...ostrom, id: version },
+        { id: hardin, title: 'The Tragedy of the Commons', year: 1968, authors: [{ name: 'Hardin, Garrett' }] }],
+      claims: [
+        { id: 'self-governance', evidence: [ostromFallback] },
+        { id: 'open-access', evidence: [hardin] },
+      ],
+    }, ['self-governance', 'open-access']),
+    [`${root}/material/commons/sourcebook.md`]: lore({
+      encodings: [
+        { id: 'governed-place', target: green + '#holds', basis: [commons + '#self-governance'] },
+        { id: 'overshoot', target: green + '#offers', basis: [commons + '#open-access'] },
+      ],
+    }, [], ['governed-place', 'overshoot']),
+    [green]: '# The Green\n\n## Holds\n\n## Offers\n',
+    [play('fishery')]: '# Fishery\n\n' + uses('../../' + green + '#holds'),
+    [play('overshoot')]: '# Overshoot\n\n' + uses('../../' + green + '#offers'),
+  })]);
+  assert.deepEqual(index.diagnostics, []);
+  const lead = queryIndex(index, { bibliography: { authors: ['  OSTROM,   Elinor '], title: ' governing the Commons ', year: 1990 } });
+  assert.equal(lead.query.key, ostromFallback);
+  assert.deepEqual(lead.bibliographyLeads.map(entry => entry.key), [version]);
+  const impact = queryIndex(index, { kind: 'claim', key: commons + '#open-access' });
+  assert.ok(impact.reverse.definite.includes('authored:' + play('overshoot')));
+  assert.ok(!impact.reverse.definite.includes('authored:' + play('fishery')));
+});
+
+test('Clime: composed paths, optional use, missing claim and unavailable lender', t => {
+  const event = climate + '#event-attribution';
+  const repo = fixture(t, {
+    [climate]: lore({
+      publications: [{ id: nas, title: 'Attribution of Extreme Weather Events', year: 2016, authors: [{ name: 'National Academies' }] }],
+      claims: [{ id: 'event-attribution', evidence: [nas] }],
+    }, ['event-attribution']),
+    [`${root}/material/clime/sourcebook.md`]: lore({
+      encodings: [
+        { id: 'the-run', target: run + '#lever', basis: [event] },
+        { id: 'typo', target: run + '#echo', basis: [climate + '#event-atribution', 'lender:remote/foundation.md#sample'] },
+      ],
+    }, [], ['the-run', 'typo']).replace('## Origin', `## Origin\n\n- Lender: \u0060remote\u0060 at \u0060${absentRevision}\u0060`),
+    [run]: '# The Run\n\n## Lever\n\n' + uses('../weather/process.md') + '\n## Echo\n',
+    [weather]: '# Weather\n',
+    [play('wind')]: '# Wind\n\n' + uses('../../' + weather),
+    [play('clime')]: '# Clime\n\n' + uses('../../' + run, true) + uses('../../' + run + '#lever'),
+  });
+  const index = buildIndex([repo]);
+  assert.deepEqual(index.diagnostics.map(item => item.code), ['missing-target']);
+  assert.deepEqual(index.gaps.map(item => item.code), ['unavailable-lender']);
+  const impact = queryIndex(index, { kind: 'claim', key: event });
+  assert.ok(impact.reverse.definite.includes('authored:' + play('clime')));
+  assert.ok(impact.reverse.optional.includes('authored:' + play('clime')));
+  assert.ok(!impact.reverse.definite.includes('authored:' + play('wind')));
+  const trace = queryIndex(index, { kind: 'authored', key: play('clime') });
+  assert.ok(trace.unresolvedAddresses.includes('claim:lender:remote/foundation.md#sample'));
+  assert.ok(trace.forward.definite.includes('authored:' + weather));
+  const secondLocation = mkdtempSync(join(tmpdir(), 'khai-lore-copy-'));
+  t.after(() => rmSync(secondLocation, { recursive: true, force: true }));
+  cpSync(repo.repo, secondLocation, { recursive: true });
+  assert.deepEqual(buildIndex([{ ...repo, repo: secondLocation }]), index);
+});
+
+test('identifier normalization and distinction between verified person and name leads', t => {
+  assert.equal(orcid(' https://orcid.org/0000-0002-1825-0097 '), 'orcid:0000-0002-1825-0097');
+  assert.throws(() => orcid('0000-0002-1825-0099'), /checksum/);
+  assert.equal(publicationKey('https://doi.org/10.1000%2FAB%C3%89/'), 'doi:10.1000/abÉ/');
+  assert.equal(publicationKey('ISBN:978-0-521-40599-7'), 'isbn:9780521405997');
+  const key = 'orcid:0000-0002-1825-0097';
+  const index = buildIndex([fixture(t, {
+    [moral]: lore({
+      researchers: [{ orcid: key, name: 'J. Carberry' }],
+      publications: [{ id: 'doi:10.1000/A', title: 'Example A', year: 2020, authors: [{ researcher: key }] }],
+    }),
+    [commons]: lore({
+      researchers: [{ orcid: key, name: 'Josiah Carberry' }],
+      publications: [{ id: 'doi:10.1000/B', title: 'Example B', year: 2021, authors: [{ researcher: key }] },
+        { id: 'doi:10.1000/C', title: 'Example C', year: 2021, authors: [{ name: 'Josiah Carberry' }] }],
+    }),
+  })]);
+  const result = queryIndex(index, { kind: 'researcher', key });
+  assert.equal(result.exactResearchers.length, 2);
+  assert.equal(result.researcherLeads.length, 1);
+  assert.ok(result.reverse.definite.includes('publication:doi:10.1000/b'));
+  assert.ok(!result.reverse.definite.includes('publication:doi:10.1000/c'));
+});
+
+test('validate cycles, ambiguous fallback, duplicate keys and broken heading anchors', t => {
+  const index = buildIndex([fixture(t, {
+    [moral]: lore({
+      publications: [ostrom],
+      claims: [
+        { id: 'one', evidence: [ostromFallback], depends_on: [moral + '#two'] },
+        { id: 'two', evidence: [], depends_on: [moral + '#one'] },
+      ],
+    }, ['one', 'two']),
+    [commons]: lore({ publications: [ostrom] }),
+    [climate]: lore({ claims: [{ id: 'absent', evidence: [nas] }] }),
+    [play('cycle-a')]: '# A\n' + uses('../cycle-b/play.md'),
+    [play('cycle-b')]: '# B\n' + uses('../cycle-a/play.md') + uses('../cycle-a/play.md', true),
+    [play('yaml')]: lore({}).replace('lore: 1', 'lore: 1\nlore: 2'),
+  })]);
+  for (const code of ['ambiguous-publication', 'ambiguous-reference', 'claim-cycle',
+    'required-use-cycle', 'conflicting-use', 'invalid-declaration']) {
+    assert.ok(index.diagnostics.some(item => item.code === code), code);
+  }
+  assert.equal(index.diagnostics.filter(item => item.code === 'invalid-declaration').length, 2);
+});
+
+test('trace an explicit lender using pinned Git bytes even when its working copy changes', t => {
+  const lender = fixture(t, {
+    [`${root}/material/loan.md`]: '# Loan\n\n## Lever\n',
+    [`${root}/material/sourcebook.md`]: lore({
+      publications: [{ id: nas, title: 'Attribution', year: 2016, authors: [{ name: 'National Academies' }] }],
+      claims: [{ id: 'loan-finding', evidence: [nas] }],
+      encodings: [{ id: 'loan-use', target: `${root}/material/loan.md#lever`,
+        basis: [`${root}/material/sourcebook.md#loan-finding`] }],
+    }, ['loan-finding'], ['loan-use']),
+  });
+  const host = fixture(t, {
+    [play('borrower')]: `# Borrower\n\n## Estate\n\n- Lender: \u0060loan\u0060 at \u0060${lender.revision}\u0060\n\n## Company\n\n`
+      + uses(`lender:loan/${root}/material/loan.md#lever`),
+  });
+  writeFileSync(join(lender.repo, root, 'material/loan.md'), '# Uncommitted revision\n');
+  const index = buildIndex([host, { ...lender, name: 'loan' }]);
+  assert.deepEqual(index.gaps, []);
+  assert.deepEqual(index.diagnostics, []);
+  const trace = queryIndex(index, { kind: 'authored', key: play('borrower') });
+  assert.ok(trace.forward.definite.includes('publication:' + nas));
+
+  lender.git('commit', '--allow-empty', '-qm', 'A different immutable revision of the same files');
+  const wrongRevision = lender.git('rev-parse', 'HEAD');
+  const mismatched = buildIndex([host, { ...lender, name: 'loan', revision: wrongRevision }]);
+  const diagnostic = mismatched.diagnostics.find(item => item.code === 'lender-revision-mismatch');
+  assert.equal(diagnostic?.expectedRevision, lender.revision);
+  assert.equal(diagnostic?.suppliedRevision, wrongRevision);
+  const blockedTrace = queryIndex(mismatched, { kind: 'authored', key: play('borrower') });
+  assert.ok(blockedTrace.unresolvedAddresses.includes(`unresolved:authored:lender:loan/${root}/material/loan.md#lever`));
+  assert.ok(!blockedTrace.forward.definite.includes('publication:' + nas));
+});
