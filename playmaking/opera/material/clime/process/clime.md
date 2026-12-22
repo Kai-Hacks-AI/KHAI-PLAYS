@@ -11,8 +11,6 @@ Change in observable conditions / atmospheric loads on a place / reading today's
 
 Clime, KHAI PLAYS Playmaking. The [Sourcebook](../sourcebook.md) credits the legacy Composite and its Weather and Climate constituents and records the warrant for this realization.
 
-- Lender: khai-legacy at c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00
-
 ## Initiated by
 
 A condition in the air or an account of repeated conditions makes a place's arrangements matter now. The load, the first witness, and the moment someone connects the two can arrive at different times.
@@ -23,13 +21,13 @@ The host may select the full Process or a named part. Each part describes what t
 
 ### Day
 
-- Uses (required) [Weather](lender:khai-legacy/packages/engines/weather/process_weather.md).
+This part draws on the earlier KHAI Weather package. The host supplies the local conditions described below.
 
 Give the relevant load a time, a place, and an observable sign. Carry changes in the load and in what each person knows. A witness can report water across the floor or heat left in a room after dusk. A reading at another height, place, or time keeps its own scope.
 
 ### Terms
 
-- Uses (required) [Climate](lender:khai-legacy/packages/engines/climate/process_climate.md).
+This part draws on the earlier KHAI Climate package. The host supplies the local conditions described below.
 
 Set out a dated reference for the conditions the place expects. Give the local arrangement its own record. A works drawing can say what a drain was designed to handle. Looking at it now, or watching a cleared drain work as the rain eases, can give different evidence about current capacity. Let the host say who can see each record and what each establishes.
 
