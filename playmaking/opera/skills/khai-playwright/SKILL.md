@@ -25,6 +25,8 @@ Build the Play from this inventory and link the material the telling needs. Make
 
 Start with the Human’s intended change. Reuse the authored objects that already serve it. Create or revise only the objects the brief calls for.
 
+Before authoring shared material, search for both the playable mechanism and the evidence it uses. Use Propsmaster findings or the available LORE index to find prior encodings. Compare the trigger, change, constraint, choice and consequence before deciding to recast, compose or author a distinct treatment. Keep ownership and terms with the canonical file. Use the [LORE metadata and Uses convention](references/sourcebook.md#metadata-and-declared-dependencies) to record the warrant and the dependencies you actually select.
+
 Use [Choosing material](references/choosing-material.md) to decide what needs a separate file and how the objects fit together. Choose by what the material contributes in play. A commission can use any combination the work needs.
 
 - [Persona · TO PAST](references/persona.md) for a character’s identity, [Position · TO HOLD](references/position.md) for standing, [Place · TO SHOW](references/place.md) for the environment, and [Piece · TO PLAY](references/piece.md) for material interaction.

@@ -1,0 +1,22 @@
+{
+  "name": "khai-dramaturg",
+  "version": "0.0.0",
+  "private": true,
+  "license": "CC-BY-NC-SA-4.0",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test scripts/lore.test.ts",
+    "typecheck": "tsc --noEmit --allowImportingTsExtensions --strict --module nodenext --target es2024 --types node scripts/build-lore-index.ts scripts/query-lore.ts scripts/lore.test.ts"
+  },
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "mdast-util-from-markdown": "2.0.3",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}
