@@ -1,0 +1,64 @@
+{
+  "authoredRevision": "85d0fd9c9b601f3d73a496c17fa27dc91ee6e367",
+  "approvedPromptbookRevision": "bc214542a969d8922805f66a6ee4e2c1616edd95",
+  "promptbooks": {
+    "baseline": {
+      "path": "playmaking/opera/evaluation/ferry-human-relations/participating-promptbook.md",
+      "gitBlob": "db397589335dfe087d47885eb71e0a48c214eec8"
+    },
+    "variant": {
+      "path": "playmaking/opera/evaluation/ferry-human-relations/refinement/participating-promptbook.md",
+      "gitBlob": "a4b2dfd96948760e3b0e9f3cf4d87fe76d52b353"
+    }
+  },
+  "authored": [
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/arden.md",
+      "gitBlob": "e8f88c322d84348e5f32f6f39fc43c9623996ceb"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/cora.md",
+      "gitBlob": "237f3360e55de036072bad57e3eb0c07e2d046d9"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/personas/neri.md",
+      "gitBlob": "078075a0e971ee55d7b3767d3e89c8beffa96e49"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/pieces/route-board.md",
+      "gitBlob": "85042f3e43b456d5042e068a667fc07c0a5e9e96"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/places/map-room.md",
+      "gitBlob": "3b068b701620a60092aa6999096fa661f1d2ca8b"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plans/guide-the-walkers.md",
+      "gitBlob": "fc1cbe7cd912d406c116b524b51a01145aeb1a5b"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/play.md",
+      "gitBlob": "292d854e42ec79205832a0803887e783fd352631"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plots/rumour-of-a-successor.md",
+      "gitBlob": "4387975589708827cac7e5db637a9a06100c4577"
+    },
+    {
+      "path": "playmaking/opera/evaluation/play-enacts/work/plots/two-claims.md",
+      "gitBlob": "41a58b0596ec1618d8323b140a3115dcffde71b7"
+    },
+    {
+      "path": "playmaking/opera/evaluation/plot-to-cast/work/the-closing-window.md",
+      "gitBlob": "aa298f7aa7d4a03060cbe52acf9052ecb6c85e78"
+    },
+    {
+      "path": "playmaking/opera/evaluation/plan-to-doit/work/the-next-keeper.md",
+      "gitBlob": "007d6d95a42398ead7d7337b3892455efab9cf26"
+    }
+  ],
+  "realizationSource": {
+    "path": "playmaking/opera/evaluation/distributed-performance/independent-world/preflight/shared-world.md",
+    "gitBlob": "c558d618abf770f7dd3c6ceed771fdfa3d4a6f82"
+  }
+}
