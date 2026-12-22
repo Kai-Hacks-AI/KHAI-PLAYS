@@ -16,7 +16,7 @@ Varying one sentence at a time on [place-building-entrance.md](../02-company/pla
 
 ## 2. Changes to `references/place.md`
 
-- **Offers:** Say what this Place makes available, and to whom. The doorway wedge makes privacy possible, while gaining it costs the siblings an open exit. The ledge variant introduced both a surface and an option. KAIWorlds also uses Offers for encounters, viewpoints, and role-specific opportunities. [The Allotment Path](https://github.com/ChBrain/KAIWorlds/blob/95be8a21398815f4890e5c5ee161a2373c371fa7/allotment/place_the_path.md) · [The Meeting Room](https://github.com/ChBrain/KAIWorlds/blob/95be8a21398815f4890e5c5ee161a2373c371fa7/misfits/place_the_meeting_room.md)
+- **Offers:** Say what this Place makes available, and to whom. The doorway wedge makes privacy possible, while gaining it costs the siblings an open exit. The ledge variant introduced both a surface and an option. Earlier KHAI world material also uses Offers for encounters, viewpoints, and role-specific opportunities. Examples include *The Allotment Path* and *The Meeting Room*.
 - **Withheld:** Name what the Place keeps out of reach and what someone must visibly do or give up to reach it. The shut door and the parking ticket gave the cast something visible to act on. [Withheld A](../04-runs/11-entrance-withheld-a.md) · [Withheld B](../04-runs/12-entrance-withheld-b.md)
 
 ---

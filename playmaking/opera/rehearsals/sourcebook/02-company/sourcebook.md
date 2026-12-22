@@ -7,7 +7,7 @@
 
 ## Origin
 
-- The [legacy KHAI Pitch defaults](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/khai-arch/defaults/pitch.md) supply the nine labels used in Opera. The legacy page gives no citation for their relationship to Navarasa. [Phillip B. Zarrilli’s article on Indian performance](https://doi.org/10.1017/S0266464X11000455) compares nine rasas with their associated performer states in the table on page 258.
+- The legacy KHAI Pitch defaults supply the nine labels used in Opera. The legacy page gives no citation for their relationship to Navarasa. [Phillip B. Zarrilli’s article on Indian performance](https://doi.org/10.1017/S0266464X11000455) compares nine rasas with their associated performer states in the table on page 258.
 - The [original rehearsal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/068605d97afa13f6ff07d7cb74ada52c92a61474/playmaking/opera/rehearsals/pitch/03-observations/README.md) used one shared Pitch per run. [PR #25’s SCORE observations](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/3c93faece59162b082fd3b50f31aabbcbdd4615b/playmaking/opera/rehearsals/mixed-pitch/03-observations/README.md) record four runs of a three-Plot adaptation. Both mixed runs used Dry Comedy, then Quiet Wonder, then Dry Comedy again.
 
 ## Restrictions

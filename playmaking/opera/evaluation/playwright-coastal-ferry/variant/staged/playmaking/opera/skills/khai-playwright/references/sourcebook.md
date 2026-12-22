@@ -20,4 +20,4 @@ State how far the evidence supports the decision. Distinguish supported claims, 
 
 Link to the file and section where each supported idea becomes a choice someone can use. Describe the connection from source to authored detail, staging direction, or other decision. Keep the working instruction in the object that carries it.
 
-The four chapters follow the [legacy LORE warrant standard](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/khai-arch/architecture/reference.md).
+The four chapters follow the legacy LORE warrant standard.

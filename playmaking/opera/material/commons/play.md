@@ -6,7 +6,7 @@ description: A reusable Pattern about the moment a draw from a shared supply mak
 
 ## Estate
 
-Commons belongs to KHAI PLAYS Playmaking. It carries forward the governed pool, boundary, and sanction affordances of the legacy Commons Engine. The legacy material remains attributable to its own Estate. This Pattern gives those affordances an OPERA Place and a host connection. The [Sourcebook](sourcebook.md) records its warrant and new encoding choices. [Legacy Commons Engine](https://github.com/ChBrain/khai/tree/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/engines/commons)
+Commons belongs to KHAI PLAYS Playmaking. It reworks the governed pool, boundary, and sanction affordances of the earlier KHAI Commons Engine. The legacy material remains attributable to its own Estate. This Pattern gives those affordances an OPERA Place and a host connection. The [Sourcebook](sourcebook.md) records its warrant and new encoding choices.
 
 ## Name
 

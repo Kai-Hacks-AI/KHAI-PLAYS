@@ -7,7 +7,7 @@ description: "In Greyhaven's harbor clearance office, a visiting shipmaster and 
 
 ## Estate
 
-Greyhaven Harbor House holds this Play and its local material. For structural social reading, the production borrows from lender **KAI HACKS AI** (`ChBrain/khai` pinned at `c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00`, [Gender collection](../fixtures/ChBrain-khai/packages/engines/gender/README.md)), preserving **KAI HACKS AI** ownership (`CC-BY-NC-4.0`) without modifying the borrowed files.
+Greyhaven Harbor House holds this Play and its local material. For structural social reading, the production borrows from lender **KAI HACKS AI** (the earlier KHAI material pinned at the historical fixture revision, [Gender collection](../fixtures/legacy-khai/packages/engines/gender/README.md)), preserving **KAI HACKS AI** ownership (`CC-BY-NC-4.0`) without modifying the borrowed files.
 
 ## Name
 
@@ -27,11 +27,11 @@ A single high-pressure encounter, [The Flood-Gate Desk](plot_opening_clearance.m
 - **[Tide-Gate Clearance Ledger](piece_clearance_ledger.md)** — The bound clearance register and chained brass stamps on the harbor counter; no commercial hull may cross the bar without its wet-ink entry.
 - **[Bar Watch](pitch_bar_watch.md)** — Default Play-wide Pitch governing the whole run unless the Director tunes a run otherwise.
 
-### Borrowed Pattern Material (Lender & Owner: KAI HACKS AI, `ChBrain/khai` @ `c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00`)
+### Borrowed Pattern Material (Lender & Owner: KAI HACKS AI, the earlier KHAI material)
 
-- **[Gender](../fixtures/ChBrain-khai/packages/engines/gender/position_gender.md)** — Anchor Position establishing the room's exogenous, pre-speech structural read and its enforcement against contradiction.
-- **[Female](../fixtures/ChBrain-khai/packages/engines/gender/position_female.md)** — Gender expression Position available to Persona cards in this Company.
-- **[Male](../fixtures/ChBrain-khai/packages/engines/gender/position_male.md)** — Gender expression Position available to Persona cards in this Company.
+- **[Gender](../fixtures/legacy-khai/packages/engines/gender/position_gender.md)** — Anchor Position establishing the room's exogenous, pre-speech structural read and its enforcement against contradiction.
+- **[Female](../fixtures/legacy-khai/packages/engines/gender/position_female.md)** — Gender expression Position available to Persona cards in this Company.
+- **[Male](../fixtures/legacy-khai/packages/engines/gender/position_male.md)** — Gender expression Position available to Persona cards in this Company.
 
 Each Persona card wires its own room-assigned expression (and any concealed reading) in the sections owned by that card; those reads are already in force when the curtain rises.
 

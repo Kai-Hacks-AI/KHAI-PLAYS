@@ -6,7 +6,7 @@ Workshop at [`7f3ef0b`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/7f3ef0
 
 ## Original intent and production reference
 
-The original Playbook calls Position “the holding of forms.” It describes standing that precedes a Persona's arrival and persists after departure. Has and Loses express the trade that comes with holding. Orders and Drives give an instruction and a direction. The original account is framed around a Persona, while locating the standing in the world. [Original TO HOLD architecture](https://github.com/ChBrain/khai/blob/main/packages/khai-arch/architecture/position.md)
+The original Playbook calls Position “the holding of forms.” It describes standing that precedes a Persona's arrival and persists after departure. Has and Loses express the trade that comes with holding. Orders and Drives give an instruction and a direction. The original account is framed around a Persona, while locating the standing in the world.
 
 The [production reference](../../skills/khai-playwright/references/position.md) added Taxonomy and Owner to those four sections in [PR #18](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/18). Its opening invites reuse across Personas, and its later sections assume a Persona holder. The [archived printmaking rehearsal](../../rehearsals/position/05-evolution/README.md) already distinguished one Persona's habits and shared history from actual holding. It used the same Nadia material in both castings. In one she continued to hold Teacher toward Theo while also holding Student toward Arthur. The rehearsal establishes precedent for concurrent, directed standings and makes the holder, counterpart and timing part of the casting.
 

@@ -14,7 +14,7 @@ Greyhaven Harbor House.
 
 ## Projection
 
-Pressed dark harbor-service jacket with braided deputy cuffs, ink-stained forefingers, a brass pocket chronometer on a lanyard, and a composed, upright stance behind the counter. Before Dane speaks a word, the room assigns [Female](../fixtures/ChBrain-khai/packages/engines/gender/position_female.md): despite the statutory badge at her lapel, the harbor room reads her presence on sight as accommodating support — someone expected to keep the desk pleasant, absorb other people's urgency without friction, and smooth the way rather than stand as an unyielding bar to passage.
+Pressed dark harbor-service jacket with braided deputy cuffs, ink-stained forefingers, a brass pocket chronometer on a lanyard, and a composed, upright stance behind the counter. Before Dane speaks a word, the room assigns [Female](../fixtures/legacy-khai/packages/engines/gender/position_female.md): despite the statutory badge at her lapel, the harbor room reads her presence on sight as accommodating support — someone expected to keep the desk pleasant, absorb other people's urgency without friction, and smooth the way rather than stand as an unyielding bar to passage.
 
 ## Action
 

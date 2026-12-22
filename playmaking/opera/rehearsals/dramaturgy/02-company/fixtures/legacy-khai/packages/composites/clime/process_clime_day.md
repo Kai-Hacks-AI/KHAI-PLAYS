@@ -22,13 +22,13 @@ stamp:
 ## Initiated by
 
 The air over the place changes, and the place is already inside it.
-The Day starts wherever [weather](@chbrain/khai-engine-weather/process_weather.md) is falling -- the [wind](@chbrain/khai-engine-weather/process_wind.md) at whatever band it has reached, the [water](@chbrain/khai-engine-weather/process_water.md), the [heat](@chbrain/khai-engine-weather/process_heat.md) and the [cold](@chbrain/khai-engine-weather/process_cold.md), under the [sky](@chbrain/khai-engine-weather/process_sky.md) the place is lit by -- and it arrives on every face at once, without announcement and without needing anyone to look up.
+The Day starts wherever [weather](../../engines/weather/process_weather.md) is falling -- the [wind](../../engines/weather/process_wind.md) at whatever band it has reached, the [water](../../engines/weather/process_water.md), the [heat](../../engines/weather/process_heat.md) and the [cold](../../engines/weather/process_cold.md), under the [sky](../../engines/weather/process_sky.md) the place is lit by -- and it arrives on every face at once, without announcement and without needing anyone to look up.
 It is the face of the composite that is fully available to experience, which is what makes it so misleading.
 
 ## Direction
 
 Toward a place wholly occupied by conditions that say almost nothing about it.
-The Day reads the load as load -- the roof under the [deluge](@chbrain/khai-engine-weather/process_water_deluge.md), the crop under the [scorching](@chbrain/khai-engine-weather/process_heat_scorching.md), the road under the [killing](@chbrain/khai-engine-weather/process_cold_killing.md) cold -- and reads what such a load can and cannot support: it settles entirely what the place is undergoing, and it settles nothing at all about what the place is set in, because one draw from a distribution is compatible with a great many distributions.
+The Day reads the load as load -- the roof under the [deluge](../../engines/weather/process_water_deluge.md), the crop under the [scorching](../../engines/weather/process_heat_scorching.md), the road under the [killing](../../engines/weather/process_cold_killing.md) cold -- and reads what such a load can and cannot support: it settles entirely what the place is undergoing, and it settles nothing at all about what the place is set in, because one draw from a distribution is compatible with a great many distributions.
 It presses the place hard, and leaves the question of the place open.
 
 ## Lever

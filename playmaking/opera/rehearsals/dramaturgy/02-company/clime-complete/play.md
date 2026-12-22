@@ -7,7 +7,7 @@ description: "When an October cloudburst overwhelms a 1908 market hall's culvert
 
 ## Estate
 
-Local independent production (`barrowgate-market`), wiring the pinned `clime` composite and its constituent `weather` and `climate` engines lent by **KAI HACKS AI** (`ChBrain/khai`).
+Local independent production (`barrowgate-market`), wiring the pinned `clime` composite and its constituent `weather` and `climate` engines lent by **KAI HACKS AI** (the earlier KHAI material).
 
 ## Name
 
@@ -34,11 +34,11 @@ Two continuous late-afternoon Plots inside a flooded covered market move the cas
 - **[The Hall Works & Gauge Ledger](piece_works_ledger.md)** (local owner: `barrowgate-market`) — folio of the 1908 culvert sizing record, the 2022 and 2024 incident entries, and the September 2026 hydrometric and insurance circulars.
 - **[The Saturday Trading Slate](piece_saturday_board.md)** (local owner: `barrowgate-market`) — reversible enamelled gatehouse sign, chalk strip, and loading-bay padlock key governing tomorrow's 6:00 a.m. market.
 
-### Borrowed Pattern Processes (Lender: KAI HACKS AI, `ChBrain/khai`)
+### Borrowed Pattern Processes (Lender: KAI HACKS AI, the earlier KHAI material)
 
-- **Composed Pattern (`clime`):** [Clime](../fixtures/ChBrain-khai/packages/composites/clime/process_clime.md) and its three bridges — [Clime, the Day](../fixtures/ChBrain-khai/packages/composites/clime/process_clime_day.md), [Clime, the Terms](../fixtures/ChBrain-khai/packages/composites/clime/process_clime_terms.md), and [Clime, the Run](../fixtures/ChBrain-khai/packages/composites/clime/process_clime_run.md) — reading the relation between live atmospheric draw and standing odds on [Barrowgate Market Hall](place_barrowgate_hall.md).
-- **Constituent Weather Engine (`weather`):** [Weather](../fixtures/ChBrain-khai/packages/engines/weather/process_weather.md), standing floor [Season, Dormant](../fixtures/ChBrain-khai/packages/engines/weather/process_season_dormant.md), and live channel bands [Water, Deluge](../fixtures/ChBrain-khai/packages/engines/weather/process_water_deluge.md), [Wind, Fresh](../fixtures/ChBrain-khai/packages/engines/weather/process_wind_fresh.md), [Cold, Cool](../fixtures/ChBrain-khai/packages/engines/weather/process_cold_cool.md), and [Sky, Veiled](../fixtures/ChBrain-khai/packages/engines/weather/process_sky_veiled.md), wired on [Barrowgate Market Hall](place_barrowgate_hall.md).
-- **Constituent Climate Engine (`climate`):** [Climate](../fixtures/ChBrain-khai/packages/engines/climate/process_climate.md) and its modes [Regime](../fixtures/ChBrain-khai/packages/engines/climate/process_regime.md), [Seasonality](../fixtures/ChBrain-khai/packages/engines/climate/process_seasonality.md), [Extremity](../fixtures/ChBrain-khai/packages/engines/climate/process_extremity.md), and candidate [Shift](../fixtures/ChBrain-khai/packages/engines/climate/process_shift.md), wired on [Barrowgate Market Hall](place_barrowgate_hall.md).
+- **Composed Pattern (`clime`):** [Clime](../fixtures/legacy-khai/packages/composites/clime/process_clime.md) and its three bridges — [Clime, the Day](../fixtures/legacy-khai/packages/composites/clime/process_clime_day.md), [Clime, the Terms](../fixtures/legacy-khai/packages/composites/clime/process_clime_terms.md), and [Clime, the Run](../fixtures/legacy-khai/packages/composites/clime/process_clime_run.md) — reading the relation between live atmospheric draw and standing odds on [Barrowgate Market Hall](place_barrowgate_hall.md).
+- **Constituent Weather Engine (`weather`):** [Weather](../fixtures/legacy-khai/packages/engines/weather/process_weather.md), standing floor [Season, Dormant](../fixtures/legacy-khai/packages/engines/weather/process_season_dormant.md), and live channel bands [Water, Deluge](../fixtures/legacy-khai/packages/engines/weather/process_water_deluge.md), [Wind, Fresh](../fixtures/legacy-khai/packages/engines/weather/process_wind_fresh.md), [Cold, Cool](../fixtures/legacy-khai/packages/engines/weather/process_cold_cool.md), and [Sky, Veiled](../fixtures/legacy-khai/packages/engines/weather/process_sky_veiled.md), wired on [Barrowgate Market Hall](place_barrowgate_hall.md).
+- **Constituent Climate Engine (`climate`):** [Climate](../fixtures/legacy-khai/packages/engines/climate/process_climate.md) and its modes [Regime](../fixtures/legacy-khai/packages/engines/climate/process_regime.md), [Seasonality](../fixtures/legacy-khai/packages/engines/climate/process_seasonality.md), [Extremity](../fixtures/legacy-khai/packages/engines/climate/process_extremity.md), and candidate [Shift](../fixtures/legacy-khai/packages/engines/climate/process_shift.md), wired on [Barrowgate Market Hall](place_barrowgate_hall.md).
 
 ### Pitch
 

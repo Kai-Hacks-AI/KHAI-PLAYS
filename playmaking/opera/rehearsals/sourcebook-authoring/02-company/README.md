@@ -1,6 +1,6 @@
 # Pinned Inputs & Briefs — Sourcebook Authoring Rehearsal
 
-Pinned before execution at rehearsal branch tip `3f94de24c620fc5c788bda63bda58ac0e1b0b8c8` (`opera-sourcebook-authoring-rehearsal`), snapshotting raw inputs from `Kai-Hacks-AI/KHAI-PLAYS` (`7f1966e6e5818d49a56ac8acb1f7e8e337c7b650`) and `ChBrain/khai` (`c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00`) per [01-setup/README.md](../01-setup/README.md).
+Pinned before execution at rehearsal branch tip `3f94de24c620fc5c788bda63bda58ac0e1b0b8c8` (`opera-sourcebook-authoring-rehearsal`), snapshotting raw inputs from `Kai-Hacks-AI/KHAI-PLAYS` (`7f1966e6e5818d49a56ac8acb1f7e8e337c7b650`) and the earlier KHAI material per [01-setup/README.md](../01-setup/README.md).
 
 ## 1. Fixed Role & Evaluation Briefs
 
@@ -17,7 +17,7 @@ Pinned before execution at rehearsal branch tip `3f94de24c620fc5c788bda63bda58ac
 
 | Pinned Snapshot | Source Repo & Revision | Used In | SHA-256 |
 | --- | --- | --- | --- |
-| `inputs/ChBrain-khai/packages/khai-arch/defaults/pitch.md` | `ChBrain/khai` @ `c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` | Task 1 (`A` & `B`) | `af979423ef8f6df209360da7d3cdea715c812dbfe0ce12c20a6c94b40db4ea14` |
+| `inputs/legacy-khai/packages/khai-arch/defaults/pitch.md` | the earlier KHAI material | Task 1 (`A` & `B`) | `af979423ef8f6df209360da7d3cdea715c812dbfe0ce12c20a6c94b40db4ea14` |
 | `inputs/KHAI-PLAYS/playmaking/opera/skills/khai-playwright/references/pitch.md` | `KHAI-PLAYS` @ `7f1966e6e5818d49a56ac8acb1f7e8e337c7b650` | Task 1 (`A` & `B`) | `a5090a2837dcb155a3e8fb7746293a912175e81952eeda4f07918f53cd3e751b` |
 | `inputs/KHAI-PLAYS/playmaking/opera/skills/khai-playwright/references/pitch-defaults.md` | `KHAI-PLAYS` @ `7f1966e6e5818d49a56ac8acb1f7e8e337c7b650` | Task 1 (`A` & `B`) | `6d6e7e761d48b272c209615c03a3963eae18ea291f4d97c53276feffb972143e` |
 | `inputs/KHAI-PLAYS/playmaking/opera/skills/khai-director/SKILL.md` | `KHAI-PLAYS` @ `7f1966e6e5818d49a56ac8acb1f7e8e337c7b650` | Task 2 (`A` & `B`) | `6495fc8a59ef5f9f357f08b53755bd92c5d2fa30c18be2c7ef6d0927b4893a52` |

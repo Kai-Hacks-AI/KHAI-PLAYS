@@ -22,7 +22,7 @@ stamp:
 ## Initiated by
 
 It has happened again, and this is the third time.
-The Run starts wherever a stretch of days has begun to look like something -- the summer that came early once too often, the harvest failed three years running, the winter that did not arrive, the [season](@chbrain/khai-engine-weather/process_season.md) that no longer sits where the [seasonality](@chbrain/khai-engine-climate/process_seasonality.md) says it should -- and it is where a [shift](@chbrain/khai-engine-climate/process_shift.md) in the regime, if there is one, is doing the only showing it will ever do while it still matters.
+The Run starts wherever a stretch of days has begun to look like something -- the summer that came early once too often, the harvest failed three years running, the winter that did not arrive, the [season](../../engines/weather/process_season.md) that no longer sits where the [seasonality](../../engines/climate/process_seasonality.md) says it should -- and it is where a [shift](../../engines/climate/process_shift.md) in the regime, if there is one, is doing the only showing it will ever do while it still matters.
 It is the face of the composite that everybody in fact reasons from, and the only one neither engine owns.
 
 ## Direction

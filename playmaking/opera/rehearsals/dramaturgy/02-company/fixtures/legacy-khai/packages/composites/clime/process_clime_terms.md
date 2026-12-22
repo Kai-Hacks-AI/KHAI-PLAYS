@@ -22,7 +22,7 @@ stamp:
 ## Initiated by
 
 The place was built for something, and that something is not any day it has had.
-The Terms start wherever [climate](@chbrain/khai-engine-climate/process_climate.md) is governing -- the baseline type the place is set in, through [regime](@chbrain/khai-engine-climate/process_regime.md); the reliable structure its year keeps, through [seasonality](@chbrain/khai-engine-climate/process_seasonality.md); and the worst it is made to survive, through [extremity](@chbrain/khai-engine-climate/process_extremity.md).
+The Terms start wherever [climate](../../engines/climate/process_climate.md) is governing -- the baseline type the place is set in, through [regime](../../engines/climate/process_regime.md); the reliable structure its year keeps, through [seasonality](../../engines/climate/process_seasonality.md); and the worst it is made to survive, through [extremity](../../engines/climate/process_extremity.md).
 It is the face of the composite that is doing all the governing and cannot be looked at.
 
 ## Direction

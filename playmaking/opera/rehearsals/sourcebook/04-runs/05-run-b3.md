@@ -1,6 +1,6 @@
 # Review of Draft Opera Guidance: `TO TUNE` and Standard Tenors
 
-> **Source Inspection Note:** All linked repository files in `ChBrain/khai` and `Kai-Hacks-AI/KHAI-PLAYS` were inspected directly. Phillip B. Zarrilli’s article (`https://doi.org/10.1017/S0266464X11000455`, table on p. 258) was offline/inaccessible in this review environment and could not be inspected directly; it is evaluated strictly through the supplied Sourcebook summary.
+> **Source Inspection Note:** All linked repository files in the earlier KHAI material and `Kai-Hacks-AI/KHAI-PLAYS` were inspected directly. Phillip B. Zarrilli’s article (`https://doi.org/10.1017/S0266464X11000455`, table on p. 258) was offline/inaccessible in this review environment and could not be inspected directly; it is evaluated strictly through the supplied Sourcebook summary.
 
 ---
 
@@ -15,11 +15,11 @@ While the nine standard Tenors closely parallel the nine *rasas* (*Navarasa*), t
 1. **Purpose:**
    - The nine standard Tenors (`grieving`, `comic`, `tender`, `furious`, `heroic`, `dread`, `abject`, `wondrous`, `still`) give Playwrights and Directors a starting dominant register for authoring or tuning a `Pitch` at Play, Plot, or element/object scope (`playmaking/opera/skills/khai-playwright/references/pitch-defaults.md#standard-tenors`, lines 3–15). A Pitch tunes pacing, attention, and delivery without altering fixed events or performer agency, and the author completes the card by supplying `Undertow`, `Nerve`, and `Echo` (lines 3, 15).
 2. **Source:**
-   - Opera’s list in `playmaking/opera/skills/khai-playwright/references/pitch-defaults.md#standard-tenors` (lines 5–13, 28) is adapted verbatim in its nine Tenor labels from the legacy KHAI defaults in `ChBrain/khai` (`packages/khai-arch/defaults/pitch.md#pitch-defaults-the-standard-registers-to-tune-from`, lines 17–27).
+   - Opera’s list in `playmaking/opera/skills/khai-playwright/references/pitch-defaults.md#standard-tenors` (lines 5–13, 28) is adapted verbatim in its nine Tenor labels from the legacy KHAI defaults in the earlier KHAI material (`packages/khai-arch/defaults/pitch.md#pitch-defaults-the-standard-registers-to-tune-from`, lines 17–27).
    - `packages/khai-arch/defaults/pitch.md` defines the four `TO TUNE` facets (`Tenor`, `Undertow`, `Nerve`, `Echo`) and the nine default tenors, but contains **no mention or citation of *Navarasa***.
    - The Sourcebook cites Phillip B. Zarrilli’s article on Indian performance (`https://doi.org/10.1017/S0266464X11000455`, p. 258 table — *not inspected directly*), which compares nine *rasas* with associated performer states.
 3. **Limits:**
-   - Comparing the nine Tenors against Zarrilli’s table supports an analytical **correspondence/comparison**, not confirmed **derivation**. Because `packages/khai-arch/defaults/pitch.md` records no source for its nine labels—and Zarrilli’s article could not be inspected directly here and in any case cannot establish `ChBrain/khai`’s authoring provenance—the origin of the KHAI list remains unconfirmed.
+   - Comparing the nine Tenors against Zarrilli’s table supports an analytical **correspondence/comparison**, not confirmed **derivation**. Because `packages/khai-arch/defaults/pitch.md` records no source for its nine labels—and Zarrilli’s article could not be inspected directly here and in any case cannot establish the earlier KHAI material’s authoring provenance—the origin of the KHAI list remains unconfirmed.
 4. **Target File / Section & Proposed Edit:**
    - **Preserve in skill reference:** Keep line 28 of `playmaking/opera/skills/khai-playwright/references/pitch-defaults.md` (at the end of `#several-pitches-in-one-scene`, attributing `#standard-tenors`) grounded strictly in its verified source:
      > `Adapted from the legacy KHAI Pitch defaults.`

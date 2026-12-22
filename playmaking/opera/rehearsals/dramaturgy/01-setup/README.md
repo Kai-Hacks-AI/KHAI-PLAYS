@@ -1,13 +1,13 @@
 # SCORE rehearsal plan — Dramaturgy and Patterns
 
-Can the [Dramaturgy reference](../../../references/dramaturgy.md) help a Playwright turn a Pattern’s requirements into authored material that a fresh Director can stage? Can the Director locate a missing requirement from the Play and its linked material?
+Can the [Dramaturgy reference](../../../skills/khai-dramaturg/references/dramaturgy.md) help a Playwright turn a Pattern’s requirements into authored material that a fresh Director can stage? Can the Director locate a missing requirement from the Play and its linked material?
 
 ## Cases and pinned research
 
 | Case | Authoring brief | Pinned Pattern inputs |
 | --- | --- | --- |
-| Gender | In a harbor office, a visiting captain seeks a clearance decision. Author how the room reads each Persona before they speak, and make that reading visible in the opening beat. Give one Persona a concealed reading in Shadow and leave each performer’s response open. | [Authoring guidance](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/engines/gender/playwright_instructions.md), [legacy Sourcebook](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/engines/gender/REFERENCES.md), and the Position anchor and expressions linked from the [Gender package](https://github.com/ChBrain/khai/tree/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/engines/gender). |
-| Clime | A market hall floods during an unusually heavy rain. The people inside must decide whether to reopen tomorrow. Give them the current conditions and the standing regime the hall was built for. Leave them free to disagree about what this event means. | [Authoring guidance](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/composites/clime/playwright_instructions.md), [legacy Sourcebook](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/composites/clime/REFERENCES.md), and [Clime, Weather, and Climate package files](https://github.com/ChBrain/khai/tree/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages). |
+| Gender | In a harbor office, a visiting captain seeks a clearance decision. Author how the room reads each Persona before they speak, and make that reading visible in the opening beat. Give one Persona a concealed reading in Shadow and leave each performer’s response open. | Authoring guidance, legacy Sourcebook, and the Position anchor and expressions linked from the Gender package. |
+| Clime | A market hall floods during an unusually heavy rain. The people inside must decide whether to reopen tomorrow. Give them the current conditions and the standing regime the hall was built for. Leave them free to disagree about what this event means. | Authoring guidance, legacy Sourcebook, and Clime, Weather, and Climate package files. |
 
 Use the legacy Sourcebooks as the record of what the Pattern authors drew on. Name the underlying work and passage if the fixture gives one, and record whether anyone inspected it directly. Keep an attributed research claim distinct from the Pattern author’s adaptation. For Clime, trace a claim about the **relationship** between the current load and the standing regime.
 

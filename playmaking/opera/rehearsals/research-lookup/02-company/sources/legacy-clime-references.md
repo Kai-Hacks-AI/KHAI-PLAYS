@@ -111,17 +111,17 @@ What the composite refuses to model, and to whom it delegates.
 Source to constraint. A composite root over two engine atoms it declares as dependencies, with
 three bridges.
 
-- **[clime](process_clime.md)** (the root): a place read as both what its air does and what its air
+- **[clime](../../../dramaturgy/02-company/fixtures/legacy-khai/packages/composites/clime/process_clime.md)** (the root): a place read as both what its air does and what its air
   can do, on the place and never on the persona standing in it. Anchored by Hasselmann (1976) on
   the accumulation that makes one out of the other and Lorenz (1963) on the horizon that keeps them
   apart.
-- **[the day](process_clime_day.md)** (bridge): the load actually falling, on every face at once --
+- **[the day](../../../dramaturgy/02-company/fixtures/legacy-khai/packages/composites/clime/process_clime_day.md)** (bridge): the load actually falling, on every face at once --
   maximum experience, minimum inference, and least informative exactly where it is most memorable.
   Anchored by Lorenz (1963) on the unpredictability of the particular.
-- **[the terms](process_clime_terms.md)** (bridge): the standing regime the place is built for and
+- **[the terms](../../../dramaturgy/02-company/fixtures/legacy-khai/packages/composites/clime/process_clime_terms.md)** (bridge): the standing regime the place is built for and
   adapted to, setting what it can get rather than what it gets, knowable only at second hand.
   Anchored by Köppen on the baseline type and Milanković on the regime as itself a moving quantity.
-- **[the run](process_clime_run.md)** (bridge): the stretch too long to dismiss and too short to
+- **[the run](../../../dramaturgy/02-company/fixtures/legacy-khai/packages/composites/clime/process_clime_run.md)** (bridge): the stretch too long to dismiss and too short to
   settle, where a moving regime does its only visible showing while there is still time to act.
   Anchored by Allen (2003), Stott, Stone & Allen (2004), and NASEM (2016) on attribution as a
   change in the odds; the composite's twist and keystone, that the only thing anyone can feel is a

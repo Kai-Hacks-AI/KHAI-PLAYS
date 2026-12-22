@@ -22,7 +22,7 @@ A place read as both what its air does and what its air can do.
 ## Initiated by
 
 Air is over a place, and there are two true things to say about it that cannot be said at the same time.
-Clime starts wherever both are in play: the load falling now, channel by channel and band by band, through [weather](@chbrain/khai-engine-weather/process_weather.md); and the standing regime those loads fall within, through [climate](@chbrain/khai-engine-climate/process_climate.md).
+Clime starts wherever both are in play: the load falling now, channel by channel and band by band, through [weather](../../engines/weather/process_weather.md); and the standing regime those loads fall within, through [climate](../../engines/climate/process_climate.md).
 This composite adds no third engine. It reads the relation between the two, which is not a matter of scale: one is a draw and the other is the odds, and no place has ever undergone odds.
 
 ## Direction
