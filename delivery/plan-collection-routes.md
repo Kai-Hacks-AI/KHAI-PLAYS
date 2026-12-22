@@ -39,6 +39,18 @@ Nothing ties a work branch to its collector except the PR's base.
 
 `<collection>` is one of `patterns`, `plays`, `houses`, `productions`, `performances`, `publications` or `playmaking`.
 
+**The root folder decides the route.** Each top-level folder serves one kind of work, so the checker reads the route from the folder the change touches. The branch name only mirrors that path (`playmaking/opera`, never `playmaking.opera`).
+
+| Root folder | Route to `main` | Gate character |
+| --- | --- | --- |
+| `patterns/`, `plays/`, `houses/`, `productions/`, `playmaking/` | Rehearsal → collector → Sync → Opening | Authored work, reviewed per unit. |
+| `performances/` | Same, but **append-only** | A captured occasion is added, never rewritten (open decision). |
+| `publications/` | Same, plus an accepted-edition gate | Released editions are added, never rewritten (open decision). |
+| `delivery/`, `.github/`, `.kaal/`, `AGENTS.md` | Rigging, straight to `main` | Infrastructure. Code-owner review. |
+| any one unit | Hotfix, straight to `main` | Urgent, single unit, scope-checked. |
+
+A PR that touches two root folders, or two units, is refused with advice to split it, as the checker does today.
+
 **What the checker gains.** A Rehearsal or Sync must come from a `workshop/` branch whose prefix equals its collector's path. So both the target and the scope are visible in the branch name and checked twice, by the name and by the changed files.
 
 **Several work branches per commission.** These use the optional `/<topic>` suffix and land one after another.
