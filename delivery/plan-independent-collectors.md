@@ -130,24 +130,25 @@ Recorded on 2026-12-21 for ruleset `rehearsal` (27847925). It was executed by th
 
 With `refs/heads/repertoire/**/*`, a PR into the probe (#154) was blocked: it needed review and the Delivery route check, and GitHub refused the merge. The probe collector and its Workshop branch were deleted afterwards, and no collector carried work.
 
-### Live lifecycle evidence (in progress)
+### Live lifecycle evidence
 
-Recorded on 2026-12-22 after #152 activated the routes at `main` `4fd0399`. **The lifecycle is not yet fully validated.** The structural Sync cases and an Opening from a commission collector are still outstanding.
+Recorded on 2026-12-22. The routes were activated by #152 at `main` `4fd0399`. **The lifecycle is validated live:** two independent commissions in one folder rehearsed, synchronized and opened in turn, and every refusal case was refused.
 
 | Step 5 check | Evidence | Result |
 | --- | --- | --- |
-| Two collectors in one folder, established at `main` | `repertoire/playmaking.opera/ferry-human-relations` and `repertoire/playmaking.opera/scientific-provenance`, both at `4fd0399`; GitHub reports `non_fast_forward`, `pull_request` and `required_status_checks` effective on each | passed |
-| Each commission rehearses independently | #155 (ferry: 8 files, byte-identical to `recovery/playmaking.opera-bc21454`, approved and merged); #156 (SCIENCE: 1 file, byte-identical to `recovery/scientific-provenance-32c4f80`) | passed: `Delivery route passed: Rehearsal.` on both |
-| Rehearsal into another folder's collector | #157: a `plays/delivery-probe/` change into the ferry collector | refused: "cannot rehearse into … Retarget the PR to a repertoire/delivery-probe/<commission> collector" |
-| Four-segment name | #158 into `repertoire/delivery-probe/probe/extra` | refused: "is not a collector name" |
-| Two-segment name | #159 into `repertoire/delivery-probe` | refused: "is not a collector name" |
-| Structural Sync passes | after this PR moves `main` | outstanding |
-| Sync changing a file outside its folder | after this PR moves `main` | outstanding |
-| Each commission opens in turn | the ferry Opening after its Sync | outstanding |
+| Two collectors in one folder, established at `main` | `repertoire/playmaking.opera/ferry-human-relations` and `repertoire/playmaking.opera/scientific-provenance` at `4fd0399`; GitHub reports `non_fast_forward`, `pull_request` and `required_status_checks` effective on each | passed |
+| Each commission rehearses independently | #155 (ferry: 8 files, byte-identical to `recovery/playmaking.opera-bc21454`) and #156 (SCIENCE: 1 file, byte-identical to `recovery/scientific-provenance-32c4f80`) | passed: `Delivery route passed: Rehearsal.` on both |
+| Structural Sync passes | #161 (ferry, `main` `a8db66c`), #163 (SCIENCE, `a8db66c`) and #165 (SCIENCE, `355cd6a`) | passed: `Delivery route passed: Sync.` on all three |
+| Sync changing a file outside its folder | #162: a merge of `main` that also changed `README.md` | refused: "This Sync changes "README.md" outside playmaking/opera/ relative to main" |
+| Sync rolling back synchronized history | the fixture case added in review of #152, reproduced as passing before the fix | refused in CI (76/76 cases) |
+| Rehearsal into another folder's collector | #157 | refused: "cannot rehearse into … Retarget the PR to a repertoire/delivery-probe/<commission> collector" |
+| Four-segment name | #158 | refused: "is not a collector name" |
+| Two-segment name | #159 | refused: "is not a collector name" |
+| Each commission opens in turn | #164 (ferry, merged at `355cd6a`), then the SCIENCE collector synchronized (#165), then #167 (SCIENCE, merged at `0e2b72a`) | passed: `Delivery route passed: Opening.` on both; one active Opening throughout |
+| Independent approval | ChBrain was the last pusher on each Opening: the Sync merges #161 and #165 restored it without adding content (see the #160 note) | passed |
+| Collectors retire after Opening | GitHub deleted both commission collectors when their Openings merged. The unused, empty `repertoire/playmaking.opera/window-map` was verified to have its tip on `main` and no PR, then deleted. | passed |
 
-Every probe PR was closed unmerged, and its probe collectors and branches were deleted. CTL3 and CTL4 statuses change only once the lifecycle is complete.
-
-**Last pusher.** The Owner merged #155, which made the Owner the collector's last pusher, so the Owner could not approve the ferry Opening independently. This evidence delivery moves `main`. The ferry collector's genuine Sync, merged by ChBrain, then restores independent approval without changing any content.
+Every probe PR was closed unmerged, and its probe collectors and branches were deleted. Two further commission collectors were established by their own tracks and are protected by the same rules: `repertoire/playmaking.opera/window-map-participating` and `repertoire/playmaking.opera/scientific-provenance-implementation`.
 
 ## Migration
 
