@@ -6,7 +6,7 @@ description: A reusable Composite about deciding whether a place can keep relyin
 
 ## Estate
 
-Clime belongs to KHAI PLAYS Playmaking. This OPERA realization carries forward the legacy Composite's interaction between Weather and Climate, and its Day, Terms and Run. The legacy Estate owns the constituent Engines. The [Sourcebook](sourcebook.md) identifies inherited material, scientific warrant and authored choices. [Legacy Clime](https://github.com/ChBrain/khai/tree/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/composites/clime)
+Clime belongs to KHAI PLAYS Playmaking. This OPERA realization carries forward the legacy Composite's interaction between Weather and Climate, and its Day, Terms and Run. The legacy Estate owns the constituent Engines. The [Sourcebook](sourcebook.md) identifies inherited material, scientific warrant and authored choices. Legacy Clime (source: ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00, packages/composites/clime; retired location)
 
 ## Name
 
@@ -20,7 +20,7 @@ People meet the load now falling on a place that was built to meet earlier expec
 
 - Uses (required) [Clime](process/clime.md), the Process anchor and the complete interface.
 
-**At the Place.** A host selects the full Process or the parts it actually uses. The [Day](process/clime.md#day) asks for conditions at a time and point of observation. The [Terms](process/clime.md#terms) asks for a dated climatic reference, a separate local design or practice, and evidence of how that arrangement behaves here. The [Run](process/clime.md#run) asks for dated observations, what makes them comparable, and what remains uncertain. Weather and Climate remain available separately with their own addresses.
+**At the Place.** A host selects the full Process or the parts it actually uses. The [Day](process/clime.md#day) asks for conditions at a time and point of observation. The [Terms](process/clime.md#terms) asks for a dated climatic reference, a separate local design or practice, and evidence of how that arrangement behaves here. The [Run](process/clime.md#run) asks for dated observations, what makes them comparable, and what remains uncertain. The Sourcebook credits the earlier Weather and Climate packages. The host supplies the conditions and records used here.
 
 **At each relevant Plot.** Give the Company a decision, a deadline or stopping condition, and distinct access to the place and its records. Establish who can make or contest the decision. Let participants carry forward what they saw, what they read, and what they infer. The [worked bindings](README.md) show how these requirements travel.
 

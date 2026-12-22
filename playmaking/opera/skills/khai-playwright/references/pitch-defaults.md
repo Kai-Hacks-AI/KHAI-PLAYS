@@ -25,4 +25,4 @@ In *The Giant’s Shoe*, imagine a comic Play-wide Pitch alongside three Pitches
 
 Each Pitch shapes its own scope. The square stays the same place, the shoe keeps its authored properties, and Tomas still decides how to respond.
 
-Adapted from the [legacy KHAI Pitch defaults](https://github.com/ChBrain/khai/blob/c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00/packages/khai-arch/defaults/pitch.md).
+Adapted from the legacy KHAI Pitch defaults (source: ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00, packages/khai-arch/defaults/pitch.md; retired location).
