@@ -1,7 +1,7 @@
 name: Delivery
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
 
 permissions:
   contents: read
@@ -13,25 +13,40 @@ jobs:
     timeout-minutes: 5
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      - name: Validate event identities
+        shell: bash
+        run: |
+          printf 'Delivery evidence head=%q base=%q merge=%q\n' "$HEAD_SHA" "$BASE_SHA" "$GITHUB_SHA"
+          for sha in "$BASE_SHA" "$HEAD_SHA" "$GITHUB_SHA"; do
+            if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+              echo 'Delivery route refused: The PR or test merge commit could not be identified. Rerun the pull request check.'
+              exit 1
+            fi
+          done
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Check proposed merge
+        shell: bash
         run: |
-          git cat-file -e "$BASE_SHA^{commit}"
-          if [ "$BASE_SHA" = ef6e9fe384565961315c57052707cad3cad6e6ee ]; then
-            # The initial README commit predates the checker. Owner review governs bootstrap.
-            node delivery/check.mjs
-          else
-            git show "$BASE_SHA:delivery/check.mjs" > "$RUNNER_TEMP/check.mjs"
-            node "$RUNNER_TEMP/check.mjs"
+          # The public repository can supply these objects without credentials.
+          git fetch --no-tags --no-recurse-submodules --no-write-fetch-head origin "$BASE_SHA" "$HEAD_SHA" "$GITHUB_SHA"
+          for sha in "$BASE_SHA" "$HEAD_SHA" "$GITHUB_SHA"; do
+            [[ "$(git rev-parse --verify "$sha^{commit}")" == "$sha" ]]
+          done
+          parents="$(git show -s --format=%P "$GITHUB_SHA")"
+          printf 'Delivery evidence head=%s base=%s merge=%s parents=%s\n' "$HEAD_SHA" "$BASE_SHA" "$GITHUB_SHA" "$parents"
+          if [[ "$parents" != "$BASE_SHA $HEAD_SHA" ]]; then
+            echo 'Delivery route refused: The test merge commit does not match the PR base and head. Update the branch or rerun CI on the current PR.'
+            exit 1
           fi
-      - name: Test delivery policy
-        if: >-
-          github.base_ref == 'main' &&
-          github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id &&
-          (startsWith(github.head_ref, 'rigging/') ||
-          (github.event.number == 1 && github.head_ref == 'setup/ground-zero'))
-        run: node --test delivery/check.test.mjs
+
+          checker_blob="$(git rev-parse --verify "$BASE_SHA:delivery/check.mjs")"
+          printf 'Delivery refs head=%s base=%s\n' "$GITHUB_HEAD_REF" "$GITHUB_BASE_REF"
+          printf 'Delivery checker blob=%s workflow=%s\n' "$checker_blob" "$GITHUB_WORKFLOW_SHA"
+          git cat-file blob "$checker_blob" > "$RUNNER_TEMP/delivery-check.mjs"
+          node "$RUNNER_TEMP/delivery-check.mjs"

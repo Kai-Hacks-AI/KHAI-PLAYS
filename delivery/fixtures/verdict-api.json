@@ -1,0 +1,52 @@
+{
+  "repos/{owner}/{repo}/pulls/42": {
+    "number": 42, "state": "open", "merge_commit_sha": "cccccccccccccccccccccccccccccccccccccccc",
+    "head": {"sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ref": "rigging/change", "repo": {"id": 7}},
+    "base": {"sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ref": "main", "repo": {"id": 7, "full_name": "owner/repo"}}
+  },
+  "repos/owner/repo/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/check-runs?filter=all&per_page=100": [
+    {"check_runs": [{"id": 23, "name": "Delivery route", "app": {"id": 15368},
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": "completed", "conclusion": "success",
+      "details_url": "https://github.com/owner/repo/actions/runs/50/job/80"}]}
+  ],
+  "repos/owner/repo/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/statuses?per_page=100": [[]],
+  "repos/owner/repo/actions/runs/50": {
+    "id": 50, "run_attempt": 1, "workflow_id": 60, "repository": {"id": 7}, "event": "pull_request",
+    "path": ".github/workflows/delivery.yml@refs/pull/42/merge", "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pull_requests": [{"number": 42,
+      "head": {"sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ref": "rigging/change", "repo": {"id": 7}},
+      "base": {"sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ref": "main", "repo": {"id": 7}}
+    }]
+  },
+  "repos/owner/repo/actions/workflows/60": {"id": 60, "path": ".github/workflows/delivery.yml"},
+  "repos/owner/repo/actions/runs/50/attempts/1/jobs?per_page=100": [
+    {"jobs": [{"id": 80, "run_id": 50, "name": "Delivery route", "status": "completed", "conclusion": "success",
+      "check_run_url": "https://api.github.com/repos/owner/repo/check-runs/23"}]}
+  ],
+  "repos/owner/repo/git/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "tree": {"sha": "1111111111111111111111111111111111111111"}
+  },
+  "repos/owner/repo/git/commits/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+    "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "tree": {"sha": "2222222222222222222222222222222222222222"}
+  },
+  "repos/owner/repo/git/commits/cccccccccccccccccccccccccccccccccccccccc": {
+    "sha": "cccccccccccccccccccccccccccccccccccccccc", "tree": {"sha": "3333333333333333333333333333333333333333"},
+    "parents": [{"sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, {"sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]
+  },
+  "repos/owner/repo/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+    "sha": "1111111111111111111111111111111111111111", "truncated": false,
+    "tree": [{"path": ".github/workflows/delivery.yml", "type": "blob", "mode": "100644", "sha": "dddddddddddddddddddddddddddddddddddddddd"}]
+  },
+  "repos/owner/repo/git/trees/2222222222222222222222222222222222222222?recursive=1": {
+    "sha": "2222222222222222222222222222222222222222", "truncated": false,
+    "tree": [
+      {"path": ".github/workflows/delivery.yml", "type": "blob", "mode": "100644", "sha": "dddddddddddddddddddddddddddddddddddddddd"},
+      {"path": "delivery/check.mjs", "type": "blob", "mode": "100644", "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"}
+    ]
+  },
+  "repos/owner/repo/git/trees/3333333333333333333333333333333333333333?recursive=1": {
+    "sha": "3333333333333333333333333333333333333333", "truncated": false,
+    "tree": [{"path": ".github/workflows/delivery.yml", "type": "blob", "mode": "100644", "sha": "dddddddddddddddddddddddddddddddddddddddd"}]
+  },
+  "repos/owner/repo/actions/jobs/80/logs": "2026-12-22T20:01:00.001Z Delivery evidence head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa base=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb merge=cccccccccccccccccccccccccccccccccccccccc parents=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n2026-12-22T20:01:00.002Z Delivery refs head=rigging/change base=main\n2026-12-22T20:01:00.003Z Delivery checker blob=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee workflow=cccccccccccccccccccccccccccccccccccccccc\n2026-12-22T20:01:00.004Z Delivery route passed: Rigging.\n"
+}
