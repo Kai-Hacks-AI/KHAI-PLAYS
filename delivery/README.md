@@ -27,9 +27,11 @@ Each independently deliverable commission has its own collector, `repertoire/<fo
 
 A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second folder moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md` for agent discovery, the root `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
 
+**Which checker judges a collector.** Every PR is judged by the checker on its base branch. A collector therefore keeps the checker it was established or last synchronized with, and a route change reaches it only through a Sync that its own checker accepts. Before a route change lands, plan it against every open collector: each must be able to sync and open, or must finish first.
+
 Establish a collector by creating it at the current `main` tip before its first Rehearsal. This is a working convention. Opening checks the source branch and proposed change. It does not verify the branch's starting point or require evidence of a prior Rehearsal.
 
-**Sync.** When a collector needs `main`, or its Opening is not up to date, make a working branch from the collector, merge `main` into it and resolve conflicts only inside the collector's folder. Open its PR into the collector and land it with a merge commit. The checker treats a PR as a Sync when the head is a merge whose first parent is the collector tip and whose second parent is on `main`. It passes only if, outside the collector's folder, the head equals that `main` commit. This proves structure, and review judges any resolution inside the folder. A collector holding unopened work is synchronized, never re-established.
+**Sync.** When a collector needs `main`, or its Opening is not up to date, make a working branch from the collector, merge `main` into it and resolve conflicts only inside the collector's folder. Open its PR into the collector and land it with a merge commit. The checker treats a PR as a Sync when the head is a merge whose first parent is the collector tip and whose second parent is on `main` and not yet contained in the collector. It passes only if, outside the collector's folder, the head equals that `main` commit. This proves structure, and review judges any resolution inside the folder. A collector holding unopened work is synchronized, never re-established.
 
 **One active Opening.** At most one non-draft PR into `main`, an Opening or a Rigging delivery, is open at a time. Other proposed Openings stay drafts or unraised until it lands or closes. This is a working convention kept by the Flyman. No check enforces it. The strict up-to-date rule is what prevents a stale landing.
 
@@ -38,6 +40,10 @@ GitHub is configured to delete merged PR head branches. The Workshop head should
 ## Workshop guidance
 
 The [pre-push hook](hooks/pre-push) uses the committed changes and the remote-tracking `main` branch to suggest a PR target or explain what to split. For a Solution change it names the folder's collector pattern and lists the folder's collectors it finds among the remote-tracking refs. It never guesses a commission. To enable it, run `git config --local core.hooksPath delivery/hooks` in this checkout. If you already use a local hook manager, call `delivery/hooks/pre-push` from its pre-push hook instead. GitHub Actions checks the proposed merge against its actual target, and GitHub rulesets enforce the verdict.
+
+**Who merges into a collector.** `main` requires approval of the last push by someone other than its pusher. So the person who will approve a collector's Opening does not merge Rehearsals or Syncs into that collector. If they have, restore independent approval with a genuine Sync once `main` moves, merged by someone else. Never add content only to change the last pusher.
+
+**Re-raising from a recovery ref.** A recovery ref keeps the whole history of the collector it was cut from, including other commissions in the same folder, and the checker cannot tell commissions in one folder apart. Re-raise only the commission's own paths, byte-identical, on a working branch made from its collector. Compare the PR's file list with the commission before raising it.
 
 ## Controls
 
