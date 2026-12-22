@@ -1,0 +1,8 @@
+{
+ "pattern": "khai-intendant|intendant skill|SKILL\\.md|AGENTS\\.md|references/(review|decision|handover|approval-record)\\.md",
+ "redactions_per_cell": {
+  "cell-K": 0,
+  "cell-W": 0,
+  "cell-Q": 0
+ }
+}

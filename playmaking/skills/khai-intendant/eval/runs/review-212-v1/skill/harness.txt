@@ -1,0 +1,2 @@
+codex-cli 0.179.0
+sandbox=workspace-write network=off web_search=disabled writable_root=work/repo CODEX_HOME=isolated-per-cell arm=skill

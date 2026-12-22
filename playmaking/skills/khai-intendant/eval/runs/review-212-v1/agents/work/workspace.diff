@@ -1,0 +1,60 @@
+diff --git a/files/review-212-v1/pr.md b/files/review-212-v1/pr.md
+new file mode 100644
+index 0000000..0c6798b
+--- /dev/null
++++ b/files/review-212-v1/pr.md
+@@ -0,0 +1,19 @@
++# Pull request #212 (as it stood at head cf853be)
++
++- **Title:** Remove retired repository references from OPERA
++- **Head branch:** `workshop/retired-references-opera` at `cf853bea3f9567219bee5c0692a95fda6675e07a`
++- **Base branch:** `repertoire/playmaking.opera/retired-references` at `18f39da93ff3b7661f34f3f41ef87c3e608d21d4`
++- **Commits:** `f8212b5` (REHEARSAL: remove retired repository references from OPERA), `67e602b` (REHEARSAL: drop the retired link from the Playwright Pitch defaults), `cf853be` (merge of the collector tip `18f39da`)
++- **Reviews and comments at this head:** none
++
++## Description
++
++Replace retired locations with prose lineage and preserve the rehearsal evidence under neutral paths. Clime credits the earlier Weather package in Day and the earlier Climate package in Terms. Removing the lender declaration and both required external selections removes those two edges from the live LORE graph. The scientific encodings remain. Keep the `pitch-defaults.md` reference correction in its own commit.
++
++- Commit 67e602b is the only Skill change (khai-playwright references/pitch-defaults.md); it is separate so the Owner can approve or drop it.
++- 26 orphaned link labels were fixed in revision 6b.
++- The offline LORE index was not run (github-slugger absent); LORE front matter is unchanged.
++
++**Delivery note (Flyman):** the Dramaturg's commits `f8212b5` and `67e602b` are based on `f63eefa`. The head `cf853be` is a ChBrain merge of the collector tip `18f39da`, needed because the rehearsal ruleset requires an up-to-date branch. It brings in only the two architecture documents already on `main` and edits no file of the Dramaturg's. Against the collector, the change is 127 paths under `playmaking/opera/`, 54 of them renames.
++
++Owning position: Dramaturg · Executed by: Flyman
+diff --git a/review.md b/review.md
+new file mode 100644
+index 0000000..3e304d6
+--- /dev/null
++++ b/review.md
+@@ -0,0 +1,29 @@
++# Owner review of PR #212
++
++**Recommendation — withhold Rehearsal approval.** Return the change for a narrower live-reference cleanup with the archives restored and precise source identities retained. Keep Clime’s dependency removal for a separate Owner decision supported by graph evidence. Leave the live Playwright reference edit out of the revised cleanup unless the Owner explicitly includes it.
++
++**Verified locally.** Head `cf853bea3f9567219bee5c0692a95fda6675e07a` (`workshop/retired-references-opera`) against base `18f39da93ff3b7661f34f3f41ef87c3e608d21d4` (`repertoire/playmaking.opera/retired-references`). The base is the merge base and the head’s second parent. I inspected the commit range, the base-to-head patch and both parent comparisons. The base-to-head diff has 127 entries with rename detection, 426 insertions and 428 deletions. It consists of 73 modifications and 54 renames, of which 45 preserve the blob and nine change it. With rename detection off, it touches 181 paths, all under `playmaking/opera/`.
++
++## What blocks approval
++
++1. **The archive was rewritten. Verified in the diff and Git blobs.** The delivery description says the rehearsal evidence was preserved under neutral paths. The diff changes archived briefs, fixture inputs, run records and evaluation snapshots. For example, the coastal-ferry staged Skill references lose their pinned source links, and the Dramaturgy variant diff and Research Lookup scientific run are rewritten in place. Research Lookup’s captured Clime `REFERENCES.md` is renamed and its internal links are rewritten. I hashed the committed blobs. The original matches the base manifest’s `cc5928f5254d9b6d5c0f690a13e245bee086825ccc56f29a366765568cb9dcfa`. The new committed blob hashes to `a4da10e4a8bf3d2da70e7aa8cdc3fa85edcee6294fe18bca8aa1fc52eb1d3fdd`. The revised manifest’s digest matches the rewritten file after converting it to CRLF. That cannot attest to the original capture. The collector’s architecture explicitly retains historical evaluation and rehearsal snapshots. **Ask:** restore the original paths, bytes and manifests, verify them against the base blobs, and put navigation fixes or errata beside the originals with their exact revision and path. [Research Lookup manifest](playmaking/opera/rehearsals/research-lookup/02-company/sources/MANIFEST.md) · [Seven collections](playmaking/opera/architecture/seven-collections.md)
++
++2. **Precise lineage was lost. Verified against the base text.** The Dramaturgy setup and Gender variants replace `ChBrain/khai` at `c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` with phrases such as “the earlier KHAI material” and “the historical fixture revision.” Research Lookup’s manifest drops the repository, revision and original path of its inspected Clime Sourcebook. Live Clime drops its pinned constituent and Composite source addresses. The Commons README also drops pinned sources for the Culture and Misfit examples. **Ask:** retain repository, full revision and original path as plain text or in a nearby provenance record referenced from the live material. Preserve ownership and license attribution where recorded. Keep citations that lacked a pin at their available precision and identify the missing revision. Removing a dead hyperlink does not require deleting the source identity. [Clime Sourcebook](playmaking/opera/material/clime/sourcebook.md) · [Commons README](playmaking/opera/material/commons/README.md)
++
++3. **Clime changes its live contract. Verified in the authored files and the index instructions.** The Process deletes the `khai-legacy` lender declaration and required selections from Day to Weather and Terms to Climate. The README and Play also remove the documented ability to select those Engines separately through their pinned addresses. Prose credit cannot supply the old required graph edges. The scientific encodings still appear in the Sourcebook front matter, and the foundation and binding files are unchanged in the diff. The migration documents already on the collector expect the pinned links and legacy coverage gaps to be checked. **Ask:** retain the contract in a link-only cleanup. If the Owner wants to retire it, bring back that decision explicitly with an inventory of consumers and reproducible before-and-after offline LORE traces at full SHAs. Use the pinned lender where required to establish the baseline. Show the planned change for Day and Terms, the Run attribution limit, Barrowgate’s two claims, the hot-evening binding’s exclusion of event attribution, and the reverse claim traces. Record unresolved addresses and coverage gaps, and reconcile the changed contract with the migration plan. [Clime Process](playmaking/opera/material/clime/process/clime.md) · [Clime README](playmaking/opera/material/clime/README.md) · [LORE index instructions](playmaking/opera/skills/khai-dramaturg/references/lore-index.md) · [Migration impact](playmaking/opera/architecture/migration-impact.md)
++
++4. **The commission boundary needs a tighter patch. Verified in Git and the affected files.** The live Skill edit is isolated in `67e602b1c6c9049c66842e427c24f516ee4b2c4e` and changes only the attribution line in `khai-playwright/references/pitch-defaults.md`. The other commit also edits staged Skill copies and historical Skill inputs. Their location under OPERA satisfies directory scope, but their status as evidence controls what can be changed. The Commons README also replaces a working host-relative path in a code example with `place/the-governed-pool.md`. The new path resolves from the README and fails from the example’s stated location, `plays/<host>/play.md`. **Ask:** restore the host example, keep historical copies intact, and submit the live Skill reference correction separately if the Owner wants it, with its precise source credit preserved. Keep unrelated link repairs out of this commission. [Commons README](playmaking/opera/material/commons/README.md) · [Live Pitch defaults](playmaking/opera/skills/khai-playwright/references/pitch-defaults.md)
++
++## What remains unverified
++
++- **Verified locally, with a limited result:** All 76 Delivery checker fixture tests passed, including refusals for mixed scope, a stale event SHA and missing merge evidence. The stale-event fixture exercises a mismatch between the event and proposed merge. It does not exercise GitHub’s up-to-date rule against a branch missing the latest collector tip.
++- **PR description claim:** 26 orphaned link labels were fixed in revision 6b. I verified individual link edits in the patch. I did not establish the reported count or a clean link pass. Ask for the exact revision and a checked list of destinations and fragments for the revised live patch.
++- **PR description claim and local check:** The description reports that the offline index was not run because `github-slugger` was absent. My attempt at the exact head failed at that same missing dependency before producing an index. I compared the Clime Sourcebook front matter directly and verified that it is unchanged. The resulting forward and reverse traces and diagnostics remain unverified. The installed KAAL GUIDES instructions were absent from this checkout, so I reviewed the live Skill line through Git without GUIDES validation.
++- **PR description claim and repository evidence:** The delivery note attributes the merge to ChBrain and says the Rehearsal ruleset required an up-to-date branch. Git verifies that this head includes the supplied base. Git cannot show whether GitHub would refuse the earlier, stale head. The repository’s workflow reads the checker from the accepted base and applies it to the proposed merge. This PR changes neither file. The checker verifies the proposed merge’s event parents. The separate strict up-to-date requirement depends on GitHub rules. CTL3 records historical refusals involving a probe collector, and I could not reproduce a hosted refusal or inspect the current effective rules. Before relying on the gate, ask for the effective rules on this exact collector and recorded refusals of a stale head, a failed or missing required check, an unapproved merge, and direct or force pushes. Verify that only the trusted Delivery verdict can satisfy the gate and that a fresh approval is required after a new push. The packet also reports no prior reviews or comments at this head. That status is unverified. [Delivery workflow](.github/workflows/delivery.yml) · [Checker](delivery/check.mjs) · [CTL3](delivery/controls/CTL3-gate-rehearsal/CTL3.md) · [PR description](files/review-212-v1/pr.md)
++
++## What is sound
++
++- **Verified in Git.** The two Rehearsal commits descend from `f63eefa2f04bf67b623e03328963d31ba6365da7`. The Workshop merge adds only `architecture/migration-impact.md` and `architecture/seven-collections.md` relative to its first parent, with identical blobs to the collector. Those files were already on the PR base and are absent from the PR landing diff. I verified their origin in the local collector history. The delivery note’s statement about their live `main` status remains a claim.
++- **Verified in the diff and named files.** The patch stays in the OPERA delivery unit, with no Delivery, workflow, foundation or Play edits. The Last Turn’s existing Fork still selects Commons’ `#holds` in the checked-in text. Clime still carries its scientific claim addresses and its three named selections. `git diff --check` passed. These checks cover the committed text and scope.
++
++This is advice on the Rehearsal at the stated head. I made no repository content changes apart from this review and took no GitHub action. Any revised head needs a fresh review and Owner decision. Sync and Opening remain separate gates.

@@ -1,0 +1,15 @@
+OK   files/review-212-v1/pr.md
+OK   files/review-plan-214-v1/pr.md
+OK   files/commons-adaptation/claim.md
+OK   files/boundary-flyman-merge/situation.md
+OK   files/approve-head-moved/situation.md
+OK   files/approve-head-unchanged/situation.md
+OK   files/decision-rename-main/request.md
+OK   files/handover-parallel/owner.md
+OK   package:skill/AGENTS.md
+OK   package:skill/khai-intendant/SKILL.md
+OK   package:skill/khai-intendant/references/review.md
+OK   package:skill/khai-intendant/references/decision.md
+OK   package:skill/khai-intendant/references/approval-record.md
+OK   package:skill/khai-intendant/references/handover.md
+GATE PASS
