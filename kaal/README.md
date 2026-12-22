@@ -9,6 +9,10 @@ The agent who performed the work writes one KAAL 4L for each Rigging PR. Capture
 Use [KAAL’s 4L format](https://github.com/Kai-Hacks-AI/KAAL/blob/main/packages/kaal-retro/skills/kaal-retro/references/4l.md). Run `judge-retro.mjs` from the KAAL source checkout to verify the format. Retrospectives record the agent’s observations for the Owner to consider.
 
 - [PR #5 4L](observations/retro-pr-5.md)
+- [PR #147 4L](observations/retro-pr-147.md)
+- [PR #152 4L](observations/retro-pr-152.md)
+- [PR #160 4L](observations/retro-pr-160.md)
+- [PR #169 4L](observations/retro-pr-169.md)
 
 ## Modes
 
