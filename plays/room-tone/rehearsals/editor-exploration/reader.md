@@ -36,9 +36,7 @@ Leila starts another take with the microphone still at the interview position. T
 
 The clock above the inner door gives them three minutes. At the interview table Leila keeps one headphone cup over her ear and her thumb beside the recorder’s rubber button. Ron lifts the first chair clear of the floor. The hinge scrapes. As the sound dies, the low note of the ventilator comes through.
 
-Leila raises the second cup and nods. Ron takes the chair’s weight for the last inch and holds it there. Beside him, June draws breath, her rolled music in one hand.
-
-June draws a breath beside the row. For a moment it covers the note. At the microphone Leila can still hear it underneath.
+Leila raises the second cup and nods. Ron takes the chair’s weight for the last inch and holds it there. Beside him, June draws an audible breath, her rolled music in one hand. By the row it briefly covers the low note. At the microphone Leila can still hear it underneath.
 
 “Did that nod mean go?” Ron asks. His heel rises. The chair stays an inch from shut.
 
