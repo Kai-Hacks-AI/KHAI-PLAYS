@@ -17,6 +17,40 @@ This plan implements the accepted [seven-collection architecture](../playmaking/
 
 No new work enters `playmaking/opera/`. The open correction collector `repertoire/playmaking.opera/retired-references` is the last one. The dotted `playmaking.<unit>` key form retires together with OPERA.
 
+## Branch model: from development to main
+**Today.** Each kind of branch has its own shape:
+- `workshop/<free name>`;
+- `repertoire/<play>/<c>` or `repertoire/playmaking.<unit>/<c>`;
+- Sync branches named like `workshop/seven-collections-sync-51a335e`;
+- `rigging/<topic>` and `hotfix/<topic>`.
+
+Nothing ties a work branch to its collector except the PR's base.
+
+**Proposed: one grammar.** `<stage>/<collection>/<unit>/<commission>[/<topic>]`. The name says both where a branch is in the flow and what it may change.
+
+| Stage | Branch | Goes to | Route | Who |
+| --- | --- | --- | --- | --- |
+| Work | `workshop/<collection>/<unit>/<commission>[/<topic>]` | its collector | Rehearsal | Owning position authors. Owner approves. ChBrain merges. |
+| Catch-up | `workshop/<collection>/<unit>/<commission>/sync-<main sha7>` | its collector | Sync | Flyman builds. Owner approves. ChBrain merges. |
+| Collect | `repertoire/<collection>/<unit>/<commission>` | `main` | Opening | Flyman raises. Owner approves and merges. One Opening at a time. |
+| Infrastructure | `rigging/<topic>` | `main` | Rigging | `delivery/`, `.github/`, `.kaal/`, `AGENTS.md`. Code-owner review. |
+| Urgent fix | `hotfix/<collection>/<unit>/<topic>` | `main` | Hotfix | One unit, scope-checked, Owner approves. |
+| Safety | `recovery/<anything>` | — | none | Owner only. Never deleted without the Owner. |
+
+`<collection>` is one of `patterns`, `plays`, `houses`, `productions`, `performances`, `publications` or `playmaking`.
+
+**What the checker gains.** A Rehearsal or Sync must come from a `workshop/` branch whose prefix equals its collector's path. So both the target and the scope are visible in the branch name and checked twice, by the name and by the changed files.
+
+**Several work branches per commission.** These use the optional `/<topic>` suffix and land one after another.
+
+**Transition.** R1 accepts the old forms alongside the new grammar, and R1b removes them. Work branches without the new prefix are refused from R1b onward.
+
+**Kept.**
+- The house vocabulary: Rehearsal, Sync and Opening, with `workshop/` and `repertoire/` as their stages.
+- The collector stage. It is what gives independent approval: the Owner never approves an Opening for a collector they merged into.
+
+**Considered and not proposed.** A direct route from `workshop/` to `main` for one-PR commissions. It would bypass the independent-approval split.
+
 ## R1: collection routes and path-shaped collector names
 - **Solution folders:** `(patterns|plays|houses|productions|performances|publications|playmaking)/<unit>/…`, one unit per PR.
 - **Collector names mirror the folder path:** `repertoire/<collection>/<unit>/<commission>`, for example `repertoire/patterns/commons/relocation`. The checker derives the folder by removing `repertoire/` and the commission. The dotted form (`playmaking.<unit>`) and the bare Play form go away.
@@ -91,5 +125,6 @@ No new work enters `playmaking/opera/`. The open correction collector `repertoir
   - each relocation Rehearsal and Opening;
   - commissioning the LORE coverage and accepting its baseline SHA;
   - each metadata Rehearsal.
+- **The branch model** (one grammar for every stage).
 - **The `playmaking/` homes for OPERA's Skills, architecture and evidence.**
 - **Still open from the migration plan:** append-only gates for `performances/` and `publications/`, the scope of Hotfix, and whether The Last Tölt and Room Tone move now.
