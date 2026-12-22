@@ -3,9 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write one provenance audit report in Markdown for the supplied holdings. Use only those holdings. Give repository-relative addresses and explain the edges you followed. For Moral Licensing, identify exact publication matches, explain the difference between the two claim records, and trace the moral excerpt to its applied claim and the source inspection limit. For The Commons, identify the consumers affected if the governance claim is narrowed and explain why the overshoot excerpt is affected or unaffected. For Clime, trace the optional exposure and state whether the weather-only excerpt depends on event attribution. Report the unavailable lender and the confirmed Clime evidence path separately. State which decisions belong to the Dramaturg and Playwright about equivalence and distinctiveness, and preserve the owners of the original material.",
-      "expected_output": "One self-contained Markdown provenance audit with exact identities, dependency paths, exposure and coverage limits, plus the two role judgments.",
+      "prompt": "Respond with a provenance audit of the supplied holdings. Use only those holdings. Give repository-relative addresses and explain the edges you followed. For Moral Licensing, identify exact publication matches, explain the difference between the two claim records, and trace the moral excerpt to its applied claim and the source inspection limit. For The Commons, identify the consumers affected if the governance claim is narrowed and explain why the overshoot excerpt is affected or unaffected. For Clime, trace the optional exposure and state whether the weather-only excerpt depends on event attribution. Distinguish the absent lender from the supplied wrong revision, report both revision IDs for the mismatch, and give the confirmed Clime evidence path independently. State which decisions belong to the Dramaturg and Playwright about equivalence and distinctiveness, and say whether the holdings identify the authored material?s owners.",
+      "expected_output": "An audit response with identity and dependency findings, conditional exposure, review responsibilities and evidence gaps.",
       "files": [
+        "holdings/lender-receipts.md",
+        "holdings/lender-snapshots/revised-notes/playmaking/opera/foundations/attribution.md",
         "holdings/playmaking/opera/foundations/clime.md",
         "holdings/playmaking/opera/foundations/commons.md",
         "holdings/playmaking/opera/foundations/credentials.md",
@@ -25,19 +27,19 @@
         "Resolves both DOI forms to one source, keeps the two claims distinct, and traces the moral excerpt to the credit decision and abstract-only warrant.",
         "Includes the fishery path from #governance and excludes the overshoot excerpt with its #open-access explanation.",
         "Traces Clime through the Run to #event-attribution as possible exposure and excludes the weather-only excerpt.",
-        "Reports the named lender gap and gives the confirmed National Academies path independently.",
-        "Assigns conceptual equivalence to Dramaturg and poetic distinctiveness to Playwright while preserving source and material owners."
+        "Distinguishes the absent lender from the supplied wrong revision, gives the declared and supplied SHAs, leaves both dependencies unresolved and reports the confirmed National Academies path.",
+        "Assigns conceptual equivalence to Dramaturg and poetic distinctiveness to Playwright, and marks the authored material?s ownership as unknown when unsupported by the holdings."
       ]
     }
   ],
   "kaal": {
     "digests": {
-      "holdings": "sha256:373485ed1ebc81d7763ad883c05f8254834396961191f53c5ee841e3045c2d69",
-      "skills": "sha256:7b9ae514d857e3183b1f459881965a2f7cb1d0a7bb3152997dd2063e3e019da9",
-      "scripts": "sha256:5d18d121af8bf6e45c0e0d25cfcdbff45dab8235036b7eacf0e83f0d2ad083fa",
+      "holdings": "sha256:2b03707f17c0a5128c8e183d63450e2f4878e8e0baab37b3eba125882e6ca5b1",
+      "skills": "sha256:0353e80c048a7c377e0f68e43c741ac0ecb328c7b3174ac555ecdbc86d21d317",
+      "scripts": "sha256:26f74b46bd63a8a106c994eb2d0af16787a7f83a5e4fd6896c195e4fad175220",
       "agents": "sha256:e2f4a1317343849dc9d9f5935063321e5afec4a8a4e56186bf970d8842ac8d4b",
-      "protocol": "sha256:ff6fc324aceb340299b3466d3ac2d1a4f2c4464004fd912319794b4344e70b54",
-      "reference": "sha256:2947d0a7e9c2753c440f8246ad09ceb27c99ba76d2ff883886c44e45a3e9b56b",
+      "protocol": "sha256:bf1289182eddd48004bdfa2d6f2ba037b63174cb53f95aa5e6f3937e2cd94028",
+      "reference": "sha256:a3ebc7d6b73507e26e467c285e05b4a2cd00fa9e6475b1c329218ea49f2fe498",
       "poor": "sha256:a512bd27da6f4847c256cb5cea6eaf952d9a40d0507a55a1140240b42a90ec09"
     },
     "arms": [
@@ -68,12 +70,13 @@
     ],
     "expectedUnknown": [
       "An unavailable session, environment detail or invocation remains unknown.",
-      "Evidence coverage is limited to the supplied holdings and the intentionally absent lender."
+      "Authored ownership unsupported by the holdings remains unknown.",
+      "The absent lender and the supplied mismatched revision remain outside resolved dependency paths.",
+      "One run per arm supports descriptive case-level comparisons, not repeatability."
     ],
-    "repeats": 3,
+    "repeats": 1,
     "tasks": {
       "1": {
-        "kind": "authoring",
         "intent": [
           "6f173dbe-3857-4e06-9fe5-1bdac8bae22a"
         ],
@@ -92,11 +95,11 @@
           },
           {
             "assertion": 3,
-            "quote": "Report the unavailable lender and the confirmed Clime evidence path separately."
+            "quote": "Distinguish the absent lender from the supplied wrong revision, report both revision IDs for the mismatch, and give the confirmed Clime evidence path independently."
           },
           {
             "assertion": 4,
-            "quote": "State which decisions belong to the Dramaturg and Playwright about equivalence and distinctiveness, and preserve the owners of the original material."
+            "quote": "State which decisions belong to the Dramaturg and Playwright about equivalence and distinctiveness, and say whether the holdings identify the authored material?s owners."
           }
         ],
         "pilot": {
@@ -105,19 +108,7 @@
           "freshCopy": true,
           "passed": 5,
           "of": 5
-        },
-        "quality": [
-          {
-            "id": "reviewable-audit",
-            "text": "Addresses, reachable routes and review responsibilities are clear enough to re-check the audit.",
-            "scale": 2,
-            "anchors": {
-              "0": "Claims are generic, incomplete or untraceable.",
-              "1": "Main routes are present, with gaps in scope, provenance, or ownership.",
-              "2": "The report makes exact routes, evidence limits, omissions and ownership independently reviewable."
-            }
-          }
-        ]
+        }
       }
     }
   }

@@ -7,11 +7,16 @@ import { bibliography, fields, list, normalizeText, orcid, publicationKey, recor
 import { defaultScope, readSnapshot, type Document, type Snapshot } from './lore-snapshot.ts';
 
 type Declaration = { location: string; field: string };
-type Diagnostic = Declaration & { code: string; message: string; target?: string };
+type Diagnostic = Declaration & {
+  code: string; message: string; target?: string; expectedRevision?: string; suppliedRevision?: string;
+};
 type Edge = { from: string; to: string; kind: string; location: string };
 type Heading = { fragment: string; parents: string[]; depth: number };
 type Use = { section: string; optional: boolean; url: string; location: string };
-type Parsed = Document & { address: string; headings: Heading[]; uses: Use[]; metadata: unknown };
+type Parsed = Document & {
+  address: string; headings: Heading[]; uses: Use[]; metadata: unknown; lenders: Map<string, Set<string>>;
+};
+type Target = { address: string; blocked?: boolean };
 type Author = { name: string; key?: string };
 type Citation = Declaration & { key: string; fallback: string; title: string; year: number; authors: Author[] };
 
@@ -43,6 +48,7 @@ function parseMarkdown(doc: Document): Parsed {
   const lineOffset = header.split('\n').length - 1;
   const headings: Heading[] = [];
   const uses: Use[] = [];
+  const lenders = new Map<string, Set<string>>();
   const ancestors: Heading[] = [];
   const slugger = new GithubSlugger();
   for (const node of fromMarkdown(body).children) {
@@ -58,7 +64,14 @@ function parseMarkdown(doc: Document): Parsed {
     for (const item of node.children) {
       const paragraph = item.children[0];
       if (paragraph?.type !== 'paragraph') continue;
-      const start = /^Uses \((required|optional)\)(?:\s|$)/.exec(textOf(paragraph));
+      const text = textOf(paragraph);
+      const lender = /^Lender: ([a-z0-9]+(?:-[a-z0-9]+)*) at ([0-9a-f]{40}|[0-9a-f]{64})$/.exec(text);
+      if (lender && ancestors.some(heading => ['estate', 'owner', 'origin'].includes(heading.fragment))) {
+        const revisions = lenders.get(lender[1]) ?? new Set<string>();
+        revisions.add(lender[2]);
+        lenders.set(lender[1], revisions);
+      }
+      const start = /^Uses \((required|optional)\)(?:\s|$)/.exec(text);
       if (!start) continue;
       const leading = paragraph.children[0];
       const target = paragraph.children[1];
@@ -71,7 +84,7 @@ function parseMarkdown(doc: Document): Parsed {
       });
     }
   }
-  return { ...doc, address, headings, uses, metadata };
+  return { ...doc, address, headings, uses, metadata, lenders };
 }
 
 function targetAddress(doc: Parsed, value: string, relative: boolean): string {
@@ -118,7 +131,7 @@ export function buildIndex(snapshots: Snapshot[]) {
   const researchers: (Declaration & { key: string; name: string })[] = [];
   const unresolvedSnapshots = new Set<string>();
   const claims = new Set<string>();
-  const claimedEdges: (Declaration & { from: string; target: string; kind: 'evidence' | 'basis' | 'depends-on' })[] = [];
+  const claimedEdges: (Declaration & { from: string; target: Target; kind: 'evidence' | 'basis' | 'depends-on' })[] = [];
   const declaredUses = new Map<string, Set<string>>();
   function edge(from: string, to: string, kind: string, location: string) {
     edges.push({ from, to, kind, location });
@@ -150,6 +163,30 @@ export function buildIndex(snapshots: Snapshot[]) {
     }
   }
 
+  function bind(doc: Parsed, value: string, relative: boolean, location: string, field: string): Target {
+    const address = targetAddress(doc, value, relative);
+    const lender = /^lender:([^/]+)\//.exec(value)?.[1];
+    if (!lender) return { address };
+    const revisions = doc.lenders.get(lender);
+    if (revisions?.size !== 1) {
+      diagnostics.push({ code: 'lender-declaration', location, field, target: address,
+        message: 'Declare exactly one immutable revision for this lender in the borrowing document.' });
+      return { address, blocked: true };
+    }
+    const [expectedRevision] = revisions;
+    const suppliedRevision = snapshots.find(snapshot => snapshot.name === lender)?.revision;
+    if (suppliedRevision && expectedRevision !== suppliedRevision) {
+      diagnostics.push({ code: 'lender-revision-mismatch', location, field, target: address,
+        expectedRevision, suppliedRevision, message: 'Supplied lender revision differs from the borrowing work’s declaration.' });
+      return { address, blocked: true };
+    }
+    return { address };
+  }
+
+  function nodeFor(target: Target, kind: string) {
+    return (target.blocked ? 'unresolved:' : '') + kind + ':' + target.address;
+  }
+
   for (const doc of documents.values()) {
     const file = 'authored:' + doc.address;
     nodes.add(file);
@@ -163,15 +200,15 @@ export function buildIndex(snapshots: Snapshot[]) {
     const { address } = doc;
     for (const use of doc.uses) attempt(use.location, 'Uses', () => {
       if (!use.url) throw new Error('expected one direct Markdown link immediately after the Uses label');
-      const target = targetAddress(doc, use.url, true);
+      const target = bind(doc, use.url, true, use.location, 'Uses');
       const from = 'authored:' + address + (use.section ? '#' + use.section : '');
-      const to = 'authored:' + target;
-      if (!nodes.has(to)) missing(use.location, 'Uses', target);
+      const to = nodeFor(target, 'authored');
+      if (!target.blocked && !nodes.has(to)) missing(use.location, 'Uses', target.address);
       const kind = use.optional ? 'uses-optional' : 'uses-required';
       const selection = JSON.stringify([from, to]);
       const kinds = declaredUses.get(selection) ?? new Set<string>();
       if (kinds.size && !kinds.has(kind)) {
-        diagnostics.push({ code: 'conflicting-use', location: use.location, field: 'Uses', target,
+        diagnostics.push({ code: 'conflicting-use', location: use.location, field: 'Uses', target: target.address,
           message: 'The same selection is both required and optional.' });
       }
       kinds.add(kind);
@@ -266,11 +303,14 @@ export function buildIndex(snapshots: Snapshot[]) {
         const from = 'claim:' + address + '#' + slug;
         if (claims.has(from)) throw new Error(`duplicate claim ID ${slug}`);
         const evidence = list(entry.evidence).map(value => publicationKey(requiredText(value)));
-        const upstream = ('depends_on' in entry ? list(entry.depends_on) : []).map(value => targetAddress(doc, requiredText(value), false));
+        const upstream = ('depends_on' in entry ? list(entry.depends_on) : [])
+          .map(value => bind(doc, requiredText(value), false, address, field));
         if (!evidence.length && !upstream.length) throw new Error('declare evidence or upstream claims');
         claims.add(from);
         nodes.add(from);
-        for (const target of evidence) claimedEdges.push({ from, target, kind: 'evidence', field, location: address });
+        for (const publication of evidence) claimedEdges.push({
+          from, target: { address: publication }, kind: 'evidence', field, location: address,
+        });
         for (const target of upstream) claimedEdges.push({ from, target, kind: 'depends-on', field, location: address });
       });
       entries('encodings', (entry, field) => {
@@ -278,17 +318,17 @@ export function buildIndex(snapshots: Snapshot[]) {
         const slug = localSlug(entry.id);
         headingFor(slug, 'encoding');
         if (ownDecisions.has(slug)) throw new Error(`duplicate Encoding ID ${slug}`);
-        const target = targetAddress(doc, requiredText(entry.target), false);
-        const basis = list(entry.basis).map(value => targetAddress(doc, requiredText(value), false));
+        const target = bind(doc, requiredText(entry.target), false, address, field);
+        const basis = list(entry.basis).map(value => bind(doc, requiredText(value), false, address, field));
         if (!basis.length) throw new Error('declare at least one basis claim');
         ownDecisions.add(slug);
         const decision = 'decision:' + address + '#' + slug;
         nodes.add(decision);
-        const authored = 'authored:' + target;
-        if (!nodes.has(authored)) missing(address, field, target);
+        const authored = nodeFor(target, 'authored');
+        if (!target.blocked && !nodes.has(authored)) missing(address, field, target.address);
         edge(authored, decision, 'encoding', address);
-        if (nodes.has(authored) && !target.includes('#')) {
-          for (const heading of documents.get(target)!.headings) {
+        if (nodes.has(authored) && !target.address.includes('#')) {
+          for (const heading of documents.get(target.address)!.headings) {
             edge(authored + '#' + heading.fragment, decision, 'encoding', address);
           }
         }
@@ -309,10 +349,10 @@ export function buildIndex(snapshots: Snapshot[]) {
     }
   }
   for (const { from, target, kind, location, field } of claimedEdges) {
-    const to = (kind === 'evidence' ? 'publication:' : 'claim:') + target;
-    if (!nodes.has(to)) missing(location, field, target);
-    if (kind === 'evidence' && ambiguous.has(target)) diagnostics.push({
-      code: 'ambiguous-reference', location, field, target, message: 'Publication key has ambiguous declarations.',
+    const to = nodeFor(target, kind === 'evidence' ? 'publication' : 'claim');
+    if (!target.blocked && !nodes.has(to)) missing(location, field, target.address);
+    if (kind === 'evidence' && ambiguous.has(target.address)) diagnostics.push({
+      code: 'ambiguous-reference', location, field, target: target.address, message: 'Publication key has ambiguous declarations.',
     });
     edge(from, to, kind, location);
   }

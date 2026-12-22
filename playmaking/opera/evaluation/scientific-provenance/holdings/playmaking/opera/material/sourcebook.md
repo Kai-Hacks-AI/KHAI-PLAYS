@@ -16,6 +16,9 @@ encodings:
   - id: "lender-gap"
     target: "playmaking/opera/material/run.md#lever"
     basis: ["lender:field-notes/attribution.md#threshold"]
+  - id: "lender-mismatch"
+    target: "playmaking/opera/material/run.md#lever"
+    basis: ["lender:revised-notes/playmaking/opera/foundations/attribution.md#threshold"]
 ---
 
 # Sourcebook
@@ -26,7 +29,10 @@ Training excerpt for the approved SCIENCE examples.
 
 ## Origin
 
-Shared foundations above. The field-notes loan is not supplied.
+Shared foundations above. The field-notes loan is absent. The revised-notes receipt supplies a different revision from the borrowing work's declaration.
+
+- Lender: field-notes at 1111111111111111111111111111111111111111
+- Lender: revised-notes at 2222222222222222222222222222222222222222
 
 ## Restrictions
 
@@ -53,3 +59,7 @@ The characters act under uncertainty.
 ### lender-gap
 
 The supplied holdings lack that loan.
+
+### lender-mismatch
+
+The supplied lender has the same claim address at another revision. This decision still awaits the declared revision.

@@ -21,6 +21,7 @@ const play = (name: string) => `plays/${name}/play.md`;
 const hardin = 'doi:10.1126/science.162.3859.1243';
 const monin = 'doi:10.1037/0022-3514.81.1.33';
 const nas = 'doi:10.17226/21852';
+const absentRevision = '1'.repeat(40);
 const ostrom = { title: 'Governing the Commons', year: 1990, authors: [{ name: 'Ostrom, Elinor' }] };
 const ostromFallback = bibliography(['Ostrom, Elinor'], ostrom.title, ostrom.year);
 
@@ -130,7 +131,7 @@ test('Clime: composed paths, optional use, missing claim and unavailable lender'
         { id: 'the-run', target: run + '#lever', basis: [event] },
         { id: 'typo', target: run + '#echo', basis: [climate + '#event-atribution', 'lender:remote/foundation.md#sample'] },
       ],
-    }, [], ['the-run', 'typo']),
+    }, [], ['the-run', 'typo']).replace('## Origin', `## Origin\n\n- Lender: \u0060remote\u0060 at \u0060${absentRevision}\u0060`),
     [run]: '# The Run\n\n## Lever\n\n' + uses('../weather/process.md') + '\n## Echo\n',
     [weather]: '# Weather\n',
     [play('wind')]: '# Wind\n\n' + uses('../../' + weather),
@@ -209,7 +210,8 @@ test('trace an explicit lender using pinned Git bytes even when its working copy
     }, ['loan-finding'], ['loan-use']),
   });
   const host = fixture(t, {
-    [play('borrower')]: '# Borrower\n\n' + uses(`lender:loan/${root}/material/loan.md#lever`),
+    [play('borrower')]: `# Borrower\n\n## Estate\n\n- Lender: \u0060loan\u0060 at \u0060${lender.revision}\u0060\n\n## Company\n\n`
+      + uses(`lender:loan/${root}/material/loan.md#lever`),
   });
   writeFileSync(join(lender.repo, root, 'material/loan.md'), '# Uncommitted revision\n');
   const index = buildIndex([host, { ...lender, name: 'loan' }]);
@@ -217,4 +219,14 @@ test('trace an explicit lender using pinned Git bytes even when its working copy
   assert.deepEqual(index.diagnostics, []);
   const trace = queryIndex(index, { kind: 'authored', key: play('borrower') });
   assert.ok(trace.forward.definite.includes('publication:' + nas));
+
+  lender.git('commit', '--allow-empty', '-qm', 'A different immutable revision of the same files');
+  const wrongRevision = lender.git('rev-parse', 'HEAD');
+  const mismatched = buildIndex([host, { ...lender, name: 'loan', revision: wrongRevision }]);
+  const diagnostic = mismatched.diagnostics.find(item => item.code === 'lender-revision-mismatch');
+  assert.equal(diagnostic?.expectedRevision, lender.revision);
+  assert.equal(diagnostic?.suppliedRevision, wrongRevision);
+  const blockedTrace = queryIndex(mismatched, { kind: 'authored', key: play('borrower') });
+  assert.ok(blockedTrace.unresolvedAddresses.includes(`unresolved:authored:lender:loan/${root}/material/loan.md#lever`));
+  assert.ok(!blockedTrace.forward.definite.includes('publication:' + nas));
 });
