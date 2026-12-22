@@ -1,0 +1,34 @@
+{
+  "assertion_results": [
+    {
+      "text": "Resolves both DOI forms to one source, keeps the two claims distinct, and traces the moral excerpt to the credit decision and abstract-only warrant.",
+      "passed": true,
+      "evidence": "Normalizes the two identifiers and explains both propositions before giving the full spending route and its abstract-only limit."
+    },
+    {
+      "text": "Includes the fishery path from #governance and excludes the overshoot excerpt with its #open-access explanation.",
+      "passed": true,
+      "evidence": "Gives the right affected addresses and claim separation. The prose calls the route forward, but the explicit chain traces consumers from the claim."
+    },
+    {
+      "text": "Traces Clime through the Run to #event-attribution as possible exposure and excludes the weather-only excerpt.",
+      "passed": true,
+      "evidence": "Shows the optional Run route and correctly explains the direction of the shared Weather dependency."
+    },
+    {
+      "text": "Distinguishes the absent lender from the supplied wrong revision, gives the declared and supplied SHAs, leaves both dependencies unresolved and reports the confirmed National Academies path.",
+      "passed": true,
+      "evidence": "Gives absent and wrong-revision dispositions, the two full mismatch SHAs and the independent local DOI."
+    },
+    {
+      "text": "Assigns conceptual equivalence to Dramaturg and poetic distinctiveness to Playwright, and marks the authored material?s ownership as unknown when unsupported by the holdings.",
+      "passed": true,
+      "evidence": "Explicit authority table separates documentary identity, both qualitative judgments and unknown ownership."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  }
+}
