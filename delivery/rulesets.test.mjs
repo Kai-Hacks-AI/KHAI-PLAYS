@@ -101,3 +101,26 @@ for (const [description, edit] of [
     }
   });
 }
+
+for (const enforcement of ['active', 'evaluate', 'disabled']) {
+  test(`diff: a second ${enforcement} ruleset with an approved name fails closed`, () => {
+    const twin = { ...structuredClone(byName['rehearsal-v2']), id: 999, enforcement,
+      conditions: { ref_name: { include: ['refs/heads/other/**/*'], exclude: [] } } };
+    const { drift, lines } = classify([...live(), legacy, twin], files);
+    assert.equal(drift, true);
+    assert.ok(lines.some(line => line.startsWith('DUPLICATE rehearsal-v2 (') && line.includes('999')));
+    assert.ok(!lines.some(line => line.startsWith('MATCH rehearsal-v2')));
+  });
+}
+
+test('diff: an exact duplicate of an approved ruleset (identical content, second id) fails closed', () => {
+  const copy = { ...structuredClone(byName.opening), id: 998 };
+  assert.equal(classify([...live(), legacy, copy], files).drift, true);
+});
+
+test('diff: a second ruleset named like the known legacy one fails closed', () => {
+  const twin = { ...legacy, id: 997 };
+  const { drift, lines } = classify([...live(), legacy, twin], files);
+  assert.equal(drift, true);
+  assert.ok(lines.some(line => line.startsWith('DUPLICATE repertoire')));
+});

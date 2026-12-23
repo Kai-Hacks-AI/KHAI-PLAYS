@@ -68,13 +68,26 @@ export function classify(current, files = approved()) {
   const lines = [];
   let drift = false;
   for (const file of files) {
-    const found = current.find(ruleset => ruleset.name === file.name);
+    // Names must be unique across the complete fetched set: an ambiguous match fails closed, whatever the
+    // enforcement of the extra copy, so a second same-name ruleset can never hide behind a matching one.
+    const matches = current.filter(ruleset => ruleset.name === file.name);
+    if (matches.length > 1) {
+      drift = true;
+      lines.push(`DUPLICATE ${file.name} (${matches.map(r => `${r.id} ${r.enforcement}`).join(', ')})`);
+      continue;
+    }
+    const [found] = matches;
     const state = !found ? 'MISSING' : same(found, file) ? 'MATCH' : 'DIFFERS';
     if (state !== 'MATCH') drift = true;
     lines.push(`${state} ${file.name}${found ? ` (${found.id})` : ''}`);
   }
   for (const extra of current.filter(ruleset => !files.some(file => file.name === ruleset.name))) {
     const legacy = knownLegacy.find(known => known.id === extra.id && known.name === extra.name);
+    if (current.filter(ruleset => ruleset.name === extra.name).length > 1) {
+      drift = true;
+      lines.push(`DUPLICATE ${extra.name} (${extra.id}, ${extra.enforcement})`);
+      continue;
+    }
     const enabled = extra.enforcement !== 'disabled';
     if (legacy && !enabled) {
       lines.push(`KNOWN-LEGACY ${extra.name} (${extra.id}, disabled): ${legacy.note}`);
