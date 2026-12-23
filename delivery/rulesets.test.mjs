@@ -233,3 +233,27 @@ test('cli: run through a symlinked path it still runs (usage error, exit 2)', t 
   assert.equal(r.status, 2);
   assert.match(r.stderr, /Usage/);
 });
+
+// Owner follow-up on #239: the declaration set must be complete and unique at runtime.
+for (const name of Object.keys(targets)) {
+  test(`checkedApproved: a missing ${name} declaration is refused before any comparison`, () => {
+    assert.throws(() => checkedApproved(files.filter(file => file.name !== name)), new RegExp(`missing ${name}`));
+  });
+  test(`checkedApproved: a duplicated ${name} declaration is refused`, () => {
+    assert.throws(() => checkedApproved([...files, structuredClone(byName[name])]), new RegExp(`duplicated ${name}`));
+  });
+}
+
+test('checkedApproved: an unknown extra declaration is refused', () => {
+  assert.throws(() => checkedApproved([...files, { ...structuredClone(byName.rehearsal), name: 'extra' }]), /unknown extra/);
+});
+
+test('checkedApproved: the complete set passes', () => {
+  assert.equal(checkedApproved(files).length, Object.keys(targets).length);
+});
+
+test('install: a missing declaration elsewhere in the set refuses and sends no request', () => {
+  const s = stub([]);
+  assert.throws(() => install('rehearsal-v2', { files: files.filter(f => f.name !== 'opening'), current: [], call: s.call }), /missing opening/);
+  assert.equal(s.calls.length, 0);
+});

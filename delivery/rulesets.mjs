@@ -134,6 +134,18 @@ export function live(call = gh, perPage = 100) {
 // Every approved file must itself satisfy the policy before it is compared or installed, so a stale or
 // edited checkout can never install, or report MATCH for, weakened protection.
 export function checkedApproved(files = approved()) {
+  // The declarations must be exactly the expected set, each name once: a missing or duplicated declaration
+  // would otherwise shrink what is compared, so an absent ruleset could never show as drift.
+  const names = files.map(file => file.name);
+  const expected = Object.keys(targets).sort();
+  const duplicates = [...new Set(names.filter((name, i) => names.indexOf(name) !== i))];
+  const missing = expected.filter(name => !names.includes(name));
+  const unknown = [...new Set(names.filter(name => !expected.includes(name)))];
+  if (duplicates.length || missing.length || unknown.length) {
+    throw new Error(`approved declarations must be exactly ${expected.join(', ')}, each once`
+      + `${missing.length ? `; missing ${missing.join(', ')}` : ''}${duplicates.length ? `; duplicated ${duplicates.join(', ')}` : ''}`
+      + `${unknown.length ? `; unknown ${unknown.join(', ')}` : ''}`);
+  }
   const bad = files.map(file => [file.name, policyErrors(file)]).filter(([, errors]) => errors.length);
   if (bad.length) throw new Error(`approved files violate policy: ${bad.map(([n, e]) => `${n}: ${e.join('; ')}`).join(' | ')}`);
   return files;
