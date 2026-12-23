@@ -11,9 +11,7 @@ const commit = /^[a-f0-9]{40}$/;
 const foundingBase = 'ef6e9fe384565961315c57052707cad3cad6e6ee';
 const deliveryPath = /^(?:\.github|\.kaal|delivery)\/.+/s;
 const kaalObservationPath = /^kaal\/observations\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
-const collectorName = new RegExp(`^repertoire/((?:playmaking\\.)?${slug})/${slug}(?![\\s\\S])`);
 const fallbackDefaultBranch = 'main';
-const collectorShape = 'A collector is named repertoire/<folder-key>/<commission>, for example repertoire/playmaking.opera/experiment-ix.';
 const gitOptions = { maxBuffer: 16 * 1024 * 1024 };
 const pathDecoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 const digestName = 'raw-sha256.txt';
@@ -21,12 +19,7 @@ const digestLimit = 1024 * 1024;
 const digestRecord = /^(\\?)[a-fA-F0-9]{64} [ *]([^\r\n]+)(?![\s\S])/u;
 const escapedDigestPath = /^(?:[^\\]|\\[\\nr])*(?![\s\S])/u;
 
-function digestRepair(unit) {
-  const route = unitLength(unit.split('/'))
-    ? 'a Casting and its Opening'
-    : `a Rehearsal into repertoire/playmaking.${unit.split('/')[1]}/<commission> and its Opening`;
-  return `Use ${route} for a standalone digest repair that preserves existing protections.`;
-}
+const digestRepair = 'Use a Casting and its Opening for a standalone digest repair that preserves existing protections.';
 
 function git(...args) {
   return execFileSync('git', args, { ...gitOptions, encoding: 'utf8' });
@@ -77,10 +70,9 @@ function isSlug(segment) {
   return typeof segment === 'string' && slugName.test(segment) && !reserved.has(segment);
 }
 
-function unitLength(parts, legacy = false) {
+function unitLength(parts) {
   const [collection, group] = parts;
   if (!Object.hasOwn(registry.tree, collection)) return 0;
-  if (legacy && collection === 'playmaking' && isSlug(group)) return 2;
   const node = registry.tree[collection];
   if (typeof node === 'object' && !Object.hasOwn(node, group)) return 0;
   const prefix = typeof node === 'object' ? 2 : 1;
@@ -89,31 +81,54 @@ function unitLength(parts, legacy = false) {
   return parts.length >= length && parts.slice(prefix, length).every(isSlug) ? length : 0;
 }
 
-function owningUnit(path, legacy) {
+function owningUnit(path) {
   const parts = path.split('/');
-  const length = unitLength(parts, legacy);
+  const length = unitLength(parts);
   return length && parts.length > length ? parts.slice(0, length).join('/') : null;
 }
 
 function routeCorrection(folder) {
   if (!folder) return 'The path belongs to no unit. Use a path within a unit declared in delivery/units.json.';
-  if (unitLength(folder.split('/'))) {
-    return `Use workshop/${folder}/<commission>/<topic> into rehearsal/${folder}/<commission>.`;
-  }
-  return `Use the repertoire/playmaking.${folder.split('/')[1]}/<commission> collector.`;
+  return `Use workshop/${folder}/<commission>/<topic> into rehearsal/${folder}/<commission>.`;
 }
 
-function newBranch(branch, isRepair) {
+function transitionalUnit([collection, group]) {
+  if (collection === 'playmaking' && isSlug(group) && !Object.hasOwn(registry.tree.playmaking, group)) {
+    return `playmaking/${group}`;
+  }
+  return null;
+}
+
+function refuseTransitional(folder) {
+  throw new Error(`${folder} is not a registered unit; it has no delivery route until its registry entry is decided (#260).`);
+}
+
+function checkRetiredForms(from, to, paths) {
+  for (const path of paths) {
+    const folder = transitionalUnit(path.split('/'));
+    if (folder) refuseTransitional(folder);
+  }
+  const oldCollector = from.startsWith('repertoire/') || to.startsWith('repertoire/');
+  const oldHotfix = /^hotfix\/[^/]+$/.test(from) || /^hotfix\/[^/]+$/.test(to);
+  if (!oldCollector && !oldHotfix) return;
+
+  const folder = paths.map(owningUnit).find(Boolean) ?? '<unit>';
+  if (oldHotfix) {
+    reject('The unscoped Hotfix branch form is retired.',
+      `Use hotfix/${folder}/<topic> into rehearsal/${folder}/<commission>. ${routeCorrection(folder)}`);
+  }
+  reject('The old collector branch form is retired.', routeCorrection(folder));
+}
+
+function newBranch(branch) {
   const [kind, ...parts] = branch.split('/');
   const length = unitLength(parts);
   const extra = kind === 'workshop' ? 2 : 1;
   if (!length || parts.length !== length + extra || !parts.slice(length).every(isSlug)) {
     const suffix = { workshop: '/<commission>/<topic>', rehearsal: '/<commission>', hotfix: '/<topic>' };
-    const legacyLength = unitLength(parts, true);
-    if (!length && legacyLength && parts.length === legacyLength + extra && parts.slice(legacyLength).every(isSlug)) {
-      const folder = parts.slice(0, legacyLength).join('/');
-      reject(`${JSON.stringify(branch)} names the transitional unit ${folder}.`,
-        isRepair?.(folder) ? digestRepair(folder) : routeCorrection(folder));
+    const transitional = transitionalUnit(parts);
+    if (transitional && parts.length === 2 + extra && parts.slice(2).every(isSlug)) {
+      refuseTransitional(transitional);
     }
     if (!length) reject(`${JSON.stringify(branch)} names an unknown unit.`, `Use ${kind}/<unit>${suffix[kind]}.`);
     const correction = `Use ${kind}/<unit>${suffix[kind]}.`;
@@ -127,7 +142,7 @@ function changedPaths(base, candidate) {
   return gitPaths('diff', '--no-ext-diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', base, candidate);
 }
 
-function scopeBetween(paths, legacy) {
+function scopeBetween(paths) {
   if (!paths.length) {
     reject('The proposed merge changes no files.', 'Close the empty PR or add a change for its route.');
   }
@@ -135,7 +150,7 @@ function scopeBetween(paths, legacy) {
   const units = new Set();
   const delivery = [];
   for (const path of paths) {
-    const unit = owningUnit(path, legacy);
+    const unit = owningUnit(path);
     if (unit) {
       units.add(unit);
     } else if (path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
@@ -143,34 +158,17 @@ function scopeBetween(paths, legacy) {
       deliveryPath.test(path) || kaalObservationPath.test(path)) {
       delivery.push(path);
     } else {
-      reject(`No delivery route owns ${JSON.stringify(path)}.`, routeCorrection(owningUnit(path, true)));
+      reject(`No delivery route owns ${JSON.stringify(path)}.`, routeCorrection(null));
     }
   }
   if (delivery.length && units.size) {
     reject(`Delivery path ${JSON.stringify(delivery[0])} is combined with Solution scope (${[...units].join(', ')}).`,
-      `Split delivery into a rigging/* PR and submit each Solution folder through its ${legacy ? 'repertoire' : 'Rehearsal'}.`);
+      `Split delivery into a rigging/* PR and submit each Solution folder through its Rehearsal.`);
   }
   if (units.size > 1) {
     reject(`This change touches multiple Solution folders (${[...units].join(', ')}).`, 'Split it into one PR per Solution folder.');
   }
-  const [folder] = units;
-  if (!folder) return null;
-
-  const [family, name] = folder.split('/');
-  const isPlay = family === 'plays';
-  const key = isPlay ? name : `playmaking.${name}`;
-  return { folder, name, isPlay, pattern: `repertoire/${key}/<commission>` };
-}
-
-// A collector's folder, or null for a branch outside repertoire/*. A malformed repertoire name is refused.
-function collectorFolder(branch, correction = collectorShape) {
-  if (!branch.startsWith('repertoire/')) return null;
-  const parts = collectorName.exec(branch);
-  if (!parts || !isSlug(parts[1].replace(/^playmaking\./, ''))) {
-    reject(`${JSON.stringify(branch)} is not a collector name.`, correction);
-  }
-  const key = parts[1];
-  return key.startsWith('playmaking.') ? `playmaking/${key.slice('playmaking.'.length)}` : `plays/${key}`;
+  return [...units][0] ?? null;
 }
 
 function isAncestor(ancestor, descendant) {
@@ -198,7 +196,7 @@ function filesAt(sha) {
 
 function isUnitDigest(path, unit) {
   if (posix.basename(path) !== digestName) return false;
-  const owner = owningUnit(path, true);
+  const owner = owningUnit(path);
   return owner !== null && (unit === undefined || unit === owner);
 }
 
@@ -360,7 +358,7 @@ function checkDigestRepair(digest, base, candidate, unit, recovered) {
         'Keep the digest unchanged while the entry is unresolved.');
     }
     if (!retained.has(path)) {
-      reject(`Repair of ${JSON.stringify(digest)} drops ${JSON.stringify(path)}.`, digestRepair(unit));
+      reject(`Repair of ${JSON.stringify(digest)} drops ${JSON.stringify(path)}.`, digestRepair);
     }
   }
 }
@@ -455,7 +453,7 @@ function checkSyncPreservation(folder, base, incoming, head) {
 }
 
 // Outside its unit, a Sync takes the incoming default-branch tree unchanged.
-function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultBranch, baseFiles, mergeFiles,
+function syncRoute({ to, baseSha, headSha, merge, sameRepository, defaultBranch, baseFiles, mergeFiles,
   remote = 'origin' }, paths, folder, topic) {
   if (!folder || !sameRepository) return null;
   const parents = git('show', '-s', '--format=%P', headSha).trim().split(' ');
@@ -469,11 +467,8 @@ function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultB
     reject(`The ${defaultBranch} branch is not available to judge a Sync.`, `Rerun the check with the full history of ${defaultBranch}.`);
   }
   if (!isAncestor(incoming, defaultTip)) return null;
-  if (topic && topic !== `sync-${incoming.slice(0, 7)}`) {
+  if (topic !== `sync-${incoming.slice(0, 7)}`) {
     reject('The Sync topic does not match the incoming commit.', `Use sync-${incoming.slice(0, 7)} as the topic.`);
-  }
-  if (from === defaultBranch || from.startsWith('repertoire/') || from.startsWith('rigging/') || from.startsWith('hotfix/')) {
-    reject('A Sync requires a Workshop branch holding the merge.', `Merge ${defaultBranch} into a working branch made from ${to}.`);
   }
   if (isAncestor(incoming, baseSha)) {
     reject(`${to} already contains ${defaultBranch} commit ${incoming.slice(0, 7)}.`,
@@ -493,8 +488,8 @@ function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultB
   return 'Sync';
 }
 
-function checkRoute(scope, { from, to, baseSha, sameRepository, number, defaultBranch }) {
-  if (!scope) {
+function checkRoute(folder, { from, to, baseSha, sameRepository, number, defaultBranch }) {
+  if (!folder) {
     if (sameRepository && to === defaultBranch) {
       if (from.startsWith('rigging/')) return 'Rigging';
       if (number === 1 && baseSha === foundingBase && from === 'setup/ground-zero') return 'Founding';
@@ -503,49 +498,23 @@ function checkRoute(scope, { from, to, baseSha, sameRepository, number, defaultB
       `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}.`);
   }
 
-  const { folder, name, isPlay, pattern } = scope;
   if (to === defaultBranch) {
-    if (sameRepository && collectorFolder(from) === folder) return 'Opening';
-    if (!from.startsWith('repertoire/') && unitLength(folder.split('/'))) {
-      reject(`Opening for ${folder} requires a same-repository Rehearsal.`, routeCorrection(folder));
-    }
-    reject(`Opening for ${folder} requires a same-repository ${pattern} collector.`,
-      `Rehearse the change into a ${pattern} collector, then open its PR to ${defaultBranch}.`);
+    reject(`Opening for ${folder} requires a same-repository Rehearsal.`, routeCorrection(folder));
   }
-
-  if (collectorFolder(to) !== folder) {
-    const correction = !to.startsWith('repertoire/') && unitLength(folder.split('/'))
-      ? routeCorrection(folder) : `Retarget the PR to a ${pattern} collector.`;
-    reject(`A change for ${folder} cannot rehearse into ${JSON.stringify(to)}.`, correction);
-  }
-  if (from === defaultBranch || from.startsWith('repertoire/') || from.startsWith('rigging/')) {
-    reject('Rehearsal requires a Workshop or hotfix/* branch.', `Move the Solution change onto a working branch and target ${to}.`);
-  }
-  if (from.startsWith('hotfix/')) {
-    if (!isPlay) {
-      reject('Hotfix is reserved for existing Plays.', `Use a Workshop branch and target ${to}.`);
-    }
-    const directory = git('ls-tree', '-d', '--name-only', '-z', baseSha, '--', folder);
-    if (!directory) {
-      reject(`Hotfix requires ${name} to exist on its collector.`, 'Use a Workshop branch for a new Play.');
-    }
-    return 'Hotfix Rehearsal';
-  }
-  return 'Rehearsal';
+  reject(`A change for ${folder} cannot rehearse into ${JSON.stringify(to)}.`, routeCorrection(folder));
 }
 
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, defaultBranch, sameRepository } = route;
-  const isRepair = folder => digestRepairs(paths, route, folder);
   let target;
   let name;
   if (to === defaultBranch && from.startsWith('rehearsal/') && sameRepository) {
-    target = newBranch(from, isRepair);
+    target = newBranch(from);
     name = 'Opening';
   } else if (to.startsWith('rehearsal/') && to !== defaultBranch && from !== defaultBranch) {
-    target = newBranch(to, isRepair);
+    target = newBranch(to);
     if (from.startsWith('workshop/')) {
-      const source = newBranch(from, isRepair);
+      const source = newBranch(from);
       if (source.folder === target.folder && source.commission === target.commission) {
         if (source.topic.startsWith('sync-')) {
           const sync = syncRoute(route, paths, target.folder, source.topic);
@@ -554,18 +523,18 @@ function checkNewRoute(route, paths) {
         }
         name = 'Casting';
       }
-    } else if (from.startsWith('hotfix/') && newBranch(from, isRepair).folder === target.folder) {
+    } else if (from.startsWith('hotfix/') && newBranch(from).folder === target.folder) {
       const files = git('ls-tree', '-r', '--name-only', '-z', baseSha, '--', `${target.folder}/`);
       if (!files) reject('Hotfix Casting requires an existing unit.', 'Use a Workshop branch for a new unit.');
       name = 'Hotfix Casting';
     }
   }
   if (!name) {
-    const scope = scopeBetween(paths, true);
+    const folder = scopeBetween(paths);
     reject('The branch names do not form a delivery route.',
-      scope ? routeCorrection(scope.folder) : 'Target a matching Rehearsal for Casting or the default branch for Opening.');
+      folder ? routeCorrection(folder) : 'Target a matching Rehearsal for Casting or the default branch for Opening.');
   }
-  if (scopeBetween(paths, false)?.folder !== target.folder) {
+  if (scopeBetween(paths) !== target.folder) {
     reject(`The changed paths do not belong to ${target.folder}.`, 'Submit only changes owned by the branch unit.');
   }
   checkPreservation(paths, route, target.folder, name === 'Casting' || name === 'Opening');
@@ -611,39 +580,14 @@ function validateProposedRegistry(entry) {
 }
 
 function judgeRoute(route, paths) {
-  const { defaultBranch } = route;
-  const oldTarget = route.to !== defaultBranch && route.to.startsWith('repertoire/');
-  const newSource = /^(workshop|rehearsal)\//.test(route.from);
-  if (oldTarget && newSource) {
-    const scope = scopeBetween(paths, true);
-    reject('Transitional collectors cannot accept new-form branches.',
-      scope ? routeCorrection(scope.folder) : 'Move Delivery changes through Rigging.');
-  }
-  if (newSource || (route.to !== defaultBranch && route.to.startsWith('rehearsal/'))) {
+  const { from, to, defaultBranch } = route;
+  checkRetiredForms(from, to, paths);
+  if (/^(workshop|rehearsal)\//.test(from) || (to !== defaultBranch && to.startsWith('rehearsal/'))) {
     return checkNewRoute(route, paths);
   }
-  const oldOpening = route.to === defaultBranch && route.from.startsWith('repertoire/');
-  const newPath = (oldTarget || oldOpening) && paths.find(path => {
-    const [collection, group] = path.split('/');
-    return Object.hasOwn(registry.tree, collection) && collection !== 'plays' &&
-      (collection !== 'playmaking' || Object.hasOwn(registry.tree.playmaking, group));
-  });
-  const correction = newPath && routeCorrection(owningUnit(newPath));
-  const sync = oldTarget && syncRoute(route, paths, collectorFolder(route.to, correction || undefined));
-  if (sync) return sync;
-  if (newPath) {
-    const unit = owningUnit(newPath);
-    reject(unit ? `Transitional collectors do not own ${JSON.stringify(newPath)}.` :
-      `No unit owns ${JSON.stringify(newPath)}.`, correction);
-  }
-  const scope = scopeBetween(paths, true);
-  const name = checkRoute(scope, route);
+  const name = checkRoute(scopeBetween(paths), route);
   if (name === 'Rigging' && paths.some(path => path === 'delivery/units.json' || path.startsWith('delivery/units.json/'))) {
     validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
-  }
-  if (scope) {
-    const allowRepair = !unitLength(scope.folder.split('/')) && (name === 'Rehearsal' || name === 'Opening');
-    checkPreservation(paths, route, scope.folder, allowRepair);
   }
   return name;
 }
@@ -680,10 +624,11 @@ function advise(remote, ref, head) {
     return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
       changedPaths(baseSha, merge));
   };
-  const opening = /^(rehearsal|repertoire)\//.test(from);
-  if (opening) {
+  const paths = changedPaths(base, head);
+  checkRetiredForms(from, defaultBranch, paths);
+  if (from.startsWith('rehearsal/')) {
     const name = judgeAdvice(defaultBranch, defaultTip);
-    const folder = from.startsWith('rehearsal/') ? newBranch(from).folder : collectorFolder(from);
+    const folder = newBranch(from).folder;
     console.log(`Delivery guidance: ${folder} → ${defaultBranch} (${name}).`);
     return;
   }
@@ -691,7 +636,7 @@ function advise(remote, ref, head) {
   const target = workshop && `rehearsal/${workshop.folder}/${workshop.commission}`;
   const hasDigest = (sha, folder) => [...filesAt(sha).keys()].some(path => isUnitDigest(path, folder));
   const changesDigest = paths => paths.some(path => path.split('/').includes(digestName));
-  const [parent, incoming] = git('show', '-s', '--format=%P', head).trim().split(' ');
+  const [parent] = git('show', '-s', '--format=%P', head).trim().split(' ');
   if (workshop?.topic.startsWith('sync-')) {
     console.log(`Delivery guidance: ${workshop.folder} → ${target} (${judgeAdvice(target, trackedTip(target) ?? parent)}).`);
     return;
@@ -703,60 +648,30 @@ function advise(remote, ref, head) {
       return;
     }
   }
-  if (!workshop && incoming && isAncestor(incoming, defaultTip)) {
-    const collectors = git('for-each-ref', '--format=%(objectname) %(refname)', `${trackingPrefix}repertoire/`)
-      .split('\n').filter(line => line.startsWith(`${parent} `))
-      .map(line => line.slice(parent.length + 1 + trackingPrefix.length));
-    if (collectors.length === 1) {
-      const [to] = collectors;
-      console.log(`Delivery guidance: ${collectorFolder(to)} → ${to} (${judgeAdvice(to, parent)}).`);
-      return;
-    }
-  }
-  const paths = changedPaths(base, head);
-  const scope = scopeBetween(paths, true);
-  if (!scope) {
-    console.log(`Delivery guidance: Delivery infrastructure → ${defaultBranch} (${checkRoute(scope, route)}).`);
+  const folder = scopeBetween(paths);
+  if (!folder) {
+    console.log(`Delivery guidance: Delivery infrastructure → ${defaultBranch} (${checkRoute(folder, route)}).`);
     return;
   }
-  const { folder, isPlay, name } = scope;
-  const transitional = !unitLength(folder.split('/'));
-  const oldPrefix = scope.pattern.replace(/<commission>$/, '');
-  const trackingCollectors = (prefix, validCommission = isSlug) => git('for-each-ref', '--format=%(refname)', `${trackingPrefix}${prefix}`)
+  const trackingRehearsals = prefix => git('for-each-ref', '--format=%(refname)', `${trackingPrefix}${prefix}`)
     .split('\n').map(ref => ref.slice(trackingPrefix.length))
-    .filter(branch => branch.startsWith(prefix) && validCommission(branch.slice(prefix.length)));
-  // Old collector names can address only Plays and transitional Playmaking units.
-  const collectors = isPlay || transitional ? trackingCollectors(oldPrefix, commission => slugName.test(commission)) : [];
+    .filter(branch => branch.startsWith(prefix) && isSlug(branch.slice(prefix.length)));
   const digestChange = changesDigest(paths);
-  const hotfix = from.startsWith('hotfix/') && from.split('/').length > 2 ? newBranch(from) : null;
-  const hotfixTarget = hotfix && (trackingCollectors(`rehearsal/${folder}/`)[0] ?? `rehearsal/${folder}/commission`);
+  const hotfix = from.startsWith('hotfix/') ? newBranch(from) : null;
+  const hotfixTarget = hotfix && (trackingRehearsals(`rehearsal/${folder}/`)[0] ?? `rehearsal/${folder}/commission`);
   if (hotfixTarget && (digestChange || hasDigest(trackedTip(hotfixTarget) ?? defaultTip, folder))) {
     const name = judgeAdvice(hotfixTarget);
     console.log(`Delivery guidance: ${folder} → ${hotfixTarget} (${name}).`);
     return;
   }
-  if (transitional || collectors.length) {
-    const to = collectors[0] ?? `${oldPrefix}commission`;
-    if (digestChange || hasDigest(trackedTip(to) ?? defaultTip, folder)) judgeAdvice(to);
-    else checkRoute(scope, { ...route, to });
-    const known = collectors.length ? `Collectors: ${collectors.join(', ')}.` :
-      `No collector exists yet: establish one at ${defaultBranch}'s tip.`;
-    console.log(`Delivery guidance: ${folder} → ${scope.pattern} (Rehearsal). ${known}`);
-    return;
-  }
   if (from === defaultBranch || from.startsWith('rigging/')) {
     reject('Rehearsal requires a Workshop or hotfix branch.', `Use workshop/${folder}/<commission>/<topic> for a registered unit.`);
   }
-  if (from.startsWith('hotfix/')) {
-    if (from.split('/').length === 2 && !isPlay) {
-      reject('Hotfix is reserved for existing Plays on transitional branches.', 'Use a Workshop for a registered unit.');
-    }
-    if (!git('ls-tree', '-r', '--name-only', '-z', base, '--', `${folder}/`)) {
-      reject(`Hotfix requires ${name} to exist on its target.`, 'Use a Workshop branch for a new unit.');
-    }
+  if (hotfix && !git('ls-tree', '-r', '--name-only', '-z', base, '--', `${folder}/`)) {
+    reject(`Hotfix requires ${folder.split('/')[1]} to exist on its target.`, 'Use a Workshop branch for a new unit.');
   }
   const prefix = `rehearsal/${folder}/`;
-  const rehearsals = trackingCollectors(prefix);
+  const rehearsals = trackingRehearsals(prefix);
   const known = rehearsals.length ? ` Rehearsals: ${rehearsals.join(', ')}.` : '';
   if (digestChange || hasDigest(trackedTip(rehearsals[0]) ?? defaultTip, folder)) {
     judgeAdvice(rehearsals[0] ?? `${prefix}commission`);
