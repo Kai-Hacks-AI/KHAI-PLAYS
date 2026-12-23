@@ -1,6 +1,6 @@
 # PLAN — Delivery architecture v2: Workshop → Casting → Rehearsal → Opening → Repertoire
 
-> Amended (#260): this amends PLAN v2 (`main` @ `3259c1b`). It implements proposal v4 and the Owner's clarifications in #260, and settles the design questions of the registration test specification (#265). Text not marked as amended is PLAN v2 as approved. Two choices for the Owner are marked `OPEN:`.
+> Amended (#260): this amends PLAN v2 (`main` @ `3259c1b`). It implements proposal v4 and the Owner's clarifications in #260, and settles the design questions of the registration test specification (#265). Text not marked as amended is PLAN v2 as approved. The Owner's decisions on its three former `OPEN:` points are recorded where they arose (#267).
 
 This plan implements the accepted [seven-collection architecture](../playmaking/opera/architecture/seven-collections.md) in Delivery. It aligns delivery vocabulary with the theatrical model and makes repository structure an enforceable control. Human approval of this PLAN comes before any DO work. No material moves and no protection changes under this PLAN.
 
@@ -109,16 +109,18 @@ The four empty groups R1 registered (`playmaking/skills`, `evidence`, `foundatio
 
 **`skills/README.md` belongs to no unit.** It is guidance for keeping the Skills' copies in step. The Sourcebook transition (§4) handles it, and must keep every installed Skill self-contained: the build places the shared asset into each Skill. That is the README's own reason for the copies, as Scene Shop's inventory (#266) shows.
 
-**Frozen folders.** `rehearsals/` and `evaluation/` are byte-frozen by R1's evidence patterns. `material/`, `foundations/` and `architecture/` are **not** covered by any pattern today (#269). After step B they have no unit, which means no route, not frozen.
+**Frozen folders.** `rehearsals/` and `evaluation/` are byte-frozen by R1's evidence patterns.
 
-OPEN: Add `playmaking/opera/material/**`, `playmaking/opera/foundations/**` and `playmaking/opera/architecture/**` to the historical-evidence patterns in step B? Patterns can never be removed again, so this is the Owner's choice. Recommended: yes. It matches the ruling that C1–C5 are evaluation work, and it makes "frozen" true for all three.
+`material/`, `foundations/` and `architecture/` are not covered by any pattern today (#269). **Decided (Owner, #267):** step B adds `playmaking/opera/material/**`, `playmaking/opera/foundations/**` and `playmaking/opera/architecture/**` to the historical-evidence patterns. The rule that patterns are permanent is unchanged, so from step B all five folders are byte-frozen.
 
 - **The historical studies are closed.** They are the 42 study folders under `evaluation/` and the folders under `rehearsals/` at `3259c1b`. They take no registration and no addition.
 - The evaluation index and the clarifying notes on C1–C5 live in `playmaking/opera/company/`, outside the frozen patterns (Q6).
 - **Evaluation records are written once.** `playmaking/opera/evaluation/**` stays a historical-evidence pattern (patterns only grow), so a study's file cannot be changed once it has reached its Rehearsal. Corrections are made in the Workshop before Casting. After that, a correction is a new file in the same study that names what it corrects. This is deliberate: an evaluation record is evidence from the moment it is cast.
-- **Studies after step B can grow.** Such a study may be registered again later, for **additions only**: a correction, or a further run in the KAAL style. The pattern already refuses every edit, so a registration cannot reach an existing file (#269, finding 2). The historical studies above stay closed.
+- **Two kinds of study, kept apart everywhere:**
+  - **Historical studies** (the 42 above) are closed. They take no registration and no addition.
+  - **Studies created after step B can grow.** Each further commission on such a study is a **new, uniquely registered** commission, for **additions only**: a correction, or a further run in the KAAL style. The pattern refuses every edit, so no registration can reach an existing file (#269, finding 2).
+- **No existing evidence is ever edited,** in either kind.
 - **`evaluation/10-intent/` is the intents folder, not a study.** New intent files, one per Skill and one for the Company, are added to it by registration; existing intent files stay frozen.
-- A **new** study may be registered; an existing one may not.
 
 **`material/`** stays frozen in place. It could leave OPERA only by a later Owner decision, through a relocation manifest (§4). None is planned.
 
@@ -150,7 +152,7 @@ The scope of a Rehearsal never comes from its own diff. It comes from a **regist
 - Registrations are **append-only**. The only later change is a single added mark, `spent` or `withdrawn`. A mistake is corrected by withdrawing the registration and registering anew under a new name (Q3).
 - A registration is **live** while it carries neither mark.
 - **Registry change.** If a registry change (such as step B) removes or splits a live registration's unit, that commission is refused at every gate until it is withdrawn.
-- A new evaluation study may be registered. A study registered after step B may be registered again, for additions only. A historical study (§3.1) or a frozen folder may not be registered (G9, G10).
+- A new evaluation study may be registered. A study created after step B may receive further, uniquely registered commissions, for additions only. A historical study (§3.1) or a frozen folder may not be registered (G9, G10, N6, N7).
 
 #### 3.2.3 Unique link between a registration and its Rehearsal
 - A registration names one Rehearsal, through `rehearsal`.
@@ -160,7 +162,7 @@ The scope of a Rehearsal never comes from its own diff. It comes from a **regist
 
 **Proposal (#215).** Its language checker becomes `playmaking/opera/shared/lang-check`, under one commission. Each Skill's wiring is a separate commission for each Skill.
 
-OPEN: May a Hotfix use a standing registration for its unit, or does it register like any commission? Recommended: no. A Hotfix registers like any commission; the cost is one more PR.
+**Decided (Owner, #267):** there are no standing Hotfix registrations. A Hotfix registers like any commission; the cost is one more PR.
 
 #### 3.2.4 Consumption and the prevention of replay
 - A registration is spent when its Opening merges. It stays as the record.
@@ -171,8 +173,22 @@ OPEN: May a Hotfix use a standing registration for its unit, or does it register
   - The Rehearsal's total change must already be non-empty and inside the unit. A commission with no work is withdrawn (§3.2.4a), not spent.
   - **Once the mark is in the Rehearsal, the Rehearsal is closed.** Every further Casting and Hotfix is refused.
   - **A Sync before closing** follows S13: it may change paths inside the unit, and the reviewer judges whether that is a resolution or new work.
-  - **A Sync after closing is a pure Sync,** so that an out-of-date Opening can be brought up to the tip without reopening the commission. Every path in its result must equal **either** the Rehearsal's version before the Sync **or** the incoming tip's version. No third version, no added path and no removed path are allowed, apart from what the tip itself brings. The spent mark must stay byte-identical. The checker can decide this exactly, from three blobs per path, so closure holds whatever the reviewer sees.
-  - **A conflict that needs new work after closing** is a path that both sides changed to different content. The pure Sync cannot resolve it, so it is refused. The commission is then withdrawn (§3.2.4a) and registered anew under a new name, and its work is cast again together with the resolution. This is deliberate: the Closing Casting's approval covered a fixed body of work, and new work needs a new approval. A conflict can only arise when another commission changes the same unit meanwhile, so the Impresario registers such commissions one after another.
+  - **A Sync after closing is a pure Sync,** so that an out-of-date Opening can be brought up to the tip without reopening the commission. It keeps both the approved body of work and the tip's changes, by a **deterministic three-way rule**.
+    - For every path, let **B** be its version at the merge base of the Rehearsal and the incoming tip, **R** its version in the Rehearsal before the Sync, and **T** its version at the incoming tip. "Absent" counts as a version, so additions and deletions follow the same rule.
+    - The Sync's result must hold, for each path:
+
+      | Case | Required result |
+      |---|---|
+      | R = B and T = B (unchanged) | B |
+      | R ≠ B and T = B (Rehearsal-only change) | R: the approved work is kept |
+      | R = B and T ≠ B (tip-only change) | T: the tip's change is taken |
+      | R ≠ B, T ≠ B and R = T (identical change) | R, which equals T |
+      | R ≠ B, T ≠ B and R ≠ T (divergent change) | **refused** |
+
+    - Any other result is refused, even where the chosen blob is one of the two versions on offer. Picking T where the rule requires R drops approved work; picking R where it requires T ignores the tip.
+    - The spent mark is a Rehearsal-only change, so the rule itself requires it to stay byte-identical.
+    - The checker decides all of this exactly, from three blobs per path, so closure holds whatever the reviewer sees.
+  - **A conflict that needs new work after closing** is a divergent change. The pure Sync cannot resolve it, so it is refused. The commission is then withdrawn (§3.2.4a) and registered anew under a new name, and its work is cast again together with the resolution. This is deliberate: the Closing Casting's approval covered a fixed body of work, and new work needs a new approval. A conflict can only arise when another commission changes the same unit meanwhile, so the Impresario registers such commissions one after another.
   - The Closing Casting is approved by the Owner like any Casting. The Opening is approved separately, so the two independent approvals are kept.
   - **Premature or unrelated changes are refused.** The mark is refused:
     - in a Casting that also changes anything else;
@@ -207,7 +223,7 @@ OPEN: May a Hotfix use a standing registration for its unit, or does it register
 - A registration PR has its own route, `commission/<commission>` into the default branch (§1). Manifests still land by Rigging (§4).
 - **Every verdict prints** the commission, unit (or manifest) and issue. The checker cannot know whether they fit the work; the reviewer judges that (Q9).
 
-OPEN: Do registration PRs sit outside the one-Opening slot (§2), since they change no unit? Recommended: yes (Q8).
+**Decided (Owner, #267):** registration PRs sit outside the one-Opening slot (§2), because they change no unit (Q8).
 
 #### 3.2.6 Discriminating acceptance tests
 - an empty Rehearsal after a revert cannot take another unit;
@@ -220,7 +236,7 @@ OPEN: Do registration PRs sit outside the one-Opening slot (§2), since they cha
 - a spent registration cannot be reused.
 
 **Acceptance tests.** The case tables of Preview Panel's registration test specification (#265) are the acceptance tests, cited by id. Their proposed verdicts stand, adjusted to these resolutions:
-- **Registration PR**, now `commission/<commission>` → default branch: G1–G23. G4 and G5 refuse (Q3). G9 refuses and G10 passes (Q6). G14 refuses (Q1). G19 refuses unless the named branch equals the default branch's tip (Q4).
+- **Registration PR**, now `commission/<commission>` → default branch: G1–G23. G4 and G5 refuse (Q3). G9 refuses for a historical study or frozen folder, and G10 passes for a new study (Q6). G14 refuses (Q1). G19 refuses unless the named branch equals the default branch's tip (Q4).
 - **Casting:** C1–C25. C1 prints commission, unit and issue (Q9). C15 refuses (Q4). C16 is judged by the tip's checker, on the Rehearsal's total change. C17 refuses, because the total change leaves the unit (Q4). C23 is refused at the next gate, at the latest at the Opening (Q3). C25 passes, and its report names c1 (Q9).
 - **Hotfix:** H1–H6. H3 and H5 refuse (Q8, Q1). These verdicts follow the recommended answer to the Hotfix choice (§3.2.3).
 - **Sync:** S1–S12, each Sync named `…/sync-<sha7>`. S5–S7 refuse, because only the default branch's tip is taken (Q2). S13 (a merge of the default branch that also adds new work inside the unit) passes, as under R1: a Sync may change paths inside its registered unit, and everything outside the unit must equal the default branch's tip. The checker cannot tell a resolution from new work, so the reviewer judges that.
@@ -231,6 +247,8 @@ OPEN: Do registration PRs sit outside the one-Opening slot (§2), since they cha
   - N3: a withdrawn registration admits no Casting, Sync, Hotfix or Opening (Q3);
   - N4: any later change to a registration other than a single added `spent` or `withdrawn` mark is refused (Q3);
   - N5: a branch name with the wrong segment count, or with a segment that is not a lowercase slug, is refused, for example `rehearsal/x` or `workshop/opera/Director/fix`.
+  - N6: a new registration for a study created after step B passes. Its Castings add new files and pass; a Casting that changes an existing file in that study is refused by the evidence pattern.
+  - N7: a registration for one of the 42 historical studies, for `rehearsals/`, or for a folder under `material/`, `foundations/` or `architecture/` is refused.
 - **Closing and consumption (end to end):**
   - E1: a Closing Casting that adds only `"spent": true` to the target's own registration passes, and its report names the commission.
   - E2: a Closing Casting that also changes a unit file, or any other path, is refused.
@@ -243,11 +261,14 @@ OPEN: Do registration PRs sit outside the one-Opening slot (§2), since they cha
   - E9: a registration PR that adds `"spent": true` is refused, because no route consumes a registration directly.
   - E10: a Closing Casting from a fork is refused, and so is one into a withdrawn registration's Rehearsal.
   - E11: the whole sequence under squash, rebase and merge-commit merges leaves the same spent registration on the tip (O13).
-  - E12: a pure Sync after closing, where every path equals the Rehearsal's or the tip's version, passes.
-  - E13: a Sync after closing that adds or removes a path inside the unit that the tip did not bring is refused, even with the mark unchanged.
-  - E14: a Sync after closing that changes a unit file to content found on neither side is refused, even with the mark unchanged.
-  - E15: a Sync after closing where both sides changed the same path is refused as needing new work, and the refusal names withdrawal and re-registration.
+  - E12: a Sync after closing that follows the three-way rule on every path passes. The cases are unchanged, Rehearsal-only, tip-only (including a tip-only addition and a tip-only deletion) and identical change.
+  - E13: a Sync after closing that adds or removes a path inside the unit that neither the Rehearsal nor the tip changed is refused, even with the mark unchanged.
+  - E14: a Sync after closing that writes content found on neither side is refused, even with the mark unchanged.
+  - E15: a Sync after closing with a divergent change is refused as needing new work, and the refusal names withdrawal and re-registration. This covers divergent edits, an edit on one side against a deletion on the other, and two different additions of the same path.
   - E16: before closing, the same Sync as E13 passes (S13), so the difference is closure alone.
+  - E17: **dropping or reverting approved work** is refused. On a Rehearsal-only path, taking T (that is, B) instead of R is refused, although T is one of the two versions on offer. This includes reverting the spent mark.
+  - E18: **ignoring a tip-only change** is refused. On a tip-only path, keeping R (that is, B) instead of T is refused, although R is one of the two versions on offer.
+  - E19: an identical change on both sides is accepted with that one version.
 - **Withdrawal:**
   - W1: a withdrawal adding only `"withdrawn": true` to a live registration passes.
   - W2: a withdrawal of a spent registration is refused, and so is a second withdrawal of a withdrawn one.
@@ -364,7 +385,7 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
    - **not** reserve `opera` as a name yet, because that would refuse the old OPERA route before B lands.
 
    This PLAN amendment lands first, by its own document PR (#267).
-6. **B (R1c): the registry only.** The OPERA units of §3.1; the four empty `playmaking/` groups removed; **every historical-evidence pattern kept**, including `playmaking/evidence/**` and both `playmaking/opera/…` patterns. It is shown passing `validateProposedRegistry()` on the **actual base checker**, which is A on the default branch. OPERA's new-form route is added. **Precondition:** no old OPERA collector (`repertoire/playmaking.opera/*`) is open, because once `opera` is in the registry, the old form is refused for every path under it (#269).
+6. **B (R1c): the registry only.** The OPERA units of §3.1; the four empty `playmaking/` groups removed; **every historical-evidence pattern kept**, including `playmaking/evidence/**` and both `playmaking/opera/…` patterns, and **three patterns added**: `playmaking/opera/material/**`, `playmaking/opera/foundations/**` and `playmaking/opera/architecture/**` (Owner, #267). It is shown passing `validateProposedRegistry()` on the **actual base checker**, which is A on the default branch. OPERA's new-form route is added. **Precondition:** no old OPERA collector (`repertoire/playmaking.opera/*`) is open, because once `opera` is in the registry, the old form is refused for every path under it (#269).
 7. **C (R1b's retirement): a checker.** Old forms refused; refusals teach the new names. OPERA keeps the new form only. Retiring the old rulesets (27847925, and the disabled 27847988) is a separate Owner decision, not part of C.
 8. **Rename `main` → `repertoire`** (if approved), with no PR open. Then **Probe B**, the room updates, and a KAAL evidence issue.
 9. **#215 multilingual**, registered and delivered into OPERA's Skills, under its accepted language contract and review gates. Its proposed commissions are in §3.2.3.
@@ -410,7 +431,7 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
 5. Hotfix: keep today's two-gate route (proposed), and whether it may touch the append-only classes.
 6. Whether The Last Tölt and Room Tone relocate now.
 7. This amendment as a whole: §1 names, §3 units and registrations, §4 two manifest kinds, §8 sequence. For `playmaking/`, it replaces item 2's names `playmaking/architecture` and `playmaking/evidence` with OPERA's units of §3.1.
-8. Each `OPEN:` point in this amendment.
+8. The three former `OPEN:` points, decided by the Owner on #267 and recorded in §3.1, §3.2.3 and §3.2.5.
 9. In item 4, "after R1b" now reads "after C".
 
 **Item 6 lapses.** C1–C5 are evaluation work, and no relocation is planned. The Last Tölt is excluded from this PLAN.
