@@ -16,6 +16,10 @@ const log = `${root}/actions/jobs/80/logs`;
 function replay(edit = () => {}) {
   const responses = structuredClone(fixture);
   responses[`${root}/pulls/42`] = structuredClone(responses[pr]);
+  responses[root] = { default_branch: 'main' };
+  const tip = 'b'.repeat(40);
+  responses[`${root}/git/ref/heads/main`] = { ref: 'refs/heads/main', object: { type: 'commit', sha: tip } };
+  responses[log] += `\nDelivery default tip=${tip}\n`;
   edit(responses);
   return endpoint => {
     assert.ok(Object.hasOwn(responses, endpoint), `Unexpected API call: ${endpoint}`);
@@ -25,6 +29,33 @@ function replay(edit = () => {}) {
 
 test('verifies a unique successful native check for the current PR and matching blobs', () => {
   assert.match(verifyVerdict('42', replay()), /^Verified Delivery route for owner\/repo#42, .*check 23\.$/);
+});
+
+test('verifies the checker from a default tip different from the PR base', () => {
+  const tip = 'd'.repeat(40);
+  const tree = '4'.repeat(40);
+  const checker = 'f'.repeat(40);
+  const api = replay(r => {
+    r[`${root}/git/ref/heads/main`].object.sha = tip;
+    r[`${root}/git/commits/${tip}`] = { sha: tip, tree: { sha: tree } };
+    r[`${root}/git/trees/${tree}?recursive=1`] = {
+      sha: tree, truncated: false, tree: [{ path: 'delivery/check.mjs', type: 'blob', mode: '100644', sha: checker }],
+    };
+    r[log] = r[log].replace('e'.repeat(40), checker).replace(/Delivery default tip=\w+/, `Delivery default tip=${tip}`);
+  });
+  assert.match(verifyVerdict('42', api), /^Verified Delivery route/);
+});
+
+test('refuses when the default tip advances during verification', () => {
+  const api = replay();
+  let reads = 0;
+  assert.throws(() => verifyVerdict('42', endpoint => {
+    const response = api(endpoint);
+    if (endpoint === `${root}/git/ref/heads/main` && ++reads === 2) {
+      return { ...response, object: { ...response.object, sha: 'f'.repeat(40) } };
+    }
+    return response;
+  }), /default tip changed during verification/);
 });
 
 for (const [description, edit, reason] of [
@@ -49,7 +80,8 @@ for (const [description, edit, reason] of [
   ['different merge workflow blob', r => {
     r[`${root}/git/trees/${'3'.repeat(40)}?recursive=1`].tree[0].sha = 'f'.repeat(40);
   }, /workflow blob differs/],
-  ['wrong checker blob in the job log', r => { r[log] = r[log].replace('e'.repeat(40), 'f'.repeat(40)); }, /base checker/],
+  ['stale default tip', r => { r[log] = r[log].replace('Delivery default tip=', 'Stale default tip='); }, /current default tip/],
+  ['wrong checker blob in the job log', r => { r[log] = r[log].replace('e'.repeat(40), 'f'.repeat(40)); }, /default-tip checker/],
   ['green check without a passing checker log', r => {
     r[log] = r[log].replace('Delivery route passed: Rigging.', 'Delivery route refused: fixture.');
   }, /passing checker verdict/],

@@ -21,4 +21,4 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - run: node --test delivery/*.test.mjs
+      - run: node --test --test-concurrency=2 delivery/*.test.mjs

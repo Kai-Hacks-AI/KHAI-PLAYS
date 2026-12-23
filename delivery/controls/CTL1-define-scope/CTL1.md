@@ -9,5 +9,5 @@ has: [delivery/I1]
 
 # define Scope
 
-The [route rules](../../README.md#routes) state what can travel together and how a commission's Rehearsal is named. The [units registry](../../units.json) defines ownership depth.
+The [route rules](../../README.md#routes) state what can travel together and how a commission registers its Rehearsal and unit. The [units registry](../../units.json) defines ownership depth.
 

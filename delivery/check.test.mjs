@@ -16,13 +16,57 @@ const beta = 'plays/beta/fixture.txt';
 const dramaturgy = 'playmaking/dramaturgy/package.json';
 const dramaturgyRef = 'repertoire/playmaking.dramaturgy/scoring';
 const alphaRef = 'repertoire/alpha/scene';
+const fixtureEnv = {
+  ...process.env,
+  GIT_AUTHOR_NAME: 'Delivery fixture',
+  GIT_AUTHOR_EMAIL: 'delivery@example.invalid',
+  GIT_COMMITTER_NAME: 'Delivery fixture',
+  GIT_COMMITTER_EMAIL: 'delivery@example.invalid',
+  GIT_CONFIG_COUNT: '1',
+  GIT_CONFIG_KEY_0: 'core.autocrlf',
+  GIT_CONFIG_VALUE_0: 'false',
+};
 
 function assertAdviceSyncGuidance(result) {
   assert.equal(result.status, 1, result.stdout);
   assert.equal(result.stderr.trim(), 'Delivery guidance: Sync the Rehearsal first, or upgrade git.');
 }
 
-function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
+// Migrate the original scoped preservation fixtures to registered branches. The fixture
+// labels still identify the unit, while the actual Git names use unrelated slugs.
+function registeredFixture(fixture) {
+  const { from = 'work/scene', to = alphaRef, collectors = [] } = fixture;
+  const opening = from.startsWith('rehearsal/');
+  const reference = opening ? from : to;
+  if (!reference.startsWith('rehearsal/') || reference.split('/').length < 4) return fixture;
+  const [, ...parts] = reference.split('/');
+  const label = parts.pop();
+  const unit = parts.join('/');
+  const target = `rehearsal/fixture/${label}`;
+  const records = {};
+  const register = (name, id) => {
+    records[`delivery/commissions/fixture-${id}.json`] = JSON.stringify({ rehearsal: name, unit, issue: id + 1 });
+  };
+  if (unit !== 'playmaking/opera' && unit !== 'playmaking/skill/voice') register(target, 0);
+  const known = collectors.map(branch => branch === reference ? target : branch);
+  for (const [i, branch] of (fixture.extraRehearsals ?? []).entries()) register(branch, i + 1);
+  let source = from;
+  if (opening) source = target;
+  else if (from.startsWith('workshop/')) {
+    source = fixture.syncTopic ? 'workshop/independent/scope' : `workshop/independent/scope/${from.split('/').at(-1)}`;
+  } else if (from.startsWith('hotfix/') && from.split('/').length > 2) source = 'hotfix/independent/repair';
+  const registration = records['delivery/commissions/fixture-0.json'];
+  const headFiles = opening && registration ? {
+    ...fixture.headFiles, 'delivery/commissions/fixture-0.json': registration.replace(/}$/, ',"spent":true}'),
+  } : fixture.headFiles;
+  return { ...fixture, from: source, to: opening ? to : target, collectors: known, headFiles, registrations: records };
+}
+
+function run(t, fixture) {
+  return runFixture(t, registeredFixture(fixture));
+}
+
+function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   baseFiles = {}, headFiles = {}, removed = [], incomingFiles, syncTopic, defaultBranch,
   baseIndexFiles = {}, headIndexFiles = {},
   incomingIndexFiles = {}, commonIndexFiles,
@@ -30,10 +74,10 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   checker = installedChecker,
   existing = [], moved, fork = false, staleEvent = false, missingMerge = false,
   number = 2, advice = false, collectors = [], adviceDivergence = false, advicePreload = [],
-  onPassedMerge }) {
+  onPassedMerge, registrations = {} }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-delivery-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
   // Stage exact spellings directly so case twins work on case-insensitive checkouts.
   const stage = files => {
     for (const [path, content] of Object.entries(files)) {
@@ -55,19 +99,21 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   };
 
   git('init', '-q', '--initial-branch=fixture');
-  git('config', 'user.name', 'Delivery fixture');
-  git('config', 'user.email', 'delivery@example.invalid');
   if (commonIndexFiles) {
-    stage(commonIndexFiles);
+    stage({ ...registrations, ...commonIndexFiles });
     git('commit', '-qm', 'common');
     git('read-tree', '--empty');
   }
+  for (const [path, content] of Object.entries(registrations)) put(path, content);
   for (const path of existing) put(path, 'accepted fixture');
   for (const [path, content] of Object.entries(baseFiles)) put(path, content);
   git('add', '.');
   stage(baseIndexFiles);
   git('commit', '-qm', 'base', '--allow-empty');
   const base = git('rev-parse', 'HEAD');
+  if (!incomingFiles && (from.startsWith('rehearsal/') || to.startsWith('rehearsal/'))) {
+    git('update-ref', `refs/remotes/origin/${defaultBranch ?? 'main'}`, base);
+  }
 
   let incoming;
   if (incomingFiles) {
@@ -132,10 +178,10 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
 }
 
 const allowed = [
-  ['Workshop to matching repertoire', { from: 'a-free-name' }, 'Rehearsal'],
-  ['repertoire to main', { from: alphaRef, to: 'main' }, 'Opening'],
-  ['a second commission of the same Play at Rehearsal', { to: 'repertoire/alpha/staging' }, 'Rehearsal'],
-  ['a second commission of the same Play at Opening', { from: 'repertoire/alpha/staging', to: 'main' }, 'Opening'],
+  ['a free Workshop name', { from: 'workshop/any/scope/change', to: 'rehearsal/plays/alpha/scene' }, 'Casting'],
+  ['a registered Rehearsal to main', { from: 'rehearsal/plays/alpha/scene', to: 'main' }, 'Opening'],
+  ['a second commission of the same Play at Casting', { from: 'workshop/other/scope/change', to: 'rehearsal/plays/alpha/staging' }, 'Casting'],
+  ['a second commission of the same Play at Opening', { from: 'rehearsal/plays/alpha/staging', to: 'main' }, 'Opening'],
   ['Dramaturgy including its manifest and lockfile at Rehearsal', { to: dramaturgyRef, changes: [dramaturgy, 'playmaking/dramaturgy/package-lock.json'] }, 'Rehearsal'],
   ['Dramaturgy at Opening', { from: dramaturgyRef, to: 'main', changes: [dramaturgy] }, 'Opening'],
   ['Rigging to main', { from: 'rigging/delivery', to: 'main', changes: ['delivery/check.mjs', '.github/workflows/delivery.yml', 'README.md'] }, 'Rigging'],
@@ -143,63 +189,63 @@ const allowed = [
   ['root agent instructions through Rigging', { from: 'rigging/kaal-consumer', to: 'main', changes: ['AGENTS.md'] }, 'Rigging'],
   ['root licence through Rigging', { from: 'rigging/licence', to: 'main', changes: ['LICENSE.md'] }, 'Rigging'],
   ['KAAL observations through Rigging', { from: 'rigging/kaal-observations', to: 'main', changes: ['kaal/README.md', 'kaal/observations/founding.md'] }, 'Rigging'],
-  ['hotfix for an existing Play', { from: 'hotfix/repair', existing: [alpha] }, 'Hotfix Rehearsal'],
+  ['Hotfix Casting for an existing Play', { from: 'hotfix/free/repair', to: 'rehearsal/plays/alpha/scene', existing: [alpha] }, 'Hotfix Casting'],
 ];
 
 for (const [name, fixture, route] of allowed) {
   test(`allows ${name}`, t => {
     const result = run(t, fixture);
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout.trim(), `Delivery route passed: ${route}.`);
+    assert.equal(result.stdout.trim().split('\n').at(-1), `Delivery route passed: ${route}.`);
   });
 }
 
 const refused = [
-  ['delivery and Play at Rehearsal', { changes: ['delivery/check.mjs', alpha] }, /combined with Solution scope.*Split delivery/],
-  ['delivery and Play at Opening', { from: alphaRef, to: 'main', changes: ['README.md', alpha] }, /combined with Solution scope.*Split delivery/],
-  ['the KAAL consumer bundled with a Play', { changes: ['.kaal/package.json', alpha] }, /combined with Solution scope.*Split delivery/],
-  ['root agent instructions bundled with a Play', { changes: ['AGENTS.md', alpha] }, /combined with Solution scope.*Split delivery/],
-  ['the KAAL consumer through a Workshop', { changes: ['.kaal/package.json'] }, /rigging\/\* PR into main.*target main/],
-  ['KAAL observation bundled with a Play', { changes: ['kaal/observations/founding.md', alpha] }, /combined with Solution scope.*Split delivery/],
+  ['delivery and Play at Rehearsal', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: ['delivery/check.mjs', alpha] }, /outside the registered unit/],
+  ['delivery and Play at Opening', { from: 'rehearsal/plays/alpha/scene', to: 'main', changes: ['README.md', alpha] }, /outside the registered unit/],
+  ['the KAAL consumer bundled with a Play', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: ['.kaal/package.json', alpha] }, /outside the registered unit/],
+  ['root agent instructions bundled with a Play', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: ['AGENTS.md', alpha] }, /outside the registered unit/],
+  ['the KAAL consumer through a Workshop', { to: 'main', changes: ['.kaal/package.json'] }, /rigging\/\* PR into main.*target main/],
+  ['KAAL observation bundled with a Play', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: ['kaal/observations/founding.md', alpha] }, /outside the registered unit/],
   ['unassigned KAAL path through Rigging', { from: 'rigging/kaal-observations', to: 'main', changes: ['kaal/package.json'] }, /No delivery route owns.*kaal\/package\.json/],
-  ['two Plays at Rehearsal', { changes: [alpha, beta] }, /multiple Solution folders.*Split it/],
-  ['two Plays at Opening', { from: alphaRef, to: 'main', changes: [alpha, beta] }, /multiple Solution folders.*Split it/],
-  ['cross-Play move', { existing: [alpha], changes: [], moved: [alpha, beta] }, /multiple Solution folders.*Split it/],
-  ['delivery-to-Play move', { existing: ['delivery/fixture.txt'], changes: [], moved: ['delivery/fixture.txt', alpha] }, /combined with Solution scope.*Split delivery/],
-  ['Play and playmaking with the same slug', { changes: ['plays/dramaturgy/play.md', dramaturgy] }, /multiple Solution folders.*plays\/dramaturgy.*playmaking\/dramaturgy|multiple Solution folders.*playmaking\/dramaturgy.*plays\/dramaturgy/],
+  ['two Plays at Rehearsal', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: [alpha, beta] }, /outside the registered unit/],
+  ['two Plays at Opening', { from: 'rehearsal/plays/alpha/scene', to: 'main', changes: [alpha, beta] }, /outside the registered unit/],
+  ['cross-Play move', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', existing: [alpha], changes: [], moved: [alpha, beta] }, /outside the registered unit/],
+  ['delivery-to-Play move', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', existing: ['delivery/fixture.txt'], changes: [], moved: ['delivery/fixture.txt', alpha] }, /outside the registered unit/],
+  ['Play and playmaking with the same slug', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: ['plays/dramaturgy/play.md', dramaturgy] }, /outside the registered unit/],
   ['two playmaking units at Opening', { from: dramaturgyRef, to: 'main', changes: [dramaturgy, 'playmaking/scoring/package.json'] }, /multiple Solution folders.*Split it/],
-  ['a move between Solution families', { existing: [alpha], changes: [], moved: [alpha, dramaturgy] }, /multiple Solution folders.*Split it/],
+  ['a move between Solution families', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', existing: [alpha], changes: [], moved: [alpha, dramaturgy] }, /outside the registered unit/],
   ['delivery bundled with Dramaturgy', { to: dramaturgyRef, changes: [dramaturgy, 'delivery/check.mjs'] }, /combined with Solution scope.*Split delivery/],
   ['a root lockfile bundled with Dramaturgy', { to: dramaturgyRef, changes: [dramaturgy, 'package-lock.json'] }, /No delivery route owns.*package-lock\.json/],
   ['the root licence bundled with Dramaturgy', { to: dramaturgyRef, changes: [dramaturgy, 'LICENSE.md'] }, /combined with Solution scope.*Split delivery/],
-  ['Dramaturgy into the Play repertoire with the same slug', { to: 'repertoire/dramaturgy/scoring', changes: [dramaturgy] }, /Retarget the PR to a repertoire\/playmaking\.dramaturgy\/<commission> collector/],
-  ['Dramaturgy from the Play repertoire with the same slug', { from: 'repertoire/dramaturgy/scoring', to: 'main', changes: [dramaturgy] }, /requires a same-repository repertoire\/playmaking\.dramaturgy\/<commission> collector/],
+  ['Dramaturgy into the Play repertoire with the same slug', { to: 'repertoire/dramaturgy/scoring', changes: [dramaturgy] }, /Old-form collectors/],
+  ['Dramaturgy from the Play repertoire with the same slug', { from: 'repertoire/dramaturgy/scoring', to: 'main', changes: [dramaturgy] }, /Old-form collectors/],
   ['Hotfix carrying a playmaking unit', { from: 'hotfix/repair', to: dramaturgyRef, changes: [dramaturgy], existing: [dramaturgy] }, /Hotfix is reserved for existing Plays/],
   ['shared Solution through Rigging', { from: 'rigging/workspace', to: 'main', changes: ['packages/shared/package.json'] }, /No delivery route owns.*packages\/shared\/package\.json/],
   ['root npm workspace through Rigging', { from: 'rigging/workspace', to: 'main', changes: ['package.json'] }, /No delivery route owns.*package\.json/],
-  ['shared Solution bundled with a Play', { changes: [alpha, 'foundations/shared/index.mjs'] }, /No delivery route owns.*foundations\/shared/],
-  ['Play moved into a shared Solution', { existing: [alpha], changes: [], moved: [alpha, 'packages/shared/fixture.txt'] }, /No delivery route owns.*packages\/shared/],
-  ['unowned Play path', { changes: ['plays/shared.txt'] }, /No delivery route owns.*plays\/shared\.txt/],
-  ['unowned playmaking path', { changes: ['playmaking/shared.txt'] }, /No delivery route owns.*playmaking\/shared\.txt/],
-  ['wrong rehearsal target', { to: 'repertoire/beta/scene' }, /Retarget the PR to a repertoire\/alpha\/<commission> collector/],
+  ['shared Solution bundled with a Play', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: [alpha, 'foundations/shared/index.mjs'] }, /outside the registered unit/],
+  ['Play moved into a shared Solution', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', existing: [alpha], changes: [], moved: [alpha, 'packages/shared/fixture.txt'] }, /outside the registered unit/],
+  ['unowned Play path', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: ['plays/shared.txt'] }, /outside the registered unit/],
+  ['unowned playmaking path', { from: 'workshop/free/scope/edit', to: 'rehearsal/plays/alpha/scene', changes: ['playmaking/shared.txt'] }, /outside the registered unit/],
+  ['wrong rehearsal target', { to: 'repertoire/beta/scene' }, /Old-form collectors/],
   ['a legacy two-segment collector at Rehearsal', { to: 'repertoire/alpha' }, /not a collector name.*repertoire\/<folder-key>\/<commission>/],
   ['a legacy two-segment collector at Opening', { from: 'repertoire/alpha', to: 'main' }, /not a collector name.*repertoire\/<folder-key>\/<commission>/],
   ['a four-segment collector', { to: 'repertoire/alpha/scene/extra' }, /not a collector name/],
   ['a collector with an unslugged commission', { to: 'repertoire/alpha/Scene' }, /not a collector name/],
-  ['repertoire to repertoire', { from: 'repertoire/beta/scene' }, /requires a Workshop or hotfix.*working branch/],
+  ['repertoire to repertoire', { from: 'repertoire/playmaking.opera/other', to: dramaturgyRef, changes: [dramaturgy] }, /requires a Workshop or hotfix.*working branch/],
   ['Workshop directly to main', { to: 'main' }, /Opening.*requires.*Rehearsal/],
-  ['wrong Opening source', { from: 'repertoire/beta/scene', to: 'main' }, /Opening.*requires.*Rehearse/],
-  ['fork masquerading as repertoire', { from: alphaRef, to: 'main', fork: true }, /requires a same-repository.*Rehearse/],
-  ['Rigging targeting repertoire', { from: 'rigging/guard', changes: ['delivery/check.mjs'] }, /rigging\/\* PR into main.*target main/],
+  ['wrong Opening source', { from: 'repertoire/beta/scene', to: 'main' }, /Old-form collectors/],
+  ['fork masquerading as repertoire', { from: alphaRef, to: 'main', fork: true }, /Old-form collectors/],
+  ['Rigging targeting repertoire', { from: 'rigging/guard', changes: ['delivery/check.mjs'] }, /Old-form collectors/],
   ['Rigging carrying a Play to main', { from: 'rigging/scene', to: 'main' }, /Opening.*requires.*Rehearsal/],
-  ['Rigging carrying a Play to repertoire', { from: 'rigging/scene' }, /requires a Workshop or hotfix/],
+  ['Rigging carrying a Play to repertoire', { from: 'rigging/scene' }, /Old-form collectors/],
   ['Rigging from a fork', { from: 'rigging/guard', to: 'main', fork: true, changes: ['README.md'] }, /same-repository rigging.*target main/],
   ['retired setup prefix carrying delivery', { from: 'setup/guard', to: 'main', changes: ['README.md'] }, /same-repository rigging.*target main/],
   ['Founding branch after bootstrap', { from: 'setup/ground-zero', to: 'main', changes: ['README.md'], number: 1 }, /same-repository rigging.*target main/],
   ['hotfix directly to main', { from: 'hotfix/repair', to: 'main', existing: [alpha] }, /Opening.*requires.*Rehearsal/],
-  ['hotfix for a new Play', { from: 'hotfix/repair' }, /Hotfix requires.*Use a Workshop branch/],
-  ['hotfix carrying delivery', { from: 'hotfix/repair', changes: ['README.md'] }, /rigging\/\* PR into main.*target main/],
-  ['empty merge', { changes: [] }, /changes no files.*Close the empty PR/],
+  ['hotfix for a new Play', { from: 'hotfix/repair' }, /Old-form collectors/],
+  ['hotfix carrying delivery', { to: 'main', from: 'hotfix/repair', changes: ['README.md'] }, /rigging\/\* PR into main.*target main/],
+  ['empty merge', { to: 'main', changes: [] }, /changes no files.*Close the empty PR/],
   ['stale event', { staleEvent: true }, /does not match.*rerun CI/],
   ['missing merge evidence', { missingMerge: true }, /test merge commit could not be identified/],
 ];
@@ -225,10 +271,10 @@ test('guides the agent to establish a collector when none exists', t => {
 });
 
 const refusedAdvice = [
-  ['a Play pushed on a Rigging branch', { from: 'rigging/scene' }, /Rehearsal requires a Workshop or hotfix/],
-  ['a Play pushed on main', { from: 'main' }, /Rehearsal requires a Workshop or hotfix/],
+  ['a Play pushed on a Rigging branch', { from: 'rigging/scene' }, /Opening.*requires.*Rehearsal/],
+  ['a Play pushed on main', { from: 'main' }, /Workshop or Hotfix/],
   ['a hotfix carrying a playmaking unit', { from: 'hotfix/repair', changes: [dramaturgy], existing: [dramaturgy] }, /Hotfix is reserved for existing Plays/],
-  ['a hotfix for a new Play', { from: 'hotfix/repair' }, /Hotfix requires alpha to exist.*Use a Workshop branch/],
+  ['a registered Hotfix for a new Play', { from: 'hotfix/free/repair', to: 'rehearsal/plays/alpha/scene' }, /Hotfix Casting requires an existing unit/],
 ];
 
 for (const [name, fixture, finding] of refusedAdvice) {
@@ -239,10 +285,10 @@ for (const [name, fixture, finding] of refusedAdvice) {
   });
 }
 
-test('guides an existing Play hotfix to its collector', t => {
-  const result = run(t, { from: 'hotfix/repair', existing: [alpha], advice: true, collectors: [alphaRef] });
+test('guides an existing Play Hotfix to its registered Rehearsal', t => {
+  const result = run(t, { from: 'hotfix/free/repair', to: 'rehearsal/plays/alpha/scene', existing: [alpha], advice: true });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /plays\/alpha → repertoire\/alpha\/<commission> \(Rehearsal\)\. Collectors: repertoire\/alpha\/scene\./);
+  assert.match(result.stdout, /plays\/alpha → rehearsal\/fixture\/scene \(Hotfix Casting\)/);
 });
 
 test('guides the agent to split a mixed change', t => {
@@ -252,25 +298,23 @@ test('guides the agent to split a mixed change', t => {
 });
 
 // Case delivery/T2 tests: delivery/CTL2 (structural Sync)
-function runSync(t, { from = 'work/sync', to = alphaRef, outside = [], inside = [], offMain = false, withMain = true, rollback = false }) {
+function runSync(t, { from = 'work/sync', to = 'repertoire/playmaking.opera/scene', outside = [], inside = [], offMain = false, withMain = true, rollback = false }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-sync-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
   const put = (path, text) => {
     const file = join(cwd, path);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, text);
   };
   git('init', '-q', '--initial-branch=main');
-  git('config', 'user.name', 'Delivery fixture');
-  git('config', 'user.email', 'delivery@example.invalid');
   put('README.md', 'root');
   git('add', '.');
   git('commit', '-qm', 'root');
   const root = git('rev-parse', 'HEAD');
   // The collector holds unopened work in its own folder.
   git('switch', '-qc', 'collector');
-  put(alpha, 'collector work');
+  put('playmaking/opera/fixture.txt', 'collector work');
   git('add', '.');
   git('commit', '-qm', 'collector');
   const base = git('rev-parse', 'HEAD');
@@ -318,22 +362,22 @@ function runSync(t, { from = 'work/sync', to = alphaRef, outside = [], inside = 
 test('allows a Sync that brings other folders from main unchanged', t => {
   const result = runSync(t, {});
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), 'Delivery route passed: Sync.');
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Sync.');
 });
 
 test('allows a Sync that resolves inside its own folder', t => {
-  const result = runSync(t, { inside: [alpha] });
+  const result = runSync(t, { inside: ['playmaking/opera/fixture.txt'] });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), 'Delivery route passed: Sync.');
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Sync.');
 });
 
 const refusedSyncs = [
-  ['a Sync that changes another folder', { outside: [beta] }, /This Sync changes "plays\/beta\/fixture\.txt" outside plays\/alpha\/.*Take main's content unchanged/],
-  ['a Sync that changes delivery', { outside: ['delivery/README.md'] }, /outside plays\/alpha\//],
-  ['a Sync pushed from a collector', { from: 'repertoire/alpha/other' }, /Sync requires a Workshop branch/],
-  ['a merge of a commit not on main', { offMain: true }, /plays\/beta cannot rehearse into/],
+  ['a Sync that changes another folder', { outside: [beta] }, /This Sync changes "plays\/beta\/fixture\.txt" outside playmaking\/opera\/.*Take main's content unchanged/],
+  ['a Sync that changes delivery', { outside: ['delivery/README.md'] }, /outside playmaking\/opera\//],
+  ['a Sync pushed from a collector', { from: 'repertoire/playmaking.opera/other' }, /Sync requires a Workshop branch/],
+  ['a merge of a commit not on main', { offMain: true }, /Old-form collectors/],
   ['a Sync without main to judge it', { withMain: false }, /main branch is not available/],
-  ['a Sync into a legacy collector', { to: 'repertoire/alpha' }, /not a collector name/],
+  ['a Sync into a legacy collector', { to: 'repertoire/playmaking.opera' }, /not a collector name/],
   ['a merge of a main commit the collector already contains', { rollback: true }, /already contains .*A Sync brings newer main history/],
 ];
 
@@ -348,7 +392,7 @@ for (const [name, fixture, finding] of refusedSyncs) {
 function expectRoute(t, fixture, route) {
   const result = run(t, fixture);
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), `Delivery route passed: ${route}.`);
+  assert.equal(result.stdout.trim().split('\n').at(-1), `Delivery route passed: ${route}.`);
 }
 
 function expectRefusal(t, fixture, message = /Delivery route refused:/) {
@@ -397,8 +441,10 @@ for (const [name, existing, added, fixture = {}, reported = [existing, added]] o
   ['an accepted publication twin at Opening', `${publication}/Text.md`, `${publication}/text.md`, {
     from: `rehearsal/${publication}/scene`, to: 'main', baseFiles: { [`${publication}/ACCEPTANCE.md`]: 'accepted' },
   }],
-  ['a twin at old-form Opening', digestRecord, 'plays/alpha/results.csv', {
-    from: alphaRef, to: 'main', baseFiles: digestFiles,
+  ['a twin at old-form Opening', 'playmaking/opera/Results.csv', 'playmaking/opera/results.csv', {
+    from: 'repertoire/playmaking.opera/scene', to: 'main', baseFiles: {
+      'playmaking/opera/raw-sha256.txt': digestFiles['plays/alpha/raw-sha256.txt'],
+    },
   }],
   ['a directory-prefix twin', 'plays/alpha/raw/x', 'plays/alpha/RAW/y', {}, ['plays/alpha/raw', 'plays/alpha/RAW']],
   ['a historical evidence twin', 'plays/alpha/rehearsals/Log.md', 'plays/alpha/rehearsals/log.md'],
@@ -411,13 +457,14 @@ for (const [name, existing, added, fixture = {}, reported = [existing, added]] o
 
 for (const [name, route] of [
   ['new-form', { from: alphaWorkshop, to: alphaRehearsal, syncTopic: true }],
-  ['old-form', { from: 'work/sync', to: alphaRef }],
+  ['old-form', { from: 'work/sync', to: 'repertoire/playmaking.opera/scene' }],
 ]) {
   test(`${name} Sync refuses a twin of an incoming in-unit record`, t => {
+    const unit = name === 'old-form' ? 'playmaking/opera' : 'plays/alpha';
     expectCaseCollision(t, {
-      ...route, incomingFiles: { [digestRecord]: 'incoming record', ...digestFiles },
-      headIndexFiles: { 'plays/alpha/results.csv': 'new bytes' },
-    }, digestRecord, 'plays/alpha/results.csv');
+      ...route, incomingFiles: { [`${unit}/Results.csv`]: 'incoming record', [`${unit}/raw-sha256.txt`]: digestFiles['plays/alpha/raw-sha256.txt'] },
+      headIndexFiles: { [`${unit}/results.csv`]: 'new bytes' },
+    }, `${unit}/Results.csv`, `${unit}/results.csv`);
   });
 }
 
@@ -446,14 +493,6 @@ test('Casting names both twins when a protected twin changes', t => {
 });
 
 for (const [name, fixture] of [
-  ['an incomplete grouped unit', { to: 'rehearsal/playmaking/skills/x' }],
-  ['a reserved unit slug', { to: 'rehearsal/plays/foundations/scene' }],
-  ['a reserved commission', { to: 'rehearsal/plays/alpha/plays' }],
-  ['a reserved topic', { from: `${alphaWorkshop}/architecture` }],
-  ['an unknown collection', { to: 'rehearsal/unknown/alpha/scene' }],
-  ['a trailing branch segment', { from: `${alphaWorkshop}/topic/extra` }],
-  ['a different commission', { from: 'workshop/plays/alpha/other/topic' }],
-  ['a different branch unit', { from: 'workshop/plays/beta/scene/topic' }],
   ['a different path unit', { changes: [beta] }],
   ['more than one path unit', { changes: [alpha, beta] }],
   ['a delivery path outside the unit', { changes: [alpha, 'README.md'] }],
@@ -473,7 +512,7 @@ for (const [name, fixture] of [
     from: alphaWorkshop, syncTopic: 'sync-deadbeef', incomingFiles: { 'README.md': 'incoming' },
   }],
 ]) {
-  test(`R1 refuses ${name}`, t => expectRefusal(t, { ...casting, ...fixture }));
+  test(`Step A refuses ${name}`, t => expectRefusal(t, { ...casting, ...fixture }));
 }
 
 for (const [unit, file, baseFiles = {}, collector, proposedRecords] of [
@@ -509,12 +548,12 @@ const rawPath = 'plays/alpha/session-raw.csv';
 for (const [name, from, to] of [
   ['Opening', alphaRehearsal, 'main'],
   ['Hotfix Casting', 'hotfix/plays/alpha/repair', alphaRehearsal],
-  ['old Opening', alphaRef, 'main'],
-  ['old Rehearsal', 'work/topic', alphaRef],
-  ['old Hotfix', 'hotfix/repair', alphaRef],
+  ['old Opening', 'repertoire/playmaking.opera/scene', 'main'],
+  ['old Rehearsal', 'work/topic', 'repertoire/playmaking.opera/scene'],
 ]) {
+  const record = name.startsWith('old') ? 'playmaking/opera/session-raw.csv' : rawPath;
   test(`Preservation applies at ${name}`, t => expectRefusal(t, {
-    from, to, existing: [rawPath], changes: [rawPath],
+    from, to, existing: [record], changes: [record],
   }, /Preservation rules protect/));
 }
 
@@ -542,16 +581,19 @@ test('Sync uses the default branch from the event', t => expectRoute(t, {
 
 for (const [form, route] of [
   ['new-form', { from: alphaWorkshop, to: alphaRehearsal, syncTopic: true }],
-  ['old-form', { from: 'work/sync', to: alphaRef }],
+  ['old-form', { from: 'work/sync', to: 'repertoire/playmaking.opera/scene' }],
 ]) {
   for (const [path, mode, description] of [
     ['plays/alpha/raw/data.csv', '120000', 'regular file replaced by a symlink'],
     ['plays/alpha/rehearsals/r1/log.md', '100755', 'executable bit added'],
   ]) {
     test(`${form} Sync refuses a protected ${description} with identical bytes`, t => {
+      const record = form === 'old-form'
+        ? path.replace('plays/alpha/raw/', 'playmaking/opera/raw/').replace('plays/alpha/rehearsals/', 'playmaking/opera/rehearsals/')
+        : path;
       expectRefusal(t, {
-        ...route, changes: [], baseFiles: { [path]: 'base-data' },
-        incomingFiles: { [path]: 'incoming-data' }, headModes: { [path]: mode },
+        ...route, changes: [], baseFiles: { [record]: 'base-data' },
+        incomingFiles: { [record]: 'incoming-data' }, headModes: { [record]: mode },
       }, /Preservation rules protect/);
     });
   }
@@ -565,16 +607,16 @@ for (const unit of [
   const [, key] = unit.split('/');
   const collector = `repertoire/playmaking.${key}/scene`;
   const changes = [`${unit}/record.md`];
-  const correction = new RegExp(`Use workshop/${unit}/<commission>/<topic> into rehearsal/${unit}/<commission>\\.`);
+  const correction = /registered Rehearsal|Old-form collectors/;
   test(`Old-form Rehearsal directs ${unit} to the new form`, t =>
     expectRefusal(t, { to: collector, changes }, correction));
   test(`Old-form Opening directs ${unit} to the new form`, t =>
     expectRefusal(t, { from: collector, to: 'main', changes }, correction));
 }
 
-test('A Hotfix with a scoped name uses Hotfix Rehearsal into an old collector', t => expectRoute(t, {
-  from: 'hotfix/plays/alpha/a/b', to: alphaRef, existing: [alpha],
-}, 'Hotfix Rehearsal'));
+test('A Hotfix cannot deliver a registered Play through an old collector', t => expectRefusal(t, {
+  from: 'hotfix/plays/repair', to: alphaRef, existing: [alpha],
+}, /Old-form collectors/));
 
 test('Opening uses the default branch from the event', t => expectRoute(t, {
   from: alphaRehearsal, to: 'repertoire', defaultBranch: 'repertoire',
@@ -583,50 +625,27 @@ test('Rigging uses the default branch from the event', t => expectRoute(t, {
   from: 'rigging/routes', to: 'repertoire', defaultBranch: 'repertoire', changes: [],
   headFiles: { 'delivery/units.json': readFileSync(registryURL, 'utf8') },
 }, 'Rigging'));
-test('Advice suggests new branch names and finds new Rehearsals', t => {
-  const result = run(t, { ...casting, advice: true, collectors: [
-    alphaRehearsal, 'rehearsal/plays/alpha/second', 'rehearsal/plays/beta/scene', 'repertoire/beta/scene',
-  ] });
+test('Advice lists the registered Rehearsals for the changed unit', t => {
+  const result = run(t, { ...casting, advice: true, extraRehearsals: ['rehearsal/external/second'] });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /workshop\/plays\/alpha\/<commission>\/<topic>/);
-  assert.match(result.stdout, /Rehearsals: rehearsal\/plays\/alpha\/scene, rehearsal\/plays\/alpha\/second\./);
-  assert.doesNotMatch(result.stdout, /repertoire\/|plays\/beta/);
+  assert.match(result.stdout, /workshop\/<area>\/<scope>\/<change>/);
+  assert.match(result.stdout, /Rehearsals: rehearsal\/fixture\/scene, rehearsal\/external\/second\./);
 });
 
-test('Advice establishes a Rehearsal when a registered unit has no collectors', t => {
-  const result = run(t, { ...casting, advice: true, collectors: ['rehearsal/plays/beta/scene'] });
+test('Advice calls for a registration when a unit has no commission', t => {
+  const result = runFixture(t, { advice: true, collectors: ['rehearsal/other/scene', alphaRef] });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(),
-    "Delivery guidance: workshop/plays/alpha/<commission>/<topic> → rehearsal/plays/alpha/<commission> (Casting). Establish the Rehearsal at main's tip.");
+  assert.match(result.stdout, /Register a commission on the default branch/);
 });
 
-test('Advice keeps old-form guidance when both collector forms exist for the unit', t => {
-  const result = run(t, { ...casting, advice: true, collectors: [alphaRef, alphaRehearsal, 'repertoire/beta/scene'] });
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(),
-    'Delivery guidance: plays/alpha → repertoire/alpha/<commission> (Rehearsal). Collectors: repertoire/alpha/scene.');
-});
-
-test('Advice suggests a Workshop for an existing Play pushed from a Hotfix without an old collector', t => {
-  const result = run(t, {
-    advice: true, from: 'hotfix/repair', existing: [alpha], collectors: [alphaRehearsal],
-  });
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(),
-    'Delivery guidance: workshop/plays/alpha/<commission>/<topic> → rehearsal/plays/alpha/<commission> (Casting). Rehearsals: rehearsal/plays/alpha/scene.');
-});
-
-test('Advice ignores an old Playmaking collector with the same slug as a Patterns unit', t => {
-  const result = run(t, {
+test('Advice ignores old Playmaking collectors with the same slug as a Patterns unit', t => {
+  const result = runFixture(t, {
     advice: true, changes: ['patterns/opera/fixture.txt'],
-    collectors: ['repertoire/playmaking.opera/scene', 'rehearsal/patterns/opera/scene'],
+    collectors: ['repertoire/playmaking.opera/scene'],
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /workshop\/patterns\/opera\/<commission>\/<topic>/);
-  assert.match(result.stdout, /Rehearsals: rehearsal\/patterns\/opera\/scene\./);
-  assert.doesNotMatch(result.stdout, /repertoire\//);
+  assert.match(result.stdout, /patterns\/opera.*Register a commission/);
 });
-
 for (const [name, registryContents] of [
   ['missing', undefined],
   ['malformed JSON', '{'],
@@ -663,10 +682,10 @@ test('1b Opening refuses an added gitlink digest', t => expectRefusal(t, {
 
 for (const [name, route, branch, expected] of [
   ['1c', betaCasting, 'Casting', 'Casting'],
-  ['1d', { to: 'repertoire/beta/scene' }, 'old Rehearsal', 'Rehearsal'],
+  ['1d', { to: 'repertoire/playmaking.opera/scene' }, 'old Rehearsal', 'Rehearsal'],
 ]) {
   test(`${name} ${branch} ignores a gitlink digest in another unit`, t => expectRoute(t, {
-    ...route, changes: [beta], baseIndexFiles: gitlinkDigest, headIndexFiles: gitlinkDigest,
+    ...route, changes: [branch === 'Casting' ? beta : 'playmaking/opera/file.md'], baseIndexFiles: gitlinkDigest, headIndexFiles: gitlinkDigest,
   }, expected));
 }
 
@@ -1071,7 +1090,7 @@ for (const [label, unit, key] of [
   for (const to of ['main', `repertoire/playmaking.${key}/scene`]) {
     test(`RV-2 ${label} directs ${unit} from ${to} to the registered route`, t => expectRefusal(t, {
       to, changes: [`${unit}/record.md`],
-    }, new RegExp(`workshop/${unit}/<commission>/<topic> into rehearsal/${unit}/<commission>`)));
+    }, /registered Rehearsal/));
   }
 }
 
@@ -1080,8 +1099,8 @@ test('RV-2 explains when a path belongs to no unit', t => expectRefusal(t, {
 }, /belongs to no unit/));
 
 for (const [label, branchUnit, pathUnit, finding] of [
-  ['3a', 'playmaking/opera', 'playmaking/opera', /repertoire\/playmaking\.opera\/<commission>/],
-  ['3b', 'playmaking/skill/voice', 'playmaking/skills/voice', /unknown unit/],
+  ['3a', 'playmaking/opera', 'playmaking/opera', /no live registration/],
+  ['3b', 'playmaking/skill/voice', 'playmaking/skills/voice', /no live registration/],
 ]) {
   test(`RV-3 ${label} guides ordinary Casting without repair advice`, t => {
     const result = run(t, {

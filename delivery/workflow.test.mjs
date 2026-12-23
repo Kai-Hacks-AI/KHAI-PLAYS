@@ -31,20 +31,19 @@ test('both workflows have contents read alone and retain no credentials', () => 
   }
 });
 
-test('the verdict checks out the event base and executes its checker only', () => {
+test('the verdict checks out the event base and executes only the fetched default-tip checker', () => {
   assert.equal(verdict.match(/^ +run: \|$/gm)?.length, 2);
   assert.match(verdict, /with:\n          ref: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/);
   assert.deepEqual(verdict.match(/\bnode\b[^\n]*/g), ['node "$checker_dir/check.mjs"']);
   assert.ok(verdict.trimEnd().endsWith([
-    'checker_blob="$(git rev-parse --verify "$BASE_SHA:delivery/check.mjs")"',
+    'checker_blob="$(git rev-parse --verify "$default_tip:delivery/check.mjs")"',
     '          printf \'Delivery refs head=%s base=%s\\n\' "$GITHUB_HEAD_REF" "$GITHUB_BASE_REF"',
+    '          printf \'Delivery default tip=%s\\n\' "$default_tip"',
     '          printf \'Delivery checker blob=%s workflow=%s\\n\' "$checker_blob" "$GITHUB_WORKFLOW_SHA"',
     '          checker_dir="$(mktemp -d "$RUNNER_TEMP/delivery-check.XXXXXX")"',
     '          git cat-file blob "$checker_blob" > "$checker_dir/check.mjs"',
-    '          # Transitional bases can still carry the pre-registry checker.',
-    '          if registry_blob="$(git rev-parse --verify --quiet "$BASE_SHA:delivery/units.json")"; then',
-    '            git cat-file blob "$registry_blob" > "$checker_dir/units.json"',
-    '          fi',
+    '          registry_blob="$(git rev-parse --verify "$default_tip:delivery/units.json")"',
+    '          git cat-file blob "$registry_blob" > "$checker_dir/units.json"',
     '          node "$checker_dir/check.mjs"',
   ].join('\n')));
   assert.doesNotMatch(verdict, /node --test|\bgit (?:checkout|switch|worktree)\b|\b(?:npm|npx)\b/);
@@ -54,10 +53,15 @@ test('the verdict validates and logs immutable event evidence before executing t
   assert.deepEqual(verdict.match(/^ +env:.*$/gm), ['    env:']);
   assert.equal(verdict.match(/^    env:\n([\s\S]*?)^    steps:/m)?.[1],
     '      BASE_SHA: ${{ github.event.pull_request.base.sha }}\n' +
-    '      HEAD_SHA: ${{ github.event.pull_request.head.sha }}\n');
+    '      HEAD_SHA: ${{ github.event.pull_request.head.sha }}\n' +
+    '      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}\n');
   assert.match(verdict, /if \[\[ ! "\$sha" =~ \^\[0-9a-f\]\{40\}\$ \]\]; then\n +echo [^\n]+\n +exit 1/);
   assert.match(verdict, /git fetch --no-tags --no-recurse-submodules --no-write-fetch-head origin "\$BASE_SHA" "\$HEAD_SHA" "\$GITHUB_SHA"\n/);
   assert.match(verdict, /for sha in "\$BASE_SHA" "\$HEAD_SHA" "\$GITHUB_SHA"; do\n +\[\[ "\$\(git rev-parse --verify "\$sha\^\{commit\}"\)" == "\$sha" \]\]/);
+  assert.ok(verdict.includes('git check-ref-format "refs/heads/$DEFAULT_BRANCH"'));
+  assert.ok(verdict.includes("git fetch --prune --no-tags --no-recurse-submodules --no-write-fetch-head origin '+refs/heads/*:refs/remotes/origin/*'"));
+  assert.ok(verdict.includes('default_tip="$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}")"'));
+  assert.ok(verdict.includes('if [[ "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" && "$BASE_SHA" != "$default_tip" ]]; then'));
   assert.match(verdict, /parents="\$\(git show -s --format=%P "\$GITHUB_SHA"\)"/);
   assert.match(verdict, /printf 'Delivery evidence head=%s base=%s merge=%s parents=%s\\n' "\$HEAD_SHA" "\$BASE_SHA" "\$GITHUB_SHA" "\$parents"/);
   assert.match(verdict, /if \[\[ "\$parents" != "\$BASE_SHA \$HEAD_SHA" \]\]; then\n +echo [^\n]+\n +exit 1\n +fi[\s\S]*git cat-file blob/);
@@ -67,5 +71,5 @@ test('the separate policy job runs the same-repository Rigging PR head tests', (
   assert.match(policy, /^jobs:\n  policy:\n    name: Delivery policy tests$/m);
   assert.match(policy, /github\.base_ref == github\.event\.repository\.default_branch &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
   assert.match(policy, /with:\n          ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
-  assert.match(policy, /^      - run: node --test delivery\/\*\.test\.mjs$/m);
+  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs$/m);
 });

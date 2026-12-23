@@ -6,7 +6,9 @@ The `Delivery route` check is forgeable from any writer-pushed branch. A same-na
 
 Before relying on a passing check, run `node delivery/verify-verdict.mjs <pr-number>` from the trusted clone with `gh` read access. The detector requires a unique head check, a matching native job and PR event, matching workflow blobs, and current evidence in the job log. A workflow-changing PR or unavailable evidence fails verification and requires review. This is a point-in-time check and does not change GitHub merge permissions.
 
-The workflow assumes a public repository for its credential-free Git fetch. It logs the exact event head, base, test merge, ordered parents, and checker blob. Reruns retain the original commit evidence, and the detector rejects it once the PR changes. No collectors exist currently. A future collector judges incoming PRs with the checker on its base commit as last synced. Sync also consults `origin/main`, whose tip can advance between attempts.
+The workflow assumes a public repository for its credential-free Git fetch. It logs the exact event head, base, test merge, ordered parents, and checker blob. Reruns retain the original commit evidence, and the detector rejects it once the PR changes. The workflow refreshes remote branch refs and logs the observed default tip. It loads the checker and registry blobs from that tip, and the checker reads registrations there. The detector verifies the checker blob against the current default tip and rereads the tip before it reports success.
+
+A Rehearsal created from an older revision can still carry an earlier `pull_request` workflow. Its verdict fails verification if its log lacks current default-tip evidence. A default-tip advance can invalidate verdict evidence on a collector PR even when GitHub has kept its head and base fixed.
 
 ## Live demonstrations still to run
 
@@ -16,4 +18,4 @@ The workflow assumes a public repository for its credential-free Git fetch. It l
 4. Open a non-Rigging PR that changes `.github/CODEOWNERS` or another non-workflow file under `.github/`. Verify the base checker refuses it and record the evidence.
 5. On a disposable PR, report a second same-name result from another workflow or via the API. Record which result the merge box honours and confirm the detector refuses the head.
 6. Advance the PR head, then repeat with the base advanced. Rerun the old job in each case and confirm the detector fails closed on the current PR.
-7. When a protected collector is available, run a valid Sync. Record the checker blob from the collector base, the event SHAs, and the detector result.
+7. When a protected collector is available, run a valid Sync. Record the checker blob from the default tip, the event SHAs, and the detector result.

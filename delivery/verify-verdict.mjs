@@ -40,6 +40,14 @@ export function verifyVerdict(number, api = ghApi) {
     pr.number === Number(number) && pr.state === 'open' && sha(head) && sha(base) && sha(merge),
   'The open PR or its current head, base and test merge could not be established.');
   const root = `repos/${repo}`;
+  function currentDefaultTip() {
+    const branch = api(root).default_branch;
+    requireEvidence(typeof branch === 'string' && branch.length > 0, 'The default branch is unavailable.');
+    const ref = api(`${root}/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`);
+    requireEvidence(ref.ref === `refs/heads/${branch}` && ref.object?.type === 'commit' && sha(ref.object.sha),
+      'The default tip is unavailable.');
+    return ref.object.sha;
+  }
 
   function matchingChecks() {
     const checks = api(`${root}/commits/${head}/check-runs?filter=all&per_page=100`, 'pages')
@@ -92,12 +100,13 @@ export function verifyVerdict(number, api = ghApi) {
   requireEvidence(commits.every((commit, i) => commit.sha === [base, head, merge][i]) &&
     commits[2].parents?.length === 2 && commits[2].parents[0].sha === base && commits[2].parents[1].sha === head,
   'The current test merge does not have the PR base and head as ordered parents.');
-  const trees = commits.map(commit => {
+  function readTree(commit) {
     requireEvidence(sha(commit.tree?.sha), 'A commit has no usable tree identity.');
     const tree = api(`${root}/git/trees/${commit.tree.sha}?recursive=1`);
     requireEvidence(tree.sha === commit.tree.sha && tree.truncated === false, 'A Git tree is incomplete.');
     return tree.tree;
-  });
+  }
+  const trees = commits.map(readTree);
   function blob(tree, path) {
     const file = tree.find(entry => entry.path === path);
     requireEvidence(file?.type === 'blob' && /^100(?:644|755)$/.test(file.mode) && sha(file.sha),
@@ -113,9 +122,14 @@ export function verifyVerdict(number, api = ghApi) {
   requireEvidence(lines.includes(`Delivery evidence head=${head} base=${base} merge=${merge} parents=${base} ${head}`) &&
     lines.includes(`Delivery refs head=${pr.head.ref} base=${pr.base.ref}`),
   'The job log does not bind the verdict to the current PR head, base, merge and refs.');
-  const checkerBlob = blob(trees[0], checker);
+  const defaultTip = currentDefaultTip();
+  requireEvidence(lines.includes(`Delivery default tip=${defaultTip}`),
+    'The verdict does not identify the current default tip.');
+  const defaultCommit = commits.find(commit => commit.sha === defaultTip) ?? api(`${root}/git/commits/${defaultTip}`);
+  requireEvidence(defaultCommit.sha === defaultTip, 'The default commit identity could not be established.');
+  const checkerBlob = blob(readTree(defaultCommit), checker);
   requireEvidence([head, merge].some(id => lines.includes(`Delivery checker blob=${checkerBlob} workflow=${id}`)),
-    'The job log does not identify the base checker and a verified workflow revision.');
+    'The job log does not identify the default-tip checker and a verified workflow revision.');
   requireEvidence(lines.some(line => /^Delivery route passed: .+\.$/.test(line)) &&
     !lines.some(line => line.startsWith('Delivery route refused:')),
   'The job log does not contain a passing checker verdict.');
@@ -124,6 +138,7 @@ export function verifyVerdict(number, api = ghApi) {
   requireEvidence(current.state === 'open' && samePR(current) && current.merge_commit_sha === merge,
     'The PR head, base or merge changed during verification.');
   requireEvidence(matchingChecks().id === check.id, 'The head check changed during verification.');
+  requireEvidence(currentDefaultTip() === defaultTip, 'The default tip changed during verification.');
   return `Verified ${name} for ${repo}#${number}, head ${head}, base ${base}, merge ${merge}, check ${check.id}.`;
 }
 
