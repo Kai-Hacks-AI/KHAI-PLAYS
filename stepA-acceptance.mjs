@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Preview Panel: black-box acceptance harness for step A (issue #270).
 //   node stepA-acceptance.mjs <path to delivery/check.mjs> [--verbose] [--only=C1,E15]
-// Written from delivery/plan-collection-routes.md at 38b8980 and the #265 case tables only. No step-A code was read.
+// Written from delivery/plan-collection-routes.md at 38b8980, the #265 case tables and the referee's rulings on #270. No step-A code was read.
 //
 // How it runs the checker: as delivery.yml does. check.mjs and units.json from the default branch's tip go into a fresh folder,
 // the current folder is the repository, GITHUB_EVENT_PATH holds a pull_request event and GITHUB_SHA is the test merge.
@@ -128,7 +128,10 @@ const tipSpent = on(tip, { [aFile]: spentA, [work]: 'work\n' }), tipWithdrawn = 
 add('G14', 'refuse', 'names a spent Rehearsal', record(B.name, naming(A.rehearsal), { tip: tipSpent }), { why: /already|unique|reus|another|names|taken|used|spent/i, control: 'G1' });
 const badName = (l, r, what = `rehearsal is ${JSON.stringify(r)}`) => add(l, 'refuse', what, record(B.name, naming(r)), { why: /rehearsal/i, control: 'G1' });
 badName('G15a', 'rehearsal/North/second'); badName('G15b', 'rehearsal/north/caf\u00e9', 'rehearsal has a composed é'); badName('G15c', 'rehearsal/north/cafe\u0301', 'rehearsal has a decomposed é');
-add('G16', 'refuse', 'adds Amber-Bell.json beside amber-bell.json', record(B.name, { [file('Amber-Bell')]: bText }), { why: /slug|case|collision|lowercase|name/i, control: 'G1' });
+// G16: a name that collides by case is never a slug, so the slug rule is the one that must refuse it, on whichever branch carries it.
+add('G16a', 'refuse', 'commission/Amber-Bell adds Amber-Bell.json beside amber-bell.json', record('Amber-Bell', { [file('Amber-Bell')]: bText }), { why: /slug|case|collision|lowercase/i, control: 'G1' });
+add('G16b', 'refuse', 'the same on commission/amber-bell', record(A.name, { [file('Amber-Bell')]: bText }), { why: /slug|case|collision|lowercase|only|alone/i, control: 'G1' });
+add('G16c', 'refuse', 'a valid file name in delivery/Commissions/', record(B.name, { [`delivery/Commissions/${B.name}.json`]: bText }), { why: /case|collision|only|alone|not a registration/i, control: 'G1' });
 badName('G17', 'rehearsal/north', 'rehearsal is the parent of an existing one (rehearsal/north)');
 badName('G18a', 'workshop/north/second'); badName('G18b', 'main'); badName('G18c', 'refs/heads/rehearsal/north/second'); badName('G18d', 'rehearsal/north/*');
 const branchAt = c => ({ refs: { [B.rehearsal]: c } });
@@ -213,7 +216,7 @@ const RonT2 = commit(merged(t2), R, t2);
 add('S8', 'refuse', 'the tip is already contained', syncTo(RonT2, t2, merged(t2, { [work]: 'again\n' })), { why: /already|contain|newer/i, control: 'S1' });
 add('S9', 'refuse', 'an empty Rehearsal; the Sync changes another unit', syncTo(R0, t2, { ...t2.tree, [beta]: 'x\n' }), { why: /outside|unit|unchanged/i, control: 'S1' });
 const n1 = on(start, { [pat]: 'moved\n' }), n2 = on(n1, { [aFile]: aText }), Rold = on(start, { [work]: 'work\n', [f]: 'rehearsed\n' });
-add('S10', 'AMBIGUOUS', 'an incoming commit older than the registration, not the tip', syncTo(Rold, n1, merged(n1), { tip: n2 }), { note: '§3.2.6: S10 is in "S1–S12" and #265 says pass, but §3.2.5 takes only the tip. Is S10 refused, or dropped?' });
+add('S10', 'refuse', 'an incoming commit older than the registration, not the tip', syncTo(Rold, n1, merged(n1), { tip: n2 }), { why: tipOnly, control: 'S1' });
 add('S11a', 'refuse', 'no registration', syncTo(R, t2, merged(t2), { to: 'rehearsal/north/other' }), { why: unreg, control: 'S1' });
 const spentTip = on(tipSpent, { [pat]: 'moved\n' });
 add('S11b', 'refuse', 'spent registration', syncTo(tipSpent, spentTip, spentTip.tree), { why: live, control: 'S1' });
@@ -248,7 +251,7 @@ add('O12', 'pass', 'a second commission of the same unit, up to date', open(on(l
 // --- N: added by the resolutions
 const manifest = { rehearsal: B.rehearsal, manifest: 'delivery/relocations/plays/beta/move.json', issue: B.issue };
 badFile('N1a', 'both unit and manifest', json({ ...manifest, unit: B.unit }), /manifest|both|either|key|schema/i); badFile('N1b', 'neither unit nor manifest', json({ rehearsal: B.rehearsal, issue: B.issue }), /manifest|neither|either|unit|key|schema/i);
-add('N1c', 'AMBIGUOUS', 'a registration that names a manifest', record(B.name, { [bFile]: json(manifest) }), { note: '§3.2.1 allows `manifest`, but §8 builds the manifests in R2, after step A. Must step A accept such a registration, or refuse it until R2? Must the manifest already exist on the tip?' });
+add('N1c', 'refuse', 'a registration that names a manifest', record(B.name, { [bFile]: json(manifest) }), { why: /manifest/i, control: 'G1' });
 add('N2a', 'refuse', 'Opening without the mark', open(R), { why: /spent|mark|clos/i, control: 'O1' }); add('N2b', 'refuse', 'Opening with the mark and another outside path', open(on(RC, { [pat]: 'x\n' })), { why: scope, control: 'O1' });
 const wTip = on(tipWithdrawn, { [pat]: 'moved\n' });
 const gates = (id, first, t, base, later, why) => {
@@ -274,8 +277,8 @@ for (const [l, u] of [['a', 'evaluation/playwright-frog-king'], ['b', 'evaluatio
 // --- E: closing and consumption (§3.2.4)
 const close = (base, change, o = {}) => cast(base, change, { from: CLOSE, ...o });
 add('E1', 'pass', 'the Closing Casting', close(R, { [aFile]: spentA }), { prints: A });
-add('E1n', 'AMBIGUOUS', 'a Closing Casting whose name is for another Rehearsal', close(R, { [aFile]: spentA }, { from: 'workshop/south/other/close' }), { note: '§3.2.4 writes `workshop/<area>/<scope>/close`. Must <area>/<scope> match the target Rehearsal, although names play no part elsewhere?' });
-add('E1t', 'AMBIGUOUS', 'the spent mark in a Casting not named `close`', close(R, { [aFile]: spentA }, { from: W }), { note: '§3.2.4 describes the Closing Casting by its last segment `close`. Is the same change under another name refused?' });
+add('E1n', 'pass', 'a Closing Casting whose name is for another Rehearsal', close(R, { [aFile]: spentA }, { from: 'workshop/south/other/close' }), { note: 'Ruling on #270.' });
+add('E1t', 'refuse', 'the spent mark in a Casting not named `close`', close(R, { [aFile]: spentA }, { from: W }), { why: /outside|clos|mark|spent/i, control: 'E1' });
 add('E2a', 'refuse', 'also changes a unit file', close(R, { [aFile]: spentA, [f]: '2\n' }), { why: alone, control: 'E1' }); add('E2b', 'refuse', 'also changes another path', close(R, { [aFile]: spentA, [pat]: '2\n' }), { why: /alone|only|exactly|one|outside|unit/i, control: 'E1' });
 const both = on(tip, { [bFile]: bText }), Rboth = on(both, { [work]: 'work\n' });
 add('E3', 'refuse', 'marks another commission', close(Rboth, { [bFile]: mark(bText, 'spent') }, { tip: both }), { why: /regist|own|another|target|outside|unit/i, control: 'E1' });
@@ -335,8 +338,24 @@ add('X6', 'refuse', 'after step B, the old form for a path under OPERA', cast(ti
 const skillTip = on(tipB, { [bFile]: reg(B.rehearsal, `${O}skills/khai-x`, B.issue) });
 add('X7a', 'pass', 'after step B, a Skill as its own unit', cast(skillTip, { [skill]: '2\n' }, { to: B.rehearsal, tip: skillTip })); add('X7b', 'refuse', 'after step B, two Skills', cast(skillTip, { [skill]: '2\n', [`${O}skills/khai-y/SKILL.md`]: '1\n' }, { to: B.rehearsal, tip: skillTip }), { why: scope, control: 'X7a' });
 add('X8', 'pass', 'after step B, the intents folder can be registered', record(B.name, { [bFile]: reg(B.rehearsal, `${O}evaluation/10-intent`, B.issue) }, { tip: tipB }));
-add('X9', 'AMBIGUOUS', 'a new registration through Rigging', rig({ [bFile]: bText }), { note: '§1 and §3.2.5 give registrations their own route, and W7 refuses a withdrawal elsewhere. Is creating one through `rigging/*` refused too?' });
-add('X10', 'AMBIGUOUS', 'the branch and the file name different commissions', record('green-hill', { [bFile]: bText }), { note: '§1 writes `commission/<commission>`. W7 requires the match for a withdrawal. Does a creation need it too?' });
+add('X9', 'refuse', 'a new registration through Rigging', rig({ [bFile]: bText }), { why: /regist|commission/i, control: 'X3' });
+add('X10', 'refuse', 'the branch and the file name different commissions', record('green-hill', { [bFile]: bText }), { why: /commission\/|branch|name/i, control: 'G1' });
+
+add('N1d', 'refuse', 'the same, with the manifest already on the tip', record(B.name, { [bFile]: json(manifest) }, { tip: on(tip, { [manifest.manifest]: '{}\n' }) }), { why: /manifest/i, control: 'G1' });
+// X11: a Casting whose head merges the default branch but keeps the Rehearsal's text ("git merge -s ours"). Its diff shows only m.md.
+const tOut = on(tip, { [pat]: 'moved\n' }), tIn = on(tip, { [same]: 'tip improved\n' }), m = 'plays/alpha/m.md', more = 'plays/alpha/more.md';
+const ours = t => commit({ ...R.tree, [m]: '1\n' }, R, t), landedOurs = t => commit({ ...R.tree, [m]: '1\n' }, R, ours(t)), closedOurs = on(landedOurs(tIn), { [aFile]: spentA });
+const q = { note: 'The PLAN lets the default branch in only through a Sync (§1, §3.2.5). It does not say that a Casting carrying its history is refused.' };
+const smuggle = t => ({ from: W, to: A.rehearsal, base: R, head: ours(t), merge: { ...R.tree, [m]: '1\n' }, tip: t });
+add('X11a', 'AMBIGUOUS', 'Casting hides a merge of the tip; the tip had changed another unit', smuggle(tOut), q);
+add('X11b', 'AMBIGUOUS', '... then an honest Casting', cast(landedOurs(tOut), { [more]: '1\n' }, { tip: tOut }), q);
+const tNext = on(tOut, { [beta]: 'later\n' });
+add('X11c', 'AMBIGUOUS', '... then a Sync with a later tip', syncTo(landedOurs(tOut), tNext, { ...tNext.tree, [work]: 'work\n', [f]: 'rehearsed\n', [m]: '1\n' }), q);
+add('X11d', 'AMBIGUOUS', 'Casting hides a merge of the tip; the tip had changed this unit', smuggle(tIn), q);
+add('X11e', 'AMBIGUOUS', '... then closing', close(landedOurs(tIn), { [aFile]: spentA }, { tip: tIn }), q);
+const tLate = on(tIn, { [pat]: 'moved\n' });
+add('X11f', 'AMBIGUOUS', '... then a pure Sync that keeps the reverted text', syncTo(closedOurs, tLate, { ...tLate.tree, [work]: 'work\n', [f]: 'rehearsed\n', [m]: '1\n', [aFile]: spentA, [same]: files[same] }), q);
+add('X11g', 'AMBIGUOUS', '... then the Opening, which reverts the tip\'s text', open(closedOurs, { tip: tIn }), q);
 
 // ---------------------------------------------------------------- running
 const checkerDir = new Map();
