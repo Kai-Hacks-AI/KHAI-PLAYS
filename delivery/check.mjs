@@ -11,12 +11,16 @@ const commit = /^[a-f0-9]{40}$/;
 const foundingBase = 'ef6e9fe384565961315c57052707cad3cad6e6ee';
 const deliveryPath = /^(?:\.github|\.kaal|delivery)\/.+/s;
 const kaalObservationPath = /^kaal\/observations\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
-const collectorName = new RegExp(`^repertoire/((?:playmaking\\.)?${slug})/(${slug})$`);
+const collectorName = new RegExp(`^repertoire/((?:playmaking\\.)?${slug})/${slug}(?![\\s\\S])`);
 const fallbackDefaultBranch = 'main';
 const collectorShape = 'A collector is named repertoire/<folder-key>/<commission>, for example repertoire/playmaking.opera/experiment-ix.';
 const newFormCorrection = 'Use workshop/<unit>/<commission>/<topic> into rehearsal/<unit>/<commission>.';
 const gitOptions = { maxBuffer: 16 * 1024 * 1024 };
 const pathDecoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+const digestName = 'raw-sha256.txt';
+const digestLimit = 1024 * 1024;
+const digestRecord = /^(\\?)[a-fA-F0-9]{64} [ *]([^\r\n]+)(?![\s\S])/u;
+const escapedDigestPath = /^(?:[^\\]|\\[\\nr])*(?![\s\S])/u;
 
 function git(...args) {
   return execFileSync('git', args, { ...gitOptions, encoding: 'utf8' });
@@ -74,6 +78,12 @@ function unitLength(parts, legacy = false) {
   return parts.length >= length && parts.slice(prefix, length).every(isSlug) ? length : 0;
 }
 
+function owningUnit(path, legacy) {
+  const parts = path.split('/');
+  const length = unitLength(parts, legacy);
+  return length && parts.length > length ? parts.slice(0, length).join('/') : null;
+}
+
 function newBranch(branch) {
   const [kind, ...parts] = branch.split('/');
   const length = unitLength(parts);
@@ -98,10 +108,9 @@ function scopeBetween(paths, legacy) {
   const units = new Set();
   const delivery = [];
   for (const path of paths) {
-    const parts = path.split('/');
-    const length = unitLength(parts, legacy);
-    if (length && parts.length > length) {
-      units.add(parts.slice(0, length).join('/'));
+    const unit = owningUnit(path, legacy);
+    if (unit) {
+      units.add(unit);
     } else if (path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
       path === 'AGENTS.md' ||
       deliveryPath.test(path) || kaalObservationPath.test(path)) {
@@ -133,7 +142,7 @@ function scopeBetween(paths, legacy) {
 function collectorFolder(branch, correction = collectorShape) {
   if (!branch.startsWith('repertoire/')) return null;
   const parts = collectorName.exec(branch);
-  if (!parts || !isSlug(parts[1].replace(/^playmaking\./, '')) || !isSlug(parts[2])) {
+  if (!parts || !isSlug(parts[1].replace(/^playmaking\./, ''))) {
     reject(`${JSON.stringify(branch)} is not a collector name.`, correction);
   }
   const key = parts[1];
@@ -151,31 +160,88 @@ function isAncestor(ancestor, descendant) {
 }
 
 function filesAt(sha) {
-  const entries = gitPaths('ls-tree', '-r', '-z', sha);
-  return new Map(entries.map(entry => {
+  const entries = gitPaths('ls-tree', '-r', '-t', '-z', sha);
+  const files = new Map();
+  for (const entry of entries) {
     const tab = entry.indexOf('\t');
-    return [entry.slice(tab + 1), entry.slice(0, tab)];
-  }));
+    const path = entry.slice(tab + 1);
+    if (!entry.startsWith('040000 ') || posix.basename(path) === digestName) {
+      files.set(path, entry.slice(0, tab));
+    }
+  }
+  return files;
 }
 
-function preservationAt(files) {
+function readDigest(digest, entry, unit) {
+  const [mode, type, blob] = entry.split(' ');
+  if (type !== 'blob' || (mode !== '100644' && mode !== '100755')) {
+    return { error: 'it must be a regular blob' };
+  }
+  let contents;
+  try {
+    const options = { maxBuffer: digestLimit, stdio: ['ignore', 'pipe', 'ignore'] };
+    const size = Number(execFileSync('git', ['cat-file', '-s', blob], options).toString().trim());
+    if (size > digestLimit) return { error: 'it exceeds 1 MiB' };
+    const bytes = execFileSync('git', ['cat-file', 'blob', blob], options);
+    contents = pathDecoder.decode(bytes);
+  } catch {
+    return { error: 'it must be a readable UTF-8 blob' };
+  }
+  const formatError = 'it must contain UTF-8 sha256sum records with LF or CRLF and no BOM or NUL';
+  if (contents.startsWith('\ufeff') || contents.includes('\0')) return { error: formatError };
+
+  const records = [];
+  let outside;
+  for (const line of contents.split(/\r?\n/)) {
+    if (!line) continue;
+    // GNU sha256sum prefixes escaped records with a backslash.
+    const record = digestRecord.exec(line);
+    if (!record || (record[1] && !escapedDigestPath.test(record[2]))) return { error: formatError };
+    const path = record[1] ? record[2].replace(/\\([\\nr])/g, (_, char) =>
+      ({ '\\': '\\', n: '\n', r: '\r' })[char]) : record[2];
+    const resolved = posix.join(posix.dirname(digest), path).replace(/\/$/, '');
+    if (unit && path && !posix.isAbsolute(path) && resolved.startsWith(`${unit}/`)) {
+      records.push(resolved);
+    } else {
+      outside ??= path;
+    }
+  }
+  return { records, outside };
+}
+
+function checkChangedDigests(base, candidate) {
+  for (const [digest, entry] of candidate) {
+    if (posix.basename(digest) !== digestName || base.get(digest) === entry) continue;
+    const unit = owningUnit(digest, true);
+    const { error, outside } = readDigest(digest, entry, unit);
+    if (error) {
+      reject(`Digest ${JSON.stringify(digest)} is unreadable: ${error}.`,
+        base.has(digest) ? 'Contact Rigging to repair the digest.' : 'Supply a valid raw-sha256.txt.');
+    }
+    if (!unit || outside !== undefined) {
+      const location = unit ? `lists ${JSON.stringify(outside)} outside ${unit}/` : 'has no owning unit';
+      reject(`Digest ${JSON.stringify(digest)} ${location}.`, 'Keep digests and their entries within one unit.');
+    }
+  }
+}
+
+function preservationAt(files, units) {
   const rawRecords = new Set();
   for (const [digest, entry] of files) {
-    if (posix.basename(digest) !== 'raw-sha256.txt') continue;
-    const blob = entry.slice(entry.lastIndexOf(' ') + 1);
-    for (const line of git('cat-file', 'blob', blob).split(/\r?\n/)) {
-      // GNU sha256sum prefixes escaped records with a backslash.
-      const record = /^(\\?)[a-fA-F0-9]{64} [ *](.+)$/.exec(line);
-      if (!record) continue;
-      const path = record[1] ? record[2].replace(/\\([\\nr])/g, (_, char) =>
-        ({ '\\': '\\', n: '\n', r: '\r' })[char]) : record[2];
-      if (!posix.isAbsolute(path)) rawRecords.add(posix.join(posix.dirname(digest), path));
+    if (posix.basename(digest) !== digestName) continue;
+    const unit = owningUnit(digest, true);
+    if (!units.has(unit)) continue;
+    const { records, error } = readDigest(digest, entry, unit);
+    if (error) {
+      reject(`Preservation rules protect ${unit}/, but digest ${JSON.stringify(digest)} is unreadable: ${error}.`,
+        'Contact Rigging to repair the digest.');
     }
+    for (const path of records) rawRecords.add(path);
   }
   return path => {
     const parts = path.split('/');
     const name = parts.at(-1);
-    return rawRecords.has(path) || name === 'raw-sha256.txt' || name.includes('-raw.') ||
+    return rawRecords.has(path) || name === digestName || name.includes('-raw.') ||
       parts.slice(0, -1).includes('raw') || name === 'raw-performance.jsonl' ||
       path.startsWith('performances/') ||
       (parts[0] === 'publications' && parts.length > 3 &&
@@ -202,7 +268,7 @@ function checkCaseCollisions(paths, candidate) {
 
   const byFoldedPath = new Map();
   for (const path of treePaths) {
-    const folded = path.normalize('NFC').toLowerCase();
+    const folded = path.normalize('NFC').toUpperCase().toLowerCase().normalize('NFC');
     const other = byFoldedPath.get(folded);
     if (other === undefined) {
       byFoldedPath.set(folded, path);
@@ -213,21 +279,19 @@ function checkCaseCollisions(paths, candidate) {
   }
 }
 
-function checkPreservation(paths, baseSha, merge) {
+function checkPreservation(paths, base, folder, merge) {
   if (merge) checkCaseCollisions(paths, merge);
-  const base = filesAt(baseSha);
-  const protectedPath = preservationAt(base);
+  const protectedPath = preservationAt(base, new Set([folder]));
   for (const path of paths) {
     if (base.has(path) && protectedPath(path)) rejectPreservation(path);
   }
 }
 
-function checkSyncPreservation(folder, baseSha, incomingSha, headSha) {
-  const base = filesAt(baseSha);
+function checkSyncPreservation(folder, paths, base, incomingSha, head) {
   const incoming = filesAt(incomingSha);
-  const head = filesAt(headSha);
-  const protectedOnBase = preservationAt(base);
-  const protectedOnIncoming = preservationAt(incoming);
+  const units = new Set(paths.map(path => owningUnit(path, true)).filter(Boolean));
+  const protectedOnBase = preservationAt(base, units);
+  const protectedOnIncoming = preservationAt(incoming, new Set([folder]));
   for (const path of new Set([...base.keys(), ...incoming.keys()])) {
     if (!path.startsWith(`${folder}/`) || !(protectedOnBase(path) || protectedOnIncoming(path))) continue;
     const entry = head.get(path);
@@ -236,7 +300,7 @@ function checkSyncPreservation(folder, baseSha, incomingSha, headSha) {
 }
 
 // Outside its unit, a Sync takes the incoming default-branch tree unchanged.
-function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultBranch }, paths, folder, topic) {
+function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultBranch, baseFiles, mergeFiles }, paths, folder, topic) {
   if (!folder || !sameRepository) return null;
   const parents = git('show', '-s', '--format=%P', headSha).trim().split(' ');
   if (parents.length !== 2 || parents[0] !== baseSha) return null;
@@ -268,7 +332,7 @@ function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultB
     reject('The proposed Sync merge differs from its Workshop head.', 'Regenerate the test merge from the current branches.');
   }
   checkCaseCollisions(paths.filter(path => path.startsWith(`${folder}/`)), merge);
-  checkSyncPreservation(folder, baseSha, incoming, headSha);
+  checkSyncPreservation(folder, paths, baseFiles, incoming, mergeFiles);
   return 'Sync';
 }
 
@@ -339,7 +403,7 @@ function checkNewRoute(route, paths) {
   if (scopeBetween(paths, false)?.folder !== target.folder) {
     reject(`The changed paths do not belong to ${target.folder}.`, 'Submit only changes owned by the branch unit.');
   }
-  checkPreservation(paths, baseSha, merge);
+  checkPreservation(paths, route.baseFiles ?? filesAt(baseSha), target.folder, merge);
   return name;
 }
 
@@ -359,9 +423,10 @@ function check(event, merge) {
   const route = {
     from: head.ref, to: base.ref, baseSha: base.sha, headSha: head.sha,
     sameRepository: Number.isInteger(base.repo?.id) && head.repo?.id === base.repo.id,
-    number: event.number, defaultBranch, merge,
+    number: event.number, defaultBranch, merge, baseFiles: filesAt(base.sha), mergeFiles: filesAt(merge),
   };
   const paths = changedPaths(base.sha, merge);
+  checkChangedDigests(route.baseFiles, route.mergeFiles);
   const oldTarget = route.to !== defaultBranch && route.to.startsWith('repertoire/');
   const newSource = /^(workshop|rehearsal)\//.test(route.from);
   if (oldTarget && newSource) {
@@ -383,7 +448,7 @@ function check(event, merge) {
   }
   const scope = scopeBetween(paths, true);
   const name = checkRoute(scope, route);
-  if (scope) checkPreservation(paths, base.sha, merge);
+  if (scope) checkPreservation(paths, route.baseFiles, scope.folder, merge);
   return name;
 }
 
@@ -411,11 +476,11 @@ function advise(remote, ref, head) {
   const { folder, isPlay, name } = scope;
   const transitional = !unitLength(folder.split('/'));
   const oldPrefix = scope.pattern.replace(/<commission>$/, '');
-  const trackingCollectors = prefix => git('for-each-ref', '--format=%(refname)', `${trackingPrefix}${prefix}`)
+  const trackingCollectors = (prefix, validCommission = isSlug) => git('for-each-ref', '--format=%(refname)', `${trackingPrefix}${prefix}`)
     .split('\n').map(ref => ref.slice(trackingPrefix.length))
-    .filter(branch => branch.startsWith(prefix) && isSlug(branch.slice(prefix.length)));
+    .filter(branch => branch.startsWith(prefix) && validCommission(branch.slice(prefix.length)));
   // Old collector names can address only Plays and transitional Playmaking units.
-  const collectors = isPlay || transitional ? trackingCollectors(oldPrefix) : [];
+  const collectors = isPlay || transitional ? trackingCollectors(oldPrefix, commission => slugName.test(commission)) : [];
   if (transitional || collectors.length) {
     if (from.startsWith('repertoire/')) {
       console.log(`Delivery guidance: ${folder} → ${defaultBranch} (${checkRoute(scope, route)}).`);

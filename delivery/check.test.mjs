@@ -29,6 +29,10 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   // Stage exact spellings directly so case twins work on case-insensitive checkouts.
   const stage = files => {
     for (const [path, content] of Object.entries(files)) {
+      if (content.mode === '160000') {
+        git('update-index', '--add', '--cacheinfo', content.mode, content.oid, path);
+        continue;
+      }
       const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: content }).trim();
       git('update-index', '--add', '--cacheinfo', '100644', blob, path);
     }
@@ -36,6 +40,9 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   const put = (path, text) => {
     const file = join(cwd, path);
     mkdirSync(dirname(file), { recursive: true });
+    if (path.endsWith('/raw-sha256.txt') && (text === 'accepted fixture' || text === 'proposed fixture')) {
+      text = `${'a'.repeat(64)}  ${text}.txt\n`;
+    }
     writeFileSync(file, text);
   };
 
@@ -612,5 +619,109 @@ for (const [name, registryContents] of [
     expectRefusal(t, {
       checker: checkerCopy, from: 'rigging/routes', to: 'main', changes: ['delivery/units.json'],
     }, /Delivery route refused:/);
+  });
+}
+
+const alphaDigest = 'plays/alpha/raw-sha256.txt';
+const betaCasting = { from: 'workshop/plays/beta/scene/topic', to: 'rehearsal/plays/beta/scene' };
+const digestOnly = { ...casting, changes: [] };
+const gitlinkDigest = { [alphaDigest]: { mode: '160000', oid: 'b'.repeat(40) } };
+const oversizedDigest = { [alphaDigest]: '#'.repeat(17 * 1024 * 1024) };
+const crossUnitDigest = { [alphaDigest]: `${'a'.repeat(64)}  ../beta/fixture.txt\n` };
+const digestUnreadable = /Digest "plays\/alpha\/raw-sha256\.txt" is unreadable/i;
+const baseDigestUnreadable = /digest "plays\/alpha\/raw-sha256\.txt" is unreadable.*Rigging/;
+
+test('1a Casting refuses an added gitlink digest', t => expectRefusal(t, {
+  ...digestOnly, headIndexFiles: gitlinkDigest,
+}, digestUnreadable));
+
+test('1b Opening refuses an added gitlink digest', t => expectRefusal(t, {
+  ...digestOnly, from: alphaRehearsal, to: 'main', headIndexFiles: gitlinkDigest,
+}, digestUnreadable));
+
+for (const [name, route, branch, expected] of [
+  ['1c', betaCasting, 'Casting', 'Casting'],
+  ['1d', { to: 'repertoire/beta/scene' }, 'old Rehearsal', 'Rehearsal'],
+]) {
+  test(`${name} ${branch} ignores a gitlink digest in another unit`, t => expectRoute(t, {
+    ...route, changes: [beta], baseIndexFiles: gitlinkDigest, headIndexFiles: gitlinkDigest,
+  }, expected));
+}
+
+test('1e removing an unreadable gitlink digest points to Rigging', t => expectRefusal(t, {
+  ...digestOnly, baseIndexFiles: gitlinkDigest,
+}, baseDigestUnreadable));
+
+test('1f Casting refuses an added 17 MiB digest', t => expectRefusal(t, {
+  ...digestOnly, headFiles: oversizedDigest,
+}, /digest.*exceeds 1 MiB/i));
+
+test('1g Casting ignores an oversized digest in another unit', t => expectRoute(t, {
+  ...betaCasting, changes: [beta], baseFiles: oversizedDigest,
+}, 'Casting'));
+
+test('2a Casting refuses a digest listing another unit’s file', t => expectRefusal(t, {
+  ...digestOnly, headFiles: crossUnitDigest,
+}, /lists "\.\.\/beta\/fixture\.txt" outside plays\/alpha\//));
+
+test('2b a base digest cannot protect another unit’s file', t => expectRoute(t, {
+  ...betaCasting, changes: [beta], existing: [beta], baseFiles: crossUnitDigest,
+}, 'Casting'));
+
+const digestTarget = 'plays/alpha/take1.txt';
+const digestLine = `${'a'.repeat(64)}  take1.txt\r\n`;
+for (const [name, contents, finding] of [
+  ['3a UTF-8 CRLF', digestLine, /Preservation rules protect "plays\/alpha\/take1\.txt"/],
+  ['3b UTF-8 BOM', `\ufeff${digestLine}`, baseDigestUnreadable],
+  ['3c UTF-16LE', Buffer.from(`\ufeff${digestLine}`, 'utf16le'), baseDigestUnreadable],
+]) {
+  test(`${name} base digest refuses an edit in its unit`, t => expectRefusal(t, {
+    ...casting, changes: [digestTarget], existing: [digestTarget],
+    baseIndexFiles: { [alphaDigest]: contents }, headIndexFiles: { [alphaDigest]: contents },
+  }, finding));
+}
+
+for (const [name, contents] of [
+  ['a leading BOM', `\ufeff${digestLine}`],
+  ['a NUL in a record', digestLine.replace('take1', 'take\0')],
+  ['a malformed record after a valid record', `${digestLine}malformed\n`],
+  ['invalid UTF-8', Buffer.concat([Buffer.from(digestLine), Buffer.from([0xff])])],
+]) {
+  test(`Casting refuses adding a digest with ${name}`, t => expectRefusal(t, {
+    ...digestOnly, headIndexFiles: { [alphaDigest]: contents },
+  }, digestUnreadable));
+}
+
+test('Casting refuses changing a digest to list a path outside its unit', t => expectRefusal(t, {
+  ...digestOnly, baseFiles: { [alphaDigest]: digestLine }, headFiles: crossUnitDigest,
+}, /outside plays\/alpha\//));
+
+test('Casting accepts an escaped record at the 1 MiB digest limit', t => {
+  const record = `\\${'a'.repeat(64)}  take\\\\1.txt\n`;
+  expectRoute(t, {
+    ...digestOnly, headIndexFiles: { [alphaDigest]: record.padEnd(1024 * 1024, '\n') },
+  }, 'Casting');
+});
+
+const evidenceCollector = 'repertoire/playmaking.opera/evidence';
+const operaChanges = ['playmaking/opera/a.md'];
+test('4a old Rehearsal accepts evidence as the commission', t => expectRoute(t, {
+  to: evidenceCollector, changes: operaChanges,
+}, 'Rehearsal'));
+
+test('4b old Opening accepts evidence as the commission', t => expectRoute(t, {
+  from: evidenceCollector, to: 'main', changes: operaChanges,
+}, 'Opening'));
+
+for (const [name, firstName, secondName] of [
+  ['5a final and medial sigma', '\u03b1\u03c3.md', '\u03b1\u03c2.md'],
+  ['5b h with macron below', '\u1e96.md', 'H\u0331.md'],
+]) {
+  test(`${name} collide in Casting`, t => {
+    const first = `plays/alpha/${firstName}`;
+    const second = `plays/alpha/${secondName}`;
+    expectCaseCollision(t, {
+      ...casting, baseIndexFiles: { [first]: 'first' }, headIndexFiles: { [first]: 'first', [second]: 'second' },
+    }, first, second);
   });
 }
