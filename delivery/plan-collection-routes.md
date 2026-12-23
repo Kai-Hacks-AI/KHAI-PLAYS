@@ -1,21 +1,39 @@
 # PLAN — Delivery architecture v2: Workshop → Casting → Rehearsal → Opening → Repertoire
 
+> Amended (#260): this amends PLAN v2 (`main` @ `3259c1b`). It implements proposal v4 and the Owner's clarifications in #260, and settles the design questions of the registration test specification (#265). Text not marked as amended is PLAN v2 as approved. Two choices for the Owner are marked `OPEN:`.
+
 This plan implements the accepted [seven-collection architecture](../playmaking/opera/architecture/seven-collections.md) in Delivery. It aligns delivery vocabulary with the theatrical model and makes repository structure an enforceable control. Human approval of this PLAN comes before any DO work. No material moves and no protection changes under this PLAN.
 
-**Objective: prevent silent rewriting of other material by LLMs.** Every change is confined to one independently owned unit. Its branch names that unit, and the checker refuses anything outside it. The only exceptions are narrowly authorized structural relocations.
+> Amended (#260): branch names no longer name the unit. Cross-unit exceptions now include transitions.
+
+**Objective: prevent silent rewriting of other material by LLMs.** Every change is confined to one independently owned unit. The unit is derived from the changed paths, and the commission's unit is read from its registration on the default branch's tip (§3). The branch name plays no part, and the checker refuses anything outside the unit. The only exceptions are narrowly authorized relocations and transitions under a reviewed manifest (§4), and the Opening's own spent mark (§3.2.4).
 
 ## 1. Lifecycle and vocabulary
+> Amended (#260): Git forms. Branch names and folder names are not tied. The kind prefix, the segment count and a Sync's last segment carry meaning; no segment names a folder. A Sync takes only the default branch's tip (#264). A registration has its own route.
+
 | Concept | Delivery meaning | Git form |
 | --- | --- | --- |
-| **Workshop** | Development of one contribution | branch `workshop/<unit path>/<commission>/<topic>` |
+| **Workshop** | Development of one contribution | branch `workshop/<area>/<scope>/<change>` |
 | **Casting** | Reviewed acceptance of a contribution into its Rehearsal | PR workshop → rehearsal |
-| **Rehearsal** | Integration of approved contributions for one commission | branch `rehearsal/<unit path>/<commission>` |
-| **Sync** | Bringing the current Repertoire into an ongoing Rehearsal | PR `workshop/<unit path>/<commission>/sync-<sha7>` → rehearsal |
+| **Rehearsal** | Integration of approved contributions for one commission | branch `rehearsal/<area>/<scope>`, with a registration (§3) |
+| **Sync** | Bringing the current Repertoire into an ongoing Rehearsal | PR from a Workshop whose last segment is `sync-<sha7>` → rehearsal; it takes only the default branch's tip at the time of the check (#264) |
 | **Opening** | Reviewed delivery of the completed commission | PR rehearsal → default branch |
 | **Repertoire** | Delivered material available for use | the default branch (today `main`; see §5) |
+| **Registration** | Owner-approved record of one commission's scope (§3.2) | PR `commission/<commission>` → default branch |
 | **Rigging** | Infrastructure: `delivery/`, `.github/`, `.kaal/`, `AGENTS.md` | PR `rigging/<topic>` → default branch |
-| **Hotfix** | Urgent fix within one unit | `hotfix/<unit path>/<topic>` → its Rehearsal → Opening, which is today's two-gate contract. A direct route to the default branch would be an Owner decision. |
+| **Hotfix** | Urgent fix within one unit | `hotfix/<area>/<change>` → its Rehearsal → Opening, which is today's two-gate contract. A direct route to the default branch would be an Owner decision. |
 | **Recovery** | Owner-only safety refs | `recovery/<anything>`; never deleted without the Owner |
+
+**Branch names.** The kind prefix stays, because the rulesets protect by it. After the prefix, every segment is a lowercase slug, and the checker enforces the segment count for each kind:
+- `workshop/<area>/<scope>/<change>`: 3 segments;
+- `rehearsal/<area>/<scope>`: 2;
+- `hotfix/<area>/<change>`: 2;
+- `rigging/<topic>`, as today;
+- `commission/<commission>`: a registration PR into the default branch (§3.2).
+
+The names encode no folder. Examples: `workshop/opera/multilingual/lang-check`, `rehearsal/opera/multilingual`, `hotfix/opera/director-typo`.
+
+**Sync.** A Sync is a Workshop whose last segment is `sync-<sha7>`, for example `workshop/opera/multilingual/sync-1a2b3c4`. That segment names a commit, not a folder (Q7).
 
 **Casting and CASTING.** *Casting*, with an initial capital, is the delivery operation that accepts a contribution. **CASTING**, in capitals, stays the artistic actor-training methodology. The checker prints `Delivery route passed: Casting.`, and documents never abbreviate either one.
 
@@ -32,8 +50,12 @@ This plan implements the accepted [seven-collection architecture](../playmaking/
 - The Owner never merges into a Rehearsal whose Opening they will approve. Last-push approval, stale-review dismissal, code-owner review and the strict `Delivery route` check stay on every protected branch.
 - Only one **Opening** is open at a time. PLAN and Rigging PRs are not Openings and do not occupy that slot.
 
-## 3. Structure as control: units and depth
-**Units registry.** A small, **prefix-free tree**, `delivery/units.json`, validated by the checker, declares each collection's **ownership depth**. That depth is the granularity of independent ownership and review, so units are not forced to a uniform depth. The checker derives the unit from a path, and the commission from a branch, using the declared depth. Changing the registry is Rigging.
+## 3. Structure as control: units, registrations and depth
+> Amended (#260): units are derived from paths, not from branch names. Commissions are registered. The `playmaking/` row now holds OPERA's units. OPERA is the package and does not retire.
+
+**Units registry.** A small, **prefix-free tree**, `delivery/units.json`, validated by the checker, declares each collection's **ownership depth**. That depth is the granularity of independent ownership and review, so units are not forced to a uniform depth. The checker derives the unit from the changed paths, using the declared depth. The branch name plays no part. The commission and its unit come from a registration read from the default branch's tip (§3.2). Changing the registry is Rigging.
+
+**Two-step registry rule (kept).** A structural registry change is judged by the **base** checker's `validateProposedRegistry()`. A compatible checker must therefore land first, and the structural change after it. This rule is not waived or weakened.
 
 | Collection | Unit path (proposed) | Character |
 | --- | --- | --- |
@@ -43,23 +65,148 @@ This plan implements the accepted [seven-collection architecture](../playmaking/
 | `productions/` | `productions/<production>` | realizations |
 | `performances/` | `performances/<play>/<occasion>` | **append-only**; one occasion per unit |
 | `publications/` | `publications/<work>/<edition>` | **append-only** once accepted |
-| `playmaking/` | `playmaking/skills/<skill>`, `playmaking/architecture`, `playmaking/evidence/<study>` | Skills individually owned; OPERA's successors |
+| `playmaking/` | `playmaking/opera/skills/<skill>`, `playmaking/opera/shared/<asset>`, `playmaking/opera/company`, `playmaking/opera/evaluation/<study>` | OPERA, the package (§3.1); Skills individually owned |
 
-Example: `patterns/commons/` is developed on `workshop/patterns/commons/<commission>/<topic>` and integrated on `rehearsal/patterns/commons/<commission>`.
+The seven collections stay ready for real commissions. They are not populated from evaluation artefacts.
 
-**Parsing.** The checker walks the registry to find the unit, then requires exactly one further segment for a Rehearsal (`<commission>`), and exactly two for a Workshop (`<commission>/<topic>`, or `<commission>/sync-<sha7>`). Every other segment count is refused. Group names (`skills`, `evidence`, `architecture`) and the seven collection names are reserved and can't be used as unit slugs. This makes it impossible to read `rehearsal/playmaking/skills/x` as unit `skills` with commission `x`.
+Example: a commission for the Skill `khai-director` is registered with unit `playmaking/opera/skills/khai-director`. Its branches could be `workshop/opera/director/<change>` and `rehearsal/opera/director`. The names carry no folder; the registration carries the unit.
+
+**Parsing.** From a branch name, the checker reads the kind prefix, checks the segment count and slugs (§1), and recognizes a Sync by its last segment. It finds the unit by walking the registry with each changed path. A change whose paths fall in two units is refused. The name cannot be read as a unit, because it is never used as one.
+
+**Reserved names.** The registry's reserved group names stay reserved as unit slugs. That keeps the registry tree free of overlapping prefixes. It is no longer needed for parsing.
 
 **Rules the checker enforces:**
-- **One unit per PR.** A Casting, Sync or Hotfix changes only its unit's path. The branch's unit path must equal the target Rehearsal's unit path, so the name and the changed files are checked against each other.
-- **Crossing an ownership boundary** needs separate PRs, each with its own approval. The only exception is a relocation under an approved manifest (§4).
+- **One unit per PR.** A Casting, Sync or Hotfix changes only paths inside the unit registered for its target Rehearsal (§3.2). At every Casting and at the Opening, the Rehearsal's total change must stay inside the same unit. The Opening's spent mark is the single exception (§3.2.4).
+- **Crossing an ownership boundary** needs separate PRs, each with its own approval. The only exceptions are a relocation or a transition under an approved manifest (§4).
 - **Append-only classes.** These are `performances/`, accepted `publications/` (acceptance means a named acceptance record exists on the base), and **Raw records**. Raw records are every file listed in a digest record (`raw-sha256.txt`) on the base, plus the explicit globs `*-raw.*`, `raw/**` and `raw-performance.jsonl`. For these classes:
   - additions only;
   - modification or deletion is refused, except a byte-identical move under a manifest.
 - **Historical evidence is byte-frozen from the moment R1 lands.** It is listed explicitly in the registry: `playmaking/evidence/**` (today OPERA's `evaluation/` and `rehearsals/`), `plays/*/rehearsals/**` and `plays/the-last-tolt/performances/**`. The retired-reference correction (#212) lands before R1, and it is the single authorized exception.
+  - Amended (#260): OPERA's evidence does not move to `playmaking/evidence/`. It stays frozen in place under `playmaking/opera/`. Step B (§8) keeps **every** historical-evidence pattern, including `playmaking/evidence/**` and both `playmaking/opera/…` patterns R1 registered.
 
-**OPERA retires.** `playmaking/opera/` is transitional. Its material goes to `patterns/`. Its Skills, architecture and evidence go to the `playmaking/` units above. No new work enters it. The open correction Rehearsal is its last collector.
+### 3.1 OPERA, the package
+> Amended (#260): replaces "OPERA retires". OPERA does not retire, and nothing moves out of it under this PLAN.
+
+**OPERA is a package.** Its canonical home is `playmaking/opera/`. It is the only package intended at present. No other packaging boundary is designed on the assumption that it will become a package. An npm publication needs separate Owner authorization; this PLAN authorizes none.
+
+**What the package holds.** The canonical Skills, each with its scripts, references and other supporting resources, and OPERA's contextual evaluations. Content work does not belong in OPERA. `playmaking/opera/material/` is not part of the intended package boundary.
+
+**Canonical source and deployed outputs are distinct.** Skills may be deployed from OPERA to other repository locations, as in KAAL. A deployed output does not move or retire the canonical source.
+
+**OPERA's units: separately, and as a Company.**
+
+| Concern | Unit or place | Rule |
+| --- | --- | --- |
+| Independent Skill delivery | `playmaking/opera/skills/<skill>` | one unit for each Skill, reviewed on its own |
+| Shared assets | `playmaking/opera/shared/<asset>` | **one canonical copy**, its own unit. Its review lists the Skills that use it (declared in each Skill's manifest), because a change there affects all of them. The build places it into each Skill's output. |
+| Package root | `playmaking/opera/company` | the source manifest, build script, `AGENTS.md`, README, licence texts and the Company intent |
+| Evaluation studies | `playmaking/opera/evaluation/<study>` | one unit per study (see *Evaluation targets*) |
+| Historical folders | `playmaking/opera/rehearsals/**`, `material/**`, `foundations/**`, `architecture/**` | historical evaluation and planning records; **frozen**; excluded from `dist` |
+
+The four empty groups R1 registered (`playmaking/skills`, `evidence`, `foundations`, `architecture`) are removed in step B. They hold no files, so no protection is lost.
+
+**`company/` starts empty.** No package-root files exist at `playmaking/opera/` today, so nothing needs to reach `company/` by relocation.
+
+**`skills/README.md` belongs to no unit.** It is guidance for keeping the Skills' copies in step. The Sourcebook transition (§4) handles it, and must keep every installed Skill self-contained: the build places the shared asset into each Skill. That is the README's own reason for the copies, as Scene Shop's inventory (#266) shows.
+
+**Frozen folders.** `rehearsals/`, `material/`, `foundations/`, `architecture/` and the existing `evaluation/` studies keep R1's byte-freeze unchanged. Nothing is added inside them, and an existing study takes no new `10-intent/` file.
+- The evaluation index and the clarifying notes on C1–C5 live in `playmaking/opera/company/`, outside the frozen patterns (Q6).
+- **Evaluation records are written once.** `playmaking/opera/evaluation/**` stays a historical-evidence pattern (patterns only grow), so a new study's file cannot be changed once it has reached its Rehearsal. Corrections are made in the Workshop before Casting. After that, a correction is a new file in the same study that names what it corrects. This is deliberate: an evaluation record is evidence from the moment it is cast.
+- A **new** study may be registered; an existing one may not.
+
+**`material/`** stays frozen in place. It could leave OPERA only by a later Owner decision, through a relocation manifest (§4). None is planned.
+
+**The `dist` boundary.** The npm root is the **built** `dist/`, not a source folder, so the tree stays free of overlapping prefixes. `dist/` is generated and never committed. It holds the compiled Skills with their shared assets placed, `AGENTS.md`, README and licence. It excludes tests, `evaluation/`, `rehearsals/`, `material/`, `foundations/` and `architecture/`. The existing distribution approach is reused. The proposed npm payload is never a reason to move development or evaluation material out of OPERA.
+
+**Evaluation targets.** An evaluation may target one Skill, several Skills, or the Company. Each study declares its targets as intents: `10-intent/<skill>.md`, or `10-intent/company.md` for the Company. **A Company evaluation runs against the built package, as a whole set of Skills working together**, not against one Skill's source. Ownership stays per study; the target is metadata, not ownership.
+
+**Historical material is classified by purpose.** C1–C5 are evaluation work, not accepted standalone works. Material is classified by its originating commission or evaluation, intent, acceptance status and provenance, not by its location or file shape. No evaluation artefact is promoted, duplicated, discarded or relabelled as accepted content without separate authority. Any contradiction found in the record goes to the Owner for decision. Frozen evidence stays byte for byte.
+
+### 3.2 Commission registrations
+> Amended (#260): new. It answers the Intendant's review of v3 and defines the six points the Owner required on v4. Round 2 fills them in from the Impresario's resolutions on Q1–Q9.
+
+The scope of a Rehearsal never comes from its own diff. It comes from a **registration**, following KAAL's mechanism: a record read from the default branch's tip, never from the candidate. A registration is `delivery/commissions/<commission>.json` and holds `{ rehearsal, unit, issue }`, or `manifest` in place of `unit`. It lands on the default branch through its own small PR, `commission/<commission>`, approved by the Owner. That approval **is** the commission's intended scope, so the scope is checked against the Owner's intent, not inferred. Cost: one small registration PR per commission.
+
+#### 3.2.1 Registration identity
+- A registration is the file `delivery/commissions/<commission>.json` on the default branch's tip.
+- `<commission>` is a free lowercase slug. It is unique and never reused. It need not agree with `rehearsal` or `issue`.
+- `rehearsal` is the Rehearsal's branch name, in the form `rehearsal/<area>/<scope>` (§1). It is a key and encodes no folder. It is unique among all registrations, including spent and withdrawn ones, and is never reused (G13, G14).
+- A registration holds **either** `unit` **or** `manifest`, never both and never neither (Q5). `unit` is the registered unit. `manifest` names a relocation or transition manifest (§4).
+- `issue` is the commissioning issue, as a number.
+- The schema is fixed (G20–G22). The only other content a registration may ever gain is the single mark of §3.2.2.
+- A registration PR adds exactly one registration and travels alone (G3, G12).
+- The Rehearsal it names must not exist yet, or must equal the default branch's tip (G19).
+
+#### 3.2.2 Immutable scope
+- `unit` names exactly one unit of `delivery/units.json`. A registration naming two units is refused.
+- The scope never comes from the Rehearsal's diff. An empty, reverted or rebased Rehearsal cannot rebind to another unit. An advanced baseline keeps the scope.
+- A registration cannot change in the PR it governs. The Opening's spent mark is the single exception (§3.2.4).
+- Registrations are **append-only**. The only later change is a single added mark, `spent` or `withdrawn`. A mistake is corrected by withdrawing the registration and registering anew under a new name (Q3).
+- A registration is **live** while it carries neither mark.
+- **Registry change.** If a registry change (such as step B) removes or splits a live registration's unit, that commission is refused at every gate until it is withdrawn.
+- A new evaluation study may be registered. An existing study or a frozen folder may not (§3.1; G9, G10).
+
+#### 3.2.3 Unique link between a registration and its Rehearsal
+- A registration names one Rehearsal, through `rehearsal`.
+- Every Casting, Sync, Hotfix and Opening needs a registration for its target Rehearsal. A Rehearsal without a registration is refused.
+- No two registrations name the same Rehearsal, live or not (§3.2.1). Should two ever do so, the checker refuses (C21).
+- A relocation or transition Rehearsal is registered with `manifest` in place of `unit`. For such a Rehearsal, "the registered unit" in this section reads as the manifest's paths, and §4's rules apply.
+
+**Proposal (#215).** Its language checker becomes `playmaking/opera/shared/lang-check`, under one commission. Each Skill's wiring is a separate commission for each Skill.
+
+OPEN: May a Hotfix use a standing registration for its unit, or does it register like any commission? Recommended: no. A Hotfix registers like any commission; the cost is one more PR.
+
+#### 3.2.4 Consumption and the prevention of replay
+- A registration is spent when its Opening merges. It stays as the record.
+- A spent registration cannot be reused.
+- **The spent mark.** The Opening carries exactly one extra change: its own registration gaining `"spent": true`. The checker requires it and allows nothing else outside the unit. This is a deliberate, narrow exception to §3.2.2 and to the one-unit rule (§3), stated as such for the Owner (Q1). Because the mark is part of the content, it holds under every merge method (O13).
+- A spent or withdrawn registration admits nothing.
+- A spent Rehearsal's branch name is never reused (§3.2.1).
+
+#### 3.2.5 Trusted source
+- The checker, `delivery/units.json` and all registrations are read from the **default branch's tip only**, never from the candidate or the Rehearsal (Q4).
+- A registration added or changed in the candidate is ignored.
+- At the Opening, the registration must exist on the default branch's tip.
+- The Rehearsal's total change is checked at every Casting.
+- A Sync takes only the default branch's tip at the time of the check. This closes #264 even under rebase merges, with no ruleset change (Q2).
+- A registration PR has its own route, `commission/<commission>` into the default branch (§1). Manifests still land by Rigging (§4).
+- **Every verdict prints** the commission, unit (or manifest) and issue. The checker cannot know whether they fit the work; the reviewer judges that (Q9).
+
+OPEN: Do registration PRs sit outside the one-Opening slot (§2), since they change no unit? Recommended: yes (Q8).
+
+#### 3.2.6 Discriminating acceptance tests
+- an empty Rehearsal after a revert cannot take another unit;
+- an advanced baseline keeps the scope;
+- a registration added in the candidate is ignored;
+- a Rehearsal without a registration is refused;
+- a Hotfix outside the scope is refused;
+- two Castings, each in scope, still pass;
+- a registration naming two units is refused;
+- a spent registration cannot be reused.
+
+**Acceptance tests.** The case tables of Preview Panel's registration test specification (#265) are the acceptance tests, cited by id. Their proposed verdicts stand, adjusted to these resolutions:
+- **Registration PR**, now `commission/<commission>` → default branch: G1–G23. G4 and G5 refuse (Q3). G9 refuses and G10 passes (Q6). G14 refuses (Q1). G19 refuses unless the named branch equals the default branch's tip (Q4).
+- **Casting:** C1–C25. C1 prints commission, unit and issue (Q9). C15 refuses (Q4). C16 is judged by the tip's checker, on the Rehearsal's total change. C17 refuses, because the total change leaves the unit (Q4). C23 is refused at the next gate, at the latest at the Opening (Q3). C25 passes, and its report names c1 (Q9).
+- **Hotfix:** H1–H6. H3 and H5 refuse (Q8, Q1). These verdicts follow the recommended answer to the Hotfix choice (§3.2.3).
+- **Sync:** S1–S12, each Sync named `…/sync-<sha7>`. S5–S7 refuse, because only the default branch's tip is taken (Q2). S13 (a merge of the default branch that also adds new work inside the unit) passes, as under R1: a Sync may change paths inside its registered unit, and everything outside the unit must equal the default branch's tip. The checker cannot tell a resolution from new work, so the reviewer judges that.
+- **Opening:** O1–O13, each passing Opening carrying its spent mark. O1 prints commission, unit and issue (Q9). O8 refuses (Q1). O11 refuses until the registration is withdrawn (Q3). O13: c1 is spent whatever the merge method (Q1).
+- **Added by the resolutions:**
+  - N1: a registration with both `unit` and `manifest`, or with neither, is refused (Q5);
+  - N2: an Opening without its spent mark is refused, and so is an Opening whose spent mark comes with any other change outside the unit (Q1);
+  - N3: a withdrawn registration admits no Casting, Sync, Hotfix or Opening (Q3);
+  - N4: any later change to a registration other than a single added `spent` or `withdrawn` mark is refused (Q3);
+  - N5: a branch name with the wrong segment count, or with a segment that is not a lowercase slug, is refused, for example `rehearsal/x` or `workshop/opera/Director/fix`.
+
+**Enforced at every gate:**
+- **Casting and Hotfix:** the changed paths ⊆ the registered unit; the Rehearsal's total change ⊆ the registered unit; and the target Rehearsal has a live registration.
+- **Sync:** the incoming commit is the default branch's tip at the time of the check; resolutions only inside the registered unit; everything else equals the incoming commit.
+- **Opening:** the Rehearsal's total change ⊆ the registered unit, apart from the required spent mark; and the registration exists, live, on the default branch's tip.
 
 ## 4. Relocation (R2), addressing the PLAN review
+> Amended (#260): R2 has two manifest kinds, relocation and transition. The relocation rules below are unchanged. A multi-unit content change is not a relocation.
+
+**Relocation manifests:** byte-identical moves, plus only the declared prefix-map edits. The content is unchanged.
+
 - **Manifest:** `delivery/relocations/<unit path>/<commission>.json`. It holds:
   - the `baseline` commit;
   - `moves` (exact `from` → `to` pairs);
@@ -74,6 +221,21 @@ Example: `patterns/commons/` is developed on `workshop/patterns/commons/<commiss
   - Where a `raw-sha256.txt` exists, the digests are recomputed and must match after the move.
   - The no-rename diff must equal the moves plus the edits exactly.
 - **Single use.** All `from` paths must exist and all `to` paths must be absent. The manifest stays as the record and cannot be replayed.
+
+**Transition manifests** (KAAL's ledger): a content change across several units.
+- The manifest holds the complete path set of the change, with each blob before and after.
+- The Owner reviews it **as content**.
+- The PR must match it byte for byte.
+- It is spent on adoption and cannot be replayed.
+
+The Sourcebook consolidation (three Skill copies → one `shared/` asset plus three manifest references) is a **transition**, not a relocation. Scene Shop's read-only inventory of references to the three copies informs it. It also handles `skills/README.md`, and keeps every installed Skill self-contained (§3.1).
+
+**Both kinds:**
+- Relocation manifests live under `delivery/relocations/`, and transition manifests under `delivery/transitions/`.
+- Each lands by its own Rigging PR, reviewed by the Owner. A transition is reviewed as content.
+- A registration then names the manifest (§3.2.1).
+- A transition's "before" blobs are its baseline, so the stale-baseline rule applies to it.
+- Rollback is a reverse manifest, with its own approval.
 
 ## 5. Default branch: `main` → `repertoire` (preferred direction; Owner decision)
 **Feasibility.** Git cannot hold `refs/heads/repertoire` beside `refs/heads/repertoire/…`. The rename is therefore possible only after every `repertoire/*` collector is gone and collectors live under `rehearsal/`. Local clones must `git fetch --prune` before they can see the new name.
@@ -94,6 +256,8 @@ Example: `patterns/commons/` is developed on `workshop/patterns/commons/<commiss
 No protection is weakened at any point. New rules are added before old ones retire. The `rehearsal/**/*` ruleset is an **Owner action in GitHub settings**, not part of a diff. The Owner creates it, and it is shown effective on a probe ref before R1 merges and before any other `rehearsal/` branch exists.
 
 ## 6. Demonstrating protection (probes, with evidence posted on the Rigging PR)
+> Amended (#260): a probe on a short Rehearsal name is added, because free names may be shorter than the nested names the ruleset was written for. For step A, Probe A's name checks become registration-based refusals.
+
 **Probe A**, after R1. It runs at three depths: `rehearsal/patterns/probe/check` (depth 4), `rehearsal/performances/probe/occasion/check` (depth 5), and a shallow `rehearsal/x`, which must be refused. It checks that:
 - a direct push is refused;
 - a **force push** of a non-descendant commit is refused (`non_fast_forward`);
@@ -102,6 +266,10 @@ No protection is weakened at any point. New rules are added before old ones reti
 - an out-of-unit file is refused;
 - a cross-unit branch name is refused;
 - a PR that edits `delivery.yml` to fake a pass still fails (R0).
+
+**Short-name probe**, after step A. The `rehearsal/**/*` ruleset is shown to protect a short free name, such as `rehearsal/opera/probe`, with the same checks as Probe A.
+- For step A, Probe A's checks are replaced by registration-based refusals: a Casting outside the registered unit, and a Rehearsal without a registration, are refused.
+- A shallow `rehearsal/x` is still refused, by the segment-count rule (§1).
 
 **Probe B**, after a rename, on the default branch. The Owner first takes a recovery ref at the tip, and force attempts use `--force-with-lease` at the observed tip, so a protection failure could not lose work. It checks that:
 - a direct push is refused;
@@ -118,19 +286,29 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
 - **Use:** the same checks run locally and in CI.
 
 ## 8. Sequence
+> Amended (#260): steps 1–4 as approved. From step 5, the sequence follows v4: A, B, C, then OPERA's work. OPERA is never without a route.
+
+**Authorization.** Implementation remains subject to the approval of this PLAN. Steps A and C fall under the redesigned R1b. Step B falls under R1c, authorized in principle. The Owner's decision on v4 authorizes planning and bounded read-only preparation only. It authorizes no implementation, relocation, live ruleset change, rename, publication or other delivery.
+
 1. **Correction:** #212 and #213, Casting under the legacy names, then their Openings.
 2. **R0:** workflow hardening (`pull_request_target`), then its probe.
 3. **The Owner creates the `rehearsal/**/*` ruleset**, and it is shown effective on a probe ref.
 4. **R1:** units registry, vocabulary, route names, the default branch read from the event, append-only and evidence rules, a new `rehearsal/**/*` ruleset. Old forms are accepted during the transition. Then **Probe A**.
-5. **R1b:** old names removed; once no `repertoire/*` ref remains, the old rulesets retire.
-6. **Rename `main` → `repertoire`** (if approved), with no PR open. Then **Probe B**, the room updates, and a KAAL evidence issue.
-7. **R2:** relocation manifests and helper scripts.
-8. **Relocate OPERA's Skills** to `playmaking/skills/<skill>`, so the LORE work no longer needs an OPERA collector.
-9. **LORE coverage** of `patterns/` (in `playmaking/skills/khai-dramaturg`) and a new baseline.
-10. **Relocations:** Commons, Clime, then OPERA's architecture and evidence.
-11. **Metadata Rehearsals:** naming, provenance and `language:`.
+5. **A (R1b, redesigned): a compatible checker.** Units derived from paths; commission registrations (§3.2); free branch names with enforced segment counts; a Sync takes only the default branch's tip (#264); the parser accepts the OPERA registry shape of §3.1. **Old forms are still accepted**, for unregistered folders only, meaning folders outside `units.json`. R1 registry behaviour is otherwise unchanged. This PLAN amendment lands with A. OPERA keeps its old-form route. Then the **short-name probe**.
+6. **B (R1c): the registry only.** The OPERA units of §3.1; the four empty `playmaking/` groups removed; **every historical-evidence pattern kept**, including `playmaking/evidence/**` and both `playmaking/opera/…` patterns. It is shown passing `validateProposedRegistry()` on the **actual base checker**, which is A on the default branch. OPERA's new-form route is added.
+7. **C (R1b's retirement): a checker.** Old forms refused; refusals teach the new names. OPERA keeps the new form only. Retiring the old rulesets (27847925, and the disabled 27847988) is a separate Owner decision, not part of C.
+8. **Rename `main` → `repertoire`** (if approved), with no PR open. Then **Probe B**, the room updates, and a KAAL evidence issue.
+9. **#215 multilingual**, registered and delivered into OPERA's Skills, under its accepted language contract and review gates. Its proposed commissions are in §3.2.3.
+10. **R2:** both manifest kinds, relocation and transition (§4), and the helper scripts. The relocation controls are already prepared.
+11. **The Sourcebook transition** (§4).
+12. **The `dist` build** for OPERA (§3.1). No publication.
+13. **Metadata Rehearsals:** naming, provenance and `language:`.
+
+PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, relocations of Commons, Clime and OPERA's architecture and evidence) are withdrawn. LORE coverage of `patterns/` is Dramaturg Skill work after step B. It is not a delivery step.
 
 ## 9. Test plan and rollback
+> Amended (#260): tests for registrations, step B's transition, Sync's tip rule and transition manifests are added. A transition rolls back by a reverse manifest (§4).
+
 - **Tests:**
   - existing fixtures unchanged;
   - new fixtures for every route under both name forms during the transition;
@@ -140,13 +318,21 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
   - evidence byte-freeze;
   - stale-baseline refusal;
   - replay refusal;
-  - digest verification.
+  - digest verification;
+  - the registration tests of §3.2.6, including the acceptance tests cited there;
+  - step B passing `validateProposedRegistry()` on the actual base checker, with every historical-evidence pattern kept;
+  - a Sync taking only the default branch's tip (#264);
+  - a transition PR matching its manifest byte for byte, and refused once spent;
+  - a stale transition baseline refused.
 - **Rollback:**
   - each Rigging step reverts until something depends on it;
   - the rename reverts by renaming back, because the rulesets follow `~DEFAULT_BRANCH`;
-  - a move reverts through a reverse manifest, with an Owner-only recovery ref at the baseline.
+  - a move reverts through a reverse manifest, with an Owner-only recovery ref at the baseline;
+  - a transition reverts through a reverse manifest, with its own approval.
 
 ## 10. Owner decisions
+> Amended (#260): items 0–6 are as approved with PLAN v2, read with this amendment. Item 6 lapses. Items 7–9 are new.
+
 0. R0, the workflow hardening, as its own Rigging step ahead of everything else.
 1. The vocabulary and route names in §1, including `rehearsal/` for integration branches.
 2. The unit depths in §3. In particular: Skills individually owned, Performances per occasion, Publications per edition, and the names `playmaking/architecture` and `playmaking/evidence`.
@@ -154,3 +340,8 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
 4. Renaming `main` to `repertoire`: go or no-go, after R1b.
 5. Hotfix: keep today's two-gate route (proposed), and whether it may touch the append-only classes.
 6. Whether The Last Tölt and Room Tone relocate now.
+7. This amendment as a whole: §1 names, §3 units and registrations, §4 two manifest kinds, §8 sequence. For `playmaking/`, it replaces item 2's names `playmaking/architecture` and `playmaking/evidence` with OPERA's units of §3.1.
+8. Each `OPEN:` point in this amendment.
+9. In item 4, "after R1b" now reads "after C".
+
+**Item 6 lapses.** C1–C5 are evaluation work, and no relocation is planned. The Last Tölt is excluded from this PLAN.
