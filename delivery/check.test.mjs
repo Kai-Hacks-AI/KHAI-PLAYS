@@ -19,7 +19,7 @@ const alphaRef = 'repertoire/alpha/scene';
 function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   baseFiles = {}, headFiles = {}, removed = [], incomingFiles, syncTopic, defaultBranch,
   baseIndexFiles = {}, headIndexFiles = {},
-  incomingIndexFiles = {},
+  incomingIndexFiles = {}, commonIndexFiles,
   headModes = {},
   checker = installedChecker,
   existing = [], moved, fork = false, staleEvent = false, missingMerge = false,
@@ -50,6 +50,11 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   git('init', '-q', '--initial-branch=fixture');
   git('config', 'user.name', 'Delivery fixture');
   git('config', 'user.email', 'delivery@example.invalid');
+  if (commonIndexFiles) {
+    stage(commonIndexFiles);
+    git('commit', '-qm', 'common');
+    git('read-tree', '--empty');
+  }
   for (const path of existing) put(path, 'accepted fixture');
   for (const [path, content] of Object.entries(baseFiles)) put(path, content);
   git('add', '.');
@@ -87,9 +92,10 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   }
   const head = git('rev-parse', 'HEAD');
   if (advice) {
-    git('update-ref', 'refs/remotes/origin/main', base);
+    if (!incoming) git('update-ref', 'refs/remotes/origin/main', base);
     for (const collector of collectors) git('update-ref', `refs/remotes/origin/${collector}`, base);
-    return spawnSync(process.execPath, [checker, '--advise', 'origin', `refs/heads/${from}`, head], {
+    const branch = syncTopic === true ? `${from}/sync-${incoming.slice(0, 7)}` : from;
+    return spawnSync(process.execPath, [checker, '--advise', 'origin', `refs/heads/${branch}`, head], {
       cwd,
       encoding: 'utf8',
     });
@@ -830,3 +836,166 @@ test('B4 5 Rigging can add a raw-sha256.txt outside the units', t => expectRoute
   from: 'rigging/fixtures', to: 'main', changes: [],
   headIndexFiles: { 'delivery/fixtures/raw-sha256.txt': digestLine },
 }, 'Rigging'));
+
+const secondRecord = 'plays/alpha/take2.txt';
+const secondLine = digestLine.replace('take1.txt', 'take2.txt');
+const twoRecords = { ...digestRecords, [secondRecord]: 'second record' };
+const bomRepair = {
+  ...digestOnly, baseFiles: twoRecords, baseIndexFiles: { [alphaDigest]: `\ufeff${digestLine}${secondLine}` },
+};
+
+test('B5 Casting replaces a BOM digest and keeps its records while adding another', t => expectRoute(t, {
+  ...bomRepair,
+  baseFiles: { ...twoRecords, [alpha]: 'third record' },
+  headIndexFiles: { [alphaDigest]: digestLine + secondLine + digestLine.replace('take1.txt', 'fixture.txt') },
+}, 'Casting'));
+
+test('B5 Opening normalizes a BOM digest to strict UTF-8 and keeps every entry', t => expectRoute(t, {
+  ...bomRepair, ...openingRepair,
+  headIndexFiles: { [alphaDigest]: (digestLine + secondLine).replaceAll('\r\n', '\n') },
+}, 'Opening'));
+
+for (const [label, route, contents] of [
+  ['1a Casting', casting, digestLine],
+  ['1b Opening', openingRepair, digestLine],
+  ['1d an empty replacement', casting, ''],
+  ['removal', casting, undefined],
+]) {
+  test(`B5 ${label} cannot drop entries recovered from a BOM digest`, t => expectRefusal(t, {
+    ...bomRepair, ...route, changes: [],
+    headIndexFiles: contents === undefined ? {} : { [alphaDigest]: contents },
+  }, /Preservation rules protect|Repair .* drops/));
+}
+
+for (const encoding of ['utf16le', 'utf16be']) {
+  const contents = Buffer.from(`\ufeff${digestLine}${secondLine}`, 'utf16le');
+  if (encoding === 'utf16be') contents.swap16();
+  test(`B5 Casting retains records recovered from ${encoding}`, t => expectRefusal(t, {
+    ...bomRepair, baseIndexFiles: { [alphaDigest]: contents }, headIndexFiles: validDigest,
+  }, /drops "plays\/alpha\/take2.txt"/));
+}
+
+test('B5 1c Casting can still edit an unlisted record under a readable digest', t => expectRoute(t, {
+  ...casting, baseFiles: { ...twoRecords, ...validDigest }, changes: [secondRecord],
+}, 'Casting'));
+
+const gitlinkRepair = { ...digestOnly, baseFiles: digestRecords, baseIndexFiles: gitlinkDigest };
+test('B5 Casting can remove a gitlink digest outside a preservation class', t => expectRoute(t, gitlinkRepair, 'Casting'));
+
+for (const [unit, subdir, sources, accepted] of [
+  ['plays/alpha', 'rehearsals/reading/', casting, {}],
+  ['performances/alpha/night', '', {
+    from: 'workshop/performances/alpha/night/scene/repair', to: 'rehearsal/performances/alpha/night/scene',
+  }, {}],
+  ['publications/alpha/edition', '', {
+    from: 'workshop/publications/alpha/edition/scene/repair', to: 'rehearsal/publications/alpha/edition/scene',
+  }, { 'publications/alpha/edition/ACCEPTANCE.md': 'accepted' }],
+  ['playmaking/evidence/alpha', '', {
+    from: 'workshop/playmaking/evidence/alpha/scene/repair', to: 'rehearsal/playmaking/evidence/alpha/scene',
+  }, {}],
+]) {
+  const digest = `${unit}/${subdir}raw-sha256.txt`;
+  const fixture = {
+    ...digestOnly, ...sources, baseFiles: { ...accepted, [`${unit}/${subdir}take1.txt`]: 'record' },
+    baseIndexFiles: { [digest]: gitlinkDigest[alphaDigest] },
+  };
+  test(`B5 cannot remove a gitlink digest from ${unit}/${subdir}`, t =>
+    expectRefusal(t, fixture, /Preservation rules protect ".*raw-sha256\.txt"/));
+  test(`B5 cannot remove a BOM digest from ${unit}/${subdir}`, t => expectRefusal(t, {
+    ...fixture, baseIndexFiles: { [digest]: `\ufeff${digestLine}` },
+  }, /Preservation rules protect ".*raw-sha256\.txt"/));
+  test(`B5 can replace a gitlink digest in ${unit}/${subdir}`, t =>
+    expectRoute(t, { ...fixture, headIndexFiles: { [digest]: digestLine } }, 'Casting'));
+}
+
+const operaCollector = 'repertoire/playmaking.opera/scene';
+const operaRepair = {
+  changes: [], baseIndexFiles: { 'playmaking/opera/raw-sha256.txt': gitlinkDigest[alphaDigest] },
+};
+test('B5 2a OPERA repairs its digest at Rehearsal', t =>
+  expectRoute(t, { ...operaRepair, to: operaCollector }, 'Rehearsal'));
+test('B5 2b OPERA repairs its digest at Opening', t =>
+  expectRoute(t, { ...operaRepair, from: operaCollector, to: 'main' }, 'Opening'));
+test('B5 2c OPERA Casting directs repairs to the old-form Rehearsal and Opening', t => expectRefusal(t, {
+  ...operaRepair, from: 'workshop/playmaking/opera/scene/repair', to: 'rehearsal/playmaking/opera/scene',
+}, /Rehearsal into repertoire\/playmaking\.opera\/<commission> and its Opening/));
+
+const incomingRepair = { ...alphaSync, baseFiles: twoRecords, incomingFiles: { [beta]: 'incoming' },
+  headFiles: { [beta]: 'incoming' } };
+for (const [description, incomingIndexFiles, headIndexFiles, passes] of [
+  ['removes an incoming gitlink digest', gitlinkDigest, {}, true],
+  ['cannot remove an incoming BOM digest', bomRepair.baseIndexFiles, {}, false],
+  ['cannot shrink an incoming BOM digest', bomRepair.baseIndexFiles, validDigest, false],
+  ['keeps a valid repair of an incoming BOM digest', bomRepair.baseIndexFiles,
+    { [alphaDigest]: digestLine + secondLine }, true],
+]) {
+  // The chosen digest must already be on the Rehearsal.
+  const fixture = { ...incomingRepair, baseIndexFiles: headIndexFiles, incomingIndexFiles, headIndexFiles };
+  test(`B5 Sync ${description}`, t => passes ? expectRoute(t, fixture, 'Sync') :
+    expectRefusal(t, fixture, /Preservation rules protect|Repair .* drops/));
+}
+
+for (const [description, commonIndexFiles] of [
+  ['restoring a digest absent from both sides', validDigest],
+  ['introducing a digest absent from both sides', undefined],
+]) {
+  test(`B5 Sync refuses ${description}`, t => expectRefusal(t, {
+    ...incomingRepair, commonIndexFiles, headIndexFiles: validDigest,
+  }, /Preservation rules protect "plays\/alpha\/raw-sha256\.txt"/));
+}
+
+const directoryChild = `${alphaDigest}/child.txt`;
+const directoryRepair = { ...digestOnly, baseFiles: { [directoryChild]: 'child' }, removed: [directoryChild] };
+test('B5 5 Casting can remove a directory named raw-sha256.txt', t =>
+  expectRoute(t, directoryRepair, 'Casting'));
+
+const nestedDigest = 'plays/alpha/sub/raw-sha256.txt';
+const nestedRecord = digestLine.replace('take1.txt', '../take1.txt');
+const shrunkRepair = { ...bomRepair, headIndexFiles: validDigest };
+for (const [description, fixture] of [
+  ['repair plus edit', { ...shrunkRepair, changes: [digestTarget] }],
+  ['repair plus new file', { ...shrunkRepair, changes: [alpha] }],
+  ['repair plus mode change', { ...shrunkRepair, headModes: { [digestTarget]: '100755' } }],
+  ['repair by rename', { ...bomRepair, headIndexFiles: { [nestedDigest]: nestedRecord } }],
+  ['replacement by symlink', { ...bomRepair, headIndexFiles: { [alphaDigest]: 'take1.txt' },
+    headModes: { [alphaDigest]: '120000' } }],
+  ['replacement by directory', { ...bomRepair, headFiles: { [directoryChild]: 'child' } }],
+  ['repair plus case twin', { ...shrunkRepair, headIndexFiles: {
+    ...validDigest, 'plays/alpha/RAW-SHA256.txt': digestLine,
+  } }],
+  ['mode change of unreadable digest', { ...bomRepair, headIndexFiles: bomRepair.baseIndexFiles,
+    headModes: { [alphaDigest]: '100755' } }],
+  ['repair plus new valid digest', { ...shrunkRepair, headIndexFiles: { ...validDigest, [nestedDigest]: nestedRecord } }],
+  ['repair plus edit of valid digest', { ...shrunkRepair,
+    baseIndexFiles: { ...bomRepair.baseIndexFiles, [nestedDigest]: nestedRecord },
+    headIndexFiles: { ...validDigest, [nestedDigest]: nestedRecord.replace('take1.txt', 'take2.txt') } }],
+  ['replacement of a valid digest', { ...digestOnly, baseFiles: twoRecords, baseIndexFiles: validDigest,
+    headIndexFiles: { [alphaDigest]: secondLine } }],
+  ['removal of a valid digest', { ...digestOnly, baseFiles: twoRecords, baseIndexFiles: validDigest }],
+  ['repair at Hotfix Casting', { ...shrunkRepair, from: 'hotfix/plays/alpha/repair' }],
+  ['repair at a Play’s old Rehearsal', { ...shrunkRepair, from: 'work', to: alphaRef }],
+  ['repair at old Hotfix Rehearsal', { ...shrunkRepair, from: 'hotfix/repair', to: alphaRef }],
+  ['repair at a Play’s old Opening', { ...shrunkRepair, from: alphaRef, to: 'main' }],
+  ['repair from a free-name branch into a new Rehearsal', { ...shrunkRepair, from: 'work' }],
+  ['replacement with an out-of-unit entry', { ...bomRepair, changes: [beta],
+    headIndexFiles: { [alphaDigest]: digestLine.replace('take1.txt', '../beta/fixture.txt') } }],
+]) {
+  test(`B5 refuses smuggling through ${description}`, t => expectRefusal(t, fixture, /Delivery route refused:/));
+}
+
+for (const [description, fixture, passes] of [
+  ['gitlink removal at Opening', { ...gitlinkRepair, ...openingRepair }, true],
+  ['directory removal at Casting', directoryRepair, true],
+  ['BOM shrink at Casting', { ...bomRepair, headIndexFiles: validDigest }, false],
+  ['gitlink removal at OPERA Rehearsal', { ...operaRepair, collectors: [operaCollector] }, true],
+  ['gitlink removal at OPERA Opening', { ...operaRepair, from: operaCollector }, true],
+  ['BOM removal at Sync', { ...incomingRepair, incomingIndexFiles: bomRepair.baseIndexFiles }, false],
+  ['BOM replacement at Sync', { ...incomingRepair, incomingIndexFiles: bomRepair.baseIndexFiles,
+    baseIndexFiles: { [alphaDigest]: digestLine + secondLine },
+    headIndexFiles: { [alphaDigest]: digestLine + secondLine } }, true],
+]) {
+  test(`B5 advice agrees on ${description}`, t => {
+    const result = run(t, { ...fixture, advice: true });
+    assert.equal(result.status, passes ? 0 : 1, result.stdout + result.stderr);
+  });
+}

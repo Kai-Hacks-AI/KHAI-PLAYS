@@ -21,7 +21,13 @@ const digestName = 'raw-sha256.txt';
 const digestLimit = 1024 * 1024;
 const digestRecord = /^(\\?)[a-fA-F0-9]{64} [ *]([^\r\n]+)(?![\s\S])/u;
 const escapedDigestPath = /^(?:[^\\]|\\[\\nr])*(?![\s\S])/u;
-const digestRepair = 'Use a Casting and its Opening to remove the unreadable digest or replace it with a valid one. Submit the repair on its own.';
+
+function digestRepair(unit) {
+  const route = unitLength(unit.split('/'))
+    ? 'a Casting and its Opening'
+    : `a Rehearsal into repertoire/playmaking.${unit.split('/')[1]}/<commission> and its Opening`;
+  return `Use ${route} for a standalone digest repair that preserves existing protections.`;
+}
 
 function git(...args) {
   return execFileSync('git', args, { ...gitOptions, encoding: 'utf8' });
@@ -91,7 +97,10 @@ function newBranch(branch) {
   const extra = kind === 'workshop' ? 2 : 1;
   if (!length || parts.length !== length + extra || !parts.slice(length).every(isSlug)) {
     const suffix = { workshop: '/<commission>/<topic>', rehearsal: '/<commission>', hotfix: '/<topic>' };
-    reject(`${JSON.stringify(branch)} is not a valid ${kind} branch.`, `Use ${kind}/<unit>${suffix[kind]}.`);
+    const legacyLength = unitLength(parts, true);
+    const correction = !length && legacyLength ? digestRepair(parts.slice(0, legacyLength).join('/')) :
+      `Use ${kind}/<unit>${suffix[kind]}.`;
+    reject(`${JSON.stringify(branch)} is not a valid ${kind} branch.`, correction);
   }
   return { folder: parts.slice(0, length).join('/'), commission: parts[length], topic: parts.at(-1) };
 }
@@ -183,7 +192,7 @@ function isRegularFile(entry) {
   return /^(100644|100755) blob /.test(entry ?? '');
 }
 
-function readDigest(digest, entry, unit) {
+function readDigest(digest, entry, unit, tolerant = false) {
   if (!isRegularFile(entry)) {
     return { error: 'it must be a regular blob' };
   }
@@ -194,12 +203,21 @@ function readDigest(digest, entry, unit) {
     const size = Number(execFileSync('git', ['cat-file', '-s', blob], options).toString().trim());
     if (size > digestLimit) return { error: 'it exceeds 1 MiB' };
     const bytes = execFileSync('git', ['cat-file', 'blob', blob], options);
-    contents = pathDecoder.decode(bytes);
+    if (tolerant) {
+      // UTF-16 records start with ASCII hash digits, even when the BOM is missing.
+      const encoding = (bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[1] === 0 && bytes[3] === 0)
+        ? 'utf-16le'
+        : (bytes[0] === 0xfe && bytes[1] === 0xff) || (bytes[0] === 0 && bytes[2] === 0)
+          ? 'utf-16be' : 'utf-8';
+      contents = new TextDecoder(encoding).decode(bytes);
+    } else {
+      contents = pathDecoder.decode(bytes);
+    }
   } catch {
     return { error: 'it must be a readable UTF-8 blob' };
   }
   const formatError = 'it must contain UTF-8 sha256sum records with LF or CRLF and no BOM or NUL';
-  if (contents.startsWith('\ufeff') || contents.includes('\0')) return { error: formatError };
+  if (!tolerant && (contents.startsWith('\ufeff') || contents.includes('\0'))) return { error: formatError };
 
   const records = [];
   let outside;
@@ -207,49 +225,72 @@ function readDigest(digest, entry, unit) {
     if (!line) continue;
     // GNU sha256sum prefixes escaped records with a backslash.
     const record = digestRecord.exec(line);
-    if (!record || (record[1] && !escapedDigestPath.test(record[2]))) return { error: formatError };
+    if (!record || line.includes('\0') || (record[1] && !escapedDigestPath.test(record[2]))) {
+      if (tolerant) continue;
+      return { error: formatError };
+    }
     const path = record[1] ? record[2].replace(/\\([\\nr])/g, (_, char) =>
       ({ '\\': '\\', n: '\n', r: '\r' })[char]) : record[2];
-    const resolved = posix.join(posix.dirname(digest), path);
-    if (!posix.isAbsolute(path) && resolved.startsWith(`${unit}/`)) {
-      records.push({ path, resolved });
-    } else {
-      outside ??= path;
-    }
+    const resolved = posix.isAbsolute(path) ? posix.normalize(path) : posix.join(posix.dirname(digest), path);
+    const inUnit = !posix.isAbsolute(path) && resolved.startsWith(`${unit}/`);
+    if (inUnit || tolerant) records.push({ path, resolved });
+    if (!inUnit) outside ??= path;
   }
   return { records, outside };
 }
 
-function checkChangedDigests(unit, base, candidate, inherited = base, common = base) {
+function validateDigest(digest, candidate, unit) {
+  const { records, error, outside } = readDigest(digest, candidate.get(digest), unit);
+  if (error) {
+    reject(`Digest ${JSON.stringify(digest)} is unreadable: ${error}.`,
+      'Supply a valid raw-sha256.txt.');
+  }
+  if (outside !== undefined) {
+    reject(`Digest ${JSON.stringify(digest)} lists ${JSON.stringify(outside)} outside ${unit}/.`,
+      'Keep digests and their entries within one unit.');
+  }
+  for (const { path, resolved } of records) {
+    if (path.includes('\\') || /\s$/u.test(path) || !isRegularFile(candidate.get(resolved))) {
+      reject(`Digest ${JSON.stringify(digest)} has an invalid entry ${JSON.stringify(path)}.`,
+        'Use the exact path of an existing regular file, with no backslash or trailing whitespace.');
+    }
+  }
+  return records;
+}
+
+function checkChangedDigests(unit, base, candidate, inherited = base) {
   for (const [digest, entry] of candidate) {
-    if (!isUnitDigest(digest, unit) ||
-        [base.get(digest), inherited.get(digest), common.get(digest)].includes(entry)) continue;
-    const { records, error, outside } = readDigest(digest, entry, unit);
-    if (error) {
-      reject(`Digest ${JSON.stringify(digest)} is unreadable: ${error}.`,
-        'Supply a valid raw-sha256.txt.');
-    }
-    if (outside !== undefined) {
-      reject(`Digest ${JSON.stringify(digest)} lists ${JSON.stringify(outside)} outside ${unit}/.`,
-        'Keep digests and their entries within one unit.');
-    }
-    for (const { path, resolved } of records) {
-      if (path.includes('\\') || /\s$/u.test(path) || !isRegularFile(candidate.get(resolved))) {
-        reject(`Digest ${JSON.stringify(digest)} has an invalid entry ${JSON.stringify(path)}.`,
-          'Use the exact path of an existing regular file, with no backslash or trailing whitespace.');
-      }
-    }
+    if (!isUnitDigest(digest, unit) || entry === base.get(digest) || entry === inherited.get(digest)) continue;
+    validateDigest(digest, candidate, unit);
   }
 }
 
-function preservationAt(files, unit) {
+function preservationClass(path, files) {
+  const parts = path.split('/');
+  return path.startsWith('performances/') ||
+    (parts[0] === 'publications' && parts.length > 3 &&
+      files.has(`${parts.slice(0, 3).join('/')}/ACCEPTANCE.md`)) ||
+    registry.evidence.some(pattern => pattern.test(path));
+}
+
+function mayRemoveDigest(digest, files, unit) {
+  return !digest.startsWith(`${unit}/rehearsals/`) && !preservationClass(digest, files);
+}
+
+function unreadableDigest(unit, digest, error) {
+  reject(`Preservation rules protect ${unit}/, but digest ${JSON.stringify(digest)} is unreadable: ${error}.`,
+    digestRepair(unit));
+}
+
+function preservationAt(files, unit, recover) {
   const rawRecords = new Set();
   for (const [digest, entry] of files) {
     if (!isUnitDigest(digest, unit)) continue;
     const { records, error } = readDigest(digest, entry, unit);
     if (error) {
-      reject(`Preservation rules protect ${unit}/, but digest ${JSON.stringify(digest)} is unreadable: ${error}.`,
-        digestRepair);
+      if (!recover) unreadableDigest(unit, digest, error);
+      for (const { resolved } of recover(digest, error)) rawRecords.add(resolved.replace(/\/$/, ''));
+      continue;
     }
     for (const { resolved } of records) rawRecords.add(resolved.replace(/\/$/, ''));
   }
@@ -258,16 +299,30 @@ function preservationAt(files, unit) {
     const name = parts.at(-1);
     return rawRecords.has(path) || name === digestName || name.includes('-raw.') ||
       parts.slice(0, -1).includes('raw') || name === 'raw-performance.jsonl' ||
-      path.startsWith('performances/') ||
-      (parts[0] === 'publications' && parts.length > 3 &&
-        files.has(`${parts.slice(0, 3).join('/')}/ACCEPTANCE.md`)) ||
-      registry.evidence.some(pattern => pattern.test(path));
+      preservationClass(path, files);
   };
 }
 
 function rejectPreservation(path) {
   reject(`Preservation rules protect ${JSON.stringify(path)}.`,
     'Keep existing records unchanged and add new records at new paths.');
+}
+
+function recoverDigest(digest, base, unit) {
+  return readDigest(digest, base.get(digest), unit, true).records ?? [];
+}
+
+function checkDigestRepair(digest, base, candidate, unit, recovered) {
+  const replacement = candidate.has(digest) ? validateDigest(digest, candidate, unit) : [];
+  if ((!candidate.has(digest) && !mayRemoveDigest(digest, base, unit)) ||
+      (!replacement.length && recovered.length)) rejectPreservation(digest);
+  const retained = new Set(replacement.map(({ resolved }) => resolved));
+  for (const { resolved } of recovered) {
+    const path = resolved.replace(/\/$/, '');
+    if ((base.has(path) || candidate.has(path)) && !retained.has(path)) {
+      reject(`Repair of ${JSON.stringify(digest)} drops ${JSON.stringify(path)}.`, digestRepair(unit));
+    }
+  }
 }
 
 function checkCaseCollisions(paths, candidate) {
@@ -294,14 +349,32 @@ function checkCaseCollisions(paths, candidate) {
   }
 }
 
-function checkPreservation(paths, { baseSha, baseFiles, merge, mergeFiles }, folder, allowRepair = false) {
-  const base = baseFiles ?? filesAt(baseSha);
-  if (merge) checkCaseCollisions(paths, merge);
-  const repair = merge && allowRepair && paths.every(path => isUnitDigest(path, folder) && base.has(path) &&
-    readDigest(path, base.get(path), folder).error);
-  const protectedPath = repair ? null : preservationAt(base, folder);
-  if (merge) checkChangedDigests(folder, base, mergeFiles);
-  if (repair) return;
+function checkPreservation(paths, { baseFiles: base, merge, mergeFiles }, folder, allowRepair = false) {
+  checkCaseCollisions(paths, merge);
+  const repairs = new Set();
+  if (allowRepair) {
+    for (const [digest, entry] of base) {
+      if (isUnitDigest(digest, folder) && entry !== mergeFiles.get(digest) && readDigest(digest, entry, folder).error) {
+        repairs.add(digest);
+      }
+    }
+  }
+  // Git reports a directory deletion as deletions of its contents.
+  const directoryRepairs = [...repairs].filter(digest => base.get(digest).startsWith('040000 ') &&
+    !mergeFiles.get(digest)?.startsWith('040000 '));
+  if (repairs.size && paths.every(path => repairs.has(path) ||
+      (!mergeFiles.has(path) && directoryRepairs.some(digest => path.startsWith(`${digest}/`))))) {
+    for (const digest of repairs) {
+      checkDigestRepair(digest, base, mergeFiles, folder, recoverDigest(digest, base, folder));
+    }
+    const protectedPath = preservationAt(base, folder, digest => recoverDigest(digest, base, folder));
+    for (const path of paths) {
+      if (!repairs.has(path) && protectedPath(path)) rejectPreservation(path);
+    }
+    return;
+  }
+  const protectedPath = preservationAt(base, folder);
+  checkChangedDigests(folder, base, mergeFiles);
   for (const path of paths) {
     if (base.has(path) && protectedPath(path)) rejectPreservation(path);
   }
@@ -309,21 +382,39 @@ function checkPreservation(paths, { baseSha, baseFiles, merge, mergeFiles }, fol
 
 function checkSyncPreservation(folder, base, incoming, head) {
   const protectedOnBase = preservationAt(base, folder);
-  const protectedOnIncoming = preservationAt(incoming, folder);
+  const repaired = new Set();
+  const protectedOnIncoming = preservationAt(incoming, folder, (digest, error) => {
+    if (head.get(digest) !== base.get(digest)) unreadableDigest(folder, digest, error);
+    const recovered = recoverDigest(digest, incoming, folder);
+    checkDigestRepair(digest, incoming, head, folder, recovered);
+    if (!head.has(digest) && !mayRemoveDigest(digest, base, folder)) {
+      rejectPreservation(digest);
+    }
+    repaired.add(digest);
+    return recovered;
+  });
+  checkChangedDigests(folder, base, head, incoming);
+  for (const [digest, entry] of head) {
+    if (isUnitDigest(digest, folder) && entry !== base.get(digest) && entry !== incoming.get(digest)) {
+      rejectPreservation(digest);
+    }
+  }
   for (const path of new Set([...base.keys(), ...incoming.keys()])) {
     if (!path.startsWith(`${folder}/`) || !(protectedOnBase(path) || protectedOnIncoming(path))) continue;
     const entry = head.get(path);
+    if (!entry && repaired.has(path)) continue;
     if (!entry || (entry !== base.get(path) && entry !== incoming.get(path))) rejectPreservation(path);
   }
 }
 
 // Outside its unit, a Sync takes the incoming default-branch tree unchanged.
-function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultBranch, baseFiles, mergeFiles }, paths, folder, topic) {
+function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultBranch, baseFiles, mergeFiles,
+  remote = 'origin' }, paths, folder, topic) {
   if (!folder || !sameRepository) return null;
   const parents = git('show', '-s', '--format=%P', headSha).trim().split(' ');
   if (parents.length !== 2 || parents[0] !== baseSha) return null;
   const incoming = parents[1];
-  const mainRef = `refs/remotes/origin/${defaultBranch}`;
+  const mainRef = `refs/remotes/${remote}/${defaultBranch}`;
   let defaultTip;
   try {
     defaultTip = git('rev-parse', '--verify', '--quiet', `${mainRef}^{commit}`).trim();
@@ -352,13 +443,6 @@ function syncRoute({ from, to, baseSha, headSha, merge, sameRepository, defaultB
   checkCaseCollisions(paths.filter(path => path.startsWith(`${folder}/`)), merge);
   const incomingFiles = filesAt(incoming);
   checkSyncPreservation(folder, baseFiles, incomingFiles, mergeFiles);
-  let commonFiles = new Map();
-  try {
-    commonFiles = filesAt(git('merge-base', baseSha, incoming).trim());
-  } catch (error) {
-    if (error.status !== 1) throw error;
-  }
-  checkChangedDigests(folder, baseFiles, mergeFiles, incomingFiles, commonFiles);
   return 'Sync';
 }
 
@@ -451,7 +535,11 @@ function check(event, merge) {
     sameRepository: Number.isInteger(base.repo?.id) && head.repo?.id === base.repo.id,
     number: event.number, defaultBranch, merge, baseFiles: filesAt(base.sha), mergeFiles: filesAt(merge),
   };
-  const paths = changedPaths(base.sha, merge);
+  return judgeRoute(route, changedPaths(base.sha, merge));
+}
+
+function judgeRoute(route, paths) {
+  const { defaultBranch } = route;
   const oldTarget = route.to !== defaultBranch && route.to.startsWith('repertoire/');
   const newSource = /^(workshop|rehearsal)\//.test(route.from);
   if (oldTarget && newSource) {
@@ -473,7 +561,10 @@ function check(event, merge) {
   }
   const scope = scopeBetween(paths, true);
   const name = checkRoute(scope, route);
-  if (scope) checkPreservation(paths, route, scope.folder);
+  if (scope) {
+    const allowRepair = !unitLength(scope.folder.split('/')) && (name === 'Rehearsal' || name === 'Opening');
+    checkPreservation(paths, route, scope.folder, allowRepair);
+  }
   return name;
 }
 
@@ -489,11 +580,52 @@ function advise(remote, ref, head) {
   } catch (error) {
     if (error.status !== 1) throw error;
   }
-  const base = git('merge-base', `${trackingPrefix}${defaultBranch}`, head).trim();
+  const defaultTip = git('rev-parse', `${trackingPrefix}${defaultBranch}`).trim();
+  const base = git('merge-base', defaultTip, head).trim();
+  const from = ref.slice('refs/heads/'.length);
+  const route = { from, to: defaultBranch, baseSha: base, headSha: head, sameRepository: true, defaultBranch, remote };
+  const trackedTip = branch => branch && git('for-each-ref', '--format=%(objectname) %(refname)', `${trackingPrefix}${branch}`)
+    .split('\n').find(line => line.endsWith(` ${trackingPrefix}${branch}`))?.split(' ')[0];
+  const judgeAdvice = (to, baseSha = trackedTip(to) ?? defaultTip) => {
+    const merge = isAncestor(baseSha, head) ? head : git('merge-tree', '--write-tree', baseSha, head).trim();
+    return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
+      changedPaths(baseSha, merge));
+  };
+  const opening = /^(rehearsal|repertoire)\//.test(from);
+  if (opening) {
+    const name = judgeAdvice(defaultBranch, defaultTip);
+    const folder = from.startsWith('rehearsal/') ? newBranch(from).folder : collectorFolder(from);
+    console.log(`Delivery guidance: ${folder} → ${defaultBranch} (${name}).`);
+    return;
+  }
+  const workshop = from.startsWith('workshop/') ? newBranch(from) : null;
+  const target = workshop && `rehearsal/${workshop.folder}/${workshop.commission}`;
+  const hasDigest = (sha, folder) => [...filesAt(sha).keys()].some(path => isUnitDigest(path, folder));
+  const changesDigest = paths => paths.some(path => path.split('/').includes(digestName));
+  const [parent, incoming] = git('show', '-s', '--format=%P', head).trim().split(' ');
+  if (workshop?.topic.startsWith('sync-')) {
+    console.log(`Delivery guidance: ${workshop.folder} → ${target} (${judgeAdvice(target, trackedTip(target) ?? parent)}).`);
+    return;
+  }
+  if (workshop) {
+    const tip = trackedTip(target) ?? defaultTip;
+    if (hasDigest(tip, workshop.folder) || changesDigest(changedPaths(tip, head))) {
+      console.log(`Delivery guidance: ${workshop.folder} → ${target} (${judgeAdvice(target, tip)}).`);
+      return;
+    }
+  }
+  if (!workshop && incoming && isAncestor(incoming, defaultTip)) {
+    const collectors = git('for-each-ref', '--format=%(objectname) %(refname)', `${trackingPrefix}repertoire/`)
+      .split('\n').filter(line => line.startsWith(`${parent} `))
+      .map(line => line.slice(parent.length + 1 + trackingPrefix.length));
+    if (collectors.length === 1) {
+      const [to] = collectors;
+      console.log(`Delivery guidance: ${collectorFolder(to)} → ${to} (${judgeAdvice(to, parent)}).`);
+      return;
+    }
+  }
   const paths = changedPaths(base, head);
   const scope = scopeBetween(paths, true);
-  const from = ref.slice('refs/heads/'.length);
-  const route = { from, to: defaultBranch, baseSha: base, sameRepository: true, defaultBranch };
   if (!scope) {
     console.log(`Delivery guidance: Delivery infrastructure → ${defaultBranch} (${checkRoute(scope, route)}).`);
     return;
@@ -506,12 +638,18 @@ function advise(remote, ref, head) {
     .filter(branch => branch.startsWith(prefix) && validCommission(branch.slice(prefix.length)));
   // Old collector names can address only Plays and transitional Playmaking units.
   const collectors = isPlay || transitional ? trackingCollectors(oldPrefix, commission => slugName.test(commission)) : [];
+  const digestChange = changesDigest(paths);
+  const hotfix = from.startsWith('hotfix/') && from.split('/').length > 2 ? newBranch(from) : null;
+  const hotfixTarget = hotfix && (trackingCollectors(`rehearsal/${folder}/`)[0] ?? `rehearsal/${folder}/commission`);
+  if (hotfixTarget && (digestChange || hasDigest(trackedTip(hotfixTarget) ?? defaultTip, folder))) {
+    const name = judgeAdvice(hotfixTarget);
+    console.log(`Delivery guidance: ${folder} → ${hotfixTarget} (${name}).`);
+    return;
+  }
   if (transitional || collectors.length) {
-    if (from.startsWith('repertoire/')) {
-      console.log(`Delivery guidance: ${folder} → ${defaultBranch} (${checkRoute(scope, route)}).`);
-      return;
-    }
-    checkRoute(scope, { ...route, to: collectors[0] ?? `${oldPrefix}commission` });
+    const to = collectors[0] ?? `${oldPrefix}commission`;
+    if (digestChange || hasDigest(trackedTip(to) ?? defaultTip, folder)) judgeAdvice(to);
+    else checkRoute(scope, { ...route, to });
     const known = collectors.length ? `Collectors: ${collectors.join(', ')}.` :
       `No collector exists yet: establish one at ${defaultBranch}'s tip.`;
     console.log(`Delivery guidance: ${folder} → ${scope.pattern} (Rehearsal). ${known}`);
@@ -531,9 +669,8 @@ function advise(remote, ref, head) {
   const prefix = `rehearsal/${folder}/`;
   const rehearsals = trackingCollectors(prefix);
   const known = rehearsals.length ? ` Rehearsals: ${rehearsals.join(', ')}.` : '';
-  if (from.startsWith('rehearsal/')) {
-    console.log(`Delivery guidance: ${folder} → ${defaultBranch} (${checkNewRoute(route, paths)}).${known}`);
-    return;
+  if (digestChange || hasDigest(trackedTip(rehearsals[0]) ?? defaultTip, folder)) {
+    judgeAdvice(rehearsals[0] ?? `${prefix}commission`);
   }
   const next = known || ` Establish the Rehearsal at ${defaultBranch}'s tip.`;
   console.log(`Delivery guidance: workshop/${folder}/<commission>/<topic> → ${prefix}<commission> (Casting).${next}`);
