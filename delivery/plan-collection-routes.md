@@ -109,9 +109,15 @@ The four empty groups R1 registered (`playmaking/skills`, `evidence`, `foundatio
 
 **`skills/README.md` belongs to no unit.** It is guidance for keeping the Skills' copies in step. The Sourcebook transition (§4) handles it, and must keep every installed Skill self-contained: the build places the shared asset into each Skill. That is the README's own reason for the copies, as Scene Shop's inventory (#266) shows.
 
-**Frozen folders.** `rehearsals/`, `material/`, `foundations/`, `architecture/` and the existing `evaluation/` studies keep R1's byte-freeze unchanged. Nothing is added inside them, and an existing study takes no new `10-intent/` file.
+**Frozen folders.** `rehearsals/` and `evaluation/` are byte-frozen by R1's evidence patterns. `material/`, `foundations/` and `architecture/` are **not** covered by any pattern today (#269). After step B they have no unit, which means no route, not frozen.
+
+OPEN: Add `playmaking/opera/material/**`, `playmaking/opera/foundations/**` and `playmaking/opera/architecture/**` to the historical-evidence patterns in step B? Patterns can never be removed again, so this is the Owner's choice. Recommended: yes. It matches the ruling that C1–C5 are evaluation work, and it makes "frozen" true for all three.
+
+- **The historical studies are closed.** They are the 42 study folders under `evaluation/` and the folders under `rehearsals/` at `3259c1b`. They take no registration and no addition.
 - The evaluation index and the clarifying notes on C1–C5 live in `playmaking/opera/company/`, outside the frozen patterns (Q6).
-- **Evaluation records are written once.** `playmaking/opera/evaluation/**` stays a historical-evidence pattern (patterns only grow), so a new study's file cannot be changed once it has reached its Rehearsal. Corrections are made in the Workshop before Casting. After that, a correction is a new file in the same study that names what it corrects. This is deliberate: an evaluation record is evidence from the moment it is cast.
+- **Evaluation records are written once.** `playmaking/opera/evaluation/**` stays a historical-evidence pattern (patterns only grow), so a study's file cannot be changed once it has reached its Rehearsal. Corrections are made in the Workshop before Casting. After that, a correction is a new file in the same study that names what it corrects. This is deliberate: an evaluation record is evidence from the moment it is cast.
+- **Studies after step B can grow.** Such a study may be registered again later, for **additions only**: a correction, or a further run in the KAAL style. The pattern already refuses every edit, so a registration cannot reach an existing file (#269, finding 2). The historical studies above stay closed.
+- **`evaluation/10-intent/` is the intents folder, not a study.** New intent files, one per Skill and one for the Company, are added to it by registration; existing intent files stay frozen.
 - A **new** study may be registered; an existing one may not.
 
 **`material/`** stays frozen in place. It could leave OPERA only by a later Owner decision, through a relocation manifest (§4). None is planned.
@@ -144,7 +150,7 @@ The scope of a Rehearsal never comes from its own diff. It comes from a **regist
 - Registrations are **append-only**. The only later change is a single added mark, `spent` or `withdrawn`. A mistake is corrected by withdrawing the registration and registering anew under a new name (Q3).
 - A registration is **live** while it carries neither mark.
 - **Registry change.** If a registry change (such as step B) removes or splits a live registration's unit, that commission is refused at every gate until it is withdrawn.
-- A new evaluation study may be registered. An existing study or a frozen folder may not (§3.1; G9, G10).
+- A new evaluation study may be registered. A study registered after step B may be registered again, for additions only. A historical study (§3.1) or a frozen folder may not be registered (G9, G10).
 
 #### 3.2.3 Unique link between a registration and its Rehearsal
 - A registration names one Rehearsal, through `rehearsal`.
@@ -349,13 +355,21 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
 2. **R0:** workflow hardening (`pull_request_target`), then its probe.
 3. **The Owner creates the `rehearsal/**/*` ruleset**, and it is shown effective on a probe ref.
 4. **R1:** units registry, vocabulary, route names, the default branch read from the event, append-only and evidence rules, a new `rehearsal/**/*` ruleset. Old forms are accepted during the transition. Then **Probe A**.
-5. **A (R1b, redesigned): a compatible checker.** Units derived from paths; commission registrations (§3.2); free branch names with enforced segment counts; a Sync takes only the default branch's tip (#264); the parser accepts the OPERA registry shape of §3.1. **Old forms are still accepted**, for unregistered folders only, meaning folders outside `units.json`. R1 registry behaviour is otherwise unchanged. This PLAN amendment lands with A. OPERA keeps its old-form route. Then the **short-name probe**.
-6. **B (R1c): the registry only.** The OPERA units of §3.1; the four empty `playmaking/` groups removed; **every historical-evidence pattern kept**, including `playmaking/evidence/**` and both `playmaking/opera/…` patterns. It is shown passing `validateProposedRegistry()` on the **actual base checker**, which is A on the default branch. OPERA's new-form route is added.
+5. **A (R1b, redesigned): a compatible checker.** Units derived from paths; commission registrations (§3.2); free branch names with enforced segment counts; a Sync takes only the default branch's tip (#264); the parser accepts the OPERA registry shape of §3.1. **Old forms are still accepted**, for unregistered folders only, meaning folders outside `units.json`. R1 registry behaviour is otherwise unchanged. OPERA keeps its old-form route. Then the **short-name probe**.
+
+   From Preview Panel's dry run (#269), A must:
+   - accept the `opera` group, a tree without the four empty groups, and one further level of nesting with exactly the four OPERA group names and depths;
+   - walk the nested tree when it looks up a path's unit;
+   - accept today's registry and step B's registry, and nothing in between;
+   - **not** reserve `opera` as a name yet, because that would refuse the old OPERA route before B lands.
+
+   This PLAN amendment lands first, by its own document PR (#267).
+6. **B (R1c): the registry only.** The OPERA units of §3.1; the four empty `playmaking/` groups removed; **every historical-evidence pattern kept**, including `playmaking/evidence/**` and both `playmaking/opera/…` patterns. It is shown passing `validateProposedRegistry()` on the **actual base checker**, which is A on the default branch. OPERA's new-form route is added. **Precondition:** no old OPERA collector (`repertoire/playmaking.opera/*`) is open, because once `opera` is in the registry, the old form is refused for every path under it (#269).
 7. **C (R1b's retirement): a checker.** Old forms refused; refusals teach the new names. OPERA keeps the new form only. Retiring the old rulesets (27847925, and the disabled 27847988) is a separate Owner decision, not part of C.
 8. **Rename `main` → `repertoire`** (if approved), with no PR open. Then **Probe B**, the room updates, and a KAAL evidence issue.
 9. **#215 multilingual**, registered and delivered into OPERA's Skills, under its accepted language contract and review gates. Its proposed commissions are in §3.2.3.
 10. **R2:** both manifest kinds, relocation and transition (§4), and the helper scripts. The relocation controls are already prepared.
-11. **The Sourcebook transition** (§4).
+11. **The Sourcebook transition** (§4). Until it lands, the Sourcebook guide cannot change, because its three copies sit in three units (#269). If #215 (step 9) needs a change to the guide, the transition moves ahead of #215. The Impresario checks this when #215 is registered.
 12. **The `dist` build** for OPERA (§3.1). No publication.
 13. **Metadata Rehearsals:** naming, provenance and `language:`.
 
