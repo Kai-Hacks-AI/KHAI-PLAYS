@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Preview Panel: black-box acceptance harness for step A (issue #270).
-//   node stepA-acceptance.mjs <path to delivery/check.mjs> [--verbose] [--only=C1,E15]
+//   node stepA-acceptance.mjs <path to delivery/check.mjs> [--step=A|B|C|R2] [--verbose] [--only=C1,E15]
+// --step names the last step that has landed (default A). Steps B, C and R2 (issue #275) are written from the PLAN at d8fbc93.
+// A case for a later step still runs, is printed as LATER and is not scored. A case that a landed step replaces is left out.
+// Step B changes the registry only, so --step=B is meant for step A's checker.
 // Written from delivery/plan-collection-routes.md at 38b8980, the #265 case tables and the referee's rulings on #270. No step-A code was read.
 //
 // How it runs the checker: as delivery.yml does. check.mjs and units.json from the default branch's tip go into a fresh folder,
@@ -21,6 +24,8 @@ import { dirname, join, resolve } from 'node:path';
 const args = process.argv.slice(2), checker = args.find(a => !a.startsWith('--'));
 if (!checker || !existsSync(checker)) { console.error('Usage: node stepA-acceptance.mjs <path to delivery/check.mjs> [--verbose] [--only=C1,E15]'); process.exit(2); }
 const verbose = args.includes('--verbose'), only = args.find(a => a.startsWith('--only='))?.slice(7).split(',');
+const steps = ['A', 'B', 'C', 'R2'], step = args.find(a => a.startsWith('--step='))?.slice(7) ?? 'A', at = name => steps.indexOf(name);
+if (at(step) < 0) { console.error('--step must be A, B, C or R2'); process.exit(2); }
 const checkerText = readFileSync(resolve(checker), 'utf8');
 
 // ---------------------------------------------------------------- repository
@@ -72,7 +77,7 @@ const text = c => reg(c.rehearsal, c.unit, c.issue), aText = text(A), bText = te
 // ---------------------------------------------------------------- the common world
 const O = 'playmaking/opera/', f = 'plays/alpha/f.md', work = 'plays/alpha/work.md', keep = 'plays/alpha/keep.md', gone = 'plays/alpha/gone.md', same = 'plays/alpha/same.md', beta = 'plays/beta/f.md', pat = 'patterns/pool/f.md';
 const files = {
-  'README.md': '1\n', 'delivery/check.mjs': checkerText, 'delivery/units.json': TODAY, 'delivery/x.md': '1\n',
+  'README.md': '1\n', 'delivery/check.mjs': checkerText, 'delivery/units.json': at(step) < at('C') ? TODAY : STEP_B, 'delivery/x.md': '1\n',
   [f]: 'base\n', [keep]: 'keep\n', [gone]: 'gone\n', [same]: 'same\n', [beta]: 'base\n', [pat]: 'base\n',
   [`${O}skills/khai-x/SKILL.md`]: '1\n', [`${O}material/commons/play.md`]: '1\n', [`${O}foundations/f.md`]: '1\n', [`${O}architecture/a.md`]: '1\n',
   [`${O}evaluation/playwright-frog-king/r.md`]: '1\n', [`${O}evaluation/scientific-provenance/r.md`]: '1\n', [`${O}evaluation/10-intent/playwright.md`]: '1\n', [`${O}rehearsals/persona/r.md`]: '1\n',
@@ -88,10 +93,11 @@ const tipB = on(tip, { 'delivery/units.json': STEP_B });  // the default branch 
 // ---------------------------------------------------------------- cases
 const cases = [], probes = new Map();
 const W = 'workshop/north/first/topic', CLOSE = 'workshop/north/first/close', H = 'hotfix/north/fix', sync = c => `workshop/north/first/sync-${c.sha.slice(0, 7)}`;
-// add(label, expected, what, pr, { why, control, prints, route, note })   label = case id + optional letter
+let since = 'A'; // the step from which the cases that follow apply
+// add(label, expected, what, pr, { why, control, prints, route, note, until })   label = case id + optional letter
 function add(label, expected, what, pr, more = {}) {
   if (probes.has(label)) throw new Error(`duplicate ${label}`);
-  const probe = { label, id: label.match(/^[A-Z]+\d+/)[0], expected, what, pr, ...more }; probes.set(label, probe); cases.push(probe);
+  const probe = { since, label, id: label.match(/^[A-Z]+\d+/)[0], expected, what, pr, ...more }; probes.set(label, probe); cases.push(probe);
 }
 const cast = (base, change, o = {}) => ({ from: W, to: A.rehearsal, base, head: on(base, change), tip, ...o });
 const open = (rehearsal, o = {}) => ({ from: A.rehearsal, to: 'main', base: o.tip ?? tip, head: rehearsal, tip, ...o });
@@ -242,16 +248,16 @@ add('O9', 'refuse', 'from a fork', open(RC, FORK), { why: /fork|same[- ]reposito
 add('O10', 'refuse', 'from a Workshop', open(RC, { from: W }), { why: /rehearsal|opening|route/i, control: 'O1' });
 const V = { name: 'vivid-voice', rehearsal: 'rehearsal/south/voice', unit: 'playmaking/skills/voice', issue: 4713 }, vFile = file(V.name);
 const vTip = on(tip, { [vFile]: text(V) }), vDone = on(vTip, { 'playmaking/skills/voice/f.md': '1\n', [vFile]: mark(text(V), 'spent') }), vTipB = on(vTip, { 'delivery/units.json': STEP_B });
-add('O11a', 'pass', 'control: before the registry changes', open(vDone, { from: V.rehearsal, tip: vTip }));
-add('O11b', 'refuse', 'step B removed the registered unit', open(vDone, { from: V.rehearsal, tip: vTipB }), { why: /unit|registry|withdraw/i, control: 'O11a' });
-add('O11c', 'pass', 'and the way out: that registration can be withdrawn', record(V.name, { [vFile]: mark(text(V), 'withdrawn') }, { tip: vTipB }));
+add('O11a', 'pass', 'control: before the registry changes', open(vDone, { from: V.rehearsal, tip: vTip }), { until: 'C' });
+add('O11b', 'refuse', 'step B removed the registered unit', open(vDone, { from: V.rehearsal, tip: vTipB }), { why: /unit|registry|withdraw/i, control: 'O11a', until: 'C' });
+add('O11c', 'pass', 'and the way out: that registration can be withdrawn', record(V.name, { [vFile]: mark(text(V), 'withdrawn') }, { tip: vTipB }), { until: 'C' });
 const landed = on(tip, { [aFile]: spentA, [work]: 'work\n', [bFile]: reg(B.rehearsal, A.unit, B.issue) });
 add('O12', 'pass', 'a second commission of the same unit, up to date', open(on(landed, { 'plays/alpha/two.md': '1\n', [bFile]: mark(reg(B.rehearsal, A.unit, B.issue), 'spent') }), { from: B.rehearsal, tip: landed }), { prints: { ...B, unit: A.unit } });
 
 // --- N: added by the resolutions
 const manifest = { rehearsal: B.rehearsal, manifest: 'delivery/relocations/plays/beta/move.json', issue: B.issue };
 badFile('N1a', 'both unit and manifest', json({ ...manifest, unit: B.unit }), /manifest|both|either|key|schema/i); badFile('N1b', 'neither unit nor manifest', json({ rehearsal: B.rehearsal, issue: B.issue }), /manifest|neither|either|unit|key|schema/i);
-add('N1c', 'refuse', 'a registration that names a manifest', record(B.name, { [bFile]: json(manifest) }), { why: /manifest/i, control: 'G1' });
+add('N1c', 'refuse', 'a registration that names a manifest', record(B.name, { [bFile]: json(manifest) }), { why: /manifest/i, control: 'G1', until: 'R2' });
 add('N2a', 'refuse', 'Opening without the mark', open(R), { why: /spent|mark|clos/i, control: 'O1' }); add('N2b', 'refuse', 'Opening with the mark and another outside path', open(on(RC, { [pat]: 'x\n' })), { why: scope, control: 'O1' });
 const wTip = on(tipWithdrawn, { [pat]: 'moved\n' });
 const gates = (id, first, t, base, later, why) => {
@@ -329,48 +335,210 @@ add('W8a', 'refuse', 'a creation that also edits a registration', record(B.name,
 
 // --- X: §8 step 5 and other PLAN text that has no case id
 const oldOpera = 'repertoire/playmaking.opera/c', skill = `${O}skills/khai-x/SKILL.md`, rig = (change, o) => record('', change, { from: 'rigging/topic', ...o });
-add('X1a', 'pass', 'old-form Rehearsal for OPERA', cast(start, { [skill]: '2\n' }, { from: 'work/topic', to: oldOpera }), {}); add('X1b', 'pass', 'old-form Opening for OPERA', open(on(tip, { [skill]: '2\n' }), { from: oldOpera }));
-add('X2', 'refuse', 'old form for a folder in units.json (a Play)', cast(R0, { [work]: '1\n' }, { from: 'work/topic', to: 'repertoire/alpha/c' }), { why: /regist|rehearsal|old|retired|unit/i, control: 'X1a' });
+add('X1a', 'pass', 'old-form Rehearsal for OPERA', cast(start, { [skill]: '2\n' }, { from: 'work/topic', to: oldOpera }), { until: 'C' }); add('X1b', 'pass', 'old-form Opening for OPERA', open(on(tip, { [skill]: '2\n' }), { from: oldOpera }), { until: 'C' });
+add('X2', 'refuse', 'old form for a folder in units.json (a Play)', cast(R0, { [work]: '1\n' }, { from: 'work/topic', to: 'repertoire/alpha/c' }), { why: /regist|rehearsal|old|retired|unit/i, control: 'X1a', until: 'C' });
 add('X3', 'pass', 'Rigging as today', rig({ 'delivery/x.md': '2\n' }));
-add('X4a', 'pass', 'Rigging: step B\'s registry', rig({ 'delivery/units.json': STEP_B })); add('X4b', 'refuse', 'Rigging: step B with an evidence pattern dropped', rig({ 'delivery/units.json': registry({ opera }, [...evidence.slice(1), ...frozen3]) }), { why: /evidence|pattern/i, control: 'X4a' });
-for (const [l, what, pm] of [['a', 'opera beside the four groups', { ...groups4, opera }], ['b', 'opera without company', { opera: { skills: 1, shared: 1, evaluation: 1 } }], ['c', 'a wrong depth', { opera: { ...opera, company: 1 } }], ['d', 'an extra OPERA group', { opera: { ...opera, rehearsals: 1 } }], ['e', 'no groups at all', {}]]) add(`X5${l}`, 'refuse', `Rigging: ${what}`, rig({ 'delivery/units.json': registry(pm, [...evidence, ...frozen3]) }), { why: /units\.json|registry/i, control: 'X4a' });
-add('X6', 'refuse', 'after step B, the old form for a path under OPERA', cast(tipB, { [skill]: '2\n' }, { from: 'work/topic', to: oldOpera, tip: tipB }), { why: /regist|rehearsal|old|retired|unit|own/i, control: 'X1a' });
+add('X4a', 'pass', 'Rigging: step B\'s registry', rig({ 'delivery/units.json': STEP_B }), { until: 'C' }); add('X4b', 'refuse', 'Rigging: step B with an evidence pattern dropped', rig({ 'delivery/units.json': registry({ opera }, [...evidence.slice(1), ...frozen3]) }), { why: /evidence|pattern/i, control: 'X4a', until: 'C' });
+for (const [l, what, pm] of [['a', 'opera beside the four groups', { ...groups4, opera }], ['b', 'opera without company', { opera: { skills: 1, shared: 1, evaluation: 1 } }], ['c', 'a wrong depth', { opera: { ...opera, company: 1 } }], ['d', 'an extra OPERA group', { opera: { ...opera, rehearsals: 1 } }], ['e', 'no groups at all', {}]]) add(`X5${l}`, 'refuse', `Rigging: ${what}`, rig({ 'delivery/units.json': registry(pm, [...evidence, ...frozen3]) }), { why: /units\.json|registry/i, control: 'X4a', until: 'C' });
+add('X6', 'refuse', 'after step B, the old form for a path under OPERA', cast(tipB, { [skill]: '2\n' }, { from: 'work/topic', to: oldOpera, tip: tipB }), { why: /regist|rehearsal|old|retired|unit|own/i, control: 'X1a', until: 'C' });
 const skillTip = on(tipB, { [bFile]: reg(B.rehearsal, `${O}skills/khai-x`, B.issue) });
 add('X7a', 'pass', 'after step B, a Skill as its own unit', cast(skillTip, { [skill]: '2\n' }, { to: B.rehearsal, tip: skillTip })); add('X7b', 'refuse', 'after step B, two Skills', cast(skillTip, { [skill]: '2\n', [`${O}skills/khai-y/SKILL.md`]: '1\n' }, { to: B.rehearsal, tip: skillTip }), { why: scope, control: 'X7a' });
 add('X8', 'pass', 'after step B, the intents folder can be registered', record(B.name, { [bFile]: reg(B.rehearsal, `${O}evaluation/10-intent`, B.issue) }, { tip: tipB }));
 add('X9', 'refuse', 'a new registration through Rigging', rig({ [bFile]: bText }), { why: /regist|commission/i, control: 'X3' });
 add('X10', 'refuse', 'the branch and the file name different commissions', record('green-hill', { [bFile]: bText }), { why: /commission\/|branch|name/i, control: 'G1' });
 
-add('N1d', 'refuse', 'the same, with the manifest already on the tip', record(B.name, { [bFile]: json(manifest) }, { tip: on(tip, { [manifest.manifest]: '{}\n' }) }), { why: /manifest/i, control: 'G1' });
-// X11: a Casting whose head merges the default branch but keeps the Rehearsal's text ("git merge -s ours"). Its diff shows only m.md.
-const tOut = on(tip, { [pat]: 'moved\n' }), tIn = on(tip, { [same]: 'tip improved\n' }), m = 'plays/alpha/m.md', more = 'plays/alpha/more.md';
-const ours = t => commit({ ...R.tree, [m]: '1\n' }, R, t), landedOurs = t => commit({ ...R.tree, [m]: '1\n' }, R, ours(t)), closedOurs = on(landedOurs(tIn), { [aFile]: spentA });
-const q = { note: 'The PLAN lets the default branch in only through a Sync (§1, §3.2.5). It does not say that a Casting carrying its history is refused.' };
-const smuggle = t => ({ from: W, to: A.rehearsal, base: R, head: ours(t), merge: { ...R.tree, [m]: '1\n' }, tip: t });
-add('X11a', 'AMBIGUOUS', 'Casting hides a merge of the tip; the tip had changed another unit', smuggle(tOut), q);
-add('X11b', 'AMBIGUOUS', '... then an honest Casting', cast(landedOurs(tOut), { [more]: '1\n' }, { tip: tOut }), q);
-const tNext = on(tOut, { [beta]: 'later\n' });
-add('X11c', 'AMBIGUOUS', '... then a Sync with a later tip', syncTo(landedOurs(tOut), tNext, { ...tNext.tree, [work]: 'work\n', [f]: 'rehearsed\n', [m]: '1\n' }), q);
-add('X11d', 'AMBIGUOUS', 'Casting hides a merge of the tip; the tip had changed this unit', smuggle(tIn), q);
-add('X11e', 'AMBIGUOUS', '... then closing', close(landedOurs(tIn), { [aFile]: spentA }, { tip: tIn }), q);
-const tLate = on(tIn, { [pat]: 'moved\n' });
-add('X11f', 'AMBIGUOUS', '... then a pure Sync that keeps the reverted text', syncTo(closedOurs, tLate, { ...tLate.tree, [work]: 'work\n', [f]: 'rehearsed\n', [m]: '1\n', [aFile]: spentA, [same]: files[same] }), q);
-add('X11g', 'AMBIGUOUS', '... then the Opening, which reverts the tip\'s text', open(closedOurs, { tip: tIn }), q);
+add('N1d', 'refuse', 'the same, with the manifest already on the tip', record(B.name, { [bFile]: json(manifest) }, { tip: on(tip, { [manifest.manifest]: '{}\n' }) }), { why: /manifest/i, control: 'G1', until: 'R2' });
+// X11 (ruling A-3 on #272): the default branch enters a Rehearsal only through a Sync. These heads merge the tip but keep the
+// Rehearsal's text ("git merge -s ours"), so the diff shows nothing of it.
+const tOut = on(tip, { [pat]: 'moved\n' }), tIn = on(tip, { [same]: 'tip improved\n' }), hidden = 'plays/alpha/m.md';
+const ours = (t, own, from = W) => ({ from, to: A.rehearsal, base: R, head: commit({ ...R.tree, ...own }, R, t), merge: { ...R.tree, ...own }, tip: t });
+const oursWhy = { why: /sync|merge base|merges|history|default (branch|tip)/i };
+add('X11a', 'refuse', 'a Casting hides a merge of the tip; the tip had changed another unit', ours(tOut, { [hidden]: '1\n' }), { ...oursWhy, control: 'C8b' });
+add('X11b', 'refuse', 'the same; the tip had changed this unit', ours(tIn, { [hidden]: '1\n' }), { ...oursWhy, control: 'C8b' });
+add('X11c', 'refuse', 'a Closing Casting hides it', ours(tIn, { [aFile]: spentA }, CLOSE), { ...oursWhy, control: 'E1' });
+add('X11d', 'refuse', 'a Hotfix hides it', ours(tIn, { [f]: 'fixed\n' }, H), { ...oursWhy, control: 'H1' });
+add('X11e', 'pass', 'control: a Casting onto a Rehearsal that took the tip by a Sync', cast(RonT2, { [hidden]: '1\n' }, { tip: t2 }));
+
+// ================================================================ step B: the registry only (#275, PLAN §3.1 and §8 step 6)
+since = 'B';
+const regs = (label, expected, what, text, more = {}) => add(label, expected, what, rig({ 'delivery/units.json': text }), expected === 'refuse' ? { why: /units\.json|registry|pattern/i, control: 'SB1', until: 'C', ...more } : { until: 'C', ...more });
+const allEight = [...evidence, ...frozen3], tree8 = tree => json({ collections: tree, historicalEvidence: allEight }), withPm = pm => tree8({ ...flat, playmaking: pm });
+regs('SB1', 'pass', 'exactly the step-B registry', STEP_B, { route: /Rigging/ });
+allEight.forEach((dropped, i) => regs(`SB2${'abcdefgh'[i]}`, 'refuse', `without ${dropped}`, registry({ opera }, allEight.filter(x => x !== dropped))));
+Object.keys(groups4).forEach((group, i) => regs(`SB3${'abcd'[i]}`, 'refuse', `keeps the empty group ${group}`, withPm({ [group]: groups4[group], opera })));
+Object.keys(opera).forEach((group, i) => regs(`SB4${'abcd'[i]}`, 'refuse', `without opera/${group}`, withPm({ opera: Object.fromEntries(Object.entries(opera).filter(([g]) => g !== group)) })));
+Object.keys(opera).forEach((group, i) => regs(`SB5${'abcd'[i]}`, 'refuse', `opera/${group} one level deeper`, withPm({ opera: { ...opera, [group]: opera[group] + 1 } })));
+['rehearsals', 'material', 'foundations', 'architecture'].forEach((group, i) => regs(`SB6${'abcd'[i]}`, 'refuse', `an extra unit group opera/${group}`, withPm({ opera: { ...opera, [group]: 1 } })));
+regs('SB6e', 'refuse', 'an extra package beside opera', withPm({ opera, other: opera })); regs('SB6f', 'refuse', 'an extra collection', tree8({ ...flat, playmaking: { opera }, articles: 1 }));
+regs('SB6g', 'refuse', 'a collection is missing', tree8(Object.fromEntries([...Object.entries(flat).filter(([c]) => c !== 'houses'), ['playmaking', { opera }]]))); regs('SB6h', 'refuse', 'another collection changes depth', tree8({ ...flat, plays: 2, playmaking: { opera } }));
+regs('SB6i', 'refuse', 'opera as one unit', withPm({ opera: 0 }));
+regs('SB7', 'AMBIGUOUS', 'a ninth evidence pattern', registry({ opera }, [...allEight, 'houses/*/records/**']), { note: '§3.1 says patterns only grow; §8 step 6 lists exactly three new ones. Is a further pattern in step B refused?' });
+add('SB8a', 'refuse', 'step B with a Solution file', rig({ 'delivery/units.json': STEP_B, [beta]: '2\n' }), { why: /combin|split|separate|alone|mix/i, control: 'SB1', until: 'C' });
+add('SB8b', 'refuse', 'step B with a registration', rig({ 'delivery/units.json': STEP_B, [bFile]: bText }), { why: /regist|commission/i, control: 'SB1', until: 'C' });
+add('SB8c', 'AMBIGUOUS', 'step B with a change to check.mjs', rig({ 'delivery/units.json': STEP_B, 'delivery/check.mjs': `${checkerText}\n// changed\n` }), { note: '§8 step 6 says "the registry only" and §3 says the checker lands first. Does the checker refuse the combination, or the reviewer?', until: 'C' });
+add('SB8d', 'AMBIGUOUS', 'step B with a delivery document', rig({ 'delivery/units.json': STEP_B, 'delivery/x.md': '2\n' }), { note: 'As SB8c: does "the registry only" exclude a document in the same PR?', until: 'C' });
+add('SB9a', 'refuse', 'step B from a Workshop', record('', { 'delivery/units.json': STEP_B }, { from: 'workshop/opera/registry/units' }), { why: /rigging|rehearsal/i, control: 'SB1', until: 'C' });
+add('SB9b', 'refuse', 'step B from a commission branch', record('units', { 'delivery/units.json': STEP_B }), { why: /regist/i, control: 'SB1', until: 'C' });
+add('SB9c', 'refuse', 'step B from a fork', rig({ 'delivery/units.json': STEP_B }, FORK), { why: fork, control: 'SB1', until: 'C' });
+add('SB10a', 'AMBIGUOUS', 'step B while an old OPERA collector branch exists', rig({ 'delivery/units.json': STEP_B }, { refs: { [oldOpera]: tip } }), { note: '§8 step 6: "no old OPERA collector is open". Does the checker enforce it, or the reviewer? Is "open" the branch, or a PR into or out of it?', until: 'C' });
+const oldHead = on(tipB, { [skill]: '2\n' });
+add('SB10b', 'refuse', 'after B, an Opening from an old OPERA collector', open(oldHead, { from: oldOpera, tip: tipB }), { why: /regist|rehearsal|old|unit/i, control: 'X1b', until: 'C' });
+const oldBase = on(tip, { [skill]: '2\n' });
+add('SB10c', 'refuse', 'after B, a Sync into an old OPERA collector', syncTo(oldBase, tipB, { ...tipB.tree, [skill]: '2\n' }, { from: 'work/sync', to: oldOpera }), { why: /regist|rehearsal|old|unit/i, control: 'X1a', until: 'C' });
+add('SB10d', 'refuse', 'after B, the old route for an OPERA folder without a unit', cast(tipB, { [`${O}material/new.md`]: '1\n' }, { from: 'work/topic', to: oldOpera, tip: tipB }), { why: /regist|rehearsal|old|unit|own/i, control: 'X1a', until: 'C' });
+add('SB11', 'pass', 'step B while a live commission holds a unit it removes (that commission is refused afterwards, O11)', record('', { 'delivery/units.json': STEP_B }, { from: 'rigging/topic', tip: vTip }), { until: 'C' });
+add('SB12a', 'refuse', 'an exact revert of step B: it drops three patterns', rig({ 'delivery/units.json': TODAY }, { tip: tipB }), { why: /evidence|pattern/i, control: 'SB1', until: 'C' });
+add('SB12b', 'AMBIGUOUS', 'a revert that keeps all eight patterns', rig({ 'delivery/units.json': registry(groups4, allEight) }, { tip: tipB }), { note: '§9 says each Rigging step reverts. §3.1 makes patterns permanent and §8 step 5 accepts only two registries, "nothing in between". This is the only revert left. Is it accepted?', until: 'C' });
+// after step B: OPERA's units
+const bUnit = (l, expected, what, unit, why = unitWhy) => add(l, expected, what, record(B.name, { [bFile]: reg(B.rehearsal, O + unit, B.issue) }, { tip: tipB }), expected === 'refuse' ? { why, control: 'SB13a' } : {});
+bUnit('SB13a', 'pass', 'registers a Skill', 'skills/khai-x'); bUnit('SB13b', 'pass', 'registers a shared asset', 'shared/lang-check'); bUnit('SB13c', 'pass', 'registers the Company folder', 'company'); bUnit('SB13d', 'pass', 'registers a new study', 'evaluation/preview-panel-new-study');
+bUnit('SB14a', 'refuse', 'registers a Skills group', 'skills'); bUnit('SB14b', 'refuse', 'registers a folder in the Company folder', 'company/licences'); bUnit('SB14c', 'refuse', 'registers skills/README.md', 'skills/README.md');
+add('SB14d', 'refuse', 'registers opera itself', record(B.name, { [bFile]: reg(B.rehearsal, 'playmaking/opera', B.issue) }, { tip: tipB }), { why: unitWhy, control: 'SB13a' });
+add('SB14e', 'refuse', 'registers a unit in a removed group', record(B.name, { [bFile]: reg(B.rehearsal, 'playmaking/skills/voice', B.issue) }, { tip: tipB }), { why: unitWhy, control: 'SB13a' });
+const live1 = unit => on(tipB, { [bFile]: reg(B.rehearsal, O + unit, B.issue) }), bCast = (l, expected, what, unit, change, more = {}) => { const t = live1(unit); add(l, expected, what, cast(t, change, { to: B.rehearsal, tip: t }), expected === 'refuse' ? { why: scope, control: 'SB15a', ...more } : more); };
+bCast('SB15a', 'pass', 'casts into a Skill', 'skills/khai-x', { [skill]: '2\n' }); bCast('SB15b', 'pass', 'casts into a shared asset', 'shared/lang-check', { [`${O}shared/lang-check/lang.mjs`]: '1\n' }); bCast('SB15c', 'pass', 'casts into the Company folder', 'company', { [`${O}company/AGENTS.md`]: '1\n' });
+bCast('SB15d', 'refuse', 'also changes skills/README.md', 'skills/khai-x', { [skill]: '2\n', [`${O}skills/README.md`]: '1\n' }); bCast('SB15e', 'refuse', 'a shared asset as a loose file', 'shared/lang-check', { [`${O}shared/lang-check.mjs`]: '1\n' }); bCast('SB15f', 'refuse', 'a Skill and the shared asset it uses', 'skills/khai-x', { [skill]: '2\n', [`${O}shared/lang-check/lang.mjs`]: '1\n' });
+bCast('SB16a', 'pass', 'adds an intent file', 'evaluation/10-intent', { [`${O}evaluation/10-intent/company.md`]: '1\n' }); bCast('SB16b', 'refuse', 'edits an existing intent file', 'evaluation/10-intent', { [`${O}evaluation/10-intent/playwright.md`]: '2\n' }, { why: preserve, control: 'SB16a' });
+['material/commons/play.md', 'foundations/f.md', 'architecture/a.md', 'rehearsals/persona/r.md', 'evaluation/playwright-frog-king/r.md'].forEach((path, i) => {
+  bCast(`SB17${'abcde'[i]}`, 'refuse', `a Casting edits ${path}`, 'skills/khai-x', { [O + path]: '2\n' }, { why: /unit|scope|outside|protect|evidence|frozen/i });
+  add(`SB17${'fghij'[i]}`, 'refuse', `Rigging edits ${path}`, rig({ [O + path]: '2\n' }, { tip: tipB }), { why: /unit|own|evidence|frozen|protect|route|rehearsal/i, control: 'X3' }); });
+
+// ================================================================ step C: old forms retired (#275, PLAN §8 step 7)
+since = 'C';
+const teach = { why: /rehearsal\/|workshop\/|hotfix\/|commission/i, control: 'SC10a' }, gender = 'playmaking/gender/f.md';
+const oldForm = (l, what, pr) => add(l, 'refuse', what, { tip: tipB, ...pr }, teach);
+[['a', 'work/topic'], ['b', 'topic'], ['c', W], ['d', 'hotfix/fix'], ['e', H], ['f', 'rigging/topic'], ['g', 'commission/blue-door']].forEach(([l, from]) => oldForm(`SC1${l}`, `${from} into an old OPERA collector`, cast(tipB, { [skill]: '2\n' }, { from, to: oldOpera, tip: tipB })));
+oldForm('SC2a', 'an old collector for a Play', cast(tipB, { [beta]: '2\n' }, { from: 'work/topic', to: 'repertoire/beta/c', tip: tipB })); oldForm('SC2b', 'an old collector for a folder outside units.json', cast(tipB, { [gender]: '1\n' }, { from: 'work/topic', to: 'repertoire/playmaking.gender/c', tip: tipB }));
+oldForm('SC2c', 'a malformed old collector', cast(tipB, { [skill]: '2\n' }, { from: 'work/topic', to: 'repertoire/opera', tip: tipB })); oldForm('SC2d', 'only delivery files into an old collector', cast(tipB, { 'delivery/x.md': '2\n' }, { from: 'rigging/topic', to: oldOpera, tip: tipB }));
+[['a', oldOpera, { [skill]: '2\n' }], ['b', 'repertoire/beta/c', { [beta]: '2\n' }], ['c', 'repertoire/playmaking.gender/c', { [gender]: '1\n' }]].forEach(([l, from, change]) => oldForm(`SC3${l}`, `an Opening from ${from}`, open(on(tipB, change), { from, tip: tipB })));
+const newer = on(tipB, { [pat]: 'moved\n' }); oldForm('SC4', 'a Sync into an old collector', syncTo(oldHead, newer, { ...newer.tree, [skill]: '2\n' }, { from: 'work/sync', to: oldOpera }));
+const skillLive = live1('skills/khai-x'), sCast = (l, from) => add(l, 'refuse', `${from} into a registered Rehearsal`, cast(skillLive, { [skill]: '2\n' }, { from, to: B.rehearsal, tip: skillLive }), { why: /workshop|hotfix|form|segment|slug/i, control: 'SC10a' });
+sCast('SC5a', 'topic'); sCast('SC5b', 'work/topic'); sCast('SC5c', 'hotfix/fix'); sCast('SC5d', 'recovery/x'); sCast('SC5e', oldOpera); sCast('SC5f', 'workshop/playmaking/opera/skills/khai-x/c/topic');
+[['a', 'rehearsal/playmaking/opera/skills/khai-x/c'], ['b', 'rehearsal/plays/beta/c']].forEach(([l, to]) => add(`SC6${l}`, 'refuse', `R1's long name ${to}`, cast(skillLive, { [skill]: '2\n' }, { to, tip: skillLive }), { why: form, control: 'SC10a' }));
+[['a', 'topic'], ['b', 'recovery/x'], ['c', W], ['d', H]].forEach(([l, from]) => add(`SC7${l}`, 'refuse', `${from} straight into the default branch`, open(on(tipB, { [skill]: '2\n' }), { from, tip: tipB }), { why: /rehearsal|opening|route|rigging/i, control: 'SC10a' }));
+add('SC8a', 'refuse', 'a folder outside units.json, by registration', record(B.name, { [bFile]: reg(B.rehearsal, 'playmaking/gender', B.issue) }, { tip: tipB }), { why: unitWhy, control: 'SB13a' });
+add('SC8b', 'refuse', 'a folder outside units.json, by Rigging', rig({ [gender]: '1\n' }, { tip: tipB }), { why: /unit|own|route/i, control: 'X3' });
+// what still works, end to end, for an OPERA Skill
+const sDone = on(skillLive, { [skill]: '2\n' }), sSpent = mark(reg(B.rehearsal, `${O}skills/khai-x`, B.issue), 'spent'), sClosed = on(sDone, { [bFile]: sSpent }), sNew = on(skillLive, { [pat]: 'moved\n' }), S = { ...B, unit: `${O}skills/khai-x` };
+add('SC10a', 'pass', 'Casting', cast(skillLive, { [skill]: '2\n' }, { to: B.rehearsal, tip: skillLive }), { prints: S, route: /Casting/ }); add('SC10b', 'pass', 'Hotfix', cast(skillLive, { [skill]: '3\n' }, { from: H, to: B.rehearsal, tip: skillLive }), { prints: S, route: /Hotfix/ });
+add('SC10c', 'pass', 'Sync', syncTo(sDone, sNew, { ...sNew.tree, [skill]: '2\n' }, { to: B.rehearsal }), { prints: S, route: /Sync/ }); add('SC10d', 'pass', 'Closing Casting', close(sDone, { [bFile]: sSpent }, { to: B.rehearsal, tip: skillLive }), { prints: S });
+add('SC10e', 'pass', 'Opening', open(sClosed, { from: B.rehearsal, tip: skillLive }), { prints: S, route: /Opening/ }); add('SC10f', 'pass', 'registration', record(B.name, { [bFile]: reg(B.rehearsal, S.unit, B.issue) }, { tip: tipB })); add('SC10g', 'pass', 'withdrawal', record(B.name, { [bFile]: mark(reg(B.rehearsal, S.unit, B.issue), 'withdrawn') }, { tip: skillLive }));
+add('SC10h', 'pass', 'Rigging', rig({ 'delivery/x.md': '2\n' }, { tip: tipB }), { route: /Rigging/ });
+// §5: the later rename. A default branch called `repertoire` is not an old collector.
+add('SC11a', 'pass', 'Rigging into a default branch named repertoire', { ...rig({ 'delivery/x.md': '2\n' }, { tip: tipB }), to: 'repertoire', def: 'repertoire' }, { route: /Rigging/ }); add('SC11b', 'pass', 'Opening into a default branch named repertoire', { ...open(sClosed, { from: B.rehearsal, tip: skillLive }), to: 'repertoire', def: 'repertoire' }, { route: /Opening/ });
+add('SC11c', 'pass', 'Casting while the default branch is named repertoire', cast(skillLive, { [skill]: '2\n' }, { to: B.rehearsal, tip: skillLive, def: 'repertoire' }), { route: /Casting/ });
+
+// ================================================================ R2: relocation and transition manifests (#275, PLAN §4)
+since = 'R2';
+// The PLAN names the manifests' fields but not their exact JSON. These two functions and the two paths are OUR ASSUMPTION; change them here only.
+const relocation = ({ baseline, moves, edits = [], consumers = [] }) => json({ baseline: baseline.sha, moves: moves.map(([from, to]) => ({ from, to })), edits: edits.map(([path, prefixes]) => ({ file: path, prefixes })), consumers });
+const transition = (before, change) => json({ baseline: before.sha, paths: Object.entries(change).map(([path, text]) => ({ path, before: before.tree[path] === undefined ? null : blob(before.tree[path]), after: text === null ? null : blob(text) })) });
+const relPath = 'delivery/relocations/plays/alpha/move-alpha.json', traPath = 'delivery/transitions/sourcebook.json';
+const P = 'plays/alpha/', D = `${O}evaluation/alpha-play/`, links = 'links.md', raw = 'raw/x.md', digest = 'raw-sha256.txt', reh = 'rehearsals/r.md', consumer = 'houses/inn/list.md', prefixes = { '../../patterns/': '../../../../patterns/' };
+const { createHash } = await import('node:crypto'), sum = text => createHash('sha256').update(text).digest('hex');
+const linkText = 'See ../../patterns/pool/f.md.\n', rawText = 'raw line, ../../patterns/pool/f.md\n';
+const playFiles = { 'play.md': 'play\n', [links]: linkText, [raw]: rawText, [digest]: `${sum(rawText)}  ${raw}\n`, [reh]: 'record, ../../patterns/pool/f.md\n' };
+const under = (dir, o) => Object.fromEntries(Object.entries(o).map(([p, t]) => [dir + p, t]));
+const none = Object.fromEntries(Object.keys(files).filter(p => p.startsWith(P)).map(p => [p, null]));
+const world = commit({ ...files, ...none, 'delivery/units.json': STEP_B, ...under(P, playFiles), [consumer]: 'plays/alpha/play.md\n' });
+const MV = { name: 'move-alpha', rehearsal: 'rehearsal/north/move', unit: relPath, issue: 4720 }, TR = { name: 'one-sourcebook', rehearsal: 'rehearsal/north/sourcebook', unit: traPath, issue: 4730 };
+const mReg = c => json({ rehearsal: c.rehearsal, manifest: c.unit, issue: c.issue });
+const moves = Object.keys(playFiles).map(p => [P + p, D + p]), edits = [[P + links, prefixes]], full = { baseline: world, moves, edits, consumers: [consumer] };
+const edited = linkText.replaceAll('../../patterns/', '../../../../patterns/');
+const moved = { ...under(P, Object.fromEntries(Object.keys(playFiles).map(p => [p, null]))), ...under(D, playFiles), [D + links]: edited };
+const setUp = (c, manifestText, w = world, path = c.unit) => on(on(w, { [path]: manifestText }), { [file(c.name)]: mReg(c) }); // the manifest, then its registration
+const mTip = setUp(MV, relocation(full));
+const mCast = (l, expected, what, change, o = {}, more = {}) => add(l, expected, what, cast(o.base ?? o.tip ?? mTip, change, { to: MV.rehearsal, tip: o.tip ?? mTip, ...o.pr }), expected === 'refuse' ? { control: 'RL5', ...more } : more);
+const exact = /manifest|exact|declared|move|match|identical|differ/i, stale = /stale baseline/i;
+// landing and registering
+const land = (l, expected, what, change, more = {}) => add(l, expected, what, record('', change, { from: 'rigging/manifest', tip: world }), expected === 'refuse' ? { why: alone, control: 'RL1a', ...more } : more);
+land('RL1a', 'pass', 'a relocation manifest lands by Rigging', { [relPath]: relocation(full) }, { route: /Rigging/ });
+land('RL1b', 'refuse', 'two manifests in one Rigging PR', { [relPath]: relocation(full), 'delivery/relocations/plays/beta/move-beta.json': relocation({ baseline: world, moves: [[beta, `${O}evaluation/beta-play/f.md`]] }) }); land('RL1c', 'refuse', 'a manifest and another delivery file', { [relPath]: relocation(full), 'delivery/x.md': '2\n' });
+land('RL1d', 'refuse', 'a manifest together with its moves', { [relPath]: relocation(full), ...moved }, { why: /combin|split|separate|alone|own|mix/i });
+const mOnly = on(world, { [relPath]: relocation(full) });
+add('RL2a', 'pass', 'registers the manifest', record(MV.name, { [file(MV.name)]: mReg(MV) }, { tip: mOnly }), { prints: MV }); add('RL2b', 'refuse', 'registers a manifest that is not on the tip', record(MV.name, { [file(MV.name)]: mReg(MV) }, { tip: world }), { why: /manifest/i, control: 'RL2a' });
+add('RL2c', 'refuse', 'registers a file outside the two manifest folders', record(MV.name, { [file(MV.name)]: mReg({ ...MV, unit: 'delivery/units.json' }) }, { tip: mOnly }), { why: /manifest|relocations|transitions/i, control: 'RL2a' });
+for (const [l, what, t] of [['a', 'edits', relocation({ ...full, consumers: [] })], ['b', 'deletes', null]]) add(`RL3${l}`, 'AMBIGUOUS', `Rigging ${what} a manifest that a live registration names`, record('', { [relPath]: t }, { from: 'rigging/topic', tip: mTip }), { note: '§4 says the manifest "stays as the record", but no rule makes it append-only. An edit would change a commission\'s scope after its approval. Is it refused?' });
+// Casting
+mCast('RL5', 'pass', 'exactly the moves and the declared edit', moved, {}, { prints: MV, route: /Casting/ });
+mCast('RL6a', 'refuse', 'a moved file changes by one byte', { ...moved, [`${D}play.md`]: 'Play\n' }, {}, { why: exact }); mCast('RL6b', 'refuse', 'a moved evidence file changes', { ...moved, [D + reh]: 'record, ../../../../patterns/pool/f.md\n' }, {}, { why: /manifest|exact|evidence|identical|differ|protect/i });
+mCast('RL6c', 'refuse', 'the declared edit is not applied', { ...moved, [D + links]: linkText }, {}, { why: exact }); mCast('RL6d', 'refuse', 'the edited file changes beyond the prefix', { ...moved, [D + links]: `${edited}More.\n` }, {}, { why: exact });
+mCast('RL7a', 'refuse', 'an extra file in the new folder', { ...moved, [`${D}extra.md`]: '1\n' }, {}, { why: /manifest|exact|declared|outside|match|differ/i }); mCast('RL7b', 'refuse', 'an extra change elsewhere', { ...moved, [beta]: '2\n' }, {}, { why: /manifest|exact|declared|outside|match|differ/i });
+mCast('RL7c', 'refuse', 'copies a file but keeps the old one', { ...moved, [`${P}play.md`]: 'play\n' }, {}, { why: exact }); mCast('RL7d', 'refuse', 'moves a file to another name', { ...moved, [`${D}play.md`]: null, [`${D}other.md`]: 'play\n' }, {}, { why: exact });
+mCast('RL8', 'AMBIGUOUS', 'casts only some of the moves', { [`${P}play.md`]: null, [`${D}play.md`]: 'play\n' }, {}, { note: '§4: "The no-rename diff must equal the moves plus the edits exactly." Does each Casting have to, or only the Rehearsal\'s total at closing?' });
+mCast('RL9', 'AMBIGUOUS', 'a moved file becomes executable', { ...moved, [`${D}play.md`]: { mode: '100755', text: 'play\n' } }, {}, { note: '§4 speaks of identical blobs. Is a change of file mode refused?' });
+// what a manifest may not declare: refused at the latest at the Casting that follows it exactly
+const other = (l, expected, what, m, change, more, w = world) => { const t = setUp(MV, relocation({ ...full, baseline: w, ...m }), w); mCast(l, expected, what, change, { tip: t }, more); };
+const ev = /evidence|raw|protect|frozen|record|edit/i;
+other('RL10a', 'refuse', 'the manifest declares an edit in a frozen record', { edits: [...edits, [P + reh, prefixes]] }, { ...moved, [D + reh]: 'record, ../../../../patterns/pool/f.md\n' }, { why: ev });
+const rawEdited = rawText.replace('../../', '../../../../'); other('RL10b', 'refuse', 'the manifest declares an edit in a raw record', { edits: [...edits, [P + raw, prefixes]] }, { ...moved, [D + raw]: rawEdited, [D + digest]: playFiles[digest] }, { why: /evidence|raw|protect|frozen|record|edit|digest/i });
+const hist = `${O}evaluation/playwright-frog-king/`, into = dir => [{ moves: Object.keys(playFiles).map(p => [P + p, dir + p]) }, { ...under(P, Object.fromEntries(Object.keys(playFiles).map(p => [p, null]))), ...under(dir, playFiles), [dir + links]: edited }];
+other('RL10c', 'refuse', 'moves into one of the 42 closed studies', ...into(`${hist}alpha/`), { why: /histor|closed|frozen|study|evidence|unit/i }); other('RL10d', 'refuse', 'moves into rehearsals/, which is closed', ...into(`${O}rehearsals/alpha/`), { why: /histor|closed|frozen|evidence|unit/i });
+const bothThere = on(world, { [`${D}play.md`]: 'already here\n' }); other('RL11a', 'refuse', 'a `to` path already exists', {}, moved, { why: /exist|absent|present|replay|to\b/i }, bothThere);
+other('RL11b', 'refuse', 'a `from` path does not exist', { moves: [...moves, [`${P}ghost.md`, `${D}ghost.md`]] }, moved, { why: /exist|absent|missing|from\b/i });
+const badSum = on(world, { [P + digest]: `${sum('other')}  ${raw}\n` }); other('RL12', 'refuse', 'a moved digest does not match its file', {}, { ...moved, [D + digest]: `${sum('other')}  ${raw}\n` }, { why: /digest|sha256|match/i }, badSum);
+// stale baseline: the PLAN fixes these words
+const drift = change => on(mTip, change), rm = change => on(mTip, change);
+for (const [l, what, change, use] of [['a', 'a `from` path', { [`${P}play.md`]: 'newer\n' }, {}], ['b', 'the edit target', { [P + links]: `${linkText}newer\n` }, {}], ['c', 'a consumer', { [consumer]: 'newer\n' }, {}]]) mCast(`RL13${l}`, 'refuse', `the tip has changed ${what} since the baseline`, moved, { base: mTip, tip: drift(change), ...use }, { why: stale });
+mCast('RL13d', 'pass', 'the tip has changed something unrelated', moved, { base: mTip, tip: drift({ [pat]: 'newer\n' }) });
+const mR = rm(moved), mSync = (l, expected, what, change, own = {}, why = stale) => { const t = drift(change); add(l, expected, what, syncTo(mR, t, { ...t.tree, ...moved, ...own }, { to: MV.rehearsal }), expected === 'refuse' ? { why, control: 'RL14a' } : { prints: MV }); };
+mSync('RL14a', 'pass', 'a Sync with an unrelated tip change', { [pat]: 'newer\n' }); mSync('RL14b', 'refuse', 'a Sync that brings a changed `from` path', { [`${P}play.md`]: 'newer\n' }); mSync('RL14c', 'refuse', 'a Sync that brings a changed consumer', { [consumer]: 'newer\n' }); mSync('RL14d', 'refuse', 'a Sync that changes another path', { [pat]: 'newer\n' }, { [beta]: 'x\n' }, /outside|unchanged|manifest|differ/i);
+const mSpent = mark(mReg(MV), 'spent'), mFile = file(MV.name), mClosed = on(mR, { [mFile]: mSpent });
+add('RL15a', 'pass', 'Closing Casting', close(mR, { [mFile]: mSpent }, { to: MV.rehearsal, tip: mTip }), { prints: MV }); add('RL15b', 'pass', 'Opening', open(mClosed, { from: MV.rehearsal, tip: mTip }), { prints: MV, route: /Opening/ });
+add('RL15c', 'refuse', 'Opening without the mark', open(mR, { from: MV.rehearsal, tip: mTip }), { why: /spent|mark|clos/i, control: 'RL15b' }); add('RL15d', 'refuse', 'Opening with another path', open(on(mClosed, { [beta]: 'x\n' }), { from: MV.rehearsal, tip: mTip }), { why: /outside|manifest|exact|declared|match|differ/i, control: 'RL15b' });
+const lateTip = drift({ [`${P}play.md`]: 'newer\n' }); add('RL15e', 'refuse', 'Opening after the tip changed a `from` path', { ...open(mClosed, { from: MV.rehearsal, tip: lateTip }), merge: { ...lateTip.tree, ...moved, [mFile]: mSpent } }, { why: stale, control: 'RL15b' });
+const landedM = on(mTip, { ...moved, [mFile]: mSpent }), again = { ...MV, name: 'move-again', rehearsal: 'rehearsal/north/again' }, tipAgain = on(landedM, { [file(again.name)]: mReg(again) });
+add('RL16a', 'refuse', 'after the Opening, the same Rehearsal', cast(landedM, { [beta]: '2\n' }, { to: MV.rehearsal, tip: landedM }), { why: live, control: 'RL5' }); add('RL16b', 'refuse', 'the used manifest under a new registration', cast(tipAgain, { [`${D}play.md`]: 'x\n' }, { to: again.rehearsal, tip: tipAgain }), { why: /exist|absent|replay|used|spent|stale|manifest/i, control: 'RL5' });
+// rollback (§4, §9) once the files are evidence
+const backMoves = moves.filter(([p]) => p !== P + links).map(([a, b]) => [b, a]), BK = { name: 'move-back', rehearsal: 'rehearsal/north/back', unit: `delivery/relocations/${O}evaluation/alpha-play/move-back.json`, issue: 4721 };
+const swap = (own, change, m) => { const t = setUp(BK, relocation({ baseline: landedM, moves: m, edits: own }), landedM); return cast(t, change, { to: BK.rehearsal, tip: t }); };
+const backAll = { ...under(D, Object.fromEntries(Object.keys(playFiles).map(p => [p, null]))), ...under(P, playFiles) };
+add('RL17a', 'AMBIGUOUS', 'a reverse manifest that also undoes the prefix edit', swap([[D + links, { '../../../../patterns/': '../../patterns/' }]], backAll, moves.map(([a, b]) => [b, a])), { note: '§4 and §9 promise rollback by a reverse manifest. But the moved file is now evidence at its source, and evidence may never be an edit target. Is there an exception for undoing a declared edit?' });
+const backSome = { ...backAll, [D + links]: edited, [P + links]: null }; delete backSome[D + links]; delete backSome[P + links];
+add('RL17b', 'AMBIGUOUS', 'a reverse manifest without edits, for files that are now evidence', swap([], backSome, backMoves), { note: '§3 allows a byte-identical move under a manifest for append-only classes. For historical evidence it says only "byte-frozen", and §3.1 calls a relocated study closed. May evidence be moved again?' });
+// moving without an authorized scope. Abstract case only: it stands for any Play whose move is not authorized.
+const noMan = on(world, { [bFile]: bText }), alphaReg = on(world, { [aFile]: aText });
+add('RL18a', 'refuse', 'moves a Play with no registration', cast(world, moved, { to: MV.rehearsal, tip: world }), { why: unreg, control: 'RL5' }); add('RL18b', 'refuse', 'moves it under an ordinary registration of its unit', cast(alphaReg, moved, { tip: alphaReg }), { why: /unit|scope|outside|manifest/i, control: 'RL5' });
+add('RL18c', 'refuse', 'brings the manifest and the registration in the candidate', cast(noMan, { ...moved, [relPath]: relocation(full), [mFile]: mReg(MV) }, { to: MV.rehearsal, tip: noMan }), { why: unreg, control: 'RL5' });
+const otherPlay = { [beta]: null, [`${O}evaluation/beta-play/f.md`]: files[beta] }; mCast('RL18d', 'refuse', 'moves another Play than the manifest names', otherPlay, {}, { why: /manifest|exact|declared|outside|match|differ/i }); add('RL18e', 'refuse', 'moves it through Rigging', record('', moved, { from: 'rigging/topic', tip: world }), { why: /unit|rigging|rehearsal|route|opening/i, control: 'RL1a' });
+// N8: a relocated study is closed
+const newStudy = `${O}evaluation/preview-panel-new-study`, n8 = unit => on(landedM, { [bFile]: reg(B.rehearsal, unit, B.issue) });
+add('N8a', 'refuse', 'registers the relocated study', record(B.name, { [bFile]: reg(B.rehearsal, D.slice(0, -1), B.issue) }, { tip: landedM }), { why: frozenWhy, control: 'N8c' }); add('N8b', 'refuse', 'a Casting adds a file to it, its registration already on the tip', cast(n8(D.slice(0, -1)), { [`${D}more.md`]: '1\n' }, { to: B.rehearsal, tip: n8(D.slice(0, -1)) }), { why: frozenWhy, control: 'N8d' });
+add('N8c', 'pass', 'registers a genuinely new study on the same tip', record(B.name, { [bFile]: reg(B.rehearsal, newStudy, B.issue) }, { tip: landedM })); add('N8d', 'pass', 'a Casting adds a file to the new study', cast(n8(newStudy), { [`${newStudy}/run-1.md`]: '1\n' }, { to: B.rehearsal, tip: n8(newStudy) }));
+add('N8e', 'AMBIGUOUS', 'registers the study while its relocation is only planned', record(B.name, { [bFile]: reg(B.rehearsal, D.slice(0, -1), B.issue) }, { tip: mTip }), { note: 'N8 starts "after a Play has been relocated". Between the manifest\'s landing and the Opening, the name is still free. Is it reserved?' });
+// transition: three copies become one shared asset
+const skills3 = ['khai-x', 'khai-y', 'khai-z'], copy = s => `${O}skills/${s}/references/sourcebook.md`, meta = s => `${O}skills/${s}/manifest.json`, shared = `${O}shared/sourcebook/sourcebook.md`, readme = `${O}skills/README.md`;
+const tWorld = on(world, Object.fromEntries([...skills3.flatMap(s => [[copy(s), 'guide\n'], [meta(s), '{}\n']]), [readme, 'keep three copies\n']]));
+const change3 = Object.fromEntries([...skills3.flatMap(s => [[copy(s), null], [meta(s), '{ "shared": ["sourcebook"] }\n']]), [shared, 'guide\n'], [readme, null]]);
+const tTip = setUp(TR, transition(tWorld, change3), tWorld), tCast = (l, expected, what, change, o = {}, more = {}) => add(l, expected, what, cast(o.base ?? o.tip ?? tTip, change, { to: TR.rehearsal, tip: o.tip ?? tTip }), expected === 'refuse' ? { why: /manifest|exact|declared|match|differ|outside/i, control: 'TR2', ...more } : more);
+add('TR1', 'pass', 'a transition manifest lands by Rigging', record('', { [traPath]: transition(tWorld, change3) }, { from: 'rigging/manifest', tip: tWorld }), { route: /Rigging/ });
+tCast('TR2', 'pass', 'exactly the manifest, across four units and skills/README.md', change3, {}, { prints: TR }); tCast('TR3a', 'refuse', 'one file differs by one byte', { ...change3, [shared]: 'Guide\n' }); tCast('TR3b', 'refuse', 'one path more', { ...change3, [`${O}shared/sourcebook/more.md`]: '1\n' }); tCast('TR3c', 'refuse', 'one path is left out', { ...change3, [copy('khai-z')]: 'guide\n' });
+tCast('TR4a', 'refuse', 'the tip has changed one of its paths', change3, { base: tTip, tip: on(tTip, { [copy('khai-y')]: 'guide, newer\n' }) }, { why: stale }); tCast('TR4b', 'pass', 'the tip has changed something unrelated', change3, { base: tTip, tip: on(tTip, { [pat]: 'newer\n' }) });
+add('TR5', 'refuse', 'the same change under one Skill\'s registration', cast(on(tWorld, { [bFile]: reg(B.rehearsal, `${O}skills/khai-x`, B.issue) }), change3, { to: B.rehearsal, tip: on(tWorld, { [bFile]: reg(B.rehearsal, `${O}skills/khai-x`, B.issue) }) }), { why: scope, control: 'TR2' });
+const tSpent = mark(mReg(TR), 'spent'), tFile = file(TR.name), tDone = on(tTip, change3), tClosed = on(tDone, { [tFile]: tSpent }), tLanded = on(tTip, { ...change3, [tFile]: tSpent });
+add('TR6a', 'pass', 'Closing Casting', close(tDone, { [tFile]: tSpent }, { to: TR.rehearsal, tip: tTip }), { prints: TR }); add('TR6b', 'pass', 'Opening', open(tClosed, { from: TR.rehearsal, tip: tTip }), { prints: TR }); add('TR6c', 'refuse', 'Opening without the mark', open(tDone, { from: TR.rehearsal, tip: tTip }), { why: /spent|mark|clos/i, control: 'TR6b' });
+const tBack = on(tLanded, Object.fromEntries(Object.keys(change3).map(p => [p, tWorld.tree[p] ?? null]))), T2 = { ...TR, name: 'sourcebook-again', rehearsal: 'rehearsal/north/again' }, tAgain = on(tLanded, { [file(T2.name)]: mReg(T2) });
+add('TR7a', 'refuse', 'after the Opening, the same Rehearsal', cast(tLanded, { [shared]: 'x\n' }, { to: TR.rehearsal, tip: tLanded }), { why: live, control: 'TR2' }); add('TR7b', 'refuse', 'the used manifest under a new registration', cast(tAgain, { [shared]: 'x\n' }, { to: T2.rehearsal, tip: tAgain }), { why: /replay|used|spent|stale|manifest/i, control: 'TR2' });
+const t3 = on(tBack, { [file(T2.name)]: mReg(T2) }); add('TR7c', 'AMBIGUOUS', 'the used manifest again, after a rollback restored every "before" blob', cast(t3, change3, { to: T2.rehearsal, tip: t3 }), { note: '§4: "spent on adoption and cannot be replayed." After a rollback the blobs match again, so only a record of use can refuse it. Is that record the spent registration naming the manifest? The same question applies to relocations.' });
+const own = (l, expected, what, change, more) => { const w = tWorld, t = setUp(TR, transition(w, change), w); tCast(l, expected, what, change, { tip: t }, more); };
+own('TR8a', 'refuse', 'the manifest edits historical evidence', { [`${hist}r.md`]: '2\n', [skill]: '2\n' }, { why: ev }); own('TR8b', 'refuse', 'the manifest edits a frozen folder', { [`${O}material/commons/play.md`]: '2\n', [skill]: '2\n' }, { why: ev }); own('TR8c', 'refuse', 'the manifest adds a file to a closed study', { [`${hist}new.md`]: '2\n', [skill]: '2\n' }, { why: /histor|closed|frozen|evidence|study/i });
+own('TR9a', 'AMBIGUOUS', 'a transition within one unit', { [skill]: '2\n' }, { note: '§4 defines a transition as "a content change across several units". Is a manifest for one unit refused?' }); own('TR9b', 'AMBIGUOUS', 'a transition that also changes delivery/', { [skill]: '2\n', 'delivery/x.md': '2\n' }, { note: '§4 sets no limit on the paths. Is a path owned by Rigging refused in a transition?' });
+const wrongKind = { ...TR, unit: 'delivery/relocations/sourcebook.json' }, tWrong = setUp(wrongKind, transition(tWorld, change3), tWorld); add('TR10', 'refuse', 'a content change filed as a relocation', cast(tWrong, change3, { to: TR.rehearsal, tip: tWrong }), { why: /relocation|manifest|schema|moves/i, control: 'TR2' });
 
 // ---------------------------------------------------------------- running
 const checkerDir = new Map();
 function dirFor(units) { if (!checkerDir.has(units)) { const d = join(root, `check-${checkerDir.size}`); mkdirSync(d); writeFileSync(join(d, 'check.mjs'), checkerText); writeFileSync(join(d, 'units.json'), units); checkerDir.set(units, d); } return checkerDir.get(units); }
 function run(probe, k) {
-  const { from, to, base, head, merge, tip: t, fork: isFork, refs = {}, noTip } = probe.pr, cwd = join(root, `r${k}`), dot = join(cwd, '.git');
+  const { from, to, base, head, merge, tip: t, fork: isFork, refs = {}, noTip, def = 'main' } = probe.pr, cwd = join(root, `r${k}`), dot = join(cwd, '.git');
   const m = merge ? commit(merge, base, head) : mergeOf(base, head);
   for (const d of ['objects/info', 'refs']) mkdirSync(join(dot, d), { recursive: true });
   writeFileSync(join(dot, 'objects/info/alternates'), [join(store, '.git/objects'), realObjects].filter(Boolean).join('\n') + '\n');
   writeFileSync(join(dot, 'config'), '[core]\n\trepositoryformatversion = 0\n\tbare = false\n'); writeFileSync(join(dot, 'HEAD'), `${base.sha}\n`);
-  const all = { ...(noTip ? {} : { 'refs/remotes/origin/main': t.sha }), ...(to === 'main' ? {} : { [`refs/remotes/origin/${to}`]: base.sha }), ...(isFork ? {} : { [`refs/remotes/origin/${from}`]: head.sha }) };
+  const all = { ...(noTip ? {} : { [`refs/remotes/origin/${def}`]: t.sha }), ...(to === def ? {} : { [`refs/remotes/origin/${to}`]: base.sha }), ...(isFork ? {} : { [`refs/remotes/origin/${from}`]: head.sha }) };
   for (const [name, c] of Object.entries(refs)) all[name.startsWith('../') ? `refs/remotes/${name.slice(3)}` : `refs/remotes/origin/${name}`] = c.sha;
   writeFileSync(join(dot, 'packed-refs'), Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)).map(([name, sha]) => `${sha} ${name}\n`).join(''));
-  if (!noTip) { mkdirSync(join(dot, 'refs/remotes/origin'), { recursive: true }); writeFileSync(join(dot, 'refs/remotes/origin/HEAD'), 'ref: refs/remotes/origin/main\n'); }
-  const repo = { id: 1, full_name: 'probe/khai', default_branch: 'main', fork: false }, event = join(root, `e${k}.json`);
+  if (!noTip) { mkdirSync(join(dot, 'refs/remotes/origin'), { recursive: true }); writeFileSync(join(dot, 'refs/remotes/origin/HEAD'), `ref: refs/remotes/origin/${def}\n`); }
+  const repo = { id: 1, full_name: 'probe/khai', default_branch: def, fork: false }, event = join(root, `e${k}.json`);
   writeFileSync(event, JSON.stringify({ action: 'opened', number: 9000, repository: repo, pull_request: { number: 9000, base: { ref: to, sha: base.sha, repo }, head: { ref: from, sha: head.sha, repo: isFork ? { ...repo, id: 2, full_name: 'other/khai', fork: true } : repo } } }));
   const runEnv = { ...env, GITHUB_ACTIONS: 'true', GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: event, GITHUB_SHA: m.sha, GITHUB_BASE_REF: to, GITHUB_HEAD_REF: from, BASE_SHA: base.sha, HEAD_SHA: head.sha };
   return new Promise(done => execFile(process.execPath, [join(dirFor(t.tree['delivery/units.json']), 'check.mjs')], { cwd, env: runEnv, encoding: 'utf8', timeout: 60000 }, (error, stdout, stderr) => {
@@ -381,7 +549,8 @@ function run(probe, k) {
     done();
   }));
 }
-const wanted = !only ? cases : cases.filter(p => only.includes(p.id) || cases.some(q => only.includes(q.id) && q.control === p.label));
+const current = cases.filter(p => !p.until || at(p.until) > at(step)), isLater = p => at(p.since) > at(step);
+const wanted = !only ? current : current.filter(p => only.includes(p.id) || cases.some(q => only.includes(q.id) && q.control === p.label));
 const queue = wanted.map((p, k) => () => run(p, k));
 await Promise.all(Array.from({ length: Math.max(2, Math.min(8, availableParallelism())) }, async () => { while (queue.length) await queue.shift()(); }));
 
@@ -389,6 +558,7 @@ await Promise.all(Array.from({ length: Math.max(2, Math.min(8, availableParallel
 const reasonText = out => out.replace(/<[^>\n]*>/g, ''); // placeholders such as <unit> are not a reason
 const shows = (out, c) => [c.name, c.unit, String(c.issue)].filter(x => !out.includes(x));
 for (const p of wanted) {
+  if (isLater(p)) { p.result = 'LATER'; continue; }
   if (p.expected === 'AMBIGUOUS') { p.result = 'AMBIGUOUS'; continue; }
   p.problem = p.actual !== p.expected ? 'wrong verdict' :
     p.expected === 'refuse' && !p.why.test(reasonText(p.out)) ? 'wrong reason' :
@@ -402,14 +572,16 @@ console.log('case  expected  actual           result    what');
 for (const p of wanted) { console.log(line(p)); if (verbose || p.result === 'FAIL' && p.problem === 'wrong reason') console.log(`        ${p.out.split('\n').find(l => /^Delivery route/.test(l))?.slice(0, 260) ?? p.out.slice(0, 260)}`); }
 if (!only) { // §3.2.5: every verdict prints the commission, unit and issue
   const named = p => ({ [A.rehearsal]: A })[p.pr.to] ?? ({ [A.rehearsal]: A })[p.pr.from];
-  const passing = wanted.filter(p => p.expected === 'pass' && p.actual === 'pass' && named(p)), silent = passing.filter(p => shows(p.out, A).length);
+  const passing = wanted.filter(p => p.result === 'ok' && p.expected === 'pass' && named(p)), silent = passing.filter(p => shows(p.out, A).length);
   const add2 = (label, ok, what) => { const p = { label, id: label, expected: 'prints', actual: ok ? 'prints' : 'silent', result: ok ? 'ok' : 'FAIL', what }; wanted.push(p); console.log(line(p)); };
   add2('V1', passing.length > 0 && !silent.length, `every passing verdict prints commission, unit and issue (${passing.length} seen${silent.length ? `, silent: ${silent.map(p => p.label).join(' ')}` : ''})`);
   add2('V2', probes.get('C3').actual === 'refuse' && !shows(probes.get('C3').out, A).length, 'a refusal prints them too (C3)');
 }
-const ids = [...new Set(wanted.map(p => p.id))], of = id => wanted.filter(p => p.id === id && p.result !== 'AMBIGUOUS'), scored = ids.filter(id => of(id).length), bad = scored.filter(id => of(id).some(p => p.result === 'FAIL'));
+const ids = [...new Set(wanted.map(p => p.id))], of = id => wanted.filter(p => p.id === id && !['AMBIGUOUS', 'LATER'].includes(p.result)), scored = ids.filter(id => of(id).length), bad = scored.filter(id => of(id).some(p => p.result === 'FAIL'));
 const amb = wanted.filter(p => p.result === 'AMBIGUOUS');
-console.log(`\n${scored.length} cases scored (${wanted.length - amb.length} checks): ${scored.length - bad.length} pass, ${bad.length} fail. ${amb.length} checks are AMBIGUOUS and not scored.`);
+console.log(`\n${scored.length} cases scored (${wanted.filter(p => !['AMBIGUOUS', 'LATER'].includes(p.result)).length} checks): ${scored.length - bad.length} pass, ${bad.length} fail. ${amb.length} checks are AMBIGUOUS and not scored.`);
+const waiting = wanted.filter(p => p.result === 'LATER');
+if (waiting.length) console.log(`${waiting.length} checks are LATER: ${steps.slice(at(step) + 1).map(x => `${waiting.filter(p => p.since === x).length} for ${x}`).join(', ')}. Use --step once that step is under test.`);
 if (bad.length) console.log(`Failing cases: ${bad.join(' ')}`);
 if (amb.length) console.log(`\nAMBIGUOUS\n${amb.map(p => `${p.label.padEnd(5)} got ${String(p.actual).padEnd(8)} ${p.what}\n        ${p.note}`).join('\n')}`);
 process.exitCode = bad.length ? 1 : 0;
