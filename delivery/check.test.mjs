@@ -1,7 +1,7 @@
 // Case delivery/T1 tests: delivery/CTL2
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -10,11 +10,17 @@ import { fileURLToPath } from 'node:url';
 
 const checker = fileURLToPath(new URL('./check.mjs', import.meta.url));
 const installedChecker = checker;
+const registryURL = new URL('./units.json', import.meta.url);
 const alpha = 'plays/alpha/fixture.txt';
 const beta = 'plays/beta/fixture.txt';
 const dramaturgy = 'playmaking/dramaturgy/package.json';
 const dramaturgyRef = 'repertoire/playmaking.dramaturgy/scoring';
 const alphaRef = 'repertoire/alpha/scene';
+
+function assertAdviceSyncGuidance(result) {
+  assert.equal(result.status, 1, result.stdout);
+  assert.equal(result.stderr.trim(), 'Delivery guidance: Sync the Rehearsal first, or upgrade git.');
+}
 
 function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   baseFiles = {}, headFiles = {}, removed = [], incomingFiles, syncTopic, defaultBranch,
@@ -23,7 +29,7 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   headModes = {},
   checker = installedChecker,
   existing = [], moved, fork = false, staleEvent = false, missingMerge = false,
-  number = 2, advice = false, collectors = [] }) {
+  number = 2, advice = false, collectors = [], adviceDivergence = false, advicePreload = [] }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-delivery-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -71,6 +77,7 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
     git('commit', '-qm', 'incoming');
     incoming = git('rev-parse', 'HEAD');
     git('update-ref', `refs/remotes/origin/${defaultBranch ?? 'main'}`, incoming);
+    if (adviceDivergence) git('switch', 'fixture');
   }
   for (const path of removed) rmSync(join(cwd, path));
   for (const path of changes) put(path, 'proposed fixture');
@@ -86,7 +93,7 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
     git('update-index', '--cacheinfo', mode, git('rev-parse', `:${path}`), path);
   }
   git('commit', '-qm', 'head', '--allow-empty');
-  if (incoming) {
+  if (incoming && !adviceDivergence) {
     const syncHead = git('commit-tree', git('write-tree'), '-p', base, '-p', incoming, '-m', 'Sync');
     git('reset', '--soft', syncHead);
   }
@@ -95,7 +102,7 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
     if (!incoming) git('update-ref', 'refs/remotes/origin/main', base);
     for (const collector of collectors) git('update-ref', `refs/remotes/origin/${collector}`, base);
     const branch = syncTopic === true ? `${from}/sync-${incoming.slice(0, 7)}` : from;
-    return spawnSync(process.execPath, [checker, '--advise', 'origin', `refs/heads/${branch}`, head], {
+    return spawnSync(process.execPath, [...advicePreload, checker, '--advise', 'origin', `refs/heads/${branch}`, head], {
       cwd,
       encoding: 'utf8',
     });
@@ -175,16 +182,16 @@ const refused = [
   ['a four-segment collector', { to: 'repertoire/alpha/scene/extra' }, /not a collector name/],
   ['a collector with an unslugged commission', { to: 'repertoire/alpha/Scene' }, /not a collector name/],
   ['repertoire to repertoire', { from: 'repertoire/beta/scene' }, /requires a Workshop or hotfix.*working branch/],
-  ['Workshop directly to main', { to: 'main' }, /Opening.*requires.*Rehearse/],
+  ['Workshop directly to main', { to: 'main' }, /Opening.*requires.*Rehearsal/],
   ['wrong Opening source', { from: 'repertoire/beta/scene', to: 'main' }, /Opening.*requires.*Rehearse/],
   ['fork masquerading as repertoire', { from: alphaRef, to: 'main', fork: true }, /requires a same-repository.*Rehearse/],
   ['Rigging targeting repertoire', { from: 'rigging/guard', changes: ['delivery/check.mjs'] }, /rigging\/\* PR into main.*target main/],
-  ['Rigging carrying a Play to main', { from: 'rigging/scene', to: 'main' }, /Opening.*requires.*Rehearse/],
+  ['Rigging carrying a Play to main', { from: 'rigging/scene', to: 'main' }, /Opening.*requires.*Rehearsal/],
   ['Rigging carrying a Play to repertoire', { from: 'rigging/scene' }, /requires a Workshop or hotfix/],
   ['Rigging from a fork', { from: 'rigging/guard', to: 'main', fork: true, changes: ['README.md'] }, /same-repository rigging.*target main/],
   ['retired setup prefix carrying delivery', { from: 'setup/guard', to: 'main', changes: ['README.md'] }, /same-repository rigging.*target main/],
   ['Founding branch after bootstrap', { from: 'setup/ground-zero', to: 'main', changes: ['README.md'], number: 1 }, /same-repository rigging.*target main/],
-  ['hotfix directly to main', { from: 'hotfix/repair', to: 'main', existing: [alpha] }, /Opening.*requires.*Rehearse/],
+  ['hotfix directly to main', { from: 'hotfix/repair', to: 'main', existing: [alpha] }, /Opening.*requires.*Rehearsal/],
   ['hotfix for a new Play', { from: 'hotfix/repair' }, /Hotfix requires.*Use a Workshop branch/],
   ['hotfix carrying delivery', { from: 'hotfix/repair', changes: ['README.md'] }, /rigging\/\* PR into main.*target main/],
   ['empty merge', { changes: [] }, /changes no files.*Close the empty PR/],
@@ -553,7 +560,7 @@ for (const unit of [
   const [, key] = unit.split('/');
   const collector = `repertoire/playmaking.${key}/scene`;
   const changes = [`${unit}/record.md`];
-  const correction = /Use workshop\/<unit>\/<commission>\/<topic> into rehearsal\/<unit>\/<commission>\./;
+  const correction = new RegExp(`Use workshop/${unit}/<commission>/<topic> into rehearsal/${unit}/<commission>\\.`);
   test(`Old-form Rehearsal directs ${unit} to the new form`, t =>
     expectRefusal(t, { to: collector, changes }, correction));
   test(`Old-form Opening directs ${unit} to the new form`, t =>
@@ -568,7 +575,8 @@ test('Opening uses the default branch from the event', t => expectRoute(t, {
   from: alphaRehearsal, to: 'repertoire', defaultBranch: 'repertoire',
 }, 'Opening'));
 test('Rigging uses the default branch from the event', t => expectRoute(t, {
-  from: 'rigging/routes', to: 'repertoire', defaultBranch: 'repertoire', changes: ['delivery/units.json'],
+  from: 'rigging/routes', to: 'repertoire', defaultBranch: 'repertoire', changes: [],
+  headFiles: { 'delivery/units.json': readFileSync(registryURL, 'utf8') },
 }, 'Rigging'));
 test('Advice suggests new branch names and finds new Rehearsals', t => {
   const result = run(t, { ...casting, advice: true, collectors: [
@@ -638,7 +646,7 @@ const gitlinkDigest = { [alphaDigest]: { mode: '160000', oid: 'b'.repeat(40) } }
 const oversizedDigest = { [alphaDigest]: '#'.repeat(17 * 1024 * 1024) };
 const crossUnitDigest = { [alphaDigest]: `${'a'.repeat(64)}  ../beta/fixture.txt\n` };
 const digestUnreadable = /Digest "plays\/alpha\/raw-sha256\.txt" is unreadable/i;
-const baseDigestUnreadable = /digest "plays\/alpha\/raw-sha256\.txt" is unreadable.*Casting and its Opening/;
+const baseDigestUnreadable = /digest "plays\/alpha\/raw-sha256\.txt" is unreadable/;
 
 test('1a Casting refuses an added gitlink digest', t => expectRefusal(t, {
   ...digestOnly, headIndexFiles: gitlinkDigest,
@@ -999,3 +1007,133 @@ for (const [description, fixture, passes] of [
     assert.equal(result.status, passes ? 0 : 1, result.stdout + result.stderr);
   });
 }
+
+const oversizedRepair = {
+  ...digestOnly, baseFiles: twoRecords,
+  baseIndexFiles: { [alphaDigest]: (digestLine + secondLine).padEnd(1024 * 1024 + 1, '\n') },
+};
+
+for (const [label, change, finding] of [
+  ['1a edits a record', { changes: [secondRecord] }, /exceeds 1 MiB/],
+  ['1b drops an entry', { headIndexFiles: validDigest }, /drops.*take2\.txt/],
+  ['1c supplies an empty digest', { headIndexFiles: { [alphaDigest]: '' } }, /Preservation rules protect/],
+  ['1d removes the digest', {}, /Preservation rules protect/],
+]) {
+  test(`RV-1 ${label} under an oversized digest`, t => expectRefusal(t, {
+    ...oversizedRepair, ...change,
+  }, finding));
+}
+
+test('RV-1 repairs an oversized digest while retaining every entry', t => expectRoute(t, {
+  ...oversizedRepair, headIndexFiles: { [alphaDigest]: digestLine + secondLine },
+}, 'Casting'));
+
+const latinRecord = digestLine.replace('take1.txt', 'é.txt');
+const latinRepair = {
+  ...digestOnly, baseFiles: { ...digestRecords, 'plays/alpha/é.txt': 'second record' },
+  baseIndexFiles: { [alphaDigest]: Buffer.from(digestLine + latinRecord, 'latin1') },
+};
+for (const [label, record, missing] of [
+  ['1e', digestLine, 'é'], ['1f', latinRecord, 'take1'],
+]) {
+  test(`RV-1 ${label} cannot drop a Latin-1 digest entry`, t => expectRefusal(t, {
+    ...latinRepair, headIndexFiles: { [alphaDigest]: record },
+  }, new RegExp(`drops.*${missing}\\.txt`)));
+}
+
+test('RV-1 converts a Latin-1 digest to UTF-8 while retaining every entry', t => expectRoute(t, {
+  ...latinRepair, headIndexFiles: { [alphaDigest]: digestLine + latinRecord },
+}, 'Casting'));
+
+test('RV-1 refuses a replacement that drops a recovered path missing from the base', t => expectRefusal(t, {
+  ...digestOnly, baseFiles: digestRecords,
+  baseIndexFiles: { [alphaDigest]: `\ufeff${digestLine}${secondLine}` }, headIndexFiles: validDigest,
+}, /lists a missing or non-regular file.*take2\.txt/));
+
+test('RV-1 refuses removal when the digest exceeds the recovery cap', t => expectRefusal(t, {
+  ...digestOnly, baseIndexFiles: { [alphaDigest]: digestLine.padEnd(16 * 1024 * 1024 + 1, '\n') },
+}, /Cannot recover.*exceeds 16 MiB/));
+
+test('RV-1 permits an empty replacement when no entries are recovered', t => expectRoute(t, {
+  ...digestOnly, baseIndexFiles: { [alphaDigest]: 'malformed' }, headIndexFiles: { [alphaDigest]: '' },
+}, 'Casting'));
+
+for (const [label, unit, key] of [
+  ['2a', 'houses/globe', 'globe'],
+  ['2b', 'playmaking/skills/voice', 'skills'],
+  ['2c', 'publications/essay/first', 'essay'],
+]) {
+  for (const to of ['main', `repertoire/playmaking.${key}/scene`]) {
+    test(`RV-2 ${label} directs ${unit} from ${to} to the registered route`, t => expectRefusal(t, {
+      to, changes: [`${unit}/record.md`],
+    }, new RegExp(`workshop/${unit}/<commission>/<topic> into rehearsal/${unit}/<commission>`)));
+  }
+}
+
+test('RV-2 explains when a path belongs to no unit', t => expectRefusal(t, {
+  to: 'main', changes: ['publications/essay/record.md'],
+}, /belongs to no unit/));
+
+for (const [label, branchUnit, pathUnit, finding] of [
+  ['3a', 'playmaking/opera', 'playmaking/opera', /repertoire\/playmaking\.opera\/<commission>/],
+  ['3b', 'playmaking/skill/voice', 'playmaking/skills/voice', /unknown unit/],
+]) {
+  test(`RV-3 ${label} guides ordinary Casting without repair advice`, t => {
+    const result = run(t, {
+      from: `workshop/${branchUnit}/scene/topic`, to: `rehearsal/${branchUnit}/scene`,
+      changes: [`${pathUnit}/record.md`],
+    });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, finding);
+    assert.doesNotMatch(result.stderr, /digest repair/);
+  });
+}
+
+const divergedAdvice = {
+  ...casting, advice: true, adviceDivergence: true,
+  commonIndexFiles: { [alpha]: 'common' },
+  baseFiles: { [alpha]: 'base', ...digestFiles },
+  incomingFiles: { [alpha]: 'incoming' },
+};
+test('RV-6 4 gives plain advice when the proposed merge conflicts', t => {
+  assertAdviceSyncGuidance(run(t, divergedAdvice));
+});
+
+test('RV-6 gives plain advice when Git lacks merge-tree --write-tree', t => {
+  const preload = `
+    import { syncBuiltinESMExports } from 'node:module';
+    import childProcess from 'node:child_process';
+    const execFileSync = childProcess.execFileSync;
+    childProcess.execFileSync = (file, args, options) => {
+      if (file === 'git' && args[0] === 'merge-tree' && args[1] === '--write-tree') {
+        throw Object.assign(new Error('Command failed: git merge-tree --write-tree'), { status: 129 });
+      }
+      return execFileSync(file, args, options);
+    };
+    syncBuiltinESMExports();
+  `;
+  assertAdviceSyncGuidance(run(t, {
+    ...divergedAdvice, advicePreload: ['--import', `data:text/javascript,${encodeURIComponent(preload)}`],
+  }));
+});
+
+const riggingRegistry = {
+  changes: [], from: 'rigging/routes', to: 'main',
+  baseFiles: { 'delivery/units.json': readFileSync(registryURL, 'utf8') },
+};
+
+test('RV-5 5a refuses a proposed collection unknown to the base checker', t => {
+  const next = JSON.parse(riggingRegistry.baseFiles['delivery/units.json']);
+  next.collections.festivals = 1;
+  expectRefusal(t, { ...riggingRegistry, headFiles: {
+    'delivery/units.json': JSON.stringify(next),
+  } }, /Invalid proposed delivery\/units\.json.*Invalid units registry collection tree/);
+});
+
+test('RV-5 accepts a valid proposed registry on a Rigging PR', t => {
+  const next = JSON.parse(riggingRegistry.baseFiles['delivery/units.json']);
+  next.historicalEvidence.push('houses/globe/evidence/**');
+  expectRoute(t, { ...riggingRegistry, headFiles: {
+    'delivery/units.json': JSON.stringify(next),
+  } }, 'Rigging');
+});

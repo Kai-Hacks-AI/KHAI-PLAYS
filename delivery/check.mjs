@@ -14,7 +14,6 @@ const kaalObservationPath = /^kaal\/observations\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/
 const collectorName = new RegExp(`^repertoire/((?:playmaking\\.)?${slug})/${slug}(?![\\s\\S])`);
 const fallbackDefaultBranch = 'main';
 const collectorShape = 'A collector is named repertoire/<folder-key>/<commission>, for example repertoire/playmaking.opera/experiment-ix.';
-const newFormCorrection = 'Use workshop/<unit>/<commission>/<topic> into rehearsal/<unit>/<commission>.';
 const gitOptions = { maxBuffer: 16 * 1024 * 1024 };
 const pathDecoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 const digestName = 'raw-sha256.txt';
@@ -42,7 +41,11 @@ function reject(reason, correction) {
 }
 
 function loadRegistry() {
-  const registry = JSON.parse(readFileSync(new URL('./units.json', import.meta.url), 'utf8'));
+  return parseRegistry(readFileSync(new URL('./units.json', import.meta.url), 'utf8'));
+}
+
+function parseRegistry(contents) {
+  const registry = JSON.parse(contents);
   const hasKeys = (tree, keys) => tree && typeof tree === 'object' && !Array.isArray(tree) &&
     Object.keys(tree).length === keys.length && keys.every(key => Object.hasOwn(tree, key));
   const tree = registry?.collections;
@@ -91,15 +94,28 @@ function owningUnit(path, legacy) {
   return length && parts.length > length ? parts.slice(0, length).join('/') : null;
 }
 
-function newBranch(branch) {
+function routeCorrection(folder) {
+  if (!folder) return 'The path belongs to no unit. Use a path within a unit declared in delivery/units.json.';
+  if (unitLength(folder.split('/'))) {
+    return `Use workshop/${folder}/<commission>/<topic> into rehearsal/${folder}/<commission>.`;
+  }
+  return `Use the repertoire/playmaking.${folder.split('/')[1]}/<commission> collector.`;
+}
+
+function newBranch(branch, isRepair) {
   const [kind, ...parts] = branch.split('/');
   const length = unitLength(parts);
   const extra = kind === 'workshop' ? 2 : 1;
   if (!length || parts.length !== length + extra || !parts.slice(length).every(isSlug)) {
     const suffix = { workshop: '/<commission>/<topic>', rehearsal: '/<commission>', hotfix: '/<topic>' };
     const legacyLength = unitLength(parts, true);
-    const correction = !length && legacyLength ? digestRepair(parts.slice(0, legacyLength).join('/')) :
-      `Use ${kind}/<unit>${suffix[kind]}.`;
+    if (!length && legacyLength && parts.length === legacyLength + extra && parts.slice(legacyLength).every(isSlug)) {
+      const folder = parts.slice(0, legacyLength).join('/');
+      reject(`${JSON.stringify(branch)} names the transitional unit ${folder}.`,
+        isRepair?.(folder) ? digestRepair(folder) : routeCorrection(folder));
+    }
+    if (!length) reject(`${JSON.stringify(branch)} names an unknown unit.`, `Use ${kind}/<unit>${suffix[kind]}.`);
+    const correction = `Use ${kind}/<unit>${suffix[kind]}.`;
     reject(`${JSON.stringify(branch)} is not a valid ${kind} branch.`, correction);
   }
   return { folder: parts.slice(0, length).join('/'), commission: parts[length], topic: parts.at(-1) };
@@ -126,10 +142,7 @@ function scopeBetween(paths, legacy) {
       deliveryPath.test(path) || kaalObservationPath.test(path)) {
       delivery.push(path);
     } else {
-      reject(`No delivery route owns ${JSON.stringify(path)}.`,
-        legacy
-          ? 'Put Solution files under plays/<play>/ or playmaking/<unit>/, using lowercase hyphenated slugs. Keep workspace-wide files out of the PR.'
-          : 'Put Solution files beneath one unit declared in delivery/units.json.');
+      reject(`No delivery route owns ${JSON.stringify(path)}.`, routeCorrection(owningUnit(path, true)));
     }
   }
   if (delivery.length && units.size) {
@@ -199,9 +212,10 @@ function readDigest(digest, entry, unit, tolerant = false) {
   const blob = entry.split(' ')[2];
   let contents;
   try {
-    const options = { maxBuffer: digestLimit, stdio: ['ignore', 'pipe', 'ignore'] };
+    const limit = tolerant ? gitOptions.maxBuffer : digestLimit;
+    const options = { maxBuffer: limit, stdio: ['ignore', 'pipe', 'ignore'] };
     const size = Number(execFileSync('git', ['cat-file', '-s', blob], options).toString().trim());
-    if (size > digestLimit) return { error: 'it exceeds 1 MiB' };
+    if (size > limit) return { error: tolerant ? 'it exceeds 16 MiB' : 'it exceeds 1 MiB' };
     const bytes = execFileSync('git', ['cat-file', 'blob', blob], options);
     if (tolerant) {
       // UTF-16 records start with ASCII hash digits, even when the BOM is missing.
@@ -209,7 +223,16 @@ function readDigest(digest, entry, unit, tolerant = false) {
         ? 'utf-16le'
         : (bytes[0] === 0xfe && bytes[1] === 0xff) || (bytes[0] === 0 && bytes[2] === 0)
           ? 'utf-16be' : 'utf-8';
-      contents = new TextDecoder(encoding).decode(bytes);
+      if (encoding === 'utf-8') {
+        try {
+          contents = pathDecoder.decode(bytes).replace(/^\ufeff/, '');
+        } catch {
+          const bomLength = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf ? 3 : 0;
+          contents = bytes.toString('latin1', bomLength);
+        }
+      } else {
+        contents = new TextDecoder(encoding).decode(bytes);
+      }
     } else {
       contents = pathDecoder.decode(bytes);
     }
@@ -279,7 +302,7 @@ function mayRemoveDigest(digest, files, unit) {
 
 function unreadableDigest(unit, digest, error) {
   reject(`Preservation rules protect ${unit}/, but digest ${JSON.stringify(digest)} is unreadable: ${error}.`,
-    digestRepair(unit));
+    'Keep existing protections intact.');
 }
 
 function preservationAt(files, unit, recover) {
@@ -309,7 +332,11 @@ function rejectPreservation(path) {
 }
 
 function recoverDigest(digest, base, unit) {
-  return readDigest(digest, base.get(digest), unit, true).records ?? [];
+  const entry = base.get(digest);
+  if (!isRegularFile(entry)) return [];
+  const { records, error } = readDigest(digest, entry, unit, true);
+  if (error) reject(`Cannot recover ${JSON.stringify(digest)}: ${error}.`, 'Keep the digest unchanged.');
+  return records;
 }
 
 function checkDigestRepair(digest, base, candidate, unit, recovered) {
@@ -319,7 +346,11 @@ function checkDigestRepair(digest, base, candidate, unit, recovered) {
   const retained = new Set(replacement.map(({ resolved }) => resolved));
   for (const { resolved } of recovered) {
     const path = resolved.replace(/\/$/, '');
-    if ((base.has(path) || candidate.has(path)) && !retained.has(path)) {
+    if (!isRegularFile(base.get(path)) && !isRegularFile(candidate.get(path))) {
+      reject(`Repair of ${JSON.stringify(digest)} lists a missing or non-regular file ${JSON.stringify(path)}.`,
+        'Keep the digest unchanged while the entry is unresolved.');
+    }
+    if (!retained.has(path)) {
       reject(`Repair of ${JSON.stringify(digest)} drops ${JSON.stringify(path)}.`, digestRepair(unit));
     }
   }
@@ -349,14 +380,11 @@ function checkCaseCollisions(paths, candidate) {
   }
 }
 
-function checkPreservation(paths, { baseFiles: base, merge, mergeFiles }, folder, allowRepair = false) {
-  checkCaseCollisions(paths, merge);
+function digestRepairs(paths, { baseFiles: base, mergeFiles }, folder) {
   const repairs = new Set();
-  if (allowRepair) {
-    for (const [digest, entry] of base) {
-      if (isUnitDigest(digest, folder) && entry !== mergeFiles.get(digest) && readDigest(digest, entry, folder).error) {
-        repairs.add(digest);
-      }
+  for (const [digest, entry] of base) {
+    if (isUnitDigest(digest, folder) && entry !== mergeFiles.get(digest) && readDigest(digest, entry, folder).error) {
+      repairs.add(digest);
     }
   }
   // Git reports a directory deletion as deletions of its contents.
@@ -364,6 +392,16 @@ function checkPreservation(paths, { baseFiles: base, merge, mergeFiles }, folder
     !mergeFiles.get(digest)?.startsWith('040000 '));
   if (repairs.size && paths.every(path => repairs.has(path) ||
       (!mergeFiles.has(path) && directoryRepairs.some(digest => path.startsWith(`${digest}/`))))) {
+    return repairs;
+  }
+  return null;
+}
+
+function checkPreservation(paths, route, folder, allowRepair = false) {
+  const { baseFiles: base, merge, mergeFiles } = route;
+  checkCaseCollisions(paths, merge);
+  const repairs = allowRepair && digestRepairs(paths, route, folder);
+  if (repairs) {
     for (const digest of repairs) {
       checkDigestRepair(digest, base, mergeFiles, folder, recoverDigest(digest, base, folder));
     }
@@ -459,12 +497,17 @@ function checkRoute(scope, { from, to, baseSha, sameRepository, number, defaultB
   const { folder, name, isPlay, pattern } = scope;
   if (to === defaultBranch) {
     if (sameRepository && collectorFolder(from) === folder) return 'Opening';
+    if (!from.startsWith('repertoire/') && unitLength(folder.split('/'))) {
+      reject(`Opening for ${folder} requires a same-repository Rehearsal.`, routeCorrection(folder));
+    }
     reject(`Opening for ${folder} requires a same-repository ${pattern} collector.`,
       `Rehearse the change into a ${pattern} collector, then open its PR to ${defaultBranch}.`);
   }
 
   if (collectorFolder(to) !== folder) {
-    reject(`A change for ${folder} cannot rehearse into ${JSON.stringify(to)}.`, `Retarget the PR to a ${pattern} collector.`);
+    const correction = !to.startsWith('repertoire/') && unitLength(folder.split('/'))
+      ? routeCorrection(folder) : `Retarget the PR to a ${pattern} collector.`;
+    reject(`A change for ${folder} cannot rehearse into ${JSON.stringify(to)}.`, correction);
   }
   if (from === defaultBranch || from.startsWith('repertoire/') || from.startsWith('rigging/')) {
     reject('Rehearsal requires a Workshop or hotfix/* branch.', `Move the Solution change onto a working branch and target ${to}.`);
@@ -484,15 +527,16 @@ function checkRoute(scope, { from, to, baseSha, sameRepository, number, defaultB
 
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, defaultBranch, sameRepository } = route;
+  const isRepair = folder => digestRepairs(paths, route, folder);
   let target;
   let name;
   if (to === defaultBranch && from.startsWith('rehearsal/') && sameRepository) {
-    target = newBranch(from);
+    target = newBranch(from, isRepair);
     name = 'Opening';
   } else if (to.startsWith('rehearsal/') && to !== defaultBranch && from !== defaultBranch) {
-    target = newBranch(to);
+    target = newBranch(to, isRepair);
     if (from.startsWith('workshop/')) {
-      const source = newBranch(from);
+      const source = newBranch(from, isRepair);
       if (source.folder === target.folder && source.commission === target.commission) {
         if (source.topic.startsWith('sync-')) {
           const sync = syncRoute(route, paths, target.folder, source.topic);
@@ -501,14 +545,16 @@ function checkNewRoute(route, paths) {
         }
         name = 'Casting';
       }
-    } else if (from.startsWith('hotfix/') && newBranch(from).folder === target.folder) {
+    } else if (from.startsWith('hotfix/') && newBranch(from, isRepair).folder === target.folder) {
       const files = git('ls-tree', '-r', '--name-only', '-z', baseSha, '--', `${target.folder}/`);
       if (!files) reject('Hotfix Casting requires an existing unit.', 'Use a Workshop branch for a new unit.');
       name = 'Hotfix Casting';
     }
   }
   if (!name) {
-    reject('The branch names do not form a delivery route.', 'Target a matching Rehearsal for Casting or the default branch for Opening.');
+    const scope = scopeBetween(paths, true);
+    reject('The branch names do not form a delivery route.',
+      scope ? routeCorrection(scope.folder) : 'Target a matching Rehearsal for Casting or the default branch for Opening.');
   }
   if (scopeBetween(paths, false)?.folder !== target.folder) {
     reject(`The changed paths do not belong to ${target.folder}.`, 'Submit only changes owned by the branch unit.');
@@ -535,7 +581,18 @@ function check(event, merge) {
     sameRepository: Number.isInteger(base.repo?.id) && head.repo?.id === base.repo.id,
     number: event.number, defaultBranch, merge, baseFiles: filesAt(base.sha), mergeFiles: filesAt(merge),
   };
-  return judgeRoute(route, changedPaths(base.sha, merge));
+  const paths = changedPaths(base.sha, merge);
+  if (paths.includes('delivery/units.json')) validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
+  return judgeRoute(route, paths);
+}
+
+function validateProposedRegistry(entry) {
+  try {
+    if (!isRegularFile(entry)) throw new Error('It must be a regular file.');
+    parseRegistry(git('cat-file', 'blob', entry.split(' ')[2]));
+  } catch (error) {
+    reject(`Invalid proposed delivery/units.json. ${error.message}`, 'Use the collections and depths supported by the base checker.');
+  }
 }
 
 function judgeRoute(route, paths) {
@@ -543,7 +600,9 @@ function judgeRoute(route, paths) {
   const oldTarget = route.to !== defaultBranch && route.to.startsWith('repertoire/');
   const newSource = /^(workshop|rehearsal)\//.test(route.from);
   if (oldTarget && newSource) {
-    reject('Transitional collectors cannot accept new-form branches.', 'Use matching branch forms.');
+    const scope = scopeBetween(paths, true);
+    reject('Transitional collectors cannot accept new-form branches.',
+      scope ? routeCorrection(scope.folder) : 'Move Delivery changes through Rigging.');
   }
   if (newSource || (route.to !== defaultBranch && route.to.startsWith('rehearsal/'))) {
     return checkNewRoute(route, paths);
@@ -554,10 +613,13 @@ function judgeRoute(route, paths) {
     return Object.hasOwn(registry.tree, collection) && collection !== 'plays' &&
       (collection !== 'playmaking' || Object.hasOwn(registry.tree.playmaking, group));
   });
-  const sync = oldTarget && syncRoute(route, paths, collectorFolder(route.to, newPath ? newFormCorrection : undefined));
+  const correction = newPath && routeCorrection(owningUnit(newPath));
+  const sync = oldTarget && syncRoute(route, paths, collectorFolder(route.to, correction || undefined));
   if (sync) return sync;
   if (newPath) {
-    reject(`Transitional collectors do not own ${JSON.stringify(newPath)}.`, newFormCorrection);
+    const unit = owningUnit(newPath);
+    reject(unit ? `Transitional collectors do not own ${JSON.stringify(newPath)}.` :
+      `No unit owns ${JSON.stringify(newPath)}.`, correction);
   }
   const scope = scopeBetween(paths, true);
   const name = checkRoute(scope, route);
@@ -587,7 +649,16 @@ function advise(remote, ref, head) {
   const trackedTip = branch => branch && git('for-each-ref', '--format=%(objectname) %(refname)', `${trackingPrefix}${branch}`)
     .split('\n').find(line => line.endsWith(` ${trackingPrefix}${branch}`))?.split(' ')[0];
   const judgeAdvice = (to, baseSha = trackedTip(to) ?? defaultTip) => {
-    const merge = isAncestor(baseSha, head) ? head : git('merge-tree', '--write-tree', baseSha, head).trim();
+    let merge = head;
+    if (!isAncestor(baseSha, head)) {
+      try {
+        merge = execFileSync('git', ['merge-tree', '--write-tree', baseSha, head], {
+          ...gitOptions, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+        }).trim();
+      } catch {
+        throw new Error('Sync the Rehearsal first, or upgrade git.');
+      }
+    }
     return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
       changedPaths(baseSha, merge));
   };
