@@ -29,7 +29,8 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   headModes = {},
   checker = installedChecker,
   existing = [], moved, fork = false, staleEvent = false, missingMerge = false,
-  number = 2, advice = false, collectors = [], adviceDivergence = false, advicePreload = [] }) {
+  number = 2, advice = false, collectors = [], adviceDivergence = false, advicePreload = [],
+  onPassedMerge }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-delivery-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -119,11 +120,15 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   if (defaultBranch) event.repository = { default_branch: defaultBranch };
   if (syncTopic) event.pull_request.head.ref = `${from}/${syncTopic === true ? `sync-${incoming.slice(0, 7)}` : syncTopic}`;
   writeFileSync(eventPath, JSON.stringify(event));
-  return spawnSync(process.execPath, [checker], {
+  const result = spawnSync(process.execPath, [checker], {
     cwd,
     encoding: 'utf8',
     env: { ...process.env, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: missingMerge ? '' : merge },
   });
+  if (result.status === 0 && onPassedMerge) {
+    onPassedMerge(path => git('show', `${merge}:${path}`));
+  }
+  return result;
 }
 
 const allowed = [
@@ -1054,9 +1059,9 @@ test('RV-1 refuses removal when the digest exceeds the recovery cap', t => expec
   ...digestOnly, baseIndexFiles: { [alphaDigest]: digestLine.padEnd(16 * 1024 * 1024 + 1, '\n') },
 }, /Cannot recover.*exceeds 16 MiB/));
 
-test('RV-1 permits an empty replacement when no entries are recovered', t => expectRoute(t, {
+test('RC-3 refuses an empty replacement for an unrecognized line', t => expectRefusal(t, {
   ...digestOnly, baseIndexFiles: { [alphaDigest]: 'malformed' }, headIndexFiles: { [alphaDigest]: '' },
-}, 'Casting'));
+}, /unrecognized digest line/));
 
 for (const [label, unit, key] of [
   ['2a', 'houses/globe', 'globe'],
@@ -1137,3 +1142,159 @@ test('RV-5 accepts a valid proposed registry on a Rigging PR', t => {
     'delivery/units.json': JSON.stringify(next),
   } }, 'Rigging');
 });
+
+const registryPath = 'delivery/units.json';
+const checkerPath = 'delivery/check.mjs';
+const currentRegistry = riggingRegistry.baseFiles[registryPath];
+const currentChecker = readFileSync(installedChecker, 'utf8');
+const withRegistry = edit => {
+  const next = JSON.parse(currentRegistry);
+  edit(next);
+  return JSON.stringify(next);
+};
+const expandedRegistry = withRegistry(next => { next.collections.festivals = 1; });
+const compatibleChecker = currentChecker
+  .replace("'publications', 'playmaking']", "'publications', 'festivals', 'playmaking']")
+  .replace('!hasKeys(tree, collections)', "!hasKeys(tree, collections.filter(name => name !== 'festivals' || Object.hasOwn(tree, name)))")
+  .replace('some(name => tree[name] !==', 'some(name => Object.hasOwn(tree, name) && tree[name] !==');
+
+test('RC-1 1a directs a combined structural change to two Rigging PRs', t => expectRefusal(t, {
+  ...riggingRegistry, baseFiles: { ...riggingRegistry.baseFiles, [checkerPath]: currentChecker },
+  headFiles: { [registryPath]: expandedRegistry, [checkerPath]: compatibleChecker },
+}, /two steps: land a compatible checker.*then land the registry/));
+
+for (const [label, registryChange] of [['1b', { [registryPath]: expandedRegistry }], ['1c', {}]]) {
+  test(`RC-1 ${label} Sync inherits default-branch Delivery unchanged`, t => expectRoute(t, {
+    from: alphaWorkshop, to: alphaRehearsal, syncTopic: true, changes: [],
+    baseFiles: { ...riggingRegistry.baseFiles, [checkerPath]: currentChecker, [alpha]: 'collector' },
+    incomingFiles: { ...registryChange, [checkerPath]: compatibleChecker },
+  }, 'Sync'));
+}
+
+test('RC-1 lands a compatible checker, then the structural registry change', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-upgrade-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const installed = join(cwd, 'check.mjs');
+  let landed;
+  const installMerge = read => {
+    landed = { [checkerPath]: read(checkerPath), [registryPath]: read(registryPath) };
+    writeFileSync(installed, landed[checkerPath]);
+    writeFileSync(join(cwd, 'units.json'), landed[registryPath]);
+  };
+  expectRoute(t, {
+    ...riggingRegistry, baseFiles: { ...riggingRegistry.baseFiles, [checkerPath]: currentChecker },
+    headFiles: { [checkerPath]: compatibleChecker }, onPassedMerge: installMerge,
+  }, 'Rigging');
+  expectRoute(t, {
+    ...riggingRegistry, checker: installed, baseFiles: landed,
+    headFiles: { [registryPath]: expandedRegistry }, onPassedMerge: installMerge,
+  }, 'Rigging');
+  expectRoute(t, {
+    checker: installed, baseFiles: landed, changes: ['festivals/summer/programme.md'],
+    from: 'workshop/festivals/summer/scene/topic', to: 'rehearsal/festivals/summer/scene',
+  }, 'Casting');
+});
+
+const studyFile = 'playmaking/evidence/study/x';
+const studyEdit = {
+  from: 'workshop/playmaking/evidence/study/scene/topic', to: 'rehearsal/playmaking/evidence/study/scene',
+  existing: [studyFile], changes: [studyFile],
+};
+test('RC-2 2a refuses an edit covered by current historical evidence', t =>
+  expectRefusal(t, studyEdit, /Preservation rules protect/));
+
+for (const [label, narrower] of [['drops', []], ['narrows', ['playmaking/evidence/study/**']]]) {
+  test(`RC-2 2b refuses a registry that ${label} a base pattern`, t => expectRefusal(t, {
+    ...riggingRegistry,
+    headFiles: { [registryPath]: withRegistry(next => { next.historicalEvidence.splice(0, 1, ...narrower); }) },
+  }, /drops historical evidence pattern "playmaking\/evidence\/\*\*"/));
+}
+
+test('RC-2 2c a landed addition keeps protecting files under the retained base pattern', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-protections-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const installed = join(cwd, 'check.mjs');
+  copyFileSync(installedChecker, installed);
+  expectRoute(t, {
+    ...riggingRegistry,
+    headFiles: { [registryPath]: withRegistry(next => next.historicalEvidence.push('houses/globe/evidence/**')) },
+    onPassedMerge: read => writeFileSync(join(cwd, 'units.json'), read(registryPath)),
+  }, 'Rigging');
+  expectRefusal(t, {
+    ...studyEdit, checker: installed, baseFiles: { [registryPath]: readFileSync(join(cwd, 'units.json'), 'utf8') },
+  }, /Preservation rules protect/);
+});
+
+const firstDigestLine = digestLine.trimEnd();
+const secondDigestLine = secondLine.trimEnd();
+for (const [label, malformed, replacement] of [
+  ['3a one separator space', `${digestLine}${secondDigestLine.replace('  ', ' ')}\n`, validDigest],
+  ['3b a leading space', `${digestLine} ${secondLine}`, validDigest],
+  ['3c BSD format', `${digestLine}SHA256 (take2.txt) = ${'a'.repeat(64)}\n`, validDigest],
+  ['3d CR-only line endings', `${firstDigestLine}\r${secondDigestLine}\r`, {}],
+  ['mixed text and binary', `${digestLine}\0binary`, {}],
+  ['UTF-16 with leading malformed text', Buffer.from(`invalid\n${digestLine}`, 'utf16le'), {}],
+]) {
+  test(`RC-3 refuses repair with ${label}`, t => expectRefusal(t, {
+    ...bomRepair, baseIndexFiles: { [alphaDigest]: malformed }, headIndexFiles: replacement,
+  }, /unrecognized digest line/));
+}
+
+test('RC-3 permits standalone removal of a wholly binary digest', t => expectRoute(t, {
+  ...digestOnly, baseIndexFiles: { [alphaDigest]: Buffer.from([0, 255, 0, 128, 0]) },
+}, 'Casting'));
+
+test('RC-3 3e permits edits to files never listed in the digest', t => expectRoute(t, {
+  ...casting, baseFiles: twoRecords, baseIndexFiles: validDigest, headIndexFiles: validDigest,
+  changes: [secondRecord],
+}, 'Casting'));
+
+const damagedCrossUnit = {
+  ...digestOnly, baseFiles: { ...twoRecords, [beta]: 'other unit' },
+  baseIndexFiles: { [alphaDigest]: `\ufeff${digestLine}${crossUnitDigest[alphaDigest]}` },
+};
+test('RC-4 4a repairs a damaged digest by retaining only its in-unit entry', t => expectRoute(t, {
+  ...damagedCrossUnit, headIndexFiles: validDigest,
+}, 'Casting'));
+test('RC-4 4b refuses a repair that retains an out-of-unit entry', t => expectRefusal(t, {
+  ...damagedCrossUnit, headIndexFiles: { [alphaDigest]: digestLine + crossUnitDigest[alphaDigest] },
+}, /outside plays\/alpha\//));
+test('RC-4 4c refuses an unrelated edit in a unit with a damaged digest', t => expectRefusal(t, {
+  ...damagedCrossUnit, changes: [secondRecord], headIndexFiles: damagedCrossUnit.baseIndexFiles,
+}, baseDigestUnreadable));
+
+for (const [label, edit] of [
+  ['deeper plays', next => { next.collections.plays = 2; }],
+  ['shallower performances', next => { next.collections.performances = 1; }],
+  ['an extra Playmaking group', next => { next.collections.playmaking.opera = 0; }],
+  ['an extra top-level key', next => { next.owners = {}; }],
+  ['no evidence patterns', next => { next.historicalEvidence = []; }],
+]) {
+  test(`RC registry refuses ${label}`, t => expectRefusal(t, {
+    ...riggingRegistry, headFiles: { [registryPath]: withRegistry(edit) },
+  }, /Invalid proposed delivery\/units\.json/));
+}
+
+for (const [label, fixture] of [
+  ['deletion', { removed: [registryPath] }],
+  ['a symlink', { headModes: { [registryPath]: '120000' } }],
+  ['a directory', { removed: [registryPath], headFiles: { [`${registryPath}/x`]: 'x' } }],
+]) {
+  test(`RC registry refuses replacement with ${label}`, t => expectRefusal(t, {
+    ...riggingRegistry, ...fixture,
+  }, /Invalid proposed delivery\/units\.json.*regular file/));
+}
+
+for (const [label, content, replacement] of [
+  ['Latin-1 with a BOM', Buffer.from(`\xef\xbb\xbf${digestLine}${secondLine}`, 'latin1'), validDigest],
+  ['mixed UTF-8 and Latin-1', Buffer.concat([
+    Buffer.from(digestLine.replace('take1.txt', '\u00e9')), Buffer.from(secondLine.replace('take2.txt', '\u00e8'), 'latin1'),
+  ]), validDigest],
+  ['16 MiB', (digestLine + secondLine).padEnd(16 * 1024 * 1024, '\n'), validDigest],
+  ['16 MiB plus one byte', (digestLine + secondLine).padEnd(16 * 1024 * 1024 + 1, '\n'), {}],
+  ['UTF-16 with no BOM', Buffer.from(digestLine + secondLine, 'utf16le'), validDigest],
+]) {
+  test(`RC recovery refuses to discard protected entries from ${label}`, t => expectRefusal(t, {
+    ...bomRepair, baseIndexFiles: { [alphaDigest]: content }, headIndexFiles: replacement,
+  }, /drops|missing or non-regular file|exceeds 16 MiB/));
+}

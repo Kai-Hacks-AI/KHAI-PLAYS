@@ -65,6 +65,7 @@ function parseRegistry(contents) {
   }
   return {
     tree,
+    evidencePatterns: evidence,
     evidence: evidence.map(pattern => {
       const prefix = pattern.split('/').slice(0, -1).map(part => part === '*' ? '[^/]+' : part).join('/');
       return new RegExp(`^${prefix}/`);
@@ -218,10 +219,13 @@ function readDigest(digest, entry, unit, tolerant = false) {
     if (size > limit) return { error: tolerant ? 'it exceeds 16 MiB' : 'it exceeds 1 MiB' };
     const bytes = execFileSync('git', ['cat-file', 'blob', blob], options);
     if (tolerant) {
-      // UTF-16 records start with ASCII hash digits, even when the BOM is missing.
-      const encoding = (bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[1] === 0 && bytes[3] === 0)
+      // UTF-16 records start with ASCII hash digits or a backslash, even without a BOM.
+      const recordStart = byte => byte !== undefined && /[a-fA-F0-9\\]/.test(String.fromCharCode(byte));
+      const encoding = (bytes[0] === 0xff && bytes[1] === 0xfe) ||
+        (recordStart(bytes[0]) && bytes[1] === 0 && recordStart(bytes[2]) && bytes[3] === 0)
         ? 'utf-16le'
-        : (bytes[0] === 0xfe && bytes[1] === 0xff) || (bytes[0] === 0 && bytes[2] === 0)
+        : (bytes[0] === 0xfe && bytes[1] === 0xff) ||
+          (bytes[0] === 0 && recordStart(bytes[1]) && bytes[2] === 0 && recordStart(bytes[3]))
           ? 'utf-16be' : 'utf-8';
       if (encoding === 'utf-8') {
         try {
@@ -244,19 +248,24 @@ function readDigest(digest, entry, unit, tolerant = false) {
 
   const records = [];
   let outside;
-  for (const line of contents.split(/\r?\n/)) {
+  const lines = contents.split(/\r?\n/);
+  // Mixed text and binary data may still contain protected records.
+  if (tolerant && contents.includes('\0') &&
+      lines.every(line => !line || (line.includes('\0') && !/[a-f0-9]{64}|SHA256/i.test(line.replaceAll('\0', ''))))) {
+    return { records };
+  }
+  for (const line of lines) {
     if (!line) continue;
     // GNU sha256sum prefixes escaped records with a backslash.
     const record = digestRecord.exec(line);
     if (!record || line.includes('\0') || (record[1] && !escapedDigestPath.test(record[2]))) {
-      if (tolerant) continue;
-      return { error: formatError };
+      return { error: tolerant ? 'it contains an unrecognized digest line' : formatError };
     }
     const path = record[1] ? record[2].replace(/\\([\\nr])/g, (_, char) =>
       ({ '\\': '\\', n: '\n', r: '\r' })[char]) : record[2];
     const resolved = posix.isAbsolute(path) ? posix.normalize(path) : posix.join(posix.dirname(digest), path);
     const inUnit = !posix.isAbsolute(path) && resolved.startsWith(`${unit}/`);
-    if (inUnit || tolerant) records.push({ path, resolved });
+    if (inUnit) records.push({ path, resolved });
     if (!inUnit) outside ??= path;
   }
   return { records, outside };
@@ -582,16 +591,22 @@ function check(event, merge) {
     number: event.number, defaultBranch, merge, baseFiles: filesAt(base.sha), mergeFiles: filesAt(merge),
   };
   const paths = changedPaths(base.sha, merge);
-  if (paths.includes('delivery/units.json')) validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
   return judgeRoute(route, paths);
 }
 
 function validateProposedRegistry(entry) {
+  let proposed;
   try {
     if (!isRegularFile(entry)) throw new Error('It must be a regular file.');
-    parseRegistry(git('cat-file', 'blob', entry.split(' ')[2]));
+    proposed = parseRegistry(git('cat-file', 'blob', entry.split(' ')[2]));
   } catch (error) {
-    reject(`Invalid proposed delivery/units.json. ${error.message}`, 'Use the collections and depths supported by the base checker.');
+    reject(`Invalid proposed delivery/units.json. ${error.message}`,
+      'Use the collections and depths supported by the base checker. For a structural change, use two steps: land a compatible checker through Rigging first, then land the registry through Rigging.');
+  }
+  const missing = registry.evidencePatterns.find(pattern => !proposed.evidencePatterns.includes(pattern));
+  if (missing !== undefined) {
+    reject(`Invalid proposed delivery/units.json. It drops historical evidence pattern ${JSON.stringify(missing)}.`,
+      'Keep every base pattern and add new patterns as needed.');
   }
 }
 
@@ -623,6 +638,9 @@ function judgeRoute(route, paths) {
   }
   const scope = scopeBetween(paths, true);
   const name = checkRoute(scope, route);
+  if (name === 'Rigging' && paths.some(path => path === 'delivery/units.json' || path.startsWith('delivery/units.json/'))) {
+    validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
+  }
   if (scope) {
     const allowRepair = !unitLength(scope.folder.split('/')) && (name === 'Rehearsal' || name === 'Opening');
     checkPreservation(paths, route, scope.folder, allowRepair);
