@@ -2,7 +2,7 @@
 // compares them with GitHub (`diff`) and can create a missing one (`install <name>`). It never updates or
 // deletes a live ruleset: changing or removing protection stays a deliberate Owner action in GitHub settings.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const dir = new URL('./rulesets/', import.meta.url);
@@ -16,11 +16,23 @@ export const targets = {
   'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
 };
 
+// Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
+// targets, merge methods, rules, checks, bypass actors), so order never decides MATCH or DIFFERS.
+export function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+  return value;
+}
+
+// do_not_enforce_on_create per ruleset: the default branch always enforces the check; a rehearsal collector
+// is created before its first PR exists, so its creation is not held to the check.
+export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true };
+
 // Every protection an approved ruleset must carry. Returns the list of violations (empty when compliant).
 export function policyErrors(ruleset) {
   const errors = [];
   const rule = type => (ruleset.rules ?? []).find(entry => entry.type === type);
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
   if (!(ruleset.name in targets)) errors.push(`unknown ruleset ${ruleset.name}`);
   if (!same(ruleset.conditions?.ref_name?.include, targets[ruleset.name])) errors.push('include target differs from the approved target');
   if (!same(ruleset.conditions?.ref_name?.exclude, [])) errors.push('exclusions must be empty');
@@ -33,8 +45,10 @@ export function policyErrors(ruleset) {
   if (pr.dismiss_stale_reviews_on_push !== true) errors.push('stale approvals must be dismissed');
   if (pr.require_code_owner_review !== true) errors.push('code-owner review required');
   if (pr.require_last_push_approval !== true) errors.push('last-push approval required');
+  if (pr.require_extra_approval_for_unattributed_changes !== true) errors.push('unattributed changes need an extra approval');
   const checks = rule('required_status_checks')?.parameters ?? {};
   if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
+  if (checks.do_not_enforce_on_create !== enforceOnCreate[ruleset.name]) errors.push('do_not_enforce_on_create differs from the approved value');
   if (!same(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }])) errors.push('required check must be Delivery route from GitHub Actions');
   if (ruleset.name === 'opening' && !rule('deletion')) errors.push('the default branch must be protected from deletion');
   return errors;
@@ -49,9 +63,8 @@ export const knownLegacy = [
 // Reduce a ruleset (file or API response) to the fields that define protection.
 export function normalize(ruleset) {
   const out = Object.fromEntries(kept.map(key => [key, ruleset[key]]));
-  out.rules = (ruleset.rules ?? []).map(({ type, parameters }) => (parameters === undefined ? { type } : { type, parameters }))
-    .sort((a, b) => a.type.localeCompare(b.type));
-  return out;
+  out.rules = (ruleset.rules ?? []).map(({ type, parameters }) => (parameters === undefined ? { type } : { type, parameters }));
+  return canonical(out);
 }
 
 export function same(a, b) {
@@ -105,26 +118,52 @@ function gh(args, input) {
   return JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com', ...args], { encoding: 'utf8', input }));
 }
 
-function live() {
-  return gh([`repos/${repo}/rulesets`]).map(({ id }) => gh([`repos/${repo}/rulesets/${id}`]));
+// The complete set of live rulesets: every page is read until a short page, so uniqueness and drift are
+// always judged on the whole set.
+export function live(call = gh, perPage = 100) {
+  const list = [];
+  for (let page = 1; ; page += 1) {
+    const batch = call([`repos/${repo}/rulesets?per_page=${perPage}&page=${page}`]);
+    if (!Array.isArray(batch)) throw new Error('unexpected ruleset list response');
+    list.push(...batch);
+    if (batch.length < perPage) break;
+  }
+  return list.map(({ id }) => call([`repos/${repo}/rulesets/${id}`]));
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+// Every approved file must itself satisfy the policy before it is compared or installed, so a stale or
+// edited checkout can never install, or report MATCH for, weakened protection.
+export function checkedApproved(files = approved()) {
+  const bad = files.map(file => [file.name, policyErrors(file)]).filter(([, errors]) => errors.length);
+  if (bad.length) throw new Error(`approved files violate policy: ${bad.map(([n, e]) => `${n}: ${e.join('; ')}`).join(' | ')}`);
+  return files;
+}
+
+// Create one approved ruleset; never updates or deletes. Throws unless the read-back is identical.
+export function install(name, { files = approved(), current, call = gh } = {}) {
+  const file = checkedApproved(files).find(ruleset => ruleset.name === name);
+  if (!file) throw new Error(`No approved ruleset named ${name} in delivery/rulesets/.`);
+  if (current.some(ruleset => ruleset.name === name)) throw new Error(`Ruleset ${name} already exists; installation only creates.`);
+  const created = call(['--method', 'POST', `repos/${repo}/rulesets`, '--input', '-'], JSON.stringify(file));
+  const readBack = call([`repos/${repo}/rulesets/${created.id}`]);
+  if (!same(readBack, file)) throw new Error(`Ruleset ${name} (${created.id}) was created but differs from the approved file.`);
+  return created.id;
+}
+
+const entry = (() => { try { return realpathSync(process.argv[1] ?? ''); } catch { return ''; } })();
+
+if (entry && pathToFileURL(realpathSync(new URL(import.meta.url))).href === pathToFileURL(entry).href) {
   const [command, name] = process.argv.slice(2);
   try {
+    if (!(command === 'diff' || (command === 'install' && name))) throw new Error('Usage: node delivery/rulesets.mjs diff | install <name>');
     const current = live();
     if (command === 'diff') {
-      const { lines, drift } = classify(current);
+      const { lines, drift } = classify(current, checkedApproved());
       for (const line of lines) console.log(line);
       process.exitCode = drift ? 1 : 0;
     } else if (command === 'install' && name) {
-      const file = approved().find(ruleset => ruleset.name === name);
-      if (!file) throw new Error(`No approved ruleset named ${name} in delivery/rulesets/.`);
-      if (current.some(ruleset => ruleset.name === name)) throw new Error(`Ruleset ${name} already exists; installation only creates.`);
-      const created = gh(['--method', 'POST', `repos/${repo}/rulesets`, '--input', '-'], JSON.stringify(file));
-      const readBack = gh([`repos/${repo}/rulesets/${created.id}`]);
-      if (!same(readBack, file)) throw new Error(`Ruleset ${name} (${created.id}) was created but differs from the approved file.`);
-      console.log(`INSTALLED ${name} (${created.id}); read back identical to delivery/rulesets/${name}.json.`);
+      const id = install(name, { current });
+      console.log(`INSTALLED ${name} (${id}); read back identical to delivery/rulesets/${name}.json.`);
     } else {
       throw new Error('Usage: node delivery/rulesets.mjs diff | install <name>');
     }

@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { approved, classify, knownLegacy, normalize, policyErrors, same, targets } from './rulesets.mjs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { approved, canonical, checkedApproved, classify, install, knownLegacy, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
 
 const files = approved();
 const byName = Object.fromEntries(files.map(file => [file.name, file]));
@@ -123,4 +128,108 @@ test('diff: a second ruleset named like the known legacy one fails closed', () =
   const { drift, lines } = classify([...live(), legacy, twin], files);
   assert.equal(drift, true);
   assert.ok(lines.some(line => line.startsWith('DUPLICATE repertoire')));
+});
+
+// Review #245: every policy clause has a test that fails if the clause disappears.
+const mutations = {
+  'force pushes allowed': r => { r.rules = r.rules.filter(x => x.type !== 'non_fast_forward'); },
+  'no approvals': r => { rule(r, 'pull_request').parameters.required_approving_review_count = 0; },
+  'stale approvals kept': r => { rule(r, 'pull_request').parameters.dismiss_stale_reviews_on_push = false; },
+  'no code-owner review': r => { rule(r, 'pull_request').parameters.require_code_owner_review = false; },
+  'no last-push approval': r => { rule(r, 'pull_request').parameters.require_last_push_approval = false; },
+  'unattributed changes unapproved': r => { rule(r, 'pull_request').parameters.require_extra_approval_for_unattributed_changes = false; },
+  'branches not up to date': r => { rule(r, 'required_status_checks').parameters.strict_required_status_checks_policy = false; },
+  'enforce-on-create flipped': r => { const c = rule(r, 'required_status_checks').parameters; c.do_not_enforce_on_create = !c.do_not_enforce_on_create; },
+  'other required check': r => { rule(r, 'required_status_checks').parameters.required_status_checks = [{ context: 'Delivery route' }]; },
+  'no pull request rule': r => { r.rules = r.rules.filter(x => x.type !== 'pull_request'); },
+  'target tag': r => { r.target = 'tag'; },
+  'evaluate only': r => { r.enforcement = 'evaluate'; },
+  'bypass actor': r => { r.bypass_actors = [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }]; },
+  'extra include': r => { r.conditions.ref_name.include.push('refs/heads/x'); },
+  'an exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
+};
+for (const ruleset of files) for (const [what, mutate] of Object.entries(mutations)) {
+  test(`policy: ${ruleset.name} with ${what} is refused`, () => {
+    const copy = structuredClone(ruleset); mutate(copy);
+    assert.ok(policyErrors(copy).length > 0);
+    assert.ok(!same(copy, ruleset));
+  });
+}
+
+test('policy: opening without deletion protection is refused', () => {
+  const copy = structuredClone(byName.opening); copy.rules = copy.rules.filter(x => x.type !== 'deletion');
+  assert.ok(policyErrors(copy).length > 0);
+});
+
+test('compare: order of arrays and keys never decides', () => {
+  const copy = structuredClone(byName.opening);
+  rule(copy, 'pull_request').parameters.allowed_merge_methods.reverse();
+  const reordered = Object.fromEntries(Object.entries(copy).reverse());
+  assert.ok(same(reordered, byName.opening));
+  assert.deepEqual(canonical({ b: [2, 1], a: 1 }), { a: 1, b: [1, 2] });
+});
+
+test('diff: a MISSING approved ruleset is drift', () => {
+  const { drift, lines } = classify(live().filter(r => r.name !== 'opening'), files);
+  assert.equal(drift, true);
+  assert.ok(lines.includes('MISSING opening'));
+});
+
+const stub = rulesets => { const calls = []; return { calls, call: (args, input) => {
+  calls.push(args);
+  const [path, query] = args.find(a => a.startsWith('repos/')).split('?');
+  if (args.includes('POST')) return { id: 9000, ...JSON.parse(input) };
+  const id = /rulesets\/(\d+)$/.exec(path);
+  if (id) return rulesets.find(r => r.id === +id[1]) ?? rulesets.created;
+  const q = new URLSearchParams(query), n = +q.get('per_page'), p = +q.get('page');
+  return rulesets.slice((p - 1) * n, p * n);
+} }; };
+
+for (const count of [3, 100, 101, 250]) {
+  test(`live: reads all ${count} rulesets across pages`, () => {
+    const all = Array.from({ length: count }, (_, i) => ({ id: i + 1, name: `r${i}`, enforcement: 'disabled' }));
+    assert.equal(listLive(stub(all).call).length, count);
+  });
+}
+
+test('install: refuses an existing name and sends no request', () => {
+  const s = stub([]);
+  assert.throws(() => install('rehearsal-v2', { files, current: live(), call: s.call }), /already exists/);
+  assert.equal(s.calls.length, 0);
+});
+
+test('install: refuses a policy-violating approved file and sends no request', () => {
+  const weak = structuredClone(files); weak.find(r => r.name === 'rehearsal-v2').bypass_actors = [{ actor_id: 5 }];
+  const s = stub([]);
+  assert.throws(() => install('rehearsal-v2', { files: weak, current: [], call: s.call }), /violate policy/);
+  assert.equal(s.calls.length, 0);
+});
+
+test('install: creates once with POST and succeeds on an identical read-back', () => {
+  const s = stub([]); s.call.created = null;
+  const rulesets = []; const st = stub(rulesets);
+  rulesets.created = { id: 9000, ...byName['rehearsal-v2'] };
+  assert.equal(install('rehearsal-v2', { files, current: [], call: st.call }), 9000);
+  assert.deepEqual(st.calls.map(a => a.includes('POST') ? 'POST' : 'GET'), ['POST', 'GET']);
+});
+
+test('install: a differing read-back fails', () => {
+  const rulesets = []; const st = stub(rulesets);
+  rulesets.created = { ...structuredClone(byName['rehearsal-v2']), id: 9000, enforcement: 'evaluate' };
+  assert.throws(() => install('rehearsal-v2', { files, current: [], call: st.call }), /differs/);
+});
+
+test('checkedApproved: diff refuses to compare against weakened approved files', () => {
+  const weak = structuredClone(files); weak[0].enforcement = 'disabled';
+  assert.throws(() => checkedApproved(weak), /violate policy/);
+});
+
+test('cli: run through a symlinked path it still runs (usage error, exit 2)', t => {
+  const tmp = mkdtempSync(join(tmpdir(), 'rulesets-link-'));
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+  try { symlinkSync(repoRoot, join(tmp, 'link'), 'junction'); } catch { t.skip('symlinks unavailable'); return; }
+  const r = spawnSync(process.execPath, [join(tmp, 'link', 'delivery', 'rulesets.mjs')], { encoding: 'utf8' });
+  rmSync(tmp, { recursive: true, force: true });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Usage/);
 });
