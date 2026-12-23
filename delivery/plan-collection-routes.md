@@ -130,6 +130,15 @@ The four empty groups R1 registered (`playmaking/skills`, `evidence`, `foundatio
 
 **Historical material is classified by purpose.** C1–C5 are evaluation work, not accepted standalone works. Material is classified by its originating commission or evaluation, intent, acceptance status and provenance, not by its location or file shape. No evaluation artefact is promoted, duplicated, discarded or relabelled as accepted content without separate authority. Any contradiction found in the record goes to the Owner for decision. Frozen evidence stays byte for byte.
 
+**The Plays in `plays/` are evaluation work.** Amended (#260, Owner's answer relayed by Preview Panel, comment 8009099301): "the plays are not legit, they should be part of the skills learning curve. so evaluation / rehearsal, depending how skills are organized".
+- **Room Tone** (`plays/room-tone/`) and **The Last Turn** (`plays/the-last-turn/`) move, each as a whole, to `playmaking/opera/evaluation/room-tone/` and `playmaking/opera/evaluation/the-last-turn/`.
+  - They go to `evaluation/`, not `rehearsals/`: `rehearsals/` is closed to additions and has no unit, and a study may target several Skills or the Company.
+  - On arrival, each is a **historical study**: closed, and byte-frozen by the `playmaking/opera/evaluation/**` pattern.
+  - Any later real work built on one starts as a new, authorized commission.
+- The move uses one relocation manifest per Play (§4). It therefore comes after R2 (§8).
+- **The Last Tölt is out of scope.** No work on it is authorized, and whether it is included is a question for the Owner. It stays in `plays/` until then.
+- `plays/` stays a collection, ready for future real commissions.
+
 ### 3.2 Commission registrations
 > Amended (#260): new. It answers the Intendant's review of v3 and defines the six points the Owner required on v4. Round 2 fills them in from the Impresario's resolutions on Q1–Q9.
 
@@ -299,7 +308,7 @@ The scope of a Rehearsal never comes from its own diff. It comes from a **regist
 - **Stale baselines are refused.** At every Casting, Sync and Opening of a relocation Rehearsal, the checker compares each `from` path, edit target and consumer between `baseline` and the current Repertoire. If any blob differs, the route is **refused** as `stale baseline`, and a new manifest at a new baseline is required. **At a Sync**, the Sync head must equal the incoming Repertoire commit everywhere outside the unit and the manifest's paths. At the manifest's paths, the incoming commit must equal the manifest's `baseline`; otherwise the Sync is refused as a stale baseline.
 - **Byte identity.**
   - Moved blobs must be identical, except in listed edit files.
-  - Raw Performance records and historical evidence may never be edit targets.
+  - Raw Performance records and historical evidence may never be edit targets. The class is judged at the **source**. A file that is not evidence at its source may carry the manifest's declared prefix edits even when its destination is an evidence class. This happens, for example, when a Play moves into `evaluation/`. From then on, it is frozen.
   - Where a `raw-sha256.txt` exists, the digests are recomputed and must match after the move.
   - The no-rename diff must equal the moves plus the edits exactly.
 - **Single use.** All `from` paths must exist and all `to` paths must be absent. The manifest stays as the record and cannot be replayed.
@@ -392,6 +401,7 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
 10. **R2:** both manifest kinds, relocation and transition (§4), and the helper scripts. The relocation controls are already prepared.
 11. **The Sourcebook transition** (§4). Until it lands, the Sourcebook guide cannot change, because its three copies sit in three units (#269). If #215 (step 9) needs a change to the guide, the transition moves ahead of #215. The Impresario checks this when #215 is registered.
 12. **The `dist` build** for OPERA (§3.1). No publication.
+12a. **Plays to evaluation** (§3.1): Room Tone, then The Last Turn, each by its own relocation manifest, Rigging PR and Owner review. The Last Turn's prefix edits (its links to Commons and `foundations/`) are declared in its manifest.
 13. **Metadata Rehearsals:** naming, provenance and `language:`.
 
 PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, relocations of Commons, Clime and OPERA's architecture and evidence) are withdrawn. LORE coverage of `patterns/` is Dramaturg Skill work after step B. It is not a delivery step.
@@ -421,7 +431,7 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
   - a transition reverts through a reverse manifest, with its own approval.
 
 ## 10. Owner decisions
-> Amended (#260): items 0–6 are as approved with PLAN v2, read with this amendment. Item 6 lapses. Items 7–9 are new.
+> Amended (#260): items 0–6 are as approved with PLAN v2, read with this amendment. Item 6 is answered below. Items 7–9 are new.
 
 0. R0, the workflow hardening, as its own Rigging step ahead of everything else.
 1. The vocabulary and route names in §1, including `rehearsal/` for integration branches.
@@ -434,4 +444,4 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
 8. The three former `OPEN:` points, decided by the Owner on #267 and recorded in §3.1, §3.2.3 and §3.2.5.
 9. In item 4, "after R1b" now reads "after C".
 
-**Item 6 lapses.** C1–C5 are evaluation work, and no relocation is planned. The Last Tölt is excluded from this PLAN.
+**Item 6 is answered:** Room Tone and The Last Turn move into OPERA's `evaluation/` (§3.1, §8 step 12a). The Last Tölt is excluded from this PLAN, and its inclusion is the Owner's question.
