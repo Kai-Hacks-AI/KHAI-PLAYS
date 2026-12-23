@@ -9,5 +9,5 @@ has: [delivery/I1]
 
 # restore Folders
 
-If an out-of-scope change reaches `main`, revert the affected changes through separate PRs, one per folder. If a collector is contaminated, preserve the intended changes on a recovery ref, recreate the collector from `main`, and rehearse again. A collector that is merely behind `main` is synchronized, not recreated.
+If an out-of-scope change reaches the default branch, send a separate corrective PR for each unit through Casting and Opening. Correct protected records by adding a new record. If a Rehearsal is contaminated, preserve the intended changes on a recovery ref, recreate the Rehearsal at the default branch tip, and Cast the recovered changes from a Workshop. Use Sync for a Rehearsal that is simply behind the default branch.
 

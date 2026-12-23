@@ -10,7 +10,7 @@ jobs:
   policy:
     name: Delivery policy tests
     if: >-
-      github.base_ref == 'main' &&
+      github.base_ref == github.event.repository.default_branch &&
       github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id &&
       (startsWith(github.head_ref, 'rigging/') ||
       (github.event.number == 1 && github.head_ref == 'setup/ground-zero'))

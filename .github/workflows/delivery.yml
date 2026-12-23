@@ -48,5 +48,10 @@ jobs:
           checker_blob="$(git rev-parse --verify "$BASE_SHA:delivery/check.mjs")"
           printf 'Delivery refs head=%s base=%s\n' "$GITHUB_HEAD_REF" "$GITHUB_BASE_REF"
           printf 'Delivery checker blob=%s workflow=%s\n' "$checker_blob" "$GITHUB_WORKFLOW_SHA"
-          git cat-file blob "$checker_blob" > "$RUNNER_TEMP/delivery-check.mjs"
-          node "$RUNNER_TEMP/delivery-check.mjs"
+          checker_dir="$(mktemp -d "$RUNNER_TEMP/delivery-check.XXXXXX")"
+          git cat-file blob "$checker_blob" > "$checker_dir/check.mjs"
+          # Transitional bases can still carry the pre-registry checker.
+          if registry_blob="$(git rev-parse --verify --quiet "$BASE_SHA:delivery/units.json")"; then
+            git cat-file blob "$registry_blob" > "$checker_dir/units.json"
+          fi
+          node "$checker_dir/check.mjs"
