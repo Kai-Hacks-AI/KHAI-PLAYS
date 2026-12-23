@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delivery relocation manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["baseline", "moves", "edits", "consumers"],
+  "properties": {
+    "baseline": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "moves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "$ref": "#/$defs/path" },
+          "to": { "$ref": "#/$defs/path" }
+        }
+      }
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "prefixes"],
+        "properties": {
+          "file": { "$ref": "#/$defs/path" },
+          "prefixes": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "minLength": 1 },
+            "additionalProperties": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "consumers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/path" }
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "minLength": 1 }
+  }
+}
