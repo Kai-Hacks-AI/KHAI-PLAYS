@@ -163,7 +163,10 @@ OPEN: May a Hotfix use a standing registration for its unit, or does it register
 - **How the mark reaches the Rehearsal: the Closing Casting.** No gate is bypassed. The mark travels through an ordinary, independently approved Casting:
   - A Workshop whose last segment is `close` (`workshop/<area>/<scope>/close`) is cast into the Rehearsal. Its change must be **exactly one path**: the registration on the default branch's tip whose `rehearsal` names the target. In that file, **exactly one key** is added, `"spent": true`, and every other byte is equal.
   - The Rehearsal's total change must already be non-empty and inside the unit. A commission with no work is withdrawn (§3.2.4a), not spent.
-  - **Once the mark is in the Rehearsal, the Rehearsal is closed.** Every further Casting and Hotfix is refused. A Sync stays possible, so that an out-of-date Opening can be brought up to the tip. A Sync must not touch the mark.
+  - **Once the mark is in the Rehearsal, the Rehearsal is closed.** Every further Casting and Hotfix is refused.
+  - **A Sync before closing** follows S13: it may change paths inside the unit, and the reviewer judges whether that is a resolution or new work.
+  - **A Sync after closing is a pure Sync,** so that an out-of-date Opening can be brought up to the tip without reopening the commission. Every path in its result must equal **either** the Rehearsal's version before the Sync **or** the incoming tip's version. No third version, no added path and no removed path are allowed, apart from what the tip itself brings. The spent mark must stay byte-identical. The checker can decide this exactly, from three blobs per path, so closure holds whatever the reviewer sees.
+  - **A conflict that needs new work after closing** is a path that both sides changed to different content. The pure Sync cannot resolve it, so it is refused. The commission is then withdrawn (§3.2.4a) and registered anew under a new name, and its work is cast again together with the resolution. This is deliberate: the Closing Casting's approval covered a fixed body of work, and new work needs a new approval. A conflict can only arise when another commission changes the same unit meanwhile, so the Impresario registers such commissions one after another.
   - The Closing Casting is approved by the Owner like any Casting. The Opening is approved separately, so the two independent approvals are kept.
   - **Premature or unrelated changes are refused.** The mark is refused:
     - in a Casting that also changes anything else;
@@ -234,6 +237,11 @@ OPEN: Do registration PRs sit outside the one-Opening slot (§2), since they cha
   - E9: a registration PR that adds `"spent": true` is refused, because no route consumes a registration directly.
   - E10: a Closing Casting from a fork is refused, and so is one into a withdrawn registration's Rehearsal.
   - E11: the whole sequence under squash, rebase and merge-commit merges leaves the same spent registration on the tip (O13).
+  - E12: a pure Sync after closing, where every path equals the Rehearsal's or the tip's version, passes.
+  - E13: a Sync after closing that adds or removes a path inside the unit that the tip did not bring is refused, even with the mark unchanged.
+  - E14: a Sync after closing that changes a unit file to content found on neither side is refused, even with the mark unchanged.
+  - E15: a Sync after closing where both sides changed the same path is refused as needing new work, and the refusal names withdrawal and re-registration.
+  - E16: before closing, the same Sync as E13 passes (S13), so the difference is closure alone.
 - **Withdrawal:**
   - W1: a withdrawal adding only `"withdrawn": true` to a live registration passes.
   - W2: a withdrawal of a spent registration is refused, and so is a second withdrawal of a withdrawn one.
