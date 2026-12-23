@@ -1,47 +1,48 @@
 # Delivery
 
-This directory governs how changes reach `main`. It documents the routes and houses the Delivery route checker and its tests. GitHub Actions runs the checker and GitHub rulesets require its verdict and an approval. Touring is the intended route for publishing selected packages after Opening.
+This directory governs how changes reach the default branch. GitHub Actions runs the Delivery route checker and GitHub rulesets require its verdict and an approval. Touring is the intended route for publishing selected packages after Opening.
 
-The Solution lives in `plays/` and `playmaking/`. For example, Dramaturgy defines what a valid Play looks like. Delivery determines when a change to that contract can merge. [KAAL observations](../kaal/README.md) record what we learn from implementing these mechanics.
+The [units registry](units.json) defines the Solution collections and the depth of each independently owned unit. [KAAL observations](../kaal/README.md) record what we learn from implementing these mechanics.
 
 ## Routes
 
 | Move or route | PR or source | Ownership |
 | --- | --- | --- |
-| Workshop | Freely named working branch | One Solution folder |
-| Rehearsal | Workshop branch → a commission collector of the folder | One Solution folder, matching the target's folder key |
-| Sync | Workshop branch holding a merge of a `main` commit → that collector | Outside the folder, exactly `main`'s content |
-| Opening | This repository's commission collector → `main` | One Solution folder, matching the source's folder key |
-| Touring | Selected packages from `main` → npmjs | Publishing follows Founding |
-| Rigging | This repository's `rigging/*` → `main` | Delivery only |
-| Hotfix | `hotfix/*` → a collector of the Play → Opening | One Play already present on the rehearsal target. Expedite review and keep both gates. |
+| Casting | `workshop/<unit>/<commission>/<topic>` → matching Rehearsal | One unit and the same commission in both branch names |
+| Sync | `workshop/<unit>/<commission>/sync-<sha7>` → matching Rehearsal | Outside the unit, exactly the incoming default-branch commit's content |
+| Opening | This repository's Rehearsal → default branch | One unit, matching the source branch |
+| Hotfix Casting | `hotfix/<unit>/<topic>` → a Rehearsal for that unit | One unit already present on the target. Opening follows. |
+| Rigging | This repository's `rigging/*` → default branch | Delivery only |
+| Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
+| Touring | Selected packages from the default branch → npmjs | Publishing follows Founding |
 
-Choose any Workshop branch name outside the reserved refs `main`, `repertoire/*`, `rigging/*` and `hotfix/*`. The changed folder determines the route. Slugs use lowercase letters and digits separated by single hyphens.
+Slugs use lowercase letters and digits separated by single hyphens. Collection and playmaking group names are reserved. Each branch name includes the full unit path, such as `playmaking/foundations/provenance` or `performances/the-last-tolt/preview`.
 
-Each independently deliverable commission has its own collector, `repertoire/<folder-key>/<commission>`, in exactly three segments. The commission is a slug naming what the commission delivers. The checker refuses any other shape under `repertoire/`.
+## Commission collectors
 
-| Solution folder | Folder key | Example collector |
-| --- | --- | --- |
-| `plays/<play>/` | `<play>` | `repertoire/the-last-tolt/watching` |
-| `playmaking/<unit>/` | `playmaking.<unit>` | `repertoire/playmaking.opera/experiment-ix` |
+Each commission has its own Rehearsal, `rehearsal/<unit>/<commission>`. The commission names what the work delivers. Establish the Rehearsal at the default branch tip before the first Casting. Opening checks the source branch and the proposed changes.
+
+**Transitional until R1b.** Existing collectors use `repertoire/<key>/<commission>`, with a Play slug or `playmaking.<unit>` as the key. Their legacy intake is called Rehearsal, and an urgent change to an existing Play uses Hotfix Rehearsal. Legacy playmaking units, including OPERA, remain reachable through these collectors. Use one branch form throughout a PR into a collector.
 
 A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second folder moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md` for agent discovery, the root `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
 
-**Which checker judges a collector.** Every PR is judged by the checker on its base branch. A collector therefore keeps the checker it was established or last synchronized with, and a route change reaches it only through a Sync that its own checker accepts. Before a route change lands, plan it against every open collector: each must be able to sync and open, or must finish first.
+**Which checker judges a collector.** Every PR uses the checker and registry from its base commit. A collector keeps the versions it was established or last synchronized with. Before a route change lands, confirm that each open collector can Sync and Open or can finish first.
 
-Establish a collector by creating it at the current `main` tip before its first Rehearsal. This is a working convention. Opening checks the source branch and proposed change. It does not verify the branch's starting point or require evidence of a prior Rehearsal.
+**Sync.** Start a Workshop at the Rehearsal tip and merge a default-branch commit that the Rehearsal does not yet contain. Use the first seven hex digits of that commit in the Workshop topic, `sync-<sha7>`. The Workshop head must have the Rehearsal tip as its first parent and the incoming commit as its second parent. Take the incoming tree outside the unit and resolve conflicts inside it. Open the PR into the Rehearsal and land it with a merge commit.
 
-**Sync.** When a collector needs `main`, or its Opening is not up to date, make a working branch from the collector, merge `main` into it and resolve conflicts only inside the collector's folder. Open its PR into the collector and land it with a merge commit. The checker treats a PR as a Sync when the head is a merge whose first parent is the collector tip and whose second parent is on `main` and not yet contained in the collector. It passes only if, outside the collector's folder, the head equals that `main` commit. This proves structure, and review judges any resolution inside the folder. A collector holding unopened work is synchronized, never re-established.
+**Preservation.** Casting, Hotfix Casting, Opening and transitional intake may add raw records, performances, accepted-edition files and historical evidence, including evidence declared in the registry. Existing protected files must remain unchanged. Raw records include paths in base `raw-sha256.txt` manifests, the manifests themselves, files under `raw/`, files named `raw-performance.jsonl`, and filenames with `-raw.`. An edition counts as accepted when its base contains `ACCEPTANCE.md`. This filename is the Impresario's operational choice, pending Owner review. A Sync can keep a protected file's bytes from either input and can add new records.
 
-**One active Opening.** At most one non-draft PR into `main`, an Opening or a Rigging delivery, is open at a time. Other proposed Openings stay drafts or unraised until it lands or closes. This is a working convention kept by the Flyman. No check enforces it. The strict up-to-date rule is what prevents a stale landing.
+Every Solution route checks added and changed paths and their directory prefixes against the proposed merge tree. For Sync, this applies to in-unit changes relative to the collector tip. The checker normalizes each path to Unicode NFC and applies JavaScript `toLowerCase()` for comparison. Distinct spellings that compare equal cause a refusal naming both paths. A case-only rename leaves a single spelling and follows the ordinary preservation rules for deleting the old path.
 
-GitHub is configured to delete merged PR head branches. The Workshop head should be deleted after Rehearsal and the collector after Opening. Establish the commission's next collector from the current `main` tip.
+**One active Opening.** At most one non-draft PR into the default branch, an Opening or a Rigging delivery, is open at a time. The Flyman keeps other proposed Openings as drafts or unraised until it lands or closes. The strict up-to-date rule prevents a stale landing.
+
+GitHub is configured to delete merged PR head branches. The Workshop head should be deleted after Casting and the Rehearsal after Opening. Establish the commission's next Rehearsal at the current default branch tip.
 
 ## Workshop guidance
 
-The [pre-push hook](hooks/pre-push) uses the committed changes and the remote-tracking `main` branch to suggest a PR target or explain what to split. For a Solution change it names the folder's collector pattern and lists the folder's collectors it finds among the remote-tracking refs. It never guesses a commission. To enable it, run `git config --local core.hooksPath delivery/hooks` in this checkout. If you already use a local hook manager, call `delivery/hooks/pre-push` from its pre-push hook instead. GitHub Actions checks the proposed merge against its actual target, and GitHub rulesets enforce the verdict.
+The [pre-push hook](hooks/pre-push) uses the committed changes and the remote-tracking default branch to suggest a delivery route or explain what to split. Transitional units and units with a matching remote-tracking `repertoire/*` collector get old-form guidance. Other units get new-form guidance, including any known Rehearsals. To enable it, run `git config --local core.hooksPath delivery/hooks` in this checkout. If you already use a local hook manager, call `delivery/hooks/pre-push` from its pre-push hook instead. GitHub Actions checks the proposed merge against its actual target, and GitHub rulesets enforce the verdict.
 
-**Who merges into a collector.** `main` requires approval of the last push by someone other than its pusher. So the person who will approve a collector's Opening does not merge Rehearsals or Syncs into that collector. If they have, restore independent approval with a genuine Sync once `main` moves, merged by someone else, and raise the Opening only after that Sync. A Sync does not change an Opening's diff, so GitHub does not count it as a new reviewable push: an Opening raised before the Sync keeps the earlier last pusher (#175, replaced by #178). Never add content only to change the last pusher.
+**Who merges into a Rehearsal.** The default branch requires independent approval of the last push. The person who will approve Opening should leave Casting and Sync merges on that Rehearsal to another person. If necessary, restore independent approval with a genuine Sync after the default branch advances, merged by someone else, and raise Opening after that Sync. An Opening raised before that Sync keeps the earlier last pusher when its diff stays the same (#175, replaced by #178).
 
 **Re-raising from a recovery ref.** A recovery ref keeps the whole history of the collector it was cut from, including other commissions in the same folder, and the checker cannot tell commissions in one folder apart. Re-raise only the commission's own paths, byte-identical, on a working branch made from its collector. Compare the PR's file list with the commission before raising it.
 
@@ -62,6 +63,6 @@ The check covers changes to Git paths and the PR route. Cross-Play runtime depen
 
 ## Owner activation
 
-1. Use the `opening` ruleset for `main` and the `rehearsal` ruleset for `refs/heads/repertoire/**/*`, which matches nested collector names. `repertoire/**` alone does not. Require PRs and the **Delivery route** status check from GitHub Actions. Require branches to be up to date each time and fresh approval when new changes are pushed. Block force pushes and keep the merge ruleset bypass lists empty. The Owner explicitly reviews Founding. Require code-owner review once `CODEOWNERS` is on the target branch.
-2. Enable automatic head-branch deletion. Keep repertoire creation and deletion open. If `main` advances before Opening, synchronize the collector.
-3. Confirm that GitHub blocks a deliberately invalid PR. Verify head-branch deletion after the first successful Rehearsal and Opening. Local test results and the Founding CI run are separate evidence from these GitHub checks.
+1. Apply the `opening` ruleset to the default branch and the new Rehearsal ruleset to `refs/heads/rehearsal/**/*`. Keep the `refs/heads/repertoire/**/*` ruleset during the transition. Require PRs, the **Delivery route** status check, up-to-date branches, fresh reviews on new changes, independent approval of the last push, and code-owner review where `CODEOWNERS` is present. Block force pushes and keep bypass lists empty. The Owner explicitly reviews Founding.
+2. Enable automatic head-branch deletion. Keep Rehearsal creation and deletion open. Sync the Rehearsal if the default branch advances before Opening.
+3. Run [Probe A](plan-collection-routes.md#6-demonstrating-protection-probes-with-evidence-posted-on-the-rigging-pr) after merge and verify head-branch deletion after the first successful Casting and Opening.

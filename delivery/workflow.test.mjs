@@ -34,13 +34,18 @@ test('both workflows have contents read alone and retain no credentials', () => 
 test('the verdict checks out the event base and executes its checker only', () => {
   assert.equal(verdict.match(/^ +run: \|$/gm)?.length, 2);
   assert.match(verdict, /with:\n          ref: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/);
-  assert.deepEqual(verdict.match(/\bnode\b[^\n]*/g), ['node "$RUNNER_TEMP/delivery-check.mjs"']);
+  assert.deepEqual(verdict.match(/\bnode\b[^\n]*/g), ['node "$checker_dir/check.mjs"']);
   assert.ok(verdict.trimEnd().endsWith([
     'checker_blob="$(git rev-parse --verify "$BASE_SHA:delivery/check.mjs")"',
     '          printf \'Delivery refs head=%s base=%s\\n\' "$GITHUB_HEAD_REF" "$GITHUB_BASE_REF"',
     '          printf \'Delivery checker blob=%s workflow=%s\\n\' "$checker_blob" "$GITHUB_WORKFLOW_SHA"',
-    '          git cat-file blob "$checker_blob" > "$RUNNER_TEMP/delivery-check.mjs"',
-    '          node "$RUNNER_TEMP/delivery-check.mjs"',
+    '          checker_dir="$(mktemp -d "$RUNNER_TEMP/delivery-check.XXXXXX")"',
+    '          git cat-file blob "$checker_blob" > "$checker_dir/check.mjs"',
+    '          # Transitional bases can still carry the pre-registry checker.',
+    '          if registry_blob="$(git rev-parse --verify --quiet "$BASE_SHA:delivery/units.json")"; then',
+    '            git cat-file blob "$registry_blob" > "$checker_dir/units.json"',
+    '          fi',
+    '          node "$checker_dir/check.mjs"',
   ].join('\n')));
   assert.doesNotMatch(verdict, /node --test|\bgit (?:checkout|switch|worktree)\b|\b(?:npm|npx)\b/);
 });
@@ -60,7 +65,7 @@ test('the verdict validates and logs immutable event evidence before executing t
 
 test('the separate policy job runs the same-repository Rigging PR head tests', () => {
   assert.match(policy, /^jobs:\n  policy:\n    name: Delivery policy tests$/m);
-  assert.match(policy, /github\.base_ref == 'main' &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
+  assert.match(policy, /github\.base_ref == github\.event\.repository\.default_branch &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
   assert.match(policy, /with:\n          ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
   assert.match(policy, /^      - run: node --test delivery\/\*\.test\.mjs$/m);
 });

@@ -2,12 +2,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const checker = fileURLToPath(new URL('./check.mjs', import.meta.url));
+const installedChecker = checker;
 const alpha = 'plays/alpha/fixture.txt';
 const beta = 'plays/beta/fixture.txt';
 const dramaturgy = 'playmaking/dramaturgy/package.json';
@@ -15,11 +17,22 @@ const dramaturgyRef = 'repertoire/playmaking.dramaturgy/scoring';
 const alphaRef = 'repertoire/alpha/scene';
 
 function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
+  baseFiles = {}, headFiles = {}, removed = [], incomingFiles, syncTopic, defaultBranch,
+  baseIndexFiles = {}, headIndexFiles = {},
+  headModes = {},
+  checker = installedChecker,
   existing = [], moved, fork = false, staleEvent = false, missingMerge = false,
   number = 2, advice = false, collectors = [] }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-delivery-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+  // Stage exact spellings directly so case twins work on case-insensitive checkouts.
+  const stage = files => {
+    for (const [path, content] of Object.entries(files)) {
+      const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: content }).trim();
+      git('update-index', '--add', '--cacheinfo', '100644', blob, path);
+    }
+  };
   const put = (path, text) => {
     const file = join(cwd, path);
     mkdirSync(dirname(file), { recursive: true });
@@ -30,18 +43,39 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   git('config', 'user.name', 'Delivery fixture');
   git('config', 'user.email', 'delivery@example.invalid');
   for (const path of existing) put(path, 'accepted fixture');
+  for (const [path, content] of Object.entries(baseFiles)) put(path, content);
   git('add', '.');
+  stage(baseIndexFiles);
   git('commit', '-qm', 'base', '--allow-empty');
   const base = git('rev-parse', 'HEAD');
 
+  let incoming;
+  if (incomingFiles) {
+    git('switch', '-qc', 'incoming');
+    for (const [path, content] of Object.entries(incomingFiles)) put(path, content);
+    git('add', '-A');
+    git('commit', '-qm', 'incoming');
+    incoming = git('rev-parse', 'HEAD');
+    git('update-ref', `refs/remotes/origin/${defaultBranch ?? 'main'}`, incoming);
+  }
+  for (const path of removed) rmSync(join(cwd, path));
   for (const path of changes) put(path, 'proposed fixture');
+  for (const [path, content] of Object.entries(headFiles)) put(path, content);
   if (moved) {
     const [oldPath, newPath] = moved.map(path => join(cwd, path));
     mkdirSync(dirname(newPath), { recursive: true });
     renameSync(oldPath, newPath);
   }
   git('add', '-A');
+  stage(headIndexFiles);
+  for (const [path, mode] of Object.entries(headModes)) {
+    git('update-index', '--cacheinfo', mode, git('rev-parse', `:${path}`), path);
+  }
   git('commit', '-qm', 'head', '--allow-empty');
+  if (incoming) {
+    const syncHead = git('commit-tree', git('write-tree'), '-p', base, '-p', incoming, '-m', 'Sync');
+    git('reset', '--soft', syncHead);
+  }
   const head = git('rev-parse', 'HEAD');
   if (advice) {
     git('update-ref', 'refs/remotes/origin/main', base);
@@ -60,6 +94,8 @@ function run(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
     },
   };
   const eventPath = join(cwd, 'event.json');
+  if (defaultBranch) event.repository = { default_branch: defaultBranch };
+  if (syncTopic) event.pull_request.head.ref = `${from}/${syncTopic === true ? `sync-${incoming.slice(0, 7)}` : syncTopic}`;
   writeFileSync(eventPath, JSON.stringify(event));
   return spawnSync(process.execPath, [checker], {
     cwd,
@@ -279,5 +315,302 @@ for (const [name, fixture, finding] of refusedSyncs) {
     const result = runSync(t, fixture);
     assert.equal(result.status, 1, result.stdout);
     assert.match(result.stderr, finding);
+  });
+}
+
+function expectRoute(t, fixture, route) {
+  const result = run(t, fixture);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), `Delivery route passed: ${route}.`);
+}
+
+function expectRefusal(t, fixture, message = /Delivery route refused:/) {
+  const result = run(t, fixture);
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, message);
+}
+
+for (const unit of [
+  'patterns/probe', 'plays/probe', 'houses/probe', 'productions/probe',
+  'performances/probe/occasion', 'publications/probe/edition', 'playmaking/skills/probe',
+  'playmaking/foundations/probe', 'playmaking/evidence/probe', 'playmaking/architecture',
+]) {
+  const target = `rehearsal/${unit}/commission`;
+  const from = `workshop/${unit}/commission`;
+  const changes = [`${unit}/record.md`];
+  test(`Casts into ${unit}`, t => expectRoute(t, { from: `${from}/topic`, to: target, changes }, 'Casting'));
+  test(`Opens ${unit}`, t => expectRoute(t, { from: target, to: 'main', changes }, 'Opening'));
+  test(`Casts a Hotfix into ${unit}`, t => expectRoute(t, {
+    from: `hotfix/${unit}/repair`, to: target, changes, existing: [`${unit}/existing.md`],
+  }, 'Hotfix Casting'));
+  test(`Synchronizes ${unit}`, t => expectRoute(t, {
+    from, to: target, changes, syncTopic: true, incomingFiles: { 'README.md': 'incoming' },
+  }, 'Sync'));
+}
+
+const alphaRehearsal = 'rehearsal/plays/alpha/scene';
+const alphaWorkshop = 'workshop/plays/alpha/scene';
+const casting = { from: `${alphaWorkshop}/topic`, to: alphaRehearsal };
+
+function expectCaseCollision(t, fixture, first, second) {
+  const result = run(t, { changes: [], ...fixture });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /Case-insensitive path collision/);
+  for (const path of [first, second]) {
+    assert.ok(result.stderr.includes(JSON.stringify(path)), result.stderr);
+  }
+}
+
+const digestRecord = 'plays/alpha/Results.csv';
+const digestFiles = { 'plays/alpha/raw-sha256.txt': `${'a'.repeat(64)}  Results.csv\n` };
+const publication = 'publications/w/e';
+for (const [name, existing, added, fixture = {}, reported = [existing, added]] of [
+  ['a digest-listed record twin', digestRecord, 'plays/alpha/results.csv', { baseFiles: digestFiles }],
+  ['a raw record twin', 'plays/alpha/raw/Log.csv', 'plays/alpha/raw/log.csv'],
+  ['an accepted publication twin at Opening', `${publication}/Text.md`, `${publication}/text.md`, {
+    from: `rehearsal/${publication}/scene`, to: 'main', baseFiles: { [`${publication}/ACCEPTANCE.md`]: 'accepted' },
+  }],
+  ['a twin at old-form Opening', digestRecord, 'plays/alpha/results.csv', {
+    from: alphaRef, to: 'main', baseFiles: digestFiles,
+  }],
+  ['a directory-prefix twin', 'plays/alpha/raw/x', 'plays/alpha/RAW/y', {}, ['plays/alpha/raw', 'plays/alpha/RAW']],
+  ['a historical evidence twin', 'plays/alpha/rehearsals/Log.md', 'plays/alpha/rehearsals/log.md'],
+  ['a Unicode twin', 'plays/alpha/\u00c9tage.md', 'plays/alpha/e\u0301tage.md'],
+]) {
+  test(`Preservation refuses ${name}`, t => expectCaseCollision(t, {
+    ...casting, ...fixture, existing: [existing], headIndexFiles: { [added]: 'new bytes' },
+  }, ...reported));
+}
+
+for (const [name, route] of [
+  ['new-form', { from: alphaWorkshop, to: alphaRehearsal, syncTopic: true }],
+  ['old-form', { from: 'work/sync', to: alphaRef }],
+]) {
+  test(`${name} Sync refuses a twin of an incoming in-unit record`, t => {
+    expectCaseCollision(t, {
+      ...route, incomingFiles: { [digestRecord]: 'incoming record', ...digestFiles },
+      headIndexFiles: { 'plays/alpha/results.csv': 'new bytes' },
+    }, digestRecord, 'plays/alpha/results.csv');
+  });
+}
+
+test('Casting allows a case-only rename of an unprotected file', t => expectRoute(t, {
+  ...casting, changes: [], existing: ['plays/alpha/Foo.md'], removed: ['plays/alpha/Foo.md'],
+  headIndexFiles: { 'plays/alpha/foo.md': 'accepted fixture' },
+}, 'Casting'));
+
+test('Casting refuses a case-only rename of a protected file as a deletion', t => expectRefusal(t, {
+  ...casting, changes: [], baseFiles: digestFiles, existing: [digestRecord], removed: [digestRecord],
+  headIndexFiles: { 'plays/alpha/results.csv': 'accepted fixture' },
+}, /Preservation rules protect "plays\/alpha\/Results\.csv"/));
+
+const existingTwins = { 'plays/alpha/Foo.md': 'first', 'plays/alpha/foo.md': 'second' };
+test('Casting allows an unrelated change alongside unchanged twins', t => expectRoute(t, {
+  ...casting, baseIndexFiles: existingTwins, headIndexFiles: existingTwins,
+}, 'Casting'));
+
+test('Casting names both twins when a protected twin changes', t => {
+  const twin = 'plays/alpha/results.csv';
+  const records = { [digestRecord]: 'protected', [twin]: 'twin' };
+  expectCaseCollision(t, {
+    ...casting, baseFiles: digestFiles, baseIndexFiles: records,
+    headIndexFiles: { ...records, [digestRecord]: 'changed' },
+  }, digestRecord, twin);
+});
+
+for (const [name, fixture] of [
+  ['an incomplete grouped unit', { to: 'rehearsal/playmaking/skills/x' }],
+  ['a reserved unit slug', { to: 'rehearsal/plays/foundations/scene' }],
+  ['a reserved commission', { to: 'rehearsal/plays/alpha/plays' }],
+  ['a reserved topic', { from: `${alphaWorkshop}/architecture` }],
+  ['an unknown collection', { to: 'rehearsal/unknown/alpha/scene' }],
+  ['a trailing branch segment', { from: `${alphaWorkshop}/topic/extra` }],
+  ['a different commission', { from: 'workshop/plays/alpha/other/topic' }],
+  ['a different branch unit', { from: 'workshop/plays/beta/scene/topic' }],
+  ['a different path unit', { changes: [beta] }],
+  ['more than one path unit', { changes: [alpha, beta] }],
+  ['a delivery path outside the unit', { changes: [alpha, 'README.md'] }],
+  ['a file named exactly as the unit', { changes: ['plays/alpha'] }],
+  ['a Hotfix for a new unit', { from: 'hotfix/plays/alpha/repair' }],
+  ['a Workshop targeting an old collector', { to: alphaRef }],
+  ['a new Hotfix targeting an old collector', { from: 'hotfix/plays/alpha/repair', to: alphaRef }],
+  ['an old collector targeting a Rehearsal', { from: alphaRef }],
+  ['a Rehearsal targeting an old collector', { from: alphaRehearsal, to: alphaRef }],
+  ['an old Workshop targeting a Rehearsal', { from: 'work/topic' }],
+  ['a reserved old collector key', { from: 'work/topic', to: 'repertoire/plays/scene', changes: ['plays/plays/file.md'] }],
+  ['a transitional unit on a new branch', {
+    from: 'rehearsal/playmaking/opera/scene', to: 'main', changes: ['playmaking/opera/file.md'],
+  }],
+  ['a Sync topic without a merge', { from: `${alphaWorkshop}/sync-1234567` }],
+  ['a Sync topic naming a different commit', {
+    from: alphaWorkshop, syncTopic: 'sync-deadbeef', incomingFiles: { 'README.md': 'incoming' },
+  }],
+]) {
+  test(`R1 refuses ${name}`, t => expectRefusal(t, { ...casting, ...fixture }));
+}
+
+for (const [unit, file, baseFiles = {}, collector] of [
+  ['plays/alpha', 'registered.txt', { 'plays/alpha/raw-sha256.txt': `${'a'.repeat(64)}  ./registered.txt\n` }],
+  ['plays/alpha', 'raw-sha256.txt'],
+  ['plays/alpha', 'nested/input-raw.csv'],
+  ['plays/alpha', 'nested/raw/input.csv'],
+  ['plays/alpha', 'raw-performance.jsonl'],
+  ['performances/alpha/occasion', 'record.md'],
+  ['publications/alpha/edition', 'record.md', { 'publications/alpha/edition/ACCEPTANCE.md': 'accepted' }],
+  ['playmaking/evidence/alpha', 'record.md'],
+  ['plays/alpha', 'rehearsals/record.md'],
+  ['plays/the-last-tolt', 'performances/record.md'],
+  ['playmaking/opera', 'evaluation/record.md', {}, 'repertoire/playmaking.opera/scene'],
+  ['playmaking/opera', 'rehearsals/record.md', {}, 'repertoire/playmaking.opera/scene'],
+]) {
+  const path = `${unit}/${file}`;
+  const fixture = {
+    from: collector ? 'work/topic' : `workshop/${unit}/scene/topic`,
+    to: collector ?? `rehearsal/${unit}/scene`,
+    baseFiles,
+    changes: [path],
+  };
+  test(`Preservation allows adding ${path}`, t => expectRoute(t, fixture, collector ? 'Rehearsal' : 'Casting'));
+  test(`Preservation refuses modifying ${path}`, t =>
+    expectRefusal(t, { ...fixture, existing: [path] }, /Preservation rules protect/));
+  test(`Preservation refuses deleting ${path}`, t =>
+    expectRefusal(t, { ...fixture, existing: [path], changes: [], removed: [path] }, /Preservation rules protect/));
+}
+
+const rawPath = 'plays/alpha/session-raw.csv';
+for (const [name, from, to] of [
+  ['Opening', alphaRehearsal, 'main'],
+  ['Hotfix Casting', 'hotfix/plays/alpha/repair', alphaRehearsal],
+  ['old Opening', alphaRef, 'main'],
+  ['old Rehearsal', 'work/topic', alphaRef],
+  ['old Hotfix', 'hotfix/repair', alphaRef],
+]) {
+  test(`Preservation applies at ${name}`, t => expectRefusal(t, {
+    from, to, existing: [rawPath], changes: [rawPath],
+  }, /Preservation rules protect/));
+}
+
+const preservingSync = {
+  from: alphaWorkshop, to: alphaRehearsal, syncTopic: true, changes: [],
+  baseFiles: { [rawPath]: 'base bytes' },
+  incomingFiles: { [rawPath]: 'incoming bytes', 'README.md': 'incoming' },
+};
+test('Sync can take protected bytes from incoming', t => expectRoute(t, preservingSync, 'Sync'));
+test('Sync can keep protected bytes from base and add new records', t => expectRoute(t, {
+  ...preservingSync, headFiles: { [rawPath]: 'base bytes', 'plays/alpha/extra-raw.csv': 'new record' },
+}, 'Sync'));
+test('Sync cannot substitute new bytes for a protected record', t => expectRefusal(t, {
+  ...preservingSync, headFiles: { [rawPath]: 'third version' },
+}, /Preservation rules protect/));
+test('Sync cannot discard a protected record', t => expectRefusal(t, {
+  ...preservingSync, removed: [rawPath],
+}, /Preservation rules protect/));
+test('Sync cannot change paths outside its unit relative to incoming', t => expectRefusal(t, {
+  ...preservingSync, headFiles: { [beta]: 'outside change' },
+}, /outside plays\/alpha/));
+test('Sync uses the default branch from the event', t => expectRoute(t, {
+  ...preservingSync, defaultBranch: 'repertoire',
+}, 'Sync'));
+
+for (const [form, route] of [
+  ['new-form', { from: alphaWorkshop, to: alphaRehearsal, syncTopic: true }],
+  ['old-form', { from: 'work/sync', to: alphaRef }],
+]) {
+  for (const [path, mode, description] of [
+    ['plays/alpha/raw/data.csv', '120000', 'regular file replaced by a symlink'],
+    ['plays/alpha/rehearsals/r1/log.md', '100755', 'executable bit added'],
+  ]) {
+    test(`${form} Sync refuses a protected ${description} with identical bytes`, t => {
+      expectRefusal(t, {
+        ...route, changes: [], baseFiles: { [path]: 'base-data' },
+        incomingFiles: { [path]: 'incoming-data' }, headModes: { [path]: mode },
+      }, /Preservation rules protect/);
+    });
+  }
+}
+
+for (const unit of [
+  'patterns/probe', 'houses/probe', 'productions/probe', 'performances/probe/occasion',
+  'publications/probe/edition', 'playmaking/skills/probe', 'playmaking/foundations/probe',
+  'playmaking/evidence/probe', 'playmaking/architecture',
+]) {
+  const [, key] = unit.split('/');
+  const collector = `repertoire/playmaking.${key}/scene`;
+  const changes = [`${unit}/record.md`];
+  const correction = /Use workshop\/<unit>\/<commission>\/<topic> into rehearsal\/<unit>\/<commission>\./;
+  test(`Old-form Rehearsal directs ${unit} to the new form`, t =>
+    expectRefusal(t, { to: collector, changes }, correction));
+  test(`Old-form Opening directs ${unit} to the new form`, t =>
+    expectRefusal(t, { from: collector, to: 'main', changes }, correction));
+}
+
+test('A Hotfix with a scoped name uses Hotfix Rehearsal into an old collector', t => expectRoute(t, {
+  from: 'hotfix/plays/alpha/a/b', to: alphaRef, existing: [alpha],
+}, 'Hotfix Rehearsal'));
+
+test('Opening uses the default branch from the event', t => expectRoute(t, {
+  from: alphaRehearsal, to: 'repertoire', defaultBranch: 'repertoire',
+}, 'Opening'));
+test('Rigging uses the default branch from the event', t => expectRoute(t, {
+  from: 'rigging/routes', to: 'repertoire', defaultBranch: 'repertoire', changes: ['delivery/units.json'],
+}, 'Rigging'));
+test('Advice suggests new branch names and finds new Rehearsals', t => {
+  const result = run(t, { ...casting, advice: true, collectors: [
+    alphaRehearsal, 'rehearsal/plays/alpha/second', 'rehearsal/plays/beta/scene', 'repertoire/beta/scene',
+  ] });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /workshop\/plays\/alpha\/<commission>\/<topic>/);
+  assert.match(result.stdout, /Rehearsals: rehearsal\/plays\/alpha\/scene, rehearsal\/plays\/alpha\/second\./);
+  assert.doesNotMatch(result.stdout, /repertoire\/|plays\/beta/);
+});
+
+test('Advice establishes a Rehearsal when a registered unit has no collectors', t => {
+  const result = run(t, { ...casting, advice: true, collectors: ['rehearsal/plays/beta/scene'] });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(),
+    "Delivery guidance: workshop/plays/alpha/<commission>/<topic> → rehearsal/plays/alpha/<commission> (Casting). Establish the Rehearsal at main's tip.");
+});
+
+test('Advice keeps old-form guidance when both collector forms exist for the unit', t => {
+  const result = run(t, { ...casting, advice: true, collectors: [alphaRef, alphaRehearsal, 'repertoire/beta/scene'] });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(),
+    'Delivery guidance: plays/alpha → repertoire/alpha/<commission> (Rehearsal). Collectors: repertoire/alpha/scene.');
+});
+
+test('Advice suggests a Workshop for an existing Play pushed from a Hotfix without an old collector', t => {
+  const result = run(t, {
+    advice: true, from: 'hotfix/repair', existing: [alpha], collectors: [alphaRehearsal],
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(),
+    'Delivery guidance: workshop/plays/alpha/<commission>/<topic> → rehearsal/plays/alpha/<commission> (Casting). Rehearsals: rehearsal/plays/alpha/scene.');
+});
+
+test('Advice ignores an old Playmaking collector with the same slug as a Patterns unit', t => {
+  const result = run(t, {
+    advice: true, changes: ['patterns/opera/fixture.txt'],
+    collectors: ['repertoire/playmaking.opera/scene', 'rehearsal/patterns/opera/scene'],
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /workshop\/patterns\/opera\/<commission>\/<topic>/);
+  assert.match(result.stdout, /Rehearsals: rehearsal\/patterns\/opera\/scene\./);
+  assert.doesNotMatch(result.stdout, /repertoire\//);
+});
+
+for (const [name, registryContents] of [
+  ['missing', undefined],
+  ['malformed JSON', '{'],
+  ['invalid tree', JSON.stringify({ collections: { plays: 0 }, historicalEvidence: ['plays/*/rehearsals/**'] })],
+]) {
+  test(`A ${name} registry refuses even Rigging`, t => {
+    const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-'));
+    t.after(() => rmSync(cwd, { recursive: true, force: true }));
+    const checkerCopy = join(cwd, 'check.mjs');
+    copyFileSync(checker, checkerCopy);
+    if (registryContents !== undefined) writeFileSync(join(cwd, 'units.json'), registryContents);
+    expectRefusal(t, {
+      checker: checkerCopy, from: 'rigging/routes', to: 'main', changes: ['delivery/units.json'],
+    }, /Delivery route refused:/);
   });
 }
