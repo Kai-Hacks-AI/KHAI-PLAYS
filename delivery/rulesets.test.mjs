@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { approved, normalize, same } from './rulesets.mjs';
+import { approved, classify, knownLegacy, normalize, policyErrors, same, targets } from './rulesets.mjs';
 
 const files = approved();
 const byName = Object.fromEntries(files.map(file => [file.name, file]));
@@ -11,19 +11,8 @@ test('the approved rulesets are opening, rehearsal and rehearsal-v2', () => {
 });
 
 for (const ruleset of files) {
-  test(`${ruleset.name}: active, no bypass, PR with independent code-owner approval, required Delivery route`, () => {
-    assert.equal(ruleset.enforcement, 'active');
-    assert.equal(ruleset.target, 'branch');
-    assert.deepEqual(ruleset.bypass_actors, []);
-    assert.ok(rule(ruleset, 'non_fast_forward'));
-    const pr = rule(ruleset, 'pull_request').parameters;
-    assert.ok(pr.required_approving_review_count >= 1);
-    assert.equal(pr.dismiss_stale_reviews_on_push, true);
-    assert.equal(pr.require_code_owner_review, true);
-    assert.equal(pr.require_last_push_approval, true);
-    const checks = rule(ruleset, 'required_status_checks').parameters;
-    assert.equal(checks.strict_required_status_checks_policy, true);
-    assert.deepEqual(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }]);
+  test(`${ruleset.name}: satisfies every protection policy`, () => {
+    assert.deepEqual(policyErrors(ruleset), []);
   });
 }
 
@@ -50,3 +39,65 @@ test('a weakened copy is detected', () => {
   rule(weak, 'pull_request').parameters.require_last_push_approval = false;
   assert.ok(!same(weak, byName['rehearsal-v2']));
 });
+
+for (const [name, include] of Object.entries(targets)) {
+  test(`${name}: exact include target and no exclusions`, () => {
+    assert.deepEqual(byName[name].conditions.ref_name.include, include);
+    assert.deepEqual(byName[name].conditions.ref_name.exclude, []);
+  });
+}
+
+const live = () => files.map((file, index) => ({ ...structuredClone(file), id: 100 + index }));
+const legacy = { name: 'repertoire', id: 27847988, enforcement: 'disabled', target: 'branch', bypass_actors: [], conditions: { ref_name: { include: ['refs/heads/repertoire/*'], exclude: [] } }, rules: [] };
+
+test('diff: tracked rulesets matching and the known legacy ruleset disabled is no drift', () => {
+  const { drift, lines } = classify([...live(), legacy], files);
+  assert.equal(drift, false);
+  assert.ok(lines.some(line => line.startsWith('KNOWN-LEGACY repertoire (27847988')));
+  assert.ok(knownLegacy.some(known => known.id === 27847988));
+});
+
+for (const enforcement of ['active', 'evaluate']) {
+  test(`diff: an unexpected ${enforcement} ruleset is drift`, () => {
+    const extra = { ...legacy, name: 'surprise', id: 5, enforcement };
+    const { drift, lines } = classify([...live(), legacy, extra], files);
+    assert.equal(drift, true);
+    assert.ok(lines.includes(`UNEXPECTED surprise (5, ${enforcement})`));
+  });
+  test(`diff: the known legacy ruleset enabled as ${enforcement} is drift`, () => {
+    assert.equal(classify([...live(), { ...legacy, enforcement }], files).drift, true);
+  });
+}
+
+for (const [description, edit] of [
+  ['a changed include target', ruleset => { ruleset.conditions.ref_name.include = ['refs/heads/rehearsal/*']; }],
+  ['an added exclusion', ruleset => { ruleset.conditions.ref_name.exclude = ['refs/heads/rehearsal/patterns/**/*']; }],
+]) {
+  test(`diff: ${description} on a live ruleset is drift`, () => {
+    const current = live();
+    edit(current.find(ruleset => ruleset.name === 'rehearsal-v2'));
+    assert.equal(classify(current, files).drift, true);
+  });
+  test(`policy: ${description} in both rehearsal files is caught`, () => {
+    for (const name of ['rehearsal', 'rehearsal-v2']) {
+      const changed = structuredClone(byName[name]);
+      edit(changed);
+      assert.notDeepEqual(policyErrors(changed), [], `${name} with ${description}`);
+    }
+  });
+}
+
+for (const [description, edit] of [
+  ['bypass actors', ruleset => { ruleset.bypass_actors = [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }]; }],
+  ['no last-push approval', ruleset => { ruleset.rules.find(r => r.type === 'pull_request').parameters.require_last_push_approval = false; }],
+  ['a check from another app', ruleset => { ruleset.rules.find(r => r.type === 'required_status_checks').parameters.required_status_checks[0].integration_id = 1; }],
+  ['evaluate-only enforcement', ruleset => { ruleset.enforcement = 'evaluate'; }],
+]) {
+  test(`policy: ${description} is caught in every approved ruleset`, () => {
+    for (const file of files) {
+      const changed = structuredClone(file);
+      edit(changed);
+      assert.notDeepEqual(policyErrors(changed), [], `${file.name} with ${description}`);
+    }
+  });
+}
