@@ -22,7 +22,7 @@ Slugs use lowercase letters and digits separated by single hyphens. Collection a
 
 Each commission has its own Rehearsal, `rehearsal/<unit>/<commission>`. The commission names what the work delivers. Establish the Rehearsal at the default branch tip before the first Casting. Opening checks the source branch and the proposed changes.
 
-OPERA (`playmaking/opera`) and other transitional Playmaking folders outside the registry have no delivery route until their registry entry is decided (#260). Casting, Sync, Opening, Hotfix Casting and digest repair all refuse changes to these paths.
+OPERA (`playmaking/opera`) is a permanent package. OPERA and other unregistered Playmaking folders have no delivery route until their registry entry is decided (#260). A Sync can carry their files unchanged from the incoming default-branch commit.
 
 A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second folder moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md` for agent discovery, the root `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
 

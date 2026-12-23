@@ -9,5 +9,5 @@ has: [delivery/I1]
 
 # define Scope
 
-The [route rules](../../README.md#routes) state what can travel together and how a commission's Rehearsal is named. The [units registry](../../units.json) defines ownership depth. OPERA and other transitional Playmaking folders have no delivery route until their registry entry is decided (#260).
+The [route rules](../../README.md#routes) state what can travel together and how a commission's Rehearsal is named. The [units registry](../../units.json) defines ownership depth. OPERA and other unregistered Playmaking folders have no delivery route until their registry entry is decided (#260).
 

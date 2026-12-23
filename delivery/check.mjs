@@ -92,30 +92,46 @@ function routeCorrection(folder) {
   return `Use workshop/${folder}/<commission>/<topic> into rehearsal/${folder}/<commission>.`;
 }
 
-function transitionalUnit([collection, group]) {
+function unregisteredUnit([collection, group]) {
   if (collection === 'playmaking' && isSlug(group) && !Object.hasOwn(registry.tree.playmaking, group)) {
     return `playmaking/${group}`;
   }
   return null;
 }
 
-function refuseTransitional(folder) {
+function refuseUnregistered(folder) {
   throw new Error(`${folder} is not a registered unit; it has no delivery route until its registry entry is decided (#260).`);
 }
 
-function checkRetiredForms(from, to, paths) {
+function checkUnregisteredPaths(paths) {
   for (const path of paths) {
-    const folder = transitionalUnit(path.split('/'));
-    if (folder) refuseTransitional(folder);
+    const folder = unregisteredUnit(path.split('/'));
+    if (folder) refuseUnregistered(folder);
   }
+}
+
+function isDeliveryPath(path) {
+  return path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
+    path === 'AGENTS.md' || deliveryPath.test(path) || kaalObservationPath.test(path);
+}
+
+function requireRigging(defaultBranch) {
+  reject(`Delivery changes require a same-repository rigging/* PR into ${defaultBranch}.`,
+    `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}.`);
+}
+
+function checkRetiredForms({ from, to, defaultBranch }, paths) {
   const oldCollector = from.startsWith('repertoire/') || to.startsWith('repertoire/');
   const oldHotfix = /^hotfix\/[^/]+$/.test(from) || /^hotfix\/[^/]+$/.test(to);
   if (!oldCollector && !oldHotfix) return;
 
+  checkUnregisteredPaths(paths);
+  if (paths.length && paths.every(isDeliveryPath)) requireRigging(defaultBranch);
+
   const folder = paths.map(owningUnit).find(Boolean) ?? '<unit>';
   if (oldHotfix) {
     reject('The unscoped Hotfix branch form is retired.',
-      `Use hotfix/${folder}/<topic> into rehearsal/${folder}/<commission>. ${routeCorrection(folder)}`);
+      `Use hotfix/${folder}/<topic> or workshop/${folder}/<commission>/<topic> into rehearsal/${folder}/<commission>.`);
   }
   reject('The old collector branch form is retired.', routeCorrection(folder));
 }
@@ -126,9 +142,9 @@ function newBranch(branch) {
   const extra = kind === 'workshop' ? 2 : 1;
   if (!length || parts.length !== length + extra || !parts.slice(length).every(isSlug)) {
     const suffix = { workshop: '/<commission>/<topic>', rehearsal: '/<commission>', hotfix: '/<topic>' };
-    const transitional = transitionalUnit(parts);
-    if (transitional && parts.length === 2 + extra && parts.slice(2).every(isSlug)) {
-      refuseTransitional(transitional);
+    const unregistered = unregisteredUnit(parts);
+    if (unregistered && parts.length === 2 + extra && parts.slice(2).every(isSlug)) {
+      refuseUnregistered(unregistered);
     }
     if (!length) reject(`${JSON.stringify(branch)} names an unknown unit.`, `Use ${kind}/<unit>${suffix[kind]}.`);
     const correction = `Use ${kind}/<unit>${suffix[kind]}.`;
@@ -143,6 +159,7 @@ function changedPaths(base, candidate) {
 }
 
 function scopeBetween(paths) {
+  checkUnregisteredPaths(paths);
   if (!paths.length) {
     reject('The proposed merge changes no files.', 'Close the empty PR or add a change for its route.');
   }
@@ -153,9 +170,7 @@ function scopeBetween(paths) {
     const unit = owningUnit(path);
     if (unit) {
       units.add(unit);
-    } else if (path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
-      path === 'AGENTS.md' ||
-      deliveryPath.test(path) || kaalObservationPath.test(path)) {
+    } else if (isDeliveryPath(path)) {
       delivery.push(path);
     } else {
       reject(`No delivery route owns ${JSON.stringify(path)}.`, routeCorrection(null));
@@ -482,7 +497,9 @@ function syncRoute({ to, baseSha, headSha, merge, sameRepository, defaultBranch,
   if (changedPaths(headSha, merge).length) {
     reject('The proposed Sync merge differs from its Workshop head.', 'Regenerate the test merge from the current branches.');
   }
-  checkCaseCollisions(paths.filter(path => path.startsWith(`${folder}/`)), merge);
+  const inside = paths.filter(path => path.startsWith(`${folder}/`));
+  checkUnregisteredPaths(inside);
+  checkCaseCollisions(inside, merge);
   const incomingFiles = filesAt(incoming);
   checkSyncPreservation(folder, baseFiles, incomingFiles, mergeFiles);
   return 'Sync';
@@ -494,8 +511,7 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
       if (from.startsWith('rigging/')) return 'Rigging';
       if (number === 1 && baseSha === foundingBase && from === 'setup/ground-zero') return 'Founding';
     }
-    reject(`Delivery changes require a same-repository rigging/* PR into ${defaultBranch}.`,
-      `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}.`);
+    requireRigging(defaultBranch);
   }
 
   if (to === defaultBranch) {
@@ -581,7 +597,7 @@ function validateProposedRegistry(entry) {
 
 function judgeRoute(route, paths) {
   const { from, to, defaultBranch } = route;
-  checkRetiredForms(from, to, paths);
+  checkRetiredForms(route, paths);
   if (/^(workshop|rehearsal)\//.test(from) || (to !== defaultBranch && to.startsWith('rehearsal/'))) {
     return checkNewRoute(route, paths);
   }
@@ -625,7 +641,7 @@ function advise(remote, ref, head) {
       changedPaths(baseSha, merge));
   };
   const paths = changedPaths(base, head);
-  checkRetiredForms(from, defaultBranch, paths);
+  checkRetiredForms(route, paths);
   if (from.startsWith('rehearsal/')) {
     const name = judgeAdvice(defaultBranch, defaultTip);
     const folder = newBranch(from).folder;
@@ -668,7 +684,7 @@ function advise(remote, ref, head) {
     reject('Rehearsal requires a Workshop or hotfix branch.', `Use workshop/${folder}/<commission>/<topic> for a registered unit.`);
   }
   if (hotfix && !git('ls-tree', '-r', '--name-only', '-z', base, '--', `${folder}/`)) {
-    reject(`Hotfix requires ${folder.split('/')[1]} to exist on its target.`, 'Use a Workshop branch for a new unit.');
+    reject(`Hotfix requires ${folder} to exist on its target.`, 'Use a Workshop branch for a new unit.');
   }
   const prefix = `rehearsal/${folder}/`;
   const rehearsals = trackingRehearsals(prefix);

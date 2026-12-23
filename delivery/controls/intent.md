@@ -4,7 +4,7 @@ Deliver each Solution unit independently, while giving agents feedback early and
 
 ## Requirements
 
-- A Solution change stays within one registered unit in `patterns`, `plays`, `houses`, `productions`, `performances`, `publications`, or `playmaking`. The [units registry](../units.json) defines their depths and the `playmaking` groups `skills`, `foundations`, `evidence`, and `architecture`. OPERA and other transitional Playmaking folders have no delivery route until their registry entry is decided (#260). Any npm manifest and lockfile travel with its unit.
+- A Solution change stays within one registered unit in `patterns`, `plays`, `houses`, `productions`, `performances`, `publications`, or `playmaking`. The [units registry](../units.json) defines their depths and the `playmaking` groups `skills`, `foundations`, `evidence`, and `architecture`. OPERA and other unregistered Playmaking folders have no delivery route until their registry entry is decided (#260). Any npm manifest and lockfile travel with its unit.
 - Each independently deliverable commission has its own Rehearsal, bound to its registered unit by its branch name. Casting, Sync and Opening use it so commissions in one unit can deliver independently. Delivery infrastructure moves through Rigging.
 - GitHub requires the Delivery route verdict and approval for merges into protected targets. Missing merge evidence cannot pass the check.
 
