@@ -63,6 +63,8 @@ The check covers changes to Git paths and the PR route. Cross-Play runtime depen
 
 ## Owner activation
 
+**Rulesets as code.** The approved rulesets live in [`rulesets/`](rulesets/), and their policy tests run in CI. `node delivery/rulesets.mjs diff` compares them with GitHub. `node delivery/rulesets.mjs install <name>` creates a missing approved ruleset and verifies it by reading it back. The script never updates or deletes a live ruleset: changing or removing protection stays an Owner action in GitHub settings. `diff` exits 1 on drift: an approved ruleset missing or different, or any other ruleset that is active or evaluating. One live ruleset is known legacy and must stay disabled: `repertoire` (27847988, creation and deletion rules on `repertoire/*`), which PLAN v2 §5 removes.
+
 1. Apply the `opening` ruleset to the default branch and the new Rehearsal ruleset to `refs/heads/rehearsal/**/*`. Keep the `refs/heads/repertoire/**/*` ruleset during the transition. Require PRs, the **Delivery route** status check, up-to-date branches, fresh reviews on new changes, independent approval of the last push, and code-owner review where `CODEOWNERS` is present. Block force pushes and keep bypass lists empty. The Owner explicitly reviews Founding.
 2. Enable automatic head-branch deletion. Keep Rehearsal creation and deletion open. Sync the Rehearsal if the default branch advances before Opening.
 3. Run [Probe A](plan-collection-routes.md#6-demonstrating-protection-probes-with-evidence-posted-on-the-rigging-pr) after merge and verify head-branch deletion after the first successful Casting and Opening.
