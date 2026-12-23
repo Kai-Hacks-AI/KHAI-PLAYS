@@ -1,0 +1,7 @@
+{
+  "holder": "Claude Code session acting as Impresario",
+  "harness": "local Claude Code, Opus 5.5",
+  "claimed": "2026-12-24",
+  "wake": "continuous during sessions; watches PRs and the Callboard",
+  "check_in": "every 30 minutes while a session is active"
+}
