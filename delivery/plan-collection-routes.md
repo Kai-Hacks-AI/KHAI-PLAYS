@@ -159,9 +159,35 @@ OPEN: May a Hotfix use a standing registration for its unit, or does it register
 #### 3.2.4 Consumption and the prevention of replay
 - A registration is spent when its Opening merges. It stays as the record.
 - A spent registration cannot be reused.
-- **The spent mark.** The Opening carries exactly one extra change: its own registration gaining `"spent": true`. The checker requires it and allows nothing else outside the unit. This is a deliberate, narrow exception to §3.2.2 and to the one-unit rule (§3), stated as such for the Owner (Q1). Because the mark is part of the content, it holds under every merge method (O13).
+- **The spent mark** is the Rehearsal's own registration gaining `"spent": true`. It is a deliberate, narrow exception to §3.2.2 and to the one-unit rule (§3), stated as such for the Owner (Q1). Because the mark is part of the content, it holds under every merge method (O13).
+- **How the mark reaches the Rehearsal: the Closing Casting.** No gate is bypassed. The mark travels through an ordinary, independently approved Casting:
+  - A Workshop whose last segment is `close` (`workshop/<area>/<scope>/close`) is cast into the Rehearsal. Its change must be **exactly one path**: the registration on the default branch's tip whose `rehearsal` names the target. In that file, **exactly one key** is added, `"spent": true`, and every other byte is equal.
+  - The Rehearsal's total change must already be non-empty and inside the unit. A commission with no work is withdrawn (§3.2.4a), not spent.
+  - **Once the mark is in the Rehearsal, the Rehearsal is closed.** Every further Casting and Hotfix is refused. A Sync stays possible, so that an out-of-date Opening can be brought up to the tip. A Sync must not touch the mark.
+  - The Closing Casting is approved by the Owner like any Casting. The Opening is approved separately, so the two independent approvals are kept.
+  - **Premature or unrelated changes are refused.** The mark is refused:
+    - in a Casting that also changes anything else;
+    - on another commission's registration;
+    - with any other key changed;
+    - in a Rehearsal whose registration is not live;
+    - from a fork;
+    - in a registration PR: there is no "mark spent" route into the default branch.
+- **The Opening** must carry the mark, and nothing outside the unit besides it. When it merges, the default branch's tip holds the spent registration, and every gate for that Rehearsal name refuses from then on (replay prevention, §3.2.1).
+- If an Opening is abandoned after closing, the commission is withdrawn (§3.2.4a), and its name is never reused.
 - A spent or withdrawn registration admits nothing.
 - A spent Rehearsal's branch name is never reused (§3.2.1).
+
+#### 3.2.4a Withdrawal
+- **Route:** a registration PR, `commission/<commission>` into the default branch, approved by the Owner. It is the same route as creation, but a different change, and the checker tells the two apart:
+  - **creation** adds exactly one new file and modifies none;
+  - **withdrawal** modifies exactly one existing registration, adds no file, and adds exactly one key, `"withdrawn": true`. Every other byte is equal, so the scope cannot change.
+- A withdrawal is refused when:
+  - the registration is already spent or withdrawn, so a spent registration cannot be revived;
+  - it also changes anything else;
+  - it removes or rewrites any key;
+  - it comes from a fork.
+- **Neither mark can ever be removed.** A PR that deletes a mark or a registration is refused (G5, N4).
+- A withdrawn registration admits nothing at any gate (N3). Its Rehearsal and Workshop branches are then deleted by the Owner. Its names are never reused.
 
 #### 3.2.5 Trusted source
 - The checker, `delivery/units.json` and all registrations are read from the **default branch's tip only**, never from the candidate or the Rehearsal (Q4).
@@ -196,9 +222,30 @@ OPEN: Do registration PRs sit outside the one-Opening slot (§2), since they cha
   - N3: a withdrawn registration admits no Casting, Sync, Hotfix or Opening (Q3);
   - N4: any later change to a registration other than a single added `spent` or `withdrawn` mark is refused (Q3);
   - N5: a branch name with the wrong segment count, or with a segment that is not a lowercase slug, is refused, for example `rehearsal/x` or `workshop/opera/Director/fix`.
+- **Closing and consumption (end to end):**
+  - E1: a Closing Casting that adds only `"spent": true` to the target's own registration passes, and its report names the commission.
+  - E2: a Closing Casting that also changes a unit file, or any other path, is refused.
+  - E3: the mark added to another commission's registration is refused.
+  - E4: the mark together with any other key change (`unit`, `rehearsal`, `issue`, a new key) is refused.
+  - E5: a Closing Casting into a Rehearsal with no change in its unit is refused.
+  - E6: after closing, a further Casting or Hotfix is refused; a Sync to the tip passes; a Sync that alters the mark is refused.
+  - E7: an Opening without the mark is refused; with the mark and unit changes only, it passes; with the mark and any other outside path, it is refused.
+  - E8: after the Opening merges, the registration on the tip is spent, and every Casting, Sync, Hotfix or Opening for that Rehearsal name is refused. A new registration naming it is refused (G14).
+  - E9: a registration PR that adds `"spent": true` is refused, because no route consumes a registration directly.
+  - E10: a Closing Casting from a fork is refused, and so is one into a withdrawn registration's Rehearsal.
+  - E11: the whole sequence under squash, rebase and merge-commit merges leaves the same spent registration on the tip (O13).
+- **Withdrawal:**
+  - W1: a withdrawal adding only `"withdrawn": true` to a live registration passes.
+  - W2: a withdrawal of a spent registration is refused, and so is a second withdrawal of a withdrawn one.
+  - W3: a withdrawal that also changes `unit`, `rehearsal` or `issue`, or removes a key, is refused.
+  - W4: a withdrawal that also adds a registration, or changes a second file, is refused.
+  - W5: removing a `withdrawn` or `spent` mark, or deleting the registration, is refused.
+  - W6: after a withdrawal, every gate for that Rehearsal refuses, and a new registration naming that Rehearsal is refused.
+  - W7: a withdrawal from a fork, or in a branch other than `commission/<commission>`, is refused.
+  - W8: a creation PR that modifies an existing registration is refused, and so is a withdrawal PR that adds a file. The two routes cannot be mixed.
 
 **Enforced at every gate:**
-- **Casting and Hotfix:** the changed paths ⊆ the registered unit; the Rehearsal's total change ⊆ the registered unit; and the target Rehearsal has a live registration.
+- **Casting and Hotfix:** the changed paths ⊆ the registered unit; the Rehearsal's total change ⊆ the registered unit; the target Rehearsal has a live registration and is not closed. The single exception is the Closing Casting (§3.2.4).
 - **Sync:** the incoming commit is the default branch's tip at the time of the check; resolutions only inside the registered unit; everything else equals the incoming commit.
 - **Opening:** the Rehearsal's total change ⊆ the registered unit, apart from the required spent mark; and the registration exists, live, on the default branch's tip.
 
