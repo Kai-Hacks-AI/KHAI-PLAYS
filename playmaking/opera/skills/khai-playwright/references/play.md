@@ -8,10 +8,10 @@ Use these headings in order and begin with this front matter. Give the Play a on
 
 ```yaml
 ---
-title: Play name
+title: Der Topf
 type: play
 description: One sentence describing the Play.
-language: en
+language: de
 ---
 ```
 
@@ -22,12 +22,12 @@ Record the Play's authorship, ownership or stewardship, and heritage. Distinguis
 Include exactly one `Source:` line: either `Source: [title](<sourcebook path>#origin)` or `Source: original work`. Record the source's language (a BCP 47 tag), edition and transcription or translation practice in the Sourcebook's Origin, not in Estate.
 
 ```markdown
-Source: [Sourcebook](sourcebook.md#origin)
+Source: [Kinder- und Hausmärchen](sourcebook.md#origin)
 ```
 
 ## Name
 
-Give the billed title in the Play's declared language as the first paragraph. Put any subtitle in a prose paragraph, never in a list. List each alternative title or translation as its own list item starting with its tag: `- (en) The Pot` or `- <span lang="en">The Pot</span>`.
+Give the billed title in the Play's declared language as the first paragraph. Put any subtitle in a prose paragraph, never in a list. Alternative titles are list items only; a prose line such as "Alternativtitel: …" is not an alternative title. List each alternative title or translation as its own list item starting with its tag: `- (en) The Pot` or `- <span lang="en">The Pot</span>`.
 
 ```markdown
 Der Topf
