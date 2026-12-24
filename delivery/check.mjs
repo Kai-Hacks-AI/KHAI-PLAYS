@@ -808,9 +808,13 @@ function parseManifest(data, path) {
   manifestRule((!reverses && data.kind === 'relocation' || reverses && data.kind === 'reverse') &&
     hasKeys(data, [...common, 'moves', 'edits', 'consumers']) && Array.isArray(data.moves) && data.moves.length &&
     data.moves.every(move => hasKeys(move, ['from', 'to']) && validManifestPath(move.from) && validManifestPath(move.to) &&
-      owningUnit(move.to) === unit && !deliveryPath.test(move.from) &&
-      (owningUnit(move.from) || registry.evidence.some(pattern => pattern.test(move.from)))),
+      owningUnit(move.to) === unit && !deliveryPath.test(move.from)),
   'Invalid relocation fields, source or destination unit.');
+  // Exact rollback (§4.1, #293): the reverse moves everything back into one unit under one manifest path,
+  // so every source must belong to one registered unit, other than the destination.
+  const sourceUnits = new Set(data.moves.map(move => owningUnit(move.from)));
+  manifestRule(sourceUnits.size === 1 && !sourceUnits.has(null) && !sourceUnits.has(unit),
+    'Every move source must belong to one registered unit, so that an exact reverse exists.');
   const sources = data.moves.map(move => move.from);
   const targets = data.moves.map(move => move.to);
   unique(sources, 'move sources', validManifestPath);

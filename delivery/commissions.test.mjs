@@ -718,6 +718,22 @@ test('R2 relocation landing and registration', async t => {
     RL10c: id => badMove(id, 'playmaking/opera/evaluation/pitch-to-tune/work.md',
       'delivery/relocations/playmaking/opera/evaluation/pitch-to-tune/move.json'),
     RL10d: id => badMove(id, 'plays/b/rehearsals/x.md', 'delivery/relocations/plays/b/move.json'),
+    // #293 (Intendant): every source in one registered unit, so the exact reverse exists.
+    RL24a: id => {
+      const other = 'plays/b/other.md';
+      const files = { ...source, [other]: 'other' };
+      const base = f.tree(files, f.baseline);
+      const data = { ...manifest, baseline: base, moves: [...manifest.moves, { from: other, to: `${f.destination}/other.md` }] };
+      assert.match(f.land(id, false, data, { base, files }).stderr, /one registered unit/);
+    },
+    RL24b: id => {
+      const unowned = 'playmaking/opera/rehearsals/old/record.md';
+      const files = { ...source, [unowned]: 'historical' };
+      const base = f.tree(files, f.baseline);
+      const data = { ...manifest, baseline: base, moves: [...manifest.moves, { from: unowned, to: `${f.destination}/record.md` }] };
+      assert.match(f.land(id, false, data, { base, files }).stderr, /one registered unit/);
+    },
+    RL24c: id => f.land(id, 'Rigging', manifest),
     RL11a: id => stale(forward(id, false, { ...source, [f.to]: 'already exists' })),
     RL11b: id => stale(forward(id, false, { ...source, [f.from]: null })),
     RL22: id => {
