@@ -135,3 +135,13 @@ add('FM19', 'a quoted value with a comment', play('"de" # Hochdeutsch', section(
 add('FM20', 'unusual case: DE-ch', play('DE-ch', section(CH)), { file: pass, segments: [['Draussen auf', M]], ruling: 'BCP 47 tags ignore case, so DE-ch is valid. Should the lint ask for the usual form, de-CH?' });
 add('FM21', 'script and region: de-Latn-CH', play('de-Latn-CH', section(CH)), { file: pass, segments: [['Draussen auf', M]], ruling: 'The registry gives de the default script Latn, and #215 allows a script "only where meaningful". Is it accepted, or asked to go?' });
 add('FM22', 'region and variant: de-CH-1901', play('de-CH-1901', section(CH)), { file: pass, segments: [['Draussen auf', M]] });
+
+// ---------------------------------------------------------------- added AFTER reading the checker's README and measuring it, so not black-box
+const LONG = [DE, DE2, ASCII].join(' '); // 119 words of plain German in one paragraph
+add('LG1', 'one long German paragraph', play('de', section(LONG)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('LG2', 'the same paragraph, declared en', play('en', section(LONG)), { file: fail, segments: [['Bahnhof ist schon', X]] });
+add('FL1', 'one clear German paragraph and one uncertain long one: the file must not pass silently', play('de', section(DE, `${EN} ${EN.replace('The station', 'Her station')}`)), { file: ['fail', 'unknown'] });
+add('EL1', 'a German Persona file without its own language: optional on element files (#215 §1)', `---\ntitle: Marta\ntype: persona\n---\n\n## Owner\n\n[Der letzte Zug](../play.md), original Persona.\n\n## Projection\n\n${DE}\n`, { file: ['pass', 'unknown'] });
+add('FM23', 'language: xx, a tag the IANA registry does not have', play('xx', section(DE)), { structure: 'error', file: fail });
+add('FM24', 'language: de-abc, the same for an extended form', play('de-abc', section(DE)), { structure: 'error', file: fail });
+add('MK11', 'a closing tag that opens nothing', play('de', section(`${DE}</span>`, DE2)), { structure: 'error', file: fail });
