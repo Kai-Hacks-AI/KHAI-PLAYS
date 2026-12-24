@@ -8,7 +8,7 @@
 //   file        allowed results for the whole file: pass, fail, unknown
 //   segments    `find` is text inside one passage; the finding that covers it must have one of the allowed verdicts:
 //               match, mismatch, undetermined, or none (not judged at all, which is right for headings, code and metadata)
-//   ruling      the contract does not settle the case: it runs, is printed and is not scored
+//   ruling      the contract does not settle the case: it runs, is printed and is not scored (none left: #241, comment 8045091238)
 export const registry = [ // the private-use project registry (§1): subtag, meaning, base language, owner
   { subtag: 'khm1812', meaning: 'Spelling of an 1812 edition, kept verbatim', base: 'de', owner: 'Preview Panel test' },
 ];
@@ -62,7 +62,7 @@ add('RD3', 'English prose declared de-CH: the base language is judged', play('de
 for (const [id, tag, text, find, name] of [['RD4', 'gsw', GSW, 'Bahnhof isch', 'Swiss German'], ['RD5', 'bar', BAR, 'Bahnhof is scho', 'Bavarian'], ['RD6', 'nds', NDS, 'Bahnhoff is al', 'Low German']]) {
   add(`${id}a`, `${name} declared ${tag}: registered, but unsupported`, play(tag, section(text)), { file: unknown, segments: [[find, U]] });
   add(`${id}b`, `standard German declared ${tag}`, play(tag, section(DE)), { file: unknown, segments: [['Bahnhof ist schon', U]] });
-  add(`${id}c`, `${name} declared de`, play('de', section(text)), { file: ['unknown'], segments: [[find, U]], ruling: 'A dialect has its own registered tag, so de is not right for it. But with three supported languages the checker may only see "closest to German". Is a match acceptable here, or must it be undetermined?' });
+  add(`${id}c`, `${name} declared de`, play('de', section(text)), { file: ['pass', 'unknown'], segments: [[find, [...M, ...U]]] });
 }
 add('RD7', 'a dialect passage marked inside standard German', play('de', section(`${DE2} Dann sagt er: <span lang="bar">${BAR}</span>`)), { file: ['pass', 'unknown'], segments: [['Bahnhof is scho', U], ['löscht eine Lampe', M]] });
 add('RD8', 'the same passage as a block', play('de', section(DE, `<div lang="nds">\n\n${NDS}\n\n</div>`, DE2)), { file: ['pass', 'unknown'], segments: [['Bahnhoff is al', U], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
@@ -77,7 +77,7 @@ add('HI6', 'English prose under a registered private-use tag: the base is judged
 add('HI7', 'German after the 1901 rules, declared de-1901', play('de-1901', section(D1901)), { file: pass, segments: [['mußte lachen', M]] });
 add('HI8', 'present-day German, declared de-1996', play('de-1996', section(DE)), { file: pass, segments: [['Bahnhof ist schon', M]] });
 add('HI9', 'a historical passage marked inside present-day German', play('de', section(DE, `<div lang="de-x-khm1812">\n\n${G1812}\n\n</div>`)), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Es war einmal', ['match', 'undetermined']]] });
-add('HI10', 'a registered private-use subtag on another base language', play('en-x-khm1812', section(EN)), { structure: 'error', file: fail, ruling: 'The registry gives each private-use subtag a base language. Must the tag use that base?' });
+add('HI10', 'a registered private-use subtag on another base language', play('en-x-khm1812', section(EN)), { structure: 'error', file: fail });
 
 // ---------------------------------------------------------------- 5. English structure, German prose
 add('EH1', 'every canonical English heading over German prose', play('de', ['Estate', 'Name', 'Arc', 'Company', 'Triggers', 'Stakes'].map((h, i) => `## ${h}\n\n${i % 2 ? DE2 : DE}`).join('\n\n')), { file: pass, segments: [['## Estate', N], ['## Triggers', N], ['Bahnhof ist schon', M]] });
@@ -105,8 +105,8 @@ add('MK10', 'a marked block that is never closed', play('de', section(DE, `<div 
 add('UN1', 'an unmarked English paragraph in a German Play', play('de', section(DE, EN, DE2)), { file: fail, segments: [['station is already', X], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
 add('UN2', 'an unmarked English block quotation', play('de', section(DE, `> ${EN}`)), { file: fail, segments: [['station is already', X], ['Bahnhof ist schon', M]] });
 add('UN3', 'an unmarked German paragraph in an English Play', play('en', section(EN, DE)), { file: fail, segments: [['Bahnhof ist schon', X], ['station is already', M]] });
-add('UN4', 'a German paragraph that turns into English halfway', play('de', section(`${DE} ${EN}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]], ruling: 'The contract asks for a test of unmarked switches, and judges whole paragraphs. A long paragraph that is half English should not come out as a plain match. Is that required?' });
-add('UN5', 'one unmarked English sentence of 19 words in a German paragraph', play('de', section(`${DE} ${quote[0].toUpperCase()}${quote.slice(1)}. ${DE2}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]], ruling: 'As UN4, with one sentence: over the 15-word floor by itself, but a small part of the paragraph.' });
+add('UN4', 'a German paragraph that turns into English halfway', play('de', section(`${DE} ${EN}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]] });
+add('UN5', 'one unmarked English sentence of 19 words in a German paragraph', play('de', section(`${DE} ${quote[0].toUpperCase()}${quote.slice(1)}. ${DE2}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]] });
 add('UN6', 'a short unmarked English phrase: no false alarm', play('de', section(`${DE} Dann sagt sie leise: never mind.`)), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', ['match', 'undetermined']]] });
 
 // ---------------------------------------------------------------- 8. short and ambiguous: uncertain, never a false verdict
@@ -121,7 +121,7 @@ add('SH7', 'twenty names and nothing else', play('de', section('Marta, Leila, Ro
 add('SH8', 'the same names, declared en and da', play('en', section('Marta, Leila, Ron, June, Anna, Peter, Martin, Lina, Emma, Noah, Clara, Oskar, Hanna, Felix, Sofia, Emil, Ida, Jonas, Nora, Max')), { file: unknown, segments: [['Marta, Leila', ['undetermined', 'none']]] });
 add('SH9', 'words that German and English share', play('de', section('Winter, Arm, Hand, Finger, Butter, Wind, Name, Land, Sand, Gold, Ring, Bus, Hotel, Radio, Person, Problem, Moment, Start')), { file: unknown, segments: [['Winter, Arm', ['undetermined', 'none']]] });
 add('SH10', 'numbers and times', play('de', section('07:14, 07:44, 08:14, 08:44, 09:14, 09:44, 10:14, 10:44, 11:14, 11:44, 12:14, 12:44, 13:14, 13:44, 14:14, 14:44')), { file: unknown });
-add('SH11', 'one clear paragraph and one under the floor', play('de', section(DE, 'Der Zug kommt nicht mehr.')), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Der Zug kommt', ['undetermined', 'none']]], ruling: 'May a file pass when one passage was too short to judge? If so, the short passage should still be visible in the output.' });
+add('SH11', 'one clear paragraph and one under the floor', play('de', section(DE, 'Der Zug kommt nicht mehr.')), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Der Zug kommt', ['undetermined', 'none']]] });
 add('SH12', 'an empty body', play('de', ''), { file: unknown });
 
 // ---------------------------------------------------------------- 9. front matter
@@ -132,8 +132,8 @@ add('FM16', 'a German Play without a language', play(null, section(DE)), { struc
 add('FM17', 'lang instead of language', play(null, section(DE), 'lang: de\n'), { structure: 'error', file: fail });
 add('FM18', 'the language given twice, differently', play('de', section(DE), 'language: en\n'), { structure: 'error', file: fail });
 add('FM19', 'a quoted value with a comment', play('"de" # Hochdeutsch', section(DE)), { file: pass, segments: [['Bahnhof ist schon', M]] });
-add('FM20', 'unusual case: DE-ch', play('DE-ch', section(CH)), { file: pass, segments: [['Draussen auf', M]], ruling: 'BCP 47 tags ignore case, so DE-ch is valid. Should the lint ask for the usual form, de-CH?' });
-add('FM21', 'script and region: de-Latn-CH', play('de-Latn-CH', section(CH)), { file: pass, segments: [['Draussen auf', M]], ruling: 'The registry gives de the default script Latn, and #215 allows a script "only where meaningful". Is it accepted, or asked to go?' });
+add('FM20', 'unusual case: DE-ch', play('DE-ch', section(CH)), { file: pass, segments: [['Draussen auf', M]] });
+add('FM21', 'script and region: de-Latn-CH', play('de-Latn-CH', section(CH)), { file: pass, segments: [['Draussen auf', M]] });
 add('FM22', 'region and variant: de-CH-1901', play('de-CH-1901', section(CH)), { file: pass, segments: [['Draussen auf', M]] });
 
 // ---------------------------------------------------------------- added AFTER reading the checker's README and measuring it, so not black-box

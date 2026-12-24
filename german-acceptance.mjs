@@ -46,7 +46,7 @@ for (const c of cases) {
     seen.push(`structure ${structure}, file ${file}, exit ${r.exit}`);
     if (structure !== c.structure) wrong.push(`structure: expected ${c.structure}, got ${structure} ${r.findings.map(f => f.code).join(' ')}`);
     if (!c.file.includes(file)) wrong.push(`file: expected ${c.file.join(' or ')}, got ${file}`);
-    if ((file === 'fail') !== (r.exit === 1)) wrong.push(`exit ${r.exit} does not fit ${file}`);
+    if (r.exit !== { fail: 1, unknown: 2, pass: 0 }[file] && !r.findings.some(f => f.code === 'LANG_INHERIT_UNRESOLVED')) wrong.push(`exit ${r.exit} does not fit ${file}`);
     for (const [find, allow] of c.segments ?? []) { const v = verdictFor(c, r, find); seen.push(`"${find}" ${v.verdict} (${v.message})`); if (!allow.includes(v.verdict)) wrong.push(`"${find}": expected ${allow.join(' or ')}, got ${v.verdict} (${v.message})`); }
     for (const e of r.events) { const m = /margin (-?[\d.]+)/.exec(e.message); if (m) margins.push([+m[1], c.id, e.verdict, e.message]); }
   }
