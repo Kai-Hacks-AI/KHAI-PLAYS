@@ -1,0 +1,129 @@
+{
+  "kind": "relocation",
+  "commission": "room-tone-to-evaluation",
+  "baseline": "b568826719c26fa477072681486f09b5f614c463",
+  "moves": [
+    {
+      "from": "plays/room-tone/persona/june.md",
+      "to": "playmaking/opera/evaluation/room-tone/persona/june.md"
+    },
+    {
+      "from": "plays/room-tone/persona/leila.md",
+      "to": "playmaking/opera/evaluation/room-tone/persona/leila.md"
+    },
+    {
+      "from": "plays/room-tone/persona/ron.md",
+      "to": "playmaking/opera/evaluation/room-tone/persona/ron.md"
+    },
+    {
+      "from": "plays/room-tone/piece/recorder.md",
+      "to": "playmaking/opera/evaluation/room-tone/piece/recorder.md"
+    },
+    {
+      "from": "plays/room-tone/pitch/under-the-click.md",
+      "to": "playmaking/opera/evaluation/room-tone/pitch/under-the-click.md"
+    },
+    {
+      "from": "plays/room-tone/place/community-hall.md",
+      "to": "playmaking/opera/evaluation/room-tone/place/community-hall.md"
+    },
+    {
+      "from": "plays/room-tone/play.md",
+      "to": "playmaking/opera/evaluation/room-tone/play.md"
+    },
+    {
+      "from": "plays/room-tone/plot/one-quiet-minute.md",
+      "to": "playmaking/opera/evaluation/room-tone/plot/one-quiet-minute.md"
+    },
+    {
+      "from": "plays/room-tone/productions/performance/README.md",
+      "to": "playmaking/opera/evaluation/room-tone/productions/performance/README.md"
+    },
+    {
+      "from": "plays/room-tone/productions/performance/interacting.md",
+      "to": "playmaking/opera/evaluation/room-tone/productions/performance/interacting.md"
+    },
+    {
+      "from": "plays/room-tone/productions/performance/participating-june.md",
+      "to": "playmaking/opera/evaluation/room-tone/productions/performance/participating-june.md"
+    },
+    {
+      "from": "plays/room-tone/productions/performance/participating-volunteer.md",
+      "to": "playmaking/opera/evaluation/room-tone/productions/performance/participating-volunteer.md"
+    },
+    {
+      "from": "plays/room-tone/productions/performance/watching.md",
+      "to": "playmaking/opera/evaluation/room-tone/productions/performance/watching.md"
+    },
+    {
+      "from": "plays/room-tone/productions/proposal.md",
+      "to": "playmaking/opera/evaluation/room-tone/productions/proposal.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/editor-exploration/reader.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/editor-exploration/reader.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/editor-exploration/review.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/editor-exploration/review.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/editor-exploration/source-and-treatment.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/editor-exploration/source-and-treatment.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/README.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/README.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/casting.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/casting.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/owner-observations.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/owner-observations.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/raw/interacting.jsonl",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/raw/interacting.jsonl"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/raw/june.jsonl",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/raw/june.jsonl"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/raw/volunteer.jsonl",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/raw/volunteer.jsonl"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/raw/watching.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/raw/watching.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/record.json",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/record.json"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/self-assessments/interacting.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/self-assessments/interacting.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/self-assessments/june.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/self-assessments/june.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/self-assessments/volunteer.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/self-assessments/volunteer.md"
+    },
+    {
+      "from": "plays/room-tone/rehearsals/four-invitations/self-assessments/watching.md",
+      "to": "playmaking/opera/evaluation/room-tone/rehearsals/four-invitations/self-assessments/watching.md"
+    }
+  ],
+  "edits": [],
+  "consumers": [
+    "delivery/plan-collection-routes.md",
+    "playmaking/opera/architecture/migration-impact.md",
+    "plays/the-last-turn/rehearsals/four-performances/artistic-assessment.md"
+  ]
+}
