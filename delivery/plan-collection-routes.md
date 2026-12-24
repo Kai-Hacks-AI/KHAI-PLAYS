@@ -331,6 +331,34 @@ The Sourcebook consolidation (three Skill copies → one `shared/` asset plus th
 - A transition's "before" blobs are its baseline, so the stale-baseline rule applies to it.
 - Rollback is a reverse manifest, with its own approval.
 
+### 4.1 Clarifications before R2 is built
+> Amended (Preview Panel's B/C/R2 acceptance specification, #275, and Scene Shop's move lists, #273 and #277): these settle what §4 left open, before R2's controls are written.
+
+**Owner decisions:**
+- **Rollback of a relocation (#275 Q1).** A relocation is undone by a reverse manifest with its own approval:
+  - it moves every `to` back to its `from` byte-identically;
+  - it reverses exactly the declared prefix edits, and nothing else.
+
+  This is the only way evidence may move again, and the only change an evidence file may receive.
+- **Manifests are append-only (#275 Q3).** A landed manifest is never edited or deleted, like a registration. Use is recorded by the registration that names it.
+- **Links in frozen evidence are never repaired** (#277).
+  - A frozen file that links to a moved path keeps its link. The link still resolves at every historical commit.
+  - The manifest lists such files under `consumers`.
+  - **One path map, `playmaking/opera/company/relocations.md`,** records each old path and its new path for all three Plays. It is added through a `company` commission after the moves, and resolves such links for readers.
+
+**Design rulings for R2's controls** (the Impresario, #275 Q4–Q11):
+
+| #275 | Ruling |
+|---|---|
+| Q4 | **Relocation:** `{ "kind": "relocation", "commission", "baseline", "moves": [{ "from", "to" }], "edits": [{ "from", "prefixes": [[old, new]] }], "consumers": [path] }` at `delivery/relocations/<destination unit path>/<commission>.json`. Edits are keyed by their **source** path, because the evidence class is judged at the source.<br>**Transition:** `{ "kind": "transition", "commission", "units": [unit], "baseline", "changes": [{ "path", "before", "after" }] }` at `delivery/transitions/<commission>.json`. |
+| Q5 | **One Casting carries the whole manifest.** The Rehearsal's total change at closing must equal it exactly. |
+| Q6 | **A change of file mode is refused.** A move keeps blob and mode. |
+| Q7 | **Edits target moved files only.** A consumer in another unit is listed and stale-checked, never edited. Its change, if any, is its own unit's commission. `baseline` must be a commit in the default branch's history. |
+| Q8 | **A destination study name is reserved** once its manifest has landed. A registration for that name is refused, and a relocated study is closed on arrival (N8). |
+| Q9 | **The spent registration that names a manifest records its use.** A rollback is recorded by its reverse manifest's own registration. |
+| Q10 | **A transition spans two or more units.** A one-unit change is an ordinary commission. A transition never changes `delivery/`, which is Rigging. |
+| Q11 | **The checker does not judge exclusions.** The Owner's approval of a manifest and its registration is the control. |
+
 ## 5. Default branch: `main` → `repertoire` (preferred direction; Owner decision)
 **Feasibility.** Git cannot hold `refs/heads/repertoire` beside `refs/heads/repertoire/…`. The rename is therefore possible only after every `repertoire/*` collector is gone and collectors live under `rehearsal/`. Local clones must `git fetch --prune` before they can see the new name.
 
