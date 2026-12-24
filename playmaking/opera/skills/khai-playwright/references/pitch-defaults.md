@@ -14,6 +14,8 @@ Choose a starting register for a [Pitch](pitch.md) at any scope. The Playwright 
 
 Complete the Pitch by choosing an Undertow, the feeling it should strike in the audience (Nerve), and what should linger (Echo). The Tenors above can be adapted to fit the work.
 
+The Tenor names and example directions here are English guidance for register, not prose to copy verbatim into a non-English Pitch or Performance; author each Pitch in its declared language while keeping the canonical Markdown headings.
+
 ## Several Pitches in one scene
 
 In *The Giant’s Shoe*, imagine a comic Play-wide Pitch alongside three Pitches linked to individual objects. The directions below are examples of Tenor.

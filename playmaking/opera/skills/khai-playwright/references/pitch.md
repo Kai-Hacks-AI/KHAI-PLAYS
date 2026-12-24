@@ -8,7 +8,7 @@ Any P-type can link a Pitch for its own scope. The Play names its default. For a
 
 The authored Pitch supplies the register. The Director can select a different Pitch for a run and applies the active Pitch within the Human's production and enactment instructions, using the existing Performance Promptbook where overlap needs clarification. An optional `voice` governs the prose of the file that carries it.
 
-Use these headings in order and begin with this front matter.
+Use these headings in order and begin with this front matter. Add an optional BCP 47 `language` field only when this Pitch's prose overrides its Play or Pattern, or is shared across Plays in different languages; `voice` and Pitch govern register, not language.
 
 ```yaml
 ---

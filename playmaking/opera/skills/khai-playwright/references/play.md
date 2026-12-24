@@ -4,23 +4,24 @@ The staging of tales.
 
 Bring independently defined material into one telling. Establish what the performers inherit and leave what follows in their hands.
 
-Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery. An optional `voice` applies to this file's prose.
+Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery and a BCP 47 `language` tag for its prose. Linked elements inherit this language unless they declare their own. An optional `voice` governs register, not language.
 
 ```yaml
 ---
 title: Play name
 type: play
 description: One sentence describing the Play.
+language: en
 ---
 ```
 
 ## Estate
 
-Record the Play's authorship, ownership or stewardship, and heritage. Distinguish the Play's ownership or stewardship from that of its sources and borrowed objects. Link sources, identify lenders and note relevant provenance and terms. Casting or reuse preserves their ownership.
+Record the Play's authorship, ownership or stewardship, and heritage. Distinguish the Play's ownership or stewardship from that of its sources and borrowed objects. Link sources, identify lenders and note relevant provenance and terms. Casting or reuse preserves their ownership. For a translation, link the original as its own file set. For a source-based work or adaptation, link the Sourcebook's Origin where the source edition's language, identity and transcription or translation practice are recorded.
 
 ## Name
 
-Give the title under which the Plots are billed.
+Give the billed title in the Play's declared language. Tag any alternative titles or translations with their language using `<span lang="…">`.
 
 ## Arc
 

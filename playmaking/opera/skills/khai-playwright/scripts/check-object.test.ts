@@ -212,7 +212,7 @@ for (const type of types) {
 }
 
 for (const type of ['plot', 'plan', 'play', ...addedTypes] as const) {
-  const metadata = type === 'play' ? 'description: A sample telling.\n' : '';
+  const metadata = type === 'play' ? 'description: A sample telling.\nlanguage: en\n' : '';
   const sections = contracts[type].map(name =>
     '## ' + name + '\n\n' + (name === 'Targets' ? '- [ ] Show the result.' : 'Sample content.') + '\n\n');
   fixtures.set(type, '---\ntitle: Sample object\ntype: ' + type + '\n' + metadata + '---\n\n' + sections.join(''));
@@ -347,9 +347,22 @@ test('requires a textual Play description and permits optional voice', t => {
   ]);
 });
 
-test('requires a description in the Play reference YAML example', () => {
-  const reference = readFileSync(new URL('../references/play.md', import.meta.url), 'utf8');
-  assert.throws(() => readContract(reference.replace(/^description:.*\r?\n/mu, ''), 'play'), /needs title, type and description/u);
+test('requires description and language in the Play reference YAML example and allows optional language on elements', () => {
+  const playReference = readFileSync(new URL('../references/play.md', import.meta.url), 'utf8');
+  assert.throws(() => readContract(playReference.replace(/^description:.*\r?\n/mu, ''), 'play'),
+    /needs title, type, description and language/u);
+  assert.throws(() => readContract(playReference.replace(/^language:.*\r?\n/mu, ''), 'play'),
+    /needs title, type, description and language/u);
+
+  const personaReference = readFileSync(new URL('../references/persona.md', import.meta.url), 'utf8');
+  assert.deepEqual(
+    readContract(personaReference.replace('type: persona', 'type: persona\nlanguage: de'), 'persona').sections,
+    contracts.persona,
+  );
+  assert.throws(
+    () => readContract(personaReference.replace('type: persona', 'type: persona\nextra: value'), 'persona'),
+    /needs title and type/u,
+  );
 });
 
 test('automatically checks all nine types in both line endings in one batch', t => {
@@ -450,3 +463,192 @@ test('keeps Position Obligations and Plan Orders distinct', t => {
     'plan.md: Plan structure check passed.',
   ]);
 });
+
+const germanProse: Record<keyof typeof contracts, Record<string, string>> = {
+  persona: {
+    Taxonomy: 'Mensch',
+    Owner: 'Nachtwache am Nordtor.',
+    Projection: 'Sie steht ruhig am Eingang.',
+    Action: 'Sie hebt die Laterne an.',
+    Shadow: 'Sie verwechselt Stille mit Sicherheit.',
+    Tell: 'Ihr Daumen reibt über die Naht.',
+  },
+  place: {
+    Taxonomy: 'Hof',
+    Owner: 'Die Vorführung am Torhaus.',
+    Shown: 'Kopfsteinpflaster im Regen.',
+    Holds: 'Ein eisernes Tor und eine Bank.',
+    Offers: 'Schutz unter dem Vordach.',
+    Withheld: 'Der Blick hinter die Mauer.',
+  },
+  piece: {
+    Taxonomy: 'Werkzeug',
+    Owner: 'Die Nachtwache.',
+    Place: 'Hängt am Torpfosten.',
+    'Load Bearing': 'Öffnet das innere Schloss.',
+    Apparent: 'Schwerer Schlüssel aus Messing.',
+    Yearbook: 'Im Herbst geschmiedet.',
+  },
+  plot: {
+    Taxonomy: 'Begegnung',
+    Owner: 'Die Aufführung.',
+    Cue: 'Ein Klopfen nach Einbruch der Dunkelheit.',
+    Aim: 'Einlass erbitten.',
+    Stage: 'Das Tor steht nur einen Spalt offen.',
+    Tension: 'Vertrauen gegen Vorschrift.',
+  },
+  plan: {
+    Taxonomy: 'Vorhaben',
+    Owner: 'Die Torwache.',
+    Direction: 'Die Schwelle bis zum Morgen sichern.',
+    Orders: 'Die Wache prüft jeden Namen.',
+    Implementation: 'Schlüsselbuch und Laterne liegen bereit.',
+    Targets: '- [ ] Die Wache prüft den Brief.\n- [x] Das Tor bleibt verschlossen.',
+  },
+  play: {
+    Estate: 'Originalarbeit der Kompanie.',
+    Name: 'Die Nacht am Nordtor (<span lang="en">The Night at the North Gate</span>)',
+    Arc: 'Der Einlassdruck steigt bis zum Morgengrauen.',
+    Company: 'Wache, Bote, Torhaus und Schlüssel.',
+    Triggers: 'Die Lampe brennt bei Beginn.',
+    Stakes: 'Wer eintreten darf und wer warten muss.',
+  },
+  position: {
+    Taxonomy: 'Amt',
+    Owner: 'Die Stadtordnung.',
+    Has: 'Den Schlüssel zum Nordtor.',
+    Obligations: 'Jeden Einlass aufzeichnen.',
+    Loses: 'Das Amt bei ungesichertem Tor.',
+    Drives: 'Pflichtgefühl und Vorsicht.',
+  },
+  process: {
+    Taxonomy: 'Witterung',
+    Owner: 'Die Umgebung.',
+    'Initiated by': 'Ein Wetterumschwung im Tal.',
+    Direction: 'Die Luft kühlt über Nacht ab.',
+    Lever: 'Windstärke und Torstellung.',
+    Effect: 'Nebel legt sich auf das Pflaster.',
+  },
+  pitch: {
+    Taxonomy: 'Tonlage',
+    Owner: 'Die Inszenierung.',
+    Tenor: 'Verhalten und gespannt.',
+    Undertow: 'Alte Vorsicht vor Fremden.',
+    Nerve: 'Unbehagen in der Stille.',
+    Echo: 'Der Nachhall des Klopfens.',
+  },
+};
+
+function germanFixture(type: keyof typeof contracts, extraMetadata = '') {
+  const playFields = type === 'play' ? 'description: A watchman guards the north gate after dark.\nlanguage: de\n' : '';
+  const body = contracts[type].map(name => '## ' + name + '\n\n' + germanProse[type][name] + '\n\n').join('');
+  return '---\ntitle: Beispielobjekt\ntype: ' + type + '\n' + playFields + extraMetadata + '---\n\n' + body;
+}
+
+test('accepts all nine object types with native German bodies under the English headings', t => {
+  const cwd = workspace(t);
+  const files = types.map(type => {
+    const file = type + '-de.md';
+    writeFileSync(join(cwd, file), germanFixture(type));
+    return file;
+  });
+  const result = run(cwd, ...files);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), types.map(type =>
+    type + '-de.md: ' + type[0].toUpperCase() + type.slice(1) + ' structure check passed.'));
+});
+
+test('requires non-empty textual language on Play', t => {
+  const cwd = workspace(t);
+  const play = germanFixture('play');
+  writeFileSync(join(cwd, 'missing-lang.md'), play.replace('language: de\n', ''));
+  writeFileSync(join(cwd, 'blank-lang.md'), play.replace('language: de', 'language: "  "'));
+  writeFileSync(join(cwd, 'nontext-lang.md'), play.replace('language: de', 'language: [de]'));
+  writeFileSync(join(cwd, 'valid-lang.md'), play);
+
+  const result = run(cwd, 'missing-lang.md', 'blank-lang.md', 'nontext-lang.md', 'valid-lang.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /missing-lang\.md:1: Add required YAML metadata "language"\./u);
+  assert.match(result.stderr, /blank-lang\.md:5: Set YAML metadata "language" to non-empty text\./u);
+  assert.match(result.stderr, /nontext-lang\.md:5: Set YAML metadata "language" to non-empty text\./u);
+  assert.equal(result.stdout.trim(), 'valid-lang.md: Play structure check passed.');
+});
+
+test('accepts inherited and overridden language on elements and rejects blank or non-text values', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'inherited.md'), germanFixture('place'));
+  writeFileSync(join(cwd, 'override-de.md'), germanFixture('piece', 'language: de\n'));
+  writeFileSync(join(cwd, 'override-ch.md'), germanFixture('plot', 'language: de-CH\n'));
+  writeFileSync(join(cwd, 'override-khm.md'), germanFixture('process', 'language: de-x-khm1812\n'));
+  writeFileSync(join(cwd, 'blank.md'), germanFixture('pitch', 'language: " "\n'));
+  writeFileSync(join(cwd, 'nontext.md'), germanFixture('position', 'language: [de]\n'));
+
+  const result = run(cwd, 'inherited.md', 'override-de.md', 'override-ch.md', 'override-khm.md', 'blank.md', 'nontext.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /blank\.md:4: Set YAML metadata "language" to non-empty text\./u);
+  assert.match(result.stderr, /nontext\.md:4: Set YAML metadata "language" to non-empty text\./u);
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/u), [
+    'inherited.md: Place structure check passed.',
+    'override-de.md: Piece structure check passed.',
+    'override-ch.md: Plot structure check passed.',
+    'override-khm.md: Process structure check passed.',
+  ]);
+});
+
+test('still refuses translated headings on German Play and Persona files', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'play.md'), germanFixture('play').replace('## Estate', '## Nachlass'));
+  writeFileSync(join(cwd, 'persona.md'), germanFixture('persona').replace('## Projection', '## Projektion'));
+  const result = run(cwd, 'play.md', 'persona.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.equal(result.stdout, '');
+  assert.match(result.stderr, /play\.md:\d+: Unexpected level-two heading "## Nachlass"/u);
+  assert.match(result.stderr, /play\.md:\d+: Add the required "## Estate"/u);
+  assert.match(result.stderr, /persona\.md:\d+: Unexpected level-two heading "## Projektion"/u);
+  assert.match(result.stderr, /persona\.md:\d+: Add the required "## Projection"/u);
+});
+
+test('counts real prose inside allowed lang div and span blocks including whole sections and Plan targets', t => {
+  const cwd = workspace(t);
+  const cases = [
+    ['whole-div.md', germanFixture('play').replace('Originalarbeit der Kompanie.', '<div lang="de">\nOriginalarbeit der Kompanie.\n</div>')],
+    ['multi-paragraph-div.md', germanFixture('play').replace('Originalarbeit der Kompanie.', '<div lang="de">\n\nErster Absatz.\n\nZweiter Absatz.\n\n</div>')],
+    ['span-block.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', '<span lang="en">\nQuoted line.\n</span>')],
+    ['nested-lang.md', germanFixture('piece').replace('Die Nachtwache.', '<div lang="de"><span lang="en">Quoted.</span></div>')],
+    ['plan-target.md', germanFixture('plan').replace('- [x] Das Tor bleibt verschlossen.', '- [x] <span lang="de">Das Tor bleibt verschlossen.</span>')],
+  ] as const;
+  for (const [file, content] of cases) writeFileSync(join(cwd, file), content);
+  const result = run(cwd, ...cases.map(([file]) => file));
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  assert.equal(result.stdout.trim().split(/\r?\n/u).length, cases.length);
+});
+
+test('does not count empty-markup or untagged HTML blocks as section or Plan target content', t => {
+  const cwd = workspace(t);
+  const emptyCases = [
+    ['empty-div.md', '<div lang="de"></div>'],
+    ['whitespace-div.md', '<div lang="de">\n  \n</div>'],
+    ['comment-div.md', '<div lang="de"><!-- Platzhalter --></div>'],
+    ['empty-nested-span.md', '<div lang="de"><span lang="en">   </span></div>'],
+    ['empty-span.md', '<span lang="de"></span>'],
+    ['untagged-div.md', '<div>Ohne Sprachattribut</div>'],
+    ['empty-lang-attr.md', '<div lang="">Leeres Attribut</div>'],
+  ] as const;
+  for (const [file, markup] of emptyCases) {
+    writeFileSync(join(cwd, file), germanFixture('place').replace('Kopfsteinpflaster im Regen.', markup));
+  }
+  writeFileSync(
+    join(cwd, 'empty-target.md'),
+    germanFixture('plan').replace('- [x] Das Tor bleibt verschlossen.', '- [x] <span lang="de"></span>'),
+  );
+  const result = run(cwd, ...emptyCases.map(([file]) => file), 'empty-target.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.equal(result.stdout, '');
+  for (const [file] of emptyCases) {
+    assert.match(result.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Shown"', 'u'));
+  }
+  assert.match(result.stderr, /empty-target\.md:\d+: Add non-empty result text/u);
+});
+

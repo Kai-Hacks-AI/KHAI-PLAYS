@@ -4,7 +4,7 @@ The bearing of history.
 
 Give one performer enough to recognise the Piece, enact one concrete interaction, and understand what it changes from this file alone. Describe any fitting or stand-in they need. The performer chooses whether and how to use it. Link related objects for navigation.
 
-Use these headings in order and begin with this front matter.
+Use these headings in order and begin with this front matter. Add an optional BCP 47 `language` field only when this Piece's prose overrides its Play or Pattern, or is shared across Plays in different languages; mark quoted inscriptions or voiced text in another tongue with HTML `lang`.
 
 ```yaml
 ---

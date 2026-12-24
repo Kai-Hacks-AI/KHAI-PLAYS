@@ -6,7 +6,7 @@ Define a change and the forces that shape it. Give the Company enough to recogni
 
 Link related objects for navigation. The casting supplies the concrete conditions and establishes the state and any effects already present at the opening. Performers carry these forward across Plots and Scenes. A Process may begin before the Play or remain active after it ends. The authored Process remains the account of how the change works.
 
-Use these headings in order and begin with this front matter.
+Use these headings in order and begin with this front matter. Add an optional BCP 47 `language` field only when this Process's prose overrides its Play or Pattern, or is shared across Plays in different languages; keep canonical anchors untranslated.
 
 ```yaml
 ---

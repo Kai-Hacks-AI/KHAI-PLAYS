@@ -83,9 +83,10 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
       if (!name) throw new Error('Use plain-text level-two headings in the reference.');
       return name;
     });
-  const keys = expectedType === 'play' ? [...requiredMetadata, 'description'] : requiredMetadata;
-  if (metadata.length !== keys.length || keys.some(key => !metadata.includes(key))) {
-    const fields = expectedType === 'play' ? 'title, type and description' : 'title and type';
+  const required = expectedType === 'play' ? [...requiredMetadata, 'description', 'language'] : [...requiredMetadata];
+  const allowed = expectedType === 'play' ? required : [...requiredMetadata, 'language'];
+  if (required.some(key => !metadata.includes(key)) || metadata.some(key => !allowed.includes(key))) {
+    const fields = expectedType === 'play' ? 'title, type, description and language' : 'title and type';
     throw new Error(`The reference needs ${fields} in its YAML example.`);
   }
   if (sections.length !== 6 || new Set(sections).size !== sections.length) {
@@ -103,14 +104,14 @@ function checkMetadata(source: string, expectedType?: ObjectType): { type?: Obje
   if (diagnostics.length) return { diagnostics };
   const metadata = document.contents;
   if (!isMap(metadata)) {
-    const fields = expectedType === 'play' ? 'title, type, description' : requiredMetadata.join(', ');
+    const fields = expectedType === 'play' ? 'title, type, description, language' : requiredMetadata.join(', ');
     return { diagnostics: [{ line: 2, message: `Use a YAML mapping with required metadata: ${fields}.` }] };
   }
   const entries = metadata.items;
-  function readField(key: string) {
+  function readField(key: string, required = true) {
     const entry = entries.find(item => isScalar(item.key) && item.key.value === key);
     if (!entry) {
-      diagnostics.push({ line: 1, message: `Add required YAML metadata "${key}".` });
+      if (required) diagnostics.push({ line: 1, message: `Add required YAML metadata "${key}".` });
       return;
     }
     const value = isAlias(entry.value) ? entry.value.resolve(document) : entry.value;
@@ -130,8 +131,36 @@ function checkMetadata(source: string, expectedType?: ObjectType): { type?: Obje
   } else if (declaration && !type) {
     diagnostics.push({ line: declaration.line, message: `Unsupported YAML metadata "type" "${declaration.value}". Use ${objectTypes.join(', ')}.` });
   }
-  if ((expectedType ?? type) === 'play') readField('description');
+  if ((expectedType ?? type) === 'play') {
+    readField('description');
+    readField('language');
+  } else {
+    readField('language', false);
+  }
   return { type, diagnostics };
+}
+
+const htmlToken = /<!--[\s\S]*?(?:-->|$)|<\/?[a-z][a-z0-9-]*(?:\s[^<>]*?)?\/?>/giu;
+const allowedLangOpen = /^<(div|span)\s+lang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+))\s*>$/iu;
+const allowedLangClose = /^<\/(div|span)\s*>$/iu;
+
+function htmlHasLangContent(source: string): boolean {
+  const stack: string[] = [];
+  let offset = 0;
+  for (const match of source.matchAll(htmlToken)) {
+    const index = match.index ?? 0;
+    if (stack.length > 0 && source.slice(offset, index).trim()) return true;
+    offset = index + match[0].length;
+    const open = allowedLangOpen.exec(match[0]);
+    if (open) {
+      const lang = (open[2] ?? open[3] ?? open[4] ?? '').trim();
+      if (lang) stack.push(open[1].toLowerCase());
+      continue;
+    }
+    const close = allowedLangClose.exec(match[0]);
+    if (close && stack.at(-1) === close[1].toLowerCase()) stack.pop();
+  }
+  return stack.length > 0 && source.slice(offset).trim().length > 0;
 }
 
 function hasContent(node: Nodes): boolean {
@@ -140,6 +169,8 @@ function hasContent(node: Nodes): boolean {
     case 'code':
     case 'inlineCode':
       return Boolean(node.value.trim());
+    case 'html':
+      return htmlHasLangContent(node.value);
     case 'image':
     case 'imageReference':
       return Boolean(node.alt?.trim());

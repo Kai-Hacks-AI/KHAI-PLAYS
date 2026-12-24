@@ -43,13 +43,22 @@ Any KHAI PLAYS type can link to any other type. An object can link to many other
 
 Keep facts and times precise where a choice, consequence, or handoff depends on them. Leave timing loose where it makes no difference. A Persona’s recollection can be uncertain or mistaken. When bringing material into a Play, say when the Company can learn it.
 
+## Author in the declared language
+
+Preserve the YAML + Markdown architecture across languages. Front matter carries machine-readable identity and `language:`; `description` stays English; the six canonical architectural Markdown headings stay English and unchanged; authored prose is native to the declared language.
+
+- **Declaration and precedence:** Every Play and Pattern declares one BCP 47 IANA `language:` tag (for example `en`, `de`, `da`, `de-CH`, `gsw`, `de-1996`, or a project-registered private-use tag such as `de-x-khm1812` — not detector codes such as `deu`). Element files omit `language:` to inherit from their Play or Pattern through links (not directory scanning), then a House default where one exists, then `en`; an element declares `language:` only when its prose overrides the host or when it is shared across Plays in different languages. `voice` and Pitch govern register, not language.
+- **Mixed-language passages:** Mark foreign-language passages a Performer must voice, quotations kept in their original language, verbatim historical spelling and written dialect with HTML `lang` (`<span lang="…">` inline, `<div lang="…">` for multi-paragraph blocks). Leave names, adopted loanwords, front matter, link targets, code and a Persona’s spoken dialect (a Persona trait) unmarked.
+- **Titles, translations and sources:** Prefer original-language authorship for literary adaptations unless another language is deliberately commissioned, preserving source edition and register. Give the billed title in `Name` in the declared language, with alternative titles and translations tagged. Author a translation as its own file set with its own `language:` linking the original in `Estate`; record source edition language, identity and transcription or translation practice in the Sourcebook’s Origin linked from `Estate`, and record translation losses as traceable departures.
+- **Boundaries:** The resolved language is the audience’s surface and is never switched silently. Artistic fidelity, quality, Persona linguistic competence (Language Engine), Tongues and Cultures remain separate from language checks and stay under Company judgement.
+
 ## Deliver the work
 
 For a whole Play, deliver the linked set of authored files. The Play file (`play.md`) gives the reader an entry point into the work. Link the appropriate Promptbook when the brief specifies one. The Director owns both Promptbooks for their Production. For a House commission, the Director prepares the Performance Promptbook under the Impresario’s commission. Include the authored objects the brief needs. Use any applicable reference as many times as needed, and link to existing files where they already serve the Play.
 
 Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
 
-Before handing off new or revised objects, follow each selected reference for its ordered headings and metadata. Give each file a non-empty YAML `title` and the literal `type` from its reference. A Play also needs a one-sentence English `description`. Its optional `voice` applies to its prose. Add any missing required metadata when revising an older file to the current contract.
+Before handing off new or revised objects, follow each selected reference for its ordered canonical English headings and metadata. Give each file a non-empty YAML `title` and the literal `type` from its reference. A Play or Pattern also needs a one-sentence English `description` and a BCP 47 `language` tag; elements may declare an optional `language` override. Optional `voice` governs register, not language. Add any missing required metadata when revising an older file to the current contract.
 
 Run the shared [object checker](scripts/check-object.ts) from this Skill directory with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file's YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.
 

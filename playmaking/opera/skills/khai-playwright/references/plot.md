@@ -4,7 +4,7 @@ The casting of forces.
 
 Give the Company enough to understand the dramatic forces from this file alone. A Plot can continue across Scenes and share a Scene with other Plots. The Play casts concrete Personas, Places and Pieces. Performers choose what to do and carry what follows.
 
-Use these headings in order and begin with this front matter.
+Use these headings in order and begin with this front matter. Add an optional BCP 47 `language` field only when this Plot's prose overrides its Play or Pattern, or is shared across Plays in different languages; mark quoted or voiced foreign-language passages with HTML `lang`.
 
 ```yaml
 ---
