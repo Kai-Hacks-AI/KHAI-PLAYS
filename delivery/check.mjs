@@ -901,9 +901,35 @@ function manifestBaseline(data, tip) {
 }
 
 function checkStale(manifest, baseline, current) {
-  const watched = [...manifest.paths, ...(manifest.data.consumers ?? [])];
+  const { consumers = [], moves } = manifest.data;
+  for (const path of consumers) {
+    manifestRule(baseline.has(path), `Consumer ${path} does not exist at the baseline.`);
+  }
+  const watched = [...manifest.paths, ...consumers];
   const stale = watched.find(path => baseline.get(path) !== current.get(path));
   manifestRule(stale === undefined, `Manifest has a stale baseline at ${stale}.`);
+  if (!moves || baseline === current) return;
+
+  const added = [...current.keys()].filter(path => !baseline.has(path));
+  if (!added.length) return;
+  const sources = new Set(moves.map(move => move.from));
+  const folders = new Set();
+  for (const path of sources) {
+    for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder)) {
+      folders.add(folder);
+    }
+  }
+  for (const path of baseline.keys()) {
+    if (sources.has(path)) continue;
+    for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder)) {
+      folders.delete(folder);
+    }
+  }
+  for (const path of added) {
+    for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder)) {
+      manifestRule(!folders.has(folder), `Manifest has a stale baseline at ${path}.`);
+    }
+  }
 }
 
 function moveDestinations(files, moves) {
@@ -946,12 +972,12 @@ function originalFor(manifest, files, records, tip) {
   const original = manifestAt(data.reverses, files);
   manifestRule([...records.values()].some(record => record.spent && record.manifest === original.path),
     'A reversal requires a consumed original manifest.');
+  for (const record of records.values()) {
+    if (!record.spent || !record.manifest || record.manifest === path) continue;
+    manifestRule(manifestAt(record.manifest, files).data.reverses !== original.path,
+      'A second reverse of this manifest is refused.');
+  }
   if (data.kind === 'reverse') {
-    for (const candidate of files.keys()) {
-      if (candidate === path || !relocationPath.test(candidate)) continue;
-      const other = manifestAt(candidate, files);
-      manifestRule(other.data.reverses !== original.path, 'A second reverse of this relocation is refused.');
-    }
     const expected = original.data.kind === 'relocation' && inverseMoveLists(original.data);
     manifestRule(expected && sameRows(data.moves, expected.moves, 'from', ['to']) &&
       sameRows(data.edits, expected.edits, 'from', ['prefixes']), 'Reverse must exactly invert the original moves and edits.');
@@ -982,10 +1008,10 @@ function planManifest(manifest, current, files, records, tip) {
       manifestRule((oid(old) ?? null) === before && (!old || isRegularFile(old)),
         `Transition before blob disagrees with its baseline at ${path}.`);
       const openStudyAddition = !old && owner?.startsWith(studyRoot) && !closedStudy(owner, files);
-      manifestRule(!closedStudy(owner, files) && (openStudyAddition ||
-        (!preservationClass(path, current) && (!old || !protectedManifestPath(path, current, protection)))),
+      manifestRule(reversal || (!closedStudy(owner, files) && (openStudyAddition ||
+        (!preservationClass(path, current) && (!old || !protectedManifestPath(path, current, protection))))),
       `Transition cannot change protected path ${path}.`);
-      const fileMode = mode(old ?? reversal?.files.get(path)) ?? '100644';
+      const fileMode = mode(reversal ? reversal.files.get(path) : old) ?? '100644';
       expected.set(path, after === null ? undefined : { source: `${fileMode} blob ${after}` });
     }
     moveDestinations(current, data.changes.filter(change => change.before === null).map(change => ({ to: change.path })));
@@ -1420,11 +1446,22 @@ export function manifestTool([action, ...args]) {
       'Supply the repository-relative manifest path.');
     const manifest = files.has(path) ? manifestAt(path, files) : decodeManifest(path, readFileSync(path));
     const expected = planManifest(manifest, files, files, registrationsAt(files), tip);
+    const sources = new Set(manifest.data.moves?.map(move => move.from));
+    const folders = [...new Set([...sources].map(from => owningUnit(from) ?? posix.dirname(from)))];
+    const candidate = proposed && resolveCommit(proposed);
+    const after = candidate ? filesAt(candidate) : files;
+    const remaining = [...after.keys()].filter(file => (candidate || !sources.has(file)) &&
+      folders.some(folder => file.startsWith(`${folder}/`))).sort();
+    const report = remaining.length ? `\nFiles remaining under source folders:\n${remaining.join('\n')}` : '';
     if (proposed) {
-      const candidate = resolveCommit(proposed);
-      checkManifestDiff(expected, filesAt(candidate), changedPaths(tip, candidate), candidate);
+      try {
+        checkManifestDiff(expected, after, changedPaths(tip, candidate), candidate);
+      } catch (error) {
+        error.message += report;
+        throw error;
+      }
     }
-    return 'Manifest verified.';
+    return `Manifest verified.${report}`;
   }
   throw new Error('Usage: manifest.mjs generate <commission> <baseline> <moves.json> <prefixes.json>\n' +
     '       manifest.mjs reverse <original-manifest-path> <commission> <default-tip> [consumers.json]\n' +
