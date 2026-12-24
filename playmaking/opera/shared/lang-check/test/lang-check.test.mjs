@@ -144,6 +144,28 @@ test('round 19 Origin accepts several complete pairs under one Source line', () 
 
 const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
 
+const sceneShopTitle = 'The Small Sign by the Door and the Quiet Question of Whether More Decoration Will Help the People Who Arrive Tonight';
+for (const [label, entry, declared, verdict] of [
+  ['parenthesized English tag', `(en) ${sceneShopTitle}`, 'en', 'match'],
+  ['English language span', `<span lang="en">${sceneShopTitle}</span>`, 'en', 'match'],
+  ['parenthesized German tag', `(de) ${sceneShopTitle}`, 'de', 'mismatch'],
+]) {
+  test(`Scene Shop Name probe with ${label}`, (t) => {
+    const raw = work('play', 'de', `## Name\n\nDas lesbare Schild\n\n- ${entry}${originalEstate}`);
+    const path = join(testDirectory(t), 'play.md');
+    writeFileSync(path, raw);
+    const { code, json } = run('--json', '--gate-detection', path);
+    const [file] = json.files;
+    assert.equal(file.structural, 'PASS');
+    const title = file.findings.find((finding) => finding.line === 10 && finding.span);
+    assert.ok(title);
+    assert.deepEqual([title.declared, title.detected, title.verdict], [declared, 'en', verdict]);
+    assert.equal(Buffer.from(raw).subarray(title.span.start, title.span.end).toString(), sceneShopTitle);
+    assert.equal(file.detection, verdict === 'match' ? 'PASS' : 'FAIL');
+    assert.equal(code, verdict === 'match' ? 0 : 1);
+  });
+}
+
 test('Name accepts tagged alternatives containing commas, connecting words and years', () => {
   for (const entry of [
     '- (en) The Good, the Bad',

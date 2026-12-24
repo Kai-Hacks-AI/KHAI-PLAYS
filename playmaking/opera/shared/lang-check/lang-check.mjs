@@ -657,7 +657,7 @@ function originIssue(body, registry) {
   return hasSource && !fields.language && !fields.edition ? null : missing();
 }
 
-function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
+function checkWorkSections(tree, text, registry, add, resolveSourcebook, titleScopes) {
   let section = '';
   let nameLine = null;
   let billed = false;
@@ -675,19 +675,24 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
     }
     if (paragraph?.type !== 'paragraph' || first?.type !== 'text') return null;
     if (allowEmphasis && !TITLE_TAG.test(inlineText(paragraph))) return null;
-    return text.slice(first.position.start.offset, paragraph.position.end.offset).match(TITLE_TAG);
+    const start = first.position.start.offset;
+    const match = text.slice(start, paragraph.position.end.offset).match(TITLE_TAG);
+    return match && { tag: match[1], from: start + match[0].length };
   };
   const validateTitleTag = (tag, line) => {
-    const result = checkTag(tag[1], registry, 'LANG_ATTR_INVALID');
+    const result = checkTag(tag, registry, 'LANG_ATTR_INVALID');
     if (!result.ok) add(result.code, line, result.message);
+    return result.expected;
   };
   const checkNameListItems = (node) => {
     if (node.type === 'listItem') {
       const [paragraph] = node.children;
       const line = node.position.start.line;
-      const tag = titleTag(paragraph, true);
-      if (tag) {
-        validateTitleTag(tag, line);
+      const title = titleTag(paragraph, true);
+      if (title) {
+        titleScopes.set(paragraph.position.start.offset, {
+          ...title, expected: validateTitleTag(title.tag, line), line,
+        });
       } else if (paragraph?.type !== 'paragraph' ||
         !node.children.filter((child) => child.type === 'paragraph').every(isSpanTaggedTitle)) {
         add('NAME_TITLE_UNTAGGED', line, 'start the alternative title with a parenthesized language tag or enclose all its text in language spans');
@@ -709,8 +714,8 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
     if (section === 'Name') {
       if (node.type === 'paragraph' && !billed && inlineText(node).trim()) {
         billed = true;
-        const tag = titleTag(node);
-        if (tag) validateTitleTag(tag, node.position.start.line);
+        const title = titleTag(node);
+        if (title) validateTitleTag(title.tag, node.position.start.line);
       } else {
         checkNameListItems(node);
       }
@@ -839,7 +844,8 @@ export function checkText(raw, {
   // and the element stack and paragraph identity (used by the walk below). Never reset per block.
   const ctx = htmlContext();
   const { masked, blocks, sourceStarts, sourceEnds, tree } = layout(text, bodyFrom, ctx);
-  if (isWork) checkWorkSections(tree, text, registry, add, resolveSourcebook);
+  const titleScopes = new Map();
+  if (isWork) checkWorkSections(tree, text, registry, add, resolveSourcebook, titleScopes);
 
   // --- Walk tags; S4; assign text to segments ---
   const segments = [];
@@ -850,21 +856,24 @@ export function checkText(raw, {
   // in a paragraph (only <span> and <div> mark segments). HTML blocks split by Markdown can share
   // open elements. A span opened inline in a Markdown block must close within that block.
   const { stack } = ctx;
-  // The segment text goes to now: the innermost marked element, else the current paragraph.
-  const marked = () => { for (let k = stack.length - 1; k >= 0; k--) if (stack[k].seg) return stack[k].seg; return null; };
-  const target = () => marked() ?? `p${ctx.para}`;
+  // An alternative title is scoped inside any surrounding HTML and can contain its own spans.
+  const marked = (b) => {
+    const entry = stack.findLast((s) => s.seg);
+    return b.titleSegment && entry?.block !== b.id ? b.titleSegment : entry?.seg;
+  };
+  const target = (b) => marked(b) ?? `p${ctx.para}`;
   // Append masked source [from, to) to the current segment. Text keeps its own whitespace and JOINs
   // (a joining tag's source is JOIN, see tagOf), so a join holds only across JOIN and whitespace
   // always breaks it. Two pieces of one segment that do not touch in the source are separated by a
   // space: nothing joins across a blank line, a block boundary or a marked span removed between them.
   const append = (from, to, b) => {
     if (!b.text || stack.some(({ name }) => name === 'th' || name === 'thead')) return;
-    let pos = from;
+    let pos = Math.max(from, b.titleSegment?.from ?? from);
     while (pos < to) {
       const li = lineOf(pos);
       const end = Math.min(to, lineStart[li] + lines[li].length + 1);
       const piece = masked.slice(pos, end);
-      let seg = marked() ?? paraSegs.get(ctx.para);
+      let seg = marked(b) ?? paraSegs.get(ctx.para);
       if (!seg && piece.replaceAll(JOIN, '').trim()) { // a paragraph segment starts at its first text line
         seg = { kind: 'paragraph', expected: fileExpected, tag: language, line: li + 1, section: b.section,
           text: '', runs: [], end: -1, linkLabelsOnly: b.linkLabelsOnly };
@@ -883,14 +892,19 @@ export function checkText(raw, {
   // Tags belong to one block, so a stray "<" never reaches into a later paragraph.
   for (const b of blocks) {
     if (b.boundary) { ctx.para++; continue; }
+    const title = titleScopes.get(b.from);
+    if (title) {
+      b.titleSegment = { ...title, kind: 'alternative title', section: b.section, text: '', runs: [], end: -1 };
+      segments.push(b.titleSegment);
+    }
     let last = b.from;
     for (const t of b.tags) {
       append(last, t.at, b);
       last = t.end;
-      const before = target();
+      const before = target(b);
       walkTag(t, b);
       // A tag inside one segment is part of its run (JOIN or a space); one that changes the segment is not.
-      if (target() === before) append(t.at, t.end, b);
+      if (target(b) === before) append(t.at, t.end, b);
     }
     append(last, b.to, b);
     if (!b.html) { // the Markdown block's own element ends here, and its spans with it
@@ -988,7 +1002,8 @@ export function checkText(raw, {
         end: bytes[sourcePosition(tokenEnd(words.at(-1)) - 1, true)],
       });
       const span = spanOf(tokens);
-      const where = seg.kind === 'paragraph' ? 'paragraph' : `<${seg.kind} lang="${seg.tag}">`;
+      const where = seg.kind === 'alternative title' ? `alternative title (${seg.tag})`
+        : seg.kind === 'paragraph' ? 'paragraph' : `<${seg.kind} lang="${seg.tag}">`;
       const base = { file: path, section: seg.section, declared: seg.tag, line: seg.line };
       const exemptionFor = (span) => {
         const entry = exemptions.find((e) => e.span.start === span.start && e.span.end === span.end);

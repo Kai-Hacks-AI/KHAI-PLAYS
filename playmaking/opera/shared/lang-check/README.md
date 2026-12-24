@@ -4,7 +4,7 @@ The shared checker lives in `playmaking/opera/shared/lang-check/` and implements
 
 ## Run
 
-From the shared unit, install the locked dependencies from the local npm cache if needed.
+From the shared unit, install the locked dependencies with `npm ci --offline` if the local npm cache already contains them. Otherwise, run `npm ci`.
 
 ```sh
 npm ci --offline
@@ -35,7 +35,7 @@ Use plain `de` when no edition distinction is needed. Use a tag such as `de-x-kh
 
 These checks apply to level-two Name and Estate sections in Plays and Patterns.
 
-In Name, put the billed title in the first paragraph. A Name section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. Give each alternative title its own list item. Start it with a parenthesized BCP 47 tag or enclose the entire title in one or more language spans. Markdown emphasis can surround a tagged title. Items with untagged text or only empty spans fail with `NAME_TITLE_UNTAGGED`. Put subtitles in prose paragraphs.
+In Name, put the billed title in the first paragraph. A Name section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. Give each alternative title its own list item. Start it with a parenthesized BCP 47 tag or enclose the entire title in one or more language spans. Both forms set the language used to check the title text. Markdown emphasis can surround a tagged title. Items with untagged text or only empty spans fail with `NAME_TITLE_UNTAGGED`. Put subtitles in prose paragraphs.
 
 ~~~markdown
 ## Name
