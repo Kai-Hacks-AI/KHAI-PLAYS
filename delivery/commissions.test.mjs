@@ -855,6 +855,30 @@ test('R2 reverse manifests and global consumption', async t => {
       registerSecond(id, 'Registration', reversedTip, reversedLanded, reversePath);
       castReverse(id, 'Casting');
     },
+    // #293 (Intendant): an ordinary, byte-identical relocation out of a relocated study is refused for that reason,
+    // whether back to its writable original path or to another writable unit. Only the exact reverse passes.
+    RV14a: id => {
+      const back = { kind: 'relocation', commission: 'back', baseline: consumed, moves: [{ from: f.to, to: f.from }], edits: [], consumers: [] };
+      const result = land(id, false, back, { target: 'delivery/relocations/plays/a/back.json' });
+      assert.match(result.stderr, /Closed study playmaking\/opera\/evaluation\/arrived moves only by the reverse manifest/);
+    },
+    RV14b: id => {
+      const away = { kind: 'relocation', commission: 'away', baseline: consumed, moves: [{ from: f.to, to: 'plays/c/work.md' }], edits: [], consumers: [] };
+      const result = land(id, false, away, { target: 'delivery/relocations/plays/c/away.json' });
+      assert.match(result.stderr, /Closed study playmaking\/opera\/evaluation\/arrived moves only by the reverse manifest/);
+    },
+    RV14c: id => {
+      land(id, 'Rigging');
+      registerSecond(id, 'Registration', reversedTip, reversedLanded, reversePath);
+      castReverse(id, 'Casting');
+    },
+    RV14d: id => {
+      const files = f.source;
+      const data = { kind: 'relocation', commission: 'loose', baseline: f.baseline,
+        moves: [{ from: f.evidence, to: 'plays/c/notes.md' }], edits: [], consumers: [] };
+      const result = f.land(id, false, data, { target: 'delivery/relocations/plays/c/loose.json', files });
+      assert.match(result.stderr, /may move only into an evaluation study/);
+    },
     RV2: id => land(id, false, { ...reverse, moves: [...reverse.moves, { from: f.consumer, to: 'plays/a/extra.md' }] }),
     RV3: id => land(id, false, { ...reverse, moves: reverse.moves.slice(0, -1) }),
     RV4: id => land(id, false, { ...reverse, edits: [...reverse.edits, { ...reverse.edits[0], from: f.targetDigest }] }),

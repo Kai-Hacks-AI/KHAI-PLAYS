@@ -1032,6 +1032,11 @@ function planManifest(manifest, current, files, records, tip) {
     }
     return expected;
   }
+  // #293 (Intendant, RV14): a closed study, historical or relocated, leaves only by the exact reverse of its own
+  // relocation. An ordinary relocation can neither undo a completed move nor carry frozen evidence into mutable scope.
+  const sourceUnit = owningUnit(data.moves[0].from);
+  manifestRule(!closedStudy(sourceUnit, files),
+    `Closed study ${sourceUnit} moves only by the reverse manifest of its relocation.`);
   if (unit.startsWith(studyRoot)) {
     const historical = historicalStudies.has(unit.slice(studyRoot.length));
     manifestRule(!historical && !occupiedStudy(unit, files, records), `Relocation destination ${unit} is a closed study.`);
@@ -1043,6 +1048,9 @@ function planManifest(manifest, current, files, records, tip) {
   for (const { from, to } of data.moves) {
     manifestRule(unit.startsWith(studyRoot) || !preservationClass(to, current),
       `Relocation destination ${to} is frozen.`);
+    // Protected bytes stay protected: they may move only into a study, which closes on arrival.
+    manifestRule(unit.startsWith(studyRoot) || !preservationClass(from, current),
+      `Protected move source ${from} may move only into an evaluation study.`);
     expected.set(from, undefined);
   }
   for (const [path, entry] of moveContents(data, baseline)) expected.set(path, entry);
