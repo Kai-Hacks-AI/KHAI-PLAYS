@@ -12,21 +12,24 @@ node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemption
 npm test
 ```
 
-| Exit | Result |
+| Output | Values |
 | --- | --- |
-| 0 | Structural checks passed. Detection is advisory by default. |
-| 1 | At least one structural failure, or a confident mismatch with `--gate-detection`. |
-| 2 | Usage error, unreadable input, or gated `UNKNOWN` when no failure took precedence. |
-
-Each file shows separate structural and detection statuses. A confident mismatch makes detection `FAIL`. Otherwise, any undetermined passage that reaches the word and letter floors makes detection `UNKNOWN`. Short passages stay visible and let an otherwise matching file pass. A file with no judged or exempt prose is `UNKNOWN`.
+| Passage verdict | `match`, `mismatch`, `undetermined`, `exempt`. |
+| File structure | `PASS` or `FAIL`. |
+| File detection | `FAIL` if any part mismatches. Otherwise `UNKNOWN` if any undetermined part meets both floors or if no passage matches and no part is exempt. Otherwise `PASS`. Short passages stay visible. |
+| Exit `0` | Structure passed. By default, advisory detection `FAIL` and `UNKNOWN` still appear in the report. With `--gate-detection`, detection must pass except for unresolved inheritance. |
+| Exit `1` | Structural failure or gated detection `FAIL`. |
+| Exit `2` | Usage error or unreadable input, which takes precedence over exit `1`. Otherwise, gated `UNKNOWN` means "cannot judge" and exits `2` if no exit `1` applies, except for unresolved inheritance. |
 
 ## Declarations and linked elements
 
-Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies, including through linked elements. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. An element reached from roots with different base languages must declare its language.
+Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies, including through linked elements. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. An element reached from roots with different languages must declare its language under #215. The current checker raises `LANG_INHERIT_CONFLICT` only when those roots differ in base language.
 
-Standalone elements with an absent declaration show advisory `LANG_INHERIT_UNRESOLVED` even with detection gating. An empty or invalid declaration fails structurally. Each skipped local relative `.md` link gets an advisory `LINK_NOT_CHECKED` finding on the linking file. The finding gives the line, target and reason, such as a missing target, missing or broken front matter, an unknown type, an HTML anchor or a Pattern linked from a Play. Detailed output includes the path that supplied each resolved declaration as `languageSource`.
+Standalone elements without a declaration show advisory `LANG_INHERIT_UNRESOLVED`. Detection skips the entire file, including marked passages, and reports `UNKNOWN`. That status is advisory even with `--gate-detection`. An empty or invalid declaration fails structurally. A skipped local relative `.md` link gets advisory `LINK_NOT_CHECKED` with its line, target and reason, such as a missing target, missing or broken front matter, an unknown type, an HTML `<a href>` link or a Pattern linked from a Play. Detailed output includes `languageSource`, the path that supplied the resolved declaration.
 
-The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a matching project entry supplied via `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. Use a tag such as `de-x-khm1812` only with a matching registry entry and edition warrant. Registered languages outside the detector's three candidates are structurally valid and yield `undetermined`.
+The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a project entry in `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. The prefix before `-x-` must match the registry `base` or extend it with valid subtags. Detection judges only the base language. Valid tags for unsupported languages yield `undetermined`.
+
+Use plain `de` when no edition distinction is needed. Use a tag such as `de-x-khm1812` only with a matching registry entry and edition warrant. Reserve `de-1901` and `de-1996` for their respective orthographic rules. Use `de` or an edition tag for verbatim 1812 spelling.
 
 ## Name and Estate structure
 
@@ -58,13 +61,21 @@ Title tags and source language tags use the same IANA and private-use registry c
 
 ## Passages and reports
 
-The checker judges paragraphs, list and blockquote prose, authored table cells, and passages marked with balanced `span` or `div` elements. The innermost marked language applies. The checker skips headings, table headers, metadata columns (`ID`, `Key`, `Slug`, `Type`, `Status`, `Path`, `URL`, `Language`, `Tag`, `Role`), code and short link-only table labels, front matter, URLs and HTML comments. A Uses declaration's fixed prefix and link and a Lender declaration's name and revision are skipped. Authored prose following those declarations is checked.
+Use `<span lang="…">` inline and `<div lang="…">` for several paragraphs. Mark what a Performer must voice in another language, quotations kept in the original language, verbatim historical spelling and written dialect. Leave names, adopted loanwords, front matter, link targets, code and a Persona's spoken dialect expressed in standard-language text unmarked. The innermost marked language applies. Unbalanced `span` or `div` tags fail structurally with `LANG_TAG_UNBALANCED`.
 
-The floor is 15 words containing letters and 24 Unicode letters. Paragraphs of 30 words or more are split into balanced parts of about 20 words. Marked spans and blocks are split from 45 words, with preference for paragraph boundaries within marked blocks. The detector requires a margin greater than 0.1 between its first and second candidates. A single confident mismatch determines the passage verdict. Otherwise an undetermined judged part makes the passage undetermined, and all judged parts must match for a match.
+The checker considers paragraphs, list and blockquote prose, authored table cells and marked passages. It skips headings, table headers, metadata columns (`ID`, `Key`, `Slug`, `Type`, `Status`, `Path`, `URL`, `Language`, `Tag`, `Role`), code, short link-only table labels, front matter, URLs and HTML comments. It skips a Uses declaration's fixed prefix and link and a Lender declaration's name and revision. Authored prose following those declarations is checked.
 
-Stdout is JSON in both modes. The default contains per-file diagnostic codes and lines. `--json` emits the `result@1` envelope and sorts files by path and findings by byte span. A passage finding includes `file`, `section`, `span`, `declared`, `detected`, `margin` and `verdict`. Split findings also include `parts` in source order. The aggregate's detected language and margin come from the part that determines its verdict. Each undetermined passage or part includes `declared_top`. It is true when the detector ranked the declared base language first and false when it ranked another language first or returned no ranking. This field leaves the verdict undetermined. Spans use zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including the effects of a BOM and CRLF line endings. A span encloses the source prose and can include intervening markup. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for aggregate detector diagnostics on stderr.
+The detector judges non-exempt prose in a supported language when it contains at least 15 words with letters and 24 Unicode letters. Paragraphs split from 30 words into balanced parts of about 20 words. Marked spans and blocks split from 45 words, preferring paragraph boundaries. A confident call requires a margin greater than 0.1 between the top two candidates. A mismatch determines the passage verdict, followed in precedence by an undetermined part (even below the floor), a match, or an exemption. An exempt part counts as neither a match nor a mismatch. A passage with only exempt and matching parts matches if at least one part matches. A wholly exempt passage is `exempt`.
 
-`--exemptions` reads a JSON array. Paths are relative to the exemption file unless absolute. Copy the exact span of a passage or part from `--json`, record the reason, and set `text_hash` to the lowercase SHA-256 digest of the original bytes in that span. For the example span below, compute the digest from the directory containing the exemption file.
+Stdout is JSON in both modes. The default gives per-file diagnostics with codes and lines. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `LANG_ATTR_INVALID`, `LANG_TAG_UNBALANCED`, `NAME_TITLE_UNTAGGED`, `ESTATE_SOURCE_UNDECLARED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`.
+
+A sample finding from `fixtures/unmarked-switch.md` is `{"code":"DETECT_MISMATCH","line":10,"message":"paragraph: expected en, detected de (scores de 1.000, da 0.700, en 0.644; margin 0.300)"}`.
+
+`--json` emits the `result@1` envelope with files sorted by path and findings by byte span. A passage finding includes `file`, `section`, `span`, `declared`, `detected`, `margin` and `verdict`. Split findings include `parts` in source order. The part that determines the verdict supplies the aggregate language and margin. Undetermined passages and parts include `declared_top`, which is true if the declared base language ranked first and false otherwise.
+
+Spans are zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including any BOM and CRLF line endings. A span can include markup between words. Unavailable report fields are null. Set `LANG_CHECK_TRACE=1` for aggregate detector diagnostics on stderr.
+
+Reserve `--exemptions` for reviewed false positives. Use `lang` markup for foreign or historical excerpts. The JSON array uses paths relative to the exemption file unless absolute. Copy the exact passage or part span from `--json`, record the reason and set `text_hash` to the lowercase SHA-256 digest of the original span bytes. Run the example from the directory containing the exemption file.
 
 ```sh
 node -e "const fs = require('node:fs'); const crypto = require('node:crypto'); console.log(crypto.createHash('sha256').update(fs.readFileSync(process.argv[1]).subarray(112, 269)).digest('hex'))" persona/marta.md
@@ -76,7 +87,7 @@ node -e "const fs = require('node:fs'); const crypto = require('node:crypto'); c
     "file": "persona/marta.md",
     "span": { "start": 112, "end": 269 },
     "text_hash": "<paste the 64-character digest here>",
-    "reason": "Verbatim source excerpt"
+    "reason": "Reviewed false positive in German dialogue with several names"
   }
 ]
 ```
@@ -85,8 +96,6 @@ A matching exemption is reported as `exempt`. A changed byte range, changed text
 
 ## Known residuals
 
-- Franc chooses among three languages. Unmarked material in a fourth language or a closely related dialect can match, be undetermined, or be assigned to the wrong candidate. Margins measure separation within those three choices.
-- Short dialogue, names and mixed-language material can remain undetermined. Chunk boundaries can affect mixed-language results, and a short switch may be missed.
-- Historical spelling uses the same detector settings as current prose. A confident call for another language is a mismatch. The 1812 fixtures cover only the samples supplied.
-- Links are resolved from the supplied roots. Sharing with roots outside a run is invisible to the checker.
-- Artistic and source fidelity require editorial review.
+- Short dialogue, names and mixed-language material can remain undetermined. Chunk boundaries can affect results, and a short switch may be missed.
+- Historical spelling uses the same detector settings as current prose. The 1812 fixtures cover only the samples supplied.
+- Detection never establishes source or translation fidelity, Persona competence (Language Engine) or cultural belonging. Artistic and fidelity decisions require editorial review.
