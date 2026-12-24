@@ -659,13 +659,17 @@ const tUndone = on(tbTip(), { ...tBack3, [file(TB.name)]: mark(mReg(TB), 'spent'
 }
 { // RV14: undone "only by a reverse manifest"
   const c = { name: 'plain-back', rehearsal: 'rehearsal/north/plain', unit: `${relDir(P)}/plain-back.json`, issue: 4725 }, t = setUp(c, relocation({ name: c.name, baseline: landedM, moves: flip(moves) }), landedM);
-  add('RV14', 'AMBIGUOUS', 'an ordinary relocation moves the files back, so the edited link stays edited', cast(t, { ...back, [P + links]: edited }, { to: c.rehearsal, tip: t }), { note: '§4.1: "A relocation is undone only by a reverse manifest". Does that refuse an ordinary relocation with the swapped moves?' });
+  add('RV14', 'refuse', 'an ordinary relocation moves the files back, so the edited link stays edited', cast(t, { ...back, [P + links]: edited }, { to: c.rehearsal, tip: t }), { why: /reverse|closed study/i, control: 'RV1a' });
 }
 land('RL22', 'refuse', 'a consumer that does not exist at the baseline', { [relPath]: relocation({ ...full, consumers: ['houses/inn/lsit.md'] }) }, { why: /consumer|exist|missing|absent/i });
 { const t = drift({ [`${P}new.md`]: 'new\n' }); mCast('RL23a', 'refuse', 'the source folder has gained a file since the baseline', moved, { base: mTip, tip: t }, { why: stale }); }
 { // the whole folder moves, so a file added there is stale; a neighbour in the parent folder is not in it
   const alone1 = on(world, { [beta]: null }), only1 = { ...full, baseline: alone1 }, t = setUp(MV, relocation(only1), alone1), next = on(t, { 'plays/gamma/play.md': 'another play\n' });
-  mCast('RL23b', 'pass', 'control: the only Play left in plays/ moves', moved, { tip: t }); mCast('RL23c', 'AMBIGUOUS', 'the same, and a new Play has opened since the baseline', moved, { base: t, tip: next }, { note: 'Every file under plays/ moves, so plays/ itself counts as a source folder, and an unrelated new Play makes the manifest stale. Should the rule stop at the unit?' });
+  mCast('RL23b', 'pass', 'control: the only Play left in plays/ moves', moved, { tip: t }); mCast('RL23c', 'pass', 'the same, and a new Play has opened since the baseline', moved, { base: t, tip: next }, {});
+  const only2 = change => on(t, change);
+  mCast('RL23f', 'pass', 'the same, and a new Play whose name starts like the moved one', moved, { base: t, tip: only2({ 'plays/alpha-two/play.md': 'another play\n' }) }); mCast('RL23g', 'refuse', 'the last Play moves, and gains a file itself', moved, { base: t, tip: only2({ [`${P}new/late.md`]: 'late\n' }) }, { why: stale, control: 'RL23b' });
+  mCast('RL23h', 'refuse', 'the same file and a new Play together', moved, { base: t, tip: only2({ 'plays/gamma/play.md': 'another play\n', [`${P}late.md`]: 'late\n' }) }, { why: stale, control: 'RL23c' });
+  { const gone = on(t, moved), other = only2({ 'plays/gamma/play.md': 'another play\n' }); add('RL23i', 'pass', 'a Sync brings the new Play into the Rehearsal of the last one', syncTo(gone, other, { ...other.tree, ...moved }, { to: MV.rehearsal })); }
   const u = drift({ [`${P}raw/late.md`]: 'late\n' }); mCast('RL23d', 'refuse', 'a file added deeper in the source folder', moved, { base: mTip, tip: u }, { why: stale });
   const part = moves.filter(([a]) => a !== `${P}play.md`), partMoved = (({ [`${P}play.md`]: x, [`${D}play.md`]: y, ...rest }) => rest)(moved), pTip = setUp(MV, relocation({ ...full, moves: part }));
   mCast('RL23e', 'pass', 'only part of the folder moves, and a file is added beside the part that stays', partMoved, { base: pTip, tip: on(pTip, { [`${P}new.md`]: 'new\n' }) });
