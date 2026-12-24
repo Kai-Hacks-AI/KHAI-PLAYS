@@ -1,4 +1,4 @@
-﻿# OPERA language checker
+# OPERA language checker
 
 The shared checker lives in `playmaking/opera/shared/lang-check/` and implements the #215 language check for Plays and Patterns. Structural lint always gates. Detection uses franc 6.2.0 with three candidates, English, German and Danish. A dialect matching `de` does not prove that the passage is standard German.
 
@@ -17,53 +17,60 @@ npm test
 | Passage verdict | `match`, `mismatch`, `undetermined`, `exempt`. |
 | File structure | `PASS` or `FAIL`. |
 | File detection | `FAIL` if any part mismatches. Otherwise `UNKNOWN` if any undetermined part meets both floors or if no passage matches and no part is exempt. Otherwise `PASS`. Short passages stay visible. |
-| Exit `0` | Structure passed. By default, advisory detection `FAIL` and `UNKNOWN` still appear in the report. With `--gate-detection`, detection must pass except for unresolved inheritance. |
+| Exit `0` | Structure passed. By default, advisory detection `FAIL` and `UNKNOWN` still appear in the report. With `--gate-detection`, detection must pass with an advisory exception for standalone elements with unresolved inheritance and no marked prose. |
 | Exit `1` | Structural failure or gated detection `FAIL`. |
-| Exit `2` | Usage error or unreadable input, which takes precedence over exit `1`. Otherwise, gated `UNKNOWN` means "cannot judge" and exits `2` if no exit `1` applies, except for unresolved inheritance. |
+| Exit `2` | Usage error or unreadable input, which takes precedence over exit `1`. Otherwise, gated `UNKNOWN` means "cannot judge" and exits `2` if no exit `1` applies, with an advisory exception for standalone elements with unresolved inheritance and no marked prose. |
 
 ## Declarations and linked elements
 
 Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies, including through linked elements. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. Under #215, an element reached from roots with distinct full BCP 47 tags must declare its own language. The comparison ignores case and includes region and private-use subtags. For example, `de-CH` and `de-x-khm1812` each conflict with `de`, and `DE` matches `de`.
 
-Standalone elements without a declaration show advisory `LANG_INHERIT_UNRESOLVED`. Detection skips the entire file, including marked passages, and reports `UNKNOWN`. That status is advisory even with `--gate-detection`. An empty or invalid declaration fails structurally. A skipped local relative `.md` link gets advisory `LINK_NOT_CHECKED` with its line, target and reason, such as a missing target, missing or broken front matter, an unknown type, an HTML `<a href>` link or a Pattern linked from a Play. Detailed output includes `languageSource`, the path that supplied the resolved declaration.
+Standalone elements without a declaration show advisory `LANG_INHERIT_UNRESOLVED`. The checker judges marked passages in their declared languages. If the element has no marked prose, its `UNKNOWN` result is advisory even with `--gate-detection`. An empty or invalid declaration fails structurally. A skipped local relative `.md` link gets advisory `LINK_NOT_CHECKED` with its line, target and reason, such as a missing target, missing or broken front matter, an unknown type, an HTML `<a href>` link or a Pattern linked from a Play. Links to a Sourcebook (`lore: 1`) get advisory `SOURCEBOOK_NOT_CHECKED` and a reminder to check it in its own run. Detailed output includes `languageSource`, the path that supplied the resolved declaration.
 
-The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a project entry in `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. The prefix before `-x-` must match the registry `base` or extend it with valid subtags. Detection judges only the base language. Valid tags for unsupported languages yield `undetermined`.
+The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Deprecated subtags and grandfathered tags, unregistered extension singletons, and conflicting variants such as `1901` with `1996` are invalid. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a project entry in `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. The prefix before `-x-` must match the registry `base` or extend it with valid subtags. Detection judges only the base language. Valid tags for unsupported languages yield `undetermined`.
 
 Use plain `de` when no edition distinction is needed. Use a tag such as `de-x-khm1812` only with a matching registry entry and edition warrant. Reserve `de-1901` and `de-1996` for their respective orthographic rules. Use `de` or an edition tag for verbatim 1812 spelling.
 
 ## Name and Estate structure
 
-These checks apply to top-level `## Name` and `## Estate` sections in Plays and Patterns (`type: play` or `type: pattern`).
+These checks apply to level-two Name and Estate sections in Plays and Patterns.
 
-In Name, put the billed title first as a paragraph or the first title list item. Give alternatives as standalone titles. Wrap the whole title in a language span or start a list item with a parenthesized BCP 47 tag. For example:
+In Name, put the billed title first as a paragraph or the first title list item. Wrap the full text of each alternative title in a language span or give it a parenthesized BCP 47 tag. Several tagged titles may share a line. Labels, emphasis and punctuation can sit outside the spans.
 
-```markdown
+~~~markdown
 ## Name
 
-The Last Light
+Das letzte Licht
 
-- (de) Das letzte Licht
-- <span lang="da">Det sidste lys</span>
-```
+- Alternativtitel: (en) The Last Light
+- **<span lang="da">Det sidste lys</span>**.
+~~~
 
-A simple subsequent list entry or a title introduced by `Alternative title:`, `Translation:`, `Alternativtitel:` or `Übersetzung:` fails with `NAME_TITLE_UNTAGGED` when it lacks a tag. Additional content whose role is ambiguous, such as a separate prose paragraph, gets advisory `NAME_TITLE_UNCLEAR`.
+An explicitly labelled alternative such as “Alternative title” or “Alternativtitel” needs a language tag. An unlabelled list item or separate paragraph may be a subtitle and gets advisory `NAME_TITLE_UNCLEAR`. Brackets, a slash, or a second line in the billed paragraph and subheadings in Name also prompt that advisory.
 
-In Estate, use a paragraph or list item beginning with `Adapts`, `Adapted from`, `Based on`, `Adaptation of`, `Adaptation:`, `Adaptiert` (optionally with `nach` or `aus`), `Basiert auf` or `Bearbeitung:`. The statement can follow a `Source Work:` or `Quellwerk:` label and a lead-in such as `This Play is` or `Dieses Stück`. Cite the source, then add semicolon-delimited `Language:` and `Edition:` fields (German `Sprache:` and `Ausgabe:`).
+Estate requires exactly one fixed `Source:` line. For an original work, use this declaration.
 
-```markdown
-- Adapted from [Nachtstücke](https://example.org/source); Language: de; Edition: Berlin, 1817.
-- Basiert auf der Londoner Ausgabe von The Last Light von 1812; Sprache: en; Ausgabe: London, 1812.
-```
+~~~markdown
+## Estate
 
-A link, quoted or emphasized citation, or citation text containing `edition`, `Ausgabe` or a four-digit year identifies a source. Plain citation text also qualifies when accompanied by either declaration field. A recognized source with a missing or empty field fails with `ESTATE_SOURCE_UNDECLARED`. An adaptation statement without a recognizable citation gets advisory `ESTATE_SOURCE_UNCLEAR`. Authorship, stewardship and other provenance entries for an original work can remain ordinary prose.
+Source: original work
+~~~
 
-Title tags and source language tags use the same IANA and private-use registry checks as HTML language attributes.
+For an adaptation, link to `#origin` in a local Markdown Sourcebook. The Sourcebook declares `lore: 1` in its front matter. The language and edition belong in its level-two Origin section. German and English use the same fixed `Source:` label.
+
+| | Estate in the Play or Pattern | Fields under `## Origin` in the Sourcebook |
+| --- | --- | --- |
+| German | `Source: [The Last Light](the-last-light.md#origin)` | `Sprache: en; Ausgabe: London, 1812.` |
+| English | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Language: de; Edition: Berlin, 1817.` |
+
+Origin can put its two fields on separate lines, including list items. Use angle brackets around a link destination that contains spaces. The checker ignores trailing punctuation in the field values. A missing or malformed declaration, an unresolved Sourcebook, an invalid language tag or a placeholder edition such as `?`, `unknown`, `unbekannt` or `ukendt` fails with `ESTATE_SOURCE_UNDECLARED`. Title tags and source language tags use the same IANA and private-use registry checks as HTML language attributes.
+
 
 ## Passages and reports
 
 Use `<span lang="…">` inline and `<div lang="…">` for several paragraphs. Mark what a Performer must voice in another language, quotations kept in the original language, verbatim historical spelling and written dialect. Leave names, adopted loanwords, front matter, link targets, code and a Persona's spoken dialect expressed in standard-language text unmarked. The innermost marked language applies. Unbalanced `span` or `div` tags fail structurally with `LANG_TAG_UNBALANCED`.
 
-The checker considers paragraphs, list and blockquote prose, authored table cells and marked passages. It skips headings, table headers, metadata columns (`ID`, `Key`, `Slug`, `Type`, `Status`, `Path`, `URL`, `Language`, `Tag`, `Role`), code, short link-only table labels, front matter, URLs and HTML comments. It skips a Uses declaration's fixed prefix and link and a Lender declaration's name and revision. Authored prose following those declarations is checked.
+The checker considers paragraphs, list and blockquote prose, authored table cells and marked passages. The same detection floor applies to cells in every column. It skips headings, table headers, link-only labels below the word floor, code, front matter, URLs and HTML comments. It skips a Uses declaration's fixed prefix and link and a Lender declaration's name and revision. Authored prose following those declarations is checked.
 
 The detector judges non-exempt prose in a supported language when it contains at least 15 words with letters and 24 Unicode letters. Paragraphs split from 30 words into balanced parts of about 20 words. Marked spans and blocks split from 45 words, preferring paragraph boundaries. A confident call requires a margin greater than 0.1 between the top two candidates. A mismatch determines the passage verdict, followed in precedence by an undetermined part (even below the floor), a match, or an exemption. An exempt part counts as neither a match nor a mismatch. A passage with only exempt and matching parts matches if at least one part matches. A wholly exempt passage is `exempt`.
 

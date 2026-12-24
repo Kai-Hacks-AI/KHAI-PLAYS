@@ -35,6 +35,8 @@ const GRANDFATHERED = new Map();
 const SUBTAGS = new Map();
 const RANGES = new Map();
 const VARIANTS = new Map();
+const EXTENSION_SINGLETONS = new Set(['t', 'u']); // IANA Language Tag Extensions Registry
+const EXCLUSIVE_VARIANTS = [new Set(['1901', '1996'])];
 for (const r of IANA) {
   if (r.Type === 'grandfathered') GRANDFATHERED.set(r.Tag.toLowerCase(), r);
   if (r.Subtag) {
@@ -83,6 +85,7 @@ export function parseTag(input) {
   const lower = tag.toLowerCase();
   const gf = GRANDFATHERED.get(lower);
   if (gf) {
+    if (gf.Deprecated) return { ok: false, error: `"${tag}" is a deprecated grandfathered tag` };
     const pv = gf['Preferred-Value'];
     return { ok: true, language: pv ? pv.split('-')[0].toLowerCase() : null, privateUse: [], prefix: lower, grandfathered: true };
   }
@@ -107,6 +110,8 @@ export function parseTag(input) {
   }
   const head = roleParts(st, 1);
   const unregistered = (role, value) => ({ ok: false, error: `"${tag}": ${role} "${value}" is not registered with IANA` });
+  const deprecated = (role, value) => SUBTAGS.get(`${role}:${value}`)?.Deprecated &&
+    { ok: false, error: `"${tag}": ${role} "${value}" is deprecated` };
   if (!registered('language', language)) return unregistered('language', language);
   for (const [index, subtag] of head.extlang.entries()) {
     const ext = SUBTAGS.get(`extlang:${subtag}`);
@@ -116,6 +121,13 @@ export function parseTag(input) {
   }
   if (head.script && !registered('script', head.script)) return unregistered('script', head.script);
   if (head.region && !registered('region', head.region)) return unregistered('region', head.region);
+  for (const [role, value] of [
+    ['language', language], ['script', head.script], ['region', head.region],
+    ...head.extlang.map((value) => ['extlang', value]),
+  ]) {
+    const problem = deprecated(role, value);
+    if (problem) return problem;
+  }
   i = head.next;
   const variants = [];
   while (i < st.length && VARIANT_RE.test(st[i])) {
@@ -123,6 +135,11 @@ export function parseTag(input) {
     if (variants.includes(v)) return bad(`duplicate variant "${v}"`);
     const prefixes = VARIANTS.get(v);
     if (!prefixes) return { ok: false, error: `"${tag}": variant "${v}" is not registered with IANA` };
+    const problem = deprecated('variant', v);
+    if (problem) return problem;
+    if (EXCLUSIVE_VARIANTS.some((set) => set.has(v) && variants.some((previous) => set.has(previous)))) {
+      return bad(`variant "${v}" conflicts with an earlier variant`);
+    }
     // RFC 5646 §3.5: each Prefix subtag must match the tag's subtag in the same role (language,
     // extlang, script, region, earlier variants), so "sl-IT-rozaj-1994" meets "sl-rozaj" while
     // region DE never meets the language "de" ("en-DE-1901" is invalid).
@@ -135,6 +152,7 @@ export function parseTag(input) {
   }
   const singletons = new Set();
   while (i < st.length && /^[0-9a-wyz]$/.test(st[i])) {
+    if (!EXTENSION_SINGLETONS.has(st[i])) return bad(`extension "${st[i]}" is not registered with IANA`);
     if (singletons.has(st[i])) return bad(`duplicate extension "${st[i]}"`);
     singletons.add(st[i]);
     i++;
@@ -527,13 +545,12 @@ function layout(text, bodyFrom, ctx) {
         const [header, ...rows] = node.children;
         inline(header, open(header, false));
         for (const row of rows) {
-          for (const [column, cell] of row.children.entries()) {
+          for (const cell of row.children) {
             boundary();
-            const label = headingText(header.children[column] ?? {}).trim().toLowerCase();
-            const metadata = /^(?:id|key|slug|type|status|path|url|language|tag|role)$/.test(label);
-            const machine = cell.children.every((c) => c.type === 'inlineCode' ||
-              (['link', 'linkReference'].includes(c.type) && headingText(c).trim().split(/\s+/).length < MIN_WORDS));
-            const b = open(cell, !metadata && !machine);
+            const b = open(cell, true);
+            b.linkLabelsOnly = cell.children.every((child) =>
+              ['link', 'linkReference', 'inlineCode'].includes(child.type) ||
+              (child.type === 'text' && !child.value.trim()));
             inline(cell, b);
             blankUrls(b);
           }
@@ -555,117 +572,168 @@ function layout(text, bodyFrom, ctx) {
   return { masked: chars.join(''), blocks, sourceStarts, sourceEnds, tree };
 }
 
-const inlineText = (node) => node.type === 'text' ? node.value : (node.children ?? []).map(inlineText).join('');
-const ALTERNATIVE_TITLE = /^(?:alternative title|translation|alternativtitel|übersetzung)\s*:\s*/iu;
-const TITLE_TAG = /^\(([^\s()]+)\)\s+(?=\S)/u;
-const ADAPTATION = /^(?:source work\s*:\s*|quellwerk\s*:\s*)?(?:(?:this (?:play|pattern) (?:is )?|dieses stück ))?(?:adapt(?:ed from|s)\b|based on\b|adaptation(?: of\b|\s*:\s*)|adaptiert(?: (?:nach|aus))?\b|basiert auf\b|bearbeitung\s*:\s*)\s*/iu;
+function inlineText(node) {
+  if (node.type === 'text' || node.type === 'inlineCode') return node.value;
+  if (node.type === 'break') return '\n';
+  return node.alt ?? (node.children ?? []).map(inlineText).join('');
+}
+const ALTERNATIVE_TITLE = /^(?:(?:alternative(?: [\p{L}-]+)* title|translation|alternativtitel|alternativer(?: [\p{L}-]+)* titel|übersetzung)\s*:\s*)/iu;
+const TITLE_TAG = /(?:^|[\s\p{P}])\(([^\s()]+)\)\s+(?=\S)/gu;
 const SOURCE_FIELD = /^(language|sprache|edition|ausgabe)\s*:\s*(.*)$/iu;
 
-function isTaggedTitle(paragraph, from, text) {
-  let depth = 0;
-  let started = false;
-  for (const node of paragraph.children) {
-    if (node.position.end.offset <= from) continue;
-    if (node.type !== 'html') {
-      if (!depth && inlineText(node).slice(Math.max(0, from - node.position.start.offset)).trim()) return false;
-      if (!depth && node.type !== 'text') return false;
-      continue;
-    }
-    const raw = text.slice(node.position.start.offset, node.position.end.offset);
-    for (const token of htmlTokens(raw, htmlContext())) {
-      if (token.type === 'comment') continue;
-      if (token.name === 'span' && token.type === 'endTag') depth--;
-      else if (token.name === 'span' && token.type === 'startTag') {
-        if (!depth) {
-          if (started || token.selfClosing || !token.attrs.some((attr) => attr.name === 'lang')) return false;
-          started = true;
-        }
-        depth++;
-      } else if (!depth) return false;
-      if (depth < 0) return false;
-    }
-  }
-  return started && depth === 0;
-}
-
-function checkWorkSections(tree, text, registry, add) {
-  let section = '';
-  let billed = false;
-  const validate = (tag, line) => {
-    const result = checkTag(tag, registry, 'LANG_ATTR_INVALID');
-    if (!result.ok) add(result.code, line, result.message);
-  };
-  const nameEntry = (node, listItem) => {
-    const line = node.position.start.line;
-    if (node.type !== 'paragraph') {
-      add('NAME_TITLE_UNCLEAR', line, 'use a standalone title or a single-paragraph list item');
-      return;
-    }
-    const start = node.position.start.offset;
-    const raw = text.slice(start, node.position.end.offset);
-    const label = raw.match(ALTERNATIVE_TITLE)?.[0] ?? '';
-    const title = raw.slice(label.length);
-    const tag = listItem && title.match(TITLE_TAG);
-    if (tag) validate(tag[1], line);
-    if (!label && !billed) {
-      billed = true;
-      return;
-    }
-    if (tag || (inlineText(node).trim() && isTaggedTitle(node, start + label.length, text))) return;
-    if ((label && title.trim()) || (listItem && /^[\p{L}\p{N}][^\n:;.!?]*$/u.test(inlineText(node).trim()) &&
-      node.children.every(({ type }) => ['text', 'emphasis', 'strong', 'link', 'linkReference'].includes(type)))) {
-      add('NAME_TITLE_UNTAGGED', line, 'add a language tag to the alternative title');
+function titleMarkup(node) {
+  const spans = [];
+  let visible = '', unmarked = '', markedTitle = false;
+  function walk(child) {
+    if (child.type === 'html') {
+      for (const token of htmlTokens(child.value, htmlContext())) {
+        if (token.name !== 'span') continue;
+        if (token.type === 'endTag') spans.pop();
+        else if (token.type === 'startTag' && !token.selfClosing) spans.push(token.attrs.some(({ name }) => name === 'lang'));
+      }
+    } else if (child.children) {
+      for (const item of child.children) walk(item);
     } else {
-      add('NAME_TITLE_UNCLEAR', line, 'could not identify a standalone alternative title');
-    }
-  };
-  const estateEntry = (node) => {
-    if (node.type !== 'paragraph') return;
-    const line = node.position.start.line;
-    const [citation, ...fields] = inlineText(node).trim().split(/\s*;\s*/u);
-    const intro = citation.match(ADAPTATION);
-    if (!intro) return;
-    const source = citation.slice(intro[0].length).trim();
-    const raw = text.slice(node.position.start.offset, node.position.end.offset);
-    const sourceEnd = raw.indexOf(';');
-    const hasCitation = node.children.some((child) =>
-      (sourceEnd === -1 || child.position.end.offset <= node.position.start.offset + sourceEnd) &&
-      ['link', 'linkReference', 'emphasis', 'strong'].includes(child.type) && !intro[0].includes(inlineText(child))) ||
-      /[“„"«].+[“”"»]|\b(?:edition|ausgabe|\d{4})\b/iu.test(source);
-    const declarations = fields.map((field) => field.match(SOURCE_FIELD)).filter(Boolean);
-    if (!source || (!declarations.length && !hasCitation)) {
-      add('ESTATE_SOURCE_UNCLEAR', line, 'use an explicit adaptation statement with a source citation');
-      return;
-    }
-    let language, edition;
-    for (const match of declarations) {
-      const [, label, value] = match;
-      if (/^(?:language|sprache)$/iu.test(label)) {
-        if (value) validate(value, line);
-        language ||= value;
+      const value = inlineText(child);
+      visible += value;
+      if (spans.includes(true)) {
+        markedTitle ||= /[\p{L}\p{N}]/u.test(value);
+        unmarked += '\0';
       } else {
-        edition ||= value;
+        unmarked += value;
       }
     }
-    if (!language || !edition) add('ESTATE_SOURCE_UNDECLARED', line, 'declare both the source language and edition');
+  }
+  walk(node);
+  return { visible, unmarked, markedTitle };
+}
+
+function paragraphs(node) {
+  if (node.type === 'paragraph') return [node];
+  if (node.type === 'list') return node.children.flatMap((item) => item.children.flatMap(paragraphs));
+  return [];
+}
+
+function originIssue(body, registry) {
+  const fields = { language: [], edition: [] };
+  let origin = false;
+  for (const node of parseMarkdown(body).children) {
+    if (node.type === 'heading' && node.depth <= 2) {
+      origin = node.depth === 2 && inlineText(node).trim() === 'Origin';
+    }
+    if (!origin || node.type === 'heading') continue;
+    for (const paragraph of paragraphs(node)) {
+      for (const field of inlineText(paragraph).split(/[;\n]/u)) {
+        const match = field.trim().match(SOURCE_FIELD);
+        if (!match) continue;
+        const [, label, value] = match;
+        const key = /^(language|sprache)$/iu.test(label) ? 'language' : 'edition';
+        fields[key].push(value.trim().replace(/[\p{P}\s]+$/u, ''));
+      }
+    }
+  }
+  const [language] = fields.language;
+  if (fields.language.length !== 1 || !language) return 'Origin must declare one source language';
+  const tag = checkTag(language, registry, 'LANG_ATTR_INVALID');
+  if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
+  const [edition] = fields.edition;
+  if (fields.edition.length !== 1 || !/[\p{L}\p{N}]/u.test(edition ?? '') ||
+    /^(?:unknown|unbekannt|ukendt|n\/?a|none|unspecified|not known|non renseigné|tbd|todo|placeholder)$/iu.test(edition.replace(/^[\p{P}\s]+/u, ''))) {
+    return 'Origin must declare a real source edition';
+  }
+  return null;
+}
+
+function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
+  let section = '';
+  let billed = false;
+  let estateLine = null;
+  const declarations = [];
+  const nameEntry = (node) => {
+    const line = node.position.start.line;
+    const unclear = () => add('NAME_TITLE_UNCLEAR', line, 'could not identify a standalone alternative title');
+    if (node.type !== 'paragraph') {
+      unclear();
+      return;
+    }
+    const { visible, unmarked, markedTitle } = titleMarkup(node);
+    const label = visible.trimStart().match(ALTERNATIVE_TITLE);
+    const tags = [...unmarked.matchAll(TITLE_TAG)];
+    if (!label && !billed) {
+      billed = true;
+      const billedText = visible.replace(/^\s*\([^\s()]+\)\s+(?=\S)/u, '');
+      if (/[()[\]{}\/]|\n/u.test(billedText) || node.children.some(({ type }) => type === 'break')) {
+        add('NAME_TITLE_UNCLEAR', line, 'check the billed title for an unmarked alternative');
+      }
+      if (!/^\s*\(/u.test(unmarked)) return;
+    }
+    for (const [, tag] of tags) {
+      const result = checkTag(tag, registry, 'LANG_ATTR_INVALID');
+      if (!result.ok) add(result.code, line, result.message);
+    }
+    const outsideTitles = unmarked.split('\0').map((part) =>
+      part.replace(/^[\p{P}\s]*[\p{L}\p{M}\p{N}\s-]+:\s*/u, '')).join('');
+    if (tags.length || (markedTitle && !/[\p{L}\p{N}]/u.test(outsideTitles))) return;
+    if (label && visible.trimStart().slice(label[0].length).trim()) {
+      add('NAME_TITLE_UNTAGGED', line, 'add a language tag to the alternative title');
+    } else {
+      unclear();
+    }
   };
   for (const node of tree.children) {
     if (node.type === 'heading') {
-      section = node.depth === 2 ? inlineText(node) : '';
-      billed = false;
+      if (node.depth <= 2) {
+        section = node.depth === 2 ? inlineText(node).trim() : '';
+        billed = false;
+        if (section === 'Estate') estateLine ??= node.position.start.line;
+      } else if (section === 'Name' && inlineText(node).trim()) {
+        add('NAME_TITLE_UNCLEAR', node.position.start.line, 'check the subheading for an unmarked alternative title');
+      }
       continue;
     }
-    if (node.type === 'definition' || (node.type === 'html' && /^<!--[^]*-->$/u.test(node.value))) continue;
-    if (section !== 'Name' && section !== 'Estate') continue;
-    if (node.type === 'list') {
-      for (const item of node.children) {
-        if (section === 'Name') nameEntry(item.children.length === 1 ? item.children[0] : item, true);
-        else for (const child of item.children) estateEntry(child);
+    if (section === 'Name') {
+      if (node.type === 'definition' || (node.type === 'html' && /^<!--[^]*-->$/u.test(node.value))) continue;
+      if (node.type === 'list') {
+        for (const item of node.children) nameEntry(item.children.length === 1 ? item.children[0] : item);
+      } else {
+        nameEntry(node);
       }
-    } else if (section === 'Name') nameEntry(node, false);
-    else estateEntry(node);
+    } else if (section === 'Estate') {
+      for (const paragraph of paragraphs(node)) {
+        const { start, end } = paragraph.position;
+        const rawLines = text.slice(start.offset, end.offset).split('\n');
+        let lineStart = start.offset;
+        for (const [index, raw] of rawLines.entries()) {
+          const indentation = raw.match(/^\s*/u)[0].length;
+          const offset = lineStart + indentation;
+          if (raw.startsWith('Source:', indentation) && paragraph.children.some((child) =>
+            child.type === 'text' && child.position.start.offset <= offset && child.position.end.offset > offset)) {
+            declarations.push({ raw: raw.trim(), line: start.line + index });
+          }
+          lineStart += raw.length + 1;
+        }
+      }
+    }
   }
+  const failEstate = (line, message) => add('ESTATE_SOURCE_UNDECLARED', line, message);
+  if (declarations.length !== 1) {
+    failEstate(declarations[1]?.line ?? estateLine, 'Estate must contain exactly one Source: line');
+    return;
+  }
+  const [{ raw, line }] = declarations;
+  if (raw === 'Source: original work') return;
+  const [entry] = parseMarkdown(raw).children;
+  const [prefix, link, extra] = entry.children ?? [];
+  if (prefix?.type !== 'text' || prefix.value !== 'Source: ' || link?.type !== 'link' ||
+    !inlineText(link).trim() || extra || !link.url.endsWith('#origin') || !localMarkdownTarget(link.url)?.target) {
+    failEstate(line, 'use Source: original work or Source: [title](<path>#origin)');
+    return;
+  }
+  const body = resolveSourcebook(link.url);
+  const issue = body === undefined ? 'cannot resolve a local Sourcebook (lore: 1)' : originIssue(body, registry);
+  if (issue) failEstate(line, 'Sourcebook ' + JSON.stringify(link.url) + ': ' + issue);
 }
+
 
 /**
  * Check one file's text. Returns the per-file result object (without path).
@@ -676,7 +744,7 @@ const normalized = (raw) => raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 
 export function checkText(raw, {
   registry = [], trace = null, path = null, details = false, exemptions = [],
-  inherited = null, conflict = false,
+  inherited = null, conflict = false, resolveSourcebook = () => undefined,
 } = {}) {
   const text = normalized(raw);
   const lines = text.split('\n');
@@ -697,6 +765,7 @@ export function checkText(raw, {
   let fileExpected; // undefined = file tag unusable
   let structuralFail = false;
   let isWork = false;
+  let inheritanceUnresolved = false;
   if (!fm.found) {
     add('LANG_MISSING', null, fm.unclosed ? 'front matter is not closed, so it has no language:' : 'file has no YAML front matter with language:');
     structuralFail = true;
@@ -726,6 +795,7 @@ export function checkText(raw, {
         languageSource = inherited.path;
         fileExpected = checkTag(language, registry, 'LANG_INVALID').expected;
       } else {
+        inheritanceUnresolved = true;
         add('LANG_INHERIT_UNRESOLVED', null, 'no Play or Pattern supplied a language for this element');
       }
     } else if (!data || typeof data !== 'object' || Array.isArray(data) || data.language === undefined || data.language === null || (typeof data.language === 'string' && data.language.trim() === '')) {
@@ -751,7 +821,7 @@ export function checkText(raw, {
   // and the element stack and paragraph identity (used by the walk below). Never reset per block.
   const ctx = htmlContext();
   const { masked, blocks, sourceStarts, sourceEnds, tree } = layout(text, bodyFrom, ctx);
-  if (isWork) checkWorkSections(tree, text, registry, add);
+  if (isWork) checkWorkSections(tree, text, registry, add, resolveSourcebook);
 
   // --- Walk tags; S4; assign text to segments ---
   const segments = [];
@@ -778,7 +848,8 @@ export function checkText(raw, {
       const piece = masked.slice(pos, end);
       let seg = marked() ?? paraSegs.get(ctx.para);
       if (!seg && piece.replaceAll(JOIN, '').trim()) { // a paragraph segment starts at its first text line
-        seg = { kind: 'paragraph', expected: fileExpected, tag: language, line: li + 1, section: b.section, text: '', runs: [], end: -1 };
+        seg = { kind: 'paragraph', expected: fileExpected, tag: language, line: li + 1, section: b.section,
+          text: '', runs: [], end: -1, linkLabelsOnly: b.linkLabelsOnly };
         paraSegs.set(ctx.para, seg);
         segments.push(seg);
       }
@@ -859,7 +930,7 @@ export function checkText(raw, {
   const changedExemptions = new Set();
   const sourceBytes = exemptions.length ? Buffer.from(raw) : null;
   let mismatch = false, matched = false, uncertain = false, engineRan = false, exempted = false;
-  if (fileExpected !== undefined) {
+  if (fileExpected !== undefined || inheritanceUnresolved) {
     for (const seg of segments.filter((s) => s.expected !== undefined).sort((a, b) => a.line - b.line)) {
       const indices = [];
       let visible = '';
@@ -880,7 +951,7 @@ export function checkText(raw, {
         passageText += /[*_~]/.test(visible[i]) ? ' ' : visible[i];
       }
       const tokens = [...passageText.matchAll(/\S+/gu)].filter((token) => /\p{L}/u.test(token[0]));
-      if (!tokens.length) continue;
+      if (!tokens.length || (seg.linkLabelsOnly && tokens.length < MIN_WORDS)) continue;
       const sourcePosition = (index, end = false) => {
         const offset = textIndices[index];
         let lo = 0, hi = seg.runs.length - 1;
@@ -988,7 +1059,9 @@ export function checkText(raw, {
         passages.push({ ...report(aggregate), span, ...(parts.length > 1 ? { parts: parts.map(report) } : {}) });
       }
     }
-    if (!engineRan && !exempted) add('NO_JUDGEABLE_PROSE', null, 'no segment reached the detector; the detection result is UNKNOWN');
+    if (!engineRan && !exempted && !inheritanceUnresolved) {
+      add('NO_JUDGEABLE_PROSE', null, 'no segment reached the detector; the detection result is UNKNOWN');
+    }
   }
   for (const entry of exemptions) {
     if (usedExemptions.has(entry)) continue;
@@ -1024,6 +1097,19 @@ const canonicalPath = (path) => {
   try { return realpathSync(path); } catch { return resolve(path); }
 };
 
+function localMarkdownTarget(url) {
+  if (!url || /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(url)) return null;
+  const pathname = url.split(/[?#]/, 1)[0];
+  let target;
+  try {
+    target = decodeURIComponent(pathname);
+  } catch {
+    return /\.md$/i.test(pathname) ? { reason: 'invalid URL encoding' } : null;
+  }
+  if (!/\.md$/i.test(target) || /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(target)) return null;
+  return { target };
+}
+
 function markdownLinks(body) {
   const links = [];
   const definitions = new Map();
@@ -1046,16 +1132,9 @@ function markdownLinks(body) {
   walk(parseMarkdown(body));
   return links.flatMap((link) => {
     const url = link.url ?? definitions.get(link.reference);
-    if (!url || /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(url)) return [];
-    const pathname = url.split(/[?#]/, 1)[0];
-    let target;
-    try {
-      target = decodeURIComponent(pathname);
-    } catch {
-      return /\.md$/i.test(pathname) ? [{ ...link, url, reason: 'invalid URL encoding' }] : [];
-    }
-    if (!/\.md$/i.test(target) || /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(target)) return [];
-    return [{ ...link, url, target, reason: link.html ? 'HTML <a href> links are not followed' : null }];
+    const local = localMarkdownTarget(url);
+    if (!local) return [];
+    return [{ ...link, url, ...local, reason: local.reason ?? (link.html ? 'HTML <a href> links are not followed' : null) }];
   });
 }
 
@@ -1080,6 +1159,7 @@ function collectFiles(paths, registry) {
         if (doc.errors.length) throw doc.errors[0];
         const data = doc.toJS();
         file.type = data?.type;
+        file.sourcebook = data?.lore === 1;
         if (typeof data?.language === 'string') file.language = data.language.trim();
       } catch {
         file.frontMatterIssue = 'broken front matter';
@@ -1104,7 +1184,7 @@ function collectFiles(paths, registry) {
     const owner = { language: root.language, path: root.path };
     function follow(parent) {
       for (const { child } of linksFrom(parent)) {
-        if (!child || seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
+        if (!child || child.sourcebook || seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
         seen.add(child.key);
         queued.set(child.key, child);
         child.parents.set(root.key, owner);
@@ -1115,7 +1195,18 @@ function collectFiles(paths, registry) {
   }
   for (const parent of queued.values()) {
     if (parent.error) continue;
-    for (const { child, url, line, reason: linkIssue } of linksFrom(parent)) {
+    const links = linksFrom(parent);
+    parent.resolveSourcebook = (url) => links.find((link) => link.url === url && link.child?.sourcebook)?.child.body;
+    for (const { child, url, target, line, reason: linkIssue } of links) {
+      const sourcebook = child?.sourcebook || (linkIssue && target && load(resolve(dirname(parent.key), target)).sourcebook);
+      if (sourcebook) {
+        const reason = 'Sourcebook: check it in its own run';
+        parent.linkFindings.push({
+          code: 'SOURCEBOOK_NOT_CHECKED', line: parent.bodyLineOffset + line, target: url, reason,
+          message: `local Markdown link ${JSON.stringify(url)} points to a Sourcebook; check it in its own run`,
+        });
+        continue;
+      }
       let reason = linkIssue;
       if (child?.error) reason = missingPath(child.error) ? 'missing target' : `cannot read target (${child.error.code ?? child.error.message})`;
       else if (child?.frontMatterIssue) reason = child.frontMatterIssue;
@@ -1223,7 +1314,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
     try {
       r = check(raw, {
         registry, trace, path, details, exemptions: entries,
-        inherited: parents[0], conflict: parentLanguages.size > 1,
+        inherited: parents[0], conflict: parentLanguages.size > 1, resolveSourcebook: file.resolveSourcebook,
       });
     } catch (e) {
       // Last resort: an unexpected exception still yields this file's JSON record, never a crash.
@@ -1233,7 +1324,10 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
     // Calibration aid only: per-segment engine scores go to stderr, never stdout.
     if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
     if (r.structural === 'FAIL' || (gate && r.detection === 'FAIL')) code = 1;
-    if (gate && r.detection === 'UNKNOWN' && !r.findings.some((f) => f.code === 'LANG_INHERIT_UNRESOLVED')) unknown = true;
+    if (gate && r.detection === 'UNKNOWN' && (
+      !r.findings.some((f) => f.code === 'LANG_INHERIT_UNRESOLVED') ||
+      r.findings.some((f) => f.code.startsWith('DETECT_'))
+    )) unknown = true;
   }
   for (const [path, entries] of exemptions) {
     if (collectedKeys.has(path)) continue;

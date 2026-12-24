@@ -7,8 +7,8 @@ language: en
 
 The Last Light
 
-- Das letzte Licht
+Alternative title: Das letzte Licht
 
 ## Estate
 
-Based on [Nachtstücke](https://example.org/source); Edition: Berlin, 1817.
+Source: [The source](missing-sourcebook.md#origin)

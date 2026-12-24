@@ -12,4 +12,4 @@ language: en
 
 ## Estate
 
-- Adapted from [Nachtstücke](https://example.org/source); Language: de; Edition: Berlin, 1817.
+Source: [Nachtst?cke](en-sourcebook.md#origin)

@@ -11,4 +11,4 @@ Possibly called The Distant Light in early notes.
 
 ## Estate
 
-Adapted from something mentioned at rehearsal.
+Source: original work

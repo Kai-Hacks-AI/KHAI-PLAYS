@@ -2,8 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkText, parseTag, loadRegistry, main } from '../lang-check.mjs';
@@ -12,6 +11,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = join(ROOT, 'lang-check.mjs');
 const FX = (name) => join(ROOT, 'fixtures', name);
 const REGISTRY = FX('registry.json');
+const testDirectory = (t) => {
+  const dir = mkdtempSync(join(ROOT, 'lang-check-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+};
 
 function run(...args) {
   const r = spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8', cwd: ROOT });
@@ -23,11 +27,103 @@ const codes = (file) => file.findings.map((f) => f.code);
 const finding = (file, code) => file.findings.find((f) => f.code === code);
 const REG = loadRegistry([{ subtag: 'khm1812', meaning: 'Grimm 1812 orthography', base: 'de', owner: 'test' }]);
 const doc = (lang, body) => `---\nlanguage: ${lang}\n---\n\n${body}\n`;
+const originalEstate = '\n\n## Estate\n\nSource: original work';
+const work = (type, lang, body) => doc(lang, body).replace('---\n', '---\ntype: ' + type + '\n');
 const textHash = (raw, { start, end }) => createHash('sha256').update(Buffer.from(raw).subarray(start, end)).digest('hex');
 
 const EN = 'The keeper of the sluice house rose before dawn and walked along the canal to read the gauge, as she had done every morning for eleven years. The water had climbed another hand\'s width in the night, and the reeds on the far bank were bent flat by the current.';
 const DE = 'Er schrieb die Zahl neben die Angabe vom Vortag in das Buch und runzelte die Stirn. Wenn es in den Bergen weiter regnete, müssten die unteren Tore noch vor Mittag geöffnet werden, und die Kähne unterhalb der Stadt würden wieder einen Tag verlieren.';
 const DA = 'Hun skrev tallet ind i protokollen ved siden af gårsdagens og rynkede panden over forskellen. Hvis regnen blev ved med at falde oppe i bakkerne, måtte de nederste porte åbnes før middag, og prammene nedenfor byen ville miste endnu en dag.';
+
+test('Estate requires exactly one fixed Source line on both work types', () => {
+  for (const type of ['play', 'pattern']) {
+    for (const body of [
+      '## Arc\n\nSource: original work',
+      '## Estate\n\nBased on the 1953 flood in Zeeland.',
+      '## Estate\n\nSource: original work\nSource: original work',
+      '## Estate\n\nSource: original work\n\nSource: maybe',
+      '## Estate\n\nSource: [Book](source.md#other)',
+      '## Estate\n\nSource: [Book](https://example.org/source.md#origin)',
+      '## Estate\n\n' + '~~~markdown\nSource: original work\n~~~',
+      '## Estate\n\nExample ' + String.fromCharCode(96) + '\nSource: original work\n' + String.fromCharCode(96),
+    ]) {
+      const file = checkText(work(type, 'en', body));
+      assert.equal(file.structural, 'FAIL', body);
+      assert.ok(finding(file, 'ESTATE_SOURCE_UNDECLARED'), body);
+    }
+    const body = '## Estate\n\nSource: original work\n\nBased on interviews held in 2023 with the crew.';
+    assert.equal(checkText(work(type, 'en', body)).structural, 'PASS');
+  }
+});
+
+test('Estate validates the linked Sourcebook Origin and reports the skipped run', (t) => {
+  const dir = testDirectory(t);
+  const play = join(dir, 'play.md');
+  const sourcebook = join(dir, 'source book.md');
+  writeFileSync(play, work('play', 'de', '## Estate\n\nSource: [Book](<source book.md#origin>)'));
+  const inspect = (body) => {
+    writeFileSync(sourcebook, body);
+    const { code, json } = run(play);
+    assert.equal(json.files.length, 1);
+    return { code, file: json.files[0] };
+  };
+  const front = '---\nlore: 1\n---\n\n';
+  const valid = front + '## Origin\n\nBand eins; Ausgabe: Berlin, 1857; Sprache: de.';
+  const { code, file } = inspect(valid);
+  assert.equal(code, 0);
+  assert.match(finding(file, 'SOURCEBOOK_NOT_CHECKED').message, /check it in its own run/);
+  assert.equal(finding(file, 'SOURCEBOOK_NOT_CHECKED').target, 'source book.md#origin');
+  assert.equal(finding(file, 'LINK_NOT_CHECKED'), undefined);
+  for (const body of [
+    valid.replace('Origin', 'Restrictions'),
+    valid.replace('lore: 1', 'lore: 2'),
+    valid.replace('Sprache: de.', 'Sprache: de-DD.'),
+    valid.replace('Sprache: de.', 'Sprache:'),
+    ...['?', 'unknown.', 'unbekannt', 'ukendt!', 'TBD'].map((value) => valid.replace('Berlin, 1857', value)),
+  ]) {
+    const rejected = inspect(body);
+    assert.equal(rejected.code, 1, body);
+    assert.ok(finding(rejected.file, 'ESTATE_SOURCE_UNDECLARED'), body);
+  }
+});
+
+test('Name accepts marked entries and warns about ambiguous alternative titles', () => {
+  const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
+  const title = '<span lang="en">The Pot</span>';
+  for (const entry of [
+    'Alternativtitel: ' + title + '.',
+    '**Alternativer englischer Titel:** **' + title + '**',
+    'Alternativtitel: (en) The Pot',
+    title + ', **<span lang="da">Gryden</span>**.',
+    '- **' + title + '**',
+  ]) {
+    assert.deepEqual(codes(name('Der Topf\n\n' + entry)).filter((code) => code.startsWith('NAME_')), [], entry);
+  }
+  for (const body of [
+    'Der Topf (The Pot)', 'Der Topf / The Pot', 'Der Topf\nThe Pot',
+    'Der Topf\n\n### The Pot', 'Der Topf\n\n- Ein Stück in drei Bildern',
+  ]) {
+    const file = name(body);
+    assert.equal(file.structural, 'PASS', body);
+    assert.ok(finding(file, 'NAME_TITLE_UNCLEAR'), body);
+  }
+  assert.ok(finding(name('Der Topf\n\nAlternativtitel: The Pot'), 'NAME_TITLE_UNTAGGED'));
+  assert.ok(finding(name('Der Topf\n\nAlternativtitel: ' + title + ' on the Table'), 'NAME_TITLE_UNTAGGED'));
+});
+
+test('a standalone element judges marks with no inherited matrix language', (t) => {
+  const path = join(testDirectory(t), 'persona.md');
+  for (const [tag, expected, exit] of [['de', 'PASS', 0], ['en', 'FAIL', 1]]) {
+    writeFileSync(path, ['---', 'type: persona', '---', '', EN, '', '<div lang="' + tag + '">', DE, '</div>'].join('\n'));
+    const { code, json } = run('--json', '--gate-detection', path);
+    const [file] = json.files;
+    assert.equal(code, exit);
+    assert.equal(file.language, null);
+    assert.equal(file.detection, expected);
+    assert.ok(finding(file, 'LANG_INHERIT_UNRESOLVED'));
+    assert.deepEqual(file.findings.filter(({ span }) => span).map(({ declared, line }) => [declared, line]), [[tag, 7]]);
+  }
+});
 
 // ---------------------------------------------------------------------------
 // Golden fixtures through the CLI
@@ -38,8 +134,8 @@ describe('Name and Estate structure', () => {
     ['de-pass', []],
     ['en-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
     ['de-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
-    ['en-unclear', ['NAME_TITLE_UNCLEAR', 'ESTATE_SOURCE_UNCLEAR']],
-    ['de-unclear', ['NAME_TITLE_UNCLEAR', 'ESTATE_SOURCE_UNCLEAR']],
+    ['en-unclear', ['NAME_TITLE_UNCLEAR']],
+    ['de-unclear', ['NAME_TITLE_UNCLEAR']],
     ['en-original', []],
     ['de-original', []],
     ['de-element', []],
@@ -53,14 +149,13 @@ describe('Name and Estate structure', () => {
     });
   }
 
-  test('Patterns validate list and edition tags using the same registry as spans', () => {
+  test('Patterns validate title and Sourcebook tags using the same registry as spans', () => {
     const raw = readFileSync(FX(join('structure-round-14', 'en-pass.md')), 'utf8')
-      .replace('type: play', 'type: pattern')
-      .replace('(de-CH)', '(deu)')
-      .replace('Language: de;', 'Language: de-x-khm1812;');
-    assert.deepEqual(checkText(raw).findings.filter((f) => f.code === 'LANG_ATTR_INVALID').map((f) => f.line), [10, 15]);
-    const registered = checkText(raw.replace('(deu)', '(de-CH)'), { registry: REG });
-    assert.equal(registered.structural, 'PASS');
+      .replace('type: play', 'type: pattern');
+    const resolveSourcebook = () => '## Origin\n\nLanguage: de-x-khm1812; Edition: Berlin, 1817.';
+    const invalid = checkText(raw.replace('(de-CH)', '(deu)'), { resolveSourcebook });
+    assert.deepEqual(invalid.findings.filter((f) => /^(LANG_ATTR_INVALID|ESTATE_)/.test(f.code)).map(({ line }) => line), [10, 15]);
+    assert.equal(checkText(raw, { registry: REG, resolveSourcebook }).structural, 'PASS');
   });
 });
 
@@ -86,6 +181,7 @@ const GOLDEN = [
   ['unsupported-fr.md', 'fr', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 6 }],
   ['unsupported-span.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 8 }],
   ['ambiguous.md', 'da', 'PASS', 'UNKNOWN', ['DETECT_AMBIGUOUS'], { DETECT_AMBIGUOUS: 6 }],
+  ['ambiguous-old.md', 'da', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 6 }],
   ['floor-14-words.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_TOO_SHORT'], {}],
   ['private-too-long.md', null, 'FAIL', 'UNKNOWN', ['LANG_INVALID'], { LANG_INVALID: 3 }],
   ['historical-khm1812.md', 'de-x-khm1812', 'PASS', null, [], {}],
@@ -163,8 +259,8 @@ describe('exit codes', () => {
     assert.equal(run('--registry', FX('missing.json'), FX('en-pass.md')).code, 2);
     assert.equal(run('--registry', FX('en-pass.md'), FX('en-pass.md')).code, 2, 'registry that is not JSON');
   });
-  test('malformed registry entries are a usage error', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'lang-check-'));
+  test('malformed registry entries are a usage error', (t) => {
+    const dir = testDirectory(t);
     const bad = join(dir, 'reg.json');
     writeFileSync(bad, JSON.stringify({ subtag: 'khm1812' }));
     assert.equal(run('--registry', bad, FX('en-pass.md')).code, 2);
@@ -193,8 +289,9 @@ describe('exit codes', () => {
 // S2: tags
 // ---------------------------------------------------------------------------
 describe('S2 tag well-formedness', () => {
-  const ok = ['en', 'de', 'da', 'EN', 'de-DE', 'de-CH-1901', 'de-1901', 'de-1996', 'en-GB', 'zh-Hant-TW', 'es-419', 'en-GB-oed', 'i-klingon', 'de-u-co-phonebk', 'fr', 'sv'];
-  const bad = ['deu', 'ger', 'eng', 'dan', 'en_GB', 'e', 'en-', '-en', 'en--GB', 'de-1902', 'en-1901', 'da-1996', 'de-1901-1901', 'en-a', 'en-x', 'toolongtag', '', 'de DE', 'ä'];
+  const ok = ['en', 'de', 'da', 'EN', 'de-DE', 'de-CH-1901', 'de-1901', 'de-1996', 'en-GB', 'zh-Hant-TW', 'es-419', 'i-default', 'de-u-co-phonebk', 'de-t-en', 'fr', 'sv'];
+  const bad = ['deu', 'ger', 'eng', 'dan', 'en_GB', 'e', 'en-', '-en', 'en--GB', 'de-1902', 'en-1901', 'da-1996', 'de-1901-1901', 'en-a', 'en-x', 'toolongtag', '', 'de DE', 'ä',
+    'de-DD', 'iw', 'ja-Latn-hepburn-heploc', 'en-GB-oed', 'i-klingon', 'de-a-foo', 'de-1901-1996', 'de-1996-1901'];
   for (const t of ok) test(`well-formed: ${t || '(empty)'}`, () => assert.ok(parseTag(t).ok, parseTag(t).error));
   for (const t of bad) test(`invalid: ${t || '(empty)'}`, () => assert.ok(!parseTag(t).ok));
   test('front matter value that is not a string is invalid', () => {
@@ -291,9 +388,19 @@ describe('detection segments', () => {
     const r = checkText(doc('da', `${DA} [her](${url}) <a href="${url}" title="${DE}">link</a> <${url}>`));
     assert.equal(r.detection, 'PASS');
   });
-  test('metadata tables are not judged', () => {
-    const r = checkText(doc('da', `${DA}\n\n| Feld | ID |\n| --- | --- |\n| Text | ${DE} |`));
-    assert.equal(r.detection, 'PASS');
+  test('table prose in any column is judged from the floor', () => {
+    for (const column of ['ID', 'Role', 'Status', 'Type', 'Key']) {
+      const short = EN.split(' ').slice(0, 14).join(' ');
+      const atFloor = EN.split(' ').slice(0, 15).join(' ');
+      const r = checkText(doc('de', [DE, '', '| ' + column + ' |', '| --- |', '| ' + short + ' |', '| ' + atFloor + ' |'].join('\n')));
+      assert.equal(r.detection, 'FAIL', column);
+      assert.equal(finding(r, 'DETECT_TOO_SHORT').line, 9);
+      assert.equal(finding(r, 'DETECT_MISMATCH').line, 10);
+    }
+    const labels = doc('de', '| Role |\n| --- |\n| [Marta](marta.md) |\n| [' + EN + '](role.md) |');
+    const file = checkText(labels);
+    assert.equal(file.detection, 'FAIL');
+    assert.deepEqual(codes(file), ['DETECT_MISMATCH']);
   });
   test('HTML comments are not judged', () => {
     const r = checkText(doc('da', `${DA}\n\n<!--\n${DE}\n-->`));
@@ -1180,12 +1287,11 @@ describe('German acceptance round 13', () => {
 
   for (const [otherTag, conflict] of [['de-CH', true], ['de-x-khm1812', true], ['DE', false]]) {
     test(`shared element inheritance for de and ${otherTag}`, (t) => {
-      const dir = mkdtempSync(join(ROOT, 'test-inheritance-'));
-      t.after(() => rmSync(dir, { recursive: true, force: true }));
+      const dir = testDirectory(t);
       const play = join(dir, 'play.md');
       const pattern = join(dir, 'pattern.md');
       const persona = join(dir, 'persona.md');
-      const body = `${DE}\n\n[Persona](persona.md)`;
+      const body = `${DE}\n\n[Persona](persona.md)` + originalEstate;
       writeFileSync(play, doc('de', body).replace('---\n', '---\ntype: play\n'));
       writeFileSync(pattern, doc(otherTag, body).replace('---\n', '---\ntype: pattern\n'));
       writeFileSync(persona, `---\ntype: persona\n---\n\n${DE}\n`);
@@ -1202,8 +1308,7 @@ describe('German acceptance round 13', () => {
   }
 
   test('skipped local Markdown links are advisory and give a reason at each occurrence', (t) => {
-    const dir = mkdtempSync(join(ROOT, 'test-links-'));
-    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const dir = testDirectory(t);
     const write = (name, raw) => writeFileSync(join(dir, name), raw);
     const typed = (type, body = DE) => doc('de', body).replace('---\n', `---\ntype: ${type}\n`);
     write('capital.md', typed('Persona'));
@@ -1216,7 +1321,7 @@ describe('German acceptance round 13', () => {
       '[missing](absent.md#scene) [pattern](pattern.md) [element](element.md)',
       '<div>\n<A HREF="missing&#45;front.md">one</A> <a href=missing-front.md>two</a>\n</div>',
       '`<a href="code.md">` <!-- [comment](comment.md) --> [remote](https://example.com/remote.md)',
-    ].join('\n\n')));
+    ].join('\n\n') + originalEstate));
 
     const { code, json } = run('--json', '--gate-detection', join(dir, 'play.md'));
     assert.equal(code, 0);
@@ -1271,14 +1376,9 @@ describe('German acceptance round 13', () => {
   });
 
   test('the CLI reads exemption files relative to their directory', (t) => {
-    const dir = mkdtempSync(join(tmpdir(), 'lang-check-exemptions-'));
+    const dir = testDirectory(t);
     const path = join(dir, 'passage.md');
     const config = join(dir, 'exemptions.json');
-    t.after(() => {
-      rmSync(config, { force: true });
-      rmSync(path, { force: true });
-      rmSync(dir, { force: true, recursive: true });
-    });
     const raw = doc('de', EN);
     const [paragraph] = result(raw).passages;
     writeFileSync(path, raw);
@@ -1291,8 +1391,7 @@ describe('German acceptance round 13', () => {
   });
 
   test('exemptions become unmatched after same-length edits and report absent files', (t) => {
-    const dir = mkdtempSync(join(ROOT, 'test-exemptions-'));
-    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const dir = testDirectory(t);
     const raw = ('\uFEFF' + doc('de', '## Grüße\n\n' + EN)).replaceAll('\n', '\r\n');
     const file = join(dir, 'edited.md');
     const config = join(dir, 'exemptions.json');
@@ -1319,13 +1418,16 @@ describe('German acceptance round 13', () => {
     assert.match(finding(legacy, 'EXEMPTION_UNMATCHED').message, /missing text_hash/);
   });
 
-  test('table prose is checked, machine columns and header rows are skipped, and JSON is sorted', () => {
+  test('table prose is checked, header rows are skipped, and JSON is sorted', () => {
     const cli = run('--json', fixture('table-en.md'), fixture('table-de.md'));
     assert.equal(cli.json.schema, 'result@1');
-    assert.deepEqual(cli.json.files.map((f) => f.detection), ['PASS', 'FAIL']);
+    assert.deepEqual(cli.json.files.map((f) => f.detection), ['FAIL', 'FAIL']);
     for (const file of cli.json.files) {
-      assert.equal(file.findings.length, 1);
-      const [cell] = file.findings;
+      assert.equal(file.findings.length, 2);
+      const [first, cell] = file.findings;
+      assert.equal(first.line, 9);
+      assert.equal(first.verdict, 'mismatch');
+      assert.equal(cell.line, 9);
       assert.equal(cell.file, file.path);
       assert.equal(cell.section, 'Company');
       assert.equal(cell.declared, 'de');

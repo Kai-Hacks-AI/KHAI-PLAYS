@@ -13,4 +13,4 @@ Das letzte Licht
 
 ## Estate
 
-Basiert auf der Londoner Ausgabe von The Last Light von 1812; Sprache: en; Ausgabe: London, 1812.
+Source: [The Last Light](de-sourcebook.md#origin)
