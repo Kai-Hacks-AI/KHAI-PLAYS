@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 const source = fileURLToPath(new URL('./check.mjs', import.meta.url));
-const registry = JSON.parse(readFileSync(new URL('./units.json', import.meta.url)));
+const registry = JSON.parse(readFileSync(new URL('./fixtures/units-r1.json', import.meta.url))); // pinned R1 shape
 const stepB = {
   collections: { ...registry.collections, playmaking: { opera: { skills: 1, shared: 1, company: 0, evaluation: 1 } } },
   historicalEvidence: [...registry.historicalEvidence,

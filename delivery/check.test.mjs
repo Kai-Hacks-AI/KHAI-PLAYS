@@ -8,9 +8,15 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const checker = fileURLToPath(new URL('./check.mjs', import.meta.url));
+// The suite tests behaviour against a pinned R1-shape registry, so a registry change (step B) changes no expectation.
+// The live delivery/units.json is checked separately below.
+const registryURL = new URL('./fixtures/units-r1.json', import.meta.url);
+const pinnedDir = mkdtempSync(join(tmpdir(), 'delivery-pinned-'));
+copyFileSync(fileURLToPath(new URL('./check.mjs', import.meta.url)), join(pinnedDir, 'check.mjs'));
+copyFileSync(fileURLToPath(registryURL), join(pinnedDir, 'units.json'));
+process.on('exit', () => rmSync(pinnedDir, { force: true, recursive: true }));
+const checker = join(pinnedDir, 'check.mjs');
 const installedChecker = checker;
-const registryURL = new URL('./units.json', import.meta.url);
 const alpha = 'plays/alpha/fixture.txt';
 const beta = 'plays/beta/fixture.txt';
 const dramaturgy = 'playmaking/dramaturgy/package.json';
@@ -1160,6 +1166,12 @@ test('RV-5 accepts a valid proposed registry on a Rigging PR', t => {
   expectRoute(t, { ...riggingRegistry, headFiles: {
     'delivery/units.json': JSON.stringify(next),
   } }, 'Rigging');
+});
+
+test('the live delivery/units.json is the pinned registry or one the checker accepts from it', t => {
+  const live = readFileSync(new URL('./units.json', import.meta.url), 'utf8');
+  if (JSON.stringify(JSON.parse(live)) === JSON.stringify(JSON.parse(riggingRegistry.baseFiles['delivery/units.json']))) return;
+  expectRoute(t, { ...riggingRegistry, headFiles: { 'delivery/units.json': live } }, 'Rigging');
 });
 
 const registryPath = 'delivery/units.json';

@@ -1,0 +1,23 @@
+{
+  "collections": {
+    "patterns": 1,
+    "plays": 1,
+    "houses": 1,
+    "productions": 1,
+    "performances": 2,
+    "publications": 2,
+    "playmaking": {
+      "skills": 1,
+      "foundations": 1,
+      "evidence": 1,
+      "architecture": 0
+    }
+  },
+  "historicalEvidence": [
+    "playmaking/evidence/**",
+    "plays/*/rehearsals/**",
+    "plays/the-last-tolt/performances/**",
+    "playmaking/opera/evaluation/**",
+    "playmaking/opera/rehearsals/**"
+  ]
+}
