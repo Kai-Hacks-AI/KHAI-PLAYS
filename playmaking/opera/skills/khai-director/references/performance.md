@@ -24,4 +24,4 @@ Record what the Performance settled, what failed, and what remains open. Use wha
 
 ## Note
 
-Record what the lenders or a later production should know, including any authorized language departure or material language gap relevant to reuse. Keep such notes separate from the captured transcript; a translation is a separate commissioned work.
+Record what the lenders or a later production should know, including any enacted language note or material language gap relevant to reuse. Keep such notes separate from the captured transcript; a language change is a new Production or a separately commissioned translation.
