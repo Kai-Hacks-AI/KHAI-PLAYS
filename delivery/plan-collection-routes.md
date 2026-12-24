@@ -324,6 +324,22 @@ The scope of a Rehearsal never comes from its own diff. It comes from a **regist
 
 The Sourcebook consolidation (three Skill copies → one `shared/` asset plus three manifest references) is a **transition**, not a relocation. Scene Shop's read-only inventory of references to the three copies informs it. It also handles `skills/README.md`, and keeps every installed Skill self-contained (§3.1).
 
+> Amended (Owner, 2026-12-24): **the Sourcebook transition has two stages**, so that every installed Skill stays self-contained throughout.
+>
+> **Stage 1, the transition (step 11):**
+> - **One canonical Sourcebook,** `playmaking/opera/shared/sourcebook/sourcebook.md`, byte-identical to today's three copies, which are identical to each other.
+> - **The three Skill copies stay as derived artifacts, not sources:** `khai-dramaturg`, `khai-playwright` and `khai-director`, each `references/sourcebook.md`.
+> - **Each of the three Skills declares the shared asset it uses,** in a new `shared.json`: `{ "shared": { "sourcebook": "references/sourcebook.md" } }`, which maps the asset to its derived path. This is the "manifest reference" of §3.1, and the `dist` build will read it.
+> - **`skills/README.md`** names the shared asset as canonical, and the copies as derived.
+> - **An automated check** in the delivery policy tests refuses any difference between a declared derived copy and its shared asset. It lands first, by its own Rigging PR, and is vacuous until stage 1 declares the copies.
+> - **A Sourcebook change** is made in the shared asset, with the identical bytes in each derived copy, by a transition. Until stage 2, no copy changes alone.
+>
+> **Stage 2, after `dist` (step 12):**
+> - The derived copies are removed, by a second transition, **only once the `dist` build shows that each installed Skill works on its own and offline,** with the Sourcebook placed in it.
+> - That transition updates `skills/README.md` again, and each Skill's link resolves in its built output.
+>
+> The delivery order of #292 is unchanged, and each stage keeps its own Owner approvals: the check, the manifest, the registration, the Casting and the Opening.
+
 **Both kinds:**
 - Relocation manifests live under `delivery/relocations/`, and transition manifests under `delivery/transitions/`.
 - Each lands by its own Rigging PR, reviewed by the Owner. A transition is reviewed as content.
@@ -481,7 +497,7 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
 8. **Rename `main` → `repertoire`** (if approved), with no PR open. Then **Probe B**, the room updates, and a KAAL evidence issue.
 9. **#215 multilingual**, registered and delivered into OPERA's Skills, under its accepted language contract and review gates. Its proposed commissions are in §3.2.3.
 10. **R2:** both manifest kinds, relocation and transition (§4), and the helper scripts. The relocation controls are already prepared.
-11. **The Sourcebook transition** (§4). Until it lands, the Sourcebook guide cannot change, because its three copies sit in three units (#269). If #215 (step 9) needs a change to the guide, the transition moves ahead of #215. The Impresario checks this when #215 is registered.
+11. **The Sourcebook transition, stage 1** (§4): one canonical shared asset, with the three copies kept as derived artifacts under an automated byte-identity check. Stage 2 removes the copies after step 12. Until it lands, the Sourcebook guide cannot change, because its three copies sit in three units (#269). If #215 (step 9) needs a change to the guide, the transition moves ahead of #215. The Impresario checks this when #215 is registered.
 12. **The `dist` build** for OPERA (§3.1). No publication.
 12a. **Plays to evaluation** (§3.1): Room Tone, then The Last Turn, each by its own relocation manifest, Rigging PR and Owner review. The Last Turn's prefix edits (its links to Commons and `foundations/`) are declared in its manifest.
 13. **Metadata Rehearsals:** naming, provenance and `language:`.
