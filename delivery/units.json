@@ -7,10 +7,12 @@
     "performances": 2,
     "publications": 2,
     "playmaking": {
-      "skills": 1,
-      "foundations": 1,
-      "evidence": 1,
-      "architecture": 0
+      "opera": {
+        "skills": 1,
+        "shared": 1,
+        "company": 0,
+        "evaluation": 1
+      }
     }
   },
   "historicalEvidence": [
@@ -18,6 +20,9 @@
     "plays/*/rehearsals/**",
     "plays/the-last-tolt/performances/**",
     "playmaking/opera/evaluation/**",
-    "playmaking/opera/rehearsals/**"
+    "playmaking/opera/rehearsals/**",
+    "playmaking/opera/material/**",
+    "playmaking/opera/foundations/**",
+    "playmaking/opera/architecture/**"
   ]
 }
