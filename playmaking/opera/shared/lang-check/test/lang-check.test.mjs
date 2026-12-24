@@ -30,6 +30,38 @@ const DA = 'Hun skrev tallet ind i protokollen ved siden af gårsdagens og rynke
 // ---------------------------------------------------------------------------
 // Golden fixtures through the CLI
 // ---------------------------------------------------------------------------
+describe('Name and Estate structure', () => {
+  const cases = [
+    ['en-pass', []],
+    ['de-pass', []],
+    ['en-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
+    ['de-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
+    ['en-unclear', ['NAME_TITLE_UNCLEAR', 'ESTATE_SOURCE_UNCLEAR']],
+    ['de-unclear', ['NAME_TITLE_UNCLEAR', 'ESTATE_SOURCE_UNCLEAR']],
+    ['en-original', []],
+    ['de-original', []],
+    ['de-element', []],
+  ];
+  for (const [fixture, expected] of cases) {
+    test(fixture, () => {
+      const { code, json } = run('--json', FX(join('structure-round-14', fixture + '.md')));
+      const [file] = json.files;
+      assert.equal(code, fixture.endsWith('-fail') ? 1 : 0);
+      assert.deepEqual(codes(file).filter((code) => /^(NAME|ESTATE)_/.test(code)), expected);
+    });
+  }
+
+  test('Patterns validate list and edition tags using the same registry as spans', () => {
+    const raw = readFileSync(FX(join('structure-round-14', 'en-pass.md')), 'utf8')
+      .replace('type: play', 'type: pattern')
+      .replace('(de-CH)', '(deu)')
+      .replace('Language: de;', 'Language: de-x-khm1812;');
+    assert.deepEqual(checkText(raw).findings.filter((f) => f.code === 'LANG_ATTR_INVALID').map((f) => f.line), [10, 15]);
+    const registered = checkText(raw.replace('(deu)', '(de-CH)'), { registry: REG });
+    assert.equal(registered.structural, 'PASS');
+  });
+});
+
 const GOLDEN = [
   // [fixture, language, structural, detection, required codes, {code: line}]
   ['en-pass.md', 'en', 'PASS', 'PASS', [], {}],

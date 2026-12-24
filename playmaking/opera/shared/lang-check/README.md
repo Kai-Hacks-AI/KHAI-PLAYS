@@ -28,6 +28,34 @@ Standalone elements with an absent declaration show advisory `LANG_INHERIT_UNRES
 
 The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a matching project entry supplied via `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. Use a tag such as `de-x-khm1812` only with a matching registry entry and edition warrant. Registered languages outside the detector's three candidates are structurally valid and yield `undetermined`.
 
+## Name and Estate structure
+
+These checks apply to top-level `## Name` and `## Estate` sections in Plays and Patterns (`type: play` or `type: pattern`).
+
+In Name, put the billed title first as a paragraph or the first title list item. Give alternatives as standalone titles. Wrap the whole title in a language span or start a list item with a parenthesized BCP 47 tag. For example:
+
+```markdown
+## Name
+
+The Last Light
+
+- (de) Das letzte Licht
+- <span lang="da">Det sidste lys</span>
+```
+
+A simple subsequent list entry or a title introduced by `Alternative title:`, `Translation:`, `Alternativtitel:` or `Übersetzung:` fails with `NAME_TITLE_UNTAGGED` when it lacks a tag. Additional content whose role is ambiguous, such as a separate prose paragraph, gets advisory `NAME_TITLE_UNCLEAR`.
+
+In Estate, use a paragraph or list item beginning with `Adapts`, `Adapted from`, `Based on`, `Adaptation of`, `Adaptation:`, `Adaptiert` (optionally with `nach` or `aus`), `Basiert auf` or `Bearbeitung:`. The statement can follow a `Source Work:` or `Quellwerk:` label and a lead-in such as `This Play is` or `Dieses Stück`. Cite the source, then add semicolon-delimited `Language:` and `Edition:` fields (German `Sprache:` and `Ausgabe:`).
+
+```markdown
+- Adapted from [Nachtstücke](https://example.org/source); Language: de; Edition: Berlin, 1817.
+- Basiert auf der Londoner Ausgabe von The Last Light von 1812; Sprache: en; Ausgabe: London, 1812.
+```
+
+A link, quoted or emphasized citation, or citation text containing `edition`, `Ausgabe` or a four-digit year identifies a source. Plain citation text also qualifies when accompanied by either declaration field. A recognized source with a missing or empty field fails with `ESTATE_SOURCE_UNDECLARED`. An adaptation statement without a recognizable citation gets advisory `ESTATE_SOURCE_UNCLEAR`. Authorship, stewardship and other provenance entries for an original work can remain ordinary prose.
+
+Title tags and source language tags use the same IANA and private-use registry checks as HTML language attributes.
+
 ## Passages and reports
 
 The checker judges paragraphs, list and blockquote prose, authored table cells, and passages marked with balanced `span` or `div` elements. The innermost marked language applies. The checker skips headings, table headers, metadata columns (`ID`, `Key`, `Slug`, `Type`, `Status`, `Path`, `URL`, `Language`, `Tag`, `Role`), code and short link-only table labels, front matter, URLs and HTML comments. A Uses declaration's fixed prefix and link and a Lender declaration's name and revision are skipped. Authored prose following those declarations is checked.
@@ -52,4 +80,4 @@ An exemption is reported as `exempt`. An entry for a checked file whose byte ran
 - Short dialogue, names and mixed-language material can remain undetermined. Chunk boundaries can affect mixed-language results, and a short switch may be missed.
 - Historical spelling uses the same detector settings as current prose. A confident call for another language is a mismatch. The 1812 fixtures cover only the samples supplied.
 - Links are resolved from the supplied roots. Sharing with roots outside a run is invisible to the checker.
-- Tagged alternative titles and an adaptation's source language and edition are deferred to the Playwright Name and Estate checks. The checker assesses language agreement. Artistic and source fidelity require editorial review.
+- Artistic and source fidelity require editorial review.
