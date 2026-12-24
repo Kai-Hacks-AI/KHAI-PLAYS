@@ -7,7 +7,7 @@ language: de
 
 Das letzte Licht
 
-Übersetzung: The Last Light
+- The Last Light
 
 ## Estate
 

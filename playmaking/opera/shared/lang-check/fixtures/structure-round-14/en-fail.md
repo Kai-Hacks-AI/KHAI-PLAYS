@@ -7,7 +7,7 @@ language: en
 
 The Last Light
 
-Alternative title: Das letzte Licht
+- Das letzte Licht
 
 ## Estate
 

@@ -8,8 +8,7 @@ language: de
 Das letzte Licht
 
 - (en-GB) The Last Light
-
-<span lang="da">Det sidste lys</span>
+- <span lang="da">Det sidste lys</span>
 
 ## Estate
 

@@ -35,18 +35,18 @@ Use plain `de` when no edition distinction is needed. Use a tag such as `de-x-kh
 
 These checks apply to level-two Name and Estate sections in Plays and Patterns.
 
-In Name, put the billed title first as a paragraph or the first title list item. Wrap the full text of each alternative title in a language span or give it a parenthesized BCP 47 tag. The checker reads a parenthesized tag at the start of an entry, immediately after a title label, or after a comma separating titles. Labels, emphasis and punctuation can sit outside the spans.
+In Name, put the billed title in the first paragraph. Give each alternative title its own list item and start it with a parenthesized BCP 47 tag or a language span. An untagged list item fails with `NAME_TITLE_UNTAGGED`. Put subtitles in prose paragraphs.
 
 ~~~markdown
 ## Name
 
 Das letzte Licht
 
-- Alternativtitel: (en) The Last Light
-- **<span lang="da">Det sidste lys</span>**.
-~~~
+Ein Stück in drei Bildern
 
-After a title label such as “Alternative title”, “Alternativtitel” or “Alternativ titel”, tag every title in the entry. An untagged title in an unlabelled entry gets advisory `NAME_TITLE_UNCLEAR`. A tagged alternative may follow the billed title on the next line or appear inside brackets as a language span. A dash, slash, or the words “oder”, “or” or “eller” between the billed title and an alternative prompt the advisory.
+- (en) The Last Light
+- <span lang="da">Det sidste lys</span>
+~~~
 
 Estate requires exactly one fixed `Source:` line. The checker ignores trailing punctuation after the declaration. For an original work, use this declaration.
 
@@ -64,7 +64,7 @@ For an adaptation, link to `#origin` in a local Markdown Sourcebook. The Sourceb
 | English | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Language: de; Edition: Berlin, 1817.` |
 | Danish | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Sprog: de; Udgave: Göttingen, 1857.` |
 
-Origin can put each pair on one line or split its fields across lines or list items. Use angle brackets around a link destination that contains spaces. The checker ignores trailing punctuation in field values. Each edition must contain a four-digit year or use the exact word `undated`. Title tags and source language tags use the same IANA and private-use registry checks as HTML language attributes. Source languages also exclude `und`, `zxx`, `mul` and `mis`. An invalid declaration or unresolved Sourcebook fails with `ESTATE_SOURCE_UNDECLARED`.
+Origin can put each pair on one line or split its fields across lines or list items. Use angle brackets around a link destination that contains spaces. Each edition must contain a four-digit year or the word `undated`. The match ignores case and allows surrounding punctuation and edition text, as in `Ausgabe: Undated, Göttingen.`. Title tags and source language tags use the same IANA and private-use registry checks as HTML language attributes. Source languages also exclude `und`, `zxx`, `mul` and `mis`. An invalid declaration or unresolved Sourcebook fails with `ESTATE_SOURCE_UNDECLARED`.
 
 
 ## Passages and reports

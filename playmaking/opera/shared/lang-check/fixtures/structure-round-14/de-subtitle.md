@@ -7,7 +7,7 @@ language: de
 
 Das letzte Licht
 
-Vielleicht hieß das Stück einmal Das ferne Licht.
+Ein Stück in drei Bildern
 
 ## Estate
 

@@ -7,7 +7,7 @@ language: en
 
 The Last Light
 
-Possibly called The Distant Light in early notes.
+A play in three scenes
 
 ## Estate
 

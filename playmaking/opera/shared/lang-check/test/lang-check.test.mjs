@@ -99,7 +99,7 @@ test('round 19 accepts trailing Source punctuation on original and linked declar
   assert.equal(run(play).code, 1);
 });
 
-test('round 19 Origin recognizes three sets of labels and requires a year or undated', () => {
+test('Origin recognizes three sets of labels and accepts undated as a case-insensitive word', () => {
   const raw = work('play', 'da', '## Estate\n\nSource: [Book](book.md#origin)');
   const issue = (fields) => finding(checkText(raw, {
     resolveSourcebook: () => '## Origin\n\n' + fields,
@@ -107,11 +107,14 @@ test('round 19 Origin recognizes three sets of labels and requires a year or und
   for (const fields of [
     'Sprog: de; Udgave: Göttingen, 1857.',
     'Sprache: de; Ausgabe: undated!',
+    'Language: en; Edition: Undated.',
+    'Sprache: de; Ausgabe: undated, Göttingen',
+    'Language: en; Edition: edition UNDATED',
     'Language: en; Edition: London, 1812',
   ]) assert.equal(issue(fields), undefined, fields);
   for (const edition of [
     'nicht bekannt', 'unbekannte Ausgabe', 'edition unknown', 'noch offen', 'k. A.',
-    'ikke oplyst', 'folgt', 'x', '185', '18570', 'edition undated',
+    'ikke oplyst', 'folgt', 'x', '185', '18570', 'preundated', 'undatedness', 'undated_edition', 'éundated',
   ]) assert.match(issue('Language: en; Edition: ' + edition).message, /four-digit year or undated/, edition);
   for (const lang of ['und', 'zxx', 'mul', 'mis', 'UND-Latn']) {
     assert.match(issue('Language: ' + lang + '; Edition: 1857').message, /specific source language/, lang);
@@ -139,65 +142,61 @@ test('round 19 Origin accepts several complete pairs under one Source line', () 
   ]) assert.ok(issue(fields), fields);
 });
 
-test('Name accepts marked entries and warns about ambiguous alternative titles', () => {
-  const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
-  const title = '<span lang="en">The Pot</span>';
-  for (const entry of [
-    'Alternativtitel: ' + title + '.',
-    '**Alternativer englischer Titel:** **' + title + '**',
-    'Alternativtitel: (en) The Pot',
-    title + ', **<span lang="da">Gryden</span>**.',
-    '- **' + title + '**',
-  ]) {
-    assert.deepEqual(codes(name('Der Topf\n\n' + entry)).filter((code) => code.startsWith('NAME_')), [], entry);
-  }
-  for (const body of [
-    'Der Topf (The Pot)', 'Der Topf / The Pot', 'Der Topf\nThe Pot',
-    'Der Topf\n\n### The Pot', 'Der Topf\n\n- Ein Stück in drei Bildern',
-  ]) {
-    const file = name(body);
-    assert.equal(file.structural, 'PASS', body);
-    assert.ok(finding(file, 'NAME_TITLE_UNCLEAR'), body);
-  }
-  assert.ok(finding(name('Der Topf\n\nAlternativtitel: The Pot'), 'NAME_TITLE_UNTAGGED'));
-  assert.ok(finding(name('Der Topf\n\nAlternativtitel: ' + title + ' on the Table'), 'NAME_TITLE_UNTAGGED'));
-});
+const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
 
-test('round 19 Name limits parenthesized tags to title starts', () => {
-  const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
+test('Name accepts tagged alternatives containing commas, connecting words and years', () => {
   for (const entry of [
-    'Der Titel (kurz) meint das Gefäß.',
-    'Der Topf\n\n- Fassung (1857) der Brüder Grimm',
-    'Der Topf\n\n- Ein Stück (neu) für zwei Personen',
+    '- (en) The Good, the Bad',
+    '- <span lang="en">The Pot</span> und <span lang="da">Gryden</span>',
+    '- <span lang="en">The Pot</span> (1857)',
+    '- (en) The Pot; Gryden',
+    '- (en) Title: The Pot',
+    '- (en) The Pot\n- <span lang="da">Gryden</span>',
   ]) {
-    const file = name(entry);
+    const file = name('Der Topf\n\n' + entry);
     assert.equal(file.structural, 'PASS', entry);
-    assert.ok(finding(file, 'NAME_TITLE_UNCLEAR'), entry);
-  }
-  for (const entry of ['(deu) Der Topf', 'Titel: (deu) Der Topf', 'Der Topf, (deu) The Pot']) {
-    assert.ok(finding(name(entry), 'LANG_ATTR_INVALID'), entry);
+    assert.deepEqual(codes(file).filter((code) => code.startsWith('NAME_')), [], entry);
   }
 });
 
-test('round 19 Name requires all labelled titles and accepts marked titles after billing', () => {
-  const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
-  const marked = '<span lang="en">The Pot</span>';
-  for (const label of ['Alternativtitel', 'Alternativ titel', 'Alternative Titel', 'Englischer Titel', 'Alternative title']) {
-    for (const value of ['The Pot', '(en) The Pot, Gryden, Le Pot', 'The Pot, ' + marked, '(en) The Pot\nGryden']) {
-      assert.ok(finding(name('Der Topf\n\n' + label + ': ' + value), 'NAME_TITLE_UNTAGGED'), label + ': ' + value);
-    }
-  }
+test('Name treats the first paragraph as the billed title and leaves prose alone', () => {
   for (const body of [
-    'Der Topf (' + marked + ')', 'Der Topf [' + marked + ']', 'Der Topf\n' + marked,
-    'Der Topf  \n(en) The Pot', 'Der Topf\n(en) The Pot',
-    'Der Topf\n\nAlternativtitel: (en) The Pot, (da) Gryden',
-    'Der Topf\n\nAlternativtitel: (en) The Pot, <span lang="da">Gryden</span>',
-  ]) assert.deepEqual(codes(name(body)).filter((code) => code.startsWith('NAME_')), [], body);
-  for (const separator of [' – ', '—', ' - ', ' oder ', ' or ', ' eller ']) {
-    const body = 'Der Topf' + separator + 'The Pot';
+    'St\u00fcck ohne Titel: Drei Bilder',
+    'Hans, der Igel',
+    'Der Topf / The Pot',
+    'Der Topf\n\nZum Titel: Er meint das Gef\u00e4\u00df.',
+    'Der Topf\n\nEin St\u00fcck in drei Bildern',
+    'Der Topf\n\nAlternativer englischer Titel: <span lang="en">The Pot</span>.',
+    'Der Topf\n\nTitel: (deu) Der Topf',
+    'Der Topf, (deu) The Pot',
+  ]) {
     const file = name(body);
     assert.equal(file.structural, 'PASS', body);
-    assert.ok(finding(file, 'NAME_TITLE_UNCLEAR'), body);
+    assert.deepEqual(codes(file).filter((code) => code.startsWith('NAME_')), [], body);
+  }
+  assert.ok(finding(name('(deu) Der Topf'), 'LANG_ATTR_INVALID'));
+  assert.ok(finding(name('Der Topf\n\n- (deu) The Pot'), 'LANG_ATTR_INVALID'));
+  assert.ok(finding(name('Der Topf\n\n- <span lang="deu">The Pot</span>'), 'LANG_ATTR_INVALID'));
+});
+
+test('Name fails every list item without a leading title tag', () => {
+  for (const body of [
+    '- Der Topf\n\nDer Topf',
+    'Der Topf\n\n- Ein St\u00fcck in drei Bildern',
+    'Der Topf\n\n- Fassung (1857) der Br\u00fcder Grimm',
+    'Der Topf\n\n- Ein St\u00fcck (neu) f\u00fcr zwei Personen',
+    'Der Topf\n\nAlternativtitel:\n\n- The Pot',
+    'Der Topf\n\n- Alternativtitel: (en) The Pot',
+    'Der Topf\n\n- Alternativtitel: <span lang="en">The Pot</span>',
+    'Der Topf\n\n- <span>The Pot</span>',
+    'Der Topf\n\n- (en) The Pot\n- Gryden',
+    'Der Topf\n\n- (en) The Pot\n  - Gryden',
+  ]) {
+    const file = name(body);
+    assert.equal(file.structural, 'FAIL', body);
+    const itemLine = 8 + body.split('\n').findLastIndex((line) => /^\s*-/.test(line));
+    const findings = file.findings.filter(({ code }) => code.startsWith('NAME_'));
+    assert.deepEqual(findings.map(({ code, line }) => [code, line]), [['NAME_TITLE_UNTAGGED', itemLine]], body);
   }
 });
 
@@ -233,8 +232,8 @@ describe('Name and Estate structure', () => {
     ['de-pass', []],
     ['en-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
     ['de-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
-    ['en-unclear', ['NAME_TITLE_UNCLEAR']],
-    ['de-unclear', ['NAME_TITLE_UNCLEAR']],
+    ['en-subtitle', []],
+    ['de-subtitle', []],
     ['en-original', []],
     ['de-original', []],
     ['de-element', []],

@@ -577,33 +577,10 @@ function inlineText(node) {
   if (node.type === 'break') return '\n';
   return node.alt ?? (node.children ?? []).map(inlineText).join('');
 }
-const TITLE_LABEL = /^(?:(?:[\p{L}\p{M}-]+\s+)*(?:title|titel)|alternativtitel|translation|übersetzung|oversættelse)\s*:\s*/iu;
 const TITLE_TAG = /^\(([^\s()]+)\)\s+(?=\S)/u;
-const TITLE_WORD = /[\p{L}\p{N}]/u;
 const SOURCE_FIELD = /^(?:(language|sprache|sprog)|edition|ausgabe|udgave)\s*:\s*(.*)$/iu;
 const TRAILING_PUNCTUATION = /[\p{P}\s]+$/u;
 const NON_SOURCE_LANGUAGES = new Set(['und', 'zxx', 'mul', 'mis']);
-
-function titleMarkup(node) {
-  const spans = [];
-  let title = '';
-  function walk(child) {
-    if (child.type === 'html') {
-      for (const token of htmlTokens(child.value, htmlContext())) {
-        if (token.name !== 'span') continue;
-        if (token.type === 'endTag') spans.pop();
-        else if (token.type === 'startTag' && !token.selfClosing) spans.push(token.attrs.some(({ name }) => name === 'lang'));
-      }
-    } else if (child.children) {
-      for (const item of child.children) walk(item);
-    } else {
-      const value = inlineText(child);
-      title += spans.includes(true) && TITLE_WORD.test(value) ? '\0' : value;
-    }
-  }
-  walk(node);
-  return title;
-}
 
 function paragraphs(node) {
   if (node.type === 'paragraph') return [node];
@@ -640,7 +617,8 @@ function originIssue(body, registry) {
           const tag = checkTag(value, registry, 'LANG_ATTR_INVALID');
           if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
           if (NON_SOURCE_LANGUAGES.has(tag.expected)) return 'Origin must declare a specific source language';
-        } else if (value !== 'undated' && !/(?<![\p{L}\p{N}])[0-9]{4}(?![\p{L}\p{N}])/u.test(value)) {
+        } else if (!/(?<![\p{L}\p{M}\p{N}\p{Pc}])undated(?![\p{L}\p{M}\p{N}\p{Pc}])/iu.test(value) &&
+          !/(?<![\p{L}\p{N}])[0-9]{4}(?![\p{L}\p{N}])/u.test(value)) {
           return 'Origin must declare a source edition with a four-digit year or undated';
         }
         fields[key] = value;
@@ -659,44 +637,33 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
   let billed = false;
   let estateLine = null;
   const declarations = [];
-  const nameEntry = (node, title = titleMarkup(node)) => {
-    const line = node.position.start.line;
-    const unclear = () => add('NAME_TITLE_UNCLEAR', line, 'could not identify a standalone alternative title');
-    if (!['paragraph', 'listItem', 'heading'].includes(node.type)) {
-      unclear();
-      return;
-    }
-    // A bracketed language span is a separate title. Other parentheses stay
-    // with their text, including any commas inside them.
-    const entries = title.replace(/(?:\(\s*([\0, \t]+)\s*\)|\[\s*([\0, \t]+)\s*\])/gu,
-      (whole, round, square) => whole.includes('\0') ? ',' + (round ?? square) : whole)
-      .match(/(?:\([^()\n]*\)|[^,\n])+/gu) ?? [];
-    let labelled = false;
-    let untagged = false;
-    let ambiguous = false;
-    for (const entry of entries.map((part) => part.trim())) {
-      const label = entry.match(TITLE_LABEL);
-      labelled ||= Boolean(label);
-      const value = entry.slice(label?.[0].length ?? 0);
-      if (!value) continue;
-      const tag = value.match(TITLE_TAG);
+  const titleTag = (paragraph) => {
+    const first = paragraph?.children?.[0];
+    if (paragraph?.type !== 'paragraph' || first?.type !== 'text') return null;
+    const { start, end } = paragraph.position;
+    return text.slice(start.offset, end.offset).match(TITLE_TAG);
+  };
+  const validateTitleTag = (tag, line) => {
+    const result = checkTag(tag[1], registry, 'LANG_ATTR_INVALID');
+    if (!result.ok) add(result.code, line, result.message);
+  };
+  const checkNameListItems = (node) => {
+    if (node.type === 'listItem') {
+      const [paragraph] = node.children;
+      const line = node.position.start.line;
+      const tag = titleTag(paragraph);
       if (tag) {
-        const result = checkTag(tag[1], registry, 'LANG_ATTR_INVALID');
-        if (!result.ok) add(result.code, line, result.message);
-      }
-      if (!billed && !labelled && node.type !== 'heading') {
-        billed = true;
-        const billedText = value.slice(tag?.[0].length ?? 0);
-        ambiguous ||= /[()[\]{}\/–—]|\s(?:\p{Pd}|oder|or|eller)\s/iu.test(billedText);
-      } else if (!tag && TITLE_WORD.test(value)) {
-        untagged = true;
+        validateTitleTag(tag, line);
+      } else {
+        const first = paragraph?.type === 'paragraph' ? paragraph.children[0] : null;
+        const span = first?.type === 'html' ? htmlTokens(first.value, htmlContext())[0] : null;
+        if (span?.type !== 'startTag' || span.name !== 'span' || span.selfClosing ||
+          !span.attrs.some(({ name }) => name === 'lang')) {
+          add('NAME_TITLE_UNTAGGED', line, 'start the alternative title with a language tag');
+        }
       }
     }
-    if (labelled && untagged) {
-      add('NAME_TITLE_UNTAGGED', line, 'add a language tag to the alternative title');
-    } else if (untagged || ambiguous) {
-      unclear();
-    }
+    for (const child of node.children ?? []) checkNameListItems(child);
   };
   for (const node of tree.children) {
     if (node.type === 'heading') {
@@ -704,17 +671,16 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
         section = node.depth === 2 ? inlineText(node).trim() : '';
         billed = false;
         if (section === 'Estate') estateLine ??= node.position.start.line;
-      } else if (section === 'Name' && inlineText(node).trim()) {
-        nameEntry(node);
       }
       continue;
     }
     if (section === 'Name') {
-      if (node.type === 'definition' || (node.type === 'html' && /^<!--[^]*-->$/u.test(node.value))) continue;
-      if (node.type === 'list') {
-        for (const item of node.children) nameEntry(item, item.children.flatMap(paragraphs).map(titleMarkup).join('\n'));
+      if (node.type === 'paragraph' && !billed) {
+        billed = true;
+        const tag = titleTag(node);
+        if (tag) validateTitleTag(tag, node.position.start.line);
       } else {
-        nameEntry(node);
+        checkNameListItems(node);
       }
     } else if (section === 'Estate') {
       for (const paragraph of paragraphs(node)) {
