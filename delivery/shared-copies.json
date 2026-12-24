@@ -1,0 +1,11 @@
+{
+  "sourcebook": {
+    "active": false,
+    "canonical": "playmaking/opera/shared/sourcebook/sourcebook.md",
+    "copies": [
+      "playmaking/opera/skills/khai-director/references/sourcebook.md",
+      "playmaking/opera/skills/khai-dramaturg/references/sourcebook.md",
+      "playmaking/opera/skills/khai-playwright/references/sourcebook.md"
+    ]
+  }
+}
