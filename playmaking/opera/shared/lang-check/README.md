@@ -1,78 +1,55 @@
-# lang-check: the Playwright's Skill-local language checker
+﻿# OPERA language checker
 
-**Status: calibration stage. Detection is advisory.** The structural lint (S1–S4) always gates. Language detection gates only with `--gate-detection`, and its verdicts are statistical: a PASS means the engine agreed with the declared language, not that the writing is good German, Danish or English. **Artistic fidelity is a matter of judgement, not detection.** This code lives in `workshop/lang-check/`. It is not delivered until its Skill home exists after relocation.
+The shared checker lives in `playmaking/opera/shared/lang-check/` and implements the #215 language check for Plays and Patterns. Structural lint always gates. Detection uses franc 6.2.0 with three candidates, English, German and Danish. A dialect matching `de` does not prove that the passage is standard German.
 
-Authorized by #215. Supported languages: exactly `en`, `de`, `da`.
+## Run
 
-## Use
+From the shared unit, install the locked dependencies from the local npm cache if needed.
 
-```
-npm ci
-node lang-check.mjs [--gate-detection] [--registry <file>] <file>...
+```sh
+npm ci --offline
+node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...
 npm test
 ```
 
-Stdout carries one JSON document: `{"files":[{path, language, structural, detection, findings:[{code, line, message}]}]}`.
-
-| Exit code | When |
+| Exit | Result |
 | --- | --- |
-| 1 | any structural FAIL, or any detection FAIL with `--gate-detection` |
-| 2 | a usage error (including a missing or malformed registry) or an unreadable file; 2 wins over 1 |
-| 0 | otherwise |
+| 0 | Structural checks passed. Detection is advisory by default. |
+| 1 | At least one structural failure, or a confident mismatch with `--gate-detection`. |
+| 2 | Usage error, unreadable input, or gated `UNKNOWN` when no failure took precedence. |
 
-`--registry` takes a JSON array of `{"subtag","meaning","base","owner"}`. With no registry there are no private-use subtags. Set `LANG_CHECK_TRACE=1` to print each judged segment's engine scores to stderr. Use it for calibration only; stdout does not change.
+Each file shows separate structural and detection statuses. A confident mismatch makes detection `FAIL`. Otherwise, any undetermined passage that reaches the word and letter floors makes detection `UNKNOWN`. Short passages stay visible and let an otherwise matching file pass. A file with no judged or exempt prose is `UNKNOWN`.
 
-## Codes
+## Declarations and linked elements
 
-| Code | Kind | Meaning |
-| --- | --- | --- |
-| `LANG_MISSING` | structural | no front matter, unclosed or unparseable front matter, or no/empty `language:` |
-| `LANG_INVALID` | structural | not a well-formed BCP 47 tag; a 3-letter code where a 2-letter one exists (`deu`, `ger`, `eng`, `dan`); an unregistered variant, or a variant without its registered prefix (`en-1901`) |
-| `PRIVATE_USE_UNREGISTERED` | structural | an `-x-` subtag that is not in the registry, or whose `base` does not match the tag |
-| `LANG_ATTR_INVALID` | structural | an inline `lang` on `span`/`div` that fails S2 or S3 |
-| `DETECT_TOO_SHORT` | info | segment under 15 words or under 24 letters |
-| `DETECT_UNSUPPORTED` | info | declared or marked language outside en, de and da |
-| `DETECT_AMBIGUOUS` | detection | top two candidates within 0.1 |
-| `DETECT_MISMATCH` | detection | reliable top language differs from the expected one |
-| `NO_JUDGEABLE_PROSE` | detection | no segment reached the engine; the result is UNKNOWN |
-| `FILE_UNREADABLE` | extension | the file could not be read (exit 2). Not in the spec; see below |
-| `INTERNAL_ERROR` | structural | the checker hit an unexpected exception on this file. The file still gets its JSON record (structural `FAIL`, detection `UNKNOWN`, line `null`, the exception in the message), other files are still checked, and the run exits 1 (2 still wins). The checker never exits without JSON. Not in the spec |
+Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies, including through linked elements. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. An element reached from roots with different base languages must declare its language.
 
-## Engine and calibration
+Standalone elements with an absent declaration show advisory `LANG_INHERIT_UNRESOLVED` even with detection gating. An empty or invalid declaration fails structurally. The checker follows existing relative `.md` targets with an element type. Broken links, other document types and remote links are outside this check. Detailed output includes the path that supplied each resolved declaration as `languageSource`.
 
-The engine is franc 6.2.0, restricted to `eng`, `deu` and `dan`, with margin 0.1 (inclusive: a gap of exactly 0.1 or less is ambiguous). Tag data comes from the IANA Language Subtag Registry (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) and ISO 639-2 (`iso-639-2` 3.0.2).
+The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a matching project entry supplied via `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. Use a tag such as `de-x-khm1812` only with a matching registry entry and edition warrant. Registered languages outside the detector's three candidates are structurally valid and yield `undetermined`.
 
-Observed margins on the golden fixtures (written for this checker):
+## Passages and reports
 
-- Paragraphs of 40–50 words in modern prose: 0.13–0.23.
-- Closest correct calls: an English lead-in paragraph in `historical-span.md` at 0.109, `en-pass.md`'s last paragraph at 0.113, and the Danish div in `quotes-marked.md` at 0.127. Danish is usually the runner-up for English text.
-- Historical German (1812) is called `de` at 0.140–0.238. The closest is the opening paragraph of `historical-de-1812.md`.
-- A Danish–German mixed sentence gives 0.029, which is ambiguous (`ambiguous.md`).
+The checker judges paragraphs, list and blockquote prose, authored table cells, and passages marked with balanced `span` or `div` elements. The innermost marked language applies. The checker skips headings, table headers, metadata columns (`ID`, `Key`, `Slug`, `Type`, `Status`, `Path`, `URL`, `Language`, `Tag`, `Role`), code and short link-only table labels, front matter, URLs and HTML comments. A Uses declaration's fixed prefix and link and a Lender declaration's name and revision are skipped. Authored prose following those declarations is checked.
 
-Expect `DETECT_AMBIGUOUS` on short or mixed segments. That is the intended UNKNOWN, not a defect.
+The floor is 15 words containing letters and 24 Unicode letters. Passages of 45 words or more are split into balanced parts of about 20 words, with preference for paragraph boundaries within marked blocks. The detector requires a margin greater than 0.1 between its first and second candidates. A single confident mismatch determines the passage verdict. Otherwise an undetermined judged part makes the passage undetermined, and all judged parts must match for a match.
 
-## Decisions taken where the spec was open
+Stdout is JSON in both modes. The default contains the existing per-file diagnostic codes and lines. `--json` emits the `result@1` envelope and sorts files by path and findings by byte span. A passage finding includes `file`, `section`, `span`, `declared`, `detected`, `margin` and `verdict`. Split findings also include `parts` in source order. The aggregate's detected language and margin come from the part that determines its verdict. Spans use zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including the effects of a BOM and CRLF line endings. A span encloses the source prose and can include intervening markup. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for aggregate detector diagnostics on stderr.
 
-- **Private-use subtags** follow BCP 47: each is 1–8 letters or digits (the spec's example is `de-x-khm1812`). A longer subtag, such as `de-x-grimm1812`, is `LANG_INVALID` (`LANG_ATTR_INVALID` inline), and a registry entry with one is a usage error.
-- **Variants** must be IANA-registered and follow one of their registered prefixes (`de-1901` and `de-CH-1901` are accepted; `en-1901` is not).
-- **When detection runs.** If the file's own tag fails S1–S3, detection does not run, and the result is UNKNOWN with no detection findings. A span whose `lang` is invalid is not judged, and its text is not folded back into the paragraph.
-- **What counts as text.** Words are whitespace tokens that contain a letter; letters are Unicode letters. Segments with no letters are ignored.
-- **What is never judged:** all pipe tables (they are treated as metadata); headings, both ATX and setext; fenced, indented and inline code; HTML comments; tags and attributes; link and image URLs; autolinks; bare URLs; reference definitions; footnote markers. Link text and image alt text are prose.
-- **Segments.** List items and blockquotes are paragraphs. A marked `span`/`div` (only those elements; `lang` on `p` or `q` is not markup for this stage) is one segment across all of its paragraphs. The innermost marked element wins. A segment's line is its paragraph's first text line, or its opening tag's line.
-- **No historical-orthography exception (the 1812 guard was removed in referee round 8).** Rounds 1–7 held back a Danish call on a `de` segment that used 1812 spellings. Over three breaker rounds that word list turned real language switches into passes; the last was modern Danish containing *brod* and *Grethel*. In calibration every 1812 paragraph was detected as German, with margins of 0.140–0.238, and no fixture ever triggered the guard. So an 1812 paragraph is judged like any other. The 1812 fixtures (`historical-de-1812.md`, `historical-khm1812.md`, `historical-span.md`) remain as regression tests and must be PASS or UNKNOWN, never FAIL.
-  - **Residual.** If the engine reliably detects a historical German paragraph as another language, it gives `DETECT_MISMATCH` and the file FAILs. No such paragraph was seen in calibration.
-- **Image alt text** is judged like other inline content. mdast flattens alt text to a string, so a small mdast extension keeps the label's own inline nodes, with their source positions, from the one parse (no re-parse). Inline code in alt text is excluded, as it is everywhere, even beside a link, and HTML there is not markup. All offsets are UTF-16 code units, the parsers' own unit, so astral characters (🎭) do not shift text positions.
-- **HTML is tokenized per HTML5 (since breaker round 7).** Every HTML block and inline HTML node goes through `parse5-sax-parser` 8.0.1 on `parse5` 8.1.1 (with `entities` 9.0.0 from parse5, all locked). That tokenizer reports source offsets and applies HTML5's RCDATA/RAWTEXT rules (`textarea`, `title`, `script`, `style`, …). It also handles comments, doctypes, processing instructions, CDATA, multi-line tags and attributes. The checker no longer has its own tag regexes. Text is prose except inside `pre`, the HTML code elements (`code`, `kbd`, `samp`, `var`) and every raw-text element (`textarea`, `title`, `script`, `style`, `xmp`, `iframe`, `noembed`, `noframes`, `noscript`, `plaintext`). Those are excluded up to their closing tag, across blank lines and blocks, and tags inside them are ignored. Raw-text elements never nest. Text after the closing tag, even on the same line (`<pre>…</pre> <p>…`), is processed. `<pre>` ends the paragraph before it. A blockquoted or listed HTML block is read from mdast's value, which has the container markers removed. It is mapped back to source lines through mdast's node offsets, so a `>` in the HTML is never taken for a quote marker.
-- **HTML state is document-wide (since referee round 12).** Markdown splits HTML into pieces: blank lines end HTML blocks, and tags sit inside paragraphs. One HTML context runs through all of the pieces and is never reset per block. It holds four things:
-  - the tokenizer mode: a raw-text element opened in one piece makes the next piece start in RCDATA or RAWTEXT;
-  - the skip state for unjudged elements;
-  - the element stack (`span`, `div` and block containers);
-  - the paragraph identity.
-  Unmarked text belongs to the rendered paragraph it is in. Every block-level tag in HTML and every Markdown block boundary starts a new paragraph, so one `<p>` split by blank lines is one segment, not one per mdast block.
-- **Word joins are explicit.** An inline formatting tag (`em`, `b`, `span`, …) and emphasis or link markers join the text on both sides (`un<em>believ</em>ably` is one word). Any other tag is a word break. Whitespace always breaks a join, so `<em>fifteen</em>`, then a line break, then `words` is two words.
-- **Entities and escapes are decoded by the parsers.** Paragraph text, link text and alt text are mdast's decoded node values. HTML text and attribute values (including `lang`) are decoded by the HTML5 tokenizer. All named HTML entities are decoded before words are counted, so `&copy;` is not a word.
-- **A pinned CommonMark + GFM parser decides every exclusion (since breaker round 4).** Block and inline structure come from `mdast-util-from-markdown` 2.1.0 with `micromark-extension-gfm` 3.0.0 and `mdast-util-gfm` 3.1.0 (micromark 4.0.3, locked in `package-lock.json`). The hand-written parser of rounds 2–3 is gone. The checker maps node types to judgement by source offset: paragraph text, link text and image alt text are prose; headings and GFM tables are read only for `lang` attributes; code, definitions, thematic breaks, autolinks (`<…>` and GFM literal URLs and e-mail addresses), footnote references and comments are never judged. HTML blocks of every kind are tokenized as described above. Bare URLs in other schemes (`ftp://…`) are still blanked.
-- **Inline syntax stays inside its block.** Tags are taken from the parser's inline HTML nodes, or from the HTML block they appear in, each tokenized on its own, so nothing (`<a + b`, an unclosed `<!--`) can reach a later paragraph. An unclosed `<span>` ends with its block (a `<div>` may span paragraphs).
-- **Registry.** One subtag may be listed for several bases; a tag is valid when any one of them matches.
-- Usage errors print to stderr with no JSON.
-- **Extension: `FILE_UNREADABLE`.** The spec has no code for a file that cannot be read (missing, a directory, no permission). The checker adds one: the file still gets an entry with structural `FAIL` and `FILE_UNREADABLE`, the other files are still checked, and the run exits 2.
+`--exemptions` reads a JSON array. Paths are relative to the exemption file unless absolute. Copy the exact span of a passage or part from `--json` and record the reason.
+
+```json
+[
+  { "file": "persona/marta.md", "span": { "start": 112, "end": 269 }, "reason": "Verbatim source excerpt" }
+]
+```
+
+An exemption is reported as `exempt`. An entry for a checked file whose byte range no longer matches fails structurally with `EXEMPTION_UNMATCHED`.
+
+## Known residuals
+
+- Franc chooses among three languages. Unmarked material in a fourth language or a closely related dialect can match, be undetermined, or be assigned to the wrong candidate. Margins measure separation within those three choices.
+- Short dialogue, names and mixed-language material can remain undetermined. Chunk boundaries can affect mixed-language results, and a short switch may be missed.
+- Historical spelling uses the same detector settings as current prose. A confident call for another language is a mismatch. The 1812 fixtures cover only the samples supplied.
+- Links are resolved from the supplied roots. Sharing with roots outside a run is invisible to the checker.
+- Tagged alternative titles and an adaptation's source language and edition are deferred to the Playwright Name and Estate checks. The checker assesses language agreement. Artistic and source fidelity require editorial review.

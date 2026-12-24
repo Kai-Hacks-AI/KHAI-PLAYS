@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-// Skill-local language checker (calibration stage). Supported languages: en, de, da.
-// Usage: node lang-check.mjs [--gate-detection] [--registry <file>] <file>...
-import { readFileSync } from 'node:fs';
+// OPERA shared language checker. Supported languages: en, de, da.
+import { readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { francAll } from 'franc';
 import YAML from 'yaml';
 import { iso6392BTo1, iso6392TTo1 } from 'iso-639-2';
@@ -15,25 +14,39 @@ import { SAXParser } from 'parse5-sax-parser';
 import { TokenizerMode } from 'parse5';
 
 const require = createRequire(import.meta.url);
+const { HtmlEntityDecoder, DecodingMode } = createRequire(require.resolve('parse5'))('entities');
 const IANA = require('language-subtag-registry/data/json/registry.json');
 
 export const MARGIN = 0.1;
 export const MIN_WORDS = 15;
 export const MIN_LETTERS = 24;
+const LONG_PASSAGE_WORDS = 45;
+const TARGET_PART_WORDS = 20;
 export const SUPPORTED = { en: 'eng', de: 'deu', da: 'dan' };
 const FROM_FRANC = { eng: 'en', deu: 'de', dan: 'da' };
 
 // ---------------------------------------------------------------------------
-// BCP 47 (RFC 5646) well-formedness, plus the two house rules from S2:
-// no 3-letter codes where a 2-letter code exists, and variants must be
-// IANA-registered and used with one of their registered prefixes.
+// BCP 47 (RFC 5646) syntax and pinned IANA registration, with the OPERA
+// rules on two-letter codes and registered variant prefixes.
 // ---------------------------------------------------------------------------
 const GRANDFATHERED = new Map();
+const SUBTAGS = new Map();
+const RANGES = new Map();
 const VARIANTS = new Map();
 for (const r of IANA) {
   if (r.Type === 'grandfathered') GRANDFATHERED.set(r.Tag.toLowerCase(), r);
+  if (r.Subtag) {
+    const subtag = r.Subtag.toLowerCase();
+    if (subtag.includes('..')) {
+      const ranges = RANGES.get(r.Type) ?? [];
+      ranges.push(subtag.split('..'));
+      RANGES.set(r.Type, ranges);
+    } else SUBTAGS.set(`${r.Type}:${subtag}`, r);
+  }
   if (r.Type === 'variant') VARIANTS.set(r.Subtag.toLowerCase(), (r.Prefix || []).map((p) => p.toLowerCase()));
 }
+const registered = (type, value) => SUBTAGS.has(`${type}:${value}`) ||
+  RANGES.get(type)?.some(([first, last]) => value.length === first.length && first <= value && value <= last);
 const ALIASED_3 = new Set([...Object.keys(iso6392BTo1), ...Object.keys(iso6392TTo1)].map((c) => c.toLowerCase()));
 
 const VARIANT_RE = /^([a-z0-9]{5,8}|[0-9][a-z0-9]{3})$/;
@@ -91,6 +104,16 @@ export function parseTag(input) {
     return { ok: false, error: `"${tag}" uses the 3-letter code "${language}"; BCP 47 requires the 2-letter subtag "${two}"` };
   }
   const head = roleParts(st, 1);
+  const unregistered = (role, value) => ({ ok: false, error: `"${tag}": ${role} "${value}" is not registered with IANA` });
+  if (!registered('language', language)) return unregistered('language', language);
+  for (const [index, subtag] of head.extlang.entries()) {
+    const ext = SUBTAGS.get(`extlang:${subtag}`);
+    if (!ext) return unregistered('extlang', subtag);
+    const parent = st.slice(0, index + 1).join('-');
+    if (!ext.Prefix.some((prefix) => prefix.toLowerCase() === parent)) return bad(`extlang "${subtag}" requires prefix ${ext.Prefix.join(', ')}`);
+  }
+  if (head.script && !registered('script', head.script)) return unregistered('script', head.script);
+  if (head.region && !registered('region', head.region)) return unregistered('region', head.region);
   i = head.next;
   const variants = [];
   while (i < st.length && VARIANT_RE.test(st[i])) {
@@ -274,11 +297,15 @@ function layout(text, bodyFrom, ctx) {
   // The front matter is blanked, not cut, so the parser's offsets and lines are the file's own.
   const source = text.slice(0, bodyFrom).replace(/[^\n]/g, ' ') + text.slice(bodyFrom).replace(NEWLINE_REF, asSpaceRef);
   const tree = parseMarkdown(source);
+  const sourceStarts = new Map();
+  const sourceEnds = new Map();
   const chars = new Array(source.length).fill(' '); // offsets are UTF-16 indices
   for (let k = 0; k < source.length; k++) if (source[k] === '\n') chars[k] = '\n';
   const span = (n) => [n.position.start.offset, n.position.end.offset];
   const blocks = [];
-  const open = (node, isText, html = false) => { const [from, to] = span(node); const b = { id: blocks.length, from, to, text: isText, html, tags: [] }; blocks.push(b); return b; };
+  let section = null;
+  const headingText = (node) => node.value ?? node.alt ?? (node.children ?? []).map(headingText).join('');
+  const open = (node, isText, html = false) => { const [from, to] = span(node); const b = { id: blocks.length, from, to, text: isText, html, section, tags: [] }; blocks.push(b); return b; };
   // A Markdown block boundary: the rendered paragraph changes here (see htmlContext's para).
   const boundary = () => blocks.push({ boundary: true });
   // Markup renders nothing, so every character in source [at, end) is a JOIN, newlines and container
@@ -320,19 +347,51 @@ function layout(text, bodyFrom, ctx) {
   };
   // Write a decoded value into source slots, its k-th line into the k-th slot. Decoding only ever
   // shortens (entities, escapes, dropped container markers), so each line fits its slot. If the
-  // line counts differ (a decoded &NewLine;), the value flows over the slots instead.
+  // line counts differ, the value flows over the slots instead. Keep a second map for source
+  // locations when decoding an entity or escape shortens the slot.
   // A slot renders exactly its value and nothing more: the positions a shorter value leaves over
   // are JOIN, never a space, so word breaks come only from the value itself and from markup that
   // is one ("Stra&szlig;en*verkehr" stays one word). Joins are explicit, not left to padding.
-  const write = (value, slots) => {
+  let entityValue;
+  const entityDecoder = new HtmlEntityDecoder((point) => { entityValue += String.fromCodePoint(point); });
+  const write = (value, slots, html = false) => {
     let pieces = value.split('\n');
     if (pieces.length !== slots.length) { pieces = [pieces.join(' ')]; slots = [[slots[0][0], slots[slots.length - 1][1]]]; }
     pieces.forEach((piece, n) => {
-      let k = slots[n][0];
-      for (let u = 0; u < piece.length; u++) {
-        while (k < slots[n][1] && source[k] === '\n') k++;
-        if (k >= slots[n][1]) return;
-        chars[k++] = piece[u];
+      let [k, limit] = slots[n];
+      let origin = k;
+      for (let u = 0; u < piece.length;) {
+        while (k < limit && source[k] === '\n') k++;
+        if (k >= limit) return;
+        if (!html && piece.length - u < limit - origin && source[origin] !== piece[u]) {
+          const prefix = source.slice(origin, limit).match(/^(?:[ \t]*>[ \t]?)+/);
+          if (prefix) origin += prefix[0].length;
+        }
+        let decoded = source[origin];
+        let length = 1;
+        if (decoded === '&') {
+          entityValue = '';
+          entityDecoder.startEntity(html ? DecodingMode.Legacy : DecodingMode.Strict);
+          const consumed = entityDecoder.write(source, origin + 1);
+          const entityLength = consumed < 0 ? entityDecoder.end() : consumed;
+          if (entityLength && entityValue && origin + entityLength <= limit && piece.startsWith(entityValue, u)) {
+            decoded = entityValue;
+            length = entityLength;
+          }
+        } else if (!html && decoded === '\\' && source[origin + 1] === piece[u]) {
+          decoded = piece[u];
+          length = 2;
+        }
+        const units = decoded && piece.startsWith(decoded, u) ? decoded.length : 1;
+        for (let j = 0; j < units; j++) {
+          chars[k] = piece[u++];
+          if (origin !== k || length !== 1) {
+            sourceStarts.set(k, origin);
+            sourceEnds.set(k, origin + length);
+          }
+          k++;
+        }
+        origin += length;
       }
       for (; k < slots[n][1]; k++) if (source[k] !== '\n') chars[k] = JOIN;
     });
@@ -418,7 +477,7 @@ function layout(text, bodyFrom, ctx) {
     const map = valueMap(value, b.from, b.to);
     for (const t of htmlTokens(value, ctx)) {
       if (t.type === 'text') {
-        if (!ctx.skip) write(t.text, lineSlots(value, t.s, t.e).map(([a, z]) => [map(a), map(z)]));
+        if (!ctx.skip) write(t.text, lineSlots(value, t.s, t.e).map(([a, z]) => [map(a), map(z)]), true);
       } else if (t.type === 'comment' || t.type === 'doctype') {
         joinAll(map(t.s), map(t.e)); // renders nothing: a join, as inline
       } else if ((t.type === 'startTag' || t.type === 'endTag') && skipTag(t)) {
@@ -431,6 +490,18 @@ function layout(text, bodyFrom, ctx) {
 
   // Every Markdown block except an HTML block (raw HTML, part of the one HTML flow) and a
   // definition (renders nothing) is its own element, so it starts and ends a rendered paragraph.
+  const maskDependencyLabel = (node, b) => {
+    const [first, second] = node.children;
+    if (first?.type !== 'text') return;
+    const inList = /^[ \t]*(?:[-+*]|\d+[.)])[ \t]+$/.test(source.slice(source.lastIndexOf('\n', b.from - 1) + 1, b.from));
+    if (!inList) return;
+    if (/^Uses \((?:required|optional)\)\s+$/.test(first.value) && ['link', 'linkReference'].includes(second?.type)) {
+      chars.fill(' ', b.from, span(second)[1]);
+    } else {
+      const lender = source.slice(b.from, b.to).match(/^Lender: [^\n]+? at [0-9a-f]{40}(?![0-9a-f])/i);
+      if (lender) chars.fill(' ', b.from, b.from + lender[0].length);
+    }
+  };
   const block = (node) => {
     if (node.type === 'root' || node.type === 'html' || node.type === 'definition') { blockBody(node); return; }
     boundary();
@@ -443,12 +514,30 @@ function layout(text, bodyFrom, ctx) {
         const b = open(node, true);
         for (const c of node.children) inline(c, b);
         blankUrls(b);
+        maskDependencyLabel(node, b);
         return;
       }
       case 'heading':
-      case 'table': // headings and (metadata) tables: only their lang attributes are read
+        section = headingText(node).trim();
         inline(node, open(node, false));
         return;
+      case 'table': {
+        const [header, ...rows] = node.children;
+        inline(header, open(header, false));
+        for (const row of rows) {
+          for (const [column, cell] of row.children.entries()) {
+            boundary();
+            const label = headingText(header.children[column] ?? {}).trim().toLowerCase();
+            const metadata = /^(?:id|key|slug|type|status|path|url|language|tag|role)$/.test(label);
+            const machine = cell.children.every((c) => c.type === 'inlineCode' ||
+              (['link', 'linkReference'].includes(c.type) && headingText(c).trim().split(/\s+/).length < MIN_WORDS));
+            const b = open(cell, !metadata && !machine);
+            inline(cell, b);
+            blankUrls(b);
+          }
+        }
+        return;
+      }
       case 'html':
         htmlBlock(node);
         return;
@@ -461,14 +550,21 @@ function layout(text, bodyFrom, ctx) {
     }
   };
   block(tree);
-  return { masked: chars.join(''), blocks };
+  return { masked: chars.join(''), blocks, sourceStarts, sourceEnds };
 }
 
 /**
  * Check one file's text. Returns the per-file result object (without path).
  */
-export function checkText(raw, { registry = [], trace = null } = {}) {
-  const text = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+const ELEMENT_TYPES = new Set(['persona', 'piece', 'place', 'plot', 'pitch', 'plan', 'position', 'process']);
+const ROOT_TYPES = new Set(['play', 'pattern']);
+const normalized = (raw) => raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+
+export function checkText(raw, {
+  registry = [], trace = null, path = null, details = false, exemptions = [],
+  inherited = null, conflict = false,
+} = {}) {
+  const text = normalized(raw);
   const lines = text.split('\n');
   const lineStart = [];
   { let o = 0; for (const l of lines) { lineStart.push(o); o += l.length + 1; } }
@@ -479,6 +575,7 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
   };
   const findings = [];
   const add = (code, line, message) => findings.push({ code, line, message });
+  let languageSource = null;
 
   // --- S1–S3: the file's own tag ---
   const fm = readFrontMatter(lines);
@@ -504,6 +601,17 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
       const errLine = badWhy?.pos ? fileLine(badWhy.pos[0]) : keyLine;
       add('LANG_MISSING', errLine, `front matter is not valid YAML, so language: cannot be read (${badWhy.code ?? badWhy.message})`);
       structuralFail = true;
+    } else if (YAML.isMap(doc.contents) && !pair && ELEMENT_TYPES.has(data?.type)) {
+      if (conflict) {
+        add('LANG_INHERIT_CONFLICT', null, 'linked from works in different languages; declare language: on this element');
+        structuralFail = true;
+      } else if (inherited) {
+        language = inherited.language;
+        languageSource = inherited.path;
+        fileExpected = checkTag(language, registry, 'LANG_INVALID').expected;
+      } else {
+        add('LANG_INHERIT_UNRESOLVED', null, 'no Play or Pattern supplied a language for this element');
+      }
     } else if (!data || typeof data !== 'object' || Array.isArray(data) || data.language === undefined || data.language === null || (typeof data.language === 'string' && data.language.trim() === '')) {
       add('LANG_MISSING', keyLine, 'front matter has no language: value');
       structuralFail = true;
@@ -517,7 +625,7 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
       const tag = data.language.trim();
       const r = checkTag(tag, registry, 'LANG_INVALID');
       if (r.ok || r.code === 'PRIVATE_USE_UNREGISTERED') language = tag;
-      if (!r.ok) { add(r.code, keyLine, r.message); structuralFail = true; } else fileExpected = r.expected;
+      if (!r.ok) { add(r.code, keyLine, r.message); structuralFail = true; } else { fileExpected = r.expected; if (details) languageSource = path; }
     }
   }
 
@@ -526,7 +634,7 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
   // One HTML context for the whole document: the tokenizer mode and skip state (used by layout),
   // and the element stack and paragraph identity (used by the walk below). Never reset per block.
   const ctx = htmlContext();
-  const { masked, blocks } = layout(text, bodyFrom, ctx);
+  const { masked, blocks, sourceStarts, sourceEnds } = layout(text, bodyFrom, ctx);
 
   // --- Walk tags; S4; assign text to segments ---
   const segments = [];
@@ -534,10 +642,8 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
   // split it: one <p> over several blank-line HTML blocks is one segment.
   const paraSegs = new Map();
   // Open elements (ctx.stack): every non-void element, whether its tag sits in an HTML block or inline
-  // in a paragraph (only <span> and <div> mark segments). A <span> ends with its containing element, not with the HTML block it was opened in:
-  // a blank line may split one element over several HTML blocks. An end tag closes everything opened
-  // inside its element. A Markdown paragraph (or heading, or table) is its own <p>, so spans opened in
-  // one end with it; a span with no containing element runs to the end of the document.
+  // in a paragraph (only <span> and <div> mark segments). HTML blocks split by Markdown can share
+  // open elements. A span opened inline in a Markdown block must close within that block.
   const { stack } = ctx;
   // The segment text goes to now: the innermost marked element, else the current paragraph.
   const marked = () => { for (let k = stack.length - 1; k >= 0; k--) if (stack[k].seg) return stack[k].seg; return null; };
@@ -547,7 +653,7 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
   // always breaks it. Two pieces of one segment that do not touch in the source are separated by a
   // space: nothing joins across a blank line, a block boundary or a marked span removed between them.
   const append = (from, to, b) => {
-    if (!b.text) return;
+    if (!b.text || stack.some(({ name }) => name === 'th' || name === 'thead')) return;
     let pos = from;
     while (pos < to) {
       const li = lineOf(pos);
@@ -555,11 +661,16 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
       const piece = masked.slice(pos, end);
       let seg = marked() ?? paraSegs.get(ctx.para);
       if (!seg && piece.replaceAll(JOIN, '').trim()) { // a paragraph segment starts at its first text line
-        seg = { kind: 'paragraph', expected: fileExpected, tag: language, line: li + 1, text: '', end: -1 };
+        seg = { kind: 'paragraph', expected: fileExpected, tag: language, line: li + 1, section: b.section, text: '', runs: [], end: -1 };
         paraSegs.set(ctx.para, seg);
         segments.push(seg);
       }
-      if (seg) { seg.text += (seg.end === pos ? '' : ' ') + piece; seg.end = end; }
+      if (seg) {
+        if (seg.end !== pos) seg.text += ' ';
+        seg.runs.push({ index: seg.text.length, start: pos });
+        seg.text += piece;
+        seg.end = end;
+      }
       pos = end;
     }
   };
@@ -578,8 +689,15 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
     append(last, b.to, b);
     if (!b.html) { // the Markdown block's own element ends here, and its spans with it
       const k = stack.findIndex((s) => s.name === 'span' && s.block === b.id);
-      if (k >= 0) stack.length = k;
+      if (k >= 0) closeFrom(k);
     }
+  }
+  closeFrom(0);
+  function closeFrom(index, matching = false) {
+    for (const entry of stack.slice(index + Number(matching))) {
+      if (entry.name === 'span' || entry.name === 'div') add('LANG_TAG_UNBALANCED', entry.line, `unclosed <${entry.name}>`);
+    }
+    stack.length = index;
   }
   function walkTag(t, b) {
     const name = t.name.toLowerCase();
@@ -589,11 +707,12 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
     if (blockTag) ctx.para++;
     // One element stack for the whole document: every start and end tag updates it the same way,
     // in an HTML block or inline in a paragraph. An end tag pops up to its own matching open
-    // element; a stray end tag (no matching open element) is ignored, as in HTML5, so it never
-    // unwinds past other elements.
+    // element. Stray span/div closers are reported without unwinding unrelated elements.
     if (VOID_TAGS.has(name)) return;
     if (t.closing) {
-      for (let k = stack.length - 1; k >= 0; k--) if (stack[k].name === name) { stack.length = k; break; }
+      const index = stack.findLastIndex((entry) => entry.name === name);
+      if (index >= 0) closeFrom(index, true);
+      else if (name === 'span' || name === 'div') add('LANG_TAG_UNBALANCED', lineOf(t.at) + 1, `stray </${name}>`);
       return;
     }
     if (name !== 'span' && name !== 'div') { if (!t.selfClose) stack.push({ name, seg: null, block: b.id }); return; }
@@ -603,54 +722,151 @@ export function checkText(raw, { registry = [], trace = null } = {}) {
     if (lang !== undefined) {
       const r = checkTag(lang.trim(), registry, 'LANG_ATTR_INVALID');
       if (!r.ok) add('LANG_ATTR_INVALID', line, `<${name} lang="${lang}">: ${r.message}`);
-      seg = { kind: name, expected: r.ok ? r.expected : undefined, tag: lang, line, text: '', end: -1 };
+      seg = { kind: name, expected: r.ok ? r.expected : undefined, tag: lang, line, section: b.section, text: '', runs: [], end: -1 };
       segments.push(seg);
     }
-    if (!t.selfClose) stack.push({ name, seg, block: b.id });
+    stack.push({ name, seg, block: b.id, line });
   }
 
-  // --- Detection ---
-  let detection = 'UNKNOWN';
-  // Detection runs only when the file's own tag resolved (S1–S3 passed).
+  // The parser sees normalized newlines. Reports address bytes in the original file.
+  const bytes = [Buffer.byteLength(raw.startsWith('\uFEFF') ? '\uFEFF' : '')];
+  let byte = bytes[0];
+  for (const char of raw.slice(byte ? 1 : 0).matchAll(/\r\n|[^]/gu)) {
+    const value = char[0];
+    if (value.length === 2 && value !== '\r\n') bytes.push(byte);
+    byte += Buffer.byteLength(value);
+    bytes.push(byte);
+  }
+  const passages = [];
+  const usedExemptions = new Set();
+  let mismatch = false, matched = false, uncertain = false, engineRan = false, exempted = false;
   if (fileExpected !== undefined) {
-    let mismatch = false, matched = false, engineRan = false;
-    const ordered = segments.filter((s) => s.expected !== undefined).sort((a, b) => a.line - b.line);
-    for (const seg of ordered) {
-      // Segment text is already decoded (mdast values, HTML5 tokenizer text).
-      // Literal markers left in the text break words, except inside one ("un_believ_ably").
-      let t = seg.text.replaceAll(JOIN, '').replace(/(?<=[\p{L}\p{N}])[*_~]+(?=[\p{L}\p{N}])/gu, '').replace(/[*_~]+/g, ' ').replace(/\s+/g, ' ').trim();
-      const letters = (t.match(/\p{L}/gu) || []).length;
-      if (letters === 0) continue;
+    for (const seg of segments.filter((s) => s.expected !== undefined).sort((a, b) => a.line - b.line)) {
+      const indices = [];
+      let visible = '';
+      for (let i = 0; i < seg.text.length; i++) {
+        if (seg.text[i] === JOIN) continue;
+        indices.push(i);
+        visible += seg.text[i];
+      }
+      const removed = new Set();
+      for (const match of visible.matchAll(/(?<=[\p{L}\p{N}])[*_~]+(?=[\p{L}\p{N}])/gu)) {
+        for (let i = match.index; i < match.index + match[0].length; i++) removed.add(i);
+      }
+      const textIndices = [];
+      let passageText = '';
+      for (let i = 0; i < visible.length; i++) {
+        if (removed.has(i)) continue;
+        textIndices.push(indices[i]);
+        passageText += /[*_~]/.test(visible[i]) ? ' ' : visible[i];
+      }
+      const tokens = [...passageText.matchAll(/\S+/gu)].filter((token) => /\p{L}/u.test(token[0]));
+      if (!tokens.length) continue;
+      const sourcePosition = (index, end = false) => {
+        const offset = textIndices[index];
+        let lo = 0, hi = seg.runs.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi + 1) >> 1;
+          if (seg.runs[mid].index <= offset) lo = mid;
+          else hi = mid - 1;
+        }
+        const run = seg.runs[lo];
+        const pos = run.start + offset - run.index;
+        return end ? sourceEnds.get(pos) ?? pos + 1 : sourceStarts.get(pos) ?? pos;
+      };
+      const tokenEnd = (token) => token.index + token[0].length;
+      const spanOf = (words) => ({
+        start: bytes[sourcePosition(words[0].index)],
+        end: bytes[sourcePosition(tokenEnd(words.at(-1)) - 1, true)],
+      });
+      const span = spanOf(tokens);
       const where = seg.kind === 'paragraph' ? 'paragraph' : `<${seg.kind} lang="${seg.tag}">`;
-      if (!seg.expected || !SUPPORTED[seg.expected]) {
-        add('DETECT_UNSUPPORTED', seg.line, `${where}: language "${seg.tag ?? seg.expected}" is outside en, de and da; not judged`);
-        continue;
+      const base = { file: path, section: seg.section, declared: seg.tag, line: seg.line };
+      const exemptionFor = (span) => {
+        const entry = exemptions.find((e) => e.span.start === span.start && e.span.end === span.end);
+        if (entry) usedExemptions.add(entry);
+        return entry;
+      };
+      const judge = (words, span, exemption) => {
+        if (exemption) return { ...base, span, detected: null, margin: null, verdict: 'exempt', reason: exemption.reason };
+        const content = words === tokens ? passageText.trim() : passageText.slice(words[0].index, tokenEnd(words.at(-1)));
+        const letters = (content.match(/\p{L}/gu) ?? []).length;
+        const aboveFloor = words.length >= MIN_WORDS && letters >= MIN_LETTERS;
+        const want = seg.expected;
+        const supported = want && Object.hasOwn(SUPPORTED, want);
+        let code, message, result;
+        if (!supported) {
+          code = 'DETECT_UNSUPPORTED';
+          message = `${where}: language "${seg.tag}" is outside en, de and da; not judged`;
+        } else if (!aboveFloor) {
+          code = 'DETECT_TOO_SHORT';
+          message = `${where}: ${words.length} words, ${letters} letters (floor ${MIN_WORDS} words and ${MIN_LETTERS} letters); not judged`;
+        } else {
+          engineRan = true;
+          result = detect(content.replace(/\s+/gu, ' '));
+          if (!result.reliable) {
+            code = 'DETECT_AMBIGUOUS';
+            message = `${where}: ${result.summary}; expected ${want}`;
+          } else if (result.language !== want) {
+            code = 'DETECT_MISMATCH';
+            message = `${where}: expected ${want}, detected ${result.language} (${result.summary})`;
+          }
+        }
+        const verdict = !code ? 'match' : code === 'DETECT_MISMATCH' ? 'mismatch' : 'undetermined';
+        return { ...base, span, detected: result?.language ?? null, margin: result?.margin ?? null, verdict, aboveFloor, code, message, result, letters };
+      };
+      const exemption = exemptionFor(span);
+      const chunks = [];
+      let first = 0;
+      if (!exemption && tokens.length >= LONG_PASSAGE_WORDS && seg.kind !== 'paragraph') {
+        for (let i = MIN_WORDS; i <= tokens.length - MIN_WORDS; i++) {
+          if (i - first < MIN_WORDS) continue;
+          const previousEnd = sourcePosition(tokenEnd(tokens[i - 1]) - 1, true);
+          const nextStart = sourcePosition(tokens[i].index);
+          if (/\n[ \t]*\n/.test(text.slice(previousEnd, nextStart))) {
+            chunks.push(tokens.slice(first, i));
+            first = i;
+          }
+        }
       }
-      const words = t.split(' ').filter((w) => /\p{L}/u.test(w)).length;
-      if (words < MIN_WORDS || letters < MIN_LETTERS) {
-        add('DETECT_TOO_SHORT', seg.line, `${where}: ${words} words, ${letters} letters (floor ${MIN_WORDS} words and ${MIN_LETTERS} letters); not judged`);
-        continue;
+      chunks.push(first === 0 ? tokens : tokens.slice(first));
+      const wordParts = chunks.flatMap((chunk) => {
+        if (exemption || chunk.length < LONG_PASSAGE_WORDS) return [chunk];
+        const count = Math.round(chunk.length / TARGET_PART_WORDS);
+        return Array.from({ length: count }, (_, i) =>
+          chunk.slice(Math.round(i * chunk.length / count), Math.round((i + 1) * chunk.length / count)));
+      });
+      const parts = wordParts.map((words) => {
+        const partSpan = words === tokens ? span : spanOf(words);
+        return judge(words, partSpan, exemption ?? exemptionFor(partSpan));
+      });
+      const splitMismatch = parts.find((part) => part.verdict === 'mismatch');
+      const undetermined = parts.find((part) => part.verdict === 'undetermined' && part.aboveFloor) ??
+        parts.find((part) => part.verdict === 'undetermined');
+      const judged = parts.find((part) => part.verdict === 'match');
+      const aggregate = splitMismatch ?? undetermined ?? judged ?? parts[0];
+      mismatch ||= Boolean(splitMismatch);
+      uncertain ||= Boolean(undetermined?.aboveFloor);
+      matched ||= aggregate.verdict === 'match';
+      exempted ||= parts.some((part) => part.verdict === 'exempt');
+      if (aggregate.code) add(aggregate.code, seg.line, aggregate.message);
+      if (trace && parts.some((part) => part.result)) {
+        trace.push({ line: seg.line, where, expected: seg.expected, words: tokens.length, summary: aggregate.result?.summary ?? aggregate.message });
       }
-      engineRan = true;
-      const res = detect(t);
-      const want = seg.expected;
-      if (trace) trace.push({ line: seg.line, where, expected: want, words, letters, summary: res.summary });
-      if (!res.reliable) {
-        add('DETECT_AMBIGUOUS', seg.line, `${where}: ${res.summary}; expected ${want}`);
-        continue;
+      if (details) {
+        const report = ({ result, aboveFloor, letters, code, message, ...fields }) => code ? { ...fields, code, message } : fields;
+        passages.push({ ...report(aggregate), span, ...(parts.length > 1 ? { parts: parts.map(report) } : {}) });
       }
-      if (res.language === want) { matched = true; continue; }
-      // No historical-orthography exception (removed in referee round 8): a reliable call that
-      // differs from the tag is a mismatch. See the README for the residual.
-      mismatch = true;
-      add('DETECT_MISMATCH', seg.line, `${where}: expected ${want}, detected ${res.language} (${res.summary})`);
     }
-    if (mismatch) detection = 'FAIL';
-    else if (matched) detection = 'PASS';
-    if (!engineRan) add('NO_JUDGEABLE_PROSE', null, 'no segment reached the detector; the detection result is UNKNOWN');
+    if (!engineRan && !exempted) add('NO_JUDGEABLE_PROSE', null, 'no segment reached the detector; the detection result is UNKNOWN');
   }
-
-  return { language, structural: structuralFail || findings.some((f) => f.code === 'LANG_ATTR_INVALID') ? 'FAIL' : 'PASS', detection, findings };
+  for (const entry of exemptions) {
+    if (!usedExemptions.has(entry)) add('EXEMPTION_UNMATCHED', null, `exemption [${entry.span.start}, ${entry.span.end}) does not match a passage or part`);
+  }
+  const detection = mismatch ? 'FAIL' : !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
+  const structural = structuralFail || findings.some((f) =>
+    ['LANG_ATTR_INVALID', 'LANG_TAG_UNBALANCED', 'EXEMPTION_UNMATCHED'].includes(f.code)) ? 'FAIL' : 'PASS';
+  return { language, structural, detection, findings, ...(languageSource ? { languageSource } : {}), ...(details ? { passages } : {}) };
 }
 
 /** Run the single engine (franc), restricted to en, de and da. */
@@ -668,10 +884,100 @@ export function detect(text) {
 // ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
-const USAGE = 'usage: node lang-check.mjs [--gate-detection] [--registry <file>] <file>...';
+const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...';
+const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const canonicalPath = (path) => {
+  try { return realpathSync(path); } catch { return resolve(path); }
+};
+
+function markdownLinks(body) {
+  const links = [];
+  const definitions = new Map();
+  const references = [];
+  function walk(node) {
+    if (node.type === 'link') links.push(node.url);
+    if (node.type === 'definition' && !definitions.has(node.identifier)) definitions.set(node.identifier, node.url);
+    if (node.type === 'linkReference') references.push(node.identifier);
+    for (const child of node.children ?? []) walk(child);
+  }
+  walk(parseMarkdown(body));
+  return [...links, ...references.map((id) => definitions.get(id))].flatMap((url) => {
+    if (!url || /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(url)) return [];
+    try {
+      const target = decodeURIComponent(url.split(/[?#]/, 1)[0]);
+      return /\.md$/i.test(target) && !/^(?:[a-z]:|[\\/])/i.test(target) ? [target] : [];
+    } catch { return []; }
+  });
+}
+
+function collectFiles(paths, registry) {
+  const cache = new Map();
+  const queued = new Map();
+  function load(path) {
+    const key = canonicalPath(path);
+    if (cache.has(key)) return cache.get(key);
+    const file = { key, path, parents: new Map() };
+    cache.set(key, file);
+    try { file.raw = readFileSync(key, 'utf8'); } catch (error) { file.error = error; return file; }
+    const lines = normalized(file.raw).split('\n');
+    const front = readFrontMatter(lines);
+    if (front.found) {
+      file.body = lines.slice(front.end + 1).join('\n');
+      const doc = YAML.parseDocument(front.body.join('\n'));
+      if (YAML.isMap(doc.contents)) {
+        file.type = doc.get('type');
+        const language = doc.get('language');
+        if (!doc.errors.length && typeof language === 'string') file.language = language.trim();
+      }
+    }
+    return file;
+  }
+  for (const path of paths) {
+    const file = load(path);
+    queued.set(file.key, file);
+  }
+  for (const root of [...queued.values()]) {
+    if (!ROOT_TYPES.has(root.type) || !root.language) continue;
+    const tag = checkTag(root.language, registry, 'LANG_INVALID');
+    if (!tag.ok) continue;
+    const seen = new Set([root.key]);
+    const owner = { language: root.language, path: root.path };
+    function follow(parent) {
+      for (const link of markdownLinks(parent.body)) {
+        const child = load(resolve(dirname(parent.key), link));
+        if (seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
+        seen.add(child.key);
+        queued.set(child.key, child);
+        child.parents.set(root.key, owner);
+        follow(child);
+      }
+    }
+    follow(root);
+  }
+  return [...queued.values()];
+}
+
+function loadExemptions(path) {
+  const entries = JSON.parse(readFileSync(path, 'utf8'));
+  if (!Array.isArray(entries)) throw new Error('exemptions must be a JSON array');
+  const byFile = new Map();
+  for (const [index, entry] of entries.entries()) {
+    if (typeof entry?.file !== 'string' || !entry.file.trim() || typeof entry.reason !== 'string' || !entry.reason.trim()
+      || !Number.isSafeInteger(entry.span?.start) || !Number.isSafeInteger(entry.span?.end)
+      || entry.span.start < 0 || entry.span.start >= entry.span.end) throw new Error(`invalid exemption at index ${index}`);
+    const file = canonicalPath(resolve(dirname(resolve(path)), entry.file));
+    const list = byFile.get(file) ?? [];
+    if (list.some(({ span }) => span.start < entry.span.end && entry.span.start < span.end)) throw new Error(`overlapping exemptions for ${entry.file}`);
+    list.push(entry);
+    byFile.set(file, list);
+  }
+  return byFile;
+}
 
 export function main(argv, { stdout = process.stdout, stderr = process.stderr, check = checkText } = {}) {
   let gate = false;
+  let details = false;
+  let exemptionPath = null;
   let registryPath = null;
   const files = [];
   let rest = false;
@@ -681,6 +987,12 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
     if (rest) { files.push(a); continue; }
     if (a === '--') rest = true;
     else if (a === '--gate-detection') gate = true;
+    else if (a === '--json') details = true;
+    else if (a === '--exemptions' || a.startsWith('--exemptions=')) {
+      if (exemptionPath !== null) return usage('--exemptions given more than once');
+      exemptionPath = a === '--exemptions' ? argv[++i] : a.slice('--exemptions='.length);
+      if (!exemptionPath) return usage('--exemptions needs a file');
+    }
     else if (a === '--registry' || a.startsWith('--registry=')) {
       if (registryPath !== null) return usage('--registry given more than once');
       const v = a === '--registry' ? argv[++i] : a.slice('--registry='.length);
@@ -698,21 +1010,32 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
       return usage(`cannot use registry ${registryPath}: ${e.message}`);
     }
   }
+  let exemptions = new Map();
+  if (exemptionPath !== null) {
+    try { exemptions = loadExemptions(exemptionPath); } catch (e) { return usage(`cannot use exemptions ${exemptionPath}: ${e.message}`); }
+  }
   let code = 0;
+  let unknown = false;
   let unreadable = false;
   const out = [];
-  for (const path of files) {
-    let raw;
-    try { raw = readFileSync(path, 'utf8'); } catch (e) {
+  for (const file of collectFiles(files, registry)) {
+    const { path, raw } = file;
+    if (file.error) {
       unreadable = true;
-      stderr.write(`lang-check: cannot read ${path}: ${e.code || e.message}\n`);
-      out.push({ path, language: null, structural: 'FAIL', detection: 'UNKNOWN', findings: [{ code: 'FILE_UNREADABLE', line: null, message: `cannot read file: ${e.code || e.message}` }] });
+      const message = `cannot read file: ${file.error.code || file.error.message}`;
+      stderr.write(`lang-check: ${path}: ${message}\n`);
+      out.push({ path, language: null, structural: 'FAIL', detection: 'UNKNOWN', findings: [{ code: 'FILE_UNREADABLE', line: null, message }] });
       continue;
     }
+    const parents = [...file.parents.values()].sort((a, b) => compare(a.path, b.path));
+    const parentLanguages = new Set(parents.map(({ language }) => parseTag(language).language ?? language.toLowerCase()));
     const trace = process.env.LANG_CHECK_TRACE ? [] : null;
     let r;
     try {
-      r = check(raw, { registry, trace });
+      r = check(raw, {
+        registry, trace, path, details, exemptions: exemptions.get(file.key),
+        inherited: parents[0], conflict: parentLanguages.size > 1,
+      });
     } catch (e) {
       // Last resort: an unexpected exception still yields this file's JSON record, never a crash.
       r = { language: null, structural: 'FAIL', detection: 'UNKNOWN', findings: [{ code: 'INTERNAL_ERROR', line: null, message: `the checker failed on this file: ${e?.name ?? 'Error'}: ${e?.message ?? String(e)}` }] };
@@ -721,9 +1044,24 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
     // Calibration aid only: per-segment engine scores go to stderr, never stdout.
     if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
     if (r.structural === 'FAIL' || (gate && r.detection === 'FAIL')) code = 1;
+    if (gate && r.detection === 'UNKNOWN' && !r.findings.some((f) => f.code === 'LANG_INHERIT_UNRESOLVED')) unknown = true;
   }
-  stdout.write(JSON.stringify({ files: out }, null, 2) + '\n');
-  return unreadable ? 2 : code;
+  if (details) {
+    out.sort((a, b) => compare(a.path, b.path));
+    for (const file of out) {
+      const diagnostics = file.findings.filter((f) => !f.code.startsWith('DETECT_')).map((finding) => ({
+        file: file.path, section: null, span: null, declared: file.language,
+        detected: null, margin: null, verdict: 'undetermined', ...finding,
+      }));
+      file.findings = [...(file.passages ?? []), ...diagnostics].sort((a, b) =>
+        (a.span?.start ?? Infinity) - (b.span?.start ?? Infinity) ||
+        (a.span?.end ?? Infinity) - (b.span?.end ?? Infinity) ||
+        (a.line ?? Infinity) - (b.line ?? Infinity) || compare(a.code ?? '', b.code ?? ''));
+      delete file.passages;
+    }
+  }
+  stdout.write(JSON.stringify({ ...(details ? { schema: 'result@1' } : {}), files: out }, null, 2) + '\n');
+  return unreadable ? 2 : code || (unknown ? 2 : 0);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,7 +50,7 @@ const GOLDEN = [
   ['short-only.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_TOO_SHORT', 'NO_JUDGEABLE_PROSE'], {}],
   ['no-prose.md', 'da', 'PASS', 'UNKNOWN', ['NO_JUDGEABLE_PROSE'], {}],
   ['unsupported-fr.md', 'fr', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 6 }],
-  ['unsupported-span.md', 'en', 'PASS', 'PASS', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 8 }],
+  ['unsupported-span.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 8 }],
   ['ambiguous.md', 'da', 'PASS', 'UNKNOWN', ['DETECT_AMBIGUOUS'], { DETECT_AMBIGUOUS: 6 }],
   ['floor-14-words.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_TOO_SHORT'], {}],
   ['private-too-long.md', null, 'FAIL', 'UNKNOWN', ['LANG_INVALID'], { LANG_INVALID: 3 }],
@@ -99,8 +99,8 @@ describe('exit codes', () => {
   test('detection FAIL exits 1 with --gate-detection', () => {
     assert.equal(run('--gate-detection', FX('unmarked-switch.md')).code, 1);
   });
-  test('--gate-detection does not gate UNKNOWN', () => {
-    assert.equal(run('--gate-detection', FX('ambiguous.md'), FX('no-prose.md')).code, 0);
+  test('--gate-detection gives UNKNOWN its own exit code', () => {
+    assert.equal(run('--gate-detection', FX('ambiguous.md'), FX('no-prose.md')).code, 2);
   });
   test('structural FAIL exits 1 even if other files pass', () => {
     const r = run(FX('en-pass.md'), FX('invalid-deu.md'));
@@ -255,7 +255,7 @@ describe('detection segments', () => {
     assert.equal(r.detection, 'PASS');
   });
   test('metadata tables are not judged', () => {
-    const r = checkText(doc('da', `${DA}\n\n| Feld | Wert |\n| --- | --- |\n| Text | ${DE} |`));
+    const r = checkText(doc('da', `${DA}\n\n| Feld | ID |\n| --- | --- |\n| Text | ${DE} |`));
     assert.equal(r.detection, 'PASS');
   });
   test('HTML comments are not judged', () => {
@@ -329,6 +329,8 @@ describe('breaker-r1', () => {
   test('case 1: an unclosed <span> does not swallow later paragraphs', () => {
     const { code, f } = one('--gate-detection', BR('case1.md'));
     assert.equal(f.detection, 'FAIL');
+    assert.equal(f.structural, 'FAIL');
+    assert.equal(finding(f, 'LANG_TAG_UNBALANCED').line, 6);
     assert.equal(finding(f, 'DETECT_MISMATCH').line, 8);
     assert.equal(finding(f, 'DETECT_UNSUPPORTED').line, 6);
     assert.equal(code, 1);
@@ -947,7 +949,7 @@ describe('breaker-r11', () => {
     assert.equal(closed.detection, 'PASS');
     assert.ok(!codes(closed).includes('DETECT_MISMATCH'));
     // A stray end tag of a different name never closes an open <span lang>.
-    assert.deepEqual(pairs(checkText(doc('en', `<span lang="de">${DE.slice(0, 60)} </em></div> ${DE.slice(60)}</span>`))), []);
+    assert.deepEqual(pairs(checkText(doc('en', `<span lang="de">${DE.slice(0, 60)} </em></div> ${DE.slice(60)}</span>`))), [['LANG_TAG_UNBALANCED', 5]]);
   });
 });
 
@@ -978,7 +980,7 @@ describe('breaker-r12', () => {
     assert.equal(r.detection, 'UNKNOWN');
     assert.deepEqual(r.findings.map((f) => [f.code, f.line]), [...lines.map((l) => ['DETECT_TOO_SHORT', l]), ['NO_JUDGEABLE_PROSE', null]]);
     const cli = run('--gate-detection', BR(file));
-    assert.equal(cli.code, 0);
+    assert.equal(cli.code, 2);
     assert.equal(cli.json.files[0].detection, 'UNKNOWN');
   };
 
@@ -1043,5 +1045,148 @@ describe('breaker-r12', () => {
     // The 14-word fixtures at the floor (no markup) are unchanged.
     assert.deepEqual(wordCounts(readFileSync(FX('floor-14-words.md'), 'utf8')), [14]);
     assert.deepEqual(wordCounts(readFileSync(FX('floor-15-words.md'), 'utf8')), [15]);
+  });
+});
+
+describe('German acceptance round 13', () => {
+  const fixture = (name) => FX(join('german-round-13', name));
+  const result = (raw, options = {}) => checkText(raw, { path: 'example.md', details: true, ...options });
+
+  test('long paragraphs report the aggregate and every part, with original UTF-8 byte ranges', () => {
+    const raw = ('\uFEFF' + doc('de', '## Gr\u00fc\u00dfe \u{1F3AD}\n\n' + DE + ' ' + DE + ' ' + EN + ' ' + EN)).replaceAll('\n', '\r\n');
+    const r = result(raw);
+    assert.equal(r.detection, 'FAIL');
+    const [paragraph] = r.passages;
+    assert.equal(paragraph.verdict, 'mismatch');
+    assert.equal(paragraph.section, 'Grüße 🎭');
+    const bytes = Buffer.from(raw);
+    assert.equal(paragraph.span.start, bytes.indexOf(DE));
+    assert.equal(paragraph.span.end, Buffer.byteLength(raw.trimEnd()));
+    assert.ok(paragraph.parts.length >= 8);
+    assert.ok(paragraph.parts.some((p) => p.verdict === 'match'));
+    assert.ok(paragraph.parts.some((p) => p.verdict === 'mismatch'));
+    for (const [i, part] of paragraph.parts.entries()) {
+      assert.equal(part.file, 'example.md');
+      assert.equal(part.declared, 'de');
+      assert.equal(typeof part.margin, 'number');
+      assert.ok(part.detected);
+      const slice = bytes.subarray(part.span.start, part.span.end).toString();
+      assert.equal(slice, slice.trim());
+      assert.ok(slice.split(/\s+/).length >= 15);
+      if (i) assert.ok(paragraph.parts[i - 1].span.end < part.span.start);
+    }
+  });
+
+  test('source byte spans include complete decoded entities and Markdown escapes', () => {
+    const body = 'Stra&szlig;en sind sch&ouml;n\\!';
+    const raw = doc('de', '## Gr\u00fc\u00dfe \u{1F3AD}\n\n' + body);
+    const [passage] = result(raw).passages;
+    assert.equal(Buffer.from(raw).subarray(passage.span.start, passage.span.end).toString(), body);
+  });
+
+  test('above-floor uncertainty survives a matching paragraph, and short prose remains advisory', () => {
+    const ambiguous = readFileSync(FX('ambiguous.md'), 'utf8').trim().split(/\r?\n\r?\n/).at(-1);
+    const r = result(doc('de', DE + '\n\n' + ambiguous));
+    assert.equal(r.detection, 'UNKNOWN');
+    assert.equal(r.passages[0].verdict, 'match');
+    assert.equal(r.passages[1].verdict, 'undetermined');
+    assert.equal(result(doc('de', DE + '\n\nKurz.')).detection, 'PASS');
+  });
+
+  test('link inheritance follows references and cycles, and a declaration overrides the root', () => {
+    const play = fixture('play-de.md');
+    const persona = fixture('persona.md');
+    const piece = fixture('piece.md');
+    const alone = run('--gate-detection', persona);
+    assert.equal(alone.code, 0);
+    assert.ok(codes(alone.json.files[0]).includes('LANG_INHERIT_UNRESOLVED'));
+    const linked = run('--json', play);
+    const byPath = new Map(linked.json.files.map((file) => [file.path, file]));
+    assert.equal(byPath.size, 3);
+    assert.equal(byPath.get(persona).language, 'de');
+    assert.equal(byPath.get(persona).languageSource, play);
+    assert.equal(byPath.get(persona).detection, 'PASS');
+    assert.equal(byPath.get(piece).languageSource, piece);
+    const pattern = run('--json', fixture('pattern-en.md'));
+    assert.equal(pattern.json.files.find((f) => f.path === persona).language, 'en');
+    assert.equal(pattern.json.files.find((f) => f.path === piece).language, 'de');
+    const shared = run(play, fixture('pattern-en.md'));
+    assert.equal(shared.code, 1);
+    assert.ok(codes(shared.json.files.find((f) => f.path === persona)).includes('LANG_INHERIT_CONFLICT'));
+    assert.equal(shared.json.files.find((f) => f.path === piece).structural, 'PASS');
+  });
+
+  test('IANA checks all roles and accepts registered private-use ranges', () => {
+    for (const tag of ['xx', 'de-abc', 'de-cmn', 'de-Abcd', 'de-AB', 'en-1901']) assert.equal(parseTag(tag).ok, false, tag);
+    for (const tag of ['zh-cmn-Hans-CN', 'de-Latn-CH-1901', 'es-419', 'qaa-Qaaa-QM']) assert.equal(parseTag(tag).ok, true, tag);
+  });
+
+  test('unclosed, stray and misnested span or div tags fail structurally', () => {
+    for (const body of ['<div lang="de">kurz', '</span>', '<div><span lang="de">kurz</div></span>']) {
+      const r = result(doc('de', body));
+      assert.equal(r.structural, 'FAIL');
+      assert.ok(codes(r).includes('LANG_TAG_UNBALANCED'));
+    }
+    assert.equal(result(doc('de', '<div lang="de"><span lang="en">' + EN + '</span></div>')).structural, 'PASS');
+  });
+
+  test('exact exemptions retain their reason and report unused ranges', () => {
+    const raw = doc('de', EN);
+    const [paragraph] = result(raw).passages;
+    const target = paragraph.parts[0].span;
+    const exempt = result(raw, { exemptions: [{ span: target, reason: 'English source excerpt' }] });
+    assert.equal(exempt.passages[0].parts[0].verdict, 'exempt');
+    assert.equal(exempt.passages[0].parts[0].reason, 'English source excerpt');
+    assert.equal(exempt.detection, 'FAIL');
+    const all = result(raw, { exemptions: [{ span: paragraph.span, reason: 'English source excerpt' }] });
+    assert.equal(all.detection, 'PASS');
+    assert.equal(all.passages[0].verdict, 'exempt');
+    assert.ok(codes(result(raw, { exemptions: [{ span: { start: 0, end: 1 }, reason: 'stale' }] })).includes('EXEMPTION_UNMATCHED'));
+  });
+
+  test('the CLI reads exemption files relative to their directory', (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'lang-check-exemptions-'));
+    const path = join(dir, 'passage.md');
+    const config = join(dir, 'exemptions.json');
+    t.after(() => {
+      rmSync(config, { force: true });
+      rmSync(path, { force: true });
+      rmSync(dir, { force: true, recursive: true });
+    });
+    const raw = doc('de', EN);
+    const [paragraph] = result(raw).passages;
+    writeFileSync(path, raw);
+    writeFileSync(config, JSON.stringify([{ file: 'passage.md', span: paragraph.span, reason: 'English source excerpt' }]));
+    const cli = run('--json', '--gate-detection', '--exemptions', config, path);
+    assert.equal(cli.code, 0);
+    const [exempt] = cli.json.files[0].findings;
+    assert.equal(exempt.verdict, 'exempt');
+    assert.equal(exempt.reason, 'English source excerpt');
+  });
+
+  test('table prose is checked, machine columns and header rows are skipped, and JSON is sorted', () => {
+    const cli = run('--json', fixture('table-en.md'), fixture('table-de.md'));
+    assert.equal(cli.json.schema, 'result@1');
+    assert.deepEqual(cli.json.files.map((f) => f.detection), ['PASS', 'FAIL']);
+    for (const file of cli.json.files) {
+      assert.equal(file.findings.length, 1);
+      const [cell] = file.findings;
+      assert.equal(cell.file, file.path);
+      assert.equal(cell.section, 'Company');
+      assert.equal(cell.declared, 'de');
+      const body = readFileSync(file.path).subarray(cell.span.start, cell.span.end).toString();
+      assert.match(body, /^(Die Reisenden|The porter)/);
+    }
+  });
+
+  test('fixed dependency labels are excluded while trailing authored prose is checked', () => {
+    const raw = doc('de', '- Uses (required) [Long English label for the borrowed material used by the actors at the station](other.md) ' + DE +
+      '\n- Lender: source at ' + 'a'.repeat(40) + ' ' + DE);
+    const r = result(raw);
+    assert.equal(r.detection, 'PASS');
+    for (const passage of r.passages) {
+      const body = Buffer.from(raw).subarray(passage.span.start, passage.span.end).toString();
+      assert.equal(body, DE);
+    }
   });
 });
