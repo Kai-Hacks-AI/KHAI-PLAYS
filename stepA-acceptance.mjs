@@ -358,6 +358,29 @@ add('X11b', 'refuse', 'the same; the tip had changed this unit', ours(tIn, { [hi
 add('X11c', 'refuse', 'a Closing Casting hides it', ours(tIn, { [aFile]: spentA }, CLOSE), { ...oursWhy, control: 'E1' });
 add('X11d', 'refuse', 'a Hotfix hides it', ours(tIn, { [f]: 'fixed\n' }, H), { ...oursWhy, control: 'H1' });
 add('X11e', 'pass', 'control: a Casting onto a Rehearsal that took the tip by a Sync', cast(RonT2, { [hidden]: '1\n' }, { tip: t2 }));
+// X12 (#278): the A-3 rule must not refuse an honest head. A Workshop that started before the Rehearsal took a Sync has an older
+// merge base than the Rehearsal, but brings no default-branch commit that the Rehearsal lacks.
+const early = { 'plays/alpha/early.md': '1\n' }, late = (from, base, head) => ({ from, to: A.rehearsal, base, head, tip: t2 });
+add('X12a', 'pass', 'a Casting from a Workshop older than the last Sync', late(W, RonT2, on(R, early)));
+add('X12b', 'pass', 'a Closing Casting from one', late(CLOSE, RonT2, on(R, { [aFile]: spentA })));
+add('X12c', 'pass', 'a Hotfix from one', late(H, RonT2, on(R, early)));
+add('X12d', 'pass', 'X12a after merging the Rehearsal into the Workshop', late(W, RonT2, on(RonT2, early, on(R, early))));
+add('X12e', 'refuse', 'a Workshop started from the tip while the Rehearsal is behind', late(W, R, on(t2, early)), { why: new RegExp(`${oursWhy.why.source}|outside`, 'i'), control: 'X12d' });
+add('X12f', 'refuse', 'hides a merge of an older default commit, not the tip', { ...late(W, R, commit({ ...R.tree, ...early }, R, t2)), tip: on(t2, { [pat]: 'later\n' }) }, { ...oursWhy, control: 'C8b' });
+// X13 (#278), no ruling: the hidden merge is of a branch that has not landed yet, so no default-branch commit is involved.
+{
+  const C = { rehearsal: 'rehearsal/north/third', unit: A.unit, issue: 3 }, cFile = file('calm-sea'), t = on(tip, { [cFile]: text(C) });
+  const mine = on(t, early), theirs = on(on(t, { [f]: 'approved elsewhere\n' }), { [cFile]: mark(text(C), 'spent') });
+  const hiding = commit({ ...mine.tree, 'plays/alpha/z.md': '1\n' }, mine, theirs), landed = commit(theirs.tree, t, theirs);
+  add('X13a', 'AMBIGUOUS', 'a Casting hides a merge of another open Rehearsal of the same unit', { from: W, to: A.rehearsal, base: mine, head: hiding, tip: t }, { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?' });
+  add('X13b', 'AMBIGUOUS', 'that Rehearsal then lands; an honest Casting', cast(hiding, { 'plays/alpha/q.md': '1\n' }, { tip: landed }), { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?' });
+  add('X13c', 'AMBIGUOUS', 'then a Sync as git merges it, without the text approved elsewhere', syncTo(hiding, landed, { ...landed.tree, ...early, 'plays/alpha/z.md': '1\n', [f]: mine.tree[f] }), { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?' });
+}
+// A-6 (#278): the remedy that the refusal names must work.
+const before6 = on(start, { [work]: 'work\n' }), synced6 = commit({ ...tip.tree, [work]: 'work\n' }, before6, tip);
+add('X14a', 'refuse', 'closing a Rehearsal that predates its registration', { from: CLOSE, to: A.rehearsal, base: before6, head: on(before6, { [aFile]: spentA }), tip }, { why: /sync/i, control: 'X14c' });
+add('X14b', 'pass', 'the Sync that brings the registration in', syncTo(before6, tip, { ...tip.tree, [work]: 'work\n' }));
+add('X14c', 'pass', 'closing after that Sync', { from: CLOSE, to: A.rehearsal, base: synced6, head: on(synced6, { [aFile]: spentA }), tip });
 
 // ================================================================ step B: the registry only (#275, PLAN §3.1 and §8 step 6)
 since = 'B';
