@@ -9,11 +9,11 @@ The [units registry](units.json) defines the Solution collections and the depth 
 | Move or route | PR or source | Ownership |
 | --- | --- | --- |
 | Registration or withdrawal | `commission/<commission>` → default branch | One registration file |
-| Casting | `workshop/<area>/<scope>/<change>` → registered Rehearsal | One registered unit |
+| Casting | `workshop/<area>/<scope>/<change>` → registered Rehearsal | One registered unit or the entire registered manifest |
 | Hotfix Casting | `hotfix/<area>/<change>` → registered Rehearsal | One registered unit already present on the Rehearsal. Opening follows. |
 | Sync | `workshop/<area>/<scope>/sync-<sha7>` → registered Rehearsal | Takes only the current default tip. The rules below govern the merge. |
 | Closing Casting | `workshop/<area>/<scope>/close` → registered Rehearsal | Adds only the commission's spent mark |
-| Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered unit and its own spent mark |
+| Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered scope and its own spent mark |
 | Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` |
 | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
 | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
@@ -22,7 +22,7 @@ Branch segments use lowercase letters and digits separated by single hyphens. Th
 
 ## Commission registrations
 
-Land `delivery/commissions/<commission>.json` through a same-repository registration PR with independent Owner approval. The `commission/<commission>` branch must name the file it adds or modifies. Only `commission/*` PRs may create or withdraw registrations under `delivery/commissions/**`. The file holds `rehearsal`, `unit` and the numeric commissioning `issue`. The Rehearsal must be absent or point at the current default tip when registered. Establish it at the tip before Casting. Both names are permanent. Manifest registrations are refused until R2.
+Land `delivery/commissions/<commission>.json` through a same-repository registration PR with independent Owner approval. The `commission/<commission>` branch must name the file it adds or modifies. Only `commission/*` PRs may create or withdraw registrations under `delivery/commissions/**`. The file holds `rehearsal`, the numeric commissioning `issue`, and exactly one of `unit` or `manifest`. The Rehearsal must be absent or point at the current default tip when registered. Establish it at the tip before Casting. Both names are permanent.
 
 The checker verifies each Casting and the Rehearsal's total change against the registration. Deliver the agreed work through Casting. The spent mark travels into the Rehearsal only in a separately approved Closing Casting from a `workshop/<area>/<scope>/close` branch. Choose the Closing Workshop's area and scope freely. Add only `"spent": true` to the Rehearsal's own registration and preserve every existing byte when inserting it. The closed Rehearsal accepts only a pure Sync before Opening. Opening carries the mark to the default branch and consumes the registration. To abandon a live commission, use its registration route to add only `"withdrawn": true`. Continue under new commission and Rehearsal names.
 
@@ -50,6 +50,12 @@ Every Solution route checks added and changed paths and their directory prefixes
 **One active Opening.** Keep at most one Opening open at a time. Rigging and commission registration PRs have their own routes. The strict up-to-date rule applies to the Opening.
 
 GitHub is configured to delete merged PR head branches. The Workshop head should be deleted after Casting and the Rehearsal after Opening. For the next commission, register a fresh Rehearsal and establish it at the current default branch tip.
+
+## Manifests
+
+Land each [relocation or reverse](relocations/README.md) or [transition](transitions/README.md) as the sole file in its own Rigging PR. Then register its repository-relative path as `manifest`. One live registration can name that path at a time. Opening permanently consumes the manifest. Withdrawal of an unspent registration lets a new commission register it.
+
+Cast the entire manifest in one PR. Sync takes unrelated work from the current default tip and preserves the exact manifest work already cast. A stale baseline requires a manifest at a new baseline. Closing Casting and Opening use the normal spent mark. Landing a relocation reserves its destination study name against unit registrations, and the relocated study is closed on arrival.
 
 ## Workshop guidance
 

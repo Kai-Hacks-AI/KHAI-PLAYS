@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { posix } from 'node:path';
+import { posix, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const slugName = new RegExp(`^${slug}(?![\\s\\S])`);
@@ -253,7 +255,7 @@ function readDigest(digest, entry, unit, tolerant = false) {
       ({ '\\': '\\', n: '\n', r: '\r' })[char]) : record[2];
     const resolved = posix.isAbsolute(path) ? posix.normalize(path) : posix.join(posix.dirname(digest), path);
     const inUnit = !posix.isAbsolute(path) && resolved.startsWith(`${unit}/`);
-    if (inUnit) records.push({ path, resolved });
+    if (inUnit) records.push({ path, resolved, sha256: line.slice(record[1].length, record[1].length + 64) });
     if (!inUnit) outside ??= path;
   }
   return { records, outside };
@@ -445,7 +447,7 @@ function checkSyncPreservation(folder, base, incoming, head) {
 
 // Outside its unit, a Sync takes the incoming default-branch tree unchanged.
 function syncRoute({ to, baseSha, headSha, merge, sameRepository, defaultBranch, baseFiles, mergeFiles,
-  defaultTip }, paths, folder, topic, spentPath) {
+  defaultTip }, paths, folder, topic, spentPath, manifest) {
   if (!sameRepository) return null;
   const parents = git('show', '-s', '--format=%P', headSha).trim().split(' ');
   if (parents.length !== 2 || parents[0] !== baseSha) return null;
@@ -458,7 +460,8 @@ function syncRoute({ to, baseSha, headSha, merge, sameRepository, defaultBranch,
     reject(`${to} already contains ${defaultBranch} commit ${incoming.slice(0, 7)}.`,
       `A Sync brings newer ${defaultBranch} history into the Rehearsal. Merge the current ${defaultBranch} tip instead.`);
   }
-  const outside = changedPaths(incoming, headSha).find(path => path !== spentPath && !path.startsWith(`${folder}/`));
+  const outside = changedPaths(incoming, headSha).find(path => path !== spentPath &&
+    !(manifest ? manifest.paths.has(path) : path.startsWith(`${folder}/`)));
   if (outside) {
     reject(`This Sync changes ${JSON.stringify(outside)} outside ${folder}/ relative to ${defaultBranch}.`,
       `Take ${defaultBranch}'s content unchanged outside ${folder}/ and resolve conflicts only inside the folder.`);
@@ -466,6 +469,7 @@ function syncRoute({ to, baseSha, headSha, merge, sameRepository, defaultBranch,
   if (changedPaths(headSha, merge).length) {
     reject('The proposed Sync merge differs from its Workshop head.', 'Regenerate the test merge from the current branches.');
   }
+  if (manifest) return 'Sync';
   checkCaseCollisions(paths.filter(path => path.startsWith(`${folder}/`)), merge);
   const incomingFiles = filesAt(incoming);
   checkSyncPreservation(folder, baseFiles, incomingFiles, mergeFiles);
@@ -590,14 +594,12 @@ function registrationsAt(files) {
   return registrations;
 }
 
-function requireUnit(record, creation = false) {
+function requireUnit(record, creation = false, files) {
   const { unit } = record;
-  if (!unit) {
-    reject('Manifest delivery requires the R2 checker.', 'Use a registered unit until R2 is enabled.');
-  }
   const parts = unit.split('/');
   const study = unit.startsWith('playmaking/opera/evaluation/') && parts[3];
   if (unitLength(parts) !== parts.length || (study && historicalStudies.has(study)) ||
+      (study && reservedStudy(unit, files)) ||
       (creation && registry.evidence.some(pattern => pattern.test(`${unit}/`)) && !study)) {
     reject(`Registration does not name an eligible unit: ${JSON.stringify(unit)}.`,
       creation ? 'Choose an eligible unit. A new unit needs a registry change first.' :
@@ -664,9 +666,11 @@ function checkRegistration(route, paths) {
     reject('New registrations must be live and use a unique Rehearsal name.', 'Choose unused names.');
   }
   if (record.manifest) {
-    reject('Manifest registrations come with R2.', 'Register a unit commission.');
+    manifestAt(record.manifest, baseFiles);
+    checkManifestUse(record.manifest, records, 0);
+  } else {
+    requireUnit(record, true, baseFiles);
   }
-  requireUnit(record, true);
   const ref = `refs/remotes/${route.remote ?? 'origin'}/${record.rehearsal}`;
   const tip = trackingCommit(ref);
   if (tip && tip !== defaultTip) {
@@ -718,6 +722,374 @@ function insideUnit(path, unit) {
   return owningUnit(path) === unit;
 }
 
+// Manifest paths and record keys are independent of branch and registration names.
+const manifestDirectory = /^delivery\/(?:relocations|transitions)(?:\/|$)/i;
+const relocationPath = /^delivery\/relocations\/((?:[a-z0-9-]+\/)*[a-z0-9-]+)\/([a-z0-9-]+)\.json$/u;
+const transitionPath = /^delivery\/transitions\/([a-z0-9-]+)\.json$/u;
+const studyRoot = 'playmaking/opera/evaluation/';
+const skillsReadme = 'playmaking/opera/skills/README.md';
+const validManifestPath = path => typeof path === 'string' &&
+  !/[\x00-\x1f\x7f\\:]/u.test(path) && path.split('/').every(part =>
+    part && !/[. ]$/u.test(part) && !/^\.git$/iu.test(part)) &&
+  Buffer.from(path).toString('utf8') === path;
+const hasKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) &&
+  Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+const oid = entry => entry?.split(' ')[2];
+const mode = entry => entry?.split(' ')[0];
+const blob = id => execFileSync('git', ['cat-file', 'blob', id], gitOptions);
+const fullOid = value => typeof value === 'string' && value.length === 40 && commit.test(value);
+
+function manifestRule(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function unique(values, label, check) {
+  manifestRule(Array.isArray(values) && values.every(check) && new Set(values).size === values.length,
+    `Invalid or duplicate manifest ${label}.`);
+}
+
+function manifestAt(path, files) {
+  const entry = files.get(path);
+  manifestRule(entry?.startsWith('100644 blob '), `Manifest ${path} must be a regular JSON file on the required tip.`);
+  return decodeManifest(path, blob(oid(entry)));
+}
+
+function decodeManifest(path, bytes) {
+  const contents = pathDecoder.decode(bytes);
+  let members = 0;
+  const data = JSON.parse(contents, (key, value) => {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      // Count all members after decoding, including escaped spellings.
+      members += Object.keys(value).length;
+    }
+    return value;
+  });
+  const keys = [...contents.matchAll(/"(?:[^"\\]|\\.)*"|:/gs)]
+    .filter((_, index, tokens) => tokens[index + 1]?.[0] === ':');
+  manifestRule(keys.length === members, `Duplicate JSON key in manifest ${path}.`);
+  return parseManifest(data, path);
+}
+
+function parseManifest(data, path) {
+  const relocation = relocationPath.exec(path);
+  const transition = transitionPath.exec(path);
+  const unit = relocation?.[1];
+  const id = relocation?.[2] ?? transition?.[1];
+  const common = ['kind', 'commission', 'baseline'];
+  const reverses = data && Object.hasOwn(data, 'reverses');
+  if (reverses) common.push('reverses');
+  manifestRule(validManifestPath(path) && id && slugName.test(id) && data?.commission === id &&
+    fullOid(data.baseline) &&
+    (!reverses || (validManifestPath(data.reverses) && data.reverses !== path &&
+      (unit ? relocationPath : transitionPath).test(data.reverses))), `Invalid manifest identity at ${path}.`);
+
+  if (transition) {
+    manifestRule(data.kind === 'transition' && hasKeys(data, [...common, 'units', 'changes']) &&
+      Array.isArray(data.changes) && data.changes.length, 'Invalid transition manifest fields.');
+    unique(data.units, 'units', validManifestPath);
+    manifestRule(data.units.length >= 2, 'A transition must span at least two units.');
+    const blobId = value => value === null || fullOid(value);
+    manifestRule(data.changes.every(change => hasKeys(change, ['path', 'before', 'after']) &&
+      validManifestPath(change.path) && blobId(change.before) && blobId(change.after) &&
+      change.before !== change.after), 'Invalid transition changes.');
+    unique(data.changes.map(change => change.path), 'change paths', validManifestPath);
+    const owners = new Set(data.changes.map(change => owningUnit(change.path)));
+    if (data.changes.some(change => change.path === skillsReadme) &&
+        data.units.some(owner => owner.startsWith('playmaking/opera/skills/'))) {
+      manifestRule(data.changes.every(change => change.path === skillsReadme || owningUnit(change.path)),
+        'Only the Skills README may accompany a transition outside its units.');
+      owners.delete(null);
+    }
+    manifestRule(owners.size === data.units.length && data.units.every(owner => owners.has(owner)),
+      'Transition paths must match their declared units and stay outside Delivery.');
+    return { data, path, paths: new Set(data.changes.map(change => change.path)) };
+  }
+
+  manifestRule((!reverses && data.kind === 'relocation' || reverses && data.kind === 'reverse') &&
+    hasKeys(data, [...common, 'moves', 'edits', 'consumers']) && Array.isArray(data.moves) && data.moves.length &&
+    data.moves.every(move => hasKeys(move, ['from', 'to']) && validManifestPath(move.from) && validManifestPath(move.to) &&
+      owningUnit(move.to) === unit && !deliveryPath.test(move.from)),
+  'Invalid relocation fields, source or destination unit.');
+  // Exact rollback (§4.1, #293): the reverse moves everything back into one unit under one manifest path,
+  // so every source must belong to one registered unit, other than the destination.
+  const sourceUnits = new Set(data.moves.map(move => owningUnit(move.from)));
+  manifestRule(sourceUnits.size === 1 && !sourceUnits.has(null) && !sourceUnits.has(unit),
+    'Every move source must belong to one registered unit, so that an exact reverse exists.');
+  const sources = data.moves.map(move => move.from);
+  const targets = data.moves.map(move => move.to);
+  unique(sources, 'move sources', validManifestPath);
+  unique(targets, 'move destinations', validManifestPath);
+  const paths = new Set([...sources, ...targets]);
+  manifestRule(paths.size === sources.length + targets.length, 'Move sources and destinations must be disjoint.');
+  const moved = new Set(sources);
+  manifestRule(Array.isArray(data.edits) && data.edits.every(edit => hasKeys(edit, ['from', 'prefixes']) &&
+    moved.has(edit.from) && Array.isArray(edit.prefixes) && edit.prefixes.length &&
+    edit.prefixes.every(pair => Array.isArray(pair) && pair.length === 2 && pair[0] !== pair[1] &&
+      pair.every(prefix => typeof prefix === 'string' && prefix && !prefix.includes('\0') &&
+        Buffer.from(prefix).toString('utf8') === prefix))), 'Edits must use ordered prefix pairs on moved sources.');
+  unique(data.edits.map(edit => edit.from), 'edit sources', validManifestPath);
+  for (const { prefixes } of data.edits) {
+    unique(prefixes.map(pair => pair[0]), 'old prefixes', Boolean);
+    unique(prefixes.map(pair => pair[1]), 'new prefixes', Boolean);
+  }
+  unique(data.consumers, 'consumers', validManifestPath);
+  return { data, path, unit, paths };
+}
+
+function reservedStudy(unit, files) {
+  return [...files.keys()].some(path => relocationPath.exec(path)?.[1] === unit);
+}
+
+function closedStudy(unit, files) {
+  return unit?.startsWith(studyRoot) && (historicalStudies.has(unit.slice(studyRoot.length)) ||
+    reservedStudy(unit, files));
+}
+
+function occupiedStudy(unit, files, records) {
+  const spent = [...records.values()].filter(record => record.spent && relocationPath.test(record.manifest));
+  const arrivals = spent.filter(record => relocationPath.exec(record.manifest)[1] === unit);
+  if (!arrivals.length) return false;
+  const undone = new Set(spent.map(record => manifestAt(record.manifest, files).data.reverses));
+  return arrivals.some(record => !undone.has(record.manifest));
+}
+
+function checkManifestUse(path, records, liveCount) {
+  const names = [...records.values()].filter(record => record.manifest === path);
+  manifestRule(!names.some(record => record.spent), `Manifest ${path} is already consumed.`);
+  manifestRule(names.filter(record => !record.withdrawn).length === liveCount,
+    `Manifest ${path} must have at most one live registration.`);
+}
+
+function replacePrefixes(bytes, prefixes) {
+  for (const pair of prefixes) {
+    const [from, to] = pair.map(value => Buffer.from(value));
+    const chunks = [];
+    let start = 0;
+    for (let match = bytes.indexOf(from); match !== -1; match = bytes.indexOf(from, start)) {
+      chunks.push(bytes.subarray(start, match), to);
+      start = match + from.length;
+    }
+    if (start) bytes = Buffer.concat([...chunks, bytes.subarray(start)]);
+  }
+  return bytes;
+}
+
+function inversePrefixes(prefixes) {
+  return prefixes.map(([from, to]) => [to, from]).reverse();
+}
+
+function inverseMoveLists(data) {
+  const targets = new Map(data.moves.map(({ from, to }) => [from, to]));
+  return {
+    moves: data.moves.map(({ from, to }) => ({ from: to, to: from })),
+    edits: data.edits.map(({ from, prefixes }) => ({ from: targets.get(from), prefixes: inversePrefixes(prefixes) })),
+  };
+}
+
+function sameRows(first, second, key, fields) {
+  const expected = new Map(second.map(row => [row[key], row]));
+  return first.length === second.length && first.every(row => expected.has(row[key]) &&
+    fields.every(field => JSON.stringify(row[field]) === JSON.stringify(expected.get(row[key])[field])));
+}
+
+function protectedManifestPath(path, files, protection) {
+  const unit = owningUnit(path);
+  if (unit && !protection.has(unit)) protection.set(unit, preservationAt(files, unit));
+  return protection.get(unit)?.(path) || preservationClass(path, files);
+}
+
+function manifestBaseline(data, tip) {
+  manifestRule(git('cat-file', '-t', data.baseline).trim() === 'commit' && isAncestor(data.baseline, tip),
+    'Manifest baseline must be a commit in default branch history.');
+  return filesAt(data.baseline);
+}
+
+function checkStale(manifest, baseline, current) {
+  const { consumers = [], moves } = manifest.data;
+  for (const path of consumers) {
+    manifestRule(baseline.has(path), `Consumer ${path} does not exist at the baseline.`);
+  }
+  const watched = [...manifest.paths, ...consumers];
+  const stale = watched.find(path => baseline.get(path) !== current.get(path));
+  manifestRule(stale === undefined, `Manifest has a stale baseline at ${stale}.`);
+  if (!moves || baseline === current) return;
+
+  const added = [...current.keys()].filter(path => !baseline.has(path));
+  if (!added.length) return;
+  const sources = new Set(moves.map(move => move.from));
+  const folders = new Set();
+  for (const path of sources) {
+    for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder)) {
+      folders.add(folder);
+    }
+  }
+  for (const path of baseline.keys()) {
+    if (sources.has(path)) continue;
+    for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder)) {
+      folders.delete(folder);
+    }
+  }
+  for (const path of added) {
+    for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder)) {
+      manifestRule(!folders.has(folder), `Manifest has a stale baseline at ${path}.`);
+    }
+  }
+}
+
+function moveDestinations(files, moves) {
+  const directories = new Set();
+  for (const path of [...files.keys(), ...moves.map(move => move.to)]) {
+    for (let parent = posix.dirname(path); parent !== '.' && !directories.has(parent); parent = posix.dirname(parent)) {
+      directories.add(parent);
+    }
+  }
+  for (const { to } of moves) {
+    manifestRule(!files.has(to) && !directories.has(to), `Move destination ${to} already exists or is a directory.`);
+    for (let parent = posix.dirname(to); parent !== '.'; parent = posix.dirname(parent)) {
+      manifestRule(!files.has(parent), `Move destination ${to} is blocked by ${parent}.`);
+    }
+  }
+}
+
+function moveContents(data, baseline) {
+  const edits = new Map(data.edits.map(edit => [edit.from, edit.prefixes]));
+  const protection = new Map();
+  return new Map(data.moves.map(({ from, to }) => {
+    const source = baseline.get(from);
+    manifestRule(source?.split(' ')[1] === 'blob', `Move source ${from} must be an existing blob.`);
+    const prefixes = edits.get(from);
+    let bytes;
+    if (prefixes) {
+      manifestRule(isRegularFile(source) && !protectedManifestPath(from, baseline, protection),
+        `Protected or non-regular move source ${from} cannot be edited.`);
+      const original = blob(oid(source));
+      bytes = replacePrefixes(original, prefixes);
+      manifestRule(!bytes.equals(original) && replacePrefixes(bytes, inversePrefixes(prefixes)).equals(original),
+        `Prefix edits at ${from} must change the file and be exactly invertible.`);
+    }
+    return [to, { source, bytes }];
+  }));
+}
+
+function originalFor(manifest, files, records, tip) {
+  const { data, path } = manifest;
+  const original = manifestAt(data.reverses, files);
+  manifestRule([...records.values()].some(record => record.spent && record.manifest === original.path),
+    'A reversal requires a consumed original manifest.');
+  for (const record of records.values()) {
+    if (!record.spent || !record.manifest || record.manifest === path) continue;
+    manifestRule(manifestAt(record.manifest, files).data.reverses !== original.path,
+      'A second reverse of this manifest is refused.');
+  }
+  if (data.kind === 'reverse') {
+    const expected = original.data.kind === 'relocation' && inverseMoveLists(original.data);
+    manifestRule(expected && sameRows(data.moves, expected.moves, 'from', ['to']) &&
+      sameRows(data.edits, expected.edits, 'from', ['prefixes']), 'Reverse must exactly invert the original moves and edits.');
+  } else {
+    const expected = original.data.changes.map(({ path, before, after }) => ({ path, before: after, after: before }));
+    manifestRule(sameRows(data.changes, expected, 'path', ['before', 'after']),
+      'Transition reversal must exactly swap the original before and after blobs.');
+  }
+  return { original, files: manifestBaseline(original.data, tip) };
+}
+
+function matchesMove(entry, { source, bytes }) {
+  if (!bytes) return entry === source;
+  return isRegularFile(entry) && mode(entry) === mode(source) && blob(oid(entry)).equals(bytes);
+}
+
+function planManifest(manifest, current, files, records, tip) {
+  const { data, unit } = manifest;
+  const baseline = manifestBaseline(data, tip);
+  checkStale(manifest, baseline, current);
+  const reversal = data.reverses && originalFor(manifest, files, records, tip);
+  const expected = new Map();
+  if (data.kind === 'transition') {
+    const protection = new Map();
+    for (const { path, before, after } of data.changes) {
+      const old = baseline.get(path);
+      const owner = owningUnit(path);
+      manifestRule((oid(old) ?? null) === before && (!old || isRegularFile(old)),
+        `Transition before blob disagrees with its baseline at ${path}.`);
+      const openStudyAddition = !old && owner?.startsWith(studyRoot) && !closedStudy(owner, files);
+      manifestRule(reversal || (!closedStudy(owner, files) && (openStudyAddition ||
+        (!preservationClass(path, current) && (!old || !protectedManifestPath(path, current, protection))))),
+      `Transition cannot change protected path ${path}.`);
+      const fileMode = mode(reversal ? reversal.files.get(path) : old) ?? '100644';
+      expected.set(path, after === null ? undefined : { source: `${fileMode} blob ${after}` });
+    }
+    moveDestinations(current, data.changes.filter(change => change.before === null).map(change => ({ to: change.path })));
+    return expected;
+  }
+
+  moveDestinations(current, data.moves);
+  if (reversal) {
+    const moved = moveContents(reversal.original.data, reversal.files);
+    for (const { from, to } of data.moves) {
+      manifestRule(matchesMove(current.get(from), moved.get(from)), `Reverse has a stale baseline at ${from}.`);
+      expected.set(from, undefined);
+      expected.set(to, { source: reversal.files.get(to) });
+    }
+    return expected;
+  }
+  // #293 (Intendant, RV14): a closed study, historical or relocated, leaves only by the exact reverse of its own
+  // relocation. An ordinary relocation can neither undo a completed move nor carry frozen evidence into mutable scope.
+  const sourceUnit = owningUnit(data.moves[0].from);
+  manifestRule(!closedStudy(sourceUnit, files),
+    `Closed study ${sourceUnit} moves only by the reverse manifest of its relocation.`);
+  if (unit.startsWith(studyRoot)) {
+    const historical = historicalStudies.has(unit.slice(studyRoot.length));
+    manifestRule(!historical && !occupiedStudy(unit, files, records), `Relocation destination ${unit} is a closed study.`);
+  }
+  const protection = new Map();
+  for (const { from } of data.edits) {
+    manifestRule(!protectedManifestPath(from, current, protection), `Protected move source ${from} cannot be edited.`);
+  }
+  for (const { from, to } of data.moves) {
+    manifestRule(unit.startsWith(studyRoot) || !preservationClass(to, current),
+      `Relocation destination ${to} is frozen.`);
+    // Protected bytes stay protected: they may move only into a study, which closes on arrival.
+    manifestRule(unit.startsWith(studyRoot) || !preservationClass(from, current),
+      `Protected move source ${from} may move only into an evaluation study.`);
+    expected.set(from, undefined);
+  }
+  for (const [path, entry] of moveContents(data, baseline)) expected.set(path, entry);
+  return expected;
+}
+
+function checkManifestDiff(expected, after, paths, candidate) {
+  manifestRule(paths.length === expected.size && paths.every(path => expected.has(path)),
+    'The no-rename diff must exactly match the manifest.');
+  for (const [path, entry] of expected) {
+    manifestRule(entry ? matchesMove(after.get(path), entry) : !after.has(path),
+      `Manifest bytes or mode do not match at ${path}.`);
+  }
+  checkCaseCollisions(paths, candidate);
+  const affected = new Set(paths.map(owningUnit).filter(Boolean));
+  for (const path of after.keys()) {
+    const unit = owningUnit(path);
+    if (!isUnitDigest(path) || !affected.has(unit)) continue;
+    for (const { resolved, sha256 } of validateDigest(path, after, unit)) {
+      const actual = createHash('sha256').update(blob(oid(after.get(resolved)))).digest('hex');
+      manifestRule(actual === sha256.toLowerCase(), `Digest mismatch in ${path} for ${resolved}.`);
+    }
+  }
+}
+
+function landManifest(route, paths) {
+  manifestRule(checkRoute(undefined, route) === 'Rigging' && paths.length === 1,
+    'A manifest must land alone through Rigging.');
+  const [path] = paths;
+  const tip = requiredDefaultTip(route);
+  const defaultFiles = route.baseSha === tip ? route.baseFiles : filesAt(tip);
+  manifestRule(!route.baseFiles.has(path) && !defaultFiles.has(path), 'Landed manifests are append-only.');
+  const manifest = manifestAt(path, route.mergeFiles);
+  planManifest(manifest, route.baseFiles, defaultFiles, registrationsAt(defaultFiles), tip);
+  if (defaultFiles !== route.baseFiles) checkStale(manifest, route.baseFiles, defaultFiles);
+  checkCaseCollisions(paths, route.merge);
+  return 'Rigging';
+}
+
 function checkUnitPaths(paths, unit) {
   const outside = paths.find(path => !insideUnit(path, unit));
   if (outside) reject(`Path ${JSON.stringify(outside)} is outside the registered unit ${unit}.`,
@@ -756,23 +1128,34 @@ function checkNewRoute(route, paths) {
   route.defaultTip = requiredDefaultTip(route);
   const { defaultTip } = route;
   const defaultFiles = filesAt(defaultTip);
-  const record = registrationsAt(defaultFiles).get(target);
+  const records = registrationsAt(defaultFiles);
+  const record = records.get(target);
   registrationInfo(record);
   if (!record || record.spent || record.withdrawn) {
     reject('The Rehearsal has no live registration on the default tip.', registeredRoute);
   }
-  const unit = requireUnit(record);
+  const manifest = record.manifest && manifestAt(record.manifest, defaultFiles);
+  const unit = manifest ? undefined : requireUnit(record, false, defaultFiles);
+  let expected;
+  if (manifest) {
+    checkManifestUse(manifest.path, records, 1);
+    expected = planManifest(manifest, defaultFiles, defaultFiles, records, defaultTip);
+  }
+  const checkWork = (work, files, candidate) => {
+    if (manifest) checkManifestDiff(expected, files, work, candidate);
+    else checkUnitPaths(work, unit);
+  };
   if (opening) {
     if (!sameRepository || baseSha !== defaultTip) {
       reject('Opening requires the current default tip and a same-repository Rehearsal.', 'Refresh the Opening and rerun the check.');
     }
     const work = paths.filter(path => path !== record.path);
-    checkUnitPaths(work, unit);
+    checkWork(work, mergeFiles, merge);
     if (!work.length || !addsMark(record, mergeFiles.get(record.path), 'spent') ||
         filesAt(headSha).get(record.path) !== mergeFiles.get(record.path)) {
       reject('Opening requires unit work and its own Closing Casting mark.', 'Complete the Closing Casting before Opening.');
     }
-    checkPreservation(work, route, unit, true);
+    if (!manifest) checkPreservation(work, route, unit, true);
     return 'Opening';
   }
 
@@ -780,11 +1163,19 @@ function checkNewRoute(route, paths) {
   const baseRegistration = baseFiles.get(record.path);
   const closed = addsMark(record, baseRegistration, 'spent');
   if (!hotfix && topic.startsWith('sync-')) {
+    const work = changedPaths(basis, baseSha).filter(path => path !== record.path || !closed);
     if (closed) {
-      checkUnitPaths(changedPaths(basis, baseSha).filter(path => path !== record.path), unit);
+      checkWork(work, baseFiles, baseSha);
       checkPureSync(route, record, basis, defaultFiles);
     }
-    const result = syncRoute(route, paths, unit, topic, closed ? record.path : undefined);
+    const result = syncRoute(route, paths, unit, topic, closed ? record.path : undefined, manifest);
+    if (result && manifest) {
+      const syncedWork = changedPaths(defaultTip, merge).filter(path => path !== record.path || !closed);
+      if (work.length || syncedWork.length) {
+        checkWork(work, baseFiles, baseSha);
+        checkWork(syncedWork, mergeFiles, merge);
+      }
+    }
     if (result) return result;
     reject('The Workshop topic requires a valid Sync.', 'Merge the current default tip into the Rehearsal tip.');
   }
@@ -808,16 +1199,22 @@ function checkNewRoute(route, paths) {
       reject('Closing Casting requires the registration on the Rehearsal.', 'A Sync must bring the registration in first.');
     }
     const work = changedPaths(basis, baseSha);
-    checkUnitPaths(work, unit);
+    checkWork(work, baseFiles, baseSha);
     if (!sameRepository || !work.length || paths.length !== 1 || paths[0] !== record.path ||
         !addsMark(record, mergeFiles.get(record.path), 'spent')) {
       reject('Closing Casting requires existing in-unit work and only its own spent mark.',
         'Cast the work first, then add only the spent mark from a same-repository Workshop.');
     }
-    checkUnitPaths(total.filter(path => path !== record.path), unit);
+    if (!manifest) checkUnitPaths(total.filter(path => path !== record.path), unit);
     return 'Closing Casting';
   }
   if (!paths.length) reject('The proposed merge changes no files.', 'Close the empty PR or add an in-unit change.');
+  if (manifest) {
+    manifestRule(!hotfix && !changedPaths(basis, baseSha).length,
+      'One Casting must carry the whole manifest into an unchanged Rehearsal.');
+    checkWork(total, mergeFiles, merge);
+    return 'Casting';
+  }
   checkUnitPaths(changedPaths(basis, baseSha), unit);
   checkUnitPaths(total, unit);
   checkUnitPaths(paths, unit);
@@ -884,6 +1281,9 @@ function judgeRoute(route, paths) {
   if ((to.startsWith('rehearsal/') && to !== defaultBranch) || (to === defaultBranch && from.startsWith('rehearsal/'))) {
     return checkNewRoute(route, paths);
   }
+  const manifestChanges = paths.filter(path => manifestDirectory.test(path) &&
+    !['delivery/relocations/README.md', 'delivery/transitions/README.md'].includes(path));
+  if (manifestChanges.length) return landManifest(route, paths);
   const isRegistryPath = path => path === 'delivery/units.json' || path.startsWith('delivery/units.json/');
   const registryChange = paths.some(isRegistryPath);
   if (registryChange && !paths.every(isRegistryPath) &&
@@ -971,7 +1371,20 @@ function advise(remote, ref, head) {
     }
     reject('Sync advice requires one registered target at its first parent.', 'Refresh remote-tracking Rehearsals or specify the target in the PR.');
   }
-  const folder = scopeBetween(changedPaths(base, head));
+  const paths = changedPaths(base, head);
+  if (workshop) {
+    const files = filesAt(defaultTip);
+    const candidates = live.filter(record => record.manifest).filter(record => {
+      const { paths: declared } = manifestAt(record.manifest, files);
+      return declared.size === paths.length && paths.every(path => declared.has(path));
+    });
+    if (candidates.length === 1) {
+      const [{ rehearsal, manifest }] = candidates;
+      console.log(`Delivery guidance: ${manifest} → ${rehearsal} (${judgeAdvice(rehearsal)}).`);
+      return;
+    }
+  }
+  const folder = scopeBetween(paths);
   if (!folder) {
     console.log(`Delivery guidance: Delivery infrastructure → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
     return;
@@ -999,26 +1412,98 @@ function advise(remote, ref, head) {
   console.log(`Delivery guidance: ${folder} → workshop/<area>/<scope>/<change> into its registered Rehearsal. ${next}`);
 }
 
+export function manifestTool([action, ...args]) {
+  const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
+  const resolveCommit = ref => git('rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`).trim();
+  const loadAt = tip => {
+    registry = parseRegistry(git('show', `${tip}:delivery/units.json`));
+    return filesAt(tip);
+  };
+  if (action === 'generate' && args.length === 4) {
+    const [commission, ref, moveList, prefixMap] = args;
+    const baseline = resolveCommit(ref);
+    const files = loadAt(baseline);
+    const moves = readJson(moveList);
+    const prefixes = readJson(prefixMap);
+    const protection = new Map();
+    const edits = moves.filter(({ from }) => {
+      if (!prefixes.length) return false;
+      const entry = files.get(from);
+      if (!isRegularFile(entry) || protectedManifestPath(from, files, protection)) return false;
+      const bytes = blob(oid(entry));
+      return !replacePrefixes(bytes, prefixes).equals(bytes);
+    }).map(({ from }) => ({ from, prefixes }));
+    const data = { kind: 'relocation', commission, baseline, moves, edits, consumers: [] };
+    const path = `delivery/relocations/${owningUnit(moves[0].to)}/${commission}.json`;
+    planManifest(parseManifest(data, path), files, files, registrationsAt(files), baseline);
+    return data;
+  }
+  if (action === 'reverse' && (args.length === 3 || args.length === 4)) {
+    const [reverses, commission, ref, consumerList] = args;
+    const baseline = resolveCommit(ref);
+    const files = loadAt(baseline);
+    const original = manifestAt(reverses, files);
+    manifestRule(original.data.kind === 'relocation', 'Supply an original relocation manifest.');
+    const data = { kind: 'reverse', commission, reverses, baseline, ...inverseMoveLists(original.data),
+      consumers: consumerList ? readJson(consumerList) : [] };
+    const path = `delivery/relocations/${owningUnit(data.moves[0].to)}/${commission}.json`;
+    planManifest(parseManifest(data, path), files, files, registrationsAt(files), baseline);
+    return data;
+  }
+  if (action === 'verify' && (args.length === 2 || args.length === 3)) {
+    const [path, ref, proposed] = args;
+    const tip = resolveCommit(ref);
+    const files = loadAt(tip);
+    manifestRule(validManifestPath(path) && (relocationPath.test(path) || transitionPath.test(path)),
+      'Supply the repository-relative manifest path.');
+    const manifest = files.has(path) ? manifestAt(path, files) : decodeManifest(path, readFileSync(path));
+    const expected = planManifest(manifest, files, files, registrationsAt(files), tip);
+    const sources = new Set(manifest.data.moves?.map(move => move.from));
+    const folders = [...new Set([...sources].map(from => owningUnit(from) ?? posix.dirname(from)))];
+    const candidate = proposed && resolveCommit(proposed);
+    const after = candidate ? filesAt(candidate) : files;
+    const remaining = [...after.keys()].filter(file => (candidate || !sources.has(file)) &&
+      folders.some(folder => file.startsWith(`${folder}/`))).sort();
+    const report = remaining.length ? `\nFiles remaining under source folders:\n${remaining.join('\n')}` : '';
+    if (proposed) {
+      try {
+        checkManifestDiff(expected, after, changedPaths(tip, candidate), candidate);
+      } catch (error) {
+        error.message += report;
+        throw error;
+      }
+    }
+    return `Manifest verified.${report}`;
+  }
+  throw new Error('Usage: manifest.mjs generate <commission> <baseline> <moves.json> <prefixes.json>\n' +
+    '       manifest.mjs reverse <original-manifest-path> <commission> <default-tip> [consumers.json]\n' +
+    '       manifest.mjs verify <manifest-path> <default-tip> [proposed-commit]');
+}
+
 let registry;
 let reportedRegistration = false;
-try {
-  registry = loadRegistry();
-  if (process.argv[2] === '--advise') {
-    advise(...process.argv.slice(3));
-  } else {
-    const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-    const route = check(event, process.env.GITHUB_SHA);
-    if (!reportedRegistration) registrationInfo();
-    console.log(`Delivery route passed: ${route}.`);
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) runChecker();
+
+function runChecker() {
+  try {
+    registry = loadRegistry();
+    if (process.argv[2] === '--advise') {
+      advise(...process.argv.slice(3));
+    } else {
+      const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+      const route = check(event, process.env.GITHUB_SHA);
+      if (!reportedRegistration) registrationInfo();
+      console.log(`Delivery route passed: ${route}.`);
+    }
+  } catch (error) {
+    if (process.argv[2] === '--advise') {
+      console.error(`Delivery guidance: ${error.message}`);
+      if (error.code || error.status) console.error('Refresh the remote-tracking default branch and try again.');
+    } else {
+      if (!reportedRegistration) registrationInfo();
+      console.error(`Delivery route refused: ${error.message}`);
+      if (error.code || error.status) console.error('Restore the PR event or Git history and rerun the check.');
+    }
+    process.exitCode = 1;
   }
-} catch (error) {
-  if (process.argv[2] === '--advise') {
-    console.error(`Delivery guidance: ${error.message}`);
-    if (error.code || error.status) console.error('Refresh the remote-tracking default branch and try again.');
-  } else {
-    if (!reportedRegistration) registrationInfo();
-    console.error(`Delivery route refused: ${error.message}`);
-    if (error.code || error.status) console.error('Restore the PR event or Git history and rerun the check.');
-  }
-  process.exitCode = 1;
 }
