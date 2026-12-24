@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Preview Panel: runs german-cases.mjs against the language checker (#215).
-//   node german-acceptance.mjs <path to lang-check.mjs> [--verbose] [--margins]
+//   node german-acceptance.mjs <path to lang-check.mjs> [--verbose] [--margins] [--fixture=<folder>]
+// --fixture also runs Scene Shop's German fixture (evaluation/german-readiness) against its table: exit codes and statuses, advisory and gated.
 // It uses the checker's command line only: JSON on stdout, exit codes, and its LANG_CHECK_TRACE lines on stderr, which name every judged
 // passage. A judged passage without a finding counts as `match`.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -56,4 +57,32 @@ for (const c of cases) {
 }
 if (args.includes('--margins')) for (const [m, id, v, msg] of margins.sort((a, b) => a[0] - b[0])) console.log(m.toFixed(3), id, v, msg);
 console.log(`\n${passed + failed.length} cases scored: ${passed} pass, ${failed.length} fail${failed.length ? ` (${failed.join(', ')})` : ''}. ${open.length} wait for a ruling and are not scored.`);
-process.exitCode = failed.length ? 1 : 0;
+const folder = args.find(a => a.startsWith('--fixture='))?.slice(10);
+let fixtureFailed = 0;
+if (folder) {
+  // [arguments, advisory exit, gated exit, { file: [structural, detection] }], from the fixture's expected-results.md. null: the table names no status.
+  const table = [
+    ['play.md', 0, 0, { 'play.md': ['PASS', 'PASS', 'de'], 'plot/stop-signal.md': ['PASS', 'PASS', 'de'], 'persona/liv.md': ['PASS', 'PASS', 'da'] }],
+    ['plot/stop-signal.md', 0, 0, { 'plot/stop-signal.md': ['PASS', 'UNKNOWN', null, 'LANG_INHERIT_UNRESOLVED'] }],
+    ['sourcebook.md', 0, 0, { 'sourcebook.md': ['PASS', 'PASS', 'de'] }],
+    ['productions/performance/language-line.md', 0, 0, { 'productions/performance/language-line.md': ['PASS', 'PASS', 'de'] }],
+    ['negative/unbalanced-mark.md', 1, 1, { 'negative/unbalanced-mark.md': ['FAIL', null, 'de', 'LANG_TAG_UNBALANCED'] }],
+    ['negative/unmarked-english.md', 0, 1, { 'negative/unmarked-english.md': ['PASS', 'FAIL', 'de', 'DETECT_MISMATCH'] }],
+    ['negative/invalid-tag.md', 1, 1, { 'negative/invalid-tag.md': ['FAIL', 'UNKNOWN', null, 'LANG_INVALID'] }],
+    ['negative/short-historical.md', 0, 2, { 'negative/short-historical.md': ['PASS', 'UNKNOWN', 'de', 'NO_JUDGEABLE_PROSE'] }],
+  ];
+  for (const [file, advisory, gated, want] of table) for (const gate of [false, true]) {
+    const r = spawnSync(process.execPath, [resolve(checker), ...(gate ? ['--gate-detection'] : []), file], { cwd: resolve(folder), encoding: 'utf8' }), wrong = [];
+    if (r.status !== (gate ? gated : advisory)) wrong.push(`exit ${r.status}, expected ${gate ? gated : advisory}`);
+    const files = r.stdout.trim() ? JSON.parse(r.stdout).files : [];
+    if (files.length !== Object.keys(want).length) wrong.push(`${files.length} files reported, expected ${Object.keys(want).length}`);
+    for (const [path, [structural, detection, language, code]] of Object.entries(want)) {
+      const f = files.find(x => resolve(folder, x.path) === resolve(folder, path));
+      if (!f) { wrong.push(`${path} not reported`); continue; }
+      if (f.structural !== structural || (detection && f.detection !== detection) || (language && f.language !== language) || (code && !f.findings.some(x => x.code === code))) wrong.push(`${path}: ${f.structural} ${f.detection} ${f.language} ${f.findings.map(x => x.code).join(' ')}`);
+    }
+    if (wrong.length) { fixtureFailed++; console.log(`FAIL    fixture ${file}${gate ? ' (gated)' : ''}: ${wrong.join('; ')}`); }
+  }
+  console.log(`German fixture: ${table.length * 2 - fixtureFailed} of ${table.length * 2} runs as its table says.`);
+}
+process.exitCode = failed.length || fixtureFailed ? 1 : 0;
