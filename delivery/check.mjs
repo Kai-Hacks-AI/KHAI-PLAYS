@@ -917,9 +917,13 @@ function checkStale(manifest, baseline, current) {
   const added = [...current.keys()].filter(path => !baseline.has(path));
   if (!added.length) return;
   const sources = new Set(moves.map(move => move.from));
+  // Count folders from the source unit down (#293, RL23c): a collection such as plays/ is never a moved folder,
+  // even when its last unit leaves.
   const folders = new Set();
   for (const path of sources) {
-    for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder)) {
+    const unit = owningUnit(path);
+    for (let folder = posix.dirname(path); folder !== '.' && unit && (folder === unit || folder.startsWith(`${unit}/`));
+      folder = posix.dirname(folder)) {
       folders.add(folder);
     }
   }
