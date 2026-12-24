@@ -1217,7 +1217,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
       continue;
     }
     const parents = [...file.parents.values()].sort((a, b) => compare(a.path, b.path));
-    const parentLanguages = new Set(parents.map(({ language }) => parseTag(language).language ?? language.toLowerCase()));
+    const parentLanguages = new Set(parents.map(({ language }) => language.toLowerCase()));
     const trace = process.env.LANG_CHECK_TRACE ? [] : null;
     let r;
     try {

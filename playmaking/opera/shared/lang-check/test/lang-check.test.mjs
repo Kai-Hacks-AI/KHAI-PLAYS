@@ -1178,6 +1178,29 @@ describe('German acceptance round 13', () => {
     assert.equal(shared.json.files.find((f) => f.path === piece).structural, 'PASS');
   });
 
+  for (const [otherTag, conflict] of [['de-CH', true], ['de-x-khm1812', true], ['DE', false]]) {
+    test(`shared element inheritance for de and ${otherTag}`, (t) => {
+      const dir = mkdtempSync(join(ROOT, 'test-inheritance-'));
+      t.after(() => rmSync(dir, { recursive: true, force: true }));
+      const play = join(dir, 'play.md');
+      const pattern = join(dir, 'pattern.md');
+      const persona = join(dir, 'persona.md');
+      const body = `${DE}\n\n[Persona](persona.md)`;
+      writeFileSync(play, doc('de', body).replace('---\n', '---\ntype: play\n'));
+      writeFileSync(pattern, doc(otherTag, body).replace('---\n', '---\ntype: pattern\n'));
+      writeFileSync(persona, `---\ntype: persona\n---\n\n${DE}\n`);
+
+      const { code, json } = run('--registry', REGISTRY, play, pattern);
+      const byPath = new Map(json.files.map((file) => [file.path, file]));
+      assert.equal(byPath.get(play).structural, 'PASS');
+      assert.equal(byPath.get(pattern).structural, 'PASS');
+      const element = byPath.get(persona);
+      assert.equal(codes(element).includes('LANG_INHERIT_CONFLICT'), conflict);
+      assert.equal(element.structural, conflict ? 'FAIL' : 'PASS');
+      assert.equal(code, conflict ? 1 : 0);
+    });
+  }
+
   test('skipped local Markdown links are advisory and give a reason at each occurrence', (t) => {
     const dir = mkdtempSync(join(ROOT, 'test-links-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
