@@ -29,6 +29,7 @@ function ordered<T>(items: Iterable<T>, key: (item: T) => string) {
 }
 
 function textOf(node: Nodes): string {
+  if (node.type === 'html') return '';
   if ('value' in node) return node.value;
   if ('alt' in node) return node.alt ?? '';
   return 'children' in node ? node.children.map(textOf).join('') : '';
@@ -233,8 +234,9 @@ export function buildIndex(snapshots: Snapshot[]) {
       if (!yaml) throw new Error('expected YAML frontmatter');
       if (yaml.errors.length) throw new Error(yaml.errors[0].message);
       const metadata = record(yaml.toJS({ maxAliasCount: 0 }));
-      fields(metadata, ['lore', 'researchers', 'publications', 'claims', 'encodings']);
+      fields(metadata, ['lore', 'language', 'researchers', 'publications', 'claims', 'encodings']);
       if (metadata.lore !== 1) throw new Error('expected lore: 1');
+      if ('language' in metadata) requiredText(metadata.language);
       let prior = -1;
       for (const fragment of loreHeadings) {
         const index = doc.headings.findIndex(heading => heading.fragment === fragment);
