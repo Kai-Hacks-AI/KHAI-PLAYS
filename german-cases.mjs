@@ -147,3 +147,8 @@ add('EL1', 'a German Persona file without its own language: optional on element 
 add('FM23', 'language: xx, a tag the IANA registry does not have', play('xx', section(DE)), { structure: 'error', file: fail });
 add('FM24', 'language: de-abc, the same for an extended form', play('de-abc', section(DE)), { structure: 'error', file: fail });
 add('MK11', 'a closing tag that opens nothing', play('de', section(`${DE}</span>`, DE2)), { structure: 'error', file: fail });
+
+// ---------------------------------------------------------------- 11. an address in square brackets or after a slash must not stop the run
+add('RB1', 'a web address in square brackets', play('de', section(`${DE} [siehe https://example.org/seite]`)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('RB2', 'a web address straight after a slash', play('de', section(`${DE} Fahrplan/www.example.org`)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('RB3', 'an e-mail address in square brackets', play('de', section(`${DE} [Kontakt: post@example.org]`)), { file: pass, segments: [['Bahnhof ist schon', M]] });

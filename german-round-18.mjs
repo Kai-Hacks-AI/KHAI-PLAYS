@@ -1,5 +1,6 @@
 // Preview Panel: attempts on lang-check round 18 (#215, #241): Source line, Origin, titles, lone elements, tables, tags.
 //   node german-round-18.mjs <repository root with the checker>. A line with ! came out differently from what we expect. Some are open questions.
+// The Name expectations here follow round 18. Round 20 replaced them with one fixed form: see german-round-20.mjs.
 import fs from 'node:fs'; import {spawnSync} from 'node:child_process'; import {tmpdir} from 'node:os'; import {join,resolve,dirname} from 'node:path'; import {fileURLToPath} from 'node:url'; const CK=resolve(process.argv[2],'playmaking/opera/shared/lang-check/lang-check.mjs'), {parseTag}=await import(CK), HERE=dirname(fileURLToPath(import.meta.url)); process.chdir(fs.mkdtempSync(join(tmpdir(),'r18-')));
 const src=fs.readFileSync(join(HERE,'german-cases.mjs'),'utf8'); const T={}; for(const m of src.matchAll(/^const (DE|EN|DA|DE2) = '(.*)';$/gm)) T[m[1]]=m[2];
 const go=(f,...a)=>{const r=spawnSync('node',[CK,'--gate-detection',...a,f],{encoding:'utf8'});let o;try{o=JSON.parse(r.stdout).files.find(x=>x.path===f)}catch{return{e:r.status,s:r.stderr.slice(0,100)}}return{e:r.status,o,s:o.structural+' '+o.detection+' '+o.findings.filter(x=>!/TOO_SHORT|SOURCEBOOK_NOT/.test(x.code)).map(x=>x.code+(/ESTATE/.test(x.code)?'('+x.message.slice(-62)+')':'')).join(',')}};
