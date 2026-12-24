@@ -580,3 +580,17 @@ test('The repertoire default supports registration, withdrawal and Closing Casti
     from: close, base: result.merge, files: { ...original, [a]: 'work', [c1]: spent },
   });
 });
+
+test('X13 advice asks for the Rehearsal when it is not fetched and holds a merge', t => {
+  const f = fixture(t);
+  const landed = f.tree({ ...original, [a]: 'landed' }, f.start);
+  const rehearsalTip = f.tree({ ...original, [a]: 'landed' }, f.start, landed);
+  const head = f.tree({ ...original, [a]: 'Workshop work' }, rehearsalTip);
+  const missing = f.advise(w1, head);
+  assert.equal(missing.status, 1, missing.stdout);
+  assert.match(missing.stderr, /Fetch the Rehearsal first/);
+  f.ref(r1, rehearsalTip);
+  const fetched = f.advise(w1, head);
+  assert.equal(fetched.status, 0, fetched.stderr);
+  assert.match(fetched.stdout, /→ rehearsal\/x\/one \(Casting\)/);
+});

@@ -979,7 +979,18 @@ function advise(remote, ref, head) {
   const records = live.filter(record => record.unit === folder);
   if (records.length === 1 && /^(workshop|hotfix)\//.test(from)) {
     const [{ rehearsal }] = records;
-    console.log(`Delivery guidance: ${folder} → ${rehearsal} (${judgeAdvice(rehearsal)}).`);
+    // Without the tracked Rehearsal, the default tip stands in. Merges the Rehearsal already holds would then
+    // look like the Workshop's own, so that refusal asks for the Rehearsal instead (#291).
+    let verdict;
+    try {
+      verdict = judgeAdvice(rehearsal);
+    } catch (error) {
+      if (!trackedTip(rehearsal) && /must not contain merge commits/.test(error.message)) {
+        reject('Casting advice requires the registered Rehearsal tip.', 'Fetch the Rehearsal first.');
+      }
+      throw error;
+    }
+    console.log(`Delivery guidance: ${folder} → ${rehearsal} (${verdict}).`);
     return;
   }
   requireBranch(from, from.startsWith('hotfix/') ? 'hotfix' : 'workshop');
