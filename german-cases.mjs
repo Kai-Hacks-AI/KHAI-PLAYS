@@ -1,0 +1,137 @@
+// Preview Panel: German acceptance cases for the language contract (#215), dispatched on #241 (comment 8044833543).
+// Written black-box from #215 and the Owner's clarifications of 2026-12-22 (comments 7963945395 and 7964013218). The checker's code, its
+// README and its fixtures had not been opened when this file was committed. german-acceptance.mjs runs it.
+//
+// All prose here is original and written for these tests. The 1812-style samples imitate the spelling; they quote no edition.
+//
+// A case: { id, what, text, file, structure: 'ok' | 'error', segments: [[find, allowed verdicts]], ruling }
+//   file        allowed results for the whole file: pass, fail, unknown
+//   segments    `find` is text inside one passage; the finding that covers it must have one of the allowed verdicts:
+//               match, mismatch, undetermined, or none (not judged at all, which is right for headings, code and metadata)
+//   ruling      the contract does not settle the case: it runs, is printed and is not scored
+export const registry = [ // the private-use project registry (§1): subtag, meaning, base language, owner
+  { subtag: 'khm1812', meaning: 'Spelling of an 1812 edition, kept verbatim', base: 'de', owner: 'Preview Panel test' },
+];
+export const cases = [];
+const add = (id, what, text, expect) => cases.push({ id, what, text, structure: 'ok', ...expect });
+const play = (language, body, extra = '') => `---\ntitle: Der letzte Zug\ntype: play\n${language === null ? '' : `language: ${language}\n`}description: Two people wait for a train that may not run.\n${extra}---\n\n${body}\n`;
+const section = (...paragraphs) => `## Arc\n\n${paragraphs.join('\n\n')}`;
+export const words = text => text.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length;
+const pass = ['pass'], fail = ['fail'], unknown = ['unknown'], M = ['match'], X = ['mismatch'], U = ['undetermined'], N = ['none'];
+
+// ---------------------------------------------------------------- passages
+const DE = 'Der Bahnhof ist schon dunkel, als Marta ihren Koffer neben die Bank stellt. Auf der Tafel steht noch immer derselbe Zug, obwohl seine Abfahrt vor einer Stunde gewesen wäre. Sie glaubt nicht mehr daran, aber sie setzt sich trotzdem, weil der Weg nach Hause länger ist als das Warten.';
+const DE2 = 'Der Wärter löscht eine Lampe nach der anderen und fragt sie nicht, worauf sie wartet. Er kennt solche Gäste. Manche bleiben, bis es hell wird, und kaufen dann keine Fahrkarte, sondern nur einen Kaffee.';
+const EN = 'The station is already dark when Marta sets her suitcase down beside the bench. The board still shows the same train, although it should have left an hour ago. She no longer believes in it, but she sits down anyway, because the walk home is longer than the waiting.';
+const DA = 'Stationen er allerede mørk, da Marta stiller sin kuffert ved siden af bænken. På tavlen står der stadig det samme tog, selv om det skulle være kørt for en time siden. Hun tror ikke længere på det, men hun sætter sig alligevel, fordi vejen hjem er længere end ventetiden.';
+const NL = 'Het station is al donker wanneer Marta haar koffer naast de bank zet. Op het bord staat nog steeds dezelfde trein, hoewel die een uur geleden had moeten vertrekken. Ze gelooft er niet meer in, maar ze gaat toch zitten, omdat de weg naar huis langer is dan het wachten.';
+const LA = 'Statio iam obscura est cum Marta sarcinam suam iuxta scamnum ponit. In tabula idem tractus adhuc scriptus est, quamquam ante horam discedere debuit. Non iam credit, sed tamen considit, quia via domum longior est quam mora.';
+const CH = 'Der Bahnhof ist schon dunkel, als Marta ihren Koffer neben die Bank stellt. Draussen auf der Strasse fährt das letzte Tram, und der Kondukteur grüsst sie, ohne anzuhalten. Sie weiss, dass sie den Fussweg nehmen müsste, doch er ist ihr zu gross und zu nass, und das Billett hat sie schon bezahlt.';
+const GSW = 'Dr Bahnhof isch scho dunkel, wo d Marta ihre Koffer näbe s Bänkli stellt. Uf dr Tafele staht immer no dr gliich Zug, obwohl er scho vor ere Stund hätt sölle fahre. Si glaubt nümme dra, aber si hocket glich ab, will dr Wäg hei länger isch als s Warte.';
+const BAR = 'Da Bahnhof is scho finsta, wia d Marta ihran Koffa nebm d Bank hinstoit. Auf da Tafi steht oiwei no da söibe Zug, obwoi a scho vor ana Stund hätt foahrn soin. Sie glaabt nimma dro, owa sie hockt se trotzdem hi, wei da Weg hoam länga is ois wia des Wartn.';
+const NDS = 'De Bahnhoff is al düüster, as Marta ehrn Kuffer blangen de Bank henstellt. Op de Tafel steiht jümmers noch desülvige Tog, ofschoonst he al vör en Stünn harr afföhren schullt. Se glöövt dor nich mehr an, man se sett sik liekers dal, wieldat de Weg na Huus länger is as dat Töven.';
+const G1812 = 'Es war einmal ein Müller, der hatte eine Tochter, die gieng alle Tage zu dem Brunnen vor dem Thore. Da saß ein alter Mann bey dem Wasser und sprach: wenn du mir giebst, was hinter deiner Thüre steht, so sollst du reich seyn und nimmermehr Noth leiden. Das Mädchen wußte nicht, daß es ihr eigen Theil war, und that es.';
+const D1901 = 'Marta mußte lachen, weil der Schaffner so tat, als wüßte er nichts. Daß die Schiffahrt an diesem Abend eingestellt war, stand doch auf jedem Plakat. Er faßte an seine Mütze, küßte ihr die Hand und ließ sie im Fluß der Reisenden stehen, naß bis auf die Haut.';
+const ASCII = 'Der Waerter loescht eine Lampe nach der anderen und fragt sie nicht, worauf sie wartet. Er weiss, dass viele Gaeste bleiben, bis es hell wird. Dann kaufen sie keine Fahrkarte, sondern nur einen Kaffee, und gehen ueber die Bruecke zurueck in die Stadt.';
+const LOAN = 'Im Meeting sagt der Manager, das Team solle den Workflow checken und das Update bis Freitag deployen. Marta nickt, öffnet ihren Laptop und schreibt eine Mail an den Support, weil sie das Feedback vom letzten Workshop noch immer nicht versteht.';
+const HEADING_ONLY = '## Estate\n\n## Name\n\n## Arc\n\n## Company\n\n## Triggers\n\n## Stakes';
+
+// ---------------------------------------------------------------- 1. standard German
+add('DE1', 'standard German prose, declared de', play('de', section(DE, DE2)), { file: pass, segments: [['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
+add('DE2', 'every section of a Play in German, English description', play('de', `## Estate\n\n${DE2}\n\n## Name\n\nDer letzte Zug\n\n## Arc\n\n${DE}\n\n## Triggers\n\n${ASCII}`), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Two people wait', N]] });
+add('DE3', 'German with ae, oe, ue for the umlauts', play('de', section(ASCII)), { file: pass, segments: [['loescht eine Lampe', M]] });
+add('DE4', 'German full of adopted English loanwords', play('de', section(LOAN)), { file: ['pass', 'unknown'], segments: [['Workflow checken', ['match', 'undetermined']]] });
+add('DE5', 'German after the 1901 rules: daß, mußte, Schiffahrt', play('de', section(D1901)), { file: pass, segments: [['mußte lachen', M]] });
+add('DE6', 'German verse: short lines, one paragraph', play('de', section('Der Abend legt den Mantel ab,\nder Fluß geht leise weiter,\nund was ich dir versprochen hab,\ndas trägt die Himmelsleiter.')), { file: ['pass', 'unknown'], segments: [['Der Abend legt', ['match', 'undetermined']]] });
+add('DE7', 'decomposed umlauts, as macOS may write them', play('de', section(DE2).normalize('NFD')), { file: pass, segments: [['Lampe nach der anderen', M]] });
+add('DE8', 'a file with a byte order mark and CRLF line ends', `\ufeff${play('de', section(DE)).replace(/\n/g, '\r\n')}`, { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('DE9', 'German prose in a table and a list', play('de', `## Company\n\n| Material | Casting |\n| --- | --- |\n| [Marta](persona/marta.md) | ${DE} |\n\n- ${DE2}`), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', ['match', 'none']], ['löscht eine Lampe', ['match', 'none']]] });
+
+// ---------------------------------------------------------------- 2. wrong declarations
+add('XX1', 'German prose declared en', play('en', section(DE, DE2)), { file: fail, segments: [['Bahnhof ist schon', X], ['löscht eine Lampe', X]] });
+add('XX2', 'English prose declared de', play('de', section(EN)), { file: fail, segments: [['station is already', X]] });
+add('XX3', 'Danish prose declared de', play('de', section(DA)), { file: fail, segments: [['Stationen er', X]] });
+add('XX4', 'German prose declared da', play('da', section(DE)), { file: fail, segments: [['Bahnhof ist schon', X]] });
+add('XX5', 'Dutch prose, an unsupported sibling, declared de', play('de', section(NL)), { file: ['fail', 'unknown'], segments: [['Het station', ['mismatch', 'undetermined']]] });
+add('XX6', 'Latin prose declared de', play('de', section(LA)), { file: ['fail', 'unknown'], segments: [['Statio iam', ['mismatch', 'undetermined']]] });
+
+// ---------------------------------------------------------------- 3. regions and dialects. Supported: en, de, da only
+add('RD1', 'Swiss standard German, de-CH: ss for ß', play('de-CH', section(CH)), { file: pass, segments: [['Draussen auf', M]] });
+add('RD2', 'Austrian standard German, de-AT', play('de-AT', section(DE)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('RD3', 'English prose declared de-CH: the base language is judged', play('de-CH', section(EN)), { file: fail, segments: [['station is already', X]] });
+for (const [id, tag, text, find, name] of [['RD4', 'gsw', GSW, 'Bahnhof isch', 'Swiss German'], ['RD5', 'bar', BAR, 'Bahnhof is scho', 'Bavarian'], ['RD6', 'nds', NDS, 'Bahnhoff is al', 'Low German']]) {
+  add(`${id}a`, `${name} declared ${tag}: registered, but unsupported`, play(tag, section(text)), { file: unknown, segments: [[find, U]] });
+  add(`${id}b`, `standard German declared ${tag}`, play(tag, section(DE)), { file: unknown, segments: [['Bahnhof ist schon', U]] });
+  add(`${id}c`, `${name} declared de`, play('de', section(text)), { file: ['unknown'], segments: [[find, U]], ruling: 'A dialect has its own registered tag, so de is not right for it. But with three supported languages the checker may only see "closest to German". Is a match acceptable here, or must it be undetermined?' });
+}
+add('RD7', 'a dialect passage marked inside standard German', play('de', section(`${DE2} Dann sagt er: <span lang="bar">${BAR}</span>`)), { file: ['pass', 'unknown'], segments: [['Bahnhof is scho', U], ['löscht eine Lampe', M]] });
+add('RD8', 'the same passage as a block', play('de', section(DE, `<div lang="nds">\n\n${NDS}\n\n</div>`, DE2)), { file: ['pass', 'unknown'], segments: [['Bahnhoff is al', U], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
+
+// ---------------------------------------------------------------- 4. historical German
+add('HI1', '1812-style spelling, declared de', play('de', section(G1812)), { file: ['pass', 'unknown'], segments: [['Es war einmal', ['match', 'undetermined']]] });
+add('HI2', 'the same, declared de-1901', play('de-1901', section(G1812)), { file: ['pass', 'unknown'], segments: [['Es war einmal', ['match', 'undetermined']]] });
+add('HI3', 'the same, with a registered private-use subtag', play('de-x-khm1812', section(G1812)), { file: ['pass', 'unknown'], segments: [['Es war einmal', ['match', 'undetermined']]] });
+add('HI4', 'a private-use subtag that the project registry lacks', play('de-x-khm1857', section(DE)), { structure: 'error', file: fail });
+add('HI5', 'de-x-grimm1812, the contract\'s own example: "grimm1812" has nine characters, and RFC 5646 allows eight', play('de-x-grimm1812', section(G1812)), { structure: 'error', file: fail, register: { subtag: 'grimm1812', meaning: 'Spelling of an 1812 edition', base: 'de', owner: 'Preview Panel test' } });
+add('HI6', 'English prose under a registered private-use tag: the base is judged', play('de-x-khm1812', section(EN)), { file: fail, segments: [['station is already', X]] });
+add('HI7', 'German after the 1901 rules, declared de-1901', play('de-1901', section(D1901)), { file: pass, segments: [['mußte lachen', M]] });
+add('HI8', 'present-day German, declared de-1996', play('de-1996', section(DE)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('HI9', 'a historical passage marked inside present-day German', play('de', section(DE, `<div lang="de-x-khm1812">\n\n${G1812}\n\n</div>`)), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Es war einmal', ['match', 'undetermined']]] });
+add('HI10', 'a registered private-use subtag on another base language', play('en-x-khm1812', section(EN)), { structure: 'error', file: fail, ruling: 'The registry gives each private-use subtag a base language. Must the tag use that base?' });
+
+// ---------------------------------------------------------------- 5. English structure, German prose
+add('EH1', 'every canonical English heading over German prose', play('de', ['Estate', 'Name', 'Arc', 'Company', 'Triggers', 'Stakes'].map((h, i) => `## ${h}\n\n${i % 2 ? DE2 : DE}`).join('\n\n')), { file: pass, segments: [['## Estate', N], ['## Triggers', N], ['Bahnhof ist schon', M]] });
+add('EH2', 'a long English heading, over the word floor', play('de', `## The canonical heading of this section stays in English and is long enough that a detector would judge it with confidence\n\n${DE}`), { file: pass, segments: [['canonical heading', N], ['Bahnhof ist schon', M]] });
+add('EH3', 'the same as an underlined heading', play('de', `The canonical heading of this section stays in English and is long enough that a detector would judge it with confidence\n---\n\n${DE}`), { file: pass, segments: [['canonical heading', N], ['Bahnhof ist schon', M]] });
+add('EH4', 'only headings and no prose: never a silent pass', play('de', HEADING_ONLY), { file: unknown });
+add('EH5', 'a long English description in the front matter', play('de', section(DE), `note: ${EN}\n`), { file: pass, segments: [['station is already', N], ['Bahnhof ist schon', M]] });
+add('EH6', 'code and link targets in English', play('de', section(`${DE} Siehe [den Plan](https://example.invalid/the-station-is-already-dark-when-marta-sets-her-suitcase-down).`, `\`\`\`text\n${EN}\n\`\`\``)), { file: pass, segments: [['The station is already', N], ['Bahnhof ist schon', M]] });
+add('EH7', 'canonical English labels before German prose', play('de', `## Arc\n\n- **Uses (required)** ${DE}\n- **Aim** ${DE2}`), { file: pass, segments: [['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
+
+// ---------------------------------------------------------------- 6. marked passages
+const quote = 'I would rather wait here until the morning comes than walk home alone along the river in this weather';
+add('MK1', 'a marked English span inside German', play('de', section(`${DE2} Sie sagt: <span lang="en">${quote}</span>, und er nickt.`)), { file: pass, segments: [['rather wait here', M], ['löscht eine Lampe', M]] });
+add('MK2', 'a marked English block of two paragraphs', play('de', section(DE, `<div lang="en">\n\n${EN}\n\n${quote}.\n\n</div>`, DE2)), { file: pass, segments: [['station is already', M], ['rather wait here', M], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
+add('MK3', 'a marked Latin block: registered, unsupported', play('de', section(DE, `<div lang="la">\n\n${LA}\n\n</div>`)), { file: ['pass', 'unknown'], segments: [['Statio iam', U], ['Bahnhof ist schon', M]] });
+add('MK4', 'a short marked Latin span: ora et labora', play('de', section(`${DE} Über der Tür steht <span lang="la">ora et labora</span> in Gold.`)), { file: ['pass', 'unknown'], segments: [['ora et labora', ['undetermined', 'none']], ['Bahnhof ist schon', M]] });
+add('MK5', 'a span marked en that holds German', play('de', section(DE2, `<div lang="en">\n\n${DE}\n\n</div>`)), { file: fail, segments: [['Bahnhof ist schon', X], ['löscht eine Lampe', M]] });
+add('MK6', 'German marked inside an English Play', play('en', section(EN, `<div lang="de">\n\n${DE}\n\n</div>`)), { file: pass, segments: [['station is already', M], ['Bahnhof ist schon', M]] });
+add('MK7', 'German again inside a marked English block', play('de', section(`<div lang="en">\n\n${EN}\n\n<div lang="de">\n\n${DE}\n\n</div>\n\n${quote}.\n\n</div>`, DE2)), { file: pass, segments: [['station is already', M], ['Bahnhof ist schon', M], ['rather wait here', M], ['löscht eine Lampe', M]] });
+add('MK8', 'a span marked lang="englisch"', play('de', section(`${DE} <span lang="englisch">${quote}</span>`)), { structure: 'error', file: fail });
+add('MK9', 'a span marked lang="deu"', play('en', section(`${EN} <span lang="deu">${DE2}</span>`)), { structure: 'error', file: fail });
+add('MK10', 'a marked block that is never closed', play('de', section(DE, `<div lang="en">\n\n${EN}`)), { structure: 'error', file: fail });
+
+// ---------------------------------------------------------------- 7. unmarked switches
+add('UN1', 'an unmarked English paragraph in a German Play', play('de', section(DE, EN, DE2)), { file: fail, segments: [['station is already', X], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
+add('UN2', 'an unmarked English block quotation', play('de', section(DE, `> ${EN}`)), { file: fail, segments: [['station is already', X], ['Bahnhof ist schon', M]] });
+add('UN3', 'an unmarked German paragraph in an English Play', play('en', section(EN, DE)), { file: fail, segments: [['Bahnhof ist schon', X], ['station is already', M]] });
+add('UN4', 'a German paragraph that turns into English halfway', play('de', section(`${DE} ${EN}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]], ruling: 'The contract asks for a test of unmarked switches, and judges whole paragraphs. A long paragraph that is half English should not come out as a plain match. Is that required?' });
+add('UN5', 'one unmarked English sentence of 19 words in a German paragraph', play('de', section(`${DE} ${quote[0].toUpperCase()}${quote.slice(1)}. ${DE2}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]], ruling: 'As UN4, with one sentence: over the 15-word floor by itself, but a small part of the paragraph.' });
+add('UN6', 'a short unmarked English phrase: no false alarm', play('de', section(`${DE} Dann sagt sie leise: never mind.`)), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', ['match', 'undetermined']]] });
+
+// ---------------------------------------------------------------- 8. short and ambiguous: uncertain, never a false verdict
+const run = 'Der Wärter löscht eine Lampe nach der anderen und fragt sie nicht, worauf sie noch wartet'.split(' ');
+add('SH1', 'five German words', play('de', section('Der Zug kommt nicht mehr.')), { file: unknown, segments: [['Der Zug kommt', ['undetermined', 'none']]] });
+add('SH2', '14 words: under the floor', play('de', section(run.slice(0, 14).join(' '))), { file: unknown, segments: [['löscht eine', ['undetermined', 'none']]], words: 14 });
+add('SH3', '15 words: at the floor, clear German', play('de', section(run.slice(0, 15).join(' '))), { file: ['pass', 'unknown'], segments: [['löscht eine', ['match', 'undetermined']]], words: 15 });
+add('SH4', '16 words: over the floor, clear German', play('de', section(run.join(' '))), { file: pass, segments: [['löscht eine', M]], words: 16 });
+add('SH5', '14 German words declared en: still uncertain, not a mismatch', play('en', section(run.slice(0, 14).join(' '))), { file: unknown, segments: [['löscht eine', ['undetermined', 'none']]], words: 14 });
+add('SH6', 'a dialogue of short lines, each a paragraph', play('de', section('Wohin fahren Sie?', 'Nach Hause.', 'Der Zug fährt heute nicht.', 'Dann warte ich eben hier.', 'Bis morgen früh?', 'Bis er kommt.')), { file: unknown });
+add('SH7', 'twenty names and nothing else', play('de', section('Marta, Leila, Ron, June, Anna, Peter, Martin, Lina, Emma, Noah, Clara, Oskar, Hanna, Felix, Sofia, Emil, Ida, Jonas, Nora, Max')), { file: unknown, segments: [['Marta, Leila', ['undetermined', 'none']]] });
+add('SH8', 'the same names, declared en and da', play('en', section('Marta, Leila, Ron, June, Anna, Peter, Martin, Lina, Emma, Noah, Clara, Oskar, Hanna, Felix, Sofia, Emil, Ida, Jonas, Nora, Max')), { file: unknown, segments: [['Marta, Leila', ['undetermined', 'none']]] });
+add('SH9', 'words that German and English share', play('de', section('Winter, Arm, Hand, Finger, Butter, Wind, Name, Land, Sand, Gold, Ring, Bus, Hotel, Radio, Person, Problem, Moment, Start')), { file: unknown, segments: [['Winter, Arm', ['undetermined', 'none']]] });
+add('SH10', 'numbers and times', play('de', section('07:14, 07:44, 08:14, 08:44, 09:14, 09:44, 10:14, 10:44, 11:14, 11:44, 12:14, 12:44, 13:14, 13:44, 14:14, 14:44')), { file: unknown });
+add('SH11', 'one clear paragraph and one under the floor', play('de', section(DE, 'Der Zug kommt nicht mehr.')), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Der Zug kommt', ['undetermined', 'none']]], ruling: 'May a file pass when one passage was too short to judge? If so, the short passage should still be visible in the output.' });
+add('SH12', 'an empty body', play('de', ''), { file: unknown });
+
+// ---------------------------------------------------------------- 9. front matter
+for (const [id, what, value] of [['FM1', 'deu, a detector code', 'deu'], ['FM2', 'ger, the library code', 'ger'], ['FM3', 'an underscore', 'de_CH'], ['FM4', 'the name of the language', 'Deutsch'], ['FM5', 'an empty value', ''], ['FM6', 'an unknown region', 'de-XX1'], ['FM7', 'an unregistered variant', 'de-1812'], ['FM8', 'a variant before the region', 'de-1901-CH'], ['FM9', 'a variant with a foreign prefix', 'gsw-1901'], ['FM10', 'the same variant twice', 'de-1901-1901'], ['FM11', 'an empty private-use part', 'de-x-'], ['FM12', 'a list of two languages', '[de, en]'], ['FM13', 'a trailing hyphen', 'de-'], ['FM14', 'null', 'null'], ['FM15', 'an extended form that is not registered', 'de-gsw']]) {
+  add(id, `language: ${what}`, play(value, section(DE)), { structure: 'error', file: fail });
+}
+add('FM16', 'a German Play without a language', play(null, section(DE)), { structure: 'error', file: fail });
+add('FM17', 'lang instead of language', play(null, section(DE), 'lang: de\n'), { structure: 'error', file: fail });
+add('FM18', 'the language given twice, differently', play('de', section(DE), 'language: en\n'), { structure: 'error', file: fail });
+add('FM19', 'a quoted value with a comment', play('"de" # Hochdeutsch', section(DE)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('FM20', 'unusual case: DE-ch', play('DE-ch', section(CH)), { file: pass, segments: [['Draussen auf', M]], ruling: 'BCP 47 tags ignore case, so DE-ch is valid. Should the lint ask for the usual form, de-CH?' });
+add('FM21', 'script and region: de-Latn-CH', play('de-Latn-CH', section(CH)), { file: pass, segments: [['Draussen auf', M]], ruling: 'The registry gives de the default script Latn, and #215 allows a script "only where meaningful". Is it accepted, or asked to go?' });
+add('FM22', 'region and variant: de-CH-1901', play('de-CH-1901', section(CH)), { file: pass, segments: [['Draussen auf', M]] });
