@@ -17,7 +17,7 @@ Die Vorlage wird nur in ihrem Motiv des Beendens aufgegriffen. Das [Quellenbuch]
 
 Der Topf am Tisch
 
-Alternativer englischer Titel: <span lang="en">The Pot on the Table</span>.
+- <span lang="en">The Pot on the Table</span>
 
 ## Arc
 
