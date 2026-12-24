@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // OPERA shared language checker. Supported languages: en, de, da.
-import { readFileSync, realpathSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -20,7 +21,8 @@ const IANA = require('language-subtag-registry/data/json/registry.json');
 export const MARGIN = 0.1;
 export const MIN_WORDS = 15;
 export const MIN_LETTERS = 24;
-const LONG_PASSAGE_WORDS = 45;
+const LONG_PARAGRAPH_WORDS = 30;
+const LONG_MARKED_PASSAGE_WORDS = 45;
 const TARGET_PART_WORDS = 20;
 export const SUPPORTED = { en: 'eng', de: 'deu', da: 'dan' };
 const FROM_FRANC = { eng: 'en', deu: 'de', dan: 'da' };
@@ -854,6 +856,8 @@ export function checkText(raw, {
   }
   const passages = [];
   const usedExemptions = new Set();
+  const changedExemptions = new Set();
+  const sourceBytes = exemptions.length ? Buffer.from(raw) : null;
   let mismatch = false, matched = false, uncertain = false, engineRan = false, exempted = false;
   if (fileExpected !== undefined) {
     for (const seg of segments.filter((s) => s.expected !== undefined).sort((a, b) => a.line - b.line)) {
@@ -899,7 +903,13 @@ export function checkText(raw, {
       const base = { file: path, section: seg.section, declared: seg.tag, line: seg.line };
       const exemptionFor = (span) => {
         const entry = exemptions.find((e) => e.span.start === span.start && e.span.end === span.end);
-        if (entry) usedExemptions.add(entry);
+        if (!entry?.text_hash) return undefined;
+        const hash = createHash('sha256').update(sourceBytes.subarray(span.start, span.end)).digest('hex');
+        if (hash !== entry.text_hash) {
+          changedExemptions.add(entry);
+          return undefined;
+        }
+        usedExemptions.add(entry);
         return entry;
       };
       const judge = (words, span, exemption) => {
@@ -928,12 +938,13 @@ export function checkText(raw, {
           }
         }
         const verdict = !code ? 'match' : code === 'DETECT_MISMATCH' ? 'mismatch' : 'undetermined';
-        return { ...base, span, detected: result?.language ?? null, margin: result?.margin ?? null, verdict, aboveFloor, code, message, result, letters };
+        const ranking = verdict === 'undetermined' ? { declared_top: Boolean(result?.language && result.language === want) } : {};
+        return { ...base, span, detected: result?.language ?? null, margin: result?.margin ?? null, verdict, ...ranking, aboveFloor, code, message, result, letters };
       };
       const exemption = exemptionFor(span);
       const chunks = [];
       let first = 0;
-      if (!exemption && tokens.length >= LONG_PASSAGE_WORDS && seg.kind !== 'paragraph') {
+      if (!exemption && tokens.length >= LONG_MARKED_PASSAGE_WORDS && seg.kind !== 'paragraph') {
         for (let i = MIN_WORDS; i <= tokens.length - MIN_WORDS; i++) {
           if (i - first < MIN_WORDS) continue;
           const previousEnd = sourcePosition(tokenEnd(tokens[i - 1]) - 1, true);
@@ -945,8 +956,9 @@ export function checkText(raw, {
         }
       }
       chunks.push(first === 0 ? tokens : tokens.slice(first));
+      const splitFrom = seg.kind === 'paragraph' ? LONG_PARAGRAPH_WORDS : LONG_MARKED_PASSAGE_WORDS;
       const wordParts = chunks.flatMap((chunk) => {
-        if (exemption || chunk.length < LONG_PASSAGE_WORDS) return [chunk];
+        if (exemption || chunk.length < splitFrom) return [chunk];
         const count = Math.round(chunk.length / TARGET_PART_WORDS);
         return Array.from({ length: count }, (_, i) =>
           chunk.slice(Math.round(i * chunk.length / count), Math.round((i + 1) * chunk.length / count)));
@@ -964,7 +976,10 @@ export function checkText(raw, {
       uncertain ||= Boolean(undetermined?.aboveFloor);
       matched ||= aggregate.verdict === 'match';
       exempted ||= parts.some((part) => part.verdict === 'exempt');
-      if (aggregate.code) add(aggregate.code, seg.line, aggregate.message);
+      if (aggregate.code) {
+        add(aggregate.code, seg.line, aggregate.message);
+        if (aggregate.verdict === 'undetermined') findings.at(-1).declared_top = aggregate.declared_top;
+      }
       if (trace && parts.some((part) => part.result)) {
         trace.push({ line: seg.line, where, expected: seg.expected, words: tokens.length, summary: aggregate.result?.summary ?? aggregate.message });
       }
@@ -976,7 +991,10 @@ export function checkText(raw, {
     if (!engineRan && !exempted) add('NO_JUDGEABLE_PROSE', null, 'no segment reached the detector; the detection result is UNKNOWN');
   }
   for (const entry of exemptions) {
-    if (!usedExemptions.has(entry)) add('EXEMPTION_UNMATCHED', null, `exemption [${entry.span.start}, ${entry.span.end}) does not match a passage or part`);
+    if (usedExemptions.has(entry)) continue;
+    const reason = !entry.text_hash ? 'is missing text_hash' : changedExemptions.has(entry)
+      ? 'text has changed' : 'does not match a passage or part';
+    findings.push(exemptionFinding(entry, reason));
   }
   const detection = mismatch ? 'FAIL' : !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
   const structural = structuralFail || findings.some((f) =>
@@ -1009,22 +1027,39 @@ const canonicalPath = (path) => {
 function markdownLinks(body) {
   const links = [];
   const definitions = new Map();
-  const references = [];
+  const ctx = htmlContext();
   function walk(node) {
-    if (node.type === 'link') links.push(node.url);
-    if (node.type === 'definition' && !definitions.has(node.identifier)) definitions.set(node.identifier, node.url);
-    if (node.type === 'linkReference') references.push(node.identifier);
+    if (node.type === 'link' || node.type === 'linkReference') {
+      links.push({ url: node.url, reference: node.identifier, line: node.position.start.line });
+    } else if (node.type === 'definition' && !definitions.has(node.identifier)) {
+      definitions.set(node.identifier, node.url);
+    } else if (node.type === 'html') {
+      for (const token of htmlTokens(node.value, ctx)) {
+        if (token.type !== 'startTag' || token.name !== 'a') continue;
+        const url = token.attrs.find(({ name }) => name === 'href')?.value.trim();
+        const line = node.position.start.line + node.value.slice(0, token.s).split('\n').length - 1;
+        links.push({ url, line, html: true });
+      }
+    }
     for (const child of node.children ?? []) walk(child);
   }
   walk(parseMarkdown(body));
-  return [...links, ...references.map((id) => definitions.get(id))].flatMap((url) => {
+  return links.flatMap((link) => {
+    const url = link.url ?? definitions.get(link.reference);
     if (!url || /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(url)) return [];
+    const pathname = url.split(/[?#]/, 1)[0];
+    let target;
     try {
-      const target = decodeURIComponent(url.split(/[?#]/, 1)[0]);
-      return /\.md$/i.test(target) && !/^(?:[a-z]:|[\\/])/i.test(target) ? [target] : [];
-    } catch { return []; }
+      target = decodeURIComponent(pathname);
+    } catch {
+      return /\.md$/i.test(pathname) ? [{ ...link, url, reason: 'invalid URL encoding' }] : [];
+    }
+    if (!/\.md$/i.test(target) || /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i.test(target)) return [];
+    return [{ ...link, url, target, reason: link.html ? 'HTML <a href> links are not followed' : null }];
   });
 }
+
+const missingPath = (error) => ['ENOENT', 'ENOTDIR'].includes(error.code);
 
 function collectFiles(paths, registry) {
   const cache = new Map();
@@ -1032,22 +1067,31 @@ function collectFiles(paths, registry) {
   function load(path) {
     const key = canonicalPath(path);
     if (cache.has(key)) return cache.get(key);
-    const file = { key, path, parents: new Map() };
+    const file = { key, path, parents: new Map(), linkFindings: [] };
     cache.set(key, file);
     try { file.raw = readFileSync(key, 'utf8'); } catch (error) { file.error = error; return file; }
     const lines = normalized(file.raw).split('\n');
     const front = readFrontMatter(lines);
+    file.bodyLineOffset = front.end + 1;
+    file.body = front.unclosed ? '' : lines.slice(file.bodyLineOffset).join('\n');
     if (front.found) {
-      file.body = lines.slice(front.end + 1).join('\n');
       const doc = YAML.parseDocument(front.body.join('\n'));
-      if (YAML.isMap(doc.contents)) {
-        file.type = doc.get('type');
-        const language = doc.get('language');
-        if (!doc.errors.length && typeof language === 'string') file.language = language.trim();
+      try {
+        if (doc.errors.length) throw doc.errors[0];
+        const data = doc.toJS();
+        file.type = data?.type;
+        if (typeof data?.language === 'string') file.language = data.language.trim();
+      } catch {
+        file.frontMatterIssue = 'broken front matter';
       }
+    } else {
+      file.frontMatterIssue = front.unclosed ? 'broken front matter (unclosed)' : 'missing front matter';
     }
     return file;
   }
+  const linksFrom = (file) => file.links ??= markdownLinks(file.body).map((link) => ({
+    ...link, child: link.reason ? null : load(resolve(dirname(file.key), link.target)),
+  }));
   for (const path of paths) {
     const file = load(path);
     queued.set(file.key, file);
@@ -1059,9 +1103,8 @@ function collectFiles(paths, registry) {
     const seen = new Set([root.key]);
     const owner = { language: root.language, path: root.path };
     function follow(parent) {
-      for (const link of markdownLinks(parent.body)) {
-        const child = load(resolve(dirname(parent.key), link));
-        if (seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
+      for (const { child } of linksFrom(parent)) {
+        if (!child || seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
         seen.add(child.key);
         queued.set(child.key, child);
         child.parents.set(root.key, owner);
@@ -1070,7 +1113,28 @@ function collectFiles(paths, registry) {
     }
     follow(root);
   }
+  for (const parent of queued.values()) {
+    if (parent.error) continue;
+    for (const { child, url, line, reason: linkIssue } of linksFrom(parent)) {
+      let reason = linkIssue;
+      if (child?.error) reason = missingPath(child.error) ? 'missing target' : `cannot read target (${child.error.code ?? child.error.message})`;
+      else if (child?.frontMatterIssue) reason = child.frontMatterIssue;
+      else if (child?.type === 'pattern' && parent.type === 'play') reason = 'Pattern linked from a Play';
+      else if (child && !queued.has(child.key)) {
+        reason = ELEMENT_TYPES.has(child.type) ? 'element not reached from a Play or Pattern with a valid language'
+          : typeof child.type === 'string' ? `unknown or unsupported type ${JSON.stringify(child.type)}` : 'missing or invalid type';
+      }
+      if (reason) parent.linkFindings.push({
+        code: 'LINK_NOT_CHECKED', line: parent.bodyLineOffset + line, target: url, reason,
+        message: `local Markdown link ${JSON.stringify(url)} skipped: ${reason}`,
+      });
+    }
+  }
   return [...queued.values()];
+}
+
+function exemptionFinding(entry, reason) {
+  return { code: 'EXEMPTION_UNMATCHED', line: null, message: `exemption [${entry.span.start}, ${entry.span.end}) ${reason}` };
 }
 
 function loadExemptions(path) {
@@ -1080,7 +1144,10 @@ function loadExemptions(path) {
   for (const [index, entry] of entries.entries()) {
     if (typeof entry?.file !== 'string' || !entry.file.trim() || typeof entry.reason !== 'string' || !entry.reason.trim()
       || !Number.isSafeInteger(entry.span?.start) || !Number.isSafeInteger(entry.span?.end)
-      || entry.span.start < 0 || entry.span.start >= entry.span.end) throw new Error(`invalid exemption at index ${index}`);
+      || entry.span.start < 0 || entry.span.start >= entry.span.end
+      || (Object.hasOwn(entry, 'text_hash') && (typeof entry.text_hash !== 'string' || !/^[0-9a-f]{64}$/.test(entry.text_hash)))) {
+      throw new Error(`invalid exemption at index ${index}`);
+    }
     const file = canonicalPath(resolve(dirname(resolve(path)), entry.file));
     const list = byFile.get(file) ?? [];
     if (list.some(({ span }) => span.start < entry.span.end && entry.span.start < span.end)) throw new Error(`overlapping exemptions for ${entry.file}`);
@@ -1134,13 +1201,19 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
   let unknown = false;
   let unreadable = false;
   const out = [];
-  for (const file of collectFiles(files, registry)) {
+  const collected = collectFiles(files, registry);
+  const collectedKeys = new Set(collected.map(({ key }) => key));
+  for (const file of collected) {
     const { path, raw } = file;
+    const entries = exemptions.get(file.key);
     if (file.error) {
       unreadable = true;
       const message = `cannot read file: ${file.error.code || file.error.message}`;
       stderr.write(`lang-check: ${path}: ${message}\n`);
-      out.push({ path, language: null, structural: 'FAIL', detection: 'UNKNOWN', findings: [{ code: 'FILE_UNREADABLE', line: null, message }] });
+      const reason = missingPath(file.error) ? 'file does not exist' : 'file could not be read';
+      const findings = [{ code: 'FILE_UNREADABLE', line: null, message },
+        ...(entries ?? []).map((entry) => exemptionFinding(entry, reason))];
+      out.push({ path, language: null, structural: 'FAIL', detection: 'UNKNOWN', findings });
       continue;
     }
     const parents = [...file.parents.values()].sort((a, b) => compare(a.path, b.path));
@@ -1149,18 +1222,30 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
     let r;
     try {
       r = check(raw, {
-        registry, trace, path, details, exemptions: exemptions.get(file.key),
+        registry, trace, path, details, exemptions: entries,
         inherited: parents[0], conflict: parentLanguages.size > 1,
       });
     } catch (e) {
       // Last resort: an unexpected exception still yields this file's JSON record, never a crash.
       r = { language: null, structural: 'FAIL', detection: 'UNKNOWN', findings: [{ code: 'INTERNAL_ERROR', line: null, message: `the checker failed on this file: ${e?.name ?? 'Error'}: ${e?.message ?? String(e)}` }] };
     }
-    out.push({ path, ...r });
+    out.push({ path, ...r, findings: [...r.findings, ...file.linkFindings] });
     // Calibration aid only: per-segment engine scores go to stderr, never stdout.
     if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
     if (r.structural === 'FAIL' || (gate && r.detection === 'FAIL')) code = 1;
     if (gate && r.detection === 'UNKNOWN' && !r.findings.some((f) => f.code === 'LANG_INHERIT_UNRESOLVED')) unknown = true;
+  }
+  for (const [path, entries] of exemptions) {
+    if (collectedKeys.has(path)) continue;
+    let reason = 'file is not in this run';
+    try { statSync(path); } catch (error) {
+      if (missingPath(error)) reason = 'file does not exist';
+    }
+    out.push({
+      path, language: null, structural: 'FAIL', detection: 'UNKNOWN',
+      findings: entries.map((entry) => exemptionFinding(entry, reason)),
+    });
+    code = 1;
   }
   if (details) {
     out.sort((a, b) => compare(a.path, b.path));

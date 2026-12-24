@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -22,6 +23,7 @@ const codes = (file) => file.findings.map((f) => f.code);
 const finding = (file, code) => file.findings.find((f) => f.code === code);
 const REG = loadRegistry([{ subtag: 'khm1812', meaning: 'Grimm 1812 orthography', base: 'de', owner: 'test' }]);
 const doc = (lang, body) => `---\nlanguage: ${lang}\n---\n\n${body}\n`;
+const textHash = (raw, { start, end }) => createHash('sha256').update(Buffer.from(raw).subarray(start, end)).digest('hex');
 
 const EN = 'The keeper of the sluice house rose before dawn and walked along the canal to read the gauge, as she had done every morning for eleven years. The water had climbed another hand\'s width in the night, and the reeds on the far bank were bent flat by the current.';
 const DE = 'Er schrieb die Zahl neben die Angabe vom Vortag in das Buch und runzelte die Stirn. Wenn es in den Bergen weiter regnete, müssten die unteren Tore noch vor Mittag geöffnet werden, und die Kähne unterhalb der Stadt würden wieder einen Tag verlieren.';
@@ -177,7 +179,10 @@ describe('exit codes', () => {
     assert.deepEqual(Object.keys(r.json), ['files']);
     assert.deepEqual(Object.keys(f).sort(), ['detection', 'findings', 'language', 'path', 'structural']);
     for (const x of f.findings) {
-      assert.deepEqual(Object.keys(x).sort(), ['code', 'line', 'message']);
+      const schema = ['DETECT_UNSUPPORTED', 'DETECT_TOO_SHORT', 'DETECT_AMBIGUOUS'].includes(x.code)
+        ? ['code', 'declared_top', 'line', 'message']
+        : ['code', 'line', 'message'];
+      assert.deepEqual(Object.keys(x).sort(), schema);
       assert.ok(x.line === null || (Number.isInteger(x.line) && x.line >= 1));
       assert.equal(typeof x.message, 'string');
     }
@@ -1125,6 +1130,31 @@ describe('German acceptance round 13', () => {
     assert.equal(result(doc('de', DE + '\n\nKurz.')).detection, 'PASS');
   });
 
+  test('undetermined parts say whether the declared base language ranked first', () => {
+    const mixed = readFileSync(FX('ambiguous.md'), 'utf8').trim().split(/\r?\n\r?\n/).at(-1);
+    for (const [language, declaredTop] of [['da-DK', true], ['de', false]]) {
+      const { detection, passages } = result(doc(language, `${mixed} ${mixed}`));
+      assert.equal(detection, 'UNKNOWN');
+      assert.equal(passages[0].verdict, 'undetermined');
+      assert.equal(passages[0].declared_top, declaredTop);
+      assert.deepEqual(passages[0].parts.map(({ verdict, declared_top }) => [verdict, declared_top]),
+        [['undetermined', declaredTop], ['undetermined', declaredTop]]);
+    }
+    assert.equal(result(doc('de', 'Kurz.')).passages[0].declared_top, false);
+    assert.equal(finding(run(FX('ambiguous.md')).json.files[0], 'DETECT_AMBIGUOUS').declared_top, true);
+  });
+
+  test('paragraphs split at 30 words into two judgeable parts', () => {
+    const german = DE.split(' ').slice(0, 15);
+    const english = EN.split(' ').slice(0, 15);
+    const [below] = result(doc('de', [...german.slice(0, 14), ...english].join(' '))).passages;
+    assert.equal(below.parts, undefined);
+    const [atFloor] = result(doc('de', [...german, ...english].join(' '))).passages;
+    assert.equal(atFloor.parts.length, 2);
+    assert.equal(atFloor.parts[1].verdict, 'mismatch');
+    assert.equal(atFloor.verdict, 'mismatch');
+  });
+
   test('link inheritance follows references and cycles, and a declaration overrides the root', () => {
     const play = fixture('play-de.md');
     const persona = fixture('persona.md');
@@ -1148,6 +1178,45 @@ describe('German acceptance round 13', () => {
     assert.equal(shared.json.files.find((f) => f.path === piece).structural, 'PASS');
   });
 
+  test('skipped local Markdown links are advisory and give a reason at each occurrence', (t) => {
+    const dir = mkdtempSync(join(ROOT, 'test-links-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const write = (name, raw) => writeFileSync(join(dir, name), raw);
+    const typed = (type, body = DE) => doc('de', body).replace('---\n', `---\ntype: ${type}\n`);
+    write('capital.md', typed('Persona'));
+    write('broken.md', '---\ntype: persona\nother: [\n---\n');
+    write('missing-front.md', DE);
+    write('pattern.md', typed('pattern'));
+    write('element.md', typed('persona', DE + '\n\n[reference][missing]\n\n[missing]: elsewhere.md'));
+    write('play.md', typed('play', [
+      DE, '[capital](capital.md) [broken](broken.md) [no front](missing-front.md)',
+      '[missing](absent.md#scene) [pattern](pattern.md) [element](element.md)',
+      '<div>\n<A HREF="missing&#45;front.md">one</A> <a href=missing-front.md>two</a>\n</div>',
+      '`<a href="code.md">` <!-- [comment](comment.md) --> [remote](https://example.com/remote.md)',
+    ].join('\n\n')));
+
+    const { code, json } = run('--json', '--gate-detection', join(dir, 'play.md'));
+    assert.equal(code, 0);
+    assert.deepEqual(json.files.map(({ path }) => path), [join(dir, 'element.md'), join(dir, 'play.md')]);
+    const [element, play] = json.files;
+    assert.equal(element.structural, 'PASS');
+    assert.equal(play.structural, 'PASS');
+    assert.equal(finding(element, 'LINK_NOT_CHECKED').target, 'elsewhere.md');
+    const skipped = play.findings.filter(({ code }) => code === 'LINK_NOT_CHECKED');
+    assert.equal(skipped.length, 7);
+    for (const [target, reason] of [
+      ['capital.md', /type.*Persona/], ['broken.md', /broken front matter/],
+      ['missing-front.md', /missing front matter/], ['absent.md#scene', /missing target/],
+      ['pattern.md', /Pattern linked from a Play/],
+    ]) assert.ok(skipped.some((item) => item.target === target && reason.test(item.reason)));
+    const anchors = skipped.filter(({ reason }) => reason.includes('<a href>'));
+    assert.deepEqual(anchors.map(({ target }) => target), ['missing-front.md', 'missing-front.md']);
+    assert.ok(anchors.every(({ line }) => line === 13));
+    const basic = run(join(dir, 'play.md'));
+    assert.equal(basic.json.files.find(({ path }) => path === join(dir, 'play.md')).findings
+      .filter(({ code }) => code === 'LINK_NOT_CHECKED').length, 7);
+  });
+
   test('IANA checks all roles and accepts registered private-use ranges', () => {
     for (const tag of ['xx', 'de-abc', 'de-cmn', 'de-Abcd', 'de-AB', 'en-1901']) assert.equal(parseTag(tag).ok, false, tag);
     for (const tag of ['zh-cmn-Hans-CN', 'de-Latn-CH-1901', 'es-419', 'qaa-Qaaa-QM']) assert.equal(parseTag(tag).ok, true, tag);
@@ -1166,14 +1235,16 @@ describe('German acceptance round 13', () => {
     const raw = doc('de', EN);
     const [paragraph] = result(raw).passages;
     const target = paragraph.parts[0].span;
-    const exempt = result(raw, { exemptions: [{ span: target, reason: 'English source excerpt' }] });
+    const exempt = result(raw, { exemptions: [{ span: target, text_hash: textHash(raw, target), reason: 'English source excerpt' }] });
     assert.equal(exempt.passages[0].parts[0].verdict, 'exempt');
     assert.equal(exempt.passages[0].parts[0].reason, 'English source excerpt');
     assert.equal(exempt.detection, 'FAIL');
-    const all = result(raw, { exemptions: [{ span: paragraph.span, reason: 'English source excerpt' }] });
+    const all = result(raw, { exemptions: [{ span: paragraph.span, text_hash: textHash(raw, paragraph.span), reason: 'English source excerpt' }] });
     assert.equal(all.detection, 'PASS');
     assert.equal(all.passages[0].verdict, 'exempt');
-    assert.ok(codes(result(raw, { exemptions: [{ span: { start: 0, end: 1 }, reason: 'stale' }] })).includes('EXEMPTION_UNMATCHED'));
+    const shifted = { start: 0, end: 1 };
+    assert.match(finding(result(raw, { exemptions: [{ span: shifted, text_hash: textHash(raw, shifted), reason: 'stale' }] }),
+      'EXEMPTION_UNMATCHED').message, /does not match/);
   });
 
   test('the CLI reads exemption files relative to their directory', (t) => {
@@ -1188,12 +1259,41 @@ describe('German acceptance round 13', () => {
     const raw = doc('de', EN);
     const [paragraph] = result(raw).passages;
     writeFileSync(path, raw);
-    writeFileSync(config, JSON.stringify([{ file: 'passage.md', span: paragraph.span, reason: 'English source excerpt' }]));
+    writeFileSync(config, JSON.stringify([{ file: 'passage.md', span: paragraph.span, text_hash: textHash(raw, paragraph.span), reason: 'English source excerpt' }]));
     const cli = run('--json', '--gate-detection', '--exemptions', config, path);
     assert.equal(cli.code, 0);
     const [exempt] = cli.json.files[0].findings;
     assert.equal(exempt.verdict, 'exempt');
     assert.equal(exempt.reason, 'English source excerpt');
+  });
+
+  test('exemptions become unmatched after same-length edits and report absent files', (t) => {
+    const dir = mkdtempSync(join(ROOT, 'test-exemptions-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const raw = ('\uFEFF' + doc('de', '## Grüße\n\n' + EN)).replaceAll('\n', '\r\n');
+    const file = join(dir, 'edited.md');
+    const config = join(dir, 'exemptions.json');
+    const [passage] = result(raw).passages;
+    const entry = { span: passage.span, text_hash: textHash(raw, passage.span), reason: 'English source excerpt' };
+
+    writeFileSync(file, raw);
+    writeFileSync(config, JSON.stringify([{ file: 'edited.md', ...entry }]));
+    assert.equal(run('--json', '--gate-detection', '--exemptions', config, file).code, 0);
+    writeFileSync(file, raw.replace('keeper', 'porter'));
+    writeFileSync(join(dir, 'outside.md'), raw);
+    writeFileSync(config, JSON.stringify(['edited.md', 'outside.md', 'missing.md'].map((file) => ({ file, ...entry }))));
+    const { code, json } = run('--json', '--exemptions', config, file);
+    assert.equal(code, 1);
+    const [edited, missing, outside] = json.files;
+    assert.deepEqual(edited.findings[0].span, passage.span);
+    assert.equal(edited.detection, 'FAIL');
+    assert.match(finding(edited, 'EXEMPTION_UNMATCHED').message, /text has changed/);
+    assert.match(finding(missing, 'EXEMPTION_UNMATCHED').message, /file does not exist/);
+    assert.match(finding(outside, 'EXEMPTION_UNMATCHED').message, /file is not in this run/);
+
+    const legacy = result(raw, { exemptions: [{ span: passage.span, reason: entry.reason }] });
+    assert.equal(legacy.detection, 'FAIL');
+    assert.match(finding(legacy, 'EXEMPTION_UNMATCHED').message, /missing text_hash/);
   });
 
   test('table prose is checked, machine columns and header rows are skipped, and JSON is sorted', () => {

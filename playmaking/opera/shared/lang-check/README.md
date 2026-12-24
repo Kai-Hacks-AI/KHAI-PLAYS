@@ -24,7 +24,7 @@ Each file shows separate structural and detection statuses. A confident mismatch
 
 Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies, including through linked elements. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. An element reached from roots with different base languages must declare its language.
 
-Standalone elements with an absent declaration show advisory `LANG_INHERIT_UNRESOLVED` even with detection gating. An empty or invalid declaration fails structurally. The checker follows existing relative `.md` targets with an element type. Broken links, other document types and remote links are outside this check. Detailed output includes the path that supplied each resolved declaration as `languageSource`.
+Standalone elements with an absent declaration show advisory `LANG_INHERIT_UNRESOLVED` even with detection gating. An empty or invalid declaration fails structurally. Each skipped local relative `.md` link gets an advisory `LINK_NOT_CHECKED` finding on the linking file. The finding gives the line, target and reason, such as a missing target, missing or broken front matter, an unknown type, an HTML anchor or a Pattern linked from a Play. Detailed output includes the path that supplied each resolved declaration as `languageSource`.
 
 The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a matching project entry supplied via `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. Use a tag such as `de-x-khm1812` only with a matching registry entry and edition warrant. Registered languages outside the detector's three candidates are structurally valid and yield `undetermined`.
 
@@ -60,19 +60,28 @@ Title tags and source language tags use the same IANA and private-use registry c
 
 The checker judges paragraphs, list and blockquote prose, authored table cells, and passages marked with balanced `span` or `div` elements. The innermost marked language applies. The checker skips headings, table headers, metadata columns (`ID`, `Key`, `Slug`, `Type`, `Status`, `Path`, `URL`, `Language`, `Tag`, `Role`), code and short link-only table labels, front matter, URLs and HTML comments. A Uses declaration's fixed prefix and link and a Lender declaration's name and revision are skipped. Authored prose following those declarations is checked.
 
-The floor is 15 words containing letters and 24 Unicode letters. Passages of 45 words or more are split into balanced parts of about 20 words, with preference for paragraph boundaries within marked blocks. The detector requires a margin greater than 0.1 between its first and second candidates. A single confident mismatch determines the passage verdict. Otherwise an undetermined judged part makes the passage undetermined, and all judged parts must match for a match.
+The floor is 15 words containing letters and 24 Unicode letters. Paragraphs of 30 words or more are split into balanced parts of about 20 words. Marked spans and blocks are split from 45 words, with preference for paragraph boundaries within marked blocks. The detector requires a margin greater than 0.1 between its first and second candidates. A single confident mismatch determines the passage verdict. Otherwise an undetermined judged part makes the passage undetermined, and all judged parts must match for a match.
 
-Stdout is JSON in both modes. The default contains the existing per-file diagnostic codes and lines. `--json` emits the `result@1` envelope and sorts files by path and findings by byte span. A passage finding includes `file`, `section`, `span`, `declared`, `detected`, `margin` and `verdict`. Split findings also include `parts` in source order. The aggregate's detected language and margin come from the part that determines its verdict. Spans use zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including the effects of a BOM and CRLF line endings. A span encloses the source prose and can include intervening markup. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for aggregate detector diagnostics on stderr.
+Stdout is JSON in both modes. The default contains per-file diagnostic codes and lines. `--json` emits the `result@1` envelope and sorts files by path and findings by byte span. A passage finding includes `file`, `section`, `span`, `declared`, `detected`, `margin` and `verdict`. Split findings also include `parts` in source order. The aggregate's detected language and margin come from the part that determines its verdict. Each undetermined passage or part includes `declared_top`. It is true when the detector ranked the declared base language first and false when it ranked another language first or returned no ranking. This field leaves the verdict undetermined. Spans use zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including the effects of a BOM and CRLF line endings. A span encloses the source prose and can include intervening markup. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for aggregate detector diagnostics on stderr.
 
-`--exemptions` reads a JSON array. Paths are relative to the exemption file unless absolute. Copy the exact span of a passage or part from `--json` and record the reason.
+`--exemptions` reads a JSON array. Paths are relative to the exemption file unless absolute. Copy the exact span of a passage or part from `--json`, record the reason, and set `text_hash` to the lowercase SHA-256 digest of the original bytes in that span. For the example span below, compute the digest from the directory containing the exemption file.
+
+```sh
+node -e "const fs = require('node:fs'); const crypto = require('node:crypto'); console.log(crypto.createHash('sha256').update(fs.readFileSync(process.argv[1]).subarray(112, 269)).digest('hex'))" persona/marta.md
+```
 
 ```json
 [
-  { "file": "persona/marta.md", "span": { "start": 112, "end": 269 }, "reason": "Verbatim source excerpt" }
+  {
+    "file": "persona/marta.md",
+    "span": { "start": 112, "end": 269 },
+    "text_hash": "<paste the 64-character digest here>",
+    "reason": "Verbatim source excerpt"
+  }
 ]
 ```
 
-An exemption is reported as `exempt`. An entry for a checked file whose byte range no longer matches fails structurally with `EXEMPTION_UNMATCHED`.
+A matching exemption is reported as `exempt`. A changed byte range, changed text, missing hash, missing file or file outside the run fails structurally with `EXEMPTION_UNMATCHED`. The output includes a file record for each exemption file target outside the run.
 
 ## Known residuals
 
