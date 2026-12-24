@@ -335,16 +335,52 @@ The Sourcebook consolidation (three Skill copies → one `shared/` asset plus th
 > Amended (Preview Panel's B/C/R2 acceptance specification, #275, and Scene Shop's move lists, #273 and #277): these settle what §4 left open, before R2's controls are written.
 
 **Owner decisions:**
-- **Rollback of a relocation (#275 Q1).** A relocation is undone by a reverse manifest with its own approval:
-  - it moves every `to` back to its `from` byte-identically;
-  - it reverses exactly the declared prefix edits, and nothing else.
+- **Rollback of a relocation (#275 Q1).** A relocation is undone only by a **reverse manifest**, with its own approval and its own registration.
+  - **Linkage:** `{ "kind": "reverse", "commission", "reverses": "<path of the original manifest>", "baseline", "moves", "edits" }`. The original must be consumed: a spent registration names it.
+  - **Exact inverse:**
+    - `moves` must be exactly the original's moves with `from` and `to` swapped, no more and no fewer;
+    - `edits` must be exactly the original's edits, on the same files, with each prefix pair reversed.
+  - **Restored bytes:** after the reverse, every restored path must hold the blob **and mode** it had at the original manifest's `baseline`.
+  - **Current targets:** every path being moved back must still hold exactly the blob the original move produced. Otherwise the reverse is refused as stale.
+  - **Limited exception:** the reverse may change only files that the original edited, and those were never evidence at their source. A file that was frozen or a Raw record at its original source moves back byte-identically, never edited.
+  - **Refused:** an invented or partial inverse, a stale target, a reverse of an unconsumed manifest, a second reverse of the same manifest, and anything beyond the original transformation.
+  - **Acceptance cases:**
 
-  This is the only way evidence may move again, and the only change an evidence file may receive.
-- **Manifests are append-only (#275 Q3).** A landed manifest is never edited or deleted, like a registration. Use is recorded by the registration that names it.
+    | Case | Verdict |
+    |---|---|
+    | RV1 | the exact reverse passes |
+    | RV2 | an extra move is refused |
+    | RV3 | a missing move is refused |
+    | RV4 | an edit the original did not make is refused |
+    | RV5 | a changed prefix pair is refused |
+    | RV6 | an edit of a file frozen at its original source is refused |
+    | RV7 | a target changed since the move is refused as stale |
+    | RV8 | a mode change is refused |
+    | RV9 | the reverse of an unconsumed manifest is refused |
+    | RV10 | a second reverse of the same manifest is refused |
+
+- **Manifests are append-only (#275 Q3).** A landed manifest is never edited or deleted, like a registration.
+- **Consumption is global to the manifest** (its path).
+  - A manifest is consumed once any registration naming it is spent. After that, **every** registration naming it is refused, under any commission and also after a reversal.
+  - **At most one live registration names a manifest at a time.** A second registration is refused while one is live.
+  - **Concurrent registrations:** registration PRs are not held to the up-to-date rule, so two could pass at once. Every Casting, Sync and Opening therefore also refuses when more than one live registration names its manifest.
+  - **A withdrawn, never-spent registration does not consume its manifest.**
+  - **A reversal is a new manifest** (`kind: reverse`) with its own registration. It is never a reuse of the original.
+  - **Acceptance cases:**
+
+    | Case | Verdict |
+    |---|---|
+    | MC1 | a second registration while the first is live is refused |
+    | MC2 | a registration naming a consumed manifest is refused under another commission |
+    | MC3 | the same, after a reversal |
+    | MC4 | a reverse without its own registration is refused |
+    | MC5 | two registrations that landed concurrently: the Casting is refused |
+    | MC6 | after a withdrawn, never-spent registration, a new registration passes |
+
 - **Links in frozen evidence are never repaired** (#277).
   - A frozen file that links to a moved path keeps its link. The link still resolves at every historical commit.
   - The manifest lists such files under `consumers`.
-  - **One path map, `playmaking/opera/company/relocations.md`,** records each old path and its new path for all three Plays. It is added through a `company` commission after the moves, and resolves such links for readers.
+  - **One path map, `playmaking/opera/company/relocations.md`,** records each old path and its new path. It records **only moves that are authorized and completed**, and is added or extended through a `company` commission after each move. It resolves such links for readers.
 
 **Design rulings for R2's controls** (the Impresario, #275 Q4–Q11):
 
