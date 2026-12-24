@@ -127,7 +127,10 @@ export function verifyVerdict(number, api = ghApi) {
     'The verdict does not identify the current default tip.');
   const defaultCommit = commits.find(commit => commit.sha === defaultTip) ?? api(`${root}/git/commits/${defaultTip}`);
   requireEvidence(defaultCommit.sha === defaultTip, 'The default commit identity could not be established.');
-  const checkerBlob = blob(readTree(defaultCommit), checker);
+  const defaultTree = readTree(defaultCommit);
+  requireEvidence(baseWorkflow === blob(defaultTree, workflow),
+    'The PR workflow blob differs from the default tip workflow.');
+  const checkerBlob = blob(defaultTree, checker);
   requireEvidence([head, merge].some(id => lines.includes(`Delivery checker blob=${checkerBlob} workflow=${id}`)),
     'The job log does not identify the default-tip checker and a verified workflow revision.');
   requireEvidence(lines.some(line => /^Delivery route passed: .+\.$/.test(line)) &&

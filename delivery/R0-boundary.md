@@ -15,7 +15,7 @@ A Rehearsal created from an older revision can still carry an earlier `pull_requ
 1. Open a PR adding a workflow that reports a passing `Delivery route`. Verify that it cannot merge without independent `@kaihacksai` approval.
 2. Retarget a PR involving a base that carries a forging workflow. If the head does not contain that forging change and the retargeted diff has no code-owned change, code-owner approval is not required on account of the forging workflow. Record the retargeted diff, actual approvals required, and detector result.
 3. Push after approval and verify that the old approval is dismissed and the new push cannot merge until independently approved.
-4. Open a non-Rigging PR that changes `.github/CODEOWNERS` or another non-workflow file under `.github/`. Verify the base checker refuses it and record the evidence.
+4. Open a non-Rigging PR that changes `.github/CODEOWNERS` or another non-workflow file under `.github/`. Verify the default-tip checker refuses it and record the evidence.
 5. On a disposable PR, report a second same-name result from another workflow or via the API. Record which result the merge box honours and confirm the detector refuses the head.
 6. Advance the PR head, then repeat with the base advanced. Rerun the old job in each case and confirm the detector fails closed on the current PR.
 7. When a protected collector is available, run a valid Sync. Record the checker blob from the default tip, the event SHAs, and the detector result.

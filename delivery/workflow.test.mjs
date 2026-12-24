@@ -62,6 +62,7 @@ test('the verdict validates and logs immutable event evidence before executing t
   assert.ok(verdict.includes("git fetch --prune --no-tags --no-recurse-submodules --no-write-fetch-head origin '+refs/heads/*:refs/remotes/origin/*'"));
   assert.ok(verdict.includes('default_tip="$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}")"'));
   assert.ok(verdict.includes('if [[ "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" && "$BASE_SHA" != "$default_tip" ]]; then'));
+  assert.match(verdict, /The default branch advanced\. Update the branch to regenerate the test merge\./);
   assert.match(verdict, /parents="\$\(git show -s --format=%P "\$GITHUB_SHA"\)"/);
   assert.match(verdict, /printf 'Delivery evidence head=%s base=%s merge=%s parents=%s\\n' "\$HEAD_SHA" "\$BASE_SHA" "\$GITHUB_SHA" "\$parents"/);
   assert.match(verdict, /if \[\[ "\$parents" != "\$BASE_SHA \$HEAD_SHA" \]\]; then\n +echo [^\n]+\n +exit 1\n +fi[\s\S]*git cat-file blob/);

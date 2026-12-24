@@ -144,7 +144,7 @@ function changedPaths(base, candidate) {
   return gitPaths('diff', '--no-ext-diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', base, candidate);
 }
 
-function scopeBetween(paths, legacy) {
+function scopeBetween(paths) {
   if (!paths.length) {
     reject('The proposed merge changes no files.', 'Close the empty PR or add a change for its route.');
   }
@@ -152,7 +152,7 @@ function scopeBetween(paths, legacy) {
   const units = new Set();
   const delivery = [];
   for (const path of paths) {
-    const unit = owningUnit(path, legacy);
+    const unit = owningUnit(path, true);
     if (unit) {
       units.add(unit);
     } else if (path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
@@ -165,7 +165,7 @@ function scopeBetween(paths, legacy) {
   }
   if (delivery.length && units.size) {
     reject(`Delivery path ${JSON.stringify(delivery[0])} is combined with Solution scope (${[...units].join(', ')}).`,
-      `Split delivery into a rigging/* PR and submit each Solution folder through its ${legacy ? 'repertoire' : 'Rehearsal'}.`);
+      'Split delivery into a rigging/* PR and submit each Solution folder through its repertoire.');
   }
   if (units.size > 1) {
     reject(`This change touches multiple Solution folders (${[...units].join(', ')}).`, 'Split it into one PR per Solution folder.');
@@ -176,7 +176,7 @@ function scopeBetween(paths, legacy) {
   const [family, name] = folder.split('/');
   const isPlay = family === 'plays';
   const key = isPlay ? name : `playmaking.${name}`;
-  return { folder, name, isPlay, pattern: `repertoire/${key}/<commission>` };
+  return { folder, pattern: `repertoire/${key}/<commission>` };
 }
 
 // A collector's folder, or null for a branch outside repertoire/*. A malformed repertoire name is refused.
@@ -523,7 +523,7 @@ function checkRoute(scope, { from, to, baseSha, sameRepository, number, defaultB
       `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}.`);
   }
 
-  const { folder, name, isPlay, pattern } = scope;
+  const { folder, pattern } = scope;
   if (to === defaultBranch) {
     if (sameRepository && collectorFolder(from) === folder) return 'Opening';
     if (!from.startsWith('repertoire/') && unitLength(folder.split('/'))) {
@@ -542,14 +542,7 @@ function checkRoute(scope, { from, to, baseSha, sameRepository, number, defaultB
     reject('Rehearsal requires a Workshop or hotfix/* branch.', `Move the Solution change onto a working branch and target ${to}.`);
   }
   if (from.startsWith('hotfix/')) {
-    if (!isPlay) {
-      reject('Hotfix is reserved for existing Plays.', `Use a Workshop branch and target ${to}.`);
-    }
-    const directory = git('ls-tree', '-d', '--name-only', '-z', baseSha, '--', folder);
-    if (!directory) {
-      reject(`Hotfix requires ${name} to exist on its collector.`, 'Use a Workshop branch for a new Play.');
-    }
-    return 'Hotfix Rehearsal';
+    reject('Hotfix is reserved for existing Plays.', `Use a Workshop branch and target ${to}.`);
   }
   return 'Rehearsal';
 }
@@ -730,12 +723,9 @@ function checkRegistration(route, paths) {
     reject('New registrations must be live and use a unique Rehearsal name.', 'Choose unused names.');
   }
   if (record.manifest) {
-    if (!isRegularFile(baseFiles.get(record.manifest))) {
-      reject('The manifest is missing from the default tip.', 'Land the reviewed manifest through Rigging first.');
-    }
-  } else {
-    requireUnit(record, true);
+    reject('Manifest registrations come with R2.', 'Register a unit commission.');
   }
+  requireUnit(record, true);
   const ref = `refs/remotes/${route.remote ?? 'origin'}/${record.rehearsal}`;
   const tip = trackingCommit(ref);
   if (tip && tip !== defaultTip) {
@@ -851,15 +841,20 @@ function checkNewRoute(route, paths) {
     if (result) return result;
     reject('The Workshop topic requires a valid Sync.', 'Merge the current default tip into the Rehearsal tip.');
   }
+  if (mergeBasis(headSha, defaultTip) !== basis) {
+    reject('Hidden merge of the default branch;', 'use a Sync.');
+  }
   if (closed) reject('The Rehearsal is closed.', 'Only a pure Sync or Opening can proceed.');
 
   const close = !hotfix && topic === 'close';
   const total = changedPaths(basis, merge);
   if (close) {
+    if (baseRegistration !== defaultFiles.get(record.path)) {
+      reject('Closing Casting requires the registration on the Rehearsal.', 'A Sync must bring the registration in first.');
+    }
     const work = changedPaths(basis, baseSha);
     checkUnitPaths(work, unit);
     if (!sameRepository || !work.length || paths.length !== 1 || paths[0] !== record.path ||
-        baseRegistration !== defaultFiles.get(record.path) ||
         !addsMark(record, mergeFiles.get(record.path), 'spent')) {
       reject('Closing Casting requires existing in-unit work and only its own spent mark.',
         'Cast the work first, then add only the spent mark from a same-repository Workshop.');
@@ -907,7 +902,7 @@ function validateProposedRegistry(entry) {
     proposed = parseRegistry(git('cat-file', 'blob', entry.split(' ')[2]));
   } catch (error) {
     reject(`Invalid proposed delivery/units.json. ${error.message}`,
-      'Use the collections and depths supported by the base checker. For a structural change, use two steps: land a compatible checker through Rigging first, then land the registry through Rigging.');
+      'Use the collections and depths supported by the default-tip checker. For a structural change, use two steps: land a compatible checker through Rigging first, then land the registry through Rigging.');
   }
   const missing = registry.evidencePatterns.find(pattern => !proposed.evidencePatterns.includes(pattern));
   if (missing !== undefined) {
@@ -954,7 +949,7 @@ function judgeRoute(route, paths) {
     reject('Only a commission route or its Closing Casting and Opening can change registrations.',
       'Create or withdraw the registration through its commission branch.');
   }
-  const scope = scopeBetween(paths, true);
+  const scope = scopeBetween(paths);
   const name = checkRoute(scope, route);
   if (name === 'Rigging' && paths.some(path => path === 'delivery/units.json' || path.startsWith('delivery/units.json/'))) {
     validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
@@ -1002,7 +997,6 @@ function advise(remote, ref, head) {
     console.log(`Delivery guidance: ${from} → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
     return;
   }
-  const paths = changedPaths(base, head);
   if (from === defaultBranch) {
     reject('Casting requires a separate source branch.', 'Use a Workshop or Hotfix.');
   }
@@ -1010,9 +1004,14 @@ function advise(remote, ref, head) {
   const live = registrations.filter(record => !record.spent && !record.withdrawn);
   const workshop = branchParts(from, 'workshop');
   if (workshop?.at(-1) === 'close') {
-    const record = live.find(record => paths.length === 1 && paths[0] === record.path);
-    if (!record) reject('Closing Casting must change its own registration only.', 'Use the registered commission’s spent mark.');
-    console.log(`Delivery guidance: ${record.unit ?? record.manifest} → ${record.rehearsal} (${judgeAdvice(record.rehearsal)}).`);
+    const headFiles = filesAt(head);
+    const record = live.find(record => addsMark(record, headFiles.get(record.path), 'spent'));
+    if (!record) {
+      reject('Closing Casting must change its own registration only.', 'Use the registered commission’s spent mark.');
+    }
+    const tip = trackedTip(record.rehearsal);
+    if (!tip) reject('Closing Casting advice requires the registered Rehearsal tip.', 'Refresh remote-tracking Rehearsals.');
+    console.log(`Delivery guidance: ${record.unit ?? record.manifest} → ${record.rehearsal} (${judgeAdvice(record.rehearsal, tip)}).`);
     return;
   }
   const [parent, incoming] = git('show', '-s', '--format=%P', head).trim().split(' ');
@@ -1031,7 +1030,8 @@ function advise(remote, ref, head) {
     }
     if (sync) reject('Sync advice requires one registered target at its first parent.', 'Refresh remote-tracking Rehearsals or specify the target in the PR.');
   }
-  const scope = scopeBetween(paths, true);
+  const paths = changedPaths(base, head);
+  const scope = scopeBetween(paths);
   if (!scope) {
     console.log(`Delivery guidance: Delivery infrastructure → ${defaultBranch} (${checkRoute(scope, route)}).`);
     return;

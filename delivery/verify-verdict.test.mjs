@@ -12,6 +12,7 @@ const statuses = `${commit}/statuses?per_page=100`;
 const run = `${root}/actions/runs/50`;
 const jobs = `${run}/attempts/1/jobs?per_page=100`;
 const log = `${root}/actions/jobs/80/logs`;
+const workflow = '.github/workflows/delivery.yml';
 
 function replay(edit = () => {}) {
   const responses = structuredClone(fixture);
@@ -31,19 +32,32 @@ test('verifies a unique successful native check for the current PR and matching 
   assert.match(verifyVerdict('42', replay()), /^Verified Delivery route for owner\/repo#42, .*check 23\.$/);
 });
 
-test('verifies the checker from a default tip different from the PR base', () => {
+function replayWithDifferentDefaultTip(workflowBlob) {
   const tip = 'd'.repeat(40);
   const tree = '4'.repeat(40);
   const checker = 'f'.repeat(40);
-  const api = replay(r => {
+  return replay(r => {
     r[`${root}/git/ref/heads/main`].object.sha = tip;
     r[`${root}/git/commits/${tip}`] = { sha: tip, tree: { sha: tree } };
     r[`${root}/git/trees/${tree}?recursive=1`] = {
-      sha: tree, truncated: false, tree: [{ path: 'delivery/check.mjs', type: 'blob', mode: '100644', sha: checker }],
+      sha: tree, truncated: false, tree: [
+        { path: workflow, type: 'blob', mode: '100644', sha: workflowBlob },
+        { path: 'delivery/check.mjs', type: 'blob', mode: '100644', sha: checker },
+      ],
     };
     r[log] = r[log].replace('e'.repeat(40), checker).replace(/Delivery default tip=\w+/, `Delivery default tip=${tip}`);
   });
-  assert.match(verifyVerdict('42', api), /^Verified Delivery route/);
+}
+
+test('verifies the checker from a default tip different from the PR base', () => {
+  const baseTree = fixture[`${root}/git/trees/${'2'.repeat(40)}?recursive=1`].tree;
+  assert.match(verifyVerdict('42', replayWithDifferentDefaultTip(baseTree.find(entry => entry.path === workflow).sha)),
+    /^Verified Delivery route/);
+});
+
+test('refuses when the base, head and test merge workflow differs from the default tip', () => {
+  assert.throws(() => verifyVerdict('42', replayWithDifferentDefaultTip('f'.repeat(40))),
+    /workflow blob differs from the default tip/);
 });
 
 test('refuses when the default tip advances during verification', () => {

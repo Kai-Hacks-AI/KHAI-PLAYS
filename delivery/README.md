@@ -11,10 +11,10 @@ The [units registry](units.json) defines the Solution collections and the depth 
 | Registration or withdrawal | `commission/<commission>` → default branch | One registration file |
 | Casting | `workshop/<area>/<scope>/<change>` → registered Rehearsal | One registered unit |
 | Hotfix Casting | `hotfix/<area>/<change>` → registered Rehearsal | One registered unit already present on the Rehearsal. Opening follows. |
-| Sync | `workshop/<area>/<scope>/sync-<sha7>` → registered Rehearsal | Takes the current default tip. The rules below govern the merge. |
+| Sync | `workshop/<area>/<scope>/sync-<sha7>` → registered Rehearsal | Takes only the current default tip. The rules below govern the merge. |
 | Closing Casting | `workshop/<area>/<scope>/close` → registered Rehearsal | Adds only the commission's spent mark |
 | Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered unit and its own spent mark |
-| Rigging | This repository's `rigging/<topic>` → default branch | Delivery only |
+| Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` |
 | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
 | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
 
@@ -22,20 +22,22 @@ Branch segments use lowercase letters and digits separated by single hyphens. Th
 
 ## Commission registrations
 
-Land `delivery/commissions/<commission>.json` through a same-repository registration PR with independent Owner approval. The file holds `rehearsal`, `unit` and the numeric commissioning `issue`. The Rehearsal must be absent or point at the current default tip when registered. Establish it at the tip before Casting. Both names are permanent. Manifest registrations use `manifest` in place of `unit`. Manifest delivery is scheduled for R2.
+Land `delivery/commissions/<commission>.json` through a same-repository registration PR with independent Owner approval. The `commission/<commission>` branch must name the file it adds or modifies. Only `commission/*` PRs may create or withdraw registrations under `delivery/commissions/**`. The file holds `rehearsal`, `unit` and the numeric commissioning `issue`. The Rehearsal must be absent or point at the current default tip when registered. Establish it at the tip before Casting. Both names are permanent. Manifest registrations are refused until R2.
 
-The checker verifies each Casting and the Rehearsal's total change against the registration. Deliver the agreed work through Casting, then add only `"spent": true` to the Rehearsal's own registration in a separately approved Closing Casting. Preserve every existing byte when inserting the mark. The closed Rehearsal accepts only a pure Sync before Opening. Opening carries the mark to the default branch and consumes the registration. To abandon a live commission, use its registration route to add only `"withdrawn": true`. Continue under new commission and Rehearsal names.
+The checker verifies each Casting and the Rehearsal's total change against the registration. Deliver the agreed work through Casting. The spent mark travels into the Rehearsal only in a separately approved Closing Casting from a `workshop/<area>/<scope>/close` branch. Choose the Closing Workshop's area and scope freely. Add only `"spent": true` to the Rehearsal's own registration and preserve every existing byte when inserting it. The closed Rehearsal accepts only a pure Sync before Opening. Opening carries the mark to the default branch and consumes the registration. To abandon a live commission, use its registration route to add only `"withdrawn": true`. Continue under new commission and Rehearsal names.
 
 **Existing OPERA route.** OPERA is a package, with canonical source under `playmaking/opera/`. While that folder is outside `units.json`, use a working branch into `repertoire/playmaking.opera/<commission>`, then open from that collector. Old-form routes apply only to folders outside the registry. Finish old OPERA collectors before step B registers the package's units.
 
 A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
 
-**Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+**Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+
+Change the registry structure in two steps.
 
 1. Land a Rigging PR that updates `check.mjs` to accept the current and proposed registry structures.
 2. Land a second Rigging PR with the new `units.json`.
 
-**Sync.** Start a Workshop at the Rehearsal tip and merge the current default tip. Name the last segment `sync-<sha7>` using the incoming commit. The Workshop head must have the Rehearsal tip as its first parent and the default tip as its second parent. Before closing, changes outside the unit must equal the default tip. Review any work or resolutions inside the unit. Use a merge commit to land Sync.
+**Sync.** The default branch enters a Rehearsal only through a Sync, and a Sync takes only the current default tip. In Casting, Closing Casting and Hotfix Casting, the PR head and base must have the same merge base with the default tip. To Sync, start a Workshop at the Rehearsal tip and merge the current default tip. Name the last segment `sync-<sha7>` using the incoming commit. The Workshop head must have the Rehearsal tip as its first parent and the default tip as its second parent. Before closing, changes outside the unit must equal the default tip. Review any work or resolutions inside the unit. Use a merge commit to land Sync.
 
 After closing, compare each path with its version at the merge base. Take any one-sided change, keep a change both sides made identically, and refuse divergent changes. Absence is a version, and the spent mark stays byte-identical. If a conflict needs new work, withdraw the commission and cast the resolved work under a new registration.
 

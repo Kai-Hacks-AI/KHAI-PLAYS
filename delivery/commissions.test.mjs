@@ -60,6 +60,8 @@ function fixture(t, units = registry) {
     return git(['commit-tree', sha, ...parents.flatMap(parent => ['-p', parent]), '-m', 'fixture']);
   }
   const ref = (branch, sha) => git(['update-ref', `refs/remotes/origin/${branch}`, sha]);
+  const advise = (branch, head) => spawnSync(process.execPath, [checker, '--advise', 'origin', `refs/heads/${branch}`, head],
+    { cwd, env, encoding: 'utf8' });
   const start = tree(original);
   ref('main', start);
   const eventPath = join(cwd, '.git', 'event.json');
@@ -84,7 +86,7 @@ function fixture(t, units = registry) {
   const register = (id, expected, patch, options) => cast(id, expected, patch, { from: 'commission/c2', to: 'main', ...options });
   const open = (id, expected, patch, options) => cast(id, expected, { [a]: 'approved', [c1]: spent, ...patch },
     { from: r1, to: 'main', ...options });
-  return { tree, ref, git, start, verdict, cast, register, open };
+  return { tree, ref, git, start, verdict, cast, register, open, advise };
 }
 
 test('G1–G8, G11–G13, G15–G18, G20–G23 and N1 validate creation and immutable scope', t => {
@@ -120,6 +122,14 @@ test('G1–G8, G11–G13, G15–G18, G20–G23 and N1 validate creation and immu
   create('G23', {}, false, { fork: true });
   create('N1 both', { manifest: 'delivery/transitions/m.json' });
   create('N1 neither', { unit: undefined });
+  const manifest = 'delivery/transitions/m.json';
+  const files = { ...original, [manifest]: '{}' };
+  const tip = f.tree(files, f.start);
+  f.ref('main', tip);
+  const refused = f.verdict('N1c manifest exists on the default tip', false, {
+    base: tip, from: 'commission/c2', to: 'main', files: { ...files, [c2]: json({ rehearsal: r2, manifest, issue: 2 }) },
+  });
+  assert.match(refused.stderr, /Manifest registrations come with R2/);
 });
 
 test('G9–G10, G19 and N6–N7 enforce eligible units and Rehearsal creation', t => {
@@ -223,6 +233,22 @@ test('C1–C25, H1–H6 and N5 enforce Casting against the trusted scope', t => 
   }
 });
 
+test('A-3 only a Sync can bring default branch history into a Rehearsal', t => {
+  const f = fixture(t);
+  const rehearsal = f.tree({ ...original, [a]: 'rehearsed' }, f.start);
+  const files = { ...original, [a]: 'workshop change' };
+  for (const [label, path] of [['another unit', b], ['the registered unit', a]]) {
+    const tip = f.tree({ ...original, [path]: 'default change' }, f.start);
+    f.ref('main', tip);
+    f.git(['checkout', '--quiet', '--detach', rehearsal]);
+    f.git(['merge', '--quiet', '-s', 'ours', 'origin/main', '-m', 'fixture']);
+    const workshop = f.tree(files, f.git(['rev-parse', 'HEAD']));
+    const refused = f.verdict(label, false, { base: rehearsal, head: workshop });
+    assert.match(refused.stderr, /hidden merge of the default branch; use a Sync/i);
+    f.verdict(`honest Casting with changes to ${label} on the default tip`, 'Casting', { base: rehearsal, files });
+  }
+});
+
 test('S1–S13 and E6, E12–E19 enforce the two Sync rules', t => {
   const f = fixture(t);
   const removed = 'plays/a/removed.md';
@@ -306,6 +332,15 @@ test('O1–O13, E1–E5, E7–E11 and N2 enforce Closing, Opening and consumptio
     { [a]: 'approved', [c1]: spent, ...patch }, { base: work.merge, from: close, ...options });
   const closed = closing('E1', 'Closing Casting');
   assert.match(closed.stdout, /commission=c1 /);
+  const advanced = f.tree({ ...original, [a]: 'approved', 'plays/a/second.md': 'second Casting' }, work.merge);
+  for (const tip of [work.merge, advanced]) {
+    f.ref(r1, tip);
+    const advice = f.advise(close, closed.head);
+    assert.ifError(advice.error);
+    assert.equal(advice.status, 0, advice.stderr);
+    assert.equal(advice.stderr, '');
+    assert.match(advice.stdout, /\(Closing Casting\)/);
+  }
   for (const [path, value] of [[a, 'extra'], [p, 'outside']]) closing('E2', false, { [path]: value });
   closing('E3', false, { [c1]: live, [c2]: json({ ...two, spent: true }) });
   for (const [key, value] of Object.entries({ unit: two.unit, rehearsal: r2, issue: 9, extra: 1 })) {
@@ -373,6 +408,17 @@ test('O1–O13, E1–E5, E7–E11 and N2 enforce Closing, Opening and consumptio
   assert.match(compatible.verdict('O11', false, { base: goneTip, from: r1, to: 'main',
     files: { ...gone, [c1]: json({ ...one, unit: 'playmaking/architecture', spent: true }) },
   }).stderr, /Withdraw the commission/);
+});
+
+test('A-6 Closing Casting advises syncing when the Rehearsal predates registration', t => {
+  const f = fixture(t);
+  const before = f.tree({ ...original, [c1]: null });
+  const tip = f.tree(original, before);
+  f.ref('main', tip);
+  const work = f.cast('Casting before registration is synced', 'Casting', { [a]: 'approved', [c1]: null }, { base: before });
+  const closed = f.cast('Closing before registration is synced', false, { [a]: 'approved', [c1]: spent },
+    { base: work.merge, from: close });
+  assert.match(closed.stderr, /A Sync must bring the registration in first/);
 });
 
 test('W1–W8 and N3–N4 enforce withdrawal and permanent registration history', t => {
