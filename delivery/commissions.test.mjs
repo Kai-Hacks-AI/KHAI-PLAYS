@@ -1,8 +1,9 @@
 ﻿import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
@@ -88,7 +89,7 @@ function fixture(t, units = registry, defaultBranch = 'main') {
   const register = (id, expected, patch, options) => cast(id, expected, patch, { from: 'commission/c2', to: defaultBranch, ...options });
   const open = (id, expected, patch, options) => cast(id, expected, { [a]: 'approved', [c1]: spent, ...patch },
     { from: r1, to: defaultBranch, ...options });
-  return { tree, ref, git, start, verdict, cast, register, open, advise };
+  return { tree, ref, git, start, verdict, cast, register, open, advise, cwd };
 }
 
 test('G1–G8, G11–G13, G15–G18, G20–G23 and N1 validate creation and immutable scope', t => {
@@ -131,7 +132,7 @@ test('G1–G8, G11–G13, G15–G18, G20–G23 and N1 validate creation and immu
   const refused = f.verdict('N1c manifest exists on the default tip', false, {
     base: tip, from: 'commission/c2', to: 'main', files: { ...files, [c2]: json({ rehearsal: r2, manifest, issue: 2 }) },
   });
-  assert.match(refused.stderr, /Manifest registrations come with R2/);
+  assert.match(refused.stderr, /Invalid manifest identity/);
 });
 
 test('G9–G10, G19 and N6–N7 enforce eligible units and Rehearsal creation', t => {
@@ -593,4 +594,414 @@ test('X13 advice asks for the Rehearsal when it is not fetched and holds a merge
   const fetched = f.advise(w1, head);
   assert.equal(fetched.status, 0, fetched.stderr);
   assert.match(fetched.stdout, /→ rehearsal\/x\/one \(Casting\)/);
+});
+
+function manifestFixture(t) {
+  const f = fixture(t, 'live');
+  const from = 'plays/a/work.md';
+  const evidence = 'plays/a/rehearsals/notes.md';
+  const raw = 'plays/a/raw/run.txt';
+  const digest = 'plays/a/raw-sha256.txt';
+  const consumer = 'plays/b/reference.md';
+  const destination = 'playmaking/opera/evaluation/arrived';
+  const to = `${destination}/work.md`;
+  const targetEvidence = `${destination}/rehearsals/notes.md`;
+  const targetRaw = `${destination}/raw/run.txt`;
+  const targetDigest = `${destination}/raw-sha256.txt`;
+  const path = `delivery/relocations/${destination}/move.json`;
+  const reversePath = 'delivery/relocations/plays/a/undo.json';
+  const source = {
+    [from]: 'link old://doc', [evidence]: 'old://notes', [raw]: 'raw bytes',
+    [digest]: `${createHash('sha256').update('raw bytes').digest('hex')}  raw/run.txt\n`,
+    [consumer]: 'reference', 'delivery/units.json': readFileSync(new URL('./units.json', import.meta.url), 'utf8'),
+  };
+  const baseline = f.tree(source);
+  const manifest = {
+    kind: 'relocation', commission: 'move', baseline,
+    moves: [{ from, to }, { from: evidence, to: targetEvidence }, { from: raw, to: targetRaw },
+      { from: digest, to: targetDigest }],
+    edits: [{ from, prefixes: [['old://', 'middle://'], ['middle://', 'new://']] }],
+    consumers: [consumer],
+  };
+  const authorization = { rehearsal: r1, manifest: path, issue: 1 };
+  const landed = { ...source, [path]: json(manifest) };
+  const landedTip = f.tree(landed, baseline);
+  const registered = { ...landed, [c1]: json(authorization) };
+  const registeredTip = f.tree(registered, landedTip);
+  const patch = {
+    [from]: null, [evidence]: null, [raw]: null, [digest]: null,
+    [to]: 'link new://doc', [targetEvidence]: source[evidence], [targetRaw]: source[raw], [targetDigest]: source[digest],
+  };
+  const work = { ...registered, ...patch };
+  const castTip = f.tree(work, registeredTip);
+  const closed = { ...work, [c1]: json({ ...authorization, spent: true }) };
+  const closedTip = f.tree(closed, castTip);
+  const consumed = f.tree(closed, registeredTip);
+  const reverse = {
+    kind: 'reverse', commission: 'undo', reverses: path, baseline: consumed,
+    moves: manifest.moves.map(({ from, to }) => ({ from: to, to: from })),
+    edits: [{ from: to, prefixes: [['new://', 'middle://'], ['middle://', 'old://']] }],
+    consumers: [],
+  };
+  const reversedLanded = { ...closed, [reversePath]: json(reverse) };
+  const reversedTip = f.tree(reversedLanded, consumed);
+  const reverseRegistration = { rehearsal: r2, manifest: reversePath, issue: 2 };
+  const reverseReady = { ...reversedLanded, [c2]: json(reverseRegistration) };
+  const reverseReadyTip = f.tree(reverseReady, reversedTip);
+  const restored = {
+    ...reverseReady, ...source, [to]: null, [targetEvidence]: null, [targetRaw]: null, [targetDigest]: null,
+  };
+
+  function rig(id, expected, files, base = baseline) {
+    f.ref('main', base);
+    return f.verdict(id, expected, { base, from: 'rigging/manifests', to: 'main', files });
+  }
+  function land(id, expected, data, { base = baseline, files = source, target = path } = {}) {
+    return rig(id, expected, { ...files, [target]: json(data) }, base);
+  }
+  function register(id, expected, record = authorization, { base = landedTip, files = landed, slot = 1 } = {}) {
+    f.ref('main', base);
+    return f.verdict(id, expected, {
+      base, from: `commission/c${slot}`, to: 'main', files: { ...files, [slot === 1 ? c1 : c2]: json(record) },
+    });
+  }
+  function gate(id, expected, options = {}) {
+    const { tip = registeredTip, base = registeredTip, files = work, ...route } = options;
+    f.ref('main', tip);
+    return f.verdict(id, expected, { base, files, ...route });
+  }
+  function sync(id, expected, files, incoming, { base = castTip, before = work, alter = {} } = {}) {
+    const tip = f.tree(files, registeredTip);
+    const head = f.tree({ ...before, ...Object.fromEntries(incoming.map(path => [path, files[path]])), ...alter }, base, tip);
+    return gate(id, expected, { tip, base, head, from: `workshop/x/y/sync-${tip.slice(0, 7)}` });
+  }
+  return {
+    ...f, from, evidence, raw, digest, consumer, destination, to, targetEvidence, targetDigest, path, reversePath,
+    source, baseline, manifest, authorization, landed, landedTip, registered, registeredTip, patch, work, castTip, closed,
+    closedTip, consumed, reverse, reversedLanded, reversedTip, reverseRegistration, reverseReady, reverseReadyTip, restored,
+    rig, land, register, gate, sync,
+  };
+}
+
+async function cases(t, entries) {
+  for (const [id, check] of Object.entries(entries)) {
+    await t.test(id, () => check(id));
+  }
+}
+
+const freshRecord = (f, manifest = f.path) => ({ rehearsal: r2, manifest, issue: 2 });
+const stale = result => assert.match(result.stderr, /stale baseline/);
+const otherManifest = 'delivery/transitions/extra.json';
+
+test('R2 relocation landing and registration', async t => {
+  const f = manifestFixture(t);
+  const { source, manifest, path, landed, landedTip } = f;
+  const badMove = (id, to, target = path) => f.land(id, false, {
+    ...manifest, moves: [{ from: f.from, to }], edits: [],
+  }, { target });
+  const forward = (id, expected, files, data = manifest) => {
+    const tip = f.tree(files, f.baseline);
+    return f.land(id, expected, data, { base: tip, files });
+  };
+  await cases(t, {
+    RL1a: id => f.land(id, 'Rigging', manifest),
+    RL1b: id => f.rig(id, false, { ...landed, [otherManifest]: '{}' }),
+    RL1c: id => f.rig(id, false, { ...landed, 'delivery/extra.md': 'extra' }),
+    RL1d: id => f.rig(id, false, { ...landed, ...f.patch }),
+    RL2a: id => f.register(id, 'Registration'),
+    RL2b: id => f.register(id, false, f.authorization, { base: f.baseline, files: source }),
+    RL2c: id => f.register(id, false, { ...f.authorization, manifest: 'delivery/rogue.json' }),
+    RL3a: id => f.rig(id, false, { ...landed, [path]: json({ ...manifest, consumers: [] }) }, landedTip),
+    RL3b: id => f.rig(id, false, source, landedTip),
+    RL10a: id => f.land(id, false, { ...manifest, edits: [{ ...manifest.edits[0], from: f.evidence }] }),
+    RL10b: id => f.land(id, false, { ...manifest, edits: [{ ...manifest.edits[0], from: f.raw }] }),
+    RL10c: id => badMove(id, 'playmaking/opera/evaluation/pitch-to-tune/work.md',
+      'delivery/relocations/playmaking/opera/evaluation/pitch-to-tune/move.json'),
+    RL10d: id => badMove(id, 'plays/b/rehearsals/x.md', 'delivery/relocations/plays/b/move.json'),
+    RL11a: id => stale(forward(id, false, { ...source, [f.to]: 'already exists' })),
+    RL11b: id => stale(forward(id, false, { ...source, [f.from]: null })),
+    RV11: id => {
+      const files = { ...source, [f.from]: 'old:// and new://' };
+      const baseline = f.tree(files, f.baseline);
+      assert.match(f.land(id, false, { ...manifest, baseline }, { files, base: baseline }).stderr, /invertible/);
+    },
+    N8e: id => f.register(id, false, { ...f.authorization, unit: f.destination, manifest: undefined }),
+    'Q7 consumer edits': id => f.land(id, false, { ...manifest, edits: [{ ...manifest.edits[0], from: f.consumer }] }),
+    'Q7 baseline history': id => f.land(id, false, { ...manifest, baseline: f.tree(source, f.start) }),
+    'Schema duplicate keys': id => f.rig(id, false, { ...source, [path]: json(manifest).replace('"kind":', '"kind":"relocation","kind":') }),
+    'Schema duplicate targets': id => f.land(id, false, { ...manifest, moves: [...manifest.moves, manifest.moves[0]] }),
+    'Schema unsafe path': id => f.land(id, false, { ...manifest, consumers: ['plays/../README.md'] }),
+  });
+});
+
+test('R2 relocation Casting, Sync and Opening', async t => {
+  const f = manifestFixture(t);
+  const { work, registered, registeredTip, closed, closedTip, source, path, authorization } = f;
+  const cast = (id, expected, changes = {}) => f.gate(id, expected, { files: { ...work, ...changes } });
+  const newer = patch => f.tree({ ...registered, ...patch }, registeredTip);
+  const open = (id, expected, options = {}) => f.gate(id, expected, {
+    to: 'main', from: r1, files: closed, head: closedTip, ...options,
+  });
+  const closeCast = (id, expected, base = f.castTip, files = closed) => f.gate(id, expected, { from: close, base, files });
+  const added = 'patterns/extra/work.md';
+  const extra = { [added]: 'unrelated' };
+  const unitRecord = { rehearsal: r1, unit: 'plays/a', issue: 1 };
+
+  await cases(t, {
+    RL5: id => cast(id, 'Casting'),
+    RL6a: id => cast(id, false, { [f.targetDigest]: 'bad digest' }),
+    RL6b: id => cast(id, false, { [f.targetEvidence]: 'modified evidence' }),
+    RL6c: id => cast(id, false, { [f.to]: source[f.from] }),
+    RL6d: id => cast(id, false, { [f.to]: 'link new://doc plus more' }),
+    RL7a: id => cast(id, false, { [`${f.destination}/extra.md`]: 'extra' }),
+    RL7b: id => cast(id, false, { [f.consumer]: 'changed' }),
+    RL7c: id => cast(id, false, { [f.from]: source[f.from] }),
+    RL7d: id => cast(id, false, { [f.to]: null, [`${f.destination}/alternate.md`]: work[f.to] }),
+    RL8: id => f.gate(id, false, { files: { ...registered, [f.from]: null, [f.to]: work[f.to] } }),
+    RL9: id => cast(id, false, { [f.to]: { mode: '100755', text: work[f.to] } }),
+    RL12: id => {
+      const bad = `${'0'.repeat(64)}  raw/run.txt\n`;
+      const start = { ...source, [f.digest]: bad };
+      const baseline = f.tree(start);
+      const files = { ...start, [path]: json({ ...f.manifest, baseline }), [c1]: json(authorization) };
+      const tip = f.tree(files, baseline);
+      const result = f.gate(id, false, { tip, base: tip, files: { ...files, ...f.patch, [f.targetDigest]: bad } });
+      assert.match(result.stderr, /Digest mismatch/);
+    },
+    RL13a: id => stale(f.gate(id, false, { tip: newer({ [f.evidence]: 'changed' }) })),
+    RL13b: id => stale(f.gate(id, false, { tip: newer({ [f.from]: 'changed' }) })),
+    RL13c: id => stale(f.gate(id, false, { tip: newer({ [f.consumer]: 'changed' }) })),
+    RL13d: id => f.gate(id, 'Casting', { tip: newer(extra) }),
+    RL14a: id => f.sync(id, 'Sync', { ...registered, ...extra }, [added]),
+    RL14b: id => stale(f.sync(id, false, { ...registered, [f.from]: 'changed' }, [f.from])),
+    RL14c: id => stale(f.sync(id, false, { ...registered, [f.consumer]: 'changed' }, [f.consumer])),
+    RL14d: id => f.sync(id, false, { ...registered, ...extra }, [added], { alter: { [added]: 'different' } }),
+    RL15a: id => closeCast(id, 'Closing Casting'),
+    RL15b: id => open(id, 'Opening'),
+    RL15c: id => open(id, false, { head: f.castTip }),
+    RL15d: id => open(id, false, { head: f.tree({ ...closed, ...extra }, closedTip) }),
+    RL15e: id => {
+      const tip = newer({ [f.consumer]: 'changed' });
+      stale(open(id, false, { tip, base: tip }));
+    },
+    RL16a: id => f.gate(id, false, { tip: f.consumed, base: f.consumed, files: closed }),
+    RL16b: id => f.register(id, false, freshRecord(f), { base: f.consumed, files: closed, slot: 2 }),
+    RL18a: id => f.gate(id, false, { tip: f.landedTip, base: f.landedTip, files: { ...f.landed, ...f.patch } }),
+    RL18b: id => {
+      const files = { ...registered, [c1]: json(unitRecord) };
+      const tip = f.tree(files, f.landedTip);
+      f.gate(id, false, { tip, base: tip, files: { ...files, ...f.patch } });
+    },
+    RL18c: id => {
+      const files = { ...registered, [path]: null };
+      const tip = f.tree(files, f.baseline);
+      f.gate(id, false, { tip, base: tip, files: work });
+    },
+    RL18d: id => cast(id, false, { [f.to]: null, 'plays/b/work.md': work[f.to] }),
+    RL18e: id => f.rig(id, false, { ...registered, ...f.patch }, registeredTip),
+    'Closed manifest Sync': id => f.sync(id, 'Sync', { ...registered, ...extra }, [added], { base: closedTip, before: closed }),
+    'Sync cannot carry the initial Casting': id => f.sync(id, false, { ...registered, ...extra }, [added], { base: registeredTip }),
+    'Sync before Casting can bring the tip': id => f.sync(id, 'Sync', { ...registered, ...extra }, [added],
+      { base: registeredTip, before: registered }),
+  });
+});
+
+test('R2 reverse manifests and global consumption', async t => {
+  const f = manifestFixture(t);
+  const { reverse, reversePath, consumed, closed, reversedLanded, reversedTip, restored, reverseReadyTip } = f;
+  const land = (id, expected, data = reverse, options = {}) => f.land(id, expected, data, {
+    base: consumed, files: closed, target: reversePath, ...options,
+  });
+  const registerSecond = (id, expected, base, files, manifest = f.path) =>
+    f.register(id, expected, freshRecord(f, manifest), { base, files, slot: 2 });
+  const castReverse = (id, expected, files = restored) =>
+    f.gate(id, expected, { base: reverseReadyTip, tip: reverseReadyTip, to: r2, files });
+
+  await cases(t, {
+    RV1: id => {
+      land(id, 'Rigging');
+      registerSecond(id, 'Registration', reversedTip, reversedLanded, reversePath);
+      castReverse(id, 'Casting');
+    },
+    RV2: id => land(id, false, { ...reverse, moves: [...reverse.moves, { from: f.consumer, to: 'plays/a/extra.md' }] }),
+    RV3: id => land(id, false, { ...reverse, moves: reverse.moves.slice(0, -1) }),
+    RV4: id => land(id, false, { ...reverse, edits: [...reverse.edits, { ...reverse.edits[0], from: f.targetDigest }] }),
+    RV5: id => land(id, false, { ...reverse, edits: [{ from: f.to, prefixes: [['new://', 'old://']] }] }),
+    RV6: id => land(id, false, { ...reverse, edits: [...reverse.edits, { ...reverse.edits[0], from: f.targetEvidence }] }),
+    RV7: id => {
+      const files = { ...closed, [f.to]: 'changed after move' };
+      const tip = f.tree(files, consumed);
+      stale(land(id, false, { ...reverse, baseline: tip }, { base: tip, files }));
+    },
+    RV8: id => castReverse(id, false, { ...restored, [f.from]: { mode: '100755', text: restored[f.from] } }),
+    RV9: id => land(id, false, { ...reverse, baseline: f.castTip }, { base: f.castTip, files: f.work }),
+    RV10: id => land(id, false, { ...reverse, commission: 'undo-again' }, {
+      base: reversedTip, files: reversedLanded, target: 'delivery/relocations/plays/a/undo-again.json',
+    }),
+    RL17a: id => castReverse(id, 'Casting'),
+    RL17b: id => castReverse(id, false, { ...restored, [f.evidence]: 'edited historical evidence' }),
+    MC1: id => registerSecond(id, false, f.registeredTip, f.registered),
+    MC2: id => registerSecond(id, false, consumed, closed),
+    MC3: id => {
+      const files = { ...restored, [c2]: json({ ...f.reverseRegistration, spent: true }) };
+      const tip = f.tree(files, reverseReadyTip);
+      f.ref('main', tip);
+      f.verdict(id, false, {
+        base: tip, from: 'commission/c3', to: 'main', files: {
+          ...files, 'delivery/commissions/c3.json': json({ rehearsal: 'rehearsal/x/three', manifest: f.path, issue: 3 }),
+        },
+      });
+    },
+    MC4: id => f.gate(id, false, { tip: reversedTip, base: reversedTip, to: r2, files: { ...restored, [c2]: null } }),
+    MC5: id => {
+      const files = { ...f.registered, [c2]: json(freshRecord(f)) };
+      const tip = f.tree(files, f.registeredTip);
+      const result = f.gate(id, false, { tip, base: tip, files: { ...files, ...f.patch } });
+      assert.match(result.stderr, /one live registration/);
+      f.sync(id, false, files, [c2]);
+      f.gate(id, false, { tip, base: tip, from: r1, to: 'main', head: f.closedTip });
+    },
+    MC6: id => {
+      const files = { ...f.registered, [c1]: json({ ...f.authorization, withdrawn: true }) };
+      registerSecond(id, 'Registration', f.tree(files, f.registeredTip), files);
+    },
+  });
+});
+
+test('R2 evaluation names', async t => {
+  const f = manifestFixture(t);
+  const { destination, closed, consumed, manifest, landed } = f;
+  const record = unit => ({ rehearsal: r2, unit, issue: 2 });
+  const register = (id, expected, unit) => f.register(id, expected, record(unit), { base: consumed, files: closed, slot: 2 });
+  const addition = (id, expected, unit) => {
+    const files = { ...closed, [c2]: json(record(unit)) };
+    const tip = f.tree(files, consumed);
+    f.gate(id, expected, { tip, base: tip, to: r2, files: { ...files, [`${unit}/addition.md`]: 'addition' } });
+  };
+  await cases(t, {
+    N8a: id => register(id, false, destination),
+    N8b: id => addition(id, false, destination),
+    N8c: id => register(id, 'Registration', study),
+    N8d: id => addition(id, 'Casting', study),
+    'N8 new manifest for reserved destination': id => f.land(id, 'Rigging', { ...manifest, commission: 'retry' }, {
+      base: f.landedTip, files: landed, target: `delivery/relocations/${destination}/retry.json`,
+    }),
+    'N8 new manifest after reversal': id => {
+      const files = { ...f.restored, [c2]: json({ ...f.reverseRegistration, spent: true }) };
+      const baseline = f.tree(files, f.reverseReadyTip);
+      f.land(id, 'Rigging', { ...manifest, commission: 'again', baseline }, {
+        base: baseline, files, target: `delivery/relocations/${destination}/again.json`,
+      });
+    },
+  });
+});
+
+test('R2 transitions', async t => {
+  const f = manifestFixture(t);
+  const skills = ['one', 'two', 'three'].map(slug => `playmaking/opera/skills/${slug}`);
+  const asset = 'playmaking/opera/shared/sourcebook';
+  const skillFiles = skills.map(unit => `${unit}/references.md`);
+  const index = 'playmaking/opera/skills/README.md';
+  const paths = [...skillFiles, index, `${asset}/source.md`];
+  const protectedPaths = ['plays/a/rehearsals/notes.md', 'playmaking/opera/material/plan.md',
+    'playmaking/opera/evaluation/pitch-to-tune/addition.md'];
+  const source = { [protectedPaths[0]]: 'frozen', [protectedPaths[1]]: 'frozen',
+    ...Object.fromEntries(paths.slice(0, -1).map(path => [path, 'old'])) };
+  const path = 'delivery/transitions/consolidate.json';
+  const reversePath = 'delivery/transitions/rollback.json';
+  const baseline = f.tree(source);
+  const hash = value => value === undefined ? null : f.git(['hash-object', '-w', '--stdin'], value);
+  const old = hash('old');
+  const next = hash('new');
+  const manifest = {
+    kind: 'transition', commission: 'consolidate', baseline, units: [...skills, asset],
+    changes: paths.map(file => ({ path: file, before: source[file] ? old : null, after: next })),
+  };
+  const registered = { ...source, [path]: json(manifest), [c1]: json({ rehearsal: r1, manifest: path, issue: 1 }) };
+  const tip = f.tree(registered, baseline);
+  const work = { ...registered, ...Object.fromEntries(paths.map(path => [path, 'new'])) };
+  const castTip = f.tree(work, tip);
+  const closed = { ...work, [c1]: json({ rehearsal: r1, manifest: path, issue: 1, spent: true }) };
+  const closedTip = f.tree(closed, castTip);
+  const consumed = f.tree(closed, tip);
+  const reverse = { ...manifest, commission: 'rollback', reverses: path, baseline: consumed,
+    changes: manifest.changes.map(({ path, before, after }) => ({ path, before: after, after: before })) };
+  const reversedLanded = { ...closed, [reversePath]: json(reverse) };
+  const reversedTip = f.tree(reversedLanded, consumed);
+  const reverseRecord = { rehearsal: r2, manifest: reversePath, issue: 2 };
+  const reverseReady = { ...reversedLanded, [c2]: json(reverseRecord) };
+  const reverseReadyTip = f.tree(reverseReady, reversedTip);
+  const restored = { ...reverseReady, ...Object.fromEntries(paths.map(file => [file, source[file] ?? null])) };
+
+  const cast = (id, expected, files = work, current = tip) => f.gate(id, expected, { base: tip, tip: current, files });
+  const land = (id, expected, data = manifest) => f.land(id, expected, data, { base: baseline, files: source, target: path });
+  const open = (id, expected, head = closedTip) => f.gate(id, expected, { base: tip, tip, from: r1, to: 'main', head });
+  const protectedTransition = (id, file, unit) => land(id, false, {
+    ...manifest, units: unit ? [...manifest.units, unit] : manifest.units,
+    changes: [...manifest.changes, { path: file, before: hash(source[file]), after: next }],
+  });
+  await cases(t, {
+    TR1: id => land(id, 'Rigging'),
+    TR2: id => cast(id, 'Casting'),
+    TR3a: id => cast(id, false, { ...work, [paths[0]]: 'new!' }),
+    TR3b: id => cast(id, false, { ...work, [`${asset}/extra.md`]: 'extra' }),
+    TR3c: id => cast(id, false, { ...work, [paths[1]]: source[paths[1]] }),
+    TR4a: id => stale(cast(id, false, work, f.tree({ ...registered, [paths[0]]: 'changed' }, tip))),
+    TR4b: id => cast(id, 'Casting', work, f.tree({ ...registered, [b]: 'unrelated' }, tip)),
+    TR5: id => {
+      const files = { ...registered, [c1]: json({ rehearsal: r1, unit: skills[0], issue: 1 }) };
+      const current = f.tree(files, baseline);
+      f.gate(id, false, { tip: current, base: current, files: { ...work, [c1]: files[c1] } });
+    },
+    TR6a: id => f.gate(id, 'Closing Casting', { tip, base: castTip, from: close, files: closed }),
+    TR6b: id => open(id, 'Opening'),
+    TR6c: id => open(id, false, castTip),
+    TR7a: id => f.gate(id, false, { tip: consumed, base: consumed, files: closed }),
+    TR7b: id => f.register(id, false, freshRecord(f, path), { base: consumed, files: closed, slot: 2 }),
+    TR7c: id => {
+      const files = { ...restored, [c2]: json({ ...reverseRecord, spent: true }) };
+      const base = f.tree(files, reverseReadyTip);
+      f.ref('main', base);
+      f.verdict(id, false, { base, from: 'commission/c3', to: 'main', files: {
+        ...files, 'delivery/commissions/c3.json': json({ rehearsal: 'rehearsal/x/three', manifest: path, issue: 3 }),
+      } });
+    },
+    TR8a: id => protectedTransition(id, protectedPaths[0], 'plays/a'),
+    TR8b: id => protectedTransition(id, protectedPaths[1]),
+    TR8c: id => protectedTransition(id, protectedPaths[2], 'playmaking/opera/evaluation/pitch-to-tune'),
+    TR9a: id => land(id, false, { ...manifest, units: [skills[0]], changes: [manifest.changes[0]] }),
+    TR9b: id => land(id, false, { ...manifest, changes: [...manifest.changes,
+      { path: 'delivery/no.md', before: null, after: next }] }),
+    TR10: id => f.gate(id, false, { files: { ...f.work, [f.to]: 'unrelated content change' } }),
+    'Transition reversal': id => {
+      f.land(id, 'Rigging', reverse, { target: reversePath, base: consumed, files: closed });
+      f.register(id, 'Registration', reverseRecord, { base: reversedTip, files: reversedLanded, slot: 2 });
+      f.gate(id, 'Casting', { to: r2, tip: reverseReadyTip, base: reverseReadyTip, files: restored });
+    },
+    'Transition inexact reversal': id => f.land(id, false, { ...reverse, changes: reverse.changes.slice(1) },
+      { target: reversePath, base: consumed, files: closed }),
+    'Transition changed mode': id => cast(id, false, { ...work, [paths[0]]: { mode: '100755', text: 'new' } }),
+  });
+});
+
+test('R2 manifest helper generates, reverses and verifies', t => {
+  const f = manifestFixture(t);
+  const script = fileURLToPath(new URL('./scripts/manifest.mjs', import.meta.url));
+  const run = (status, ...args) => {
+    const result = spawnSync(process.execPath, [script, ...args], { cwd: f.cwd, encoding: 'utf8' });
+    assert.ifError(result.error);
+    assert.equal(result.status, status, result.stderr);
+    return result;
+  };
+  writeFileSync(join(f.cwd, 'moves.json'), json(f.manifest.moves));
+  writeFileSync(join(f.cwd, 'prefixes.json'), json(f.manifest.edits[0].prefixes));
+  const generated = run(0, 'generate', 'move', f.baseline, 'moves.json', 'prefixes.json');
+  assert.deepEqual(JSON.parse(generated.stdout), { ...f.manifest, consumers: [] });
+  const checkoutPath = join(f.cwd, f.path);
+  mkdirSync(dirname(checkoutPath), { recursive: true });
+  writeFileSync(checkoutPath, generated.stdout);
+  run(0, 'verify', f.path, f.baseline);
+  assert.deepEqual(JSON.parse(run(0, 'reverse', f.path, 'undo', f.consumed).stdout), f.reverse);
+  run(0, 'verify', f.path, f.registeredTip, f.castTip);
+  assert.match(run(1, 'verify', f.path, f.registeredTip, f.closedTip).stderr, /diff must exactly match/);
 });
