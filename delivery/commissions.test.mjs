@@ -1,0 +1,471 @@
+﻿import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+
+const source = fileURLToPath(new URL('./check.mjs', import.meta.url));
+const registry = JSON.parse(readFileSync(new URL('./units.json', import.meta.url)));
+const stepB = {
+  collections: { ...registry.collections, playmaking: { opera: { skills: 1, shared: 1, company: 0, evaluation: 1 } } },
+  historicalEvidence: [...registry.historicalEvidence,
+    ...['material', 'foundations', 'architecture'].map(folder => `playmaking/opera/${folder}/**`)],
+};
+const a = 'plays/a/work.md';
+const b = 'plays/b/work.md';
+const p = 'patterns/p/work.md';
+const opera = 'playmaking/opera/skills/example/work.md';
+const study = 'playmaking/opera/evaluation/new-study';
+const r1 = 'rehearsal/x/one';
+const r2 = 'rehearsal/y/two';
+const w1 = 'workshop/unrelated/slugs/edit';
+const close = 'workshop/unrelated/slugs/close';
+const hotfix = 'hotfix/free/repair';
+const c1 = 'delivery/commissions/c1.json';
+const c2 = 'delivery/commissions/c2.json';
+const one = { rehearsal: r1, unit: 'plays/a', issue: 1 };
+const two = { rehearsal: r2, unit: 'plays/b', issue: 2 };
+const json = value => JSON.stringify(value);
+const live = json(one);
+const spent = json({ ...one, spent: true });
+const withdrawn = json({ ...one, withdrawn: true });
+const original = { [a]: 'original', [b]: 'original', [c1]: live };
+
+function fixture(t, units = registry) {
+  const cwd = mkdtempSync(join(tmpdir(), 'delivery-commission-'));
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  const env = { ...process.env, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'test@example.invalid',
+    GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'test@example.invalid' };
+  const git = (args, input, index) => execFileSync('git', args, {
+    cwd, env: index ? { ...env, GIT_INDEX_FILE: index } : env, input, encoding: 'utf8',
+  }).trim();
+  git(['init', '-q']);
+  const checker = join(cwd, '.git', 'check.mjs');
+  copyFileSync(source, checker);
+  writeFileSync(join(cwd, '.git', 'units.json'), json(units));
+  const blobs = new Map();
+  const fixtureIndex = join(cwd, '.git', 'fixture-index');
+  function tree(files, ...parents) {
+    git(['read-tree', '--empty'], undefined, fixtureIndex);
+    const entries = Object.entries(files).flatMap(([path, value]) => {
+      if (value === null) return [];
+      const { mode = '100644', text = value, oid } = typeof value === 'string' ? { text: value } : value;
+      if (!oid && !blobs.has(text)) blobs.set(text, git(['hash-object', '-w', '--stdin'], text));
+      return [`${mode} ${oid ?? blobs.get(text)}\t${path}\0`];
+    });
+    git(['update-index', '-z', '--index-info'], entries.join(''), fixtureIndex);
+    const sha = git(['write-tree'], undefined, fixtureIndex);
+    return git(['commit-tree', sha, ...parents.flatMap(parent => ['-p', parent]), '-m', 'fixture']);
+  }
+  const ref = (branch, sha) => git(['update-ref', `refs/remotes/origin/${branch}`, sha]);
+  const advise = (branch, head) => spawnSync(process.execPath, [checker, '--advise', 'origin', `refs/heads/${branch}`, head],
+    { cwd, env, encoding: 'utf8' });
+  const start = tree(original);
+  ref('main', start);
+  const eventPath = join(cwd, '.git', 'event.json');
+  function verdict(id, expected, { base = start, head, files, from = w1, to = r1, fork = false, merge } = {}) {
+    head ??= tree(files, base);
+    merge ??= git(['commit-tree', `${head}^{tree}`, '-p', base, '-p', head, '-m', 'test merge']);
+    const event = { number: 42, repository: { default_branch: 'main' }, pull_request: {
+      base: { ref: to, sha: base, repo: { id: 1 } },
+      head: { ref: from, sha: head, repo: { id: fork ? 2 : 1 } },
+    } };
+    writeFileSync(eventPath, json(event));
+    const result = spawnSync(process.execPath, [checker], {
+      cwd, env: { ...env, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge }, encoding: 'utf8',
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, expected === false ? 1 : 0, `${id}\n${result.stdout}\n${result.stderr}`);
+    if (expected !== false) assert.ok(result.stdout.includes(`Delivery route passed: ${expected}.`), id);
+    assert.match(result.stdout, /^Delivery commission=/m, id);
+    return { ...result, merge, head };
+  }
+  const cast = (id, expected, patch, options) => verdict(id, expected, { files: { ...original, ...patch }, ...options });
+  const register = (id, expected, patch, options) => cast(id, expected, patch, { from: 'commission/c2', to: 'main', ...options });
+  const open = (id, expected, patch, options) => cast(id, expected, { [a]: 'approved', [c1]: spent, ...patch },
+    { from: r1, to: 'main', ...options });
+  return { tree, ref, git, start, verdict, cast, register, open, advise };
+}
+
+test('G1–G8, G11–G13, G15–G18, G20–G23 and N1 validate creation and immutable scope', t => {
+  const f = fixture(t);
+  const create = (id, patch, expected = false, options) => f.register(id, expected,
+    { [c2]: json({ ...two, ...patch }) }, options);
+  create('G1', {}, 'Registration');
+  create('G2', { unit: 'plays/empty' }, 'Registration');
+  for (const extra of ['delivery/check.mjs', a]) f.register('G3', false, { [c2]: json(two), [extra]: 'other' });
+  for (const key of ['unit', 'rehearsal', 'issue']) f.register('G4', false,
+    { [c1]: json({ ...one, [key]: two[key] }) }, { from: 'commission/c1' });
+  f.register('G5 delete', false, { [c1]: null }, { from: 'commission/c1' });
+  f.register('G5 rename', false, { [c1]: null, [c2]: live });
+  for (const unit of [['plays/a', 'plays/b'], 'plays/a plays/b']) create('G6', { unit });
+  for (const unit of ['plays', 'playmaking/opera/skills', 'plays/a/plot']) create('G7', { unit });
+  create('G8', { unit: 'playmaking/opera' });
+  for (const unit of ['plays/a/', './plays/a', 'plays/../plays/a', 'Plays/a', 'plays/a ']) create('G11', { unit });
+  f.register('G12', false, { [c2]: json(two), 'delivery/commissions/c3.json': json(two) });
+  create('G13', { rehearsal: r1 });
+  for (const rehearsal of ['rehearsal/X/one', 'rehearsal/x/é', 'rehearsal/x/e\u0301']) create('G15', { rehearsal });
+  f.register('G16', false, { 'delivery/commissions/C1.json': json(two) }, { from: 'commission/C1' });
+  create('G17', { rehearsal: 'rehearsal/x' });
+  for (const rehearsal of ['workshop/x', 'main', 'refs/heads/rehearsal/x/two', 'rehearsal/x/*']) create('G18', { rehearsal });
+  f.register('G20', false, { [c2]: json(two).replace('{', '{"unit":"plays/a",') });
+  f.register('G20 escaped duplicate', false, { [c2]: json(two).replace('{', '{"un\\u0069t":"plays/a",') });
+  for (const text of [json({ ...two, issue: undefined }), json({ ...two, extra: true }),
+    json({ ...two, issue: '2' }), '\uFEFF' + json(two), json(two) + '\0', '{']) {
+    f.register('G21', false, { [c2]: text });
+  }
+  for (const mode of ['120000', '160000', '100755']) {
+    f.register('G22', false, { [c2]: { mode, text: json(two), oid: mode === '160000' ? f.start : undefined } });
+  }
+  create('G23', {}, false, { fork: true });
+  create('N1 both', { manifest: 'delivery/transitions/m.json' });
+  create('N1 neither', { unit: undefined });
+  const manifest = 'delivery/transitions/m.json';
+  const files = { ...original, [manifest]: '{}' };
+  const tip = f.tree(files, f.start);
+  f.ref('main', tip);
+  const refused = f.verdict('N1c manifest exists on the default tip', false, {
+    base: tip, from: 'commission/c2', to: 'main', files: { ...files, [c2]: json({ rehearsal: r2, manifest, issue: 2 }) },
+  });
+  assert.match(refused.stderr, /Manifest registrations come with R2/);
+});
+
+test('G9–G10, G19 and N6–N7 enforce eligible units and Rehearsal creation', t => {
+  const f = fixture(t, stepB);
+  const create = (id, unit, verdict) => f.register(id, verdict, { [c2]: json({ ...two, unit }) });
+  create('G9', 'playmaking/opera/evaluation/world-persona-exchange', false);
+  create('G10', study, 'Registration');
+  f.ref(r2, f.tree(original, f.start));
+  create('G19 ahead', study, false);
+  f.ref(r2, f.start);
+  create('G19 equal', study, 'Registration');
+  for (const unit of ['evaluation/world-persona-exchange', 'rehearsals/old',
+    'material/old', 'foundations/old', 'architecture/old']) {
+    create('N7', `playmaking/opera/${unit}`, false);
+  }
+  const first = { ...original, [c2]: json({ ...two, unit: study }), [`${study}/first.md`]: 'first' };
+  const tip = f.tree(first, f.start);
+  f.ref('main', tip);
+  const second = f.verdict('N6 subsequent commission on a new study', 'Registration', {
+    base: tip, files: { ...first, 'delivery/commissions/c3.json': json({ ...two, unit: study, rehearsal: 'rehearsal/y/three' }) },
+    from: 'commission/c3', to: 'main',
+  });
+  f.ref('main', second.merge);
+  f.verdict('N6 append', 'Casting', { base: second.merge, to: 'rehearsal/y/three', files: {
+    ...first, 'delivery/commissions/c3.json': json({ ...two, unit: study, rehearsal: 'rehearsal/y/three' }),
+    [`${study}/second.md`]: 'second',
+  } });
+  f.verdict('N6 edit', false, { base: tip, to: r2, files: { ...first, [`${study}/first.md`]: 'edit' } });
+});
+
+test('C1–C25, H1–H6 and N5 enforce Casting against the trusted scope', t => {
+  const f = fixture(t);
+  const first = f.cast('C1', 'Casting', { [a]: 'cast' });
+  assert.match(first.stdout, /commission=c1 unit=plays\/a manifest=- issue=1/);
+  f.cast('C2', 'Casting', { [a]: 'cast' }, { from: 'workshop/plays/b/edit' });
+  f.cast('C3', false, { [b]: 'wrong' });
+  f.cast('C4', false, { [a]: 'cast', [b]: 'wrong' });
+  f.cast('C5', 'Casting', { [a]: 'next' }, { base: first.merge });
+  const reverted = f.tree(original, first.merge);
+  f.cast('C6', false, { [b]: 'wrong' }, { base: reverted });
+  f.cast('C7', 'Casting', { [a]: 'cast' }, { base: reverted });
+  const advanced = f.tree({ ...original, [a]: 'cast' }, f.start);
+  f.ref('main', advanced);
+  f.cast('C8', false, { [b]: 'wrong' }, { base: first.merge });
+  f.ref('main', f.start);
+  f.cast('C9', false, { [a]: 'cast' }, { to: r2 });
+  f.cast('C10', false, { [a]: 'cast', [c2]: json(two) }, { to: r2 });
+  const contaminated = f.tree({ ...original, [c2]: json(two), [c1]: json({ ...one, unit: 'plays/b' }) }, f.start);
+  f.cast('C11', false, { [b]: 'cast', [c2]: json(two) }, { base: contaminated, to: r2 });
+  f.cast('C12', false, { [b]: 'cast' }, { base: contaminated });
+  for (const value of [null, json({ ...one, issue: 900 })]) f.cast('C13', false, { [a]: 'cast', [c1]: value });
+  const delivered = f.tree({ ...original, [c1]: spent }, f.start);
+  f.ref('main', delivered);
+  for (const [id, from] of [['C14', w1], ['H5', hotfix]]) f.cast(id, false, { [a]: 'cast' }, { from });
+  f.ref('main', f.start);
+  for (const [id, path] of [['C15', p], ['C17', 'delivery/check.mjs']]) {
+    const files = { ...original, [path]: 'prefilled' };
+    f.verdict(id, false, { base: f.tree(files, f.start), files: { ...files, [a]: 'cast' } });
+  }
+  const before = f.tree({ [a]: 'original', [b]: 'original', 'delivery/check.mjs': 'old checker' });
+  const withRegistration = f.tree({ ...original, 'delivery/check.mjs': 'new checker' }, before);
+  f.ref('main', withRegistration);
+  f.verdict('C16', 'Casting', { base: before, files: {
+    [a]: 'cast', [b]: 'original', 'delivery/check.mjs': 'old checker',
+  } });
+  f.ref('main', f.start);
+  for (const to of ['Rehearsal/x/one', 'rehearsal/x/One']) f.cast('C18', false, { [a]: 'cast' }, { to });
+  f.cast('C19', 'Casting', { [a]: 'cast' }, { fork: true });
+  f.ref('fork/main', contaminated);
+  f.cast('C20', 'Casting', { [a]: 'cast' }, { fork: true });
+  for (const [id, text] of [['C21', live], ['C22 malformed', '{']]) {
+    f.ref('main', f.tree({ ...original, [c2]: text }, f.start));
+    f.cast(id, false, { [a]: 'cast' });
+  }
+  f.git(['update-ref', '-d', 'refs/remotes/origin/main']);
+  f.cast('C22 unavailable', false, { [a]: 'cast' });
+  const withdrawnTip = f.tree({ ...original, [c1]: withdrawn }, f.start);
+  f.ref('main', withdrawnTip);
+  f.open('C23', false, {}, { base: withdrawnTip });
+  const wrongBase = f.tree(original, f.start);
+  f.ref('main', wrongBase);
+  f.cast('C24', false, { [a]: 'moved', [b]: null });
+  const sameUnit = { ...original, [c2]: json({ ...two, unit: one.unit }) };
+  const both = f.tree(sameUnit, f.start);
+  f.ref('main', both);
+  const cross = f.verdict('C25', 'Casting', { base: both, from: 'workshop/y/two/edit', files: { ...sameUnit, [a]: 'cast' } });
+  assert.match(cross.stdout, /commission=c1 /);
+  f.ref('main', f.start);
+  f.cast('H1', 'Hotfix Casting', { [a]: 'repair' }, { from: hotfix });
+  f.cast('H2', false, { [b]: 'repair' }, { from: hotfix });
+  f.cast('H3', false, { [a]: 'repair' }, { from: hotfix, to: r2 });
+  const noUnit = { ...original, [a]: null };
+  const empty = f.tree(noUnit, f.start);
+  f.ref('main', empty);
+  f.verdict('H4', false, { base: empty, files: { ...noUnit, [a]: 'new' }, from: hotfix });
+  f.ref('main', f.start);
+  f.cast('H6', false, { [a]: 'repair' }, { from: hotfix, to: 'main' });
+  for (const [from, to] of [[w1, 'rehearsal/x'], ['workshop/opera/Director/fix', r1],
+    ['hotfix/x', r1], ['rigging/x/extra', 'main'], ['commission/c2/extra', 'main']]) {
+    f.cast('N5', false, { [a]: 'cast' }, { from, to });
+  }
+});
+
+test('A-3 only a Sync can bring default branch history into a Rehearsal', t => {
+  const f = fixture(t);
+  const rehearsal = f.tree({ ...original, [a]: 'rehearsed' }, f.start);
+  const files = { ...original, [a]: 'workshop change' };
+  for (const [label, path] of [['another unit', b], ['the registered unit', a]]) {
+    const tip = f.tree({ ...original, [path]: 'default change' }, f.start);
+    f.ref('main', tip);
+    f.git(['checkout', '--quiet', '--detach', rehearsal]);
+    f.git(['merge', '--quiet', '-s', 'ours', 'origin/main', '-m', 'fixture']);
+    const workshop = f.tree(files, f.git(['rev-parse', 'HEAD']));
+    const refused = f.verdict(label, false, { base: rehearsal, head: workshop });
+    assert.match(refused.stderr, /hidden merge of the default branch; use a Sync/i);
+    f.verdict(`honest Casting with changes to ${label} on the default tip`, 'Casting', { base: rehearsal, files });
+  }
+});
+
+test('S1–S13 and E6, E12–E19 enforce the two Sync rules', t => {
+  const f = fixture(t);
+  const removed = 'plays/a/removed.md';
+  const reviewOnly = 'plays/a/review-only.md';
+  const tipOnly = 'plays/a/tip-only.md';
+  const identical = 'plays/a/identical.md';
+  const unchanged = 'plays/a/unchanged.md';
+  const before = { ...original, [removed]: 'remove me', [identical]: 'before', [unchanged]: 'unchanged' };
+  const ancestor = f.tree(before, f.start);
+  const work = { ...before, [a]: 'approved', [reviewOnly]: 'review-only', [identical]: 'identical' };
+  const rehearsal = f.tree(work, ancestor);
+  const closedFiles = { ...work, [c1]: spent };
+  const closed = f.tree(closedFiles, rehearsal);
+  const incoming = { ...before, [removed]: null, [identical]: 'identical', [tipOnly]: 'tip-only',
+    [opera]: 'from tip', 'delivery/notes.md': 'from tip', [c2]: json(two) };
+  const historical = f.tree(before, ancestor);
+  const tip = f.tree(incoming, historical);
+  f.ref('main', tip);
+  const combined = { ...incoming, [a]: work[a], [reviewOnly]: work[reviewOnly] };
+  const pure = { ...combined, [c1]: spent };
+  function sync(id, expected, files, { base = rehearsal, take = tip, parents = [base, take], fork, merge } = {}) {
+    return f.verdict(id, expected, { base, head: f.tree(files, ...parents), fork, merge,
+      from: `workshop/free/scope/sync-${take.slice(0, 7)}` });
+  }
+  sync('S1', 'Sync', combined);
+  sync('S2', 'Sync', combined);
+  sync('S3', 'Sync', { ...combined, [a]: 'resolution' });
+  for (const path of [b, opera, c1]) sync('S4', false, { ...combined, [path]: 'outside' });
+  const side = f.tree({ ...before, [opera]: 'intermediate' }, ancestor);
+  const integrated = f.tree(incoming, tip, side);
+  f.ref('main', integrated);
+  sync('S5', false, { ...work, [opera]: 'intermediate' }, { take: side });
+  sync('S6', false, work, { take: historical });
+  sync('S7', false, combined, { take: tip });
+  f.ref('main', tip);
+  assert.match(sync('S8', false, combined, { base: f.tree(combined, rehearsal, tip) }).stderr, /already contains/);
+  sync('S9', false, { ...incoming, [b]: 'outside' }, { base: ancestor });
+  const unregistered = f.tree({ ...before, [c1]: null });
+  const registeredTip = f.tree(incoming, unregistered);
+  f.ref('main', registeredTip);
+  sync('S10 older than registration', false, { ...work, [c1]: null },
+    { base: f.tree(work, unregistered), take: unregistered });
+  for (const mark of [null, spent]) {
+    const invalidTip = f.tree({ ...incoming, [c1]: mark }, ancestor);
+    f.ref('main', invalidTip);
+    sync('S11', false, combined, { take: invalidTip });
+  }
+  f.ref('main', tip);
+  for (const parents of [[tip, rehearsal], [rehearsal], [rehearsal, tip, ancestor]]) {
+    sync('S12 parents', false, combined, { parents });
+  }
+  sync('S12 fork', false, combined, { fork: true });
+  const extra = 'plays/a/extra.md';
+  sync('S13/E16 addition', 'Sync', { ...combined, [extra]: 'new work' });
+  sync('E16 deletion', 'Sync', { ...combined, [unchanged]: null });
+  for (const from of [w1, hotfix]) f.verdict('E6 closed Casting/Hotfix', false, {
+    base: closed, from, files: { ...closedFiles, [a]: 'other' },
+  });
+  sync('E6/E12/E19', 'Sync', pure, { base: closed });
+  for (const patch of [{ [extra]: 'new work' }, { [unchanged]: null }]) {
+    sync('E13', false, { ...pure, ...patch }, { base: closed });
+  }
+  sync('E14', false, { ...pure, [a]: 'neither' }, { base: closed });
+  for (const patch of [{ [a]: 'divergent' }, { [a]: null }, { [reviewOnly]: 'different addition' }]) {
+    const conflict = f.tree({ ...incoming, ...patch }, ancestor);
+    f.ref('main', conflict);
+    assert.match(sync('E15', false, pure, { base: closed, take: conflict }).stderr, /Withdraw.*register anew/);
+  }
+  f.ref('main', tip);
+  for (const patch of [{ [a]: before[a] }, { [c1]: live }]) {
+    sync('E17', false, { ...pure, ...patch }, { base: closed });
+  }
+  sync('E18', false, { ...pure, [tipOnly]: null }, { base: closed });
+  sync('E18 tip-only deletion', false, { ...pure, [removed]: before[removed] }, { base: closed });
+});
+
+test('O1–O13, E1–E5, E7–E11 and N2 enforce Closing, Opening and consumption', t => {
+  const f = fixture(t);
+  const work = f.cast('cast work', 'Casting', { [a]: 'approved' });
+  const closing = (id, expected, patch = {}, options) => f.cast(id, expected,
+    { [a]: 'approved', [c1]: spent, ...patch }, { base: work.merge, from: close, ...options });
+  const closed = closing('E1', 'Closing Casting');
+  assert.match(closed.stdout, /commission=c1 /);
+  const advanced = f.tree({ ...original, [a]: 'approved', 'plays/a/second.md': 'second Casting' }, work.merge);
+  for (const tip of [work.merge, advanced]) {
+    f.ref(r1, tip);
+    const advice = f.advise(close, closed.head);
+    assert.ifError(advice.error);
+    assert.equal(advice.status, 0, advice.stderr);
+    assert.equal(advice.stderr, '');
+    assert.match(advice.stdout, /\(Closing Casting\)/);
+  }
+  for (const [path, value] of [[a, 'extra'], [p, 'outside']]) closing('E2', false, { [path]: value });
+  closing('E3', false, { [c1]: live, [c2]: json({ ...two, spent: true }) });
+  for (const [key, value] of Object.entries({ unit: two.unit, rehearsal: r2, issue: 9, extra: 1 })) {
+    closing('E4', false, { [c1]: json({ ...one, spent: true, [key]: value }) });
+  }
+  f.cast('E5', false, { [c1]: spent }, { from: close });
+  const opening = f.open('O1/E7', 'Opening', {}, { head: closed.merge });
+  assert.match(opening.stdout, /commission=c1 unit=plays\/a manifest=- issue=1/);
+  f.open('O2', false, { [a]: original[a] });
+  const badHead = f.tree({ ...original, [a]: 'approved', [b]: 'outside', [c1]: spent }, work.merge, f.start);
+  f.verdict('O3 evil merge', false, { head: badHead, from: r1, to: 'main' });
+  f.open('O4', false, { [c1]: json({ ...one, issue: 40, spent: true }) });
+  for (const [id, path] of [['O5', b], ['O6', opera]]) {
+    const current = { ...original, [path]: 'now on tip' };
+    const tip = f.tree(current, f.start);
+    f.ref('main', tip);
+    const head = f.tree({ ...current, [a]: 'approved', [c1]: spent }, closed.merge);
+    f.verdict(id, 'Opening', { base: tip, from: r1, to: 'main', head });
+  }
+  const noRegistration = f.tree({ ...original, [c1]: null }, f.start);
+  f.ref('main', noRegistration);
+  f.open('O7 only on head', false, {}, { base: noRegistration });
+  f.open('O7 absent', false, { [c1]: null }, { base: noRegistration });
+  f.ref('main', f.start);
+  f.open('O9', false, {}, { fork: true });
+  f.open('O10', false, {}, { from: w1 });
+  for (const [id, patch] of [['N2/E7 missing mark', { [c1]: live }], ['N2/E7 extra path', { [p]: 'outside' }]]) {
+    f.open(id, false, patch);
+  }
+  f.register('E9', false, { [c1]: spent }, { from: 'commission/c1' });
+  closing('E10 fork', false, {}, { fork: true });
+  const abandoned = f.tree({ ...original, [c1]: withdrawn }, f.start);
+  f.ref('main', abandoned);
+  closing('E10 withdrawn', false);
+  const releaseBase = f.tree({ ...original, 'delivery/notes.md': 'new default work' }, f.start);
+  for (const method of ['squash', 'rebase', 'merge']) {
+    f.git(['switch', '--discard-changes', '--detach', method === 'rebase' ? opening.head : releaseBase]);
+    if (method === 'squash') {
+      f.git(['merge', '--squash', opening.head]);
+      f.git(['commit', '-qm', 'opening squash']);
+    } else if (method === 'rebase') {
+      f.git(['rebase', releaseBase]);
+    } else {
+      f.git(['merge', '--no-ff', '-m', 'opening merge', opening.head]);
+    }
+    const tip = f.git(['rev-parse', 'HEAD']);
+    f.ref('main', tip);
+    assert.equal(f.git(['show', `${tip}:${c1}`]), spent, `O13/E11 ${method}`);
+    for (const [from, to] of [[w1, r1], [hotfix, r1], [`workshop/free/slug/sync-${tip.slice(0, 7)}`, r1], [r1, 'main']]) {
+      f.cast('O8/E8 replay', false, { [a]: 'replay', [c1]: spent }, { base: tip, from, to });
+    }
+    f.register('G14/E8', false, { [c1]: spent, [c2]: json({ ...two, rehearsal: r1 }) }, { base: tip });
+  }
+  const delivered = { ...original, [a]: 'approved', [c1]: spent };
+  const next = { ...delivered, [c2]: json({ ...two, unit: one.unit }) };
+  const tip = f.tree(next, opening.merge);
+  f.ref('main', tip);
+  f.verdict('O12', 'Opening', { base: tip, from: r2, to: 'main', files: {
+    ...next, [a]: 'next commission', [c2]: json({ ...two, unit: one.unit, spent: true }),
+  } });
+  const compatible = fixture(t, stepB);
+  const gone = { ...original, [c1]: json({ ...one, unit: 'playmaking/architecture' }) };
+  const goneTip = compatible.tree(gone);
+  compatible.ref('main', goneTip);
+  assert.match(compatible.verdict('O11', false, { base: goneTip, from: r1, to: 'main',
+    files: { ...gone, [c1]: json({ ...one, unit: 'playmaking/architecture', spent: true }) },
+  }).stderr, /Withdraw the commission/);
+});
+
+test('A-6 Closing Casting advises syncing when the Rehearsal predates registration', t => {
+  const f = fixture(t);
+  const before = f.tree({ ...original, [c1]: null });
+  const tip = f.tree(original, before);
+  f.ref('main', tip);
+  const work = f.cast('Casting before registration is synced', 'Casting', { [a]: 'approved', [c1]: null }, { base: before });
+  const closed = f.cast('Closing before registration is synced', false, { [a]: 'approved', [c1]: spent },
+    { base: work.merge, from: close });
+  assert.match(closed.stderr, /A Sync must bring the registration in first/);
+});
+
+test('W1–W8 and N3–N4 enforce withdrawal and permanent registration history', t => {
+  const f = fixture(t);
+  const withdraw = (id, expected, patch, options) =>
+    f.register(id, expected, { [c1]: withdrawn, ...patch }, { from: 'commission/c1', ...options });
+  const first = withdraw('W1', 'Withdrawal');
+  for (const [key, value] of Object.entries({ unit: two.unit, rehearsal: r2, issue: 9, extra: 1 })) {
+    withdraw('W3/N4', false, { [c1]: json({ ...one, withdrawn: true, [key]: value }) });
+  }
+  withdraw('W3 remove', false, { [c1]: json({ ...one, issue: undefined, withdrawn: true }) });
+  for (const patch of [{ [a]: 'other' }, { [c2]: json(two) }]) withdraw('W4/W8', false, patch);
+  withdraw('W7 fork', false, {}, { fork: true });
+  withdraw('W7 Rigging', false, {}, { from: 'rigging/withdraw' });
+  f.register('W8 creation with modification', false, { [c2]: json(two), [c1]: withdrawn });
+  for (const mark of [spent, withdrawn]) {
+    const tip = mark === withdrawn ? first.merge : f.tree({ ...original, [c1]: mark }, f.start);
+    f.ref('main', tip);
+    withdraw('W2', false, {}, { base: tip });
+    for (const value of [live, null]) withdraw('W5', false, { [c1]: value }, { base: tip });
+  }
+  for (const [from, to] of [[w1, r1], [hotfix, r1], [`workshop/free/slug/sync-${first.merge.slice(0, 7)}`, r1], [r1, 'main']]) {
+    f.cast('W6/N3', false, { [a]: 'work', [c1]: withdrawn }, { base: first.merge, from, to });
+  }
+  f.register('W6 new registration', false, { [c1]: withdrawn, [c2]: json({ ...two, rehearsal: r1 }) }, { base: first.merge });
+});
+
+test('step B accepts the nested tree and retains every R1 evidence pattern', t => {
+  const f = fixture(t);
+  const file = 'delivery/units.json';
+  const rig = { from: 'rigging/registry', to: 'main' };
+  f.cast('exact step B tree', 'Rigging', { [file]: json(stepB) }, rig);
+  for (const historicalEvidence of [stepB.historicalEvidence.slice(1), stepB.historicalEvidence.slice(0, -1)]) {
+    f.cast('must retain and add evidence', false, { [file]: json({ ...stepB, historicalEvidence }) }, rig);
+  }
+  const mixed = structuredClone(stepB);
+  mixed.collections.playmaking.skills = 1;
+  f.cast('mixed tree', false, { [file]: json(mixed) }, rig);
+  const installed = fixture(t, stepB);
+  const unit = 'playmaking/opera/skills/opera';
+  const plan = { ...original, [c2]: json({ ...two, unit }) };
+  const tip = installed.tree(plan);
+  installed.ref('main', tip);
+  installed.verdict('walk the nested tree without reserving opera', 'Casting', {
+    base: tip, to: r2, files: { ...plan, [`${unit}/SKILL.md`]: 'new' },
+  });
+  installed.verdict('disable old collector after B', false, {
+    base: tip, to: 'repertoire/playmaking.opera/old', from: 'work/edit', files: { ...plan, [opera]: 'other' },
+  });
+});

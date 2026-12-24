@@ -8,50 +8,56 @@ The [units registry](units.json) defines the Solution collections and the depth 
 
 | Move or route | PR or source | Ownership |
 | --- | --- | --- |
-| Casting | `workshop/<unit>/<commission>/<topic>` → matching Rehearsal | One unit and the same commission in both branch names |
-| Sync | `workshop/<unit>/<commission>/sync-<sha7>` → matching Rehearsal | Outside the unit, exactly the incoming default-branch commit's content |
-| Opening | This repository's Rehearsal → default branch | One unit, matching the source branch |
-| Hotfix Casting | `hotfix/<unit>/<topic>` → a Rehearsal for that unit | One unit already present on the target. Opening follows. |
-| Rigging | This repository's `rigging/*` → default branch | Delivery only |
+| Registration or withdrawal | `commission/<commission>` → default branch | One registration file |
+| Casting | `workshop/<area>/<scope>/<change>` → registered Rehearsal | One registered unit |
+| Hotfix Casting | `hotfix/<area>/<change>` → registered Rehearsal | One registered unit already present on the Rehearsal. Opening follows. |
+| Sync | `workshop/<area>/<scope>/sync-<sha7>` → registered Rehearsal | Takes only the current default tip. The rules below govern the merge. |
+| Closing Casting | `workshop/<area>/<scope>/close` → registered Rehearsal | Adds only the commission's spent mark |
+| Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered unit and its own spent mark |
+| Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` |
 | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
-| Touring | Selected packages from the default branch → npmjs | Publishing follows Founding |
+| Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
 
-Slugs use lowercase letters and digits separated by single hyphens. Collection and playmaking group names are reserved. Each branch name includes the full unit path, such as `playmaking/foundations/provenance` or `performances/the-last-tolt/preview`.
+Branch segments use lowercase letters and digits separated by single hyphens. The checker derives the unit from paths using the registry. Branch slugs are free within the forms above.
 
-## Commission collectors
+## Commission registrations
 
-Each commission has its own Rehearsal, `rehearsal/<unit>/<commission>`. The commission names what the work delivers. Establish the Rehearsal at the default branch tip before the first Casting. Opening checks the source branch and the proposed changes.
+Land `delivery/commissions/<commission>.json` through a same-repository registration PR with independent Owner approval. The `commission/<commission>` branch must name the file it adds or modifies. Only `commission/*` PRs may create or withdraw registrations under `delivery/commissions/**`. The file holds `rehearsal`, `unit` and the numeric commissioning `issue`. The Rehearsal must be absent or point at the current default tip when registered. Establish it at the tip before Casting. Both names are permanent. Manifest registrations are refused until R2.
 
-**Transitional until R1b.** Existing collectors use `repertoire/<key>/<commission>`, with a Play slug or `playmaking.<unit>` as the key. Their legacy intake is called Rehearsal, and an urgent change to an existing Play uses Hotfix Rehearsal. Legacy playmaking units, including OPERA, remain reachable through these collectors. Use one branch form throughout a PR into a collector.
+The checker verifies each Casting and the Rehearsal's total change against the registration. Deliver the agreed work through Casting. The spent mark travels into the Rehearsal only in a separately approved Closing Casting from a `workshop/<area>/<scope>/close` branch. Choose the Closing Workshop's area and scope freely. Add only `"spent": true` to the Rehearsal's own registration and preserve every existing byte when inserting it. The closed Rehearsal accepts only a pure Sync before Opening. Opening carries the mark to the default branch and consumes the registration. To abandon a live commission, use its registration route to add only `"withdrawn": true`. Continue under new commission and Rehearsal names.
 
-A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second folder moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md` for agent discovery, the root `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+**Existing OPERA route.** OPERA is a package, with canonical source under `playmaking/opera/`. While that folder is outside `units.json`, use a working branch into `repertoire/playmaking.opera/<commission>`, then open from that collector. Old-form routes apply only to folders outside the registry. Finish old OPERA collectors before step B registers the package's units.
 
-**Which checker judges a collector.** Every PR uses the checker and registry from its base commit. On a Rigging PR that changes `units.json`, the base checker validates the proposed registry against its supported collections and depths and requires it to retain every base evidence pattern. A collector keeps the versions it was established or last synchronized with. A Sync takes the registry unchanged from the incoming default-branch commit without revalidating it. Before a route change lands, confirm that each open collector can Sync and Open or can finish first.
+A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+
+**Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
 
 Change the registry structure in two steps.
 
-1. Land a Rigging PR that updates `check.mjs` to accept both the current and proposed registry structures.
+1. Land a Rigging PR that updates `check.mjs` to accept the current and proposed registry structures.
 2. Land a second Rigging PR with the new `units.json`.
 
-**Sync.** Start a Workshop at the Rehearsal tip and merge a default-branch commit that the Rehearsal does not yet contain. Use the first seven hex digits of that commit in the Workshop topic, `sync-<sha7>`. The Workshop head must have the Rehearsal tip as its first parent and the incoming commit as its second parent. Take the incoming tree outside the unit and resolve conflicts inside it. Open the PR into the Rehearsal and land it with a merge commit.
+**Sync.** The default branch enters a Rehearsal only through a Sync, and a Sync takes only the current default tip. In Casting, Closing Casting and Hotfix Casting, the PR must not bring in default-branch commits that the Rehearsal lacks. To Sync, start a Workshop at the Rehearsal tip and merge the current default tip. Name the last segment `sync-<sha7>` using the incoming commit. The Workshop head must have the Rehearsal tip as its first parent and the default tip as its second parent. Before closing, changes outside the unit must equal the default tip. Review any work or resolutions inside the unit. Use a merge commit to land Sync.
 
-**Preservation.** Casting, Hotfix Casting, Opening and transitional intake may add raw records, performances, accepted-edition files and historical evidence, including evidence declared in the registry. Existing protected files must remain unchanged. Raw records include paths in base `raw-sha256.txt` manifests, the manifests themselves, files under `raw/`, files named `raw-performance.jsonl`, and filenames with `-raw.`. An edition counts as accepted when its base contains `ACCEPTANCE.md`. This filename is the Impresario's operational choice, pending Owner review. A Sync can keep a protected file's bytes from either input and can add new records.
+After closing, compare each path with its version at the merge base. Take any one-sided change, keep a change both sides made identically, and refuse divergent changes. Absence is a version, and the spent mark stays byte-identical. If a conflict needs new work, withdraw the commission and cast the resolved work under a new registration.
+
+**Preservation.** Casting, Hotfix Casting, Opening and transitional intake may add raw records, performances, accepted-edition files and historical evidence, including evidence declared in the registry. Existing protected files must remain unchanged. Raw records include paths in base `raw-sha256.txt` manifests, the manifests themselves, files under `raw/`, files named `raw-performance.jsonl`, and filenames with `-raw.`. An edition counts as accepted when its base contains `ACCEPTANCE.md`. This filename is the Impresario's operational choice, pending Owner review. Before closing, a Sync can keep a protected file's bytes from either input and can add new records. After closing, the three-way rule also applies.
 
 New and changed unit digests must be regular blobs of at most 1 MiB. Use UTF-8 SHA-256 sum records with LF or CRLF line endings, no BOM or NUL, and exact relative paths to existing regular files in the same unit. Paths must have no backslashes or trailing whitespace. An unreadable digest can be repaired in a digest-only PR through Casting and Opening or through the transitional collector for its unit. A replacement must retain every recovered in-unit entry and exclude entries that point elsewhere. An unrecognized non-empty line or a recovered in-unit entry that names no existing file blocks repair. If recovery finds no entries, an empty replacement or removal may proceed. This includes wholly unreadable gitlink, directory and binary digests. Removal is also subject to the preservation rules for the digest's location. Recovery reads regular blobs up to the 16 MiB Git limit and supports UTF-8, legacy UTF-16, and a Latin-1 fallback for invalid UTF-8.
 
 Every Solution route checks added and changed paths and their directory prefixes against the proposed merge tree. For Sync, this applies to in-unit changes relative to the collector tip. The collision key is NFC → lower → upper → lower → NFC, using JavaScript case conversion. Distinct spellings that produce the same key cause a refusal naming both paths. Names that differ only by `ß` and `SS`, or `ı` and `i`, collide by design. A case-only rename leaves a single spelling and follows the ordinary preservation rules for deleting the old path.
 
-**One active Opening.** At most one non-draft PR into the default branch, an Opening or a Rigging delivery, is open at a time. The Flyman keeps other proposed Openings as drafts or unraised until it lands or closes. The strict up-to-date rule prevents a stale landing.
+**One active Opening.** Keep at most one Opening open at a time. Rigging and commission registration PRs have their own routes. The strict up-to-date rule applies to the Opening.
 
-GitHub is configured to delete merged PR head branches. The Workshop head should be deleted after Casting and the Rehearsal after Opening. Establish the commission's next Rehearsal at the current default branch tip.
+GitHub is configured to delete merged PR head branches. The Workshop head should be deleted after Casting and the Rehearsal after Opening. For the next commission, register a fresh Rehearsal and establish it at the current default branch tip.
 
 ## Workshop guidance
 
-The [pre-push hook](hooks/pre-push) uses the committed changes and the remote-tracking default branch to suggest a delivery route or explain what to split. Transitional units and units with a matching remote-tracking `repertoire/*` collector get old-form guidance. Other units get new-form guidance, including any known Rehearsals. To enable it, run `git config --local core.hooksPath delivery/hooks` in this checkout. If you already use a local hook manager, call `delivery/hooks/pre-push` from its pre-push hook instead. GitHub Actions checks the proposed merge against its actual target, and GitHub rulesets enforce the verdict.
+The [pre-push hook](hooks/pre-push) uses the committed changes and the remote-tracking default branch to suggest a delivery route or explain what to split. Folders outside the registry get old-form guidance. Registered units get guidance from the remotely tracked default branch and its commission records. To enable it, run `git config --local core.hooksPath delivery/hooks` in this checkout. If you already use a local hook manager, call `delivery/hooks/pre-push` from its pre-push hook instead. GitHub Actions checks the proposed merge against its actual target, and GitHub rulesets enforce the verdict.
 
 **Who merges into a Rehearsal.** The default branch requires independent approval of the last push. The person who will approve Opening should leave Casting and Sync merges on that Rehearsal to another person. If necessary, restore independent approval with a genuine Sync after the default branch advances, merged by someone else, and raise Opening after that Sync. An Opening raised before that Sync keeps the earlier last pusher when its diff stays the same (#175, replaced by #178).
 
-**Re-raising from a recovery ref.** A recovery ref keeps the whole history of the collector it was cut from, including other commissions in the same folder, and the checker cannot tell commissions in one folder apart. Re-raise only the commission's own paths, byte-identical, on a working branch made from its collector. Compare the PR's file list with the commission before raising it.
+**Re-raising from a recovery ref.** A recovery ref keeps the whole history of the collector it was cut from, including other commissions in the same folder, and the reviewer must verify the purpose of the recovered changes. Re-raise only the commission's own paths, byte-identical, on a working branch made from its collector. Compare the PR's file list with the commission before raising it.
 
 ## Controls
 
@@ -64,7 +70,7 @@ node "$KAAL_CHECKOUT/packages/kaal-controls/skills/kaal-controls/scripts/check-c
 
 Set `KAAL_CHECKOUT` to the path of that checkout. Discovery reads the declarations and their case references. Live GitHub results provide evidence for claims about enforcement.
 
-Run the PR checks locally with `node --test delivery/check.test.mjs`.
+Run the PR checks locally with `node --test --test-concurrency=2 delivery/*.test.mjs`.
 
 The check covers changes to Git paths and the PR route. Cross-Play runtime dependencies and package contents need their own evidence when packages exist.
 
