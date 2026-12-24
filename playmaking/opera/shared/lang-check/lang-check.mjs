@@ -243,7 +243,9 @@ const keepAltNodes = {
     },
   },
 };
-const parseMarkdown = (s) => fromMarkdown(s, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown(), keepAltNodes] });
+// The GFM autolink transform can insert links without source positions.
+const gfmExtensions = gfmFromMarkdown().map(({ transforms, ...extension }) => extension);
+const parseMarkdown = (s) => fromMarkdown(s, { extensions: [gfm()], mdastExtensions: [gfmExtensions, keepAltNodes] });
 
 // Elements whose content HTML5 tokenizes as raw text (RCDATA, RAWTEXT, script data, plaintext), as
 // parse5's tree-builder feedback does. Inside one, every "<…>" except its own end tag is text, so
@@ -577,6 +579,29 @@ function inlineText(node) {
   if (node.type === 'break') return '\n';
   return node.alt ?? (node.children ?? []).map(inlineText).join('');
 }
+
+function isSpanTaggedTitle(paragraph) {
+  const spans = [];
+  const context = htmlContext();
+  let hasText = false;
+  const covered = (node) => {
+    if (node.type === 'html') {
+      for (const token of htmlTokens(node.value, context)) {
+        if (token.name !== 'span') continue;
+        if (token.type === 'startTag' && !token.selfClosing) {
+          spans.push(token.attrs.some(({ name }) => name === 'lang'));
+        } else if (token.type === 'endTag') spans.pop();
+      }
+      return true;
+    }
+    if (node.children) return node.children.every(covered);
+    if (!inlineText(node).trim()) return true;
+    hasText = true;
+    return spans.includes(true);
+  };
+  return covered(paragraph) && hasText;
+}
+
 const TITLE_TAG = /^\(([^\s()]+)\)\s+(?=\S)/u;
 const SOURCE_FIELD = /^(?:(language|sprache|sprog)|edition|ausgabe|udgave)\s*:\s*(.*)$/iu;
 const TRAILING_PUNCTUATION = /[\p{P}\s]+$/u;
@@ -634,14 +659,23 @@ function originIssue(body, registry) {
 
 function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
   let section = '';
+  let nameLine = null;
   let billed = false;
   let estateLine = null;
   const declarations = [];
-  const titleTag = (paragraph) => {
-    const first = paragraph?.children?.[0];
+  const finishName = () => {
+    if (nameLine !== null && !billed) {
+      add('NAME_TITLE_MISSING', nameLine, 'Name must contain a paragraph with the billed title');
+    }
+  };
+  const titleTag = (paragraph, allowEmphasis = false) => {
+    let first = paragraph?.children?.[0];
+    while (allowEmphasis && (first?.type === 'emphasis' || first?.type === 'strong')) {
+      first = first.children[0];
+    }
     if (paragraph?.type !== 'paragraph' || first?.type !== 'text') return null;
-    const { start, end } = paragraph.position;
-    return text.slice(start.offset, end.offset).match(TITLE_TAG);
+    if (allowEmphasis && !TITLE_TAG.test(inlineText(paragraph))) return null;
+    return text.slice(first.position.start.offset, paragraph.position.end.offset).match(TITLE_TAG);
   };
   const validateTitleTag = (tag, line) => {
     const result = checkTag(tag[1], registry, 'LANG_ATTR_INVALID');
@@ -651,16 +685,12 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
     if (node.type === 'listItem') {
       const [paragraph] = node.children;
       const line = node.position.start.line;
-      const tag = titleTag(paragraph);
+      const tag = titleTag(paragraph, true);
       if (tag) {
         validateTitleTag(tag, line);
-      } else {
-        const first = paragraph?.type === 'paragraph' ? paragraph.children[0] : null;
-        const span = first?.type === 'html' ? htmlTokens(first.value, htmlContext())[0] : null;
-        if (span?.type !== 'startTag' || span.name !== 'span' || span.selfClosing ||
-          !span.attrs.some(({ name }) => name === 'lang')) {
-          add('NAME_TITLE_UNTAGGED', line, 'start the alternative title with a language tag');
-        }
+      } else if (paragraph?.type !== 'paragraph' ||
+        !node.children.filter((child) => child.type === 'paragraph').every(isSpanTaggedTitle)) {
+        add('NAME_TITLE_UNTAGGED', line, 'start the alternative title with a parenthesized language tag or enclose all its text in language spans');
       }
     }
     for (const child of node.children ?? []) checkNameListItems(child);
@@ -668,14 +698,16 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
   for (const node of tree.children) {
     if (node.type === 'heading') {
       if (node.depth <= 2) {
+        finishName();
         section = node.depth === 2 ? inlineText(node).trim() : '';
+        nameLine = section === 'Name' ? node.position.start.line : null;
         billed = false;
         if (section === 'Estate') estateLine ??= node.position.start.line;
       }
       continue;
     }
     if (section === 'Name') {
-      if (node.type === 'paragraph' && !billed) {
+      if (node.type === 'paragraph' && !billed && inlineText(node).trim()) {
         billed = true;
         const tag = titleTag(node);
         if (tag) validateTitleTag(tag, node.position.start.line);
@@ -699,6 +731,7 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
       }
     }
   }
+  finishName();
   const failEstate = (line, message) => add('ESTATE_SOURCE_UNDECLARED', line, message);
   if (declarations.length !== 1) {
     failEstate(declarations[1]?.line ?? estateLine, 'Estate must contain exactly one Source: line');
@@ -1057,7 +1090,7 @@ export function checkText(raw, {
   const detection = mismatch ? 'FAIL' : !inheritanceUnresolved && !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
   const structural = structuralFail || findings.some((f) =>
     ['LANG_ATTR_INVALID', 'LANG_TAG_UNBALANCED', 'EXEMPTION_UNMATCHED',
-      'NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED'].includes(f.code)) ? 'FAIL' : 'PASS';
+      'NAME_TITLE_MISSING', 'NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED'].includes(f.code)) ? 'FAIL' : 'PASS';
   return { language, structural, detection, findings, ...(languageSource ? { languageSource } : {}), ...(details ? { passages } : {}) };
 }
 
@@ -1233,6 +1266,14 @@ function loadExemptions(path) {
   return byFile;
 }
 
+function internalErrorResult(error, action) {
+  const message = `the checker failed ${action}: ${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`;
+  return {
+    language: null, structural: 'FAIL', detection: 'UNKNOWN',
+    findings: [{ code: 'INTERNAL_ERROR', line: null, message }],
+  };
+}
+
 export function main(argv, { stdout = process.stdout, stderr = process.stderr, check = checkText } = {}) {
   let gate = false;
   let details = false;
@@ -1277,9 +1318,21 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
   let unknown = false;
   let unreadable = false;
   const out = [];
-  const collected = collectFiles(files, registry);
-  const collectedKeys = new Set(collected.map(({ key }) => key));
+  let collected = [];
+  const collectedKeys = new Set();
+  try {
+    collected = collectFiles(files, registry);
+  } catch (error) {
+    code = 1;
+    for (const path of files) {
+      const key = canonicalPath(path);
+      if (collectedKeys.has(key)) continue;
+      collectedKeys.add(key);
+      out.push({ path, ...internalErrorResult(error, 'while collecting files') });
+    }
+  }
   for (const file of collected) {
+    collectedKeys.add(file.key);
     const { path, raw } = file;
     const entries = exemptions.get(file.key);
     if (file.error) {
@@ -1303,7 +1356,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
       });
     } catch (e) {
       // Last resort: an unexpected exception still yields this file's JSON record, never a crash.
-      r = { language: null, structural: 'FAIL', detection: 'UNKNOWN', findings: [{ code: 'INTERNAL_ERROR', line: null, message: `the checker failed on this file: ${e?.name ?? 'Error'}: ${e?.message ?? String(e)}` }] };
+      r = internalErrorResult(e, 'on this file');
     }
     out.push({ path, ...r, findings: [...r.findings, ...file.linkFindings] });
     // Calibration aid only: per-segment engine scores go to stderr, never stdout.

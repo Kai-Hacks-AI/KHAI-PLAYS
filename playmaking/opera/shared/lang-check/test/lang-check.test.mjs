@@ -147,11 +147,14 @@ const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + origi
 test('Name accepts tagged alternatives containing commas, connecting words and years', () => {
   for (const entry of [
     '- (en) The Good, the Bad',
-    '- <span lang="en">The Pot</span> und <span lang="da">Gryden</span>',
-    '- <span lang="en">The Pot</span> (1857)',
+    '- <span lang="en">The Pot</span> <span lang="de">und</span> <span lang="da">Gryden</span>',
+    '- <span lang="en">The Pot (1857)</span>',
     '- (en) The Pot; Gryden',
     '- (en) Title: The Pot',
     '- (en) The Pot\n- <span lang="da">Gryden</span>',
+    '- **<span lang="en">The Pot</span>**',
+    '- *<span lang="en">The **Pot**</span>*',
+    '- **(en) The Pot**',
   ]) {
     const file = name('Der Topf\n\n' + entry);
     assert.equal(file.structural, 'PASS', entry);
@@ -179,7 +182,18 @@ test('Name treats the first paragraph as the billed title and leaves prose alone
   assert.ok(finding(name('Der Topf\n\n- <span lang="deu">The Pot</span>'), 'LANG_ATTR_INVALID'));
 });
 
-test('Name fails every list item without a leading title tag', () => {
+test('Name requires a billed-title paragraph', () => {
+  for (const body of ['', '- (en) The Pot', '### Der Topf', '<span lang="de"> </span>']) {
+    const file = name(body);
+    assert.equal(file.structural, 'FAIL', body);
+    assert.equal(finding(file, 'NAME_TITLE_MISSING')?.line, 6, body);
+  }
+  const file = checkText(work('pattern', 'de', '## Estate\n\nSource: original work\n\n## Name'));
+  assert.equal(file.structural, 'FAIL');
+  assert.equal(finding(file, 'NAME_TITLE_MISSING')?.line, 10);
+});
+
+test('Name requires a parenthesized tag or full span coverage for every alternative title', () => {
   for (const body of [
     '- Der Topf\n\nDer Topf',
     'Der Topf\n\n- Ein St\u00fcck in drei Bildern',
@@ -189,6 +203,13 @@ test('Name fails every list item without a leading title tag', () => {
     'Der Topf\n\n- Alternativtitel: (en) The Pot',
     'Der Topf\n\n- Alternativtitel: <span lang="en">The Pot</span>',
     'Der Topf\n\n- <span>The Pot</span>',
+    'Der Topf\n\n- <span lang="en">The</span> Pot',
+    'Der Topf\n\n- <span lang="en"></span> The Pot',
+    'Der Topf\n\n- <span lang="en"> </span>',
+    'Der Topf\n\n- **<span lang="en">The</span> Pot**',
+    'Der Topf\n\n- <span lang="en">The Pot</span> und <span lang="da">Gryden</span>',
+    'Der Topf\n\n- <span lang="en">The Pot</span> (1857)',
+    'Der Topf\n\n- <span lang="en">The Pot</span>\n\n  Untagged continuation',
     'Der Topf\n\n- (en) The Pot\n- Gryden',
     'Der Topf\n\n- (en) The Pot\n  - Gryden',
   ]) {
@@ -198,6 +219,26 @@ test('Name fails every list item without a leading title tag', () => {
     const findings = file.findings.filter(({ code }) => code.startsWith('NAME_'));
     assert.deepEqual(findings.map(({ code, line }) => [code, line]), [['NAME_TITLE_UNTAGGED', itemLine]], body);
   }
+});
+
+test('GFM address regressions emit JSON records for every input in one invocation', (t) => {
+  const dir = testDirectory(t);
+  const inputs = [
+    '[siehe https://example.org/seite]',
+    '[Kontakt: post@example.org]',
+    'Fahrplan/www.example.org',
+    'Der Topf',
+  ];
+  const paths = inputs.map((body, index) => {
+    const path = join(dir, `play-${index}.md`);
+    writeFileSync(path, work('play', 'de', '## Name\n\nDer Topf\n\n' + body + originalEstate));
+    return path;
+  });
+  const { code, json } = run(...paths);
+  assert.equal(code, 0);
+  assert.deepEqual(json.files.map(({ path, structural }) => [path, structural]),
+    paths.map((path) => [path, 'PASS']));
+  for (const file of json.files) assert.equal(finding(file, 'INTERNAL_ERROR'), undefined);
 });
 
 test('a standalone element judges marks with no inherited matrix language', (t) => {

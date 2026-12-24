@@ -35,7 +35,7 @@ Use plain `de` when no edition distinction is needed. Use a tag such as `de-x-kh
 
 These checks apply to level-two Name and Estate sections in Plays and Patterns.
 
-In Name, put the billed title in the first paragraph. Give each alternative title its own list item and start it with a parenthesized BCP 47 tag or a language span. An untagged list item fails with `NAME_TITLE_UNTAGGED`. Put subtitles in prose paragraphs.
+In Name, put the billed title in the first paragraph. A Name section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. Give each alternative title its own list item. Start it with a parenthesized BCP 47 tag or enclose the entire title in one or more language spans. Markdown emphasis can surround a tagged title. Items with untagged text or only empty spans fail with `NAME_TITLE_UNTAGGED`. Put subtitles in prose paragraphs.
 
 ~~~markdown
 ## Name
@@ -75,7 +75,7 @@ The checker considers paragraphs, list and blockquote prose, authored table cell
 
 The detector judges non-exempt prose in a supported language when it contains at least 15 words with letters and 24 Unicode letters. Paragraphs split from 30 words into balanced parts of about 20 words. Marked spans and blocks split from 45 words, preferring paragraph boundaries. A confident call requires a margin greater than 0.1 between the top two candidates. A mismatch determines the passage verdict, followed in precedence by an undetermined part (even below the floor), a match, or an exemption. An exempt part counts as neither a match nor a mismatch. A passage with only exempt and matching parts matches if at least one part matches. A wholly exempt passage is `exempt`.
 
-Stdout is JSON in both modes. The default gives per-file diagnostics with codes and lines. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `LANG_ATTR_INVALID`, `LANG_TAG_UNBALANCED`, `NAME_TITLE_UNTAGGED`, `ESTATE_SOURCE_UNDECLARED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`.
+Stdout is JSON in both modes. The default gives per-file diagnostics with codes and lines. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `LANG_ATTR_INVALID`, `LANG_TAG_UNBALANCED`, `NAME_TITLE_MISSING`, `NAME_TITLE_UNTAGGED`, `ESTATE_SOURCE_UNDECLARED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
 
 A sample finding from `fixtures/unmarked-switch.md` is `{"code":"DETECT_MISMATCH","line":10,"message":"paragraph: expected en, detected de (scores de 1.000, da 0.700, en 0.644; margin 0.300)"}`.
 
