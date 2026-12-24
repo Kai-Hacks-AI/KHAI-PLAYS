@@ -502,6 +502,7 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
   - a stale transition baseline refused.
 - **Rollback:**
   - each Rigging step reverts until something depends on it;
+  - Rigging steps revert in reverse order: step C is reverted before step B, so OPERA is never without a route (#291);
   - the rename reverts by renaming back, because the rulesets follow `~DEFAULT_BRANCH`;
   - a move reverts through a reverse manifest, with an Owner-only recovery ref at the baseline;
   - a transition reverts through a reverse manifest, with its own approval.

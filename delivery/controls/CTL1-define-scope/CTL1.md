@@ -1,7 +1,7 @@
 ---
 id: delivery/CTL1
 title: define Scope
-description: Require each Solution change to stay within one registered unit or transitional unit.
+description: Require each Solution change to stay within one registered unit.
 type: directive
 status: designed
 has: [delivery/I1]

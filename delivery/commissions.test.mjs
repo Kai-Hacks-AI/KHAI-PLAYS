@@ -33,7 +33,7 @@ const spent = json({ ...one, spent: true });
 const withdrawn = json({ ...one, withdrawn: true });
 const original = { [a]: 'original', [b]: 'original', [c1]: live };
 
-function fixture(t, units = registry) {
+function fixture(t, units = registry, defaultBranch = 'main') {
   const cwd = mkdtempSync(join(tmpdir(), 'delivery-commission-'));
   t.after(() => rmSync(cwd, { force: true, recursive: true }));
   const env = { ...process.env, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'test@example.invalid',
@@ -44,7 +44,9 @@ function fixture(t, units = registry) {
   git(['init', '-q']);
   const checker = join(cwd, '.git', 'check.mjs');
   copyFileSync(source, checker);
-  writeFileSync(join(cwd, '.git', 'units.json'), json(units));
+  const registryFile = join(cwd, '.git', 'units.json');
+  if (units === 'live') copyFileSync(fileURLToPath(new URL('./units.json', import.meta.url)), registryFile);
+  else writeFileSync(registryFile, json(units));
   const blobs = new Map();
   const fixtureIndex = join(cwd, '.git', 'fixture-index');
   function tree(files, ...parents) {
@@ -63,12 +65,12 @@ function fixture(t, units = registry) {
   const advise = (branch, head) => spawnSync(process.execPath, [checker, '--advise', 'origin', `refs/heads/${branch}`, head],
     { cwd, env, encoding: 'utf8' });
   const start = tree(original);
-  ref('main', start);
+  ref(defaultBranch, start);
   const eventPath = join(cwd, '.git', 'event.json');
   function verdict(id, expected, { base = start, head, files, from = w1, to = r1, fork = false, merge } = {}) {
     head ??= tree(files, base);
     merge ??= git(['commit-tree', `${head}^{tree}`, '-p', base, '-p', head, '-m', 'test merge']);
-    const event = { number: 42, repository: { default_branch: 'main' }, pull_request: {
+    const event = { number: 42, repository: { default_branch: defaultBranch }, pull_request: {
       base: { ref: to, sha: base, repo: { id: 1 } },
       head: { ref: from, sha: head, repo: { id: fork ? 2 : 1 } },
     } };
@@ -83,9 +85,9 @@ function fixture(t, units = registry) {
     return { ...result, merge, head };
   }
   const cast = (id, expected, patch, options) => verdict(id, expected, { files: { ...original, ...patch }, ...options });
-  const register = (id, expected, patch, options) => cast(id, expected, patch, { from: 'commission/c2', to: 'main', ...options });
+  const register = (id, expected, patch, options) => cast(id, expected, patch, { from: 'commission/c2', to: defaultBranch, ...options });
   const open = (id, expected, patch, options) => cast(id, expected, { [a]: 'approved', [c1]: spent, ...patch },
-    { from: r1, to: 'main', ...options });
+    { from: r1, to: defaultBranch, ...options });
   return { tree, ref, git, start, verdict, cast, register, open, advise };
 }
 
@@ -468,4 +470,127 @@ test('step B accepts the nested tree and retains every R1 evidence pattern', t =
   installed.verdict('disable old collector after B', false, {
     base: tip, to: 'repertoire/playmaking.opera/old', from: 'work/edit', files: { ...plan, [opera]: 'other' },
   });
+});
+
+test('Step C refuses old source and target forms with branch guidance', t => {
+  const f = fixture(t, 'live');
+  const old = 'repertoire/playmaking.opera/old';
+  for (const from of [w1, hotfix, 'rigging/edit', 'commission/c2', r1, old, 'topic']) {
+    const result = f.cast(from, false, { [opera]: 'work' }, { from, to: old });
+    assert.match(result.stderr, /Old-form collectors.*commission\/<commission>.*workshop\/<area>.*rehearsal\/<area>/);
+  }
+  for (const from of ['topic', 'work/topic', 'recovery/x', 'workshop/plays/a/scene/edit']) {
+    const result = f.cast(from, false, { [a]: 'work' }, { from });
+    assert.match(result.stderr, /workshop\/<area>\/<scope>\/<change>/);
+  }
+  for (const route of [{ to: 'rehearsal/plays/a/scene' }, { from: 'rehearsal/plays/a/scene', to: 'main' }]) {
+    assert.match(f.cast('old Rehearsal', false, { [a]: 'work' }, route).stderr, /rehearsal\/<area>\/<scope>/);
+  }
+});
+
+test('X13 Castings, Closing Castings and Hotfixes carry linear history', t => {
+  const f = fixture(t);
+  const second = { ...original, [c2]: json({ ...two, unit: one.unit }) };
+  const tip = f.tree(second, f.start);
+  f.ref('main', tip);
+  const work = { ...second, [a]: 'first Rehearsal work' };
+  const first = f.tree(work, tip);
+  const other = f.tree({ ...second, [a]: 'second Rehearsal work' }, tip);
+  f.ref(r1, first);
+  f.ref(r2, other);
+  const workshop = f.tree({ ...work, [a]: 'Workshop work' }, tip);
+  const clean = f.tree({ ...work, [a]: 'Workshop work' }, workshop, first);
+  const foreign = f.tree(work, workshop, other);
+  const hidden = f.tree({ ...work, [a]: 'final Workshop work' }, foreign, first);
+  // The same work rebased onto the Rehearsal tip passes.
+  const rebased = f.tree({ ...work, [a]: 'Workshop work' }, first);
+  f.verdict('rebased onto own Rehearsal tip', 'Casting', { base: first, head: rebased });
+  // Any merge is refused: taking in the own Rehearsal, in either parent order, and hiding another Rehearsal.
+  const reversed = f.tree({ ...work, [a]: 'Workshop work' }, first, workshop);
+  for (const [what, head] of [['merge own Rehearsal tip', clean], ['own Rehearsal as first parent', reversed]]) {
+    const result = f.verdict(what, false, { base: first, head });
+    assert.match(result.stderr, /must not contain merge commits/);
+  }
+  for (const from of [w1, hotfix, close]) {
+    const head = from === close ? f.tree({ ...work, [c1]: spent }, hidden) : hidden;
+    const result = f.verdict(from, false, { from, base: first, head });
+    assert.match(result.stderr, /must not contain merge commits/);
+  }
+});
+
+test('Q12 a registry change travels alone through Rigging', t => {
+  const f = fixture(t);
+  const patch = { 'delivery/units.json': json(stepB) };
+  const rig = { from: 'rigging/registry', to: 'main' };
+  f.cast('registry only', 'Rigging', patch, rig);
+  for (const extra of ['delivery/check.mjs', 'README.md', a, c2]) {
+    const result = f.cast(extra, false, { ...patch, [extra]: 'other' }, rig);
+    assert.match(result.stderr, /a registry change travels alone/);
+  }
+});
+
+for (const name of ['skills/voice', 'shared/sourcebook', 'company', 'evaluation/new-study']) {
+  test(`Live registry registers and casts OPERA ${name}`, t => {
+    const f = fixture(t, 'live');
+    const unit = `playmaking/opera/${name}`;
+    const registration = json({ ...two, unit });
+    const { merge } = f.register('register OPERA unit', 'Registration', { [c2]: registration });
+    f.ref('main', merge);
+    f.verdict('cast OPERA unit', 'Casting', {
+      base: merge, to: r2, files: { ...original, [c2]: registration, [`${unit}/record.md`]: 'new' },
+    });
+  });
+}
+
+for (const folder of ['evaluation/new-study', 'rehearsals', 'material', 'foundations', 'architecture']) {
+  test(`Live registry refuses editing an existing OPERA ${folder} record`, t => {
+    const f = fixture(t, 'live');
+    const unit = `playmaking/opera/${folder}`;
+    const path = `${unit}/record.md`;
+    const evaluation = folder.startsWith('evaluation/');
+    const before = { ...original, [path]: 'existing record' };
+    if (evaluation) before[c2] = json({ ...two, unit });
+    const base = f.tree(before, f.start);
+    f.ref('main', base);
+    const route = evaluation ? { to: r2 } : { from: 'rigging/edit', to: 'main' };
+    const result = f.verdict('edit existing file', false, {
+      base, ...route, files: { ...before, [path]: 'edited record' },
+    });
+    assert.match(result.stderr, evaluation ? /Preservation rules protect/ : /No delivery route owns/);
+  });
+}
+
+test('Step C requires a registry unit for registration and Rigging', t => {
+  const f = fixture(t, 'live');
+  const unit = 'playmaking/unregistered';
+  assert.match(f.register('unowned unit', false, { [c2]: json({ ...two, unit }) }).stderr,
+    /does not name an eligible unit.*registry change first/);
+  assert.match(f.cast('unowned path', false, { [`${unit}/record.md`]: 'new' }, {
+    from: 'rigging/edit', to: 'main',
+  }).stderr, /No delivery route owns.*registry change first/);
+});
+
+test('The repertoire default supports registration, withdrawal and Closing Casting', t => {
+  const f = fixture(t, 'live', 'repertoire');
+  f.register('register on repertoire', 'Registration', { [c2]: json(two) });
+  f.register('withdraw on repertoire', 'Withdrawal', { [c1]: withdrawn }, { from: 'commission/c1' });
+  f.cast('hotfix on repertoire', 'Hotfix Casting', { [a]: 'repair' }, { from: hotfix });
+  const result = f.cast('cast on repertoire', 'Casting', { [a]: 'work' });
+  f.verdict('close on repertoire', 'Closing Casting', {
+    from: close, base: result.merge, files: { ...original, [a]: 'work', [c1]: spent },
+  });
+});
+
+test('X13 advice asks for the Rehearsal when it is not fetched and holds a merge', t => {
+  const f = fixture(t);
+  const landed = f.tree({ ...original, [a]: 'landed' }, f.start);
+  const rehearsalTip = f.tree({ ...original, [a]: 'landed' }, f.start, landed);
+  const head = f.tree({ ...original, [a]: 'Workshop work' }, rehearsalTip);
+  const missing = f.advise(w1, head);
+  assert.equal(missing.status, 1, missing.stdout);
+  assert.match(missing.stderr, /Fetch the Rehearsal first/);
+  f.ref(r1, rehearsalTip);
+  const fetched = f.advise(w1, head);
+  assert.equal(fetched.status, 0, fetched.stderr);
+  assert.match(fetched.stdout, /→ rehearsal\/x\/one \(Casting\)/);
 });
