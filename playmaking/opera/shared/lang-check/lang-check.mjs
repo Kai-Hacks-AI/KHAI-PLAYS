@@ -577,13 +577,16 @@ function inlineText(node) {
   if (node.type === 'break') return '\n';
   return node.alt ?? (node.children ?? []).map(inlineText).join('');
 }
-const ALTERNATIVE_TITLE = /^(?:(?:alternative(?: [\p{L}-]+)* title|translation|alternativtitel|alternativer(?: [\p{L}-]+)* titel|übersetzung)\s*:\s*)/iu;
-const TITLE_TAG = /(?:^|[\s\p{P}])\(([^\s()]+)\)\s+(?=\S)/gu;
-const SOURCE_FIELD = /^(language|sprache|edition|ausgabe)\s*:\s*(.*)$/iu;
+const TITLE_LABEL = /^(?:(?:[\p{L}\p{M}-]+\s+)*(?:title|titel)|alternativtitel|translation|übersetzung|oversættelse)\s*:\s*/iu;
+const TITLE_TAG = /^\(([^\s()]+)\)\s+(?=\S)/u;
+const TITLE_WORD = /[\p{L}\p{N}]/u;
+const SOURCE_FIELD = /^(?:(language|sprache|sprog)|edition|ausgabe|udgave)\s*:\s*(.*)$/iu;
+const TRAILING_PUNCTUATION = /[\p{P}\s]+$/u;
+const NON_SOURCE_LANGUAGES = new Set(['und', 'zxx', 'mul', 'mis']);
 
 function titleMarkup(node) {
   const spans = [];
-  let visible = '', unmarked = '', markedTitle = false;
+  let title = '';
   function walk(child) {
     if (child.type === 'html') {
       for (const token of htmlTokens(child.value, htmlContext())) {
@@ -595,17 +598,11 @@ function titleMarkup(node) {
       for (const item of child.children) walk(item);
     } else {
       const value = inlineText(child);
-      visible += value;
-      if (spans.includes(true)) {
-        markedTitle ||= /[\p{L}\p{N}]/u.test(value);
-        unmarked += '\0';
-      } else {
-        unmarked += value;
-      }
+      title += spans.includes(true) && TITLE_WORD.test(value) ? '\0' : value;
     }
   }
   walk(node);
-  return { visible, unmarked, markedTitle };
+  return title;
 }
 
 function paragraphs(node) {
@@ -615,33 +612,46 @@ function paragraphs(node) {
 }
 
 function originIssue(body, registry) {
-  const fields = { language: [], edition: [] };
   let origin = false;
+  let fields = {};
+  let hasSource = false;
+  const missing = () => {
+    if (!fields.language) return 'Origin must declare one source language per source';
+    if (!fields.edition) return 'Origin must declare one source edition per source';
+    return null;
+  };
   for (const node of parseMarkdown(body).children) {
-    if (node.type === 'heading' && node.depth <= 2) {
-      origin = node.depth === 2 && inlineText(node).trim() === 'Origin';
+    if (node.type === 'heading') {
+      if (origin && (fields.language || fields.edition)) return missing();
+      if (node.depth <= 2) origin = node.depth === 2 && inlineText(node).trim() === 'Origin';
+      continue;
     }
-    if (!origin || node.type === 'heading') continue;
+    if (!origin) continue;
     for (const paragraph of paragraphs(node)) {
       for (const field of inlineText(paragraph).split(/[;\n]/u)) {
         const match = field.trim().match(SOURCE_FIELD);
         if (!match) continue;
-        const [, label, value] = match;
-        const key = /^(language|sprache)$/iu.test(label) ? 'language' : 'edition';
-        fields[key].push(value.trim().replace(/[\p{P}\s]+$/u, ''));
+        const [, languageLabel, raw] = match;
+        const key = languageLabel ? 'language' : 'edition';
+        const value = raw.replace(TRAILING_PUNCTUATION, '');
+        if (fields[key]) return missing();
+        if (languageLabel) {
+          if (!value) return 'Origin must declare one source language per source';
+          const tag = checkTag(value, registry, 'LANG_ATTR_INVALID');
+          if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
+          if (NON_SOURCE_LANGUAGES.has(tag.expected)) return 'Origin must declare a specific source language';
+        } else if (value !== 'undated' && !/(?<![\p{L}\p{N}])[0-9]{4}(?![\p{L}\p{N}])/u.test(value)) {
+          return 'Origin must declare a source edition with a four-digit year or undated';
+        }
+        fields[key] = value;
+        if (fields.language && fields.edition) {
+          hasSource = true;
+          fields = {};
+        }
       }
     }
   }
-  const [language] = fields.language;
-  if (fields.language.length !== 1 || !language) return 'Origin must declare one source language';
-  const tag = checkTag(language, registry, 'LANG_ATTR_INVALID');
-  if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
-  const [edition] = fields.edition;
-  if (fields.edition.length !== 1 || !/[\p{L}\p{N}]/u.test(edition ?? '') ||
-    /^(?:unknown|unbekannt|ukendt|n\/?a|none|unspecified|not known|non renseigné|tbd|todo|placeholder)$/iu.test(edition.replace(/^[\p{P}\s]+/u, ''))) {
-    return 'Origin must declare a real source edition';
-  }
-  return null;
+  return hasSource && !fields.language && !fields.edition ? null : missing();
 }
 
 function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
@@ -649,34 +659,42 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
   let billed = false;
   let estateLine = null;
   const declarations = [];
-  const nameEntry = (node) => {
+  const nameEntry = (node, title = titleMarkup(node)) => {
     const line = node.position.start.line;
     const unclear = () => add('NAME_TITLE_UNCLEAR', line, 'could not identify a standalone alternative title');
-    if (node.type !== 'paragraph') {
+    if (!['paragraph', 'listItem', 'heading'].includes(node.type)) {
       unclear();
       return;
     }
-    const { visible, unmarked, markedTitle } = titleMarkup(node);
-    const label = visible.trimStart().match(ALTERNATIVE_TITLE);
-    const tags = [...unmarked.matchAll(TITLE_TAG)];
-    if (!label && !billed) {
-      billed = true;
-      const billedText = visible.replace(/^\s*\([^\s()]+\)\s+(?=\S)/u, '');
-      if (/[()[\]{}\/]|\n/u.test(billedText) || node.children.some(({ type }) => type === 'break')) {
-        add('NAME_TITLE_UNCLEAR', line, 'check the billed title for an unmarked alternative');
+    // A bracketed language span is a separate title. Other parentheses stay
+    // with their text, including any commas inside them.
+    const entries = title.replace(/(?:\(\s*([\0, \t]+)\s*\)|\[\s*([\0, \t]+)\s*\])/gu,
+      (whole, round, square) => whole.includes('\0') ? ',' + (round ?? square) : whole)
+      .match(/(?:\([^()\n]*\)|[^,\n])+/gu) ?? [];
+    let labelled = false;
+    let untagged = false;
+    let ambiguous = false;
+    for (const entry of entries.map((part) => part.trim())) {
+      const label = entry.match(TITLE_LABEL);
+      labelled ||= Boolean(label);
+      const value = entry.slice(label?.[0].length ?? 0);
+      if (!value) continue;
+      const tag = value.match(TITLE_TAG);
+      if (tag) {
+        const result = checkTag(tag[1], registry, 'LANG_ATTR_INVALID');
+        if (!result.ok) add(result.code, line, result.message);
       }
-      if (!/^\s*\(/u.test(unmarked)) return;
+      if (!billed && !labelled && node.type !== 'heading') {
+        billed = true;
+        const billedText = value.slice(tag?.[0].length ?? 0);
+        ambiguous ||= /[()[\]{}\/–—]|\s(?:\p{Pd}|oder|or|eller)\s/iu.test(billedText);
+      } else if (!tag && TITLE_WORD.test(value)) {
+        untagged = true;
+      }
     }
-    for (const [, tag] of tags) {
-      const result = checkTag(tag, registry, 'LANG_ATTR_INVALID');
-      if (!result.ok) add(result.code, line, result.message);
-    }
-    const outsideTitles = unmarked.split('\0').map((part) =>
-      part.replace(/^[\p{P}\s]*[\p{L}\p{M}\p{N}\s-]+:\s*/u, '')).join('');
-    if (tags.length || (markedTitle && !/[\p{L}\p{N}]/u.test(outsideTitles))) return;
-    if (label && visible.trimStart().slice(label[0].length).trim()) {
+    if (labelled && untagged) {
       add('NAME_TITLE_UNTAGGED', line, 'add a language tag to the alternative title');
-    } else {
+    } else if (untagged || ambiguous) {
       unclear();
     }
   };
@@ -687,14 +705,14 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
         billed = false;
         if (section === 'Estate') estateLine ??= node.position.start.line;
       } else if (section === 'Name' && inlineText(node).trim()) {
-        add('NAME_TITLE_UNCLEAR', node.position.start.line, 'check the subheading for an unmarked alternative title');
+        nameEntry(node);
       }
       continue;
     }
     if (section === 'Name') {
       if (node.type === 'definition' || (node.type === 'html' && /^<!--[^]*-->$/u.test(node.value))) continue;
       if (node.type === 'list') {
-        for (const item of node.children) nameEntry(item.children.length === 1 ? item.children[0] : item);
+        for (const item of node.children) nameEntry(item, item.children.flatMap(paragraphs).map(titleMarkup).join('\n'));
       } else {
         nameEntry(node);
       }
@@ -721,11 +739,12 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
     return;
   }
   const [{ raw, line }] = declarations;
-  if (raw === 'Source: original work') return;
+  if (raw.replace(TRAILING_PUNCTUATION, '') === 'Source: original work') return;
   const [entry] = parseMarkdown(raw).children;
-  const [prefix, link, extra] = entry.children ?? [];
+  const [prefix, link, ...extra] = entry.children ?? [];
   if (prefix?.type !== 'text' || prefix.value !== 'Source: ' || link?.type !== 'link' ||
-    !inlineText(link).trim() || extra || !link.url.endsWith('#origin') || !localMarkdownTarget(link.url)?.target) {
+    !inlineText(link).trim() || extra.some((child) => child.type !== 'text' || child.value.replace(TRAILING_PUNCTUATION, '')) ||
+    !link.url.endsWith('#origin') || !localMarkdownTarget(link.url)?.target) {
     failEstate(line, 'use Source: original work or Source: [title](<path>#origin)');
     return;
   }
@@ -1069,7 +1088,7 @@ export function checkText(raw, {
       ? 'text has changed' : 'does not match a passage or part';
     findings.push(exemptionFinding(entry, reason));
   }
-  const detection = mismatch ? 'FAIL' : !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
+  const detection = mismatch ? 'FAIL' : !inheritanceUnresolved && !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
   const structural = structuralFail || findings.some((f) =>
     ['LANG_ATTR_INVALID', 'LANG_TAG_UNBALANCED', 'EXEMPTION_UNMATCHED',
       'NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED'].includes(f.code)) ? 'FAIL' : 'PASS';
@@ -1324,10 +1343,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
     // Calibration aid only: per-segment engine scores go to stderr, never stdout.
     if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
     if (r.structural === 'FAIL' || (gate && r.detection === 'FAIL')) code = 1;
-    if (gate && r.detection === 'UNKNOWN' && (
-      !r.findings.some((f) => f.code === 'LANG_INHERIT_UNRESOLVED') ||
-      r.findings.some((f) => f.code.startsWith('DETECT_'))
-    )) unknown = true;
+    if (gate && r.detection === 'UNKNOWN' && !r.findings.some((f) => f.code === 'LANG_INHERIT_UNRESOLVED')) unknown = true;
   }
   for (const [path, entries] of exemptions) {
     if (collectedKeys.has(path)) continue;

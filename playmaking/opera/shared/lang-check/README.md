@@ -16,16 +16,16 @@ npm test
 | --- | --- |
 | Passage verdict | `match`, `mismatch`, `undetermined`, `exempt`. |
 | File structure | `PASS` or `FAIL`. |
-| File detection | `FAIL` if any part mismatches. Otherwise `UNKNOWN` if any undetermined part meets both floors or if no passage matches and no part is exempt. Otherwise `PASS`. Short passages stay visible. |
-| Exit `0` | Structure passed. By default, advisory detection `FAIL` and `UNKNOWN` still appear in the report. With `--gate-detection`, detection must pass with an advisory exception for standalone elements with unresolved inheritance and no marked prose. |
+| File detection | `FAIL` if any part mismatches. Otherwise `UNKNOWN` if inheritance is unresolved, if any undetermined part meets both floors, or if no passage matches and no part is exempt. Otherwise `PASS`. Short passages stay visible. |
+| Exit `0` | Structure passed. By default, advisory detection `FAIL` and `UNKNOWN` still appear in the report. With `--gate-detection`, detection must pass or be advisory because inheritance is unresolved. |
 | Exit `1` | Structural failure or gated detection `FAIL`. |
-| Exit `2` | Usage error or unreadable input, which takes precedence over exit `1`. Otherwise, gated `UNKNOWN` means "cannot judge" and exits `2` if no exit `1` applies, with an advisory exception for standalone elements with unresolved inheritance and no marked prose. |
+| Exit `2` | Usage error or unreadable input, which takes precedence over exit `1`. Otherwise, gated `UNKNOWN` exits `2` if no exit `1` applies and inheritance is resolved. |
 
 ## Declarations and linked elements
 
 Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies, including through linked elements. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. Under #215, an element reached from roots with distinct full BCP 47 tags must declare its own language. The comparison ignores case and includes region and private-use subtags. For example, `de-CH` and `de-x-khm1812` each conflict with `de`, and `DE` matches `de`.
 
-Standalone elements without a declaration show advisory `LANG_INHERIT_UNRESOLVED`. The checker judges marked passages in their declared languages. If the element has no marked prose, its `UNKNOWN` result is advisory even with `--gate-detection`. An empty or invalid declaration fails structurally. A skipped local relative `.md` link gets advisory `LINK_NOT_CHECKED` with its line, target and reason, such as a missing target, missing or broken front matter, an unknown type, an HTML `<a href>` link or a Pattern linked from a Play. Links to a Sourcebook (`lore: 1`) get advisory `SOURCEBOOK_NOT_CHECKED` and a reminder to check it in its own run. Detailed output includes `languageSource`, the path that supplied the resolved declaration.
+Standalone elements without a declaration show advisory `LANG_INHERIT_UNRESOLVED`. The checker judges marked passages in their declared languages. Matching, short and inconclusive marked passages leave file detection at advisory `UNKNOWN` with exit `0` when structure passes. A confident marked mismatch makes detection `FAIL` and exits `1` under `--gate-detection`. An empty or invalid declaration fails structurally. A skipped local relative `.md` link gets advisory `LINK_NOT_CHECKED` with its line, target and reason, such as a missing target, missing or broken front matter, an unknown type, an HTML `<a href>` link or a Pattern linked from a Play. Links to a Sourcebook (`lore: 1`) get advisory `SOURCEBOOK_NOT_CHECKED` and a reminder to check it in its own run. Detailed output includes `languageSource`, the path that supplied the resolved declaration.
 
 The pinned IANA snapshot (`language-subtag-registry` 0.4.2, File-Date 2025-08-25) validates language, extlang, script, region and variant subtags. Extlangs and variants must satisfy their registered prefixes. Deprecated subtags and grandfathered tags, unregistered extension singletons, and conflicting variants such as `1901` with `1996` are invalid. Tags are case-insensitive. Use the two-letter code where one exists. Private-use subtags have one to eight alphanumeric characters and need a project entry in `--registry`, a JSON array with `subtag`, `meaning`, `base` and `owner`. The prefix before `-x-` must match the registry `base` or extend it with valid subtags. Detection judges only the base language. Valid tags for unsupported languages yield `undetermined`.
 
@@ -35,7 +35,7 @@ Use plain `de` when no edition distinction is needed. Use a tag such as `de-x-kh
 
 These checks apply to level-two Name and Estate sections in Plays and Patterns.
 
-In Name, put the billed title first as a paragraph or the first title list item. Wrap the full text of each alternative title in a language span or give it a parenthesized BCP 47 tag. Several tagged titles may share a line. Labels, emphasis and punctuation can sit outside the spans.
+In Name, put the billed title first as a paragraph or the first title list item. Wrap the full text of each alternative title in a language span or give it a parenthesized BCP 47 tag. The checker reads a parenthesized tag at the start of an entry, immediately after a title label, or after a comma separating titles. Labels, emphasis and punctuation can sit outside the spans.
 
 ~~~markdown
 ## Name
@@ -46,9 +46,9 @@ Das letzte Licht
 - **<span lang="da">Det sidste lys</span>**.
 ~~~
 
-An explicitly labelled alternative such as “Alternative title” or “Alternativtitel” needs a language tag. An unlabelled list item or separate paragraph may be a subtitle and gets advisory `NAME_TITLE_UNCLEAR`. Brackets, a slash, or a second line in the billed paragraph and subheadings in Name also prompt that advisory.
+After a title label such as “Alternative title”, “Alternativtitel” or “Alternativ titel”, tag every title in the entry. An untagged title in an unlabelled entry gets advisory `NAME_TITLE_UNCLEAR`. A tagged alternative may follow the billed title on the next line or appear inside brackets as a language span. A dash, slash, or the words “oder”, “or” or “eller” between the billed title and an alternative prompt the advisory.
 
-Estate requires exactly one fixed `Source:` line. For an original work, use this declaration.
+Estate requires exactly one fixed `Source:` line. The checker ignores trailing punctuation after the declaration. For an original work, use this declaration.
 
 ~~~markdown
 ## Estate
@@ -56,14 +56,15 @@ Estate requires exactly one fixed `Source:` line. For an original work, use this
 Source: original work
 ~~~
 
-For an adaptation, link to `#origin` in a local Markdown Sourcebook. The Sourcebook declares `lore: 1` in its front matter. The language and edition belong in its level-two Origin section. German and English use the same fixed `Source:` label.
+For an adaptation, link to `#origin` in a local Markdown Sourcebook. The Sourcebook declares `lore: 1` in its front matter. Its level-two Origin section may describe several sources. Give each source exactly one language field and one edition field, and finish each pair before starting the next. All three languages use the fixed `Source:` label.
 
 | | Estate in the Play or Pattern | Fields under `## Origin` in the Sourcebook |
 | --- | --- | --- |
 | German | `Source: [The Last Light](the-last-light.md#origin)` | `Sprache: en; Ausgabe: London, 1812.` |
 | English | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Language: de; Edition: Berlin, 1817.` |
+| Danish | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Sprog: de; Udgave: Göttingen, 1857.` |
 
-Origin can put its two fields on separate lines, including list items. Use angle brackets around a link destination that contains spaces. The checker ignores trailing punctuation in the field values. A missing or malformed declaration, an unresolved Sourcebook, an invalid language tag or a placeholder edition such as `?`, `unknown`, `unbekannt` or `ukendt` fails with `ESTATE_SOURCE_UNDECLARED`. Title tags and source language tags use the same IANA and private-use registry checks as HTML language attributes.
+Origin can put each pair on one line or split its fields across lines or list items. Use angle brackets around a link destination that contains spaces. The checker ignores trailing punctuation in field values. Each edition must contain a four-digit year or use the exact word `undated`. Title tags and source language tags use the same IANA and private-use registry checks as HTML language attributes. Source languages also exclude `und`, `zxx`, `mul` and `mis`. An invalid declaration or unresolved Sourcebook fails with `ESTATE_SOURCE_UNDECLARED`.
 
 
 ## Passages and reports

@@ -87,6 +87,58 @@ test('Estate validates the linked Sourcebook Origin and reports the skipped run'
   }
 });
 
+test('round 19 accepts trailing Source punctuation on original and linked declarations', (t) => {
+  const dir = testDirectory(t);
+  const play = join(dir, 'play.md');
+  writeFileSync(join(dir, 'book.md'), '---\nlore: 1\n---\n\n## Origin\n\nLanguage: de; Edition: 1857.');
+  for (const value of ['original work.', '[Book](book.md#origin).', '[Book](book.md#origin)!']) {
+    writeFileSync(play, work('play', 'en', '## Estate\n\nSource: ' + value));
+    assert.equal(run(play).code, 0, value);
+  }
+  writeFileSync(play, work('play', 'en', '## Estate\n\nSource: [Book](book.md#origin). More text'));
+  assert.equal(run(play).code, 1);
+});
+
+test('round 19 Origin recognizes three sets of labels and requires a year or undated', () => {
+  const raw = work('play', 'da', '## Estate\n\nSource: [Book](book.md#origin)');
+  const issue = (fields) => finding(checkText(raw, {
+    resolveSourcebook: () => '## Origin\n\n' + fields,
+  }), 'ESTATE_SOURCE_UNDECLARED');
+  for (const fields of [
+    'Sprog: de; Udgave: Göttingen, 1857.',
+    'Sprache: de; Ausgabe: undated!',
+    'Language: en; Edition: London, 1812',
+  ]) assert.equal(issue(fields), undefined, fields);
+  for (const edition of [
+    'nicht bekannt', 'unbekannte Ausgabe', 'edition unknown', 'noch offen', 'k. A.',
+    'ikke oplyst', 'folgt', 'x', '185', '18570', 'edition undated',
+  ]) assert.match(issue('Language: en; Edition: ' + edition).message, /four-digit year or undated/, edition);
+  for (const lang of ['und', 'zxx', 'mul', 'mis', 'UND-Latn']) {
+    assert.match(issue('Language: ' + lang + '; Edition: 1857').message, /specific source language/, lang);
+  }
+});
+
+test('round 19 Origin accepts several complete pairs under one Source line', () => {
+  const raw = work('play', 'de', '## Estate\n\nSource: [Book](book.md#origin)');
+  const issue = (fields) => finding(checkText(raw, {
+    resolveSourcebook: () => '## Origin\n\n' + fields,
+  }), 'ESTATE_SOURCE_UNDECLARED');
+  const first = 'Sprache: de; Ausgabe: Berlin, 1857';
+  const second = 'Edition: undated; Language: da';
+  for (const fields of [
+    '- ' + first + '\n- ' + second,
+    '### First\n\n' + first + '\n\n### Second\n\n' + second,
+    '- Sprache: de\n- Ausgabe: 1857\n- Language: da\n- Edition: undated',
+  ]) assert.equal(issue(fields), undefined, fields);
+  for (const fields of [
+    first + '\n\nLanguage: da',
+    first + '\n\nEdition: undated',
+    'Language: de; Language: da; Edition: 1857',
+    'Edition: 1857; Edition: undated; Language: de',
+    '### First\n\nLanguage: de\n\n### Second\n\nEdition: 1857',
+  ]) assert.ok(issue(fields), fields);
+});
+
 test('Name accepts marked entries and warns about ambiguous alternative titles', () => {
   const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
   const title = '<span lang="en">The Pot</span>';
@@ -111,9 +163,47 @@ test('Name accepts marked entries and warns about ambiguous alternative titles',
   assert.ok(finding(name('Der Topf\n\nAlternativtitel: ' + title + ' on the Table'), 'NAME_TITLE_UNTAGGED'));
 });
 
+test('round 19 Name limits parenthesized tags to title starts', () => {
+  const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
+  for (const entry of [
+    'Der Titel (kurz) meint das Gefäß.',
+    'Der Topf\n\n- Fassung (1857) der Brüder Grimm',
+    'Der Topf\n\n- Ein Stück (neu) für zwei Personen',
+  ]) {
+    const file = name(entry);
+    assert.equal(file.structural, 'PASS', entry);
+    assert.ok(finding(file, 'NAME_TITLE_UNCLEAR'), entry);
+  }
+  for (const entry of ['(deu) Der Topf', 'Titel: (deu) Der Topf', 'Der Topf, (deu) The Pot']) {
+    assert.ok(finding(name(entry), 'LANG_ATTR_INVALID'), entry);
+  }
+});
+
+test('round 19 Name requires all labelled titles and accepts marked titles after billing', () => {
+  const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
+  const marked = '<span lang="en">The Pot</span>';
+  for (const label of ['Alternativtitel', 'Alternativ titel', 'Alternative Titel', 'Englischer Titel', 'Alternative title']) {
+    for (const value of ['The Pot', '(en) The Pot, Gryden, Le Pot', 'The Pot, ' + marked, '(en) The Pot\nGryden']) {
+      assert.ok(finding(name('Der Topf\n\n' + label + ': ' + value), 'NAME_TITLE_UNTAGGED'), label + ': ' + value);
+    }
+  }
+  for (const body of [
+    'Der Topf (' + marked + ')', 'Der Topf [' + marked + ']', 'Der Topf\n' + marked,
+    'Der Topf  \n(en) The Pot', 'Der Topf\n(en) The Pot',
+    'Der Topf\n\nAlternativtitel: (en) The Pot, (da) Gryden',
+    'Der Topf\n\nAlternativtitel: (en) The Pot, <span lang="da">Gryden</span>',
+  ]) assert.deepEqual(codes(name(body)).filter((code) => code.startsWith('NAME_')), [], body);
+  for (const separator of [' – ', '—', ' - ', ' oder ', ' or ', ' eller ']) {
+    const body = 'Der Topf' + separator + 'The Pot';
+    const file = name(body);
+    assert.equal(file.structural, 'PASS', body);
+    assert.ok(finding(file, 'NAME_TITLE_UNCLEAR'), body);
+  }
+});
+
 test('a standalone element judges marks with no inherited matrix language', (t) => {
   const path = join(testDirectory(t), 'persona.md');
-  for (const [tag, expected, exit] of [['de', 'PASS', 0], ['en', 'FAIL', 1]]) {
+  for (const [tag, expected, exit] of [['de', 'UNKNOWN', 0], ['en', 'FAIL', 1]]) {
     writeFileSync(path, ['---', 'type: persona', '---', '', EN, '', '<div lang="' + tag + '">', DE, '</div>'].join('\n'));
     const { code, json } = run('--json', '--gate-detection', path);
     const [file] = json.files;
@@ -123,6 +213,15 @@ test('a standalone element judges marks with no inherited matrix language', (t) 
     assert.ok(finding(file, 'LANG_INHERIT_UNRESOLVED'));
     assert.deepEqual(file.findings.filter(({ span }) => span).map(({ declared, line }) => [declared, line]), [[tag, 7]]);
   }
+});
+
+test('round 19 standalone Plot keeps a short mark advisory under detection gating', (t) => {
+  const path = join(testDirectory(t), 'plot.md');
+  writeFileSync(path, '---\ntype: plot\n---\n\n' + DE + '\n\n<span lang="en">ora et labora</span>');
+  const { code, json } = run('--gate-detection', path);
+  assert.equal(code, 0);
+  assert.equal(json.files[0].detection, 'UNKNOWN');
+  assert.ok(finding(json.files[0], 'DETECT_TOO_SHORT'));
 });
 
 // ---------------------------------------------------------------------------
