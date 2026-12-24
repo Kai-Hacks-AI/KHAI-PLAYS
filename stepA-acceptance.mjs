@@ -364,17 +364,17 @@ const early = { 'plays/alpha/early.md': '1\n' }, late = (from, base, head) => ({
 add('X12a', 'pass', 'a Casting from a Workshop older than the last Sync', late(W, RonT2, on(R, early)));
 add('X12b', 'pass', 'a Closing Casting from one', late(CLOSE, RonT2, on(R, { [aFile]: spentA })));
 add('X12c', 'pass', 'a Hotfix from one', late(H, RonT2, on(R, early)));
-add('X12d', 'pass', 'X12a after merging the Rehearsal into the Workshop', late(W, RonT2, on(RonT2, early, on(R, early))));
-add('X12e', 'refuse', 'a Workshop started from the tip while the Rehearsal is behind', late(W, R, on(t2, early)), { why: new RegExp(`${oursWhy.why.source}|outside`, 'i'), control: 'X12d' });
+add('X12d', 'pass', 'X12a after merging the Rehearsal into the Workshop', late(W, RonT2, on(RonT2, early, on(R, early))), { until: 'C' }); // step C: only a Sync merges (ruling X13)
+add('X12e', 'refuse', 'a Workshop started from the tip while the Rehearsal is behind', late(W, R, on(t2, early)), { why: new RegExp(`${oursWhy.why.source}|outside`, 'i'), control: 'X12a' });
 add('X12f', 'refuse', 'hides a merge of an older default commit, not the tip', { ...late(W, R, commit({ ...R.tree, ...early }, R, t2)), tip: on(t2, { [pat]: 'later\n' }) }, { ...oursWhy, control: 'C8b' });
 // X13 (#278), no ruling: the hidden merge is of a branch that has not landed yet, so no default-branch commit is involved.
 {
   const C = { rehearsal: 'rehearsal/north/third', unit: A.unit, issue: 3 }, cFile = file('calm-sea'), t = on(tip, { [cFile]: text(C) });
   const mine = on(t, early), theirs = on(on(t, { [f]: 'approved elsewhere\n' }), { [cFile]: mark(text(C), 'spent') });
   const hiding = commit({ ...mine.tree, 'plays/alpha/z.md': '1\n' }, mine, theirs), landed = commit(theirs.tree, t, theirs);
-  add('X13a', 'AMBIGUOUS', 'a Casting hides a merge of another open Rehearsal of the same unit', { from: W, to: A.rehearsal, base: mine, head: hiding, tip: t }, { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?' });
-  add('X13b', 'AMBIGUOUS', 'that Rehearsal then lands; an honest Casting', cast(hiding, { 'plays/alpha/q.md': '1\n' }, { tip: landed }), { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?' });
-  add('X13c', 'AMBIGUOUS', 'then a Sync as git merges it, without the text approved elsewhere', syncTo(hiding, landed, { ...landed.tree, ...early, 'plays/alpha/z.md': '1\n', [f]: mine.tree[f] }), { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?' });
+  add('X13a', 'AMBIGUOUS', 'a Casting hides a merge of another open Rehearsal of the same unit', { from: W, to: A.rehearsal, base: mine, head: hiding, tip: t }, { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?', until: 'C' });
+  add('X13b', 'AMBIGUOUS', 'that Rehearsal then lands; an honest Casting', cast(hiding, { 'plays/alpha/q.md': '1\n' }, { tip: landed }), { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?', until: 'C' });
+  add('X13c', 'AMBIGUOUS', 'then a Sync as git merges it, without the text approved elsewhere', syncTo(hiding, landed, { ...landed.tree, ...early, 'plays/alpha/z.md': '1\n', [f]: mine.tree[f] }), { note: 'Rule A-3 names the default branch only. Should a Casting be allowed to carry any commit that the Rehearsal and the Workshop\'s own work do not need, such as a merge of another open branch?', until: 'C' });
 }
 // A-6 (#278): the remedy that the refusal names must work.
 const before6 = on(start, { [work]: 'work\n' }), synced6 = commit({ ...tip.tree, [work]: 'work\n' }, before6, tip);
@@ -450,6 +450,31 @@ add('SC10h', 'pass', 'Rigging', rig({ 'delivery/x.md': '2\n' }, { tip: tipB }), 
 // §5: the later rename. A default branch called `repertoire` is not an old collector.
 add('SC11a', 'pass', 'Rigging into a default branch named repertoire', { ...rig({ 'delivery/x.md': '2\n' }, { tip: tipB }), to: 'repertoire', def: 'repertoire' }, { route: /Rigging/ }); add('SC11b', 'pass', 'Opening into a default branch named repertoire', { ...open(sClosed, { from: B.rehearsal, tip: skillLive }), to: 'repertoire', def: 'repertoire' }, { route: /Opening/ });
 add('SC11c', 'pass', 'Casting while the default branch is named repertoire', cast(skillLive, { [skill]: '2\n' }, { to: B.rehearsal, tip: skillLive, def: 'repertoire' }), { route: /Casting/ });
+
+// Ruling X13 (#278, #291): a Casting, Closing Casting or Hotfix has linear history; only a Sync merges.
+const m9 = 'plays/alpha/linear.md', add9 = { [m9]: '1\n' }, linear = { why: /merge commit|linear|rebase/i, control: 'SC12a' }, W9 = on(R0, add9);
+const at9 = (from, base, head, o = {}) => ({ from, to: A.rehearsal, base, head, tip, ...o });
+add('SC12a', 'pass', 'the Workshop rebased onto the Rehearsal', at9(W, R, on(R, add9)));
+add('SC12b', 'refuse', 'the Workshop merged the Rehearsal ("Update branch")', at9(W, R, on(W9, { ...R.tree, ...add9 }, R)), linear);
+add('SC12c', 'refuse', 'the same, with the Rehearsal as first parent', at9(W, R, on(R, add9, W9)), linear);
+add('SC12d', 'refuse', 'a merge further back, with a plain commit on top', at9(W, R, on(on(W9, { ...R.tree, ...add9 }, R), { [m9]: '2\n' })), linear);
+add('SC12e', 'refuse', 'a Closing Casting that merges', at9(CLOSE, R, on(on(R0, { [aFile]: spentA }), { ...R.tree, [aFile]: spentA }, R)), linear);
+add('SC12f', 'refuse', 'a Hotfix that merges', at9(H, R, on(W9, { ...R.tree, ...add9 }, R)), linear);
+add('SC12g', 'refuse', 'a Workshop on a fork that merges', at9(W, R, on(W9, { ...R.tree, ...add9 }, R), FORK), linear);
+const RM = commit({ ...R.tree, ...add9 }, R, on(R, add9)); // the Rehearsal after a Casting landed by merge commit
+add('SC12h', 'pass', 'the Rehearsal itself holds a merge commit from an earlier Casting', at9(W, RM, on(RM, { [m9]: '2\n' })));
+add('SC12i', 'pass', 'the Rehearsal itself holds a Sync', at9(W, RonT2, on(RonT2, add9), { tip: t2 }));
+{ // another open Rehearsal of the same unit, as in X13
+  const C = { rehearsal: 'rehearsal/north/third', unit: A.unit, issue: 3 }, cFile = file('calm-sea'), t = on(tip, { [cFile]: text(C) });
+  const mine = on(t, add9), theirs = on(t, { [f]: 'approved elsewhere\n' }), z = { 'plays/alpha/z.md': '1\n' };
+  add('SC12j', 'refuse', 'hides a merge of another open Rehearsal', at9(W, mine, commit({ ...mine.tree, ...z }, mine, theirs), { tip: t }), linear);
+  add('SC12k', 'AMBIGUOUS', 'hides the other Rehearsal in linear history, on a branch without the Rehearsal tip', at9(W, mine, on(theirs, { ...mine.tree, ...z }), { tip: t }), { note: 'No merge commit, so ruling X13 does not catch it. The ruleset\'s up-to-date rule would. Should the checker rely on it?' });
+}
+// Ruling Q12: a registry change travels alone. At step C the only registry change left in the parser is back to today's groups with all patterns.
+const alone12 = registry(groups4, allEight), reg12 = change => rig({ 'delivery/units.json': alone12, ...change }, { tip: tipB }), why12 = { why: /alone|split|registry change/i, control: 'SC13a' };
+add('SC13a', 'pass', 'a registry change alone', reg12({}));
+[['b', 'check.mjs', { 'delivery/check.mjs': `${checkerText}\n// changed\n` }], ['c', 'a delivery document', { 'delivery/x.md': '2\n' }], ['d', 'a root file', { 'README.md': '2\n' }], ['e', 'a workflow', { '.github/workflows/x.yml': 'x\n' }], ['f', 'a registration', { [bFile]: bText }], ['g', 'a unit file', { [beta]: '2\n' }]].forEach(([l, what, c]) => add(`SC13${l}`, 'refuse', `a registry change with ${what}`, reg12(c), why12));
+add('SC13h', 'refuse', 'deletes the registry', rig({ 'delivery/units.json': null }, { tip: tipB }), { why: /registry|units\.json/i, control: 'SC13a' });
 
 // ================================================================ R2: relocation and transition manifests (#275, PLAN §4)
 since = 'R2';
