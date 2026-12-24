@@ -457,6 +457,12 @@ Each probe uses only harmless commits. The probe Rehearsal is deleted afterwards
 
 **Authorization.** Implementation remains subject to the approval of this PLAN. Steps A and C fall under the redesigned R1b. Step B falls under R1c, authorized in principle. The Owner's decision on v4 authorizes planning and bounded read-only preparation only. It authorizes no implementation, relocation, live ruleset change, rename, publication or other delivery.
 
+> Amended (Owner, 2026-12-24, after step C): **R2 (step 10) moves ahead of steps 8 and 9.** It is on the critical path of the reorganisation. Steps 8 and 9 are independent of R2.
+> - **Step 8, the rename:** done in a window with no PR open, if and when the Owner authorizes it.
+> - **Step 9, #215:** its independent preparation continues in parallel. Any change it makes to the Sourcebook follows the Sourcebook transition (step 11).
+>
+> The order of delivery is therefore: 10 (R2), 11 (the Sourcebook transition), 12a (Plays to evaluation), then 9, 12 and 13. Step 8 can come at any point between them. Every Owner approval gate stays as it is.
+
 1. **Correction:** #212 and #213, Casting under the legacy names, then their Openings.
 2. **R0:** workflow hardening (`pull_request_target`), then its probe.
 3. **The Owner creates the `rehearsal/**/*` ruleset**, and it is shown effective on a probe ref.
