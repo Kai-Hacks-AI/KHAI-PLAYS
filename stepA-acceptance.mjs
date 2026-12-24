@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Preview Panel: black-box acceptance harness for step A (issue #270).
 //   node stepA-acceptance.mjs <path to delivery/check.mjs> [--step=A|B|C|R2] [--verbose] [--only=C1,E15]
-// --step names the last step that has landed (default A). Steps B, C and R2 (issue #275) are written from the PLAN at d8fbc93, R2 from PLAN §4.1 at 4fd7519.
+// --step names the last step that has landed (default A). Steps B, C and R2 (issue #275) are written from the PLAN at d8fbc93, R2 from PLAN §4.1 at 4fd7519. Rulings on #293 are scored.
 // A case for a later step still runs, is printed as LATER and is not scored. A case that a landed step replaces is left out.
 // Step B changes the registry only, so --step=B is meant for step A's checker.
 // Written from delivery/plan-collection-routes.md at 38b8980, the #265 case tables and the referee's rulings on #270. No step-A code was read.
@@ -468,7 +468,7 @@ add('SC12i', 'pass', 'the Rehearsal itself holds a Sync', at9(W, RonT2, on(RonT2
   const C = { rehearsal: 'rehearsal/north/third', unit: A.unit, issue: 3 }, cFile = file('calm-sea'), t = on(tip, { [cFile]: text(C) });
   const mine = on(t, add9), theirs = on(t, { [f]: 'approved elsewhere\n' }), z = { 'plays/alpha/z.md': '1\n' };
   add('SC12j', 'refuse', 'hides a merge of another open Rehearsal', at9(W, mine, commit({ ...mine.tree, ...z }, mine, theirs), { tip: t }), linear);
-  add('SC12k', 'AMBIGUOUS', 'hides the other Rehearsal in linear history, on a branch without the Rehearsal tip', at9(W, mine, on(theirs, { ...mine.tree, ...z }), { tip: t }), { note: 'No merge commit, so ruling X13 does not catch it. The ruleset\'s up-to-date rule would. Should the checker rely on it?' });
+  add('SC12k', 'pass', 'hides the other Rehearsal in linear history, on a branch without the Rehearsal tip', at9(W, mine, on(theirs, { ...mine.tree, ...z }), { tip: t }), {});
 }
 // Ruling Q12: a registry change travels alone. At step C the only registry change left in the parser is back to today's groups with all patterns.
 const alone12 = registry(groups4, allEight), reg12 = change => rig({ 'delivery/units.json': alone12, ...change }, { tip: tipB }), why12 = { why: /alone|split|registry change/i, control: 'SC13a' };
@@ -550,8 +550,8 @@ mCast('RL20a', 'pass', 'two prefix pairs, applied in the listed order', chained,
 const uninvertible = (l, what, body, pre, w = on(world, { [P + links]: body })) => land(l, 'refuse', what, { [relPath]: relocation({ ...full, baseline: w, edits: [[P + links, pre]] }) }, { why: /invert|undo|undone|revers|restore|prefix/i }, w);
 uninvertible('RV11a', 'an edited file already contains the new prefix', 'old/f.md new/g.md\n', [['old/', 'new/']]); uninvertible('RV11b', 'two pairs give two old prefixes the same new one', 'one/f.md two/f.md\n', [['one/', 'three/'], ['two/', 'three/']]);
 land('RV11c', 'pass', 'control: two pairs that can be undone in the opposite order', { [relPath]: relocation(chainM) }, {}, chainW);
-{ const body = 'See ../../../patterns/pool/f.md and ../../patterns/pool/f.md.\n', w = on(world, { [P + links]: body }), m = { ...full, baseline: w }, t = setUp(MV, relocation(m), w), note = 'A shorter relative prefix is part of a longer one: "../../patterns/" also occurs inside "../../../patterns/". Is a pair applied to every occurrence of its text, or only where the path starts?';
-  mCast('RL21a', 'AMBIGUOUS', 'the old prefix inside a longer path is replaced too', { ...moved, [D + links]: body.replaceAll(oldP, newP) }, { tip: t }, { note }); mCast('RL21b', 'AMBIGUOUS', 'the old prefix inside a longer path is left alone', { ...moved, [D + links]: 'See ../../../patterns/pool/f.md and ../../../../patterns/pool/f.md.\n' }, { tip: t }, { note }); }
+{ const body = 'See ../../../patterns/pool/f.md and ../../patterns/pool/f.md.\n', w = on(world, { [P + links]: body }), m = { ...full, baseline: w }, t = setUp(MV, relocation(m), w);
+  mCast('RL21a', 'pass', 'the old prefix inside a longer path is replaced too', { ...moved, [D + links]: body.replaceAll(oldP, newP) }, { tip: t }, {}); mCast('RL21b', 'refuse', 'the old prefix inside a longer path is left alone', { ...moved, [D + links]: 'See ../../../patterns/pool/f.md and ../../../../patterns/pool/f.md.\n' }, { tip: t }, { why: exact, control: 'RL21a' }); }
 // stale baseline: the PLAN fixes this word
 const drift = change => on(mTip, change);
 for (const [l, what, change] of [['a', 'a `from` path', { [`${P}play.md`]: 'newer\n' }], ['b', 'the edit target', { [P + links]: `${linkText}newer\n` }], ['c', 'a consumer', { [consumer]: 'newer\n' }], ['e', 'the mode of a `from` path', { [`${P}play.md`]: { mode: '100755', text: 'play\n' } }]]) mCast(`RL13${l}`, 'refuse', `the tip has changed ${what} since the baseline`, moved, { base: mTip, tip: drift(change) }, { why: l === 'e' ? /stale|mode/i : stale });
@@ -592,7 +592,7 @@ rvCast('RV10a', 'refuse', 'a second reverse of the same original, after the Play
   const l = on(chainTip, { ...chained, [mFile]: mSpent }), chainBack = { ...back, [P + links]: 'one/f.md\n' }, e = p => ({ edits: [[D + links, p]] });
   rvCast('RV5b', 'pass', 'two pairs, reversed and in the opposite order', e(flip(chain).reverse()), chainBack, { world: l }); rvCast('RV5c', 'refuse', 'two pairs, reversed but in the original order', e(flip(chain)), chainBack, { world: l }, { why: inverse, control: 'RV5b' }); }
 const lister = 'houses/inn/after.md', listed = on(landedM, { [lister]: `${D}play.md\n` }), lTip = setUp(BK, rev({ consumers: [lister] }, listed), listed);
-rvCast('RV12a', 'pass', 'the reverse lists a consumer written after the move', null, back, { tip: lTip }); rvCast('RV12b', 'AMBIGUOUS', 'the tip has changed that consumer since', null, back, { base: lTip, tip: on(lTip, { [lister]: 'newer\n' }) }, { note: '§4 refuses a relocation when a consumer has changed since the baseline. §4.1 gives a reverse its consumers "so the reviewer sees which links break". Are they stale-checked too?' });
+rvCast('RV12a', 'pass', 'the reverse lists a consumer written after the move', null, back, { tip: lTip }); rvCast('RV12b', 'refuse', 'the tip has changed that consumer since', null, back, { base: lTip, tip: on(lTip, { [lister]: 'newer\n' }) }, { why: stale, control: 'RV12a' });
 // --- MC: consumption is global to the manifest
 const twice = withReg(mTip, again), mWhy = { why: /live|one registration|more than one|two|already|concurrent|names/i };
 add('MC1', 'refuse', 'a second registration while the first is live', mRegister(again, mTip), { ...mWhy, control: 'RL2a' });
@@ -635,8 +635,8 @@ const own = (l, expected, what, change, more, extra) => { const t = setUp(TR, tr
 own('TR8a', 'refuse', 'the manifest edits historical evidence', { [`${hist}r.md`]: '2\n', [skill]: '2\n' }, { why: ev }); own('TR8b', 'refuse', 'the manifest edits a frozen folder', { [`${O}material/commons/play.md`]: '2\n', [skill]: '2\n' }, { why: /evidence|protect|frozen|unit/i }); own('TR8c', 'refuse', 'the manifest adds a file to a closed study', { [`${hist}new.md`]: '2\n', [skill]: '2\n' }, { why: /histor|closed|frozen|evidence|study|protect/i });
 own('TR9a', 'refuse', 'a transition within one unit (Q10)', { [skill]: '2\n' }, { why: /two|unit|several|ordinary|one/i }); own('TR9b', 'refuse', 'a transition that also changes delivery/ (Q10)', { [skill]: '2\n', [skillY]: '1\n', 'delivery/x.md': '2\n' }, { why: /delivery|rigging/i, control: 'TR9c' }); own('TR9c', 'pass', 'control: two units, without delivery/', { [skill]: '2\n', [skillY]: '1\n' });
 { const c = { ...TR, unit: `${relDir(`${O}shared/sourcebook/`)}/one-sourcebook.json` }, t = setUp(c, transition(tWorld, change3), tWorld); tCast('TR10', 'refuse', 'a transition filed under relocations/', change3, { tip: t }, { why: /relocation|transition|manifest|schema|kind|moves/i }); }
-own('TR11a', 'AMBIGUOUS', '`units` leaves out a unit that the changes touch', { [skill]: '2\n', [skillY]: '1\n', [shared]: '1\n' }, { note: '§4.1 gives a transition a list of `units`. Must it equal the units of its paths? And skills/README.md, which §4 puts in the Sourcebook transition, has no unit: is it left out of the list?' }, { units: [`${O}skills/khai-x`, `${O}skills/khai-y`] });
-{ const plain = { [skill]: '2\n', [skillY]: '1\n' }, t = setUp(TR, transition(tWorld, plain), tWorld); tCast('TR12', 'AMBIGUOUS', 'a changed file also becomes executable', { ...plain, [skillY]: { mode: '100755', text: '1\n' } }, { tip: t }, { note: 'A transition lists blobs but no modes. Q6 refuses a change of mode and speaks of a move. Does it hold here, and how does a transition add an executable script?' }); }
+own('TR11a', 'refuse', '`units` leaves out a unit that the changes touch', { [skill]: '2\n', [skillY]: '1\n', [shared]: '1\n' }, { why: /unit/i, control: 'TR9c' }, { units: [`${O}skills/khai-x`, `${O}skills/khai-y`] });
+{ const plain = { [skill]: '2\n', [skillY]: '1\n' }, t = setUp(TR, transition(tWorld, plain), tWorld); tCast('TR12', 'refuse', 'a changed file also becomes executable', { ...plain, [skillY]: { mode: '100755', text: '1\n' } }, { tip: t }, { why: mode, control: 'TR9c' }); }
 // --- TB: rollback of a transition is a new transition that names the original
 const tBack3 = Object.fromEntries(Object.keys(change3).map(p => [p, tWorld.tree[p] ?? null])), TB = { name: 'three-copies', rehearsal: 'rehearsal/north/three', unit: 'delivery/transitions/three-copies.json', issue: 4731 };
 const tbTip = (change = tBack3, extra = {}, w = tLanded, c = TB) => setUp(c, transition(w, change, { name: c.name, units: unitsOf(change3), reverses: traPath, ...extra }), w), tbCast = (l, expected, what, change, t, more, as = TB) => tCast(l, expected, what, change, { tip: t, as }, expected === 'refuse' ? { control: 'TB1a', ...more } : more);
@@ -648,7 +648,7 @@ const tUndone = on(tbTip(), { ...tBack3, [file(TB.name)]: mark(mReg(TB), 'spent'
 { const t = withReg(tUndone, T2); tCast('TB6a', 'refuse', 'the original again after its rollback, when every blob matches again (Q9)', change3, { as: T2, tip: t }, { why: used }); add('TB6b', 'refuse', 'its registration', mRegister(T2, tUndone), { why: used, control: 'RL2a' }); }
 { // adopted again under a new manifest: the first rollback cannot name the first original twice
   const N = { name: 'sourcebook-two', rehearsal: 'rehearsal/north/two', unit: 'delivery/transitions/sourcebook-two.json', issue: 4732 }, n = setUp(N, transition(tUndone, change3, { name: N.name }), tUndone), done = on(n, { ...change3, [file(N.name)]: mark(mReg(N), 'spent') }), Z = { name: 'three-copies-two', rehearsal: 'rehearsal/north/three-two', unit: 'delivery/transitions/three-copies-two.json', issue: 4733 };
-  tCast('TB7a', 'pass', 'adopted again under a new manifest', change3, { as: N, tip: n }); tbCast('TB7b', 'AMBIGUOUS', 'a second rollback of the first original', tBack3, tbTip(tBack3, {}, done, Z), { note: '§4.1 refuses a second reverse of a relocation (RV10). Does the same hold for a transition?' }, Z); tbCast('TB7c', 'pass', 'control: the rollback of the second one', tBack3, tbTip(tBack3, { reverses: N.unit }, done, Z), {}, Z); }
+  tCast('TB7a', 'pass', 'adopted again under a new manifest', change3, { as: N, tip: n }); tbCast('TB7b', 'refuse', 'a second rollback of the first original', tBack3, tbTip(tBack3, {}, done, Z), { why: /already|second|consum|used|revers|original/i, control: 'TB7c' }, Z); tbCast('TB7c', 'pass', 'control: the rollback of the second one', tBack3, tbTip(tBack3, { reverses: N.unit }, done, Z), {}, Z); }
 // --- found while breaking rigging/r2-manifests @ 75147cc
 { // RV13: a landed reverse that can no longer be used must not block a correct one
   const R1 = { [BK.unit]: rev({ consumers: [lister] }, listed) }, B3 = { ...BK, name: 'move-back-new', rehearsal: 'rehearsal/north/back-new', unit: `${relDir(P)}/move-back-new.json`, issue: 4724 };
@@ -661,15 +661,28 @@ const tUndone = on(tbTip(), { ...tBack3, [file(TB.name)]: mark(mReg(TB), 'spent'
   const c = { name: 'plain-back', rehearsal: 'rehearsal/north/plain', unit: `${relDir(P)}/plain-back.json`, issue: 4725 }, t = setUp(c, relocation({ name: c.name, baseline: landedM, moves: flip(moves) }), landedM);
   add('RV14', 'AMBIGUOUS', 'an ordinary relocation moves the files back, so the edited link stays edited', cast(t, { ...back, [P + links]: edited }, { to: c.rehearsal, tip: t }), { note: '§4.1: "A relocation is undone only by a reverse manifest". Does that refuse an ordinary relocation with the swapped moves?' });
 }
-land('RL22', 'AMBIGUOUS', 'a consumer that does not exist at the baseline', { [relPath]: relocation({ ...full, consumers: ['houses/inn/lsit.md'] }) }, { note: 'A misspelled consumer is absent at both commits, so it never counts as stale. Should landing refuse it?' });
-{ const t = drift({ [`${P}new.md`]: 'new\n' }); mCast('RL23', 'AMBIGUOUS', 'the source folder has gained a file since the baseline', moved, { base: mTip, tip: t }, { note: 'The manifest was written for the whole Play, but a file that landed after the baseline stays behind in the old folder. Is that stale?' }); }
+land('RL22', 'refuse', 'a consumer that does not exist at the baseline', { [relPath]: relocation({ ...full, consumers: ['houses/inn/lsit.md'] }) }, { why: /consumer|exist|missing|absent/i });
+{ const t = drift({ [`${P}new.md`]: 'new\n' }); mCast('RL23a', 'refuse', 'the source folder has gained a file since the baseline', moved, { base: mTip, tip: t }, { why: stale }); }
+{ // the whole folder moves, so a file added there is stale; a neighbour in the parent folder is not in it
+  const alone1 = on(world, { [beta]: null }), only1 = { ...full, baseline: alone1 }, t = setUp(MV, relocation(only1), alone1), next = on(t, { 'plays/gamma/play.md': 'another play\n' });
+  mCast('RL23b', 'pass', 'control: the only Play left in plays/ moves', moved, { tip: t }); mCast('RL23c', 'AMBIGUOUS', 'the same, and a new Play has opened since the baseline', moved, { base: t, tip: next }, { note: 'Every file under plays/ moves, so plays/ itself counts as a source folder, and an unrelated new Play makes the manifest stale. Should the rule stop at the unit?' });
+  const u = drift({ [`${P}raw/late.md`]: 'late\n' }); mCast('RL23d', 'refuse', 'a file added deeper in the source folder', moved, { base: mTip, tip: u }, { why: stale });
+  const part = moves.filter(([a]) => a !== `${P}play.md`), partMoved = (({ [`${P}play.md`]: x, [`${D}play.md`]: y, ...rest }) => rest)(moved), pTip = setUp(MV, relocation({ ...full, moves: part }));
+  mCast('RL23e', 'pass', 'only part of the folder moves, and a file is added beside the part that stays', partMoved, { base: pTip, tip: on(pTip, { [`${P}new.md`]: 'new\n' }) });
+}
 { // TB8: a transition that lands can be undone
   const study = `${O}evaluation/preview-panel-study/result.md`, raw2 = `${O}skills/khai-y/raw/record.md`;
   for (const [l, what, p] of [['a', 'adds a file to a new study', study], ['b', 'adds a raw record', raw2]]) {
     const change = { [skill]: '2\n', [skillY]: '1\n', [p]: '1\n' }, first = setUp(TR, transition(tWorld, change), tWorld), done = on(first, { ...change, [tFile]: tSpent }), undo = Object.fromEntries(Object.keys(change).map(q => [q, tWorld.tree[q] ?? null]));
-    tCast(`TB8${l}1`, 'AMBIGUOUS', `a transition ${what}`, change, { tip: first }, { note: 'A transition may add protected files, but its rollback has to delete them. Either refuse the first, or let its exact rollback pass.' });
-    tCast(`TB8${l}2`, 'AMBIGUOUS', 'its exact rollback', undo, { as: TB, tip: setUp(TB, transition(done, undo, { name: TB.name, units: unitsOf(change), reverses: traPath }), done) }, { note: 'As above.' });
+    tCast(`TB8${l}1`, 'pass', `a transition ${what}`, change, { tip: first });
+    tCast(`TB8${l}2`, 'pass', 'its exact rollback', undo, { as: TB, tip: setUp(TB, transition(done, undo, { name: TB.name, units: unitsOf(change), reverses: traPath }), done) });
   }
+}
+{ // TB9: the exception for protected paths covers the exact rollback only
+  const study = `${O}evaluation/preview-panel-study/result.md`, change = { [skill]: '2\n', [skillY]: '1\n', [study]: '1\n' }, first = setUp(TR, transition(tWorld, change), tWorld), done = on(first, { ...change, [tFile]: tSpent }), undo = { [skill]: tWorld.tree[skill] ?? null, [skillY]: tWorld.tree[skillY] ?? null, [study]: null };
+  const go = (l, what, c, extra, w, more) => tCast(l, 'refuse', what, c, { as: TB, tip: setUp(TB, transition(w, c, { name: TB.name, units: unitsOf(c), ...extra }), w) }, { control: 'TB8a2', ...more });
+  go('TB9a', 'the same deletion without `reverses`', undo, {}, done, { why: ev }); go('TB9b', 'the rollback also deletes a historical record', { ...undo, [`${hist}r.md`]: null }, { reverses: traPath }, done, { why: /evidence|protect|frozen|invers|swap|exact|original/i });
+  go('TB9c', 'the rollback edits the added file instead of deleting it', { ...undo, [study]: '2\n' }, { reverses: traPath }, done, { why: /evidence|protect|frozen|invers|swap|exact|original/i }); go('TB9d', 'the original is not consumed', undo, { reverses: traPath }, on(first, change), { why: /consum|spent|live|original/i });
 }
 
 // ---------------------------------------------------------------- running
