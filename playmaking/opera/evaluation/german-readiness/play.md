@@ -7,11 +7,11 @@ language: de
 
 ## Estate
 
+Source: [Der süße Brei](sourcebook.md#origin)
+
 Diese neu geschriebene Sprachprobe ist ausschließlich für die Prüfung von KHAI PLAYS bestimmt. Sie ist weder eine beauftragte Inszenierung noch eine Fortsetzung früherer Arbeiten.
 
-Als gemeinfreie literarische Vorlage dient das Märchen [Der süße Brei](https://de.wikisource.org/w/index.php?title=Der_s%C3%BC%C3%9Fe_Brei_%281857%29&oldid=3445434) der Brüder Grimm in deutscher Sprache (`de`), siebte Auflage von 1857, Band zwei, Seite neunzig.
-
-Die Vorlage wird in deutscher Sprache gelesen und nur in ihrem Motiv des Beendens aufgegriffen. Das [Quellenbuch](sourcebook.md#origin) hält die Herkunft, die Grenzen und die Abweichungen fest.
+Die Vorlage wird nur in ihrem Motiv des Beendens aufgegriffen. Das [Quellenbuch](sourcebook.md#origin) hält die Herkunft, die Grenzen und die Abweichungen fest.
 
 ## Name
 

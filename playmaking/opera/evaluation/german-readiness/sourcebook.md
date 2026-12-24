@@ -26,6 +26,8 @@ Die kleine Sprachprobe untersucht, wie sich ein eindeutig bezeichnetes Ende aus 
 
 ## Origin
 
+Sprache: de; Ausgabe: Göttingen, 1857, siebte Auflage.
+
 Gelesen wurde [Der süße Brei](https://de.wikisource.org/w/index.php?title=Der_s%C3%BC%C3%9Fe_Brei_%281857%29&oldid=3445434) der Brüder Grimm in der deutschen Fassung der siebten Auflage von 1857, Band zwei, Seite neunzig, in Göttingen erschienen.
 
 Die eingesehene digitale Abschrift folgt nach eigener Angabe der historischen Schreibweise dieser Ausgabe. Der gedruckte Bildbeleg wurde nicht gesondert geprüft; es wurde weder übersetzt noch eine ältere Ausgabe herangezogen.
