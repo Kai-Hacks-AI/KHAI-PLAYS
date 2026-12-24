@@ -749,6 +749,17 @@ function requiredDefaultTip({ defaultBranch, remote = 'origin' }) {
   return tip;
 }
 
+// True when the head brings a default-branch commit that the Rehearsal (base) lacks.
+function bringsDefaultHistory(head, tip, base) {
+  let bases = [];
+  try {
+    bases = git('merge-base', '--all', head, tip).trim().split(/\s+/).filter(Boolean);
+  } catch (error) {
+    if (error.status !== 1) throw error;
+  }
+  return bases.some(sha => !isAncestor(sha, base));
+}
+
 function mergeBasis(base, tip) {
   let bases = [];
   try {
@@ -841,8 +852,8 @@ function checkNewRoute(route, paths) {
     if (result) return result;
     reject('The Workshop topic requires a valid Sync.', 'Merge the current default tip into the Rehearsal tip.');
   }
-  if (mergeBasis(headSha, defaultTip) !== basis) {
-    reject('Hidden merge of the default branch;', 'use a Sync.');
+  if (bringsDefaultHistory(headSha, defaultTip, baseSha)) {
+    reject('Hidden merge of the default branch;', 'use a Sync, or start the Workshop from the Rehearsal.');
   }
   if (closed) reject('The Rehearsal is closed.', 'Only a pure Sync or Opening can proceed.');
 
