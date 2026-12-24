@@ -506,8 +506,8 @@ const germanProse: Record<keyof typeof contracts, Record<string, string>> = {
     Targets: '- [ ] Die Wache prüft den Brief.\n- [x] Das Tor bleibt verschlossen.',
   },
   play: {
-    Estate: 'Originalarbeit der Kompanie.',
-    Name: 'Die Nacht am Nordtor (<span lang="en">The Night at the North Gate</span>)',
+    Estate: 'Originalarbeit der Kompanie.\n\nSource: original work',
+    Name: 'Die Nacht am Nordtor\n\n- <span lang="en">The Night at the North Gate</span>',
     Arc: 'Der Einlassdruck steigt bis zum Morgengrauen.',
     Company: 'Wache, Bote, Torhaus und Schlüssel.',
     Triggers: 'Die Lampe brennt bei Beginn.',
@@ -722,6 +722,42 @@ test('M2: accepts lang with other attributes in any order and rejects unmarked d
   assert.equal(rejected.status, 1, rejected.stderr);
   assert.equal(rejected.stdout, '');
   for (const [file] of unmarkedCases) {
+    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Stage"', 'u'));
+  }
+});
+
+test('M3: tokenizes quoted attribute values containing > in both quote styles', t => {
+  const cwd = workspace(t);
+  const plot = germanFixture('plot');
+  const stageBody = germanProse.plot.Stage;
+  const positiveCases = [
+    ['dbl-before.md', '<div title="2 > 1" lang="da">Dette er en gyldig sætning.</div>'],
+    ['dbl-after.md', '<div lang="da" title="2 > 1">Dette er en gyldig sætning.</div>'],
+    ['dbl-nested-prose.md', '<div lang="da"><p title="2 > 1">Dette er en gyldig sætning.</p></div>'],
+    ['sgl-before.md', "<div title='2 > 1' lang='da'>Dette er en gyldig sætning.</div>"],
+    ['sgl-after.md', "<div lang='da' title='2 > 1'>Dette er en gyldig sætning.</div>"],
+    ['sgl-nested-prose.md', "<div lang='da'><p title='2 > 1'>Dette er en gyldig sætning.</p></div>"],
+  ] as const;
+  for (const [file, markup] of positiveCases) {
+    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
+  }
+  const accepted = run(cwd, ...positiveCases.map(([file]) => file));
+  assert.equal(accepted.status, 0, accepted.stderr);
+  assert.equal(accepted.stderr, '');
+  assert.equal(accepted.stdout.trim().split(/\r?\n/u).length, positiveCases.length);
+
+  const emptyCases = [
+    ['dbl-nested-empty.md', '<div lang="da"><p title="2 > 1"> </p></div>'],
+    ['sgl-nested-empty.md', "<div lang='da'><p title='2 > 1'> </p></div>"],
+    ['script-gt-attr.md', '<div lang="da"><script title="2 > 1">const probe = 1;</script></div>'],
+  ] as const;
+  for (const [file, markup] of emptyCases) {
+    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
+  }
+  const rejected = run(cwd, ...emptyCases.map(([file]) => file));
+  assert.equal(rejected.status, 1, rejected.stderr);
+  assert.equal(rejected.stdout, '');
+  for (const [file] of emptyCases) {
     assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Stage"', 'u'));
   }
 });

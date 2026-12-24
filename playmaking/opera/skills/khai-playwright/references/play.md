@@ -17,11 +17,24 @@ language: en
 
 ## Estate
 
-Record the Play's authorship, ownership or stewardship, and heritage. Distinguish the Play's ownership or stewardship from that of its sources and borrowed objects. Link sources, identify lenders and note relevant provenance and terms. Casting or reuse preserves their ownership. For a translation, link the original as its own file set. For a source-based work or adaptation, link the Sourcebook's Origin where the source edition's language, identity and transcription or translation practice are recorded.
+Record the Play's authorship, ownership or stewardship, and heritage. Distinguish the Play's ownership or stewardship from that of its sources and borrowed objects. Link sources, identify lenders and note relevant provenance and terms. Casting or reuse preserves their ownership. For a translation, link the original as its own file set.
+
+Include exactly one `Source:` line: either `Source: [title](<sourcebook path>#origin)` or `Source: original work`. Record the source's language (a BCP 47 tag), edition and transcription or translation practice in the Sourcebook's Origin, not in Estate.
+
+```markdown
+Source: [Sourcebook](sourcebook.md#origin)
+```
 
 ## Name
 
-Give the billed title in the Play's declared language. Tag any alternative titles or translations with their language using `<span lang="…">`.
+Give the billed title in the Play's declared language as the first paragraph. Put any subtitle in a prose paragraph, never in a list. List each alternative title or translation as its own list item starting with its tag: `- (en) The Pot` or `- <span lang="en">The Pot</span>`.
+
+```markdown
+Der Topf
+
+- (en) The Pot
+- <span lang="da">Gryden</span>
+```
 
 ## Arc
 

@@ -140,8 +140,8 @@ function checkMetadata(source: string, expectedType?: ObjectType): { type?: Obje
   return { type, diagnostics };
 }
 
-const htmlToken = /<!--[\s\S]*?(?:-->|$)|<(script|style)(?=[\s/>])[^>]*>[\s\S]*?(?:<\/\1\s*>|$)|<\/?[a-z][a-z0-9-]*(?:\s[^<>]*?)?\/?>/giu;
-const allowedTagOpen = /^<(div|span)(\s+[^<>]*)?>$/iu;
+const htmlToken = /<!--[\s\S]*?(?:-->|$)|<(script|style)(?=[\s/>])(?:"[^"]*"|'[^']*'|[^"'<>])*?>[\s\S]*?(?:<\/\1\s*>|$)|<\/?[a-z][a-z0-9-]*(?:\s(?:"[^"]*"|'[^']*'|[^"'<>])*)?\/?>/giu;
+const allowedTagOpen = /^<(div|span)(\s+(?:"[^"]*"|'[^']*'|[^"'<>])*)>$/iu;
 const htmlAttribute = /([a-z_:][a-z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+)))?/giu;
 const allowedLangClose = /^<\/(div|span)\s*>$/iu;
 const whitespaceEntities = new Set([
