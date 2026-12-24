@@ -45,6 +45,7 @@ for (const c of cases) {
   if (r.usage !== undefined) { if (c.structure !== 'error') wrong.push(`usage error: ${r.usage}`); else seen.push(`usage error: ${r.usage}`); } else {
     const structure = r.structural === 'PASS' ? 'ok' : 'error', file = structure === 'error' ? 'fail' : r.detection.toLowerCase();
     seen.push(`structure ${structure}, file ${file}, exit ${r.exit}`);
+    if (r.findings.some(f => /^(?:NAME|ESTATE)_\w*(?:UNTAGGED|UNDECLARED)$/.test(f.code))) wrong.push('a Name or Estate failure, which no case here is about');
     if (structure !== c.structure) wrong.push(`structure: expected ${c.structure}, got ${structure} ${r.findings.map(f => f.code).join(' ')}`);
     if (!c.file.includes(file)) wrong.push(`file: expected ${c.file.join(' or ')}, got ${file}`);
     if (r.exit !== { fail: 1, unknown: 2, pass: 0 }[file] && !r.findings.some(f => f.code === 'LANG_INHERIT_UNRESOLVED')) wrong.push(`exit ${r.exit} does not fit ${file}`);

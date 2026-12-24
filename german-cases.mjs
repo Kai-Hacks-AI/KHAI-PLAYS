@@ -14,7 +14,9 @@ export const registry = [ // the private-use project registry (§1): subtag, mea
 ];
 export const cases = [];
 const add = (id, what, text, expect) => cases.push({ id, what, text, structure: 'ok', ...expect });
-const play = (language, body, extra = '') => `---\ntitle: Der letzte Zug\ntype: play\n${language === null ? '' : `language: ${language}\n`}description: Two people wait for a train that may not run.\n${extra}---\n\n${body}\n`;
+// Every Play states its source in Estate (ruling on #241, comment 8046811551). A body with its own Source: line keeps it.
+const sourced = body => /^(?:- )?Source:/m.test(body) ? body : /^## Estate\n/m.test(body) ? body.replace(/^## Estate\n/m, '## Estate\n\nSource: original work\n') : `## Estate\n\nSource: original work\n\n${body}`;
+const play = (language, body, extra = '') => `---\ntitle: Der letzte Zug\ntype: play\n${language === null ? '' : `language: ${language}\n`}description: Two people wait for a train that may not run.\n${extra}---\n\n${sourced(body)}\n`;
 const section = (...paragraphs) => `## Arc\n\n${paragraphs.join('\n\n')}`;
 export const words = text => text.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length;
 const pass = ['pass'], fail = ['fail'], unknown = ['unknown'], M = ['match'], X = ['mismatch'], U = ['undetermined'], N = ['none'];
