@@ -140,27 +140,69 @@ function checkMetadata(source: string, expectedType?: ObjectType): { type?: Obje
   return { type, diagnostics };
 }
 
-const htmlToken = /<!--[\s\S]*?(?:-->|$)|<\/?[a-z][a-z0-9-]*(?:\s[^<>]*?)?\/?>/giu;
-const allowedLangOpen = /^<(div|span)\s+lang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+))\s*>$/iu;
+const htmlToken = /<!--[\s\S]*?(?:-->|$)|<(script|style)(?=[\s/>])[^>]*>[\s\S]*?(?:<\/\1\s*>|$)|<\/?[a-z][a-z0-9-]*(?:\s[^<>]*?)?\/?>/giu;
+const allowedTagOpen = /^<(div|span)(\s+[^<>]*)?>$/iu;
+const htmlAttribute = /([a-z_:][a-z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`/]+)))?/giu;
 const allowedLangClose = /^<\/(div|span)\s*>$/iu;
+const whitespaceEntities = new Set([
+  'nbsp', 'tab', 'newline', 'ensp', 'emsp', 'emsp13', 'emsp14', 'numsp', 'puncsp',
+  'thinsp', 'hairsp', 'thinspace', 'mediumspace', 'thickspace', 'verythinspace',
+  'zerowidthspace', 'zwnj', 'zwj', 'nobreak',
+  'negativethinspace', 'negativemediumspace', 'negativethickspace', 'negativeverythinspace',
+]);
+
+function openLangTag(tag: string): string | undefined {
+  if (tag.endsWith('/>')) return undefined;
+  const match = allowedTagOpen.exec(tag);
+  if (!match?.[2]) return undefined;
+  const attrs = match[2];
+  let position = 0;
+  let hasLang = false;
+  for (const attr of attrs.matchAll(htmlAttribute)) {
+    const index = attr.index ?? 0;
+    if (attrs.slice(position, index).trim()) return undefined;
+    position = index + attr[0].length;
+    if (attr[1].toLowerCase() === 'lang') {
+      const value = (attr[2] ?? attr[3] ?? attr[4] ?? '').trim();
+      if (!value) return undefined;
+      hasLang = true;
+    }
+  }
+  if (attrs.slice(position).trim()) return undefined;
+  return hasLang ? match[1].toLowerCase() : undefined;
+}
+
+function hasVisibleProse(text: string): boolean {
+  const decoded = text.replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z][a-z0-9]*));?/giu, (match, hex, dec, named) => {
+    if (hex) {
+      const code = Number.parseInt(hex, 16);
+      return code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }
+    if (dec) {
+      const code = Number.parseInt(dec, 10);
+      return code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }
+    return whitespaceEntities.has(named.toLowerCase()) ? ' ' : match;
+  });
+  return decoded.replace(/[\s\u200B-\u200D\u2060\uFEFF]+/gu, '').length > 0;
+}
 
 function htmlHasLangContent(source: string): boolean {
   const stack: string[] = [];
   let offset = 0;
   for (const match of source.matchAll(htmlToken)) {
     const index = match.index ?? 0;
-    if (stack.length > 0 && source.slice(offset, index).trim()) return true;
+    if (stack.length > 0 && hasVisibleProse(source.slice(offset, index))) return true;
     offset = index + match[0].length;
-    const open = allowedLangOpen.exec(match[0]);
+    const open = openLangTag(match[0]);
     if (open) {
-      const lang = (open[2] ?? open[3] ?? open[4] ?? '').trim();
-      if (lang) stack.push(open[1].toLowerCase());
+      stack.push(open);
       continue;
     }
     const close = allowedLangClose.exec(match[0]);
     if (close && stack.at(-1) === close[1].toLowerCase()) stack.pop();
   }
-  return stack.length > 0 && source.slice(offset).trim().length > 0;
+  return stack.length > 0 && hasVisibleProse(source.slice(offset));
 }
 
 function hasContent(node: Nodes): boolean {

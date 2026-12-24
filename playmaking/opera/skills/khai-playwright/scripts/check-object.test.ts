@@ -652,3 +652,77 @@ test('does not count empty-markup or untagged HTML blocks as section or Plan tar
   assert.match(result.stderr, /empty-target\.md:\d+: Add non-empty result text/u);
 });
 
+test('M1: rejects whitespace entities, script and style inside marked blocks and accepts nested paragraphs', t => {
+  const cwd = workspace(t);
+  const plot = germanFixture('plot');
+  const stageBody = germanProse.plot.Stage;
+  const hiddenCases = [
+    ['nbsp.md', '<div lang="da">&nbsp;</div>'],
+    ['hex-space.md', '<div lang="da">&#x20;</div>'],
+    ['script.md', '<div lang="da"><script>const probe = 1;</script></div>'],
+    ['style.md', '<div lang="da"><style>p { color: black; }</style></div>'],
+  ] as const;
+  for (const [file, markup] of hiddenCases) {
+    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
+  }
+  const rejected = run(cwd, ...hiddenCases.map(([file]) => file));
+  assert.equal(rejected.status, 1, rejected.stderr);
+  assert.equal(rejected.stdout, '');
+  for (const [file] of hiddenCases) {
+    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Stage"', 'u'));
+  }
+
+  writeFileSync(
+    join(cwd, 'nested-p.md'),
+    plot.replace(stageBody, '<div lang="da"><p>Dette er en gyldig sætning.</p></div>'),
+  );
+  writeFileSync(
+    join(cwd, 'fixture-danish.md'),
+    plot.replace(
+      stageBody,
+      '<div lang="da">\n<p>På bordet står en tom gryde, og ved siden af står Liv, som kan se den person, der skal give det aftalte tegn.</p>\n<p>Når tegnet er givet, må Liv lægge hånden på bordet og vise, at hun har hørt det. Ingen skal flytte gryden under prøven.</p>\n</div>',
+    ),
+  );
+  const accepted = run(cwd, 'nested-p.md', 'fixture-danish.md');
+  assert.equal(accepted.status, 0, accepted.stderr);
+  assert.equal(accepted.stderr, '');
+  assert.deepEqual(accepted.stdout.trim().split(/\r?\n/u), [
+    'nested-p.md: Plot structure check passed.',
+    'fixture-danish.md: Plot structure check passed.',
+  ]);
+});
+
+test('M2: accepts lang with other attributes in any order and rejects unmarked divs', t => {
+  const cwd = workspace(t);
+  const plot = germanFixture('plot');
+  const stageBody = germanProse.plot.Stage;
+  const positiveCases = [
+    ['class-before-lang.md', '<div class="example" lang="da">Dette er en gyldig sætning.</div>'],
+    ['lang-before-class.md', '<div lang="da" class="example">Dette er en gyldig sætning.</div>'],
+    ['span-class-before-lang.md', '<span class="quote" lang="en">\nQuoted line.\n</span>'],
+    ['span-lang-before-class.md', '<span lang="en" class="quote">\nQuoted line.\n</span>'],
+  ] as const;
+  for (const [file, markup] of positiveCases) {
+    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
+  }
+  const accepted = run(cwd, ...positiveCases.map(([file]) => file));
+  assert.equal(accepted.status, 0, accepted.stderr);
+  assert.equal(accepted.stderr, '');
+  assert.equal(accepted.stdout.trim().split(/\r?\n/u).length, positiveCases.length);
+
+  const unmarkedCases = [
+    ['unmarked-div.md', '<div class="example">Uden sprogattribut.</div>'],
+    ['data-lang.md', '<div data-lang="da">Ikke et lang-attribut.</div>'],
+    ['class-contains-lang.md', '<div class="lang=da">Kun i class-værdien.</div>'],
+  ] as const;
+  for (const [file, markup] of unmarkedCases) {
+    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
+  }
+  const rejected = run(cwd, ...unmarkedCases.map(([file]) => file));
+  assert.equal(rejected.status, 1, rejected.stderr);
+  assert.equal(rejected.stdout, '');
+  for (const [file] of unmarkedCases) {
+    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Stage"', 'u'));
+  }
+});
+
