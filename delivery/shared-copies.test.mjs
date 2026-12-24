@@ -1,124 +1,190 @@
-// PLAN §4, the Sourcebook transition, stage 1: an OPERA Skill keeps a derived copy of a shared asset so that it works
-// installed on its own and offline. The copy must equal the canonical asset byte for byte.
-//
-// Two records must agree, so that deleting one cannot bypass the check:
-// - delivery/shared-copies.json (Rigging, Owner-reviewed) lists each asset's canonical file and every required copy;
-// - each Skill's shared.json declares the copies it holds: { "shared": { "<asset>": "<path in the Skill>" } }.
-// Once an asset is "active", its canonical file and every listed copy must exist, be declared, and be identical.
-// The sequence: this check lands inactive; the stage 1 transition adds the canonical file and the declarations;
-// a Rigging PR then activates the asset. Removing copies at stage 2 changes the Rigging list again.
-import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+﻿import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+const checker = fileURLToPath(new URL('./check.mjs', import.meta.url));
+const policy = 'delivery/shared-copies.json';
 const skills = 'playmaking/opera/skills';
-const asset = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const safe = value => typeof value === 'string' && value.length > 0 &&
-  value.split('/').every(part => part && part !== '.' && part !== '..') && !/[\\\x00-\x1f]/.test(value);
-const exactKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) &&
-  Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
-
-function disk(root) {
-  return {
-    exists: path => existsSync(`${root}/${path}`),
-    list: dir => readdirSync(`${root}/${dir}`),
-    bytes: path => readFileSync(`${root}/${path}`),
-  };
-}
-
-// Returns the problems found; an empty list means the tree is consistent.
-export function checkSharedCopies({ exists, list, bytes }) {
-  const problems = [];
-  const required = JSON.parse(bytes('delivery/shared-copies.json').toString('utf8'));
-  const declared = new Map();
-  for (const skill of exists(skills) ? list(skills).sort() : []) {
-    const file = `${skills}/${skill}/shared.json`;
-    if (!exists(file)) continue;
-    const data = JSON.parse(bytes(file).toString('utf8'));
-    if (!exactKeys(data, ['shared']) || !exactKeys(data.shared, Object.keys(data.shared ?? {}))) {
-      problems.push(`${file} must hold exactly { "shared": { … } }.`);
-      continue;
-    }
-    for (const [name, copy] of Object.entries(data.shared)) {
-      if (!asset.test(name) || !safe(copy)) problems.push(`${file}: invalid entry ${JSON.stringify(name)}.`);
-      else declared.set(`${skills}/${skill}/${copy}`, name);
-    }
-  }
-  const listed = new Map();
-  for (const [name, entry] of Object.entries(required)) {
-    if (!asset.test(name) || !exactKeys(entry, ['active', 'canonical', 'copies']) || typeof entry.active !== 'boolean' ||
-        !safe(entry.canonical) || !Array.isArray(entry.copies) || !entry.copies.every(safe)) {
-      problems.push(`delivery/shared-copies.json: invalid entry ${JSON.stringify(name)}.`);
-      continue;
-    }
-    for (const copy of entry.copies) listed.set(copy, name);
-    if (!entry.active) continue;
-    if (!exists(entry.canonical)) problems.push(`Active shared asset ${name}: canonical ${entry.canonical} is missing.`);
-    for (const copy of entry.copies) {
-      if (declared.get(copy) !== name) problems.push(`Active shared asset ${name}: ${copy} is not declared in its Skill's shared.json.`);
-      if (!exists(copy)) problems.push(`Active shared asset ${name}: derived copy ${copy} is missing.`);
-      else if (exists(entry.canonical) && !bytes(copy).equals(bytes(entry.canonical))) {
-        problems.push(`${copy} differs from ${entry.canonical}. Change the shared asset and every copy together.`);
-      }
-    }
-  }
-  for (const [copy, name] of declared) {
-    if (listed.get(copy) !== name) problems.push(`${copy} is declared for ${name} but not listed in delivery/shared-copies.json.`);
-  }
-  return problems;
-}
-
-test('every derived copy of a shared asset is declared, listed and identical', () => {
-  assert.deepEqual(checkSharedCopies(disk(fileURLToPath(new URL('..', import.meta.url)))), []);
-});
-
-// Fixture trees for the rule itself.
+const director = `${skills}/khai-director`;
 const canonical = 'playmaking/opera/shared/sourcebook/sourcebook.md';
-const copies = ['a', 'b'].map(skill => `${skills}/khai-${skill}/references/sourcebook.md`);
-const declaration = skill => [`${skills}/khai-${skill}/shared.json`, '{"shared":{"sourcebook":"references/sourcebook.md"}}'];
-function tree(active, patch = {}) {
-  const files = {
-    'delivery/shared-copies.json': JSON.stringify({ sourcebook: { active, canonical, copies } }),
-    [canonical]: 'text', [copies[0]]: 'text', [copies[1]]: 'text',
-    ...(active ? Object.fromEntries([declaration('a'), declaration('b')]) : {}), ...patch,
+const copies = [director, `${skills}/khai-playwright`].map(skill => `${skill}/references/sourcebook.md`);
+const declaration = `${director}/shared.json`;
+const declaresCopy = '{"shared":{"sourcebook":"references/sourcebook.md"}}';
+const rehearsal = 'rehearsal/fixture/sourcebook';
+const registration = 'delivery/commissions/sourcebook.json';
+const commission = { rehearsal, unit: director, issue: 1 };
+const list = (overrides = {}) => JSON.stringify({ sourcebook: { active: true, canonical, copies, ...overrides } });
+const active = {
+  [policy]: list(), [canonical]: 'text',
+  ...Object.fromEntries(copies.flatMap(copy => [[copy, 'text'], [`${copy.split('/references/')[0]}/shared.json`, declaresCopy]])),
+};
+const unrelated = { 'delivery/README.md': 'fixture update' };
+
+function fixture(t) {
+  const cwd = mkdtempSync(join(tmpdir(), 'delivery-shared-copies-'));
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  const env = {
+    ...process.env,
+    GIT_AUTHOR_NAME: 'Delivery fixture', GIT_AUTHOR_EMAIL: 'delivery@example.invalid',
+    GIT_COMMITTER_NAME: 'Delivery fixture', GIT_COMMITTER_EMAIL: 'delivery@example.invalid',
   };
-  const paths = Object.keys(files).filter(path => files[path] !== null);
-  return {
-    exists: path => paths.some(file => file === path || file.startsWith(`${path}/`)),
-    list: dir => [...new Set(paths.filter(file => file.startsWith(`${dir}/`)).map(file => file.slice(dir.length + 1).split('/')[0]))],
-    bytes: path => Buffer.from(files[path]),
+  const git = (args, input) => execFileSync('git', args, { cwd, env, input, encoding: 'utf8' }).trim();
+  git(['init', '-q']);
+  const blobs = new Map();
+  function commit(files, ...parents) {
+    git(['read-tree', '--empty']);
+    const entries = [];
+    for (const [path, value] of Object.entries(files)) {
+      if (value === null) continue;
+      const { mode, text } = typeof value === 'string' ? { mode: '100644', text: value } : value;
+      if (!blobs.has(text)) blobs.set(text, git(['hash-object', '-w', '--stdin'], text));
+      entries.push(`${mode} ${blobs.get(text)}\t${path}\0`);
+    }
+    git(['update-index', '-z', '--index-info'], entries.join(''));
+    return git(['commit-tree', git(['write-tree']), ...parents.flatMap(parent => ['-p', parent]), '-m', 'fixture']);
+  }
+
+  return function judge({
+    before = active, patch = unrelated, from = 'rigging/shared-fixture', to = 'main',
+    defaultPatch, mergePatch = patch,
+  } = {}) {
+    const base = commit(before);
+    const tip = defaultPatch ? commit({ ...before, ...defaultPatch }, base) : base;
+    git(['update-ref', 'refs/remotes/origin/main', tip]);
+    const head = commit({ ...before, ...patch }, base);
+    const merge = commit({ ...before, ...mergePatch }, base, head);
+    const eventPath = join(cwd, '.git', 'event.json');
+    writeFileSync(eventPath, JSON.stringify({
+      number: 42, pull_request: { base: { ref: to, sha: base, repo: { id: 1 } }, head: { ref: from, sha: head, repo: { id: 1 } } },
+    }));
+    const result = spawnSync(process.execPath, [checker], {
+      cwd, env: { ...env, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge }, encoding: 'utf8',
+    });
+    assert.ifError(result.error);
+    return result;
   };
 }
 
-test('stage 1 active: identical, declared copies pass', () => {
-  assert.deepEqual(checkSharedCopies(tree(true)), []);
+function passes(result, route = 'Rigging') {
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(result.stdout.includes(`Delivery route passed: ${route}.`));
+}
+
+function refuses(result, why, copy = copies[0], source = canonical) {
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, why);
+  assert.ok(result.stderr.includes(copy), result.stderr);
+  assert.ok(result.stderr.includes(source), result.stderr);
+}
+
+test('the shipped shared-copy list is accepted before its first landing', t => {
+  const shipped = readFileSync(new URL('./shared-copies.json', import.meta.url), 'utf8');
+  passes(fixture(t)({ before: {}, patch: { [policy]: shipped } }));
 });
 
-test('stage 1 active: a changed copy or canonical is refused', () => {
-  assert.match(checkSharedCopies(tree(true, { [copies[0]]: 'edited' })).join('\n'), /differs from/);
-  assert.match(checkSharedCopies(tree(true, { [canonical]: 'edited' })).join('\n'), /differs from/);
+test('stage 1 active: identical, declared copies pass', t => {
+  passes(fixture(t)());
 });
 
-test('stage 1 active: a deleted declaration, copy or canonical cannot bypass the check', () => {
-  assert.match(checkSharedCopies(tree(true, { [`${skills}/khai-a/shared.json`]: null, [copies[0]]: 'edited' })).join('\n'),
-    /not declared/);
-  assert.match(checkSharedCopies(tree(true, { [copies[1]]: null })).join('\n'), /derived copy .* is missing/);
-  assert.match(checkSharedCopies(tree(true, { [canonical]: null, [copies[0]]: 'edited' })).join('\n'), /canonical .* is missing/);
-  const emptied = { [`${skills}/khai-a/shared.json`]: '{"shared":{}}', [copies[0]]: 'edited' };
-  assert.match(checkSharedCopies(tree(true, emptied)).join('\n'), /not declared/);
-});
-
-test('before activation: identity is not enforced, so the transition can add the declarations', () => {
-  assert.deepEqual(checkSharedCopies(tree(false, { [copies[0]]: 'differs today' })), []);
-  assert.deepEqual(checkSharedCopies(tree(false, Object.fromEntries([declaration('a'), declaration('b')]))), []);
-});
-
-test('a declaration outside the Rigging list, or a malformed one, is refused', () => {
-  const stray = { [`${skills}/khai-c/shared.json`]: '{"shared":{"sourcebook":"references/sourcebook.md"}}',
-    [`${skills}/khai-c/references/sourcebook.md`]: 'text' };
-  assert.match(checkSharedCopies(tree(true, stray)).join('\n'), /not listed/);
-  for (const bad of ['{"shared":{"Bad Name":"x.md"}}', '{"shared":{"sourcebook":"../x.md"}}', '{"shared":[]}', '{"shared":{},"x":1}']) {
-    assert.notDeepEqual(checkSharedCopies(tree(true, { [`${skills}/khai-a/shared.json`]: bad })), []);
+test('stage 1 active: a changed copy or canonical is refused', t => {
+  const judge = fixture(t);
+  for (const path of [copies[0], canonical]) {
+    refuses(judge({ before: { ...active, [path]: 'edited' } }), /differs from/);
   }
+});
+
+test('stage 1 active: a deleted declaration, copy or canonical cannot bypass the check', t => {
+  const judge = fixture(t);
+  for (const [path, value, why] of [
+    [declaration, null, /not declared/], [declaration, '{"shared":{}}', /not declared/],
+    [copies[0], null, /derived copy .* is missing/], [canonical, null, /canonical .* is missing/],
+  ]) {
+    refuses(judge({ before: { ...active, [path]: value } }), why);
+  }
+});
+
+test('before activation: identity is not enforced, so the transition can add the declarations', t => {
+  const judge = fixture(t);
+  const inactive = { ...active, [policy]: list({ active: false }), [copies[0]]: 'differs today' };
+  passes(judge({ before: { ...inactive, [declaration]: null } }));
+  passes(judge({ before: inactive }));
+  refuses(judge({ before: inactive, patch: { [policy]: list() } }), /differs from/);
+  passes(judge({ before: { ...active, [policy]: inactive[policy] }, patch: { [policy]: list() } }));
+});
+
+test('a declaration outside the Rigging list, or a malformed one, is refused', t => {
+  const judge = fixture(t);
+  const stray = `${skills}/khai-extra`;
+  refuses(judge({ before: { ...active, [`${stray}/shared.json`]: declaresCopy } }),
+    /not listed/, `${stray}/references/sourcebook.md`);
+  for (const bad of ['{"shared":{"Bad Name":"x.md"}}', '{"shared":{"sourcebook":"../x.md"}}',
+    '{"shared":[]}', '{"shared":{},"x":1}', '{"shared":{"sourcebook":"bad","sourcebook":"references/sourcebook.md"}}']) {
+    const result = judge({ before: { ...active, [declaration]: bad } });
+    assert.equal(result.status, 1, result.stdout);
+    assert.ok(result.stderr.includes(declaration), result.stderr);
+    if (bad.includes('"bad"')) assert.match(result.stderr, /Duplicate JSON key/);
+  }
+});
+
+test('ordinary khai-director Casting and Opening refuse a change to its Sourcebook copy', t => {
+  const judge = fixture(t);
+  const before = { ...active, [registration]: JSON.stringify(commission) };
+  const casting = { from: 'workshop/fixture/sourcebook/edit', to: rehearsal };
+  const opening = { from: rehearsal, to: 'main' };
+  for (const route of [casting, opening]) {
+    const mark = route === opening ? { [registration]: JSON.stringify({ ...commission, spent: true }) } : {};
+    const clean = { ...mark, [`${director}/work.md`]: 'ordinary work' };
+    passes(judge({ before, ...route, patch: clean }), route === opening ? 'Opening' : 'Casting');
+    refuses(judge({ before, ...route, patch: { ...mark, [copies[0]]: 'text\nadded line' } }), /differs from/);
+  }
+  // The Rehearsal predates activation. Only the default tip has the active policy.
+  refuses(judge({
+    ...casting, before: { ...before, [policy]: list({ active: false }) },
+    defaultPatch: { [policy]: list() }, patch: { [copies[0]]: 'edited' },
+  }), /differs from/);
+  // Only the proposed merge contains the changed copy.
+  refuses(judge({
+    ...casting, before, patch: { [`${director}/work.md`]: 'ordinary work' }, mergePatch: { [copies[0]]: 'edited' },
+  }), /differs from/);
+});
+
+test('an active canonical and its copies require mode 100644 in the Git tree', t => {
+  const judge = fixture(t);
+  for (const path of [canonical, copies[0]]) {
+    for (const mode of ['120000', '100755']) {
+      refuses(judge({ before: { ...active, [path]: { mode, text: 'text' } } }), /mode 100644/);
+    }
+  }
+  refuses(judge({ before: {
+    ...active, [copies[0]]: null, [`${director}/references`]: { mode: '120000', text: '../../shared/sourcebook' },
+  } }), /derived copy .* is missing/);
+});
+
+test('Rigging refuses an invalid canonical location, canonical used as a copy, or empty active list', t => {
+  const judge = fixture(t);
+  for (const patch of [{ canonical: copies[0] }, { canonical: 'playmaking/opera/shared/another/file.md' },
+    { copies: [canonical, ...copies] }, { copies: [] }]) {
+    const result = judge({ patch: { [policy]: list(patch) } });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /shared-copies\.json: invalid entry "sourcebook"/);
+  }
+});
+
+test('Rigging can retire active copies only with their declarations', t => {
+  const judge = fixture(t);
+  for (const next of [list({ active: false }), list({ copies: copies.slice(1) }), null]) {
+    refuses(judge({ patch: { [policy]: next } }), /an active shared asset is retired only with its copies/);
+  }
+  passes(judge({ patch: { [policy]: list({ copies: copies.slice(1) }), [declaration]: null } }));
+  passes(judge({ patch: { [policy]: list({ copies: copies.slice(1) }), [declaration]: null, [copies[0]]: null } }));
+  const otherDeclaration = `${skills}/khai-playwright/shared.json`;
+  passes(judge({ patch: { [policy]: list({ active: false }), [declaration]: null, [otherDeclaration]: null } }));
+  const result = judge({ patch: { [policy]: list({ active: false }), [declaration]: null, [otherDeclaration]: null,
+    [`${director}/work.md`]: 'unrelated work' } });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /combined with Solution scope/);
 });
