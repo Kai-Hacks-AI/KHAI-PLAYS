@@ -331,6 +331,79 @@ The Sourcebook consolidation (three Skill copies → one `shared/` asset plus th
 - A transition's "before" blobs are its baseline, so the stale-baseline rule applies to it.
 - Rollback is a reverse manifest, with its own approval.
 
+### 4.1 Clarifications before R2 is built
+> Amended (Preview Panel's B/C/R2 acceptance specification, #275, and Scene Shop's move lists, #273 and #277): these settle what §4 left open, before R2's controls are written.
+
+**Owner decisions:**
+- **Rollback of a relocation (#275 Q1).** A relocation is undone only by a **reverse manifest**, with its own approval and its own registration.
+  - **Linkage:** `{ "kind": "reverse", "commission", "reverses": "<path of the original manifest>", "baseline", "moves", "edits", "consumers" }`. The original must be consumed: a spent registration names it.
+    - **Where it lives:** `delivery/relocations/<destination unit path>/<commission>.json`, where the destination is the path the files return to, for example `plays/<play>`.
+    - **`edits[].from`** is the reverse's own source path: the path the files are moved back from.
+    - **`baseline`** is the commit at which the current targets are compared.
+    - **The restored bytes** come from the original manifest's `baseline`.
+    - **`consumers`** lists files written after the move that point to the paths being moved back, the path map among them. So the reviewer sees which links break.
+  - **Exact inverse:**
+    - `moves` must be exactly the original's moves with `from` and `to` swapped, no more and no fewer;
+    - `edits` must be exactly the original's edits, on the same files, with each prefix pair reversed and the pairs in the opposite order.
+  - **Prefix pairs are ordered.** A relocation applies them in the listed order, and its reverse in the opposite order.
+  - **Invertible at landing.** A relocation manifest is refused when it lands if undoing its edits would not reproduce the baseline blobs, for example when an edited file already contains a new prefix. So an approved relocation can always be undone.
+  - **Restored bytes:** after the reverse, every restored path must hold the blob **and mode** it had at the original manifest's `baseline`.
+  - **Current targets:** every path being moved back must still hold exactly the blob the original move produced. Otherwise the reverse is refused as stale.
+  - **Limited exception:** the reverse may change only files that the original edited, and those were never evidence at their source. A file that was frozen or a Raw record at its original source moves back byte-identically, never edited.
+  - **Refused:** an invented or partial inverse, a stale target, a reverse of an unconsumed manifest, a second reverse of the same manifest, and anything beyond the original transformation.
+  - **Acceptance cases:**
+
+    | Case | Verdict |
+    |---|---|
+    | RV1 | the exact reverse passes |
+    | RV2 | an extra move is refused |
+    | RV3 | a missing move is refused |
+    | RV4 | an edit the original did not make is refused |
+    | RV5 | a changed prefix pair is refused |
+    | RV6 | an edit of a file frozen at its original source is refused |
+    | RV7 | a target changed since the move is refused as stale |
+    | RV8 | a mode change is refused |
+    | RV9 | the reverse of an unconsumed manifest is refused |
+    | RV10 | a second reverse of the same manifest is refused |
+    | RV11 | a relocation whose edited file already contains a new prefix is refused at landing |
+
+- **Manifests are append-only (#275 Q3).** A landed manifest is never edited or deleted, like a registration.
+- **Rollback of a transition.** A transition is undone by a new transition manifest, `{ "kind": "transition", "reverses": "<original>", … }`. It has the same path set with `before` and `after` swapped, and it is reviewed as content. The consumption rules below apply to it.
+- **Consumption is global to the manifest** (its path).
+  - A manifest is consumed once any registration naming it is spent. After that, **every** registration naming it is refused, under any commission and also after a reversal.
+  - **At most one live registration names a manifest at a time.** A second registration is refused while one is live.
+  - **Concurrent registrations:** registration PRs are not held to the up-to-date rule, so two could pass at once. Every Casting, Sync and Opening therefore also refuses when more than one live registration names its manifest.
+  - **A withdrawn, never-spent registration does not consume its manifest.**
+  - **A reversal is a new manifest** (`kind: reverse`) with its own registration. It is never a reuse of the original.
+  - **Acceptance cases:**
+
+    | Case | Verdict |
+    |---|---|
+    | MC1 | a second registration while the first is live is refused |
+    | MC2 | a registration naming a consumed manifest is refused under another commission |
+    | MC3 | the same, after a reversal |
+    | MC4 | a reverse without its own registration is refused |
+    | MC5 | two registrations that landed concurrently: the Casting is refused |
+    | MC6 | after a withdrawn, never-spent registration, a new registration passes |
+
+- **Links in frozen evidence are never repaired** (#277).
+  - A frozen file that links to a moved path keeps its link. The link still resolves at every historical commit.
+  - The manifest lists such files under `consumers`.
+  - **One path map, `playmaking/opera/company/relocations.md`,** records each old path and its new path. It records **only moves that are authorized and completed**, and is added or extended through a `company` commission after each move. It resolves such links for readers.
+
+**Design rulings for R2's controls** (the Impresario, #275 Q4–Q11):
+
+| #275 | Ruling |
+|---|---|
+| Q4 | **Relocation:** `{ "kind": "relocation", "commission", "baseline", "moves": [{ "from", "to" }], "edits": [{ "from", "prefixes": [[old, new]] }], "consumers": [path] }` at `delivery/relocations/<destination unit path>/<commission>.json`. Edits are keyed by their **source** path, because the evidence class is judged at the source.<br>**Transition:** `{ "kind": "transition", "commission", "units": [unit], "baseline", "changes": [{ "path", "before", "after" }] }` at `delivery/transitions/<commission>.json`. |
+| Q5 | **One Casting carries the whole manifest.** The Rehearsal's total change at closing must equal it exactly. |
+| Q6 | **A change of file mode is refused.** A move keeps blob and mode. |
+| Q7 | **Edits target moved files only.** A consumer in another unit is listed and stale-checked, never edited. Its change, if any, is its own unit's commission. `baseline` must be a commit in the default branch's history. |
+| Q8 | **A destination study name is reserved** once its manifest has landed. The reservation refuses only **unit registrations** for that name, and a relocated study is closed on arrival (N8). A new manifest for the same destination stays possible, after a `stale baseline` and after a reversal. |
+| Q9 | **The spent registration that names a manifest records its use.** A rollback is recorded by its reverse manifest's own registration. |
+| Q10 | **A transition spans two or more units.** A one-unit change is an ordinary commission. A transition never changes `delivery/`, which is Rigging. |
+| Q11 | **The checker does not judge exclusions.** The Owner's approval of a manifest and its registration is the control. |
+
 ## 5. Default branch: `main` → `repertoire` (preferred direction; Owner decision)
 **Feasibility.** Git cannot hold `refs/heads/repertoire` beside `refs/heads/repertoire/…`. The rename is therefore possible only after every `repertoire/*` collector is gone and collectors live under `rehearsal/`. Local clones must `git fetch --prune` before they can see the new name.
 
