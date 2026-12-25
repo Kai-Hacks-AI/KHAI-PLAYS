@@ -1,0 +1,148 @@
+{
+  "kind": "relocation",
+  "commission": "the-last-turn-to-evaluation",
+  "baseline": "6a6dd6fe71ec6d4a243b1be47310f12c74effcbb",
+  "moves": [
+    {
+      "from": "plays/the-last-turn/persona/ivo.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/persona/ivo.md"
+    },
+    {
+      "from": "plays/the-last-turn/persona/mara.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/persona/mara.md"
+    },
+    {
+      "from": "plays/the-last-turn/persona/sela.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/persona/sela.md"
+    },
+    {
+      "from": "plays/the-last-turn/piece/the-turn-board.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/piece/the-turn-board.md"
+    },
+    {
+      "from": "plays/the-last-turn/pitch/within-earshot-of-water.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/pitch/within-earshot-of-water.md"
+    },
+    {
+      "from": "plays/the-last-turn/place/the-fork.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/place/the-fork.md"
+    },
+    {
+      "from": "plays/the-last-turn/play.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/play.md"
+    },
+    {
+      "from": "plays/the-last-turn/plot/the-blank-between-names.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/plot/the-blank-between-names.md"
+    },
+    {
+      "from": "plays/the-last-turn/productions/performance/interacting.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/productions/performance/interacting.md"
+    },
+    {
+      "from": "plays/the-last-turn/productions/performance/participating-ivo.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/productions/performance/participating-ivo.md"
+    },
+    {
+      "from": "plays/the-last-turn/productions/performance/participating-neighbour.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/productions/performance/participating-neighbour.md"
+    },
+    {
+      "from": "plays/the-last-turn/productions/performance/watching.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/productions/performance/watching.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/archive-record.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/archive-record.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/artistic-assessment.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/artistic-assessment.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/interacting-owner-observations.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/interacting-owner-observations.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/interacting-raw.jsonl",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/interacting-raw.jsonl"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/interacting-self-assessment.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/interacting-self-assessment.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/ivo-owner-observations.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/ivo-owner-observations.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/ivo-raw.jsonl",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/ivo-raw.jsonl"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/ivo-self-assessment.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/ivo-self-assessment.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/neighbour-owner-observations.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/neighbour-owner-observations.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/neighbour-raw.jsonl",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/neighbour-raw.jsonl"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/neighbour-self-assessment.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/neighbour-self-assessment.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/raw-sha256.txt",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/raw-sha256.txt"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/watching-owner-observations.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/watching-owner-observations.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/watching-raw.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/watching-raw.md"
+    },
+    {
+      "from": "plays/the-last-turn/rehearsals/four-performances/watching-self-assessment.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/watching-self-assessment.md"
+    },
+    {
+      "from": "plays/the-last-turn/sourcebook.md",
+      "to": "playmaking/opera/evaluation/the-last-turn/sourcebook.md"
+    }
+  ],
+  "edits": [
+    {
+      "from": "plays/the-last-turn/place/the-fork.md",
+      "prefixes": [
+        [
+          "../../../playmaking/opera/material/",
+          "../../../material/"
+        ]
+      ]
+    },
+    {
+      "from": "plays/the-last-turn/sourcebook.md",
+      "prefixes": [
+        [
+          "plays/the-last-turn/",
+          "playmaking/opera/evaluation/the-last-turn/"
+        ],
+        [
+          "../../playmaking/opera/",
+          "../../"
+        ]
+      ]
+    }
+  ],
+  "consumers": [
+    "delivery/plan-collection-routes.md",
+    "playmaking/opera/architecture/migration-impact.md",
+    "playmaking/opera/material/commons/sourcebook.md"
+  ]
+}
