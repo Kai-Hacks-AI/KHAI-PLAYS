@@ -1,6 +1,8 @@
 ---
 title: Zeichen zum Aufhören
 type: plot
+sections:
+  Stage: da
 ---
 
 ## Taxonomy
@@ -13,9 +15,7 @@ Die vorgeschlagene Evaluationsstudie [Der Topf am Tisch](../play.md) verantworte
 
 ## Cue
 
-Der leere Topf steht vor Liv auf dem Tisch und die prüfende Person wartet außerhalb der Szene auf ihren Einsatz. Die erzählende Stimme spricht die folgende gekennzeichnete Ansage auf Englisch.
-
-<span lang="en">Please keep the empty pot on the table until the observer confirms that everyone has heard the agreed signal to stop.</span>
+Der leere Topf steht vor Liv auf dem Tisch und die prüfende Person wartet außerhalb der Szene auf ihren Einsatz.
 
 Liv spricht die beiden dänischen Absätze unter Stage als wörtliche Ansage. Die Beteiligten behalten ihre tatsächlichen Kenntnisse der Sprachen; niemand muss das Gehörte automatisch verstehen.
 
@@ -25,10 +25,9 @@ Liv möchte das vereinbarte Zeichen zuverlässig erkennen und seine Wirkung sich
 
 ## Stage
 
-<div lang="da">
-<p>På bordet står en tom gryde, og ved siden af står Liv, som kan se den person, der skal give det aftalte tegn.</p>
-<p>Når tegnet er givet, må Liv lægge hånden på bordet og vise, at hun har hørt det. Ingen skal flytte gryden under prøven.</p>
-</div>
+På bordet står en tom gryde, og ved siden af står Liv, som kan se den person, der skal give det aftalte tegn.
+
+Når tegnet er givet, må Liv lægge hånden på bordet og vise, at hun har hørt det. Ingen skal flytte gryden under prøven.
 
 ## Tension
 

@@ -14,7 +14,7 @@ Denne person hører kun til den nye sprogprøve [Der Topf am Tisch](../play.md).
 
 ## Projection
 
-Liv taler dansk og står roligt ved bordet, mens hun lytter efter det aftalte tegn. Hun kan bede om en forklaring, når hun ikke forstår et tysk eller engelsk udsagn.
+Liv taler dansk og står roligt ved bordet, mens hun lytter efter det aftalte tegn. Hun kan bede om en forklaring, når hun ikke forstår et tysk udsagn.
 
 ## Action
 

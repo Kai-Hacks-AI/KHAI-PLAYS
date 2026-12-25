@@ -1,8 +1,10 @@
 ---
 title: Der Topf am Tisch
 type: play
-description: A small German-language evaluation fixture for linked material, marked speech and a stop signal.
+description: A small German-language evaluation fixture for linked material, a Danish section and a stop signal.
 language: de
+titles:
+  en: The Pot on the Table
 ---
 
 ## Estate
@@ -17,8 +19,6 @@ Die Vorlage wird nur in ihrem Motiv des Beendens aufgegriffen. Das [Quellenbuch]
 
 Der Topf am Tisch
 
-- <span lang="en">The Pot on the Table</span>
-
 ## Arc
 
 - Uses (required) [Zeichen zum Aufhören](plot/stop-signal.md)
@@ -31,13 +31,13 @@ Die Probe beginnt mit einem leeren Topf auf einem Tisch. Die Beteiligten warten 
 
 Die Beobachterin Liv nimmt an der Probe teil und bestätigt das vereinbarte Zeichen. Die prüfende Person bleibt außerhalb der erzählten Situation, gibt das Zeichen und kann eine Wiederholung verlangen.
 
-Ein leerer Topf und ein Tisch genügen als Gegenstände für diese Sprachprobe. Die gekennzeichneten Ansagen gehören zum verknüpften Plot; weitere Rollen oder Gegenstände werden nicht benötigt.
+Ein leerer Topf und ein Tisch genügen als Gegenstände für diese Sprachprobe. Die dänische Ansage gehört zum verknüpften Plot; weitere Rollen oder Gegenstände werden nicht benötigt.
 
 ## Triggers
 
 Zu Beginn steht der leere Topf auf dem Tisch und Liv wartet auf das vereinbarte Zeichen. Die prüfende Person weiß, welche Sprache für diese Probe vereinbart ist.
 
-Sobald die gekennzeichneten Ansagen beendet sind, kann die prüfende Person das deutsche Zeichen zum Aufhören geben. Die Probe endet erst mit ihrer sichtbaren Bestätigung; eine unklare Ansage lässt sie offen.
+Sobald die dänische Ansage beendet ist, kann die prüfende Person das deutsche Zeichen zum Aufhören geben. Die Probe endet erst mit ihrer sichtbaren Bestätigung; eine unklare Ansage lässt sie offen.
 
 ## Stakes
 

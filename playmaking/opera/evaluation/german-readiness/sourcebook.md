@@ -46,4 +46,4 @@ Die Probe ist keine Untersuchung der Sprachfähigkeit und erlaubt keine Schlüss
 
 Der [Cue](plot/stop-signal.md#cue) macht aus dem literarischen Motiv eine vereinbarte Ansage und ein Zeichen. Das Ende hängt von der Bestätigung der Beobachterin ab.
 
-Eine leere Requisite ersetzt das wunderbare Gefäß; die neuen Personen und die dänischen und englischen Ansagen stammen nicht aus der Vorlage. Diese Abweichungen dienen nur der Sprachprüfung.
+Eine leere Requisite ersetzt das wunderbare Gefäß; die neuen Personen und die dänische Ansage stammen nicht aus der Vorlage. Diese Abweichungen dienen nur der Sprachprüfung.
