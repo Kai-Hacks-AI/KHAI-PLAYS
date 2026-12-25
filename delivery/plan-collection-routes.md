@@ -678,3 +678,58 @@ Decided by the Owner on 25 Dec 2026 (#217, comment 8069990858). These settle the
 | D19 | Casting evidence | Exact command, revision and result |
 
 **Kept open as explicit limits, not facts:** the spoken and reading language at Savigny's (27 Dec 1845); the exact per-channel competence of each Persona (Jacob's unaided Danish writing and hearing; Wilhelm's Danish speaking, writing and hearing; inner experience is not recoverable); the remaining guest and setting detail at Savigny's; the transmission of the pea tale; whether Copenhagen, August 1844, was one visit or two; and Flensburg Petuh's linguistic classification.
+
+## 12. Skill-local evaluation amendment (#363)
+
+> Targeted amendment for Owner review (#363, comment 8072974977; reconciled with Preview Panel #241 comment 8074398919, #297 comment 8074997519, and Item 41 freeze patch #297 comment 8076003488). Clarifies where Skill-specific evaluations live versus cross-Skill/Company evaluations, freezes Skill-local evaluation definitions, round intents and Pattern rehearsal evidence (D5), excludes evaluation material from installed Skills, and preserves independent Skill delivery boundaries. This amendment authorizes no evaluation run, publication or relocation.
+
+### 12.1 Ownership: Skill-local versus Opera-wide
+
+- **Skill-specific evaluations** live inside the canonical Skill unit at `playmaking/opera/skills/<skill>/evaluation/<round>/`, holding both the round's intents (`evaluation/<round>/10-intent/`) and its task folder(s) (`evaluation/<round>/<task>/`). Ownership follows the evaluated unit, not KAAL's discovery constraints.
+- **Cross-Skill and Company evaluations** remain under `playmaking/opera/evaluation/`, including the multilingual Company evaluation Plays (D1).
+- **#363 comprises three independent Skill evaluations** (`khai-playwright`, `khai-dramaturg`, `khai-director`), coordinated under one commission rather than treated as one cross-Skill study. Each needs its own registration and Rehearsal (`delivery/check.mjs` refuses any Casting touching two Skills).
+- **Historical frozen evidence stays in place** under `playmaking/opera/evaluation/` unless separately authorized by a relocation manifest (§4).
+
+### 12.2 Immutable evidence and freeze timing (`delivery/units.json`)
+
+- **Ordered Rigging prerequisite (Item 41, enforced by `delivery/check.mjs:1410–1414`):** `delivery/units.json` must travel alone before its test PR:
+  1. **Rigging PR 1 (`delivery/units.json` sole change):** append `"patterns/*/rehearsals/**"` (D5) and `"playmaking/opera/skills/*/evaluation/**"` (§12) to `historicalEvidence` (in that exact order).
+  2. **Rigging PR 2 (`delivery/check.test.mjs` sole change, after PR 1):** add the 12 preservation and lifecycle tests confirming add-allowed, modify-refused, delete-refused, Hotfix/Opening edit-refused, and append-only sibling additions allowed.
+- **The definition freezes at its first Casting, not after the runs.** Once any file under `playmaking/opera/skills/*/evaluation/**` reaches a Rehearsal (or `repertoire`), `preservationClass()` blocks any edit or deletion — including pinning digests in `evals.json`, fixing an answer key, editing a task input, or altering a round intent.
+- **Pin first, cast second.** Before a definition's first Casting, prerequisites (`#364` and `#365`) must be open, every digest in `evals.json` must be final (never zero placeholders), and pilots must be re-scored against those pinned inputs.
+- **Append-only results and later revisions.** Run outputs (`runs/<YYMMDD-NN>/`) land as **append-only new files**. A mistake discovered in a definition, input, key or intent after Casting stays frozen in place; the fix goes into a **new round folder** (e.g., `evaluation/bass-2/`).
+
+### 12.3 Round-scoped intent discovery (`evaluation/<round>/10-intent/`)
+
+- Each round's intents live **inside the round folder** at `playmaking/opera/skills/<skill>/evaluation/<round>/10-intent/`, alongside `evaluation/<round>/<task>/` — **never** beside `evaluation/` where they would fall outside the `historicalEvidence` glob.
+- Placing `10-intent/` inside `evaluation/<round>/` freezes the intents together with the definition, preventing post-Casting `INTENT_UNKNOWN` (renamed promise id) or `INTENT_UNCOVERED` (added promise) drift. A later round brings its own `evaluation/<round-2>/10-intent/`.
+- `kaal-guides verify eval <skill>/evaluation/<round>/<task> --definition` walks upward (`nearest('10-intent')`) and resolves `evaluation/<round>/10-intent/` automatically, reading **only that Skill's own round intents**.
+- Only the promises exercised by that Skill's evaluation live in that round's `10-intent/`. Existing `playmaking/opera/evaluation/10-intent/playwright.md` stays untouched and byte-frozen.
+
+### 12.4 Installed-package boundary, digest scope, and README action item
+
+- **Install from the built Opera Package (`dist/`) only — always for runs.** Because a Skill's source directory contains `evaluation/` (including `pilot/key.md`), copying a raw Skill source directory would place answer keys inside the agent's installed Skill directory.
+- **Required documentation fix (separate route):** `playmaking/opera/skills/README.md` currently reads `"Include the Skill's full directory when installing it."` That file lies outside the three Skill units and must be updated through its own route so it directs consumers to install from the built Opera Package only.
+- **`skill` digest scope:** the `skill` digest recorded in `evals.json` covers the Skill **as built into the Opera Package (`dist/`)**, never the Skill's source folder (which contains `evals.json` itself, `pilot/`, `10-intent/`, and `runs/`).
+- **Package exclusion guards:** `playmaking/opera/company/build.mjs` excludes `evaluation/` and `10-intent/` by allowlist, and its self-audit `FORBIDDEN_PATTERNS` list must explicitly name `evaluation`, **`10-intent`**, and **`pilot`** so none can ever leak into `dist/` (D8) even under future build changes.
+
+### 12.5 Independent delivery, one-route-per-Skill option, and execution order
+
+- **One unit per evaluation:** each `#363` evaluation is registered against its own unit (`playmaking/opera/skills/<skill>`). Cross-Skill PRs are refused.
+- **Recommended route — one registration / one Rehearsal per Skill evaluation (saves 9 approval PRs):**
+  - One Rehearsal carries: Registration → definition Casting (definition freezes here) → Owner D17 run authorization → results Casting (append-only new files under `runs/`) → Closing Casting → Opening. The definition is identically byte-frozen between definition Casting and results Casting.
+
+  | Route shape | Approval PRs (without Syncs) | When `evals.json` reaches `repertoire` |
+  |---|---:|---|
+  | **One registration per Skill (recommended)** | `5 × 3 = 15` | Together with its results at Opening |
+  | Two registrations per Skill (alternative) | `8 × 3 = 24` | Before evaluation runs start |
+
+  - **Owner trade-off:** choose **two registrations** only if the definition must land on `repertoire` before runs start.
+- **Concurrency rule (Preview Panel, #297):** **No other commission on the same Skill may be open between pinning and the last run.** Open it first, then pin. Today that means #355 before the Playwright's evaluation and #387 before the Dramaturg's. The package tarball whose digest is pinned is kept unchanged until the results are cast. If the Skill changes anyway, the frozen definition is run against that kept tarball, or a new round is started.
+- **Exact order per Skill:**
+  1. `#364`, the corrected Opera Package (`#365`), this PLAN §12 amendment, and both Item 41 Rigging PRs (`units.json` alone, then `check.test.mjs` alone) are merged.
+  2. Register the evaluation (`commission/<slug>` → `repertoire`).
+  3. Pin final digests (against the built `dist/` Skill, never zero placeholders), re-score the pilots, and place `10-intent/` inside `evaluation/<round>/`. Then **Cast the definition** (freeze begins here).
+  4. Record Owner D17 run authorization and execute the runs (installing the Skill from `dist/` only).
+  5. Cast the results as append-only new files under `runs/<YYMMDD-NN>/`, then **Closing Casting** and **Opening**.
+- Each Skill evaluation remains subject to its own D17 authorization; `#363` records the proposed Dramaturg one-run-per-level extension alongside the Owner's prior decision for Playwright and Director (`#217`, comment `8071948330`).
