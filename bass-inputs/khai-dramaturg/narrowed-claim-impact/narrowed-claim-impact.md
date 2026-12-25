@@ -5,7 +5,7 @@ guid: 002db303-7b34-4dae-83af-822cac6386ac
 
 Can a model find every Play touched by a narrowed claim, and no other?
 
-159 files, thirteen affected Plays, six that only look affected, and two that cannot be decided.
+159 files, thirteen affected Plays, five that only look affected, and two that cannot be decided.
 
 Exploratory: one run per level, one task, one model. The result describes these runs and supports no general claim about the Skill.
 
