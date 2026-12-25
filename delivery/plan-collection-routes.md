@@ -18,7 +18,7 @@ This plan implements the accepted [seven-collection architecture](../playmaking/
 | **Rehearsal** | Integration of approved contributions for one commission | branch `rehearsal/<area>/<scope>`, with a registration (§3) |
 | **Sync** | Bringing the current Repertoire into an ongoing Rehearsal | PR from a Workshop whose last segment is `sync-<sha7>` → rehearsal; it takes only the default branch's tip at the time of the check (#264) |
 | **Opening** | Reviewed delivery of the completed commission | PR rehearsal → default branch |
-| **Repertoire** | Delivered material available for use | the default branch (today `main`; see §5) |
+| **Repertoire** | Delivered material available for use | the default branch, `repertoire` since 25 Dec 2026 (§5) |
 | **Registration** | Owner-approved record of one commission's scope (§3.2) | PR `commission/<commission>` → default branch |
 | **Rigging** | Infrastructure: `delivery/`, `.github/`, `.kaal/`, `AGENTS.md` | PR `rigging/<topic>` → default branch |
 | **Hotfix** | Urgent fix within one unit | `hotfix/<area>/<change>` → its Rehearsal → Opening, which is today's two-gate contract. A direct route to the default branch would be an Owner decision. |
@@ -546,3 +546,130 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
 **Item 6 is answered:**
 - Room Tone and The Last Turn move into OPERA's `evaluation/` as closed historical studies (§3.1, §8 step 12a).
 - The Last Tölt is classified as evaluation material too. Its relocation needs a separately authorized scope and manifest; until then it is not examined, changed or moved.
+
+## 11. Roadmap amendment: Opera Skills and real Content (#332)
+
+> Amendment for Owner review (#332), consolidating roadmap draft v2, Addenda 1–3 and the Owner's later remarks on language and thought. Drafted by Tech Table from the three Company lanes (Tech Table, Scene Shop, Preview Panel). No commission, authoring, evaluation run or publication is authorized by this section itself.
+
+### 11.1 Principles
+
+1. **Two outcomes.** The Opera package and Skills, and real Content. Delivery routes and relocations serve both.
+2. **Existing contracts first.** No new object type and no new heading. A front-matter field is added only when a checker or Skill actually reads it.
+3. **Every Pattern is evaluated before its Opening** (Owner, 25 Dec 2026). Each Pattern is rooted in science and adapted for KHAI PLAYS.
+4. **The explaining goes in the Sourcebook.** A Pattern is not ready while its Sourcebook leaves any of these open:
+   - **Origin:** what research and editions were inspected;
+   - **Restrictions:** what the evidence supports and where it stops;
+   - **Encoding:** what was adapted for KHAI PLAYS, and why.
+5. **Keep five things apart:** document language (#215); a Persona's per-channel language capability; a Tongue (the linguistic medium); a Culture; and an artistic voice. Detection never proves good German or Danish; a qualified human reader does.
+6. **Reworking, never reproduction.** Earlier work is cited as plain-text provenance only (`repository @ revision, path`). Closeness to the earlier Language Engine's five channels and widths is permitted, provided it is evaluated and tested; exact wording is an authoring choice.
+7. **"Evaluated" has four parts:** the Pattern alone; a host with and without it; an unrelated host; and the Dramaturg's assessment of the science. Evaluation records live with the Pattern (D5) in `patterns/<pattern>/rehearsals/`, kept separate from the Sourcebook because an observed run establishes only what occurred on that occasion.
+8. **Language and Tongue foundations (Addendum 3).**
+   - **Language** models per-channel capability (`speaking`, `writing`, `hearing`, `reading`, `thinking`). **Tongue** models the linguistic medium.
+   - **Tongues are multiple linked objects** as warranted: historical varieties, dialects, registers and contact varieties. Relationships are modeled as links between varieties, never a forced single-parent tree.
+   - **Illustrative contact variety:** Flensburg Petuh (Pituh) — investigate scientifically its German, Low German, Danish and South Jutlandic relationships; do not treat the illustrative classification as established.
+   - **Canonical Personas** are authored in their dominant Tongue(s), with multilingual dominance and channel asymmetry possible. Four things stay separate: Persona document language, Persona competence, Play language and Production audience language.
+   - **An English Production never requires rewriting Andersen's canonical Danish Persona.**
+   - **Language and thought (Owner).** A Tongue describes what a speech community *tends* to attend to, a statistical, population-level tendency; never what a Persona *cannot* think. The individual remains a free agent. Language and Culture form a reinforcement loop, like Conway's law, so Tongue and Culture Positions link both ways with no parent. Each arc of the loop is evidenced separately; the full loop is a well-founded hypothesis and is stated as such in the Sourcebook.
+   - **The language checker is extended when a real need arises** (Owner); its three-language detection is a known limit, never a prerequisite.
+9. **Independent Plays and Persona ownership (Addendum 2).** *The Meeting* is an independent, original KHAI Play in `plays/`, invented by Kai on the basis of historical facts, with historical warrant and dramatic invention distinguished in its Sourcebook. No House owns it, and it needs no House commissioning authority. Andersen's historical Persona is owned by Andersen House; Jacob's and Wilhelm's separate historical Personas are owned by Grimm House. Loans never transfer ownership; Houses are a material dependency of *The Meeting*, not its governing authority.
+
+### 11.2 Units: existing, reworked, new
+
+| Unit | Kind | State | Depends on |
+| --- | --- | --- | --- |
+| `playmaking/opera/shared/lang-check` | shared | **existing**, opened 25 Dec 2026 (#334) | — |
+| Playwright, Dramaturg, Director (#215) | Skills | **existing**, opened (#340, #342, #344) | — |
+| Sourcebook guide (`language:`) | transition | **existing** guide, changed | Dramaturg Opening (#340) |
+| Dramaturg: `patterns` and `houses` in default LORE scan; exclude `patterns/*/rehearsals/` | Skill | change (S1) | Sourcebook transition |
+| Playwright: Persona language in `## Projection` (prose + links, optional `### Language`); drop "House default" (3A/3C); authorial lens anchored beyond `Pitch` | Skill | change (S1) | Sourcebook transition |
+| `patterns/language/` | Pattern | **reworked**: 5 channels with width anchors, 6 Process files (D2) | S1, D5, D17 |
+| `patterns/tongues/` | Pattern | **reworked**: linked variety objects (root, `de`, `en`, `da`, plus warranted historical, dialect, register and contact varieties; Petuh illustrative subject to research; D4 open until variety set is known) | S1, D5, D13, D17 |
+| `patterns/grimm/`, `patterns/andersen/` | Pattern | **new** separate reusable artistic lenses (anchored beyond `Pitch`) | S1, D5, D17; `tongues` optional |
+| `houses/grimm/`, `houses/andersen/` | House | **new**; own Jacob/Wilhelm (separate) and Andersen Personas (D11) | **S2** (Addendum 3), minimal House contract (D12), wave 1 Skills |
+| `plays/<grimm-1843>/` (de), `plays/<andersen-1835>/` (da) | Play | **new** literary adaptations | their lens Pattern |
+| `productions/<grimm-1843-de>/`, `productions/<andersen-1835-da>/` | Production | **new** | their Play |
+| `plays/<meeting-1845>/` | Play | **new**, independent original KHAI Play (no House owns it) | Persona loans from `houses/grimm/` and `houses/andersen/` |
+| `productions/<meeting-1845-de>/`, `…-da/`, `…-en/` | Production | **new** | the Meeting Play |
+| `patterns/culture-*` | Pattern | **reworked**, optional | `tongues`; only when a Play binds one |
+| `playmaking/opera/material/` (Commons and Clime) | evidence | **existing**, frozen (D6) | — |
+| `playmaking/opera/company` (`dist` build, D8; `relocations.md`) | company | **new** | the three Skills |
+| Impresario and Propsmaster language guidance | Skills | change, wave 1 | before the first House |
+| Editor, Publisher and Flyman language guidance | Skills | change, wave 2 | before the first Publication |
+
+**Minimal House loan contract (D12, option 2).** A House file (`house.md`, and `repertoire.md` if separate) carries front-matter `title:` and `language:` only — no `type:`, no fixed headings, no checker change — and records ownership and non-transfer loan terms (owner, lender, revision, limits). Each held Persona declares its own `language:`. A borrowing Play links the canonical Persona file itself (not the House's Repertoire). LORE includes `houses` in its default scan from S1.
+
+**Delivery cost baseline.** 14 Content units imply at least **69 approved PRs** under `4N + (N − 1)` before Skill follow-ups and any extra units. Registration waves (D14) reduce that overhead.
+
+### 11.3 Stages
+
+| Stage | What lands | Runs alongside |
+| --- | --- | --- |
+| **S0: finish #215** | Dramaturg (#340), Director (#342) and Playwright (#344) Openings; then the `sourcebook-language` transition | Last Tölt route (RL23c if needed for refreshed baseline), path map rows |
+| **S1: small tooling follow-ups** | Dramaturg default LORE scan (`patterns`, `houses`, excluding `patterns/*/rehearsals/`); Playwright Persona, House-default and lens guidance. **Registered as one wave.** | D5 `units.json` evidence line; `dist` build (`playmaking/opera/company`); Company evaluation design |
+| **S2: language foundations** | `patterns/language/`, `patterns/tongues/`. Each is evaluated before Opening, with Sourcebook warrant and limits. **Firmly precedes the Houses and historical Personas.** | S3 preparation (edition collation, research registers) |
+| **S3: authorial lenses** | `patterns/grimm/`, `patterns/andersen/`, independent of each other. Each is evaluated, including an unrelated scene and `Pitch`-swap check. | wave 1 Skill guidance; House contract template |
+| **S4: literary Plays** | Grimm 1843 Play (`de`), Andersen 1835 Play (`da`), each using its lens; then their Productions | Houses with the historical Personas (after S2 and wave 1) |
+| **S5: Meeting Play** | Independent Play anchored on 27 Dec 1845 at Savigny's (both brothers attested; 1 Jan 1846 also noted); Personas borrowed from both Houses; `de`, `da` and `en` Productions (D15) | wave 2 Skill guidance |
+| **S6: occasions** | Performances and Publications, each separately authorized | — |
+
+**Dependencies versus preferences.** S2 firmly precedes the Houses and reusable historical Personas (Addendum 3). S4 before S5 is a preference, not a hard dependency; the Meeting Play depends on the Houses, not on the literary Plays. A short path of three small evaluation Plays (`de`, `en`, `da`) written only from the Skills' text is optional under D1 in the Company evaluation lane.
+
+### 11.4 Milestones per language
+
+| Layer | Enabled when | `de` | `en` | `da` |
+| --- | --- | --- | --- | --- |
+| Checker | opened; ≥95% pass on 100-word public texts, ≥99% wrong `de`/`en`/`da` declarations caught, ≤5% of 18-word runs missed; limits stated | **met** | **met** | **met**; Norwegian and Swedish read as `da` (D10) |
+| Skills | three Skills opened; one small Play per language from Skill text passes both checkers | study shows it | missing | missing |
+| Sourcebook rules | transition opened; template Sourcebook passes gated | pending | pending | pending |
+| Installed Skills | built `dist` at same revision with bundled `lang-check` (D8); small Play passes with installed files only | pending | pending | pending |
+| Content, authored | one real Play or Pattern in the language opened, read by a reader of the language, Origin edition inspected | S4 Grimm | **open** until an English work is named or waived | S4 Andersen |
+| Content, enacted | one Performance in the language captured | S6 | S6 (Meeting `en` Production) | S6 |
+
+**Unsupported and contact varieties (Addendum 3).** `lang-check.mjs` detects only `en`, `de` and `da`. Petuh, Low German (`nds`) and South Jutlandic text yields `UNKNOWN` (exit `2` under `--gate-detection`) or a misread. Such files declare their own BCP 47 tag (or project-registered private-use tag with `--registry <file>`) and require a qualified human reader; evaluations record the detector limit as a known limit, not a failure.
+
+### 11.5 Milestones per collection
+
+| Collection | Ready when | First instance |
+| --- | --- | --- |
+| Patterns | declares `language:`; host Plays in same and another language link it and pass; four-part evaluation passed; Sourcebook complete | S2 |
+| Plays | Play, every linked object and the Sourcebook pass both checkers, gated | S4 |
+| Houses | Option 2 House contract records listing language, ownership and non-transfer loan terms; every held Persona declares its own `language:`; `houses` in LORE default scan | after S2 and wave 1 |
+| Productions | Promptbook names confirmed audience language as BCP 47; does not require rewriting canonical Personas in another language | S4 |
+| Performances | TO LOAN card records enacted language, checked **before** Casting (append-only) | S6 |
+| Publications | edition names its language, and for a translation its source language, source digest and translator, checked before acceptance | S6 |
+
+### 11.6 Delivery shape (no gate weakened)
+
+1. **Register in waves.** Merge all known registrations of a stage before any Opening of that stage waits.
+2. **Sync only the next in line,** after its Closing and immediately before its Opening.
+3. **Open in dependency order:** Pattern, then House / Play, then Production.
+4. **Fewer, whole units.** Keep a Play's own Personas inside the Play; split only genuinely reused canonical stock.
+5. **Pattern evaluation evidence (D5).** Add `"patterns/*/rehearsals/**"` to `historicalEvidence` in `delivery/units.json`. Evaluations freeze on Casting; subsequent runs are append-only additions under a new registration.
+6. **Optional multi-registration PR (D14).** Permitted only after a break test and an explicit Owner rule change.
+7. **Evaluation authorization (D17) and check evidence (D19).** Each Pattern commission brief names the evaluation runs it authorizes; each Casting records the exact language-check command, revision and result.
+
+### 11.7 Owner decisions (D1–D19)
+
+| # | Decision | Status / recommendation |
+| --- | --- | --- |
+| D1 | Short-path evaluation Plays (`de`, `en`, `da`) in Company evaluation lane | Recommended: yes |
+| D2 | Language Engine as 6 Process files with width anchors | Recommended: 6 |
+| D3 | Closeness to earlier Language Engine | **Settled** (principle 6: allowed with testing) |
+| D4 | Tongues: one unit or several | **Open** until variety set is known (Addendum 3) |
+| D5 | Pattern evaluations in `patterns/<pattern>/rehearsals/` | Recommended: with the Pattern (`"patterns/*/rehearsals/**"`) |
+| D6 | Commons and Clime | Evidence only; new `patterns/` unit when a Play needs them |
+| D7 | Editions: Grimm 1843 (no. 182) and Andersen 1835 | **Settled for recommendation** (Addendum 1): Grimm vol. 2, pp. 433–435 and Andersen 1835 both verified against page images; "182a" is Bolte & Polívka 1918 |
+| D8 | Bundle `lang-check` inside `dist` | Recommended: yes |
+| D9 | Meeting anchor (27 Dec 1845) and matrix language | **Settled for recommendation** (Addendum 1): German inferred, not attested; 1 Jan 1846 also noted |
+| D10 | Danish: document Norwegian/Swedish limit vs advisory whole-file look | Document now; advisory look later |
+| D11 | Persona ownership | **Settled** (Addendum 2): Andersen House owns Andersen; Grimm House owns Jacob and Wilhelm separately |
+| D12 | Minimal House contract | **Settled for recommendation** (Addendum 1 & 2): Option 2 (`title:` + `language:` only; non-transfer loans) |
+| D13 | Named German, English and Danish readers (plus any variety readers) | Needed before `tongues` registration (S2) |
+| D14 | Several registrations in one PR (waves) | Recommended: yes, after break test |
+| D15 | Productions in another language before authored translations | Production first; translation only where fixed text is needed |
+| D16 | Cultures | After the first Plays |
+| D17 | Owner authorizes evaluation runs per Pattern commission | Required before S2 finishes |
+| D18 | Shared research claims (`foundations/` is frozen) | Sourcebook of owning Pattern, linked from others |
+| D19 | Casting evidence that language check ran | One line in Casting: command, revision and result |
+
+**Kept open as explicit limits, not facts:** the spoken and reading language at Savigny's (27 Dec 1845); Jacob's spontaneous Danish; Wilhelm's spoken Danish; whether Copenhagen, August 1844, was one visit or two; and Flensburg Petuh's linguistic classification.
