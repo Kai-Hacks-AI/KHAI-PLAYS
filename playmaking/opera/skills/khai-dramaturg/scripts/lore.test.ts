@@ -230,3 +230,67 @@ test('trace an explicit lender using pinned Git bytes even when its working copy
   assert.ok(blockedTrace.unresolvedAddresses.includes(`unresolved:authored:lender:loan/${root}/material/loan.md#lever`));
   assert.ok(!blockedTrace.forward.definite.includes('publication:' + nas));
 });
+
+test('trace German LORE with optional language, native labels, clean Markdown quotations and lender pin', t => {
+  const sourceUrl = 'url:https://example.invalid/khm-1812';
+  const foundation = `${root}/foundations/khm-1812.md`;
+  const place = `${root}/material/waldrand/place.md`;
+  const book = `${root}/material/waldrand/sourcebook.md`;
+  const hostPlay = play('waldrand');
+  const lender = fixture(t, {
+    [foundation]: lore({
+      language: 'de',
+      publications: [{ id: sourceUrl, title: 'Kinder- und Hausmärchen', year: 1812, authors: [{ name: 'Grimm, Jacob' }, { name: 'Grimm, Wilhelm' }] }],
+      claims: [{ id: 'ursprungsfassung', evidence: [sourceUrl] }],
+    }, ['ursprungsfassung'])
+      .replace('## Origin\n', '## Origin\n\nAusgabe 1812: Vor einem großen Walde wohnte ein armer Holzhacker.\n'),
+    [place]: '# Der Waldrand\n\n## Holds\n\n### Schwelle (Threshold)\n\nGrenzlinie vor dem Wald.\n',
+    [book]: lore({
+      language: 'de',
+      encodings: [{ id: 'waldrand-bindung', target: place + '#schwelle-threshold', basis: [foundation + '#ursprungsfassung'] }],
+    }, [], ['waldrand-bindung'])
+      .replace('Fixture rationale.', 'Deutsche Begründung mit Zitat threshold pressure.'),
+  });
+  const host = fixture(t, {
+    [hostPlay]: `# Waldrand\n\n## Estate\n\n- Lender: \`quellen\` at \`${lender.revision}\`\n\n## Company\n\n`
+      + `- Uses (required) [Der Waldrand](lender:quellen/${place}#schwelle-threshold) — deutsche Erklärung mit kurzem Zitat threshold pressure im Anschluss.\n`
+      + `- Uses (optional) [Die Schwelle (Threshold)](lender:quellen/${place}#holds) — optionale Bindung.\n`,
+  });
+
+  const index = buildIndex([host, { ...lender, name: 'quellen' }]);
+  assert.deepEqual(index.diagnostics, []);
+  assert.deepEqual(index.gaps, []);
+  assert.ok(index.nodes.includes(`authored:lender:quellen/${place}#schwelle-threshold`));
+
+  const fromHost = queryIndex(index, { kind: 'authored', key: hostPlay });
+  assert.ok(fromHost.forward.definite.includes(`authored:lender:quellen/${place}#schwelle-threshold`));
+  assert.ok(fromHost.forward.definite.includes(`claim:lender:quellen/${foundation}#ursprungsfassung`));
+  assert.ok(fromHost.forward.definite.includes(`publication:${sourceUrl}`));
+  assert.ok(fromHost.forward.optional.includes(`authored:lender:quellen/${place}#holds`));
+
+  const fromClaim = queryIndex(index, { kind: 'claim', key: `lender:quellen/${foundation}#ursprungsfassung` });
+  assert.ok(fromClaim.reverse.definite.includes(`authored:${hostPlay}`));
+  const fromPublication = queryIndex(index, { kind: 'publication', key: sourceUrl });
+  assert.ok(fromPublication.reverse.definite.includes(`authored:${hostPlay}`));
+});
+
+test('allow only valid optional top-level language in LORE metadata and flag wrapped Uses markers', t => {
+  const index = buildIndex([fixture(t, {
+    [`${root}/foundations/valid-lang.md`]: lore({ language: 'de' }),
+    [`${root}/foundations/blank-lang.md`]: lore({ language: '   ' }),
+    [`${root}/foundations/nontext-lang.md`]: lore({ language: ['de'] }),
+    [`${root}/foundations/unexpected-key.md`]: lore({ lang: 'de' }),
+    [play('wrapped-use')]: '# Play\n\n- **Uses (required)** [Objekt](../../' + green + ')\n',
+  })]);
+  const byLocation = (suffix: string) => index.diagnostics.filter(item => item.location.startsWith(suffix));
+  assert.deepEqual(byLocation(`${root}/foundations/valid-lang.md`), []);
+  assert.equal(byLocation(`${root}/foundations/blank-lang.md`).length, 1);
+  assert.equal(byLocation(`${root}/foundations/blank-lang.md`)[0].code, 'invalid-declaration');
+  assert.equal(byLocation(`${root}/foundations/nontext-lang.md`).length, 1);
+  assert.equal(byLocation(`${root}/foundations/nontext-lang.md`)[0].code, 'invalid-declaration');
+  assert.equal(byLocation(`${root}/foundations/unexpected-key.md`).length, 1);
+  assert.match(byLocation(`${root}/foundations/unexpected-key.md`)[0].message, /unexpected field lang/);
+  assert.equal(byLocation(play('wrapped-use')).length, 1);
+  assert.equal(byLocation(play('wrapped-use'))[0].code, 'invalid-declaration');
+});
+
