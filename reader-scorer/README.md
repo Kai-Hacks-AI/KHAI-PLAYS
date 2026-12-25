@@ -44,17 +44,16 @@ The operator adds `reader`, `language`, `pass` and `order`. The reader sees only
 
 ## Instructions for the reader
 
-> You get 64 short texts, numbered. Judge each one alone. For each, answer in JSON with these fields:
-> - `n`: the number.
-> - `language`: the language the text is written in, as a BCP 47 tag.
-> - `verdict`: `defect` if the text contains a language error that a careful native editor would correct. `limited-speaker` if the text deliberately shows someone who speaks the language with difficulty. Otherwise `fine`.
-> - `breach`: only for scenes that come with a profile card. Name the rule that is broken, P1 to P7, or `none`.
-> - `quote`: for a defect or a breach, the exact words from the text, at most 25. Without them your answer does not count.
-> - `sure`: from 0 to 1.
->
-> Most texts may be fine, or most may be faulty. Do not guess a proportion.
+The exact text is in [instructions.md](instructions.md). Give it unchanged, followed by the texts of the pass, and record its sha256 as `reader.instructions`.
 
-Add the text of P1 to P7 from the evaluation design, and the profile cards, unchanged.
+## Building a pass
+
+```sh
+node make-pass.mjs items-da.json <seed> <pass 1|2> <output folder>
+node --test make-pass.test.mjs
+```
+
+`reader/texts.json` holds only numbers and texts, and is all the reader gets besides the instructions. `operator/order.json` becomes `order` in the answer file. The two copies of a scene stand at least ten places apart, the same seed gives the same order again, and pass 1 and pass 2 differ. The ids in the plain item file must be the ids in the key.
 
 ## How it scores
 
