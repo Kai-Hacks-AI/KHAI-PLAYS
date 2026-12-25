@@ -1,0 +1,33 @@
+{
+  "kind": "transition",
+  "commission": "sourcebook-language",
+  "units": [
+    "playmaking/opera/shared/sourcebook",
+    "playmaking/opera/skills/khai-director",
+    "playmaking/opera/skills/khai-dramaturg",
+    "playmaking/opera/skills/khai-playwright"
+  ],
+  "baseline": "850566067c9d119e3e3a6edfe6aa14e4382c9469",
+  "changes": [
+    {
+      "path": "playmaking/opera/shared/sourcebook/sourcebook.md",
+      "before": "d017666a71137ee2c70653a359c13b85b0336955",
+      "after": "b804e545184a5a4a48a92060511c21376121665f"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/sourcebook.md",
+      "before": "d017666a71137ee2c70653a359c13b85b0336955",
+      "after": "b804e545184a5a4a48a92060511c21376121665f"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-dramaturg/references/sourcebook.md",
+      "before": "d017666a71137ee2c70653a359c13b85b0336955",
+      "after": "b804e545184a5a4a48a92060511c21376121665f"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/sourcebook.md",
+      "before": "d017666a71137ee2c70653a359c13b85b0336955",
+      "after": "b804e545184a5a4a48a92060511c21376121665f"
+    }
+  ]
+}
