@@ -81,6 +81,10 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
         !isScalar(item.value) || typeof item.value.value !== 'string' || !item.value.value.trim())) {
         throw new Error('Use non-empty text mappings for titles and sections in the reference YAML.');
       }
+      if (expectedType === 'play' && key.value === 'sections' &&
+          value.items.some(item => isScalar(item.key) && item.key.value === 'Name')) {
+        throw new Error('Do not list "Name" in "sections" in the Play reference YAML.');
+      }
       return key.value;
     }
     if (!isScalar(value) || typeof value.value !== 'string' || !value.value.trim()) {
@@ -423,7 +427,12 @@ export function runChecker(defaultType?: ObjectType): number {
     if (type && contract) {
       if (metadata.sections) {
         for (const { key, line } of metadata.sections) {
-          if (!contract.sections.includes(key)) {
+          if (type === 'play' && key === 'Name') {
+            diagnostics.push({
+              line,
+              message: 'Do not list "Name" in YAML metadata "sections". The billed title stays in the Play\'s declared language; put alternative titles in "titles".',
+            });
+          } else if (!contract.sections.includes(key)) {
             diagnostics.push({
               line,
               message: `Unknown section "${key}" in YAML metadata "sections". Use the section names in the ${objectLabel(type)} template.`,

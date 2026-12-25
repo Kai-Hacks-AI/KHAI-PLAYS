@@ -29,7 +29,7 @@ Source: [Kinder- und Hausmärchen](sourcebook.md#origin)
 
 ## Name
 
-Give only the billed title in the Play's declared language. Keep the body clean Markdown with no inline language tags or alternative-title lists; put any existing alternative titles in front-matter `titles:` instead.
+Give only the billed title in the Play's declared language (never list `Name` in `sections:`). Keep the body clean Markdown with no inline language tags or alternative-title lists; put any existing alternative titles in front-matter `titles:` instead.
 
 ```markdown
 Der Topf

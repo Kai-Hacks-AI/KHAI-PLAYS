@@ -623,6 +623,10 @@ test('accepts optional titles and sections in Play and sections in non-Play refe
     () => readContract(playReference.replace('en: The Pot on the Table', 'en: " "'), 'play'),
     /non-empty text mappings/u,
   );
+  assert.throws(
+    () => readContract(playReference.replace('language: de', 'language: de\nsections:\n  Name: en'), 'play'),
+    /Do not list "Name" in "sections"/u,
+  );
 
   const plotReference = readFileSync(new URL('../references/plot.md', import.meta.url), 'utf8');
   assert.deepEqual(
@@ -668,6 +672,7 @@ test('validates optional front-matter titles (Play only) and sections (template 
     ['empty-sections.md', germanFixture('plot', 'sections: {}\n'), /empty-sections\.md:4: Set YAML metadata "sections" to a non-empty mapping of text values\./u],
     ['blank-section-val.md', germanFixture('plot', 'sections:\n  Stage: ""\n'), /blank-section-val\.md:5: Set each "sections" entry to non-empty text\./u],
     ['unknown-section.md', germanFixture('plot', 'sections:\n  Bühne: da\n'), /unknown-section\.md:5: Unknown section "Bühne" in YAML metadata "sections"\./u],
+    ['play-section-name.md', germanFixture('play').replace('language: de\n', 'language: de\nsections:\n  Name: en\n'), /play-section-name\.md:7: Do not list "Name" in YAML metadata "sections"\./u],
   ] as const;
   for (const [file, content] of invalidCases) writeFileSync(join(cwd, file), content);
   const rejected = run(cwd, ...invalidCases.map(([file]) => file));
