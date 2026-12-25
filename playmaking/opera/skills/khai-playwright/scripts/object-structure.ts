@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import type { Code, Heading, ListItem, Nodes } from 'mdast';
-import { isAlias, isMap, isScalar, LineCounter, parseDocument, visit } from 'yaml';
+import { isAlias, isMap, isNode, isScalar, LineCounter, parseDocument, visit } from 'yaml';
 
 const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch'] as const;
 type ObjectType = (typeof objectTypes)[number];
@@ -70,9 +70,24 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
   if (diagnostics.length || !isMap(document.contents)) {
     throw new Error('The reference needs a valid YAML metadata mapping.');
   }
+  const mapMetadata = new Set(['titles', 'sections']);
   const metadata = document.contents.items.map(({ key, value }) => {
-    if (!isScalar(key) || typeof key.value !== 'string' || !key.value.trim() ||
-        !isScalar(value) || typeof value.value !== 'string' || !value.value.trim()) {
+    if (!isScalar(key) || typeof key.value !== 'string' || !key.value.trim()) {
+      throw new Error('Use non-empty text keys and example values in the reference YAML.');
+    }
+    if (mapMetadata.has(key.value)) {
+      if (!isMap(value) || value.items.length === 0 || value.items.some(item =>
+        !isScalar(item.key) || typeof item.key.value !== 'string' || !item.key.value.trim() ||
+        !isScalar(item.value) || typeof item.value.value !== 'string' || !item.value.value.trim())) {
+        throw new Error('Use non-empty text mappings for titles and sections in the reference YAML.');
+      }
+      if (expectedType === 'play' && key.value === 'sections' &&
+          value.items.some(item => isScalar(item.key) && item.key.value === 'Name')) {
+        throw new Error('Do not list "Name" in "sections" in the Play reference YAML.');
+      }
+      return key.value;
+    }
+    if (!isScalar(value) || typeof value.value !== 'string' || !value.value.trim()) {
       throw new Error('Use non-empty text keys and example values in the reference YAML.');
     }
     return key.value;
@@ -83,9 +98,10 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
       if (!name) throw new Error('Use plain-text level-two headings in the reference.');
       return name;
     });
-  const keys = expectedType === 'play' ? [...requiredMetadata, 'description'] : requiredMetadata;
-  if (metadata.length !== keys.length || keys.some(key => !metadata.includes(key))) {
-    const fields = expectedType === 'play' ? 'title, type and description' : 'title and type';
+  const required = expectedType === 'play' ? [...requiredMetadata, 'description', 'language'] : [...requiredMetadata];
+  const allowed = expectedType === 'play' ? [...required, 'titles', 'sections'] : [...requiredMetadata, 'language', 'sections'];
+  if (required.some(key => !metadata.includes(key)) || metadata.some(key => !allowed.includes(key))) {
+    const fields = expectedType === 'play' ? 'title, type, description and language' : 'title and type';
     throw new Error(`The reference needs ${fields} in its YAML example.`);
   }
   if (sections.length !== 6 || new Set(sections).size !== sections.length) {
@@ -98,19 +114,23 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
   return { sections };
 }
 
-function checkMetadata(source: string, expectedType?: ObjectType): { type?: ObjectType; diagnostics: Diagnostic[] } {
+function checkMetadata(source: string, expectedType?: ObjectType): {
+  type?: ObjectType;
+  sections?: Array<{ key: string; value: string; line: number }>;
+  diagnostics: Diagnostic[];
+} {
   const { document, diagnostics, lineCounter } = readYaml(source);
   if (diagnostics.length) return { diagnostics };
   const metadata = document.contents;
   if (!isMap(metadata)) {
-    const fields = expectedType === 'play' ? 'title, type, description' : requiredMetadata.join(', ');
+    const fields = expectedType === 'play' ? 'title, type, description, language' : requiredMetadata.join(', ');
     return { diagnostics: [{ line: 2, message: `Use a YAML mapping with required metadata: ${fields}.` }] };
   }
   const entries = metadata.items;
-  function readField(key: string) {
+  function readField(key: string, required = true) {
     const entry = entries.find(item => isScalar(item.key) && item.key.value === key);
     if (!entry) {
-      diagnostics.push({ line: 1, message: `Add required YAML metadata "${key}".` });
+      if (required) diagnostics.push({ line: 1, message: `Add required YAML metadata "${key}".` });
       return;
     }
     const value = isAlias(entry.value) ? entry.value.resolve(document) : entry.value;
@@ -122,6 +142,33 @@ function checkMetadata(source: string, expectedType?: ObjectType): { type?: Obje
     return { value: value.value, line };
   }
 
+  function readTextMap(key: string) {
+    const entry = entries.find(item => isScalar(item.key) && item.key.value === key);
+    if (!entry) return undefined;
+    const value = isAlias(entry.value) ? entry.value.resolve(document) : entry.value;
+    const line = lineCounter.linePos(entry.value?.range?.[0] ?? entry.key?.range?.[0] ?? 0).line + 1;
+    if (!isMap(value) || value.items.length === 0) {
+      diagnostics.push({ line, message: `Set YAML metadata "${key}" to a non-empty mapping of text values.` });
+      return undefined;
+    }
+    const pairs: Array<{ key: string; value: string; line: number }> = [];
+    for (const pair of value.items) {
+      const k = isAlias(pair.key) ? pair.key.resolve(document) : pair.key;
+      const v = isAlias(pair.value) ? pair.value.resolve(document) : pair.value;
+      const itemOffset = (isNode(pair.value) ? pair.value.range?.[0] : undefined)
+        ?? (isNode(pair.key) ? pair.key.range?.[0] : undefined)
+        ?? 0;
+      const itemLine = lineCounter.linePos(itemOffset).line + 1;
+      if (!isScalar(k) || typeof k.value !== 'string' || !k.value.trim() ||
+          !isScalar(v) || typeof v.value !== 'string' || !v.value.trim()) {
+        diagnostics.push({ line: itemLine, message: `Set each "${key}" entry to non-empty text.` });
+        continue;
+      }
+      pairs.push({ key: k.value, value: v.value, line: itemLine });
+    }
+    return pairs;
+  }
+
   readField('title');
   const declaration = readField('type');
   const type = objectTypes.find(item => item === declaration?.value);
@@ -130,8 +177,48 @@ function checkMetadata(source: string, expectedType?: ObjectType): { type?: Obje
   } else if (declaration && !type) {
     diagnostics.push({ line: declaration.line, message: `Unsupported YAML metadata "type" "${declaration.value}". Use ${objectTypes.join(', ')}.` });
   }
-  if ((expectedType ?? type) === 'play') readField('description');
-  return { type, diagnostics };
+  if ((expectedType ?? type) === 'play') {
+    readField('description');
+    readField('language');
+    readTextMap('titles');
+  } else {
+    readField('language', false);
+    const titlesEntry = entries.find(item => isScalar(item.key) && item.key.value === 'titles');
+    if (titlesEntry) {
+      const line = lineCounter.linePos(titlesEntry.key?.range?.[0] ?? 0).line + 1;
+      diagnostics.push({ line, message: 'Use YAML metadata "titles" only on a Play.' });
+    }
+  }
+  const declaredSections = readTextMap('sections');
+  return { type, sections: declaredSections, diagnostics };
+}
+
+const htmlComment = /<!--[\s\S]*?(?:-->|$)/gu;
+const htmlElement = /<\/?[a-z][a-z0-9-]*(?:[\s/>]|$)/iu;
+
+function hasHtmlElement(raw: string): boolean {
+  return htmlElement.test(raw.replace(htmlComment, ''));
+}
+
+function checkHtmlElements(node: Nodes, offset: number, reportedLines: Set<number>, diagnostics: Diagnostic[]): void {
+  if (node.type === 'html') {
+    if (hasHtmlElement(node.value)) {
+      const line = offset + (node.position?.start.line ?? 1);
+      if (!reportedLines.has(line)) {
+        reportedLines.add(line);
+        diagnostics.push({
+          line,
+          message: 'Do not use HTML elements in the Markdown body.',
+        });
+      }
+    }
+    return;
+  }
+  if ('children' in node) {
+    for (const child of node.children) {
+      checkHtmlElements(child, offset, reportedLines, diagnostics);
+    }
+  }
 }
 
 function hasContent(node: Nodes): boolean {
@@ -190,7 +277,8 @@ function checkSections(markdown: string, offset: number, sections: string[], typ
   const diagnostics: Diagnostic[] = [];
   const order = new Map(sections.map((name, index) => [name, index]));
   const seen = new Set<string>();
-  const { children } = fromMarkdown(markdown);
+  const tree = fromMarkdown(markdown);
+  checkHtmlElements(tree, offset, new Set(), diagnostics);
   const lines = markdown.split('\n');
   let latest = -1;
   let section: { name: string; line: number; hasContent: boolean } | undefined;
@@ -202,7 +290,7 @@ function checkSections(markdown: string, offset: number, sections: string[], typ
     section = undefined;
   }
 
-  for (const node of children) {
+  for (const node of tree.children) {
     if (node.type !== 'heading' || node.depth > 2) {
       if (section && hasContent(node)) section.hasContent = true;
       if (type === 'plan' && section?.name === 'Targets') {
@@ -337,7 +425,23 @@ export function runChecker(defaultType?: ObjectType): number {
     const contract = type && getContract(type);
     const diagnostics = [...metadata.diagnostics];
     if (type && contract) {
+      if (metadata.sections) {
+        for (const { key, line } of metadata.sections) {
+          if (type === 'play' && key === 'Name') {
+            diagnostics.push({
+              line,
+              message: 'Do not list "Name" in YAML metadata "sections". The billed title stays in the Play\'s declared language; put alternative titles in "titles".',
+            });
+          } else if (!contract.sections.includes(key)) {
+            diagnostics.push({
+              line,
+              message: `Unknown section "${key}" in YAML metadata "sections". Use the section names in the ${objectLabel(type)} template.`,
+            });
+          }
+        }
+      }
       diagnostics.push(...checkSections(object.markdown, object.bodyOffset, contract.sections, type));
+      diagnostics.sort((left, right) => left.line - right.line);
     }
 
     if (diagnostics.length) {
