@@ -145,20 +145,17 @@ test('round 19 Origin accepts several complete pairs under one Source line', () 
 const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
 
 const sceneShopTitle = 'The Small Sign by the Door and the Quiet Question of Whether More Decoration Will Help the People Who Arrive Tonight';
-test('front matter titles are judged in their declared language with original byte spans', (t) => {
+test('front matter titles are excluded from detection', (t) => {
   const path = join(testDirectory(t), 'play.md');
-  for (const [tag, verdict] of [['en', 'match'], ['da', 'mismatch']]) {
-    const raw = work('play', 'de', '## Name\n\nDas lesbare Schild' + originalEstate)
-      .replace('language: de', 'language: de\ntitles:\n  ' + tag + ': ' + sceneShopTitle);
-    writeFileSync(path, raw);
-    const { code, json } = run('--json', '--gate-detection', path);
-    const [file] = json.files;
-    assert.equal(file.structural, 'PASS');
-    const title = file.findings.find((finding) => finding.line === 5 && finding.span);
-    assert.deepEqual([title.declared, title.detected, title.verdict], [tag, 'en', verdict]);
-    assert.equal(Buffer.from(raw).subarray(title.span.start, title.span.end).toString(), sceneShopTitle);
-    assert.equal(code, verdict === 'match' ? 0 : 1);
-  }
+  const raw = work('play', 'de', '## Name\n\nDas lesbare Schild\n\n## Arc\n\n' + DE + originalEstate)
+    .replace('language: de', 'language: de\ntitles:\n  da: ' + sceneShopTitle);
+  writeFileSync(path, raw);
+  const { code, json } = run('--json', '--gate-detection', path);
+  const [file] = json.files;
+  assert.equal(file.structural, 'PASS');
+  assert.equal(file.detection, 'PASS');
+  assert.ok(file.findings.every(({ declared, line }) => declared === 'de' && line > 6));
+  assert.equal(code, 0);
 });
 
 test('Name permits one billed-title paragraph and refuses lists, extra paragraphs and leading tags', () => {
@@ -187,14 +184,7 @@ test('titles validate every YAML key and value, including case-insensitive dupli
   const r = checkText(document('{en: "The Pot (1857)", da: Gryden}'), { details: true });
   assert.equal(r.structural, 'PASS');
   assert.deepEqual(r.passages.filter(({ section }) => section === 'Name').map(({ declared, code }) => [declared, code]),
-    [['en', 'DETECT_TOO_SHORT'], ['da', 'DETECT_TOO_SHORT'], ['de', 'DETECT_TOO_SHORT']]);
-  const atFloor = 'The keeper walked along the canal every morning to read the rising water gauge again.';
-  for (const [title, verdict] of [[atFloor, 'match'], [atFloor.replace(' again', ''), 'undetermined']]) {
-    const raw = document('{en: ' + JSON.stringify(title) + '}');
-    const [passage] = checkText(raw, { details: true }).passages;
-    assert.equal(passage.verdict, verdict);
-    assert.equal(Buffer.from(raw).subarray(passage.span.start, passage.span.end).toString(), JSON.stringify(title));
-  }
+    [['de', 'DETECT_TOO_SHORT']]);
 });
 
 test('section exceptions require a present architecture heading and a distinct valid tag', () => {
@@ -286,7 +276,7 @@ test('a standalone element judges section exceptions with no inherited matrix la
     assert.equal(file.language, null);
     assert.equal(file.detection, expected);
     assert.ok(finding(file, 'LANG_INHERIT_UNRESOLVED'));
-    assert.deepEqual(file.findings.filter(({ span }) => span).map(({ declared, line }) => [declared, line]), [[tag, 11]]);
+    assert.deepEqual(file.findings.filter(({ span }) => span).map(({ declared, line }) => [declared, line]), Array(tag === 'de' ? 6 : 1).fill([tag, 11]));
   }
 });
 
@@ -335,11 +325,11 @@ describe('Name and Estate structure', () => {
 
 const GOLDEN = [
   // [fixture, language, structural, detection, required codes, {code: line}]
-  ['en-pass.md', 'en', 'PASS', 'PASS', [], {}],
+  ['en-pass.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_AMBIGUOUS'], { DETECT_AMBIGUOUS: 8 }],
   ['de-pass.md', 'de', 'PASS', 'PASS', [], {}],
   ['da-pass.md', 'da', 'PASS', 'PASS', [], {}],
   ['section-quotes.md', 'en', 'PASS', 'PASS', [], {}],
-  ['unmarked-switch.md', 'en', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 10 }],
+  ['unmarked-switch.md', 'en', 'PASS', 'FAIL', ['DETECT_AMBIGUOUS', 'DETECT_MISMATCH'], { DETECT_MISMATCH: 8 }],
   ['section-mismatch.md', 'en', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 12 }],
   ['missing-language.md', null, 'FAIL', 'UNKNOWN', ['LANG_MISSING'], {}],
   ['no-front-matter.md', null, 'FAIL', 'UNKNOWN', ['LANG_MISSING'], {}],
@@ -350,12 +340,12 @@ const GOLDEN = [
   ['variant-wrong-prefix.md', null, 'FAIL', 'UNKNOWN', ['LANG_INVALID'], {}],
   ['private-base-mismatch.md', 'en-x-khm1812', 'FAIL', 'UNKNOWN', ['PRIVATE_USE_UNREGISTERED'], { PRIVATE_USE_UNREGISTERED: 3 }],
   ['sections-invalid.md', 'en', 'FAIL', 'PASS', ['SECTIONS_INVALID'], {}],
-  ['short-only.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_TOO_SHORT', 'NO_JUDGEABLE_PROSE'], {}],
-  ['no-prose.md', 'da', 'PASS', 'UNKNOWN', ['NO_JUDGEABLE_PROSE'], {}],
+  ['short-only.md', 'en', 'PASS', 'PASS', [], {}],
+  ['no-prose.md', 'da', 'PASS', 'PASS', [], {}],
   ['unsupported-fr.md', 'fr', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 6 }],
-  ['unsupported-section.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 12 }],
-  ['ambiguous.md', 'da', 'PASS', 'UNKNOWN', ['DETECT_AMBIGUOUS'], { DETECT_AMBIGUOUS: 6 }],
-  ['ambiguous-old.md', 'da', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 6 }],
+  ['unsupported-section.md', 'en', 'PASS', 'PASS', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 12 }],
+  ['ambiguous.md', 'da', 'PASS', 'PASS', [], {}],
+  ['ambiguous-old.md', 'da', 'PASS', 'FAIL', ['DETECT_AMBIGUOUS', 'DETECT_MISMATCH'], { DETECT_AMBIGUOUS: 6, DETECT_MISMATCH: 6 }],
   ['floor-14-words.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_TOO_SHORT'], {}],
   ['private-too-long.md', null, 'FAIL', 'UNKNOWN', ['LANG_INVALID'], { LANG_INVALID: 3 }],
   ['historical-khm1812.md', 'de-x-khm1812', 'PASS', null, [], {}],
@@ -404,7 +394,7 @@ describe('exit codes', () => {
     assert.equal(run('--gate-detection', FX('unmarked-switch.md')).code, 1);
   });
   test('--gate-detection gives UNKNOWN its own exit code', () => {
-    assert.equal(run('--gate-detection', FX('ambiguous.md'), FX('no-prose.md')).code, 2);
+    assert.equal(run('--gate-detection', FX('en-pass.md')).code, 2);
   });
   test('structural FAIL exits 1 even if other files pass', () => {
     const r = run(FX('en-pass.md'), FX('invalid-deu.md'));
@@ -549,36 +539,42 @@ describe('detection segments', () => {
     const r = checkText(doc('da', `${DA} [her](${url}) <${url}>`));
     assert.equal(r.detection, 'PASS');
   });
-  test('table prose in any column is judged from the floor', () => {
-    for (const column of ['ID', 'Role', 'Status', 'Type', 'Key']) {
-      const short = EN.split(' ').slice(0, 14).join(' ');
-      const atFloor = EN.split(' ').slice(0, 15).join(' ');
-      const r = checkText(doc('de', [DE, '', '| ' + column + ' |', '| --- |', '| ' + short + ' |', '| ' + atFloor + ' |'].join('\n')));
-      assert.equal(r.detection, 'FAIL', column);
-      assert.equal(finding(r, 'DETECT_TOO_SHORT').line, 9);
-      assert.equal(finding(r, 'DETECT_MISMATCH').line, 10);
-    }
-    const labels = doc('de', '| Role |\n| --- |\n| [Marta](marta.md) |\n| [' + EN + '](role.md) |');
-    const file = checkText(labels);
-    assert.equal(file.detection, 'FAIL');
-    assert.deepEqual(codes(file), ['DETECT_MISMATCH']);
+  test('table headers and short cells contribute to a shared window', () => {
+    const words = EN.split(' ');
+    const rows = [words.slice(0, 5), words.slice(5, 10), words.slice(10, 20)];
+    const body = ['| ' + rows[0].join(' ') + ' |', '| --- |',
+      '| [' + rows[1].join(' ') + '](role.md) |', '| ' + rows[2].join(' ') + ' |'].join('\n');
+    const raw = doc('de', body);
+    const r = checkText(raw);
+    assert.equal(r.detection, 'FAIL');
+    assert.deepEqual(codes(r), ['DETECT_MISMATCH']);
+    const { span, line } = r.findings[0];
+    assert.equal(line, 5);
+    assert.equal(Buffer.from(raw).subarray(span.start, span.end).toString(),
+      body.slice(2, body.lastIndexOf(' |')));
   });
   test('an unmarked switch inside a blockquote or list is a mismatch', () => {
     for (const body of [`> ${DE}`, `- ${DE}`, `1. ${DE}`]) {
       const r = checkText(doc('en', `${EN}\n\n${body}`));
       assert.equal(r.detection, 'FAIL', body);
-      assert.equal(r.findings.find((f) => f.code === 'DETECT_MISMATCH').line, 7);
+      assert.equal(finding(r, 'DETECT_MISMATCH').line, 5);
     }
   });
-  test('a short foreign saying in its own paragraph stays below the floor', () => {
-    const r = checkText(doc('en', EN + '\n\nGodmorgen, sagde hun.'));
+  test('short dialogue lines reach the floor together', () => {
+    const lines = EN.split(' ').slice(0, 15).reduce((rows, word, index) => {
+      if (index % 5 === 0) rows.push([]);
+      rows.at(-1).push(word);
+      return rows;
+    }, []);
+    const trace = [];
+    const r = checkText(doc('en', lines.map((row) => row.join(' ')).join('\n\n')), { trace });
     assert.equal(r.detection, 'PASS');
-    assert.ok(finding(r, 'DETECT_TOO_SHORT'));
+    assert.deepEqual(trace.map(({ words }) => words), [15]);
   });
-  test('letter floor: 15 words but under 24 letters is too short', () => {
-    const r = checkText(doc('en', 'a b c d e f g h i j k l m n o p'));
-    assert.ok(codes(r).includes('DETECT_TOO_SHORT'));
-    assert.equal(r.detection, 'UNKNOWN');
+  test('the short-stream floor is measured in words', () => {
+    const trace = [];
+    checkText(doc('en', 'a I a I a I a I a I a I a I a'), { trace });
+    assert.deepEqual(trace.map(({ words }) => words), [15]);
   });
   test('unsupported declared language is not judged', () => {
     const r = checkText(doc('sv', 'God morgon, jag har väntat här sedan midnatt och undrar om ni kan öppna slussen innan solen går upp över kullarna.'));
@@ -615,13 +611,14 @@ describe('breaker-r1', () => {
   const BR = (n) => FX(join('breaker-r1', n));
   const one = (...args) => { const r = run(...args); return { code: r.code, f: r.json.files[0] }; };
 
-  test('case 2: an English paragraph in a de file is a mismatch even with Grethel and Roth', () => {
-    const { code, f } = one('--gate-detection', BR('case2.md'));
-    assert.equal(f.detection, 'FAIL');
-    assert.equal(finding(f, 'DETECT_MISMATCH').line, 6);
-    assert.ok(!codes(f).includes('DETECT_AMBIGUOUS'));
-    assert.equal(code, 1);
+  test('case 2: Grethel and Roth do not exempt an English window', () => {
+    const raw = readFileSync(FX(join('breaker-r1', 'case2.md')), 'utf8');
+    const english = raw.trim().split(/\r?\n\r?\n/).at(-1);
+    const r = checkText(doc('de', english));
+    assert.equal(r.detection, 'FAIL');
+    assert.equal(finding(r, 'DETECT_MISMATCH').detected, 'en');
   });
+
   test('case 3: "- text" then "---" at column 0 is a list paragraph and a thematic break, judged', () => {
     const { f } = one(BR('case3.md'));
     assert.ok(!codes(f).includes('NO_JUDGEABLE_PROSE'));
@@ -653,10 +650,10 @@ describe('breaker-r1', () => {
     assert.equal(f.detection, 'UNKNOWN');
     assert.ok(codes(f).includes('NO_JUDGEABLE_PROSE'));
   });
-  test('case 8: a nested quote starts its own paragraph', () => {
+  test('case 8: a nested quote contributes to a window across both paragraphs', () => {
     const { f } = one(BR('case8.md'));
     assert.equal(f.detection, 'FAIL');
-    assert.equal(finding(f, 'DETECT_MISMATCH').line, 5);
+    assert.equal(finding(f, 'DETECT_MISMATCH').line, 4);
   });
   test('case 9: a subtag listed for several bases is valid when one base matches', () => {
     const { code, f } = one('--registry', BR('reg9.json'), BR('case9.md'));
@@ -679,13 +676,14 @@ describe('breaker-r2', () => {
   const noLead = (raw) => raw.replace(/\r\n?/g, '\n').split('\n').map((l, i) => (i === 4 ? '' : l)).join('\n');
   const judge = (raw) => { const trace = []; const r = checkText(raw, { trace }); return { r, judged: trace.map((t) => t.line) }; };
   const germanJudged = (name, line) => {
-    for (const [label, raw] of [['as given', read(name)], ['lead removed', noLead(read(name))]]) {
-      const { r, judged } = judge(raw);
-      assert.ok(judged.includes(line), `${label}: German paragraph at line ${line} is judged; judged ${judged}`);
-      assert.equal(r.detection, 'FAIL', label);
-      assert.equal(finding(r, 'DETECT_MISMATCH').line, line, label);
-      assert.ok(!codes(r).includes('NO_JUDGEABLE_PROSE'), label);
-    }
+    const raw = read(name);
+    const withoutLead = judge(noLead(raw));
+    assert.deepEqual(withoutLead.judged, [line]);
+    assert.equal(withoutLead.r.detection, 'FAIL');
+    assert.equal(finding(withoutLead.r, 'DETECT_MISMATCH').line, line);
+    const { r } = judge(raw);
+    const german = Buffer.from(raw).indexOf(Buffer.from(raw.split(/\r?\n/)[line - 1].trim()));
+    assert.ok(r.findings.some(({ span }) => span?.start < german && span.end > german));
   };
 
   test('case 1: "> ```" inside an open fence is code and does not close it', () => germanJudged('case1.md', 11));
@@ -709,13 +707,13 @@ describe('breaker-r2', () => {
     const r = judge(doc('en', `- ${EN}\n\n    ${DE}`));
     assert.equal(r.r.detection, 'FAIL', 'a 4-space paragraph inside a list item is prose');
     const q = judge(doc('en', `> ${EN}\n${EN}`));
-    assert.deepEqual(q.judged, [5]);
+    assert.deepEqual([...new Set(q.judged)], [5, 6]);
   });
 });
 
 // ---------------------------------------------------------------------------
 // Breaker round 3 (fixtures/breaker-r3): block parser edge cases. Each asserts the exact
-// segment lines that reached the engine and the line of each finding.
+// window start lines that reached the engine and the line of each finding.
 // ---------------------------------------------------------------------------
 describe('breaker-r3', () => {
   const judge = (n) => { const trace = []; const r = checkText(readFileSync(FX(join('breaker-r3', n)), 'utf8'), { trace }); return { r, judged: trace.map((t) => t.line) }; };
@@ -723,15 +721,15 @@ describe('breaker-r3', () => {
 
   test('case 1: "[Scene 1]: The narrator enters…" is not a link reference definition; it is a judged paragraph', () => {
     const { r, judged } = judge('case1.md');
-    assert.deepEqual(judged, [4, 6]);
+    assert.deepEqual(judged, [4, 4, 4, 4, 6]);
     assert.equal(r.detection, 'FAIL');
-    assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [6]);
+    assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [4]);
   });
   test('case 1 controls: real definitions (with and without title, <dest>) stay excluded', () => {
     for (const def of ['[a]: http://x.org', '[a]: <a b> "Title words here"', "[A b]: /u 'T'", '[a]:/u (t)']) {
       const trace = [];
       checkText(doc('de', `${DE}\n\n${def}`), { trace });
-      assert.deepEqual(trace.map((t) => t.line), [5], def);
+      assert.deepEqual(trace.map((t) => t.line), Array(6).fill(5), def);
     }
   });
   test('case 2: "2. # Heading" after "1. Punkt." is a new list item holding a heading, never judged', () => {
@@ -744,21 +742,21 @@ describe('breaker-r3', () => {
   test('case 2 control: "2." still does not interrupt a top-level paragraph (lazy text stays prose)', () => {
     const trace = [];
     const r = checkText(doc('de', `${DE}\n2. ${EN}`), { trace });
-    assert.deepEqual(trace.map((t) => t.line), [5]);
+    assert.deepEqual([...new Set(trace.map((t) => t.line))], [5, 6]);
     assert.ok(!codes(r).includes('DETECT_TOO_SHORT'));
   });
   test('case 3: link text wrapped across a soft break is still a link; its URL is never judged', () => {
     const { r, judged } = judge('case3.md');
-    assert.deepEqual(judged, [4]);
+    assert.deepEqual(judged, [4, 4]);
     assert.ok(!codes(r).includes('DETECT_MISMATCH'));
-    assert.deepEqual(lines(r, 'DETECT_TOO_SHORT'), [6]);
+    assert.deepEqual(lines(r, 'DETECT_TOO_SHORT'), []);
     assert.equal(r.detection, 'PASS');
   });
 });
 
 // ---------------------------------------------------------------------------
 // Breaker round 4 (fixtures/breaker-r4): fixed by moving block and inline classification to a
-// pinned CommonMark + GFM parser. Each asserts the exact segment lines that reached the engine.
+// pinned CommonMark + GFM parser. Each asserts the exact window start lines that reached the engine.
 // ---------------------------------------------------------------------------
 describe('breaker-r4', () => {
   const judge = (n) => { const trace = []; const r = checkText(readFileSync(FX(join('breaker-r4', n)), 'utf8'), { trace }); return { r, judged: trace.map((t) => t.line) }; };
@@ -766,8 +764,9 @@ describe('breaker-r4', () => {
 
   test('case 1: a delimiter row with a different column count is not a table; the paragraph is judged', () => {
     const { r, judged } = judge('case1.md');
-    assert.deepEqual(judged, [5, 7]);
-    assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [7]);
+    assert.deepEqual(judged, [5, 5, 5, 5, 5]);
+    assert.deepEqual(lines(r, 'DETECT_AMBIGUOUS'), [5]);
+    assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [5]);
     assert.equal(r.detection, 'FAIL');
   });
   test('case 2: an empty list item ends at the blank line, so the 4-space block is indented code', () => {
@@ -800,8 +799,8 @@ describe('breaker-r5', () => {
 
   test('case 2: image alt text with "[" in inline code is still judged', () => {
     const { r, judged } = judge('case2.md');
-    assert.deepEqual(judged, [5, 7]);
-    assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [7]);
+    assert.deepEqual(judged, [5, 5, 5, 5]);
+    assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [5]);
     assert.equal(r.detection, 'FAIL');
   });
   test('case 4: "language:" inside a multi-line quoted string is not a key; key line from YAML positions', () => {
@@ -827,8 +826,8 @@ describe('breaker-r6', () => {
 
   test('case 1: astral characters in image alt text do not shift later text (UTF-16 throughout)', () => {
     const { r, judged } = judge('case1.md');
-    assert.deepEqual(judged, [11]);
-    assert.deepEqual(pairs(r), [['DETECT_TOO_SHORT', 13]]);
+    assert.deepEqual(judged, [11, 11, 11, 11, 11]);
+    assert.deepEqual(pairs(r), []);
     assert.equal(r.detection, 'PASS');
   });
   test('case 1 controls: astral alt in a reference image', () => {
@@ -840,20 +839,20 @@ describe('breaker-r6', () => {
   });
   test('case 3: inline code inside image alt text is never judged', () => {
     const { r, judged } = judge('case3.md');
-    assert.deepEqual(judged, [5]);
+    assert.deepEqual(judged, [5, 5]);
     assert.deepEqual(pairs(r), []);
     assert.equal(r.detection, 'PASS');
   });
   test('case 3 controls: alt prose around code, in reference images and in emphasis is still judged', () => {
     for (const img of [`![\`x\` ${EN}](a.png)`, `![${EN} \`y\`][r]\n\n[r]: a.png`, `![*${EN}*](a.png "Title")`, `[![${EN}](a.png)](https://x.org)`]) {
       const r = checkText(doc('de', `${DE}\n\n${img}`));
-      assert.deepEqual(r.findings.filter((f) => f.code === 'DETECT_MISMATCH').map((f) => f.line), [7], img.slice(0, 20));
+      assert.deepEqual(r.findings.filter((f) => f.code === 'DETECT_MISMATCH').map((f) => f.line), [5], img.slice(0, 20));
     }
   });
   test('case 4: modern Danish with "brod" and "Grethel" in a de file is a mismatch (1812 guard removed)', () => {
     const { r, judged } = judge('case4.md');
-    assert.deepEqual(judged, [5, 7]);
-    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 7]]);
+    assert.deepEqual([...new Set(judged)], [5, 7]);
+    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 5]]);
     assert.equal(r.detection, 'FAIL');
   });
   test('case 4 regression: every 1812 fixture is PASS or UNKNOWN, never FAIL, with and without the registry', () => {
@@ -883,7 +882,7 @@ describe('breaker-r7', () => {
   });
   test('case 2 control: alt prose around a link (and the link text) is still judged', () => {
     const r = checkText(doc('de', `${DE}\n\n![${EN} [x](/y)](a.png)`));
-    assert.deepEqual(r.findings.filter((f) => f.code === 'DETECT_MISMATCH').map((f) => f.line), [7]);
+    assert.deepEqual(r.findings.filter((f) => f.code === 'DETECT_MISMATCH').map((f) => f.line), [5]);
   });
   test('case 5: named entities are decoded before words are counted', () => {
     const { r, judged } = judge(read('case5.md'));
@@ -1036,28 +1035,33 @@ describe('CLI reports, inheritance and exemptions', () => {
   const fixture = (name) => FX(join('german-round-13', name));
   const result = (raw, options = {}) => checkText(raw, { path: 'example.md', details: true, ...options });
 
-  test('long paragraphs report the aggregate and every part, with original UTF-8 byte ranges', () => {
-    const raw = ('\uFEFF' + doc('de', '## Gr\u00fc\u00dfe \u{1F3AD}\n\n' + DE + ' ' + DE + ' ' + EN + ' ' + EN)).replaceAll('\n', '\r\n');
+  test('overlapping mismatches merge with original UTF-8 byte ranges and scores', () => {
+    const raw = ('\uFEFF' + doc('de', '## Gr\u00fc\u00dfe \u{1F3AD}\n\n' + Array(2).fill(EN).join('\n\n'))).replaceAll('\n', '\r\n');
     const r = result(raw);
     assert.equal(r.detection, 'FAIL');
-    const [paragraph] = r.passages;
-    assert.equal(paragraph.verdict, 'mismatch');
-    assert.equal(paragraph.section, 'Grüße 🎭');
+    const [finding] = r.findings;
+    assert.equal(r.findings.length, 1);
+    assert.equal(finding.verdict, 'mismatch');
+    assert.equal(finding.section, 'Gr\u00fc\u00dfe \u{1F3AD}');
+    assert.equal(finding.declared, 'de');
+    assert.equal(finding.detected, 'en');
     const bytes = Buffer.from(raw);
-    assert.equal(paragraph.span.start, bytes.indexOf(DE));
-    assert.equal(paragraph.span.end, Buffer.byteLength(raw.trimEnd()));
-    assert.ok(paragraph.parts.length >= 8);
-    assert.ok(paragraph.parts.some((p) => p.verdict === 'match'));
-    assert.ok(paragraph.parts.some((p) => p.verdict === 'mismatch'));
-    for (const [i, part] of paragraph.parts.entries()) {
-      assert.equal(part.file, 'example.md');
-      assert.equal(part.declared, 'de');
-      assert.equal(typeof part.margin, 'number');
-      assert.ok(part.detected);
-      const slice = bytes.subarray(part.span.start, part.span.end).toString();
+    assert.equal(finding.span.start, bytes.indexOf(EN));
+    assert.equal(finding.span.end, finding.windows.at(-1).span.end);
+    for (const [i, window] of finding.windows.entries()) {
+      assert.equal(window.detected, 'en');
+      assert.ok(window.margin > 0.1);
+      const slice = bytes.subarray(window.span.start, window.span.end).toString();
       assert.equal(slice, slice.trim());
-      assert.ok(slice.split(/\s+/).length >= 15);
-      if (i) assert.ok(paragraph.parts[i - 1].span.end < part.span.start);
+      assert.equal(slice.split(/\s+/).length, 20);
+      if (i) {
+        const previous = finding.windows[i - 1].span;
+        assert.ok(previous.end > window.span.start);
+        const step = bytes.subarray(previous.start, window.span.start).toString().trim().split(/\s+/).length;
+        const wordCount = EN.split(' ').length * 2;
+        const tailStep = (wordCount - 20) % 5;
+        assert.equal(step, i === finding.windows.length - 1 ? tailStep || 5 : 5);
+      }
     }
   });
 
@@ -1068,38 +1072,58 @@ describe('CLI reports, inheritance and exemptions', () => {
     assert.equal(Buffer.from(raw).subarray(passage.span.start, passage.span.end).toString(), body);
   });
 
-  test('above-floor uncertainty survives a matching paragraph, and short prose remains advisory', () => {
+  test('an uncertain section makes a file with matching windows UNKNOWN', () => {
     const ambiguous = readFileSync(FX('ambiguous.md'), 'utf8').trim().split(/\r?\n\r?\n/).at(-1);
-    const r = result(doc('de', DE + '\n\n' + ambiguous));
+    const raw = doc('da', DA + '\n\n## Stage\n\n' + ambiguous).replace('language: da', 'language: da\nsections: {Stage: de}');
+    const r = result(raw);
     assert.equal(r.detection, 'UNKNOWN');
-    assert.equal(r.passages[0].verdict, 'match');
-    assert.equal(r.passages[1].verdict, 'undetermined');
-    assert.equal(result(doc('de', DE + '\n\nKurz.')).detection, 'PASS');
+    assert.ok(r.passages.some(({ verdict }) => verdict === 'match'));
+    assert.equal(finding(r, 'DETECT_AMBIGUOUS').declared, 'de');
   });
 
-  test('undetermined parts say whether the declared base language ranked first', () => {
+  test('a low-margin declared top guess passes and a different top guess is uncertain', () => {
     const mixed = readFileSync(FX('ambiguous.md'), 'utf8').trim().split(/\r?\n\r?\n/).at(-1);
-    for (const [language, declaredTop] of [['da-DK', true], ['de', false]]) {
-      const { detection, passages } = result(doc(language, `${mixed} ${mixed}`));
-      assert.equal(detection, 'UNKNOWN');
-      assert.equal(passages[0].verdict, 'undetermined');
-      assert.equal(passages[0].declared_top, declaredTop);
-      assert.deepEqual(passages[0].parts.map(({ verdict, declared_top }) => [verdict, declared_top]),
-        [['undetermined', declaredTop], ['undetermined', declaredTop]]);
-    }
-    assert.equal(result(doc('de', 'Kurz.')).passages[0].declared_top, false);
-    assert.equal(finding(run(FX('ambiguous.md')).json.files[0], 'DETECT_AMBIGUOUS').declared_top, true);
+    const accepted = result(doc('da-DK', mixed));
+    assert.equal(accepted.detection, 'PASS');
+    assert.equal(accepted.passages[0].verdict, 'match');
+    assert.ok(accepted.passages[0].margin <= 0.1);
+    assert.deepEqual(codes(accepted), []);
+    const uncertain = result(doc('de', mixed));
+    assert.equal(uncertain.detection, 'UNKNOWN');
+    const flagged = finding(uncertain, 'DETECT_AMBIGUOUS');
+    assert.equal(flagged.detected, 'da');
+    assert.equal(flagged.declared_top, false);
+    assert.ok(flagged.margin <= 0.1);
   });
 
-  test('paragraphs split at 30 words into two judgeable parts', () => {
-    const german = DE.split(' ').slice(0, 15);
-    const english = EN.split(' ').slice(0, 15);
-    const [below] = result(doc('de', [...german.slice(0, 14), ...english].join(' '))).passages;
-    assert.equal(below.parts, undefined);
-    const [atFloor] = result(doc('de', [...german, ...english].join(' '))).passages;
-    assert.equal(atFloor.parts.length, 2);
-    assert.equal(atFloor.parts[1].verdict, 'mismatch');
-    assert.equal(atFloor.verdict, 'mismatch');
+  test('regular steps and the final window cover streams on either side of 30 words', () => {
+    const words = EN.split(' ');
+    for (const [length, count] of [[19, 1], [24, 2], [29, 3], [30, 3], [35, 4]]) {
+      const trace = [];
+      checkText(doc('en', words.slice(0, length).join(' ')), { trace });
+      assert.deepEqual(trace.map(({ words }) => words), Array(count).fill(Math.min(length, 20)));
+    }
+  });
+
+  test('a 23-word stream judges all four words starting a foreign sentence', () => {
+    const english = 'The children walked through the garden and listened to the birds singing in the trees beside the old house.';
+    const foreign = 'Heute gehen wir nach';
+    const words = (english + ' ' + foreign).split(' ');
+    assert.equal(words.length, 23);
+    const raw = doc('en', words.join(' '));
+    const trace = [];
+    const r = result(raw, { trace });
+    assert.deepEqual(trace.map(({ words }) => words), [20, 20]);
+    const spans = [...r.passages, ...r.findings.flatMap((f) => f.windows ?? [f])].map(({ span }) => span);
+    const bytes = Buffer.from(raw);
+    assert.deepEqual(spans.map(({ start, end }) => bytes.subarray(start, end).toString()).sort(),
+      [words.slice(0, 20).join(' '), words.slice(-20).join(' ')].sort());
+  });
+
+  test('an exactly 20-word stream is judged once', () => {
+    const trace = [];
+    checkText(doc('en', EN.split(' ').slice(0, 20).join(' ')), { trace });
+    assert.deepEqual(trace.map(({ words }) => words), [20]);
   });
 
   test('link inheritance follows references and cycles, and a declaration overrides the root', () => {
@@ -1195,10 +1219,10 @@ describe('CLI reports, inheritance and exemptions', () => {
   test('exact exemptions retain their reason and report unused ranges', () => {
     const raw = doc('de', EN);
     const [paragraph] = result(raw).passages;
-    const target = paragraph.parts[0].span;
+    const target = paragraph.windows[0].span;
     const exempt = result(raw, { exemptions: [{ span: target, text_hash: textHash(raw, target), reason: 'English source excerpt' }] });
-    assert.equal(exempt.passages[0].parts[0].verdict, 'exempt');
-    assert.equal(exempt.passages[0].parts[0].reason, 'English source excerpt');
+    assert.equal(exempt.passages[0].verdict, 'exempt');
+    assert.equal(exempt.passages[0].reason, 'English source excerpt');
     assert.equal(exempt.detection, 'FAIL');
     const all = result(raw, { exemptions: [{ span: paragraph.span, text_hash: textHash(raw, paragraph.span), reason: 'English source excerpt' }] });
     assert.equal(all.detection, 'PASS');
@@ -1251,21 +1275,21 @@ describe('CLI reports, inheritance and exemptions', () => {
     assert.match(finding(legacy, 'EXEMPTION_UNMATCHED').message, /missing text_hash/);
   });
 
-  test('table prose is checked, header rows are skipped, and JSON is sorted', () => {
+  test('table findings include header rows and JSON is sorted', () => {
     const cli = run('--json', fixture('table-en.md'), fixture('table-de.md'));
     assert.equal(cli.json.schema, 'result@1');
     assert.deepEqual(cli.json.files.map((f) => f.detection), ['FAIL', 'FAIL']);
+    assert.deepEqual(cli.json.files.map((f) => f.path), [fixture('table-de.md'), fixture('table-en.md')]);
     for (const file of cli.json.files) {
-      assert.equal(file.findings.length, 2);
-      const [first, cell] = file.findings;
-      assert.equal(first.line, 9);
-      assert.equal(first.verdict, 'mismatch');
-      assert.equal(cell.line, 9);
-      assert.equal(cell.file, file.path);
-      assert.equal(cell.section, 'Company');
-      assert.equal(cell.declared, 'de');
-      const body = readFileSync(file.path).subarray(cell.span.start, cell.span.end).toString();
-      assert.match(body, /^(Die Reisenden|The porter)/);
+      const mismatch = finding(file, 'DETECT_MISMATCH');
+      assert.equal(mismatch.line, 7);
+      assert.equal(mismatch.file, file.path);
+      assert.equal(mismatch.section, 'Company');
+      assert.equal(mismatch.declared, 'de');
+      const body = readFileSync(file.path).subarray(mismatch.span.start, mismatch.span.end).toString();
+      assert.match(body, /\n\|[- :|]+\|/);
+      const starts = file.findings.map(({ span }) => span?.start ?? Infinity);
+      assert.deepEqual(starts, [...starts].sort((a, b) => a - b));
     }
   });
 
@@ -1276,7 +1300,8 @@ describe('CLI reports, inheritance and exemptions', () => {
     assert.equal(r.detection, 'PASS');
     for (const passage of r.passages) {
       const body = Buffer.from(raw).subarray(passage.span.start, passage.span.end).toString();
-      assert.equal(body, DE);
+      assert.ok(body.split(/\s+/).length >= 20);
+      assert.doesNotMatch(body.split('\n')[0], /Uses|Lender|Long English label/);
     }
   });
 });

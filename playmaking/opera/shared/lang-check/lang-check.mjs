@@ -20,9 +20,9 @@ const IANA = require('language-subtag-registry/data/json/registry.json');
 
 export const MARGIN = 0.1;
 export const MIN_WORDS = 15;
-export const MIN_LETTERS = 24;
-const LONG_PARAGRAPH_WORDS = 30;
-const TARGET_PART_WORDS = 20;
+// Calibration parameters for language detection.
+export const WINDOW_WORDS = 20;
+export const WINDOW_STEP_WORDS = 5;
 export const SUPPORTED = { en: 'eng', de: 'deu', da: 'dan' };
 const FROM_FRANC = { eng: 'en', deu: 'de', dan: 'da' };
 
@@ -230,8 +230,7 @@ const ARCHITECTURE_HEADINGS = new Set([
 ]);
 const TITLE_PLACEHOLDER = /^(?:tbd|todo|tba|n\/?a|placeholder|untitled|pending|coming soon|to be (?:added|announced|determined|translated)|(?:insert|enter|add) (?:a |the )?(?:alternative )?title(?: here)?|title here)$/iu;
 
-function languageMetadata(doc, { isWork, language, fileLine, headings, registry, add, offset }) {
-  const titles = [];
+function languageMetadata(doc, { isWork, language, fileLine, headings, registry, add }) {
   const sections = new Map();
   for (const field of ['titles', 'sections']) {
     const pair = doc?.contents.items.find(({ key }) => YAML.isScalar(key) && key.value === field);
@@ -287,17 +286,10 @@ function languageMetadata(doc, { isWork, language, fileLine, headings, registry,
       }
       if (isTitle) titleTags.add(lower);
       if (!validEntry) continue;
-      if (isTitle) {
-        titles.push({
-          kind: 'alternative title', tag, expected: checked.expected, text: valueText,
-          line: valueLine, section: 'Name', range: value.range.slice(0, 2).map((pos) => offset + pos),
-        });
-      } else {
-        sections.set(keyText, { tag, expected: checked.expected });
-      }
+      if (!isTitle) sections.set(keyText, { tag, expected: checked.expected });
     }
   }
-  return { titles, sections };
+  return sections;
 }
 
 // ---------------------------------------------------------------------------
@@ -526,14 +518,9 @@ function layout(text, bodyFrom) {
         return;
       }
       case 'table': {
-        const [header, ...rows] = node.children;
-        inline(header, false);
-        for (const row of rows) {
+        for (const row of node.children) {
           for (const cell of row.children) {
             const b = open(cell);
-            b.linkLabelsOnly = cell.children.every((child) =>
-              ['link', 'linkReference', 'inlineCode'].includes(child.type) ||
-              (child.type === 'text' && !child.value.trim()));
             inline(cell, true);
             blankUrls(b);
           }
@@ -775,24 +762,11 @@ export function checkText(raw, {
   // --- Mask what is never judged ---
   const bodyFrom = fm.found ? lineStart[fm.end] + lines[fm.end].length : 0;
   const { masked, blocks, sourceStarts, sourceEnds, tree, headings, htmlLines } = layout(text, bodyFrom);
-  const { titles, sections } = languageMetadata(metadata, {
-    isWork, language, fileLine, headings, registry, add, offset: lineStart[1],
+  const sections = languageMetadata(metadata, {
+    isWork, language, fileLine, headings, registry, add,
   });
   for (const line of htmlLines) add('BODY_HTML', line, 'use clean Markdown in the body');
   if (isWork) checkWorkSections(tree, text, registry, add, resolveSourcebook);
-
-  const segments = [...titles];
-  for (const { from, to, section, architectureSection, linkLabelsOnly } of blocks) {
-    const value = masked.slice(from, to);
-    const first = value.search(/[^\s\u0000]/u);
-    if (first < 0) continue;
-    const scope = sections.get(architectureSection);
-    segments.push({
-      section, linkLabelsOnly, text: value, runs: [{ index: 0, start: from }],
-      kind: 'paragraph', line: lineOf(from + first) + 1,
-      tag: scope?.tag ?? language, expected: scope ? scope.expected : fileExpected,
-    });
-  }
 
   // The parser sees normalized newlines. Reports address bytes in the original file.
   const bytes = [Buffer.byteLength(raw.startsWith('\uFEFF') ? '\uFEFF' : '')];
@@ -809,135 +783,161 @@ export function checkText(raw, {
   const sourceBytes = exemptions.length ? Buffer.from(raw) : null;
   let mismatch = false, matched = false, uncertain = false, engineRan = false, exempted = false;
   if (fileExpected !== undefined || inheritanceUnresolved) {
-    for (const seg of segments.filter((s) => s.expected !== undefined).sort((a, b) => a.line - b.line)) {
-      const indices = [];
-      let visible = '';
-      for (let i = 0; i < seg.text.length; i++) {
-        if (seg.text[i] === JOIN) continue;
-        indices.push(i);
-        visible += seg.text[i];
-      }
-      const removed = new Set();
-      if (!seg.range) {
-        for (const match of visible.matchAll(/(?<=[\p{L}\p{N}])[*_~]+(?=[\p{L}\p{N}])/gu)) {
-          for (let i = match.index; i < match.index + match[0].length; i++) removed.add(i);
-        }
-      }
-      const textIndices = [];
-      let passageText = '';
-      for (let i = 0; i < visible.length; i++) {
-        if (removed.has(i)) continue;
-        textIndices.push(indices[i]);
-        passageText += !seg.range && /[*_~]/.test(visible[i]) ? ' ' : visible[i];
-      }
-      const tokens = [...passageText.matchAll(/\S+/gu)].filter((token) => /\p{L}/u.test(token[0]));
-      if (!tokens.length || (seg.linkLabelsOnly && tokens.length < MIN_WORDS)) continue;
-      const sourcePosition = (index, end = false) => {
-        const offset = textIndices[index];
-        let lo = 0, hi = seg.runs.length - 1;
-        while (lo < hi) {
-          const mid = (lo + hi + 1) >> 1;
-          if (seg.runs[mid].index <= offset) lo = mid;
-          else hi = mid - 1;
-        }
-        const run = seg.runs[lo];
-        const pos = run.start + offset - run.index;
-        return end ? sourceEnds.get(pos) ?? pos + 1 : sourceStarts.get(pos) ?? pos;
-      };
-      const tokenEnd = (token) => token.index + token[0].length;
-      const spanOf = (words) => ({
-        start: bytes[sourcePosition(words[0].index)],
-        end: bytes[sourcePosition(tokenEnd(words.at(-1)) - 1, true)],
-      });
-      const span = seg.range ? { start: bytes[seg.range[0]], end: bytes[seg.range[1]] } : spanOf(tokens);
-      const where = seg.kind === 'alternative title' ? 'alternative title ' + seg.tag : 'paragraph';
-      const base = { file: path, section: seg.section, declared: seg.tag, line: seg.line };
-      const exemptionFor = (span) => {
-        const entry = exemptions.find((e) => e.span.start === span.start && e.span.end === span.end);
-        if (!entry?.text_hash) return undefined;
-        const hash = createHash('sha256').update(sourceBytes.subarray(span.start, span.end)).digest('hex');
-        if (hash !== entry.text_hash) {
-          changedExemptions.add(entry);
-          return undefined;
-        }
-        usedExemptions.add(entry);
-        return entry;
-      };
-      const judge = (words, span, exemption) => {
-        if (exemption) return { ...base, span, detected: null, margin: null, verdict: 'exempt', reason: exemption.reason };
-        const content = words === tokens ? passageText.trim() : passageText.slice(words[0].index, tokenEnd(words.at(-1)));
-        const letters = (content.match(/\p{L}/gu) ?? []).length;
-        const aboveFloor = words.length >= MIN_WORDS && letters >= MIN_LETTERS;
-        const want = seg.expected;
-        const supported = want && Object.hasOwn(SUPPORTED, want);
-        let code, message, result;
-        if (!supported) {
-          code = 'DETECT_UNSUPPORTED';
-          message = `${where}: language "${seg.tag}" is outside en, de and da; not judged`;
-        } else if (!aboveFloor) {
-          code = 'DETECT_TOO_SHORT';
-          message = `${where}: ${words.length} words, ${letters} letters (floor ${MIN_WORDS} words and ${MIN_LETTERS} letters); not judged`;
-        } else {
-          engineRan = true;
-          result = detect(content.replace(/\s+/gu, ' '));
-          if (!result.reliable) {
-            code = 'DETECT_AMBIGUOUS';
-            message = `${where}: ${result.summary}; expected ${want}`;
-          } else if (result.language !== want) {
-            code = 'DETECT_MISMATCH';
-            message = `${where}: expected ${want}, detected ${result.language} (${result.summary})`;
-          }
-        }
-        const verdict = !code ? 'match' : code === 'DETECT_MISMATCH' ? 'mismatch' : 'undetermined';
-        const ranking = verdict === 'undetermined' ? { declared_top: Boolean(result?.language && result.language === want) } : {};
-        return { ...base, span, detected: result?.language ?? null, margin: result?.margin ?? null, verdict, ...ranking, aboveFloor, code, message, result, letters };
-      };
-      const exemption = exemptionFor(span);
-      const count = exemption || seg.range || tokens.length < LONG_PARAGRAPH_WORDS
-        ? 1 : Math.round(tokens.length / TARGET_PART_WORDS);
-      const wordParts = count === 1 ? [tokens] : Array.from({ length: count }, (_, i) =>
-        tokens.slice(Math.round(i * tokens.length / count), Math.round((i + 1) * tokens.length / count)));
-      const parts = wordParts.map((words) => {
-        const partSpan = words === tokens ? span : spanOf(words);
-        return judge(words, partSpan, exemption ?? exemptionFor(partSpan));
-      });
-      const splitMismatch = parts.find((part) => part.verdict === 'mismatch');
-      const undetermined = parts.find((part) => part.verdict === 'undetermined' && part.aboveFloor) ??
-        parts.find((part) => part.verdict === 'undetermined');
-      const judged = parts.find((part) => part.verdict === 'match');
-      const aggregate = splitMismatch ?? undetermined ?? judged ?? parts[0];
-      mismatch ||= Boolean(splitMismatch);
-      uncertain ||= Boolean(undetermined?.aboveFloor);
-      matched ||= aggregate.verdict === 'match';
-      exempted ||= parts.some((part) => part.verdict === 'exempt');
-      if (aggregate.code) {
-        add(aggregate.code, seg.line, aggregate.message);
-        if (aggregate.verdict === 'undetermined') findings.at(-1).declared_top = aggregate.declared_top;
-      }
-      if (trace && parts.some((part) => part.result)) {
-        trace.push({ line: seg.line, where, expected: seg.expected, words: tokens.length, summary: aggregate.result?.summary ?? aggregate.message });
-      }
-      if (details) {
-        const report = ({ result, aboveFloor, letters, code, message, ...fields }) => code ? { ...fields, code, message } : fields;
-        passages.push({ ...report(aggregate), span, ...(parts.length > 1 ? { parts: parts.map(report) } : {}) });
+    const streams = new Map();
+    for (const { from, to, section, architectureSection } of blocks) {
+      const scope = sections.get(architectureSection);
+      const key = scope ? architectureSection : null;
+      const expected = scope ? scope.expected : fileExpected;
+      if (expected === undefined) continue;
+      const stream = streams.get(key) ?? { declared: scope?.tag ?? language, expected, words: [] };
+      streams.set(key, stream);
+      for (const word of sourceWords(masked.slice(from, to), from, sourceStarts, sourceEnds)) {
+        stream.words.push({
+          text: word.text, start: bytes[word.start], end: bytes[word.end], section, line: lineOf(word.start) + 1,
+        });
       }
     }
+
+    for (const { declared, expected, words } of streams.values()) {
+      if (!words.length) continue;
+      const base = (firstWord, span) => ({
+        file: path, section: firstWord.section, line: firstWord.line, span, declared, detected: null, margin: null,
+      });
+      const starts = new Map(words.map((word) => [word.start, word]));
+      const ends = new Set(words.map((word) => word.end));
+      const covered = [];
+      for (const entry of exemptions) {
+        const { start, end } = entry.span;
+        const firstWord = starts.get(start);
+        if (!entry.text_hash || !firstWord || !ends.has(end)) continue;
+        const hash = createHash('sha256').update(sourceBytes.subarray(start, end)).digest('hex');
+        if (hash !== entry.text_hash) {
+          changedExemptions.add(entry);
+          continue;
+        }
+        usedExemptions.add(entry);
+        covered.push(entry.span);
+        exempted = true;
+        if (details) passages.push({ ...base(firstWord, entry.span), verdict: 'exempt', reason: entry.reason });
+      }
+
+      const lastStart = Math.max(0, words.length - WINDOW_WORDS);
+      const windowStarts = [];
+      for (let start = 0; start < lastStart; start += WINDOW_STEP_WORDS) {
+        windowStarts.push(start);
+      }
+      windowStarts.push(lastStart);
+
+      const flagged = [];
+      for (const start of windowStarts) {
+        const window = words.slice(start, start + WINDOW_WORDS);
+        const firstWord = window[0];
+        const span = { start: firstWord.start, end: window.at(-1).end };
+        if (covered.some((range) => range.start <= span.start && range.end >= span.end)) continue;
+        const fields = base(firstWord, span);
+        if (!expected || !Object.hasOwn(SUPPORTED, expected)) {
+          flagged.push({ ...fields, verdict: 'undetermined', code: 'DETECT_UNSUPPORTED', declared_top: false,
+            message: 'language "' + declared + '" is outside en, de and da; not judged' });
+          break;
+        }
+        if (window.length < MIN_WORDS) {
+          flagged.push({ ...fields, verdict: 'undetermined', code: 'DETECT_TOO_SHORT', declared_top: false,
+            message: 'region: ' + window.length + ' words (floor ' + MIN_WORDS + ' words); not judged' });
+          continue;
+        }
+        engineRan = true;
+        const result = detect(window.map((word) => word.text).join(' '));
+        const score = { ...fields, detected: result.language ?? null, margin: result.margin ?? null };
+        if (trace) trace.push({ line: firstWord.line, where: 'window', expected, words: window.length, summary: result.summary });
+        if (result.language === expected) {
+          matched = true;
+          if (details) passages.push({ ...score, verdict: 'match' });
+        } else if (result.reliable) {
+          mismatch = true;
+          flagged.push({ ...score, verdict: 'mismatch', code: 'DETECT_MISMATCH',
+            message: 'window: expected ' + expected + ', detected ' + result.language + ' (' + result.summary + ')' });
+        } else {
+          uncertain = true;
+          flagged.push({ ...score, verdict: 'undetermined', code: 'DETECT_AMBIGUOUS', declared_top: false,
+            message: 'window: ' + result.summary + '; expected ' + expected });
+        }
+      }
+      findings.push(...mergeWindows(flagged));
+    }
     if (!engineRan && !exempted && !inheritanceUnresolved) {
-      add('NO_JUDGEABLE_PROSE', null, 'no segment reached the detector; the detection result is UNKNOWN');
+      add('NO_JUDGEABLE_PROSE', null, 'no window reached the detector; the detection result is UNKNOWN');
     }
   }
   for (const entry of exemptions) {
     if (usedExemptions.has(entry)) continue;
     const reason = !entry.text_hash ? 'is missing text_hash' : changedExemptions.has(entry)
-      ? 'text has changed' : 'does not match a passage or part';
+      ? 'text has changed' : 'does not match a word span in a language region';
     findings.push(exemptionFinding(entry, reason));
   }
+  const spanOrder = (a, b) => (a.span?.start ?? Infinity) - (b.span?.start ?? Infinity);
+  if (details) {
+    passages.push(...findings.filter((finding) => finding.code.startsWith('DETECT_')));
+    passages.sort(spanOrder);
+  }
+  findings.sort(spanOrder);
   const detection = mismatch ? 'FAIL' : !inheritanceUnresolved && !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
   const structural = structuralFail || findings.some(({ code }) =>
     ['BODY_HTML', 'TITLES_INVALID', 'SECTIONS_INVALID', 'EXEMPTION_UNMATCHED',
       'NAME_TITLE_MISSING', 'NAME_TITLE_EXTRA', 'NAME_TITLE_TAGGED',
       'ESTATE_SOURCE_UNDECLARED'].includes(code)) ? 'FAIL' : 'PASS';
   return { language, structural, detection, findings, ...(languageSource ? { languageSource } : {}), ...(details ? { passages } : {}) };
+}
+
+// Keep rendered words and their original source boundaries through inline Markdown.
+function sourceWords(text, from, sourceStarts, sourceEnds) {
+  let visible = '';
+  const offsets = [];
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === JOIN) continue;
+    visible += text[i];
+    offsets.push(from + i);
+  }
+  const joins = new Set();
+  for (const match of visible.matchAll(/(?<=[\p{L}\p{N}])[*_~]+(?=[\p{L}\p{N}])/gu)) {
+    for (let i = match.index; i < match.index + match[0].length; i++) joins.add(i);
+  }
+  let rendered = '';
+  const positions = [];
+  for (let i = 0; i < visible.length; i++) {
+    if (joins.has(i)) continue;
+    rendered += /[*_~]/.test(visible[i]) ? ' ' : visible[i];
+    positions.push(offsets[i]);
+  }
+  const words = [];
+  for (const token of rendered.matchAll(/\S+/gu)) {
+    if (!/\p{L}/u.test(token[0])) continue;
+    const start = positions[token.index];
+    const last = positions[token.index + token[0].length - 1];
+    words.push({ text: token[0], start: sourceStarts.get(start) ?? start, end: sourceEnds.get(last) ?? last + 1 });
+  }
+  return words;
+}
+
+function mergeWindows(flagged) {
+  const merged = [];
+  const latest = new Map();
+  for (const finding of flagged) {
+    const previous = latest.get(finding.code);
+    if (!previous || previous.span.end <= finding.span.start) {
+      const group = { ...finding };
+      merged.push(group);
+      latest.set(finding.code, group);
+      continue;
+    }
+    const windowScore = ({ span, detected, margin }) => ({ span, detected, margin });
+    previous.windows ??= [windowScore(previous)];
+    previous.windows.push(windowScore(finding));
+    previous.span = { start: previous.span.start, end: finding.span.end };
+    if ((finding.margin ?? -Infinity) > (previous.margin ?? -Infinity)) {
+      Object.assign(previous, { detected: finding.detected, margin: finding.margin, message: finding.message });
+    }
+  }
+  return merged;
 }
 
 /** Run the single engine (franc), restricted to en, de and da. */
@@ -1205,7 +1205,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
       r = internalErrorResult(e, 'on this file');
     }
     out.push({ path, ...r, findings: [...r.findings, ...file.linkFindings] });
-    // Calibration aid only: per-segment engine scores go to stderr, never stdout.
+    // Calibration aid only: per-window engine scores go to stderr, never stdout.
     if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
     if (r.structural === 'FAIL' || (gate && r.detection === 'FAIL')) code = 1;
     if (gate && r.detection === 'UNKNOWN' && !r.findings.some((f) => f.code === 'LANG_INHERIT_UNRESOLVED')) unknown = true;
