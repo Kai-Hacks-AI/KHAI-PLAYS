@@ -3,9 +3,11 @@ import { execFileSync } from 'node:child_process';
 export type Snapshot = { name: string; repo: string; revision: string; scope: string[] };
 export type Document = { scope: string; path: string; text: string };
 
-export const defaultScope = ['playmaking', 'plays'];
-const historical = /^playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)\//;
+export const defaultScope = ['playmaking', 'plays', 'patterns', 'houses'];
+const historical = /^(?:playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)|patterns\/[^/]+\/rehearsals|plays\/[^/]+\/rehearsals)\//;
 const vendor = /(?:^|\/)(?:vendor|node_modules)\//;
+const optedIn = (scope: string[], file: string, pattern: RegExp) =>
+  scope.some(s => pattern.test(`${s}/`) && (file === s || file.startsWith(`${s}/`)));
 const decoder = new TextDecoder('utf-8', { fatal: true });
 
 function git(repo: string, args: string[], input?: string) {
@@ -27,7 +29,11 @@ export function readSnapshot(snapshot: Snapshot): Document[] {
   const entries = git(repo, ['--literal-pathspecs', 'ls-tree', '-r', '-z', revision, '--', ...paths])
     .toString().split('\0').flatMap(entry => {
       const match = /^100(?:644|755) blob ([a-f0-9]+)\t(.+\.md)$/s.exec(entry);
-      if (!match || (!scope.length && (historical.test(match[2]) || vendor.test(match[2])))) return [];
+      const excluded = match && (
+        (historical.test(match[2]) && !optedIn(scope, match[2], historical)) ||
+        (vendor.test(match[2]) && !optedIn(scope, match[2], vendor))
+      );
+      if (!match || excluded) return [];
       return [{ sha: match[1], path: match[2] }];
     });
   if (!entries.length) return [];
