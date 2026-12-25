@@ -70,7 +70,7 @@ If the program offers built-in Skills, they are the same in all runs. Record the
 ## 5. During #363
 
 - **Pin the version.** Switch off automatic updates and record `claude --version` before and after every run. Another version means that the dry check is repeated.
-- **Directly before each run at `agents`, `skill` or `script`:** one T2 session with a copy of the same template. Directly before each `bare` run: one T1. That is 11 short sessions more. If one fails, the run does not start. Without this, a file that is silently not loaded can't be noticed afterwards.
+- **Directly before each run at `agents`, `skill` or `script`:** one T2 session with a copy of the same template. Directly before each `bare` run: one T1. That is 11 short sessions more. [`probe.mjs`](probe.mjs) does one such session, with a new word, its own folder and its own copy of the settings. For the runner: `--probe-cmd node --probe-arg <path>/probe.mjs --probe-arg {arm}`. If one fails, the run does not start. Without this, a file that is silently not loaded can't be noticed afterwards.
 - Keep the toy logs beside the runs. They hold no part of #363: no task, no Skill text, no brief.
 
 ## 6. Not covered
