@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import test, { type TestContext } from 'node:test';
 import { stringify } from 'yaml';
 import { bibliography, orcid, publicationKey } from './lore-identity.ts';
@@ -373,4 +374,49 @@ test('D5 exclusions skip rehearsals, evaluations and skills even under parent --
   });
   const leakIdx = buildIndex([leak]);
   assert.ok(leakIdx.diagnostics.some(item => item.code === 'missing-target'));
+});
+
+test('query-lore executes and prints JSON when invoked through a symlink or Windows shim', t => {
+  const play = 'plays/alpha/play.md';
+  const note = 'plays/alpha/note.md';
+  const snap = fixture(t, {
+    [play]: '# Alpha\n\n' + uses('note.md'),
+    [note]: '# Note\n',
+  });
+  const index = buildIndex([snap]);
+  const dir = mkdtempSync(join(tmpdir(), 'query-lore-link-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const indexFile = join(dir, 'index.json');
+  writeFileSync(indexFile, JSON.stringify(index));
+  const scriptPath = fileURLToPath(new URL('./query-lore.ts', import.meta.url));
+  const args = ['--index', indexFile, '--kind', 'authored', '--key', note];
+
+  const isWin = process.platform === 'win32';
+  let result;
+  if (isWin) {
+    const shim = join(dir, 'khai-query-lore.cmd');
+    writeFileSync(shim, `@echo off\r\n"${process.execPath}" "${scriptPath}" %*\r\n`);
+    result = spawnSync(
+      process.env.ComSpec || 'cmd.exe',
+      ['/d', '/s', '/c', `"${shim} ${args.map(a => `"${a}"`).join(' ')}"`],
+      { encoding: 'utf8', windowsVerbatimArguments: true, windowsHide: true },
+    );
+  } else {
+    const link = join(dir, 'khai-query-lore.ts');
+    symlinkSync(scriptPath, link);
+    result = spawnSync(process.execPath, [link, ...args], { encoding: 'utf8', windowsHide: true });
+  }
+
+  assert.equal(result.status, 0, result.stderr);
+  const parsed = JSON.parse(result.stdout);
+  assert.equal(parsed.query?.exact, true);
+  assert.ok(parsed.reverse?.definite?.includes(`authored:${play}`));
+});
+
+test('readSnapshot scope error states forward slashes are required for backslash paths', t => {
+  const snap = fixture(t, { 'plays/alpha/play.md': '# Alpha\n' });
+  assert.throws(
+    () => buildIndex([{ ...snap, scope: ['plays\\alpha'] }]),
+    /using forward slashes \(\/\)/,
+  );
 });
