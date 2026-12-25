@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, realpathSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { bibliography, fields, list, normalizeText, orcid, publicationKey, record, requiredText } from './lore-identity.ts';
 import { groupEdges, type Index } from './lore-index.ts';
@@ -108,7 +109,16 @@ function main() {
   if (index.diagnostics.length) process.exitCode = 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync.native(resolve(process.argv[1])) === realpathSync.native(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  }
+}
+
+if (isMainModule()) {
   try { main(); } catch (error) {
     console.error((error as Error).message);
     process.exitCode = 2;
