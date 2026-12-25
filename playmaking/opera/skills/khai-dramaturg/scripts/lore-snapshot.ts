@@ -24,7 +24,7 @@ export function readSnapshot(snapshot: Snapshot): Document[] {
   }
   const paths = scope.length ? scope : defaultScope;
   if (paths.some(path => !/^[\w.-]+(?:\/[\w.-]+)*$/.test(path) || path.split('/').some(part => part === '.' || part === '..'))) {
-    throw new Error('scope paths must be literal repository-relative paths');
+    throw new Error('scope paths must be literal repository-relative paths using forward slashes (/)');
   }
   const entries = git(repo, ['--literal-pathspecs', 'ls-tree', '-r', '-z', revision, '--', ...paths])
     .toString().split('\0').flatMap(entry => {
