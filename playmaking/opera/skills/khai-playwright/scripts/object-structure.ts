@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import type { Code, Heading, ListItem, Nodes } from 'mdast';
@@ -391,7 +392,7 @@ export function runChecker(defaultType?: ObjectType): number {
       contracts.set(type, contract);
       return contract;
     } catch (error) {
-      console.error(`Cannot load the ${objectLabel(type)} template at ${template.pathname}. ${(error as Error).message}`);
+      console.error(`Cannot load the ${objectLabel(type)} template at ${fileURLToPath(template)}. ${(error as Error).message}`);
       contracts.set(type, undefined);
       contractFailed = true;
       return undefined;
