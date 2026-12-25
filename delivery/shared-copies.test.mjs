@@ -81,9 +81,11 @@ function refuses(result, why, copy = copies[0], source = canonical) {
   assert.ok(result.stderr.includes(source), result.stderr);
 }
 
-test('the shipped shared-copy list is accepted before its first landing', t => {
+test('the shipped shared-copy list is accepted on the stage 1 tree', t => {
   const shipped = readFileSync(new URL('./shared-copies.json', import.meta.url), 'utf8');
-  passes(fixture(t)({ before: {}, patch: { [policy]: shipped } }));
+  const dramaturg = `${skills}/khai-dramaturg`;
+  const tree = { ...active, [`${dramaturg}/references/sourcebook.md`]: 'text', [`${dramaturg}/shared.json`]: declaresCopy };
+  passes(fixture(t)({ before: tree, patch: { [policy]: shipped } }));
 });
 
 test('stage 1 active: identical, declared copies pass', t => {
