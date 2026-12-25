@@ -2,7 +2,8 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkText, parseTag, loadRegistry, main } from '../lang-check.mjs';
@@ -1476,6 +1477,47 @@ describe('CLI reports, inheritance and exemptions', () => {
       const body = Buffer.from(raw).subarray(passage.span.start, passage.span.end).toString();
       assert.ok(body.split(/\s+/).length >= 20);
       assert.doesNotMatch(body.split('\n')[0], /Uses|Lender|Long English label/);
+    }
+  });
+
+  test('CLI executes and prints JSON when invoked through a symlink or Windows shim', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lang-check-link-'));
+    try {
+      const validFile = join(dir, 'valid.md');
+      const faultyFile = join(dir, 'faulty.md');
+      writeFileSync(validFile, doc('en', EN));
+      writeFileSync(faultyFile, doc('de', EN));
+
+      const isWin = process.platform === 'win32';
+      let rValid;
+      let rFaulty;
+      if (isWin) {
+        const shim = join(dir, 'khai-lang-check.cmd');
+        writeFileSync(shim, `@echo off\r\n"${process.execPath}" "${CLI}" %*\r\n`);
+        const runShim = (args) => spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `"${shim} ${args.map(a => `"${a}"`).join(' ')}"`], {
+          encoding: 'utf8', windowsVerbatimArguments: true, windowsHide: true,
+        });
+        rValid = runShim(['--gate-detection', validFile]);
+        rFaulty = runShim(['--gate-detection', faultyFile]);
+      } else {
+        const link = join(dir, 'khai-lang-check');
+        symlinkSync(CLI, link);
+        rValid = spawnSync(process.execPath, [link, '--gate-detection', validFile], { encoding: 'utf8', windowsHide: true });
+        rFaulty = spawnSync(process.execPath, [link, '--gate-detection', faultyFile], { encoding: 'utf8', windowsHide: true });
+      }
+
+      assert.equal(rValid.status, 0, `valid exit: ${rValid.stderr}`);
+      const validJson = JSON.parse(rValid.stdout);
+      assert.equal(validJson.files?.length, 1);
+      assert.equal(validJson.files[0].structural, 'PASS');
+      assert.equal(validJson.files[0].detection, 'PASS');
+
+      assert.equal(rFaulty.status, 1, `faulty exit should be 1, got ${rFaulty.status}: stdout=${rFaulty.stdout}`);
+      const faultyJson = JSON.parse(rFaulty.stdout);
+      assert.equal(faultyJson.files?.length, 1);
+      assert.equal(faultyJson.files[0].detection, 'FAIL');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });
