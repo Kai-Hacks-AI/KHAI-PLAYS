@@ -56,6 +56,45 @@ test('Estate requires exactly one fixed Source line on both work types', () => {
   }
 });
 
+const panelShortProse = 'Der Wärter löscht eine Lampe nach der anderen und fragt sie nicht, worauf sie';
+const panelSourceCases = [
+  ['RD4c', 'de', 'Dr Bahnhof isch scho dunkel, wo d Marta ihre Koffer näbe s Bänkli stellt. Uf dr Tafele staht immer no dr gliich Zug, obwohl er scho vor ere Stund hätt sölle fahre. Si glaubt nümme dra, aber si hocket glich ab, will dr Wäg hei länger isch als s Warte.', 'PASS'],
+  ['RD5c', 'de', 'Da Bahnhof is scho finsta, wia d Marta ihran Koffa nebm d Bank hinstoit. Auf da Tafi steht oiwei no da söibe Zug, obwoi a scho vor ana Stund hätt foahrn soin. Sie glaabt nimma dro, owa sie hockt se trotzdem hi, wei da Weg hoam länga is ois wia des Wartn.', 'PASS'],
+  ['SH2', 'de', panelShortProse, 'UNKNOWN', 'DETECT_TOO_SHORT'],
+  ['SH5', 'en', panelShortProse, 'UNKNOWN', 'DETECT_TOO_SHORT'],
+  ['SH9', 'de', 'Winter, Arm, Hand, Finger, Butter, Wind, Name, Land, Sand, Gold, Ring, Bus, Hotel, Radio, Person, Problem, Moment, Start', 'UNKNOWN', 'DETECT_AMBIGUOUS'],
+];
+
+for (const [id, language, prose, detection, code] of panelSourceCases) {
+  test('Estate Source line leaves Preview Panel case ' + id + ' unchanged', () => {
+    const body = '## Arc\n\n' + prose;
+    const expected = checkText(doc(language, body), { details: true });
+    const linked = '\n\n## Estate\n\nSource: [The Quiet Keeper of the Gate and the Village by the River](book.md#origin)';
+    for (const estate of [originalEstate, linked]) {
+      const actual = checkText(work('play', language, body + estate), {
+        details: true,
+        resolveSourcebook: () => '## Origin\n\nLanguage: en; Edition: 1857.',
+      });
+      assert.equal(actual.structural, 'PASS');
+      assert.equal(actual.detection, detection);
+      assert.deepEqual(actual.passages.map(({ verdict, detected, margin }) => [verdict, detected, margin]),
+        expected.passages.map(({ verdict, detected, margin }) => [verdict, detected, margin]));
+      assert.deepEqual(actual.findings.map(({ code, message }) => [code, message]),
+        expected.findings.map(({ code, message }) => [code, message]));
+      if (code) assert.ok(finding(actual, code));
+      if (code === 'DETECT_TOO_SHORT') assert.match(finding(actual, code).message, /14 words/);
+    }
+  });
+}
+
+test('Source masking preserves surrounding prose and only applies in Estate', () => {
+  const raw = work('play', 'de', '## Estate\n\n' + panelShortProse +
+    '\nSource: original work\nnoch wartet.');
+  assert.equal(checkText(raw).detection, 'PASS');
+  const arc = doc('de', '## Arc\n\n' + panelShortProse + '\nSource: original work');
+  assert.equal(finding(checkText(arc), 'DETECT_TOO_SHORT'), undefined);
+});
+
 test('Estate validates the linked Sourcebook Origin and reports the skipped run', (t) => {
   const dir = testDirectory(t);
   const play = join(dir, 'play.md');
@@ -158,21 +197,29 @@ test('front matter titles are excluded from detection', (t) => {
   assert.equal(code, 0);
 });
 
-test('Name permits one billed-title paragraph and refuses lists, extra paragraphs and leading tags', () => {
-  for (const body of ['Hans, der Igel', 'Der Topf (1857)', '**Der Topf**\nEin St?ck in drei Bildern']) {
+test('Name permits one billed-title paragraph on one line and refuses additional content', () => {
+  for (const body of ['Hans, der Igel', 'Der Topf (1857)', '(Die) Wartenden', '(Das) Ende', '(Not) Home']) {
     assert.equal(name(body).structural, 'PASS', body);
   }
-  for (const body of ['Der Topf\n\n- The Pot', 'Der Topf\n\nEin St?ck in drei Bildern', 'Der Topf\n\n### The Pot']) {
+  for (const body of [
+    'Der Topf\n\n- The Pot', 'Der Topf\n\nEin St?ck in drei Bildern', 'Der Topf\n\n### The Pot',
+    '**Der Topf**\nEin St?ck in drei Bildern', 'Der Topf\n(en) The Pot', 'Der Topf  \nThe Pot',
+  ]) {
     assert.ok(finding(name(body), 'NAME_TITLE_EXTRA'), body);
   }
-  assert.ok(finding(name('**(en) The Pot**'), 'NAME_TITLE_TAGGED'));
+  for (const body of [
+    '**(en) The Pot**', '(en-US) The Pot', '(ein) Versuch',
+    'Der Topf (en: The Pot)', '[en] The Pot', '[en-GB] The Pot', 'Der Topf (en-GB: The Pot)',
+  ]) {
+    assert.ok(finding(name(body), 'NAME_TITLE_TAGGED'), body);
+  }
 });
 
 test('titles validate every YAML key and value, including case-insensitive duplicates', () => {
   const document = (map, type = 'pattern') => work(type, 'de', '## Name\n\nDer Topf' + originalEstate)
     .replace('language: de', 'language: de\ntitles: ' + map);
   for (const map of [
-    '[]', 'null', '{DE: Der Topf}', '{en: " "}', '{en: "[TBD]"}', '{en: 1984}',
+    '{}', '[]', 'null', '{DE: Der Topf}', '{en: " "}', '{en: "[TBD]"}', '{en: 1984}',
     '{en: null}', '{12: The Pot}', '{en: The Pot, EN: The Kettle}',
     '{en: The Pot, deu: Der Topf}', '{de-x-khm1812: Der Topf}',
   ]) {
@@ -187,6 +234,26 @@ test('titles validate every YAML key and value, including case-insensitive dupli
     [['de', 'DETECT_TOO_SHORT']]);
 });
 
+test('alternative titles must differ from the rendered billed title', () => {
+  const raw = work('play', 'de', '## Name\n\n**Der Topf**' + originalEstate);
+  const withTitles = (map) => raw.replace('language: de', 'language: de\ntitles: ' + map);
+  const copied = checkText(withTitles('{en: Der Topf, da: " Der Topf "}'));
+  assert.equal(copied.findings.filter(({ code }) => code === 'TITLES_INVALID').length, 2);
+  assert.equal(checkText(raw).structural, 'PASS');
+  assert.equal(checkText(withTitles('{en: The Pot, da: Gryden}')).structural, 'PASS');
+});
+
+test('titles and sections require specific languages, including for longer tags', () => {
+  const raw = work('play', 'de', '## Name\n\nDer Topf\n\n## Arc\n\n' + DE + originalEstate);
+  for (const tag of ['und', 'mul', 'zxx', 'mis', 'UND-Latn']) {
+    const file = checkText(raw.replace('language: de', 'language: de\ntitles: {' + tag +
+      ': The Pot}\nsections: {Arc: ' + tag + '}'), { details: true });
+    assert.ok(finding(file, 'TITLES_INVALID'), tag);
+    assert.ok(finding(file, 'SECTIONS_INVALID'), tag);
+    assert.ok(file.passages.some(({ section, declared }) => section === 'Arc' && declared === 'de'), tag);
+  }
+});
+
 test('section exceptions require a present architecture heading and a distinct valid tag', () => {
   const raw = doc('de', '## Stage\n\n' + DA + '\n\n## Invented\n\n' + DE);
   for (const map of ['{}', 'null', '[]', '{Stage: DE}', '{Stage: deu}', '{Stage: 12}', '{Cue: da}', '{Invented: da}']) {
@@ -197,6 +264,39 @@ test('section exceptions require a present architecture heading and a distinct v
   const valid = raw.replace('language: de', 'language: de\nsections: {Stage: da}');
   assert.equal(checkText(valid).detection, 'PASS');
   assert.ok(finding(checkText(valid.replace('## Stage', '> ## Stage')), 'SECTIONS_INVALID'));
+});
+
+test('section tag validation compares full tags and permits regional and historical varieties', () => {
+  for (const tag of ['de-DE', 'de-Latn', 'de-CH', 'de-x-khm1812']) {
+    const raw = doc('de', '## Arc\n\n' + DE).replace('language: de', 'language: de\nsections: {Arc: ' + tag + '}');
+    const file = checkText(raw, { registry: REG, details: true });
+    assert.equal(file.structural, 'PASS', tag);
+    assert.ok(file.passages.some(({ section, declared }) => section === 'Arc' && declared === tag), tag);
+  }
+});
+
+test('a section entry applies to repeated headings and every occurrence splits spans', () => {
+  const raw = doc('de', [
+    '## Arc\n\n' + EN, '## Stakes\n\n' + DA, '## Cue\n\n' + EN, '## Stakes\n\n' + DA,
+    '# Next act\n\n' + EN,
+  ].join('\n\n')).replace('language: de', 'language: de\nsections: {Stakes: da}');
+  const file = checkText(raw, { details: true });
+  const bytes = Buffer.from(raw);
+  const stakes = [...raw.matchAll(/^## Stakes$/gm)].map(({ index }) => ({
+    start: Buffer.byteLength(raw.slice(0, index)),
+    end: Buffer.byteLength(raw.slice(0, raw.indexOf('\n#', index))),
+  }));
+  const mismatches = file.findings.filter(({ code }) => code === 'DETECT_MISMATCH');
+  assert.deepEqual(mismatches.map(({ section }) => section), ['Arc', 'Cue', 'Next act']);
+  for (const { start, end } of stakes) {
+    assert.ok(file.passages.some(({ span, declared, verdict }) =>
+      span.start >= start && span.end <= end && declared === 'da' && verdict === 'match'));
+    for (const { span, windows = [] } of mismatches) {
+      for (const range of [span, ...windows.map(({ span }) => span)]) {
+        assert.ok(range.end <= start || range.start >= end, bytes.subarray(range.start, range.end).toString());
+      }
+    }
+  }
 });
 
 test('section language reaches subsections, resets at the next section and never inherits through links', (t) => {
@@ -225,6 +325,8 @@ test('raw body HTML fails structurally with its line', () => {
     'Text <span lang="de">kurz</span>', '<div lang="da">hej</div>', '</span>', '<br />',
     '## Stage <em>note</em>', '> <custom-element>example</custom-element>',
     '| <b>Heading</b> |\n| --- |\n| sample |', '<!-- note -->',
+    '[<b>x</b>](x.png)', '![<b>x</b>](x.png)', '## Stage ![<b>x</b>](x.png)',
+    '[<b>x</b>][id]\n\n[id]: x.png', '![<b>x</b>][id]\n\n[id]: x.png',
   ]) {
     const r = checkText(doc('en', body));
     assert.equal(r.structural, 'FAIL', body);

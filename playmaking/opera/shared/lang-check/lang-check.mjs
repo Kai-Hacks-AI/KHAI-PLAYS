@@ -230,7 +230,7 @@ const ARCHITECTURE_HEADINGS = new Set([
 ]);
 const TITLE_PLACEHOLDER = /^(?:tbd|todo|tba|n\/?a|placeholder|untitled|pending|coming soon|to be (?:added|announced|determined|translated)|(?:insert|enter|add) (?:a |the )?(?:alternative )?title(?: here)?|title here)$/iu;
 
-function languageMetadata(doc, { isWork, language, fileLine, headings, registry, add }) {
+function languageMetadata(doc, { isWork, billedTitles, language, fileLine, headings, registry, add }) {
   const sections = new Map();
   for (const field of ['titles', 'sections']) {
     const pair = doc?.contents.items.find(({ key }) => YAML.isScalar(key) && key.value === field);
@@ -243,8 +243,8 @@ function languageMetadata(doc, { isWork, language, fileLine, headings, registry,
     }
     const resolveAlias = (node) => YAML.isAlias(node) ? node.resolve(doc) : node;
     const map = resolveAlias(pair.value);
-    if (!YAML.isMap(map) || (field === 'sections' && !map.items.length)) {
-      add(code, line, field === 'titles' ? 'titles: must be a mapping' : 'sections: must be a non-empty mapping');
+    if (!YAML.isMap(map) || !map.items.length) {
+      add(code, line, field + ': must be a non-empty mapping');
       continue;
     }
     const titleTags = new Set();
@@ -265,6 +265,9 @@ function languageMetadata(doc, { isWork, language, fileLine, headings, registry,
         if (!/[\p{L}\p{N}]/u.test(title) || TITLE_PLACEHOLDER.test(plain)) {
           add(code, valueLine, 'each alternative title must be a non-empty title string');
           validEntry = false;
+        } else if (billedTitles.has(title)) {
+          add(code, valueLine, 'each alternative title must differ from the billed title');
+          validEntry = false;
         }
       } else if (!ARCHITECTURE_HEADINGS.has(keyText) || !headings.has(keyText)) {
         add(code, keyLine, 'sections: each key must name a level-two architecture heading present in the body');
@@ -273,6 +276,10 @@ function languageMetadata(doc, { isWork, language, fileLine, headings, registry,
       if (!checked.ok) {
         // An invalid override supplies no language for the section's prose.
         if (!isTitle && validEntry) sections.set(keyText, { tag });
+        continue;
+      }
+      if (NON_SPECIFIC_LANGUAGES.has(checked.expected)) {
+        add(code, tagLine, field + ': each entry must declare a specific language');
         continue;
       }
       const lower = tag.toLowerCase();
@@ -365,15 +372,15 @@ function layout(text, bodyFrom) {
   const chars = new Array(source.length).fill(' '); // offsets are UTF-16 indices
   for (let k = 0; k < source.length; k++) if (source[k] === '\n') chars[k] = '\n';
   const span = (n) => [n.position.start.offset, n.position.end.offset];
-  const blocks = [];
+  let region = { heading: null, blocks: [] };
+  const regions = [region];
   const headings = new Set();
   const htmlLines = new Set();
   let section = null;
-  let architectureSection = null;
   const open = (node) => {
     const [from, to] = span(node);
-    const block = { from, to, section, architectureSection };
-    blocks.push(block);
+    const block = { from, to, section };
+    region.blocks.push(block);
     return block;
   };
   const joinAll = (at, end) => { for (let k = at; k < end; k++) chars[k] = JOIN; };
@@ -445,14 +452,14 @@ function layout(text, bodyFrom) {
     joinAll(from, inner[0]);
     joinAll(inner[1], to);
   };
-  const inline = (node, prose, alt = false) => {
+  const inline = (node, prose) => {
     const [from, to] = span(node);
     switch (node.type) {
       case 'text': // mdast's decoded value, line by line over the node's own source lines
         if (prose) write(node.value, lineSlots(source, from, to));
         return;
       case 'html':
-        if (!alt) htmlLines.add(node.position.start.line);
+        htmlLines.add(node.position.start.line);
         return;
       case 'emphasis':
       case 'strong':
@@ -468,7 +475,7 @@ function layout(text, bodyFrom) {
       case 'image':
       case 'imageReference':
         // Alt text is prose, judged like any other inline content (inline code in it is excluded).
-        if (prose) for (const c of node.data?.altChildren || []) inline(c, true, true);
+        for (const c of node.data?.altChildren || []) inline(c, prose);
         return;
       case 'inlineCode':
       case 'break':
@@ -476,7 +483,7 @@ function layout(text, bodyFrom) {
         return;
       default:
     }
-    for (const c of node.children || []) inline(c, prose, alt);
+    for (const c of node.children || []) inline(c, prose);
   };
 
   const blankUrls = (b) => {
@@ -503,6 +510,11 @@ function layout(text, bodyFrom) {
         for (const c of node.children) inline(c, true);
         blankUrls(b);
         maskDependencyLabel(node, b);
+        if (region.heading === 'Estate') {
+          for (const m of source.slice(b.from, b.to).matchAll(/^[ \t]*Source:[^\n]*/gm)) {
+            chars.fill(' ', b.from + m.index, b.from + m.index + m[0].length);
+          }
+        }
         return;
       }
       case 'heading': {
@@ -510,8 +522,9 @@ function layout(text, bodyFrom) {
         if (topLevel) {
           section = name;
           if (node.depth <= 2) {
-            architectureSection = node.depth === 2 ? name : null;
-            if (architectureSection !== null) headings.add(architectureSection);
+            region = { heading: node.depth === 2 ? name : null, blocks: [] };
+            regions.push(region);
+            if (region.heading !== null) headings.add(region.heading);
           }
         }
         inline(node, false);
@@ -539,7 +552,7 @@ function layout(text, bodyFrom) {
     }
   };
   block(tree);
-  return { masked: chars.join(''), blocks, sourceStarts, sourceEnds, tree, headings, htmlLines };
+  return { masked: chars.join(''), regions, sourceStarts, sourceEnds, tree, headings, htmlLines };
 }
 
 function inlineText(node) {
@@ -550,7 +563,7 @@ function inlineText(node) {
 
 const SOURCE_FIELD = /^(?:(language|sprache|sprog)|edition|ausgabe|udgave)\s*:\s*(.*)$/iu;
 const TRAILING_PUNCTUATION = /[\p{P}\s]+$/u;
-const NON_SOURCE_LANGUAGES = new Set(['und', 'zxx', 'mul', 'mis']);
+const NON_SPECIFIC_LANGUAGES = new Set(['und', 'zxx', 'mul', 'mis']);
 
 function paragraphs(node) {
   if (node.type === 'paragraph') return [node];
@@ -586,7 +599,7 @@ function originIssue(body, registry) {
           if (!value) return 'Origin must declare one source language per source';
           const tag = checkTag(value, registry, 'LANG_INVALID');
           if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
-          if (NON_SOURCE_LANGUAGES.has(tag.expected)) return 'Origin must declare a specific source language';
+          if (NON_SPECIFIC_LANGUAGES.has(tag.expected)) return 'Origin must declare a specific source language';
         } else if (!/(?<![\p{L}\p{M}\p{N}\p{Pc}])undated(?![\p{L}\p{M}\p{N}\p{Pc}])/iu.test(value) &&
           !/(?<![\p{L}\p{N}])[0-9]{4}(?![\p{L}\p{N}])/u.test(value)) {
           return 'Origin must declare a source edition with a four-digit year or undated';
@@ -608,12 +621,14 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
   let billed = false;
   let estateLine = null;
   const declarations = [];
+  const billedTitles = new Set();
   const finishName = () => {
     if (nameLine !== null && !billed) {
       add('NAME_TITLE_MISSING', nameLine, 'Name must contain a paragraph with the billed title');
     }
   };
-  const retiredTag = /^\((?:[a-z]{2,3}|[ix](?=-))(?:-[a-z0-9]{1,8})*\)(?:\s|$)/iu;
+  const tag = '(?:[a-z]{2,3}|[ix](?=-))(?:-[A-Za-z0-9]{1,8})*';
+  const taggedTitle = new RegExp('^\\(' + tag + '\\)(?=\\s|$)|\\(' + tag + ':\\s*[^)]+\\)|\\[' + tag + '\\](?=\\s|$)', 'u');
   for (const node of tree.children) {
     if (node.type === 'heading') {
       if (node.depth <= 2) {
@@ -623,7 +638,7 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
         billed = false;
         if (section === 'Estate') estateLine ??= node.position.start.line;
       } else if (section === 'Name') {
-        add('NAME_TITLE_EXTRA', node.position.start.line, 'Name may contain only one billed-title paragraph');
+        add('NAME_TITLE_EXTRA', node.position.start.line, 'Name may contain only one billed-title paragraph on one line');
       }
       continue;
     }
@@ -631,11 +646,15 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
       const title = node.type === 'paragraph' ? inlineText(node).trim() : '';
       if (title && !billed) {
         billed = true;
-        if (retiredTag.test(title)) {
+        billedTitles.add(title);
+        if (node.position.end.line !== node.position.start.line) {
+          add('NAME_TITLE_EXTRA', node.position.start.line + 1, 'Name may contain only one billed-title paragraph on one line');
+        }
+        if (taggedTitle.test(title)) {
           add('NAME_TITLE_TAGGED', node.position.start.line, 'use titles: for language-tagged alternative titles');
         }
       } else {
-        add('NAME_TITLE_EXTRA', node.position.start.line, 'Name may contain only one billed-title paragraph');
+        add('NAME_TITLE_EXTRA', node.position.start.line, 'Name may contain only one billed-title paragraph on one line');
       }
     } else if (section === 'Estate') {
       for (const paragraph of paragraphs(node)) {
@@ -655,6 +674,11 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
     }
   }
   finishName();
+  checkEstate(declarations, estateLine, registry, add, resolveSourcebook);
+  return billedTitles;
+}
+
+function checkEstate(declarations, estateLine, registry, add, resolveSourcebook) {
   const failEstate = (line, message) => add('ESTATE_SOURCE_UNDECLARED', line, message);
   if (declarations.length !== 1) {
     failEstate(declarations[1]?.line ?? estateLine, 'Estate must contain exactly one Source: line');
@@ -761,12 +785,15 @@ export function checkText(raw, {
 
   // --- Mask what is never judged ---
   const bodyFrom = fm.found ? lineStart[fm.end] + lines[fm.end].length : 0;
-  const { masked, blocks, sourceStarts, sourceEnds, tree, headings, htmlLines } = layout(text, bodyFrom);
+  const { masked, regions, sourceStarts, sourceEnds, tree, headings, htmlLines } = layout(text, bodyFrom);
+  const workIssues = [];
+  const addWorkIssue = (code, line, message) => workIssues.push({ code, line, message });
+  const billedTitles = isWork ? checkWorkSections(tree, text, registry, addWorkIssue, resolveSourcebook) : null;
   const sections = languageMetadata(metadata, {
-    isWork, language, fileLine, headings, registry, add,
+    isWork, billedTitles, language, fileLine, headings, registry, add,
   });
   for (const line of htmlLines) add('BODY_HTML', line, 'use clean Markdown in the body');
-  if (isWork) checkWorkSections(tree, text, registry, add, resolveSourcebook);
+  findings.push(...workIssues);
 
   // The parser sees normalized newlines. Reports address bytes in the original file.
   const bytes = [Buffer.byteLength(raw.startsWith('\uFEFF') ? '\uFEFF' : '')];
@@ -783,22 +810,29 @@ export function checkText(raw, {
   const sourceBytes = exemptions.length ? Buffer.from(raw) : null;
   let mismatch = false, matched = false, uncertain = false, engineRan = false, exempted = false;
   if (fileExpected !== undefined || inheritanceUnresolved) {
-    const streams = new Map();
-    for (const { from, to, section, architectureSection } of blocks) {
-      const scope = sections.get(architectureSection);
-      const key = scope ? architectureSection : null;
+    const streams = [];
+    let fileStream = null;
+    for (const { heading, blocks } of regions) {
+      const scope = sections.get(heading);
+      if (scope) fileStream = null;
       const expected = scope ? scope.expected : fileExpected;
-      if (expected === undefined) continue;
-      const stream = streams.get(key) ?? { declared: scope?.tag ?? language, expected, words: [] };
-      streams.set(key, stream);
-      for (const word of sourceWords(masked.slice(from, to), from, sourceStarts, sourceEnds)) {
-        stream.words.push({
-          text: word.text, start: bytes[word.start], end: bytes[word.end], section, line: lineOf(word.start) + 1,
-        });
+      if (expected === undefined || !blocks.length) continue;
+      let stream = fileStream;
+      if (!stream) {
+        stream = { declared: scope?.tag ?? language, expected, words: [] };
+        streams.push(stream);
+        if (!scope) fileStream = stream;
+      }
+      for (const { from, to, section } of blocks) {
+        for (const word of sourceWords(masked.slice(from, to), from, sourceStarts, sourceEnds)) {
+          stream.words.push({
+            text: word.text, start: bytes[word.start], end: bytes[word.end], section, line: lineOf(word.start) + 1,
+          });
+        }
       }
     }
 
-    for (const { declared, expected, words } of streams.values()) {
+    for (const { declared, expected, words } of streams) {
       if (!words.length) continue;
       const base = (firstWord, span) => ({
         file: path, section: firstWord.section, line: firstWord.line, span, declared, detected: null, margin: null,

@@ -35,11 +35,13 @@ Use plain `de` when no edition distinction is needed. Use a tag such as `de-x-kh
 
 ## Clean Markdown and language exceptions
 
-Use YAML for language declarations and clean Markdown for the body. Raw HTML, including comments and tags used for formatting, fails with `BODY_HTML`. Markdown code, escaped tags and URL autolinks can contain literal angle brackets.
+Use YAML for language declarations and clean Markdown for the body. Raw HTML, including comments and tags in link or image text, fails with `BODY_HTML`. Markdown code, escaped tags and URL autolinks can contain literal angle brackets.
 
-A Play or Pattern may declare alternative titles as a `titles:` map. Each key is a valid BCP 47 tag distinct from the file's own language. Each value is an actual title in that language, written as a non-empty YAML string. Include existing alternatives and omit placeholders. Invalid entries fail with `TITLES_INVALID`. Titles are validated as metadata and excluded from detection.
+A Play or Pattern may declare alternative titles as a non-empty `titles:` map. Each key is a valid BCP 47 tag distinct from the file's own language. Each value is an actual title in that language, written as a non-empty YAML string that differs from the billed title. Include existing alternatives and omit placeholders. Invalid maps or entries fail with `TITLES_INVALID`. Titles are validated as metadata and excluded from detection.
 
 Use `sections:` for whole sections in a different language. Each key must exactly match a top-level level-two architecture heading present in the body. The override applies through subsections until the next level-one or level-two heading. Omit the map if there are no exceptions. An empty map, invalid tag, unknown or absent heading, or tag matching the resolved file tag fails with `SECTIONS_INVALID`. Tag comparisons ignore case and compare the full tag. Linked elements inherit the file language by the existing link rules. Each file supplies its own `sections:` map.
+
+List a section only when its language really differs. For this decision, treat a longer form of the file's own language, such as `de-DE` in a `de` file, as the same language. A `sections:` entry covers every section with that heading.
 
 ~~~markdown
 ---
@@ -68,7 +70,7 @@ Leave short foreign sayings and loanwords unmarked. Put a longer passage in a se
 
 ## Name and Estate structure
 
-In a Play or Pattern's `## Name` section, put the billed title in a single paragraph. A section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. Additional blocks such as lists or paragraphs fail with `NAME_TITLE_EXTRA`. A leading parenthesized language marker fails with `NAME_TITLE_TAGGED`.
+In a Play or Pattern's `## Name` section, put the billed title in a single paragraph on one line. A section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. A second line or additional blocks such as lists or paragraphs fail with `NAME_TITLE_EXTRA`. Language markers such as `(en-US)` at the start, `(en: The Pot)`, and `[en] The Pot` fail with `NAME_TITLE_TAGGED`. The language code in these markers is lowercase.
 
 Estate requires exactly one fixed `Source:` line. The checker ignores trailing punctuation after the declaration. For an original work, use this declaration.
 
@@ -86,12 +88,12 @@ For an adaptation, link to `#origin` in a local Markdown Sourcebook. The Sourceb
 | English | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Language: de; Edition: Berlin, 1817.` |
 | Danish | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Sprog: de; Udgave: Göttingen, 1857.` |
 
-Origin can put each pair on one line or split its fields across lines or list items. Use angle brackets around a link destination that contains spaces. Each edition must contain a four-digit year or the word `undated`. The match ignores case and allows surrounding punctuation and edition text, as in `Ausgabe: Undated, Göttingen.`. Titles, sections and source language tags use the same IANA and private-use registry checks. Source languages also exclude `und`, `zxx`, `mul` and `mis`. An invalid declaration or unresolved Sourcebook fails with `ESTATE_SOURCE_UNDECLARED`.
+Origin can put each pair on one line or split its fields across lines or list items. Use angle brackets around a link destination that contains spaces. Each edition must contain a four-digit year or the word `undated`. The match ignores case and allows surrounding punctuation and edition text, as in `Ausgabe: Undated, Göttingen.`. Titles, sections and source language tags use the same IANA and private-use registry checks and exclude `und`, `zxx`, `mul` and `mis`. An invalid declaration or unresolved Sourcebook fails with `ESTATE_SOURCE_UNDECLARED`.
 
 
 ## Windows and reports
 
-The checker strips YAML front matter and Markdown headings before detection. It builds one word stream for the file language and one for each declared section. Paragraphs, short dialogue lines, lists, blockquotes and table cells contribute in source order. Table header cells contribute too. Code, URLs, the fixed Uses prefix and link, and the Lender declaration's name and revision are excluded. Authored prose after fixed dependency declarations contributes to the stream.
+The checker strips YAML front matter and Markdown headings before detection. It starts a separate word stream at the start and end of each section covered by `sections:`. Paragraphs, short dialogue lines, lists, blockquotes and table cells contribute in source order. Table header cells contribute too. Code, URLs, the fixed Estate `Source:` line, the fixed Uses prefix and link, and the Lender declaration's name and revision are excluded. Authored prose after fixed dependency declarations contributes to the stream.
 
 The calibration constants `WINDOW_WORDS` and `WINDOW_STEP_WORDS` set the window to 20 words and the step to 5. A stream of 15 to 20 words is scored once. Streams below 15 words are reported as too short. Longer streams use full windows at regular steps. If the last regular window ends before the stream does, one extra window covers the final 20 words so that every word is covered. Below about 12 words language detection is unreliable. A future calibration may use 25 words if false mismatches matter more than catching short switches.
 
@@ -101,7 +103,7 @@ Every flagged window reports the declared and detected language, margin and sour
 
 Stdout is JSON in both modes. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `BODY_HTML`, `TITLES_INVALID`, `SECTIONS_INVALID`, `NAME_TITLE_MISSING`, `NAME_TITLE_EXTRA`, `NAME_TITLE_TAGGED`, `ESTATE_SOURCE_UNDECLARED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
 
-Spans are zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including any BOM and CRLF line endings. Each window begins at its first word and ends immediately after its last word. Markdown markup and excluded regions may lie between those boundaries. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for per-window scores on stderr.
+Spans are zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including any BOM and CRLF line endings. Each window begins at its first word and ends immediately after its last word. Spans may include Markdown markup and other skipped text within a stream. The start or end of a declared section splits spans. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for per-window scores on stderr.
 
 Reserve `--exemptions` for reviewed false positives. For a foreign or historical excerpt that needs a distinct tag, use a section or file declaration. The JSON array uses paths relative to the exemption file unless absolute. Copy a window or merged finding span from `--json`, record the reason and set `text_hash` to the lowercase SHA-256 digest of the original span bytes. A verified word span exempts windows wholly within it in that stream. Run the example from the directory containing the exemption file.
 
