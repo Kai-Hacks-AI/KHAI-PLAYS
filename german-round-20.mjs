@@ -1,4 +1,5 @@
 // Preview Panel: the fixed Name form of lang-check round 20, and `undated` (#215, #241). ! marks a result we did not expect.
+// Uses the HTML form that round 23 retired; run it only on rounds 20 to 22.
 //   node german-round-20.mjs <repository root with the checker>
 import { resolve } from 'node:path';
 const { checkText } = await import(resolve(process.argv[2], 'playmaking/opera/shared/lang-check/lang-check.mjs'));

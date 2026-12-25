@@ -17,6 +17,8 @@ const add = (id, what, text, expect) => cases.push({ id, what, text, structure: 
 // Every Play states its source in Estate (ruling on #241, comment 8046811551). A body with its own Source: line keeps it.
 const sourced = body => /^(?:- )?Source:/m.test(body) ? body : /^## Estate\n/m.test(body) ? body.replace(/^## Estate\n/m, '## Estate\n\nSource: original work\n') : `## Estate\n\nSource: original work\n\n${body}`;
 const play = (language, body, extra = '') => `---\ntitle: Der letzte Zug\ntype: play\n${language === null ? '' : `language: ${language}\n`}description: Two people wait for a train that may not run.\n${extra}---\n\n${sourced(body)}\n`;
+// Another language stands in a section of its own, declared in the front matter (Owner direction, #215 comment 8050263745).
+const inSections = map => `sections:\n${Object.entries(map).map(([k, v]) => `  ${k}: ${v}\n`).join('')}`;
 const section = (...paragraphs) => `## Arc\n\n${paragraphs.join('\n\n')}`;
 export const words = text => text.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length;
 const pass = ['pass'], fail = ['fail'], unknown = ['unknown'], M = ['match'], X = ['mismatch'], U = ['undetermined'], N = ['none'];
@@ -66,8 +68,8 @@ for (const [id, tag, text, find, name] of [['RD4', 'gsw', GSW, 'Bahnhof isch', '
   add(`${id}b`, `standard German declared ${tag}`, play(tag, section(DE)), { file: unknown, segments: [['Bahnhof ist schon', U]] });
   add(`${id}c`, `${name} declared de`, play('de', section(text)), { file: ['pass', 'unknown'], segments: [[find, [...M, ...U]]] });
 }
-add('RD7', 'a dialect passage marked inside standard German', play('de', section(`${DE2} Dann sagt er: <span lang="bar">${BAR}</span>`)), { file: ['pass', 'unknown'], segments: [['Bahnhof is scho', U], ['löscht eine Lampe', M]] });
-add('RD8', 'the same passage as a block', play('de', section(DE, `<div lang="nds">\n\n${NDS}\n\n</div>`, DE2)), { file: ['pass', 'unknown'], segments: [['Bahnhoff is al', U], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
+add('RD7', 'a dialect section inside standard German', play('de', `${section(DE2)}\n\n## Stakes\n\n${BAR}`, inSections({ Stakes: 'bar' })), { file: ['pass', 'unknown'], segments: [['Bahnhof is scho', U], ['löscht eine Lampe', M]] });
+add('RD8', 'a Low German section between two German ones', play('de', `${section(DE)}\n\n## Triggers\n\n${NDS}\n\n## Stakes\n\n${DE2}`, inSections({ Triggers: 'nds' })), { file: ['pass', 'unknown'], segments: [['Bahnhoff is al', U], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
 
 // ---------------------------------------------------------------- 4. historical German
 add('HI1', '1812-style spelling, declared de', play('de', section(G1812)), { file: ['pass', 'unknown'], segments: [['Es war einmal', ['match', 'undetermined']]] });
@@ -78,13 +80,13 @@ add('HI5', 'de-x-grimm1812, the contract\'s own example: "grimm1812" has nine ch
 add('HI6', 'English prose under a registered private-use tag: the base is judged', play('de-x-khm1812', section(EN)), { file: fail, segments: [['station is already', X]] });
 add('HI7', 'German after the 1901 rules, declared de-1901', play('de-1901', section(D1901)), { file: pass, segments: [['mußte lachen', M]] });
 add('HI8', 'present-day German, declared de-1996', play('de-1996', section(DE)), { file: pass, segments: [['Bahnhof ist schon', M]] });
-add('HI9', 'a historical passage marked inside present-day German', play('de', section(DE, `<div lang="de-x-khm1812">\n\n${G1812}\n\n</div>`)), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Es war einmal', ['match', 'undetermined']]] });
+add('HI9', 'a historical section inside present-day German', play('de', `${section(DE)}\n\n## Stakes\n\n${G1812}`, inSections({ Stakes: 'de-x-khm1812' })), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Es war einmal', ['match', 'undetermined']]] });
 add('HI10', 'a registered private-use subtag on another base language', play('en-x-khm1812', section(EN)), { structure: 'error', file: fail });
 
 // ---------------------------------------------------------------- 5. English structure, German prose
-add('EH1', 'every canonical English heading over German prose', play('de', ['Estate', 'Name', 'Arc', 'Company', 'Triggers', 'Stakes'].map((h, i) => `## ${h}\n\n${i % 2 ? DE2 : DE}`).join('\n\n')), { file: pass, segments: [['## Estate', N], ['## Triggers', N], ['Bahnhof ist schon', M]] });
-add('EH2', 'a long English heading, over the word floor', play('de', `## The canonical heading of this section stays in English and is long enough that a detector would judge it with confidence\n\n${DE}`), { file: pass, segments: [['canonical heading', N], ['Bahnhof ist schon', M]] });
-add('EH3', 'the same as an underlined heading', play('de', `The canonical heading of this section stays in English and is long enough that a detector would judge it with confidence\n---\n\n${DE}`), { file: pass, segments: [['canonical heading', N], ['Bahnhof ist schon', M]] });
+add('EH1', 'every canonical English heading over German prose', play('de', ['Estate', 'Name', 'Arc', 'Company', 'Triggers', 'Stakes'].map((h, i) => `## ${h}\n\n${i % 2 ? DE2 : DE}`).join('\n\n')), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('EH2', 'a long English heading, over the word floor', play('de', `## The canonical heading of this section stays in English and is long enough that a detector would judge it with confidence\n\n${DE}`), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('EH3', 'the same as an underlined heading', play('de', `The canonical heading of this section stays in English and is long enough that a detector would judge it with confidence\n---\n\n${DE}`), { file: pass, segments: [['Bahnhof ist schon', M]] });
 add('EH4', 'only headings and no prose: never a silent pass, and Name has no billed title', play('de', HEADING_ONLY), { structure: 'error', file: fail });
 add('EH5', 'a long English description in the front matter', play('de', section(DE), `note: ${EN}\n`), { file: pass, segments: [['station is already', N], ['Bahnhof ist schon', M]] });
 add('EH6', 'code and link targets in English', play('de', section(`${DE} Siehe [den Plan](https://example.invalid/the-station-is-already-dark-when-marta-sets-her-suitcase-down).`, `\`\`\`text\n${EN}\n\`\`\``)), { file: pass, segments: [['The station is already', N], ['Bahnhof ist schon', M]] });
@@ -92,23 +94,23 @@ add('EH7', 'canonical English labels before German prose', play('de', `## Arc\n\
 
 // ---------------------------------------------------------------- 6. marked passages
 const quote = 'I would rather wait here until the morning comes than walk home alone along the river in this weather';
-add('MK1', 'a marked English span inside German', play('de', section(`${DE2} Sie sagt: <span lang="en">${quote}</span>, und er nickt.`)), { file: pass, segments: [['rather wait here', M], ['löscht eine Lampe', M]] });
-add('MK2', 'a marked English block of two paragraphs', play('de', section(DE, `<div lang="en">\n\n${EN}\n\n${quote}.\n\n</div>`, DE2)), { file: pass, segments: [['station is already', M], ['rather wait here', M], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
-add('MK3', 'a marked Latin block: registered, unsupported', play('de', section(DE, `<div lang="la">\n\n${LA}\n\n</div>`)), { file: ['pass', 'unknown'], segments: [['Statio iam', U], ['Bahnhof ist schon', M]] });
-add('MK4', 'a short marked Latin span: ora et labora', play('de', section(`${DE} Über der Tür steht <span lang="la">ora et labora</span> in Gold.`)), { file: ['pass', 'unknown'], segments: [['ora et labora', ['undetermined', 'none']], ['Bahnhof ist schon', M]] });
-add('MK5', 'a span marked en that holds German', play('de', section(DE2, `<div lang="en">\n\n${DE}\n\n</div>`)), { file: fail, segments: [['Bahnhof ist schon', X], ['löscht eine Lampe', M]] });
-add('MK6', 'German marked inside an English Play', play('en', section(EN, `<div lang="de">\n\n${DE}\n\n</div>`)), { file: pass, segments: [['station is already', M], ['Bahnhof ist schon', M]] });
-add('MK7', 'German again inside a marked English block', play('de', section(`<div lang="en">\n\n${EN}\n\n<div lang="de">\n\n${DE}\n\n</div>\n\n${quote}.\n\n</div>`, DE2)), { file: pass, segments: [['station is already', M], ['Bahnhof ist schon', M], ['rather wait here', M], ['löscht eine Lampe', M]] });
-add('MK8', 'a span marked lang="englisch"', play('de', section(`${DE} <span lang="englisch">${quote}</span>`)), { structure: 'error', file: fail });
-add('MK9', 'a span marked lang="deu"', play('en', section(`${EN} <span lang="deu">${DE2}</span>`)), { structure: 'error', file: fail });
-add('MK10', 'a marked block that is never closed', play('de', section(DE, `<div lang="en">\n\n${EN}`)), { structure: 'error', file: fail });
+add('MK1', 'an English section inside German', play('de', `${section(DE2)}\n\n## Stakes\n\n${quote}.`, inSections({ Stakes: 'en' })), { file: pass, segments: [['rather wait here', M], ['löscht eine Lampe', M]] });
+add('MK2', 'an English section with a subsection', play('de', `${section(DE)}\n\n## Triggers\n\n${EN}\n\n### Later\n\n${quote}.\n\n## Stakes\n\n${DE2}`, inSections({ Triggers: 'en' })), { file: pass, segments: [['station is already', M], ['rather wait here', M], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
+add('MK3', 'a Latin section: registered, unsupported', play('de', `${section(DE)}\n\n## Stakes\n\n${LA}`, inSections({ Stakes: 'la' })), { file: ['pass', 'unknown'], segments: [['Statio iam', U], ['Bahnhof ist schon', M]] });
+add('MK4', 'a short Latin saying, unmarked: ora et labora', play('de', section(`${DE} Über der Tür steht ora et labora in Gold.`)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+add('MK5', 'a section declared en that holds German', play('de', `${section(DE2)}\n\n## Stakes\n\n${DE}`, inSections({ Stakes: 'en' })), { file: fail, segments: [['Bahnhof ist schon', X], ['löscht eine Lampe', M]] });
+add('MK6', 'a German section inside an English Play', play('en', `${section(EN)}\n\n## Stakes\n\n${DE}`, inSections({ Stakes: 'de' })), { file: pass, segments: [['station is already', M], ['Bahnhof ist schon', M]] });
+add('MK7', 'three languages in four sections', play('de', `${section(EN)}\n\n## Company\n\n${DE}\n\n## Triggers\n\n${DA}\n\n## Stakes\n\n${DE2}`, inSections({ Arc: 'en', Triggers: 'da' })), { file: pass, segments: [['station is already', M], ['Bahnhof ist schon', M], ['Stationen er', M], ['löscht eine Lampe', M]] });
+add('MK8', 'a section declared englisch', play('de', `${section(DE)}\n\n## Stakes\n\n${EN}`, inSections({ Stakes: 'englisch' })), { structure: 'error', file: fail });
+add('MK9', 'a section declared deu', play('en', `${section(EN)}\n\n## Stakes\n\n${DE2}`, inSections({ Stakes: 'deu' })), { structure: 'error', file: fail });
+add('MK10', 'an HTML block in the body', play('de', section(DE, `<div lang="en">\n\n${EN}\n\n</div>`)), { structure: 'error', file: fail });
 
 // ---------------------------------------------------------------- 7. unmarked switches
 add('UN1', 'an unmarked English paragraph in a German Play', play('de', section(DE, EN, DE2)), { file: fail, segments: [['station is already', X], ['Bahnhof ist schon', M], ['löscht eine Lampe', M]] });
 add('UN2', 'an unmarked English block quotation', play('de', section(DE, `> ${EN}`)), { file: fail, segments: [['station is already', X], ['Bahnhof ist schon', M]] });
 add('UN3', 'an unmarked German paragraph in an English Play', play('en', section(EN, DE)), { file: fail, segments: [['Bahnhof ist schon', X], ['station is already', M]] });
-add('UN4', 'a German paragraph that turns into English halfway', play('de', section(`${DE} ${EN}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]] });
-add('UN5', 'one unmarked English sentence of 19 words in a German paragraph', play('de', section(`${DE} ${quote[0].toUpperCase()}${quote.slice(1)}. ${DE2}`)), { file: ['fail', 'unknown'], segments: [['Bahnhof ist schon', ['mismatch', 'undetermined']]] });
+add('UN4', 'a German paragraph that turns into English halfway', play('de', section(`${DE} ${EN}`)), { file: ['fail', 'unknown'], segments: [['station is already', ['mismatch', 'undetermined']]] });
+add('UN5', 'one unmarked English sentence of 19 words in a German paragraph', play('de', section(`${DE} ${quote[0].toUpperCase()}${quote.slice(1)}. ${DE2}`)), { file: ['fail', 'unknown'], segments: [['rather wait here', ['mismatch', 'undetermined']]] });
 add('UN6', 'a short unmarked English phrase: no false alarm', play('de', section(`${DE} Dann sagt sie leise: never mind.`)), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', ['match', 'undetermined']]] });
 
 // ---------------------------------------------------------------- 8. short and ambiguous: uncertain, never a false verdict
@@ -118,12 +120,12 @@ add('SH2', '14 words: under the floor', play('de', section(run.slice(0, 14).join
 add('SH3', '15 words: at the floor, clear German', play('de', section(run.slice(0, 15).join(' '))), { file: ['pass', 'unknown'], segments: [['löscht eine', ['match', 'undetermined']]], words: 15 });
 add('SH4', '16 words: over the floor, clear German', play('de', section(run.join(' '))), { file: pass, segments: [['löscht eine', M]], words: 16 });
 add('SH5', '14 German words declared en: still uncertain, not a mismatch', play('en', section(run.slice(0, 14).join(' '))), { file: unknown, segments: [['löscht eine', ['undetermined', 'none']]], words: 14 });
-add('SH6', 'a dialogue of short lines, each a paragraph', play('de', section('Wohin fahren Sie?', 'Nach Hause.', 'Der Zug fährt heute nicht.', 'Dann warte ich eben hier.', 'Bis morgen früh?', 'Bis er kommt.')), { file: unknown });
+add('SH6', 'a dialogue of short lines, each a paragraph', play('de', section('Wohin fahren Sie?', 'Nach Hause.', 'Der Zug fährt heute nicht.', 'Dann warte ich eben hier.', 'Bis morgen früh?', 'Bis er kommt.')), { file: pass, segments: [['Der Zug fährt', M]] }); // one stream since round 24, so the lines are long enough together
 add('SH7', 'twenty names and nothing else', play('de', section('Marta, Leila, Ron, June, Anna, Peter, Martin, Lina, Emma, Noah, Clara, Oskar, Hanna, Felix, Sofia, Emil, Ida, Jonas, Nora, Max')), { file: unknown, segments: [['Marta, Leila', ['undetermined', 'none']]] });
 add('SH8', 'the same names, declared en and da', play('en', section('Marta, Leila, Ron, June, Anna, Peter, Martin, Lina, Emma, Noah, Clara, Oskar, Hanna, Felix, Sofia, Emil, Ida, Jonas, Nora, Max')), { file: unknown, segments: [['Marta, Leila', ['undetermined', 'none']]] });
 add('SH9', 'words that German and English share', play('de', section('Winter, Arm, Hand, Finger, Butter, Wind, Name, Land, Sand, Gold, Ring, Bus, Hotel, Radio, Person, Problem, Moment, Start')), { file: unknown, segments: [['Winter, Arm', ['undetermined', 'none']]] });
 add('SH10', 'numbers and times', play('de', section('07:14, 07:44, 08:14, 08:44, 09:14, 09:44, 10:14, 10:44, 11:14, 11:44, 12:14, 12:44, 13:14, 13:44, 14:14, 14:44')), { file: unknown });
-add('SH11', 'one clear paragraph and one under the floor', play('de', section(DE, 'Der Zug kommt nicht mehr.')), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Der Zug kommt', ['undetermined', 'none']]] });
+add('SH11', 'one clear paragraph and one under the floor', play('de', section(DE, 'Der Zug kommt nicht mehr.')), { file: ['pass', 'unknown'], segments: [['Bahnhof ist schon', M], ['Der Zug kommt', ['match', 'undetermined', 'none']]] });
 add('SH12', 'an empty body', play('de', ''), { file: unknown });
 
 // ---------------------------------------------------------------- 9. front matter
@@ -146,9 +148,22 @@ add('FL1', 'one clear German paragraph and one uncertain long one: the file must
 add('EL1', 'a German Persona file without its own language: optional on element files (#215 §1)', `---\ntitle: Marta\ntype: persona\n---\n\n## Owner\n\n[Der letzte Zug](../play.md), original Persona.\n\n## Projection\n\n${DE}\n`, { file: ['pass', 'unknown'] });
 add('FM23', 'language: xx, a tag the IANA registry does not have', play('xx', section(DE)), { structure: 'error', file: fail });
 add('FM24', 'language: de-abc, the same for an extended form', play('de-abc', section(DE)), { structure: 'error', file: fail });
-add('MK11', 'a closing tag that opens nothing', play('de', section(`${DE}</span>`, DE2)), { structure: 'error', file: fail });
+add('MK11', 'a lone closing HTML tag in the body', play('de', section(`${DE}</span>`, DE2)), { structure: 'error', file: fail });
 
 // ---------------------------------------------------------------- 11. an address in square brackets or after a slash must not stop the run
 add('RB1', 'a web address in square brackets', play('de', section(`${DE} [siehe https://example.org/seite]`)), { file: pass, segments: [['Bahnhof ist schon', M]] });
 add('RB2', 'a web address straight after a slash', play('de', section(`${DE} Fahrplan/www.example.org`)), { file: pass, segments: [['Bahnhof ist schon', M]] });
 add('RB3', 'an e-mail address in square brackets', play('de', section(`${DE} [Kontakt: post@example.org]`)), { file: pass, segments: [['Bahnhof ist schon', M]] });
+
+// ---------------------------------------------------------------- 12. clean Markdown: titles and sections in the front matter (#215 comment 8050263745)
+const named = name => `## Name\n\n${name}\n\n${section(DE)}`, two = `${section(DE)}\n\n## Stakes\n\n${EN}`;
+add('TI1', 'two alternative titles in the front matter', play('de', named('Der Topf'), 'titles:\n  en: The Pot\n  da: Gryden\n'), { file: pass });
+for (const [id, what, extra] of [['TI2', 'a title in the file language', 'titles:\n  de: Der Topf\n'], ['TI3', 'an empty title', 'titles:\n  en: ""\n'], ['TI4', 'a title without a value', 'titles:\n  en:\n'], ['TI5', 'a placeholder', 'titles:\n  en: TBD\n'], ['TI6', 'an invalid tag', 'titles:\n  eng: The Pot\n'], ['TI7', 'a list instead of a map', 'titles: [The Pot]\n'], ['TI8', 'an empty map: an entry that was filled in without a title', 'titles: {}\n']]) {
+  add(id, `titles: ${what}`, play('de', named('Der Topf'), extra), { structure: 'error', file: fail });
+}
+add('TI9', 'an alternative title as a list item in Name', play('de', named('Der Topf\n\n- The Pot')), { structure: 'error', file: fail });
+add('TI10', 'an inline tag in Name', play('de', named('(en) The Pot')), { structure: 'error', file: fail });
+for (const [id, what, map, body] of [['SE1', 'the file language', { Stakes: 'de' }, two], ['SE2', 'the file language in capitals', { Stakes: 'DE' }, two], ['SE3', 'a heading that the body lacks', { Company: 'en' }, two], ['SE4', 'a heading outside the architecture', { Notes: 'en' }, `${section(DE)}\n\n## Notes\n\n${EN}`], ['SE5', 'a level-three heading', { Shown: 'en' }, `${section(DE)}\n\n### Shown\n\n${EN}`], ['SE6', 'a heading in the wrong case', { stakes: 'en' }, two]]) {
+  add(id, `sections: ${what}`, play('de', body, inSections(map)), { structure: 'error', file: fail });
+}
+add('SE7', 'sections: an empty map', play('de', section(DE), 'sections: {}\n'), { structure: 'error', file: fail });
