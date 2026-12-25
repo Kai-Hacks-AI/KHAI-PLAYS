@@ -241,3 +241,10 @@ test('X14 Production only with --scope productions', t => {
   clean(scan(r.repo));
   assert.deepEqual(codes(scan(r.repo, ['--scope', 'productions', '--scope', 'houses']).diagnostics), ['missing-lender-revision']);
 });
+for (const name of ['Jacob.md', 'hans_christian.md', 'h-c-[1].md']) {
+  test(`X15 file name ${name} is checked like any other`, t => {
+    const r = repository(t);
+    r.commit({ [`houses/andersen/personas/${name}`]: '# P\n', [host]: borrow(`[P](<../../houses/andersen/personas/${name}>)`) });
+    assert.deepEqual(codes(scan(r.repo).diagnostics), ['missing-lender-revision']);
+  });
+}
