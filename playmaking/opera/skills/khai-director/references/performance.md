@@ -12,7 +12,7 @@ Name the Director responsible for the Performance.
 
 ## Lodged
 
-Link to the complete captured transcript. Preserve the raw capture in the languages actually enacted, including speech in marked tongues and historical spelling as captured. Do not silently normalize, translate or reconstruct the record.
+Link to the complete captured transcript. Preserve the raw capture in the languages actually enacted, including speech from front-matter `sections` language exceptions, separate-language files, and historical spelling as captured. Do not silently normalize, translate or reconstruct the record.
 
 ## Occasion
 
