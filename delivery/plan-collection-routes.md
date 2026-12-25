@@ -593,7 +593,7 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
 | `productions/<grimm-1843-de>/`, `productions/<andersen-1835-da>/` | Production | **new** | their Play |
 | `plays/<meeting-1845>/` | Play | **new**, independent original KHAI Play (no House owns it) | Persona loans from `houses/grimm/` and `houses/andersen/` |
 | `productions/<meeting-1845>/` | Production | **new**; can yield `de`, `da` and `en` Publications without another Production (D15) | the Meeting Play |
-| `patterns/cultures/` | Pattern | **reworked** Culture foundations, recommended alongside `tongues` because the two relate both ways (D16) | `tongues`, D13, D17 |
+| `patterns/cultures/` | Pattern | **reworked** Culture foundations, alongside `tongues`, linked both ways; neither blocks the other (D16) | S1, D5, D13, D17 |
 | `playmaking/opera/material/` (Commons and Clime) | evidence | **existing**, frozen (D6) | — |
 | `playmaking/opera/company` (`dist` build, D8; `relocations.md`) | company | **new** | the three Skills |
 | Impresario and Propsmaster language guidance | Skills | change, wave 1 | before the first House |
@@ -609,7 +609,7 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
 | --- | --- | --- |
 | **S0: finish #215** | Dramaturg (#340), Director (#342) and Playwright (#344) Openings; then the `sourcebook-language` transition | Last Tölt route (RL23c if needed for refreshed baseline), path map rows |
 | **S1: small tooling follow-ups** | Dramaturg default LORE scan (`patterns`, `houses`, excluding `patterns/*/rehearsals/`); Playwright Persona, House-default and lens guidance. Registered as one wave after a successful D14 break test and the rule change; otherwise single registrations. | D5 `units.json` evidence line; `dist` build (`playmaking/opera/company`); Company evaluation design |
-| **S2: language foundations** | `patterns/language/`, `patterns/tongues/`, and `patterns/cultures/` if the Owner decides D16 as recommended. Each is evaluated before Opening, with Sourcebook warrant and limits. **Firmly precedes the Houses and historical Personas.** | S3 preparation (edition collation, research registers) |
+| **S2: language foundations** | `patterns/language/`, `patterns/tongues/`, and `patterns/cultures/` alongside them (D16). Each is evaluated before Opening, with Sourcebook warrant and limits. **Firmly precedes the Houses and historical Personas.** | S3 preparation (edition collation, research registers) |
 | **S3: authorial lenses** | `patterns/grimm/`, `patterns/andersen/`, independent of each other. Each is evaluated, including an unrelated scene and `Pitch`-swap check; the namesake tales stay out of the scored corpus. A lens is a published authorial voice, never a reconstructed Persona. | wave 1 Skill guidance; House contract template |
 | **S4: literary Plays** | Grimm 1843 Play (`de`), Andersen 1835 Play (`da`), each using its lens; then their Productions | Houses with the historical Personas (after S2 and wave 1) |
 | **S5: Meeting Play** | Independent Play anchored on 27 Dec 1845 at Savigny's (both brothers attested; 1 Jan 1846 also noted); Personas borrowed from both Houses; one Production, with `de`, `da` and `en` Publications as demanded (D15) | wave 2 Skill guidance |
@@ -628,7 +628,7 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
 | Content, authored | one real Play or Pattern in the language opened, read by a reader of the language, Origin edition inspected | S4 Grimm | **open** until an English work is named or waived | S4 Andersen |
 | Content, enacted | one Performance in the language captured | S6 | S6 | S6 |
 
-**Unsupported and contact varieties (Addendum 3).** `lang-check.mjs` detects only `en`, `de` and `da`. Petuh, Low German (`nds`) and South Jutlandic text yields `UNKNOWN` (exit `2` under `--gate-detection`), a misread, **or a pass**: Low German tagged `de` or `de-x-petuh` passed at exit 0, so a pass proves nothing. Such files declare their own BCP 47 tag (or project-registered private-use tag with `--registry <file>`) and require a qualified human reader; evaluations record the detector limit as a known limit, not a failure.
+**Unsupported and contact varieties (Addendum 3).** `lang-check.mjs` detects only `en`, `de` and `da`. Petuh, Low German (`nds`) and South Jutlandic text yields `UNKNOWN` (exit `2` under `--gate-detection`), a misread, **or a pass**: Low German tagged `de` or `de-x-petuh` passed at exit 0, so a pass proves nothing. Such files declare their own BCP 47 tag (or project-registered private-use tag with `--registry <file>`) and require a qualified reader (D13: an independent AI reader is acceptable, human review optional); evaluations record the detector limit as a known limit, not a failure.
 
 ### 11.5 Milestones per collection
 
@@ -653,7 +653,7 @@ PLAN v2's steps 8–10 (relocate OPERA's Skills, LORE coverage of `patterns/`, r
 
 ### 11.7 Owner decisions (D1–D19)
 
-Decided by the Owner on 25 Dec 2026 (#217, comment 8069990858). These settle the roadmap questions; each commission, run, PR and publication keeps its own approval.
+Decided by the Owner on 25 Dec 2026 (#217, comment 8069990858). These settle the roadmap questions. Each commission, PR and publication keeps its own approval; evaluation runs are authorized once, in the commission brief, with no per-run approval within its scope (D17).
 
 | # | Decision | Owner decision |
 | --- | --- | --- |
