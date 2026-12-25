@@ -231,7 +231,7 @@ test('trace an explicit lender using pinned Git bytes even when its working copy
   assert.ok(!blockedTrace.forward.definite.includes('publication:' + nas));
 });
 
-test('trace German LORE with optional language, native labels, marked quotations and lender pin', t => {
+test('trace German LORE with optional language, native labels, clean Markdown quotations and lender pin', t => {
   const sourceUrl = 'url:https://example.invalid/khm-1812';
   const foundation = `${root}/foundations/khm-1812.md`;
   const place = `${root}/material/waldrand/place.md`;
@@ -243,18 +243,18 @@ test('trace German LORE with optional language, native labels, marked quotations
       publications: [{ id: sourceUrl, title: 'Kinder- und Hausmärchen', year: 1812, authors: [{ name: 'Grimm, Jacob' }, { name: 'Grimm, Wilhelm' }] }],
       claims: [{ id: 'ursprungsfassung', evidence: [sourceUrl] }],
     }, ['ursprungsfassung'])
-      .replace('## Origin\n', '## Origin\n\nAusgabe 1812: <span lang="de-x-khm1812">Vor einem großen Walde wohnte ein armer Holzhacker.</span>\n'),
-    [place]: '# Der Waldrand\n\n## Holds\n\n### Schwelle (<span lang="en">Threshold</span>)\n\nGrenzlinie vor dem Wald.\n',
+      .replace('## Origin\n', '## Origin\n\nAusgabe 1812: Vor einem großen Walde wohnte ein armer Holzhacker.\n'),
+    [place]: '# Der Waldrand\n\n## Holds\n\n### Schwelle (Threshold)\n\nGrenzlinie vor dem Wald.\n',
     [book]: lore({
       language: 'de',
       encodings: [{ id: 'waldrand-bindung', target: place + '#schwelle-threshold', basis: [foundation + '#ursprungsfassung'] }],
     }, [], ['waldrand-bindung'])
-      .replace('Fixture rationale.', 'Deutsche Begründung mit Zitat <span lang="en">threshold pressure</span>.'),
+      .replace('Fixture rationale.', 'Deutsche Begründung mit Zitat threshold pressure.'),
   });
   const host = fixture(t, {
     [hostPlay]: `# Waldrand\n\n## Estate\n\n- Lender: \`quellen\` at \`${lender.revision}\`\n\n## Company\n\n`
-      + `- Uses (required) [Der Waldrand](lender:quellen/${place}#schwelle-threshold) — deutsche Erklärung mit markiertem Zitat <span lang="en">threshold pressure</span> im Anschluss.\n`
-      + `- Uses (optional) [Die Schwelle (<span lang="en">Threshold</span>)](lender:quellen/${place}#holds) — optionale Bindung.\n`,
+      + `- Uses (required) [Der Waldrand](lender:quellen/${place}#schwelle-threshold) — deutsche Erklärung mit kurzem Zitat threshold pressure im Anschluss.\n`
+      + `- Uses (optional) [Die Schwelle (Threshold)](lender:quellen/${place}#holds) — optionale Bindung.\n`,
   });
 
   const index = buildIndex([host, { ...lender, name: 'quellen' }]);
@@ -280,7 +280,7 @@ test('allow only valid optional top-level language in LORE metadata and flag wra
     [`${root}/foundations/blank-lang.md`]: lore({ language: '   ' }),
     [`${root}/foundations/nontext-lang.md`]: lore({ language: ['de'] }),
     [`${root}/foundations/unexpected-key.md`]: lore({ lang: 'de' }),
-    [play('wrapped-use')]: '# Play\n\n- <span lang="de">Uses (required) [Objekt](../../' + green + ')</span>\n',
+    [play('wrapped-use')]: '# Play\n\n- **Uses (required)** [Objekt](../../' + green + ')\n',
   })]);
   const byLocation = (suffix: string) => index.diagnostics.filter(item => item.location.startsWith(suffix));
   assert.deepEqual(byLocation(`${root}/foundations/valid-lang.md`), []);

@@ -29,7 +29,6 @@ function ordered<T>(items: Iterable<T>, key: (item: T) => string) {
 }
 
 function textOf(node: Nodes): string {
-  if (node.type === 'html') return '';
   if ('value' in node) return node.value;
   if ('alt' in node) return node.alt ?? '';
   return 'children' in node ? node.children.map(textOf).join('') : '';
