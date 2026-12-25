@@ -68,4 +68,12 @@ node scripts/check-object.ts /path/to/first-object.md /path/to/second-object.md
 node scripts/check-object.ts --type plan /path/to/plan.md
 ```
 
-The object checker checks shape, clean Markdown bodies and canonical headings; the separate language checker checks BCP 47 tags, placeholders and resolved languages. Use the references to review content, dramatic choices and whether the objects can be played as authored. Existing integrations can still use the [Persona checker](scripts/check-persona.ts) with one or more Persona paths. Run `npm test` for the checker tests and `npm run typecheck` for strict TypeScript checking.
+Before handoff, run this final check sequence:
+
+1. Run `node scripts/check-object.ts` (from this Skill directory) on each authored object.
+2. Run the separate language checker (`playmaking/opera/shared/lang-check/lang-check.mjs`, now in delivery) on the Play or Pattern root — first advisory (`node lang-check.mjs /path/to/play.md`), then gated (`node lang-check.mjs --gate-detection /path/to/play.md`).
+3. Check the Sourcebook in its own language-checker run (`node lang-check.mjs /path/to/sourcebook.md`, then with `--gate-detection`).
+
+The Playwright checks shape and headings; the language checker checks tags and languages.
+
+Use the references to review content, dramatic choices and whether the objects can be played as authored. Existing integrations can still use the [Persona checker](scripts/check-persona.ts) with one or more Persona paths. Run `npm test` for the checker tests and `npm run typecheck` for strict TypeScript checking.
