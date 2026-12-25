@@ -728,6 +728,8 @@ const relocationPath = /^delivery\/relocations\/((?:[a-z0-9-]+\/)*[a-z0-9-]+)\/(
 const transitionPath = /^delivery\/transitions\/([a-z0-9-]+)\.json$/u;
 const studyRoot = 'playmaking/opera/evaluation/';
 const skillsReadme = 'playmaking/opera/skills/README.md';
+const sharedCopiesPath = 'delivery/shared-copies.json';
+const sharedDeclaration = /^playmaking\/opera\/skills\/[^/]+\/shared\.json(?![\s\S])/u;
 const validManifestPath = path => typeof path === 'string' &&
   !/[\x00-\x1f\x7f\\:]/u.test(path) && path.split('/').every(part =>
     part && !/[. ]$/u.test(part) && !/^\.git$/iu.test(part)) &&
@@ -755,6 +757,10 @@ function manifestAt(path, files) {
 }
 
 function decodeManifest(path, bytes) {
+  return parseManifest(decodeStrictJson(`manifest ${path}`, bytes), path);
+}
+
+function decodeStrictJson(label, bytes) {
   const contents = pathDecoder.decode(bytes);
   let members = 0;
   const data = JSON.parse(contents, (key, value) => {
@@ -766,8 +772,118 @@ function decodeManifest(path, bytes) {
   });
   const keys = [...contents.matchAll(/"(?:[^"\\]|\\.)*"|:/gs)]
     .filter((_, index, tokens) => tokens[index + 1]?.[0] === ':');
-  manifestRule(keys.length === members, `Duplicate JSON key in manifest ${path}.`);
-  return parseManifest(data, path);
+  manifestRule(keys.length === members, `Duplicate JSON key in ${label}.`);
+  return data;
+}
+
+function sharedJsonAt(path, entry) {
+  if (!entry?.startsWith('100644 blob ')) throw new Error(`${path} must be a regular JSON file (mode 100644).`);
+  try {
+    return decodeStrictJson(path, blob(oid(entry)));
+  } catch (error) {
+    throw new Error(`Invalid ${path}. ${error.message}`);
+  }
+}
+
+function sharedAssets(files) {
+  const entry = files.get(sharedCopiesPath);
+  if (!entry && ![...files.keys()].some(path => path.startsWith(`${sharedCopiesPath}/`))) return new Map();
+  const data = sharedJsonAt(sharedCopiesPath, entry);
+  manifestRule(hasKeys(data, Object.keys(data ?? {})), `${sharedCopiesPath} must hold an object.`);
+  for (const [name, asset] of Object.entries(data)) {
+    manifestRule(isSlug(name) && hasKeys(asset, ['active', 'canonical', 'copies']) &&
+      typeof asset.active === 'boolean' && validManifestPath(asset.canonical) &&
+      asset.canonical.startsWith(`playmaking/opera/shared/${name}/`) &&
+      Array.isArray(asset.copies) && asset.copies.every(validManifestPath) &&
+      !asset.copies.includes(asset.canonical) && (!asset.active || asset.copies.length),
+    `${sharedCopiesPath}: invalid entry ${JSON.stringify(name)}.`);
+  }
+  return new Map(Object.entries(data));
+}
+
+function sharedDeclarations(files) {
+  const declared = new Map();
+  for (const [file, entry] of files) {
+    if (!sharedDeclaration.test(file)) continue;
+    const data = sharedJsonAt(file, entry);
+    manifestRule(hasKeys(data, ['shared']) && hasKeys(data.shared, Object.keys(data.shared ?? {})),
+      `${file} must hold exactly { "shared": { … } }.`);
+    for (const [name, relative] of Object.entries(data.shared)) {
+      manifestRule(isSlug(name) && validManifestPath(relative), `${file}: invalid entry ${JSON.stringify(name)}.`);
+      const copy = `${posix.dirname(file)}/${relative}`;
+      manifestRule(!declared.has(copy), `${file} declares ${copy} more than once.`);
+      declared.set(copy, { name, file });
+    }
+  }
+  return declared;
+}
+
+function checkActiveCopies(files, declared, name, canonical, copies) {
+  const canonicalEntry = files.get(canonical);
+  for (const copy of copies) {
+    const pair = `${copy} and canonical ${canonical}`;
+    manifestRule(canonicalEntry, `${pair}: canonical ${canonical} is missing.`);
+    manifestRule(mode(canonicalEntry) === '100644', `${pair}: the canonical file must have Git mode 100644.`);
+    const entry = files.get(copy);
+    manifestRule(entry, `${pair}: derived copy ${copy} is missing.`);
+    manifestRule(mode(entry) === '100644', `${pair}: the copy must have Git mode 100644.`);
+    manifestRule(declared.get(copy)?.name === name, `${pair}: the copy is not declared in its Skill's shared.json for ${name}.`);
+    // Equal blob IDs in one Git tree identify the same bytes.
+    manifestRule(oid(entry) === oid(canonicalEntry), `${copy} differs from ${canonical}. Change the shared asset and every copy together.`);
+  }
+}
+
+function checkSharedCopies(route, updateList) {
+  const tip = route.defaultTip ?? requiredDefaultTip(route);
+  const base = route.defaultFiles ?? (tip === route.baseSha ? route.baseFiles : filesAt(tip));
+  const candidate = route.mergeFiles;
+  const current = sharedAssets(base);
+  const proposed = updateList ? sharedAssets(candidate) : current;
+  const declared = sharedDeclarations(candidate);
+  const retired = new Set();
+  for (const [name, asset] of current) {
+    if (!asset.active) continue;
+    const next = proposed.get(name);
+    for (const copy of asset.copies) {
+      if (next?.active && next.copies.includes(copy)) continue;
+      manifestRule(!declared.has(copy),
+        `${copy} and canonical ${asset.canonical}: an active shared asset is retired only with its copies.`);
+      retired.add(copy);
+    }
+  }
+
+  for (const [name, asset] of current) {
+    if (asset.active) checkActiveCopies(candidate, declared, name, asset.canonical,
+      asset.copies.filter(copy => !retired.has(copy)));
+  }
+  if (updateList) {
+    for (const [name, asset] of proposed) {
+      if (asset.active) checkActiveCopies(candidate, declared, name, asset.canonical, asset.copies);
+    }
+  }
+  for (const [copy, { name }] of declared) {
+    const asset = proposed.get(name);
+    manifestRule(asset?.copies.includes(copy),
+      `${copy} is declared for ${asset?.canonical ?? name} but not listed in ${sharedCopiesPath}.`);
+  }
+
+  // Retired files and edits that only remove their declarations can travel with the Rigging list.
+  const retirementPaths = new Set();
+  if (retired.size) {
+    for (const copy of retired) {
+      if (!candidate.has(copy)) retirementPaths.add(copy);
+    }
+    const previous = sharedDeclarations(base);
+    for (const [copy, { file }] of previous) {
+      if (!retired.has(copy)) continue;
+      const kept = [...previous].filter(([path, record]) => record.file === file && !retired.has(path));
+      const remaining = [...declared].filter(([, record]) => record.file === file);
+      if (kept.length === remaining.length && kept.every(([path, { name }]) => declared.get(path)?.name === name)) {
+        retirementPaths.add(file);
+      }
+    }
+  }
+  return retirementPaths;
 }
 
 function parseManifest(data, path) {
@@ -1127,7 +1243,7 @@ function checkNewRoute(route, paths) {
   const topic = opening ? null : requireBranch(from, hotfix ? 'hotfix' : 'workshop').at(-1);
   route.defaultTip = requiredDefaultTip(route);
   const { defaultTip } = route;
-  const defaultFiles = filesAt(defaultTip);
+  const defaultFiles = route.defaultFiles = baseSha === defaultTip ? baseFiles : filesAt(defaultTip);
   const records = registrationsAt(defaultFiles);
   const record = records.get(target);
   registrationInfo(record);
@@ -1244,7 +1360,12 @@ function check(event, merge) {
     number: event.number, defaultBranch, merge, baseFiles: filesAt(base.sha), mergeFiles: filesAt(merge),
   };
   const paths = changedPaths(base.sha, merge);
-  return judgeRoute(route, paths);
+  const updateList = route.sameRepository && route.to === defaultBranch && branchParts(route.from, 'rigging') &&
+    paths.some(path => path === sharedCopiesPath || path.startsWith(`${sharedCopiesPath}/`));
+  const retirementPaths = updateList ? checkSharedCopies(route, true) : undefined;
+  const name = judgeRoute(route, paths, retirementPaths);
+  if (!updateList) checkSharedCopies(route, false);
+  return name;
 }
 
 function validateProposedRegistry(entry) {
@@ -1263,7 +1384,7 @@ function validateProposedRegistry(entry) {
   }
 }
 
-function judgeRoute(route, paths) {
+function judgeRoute(route, paths, retirementPaths) {
   const { defaultBranch } = route;
   const { from, to } = route;
   refuseOldCollector(from);
@@ -1295,7 +1416,7 @@ function judgeRoute(route, paths) {
     reject('Only a commission route or its Closing Casting and Opening can change registrations.',
       'Create or withdraw the registration through its commission branch.');
   }
-  const folder = scopeBetween(paths);
+  const folder = scopeBetween(retirementPaths ? paths.filter(path => !retirementPaths.has(path)) : paths);
   const name = checkRoute(folder, route);
   if (name === 'Rigging' && registryChange) validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
   return name;

@@ -1,0 +1,38 @@
+{
+  "kind": "transition",
+  "commission": "sourcebook-shared",
+  "units": [
+    "playmaking/opera/shared/sourcebook",
+    "playmaking/opera/skills/khai-director",
+    "playmaking/opera/skills/khai-dramaturg",
+    "playmaking/opera/skills/khai-playwright"
+  ],
+  "baseline": "7a70bc1a5c300631e6a893da61a052c9a04968fa",
+  "changes": [
+    {
+      "path": "playmaking/opera/shared/sourcebook/sourcebook.md",
+      "before": null,
+      "after": "d017666a71137ee2c70653a359c13b85b0336955"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/shared.json",
+      "before": null,
+      "after": "5999b1e635c04ab2e66f9759e7fbacfb512b8c65"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-dramaturg/shared.json",
+      "before": null,
+      "after": "5999b1e635c04ab2e66f9759e7fbacfb512b8c65"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/shared.json",
+      "before": null,
+      "after": "5999b1e635c04ab2e66f9759e7fbacfb512b8c65"
+    },
+    {
+      "path": "playmaking/opera/skills/README.md",
+      "before": "2236ddcccf20b96c662f6a750e5a3fc31c2d3ac8",
+      "after": "63c0d795c8fcbf72f3337268f7692e6a7a692a6a"
+    }
+  ]
+}

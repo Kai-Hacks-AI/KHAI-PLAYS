@@ -119,7 +119,7 @@ function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   stage(baseIndexFiles);
   git('commit', '-qm', 'base', '--allow-empty');
   const base = git('rev-parse', 'HEAD');
-  if (!incomingFiles && (from.startsWith('rehearsal/') || to.startsWith('rehearsal/'))) {
+  if (!incomingFiles) {
     git('update-ref', `refs/remotes/origin/${defaultBranch ?? 'main'}`, base);
   }
 
