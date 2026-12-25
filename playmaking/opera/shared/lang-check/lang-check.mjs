@@ -1008,7 +1008,7 @@ export function detect(text) {
 const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...';
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const canonicalPath = (path) => {
-  try { return realpathSync(path); } catch { return resolve(path); }
+  try { return realpathSync.native(path); } catch { return resolve(path); }
 };
 
 function localMarkdownTarget(url) {
@@ -1290,6 +1290,15 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
   return unreadable ? 2 : code || (unknown ? 2 : 0);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync.native(resolve(process.argv[1])) === realpathSync.native(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  }
+}
+
+if (isMainModule()) {
   process.exitCode = main(process.argv.slice(2));
 }
