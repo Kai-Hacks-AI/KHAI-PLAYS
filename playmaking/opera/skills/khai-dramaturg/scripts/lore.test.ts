@@ -294,3 +294,83 @@ test('allow only valid optional top-level language in LORE metadata and flag wra
   assert.equal(byLocation(play('wrapped-use'))[0].code, 'invalid-declaration');
 });
 
+test('default scan covers patterns and houses while treating plain Repertoire links as non-Uses', t => {
+  const patternProc = 'patterns/language/process/speaking.md';
+  const houseBook = 'houses/grimm/sourcebook.md';
+  const housePersona = 'houses/grimm/personas/jacob.md';
+  const houseIndex = 'houses/grimm/house.md';
+  const hostPlay = play('meeting');
+  const index = buildIndex([fixture(t, {
+    [patternProc]: '# Speaking\n\n## Lever\n\nBorrowed speech.\n',
+    [houseBook]: lore({
+      publications: [{ id: nas, title: 'Fixture Source', year: 2016, authors: [{ name: 'National Academies' }] }],
+      claims: [{ id: 'voice-basis', evidence: [nas] }],
+      encodings: [{ id: 'jacob-voice', target: housePersona + '#projection', basis: [houseBook + '#voice-basis'] }],
+    }, ['voice-basis'], ['jacob-voice']),
+    [housePersona]: '# Jacob\n\n## Projection\n\n' + uses('../../../' + patternProc + '#lever'),
+    [houseIndex]: '# Grimm House\n\n[Jacob](personas/jacob.md)\n[Meeting](../../' + hostPlay + ')\n',
+    [hostPlay]: '# Meeting\n\n' + uses('../../' + housePersona + '#projection'),
+  })]);
+  assert.deepEqual(index.diagnostics, []);
+  assert.ok(index.nodes.includes('authored:' + patternProc));
+  assert.ok(index.nodes.includes('authored:' + housePersona));
+  assert.ok(index.nodes.includes('authored:' + houseIndex));
+  const fromHouse = queryIndex(index, { kind: 'authored', key: houseIndex });
+  const externalEdges = [...fromHouse.forward.definite, ...fromHouse.forward.optional]
+    .filter(node => node !== "authored:" + houseIndex && !node.startsWith("authored:" + houseIndex + "#"));
+  assert.deepEqual(externalEdges, []);
+  const impact = queryIndex(index, { kind: 'claim', key: houseBook + '#voice-basis' });
+  assert.ok(impact.reverse.definite.includes('authored:' + hostPlay));
+});
+
+test('D5 exclusions skip rehearsals, evaluations and skills even under parent --scope unless explicitly opted in', t => {
+  const patPlay = 'patterns/language/play.md';
+  const patBook = 'patterns/language/sourcebook.md';
+  const patScene = 'patterns/language/rehearsals/evaluation-1/scene.md';
+  const patVendor = 'patterns/language/rehearsals/evaluation-1/vendor/copied.md';
+  const playScene = 'plays/demo/rehearsals/r1/notes.md';
+  const evalDoc = `${root}/evaluation/room-tone/play.md`;
+  const skillDoc = `${root}/skills/khai-dramaturg/SKILL.md`;
+  const base = fixture(t, {
+    [patPlay]: '# Language Pattern\n',
+    [patBook]: lore({}).replace('## Encoding\n', '## Encoding\n\n[Findings](rehearsals/evaluation-1/findings.md)\n'),
+    [patScene]: '# Evaluation Scene\n',
+    [patVendor]: '# Vendored Copy\n',
+    [playScene]: '# Play Rehearsal\n',
+    [evalDoc]: '# Room Tone\n',
+    [skillDoc]: '# Skill\n',
+  });
+
+  const defaultIdx = buildIndex([base]);
+  assert.deepEqual(defaultIdx.diagnostics, []);
+  assert.ok(defaultIdx.nodes.includes('authored:' + patPlay));
+  assert.ok(defaultIdx.nodes.includes('authored:' + patBook));
+  for (const excluded of [patScene, patVendor, playScene, evalDoc, skillDoc]) {
+    assert.ok(!defaultIdx.nodes.includes('authored:' + excluded), `default should skip ${excluded}`);
+  }
+
+  for (const parentScope of [['patterns'], ['patterns/language']]) {
+    const idx = buildIndex([{ ...base, scope: parentScope }]);
+    assert.ok(idx.nodes.includes('authored:' + patPlay));
+    assert.ok(!idx.nodes.includes('authored:' + patScene), `${parentScope[0]} should skip ${patScene}`);
+    assert.ok(!idx.nodes.includes('authored:' + patVendor), `${parentScope[0]} should skip ${patVendor}`);
+  }
+
+  const operaIdx = buildIndex([{ ...base, scope: [root] }]);
+  assert.ok(!operaIdx.nodes.includes('authored:' + evalDoc));
+  assert.ok(!operaIdx.nodes.includes('authored:' + skillDoc));
+
+  const optInDir = buildIndex([{ ...base, scope: ['patterns/language/rehearsals'] }]);
+  assert.ok(optInDir.nodes.includes('authored:' + patScene));
+  assert.ok(!optInDir.nodes.includes('authored:' + patVendor), 'nested vendor stays excluded on rehearsals opt-in');
+
+  const optInFile = buildIndex([{ ...base, scope: [patScene] }]);
+  assert.ok(optInFile.nodes.includes('authored:' + patScene));
+
+  const leak = fixture(t, {
+    [patPlay]: '# Language Pattern\n\n' + uses('rehearsals/evaluation-1/scene.md'),
+    [patScene]: '# Evaluation Scene\n',
+  });
+  const leakIdx = buildIndex([leak]);
+  assert.ok(leakIdx.diagnostics.some(item => item.code === 'missing-target'));
+});
