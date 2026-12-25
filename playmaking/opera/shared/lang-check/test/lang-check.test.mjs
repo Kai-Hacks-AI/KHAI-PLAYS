@@ -35,6 +35,67 @@ const EN = 'The keeper of the sluice house rose before dawn and walked along the
 const DE = 'Er schrieb die Zahl neben die Angabe vom Vortag in das Buch und runzelte die Stirn. Wenn es in den Bergen weiter regnete, müssten die unteren Tore noch vor Mittag geöffnet werden, und die Kähne unterhalb der Stadt würden wieder einen Tag verlieren.';
 const DA = 'Hun skrev tallet ind i protokollen ved siden af gårsdagens og rynkede panden over forskellen. Hvis regnen blev ved med at falde oppe i bakkerne, måtte de nederste porte åbnes før middag, og prammene nedenfor byen ville miste endnu en dag.';
 
+const inlineTags = ['en', 'de', 'da', 'en-GB', 'de-CH', 'de-Latn', 'de-1901', 'de-x-khm1812'];
+const ordinaryParentheticals = ['(ab)', '(leise)', '(zu Marta)', '(a)', '(b)', '(an)', '(so)', '(Die) Wartenden'];
+
+test('body paragraphs and list items reject leading supported language markers outside Name', () => {
+  const file = checkText(doc('en', [
+    '## Name', '', '(en) The Last Light', '', '## Arc', '', '(de) Im Wald', '',
+    '### Scene', '', '- (de-CH) Auf der Alp', '  1. (es-419) En el bosque',
+    '', '## Another Heading', '', '(fr) Dans la forêt',
+  ].join('\n')));
+  assert.equal(file.structural, 'FAIL');
+  assert.deepEqual(file.findings.filter(({ code }) => code === 'BODY_INLINE_TAG').map(({ line }) => line),
+    [11, 15]);
+  for (const tag of inlineTags) {
+    const body = `(${tag}) Der Topf`;
+    for (const text of [body, `- ${body}`]) {
+      const result = checkText(doc('de', text));
+      assert.equal(result.structural, 'FAIL', text);
+      assert.ok(finding(result, 'BODY_INLINE_TAG'), text);
+    }
+  }
+});
+
+test('body accepts ordinary parentheticals and ignores markers within a paragraph or code', () => {
+  const file = checkText(doc('de', [
+    '## Arc', '', '(siehe unten) Die Szene beginnt im Wald.', '',
+    ...ordinaryParentheticals.map((text) => `- ${text}`), '',
+    '- (1857) Die Ausgabe erschien in Göttingen.', '- Die Angabe (en) steht mitten im Satz.',
+    '', 'Text mit einem Zeilenumbruch', '(de) im selben Absatz.',
+    '', '~~~markdown', '(en) Example', '~~~',
+  ].join('\n')));
+  assert.equal(finding(file, 'BODY_INLINE_TAG'), undefined);
+  assert.equal(file.structural, 'PASS');
+});
+
+test('sections cannot override the billed title language', () => {
+  const raw = work('play', 'en', '## Name\n\nThe Last Light' + originalEstate)
+    .replace('language: en\n', 'language: en\nsections:\n  Name: de\n');
+  const file = checkText(raw);
+  assert.equal(file.structural, 'FAIL');
+  const issue = finding(file, 'SECTIONS_INVALID');
+  assert.equal(issue.line, 5);
+  assert.match(issue.message, /Name.*file language/);
+});
+
+test('Sourcebook prose language comes from its own front matter', () => {
+  const raw = doc('en', '## Origin\n\nLanguage: de; Edition: Berlin, 1817.\n\n## Restrictions\n\n' + EN)
+    .replace('language: en\n', 'lore: 1\nlanguage: en\n');
+  const file = checkText(raw);
+  assert.equal(file.language, 'en');
+  assert.equal(file.structural, 'PASS');
+  assert.equal(file.detection, 'PASS');
+
+  const withoutLanguage = raw.replace('language: en\n', '');
+  for (const sourcebook of [withoutLanguage, withoutLanguage.replace('lore: 1\n', 'lore: 1\ntype: piece\n')]) {
+    const missing = checkText(sourcebook);
+    assert.equal(missing.language, null);
+    assert.equal(missing.structural, 'FAIL');
+    assert.deepEqual(codes(missing), ['LANG_MISSING']);
+  }
+});
+
 test('Estate requires exactly one fixed Source line on both work types', () => {
   for (const type of ['play', 'pattern']) {
     for (const body of [
@@ -198,7 +259,8 @@ test('front matter titles are excluded from detection', (t) => {
 });
 
 test('Name permits one billed-title paragraph on one line and refuses additional content', () => {
-  for (const body of ['Hans, der Igel', 'Der Topf (1857)', '(Die) Wartenden', '(Das) Ende', '(Not) Home']) {
+  for (const body of ['Hans, der Igel', 'Der Topf (1857)', '(Das) Ende', '(Not) Home', '(ein) Versuch',
+    '(fr) Le Pot', '[fr] Le Pot', 'Der Topf (fr: Le Pot)', ...ordinaryParentheticals]) {
     assert.equal(name(body).structural, 'PASS', body);
   }
   for (const body of [
@@ -208,10 +270,13 @@ test('Name permits one billed-title paragraph on one line and refuses additional
     assert.ok(finding(name(body), 'NAME_TITLE_EXTRA'), body);
   }
   for (const body of [
-    '**(en) The Pot**', '(en-US) The Pot', '(ein) Versuch',
+    ...inlineTags.map((tag) => `(${tag}) Der Topf`),
+    '**(en) The Pot**', '(en-US) The Pot',
     'Der Topf (en: The Pot)', '[en] The Pot', '[en-GB] The Pot', 'Der Topf (en-GB: The Pot)',
   ]) {
-    assert.ok(finding(name(body), 'NAME_TITLE_TAGGED'), body);
+    const file = name(body);
+    assert.equal(file.structural, 'FAIL', body);
+    assert.ok(finding(file, 'NAME_TITLE_TAGGED'), body);
   }
 });
 

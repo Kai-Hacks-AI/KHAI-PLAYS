@@ -24,6 +24,7 @@ export const MIN_WORDS = 15;
 export const WINDOW_WORDS = 20;
 export const WINDOW_STEP_WORDS = 5;
 export const SUPPORTED = { en: 'eng', de: 'deu', da: 'dan' };
+const INLINE_LANGUAGE_TAG = `(?:${Object.keys(SUPPORTED).join('|')})(?:-[A-Za-z0-9]{1,8})*`;
 const FROM_FRANC = { eng: 'en', deu: 'de', dan: 'da' };
 
 // ---------------------------------------------------------------------------
@@ -254,6 +255,10 @@ function languageMetadata(doc, { isWork, billedTitles, language, fileLine, headi
       const keyText = resolveAlias(key)?.value;
       const valueText = resolveAlias(value)?.value;
       const isTitle = field === 'titles';
+      if (!isTitle && keyText === 'Name') {
+        add(code, keyLine, 'sections: Name is forbidden because the billed title uses the file language');
+        continue;
+      }
       const tag = isTitle ? keyText : valueText;
       const tagLine = isTitle ? keyLine : valueLine;
       const checked = checkTag(tag, registry, code);
@@ -362,8 +367,14 @@ const JOIN = '\u0000';
 // Bare URLs that GFM does not autolink (other schemes) are still never judged.
 const BARE_URL = /\b(?:[A-Za-z][A-Za-z0-9+.-]*:\/\/|www\.)[^\s<>()"'`\u0000]+/g;
 
+const BODY_TAG = new RegExp(`^\\((${INLINE_LANGUAGE_TAG})\\)`, 'u');
+const TITLE_TAG = new RegExp(
+  `^\\((${INLINE_LANGUAGE_TAG})\\)(?=\\s|$)|\\((${INLINE_LANGUAGE_TAG}):\\s*[^)]+\\)|\\[(${INLINE_LANGUAGE_TAG})\\](?=\\s|$)`,
+  'gu',
+);
+
 // Lay out judgeable Markdown while retaining original character offsets.
-function layout(text, bodyFrom) {
+function layout(text, bodyFrom, add) {
   // The front matter is blanked, not cut, so the parser's offsets and lines are the file's own.
   const source = text.slice(0, bodyFrom).replace(/[^\n]/g, ' ') + text.slice(bodyFrom).replace(NEWLINE_REF, asSpaceRef);
   const tree = parseMarkdown(source);
@@ -507,6 +518,12 @@ function layout(text, bodyFrom) {
     switch (node.type) {
       case 'paragraph': {
         const b = open(node);
+        if (region.heading !== 'Name') {
+          const tag = BODY_TAG.exec(source.slice(b.from, b.to));
+          if (tag && parseTag(tag[1]).ok) {
+            add('BODY_INLINE_TAG', node.position.start.line, `use sections: or a file declaration in place of ${tag[0]}`);
+          }
+        }
         for (const c of node.children) inline(c, true);
         blankUrls(b);
         maskDependencyLabel(node, b);
@@ -627,8 +644,6 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
       add('NAME_TITLE_MISSING', nameLine, 'Name must contain a paragraph with the billed title');
     }
   };
-  const tag = '(?:[a-z]{2,3}|[ix](?=-))(?:-[A-Za-z0-9]{1,8})*';
-  const taggedTitle = new RegExp('^\\(' + tag + '\\)(?=\\s|$)|\\(' + tag + ':\\s*[^)]+\\)|\\[' + tag + '\\](?=\\s|$)', 'u');
   for (const node of tree.children) {
     if (node.type === 'heading') {
       if (node.depth <= 2) {
@@ -650,7 +665,8 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
         if (node.position.end.line !== node.position.start.line) {
           add('NAME_TITLE_EXTRA', node.position.start.line + 1, 'Name may contain only one billed-title paragraph on one line');
         }
-        if (taggedTitle.test(title)) {
+        if (Array.from(title.matchAll(TITLE_TAG)).some(([, leading, parenthetical, bracketed]) =>
+          parseTag(leading ?? parenthetical ?? bracketed).ok)) {
           add('NAME_TITLE_TAGGED', node.position.start.line, 'use titles: for language-tagged alternative titles');
         }
       } else {
@@ -754,7 +770,7 @@ export function checkText(raw, {
       const errLine = badWhy?.pos ? fileLine(badWhy.pos[0]) : keyLine;
       add('LANG_MISSING', errLine, `front matter is not valid YAML, so language: cannot be read (${badWhy.code ?? badWhy.message})`);
       structuralFail = true;
-    } else if (YAML.isMap(doc.contents) && !pair && ELEMENT_TYPES.has(data?.type)) {
+    } else if (YAML.isMap(doc.contents) && !pair && data?.lore !== 1 && ELEMENT_TYPES.has(data?.type)) {
       if (conflict) {
         add('LANG_INHERIT_CONFLICT', null, 'linked from works in different languages; declare language: on this element');
         structuralFail = true;
@@ -785,7 +801,7 @@ export function checkText(raw, {
 
   // --- Mask what is never judged ---
   const bodyFrom = fm.found ? lineStart[fm.end] + lines[fm.end].length : 0;
-  const { masked, regions, sourceStarts, sourceEnds, tree, headings, htmlLines } = layout(text, bodyFrom);
+  const { masked, regions, sourceStarts, sourceEnds, tree, headings, htmlLines } = layout(text, bodyFrom, add);
   const workIssues = [];
   const addWorkIssue = (code, line, message) => workIssues.push({ code, line, message });
   const billedTitles = isWork ? checkWorkSections(tree, text, registry, addWorkIssue, resolveSourcebook) : null;
@@ -916,7 +932,7 @@ export function checkText(raw, {
   findings.sort(spanOrder);
   const detection = mismatch ? 'FAIL' : !inheritanceUnresolved && !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
   const structural = structuralFail || findings.some(({ code }) =>
-    ['BODY_HTML', 'TITLES_INVALID', 'SECTIONS_INVALID', 'EXEMPTION_UNMATCHED',
+    ['BODY_HTML', 'BODY_INLINE_TAG', 'TITLES_INVALID', 'SECTIONS_INVALID', 'EXEMPTION_UNMATCHED',
       'NAME_TITLE_MISSING', 'NAME_TITLE_EXTRA', 'NAME_TITLE_TAGGED',
       'ESTATE_SOURCE_UNDECLARED'].includes(code)) ? 'FAIL' : 'PASS';
   return { language, structural, detection, findings, ...(languageSource ? { languageSource } : {}), ...(details ? { passages } : {}) };

@@ -39,7 +39,7 @@ Use YAML for language declarations and clean Markdown for the body. Raw HTML, in
 
 A Play or Pattern may declare alternative titles as a non-empty `titles:` map. Each key is a valid BCP 47 tag distinct from the file's own language. Each value is an actual title in that language, written as a non-empty YAML string that differs from the billed title. Include existing alternatives and omit placeholders. Invalid maps or entries fail with `TITLES_INVALID`. Titles are validated as metadata and excluded from detection.
 
-Use `sections:` for whole sections in a different language. Each key must exactly match a top-level level-two architecture heading present in the body. The override applies through subsections until the next level-one or level-two heading. Omit the map if there are no exceptions. An empty map, invalid tag, unknown or absent heading, or tag matching the resolved file tag fails with `SECTIONS_INVALID`. Tag comparisons ignore case and compare the full tag. Linked elements inherit the file language by the existing link rules. Each file supplies its own `sections:` map.
+Use `sections:` for whole sections in a different language. Each key must exactly match a top-level level-two architecture heading present in the body. The override applies through subsections until the next level-one or level-two heading. Omit the map if there are no exceptions. An empty map, a `Name` key, an invalid tag, an unknown or absent heading, or a tag matching the resolved file tag fails with `SECTIONS_INVALID`. The billed title uses the file language. Tag comparisons ignore case and compare the full tag. Linked elements inherit the file language by the existing link rules. Each file supplies its own `sections:` map.
 
 List a section only when its language really differs. For this decision, treat a longer form of the file's own language, such as `de-DE` in a `de` file, as the same language. A `sections:` entry covers every section with that heading.
 
@@ -66,11 +66,11 @@ Hun l?fter lampen, f?r d?ren lukkes.
 Source: original work
 ~~~
 
-Leave short foreign sayings and loanwords unmarked. Put a longer passage in a section or a file with its own declaration.
+Leave short foreign sayings and loanwords unmarked. Put a longer passage in a section or a file with its own declaration. Outside `## Name`, a paragraph or list item that starts with an inline marker such as `(de)` or `(de-CH)` fails with `BODY_INLINE_TAG`. The rule recognizes the lowercase language codes `en`, `de`, and `da` in valid BCP 47 forms, including region, script, variant, and private-use subtags.
 
 ## Name and Estate structure
 
-In a Play or Pattern's `## Name` section, put the billed title in a single paragraph on one line. A section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. A second line or additional blocks such as lists or paragraphs fail with `NAME_TITLE_EXTRA`. Language markers such as `(en-US)` at the start, `(en: The Pot)`, and `[en] The Pot` fail with `NAME_TITLE_TAGGED`. The language code in these markers is lowercase.
+In a Play or Pattern's `## Name` section, put the billed title in a single paragraph on one line. A section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. A second line or additional blocks such as lists or paragraphs fail with `NAME_TITLE_EXTRA`. Language markers such as `(en-US)` at the start, `(en: The Pot)`, and `[en] The Pot` fail with `NAME_TITLE_TAGGED`. The same supported tags apply here.
 
 Estate requires exactly one fixed `Source:` line. The checker ignores trailing punctuation after the declaration. For an original work, use this declaration.
 
@@ -80,7 +80,7 @@ Estate requires exactly one fixed `Source:` line. The checker ignores trailing p
 Source: original work
 ~~~
 
-For an adaptation, link to `#origin` in a local Markdown Sourcebook. The Sourcebook declares `lore: 1` in its front matter. Its level-two Origin section may describe several sources. Give each source exactly one language field and one edition field, and finish each pair before starting the next. All three languages use the fixed `Source:` label.
+For an adaptation, link to `#origin` in a local Markdown Sourcebook. Declare the Sourcebook's own prose language with `language:` in its front matter alongside `lore: 1`. A missing declaration fails with `LANG_MISSING` when the Sourcebook is checked directly. Origin's `Language:` names each source's language. Its level-two Origin section may describe several sources. Give each source exactly one language field and one edition field, and finish each pair before starting the next. All three languages use the fixed `Source:` label.
 
 | | Estate in the Play or Pattern | Fields under `## Origin` in the Sourcebook |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ A window is accepted whenever the declared base language ranks first, at any mar
 
 Every flagged window reports the declared and detected language, margin and source span. Overlapping windows of the same verdict in the same stream merge into a single finding. The merged finding carries the strongest member's score, and its `windows` list retains the span, detected language and margin of each member. `--json` emits the `result@1` envelope with files sorted by path and findings by byte span, including accepted windows and exemptions.
 
-Stdout is JSON in both modes. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `BODY_HTML`, `TITLES_INVALID`, `SECTIONS_INVALID`, `NAME_TITLE_MISSING`, `NAME_TITLE_EXTRA`, `NAME_TITLE_TAGGED`, `ESTATE_SOURCE_UNDECLARED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
+Stdout is JSON in both modes. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `BODY_HTML`, `BODY_INLINE_TAG`, `TITLES_INVALID`, `SECTIONS_INVALID`, `NAME_TITLE_MISSING`, `NAME_TITLE_EXTRA`, `NAME_TITLE_TAGGED`, `ESTATE_SOURCE_UNDECLARED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
 
 Spans are zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including any BOM and CRLF line endings. Each window begins at its first word and ends immediately after its last word. Spans may include Markdown markup and other skipped text within a stream. The start or end of a declared section splits spans. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for per-window scores on stderr.
 
