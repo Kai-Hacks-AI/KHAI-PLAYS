@@ -4,7 +4,7 @@ The showing of pressure.
 
 Give one performer enough to find their bearings and take a concrete action from this file alone. Give the Place enough pressure to shape a choice. Different starting conditions at one location can define distinct Places with shared Taxonomy. Performers manage changes during play. Link related objects for navigation.
 
-The opening Play or Plot sets what is present. Use these headings in order and begin with this front matter.
+The opening Play or Plot sets what is present. Use these headings in order and begin with this front matter. This Place may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep the body clean Markdown without HTML, leave names and short foreign words or signs unmarked, and declare longer passages in another language via front-matter `sections:` (listing only real exceptions) or a separate file.
 
 ```yaml
 ---

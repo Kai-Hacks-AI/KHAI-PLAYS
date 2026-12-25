@@ -145,3 +145,90 @@ test('reports an unreadable input and usage errors separately', t => {
   assert.equal(help.status, 0);
   assert.match(help.stdout, /Usage:/u);
 });
+
+const germanPersona = `---
+title: "Mara Lin: Nachtwache"
+type: persona
+---
+
+# Mara Lin
+
+## Taxonomy
+
+Mensch
+
+## Owner
+
+Nachtwache am Nordtor.
+
+## Projection
+
+Sie begrüßt Besucher in der Türöffnung.
+
+## Action
+
+Sie stellt die Laterne ab und lädt den Besucher ein näherzukommen.
+
+## Shadow
+
+Sie hält eine leise Stimme für eine vertrauenswürdige.
+
+## Tell
+
+Ihr Daumen reibt über die Naht der Laterne.
+`;
+
+test('accepts a German Persona under English headings without or with language override', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'inherited.md'), germanPersona);
+  writeFileSync(join(cwd, 'override-de.md'), germanPersona.replace('type: persona\n', 'type: persona\nlanguage: de\n'));
+  writeFileSync(join(cwd, 'override-khm.md'), germanPersona.replace('type: persona\n', 'type: persona\nlanguage: de-x-khm1812\n'));
+  const result = run(cwd, 'inherited.md', 'override-de.md', 'override-khm.md');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  assert.match(result.stdout, /inherited\.md: Persona structure check passed\./u);
+  assert.match(result.stdout, /override-de\.md: Persona structure check passed\./u);
+  assert.match(result.stdout, /override-khm\.md: Persona structure check passed\./u);
+
+  writeFileSync(join(cwd, 'blank-lang.md'), germanPersona.replace('type: persona\n', 'type: persona\nlanguage: "  "\n'));
+  const blank = run(cwd, 'blank-lang.md');
+  assert.equal(blank.status, 1, blank.stderr);
+  assert.match(blank.stderr, /blank-lang\.md:4: Set YAML metadata "language" to non-empty text\./u);
+});
+
+test('rejects a German Persona with translated headings', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'translated.md'), germanPersona.replace('## Projection', '## Projektion'));
+  const result = run(cwd, 'translated.md');
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /translated\.md:\d+: Unexpected level-two heading "## Projektion"/u);
+  assert.match(result.stderr, /translated\.md:\d+: Add the required "## Projection"/u);
+  assert.equal(result.stdout, '');
+});
+
+test('accepts front-matter sections on Persona and refuses HTML elements in the body', t => {
+  const cwd = workspace(t);
+  writeFileSync(
+    join(cwd, 'sections.md'),
+    germanPersona.replace('type: persona\n', 'type: persona\nsections:\n  Owner: da\n'),
+  );
+  const accepted = run(cwd, 'sections.md');
+  assert.equal(accepted.status, 0, accepted.stderr);
+  assert.match(accepted.stdout, /sections\.md: Persona structure check passed\./u);
+
+  const htmlCases = [
+    ['div-lang.md', '<div lang="de">\nNachtwache am Nordtor.\n</div>'],
+    ['span-lang.md', 'Nachtwache am <span lang="en">North Gate</span>.'],
+    ['bare-p.md', '<p>Nachtwache am Nordtor.</p>'],
+  ] as const;
+  for (const [file, markup] of htmlCases) {
+    writeFileSync(join(cwd, file), germanPersona.replace('Nachtwache am Nordtor.', markup));
+  }
+  const rejected = run(cwd, ...htmlCases.map(([file]) => file));
+  assert.equal(rejected.status, 1, rejected.stderr);
+  assert.equal(rejected.stdout, '');
+  for (const [file] of htmlCases) {
+    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Do not use HTML elements in the Markdown body\\.', 'u'));
+  }
+});
+
