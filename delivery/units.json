@@ -23,6 +23,8 @@
     "playmaking/opera/rehearsals/**",
     "playmaking/opera/material/**",
     "playmaking/opera/foundations/**",
-    "playmaking/opera/architecture/**"
+    "playmaking/opera/architecture/**",
+    "patterns/*/rehearsals/**",
+    "playmaking/opera/skills/*/evaluation/**"
   ]
 }
