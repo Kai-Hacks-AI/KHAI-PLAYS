@@ -1,14 +1,14 @@
 ---
 type: play
 language: en
+titles:
+  de-CH: Das letzte Licht
+  da: Det sidste lys
 ---
 
 ## Name
 
 **The Last Light**
-
-- (de-CH) Das letzte Licht
-- <span lang="da">Det sidste lys</span>
 
 ## Estate
 

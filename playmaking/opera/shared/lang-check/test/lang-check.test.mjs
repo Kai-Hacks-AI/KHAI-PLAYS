@@ -145,67 +145,107 @@ test('round 19 Origin accepts several complete pairs under one Source line', () 
 const name = (body) => checkText(work('play', 'de', '## Name\n\n' + body + originalEstate));
 
 const sceneShopTitle = 'The Small Sign by the Door and the Quiet Question of Whether More Decoration Will Help the People Who Arrive Tonight';
-for (const [label, entry, declared, verdict] of [
-  ['parenthesized English tag', `(en) ${sceneShopTitle}`, 'en', 'match'],
-  ['English language span', `<span lang="en">${sceneShopTitle}</span>`, 'en', 'match'],
-  ['parenthesized German tag', `(de) ${sceneShopTitle}`, 'de', 'mismatch'],
-]) {
-  test(`Scene Shop Name probe with ${label}`, (t) => {
-    const raw = work('play', 'de', `## Name\n\nDas lesbare Schild\n\n- ${entry}${originalEstate}`);
-    const path = join(testDirectory(t), 'play.md');
+test('front matter titles are judged in their declared language with original byte spans', (t) => {
+  const path = join(testDirectory(t), 'play.md');
+  for (const [tag, verdict] of [['en', 'match'], ['da', 'mismatch']]) {
+    const raw = work('play', 'de', '## Name\n\nDas lesbare Schild' + originalEstate)
+      .replace('language: de', 'language: de\ntitles:\n  ' + tag + ': ' + sceneShopTitle);
     writeFileSync(path, raw);
     const { code, json } = run('--json', '--gate-detection', path);
     const [file] = json.files;
     assert.equal(file.structural, 'PASS');
-    const title = file.findings.find((finding) => finding.line === 10 && finding.span);
-    assert.ok(title);
-    assert.deepEqual([title.declared, title.detected, title.verdict], [declared, 'en', verdict]);
+    const title = file.findings.find((finding) => finding.line === 5 && finding.span);
+    assert.deepEqual([title.declared, title.detected, title.verdict], [tag, 'en', verdict]);
     assert.equal(Buffer.from(raw).subarray(title.span.start, title.span.end).toString(), sceneShopTitle);
-    assert.equal(file.detection, verdict === 'match' ? 'PASS' : 'FAIL');
     assert.equal(code, verdict === 'match' ? 0 : 1);
-  });
-}
-
-test('Name accepts tagged alternatives containing commas, connecting words and years', () => {
-  for (const entry of [
-    '- (en) The Good, the Bad',
-    '- <span lang="en">The Pot</span> <span lang="de">und</span> <span lang="da">Gryden</span>',
-    '- <span lang="en">The Pot (1857)</span>',
-    '- (en) The Pot; Gryden',
-    '- (en) Title: The Pot',
-    '- (en) The Pot\n- <span lang="da">Gryden</span>',
-    '- **<span lang="en">The Pot</span>**',
-    '- *<span lang="en">The **Pot**</span>*',
-    '- **(en) The Pot**',
-  ]) {
-    const file = name('Der Topf\n\n' + entry);
-    assert.equal(file.structural, 'PASS', entry);
-    assert.deepEqual(codes(file).filter((code) => code.startsWith('NAME_')), [], entry);
   }
 });
 
-test('Name treats the first paragraph as the billed title and leaves prose alone', () => {
-  for (const body of [
-    'St\u00fcck ohne Titel: Drei Bilder',
-    'Hans, der Igel',
-    'Der Topf / The Pot',
-    'Der Topf\n\nZum Titel: Er meint das Gef\u00e4\u00df.',
-    'Der Topf\n\nEin St\u00fcck in drei Bildern',
-    'Der Topf\n\nAlternativer englischer Titel: <span lang="en">The Pot</span>.',
-    'Der Topf\n\nTitel: (deu) Der Topf',
-    'Der Topf, (deu) The Pot',
-  ]) {
-    const file = name(body);
-    assert.equal(file.structural, 'PASS', body);
-    assert.deepEqual(codes(file).filter((code) => code.startsWith('NAME_')), [], body);
+test('Name permits one billed-title paragraph and refuses lists, extra paragraphs and leading tags', () => {
+  for (const body of ['Hans, der Igel', 'Der Topf (1857)', '**Der Topf**\nEin St?ck in drei Bildern']) {
+    assert.equal(name(body).structural, 'PASS', body);
   }
-  assert.ok(finding(name('(deu) Der Topf'), 'LANG_ATTR_INVALID'));
-  assert.ok(finding(name('Der Topf\n\n- (deu) The Pot'), 'LANG_ATTR_INVALID'));
-  assert.ok(finding(name('Der Topf\n\n- <span lang="deu">The Pot</span>'), 'LANG_ATTR_INVALID'));
+  for (const body of ['Der Topf\n\n- The Pot', 'Der Topf\n\nEin St?ck in drei Bildern', 'Der Topf\n\n### The Pot']) {
+    assert.ok(finding(name(body), 'NAME_TITLE_EXTRA'), body);
+  }
+  assert.ok(finding(name('**(en) The Pot**'), 'NAME_TITLE_TAGGED'));
+});
+
+test('titles validate every YAML key and value, including case-insensitive duplicates', () => {
+  const document = (map, type = 'pattern') => work(type, 'de', '## Name\n\nDer Topf' + originalEstate)
+    .replace('language: de', 'language: de\ntitles: ' + map);
+  for (const map of [
+    '[]', 'null', '{DE: Der Topf}', '{en: " "}', '{en: "[TBD]"}', '{en: 1984}',
+    '{en: null}', '{12: The Pot}', '{en: The Pot, EN: The Kettle}',
+    '{en: The Pot, deu: Der Topf}', '{de-x-khm1812: Der Topf}',
+  ]) {
+    const r = checkText(document(map));
+    assert.equal(r.structural, 'FAIL', map);
+    assert.ok(finding(r, 'TITLES_INVALID'), map);
+  }
+  assert.ok(finding(checkText(document('{en: The Pot}', 'piece')), 'TITLES_INVALID'));
+  const r = checkText(document('{en: "The Pot (1857)", da: Gryden}'), { details: true });
+  assert.equal(r.structural, 'PASS');
+  assert.deepEqual(r.passages.filter(({ section }) => section === 'Name').map(({ declared, code }) => [declared, code]),
+    [['en', 'DETECT_TOO_SHORT'], ['da', 'DETECT_TOO_SHORT'], ['de', 'DETECT_TOO_SHORT']]);
+  const atFloor = 'The keeper walked along the canal every morning to read the rising water gauge again.';
+  for (const [title, verdict] of [[atFloor, 'match'], [atFloor.replace(' again', ''), 'undetermined']]) {
+    const raw = document('{en: ' + JSON.stringify(title) + '}');
+    const [passage] = checkText(raw, { details: true }).passages;
+    assert.equal(passage.verdict, verdict);
+    assert.equal(Buffer.from(raw).subarray(passage.span.start, passage.span.end).toString(), JSON.stringify(title));
+  }
+});
+
+test('section exceptions require a present architecture heading and a distinct valid tag', () => {
+  const raw = doc('de', '## Stage\n\n' + DA + '\n\n## Invented\n\n' + DE);
+  for (const map of ['{}', 'null', '[]', '{Stage: DE}', '{Stage: deu}', '{Stage: 12}', '{Cue: da}', '{Invented: da}']) {
+    const r = checkText(raw.replace('language: de', 'language: de\nsections: ' + map));
+    assert.equal(r.structural, 'FAIL', map);
+    assert.ok(finding(r, 'SECTIONS_INVALID'), map);
+  }
+  const valid = raw.replace('language: de', 'language: de\nsections: {Stage: da}');
+  assert.equal(checkText(valid).detection, 'PASS');
+  assert.ok(finding(checkText(valid.replace('## Stage', '> ## Stage')), 'SECTIONS_INVALID'));
+});
+
+test('section language reaches subsections, resets at the next section and never inherits through links', (t) => {
+  const dir = testDirectory(t);
+  const play = join(dir, 'play.md');
+  const plot = join(dir, 'plot.md');
+  const piece = join(dir, 'piece.md');
+  writeFileSync(play, work('play', 'de', [
+    '## Name\n\nDer Topf', '## Stage\n\n' + DA, '### Entrance\n\n' + DA,
+    '[Handlung](plot.md)', '## Stakes\n\n' + DE,
+  ].join('\n\n') + originalEstate).replace('language: de', 'language: de\nsections: {Stage: da}'));
+  writeFileSync(plot, '---\ntype: plot\nsections: {Cue: en}\n---\n\n## Stage\n\n' + DE +
+    '\n\n## Cue\n\n' + EN + '\n\n[Stück](piece.md)');
+  writeFileSync(piece, '---\ntype: piece\n---\n\n## Cue\n\n' + DE);
+  const { code, json } = run('--json', '--gate-detection', play);
+  assert.equal(code, 0);
+  assert.deepEqual(json.files.map(({ language, detection }) => [language, detection]), Array(3).fill(['de', 'PASS']));
+  const playReport = json.files.find(({ path }) => path === play);
+  assert.equal(playReport.findings.find(({ section }) => section === 'Entrance').declared, 'da');
+  writeFileSync(plot, '---\ntype: plot\nsections: {Stage: DE}\n---\n\n## Stage\n\n' + DE);
+  assert.ok(finding(run(play).json.files.find(({ path }) => path === plot), 'SECTIONS_INVALID'));
+});
+
+test('raw body HTML fails structurally with its line', () => {
+  for (const body of [
+    'Text <span lang="de">kurz</span>', '<div lang="da">hej</div>', '</span>', '<br />',
+    '## Stage <em>note</em>', '> <custom-element>example</custom-element>',
+    '| <b>Heading</b> |\n| --- |\n| sample |', '<!-- note -->',
+  ]) {
+    const r = checkText(doc('en', body));
+    assert.equal(r.structural, 'FAIL', body);
+    assert.equal(finding(r, 'BODY_HTML')?.line, 5, body);
+  }
+  const literals = '<https://example.com> &lt;div&gt; \\<span> `<em>`';
+  assert.equal(checkText(doc('en', literals)).structural, 'PASS');
 });
 
 test('Name requires a billed-title paragraph', () => {
-  for (const body of ['', '- (en) The Pot', '### Der Topf', '<span lang="de"> </span>']) {
+  for (const body of ['', '- (en) The Pot', '### Der Topf', '---']) {
     const file = name(body);
     assert.equal(file.structural, 'FAIL', body);
     assert.equal(finding(file, 'NAME_TITLE_MISSING')?.line, 6, body);
@@ -215,33 +255,6 @@ test('Name requires a billed-title paragraph', () => {
   assert.equal(finding(file, 'NAME_TITLE_MISSING')?.line, 10);
 });
 
-test('Name requires a parenthesized tag or full span coverage for every alternative title', () => {
-  for (const body of [
-    '- Der Topf\n\nDer Topf',
-    'Der Topf\n\n- Ein St\u00fcck in drei Bildern',
-    'Der Topf\n\n- Fassung (1857) der Br\u00fcder Grimm',
-    'Der Topf\n\n- Ein St\u00fcck (neu) f\u00fcr zwei Personen',
-    'Der Topf\n\nAlternativtitel:\n\n- The Pot',
-    'Der Topf\n\n- Alternativtitel: (en) The Pot',
-    'Der Topf\n\n- Alternativtitel: <span lang="en">The Pot</span>',
-    'Der Topf\n\n- <span>The Pot</span>',
-    'Der Topf\n\n- <span lang="en">The</span> Pot',
-    'Der Topf\n\n- <span lang="en"></span> The Pot',
-    'Der Topf\n\n- <span lang="en"> </span>',
-    'Der Topf\n\n- **<span lang="en">The</span> Pot**',
-    'Der Topf\n\n- <span lang="en">The Pot</span> und <span lang="da">Gryden</span>',
-    'Der Topf\n\n- <span lang="en">The Pot</span> (1857)',
-    'Der Topf\n\n- <span lang="en">The Pot</span>\n\n  Untagged continuation',
-    'Der Topf\n\n- (en) The Pot\n- Gryden',
-    'Der Topf\n\n- (en) The Pot\n  - Gryden',
-  ]) {
-    const file = name(body);
-    assert.equal(file.structural, 'FAIL', body);
-    const itemLine = 8 + body.split('\n').findLastIndex((line) => /^\s*-/.test(line));
-    const findings = file.findings.filter(({ code }) => code.startsWith('NAME_'));
-    assert.deepEqual(findings.map(({ code, line }) => [code, line]), [['NAME_TITLE_UNTAGGED', itemLine]], body);
-  }
-});
 
 test('GFM address regressions emit JSON records for every input in one invocation', (t) => {
   const dir = testDirectory(t);
@@ -253,7 +266,7 @@ test('GFM address regressions emit JSON records for every input in one invocatio
   ];
   const paths = inputs.map((body, index) => {
     const path = join(dir, `play-${index}.md`);
-    writeFileSync(path, work('play', 'de', '## Name\n\nDer Topf\n\n' + body + originalEstate));
+    writeFileSync(path, work('play', 'de', '## Name\n\nDer Topf\n\n## Arc\n\n' + body + originalEstate));
     return path;
   });
   const { code, json } = run(...paths);
@@ -263,23 +276,23 @@ test('GFM address regressions emit JSON records for every input in one invocatio
   for (const file of json.files) assert.equal(finding(file, 'INTERNAL_ERROR'), undefined);
 });
 
-test('a standalone element judges marks with no inherited matrix language', (t) => {
+test('a standalone element judges section exceptions with no inherited matrix language', (t) => {
   const path = join(testDirectory(t), 'persona.md');
   for (const [tag, expected, exit] of [['de', 'UNKNOWN', 0], ['en', 'FAIL', 1]]) {
-    writeFileSync(path, ['---', 'type: persona', '---', '', EN, '', '<div lang="' + tag + '">', DE, '</div>'].join('\n'));
+    writeFileSync(path, ['---', 'type: persona', 'sections:', '  Shadow: ' + tag, '---', '', EN, '', '## Shadow', '', DE].join('\n'));
     const { code, json } = run('--json', '--gate-detection', path);
     const [file] = json.files;
     assert.equal(code, exit);
     assert.equal(file.language, null);
     assert.equal(file.detection, expected);
     assert.ok(finding(file, 'LANG_INHERIT_UNRESOLVED'));
-    assert.deepEqual(file.findings.filter(({ span }) => span).map(({ declared, line }) => [declared, line]), [[tag, 7]]);
+    assert.deepEqual(file.findings.filter(({ span }) => span).map(({ declared, line }) => [declared, line]), [[tag, 11]]);
   }
 });
 
-test('round 19 standalone Plot keeps a short mark advisory under detection gating', (t) => {
+test('round 19 standalone Plot keeps a short section advisory under detection gating', (t) => {
   const path = join(testDirectory(t), 'plot.md');
-  writeFileSync(path, '---\ntype: plot\n---\n\n' + DE + '\n\n<span lang="en">ora et labora</span>');
+  writeFileSync(path, '---\ntype: plot\nsections:\n  Stage: en\n---\n\n' + DE + '\n\n## Stage\n\nora et labora');
   const { code, json } = run('--gate-detection', path);
   assert.equal(code, 0);
   assert.equal(json.files[0].detection, 'UNKNOWN');
@@ -293,10 +306,10 @@ describe('Name and Estate structure', () => {
   const cases = [
     ['en-pass', []],
     ['de-pass', []],
-    ['en-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
-    ['de-fail', ['NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED']],
-    ['en-subtitle', []],
-    ['de-subtitle', []],
+    ['en-fail', ['NAME_TITLE_EXTRA', 'ESTATE_SOURCE_UNDECLARED']],
+    ['de-fail', ['NAME_TITLE_EXTRA', 'ESTATE_SOURCE_UNDECLARED']],
+    ['en-subtitle', ['NAME_TITLE_EXTRA']],
+    ['de-subtitle', ['NAME_TITLE_EXTRA']],
     ['en-original', []],
     ['de-original', []],
     ['de-element', []],
@@ -305,17 +318,17 @@ describe('Name and Estate structure', () => {
     test(fixture, () => {
       const { code, json } = run('--json', FX(join('structure-round-14', fixture + '.md')));
       const [file] = json.files;
-      assert.equal(code, fixture.endsWith('-fail') ? 1 : 0);
+      assert.equal(code, expected.length ? 1 : 0);
       assert.deepEqual(codes(file).filter((code) => /^(NAME|ESTATE)_/.test(code)), expected);
     });
   }
 
-  test('Patterns validate title and Sourcebook tags using the same registry as spans', () => {
+  test('Patterns validate title and Sourcebook tags using the same private-use registry', () => {
     const raw = readFileSync(FX(join('structure-round-14', 'en-pass.md')), 'utf8')
       .replace('type: play', 'type: pattern');
     const resolveSourcebook = () => '## Origin\n\nLanguage: de-x-khm1812; Edition: Berlin, 1817.';
-    const invalid = checkText(raw.replace('(de-CH)', '(deu)'), { resolveSourcebook });
-    assert.deepEqual(invalid.findings.filter((f) => /^(LANG_ATTR_INVALID|ESTATE_)/.test(f.code)).map(({ line }) => line), [10, 15]);
+    const invalid = checkText(raw.replace('de-CH:', 'deu:'), { resolveSourcebook });
+    assert.deepEqual(invalid.findings.filter((f) => /^(TITLES_INVALID|ESTATE_)/.test(f.code)).map(({ line }) => line), [5, 15]);
     assert.equal(checkText(raw, { registry: REG, resolveSourcebook }).structural, 'PASS');
   });
 });
@@ -325,9 +338,9 @@ const GOLDEN = [
   ['en-pass.md', 'en', 'PASS', 'PASS', [], {}],
   ['de-pass.md', 'de', 'PASS', 'PASS', [], {}],
   ['da-pass.md', 'da', 'PASS', 'PASS', [], {}],
-  ['quotes-marked.md', 'en', 'PASS', 'PASS', ['DETECT_TOO_SHORT'], { DETECT_TOO_SHORT: 10 }],
+  ['section-quotes.md', 'en', 'PASS', 'PASS', [], {}],
   ['unmarked-switch.md', 'en', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 10 }],
-  ['marked-wrong.md', 'en', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 8 }],
+  ['section-mismatch.md', 'en', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 12 }],
   ['missing-language.md', null, 'FAIL', 'UNKNOWN', ['LANG_MISSING'], {}],
   ['no-front-matter.md', null, 'FAIL', 'UNKNOWN', ['LANG_MISSING'], {}],
   ['invalid-deu.md', null, 'FAIL', 'UNKNOWN', ['LANG_INVALID'], { LANG_INVALID: 3 }],
@@ -336,18 +349,18 @@ const GOLDEN = [
   ['variant-de-1996.md', 'de-1996', 'PASS', 'PASS', [], {}],
   ['variant-wrong-prefix.md', null, 'FAIL', 'UNKNOWN', ['LANG_INVALID'], {}],
   ['private-base-mismatch.md', 'en-x-khm1812', 'FAIL', 'UNKNOWN', ['PRIVATE_USE_UNREGISTERED'], { PRIVATE_USE_UNREGISTERED: 3 }],
-  ['attr-invalid.md', 'en', 'FAIL', 'PASS', ['LANG_ATTR_INVALID'], {}],
+  ['sections-invalid.md', 'en', 'FAIL', 'PASS', ['SECTIONS_INVALID'], {}],
   ['short-only.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_TOO_SHORT', 'NO_JUDGEABLE_PROSE'], {}],
   ['no-prose.md', 'da', 'PASS', 'UNKNOWN', ['NO_JUDGEABLE_PROSE'], {}],
   ['unsupported-fr.md', 'fr', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 6 }],
-  ['unsupported-span.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 8 }],
+  ['unsupported-section.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 12 }],
   ['ambiguous.md', 'da', 'PASS', 'UNKNOWN', ['DETECT_AMBIGUOUS'], { DETECT_AMBIGUOUS: 6 }],
   ['ambiguous-old.md', 'da', 'PASS', 'FAIL', ['DETECT_MISMATCH'], { DETECT_MISMATCH: 6 }],
   ['floor-14-words.md', 'en', 'PASS', 'UNKNOWN', ['DETECT_TOO_SHORT'], {}],
   ['private-too-long.md', null, 'FAIL', 'UNKNOWN', ['LANG_INVALID'], { LANG_INVALID: 3 }],
   ['historical-khm1812.md', 'de-x-khm1812', 'PASS', null, [], {}],
   ['historical-de-1812.md', 'de', 'PASS', null, [], {}],
-  ['historical-span.md', 'en', 'PASS', null, [], {}],
+  ['historical-section.md', 'en', 'PASS', null, [], {}],
 ];
 
 describe('golden fixtures (with registry)', () => {
@@ -366,7 +379,7 @@ describe('golden fixtures (with registry)', () => {
 });
 
 test('historical German (1812) never FAILs, declared de or de-x-khm1812', () => {
-  for (const name of ['historical-de-1812.md', 'historical-khm1812.md', 'historical-span.md']) {
+  for (const name of ['historical-de-1812.md', 'historical-khm1812.md', 'historical-section.md']) {
     const f = run('--registry', REGISTRY, '--gate-detection', FX(name)).json.files[0];
     assert.notEqual(f.detection, 'FAIL', name);
     assert.ok(!codes(f).includes('DETECT_MISMATCH'), name);
@@ -431,7 +444,7 @@ describe('exit codes', () => {
     assert.equal(run('--registry', bad, FX('en-pass.md')).code, 2, 'registry subtag over 8 characters');
   });
   test('output shape', () => {
-    const r = run('--registry', REGISTRY, FX('quotes-marked.md'));
+    const r = run('--registry', REGISTRY, FX('section-quotes.md'));
     const f = r.json.files[0];
     assert.deepEqual(Object.keys(r.json), ['files']);
     assert.deepEqual(Object.keys(f).sort(), ['detection', 'findings', 'language', 'path', 'structural']);
@@ -474,7 +487,7 @@ describe('S2 tag well-formedness', () => {
 // ---------------------------------------------------------------------------
 // S3 and S4
 // ---------------------------------------------------------------------------
-describe('S3 private use and S4 inline lang', () => {
+describe('S3 private use and clean Markdown', () => {
   test('registered private use with matching base passes', () => {
     assert.equal(checkText(doc('de-x-khm1812', DE), { registry: REG }).structural, 'PASS');
   });
@@ -486,11 +499,11 @@ describe('S3 private use and S4 inline lang', () => {
     for (const t of ['de-x-a', 'de-x-khm1812', 'de-x-12345678', 'x-abcdefgh']) assert.ok(parseTag(t).ok, t);
     for (const t of ['de-x-grimm1812', 'de-x-123456789', 'x-abcdefghi', 'de-x-ok-toolong99']) assert.ok(!parseTag(t).ok, t);
   });
-  test('a 9-character private-use subtag is LANG_INVALID, inline too', () => {
+  test('a 9-character private-use subtag is LANG_INVALID in language and sections', () => {
     const reg9 = [{ subtag: 'khm1812', meaning: 'm', base: 'de', owner: 'o' }];
     assert.ok(codes(checkText(doc('de-x-grimm1812', DE), { registry: loadRegistry(reg9) })).includes('LANG_INVALID'));
-    const r = checkText(doc('en', `${EN} <span lang="de-x-grimm1812">${DE}</span>`), { registry: REG });
-    assert.ok(codes(r).includes('LANG_ATTR_INVALID'));
+    const r = checkText(doc('en', '## Stage\n\n' + DE).replace('language: en', 'language: en\nsections:\n  Stage: de-x-grimm1812'), { registry: REG });
+    assert.ok(codes(r).includes('SECTIONS_INVALID'));
   });
   test('registry rejects a subtag over 8 characters', () => {
     assert.throws(() => loadRegistry([{ subtag: 'grimm1812', meaning: 'm', base: 'de', owner: 'o' }]), /1–8/);
@@ -503,20 +516,7 @@ describe('S3 private use and S4 inline lang', () => {
     assert.equal(checkText(doc('de-x-khm1812', DE), { registry: REG }).detection, 'PASS');
     assert.equal(checkText(doc('de-x-khm1812', EN), { registry: REG }).detection, 'FAIL');
   });
-  test('inline lang is checked with its line, on span and div', () => {
-    const r = checkText(doc('en', `${EN}\n\n<span lang="deu">${DE}</span>\n\n<div lang="en-x-khm1812">\n${EN}\n</div>`), { registry: REG });
-    const bad = r.findings.filter((f) => f.code === 'LANG_ATTR_INVALID');
-    assert.deepEqual(bad.map((f) => f.line), [7, 9]);
-    assert.equal(r.structural, 'FAIL');
-  });
-  test('lang attribute in single quotes, unquoted, upper case', () => {
-    for (const a of [`lang='de'`, 'lang=de', 'LANG="de"']) {
-      const r = checkText(doc('en', `${EN}\n\n<span ${a}>${DE}</span>`));
-      assert.equal(r.structural, 'PASS', a);
-      assert.equal(r.detection, 'PASS', a);
-    }
-  });
-  test('lang inside code is not markup', () => {
+  test('HTML examples inside code are allowed', () => {
     const r = checkText(doc('en', `${EN}\n\n\`<span lang="deu">x</span>\`\n\n\`\`\`html\n<div lang="12">\n\`\`\``));
     assert.equal(r.structural, 'PASS');
   });
@@ -544,9 +544,9 @@ describe('detection segments', () => {
     const r = checkText(doc('da', `${DA}\n\n\`\`\`\n${DE}`));
     assert.equal(r.detection, 'PASS');
   });
-  test('link URLs and HTML tags are not judged; link text is', () => {
+  test('link URLs are excluded and link text is judged', () => {
     const url = 'https://example.org/der-schleusenwaerter-schrieb-die-zahl-neben-die-angabe-vom-vortag-in-das-buch';
-    const r = checkText(doc('da', `${DA} [her](${url}) <a href="${url}" title="${DE}">link</a> <${url}>`));
+    const r = checkText(doc('da', `${DA} [her](${url}) <${url}>`));
     assert.equal(r.detection, 'PASS');
   });
   test('table prose in any column is judged from the floor', () => {
@@ -563,22 +563,6 @@ describe('detection segments', () => {
     assert.equal(file.detection, 'FAIL');
     assert.deepEqual(codes(file), ['DETECT_MISMATCH']);
   });
-  test('HTML comments are not judged', () => {
-    const r = checkText(doc('da', `${DA}\n\n<!--\n${DE}\n-->`));
-    assert.equal(r.detection, 'PASS');
-  });
-  test('a marked span is removed from its paragraph and judged on its own', () => {
-    const r = checkText(doc('en', `${EN} <span lang="de">${DE}</span> ${EN}`));
-    assert.equal(r.detection, 'PASS', JSON.stringify(r.findings));
-  });
-  test('a div spanning several paragraphs is one marked segment', () => {
-    const r = checkText(doc('en', `${EN}\n\n<div lang="da">\n\n${DA}\n\n${DA}\n\n</div>\n\n${EN}`));
-    assert.equal(r.detection, 'PASS');
-  });
-  test('nested spans: the innermost lang wins', () => {
-    const r = checkText(doc('en', `<div lang="de">\n${DE} <span lang="da">${DA}</span> <span class="x">${DE}</span>\n</div>`));
-    assert.equal(r.detection, 'PASS', JSON.stringify(r.findings));
-  });
   test('an unmarked switch inside a blockquote or list is a mismatch', () => {
     for (const body of [`> ${DE}`, `- ${DE}`, `1. ${DE}`]) {
       const r = checkText(doc('en', `${EN}\n\n${body}`));
@@ -586,10 +570,10 @@ describe('detection segments', () => {
       assert.equal(r.findings.find((f) => f.code === 'DETECT_MISMATCH').line, 7);
     }
   });
-  test('short marked quotation is info, not a mismatch', () => {
-    const r = checkText(doc('en', `${EN} <span lang="da">Godmorgen, sagde hun.</span>`));
+  test('a short foreign saying in its own paragraph stays below the floor', () => {
+    const r = checkText(doc('en', EN + '\n\nGodmorgen, sagde hun.'));
     assert.equal(r.detection, 'PASS');
-    assert.ok(codes(r).includes('DETECT_TOO_SHORT'));
+    assert.ok(finding(r, 'DETECT_TOO_SHORT'));
   });
   test('letter floor: 15 words but under 24 letters is too short', () => {
     const r = checkText(doc('en', 'a b c d e f g h i j k l m n o p'));
@@ -631,15 +615,6 @@ describe('breaker-r1', () => {
   const BR = (n) => FX(join('breaker-r1', n));
   const one = (...args) => { const r = run(...args); return { code: r.code, f: r.json.files[0] }; };
 
-  test('case 1: an unclosed <span> does not swallow later paragraphs', () => {
-    const { code, f } = one('--gate-detection', BR('case1.md'));
-    assert.equal(f.detection, 'FAIL');
-    assert.equal(f.structural, 'FAIL');
-    assert.equal(finding(f, 'LANG_TAG_UNBALANCED').line, 6);
-    assert.equal(finding(f, 'DETECT_MISMATCH').line, 8);
-    assert.equal(finding(f, 'DETECT_UNSUPPORTED').line, 6);
-    assert.equal(code, 1);
-  });
   test('case 2: an English paragraph in a de file is a mismatch even with Grethel and Roth', () => {
     const { code, f } = one('--gate-detection', BR('case2.md'));
     assert.equal(f.detection, 'FAIL');
@@ -657,12 +632,6 @@ describe('breaker-r1', () => {
     const r = checkText(doc('en', `- ${DE}\n  ---`));
     assert.equal(r.detection, 'UNKNOWN');
     assert.ok(codes(r).includes('NO_JUDGEABLE_PROSE'));
-  });
-  test('case 4: a fence marker inside an HTML comment does not open a fence', () => {
-    const { f } = one(BR('case4.md'));
-    assert.ok(!codes(f).includes('NO_JUDGEABLE_PROSE'));
-    assert.equal(f.detection, 'FAIL');
-    assert.equal(finding(f, 'DETECT_MISMATCH').line, 7);
   });
   test('case 5: link URLs, with parentheses and underscores, are never judged', () => {
     const { f } = one(BR('case5.md'));
@@ -720,7 +689,6 @@ describe('breaker-r2', () => {
   };
 
   test('case 1: "> ```" inside an open fence is code and does not close it', () => germanJudged('case1.md', 11));
-  test('case 2: a one-line HTML comment interrupts the paragraph, so "---" is a thematic break', () => germanJudged('case2.md', 7));
   test('case 3: a code span containing "<!--" and a backtick does not open a comment', () => germanJudged('case3.md', 7));
   test('case 4: "x <a + b." is not a tag and does not swallow the next paragraph', () => germanJudged('case4.md', 7));
   test('case 5: an ATX heading ends the list, so the 4-space block after it is indented code', () => {
@@ -732,12 +700,10 @@ describe('breaker-r2', () => {
     }
     assert.ok(codes(judge(noLead(read('case5.md'))).r).includes('NO_JUDGEABLE_PROSE'));
   });
-  test('controls: an unclosed inline "<!--" is literal text; a tag spans lines only within its paragraph', () => {
-    const a = judge(doc('en', `${EN} <!-- note\n\n${DE}`));
-    assert.ok(a.judged.includes(7), 'paragraph after an unclosed inline comment is judged');
-    assert.equal(a.r.detection, 'FAIL');
-    const b = judge(doc('en', `${EN} <span\nlang="de">${DE}</span>`));
-    assert.equal(b.r.detection, 'PASS', JSON.stringify(b.r.findings));
+  test('an unclosed inline comment opener remains literal Markdown', () => {
+    const result = checkText(doc('en', EN + ' <!-- note\n\n' + DE));
+    assert.equal(result.structural, 'PASS');
+    assert.equal(result.detection, 'FAIL');
   });
   test('controls: list content keeps indented text in the item; a lazy line continues a quote paragraph', () => {
     const r = judge(doc('en', `- ${EN}\n\n    ${DE}`));
@@ -788,13 +754,6 @@ describe('breaker-r3', () => {
     assert.deepEqual(lines(r, 'DETECT_TOO_SHORT'), [6]);
     assert.equal(r.detection, 'PASS');
   });
-  test('case 4: consecutive <p> lines are separate segments with their own lines', () => {
-    const { r, judged } = judge('case4.md');
-    assert.deepEqual(judged, [5]);
-    assert.deepEqual(lines(r, 'DETECT_TOO_SHORT'), [4]);
-    assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [5]);
-    assert.equal(r.detection, 'FAIL');
-  });
 });
 
 // ---------------------------------------------------------------------------
@@ -839,23 +798,11 @@ describe('breaker-r5', () => {
   const judge = (n) => { const trace = []; const r = checkText(readFileSync(FX(join('breaker-r5', n)), 'utf8'), { trace }); return { r, judged: trace.map((t) => t.line) }; };
   const lines = (r, code) => r.findings.filter((f) => f.code === code).map((f) => f.line);
 
-  test('case 1: a span tag split across blockquote lines is a lang span; the German text is de', () => {
-    const { r, judged } = judge('case1.md');
-    assert.deepEqual(judged, [5]);
-    assert.ok(!codes(r).includes('DETECT_MISMATCH'));
-    assert.equal(r.detection, 'PASS');
-  });
   test('case 2: image alt text with "[" in inline code is still judged', () => {
     const { r, judged } = judge('case2.md');
     assert.deepEqual(judged, [5, 7]);
     assert.deepEqual(lines(r, 'DETECT_MISMATCH'), [7]);
     assert.equal(r.detection, 'FAIL');
-  });
-  test('case 3: a bare URL in an HTML block is never judged', () => {
-    const { r, judged } = judge('case3.md');
-    assert.deepEqual(judged, []);
-    assert.ok(codes(r).includes('NO_JUDGEABLE_PROSE'));
-    assert.equal(r.detection, 'UNKNOWN');
   });
   test('case 4: "language:" inside a multi-line quoted string is not a key; key line from YAML positions', () => {
     // As written, the pinned yaml parser rejects the fixture: YAML 1.2 requires a quoted scalar's
@@ -880,36 +827,16 @@ describe('breaker-r6', () => {
 
   test('case 1: astral characters in image alt text do not shift later text (UTF-16 throughout)', () => {
     const { r, judged } = judge('case1.md');
-    assert.deepEqual(judged, [7]);
-    assert.deepEqual(pairs(r), [['DETECT_TOO_SHORT', 7]]);
+    assert.deepEqual(judged, [11]);
+    assert.deepEqual(pairs(r), [['DETECT_TOO_SHORT', 13]]);
     assert.equal(r.detection, 'PASS');
   });
-  test('case 1 controls: astral alt in a reference image, and astral text inside the span itself', () => {
-    const span = `<span lang="de">${DE}</span> [ok](https://example.com/${'a/'.repeat(60)}index.html)`;
+  test('case 1 controls: astral alt in a reference image', () => {
     for (const img of [`![${'🎭'.repeat(100)}][r]\n\n[r]: a.png`, `![${'🎭'.repeat(100)}]\n\n[${'🎭'.repeat(100)}]: a.png`, `> ![${'🎭'.repeat(50)}\n> ${'🎭'.repeat(50)}](a.png)`]) {
-      const r = checkText(doc('en', `${img}\n\n${span}`));
+      const r = checkText(doc('en', EN + '\n\n' + img));
       assert.equal(r.detection, 'PASS', img.slice(0, 20));
       assert.ok(!codes(r).includes('DETECT_MISMATCH'));
     }
-    const r = checkText(doc('en', `${'🎭'.repeat(40)} ${span}`));
-    assert.ok(!codes(r).includes('DETECT_MISMATCH'));
-  });
-  test('case 2: a <pre> nested in a <div> HTML block is never judged', () => {
-    const { r, judged } = judge('case2.md');
-    assert.deepEqual(judged, []);
-    assert.deepEqual(pairs(r), [['NO_JUDGEABLE_PROSE', null]]);
-    assert.equal(r.detection, 'UNKNOWN');
-  });
-  test('case 2 controls: nested script, style, textarea, attributes, unclosed; text around them is still prose', () => {
-    for (const [open, close] of [['<script>', '</script>'], ['<style type="text/css">', '</style>'], ['<textarea rows=3>', '</textarea>'], ['<PRE class="x">', '</PRE>'], ['<pre>', '']]) {
-      const r = checkText(doc('de', `<div>\n${open}\n${EN}\n${close}\n</div>`));
-      assert.equal(r.detection, 'UNKNOWN', open);
-      assert.ok(codes(r).includes('NO_JUDGEABLE_PROSE'), open);
-    }
-    const trace = [];
-    const r = checkText(doc('de', `<div>\n${DE}\n<pre>\n${EN}\n</pre>\n${EN}\n</div>`), { trace });
-    assert.deepEqual(trace.map((t) => t.line), [6, 10]); // <div> is line 5; the <pre> content (line 8) is skipped
-    assert.deepEqual(r.findings.filter((f) => f.code === 'DETECT_MISMATCH').map((f) => f.line), [10]);
   });
   test('case 3: inline code inside image alt text is never judged', () => {
     const { r, judged } = judge('case3.md');
@@ -922,9 +849,6 @@ describe('breaker-r6', () => {
       const r = checkText(doc('de', `${DE}\n\n${img}`));
       assert.deepEqual(r.findings.filter((f) => f.code === 'DETECT_MISMATCH').map((f) => f.line), [7], img.slice(0, 20));
     }
-    // HTML inside alt text is not rendered, so a span there is not lang markup.
-    const r = checkText(doc('de', `${DE}\n\n![<span lang="en">${EN}</span>](a.png)`));
-    assert.equal(r.detection, 'FAIL');
   });
   test('case 4: modern Danish with "brod" and "Grethel" in a de file is a mismatch (1812 guard removed)', () => {
     const { r, judged } = judge('case4.md');
@@ -933,7 +857,7 @@ describe('breaker-r6', () => {
     assert.equal(r.detection, 'FAIL');
   });
   test('case 4 regression: every 1812 fixture is PASS or UNKNOWN, never FAIL, with and without the registry', () => {
-    for (const name of ['historical-de-1812.md', 'historical-khm1812.md', 'historical-span.md']) {
+    for (const name of ['historical-de-1812.md', 'historical-khm1812.md', 'historical-section.md']) {
       for (const registry of [REG, []]) {
         const r = checkText(readFileSync(FX(name), 'utf8'), { registry });
         assert.notEqual(r.detection, 'FAIL', name);
@@ -944,28 +868,13 @@ describe('breaker-r6', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Breaker round 7 (fixtures/breaker-r7), referee round 9: HTML is tokenized by the pinned HTML5
-// tokenizer (parse5-sax-parser), and text comes from the parsers' decoded values.
+// Breaker round 7 covers image labels and character references.
 // ---------------------------------------------------------------------------
 describe('breaker-r7', () => {
   const read = (n) => readFileSync(FX(join('breaker-r7', n)), 'utf8');
   const judge = (raw) => { const trace = []; const r = checkText(raw, { trace }); return { r, judged: trace.map((t) => t.line) }; };
   const pairs = (r) => r.findings.map((f) => [f.code, f.line]);
-  const FOURTEEN = 'This short English sentence actually contains fourteen words and therefore stays below the floor';
 
-  test('case 1: a multi-line <div> tag in a blockquote keeps its ">"; its lang is read', () => {
-    const { r, judged } = judge(read('case1.md'));
-    assert.deepEqual(judged, [5]);
-    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 5]]);
-    assert.equal(r.detection, 'FAIL');
-    const bad = checkText(read('case1.md').replace('lang="de"', 'lang="deu"'));
-    assert.deepEqual(bad.findings.filter((f) => f.code === 'LANG_ATTR_INVALID').map((f) => f.line), [5]);
-    assert.equal(bad.structural, 'FAIL');
-  });
-  test('case 1 control: the same div nested two quotes deep, with German inside, passes', () => {
-    const r = checkText(doc('en', `${EN}\n\n> > <div\n> >   lang="de"\n> >     >\n> >   ${DE}\n> > </div>`));
-    assert.equal(r.detection, 'PASS', JSON.stringify(r.findings));
-  });
   test('case 2: inline code in image alt text is excluded even when the alt text holds a link', () => {
     const { r, judged } = judge(read('case2.md'));
     assert.deepEqual(judged, []);
@@ -976,37 +885,11 @@ describe('breaker-r7', () => {
     const r = checkText(doc('de', `${DE}\n\n![${EN} [x](/y)](a.png)`));
     assert.deepEqual(r.findings.filter((f) => f.code === 'DETECT_MISMATCH').map((f) => f.line), [7]);
   });
-  test('case 3: markup and prose after </pre> on the same line are processed', () => {
-    const { r, judged } = judge(read('case3.md'));
-    assert.deepEqual(judged, [5]);
-    assert.deepEqual(pairs(r), [['LANG_ATTR_INVALID', 5], ['DETECT_MISMATCH', 5]]);
-    assert.equal(r.structural, 'FAIL');
-    assert.equal(r.detection, 'FAIL');
-  });
-  test('case 3 controls: after </script> text is prose; inside <pre> it is not', () => {
-    assert.equal(checkText(doc('de', `<script>x = 1</script> ${EN}`)).detection, 'FAIL');
-    assert.equal(checkText(doc('de', `<pre>${EN}</pre>`)).detection, 'UNKNOWN');
-  });
-  test('case 4: "<!--" inside <textarea> (RCDATA) does not start a comment', () => {
-    const { r, judged } = judge(read('case4.md'));
-    assert.deepEqual(judged, [8]);
-    assert.deepEqual(pairs(r), [['LANG_ATTR_INVALID', 7], ['DETECT_MISMATCH', 8]]);
-  });
-  test('case 4 controls: "<!--" in <style> (RAWTEXT) is not a comment; a real comment is still excluded', () => {
-    assert.deepEqual(pairs(checkText(doc('de', `<div>\n<style>a <!-- b</style>\n${EN}\n</div>`))), [['DETECT_MISMATCH', 7]]);
-    assert.equal(checkText(doc('de', `<div>\n<!-- ${EN} -->\n</div>`)).detection, 'UNKNOWN');
-  });
   test('case 5: named entities are decoded before words are counted', () => {
     const { r, judged } = judge(read('case5.md'));
     assert.deepEqual(judged, []);
     assert.deepEqual(pairs(r), [['DETECT_TOO_SHORT', 5], ['NO_JUDGEABLE_PROSE', null]]);
     assert.equal(r.detection, 'UNKNOWN');
-  });
-  test('case 5 controls: entities in an HTML block and in a lang attribute are decoded too', () => {
-    assert.ok(codes(checkText(doc('en', `<div>\n${FOURTEEN} &copy; &sect; 2026.\n</div>`))).includes('DETECT_TOO_SHORT'));
-    const r = checkText(doc('en', `${EN}\n\n<span lang="d&#101;">${DE}</span>`));
-    assert.equal(r.structural, 'PASS');
-    assert.equal(r.detection, 'PASS', JSON.stringify(r.findings));
   });
 });
 
@@ -1018,23 +901,10 @@ describe('breaker-r8', () => {
   const judge = (raw) => { const trace = []; const r = checkText(raw, { trace }); return { r, judged: trace.map((t) => t.line) }; };
   const pairs = (r) => r.findings.map((f) => [f.code, f.line]);
 
-  test('case 1: HTML <code> is code and is never judged', () => {
-    const { r, judged } = judge(read('case1.md'));
-    assert.deepEqual(judged, []);
-    assert.deepEqual(pairs(r), [['NO_JUDGEABLE_PROSE', null]]);
-    assert.equal(r.detection, 'UNKNOWN');
-  });
-  test('case 1 controls: <kbd>, <samp>, <var> and inline <code> are excluded; prose around them is judged', () => {
-    for (const el of ['kbd', 'samp', 'var', 'code']) {
-      assert.equal(checkText(doc('en', `<div><${el}>${DE}</${el}></div>`)).detection, 'UNKNOWN', el);
-      assert.equal(checkText(doc('en', `Run <${el}>${DE}</${el}> now.`)).detection, 'UNKNOWN', el);
-    }
-    assert.equal(checkText(doc('de', `Run <code>x</code> ${EN}`)).detection, 'FAIL');
-  });
   test('case 2: &NewLine; does not move text onto an earlier line', () => {
     const { r, judged } = judge(read('case2.md'));
-    assert.deepEqual(judged, [8]);
-    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 8]]);
+    assert.deepEqual(judged, [6]);
+    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 6]]);
   });
   test('case 2 controls: &#10; and &#x0A; in a paragraph keep the text on its own line', () => {
     assert.deepEqual(pairs(checkText(doc('en', `&#10;\n${DE}`))), [['DETECT_MISMATCH', 6]]);
@@ -1046,25 +916,14 @@ describe('breaker-r8', () => {
     assert.deepEqual(pairs(r), [['DETECT_TOO_SHORT', 5], ['NO_JUDGEABLE_PROSE', null]]);
     assert.equal(r.detection, 'UNKNOWN');
   });
-  test('case 3 controls: intraword <em> and literal underscores do not split; emphasis between words does', () => {
+  test('case 3 controls: emphasis and literal underscores do not split; emphasis between words does', () => {
     const THIRTEEN = 'This short English sentence contains thirteen words and looks completely un%believ%ably simple today.';
-    for (const [open, close] of [['<em>', '</em>'], ['_', '_'], ['**', '**']]) {
+    for (const [open, close] of [['_', '_'], ['**', '**']]) {
       const r = checkText(doc('en', THIRTEEN.replace('%', open).replace('%', close)));
       assert.ok(codes(r).includes('DETECT_TOO_SHORT'), open);
     }
     const r = checkText(doc('en', 'This short English sentence contains *fifteen* words and looks completely un *believ* ably simple today.'));
     assert.ok(!codes(r).includes('DETECT_TOO_SHORT'), JSON.stringify(r.findings));
-  });
-  test('case 4: a span split over HTML blocks of one element still marks its text', () => {
-    const { r } = judge(read('case4.md'));
-    assert.deepEqual(pairs(r), []);
-    assert.equal(r.detection, 'PASS');
-  });
-  test('case 4 controls: a span ends with its containing element, and with its Markdown paragraph', () => {
-    // Closed by </div>: the English after it is the file's language again.
-    assert.equal(checkText(doc('en', `<div><span lang="de">\n${DE}\n</div>\n\n${EN}`)).detection, 'PASS');
-    // Unclosed in a Markdown paragraph: the next paragraph is not swallowed.
-    assert.equal(checkText(doc('en', `Hallo <span lang="de">da.\n\n${EN}`)).detection, 'PASS');
   });
   test('case 5: a variant prefix is met with a region between its subtags', () => {
     const r = checkText(read('case5.md'));
@@ -1095,27 +954,14 @@ describe('breaker-r9', () => {
     assert.equal(parseTag('en-DE-1996').ok, false);
     assert.equal(parseTag('sl-1994-rozaj').ok, false); // the prefix variant must come first
   });
-  test('case 2: an unjudged element stays open across a blank line', () => {
-    const r = checkText(read('case2.md'));
-    assert.deepEqual(pairs(r), [['NO_JUDGEABLE_PROSE', null]]);
-    assert.equal(r.detection, 'UNKNOWN');
-  });
-  test('case 2 controls: skip persists from a paragraph into an HTML block, and prose after the close is judged', () => {
-    for (const el of ['kbd', 'samp', 'var', 'pre']) {
-      assert.equal(checkText(doc('en', `<${el}>\nx\n\n${DE}\n</${el}>`)).detection, 'UNKNOWN', el);
-    }
-    assert.equal(checkText(doc('en', `Run <code>x\n\n<div>\n${DE}\n</div>\n\n</code> done.`)).detection, 'UNKNOWN');
-    assert.equal(checkText(doc('de', `<code>\nx\n\ny\n</code>\n\n${EN}`)).detection, 'FAIL');
-  });
   test('case 3: shortened slots never split a word before intraword markup', () => {
     const r = checkText(read('case3.md'));
     assert.deepEqual(pairs(r), [['DETECT_TOO_SHORT', 5], ['NO_JUDGEABLE_PROSE', null]]);
     assert.match(r.findings[0].message, /: 8 words/);
     assert.equal(r.detection, 'UNKNOWN');
   });
-  test('case 3 controls: entities before joining tags, intraword links and escapes stay one word', () => {
+  test('case 3 controls: entities, intraword links and escapes stay one word', () => {
     const words = (body) => Number(checkText(doc('de', body)).findings[0].message.match(/(\d+) words/)[1]);
-    assert.equal(words('<em>Stra&szlig;en</em>verkehr und <b>F&uuml;r</b>sorge'), 3);
     assert.equal(words('[Stra&szlig;en](https://x.example)verkehr und [F&uuml;r][r]sorge\n\n[r]: https://y.example'), 3);
     assert.equal(words('*Stra\\_ssen*verkehr und \\*Sterne*sicht'), 3);
     assert.equal(words('*Stra&szlig;en* verkehr und [F&uuml;r](https://x.example) sorge'), 5);
@@ -1123,61 +969,13 @@ describe('breaker-r9', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Breaker round 10 (fixtures/breaker-r10), referee round 12: HTML state is document-wide (one
-// context holds the tokenizer mode, skip state, element stack and paragraph identity), joins are
-// explicit, and an unexpected exception still yields JSON.
+// Breaker round 10 covers structured error reporting.
 // ---------------------------------------------------------------------------
 describe('breaker-r10', () => {
   const BR = (n) => FX(join('breaker-r10', n));
-  const read = (n) => readFileSync(BR(n), 'utf8');
-  const judge = (raw) => { const trace = []; const r = checkText(raw, { trace }); return { r, trace }; };
   const pairs = (r) => r.findings.map((f) => [f.code, f.line]);
   const sink = () => { let s = ''; return { write: (x) => { s += x; }, get text() { return s; } }; };
 
-  test('case 1: a raw-text element resumes its tokenizer mode across blank-line HTML blocks and never nests', () => {
-    const { r } = judge(read('case1.md'));
-    assert.deepEqual(pairs(r), [['LANG_ATTR_INVALID', 15], ['DETECT_MISMATCH', 15]]);
-    assert.equal(r.structural, 'FAIL');
-    assert.equal(r.detection, 'FAIL');
-    assert.equal(run(BR('case1.md')).code, 1);
-  });
-  test('case 1 controls: script, style, title and xmp do not nest; inline <textarea> in a paragraph does not either', () => {
-    for (const el of ['script', 'style', 'title', 'xmp', 'textarea']) {
-      const r = checkText(doc('de', `<div>\n<${el}>\nx\n\n<div>a <${el}> b</div>\n</${el}>\n</div>\n\n${EN}`));
-      assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 13]], el);
-    }
-    // Inside the raw-text element, a lang span is text, not markup.
-    assert.equal(checkText(doc('de', `<form>\n<textarea>\n\n<span lang="999">x</span>\n</textarea>\n</form>\n\n${DE}`)).structural, 'PASS');
-    assert.deepEqual(pairs(checkText(doc('de', `Type <textarea>a <textarea> b</textarea> then ${EN}`))), [['DETECT_MISMATCH', 5]]);
-    // pre still nests (it is not raw text).
-    assert.equal(checkText(doc('de', `<pre>\n<pre>x</pre>\n${EN}\n</pre>`)).detection, 'UNKNOWN');
-  });
-  test('case 2: whitespace after a joining tag breaks the join', () => {
-    const { r, trace } = judge(read('case2.md'));
-    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 7]]);
-    assert.deepEqual(trace.map((t) => [t.line, t.words]), [[5, 17], [7, 15]]);
-  });
-  test('case 2 controls: a join holds only across the tag; any whitespace on either side breaks it', () => {
-    const words = (body) => Number(checkText(doc('de', body)).findings[0].message.match(/(\d+) words/)[1]);
-    assert.equal(words('un<em>believ</em>ably und so'), 3);
-    assert.equal(words('eins <em>zwei</em>\ndrei'), 3);
-    assert.equal(words('eins<em>\nzwei</em>drei'), 2);
-    assert.equal(words('<div>\neins <b>zwei</b>\ndrei\n</div>'), 3);
-    assert.equal(words('<div>\neins<b>zwei</b>drei\n</div>'), 1);
-  });
-  test('case 3: one <p> split across blank-line HTML blocks is one segment', () => {
-    const { r, trace } = judge(read('case3.md'));
-    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 8]]);
-    assert.deepEqual(trace.map((t) => [t.line, t.words]), [[5, 17], [8, 23]]);
-  });
-  test('case 3 controls: block-level tags and Markdown blocks still end the paragraph', () => {
-    const half = 'This English half has exactly ten words in it, see.';
-    // Two <p> elements in separate HTML blocks: two short segments.
-    assert.deepEqual(pairs(checkText(doc('de', `<p>${half}</p>\n\n<p>${half}</p>`))), [['DETECT_TOO_SHORT', 5], ['DETECT_TOO_SHORT', 7], ['NO_JUDGEABLE_PROSE', null]]);
-    // A Markdown paragraph between two pieces of HTML ends the first paragraph.
-    const r = checkText(doc('de', `<p>\n${half}\n\n${DE}\n\n<em>${half}</em>\n</p>`));
-    assert.deepEqual(pairs(r), [['DETECT_TOO_SHORT', 6], ['DETECT_TOO_SHORT', 10]]);
-  });
   test('case 4: a circular YAML alias in language: is LANG_INVALID with JSON output and exit 1', () => {
     const cli = run(BR('case4.md'));
     assert.equal(cli.code, 1);
@@ -1188,8 +986,8 @@ describe('breaker-r10', () => {
   });
   test('last-resort guard: an unexpected exception yields that file\'s record with INTERNAL_ERROR and exit 1', () => {
     const out = sink(), err = sink();
-    const boom = (raw, opts) => { if (raw.includes('Dieser')) throw new TypeError('boom'); return checkText(raw, opts); };
-    const code = main([BR('case2.md'), FX('en-pass.md')], { stdout: out, stderr: err, check: boom });
+    const boom = (raw, opts) => { if (raw.includes('language: de')) throw new TypeError('boom'); return checkText(raw, opts); };
+    const code = main([FX('de-pass.md'), FX('en-pass.md')], { stdout: out, stderr: err, check: boom });
     assert.equal(code, 1);
     const files = JSON.parse(out.text).files;
     assert.equal(files.length, 2);
@@ -1199,73 +997,13 @@ describe('breaker-r10', () => {
     assert.match(files[0].findings[0].message, /TypeError: boom/);
     assert.equal(files[1].structural, 'PASS');
     // An unreadable file still wins with exit 2.
-    assert.equal(main([BR('case2.md'), FX('does-not-exist.md')], { stdout: sink(), stderr: sink(), check: boom }), 2);
+    assert.equal(main([FX('de-pass.md'), FX('does-not-exist.md')], { stdout: sink(), stderr: sink(), check: boom }), 2);
   });
 });
 
 // ---------------------------------------------------------------------------
-// Breaker round 11 (fixtures/breaker-r11), referee round 13: one document-wide element stack.
-// Every start and end tag updates it the same way, in an HTML block or inline; an end tag pops
-// only up to its own matching open element; a stray end tag is ignored (HTML5).
-// ---------------------------------------------------------------------------
-describe('breaker-r11', () => {
-  const BR = (n) => FX(join('breaker-r11', n));
-  const pairs = (r) => r.findings.map((f) => [f.code, f.line]);
-
-  test('case 1: an inline <ins><blockquote> is on the stack, so its HTML-block </blockquote> does not unwind <div lang>', () => {
-    const r = checkText(readFileSync(BR('case1.md'), 'utf8'));
-    assert.deepEqual(pairs(r), []);
-    assert.equal(r.structural, 'PASS');
-    assert.equal(r.detection, 'PASS');
-    const cli = run('--gate-detection', BR('case1.md'));
-    assert.equal(cli.code, 0);
-    assert.deepEqual(cli.json.files[0].findings, []);
-  });
-  test('case 2: unmarked English after the inner </blockquote></ins> is still inside <div lang="de">', () => {
-    const r = checkText(readFileSync(BR('case2.md'), 'utf8'));
-    assert.deepEqual(pairs(r), [['DETECT_MISMATCH', 6]]);
-    assert.equal(r.detection, 'FAIL');
-    const cli = run('--gate-detection', BR('case2.md'));
-    assert.equal(cli.code, 1);
-    assert.deepEqual(pairs(cli.json.files[0]), [['DETECT_MISMATCH', 6]]);
-  });
-  test('controls: inline and HTML-block tags update the stack the same way', () => {
-    // The same open tags as an HTML block and inline in a paragraph give the same result.
-    // (A second, distinct German text: franc's margin drops on one text repeated twice.)
-    const DE2 = 'Dies ist ein zweiter deutscher Absatz mit weit mehr als fünfzehn Wörtern, der ebenfalls vollständig auf Deutsch im selben Abschnitt steht.';
-    const asBlock = `<blockquote>\n<div lang="de">\n\n<blockquote>\n\n${DE}\n\n</blockquote>\n\n${DE2}\n\n</div>\n</blockquote>\n\n${EN}`;
-    const inline = `<blockquote>\n<div lang="de">\n\n<ins><blockquote>\n${DE}\n\n</blockquote></ins>\n\n${DE2}\n\n</div>\n</blockquote>\n\n${EN}`;
-    assert.deepEqual(pairs(checkText(doc('en', asBlock))), []);
-    assert.deepEqual(pairs(checkText(doc('en', inline))), []);
-    // A matched end tag pops its own element only: text after </div> is the file's language again.
-    assert.deepEqual(pairs(checkText(doc('en', `<div lang="de">\n\n<ins><blockquote>\n${DE}\n\n</blockquote></ins>\n\n</div>\n\n${EN}`))), []);
-    // An end tag closes the elements still open inside its element.
-    assert.deepEqual(pairs(checkText(doc('en', `<div lang="de">\n<blockquote>\n\n${DE}\n\n</div>\n\n${EN}`))), []);
-  });
-  test('controls: a stray end tag is ignored and never unwinds past other elements', () => {
-    // Stray </blockquote> as an HTML block inside <div lang="de">.
-    assert.deepEqual(pairs(checkText(doc('en', `<div lang="de">\n\n</blockquote>\n\n${DE}\n\n</div>`))), []);
-    assert.deepEqual(pairs(checkText(doc('en', `<div lang="de">\n\n</blockquote>\n\n${EN}\n\n</div>`))), [['DETECT_MISMATCH', 5]]);
-    // Stray inline </section> and </ins> in a paragraph inside <div lang="de"> (no such element is open).
-    assert.deepEqual(pairs(checkText(doc('en', `<blockquote>\n<div lang="de">\n\nkurz </ins></section> hier\n\n${EN}\n\n</div>\n</blockquote>`))), [['DETECT_MISMATCH', 6]]);
-    // But an inline end tag whose element is open does close it, and the elements inside it (HTML5):
-    // the English after it is outside <div lang="de">.
-    const closed = checkText(doc('en', `<blockquote>\n<div lang="de">\n\nkurz </blockquote> hier\n\n${EN}\n\n</div>`));
-    assert.equal(closed.detection, 'PASS');
-    assert.ok(!codes(closed).includes('DETECT_MISMATCH'));
-    // A stray end tag of a different name never closes an open <span lang>.
-    assert.deepEqual(pairs(checkText(doc('en', `<span lang="de">${DE.slice(0, 60)} </em></div> ${DE.slice(60)}</span>`))), [['LANG_TAG_UNBALANCED', 5]]);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Breaker round 12 (fixtures/breaker-r12), referee round 14: three rules.
-//   1. Every block-level tag starts a new paragraph segment wherever it appears.
-//   2. Every character inside markup (tags, comments, link destinations, newlines in them) is a join.
-//   3. Only whitespace in the rendered text separates words.
-// ---------------------------------------------------------------------------
+// Markdown joins across link destinations and titles, including newlines.
 describe('breaker-r12', () => {
-  const BR = (n) => FX(join('breaker-r12', n));
   // Word counts of the judged segments, in order: from the trace when the engine ran, else from
   // the DETECT_TOO_SHORT finding.
   const wordCounts = (text) => {
@@ -1278,82 +1016,23 @@ describe('breaker-r12', () => {
     return counts.sort((a, b) => a[0] - b[0]).map((c) => c[1]);
   };
   const S14 = (mark) => `Through these fourteen clear English words we explain something un${mark}believably important right here today.`;
-  const EIGHT_A = 'Through these eight words we explain the question.';
-  const EIGHT_B = 'Without those eight words they would finish nothing.';
-  const expectUnknown = (file, lines) => {
-    const r = checkText(readFileSync(BR(file), 'utf8'));
-    assert.equal(r.detection, 'UNKNOWN');
-    assert.deepEqual(r.findings.map((f) => [f.code, f.line]), [...lines.map((l) => ['DETECT_TOO_SHORT', l]), ['NO_JUDGEABLE_PROSE', null]]);
-    const cli = run('--gate-detection', BR(file));
-    assert.equal(cli.code, 2);
-    assert.equal(cli.json.files[0].detection, 'UNKNOWN');
-  };
-
-  test('case 1: a mid-line </p><p> splits the Markdown paragraph into two 8-word segments', () => {
-    expectUnknown('case1.md', [5, 6]);
-    assert.deepEqual(wordCounts(readFileSync(BR('case1.md'), 'utf8')), [8, 8]);
-  });
-  test('case 2: a newline inside an intraword <a …> is a join, so 14 words', () => {
-    expectUnknown('case2.md', [5]);
-    assert.deepEqual(wordCounts(readFileSync(BR('case2.md'), 'utf8')), [14]);
-  });
-  test('case 3: an intraword comment is a join, so 14 words', () => {
-    expectUnknown('case3.md', [5]);
-    assert.deepEqual(wordCounts(readFileSync(BR('case3.md'), 'utf8')), [14]);
-  });
-
-  test('controls rule 1: every block-level tag splits, inline or in a block; a joining tag does not', () => {
-    for (const tag of ['</p><p>', '<hr>', '<div>', '</div>', '<br><li>', '<h2>', '<blockquote>', '<table>']) {
-      assert.deepEqual(wordCounts(doc('en', `${EIGHT_A} ${tag} ${EIGHT_B}`)), [8, 8], tag);
-      assert.deepEqual(wordCounts(doc('en', `${EIGHT_A}${tag}\n${EIGHT_B}`)), [8, 8], tag);
-    }
-    // The same inside an HTML block.
-    assert.deepEqual(wordCounts(doc('en', `<p>${EIGHT_A}</p><p>${EIGHT_B}</p>`)), [8, 8]);
-    assert.deepEqual(wordCounts(doc('en', `<div>${EIGHT_A}<hr>${EIGHT_B}</div>`)), [8, 8]);
-    // Inline formatting and other phrasing tags never split the paragraph: one 16-word segment.
-    for (const tag of ['<em>', '</em>', '<span>', '<a href="x">', '<br>', '<img src="x">']) {
-      assert.deepEqual(wordCounts(doc('en', `${EIGHT_A} ${tag} ${EIGHT_B}`)), [16], tag);
-    }
-    // Two long halves split by a block tag are each judged.
-    const r = checkText(doc('en', `${EN}</p><p>${EN.replace('keeper', 'warden')}`));
-    assert.equal(r.detection, 'PASS');
-    assert.deepEqual(r.findings, []);
-  });
   test('controls rule 2: every character inside markup is a join, newlines included', () => {
-    // Tags, newline anywhere inside, in a paragraph and in an HTML block.
-    // (Never a line that starts with ">": that opens a blockquote, which interrupts the paragraph.)
-    assert.deepEqual(wordCounts(doc('en', S14('<a\nhref="https://example.com"\ntitle="t">').replace('believ', 'believ</a>'))), [14]);
-    assert.deepEqual(wordCounts(doc('en', S14('<em\nclass="x">').replace('believ', 'believ</em>'))), [14]);
-    assert.deepEqual(wordCounts(doc('en', `<p>${S14('<a\nhref="x"\n>').replace('believ', 'believ</a>')}</p>`)), [14]);
-    assert.deepEqual(wordCounts(doc('en', `> ${S14('<a\n> href="x">').replace('believ', 'believ</a>')}`)), [14]);
     // Markdown link destination and title, with a newline inside them.
     assert.deepEqual(wordCounts(doc('en', S14('[').replace('believ', 'believ](\nhttps://example.com)'))), [14]);
     assert.deepEqual(wordCounts(doc('en', S14('[').replace('believ', 'believ](https://example.com "a\ntitle")'))), [14]);
-    // Comments, inline (one line or several), in an HTML block, and processing instructions.
-    assert.deepEqual(wordCounts(doc('en', S14('<!--\nnote\n-->'))), [14]);
-    assert.deepEqual(wordCounts(doc('en', `<p>${S14('<!-- note -->')}</p>`)), [14]);
-    assert.deepEqual(wordCounts(doc('en', `<div>\n${S14('<!--\nnote\n-->')}\n</div>`)), [14]);
-    assert.deepEqual(wordCounts(doc('en', S14('<?pi x?>'))), [14]);
   });
   test('controls rule 3: whitespace in the rendered text still separates words', () => {
     // The 15-word floor is met when the rendered text has whitespace around the markup.
-    // (Never a line that starts with "<!--": that opens an HTML block, which interrupts the paragraph.)
-    for (const j of [' <!-- note --> ', ' <a\nhref="x">', '<!-- note -->\n', '<!-- note --> ', ' <em>']) {
-      assert.deepEqual(wordCounts(doc('en', S14(j))), [15], JSON.stringify(j));
-    }
     assert.deepEqual(wordCounts(doc('en', S14(' [').replace('believ', 'believ](\nhttps://example.com)'))), [15]);
     // A soft line break in the text itself is whitespace.
     assert.deepEqual(wordCounts(doc('en', S14('\n'))), [15]);
-    // A non-joining tag (a line break, an image) is a word break, even with a newline inside it.
-    assert.deepEqual(wordCounts(doc('en', S14('<br\nclass="x">'))), [15]);
-    assert.deepEqual(wordCounts(doc('en', S14('<img\nsrc="x">'))), [15]);
     // The 14-word fixtures at the floor (no markup) are unchanged.
     assert.deepEqual(wordCounts(readFileSync(FX('floor-14-words.md'), 'utf8')), [14]);
     assert.deepEqual(wordCounts(readFileSync(FX('floor-15-words.md'), 'utf8')), [15]);
   });
 });
 
-describe('German acceptance round 13', () => {
+describe('CLI reports, inheritance and exemptions', () => {
   const fixture = (name) => FX(join('german-round-13', name));
   const result = (raw, options = {}) => checkText(raw, { path: 'example.md', details: true, ...options });
 
@@ -1485,11 +1164,12 @@ describe('German acceptance round 13', () => {
     ].join('\n\n') + originalEstate));
 
     const { code, json } = run('--json', '--gate-detection', join(dir, 'play.md'));
-    assert.equal(code, 0);
+    assert.equal(code, 1);
     assert.deepEqual(json.files.map(({ path }) => path), [join(dir, 'element.md'), join(dir, 'play.md')]);
     const [element, play] = json.files;
     assert.equal(element.structural, 'PASS');
-    assert.equal(play.structural, 'PASS');
+    assert.equal(play.structural, 'FAIL');
+    assert.ok(finding(play, 'BODY_HTML'));
     assert.equal(finding(element, 'LINK_NOT_CHECKED').target, 'elsewhere.md');
     const skipped = play.findings.filter(({ code }) => code === 'LINK_NOT_CHECKED');
     assert.equal(skipped.length, 7);
@@ -1511,14 +1191,6 @@ describe('German acceptance round 13', () => {
     for (const tag of ['zh-cmn-Hans-CN', 'de-Latn-CH-1901', 'es-419', 'qaa-Qaaa-QM']) assert.equal(parseTag(tag).ok, true, tag);
   });
 
-  test('unclosed, stray and misnested span or div tags fail structurally', () => {
-    for (const body of ['<div lang="de">kurz', '</span>', '<div><span lang="de">kurz</div></span>']) {
-      const r = result(doc('de', body));
-      assert.equal(r.structural, 'FAIL');
-      assert.ok(codes(r).includes('LANG_TAG_UNBALANCED'));
-    }
-    assert.equal(result(doc('de', '<div lang="de"><span lang="en">' + EN + '</span></div>')).structural, 'PASS');
-  });
 
   test('exact exemptions retain their reason and report unused ranges', () => {
     const raw = doc('de', EN);

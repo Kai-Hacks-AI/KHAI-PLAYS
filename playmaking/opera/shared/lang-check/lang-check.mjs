@@ -22,7 +22,6 @@ export const MARGIN = 0.1;
 export const MIN_WORDS = 15;
 export const MIN_LETTERS = 24;
 const LONG_PARAGRAPH_WORDS = 30;
-const LONG_MARKED_PASSAGE_WORDS = 45;
 const TARGET_PART_WORDS = 20;
 export const SUPPORTED = { en: 'eng', de: 'deu', da: 'dan' };
 const FROM_FRANC = { eng: 'en', deu: 'de', dan: 'da' };
@@ -219,15 +218,92 @@ function readFrontMatter(lines) {
   return { found: false, unclosed: true, end: -1 };
 }
 
+// Level-two sections from the Playwright object and Sourcebook references.
+const ARCHITECTURE_HEADINGS = new Set([
+  'Estate', 'Name', 'Arc', 'Company', 'Triggers', 'Stakes',
+  'Taxonomy', 'Owner', 'Projection', 'Action', 'Shadow', 'Tell',
+  'Place', 'Load Bearing', 'Apparent', 'Yearbook', 'Shown', 'Holds', 'Offers', 'Withheld',
+  'Cue', 'Aim', 'Stage', 'Tension', 'Direction', 'Orders', 'Implementation', 'Targets',
+  'Tenor', 'Undertow', 'Nerve', 'Echo', 'Has', 'Obligations', 'Loses', 'Drives',
+  'Initiated by', 'Lever', 'Effect', 'Line of Work', 'Origin', 'Restrictions',
+  'Encoding', 'Metadata and declared dependencies',
+]);
+const TITLE_PLACEHOLDER = /^(?:tbd|todo|tba|n\/?a|placeholder|untitled|pending|coming soon|to be (?:added|announced|determined|translated)|(?:insert|enter|add) (?:a |the )?(?:alternative )?title(?: here)?|title here)$/iu;
+
+function languageMetadata(doc, { isWork, language, fileLine, headings, registry, add, offset }) {
+  const titles = [];
+  const sections = new Map();
+  for (const field of ['titles', 'sections']) {
+    const pair = doc?.contents.items.find(({ key }) => YAML.isScalar(key) && key.value === field);
+    if (!pair) continue;
+    const code = field === 'titles' ? 'TITLES_INVALID' : 'SECTIONS_INVALID';
+    const line = fileLine(pair.key.range[0]);
+    if (field === 'titles' && !isWork) {
+      add(code, line, 'titles: is only allowed on Plays and Patterns');
+      continue;
+    }
+    const resolveAlias = (node) => YAML.isAlias(node) ? node.resolve(doc) : node;
+    const map = resolveAlias(pair.value);
+    if (!YAML.isMap(map) || (field === 'sections' && !map.items.length)) {
+      add(code, line, field === 'titles' ? 'titles: must be a mapping' : 'sections: must be a non-empty mapping');
+      continue;
+    }
+    const titleTags = new Set();
+    for (const { key, value } of map.items) {
+      const keyLine = key?.range ? fileLine(key.range[0]) : line;
+      const valueLine = value?.range ? fileLine(value.range[0]) : keyLine;
+      const keyText = resolveAlias(key)?.value;
+      const valueText = resolveAlias(value)?.value;
+      const isTitle = field === 'titles';
+      const tag = isTitle ? keyText : valueText;
+      const tagLine = isTitle ? keyLine : valueLine;
+      const checked = checkTag(tag, registry, code);
+      if (!checked.ok) add(code, tagLine, checked.message);
+      let validEntry = true;
+      if (isTitle) {
+        const title = typeof valueText === 'string' ? valueText.trim() : '';
+        const plain = title.replace(/^[\p{P}\p{S}\s]+|[\p{P}\p{S}\s]+$/gu, '');
+        if (!/[\p{L}\p{N}]/u.test(title) || TITLE_PLACEHOLDER.test(plain)) {
+          add(code, valueLine, 'each alternative title must be a non-empty title string');
+          validEntry = false;
+        }
+      } else if (!ARCHITECTURE_HEADINGS.has(keyText) || !headings.has(keyText)) {
+        add(code, keyLine, 'sections: each key must name a level-two architecture heading present in the body');
+        validEntry = false;
+      }
+      if (!checked.ok) {
+        // An invalid override supplies no language for the section's prose.
+        if (!isTitle && validEntry) sections.set(keyText, { tag });
+        continue;
+      }
+      const lower = tag.toLowerCase();
+      if (lower === language?.toLowerCase()) {
+        add(code, tagLine, field + ': ' + tag + ' repeats the file language');
+        continue;
+      }
+      if (isTitle && titleTags.has(lower)) {
+        add(code, tagLine, 'titles: duplicate language tag ' + tag);
+        continue;
+      }
+      if (isTitle) titleTags.add(lower);
+      if (!validEntry) continue;
+      if (isTitle) {
+        titles.push({
+          kind: 'alternative title', tag, expected: checked.expected, text: valueText,
+          line: valueLine, section: 'Name', range: value.range.slice(0, 2).map((pos) => offset + pos),
+        });
+      } else {
+        sections.set(keyText, { tag, expected: checked.expected });
+      }
+    }
+  }
+  return { titles, sections };
+}
+
 // ---------------------------------------------------------------------------
 // Markdown → judgeable segments
 // ---------------------------------------------------------------------------
-// Block and inline structure come from a vetted CommonMark + GFM parser (mdast-util-from-markdown
-// with micromark-extension-gfm), and HTML from a vetted HTML5 tokenizer (parse5-sax-parser on
-// parse5, which switches to RCDATA and RAWTEXT as the HTML5 tree builder does). All are pinned in
-// package.json and report UTF-16 source offsets. Text is always taken from their decoded values
-// (entities and escapes resolved); this file only decides, per node or token, what is judged, and
-// maps values back onto source lines through the parsers' offsets.
+// CommonMark + GFM nodes provide decoded text and UTF-16 source offsets.
 
 // mdast flattens an image's alt text to a string. This keeps the label's inline nodes, with their
 // source positions, as data.altChildren; otherwise it is mdast-util-from-markdown's own exit.label.
@@ -257,27 +333,16 @@ const RAW_TEXT = {
   noembed: TokenizerMode.RAWTEXT, noframes: TokenizerMode.RAWTEXT, noscript: TokenizerMode.RAWTEXT,
 };
 
-/**
- * The document-wide HTML context. Markdown hands HTML over in pieces (HTML blocks split by blank
- * lines, inline tags inside paragraphs), but one HTML document runs through all of them, so this
- * state is never per block:
- *   raw   the raw-text element whose content the tokenizer is in (its mode resumes in the next piece)
- *   skip  the unjudged element we are inside, {name, depth}
- *   stack the open <span>/<div> and block containers (with the segment each one marks)
- *   para  the rendered paragraph we are in; every HTML block-level tag and every Markdown block
- *         boundary starts a new one. Paragraph segments are keyed by it, never by the mdast block.
- */
-const htmlContext = () => ({ raw: null, skip: null, stack: [], para: 0 });
-
+// Raw HTML is rejected. Tokenization is used only to report skipped HTML links.
 /**
  * Tokenize one piece of HTML with the pinned HTML5 tokenizer, starting in the tokenizer mode the
- * document is in (ctx.raw) and leaving ctx.raw as the piece ends. Tokens carry offsets [s, e) into `html`.
+ * document is in (ctx.raw) and leaving ctx.raw as the piece ends.
  */
 function htmlTokens(html, ctx) {
   const out = [];
   const p = new SAXParser({ sourceCodeLocationInfo: true });
-  for (const type of ['startTag', 'endTag', 'text', 'comment', 'doctype']) {
-    p.on(type, (t) => out.push({ type, name: t.tagName, attrs: t.attrs, selfClosing: t.selfClosing, text: t.text, s: t.sourceCodeLocation.startOffset, e: t.sourceCodeLocation.endOffset }));
+  for (const type of ['startTag', 'endTag']) {
+    p.on(type, (t) => out.push({ type, name: t.tagName, attrs: t.attrs, start: t.sourceCodeLocation.startOffset }));
   }
   if (ctx.raw) { p.tokenizer.state = RAW_TEXT[ctx.raw]; p.tokenizer.lastStartTagName = ctx.raw; }
   p.tokenizer.write(html, true); // the whole string is the last chunk: tokenized synchronously to EOF
@@ -288,34 +353,18 @@ function htmlTokens(html, ctx) {
   return out;
 }
 
-// Each of these tags ends the rendered paragraph, in an HTML block or inline (see the segment walk).
-const BLOCK_TAGS = new Set(('address article aside base basefont blockquote body caption center col colgroup dd details dialog dir div dl dt '
-  + 'fieldset figcaption figure footer form frame frameset h1 h2 h3 h4 h5 h6 head header hr html iframe legend li link main menu '
-  + 'menuitem nav noframes ol optgroup option p param pre search section summary table tbody td tfoot th thead title tr track ul').split(' '));
-// Elements whose content is never judged (any tags inside them are ignored too): every raw-text
-// element (textarea, title, script, style, xmp, …), preformatted blocks, and the HTML code elements
-// (code, kbd, samp, var), block or inline.
-const UNJUDGED_ELEMENTS = new Set(['pre', 'code', 'kbd', 'samp', 'var', ...Object.keys(RAW_TEXT)]);
-// Void elements never contain anything, so they never contain a <span>.
-const VOID_TAGS = new Set('area base basefont bgsound br col embed frame hr img input keygen link meta param source track wbr'.split(' '));
 // A character reference that decodes to a line feed (&NewLine;, &#10;, &#x0A;) would add a line the
 // source does not have. It is swapped, before parsing, for a reference of the same length that
 // decodes to a space, so offsets and lines stay the file's own and no text moves to another line.
 const NEWLINE_REF = /&(?:NewLine;|#0*10;|#[xX]0*[aA];)/g;
 const asSpaceRef = (m) => (m[1] === '#' ? `&#${'0'.repeat(m.length - 5)}32;` : '&#x00020;');
-// Inline formatting tags: text on both sides of one is a single run ("un<em>believ</em>ably").
-const JOINING_TAGS = new Set('a abbr b bdi bdo cite data del dfn em i ins mark q s small span strong sub sup time u wbr'.split(' '));
-// A position that renders nothing and is no word break (an emphasis marker, an inline tag).
+// A position that renders nothing and is no word break (an emphasis marker or link delimiter).
 const JOIN = '\u0000';
 // Bare URLs that GFM does not autolink (other schemes) are still never judged.
-const BARE_URL = /\b(?:[A-Za-z][A-Za-z0-9+.-]*:\/\/|www\.)[^\s<>()"'`\u0000]+/g; // a tag (JOIN) ends it
+const BARE_URL = /\b(?:[A-Za-z][A-Za-z0-9+.-]*:\/\/|www\.)[^\s<>()"'`\u0000]+/g;
 
-/**
- * Parse the body and lay out what may be judged. Returns the text with everything that is never
- * judged blanked (offsets and newlines kept), and, in document order, every block whose tags are
- * walked: {id, from, to, text (its text is prose), html (an HTML block), tags[]}.
- */
-function layout(text, bodyFrom, ctx) {
+// Lay out judgeable Markdown while retaining original character offsets.
+function layout(text, bodyFrom) {
   // The front matter is blanked, not cut, so the parser's offsets and lines are the file's own.
   const source = text.slice(0, bodyFrom).replace(/[^\n]/g, ' ') + text.slice(bodyFrom).replace(NEWLINE_REF, asSpaceRef);
   const tree = parseMarkdown(source);
@@ -325,39 +374,17 @@ function layout(text, bodyFrom, ctx) {
   for (let k = 0; k < source.length; k++) if (source[k] === '\n') chars[k] = '\n';
   const span = (n) => [n.position.start.offset, n.position.end.offset];
   const blocks = [];
+  const headings = new Set();
+  const htmlLines = new Set();
   let section = null;
-  const headingText = (node) => node.value ?? node.alt ?? (node.children ?? []).map(headingText).join('');
-  const open = (node, isText, html = false) => { const [from, to] = span(node); const b = { id: blocks.length, from, to, text: isText, html, section, tags: [] }; blocks.push(b); return b; };
-  // A Markdown block boundary: the rendered paragraph changes here (see htmlContext's para).
-  const boundary = () => blocks.push({ boundary: true });
-  // Markup renders nothing, so every character in source [at, end) is a JOIN, newlines and container
-  // markers included: only whitespace in the rendered text separates words (referee round 14).
+  let architectureSection = null;
+  const open = (node) => {
+    const [from, to] = span(node);
+    const block = { from, to, section, architectureSection };
+    blocks.push(block);
+    return block;
+  };
   const joinAll = (at, end) => { for (let k = at; k < end; k++) chars[k] = JOIN; };
-  // A walked tag. Its own source renders nothing: an inline formatting tag joins the text on both
-  // sides (JOIN, every character of it), any other tag is a word break (a space). Joins are explicit
-  // in the masked text.
-  const tagOf = (t, at, end) => {
-    if (JOINING_TAGS.has(t.name)) joinAll(at, end);
-    return {
-      at, end, closing: t.type === 'endTag', name: t.name, selfClose: !!t.selfClosing,
-      lang: t.type === 'startTag' ? t.attrs.find((a) => a.name === 'lang')?.value : undefined, // decoded by the tokenizer
-    };
-  };
-  // The unjudged element (code, pre, …) we are inside lives in the document-wide context (ctx.skip):
-  // it persists over blank lines and from HTML blocks into paragraphs and back, until the element
-  // closes. skipTag(t) updates it for a start or end tag and says whether the tag is markup to walk
-  // (false: it is inside the unjudged element's content). Raw-text elements never nest: inside
-  // one, the tokenizer (resumed in its mode by ctx.raw) only ever reports its own end tag.
-  const skipTag = (t) => {
-    const skip = ctx.skip;
-    if (skip) {
-      if (t.name !== skip.name) return false;
-      if (t.type === 'startTag') { if (RAW_TEXT[skip.name] === undefined) skip.depth++; return false; }
-      if (--skip.depth > 0) return false;
-      ctx.skip = null;
-    } else if (t.type === 'startTag' && UNJUDGED_ELEMENTS.has(t.name)) ctx.skip = { name: t.name, depth: 1 }; // HTML5 ignores a "/>" here
-    return true;
-  };
 
   // The lines [start, end) of `str` between offsets from and to.
   const lineSlots = (str, from, to) => {
@@ -376,7 +403,7 @@ function layout(text, bodyFrom, ctx) {
   // is one ("Stra&szlig;en*verkehr" stays one word). Joins are explicit, not left to padding.
   let entityValue;
   const entityDecoder = new HtmlEntityDecoder((point) => { entityValue += String.fromCodePoint(point); });
-  const write = (value, slots, html = false) => {
+  const write = (value, slots) => {
     let pieces = value.split('\n');
     if (pieces.length !== slots.length) { pieces = [pieces.join(' ')]; slots = [[slots[0][0], slots[slots.length - 1][1]]]; }
     pieces.forEach((piece, n) => {
@@ -385,7 +412,7 @@ function layout(text, bodyFrom, ctx) {
       for (let u = 0; u < piece.length;) {
         while (k < limit && source[k] === '\n') k++;
         if (k >= limit) return;
-        if (!html && piece.length - u < limit - origin && source[origin] !== piece[u]) {
+        if (piece.length - u < limit - origin && source[origin] !== piece[u]) {
           const prefix = source.slice(origin, limit).match(/^(?:[ \t]*>[ \t]?)+/);
           if (prefix) origin += prefix[0].length;
         }
@@ -393,14 +420,14 @@ function layout(text, bodyFrom, ctx) {
         let length = 1;
         if (decoded === '&') {
           entityValue = '';
-          entityDecoder.startEntity(html ? DecodingMode.Legacy : DecodingMode.Strict);
+          entityDecoder.startEntity(DecodingMode.Strict);
           const consumed = entityDecoder.write(source, origin + 1);
           const entityLength = consumed < 0 ? entityDecoder.end() : consumed;
           if (entityLength && entityValue && origin + entityLength <= limit && piece.startsWith(entityValue, u)) {
             decoded = entityValue;
             length = entityLength;
           }
-        } else if (!html && decoded === '\\' && source[origin + 1] === piece[u]) {
+        } else if (decoded === '\\' && source[origin + 1] === piece[u]) {
           decoded = piece[u];
           length = 2;
         }
@@ -426,41 +453,15 @@ function layout(text, bodyFrom, ctx) {
     joinAll(from, inner[0]);
     joinAll(inner[1], to);
   };
-  // An HTML block's value has its containers' markers ("> ", list indentation) removed from the start
-  // of each line. Map a value offset to the source: line k of the value is line k of the node's
-  // source range (from mdast's offsets), right-aligned, since markers are only removed on the left.
-  const valueMap = (value, from, to) => {
-    const vs = lineSlots(value, 0, value.length);
-    const ss = lineSlots(source, from, to);
-    const map = new Array(value.length + 1);
-    vs.forEach(([a, z], k) => {
-      for (let i = a; i <= z; i++) map[i] = ss.length === vs.length ? Math.max(ss[k][0], ss[k][1] - (z - i)) : Math.min(from + i, to);
-    });
-    return (i) => map[i];
-  };
-
-  // alt: inside image alt text, which renders no HTML, so inline tags there are not markup.
-  const inline = (node, b, alt = false) => {
+  const inline = (node, prose, alt = false) => {
     const [from, to] = span(node);
     switch (node.type) {
       case 'text': // mdast's decoded value, line by line over the node's own source lines
-        if (b.text && !ctx.skip) write(node.value, lineSlots(source, from, to));
+        if (prose) write(node.value, lineSlots(source, from, to));
         return;
-      case 'html': { // one inline tag, comment, processing instruction, declaration or CDATA
-        if (alt) return;
-        // The parser's value has the container prefixes ("> ") already removed.
-        const toks = htmlTokens(node.value, ctx);
-        const t = toks.find((x) => (x.type === 'startTag' || x.type === 'endTag') && x.s === 0 && x.e === node.value.length);
-        if (!t) {
-          // A comment, processing instruction, declaration or CDATA renders nothing: a join.
-          if (toks.length && toks.every((x) => x.type === 'comment' || x.type === 'doctype')) joinAll(from, to);
-          return;
-        }
-        // Inside an inline <code>, <kbd>, <samp> or <var> (or other unjudged element) nothing is judged.
-        if (!skipTag(t)) return;
-        b.tags.push(tagOf(t, from, to));
+      case 'html':
+        if (!alt) htmlLines.add(node.position.start.line);
         return;
-      }
       case 'emphasis':
       case 'strong':
       case 'delete': // the markers render nothing, so "un*believ*ably" stays one word
@@ -470,12 +471,12 @@ function layout(text, bodyFrom, ctx) {
       case 'linkReference':
         // An autolink ("<https://…>", or a GFM literal URL or e-mail) has its URL as its text.
         if (source[from] !== '[') return;
-        joinMarkers(node, from, to); // like <a>, a link's markup is no word break
+        joinMarkers(node, from, to);
         break;
       case 'image':
       case 'imageReference':
         // Alt text is prose, judged like any other inline content (inline code in it is excluded).
-        if (b.text) for (const c of node.data?.altChildren || []) inline(c, b, true);
+        if (prose) for (const c of node.data?.altChildren || []) inline(c, true, true);
         return;
       case 'inlineCode':
       case 'break':
@@ -483,7 +484,7 @@ function layout(text, bodyFrom, ctx) {
         return;
       default:
     }
-    for (const c of node.children || []) inline(c, b, alt);
+    for (const c of node.children || []) inline(c, prose, alt);
   };
 
   const blankUrls = (b) => {
@@ -491,27 +492,6 @@ function layout(text, bodyFrom, ctx) {
     for (const m of s.matchAll(BARE_URL)) for (let k = 0; k < m[0].length; k++) chars[b.from + m.index + k] = ' ';
   };
 
-  // An HTML block, tokenized per HTML5: text is prose except inside pre, script, style and textarea;
-  // comments, doctypes, processing instructions and CDATA are never judged.
-  const htmlBlock = (node) => {
-    const b = open(node, true, true);
-    const value = node.value;
-    const map = valueMap(value, b.from, b.to);
-    for (const t of htmlTokens(value, ctx)) {
-      if (t.type === 'text') {
-        if (!ctx.skip) write(t.text, lineSlots(value, t.s, t.e).map(([a, z]) => [map(a), map(z)]), true);
-      } else if (t.type === 'comment' || t.type === 'doctype') {
-        joinAll(map(t.s), map(t.e)); // renders nothing: a join, as inline
-      } else if ((t.type === 'startTag' || t.type === 'endTag') && skipTag(t)) {
-        b.tags.push(tagOf(t, map(t.s), map(t.e)));
-      }
-    }
-    // Bare URLs are never judged, in an HTML block as in a paragraph.
-    blankUrls(b);
-  };
-
-  // Every Markdown block except an HTML block (raw HTML, part of the one HTML flow) and a
-  // definition (renders nothing) is its own element, so it starts and ends a rendered paragraph.
   const maskDependencyLabel = (node, b) => {
     const [first, second] = node.children;
     if (first?.type !== 'text') return;
@@ -524,54 +504,55 @@ function layout(text, bodyFrom, ctx) {
       if (lender) chars.fill(' ', b.from, b.from + lender[0].length);
     }
   };
-  const block = (node) => {
-    if (node.type === 'root' || node.type === 'html' || node.type === 'definition') { blockBody(node); return; }
-    boundary();
-    blockBody(node);
-    boundary();
-  };
-  const blockBody = (node) => {
+  const block = (node, topLevel = false) => {
     switch (node.type) {
       case 'paragraph': {
-        const b = open(node, true);
-        for (const c of node.children) inline(c, b);
+        const b = open(node);
+        for (const c of node.children) inline(c, true);
         blankUrls(b);
         maskDependencyLabel(node, b);
         return;
       }
-      case 'heading':
-        section = headingText(node).trim();
-        inline(node, open(node, false));
+      case 'heading': {
+        const name = inlineText(node).trim();
+        if (topLevel) {
+          section = name;
+          if (node.depth <= 2) {
+            architectureSection = node.depth === 2 ? name : null;
+            if (architectureSection !== null) headings.add(architectureSection);
+          }
+        }
+        inline(node, false);
         return;
+      }
       case 'table': {
         const [header, ...rows] = node.children;
-        inline(header, open(header, false));
+        inline(header, false);
         for (const row of rows) {
           for (const cell of row.children) {
-            boundary();
-            const b = open(cell, true);
+            const b = open(cell);
             b.linkLabelsOnly = cell.children.every((child) =>
               ['link', 'linkReference', 'inlineCode'].includes(child.type) ||
               (child.type === 'text' && !child.value.trim()));
-            inline(cell, b);
+            inline(cell, true);
             blankUrls(b);
           }
         }
         return;
       }
       case 'html':
-        htmlBlock(node);
+        htmlLines.add(node.position.start.line);
         return;
       case 'code':
       case 'definition':
       case 'thematicBreak':
         return;
       default: // root, blockquote, list, listItem, footnoteDefinition
-        for (const c of node.children || []) block(c);
+        for (const c of node.children || []) block(c, node.type === 'root');
     }
   };
   block(tree);
-  return { masked: chars.join(''), blocks, sourceStarts, sourceEnds, tree };
+  return { masked: chars.join(''), blocks, sourceStarts, sourceEnds, tree, headings, htmlLines };
 }
 
 function inlineText(node) {
@@ -580,29 +561,6 @@ function inlineText(node) {
   return node.alt ?? (node.children ?? []).map(inlineText).join('');
 }
 
-function isSpanTaggedTitle(paragraph) {
-  const spans = [];
-  const context = htmlContext();
-  let hasText = false;
-  const covered = (node) => {
-    if (node.type === 'html') {
-      for (const token of htmlTokens(node.value, context)) {
-        if (token.name !== 'span') continue;
-        if (token.type === 'startTag' && !token.selfClosing) {
-          spans.push(token.attrs.some(({ name }) => name === 'lang'));
-        } else if (token.type === 'endTag') spans.pop();
-      }
-      return true;
-    }
-    if (node.children) return node.children.every(covered);
-    if (!inlineText(node).trim()) return true;
-    hasText = true;
-    return spans.includes(true);
-  };
-  return covered(paragraph) && hasText;
-}
-
-const TITLE_TAG = /^\(([^\s()]+)\)\s+(?=\S)/u;
 const SOURCE_FIELD = /^(?:(language|sprache|sprog)|edition|ausgabe|udgave)\s*:\s*(.*)$/iu;
 const TRAILING_PUNCTUATION = /[\p{P}\s]+$/u;
 const NON_SOURCE_LANGUAGES = new Set(['und', 'zxx', 'mul', 'mis']);
@@ -639,7 +597,7 @@ function originIssue(body, registry) {
         if (fields[key]) return missing();
         if (languageLabel) {
           if (!value) return 'Origin must declare one source language per source';
-          const tag = checkTag(value, registry, 'LANG_ATTR_INVALID');
+          const tag = checkTag(value, registry, 'LANG_INVALID');
           if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
           if (NON_SOURCE_LANGUAGES.has(tag.expected)) return 'Origin must declare a specific source language';
         } else if (!/(?<![\p{L}\p{M}\p{N}\p{Pc}])undated(?![\p{L}\p{M}\p{N}\p{Pc}])/iu.test(value) &&
@@ -657,7 +615,7 @@ function originIssue(body, registry) {
   return hasSource && !fields.language && !fields.edition ? null : missing();
 }
 
-function checkWorkSections(tree, text, registry, add, resolveSourcebook, titleScopes) {
+function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
   let section = '';
   let nameLine = null;
   let billed = false;
@@ -668,38 +626,7 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook, titleSc
       add('NAME_TITLE_MISSING', nameLine, 'Name must contain a paragraph with the billed title');
     }
   };
-  const titleTag = (paragraph, allowEmphasis = false) => {
-    let first = paragraph?.children?.[0];
-    while (allowEmphasis && (first?.type === 'emphasis' || first?.type === 'strong')) {
-      first = first.children[0];
-    }
-    if (paragraph?.type !== 'paragraph' || first?.type !== 'text') return null;
-    if (allowEmphasis && !TITLE_TAG.test(inlineText(paragraph))) return null;
-    const start = first.position.start.offset;
-    const match = text.slice(start, paragraph.position.end.offset).match(TITLE_TAG);
-    return match && { tag: match[1], from: start + match[0].length };
-  };
-  const validateTitleTag = (tag, line) => {
-    const result = checkTag(tag, registry, 'LANG_ATTR_INVALID');
-    if (!result.ok) add(result.code, line, result.message);
-    return result.expected;
-  };
-  const checkNameListItems = (node) => {
-    if (node.type === 'listItem') {
-      const [paragraph] = node.children;
-      const line = node.position.start.line;
-      const title = titleTag(paragraph, true);
-      if (title) {
-        titleScopes.set(paragraph.position.start.offset, {
-          ...title, expected: validateTitleTag(title.tag, line), line,
-        });
-      } else if (paragraph?.type !== 'paragraph' ||
-        !node.children.filter((child) => child.type === 'paragraph').every(isSpanTaggedTitle)) {
-        add('NAME_TITLE_UNTAGGED', line, 'start the alternative title with a parenthesized language tag or enclose all its text in language spans');
-      }
-    }
-    for (const child of node.children ?? []) checkNameListItems(child);
-  };
+  const retiredTag = /^\((?:[a-z]{2,3}|[ix](?=-))(?:-[a-z0-9]{1,8})*\)(?:\s|$)/iu;
   for (const node of tree.children) {
     if (node.type === 'heading') {
       if (node.depth <= 2) {
@@ -708,16 +635,20 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook, titleSc
         nameLine = section === 'Name' ? node.position.start.line : null;
         billed = false;
         if (section === 'Estate') estateLine ??= node.position.start.line;
+      } else if (section === 'Name') {
+        add('NAME_TITLE_EXTRA', node.position.start.line, 'Name may contain only one billed-title paragraph');
       }
       continue;
     }
     if (section === 'Name') {
-      if (node.type === 'paragraph' && !billed && inlineText(node).trim()) {
+      const title = node.type === 'paragraph' ? inlineText(node).trim() : '';
+      if (title && !billed) {
         billed = true;
-        const title = titleTag(node);
-        if (title) validateTitleTag(title.tag, node.position.start.line);
+        if (retiredTag.test(title)) {
+          add('NAME_TITLE_TAGGED', node.position.start.line, 'use titles: for language-tagged alternative titles');
+        }
       } else {
-        checkNameListItems(node);
+        add('NAME_TITLE_EXTRA', node.position.start.line, 'Name may contain only one billed-title paragraph');
       }
     } else if (section === 'Estate') {
       for (const paragraph of paragraphs(node)) {
@@ -788,6 +719,8 @@ export function checkText(raw, {
   let fileExpected; // undefined = file tag unusable
   let structuralFail = false;
   let isWork = false;
+  let metadata;
+  let fileLine;
   let inheritanceUnresolved = false;
   if (!fm.found) {
     add('LANG_MISSING', null, fm.unclosed ? 'front matter is not closed, so it has no language:' : 'file has no YAML front matter with language:');
@@ -797,12 +730,13 @@ export function checkText(raw, {
     // re-scanning the text: "language:" inside a multi-line string is not a key.
     const lc = new YAML.LineCounter();
     const doc = YAML.parseDocument(fm.body.join('\n'), { lineCounter: lc });
-    const fileLine = (offset) => lc.linePos(offset).line + 1;
+    fileLine = (offset) => lc.linePos(offset).line + 1;
     const pair = YAML.isMap(doc.contents) ? doc.contents.items.find((p) => YAML.isScalar(p.key) && p.key.value === 'language') : undefined;
     const keyLine = pair ? fileLine(pair.key.range[0]) : null;
     let data = Symbol.for('bad');
     let badWhy = doc.errors[0];
     if (!badWhy) try { data = doc.toJS(); } catch (e) { badWhy = e; }
+    if (!badWhy && YAML.isMap(doc.contents)) metadata = doc;
     isWork = !badWhy && ROOT_TYPES.has(data?.type);
     if (data === Symbol.for('bad')) {
       // An invalid document's recovered nodes are not trustworthy; point at the parser's first error.
@@ -840,112 +774,24 @@ export function checkText(raw, {
 
   // --- Mask what is never judged ---
   const bodyFrom = fm.found ? lineStart[fm.end] + lines[fm.end].length : 0;
-  // One HTML context for the whole document: the tokenizer mode and skip state (used by layout),
-  // and the element stack and paragraph identity (used by the walk below). Never reset per block.
-  const ctx = htmlContext();
-  const { masked, blocks, sourceStarts, sourceEnds, tree } = layout(text, bodyFrom, ctx);
-  const titleScopes = new Map();
-  if (isWork) checkWorkSections(tree, text, registry, add, resolveSourcebook, titleScopes);
+  const { masked, blocks, sourceStarts, sourceEnds, tree, headings, htmlLines } = layout(text, bodyFrom);
+  const { titles, sections } = languageMetadata(metadata, {
+    isWork, language, fileLine, headings, registry, add, offset: lineStart[1],
+  });
+  for (const line of htmlLines) add('BODY_HTML', line, 'use clean Markdown in the body');
+  if (isWork) checkWorkSections(tree, text, registry, add, resolveSourcebook);
 
-  // --- Walk tags; S4; assign text to segments ---
-  const segments = [];
-  // Unmarked text belongs to the rendered paragraph it is in (ctx.para), wherever mdast's blocks
-  // split it: one <p> over several blank-line HTML blocks is one segment.
-  const paraSegs = new Map();
-  // Open elements (ctx.stack): every non-void element, whether its tag sits in an HTML block or inline
-  // in a paragraph (only <span> and <div> mark segments). HTML blocks split by Markdown can share
-  // open elements. A span opened inline in a Markdown block must close within that block.
-  const { stack } = ctx;
-  // An alternative title is scoped inside any surrounding HTML and can contain its own spans.
-  const marked = (b) => {
-    const entry = stack.findLast((s) => s.seg);
-    return b.titleSegment && entry?.block !== b.id ? b.titleSegment : entry?.seg;
-  };
-  const target = (b) => marked(b) ?? `p${ctx.para}`;
-  // Append masked source [from, to) to the current segment. Text keeps its own whitespace and JOINs
-  // (a joining tag's source is JOIN, see tagOf), so a join holds only across JOIN and whitespace
-  // always breaks it. Two pieces of one segment that do not touch in the source are separated by a
-  // space: nothing joins across a blank line, a block boundary or a marked span removed between them.
-  const append = (from, to, b) => {
-    if (!b.text || stack.some(({ name }) => name === 'th' || name === 'thead')) return;
-    let pos = Math.max(from, b.titleSegment?.from ?? from);
-    while (pos < to) {
-      const li = lineOf(pos);
-      const end = Math.min(to, lineStart[li] + lines[li].length + 1);
-      const piece = masked.slice(pos, end);
-      let seg = marked(b) ?? paraSegs.get(ctx.para);
-      if (!seg && piece.replaceAll(JOIN, '').trim()) { // a paragraph segment starts at its first text line
-        seg = { kind: 'paragraph', expected: fileExpected, tag: language, line: li + 1, section: b.section,
-          text: '', runs: [], end: -1, linkLabelsOnly: b.linkLabelsOnly };
-        paraSegs.set(ctx.para, seg);
-        segments.push(seg);
-      }
-      if (seg) {
-        if (seg.end !== pos) seg.text += ' ';
-        seg.runs.push({ index: seg.text.length, start: pos });
-        seg.text += piece;
-        seg.end = end;
-      }
-      pos = end;
-    }
-  };
-  // Tags belong to one block, so a stray "<" never reaches into a later paragraph.
-  for (const b of blocks) {
-    if (b.boundary) { ctx.para++; continue; }
-    const title = titleScopes.get(b.from);
-    if (title) {
-      b.titleSegment = { ...title, kind: 'alternative title', section: b.section, text: '', runs: [], end: -1 };
-      segments.push(b.titleSegment);
-    }
-    let last = b.from;
-    for (const t of b.tags) {
-      append(last, t.at, b);
-      last = t.end;
-      const before = target(b);
-      walkTag(t, b);
-      // A tag inside one segment is part of its run (JOIN or a space); one that changes the segment is not.
-      if (target(b) === before) append(t.at, t.end, b);
-    }
-    append(last, b.to, b);
-    if (!b.html) { // the Markdown block's own element ends here, and its spans with it
-      const k = stack.findIndex((s) => s.name === 'span' && s.block === b.id);
-      if (k >= 0) closeFrom(k);
-    }
-  }
-  closeFrom(0);
-  function closeFrom(index, matching = false) {
-    for (const entry of stack.slice(index + Number(matching))) {
-      if (entry.name === 'span' || entry.name === 'div') add('LANG_TAG_UNBALANCED', entry.line, `unclosed <${entry.name}>`);
-    }
-    stack.length = index;
-  }
-  function walkTag(t, b) {
-    const name = t.name.toLowerCase();
-    const blockTag = BLOCK_TAGS.has(name);
-    // Every block-level tag ends the rendered paragraph wherever it appears: in an HTML block or
-    // mid-line inline in a Markdown paragraph ("…question.</p><p>Without…" is two paragraphs).
-    if (blockTag) ctx.para++;
-    // One element stack for the whole document: every start and end tag updates it the same way,
-    // in an HTML block or inline in a paragraph. An end tag pops up to its own matching open
-    // element. Stray span/div closers are reported without unwinding unrelated elements.
-    if (VOID_TAGS.has(name)) return;
-    if (t.closing) {
-      const index = stack.findLastIndex((entry) => entry.name === name);
-      if (index >= 0) closeFrom(index, true);
-      else if (name === 'span' || name === 'div') add('LANG_TAG_UNBALANCED', lineOf(t.at) + 1, `stray </${name}>`);
-      return;
-    }
-    if (name !== 'span' && name !== 'div') { if (!t.selfClose) stack.push({ name, seg: null, block: b.id }); return; }
-    const lang = t.lang;
-    const line = lineOf(t.at) + 1;
-    let seg = null;
-    if (lang !== undefined) {
-      const r = checkTag(lang.trim(), registry, 'LANG_ATTR_INVALID');
-      if (!r.ok) add('LANG_ATTR_INVALID', line, `<${name} lang="${lang}">: ${r.message}`);
-      seg = { kind: name, expected: r.ok ? r.expected : undefined, tag: lang, line, section: b.section, text: '', runs: [], end: -1 };
-      segments.push(seg);
-    }
-    stack.push({ name, seg, block: b.id, line });
+  const segments = [...titles];
+  for (const { from, to, section, architectureSection, linkLabelsOnly } of blocks) {
+    const value = masked.slice(from, to);
+    const first = value.search(/[^\s\u0000]/u);
+    if (first < 0) continue;
+    const scope = sections.get(architectureSection);
+    segments.push({
+      section, linkLabelsOnly, text: value, runs: [{ index: 0, start: from }],
+      kind: 'paragraph', line: lineOf(from + first) + 1,
+      tag: scope?.tag ?? language, expected: scope ? scope.expected : fileExpected,
+    });
   }
 
   // The parser sees normalized newlines. Reports address bytes in the original file.
@@ -972,15 +818,17 @@ export function checkText(raw, {
         visible += seg.text[i];
       }
       const removed = new Set();
-      for (const match of visible.matchAll(/(?<=[\p{L}\p{N}])[*_~]+(?=[\p{L}\p{N}])/gu)) {
-        for (let i = match.index; i < match.index + match[0].length; i++) removed.add(i);
+      if (!seg.range) {
+        for (const match of visible.matchAll(/(?<=[\p{L}\p{N}])[*_~]+(?=[\p{L}\p{N}])/gu)) {
+          for (let i = match.index; i < match.index + match[0].length; i++) removed.add(i);
+        }
       }
       const textIndices = [];
       let passageText = '';
       for (let i = 0; i < visible.length; i++) {
         if (removed.has(i)) continue;
         textIndices.push(indices[i]);
-        passageText += /[*_~]/.test(visible[i]) ? ' ' : visible[i];
+        passageText += !seg.range && /[*_~]/.test(visible[i]) ? ' ' : visible[i];
       }
       const tokens = [...passageText.matchAll(/\S+/gu)].filter((token) => /\p{L}/u.test(token[0]));
       if (!tokens.length || (seg.linkLabelsOnly && tokens.length < MIN_WORDS)) continue;
@@ -1001,9 +849,8 @@ export function checkText(raw, {
         start: bytes[sourcePosition(words[0].index)],
         end: bytes[sourcePosition(tokenEnd(words.at(-1)) - 1, true)],
       });
-      const span = spanOf(tokens);
-      const where = seg.kind === 'alternative title' ? `alternative title (${seg.tag})`
-        : seg.kind === 'paragraph' ? 'paragraph' : `<${seg.kind} lang="${seg.tag}">`;
+      const span = seg.range ? { start: bytes[seg.range[0]], end: bytes[seg.range[1]] } : spanOf(tokens);
+      const where = seg.kind === 'alternative title' ? 'alternative title ' + seg.tag : 'paragraph';
       const base = { file: path, section: seg.section, declared: seg.tag, line: seg.line };
       const exemptionFor = (span) => {
         const entry = exemptions.find((e) => e.span.start === span.start && e.span.end === span.end);
@@ -1046,27 +893,10 @@ export function checkText(raw, {
         return { ...base, span, detected: result?.language ?? null, margin: result?.margin ?? null, verdict, ...ranking, aboveFloor, code, message, result, letters };
       };
       const exemption = exemptionFor(span);
-      const chunks = [];
-      let first = 0;
-      if (!exemption && tokens.length >= LONG_MARKED_PASSAGE_WORDS && seg.kind !== 'paragraph') {
-        for (let i = MIN_WORDS; i <= tokens.length - MIN_WORDS; i++) {
-          if (i - first < MIN_WORDS) continue;
-          const previousEnd = sourcePosition(tokenEnd(tokens[i - 1]) - 1, true);
-          const nextStart = sourcePosition(tokens[i].index);
-          if (/\n[ \t]*\n/.test(text.slice(previousEnd, nextStart))) {
-            chunks.push(tokens.slice(first, i));
-            first = i;
-          }
-        }
-      }
-      chunks.push(first === 0 ? tokens : tokens.slice(first));
-      const splitFrom = seg.kind === 'paragraph' ? LONG_PARAGRAPH_WORDS : LONG_MARKED_PASSAGE_WORDS;
-      const wordParts = chunks.flatMap((chunk) => {
-        if (exemption || chunk.length < splitFrom) return [chunk];
-        const count = Math.round(chunk.length / TARGET_PART_WORDS);
-        return Array.from({ length: count }, (_, i) =>
-          chunk.slice(Math.round(i * chunk.length / count), Math.round((i + 1) * chunk.length / count)));
-      });
+      const count = exemption || seg.range || tokens.length < LONG_PARAGRAPH_WORDS
+        ? 1 : Math.round(tokens.length / TARGET_PART_WORDS);
+      const wordParts = count === 1 ? [tokens] : Array.from({ length: count }, (_, i) =>
+        tokens.slice(Math.round(i * tokens.length / count), Math.round((i + 1) * tokens.length / count)));
       const parts = wordParts.map((words) => {
         const partSpan = words === tokens ? span : spanOf(words);
         return judge(words, partSpan, exemption ?? exemptionFor(partSpan));
@@ -1103,9 +933,10 @@ export function checkText(raw, {
     findings.push(exemptionFinding(entry, reason));
   }
   const detection = mismatch ? 'FAIL' : !inheritanceUnresolved && !uncertain && (matched || exempted) ? 'PASS' : 'UNKNOWN';
-  const structural = structuralFail || findings.some((f) =>
-    ['LANG_ATTR_INVALID', 'LANG_TAG_UNBALANCED', 'EXEMPTION_UNMATCHED',
-      'NAME_TITLE_MISSING', 'NAME_TITLE_UNTAGGED', 'ESTATE_SOURCE_UNDECLARED'].includes(f.code)) ? 'FAIL' : 'PASS';
+  const structural = structuralFail || findings.some(({ code }) =>
+    ['BODY_HTML', 'TITLES_INVALID', 'SECTIONS_INVALID', 'EXEMPTION_UNMATCHED',
+      'NAME_TITLE_MISSING', 'NAME_TITLE_EXTRA', 'NAME_TITLE_TAGGED',
+      'ESTATE_SOURCE_UNDECLARED'].includes(code)) ? 'FAIL' : 'PASS';
   return { language, structural, detection, findings, ...(languageSource ? { languageSource } : {}), ...(details ? { passages } : {}) };
 }
 
@@ -1146,7 +977,7 @@ function localMarkdownTarget(url) {
 function markdownLinks(body) {
   const links = [];
   const definitions = new Map();
-  const ctx = htmlContext();
+  const ctx = { raw: null };
   function walk(node) {
     if (node.type === 'link' || node.type === 'linkReference') {
       links.push({ url: node.url, reference: node.identifier, line: node.position.start.line });
@@ -1156,7 +987,7 @@ function markdownLinks(body) {
       for (const token of htmlTokens(node.value, ctx)) {
         if (token.type !== 'startTag' || token.name !== 'a') continue;
         const url = token.attrs.find(({ name }) => name === 'href')?.value.trim();
-        const line = node.position.start.line + node.value.slice(0, token.s).split('\n').length - 1;
+        const line = node.position.start.line + node.value.slice(0, token.start).split('\n').length - 1;
         links.push({ url, line, html: true });
       }
     }
