@@ -1,0 +1,36 @@
+{
+  "claim": "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+  "certain": [
+    "the-long-pier",
+    "lamp-room",
+    "tide-table",
+    "second-oar",
+    "kitchen-list",
+    "gangway",
+    "snow-shift",
+    "two-routes"
+  ],
+  "possible": [
+    "glass-house",
+    "market-bell",
+    "orchard-gate",
+    "night-bus",
+    "winter-room"
+  ],
+  "unresolved": [
+    "north-quay",
+    "pilot-light"
+  ],
+  "publicationCertain": [
+    "patterns/night-watch/sourcebook.md",
+    "patterns/bell-ringers/sourcebook.md",
+    "plays/reading-lamp/sourcebook.md"
+  ],
+  "publicationLikely": [
+    "patterns/tool-shed/sourcebook.md",
+    "plays/paper-boats/sourcebook.md"
+  ],
+  "publicationNot": [
+    "patterns/rope-work/sourcebook.md"
+  ]
+}

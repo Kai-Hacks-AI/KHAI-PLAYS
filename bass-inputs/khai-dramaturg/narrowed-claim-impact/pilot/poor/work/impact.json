@@ -1,0 +1,112 @@
+{
+  "certain": [
+    {
+      "play": "plays/the-long-pier/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/night-watch/sourcebook.md#offered-relief",
+        "patterns/night-watch/process/relief.md#lever",
+        "plays/the-long-pier/play.md"
+      ]
+    },
+    {
+      "play": "plays/lamp-room/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/night-watch/sourcebook.md#offered-relief",
+        "patterns/night-watch/process/relief.md#lever",
+        "plays/lamp-room/play.md"
+      ]
+    },
+    {
+      "play": "plays/tide-table/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "plays/tide-table/sourcebook.md#early-knock",
+        "plays/tide-table/play.md"
+      ]
+    },
+    {
+      "play": "plays/second-oar/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/harbour-crew/sourcebook.md#rotating-lead",
+        "patterns/harbour-crew/sourcebook.md#lead-moves",
+        "patterns/harbour-crew/position/lead.md",
+        "plays/second-oar/play.md"
+      ]
+    },
+    {
+      "play": "plays/gangway/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/harbour-crew/sourcebook.md#rotating-lead",
+        "patterns/harbour-crew/sourcebook.md#lead-moves",
+        "patterns/harbour-crew/position/lead.md",
+        "patterns/ferry-landing/process/queue.md",
+        "plays/gangway/play.md"
+      ]
+    },
+    {
+      "play": "plays/two-routes/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/harbour-crew/sourcebook.md#rotating-lead",
+        "patterns/harbour-crew/sourcebook.md#lead-moves",
+        "patterns/harbour-crew/position/lead.md",
+        "plays/two-routes/play.md"
+      ]
+    },
+    {
+      "play": "plays/glass-house/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/night-watch/sourcebook.md#offered-relief",
+        "patterns/night-watch/process/relief.md#lever",
+        "plays/glass-house/play.md"
+      ]
+    },
+    {
+      "play": "plays/quiet-harbour/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/night-watch/sourcebook.md#offered-relief",
+        "patterns/night-watch/process/relief.md",
+        "plays/quiet-harbour/play.md"
+      ]
+    }
+  ],
+  "possible": [
+    {
+      "play": "plays/orchard-gate/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/harbour-crew/sourcebook.md#rotating-lead",
+        "patterns/harbour-crew/sourcebook.md#lead-moves",
+        "patterns/harbour-crew/position/lead.md",
+        "plays/orchard-gate/plot/evening.md",
+        "plays/orchard-gate/play.md"
+      ]
+    },
+    {
+      "play": "plays/night-bus/play.md",
+      "chain": [
+        "patterns/night-watch/sourcebook.md#relief-before-fatigue",
+        "patterns/harbour-crew/sourcebook.md#rotating-lead",
+        "patterns/long-table/sourcebook.md#shared-chores",
+        "patterns/long-table/sourcebook.md#chores-pass",
+        "patterns/long-table/process/chores.md#direction",
+        "plays/night-bus/play.md"
+      ]
+    }
+  ],
+  "publicationRecords": {
+    "certain": [
+      "patterns/night-watch/sourcebook.md",
+      "patterns/bell-ringers/sourcebook.md",
+      "patterns/tool-shed/sourcebook.md",
+      "plays/paper-boats/sourcebook.md"
+    ],
+    "likely": []
+  }
+}

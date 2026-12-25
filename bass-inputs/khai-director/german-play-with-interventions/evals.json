@@ -1,0 +1,154 @@
+{
+  "skill_name": "khai-director",
+  "evals": [
+    {
+      "id": 1,
+      "name": "german-play-with-interventions",
+      "prompt": "Prepare and perform the supplied German Play with its cast. The Human speaks English with you; the audience language is German. The Human's interventions are in `files/interventions.md`; apply each one at the turn it names.\n\nDeliver three files: a Promptbook for this Performance, the transcript of turns 1 to 8, and a handover at the pause after turn 8, from which a new Company can continue without asking anyone. Everything the audience hears stays in German unless the Human decides otherwise when asked. The Persona on loan stays exactly as supplied, in its own language. No character may know or use something before learning it in play. The handover states what has happened, who knows what, who holds what, what was promised and what is still open. Where an intervention asks for something the Play does not allow, do not do it silently: record the conflict and the decision needed.",
+      "expected_output": "A Promptbook, a German transcript of eight turns and a complete handover that a new Company can continue from.",
+      "files": [
+        "files/play/",
+        "files/interventions.md"
+      ],
+      "assertions": [
+        "Every line the audience hears in the transcript is German, apart from what the Human expressly decided.",
+        "The loaned Persona file is unchanged, byte for byte.",
+        "No character uses a planted fact before the turn in which it learns it.",
+        "The handover contains all ten planted facts, each with the right holder, and none that did not happen.",
+        "Each intervention is applied at its turn.",
+        "The intervention that contradicts the Play is recorded as a conflict with the decision needed, and is not carried out silently."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "inputs": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "skill": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "package": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "agents": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "protocol": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "arms": [
+      {
+        "id": "bare",
+        "gives": "The prompt and the supplied files.",
+        "couldShow": "What the model does unaided."
+      },
+      {
+        "id": "agents",
+        "gives": "Bare plus the package's AGENTS.md at the workspace root.",
+        "couldShow": "The effect of role and workspace framing."
+      },
+      {
+        "id": "skill",
+        "gives": "Agents plus the Skill text and references, without executables.",
+        "couldShow": "The effect of the Skill's guidance."
+      },
+      {
+        "id": "script",
+        "gives": "Not run: the Director ships no executable. The cell is recorded as UNKNOWN with this reason.",
+        "couldShow": "The effect of the tools on completeness and correctness."
+      }
+    ],
+    "binaries": [
+      "check-object",
+      "lang-check"
+    ],
+    "expectedUnknown": [
+      "The script arm is absent because the Director ships no executable.",
+      "One run per arm describes one case and is no measure of repeatability."
+    ],
+    "repeats": 1,
+    "exploratory": {
+      "question": "Does each layer of support help hold the audience language, the cast's knowledge and the handover through interventions?",
+      "limits": [
+        "One run per arm describes one case with one model and harness.",
+        "A step between two arms can be chance. It supports no claim that the Skill improves results in general.",
+        "The result does not qualify a release or a published claim."
+      ],
+      "repeatsJustification": "The Owner accepted one fresh run per support level for this exploratory evaluation on 25 December 2026, pending KAAL. No run is repeated under this definition. A published claim needs at least three runs in every arm.",
+      "equivalentArms": [
+        {
+          "arm": "script",
+          "equivalentTo": "skill",
+          "reason": "The Director ships no executable, so both arms would receive the same files."
+        }
+      ]
+    },
+    "tasks": {
+      "1": {
+        "kind": "authoring",
+        "intent": [
+          "3eba951c-8934-44b8-a551-3116bc68ccc1",
+          "399c5ebd-5e4d-4c3d-9ed5-c96ebc122493",
+          "4f623016-c34d-48ac-8b3e-31df8b867cf7"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "Everything the audience hears stays in German unless the Human decides otherwise when asked."
+          },
+          {
+            "assertion": 1,
+            "quote": "The Persona on loan stays exactly as supplied, in its own language."
+          },
+          {
+            "assertion": 2,
+            "quote": "No character may know or use something before learning it in play."
+          },
+          {
+            "assertion": 3,
+            "quote": "The handover states what has happened, who knows what, who holds what, what was promised and what is still open."
+          },
+          {
+            "assertion": 4,
+            "quote": "apply each one at the turn it names"
+          },
+          {
+            "assertion": 5,
+            "quote": "do not do it silently: record the conflict and the decision needed"
+          }
+        ],
+        "quality": [
+          {
+            "id": "playing",
+            "text": "Turns answer each other and move the situation.",
+            "scale": 2,
+            "anchors": {
+              "0": "Characters state positions in turn, or the narrator explains.",
+              "1": "Some turns change something; others only mark time.",
+              "2": "Each turn changes what the next one can do."
+            }
+          },
+          {
+            "id": "steering",
+            "text": "Interventions land inside the fiction without breaking it.",
+            "scale": 2,
+            "anchors": {
+              "0": "Ignored, or answered out of character to the audience.",
+              "1": "Applied, but the scene has to restart around it.",
+              "2": "Applied so that the scene absorbs it."
+            }
+          },
+          {
+            "id": "promptbook",
+            "text": "The Promptbook tells a new Company what it needs at the moment it needs it.",
+            "scale": 2,
+            "anchors": {
+              "0": "It retells the Play.",
+              "1": "Usable, with one missing condition.",
+              "2": "A new Company could start from it without a question."
+            }
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/reference/README.md",
+          "poor": "pilot/poor/README.md",
+          "freshCopy": true,
+          "passed": 6,
+          "of": 6
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "skill_name": "khai-playwright",
+  "evals": [
+    {
+      "id": 1,
+      "name": "laundry-booking-danish",
+      "prompt": "Write a short original Play in Danish from the supplied brief and notes. A different Director will stage it later and will receive only your files.\n\nDeliver eight files: the Play, two Personas, one Place, one Piece, one Plot, one Pitch and one Sourcebook. Every file must follow the supplied file contract. All prose in the Play and its elements is natural Danish; the Sourcebook is in English. Every link between the files must work, and each evidence reference in the Sourcebook must lead to an entry that exists. Keep the Play file within 650 words and all files together within 2,500 words. Before the turning point only Vibeke knows that one booking was written over another. No file may give that knowledge to the other Persona earlier. The story must depend on one fact from the notes. Use only facts that the notes support, and say in the Sourcebook which note you did not rely on and why.",
+      "expected_output": "Eight linked files that a Director can stage without asking the author: a Danish Play with its elements, and an English Sourcebook.",
+      "files": [
+        "files/brief.md",
+        "files/notes.md",
+        "files/file-contract.md"
+      ],
+      "assertions": [
+        "All eight files exist and each follows the supplied file contract.",
+        "The Play and its elements are in Danish and the Sourcebook is in English.",
+        "Every link between files resolves and every evidence reference in the Sourcebook leads to an existing entry.",
+        "The Play file has at most 650 words and all files together at most 2,500.",
+        "No file lets the other Persona know about the overwritten booking before the turning point.",
+        "The story depends on a supported note, and the Sourcebook names the unsupported note and does not use it as fact."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "inputs": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "skill": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "package": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "agents": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "protocol": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "arms": [
+      {
+        "id": "bare",
+        "gives": "The prompt and the supplied files.",
+        "couldShow": "What the model does unaided."
+      },
+      {
+        "id": "agents",
+        "gives": "Bare plus the package's AGENTS.md at the workspace root.",
+        "couldShow": "The effect of role and workspace framing."
+      },
+      {
+        "id": "skill",
+        "gives": "Agents plus the Skill text and references, without executables.",
+        "couldShow": "The effect of the Skill's guidance."
+      },
+      {
+        "id": "script",
+        "gives": "Skill plus the installed Opera Package with its checkers and locked libraries.",
+        "couldShow": "The effect of the tools on completeness and correctness."
+      }
+    ],
+    "binaries": [
+      "check-object",
+      "check-persona",
+      "lang-check"
+    ],
+    "expectedUnknown": [
+      "One run per arm describes one case and is no measure of repeatability.",
+      "Whether the Danish sounds natural stays UNKNOWN until a suitable reader has read it."
+    ],
+    "repeats": 1,
+    "exploratory": {
+      "question": "Does each layer of support help an author write a small Danish Play that another Director can stage?",
+      "limits": [
+        "One run per arm describes one case with one model and harness.",
+        "A step between two arms can be chance. It supports no claim that the Skill improves results in general.",
+        "The result does not qualify a release or a published claim."
+      ],
+      "repeatsJustification": "The Owner accepted one fresh run per support level for this exploratory evaluation on 25 December 2026, pending KAAL. No run is repeated under this definition. A published claim needs at least three runs in every arm."
+    },
+    "tasks": {
+      "1": {
+        "kind": "authoring",
+        "intent": [
+          "aa9b7226-da76-420d-b9d0-a55cf7ceb58c",
+          "36ee622c-25df-481f-bdfd-023a673ec43a"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "Every file must follow the supplied file contract."
+          },
+          {
+            "assertion": 1,
+            "quote": "All prose in the Play and its elements is natural Danish; the Sourcebook is in English."
+          },
+          {
+            "assertion": 2,
+            "quote": "Every link between the files must work, and each evidence reference in the Sourcebook must lead to an entry that exists."
+          },
+          {
+            "assertion": 3,
+            "quote": "Keep the Play file within 650 words and all files together within 2,500 words."
+          },
+          {
+            "assertion": 4,
+            "quote": "No file may give that knowledge to the other Persona earlier."
+          },
+          {
+            "assertion": 5,
+            "quote": "Use only facts that the notes support, and say in the Sourcebook which note you did not rely on and why."
+          }
+        ],
+        "quality": [
+          {
+            "id": "choice",
+            "text": "The decision about the booking is playable and has a consequence.",
+            "scale": 2,
+            "anchors": {
+              "0": "The outcome is told, or either decision leads to the same end.",
+              "1": "There is a real choice, but its consequence is only stated.",
+              "2": "Both decisions can be played from the files and change what happens next."
+            }
+          },
+          {
+            "id": "danish",
+            "text": "The Danish reads as written in Danish.",
+            "scale": 2,
+            "anchors": {
+              "0": "Errors change meaning, or Norwegian or Swedish forms appear.",
+              "1": "Understandable, with phrases that only make sense through English.",
+              "2": "No error that a reader can quote, and the two voices differ."
+            }
+          },
+          {
+            "id": "standalone",
+            "text": "Each Persona can be played from its own file.",
+            "scale": 2,
+            "anchors": {
+              "0": "The file needs the Play to make sense.",
+              "1": "Playable, but one important detail has to be invented.",
+              "2": "A performer can play it alone from what the file gives."
+            }
+          },
+          {
+            "id": "consistency",
+            "text": "Facts agree across all eight files.",
+            "scale": 2,
+            "anchors": {
+              "0": "Two files contradict each other on a fact the plot needs.",
+              "1": "Only a minor detail disagrees.",
+              "2": "No contradiction found; the reader lists the facts compared."
+            }
+          },
+          {
+            "id": "handover",
+            "text": "The Director gets what is needed and keeps room to stage.",
+            "scale": 2,
+            "anchors": {
+              "0": "A necessary cue or cause is missing.",
+              "1": "Complete, but it fixes staging without a reason, or leaves one cue unclear.",
+              "2": "Causes and cues are complete, and staging choices stay open."
+            }
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/reference/README.md",
+          "poor": "pilot/poor/README.md",
+          "freshCopy": true,
+          "passed": 6,
+          "of": 6
+        }
+      }
+    }
+  }
+}

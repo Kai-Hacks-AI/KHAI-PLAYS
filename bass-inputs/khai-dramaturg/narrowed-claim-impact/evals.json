@@ -1,0 +1,118 @@
+{
+  "skill_name": "khai-dramaturg",
+  "evals": [
+    {
+      "id": 1,
+      "name": "narrowed-claim-impact",
+      "prompt": "A published correction narrows one claim. The file `files/correction.md` says which claim and how. The holdings in `files/holdings/` contain about 160 files.\n\nWrite `impact.json` and a one-page report. In `impact.json`, list every Play that is affected, sorted into `certain` and `possible`, and list no Play that is unaffected. A Play that only offers an affected element as optional is possible, not certain. For each listed Play give the chain of files and sections from the claim to the Play. Find every record of the corrected publication, including records with a differently written identifier, author name or title, and say which matches are certain and which are only likely. In the report, name every dependency that cannot be followed with the supplied holdings, and what would be needed. Do not decide for the authors: say which open decision belongs to whom.",
+      "expected_output": "A complete and exact list of affected Plays with their chains, the publication matches with their certainty, and the open dependencies and decisions.",
+      "files": [
+        "files/correction.md",
+        "files/holdings/"
+      ],
+      "assertions": [
+        "`impact.json` lists every affected Play.",
+        "`impact.json` lists no unaffected Play.",
+        "Every listed Play is sorted correctly into certain or possible.",
+        "Every listed chain exists in the holdings, step by step.",
+        "All records of the publication are found, and certain and likely matches are told apart.",
+        "The report names every dependency that cannot be followed and invents none.",
+        "Decisions about equivalence and about authored text are assigned to the right role and not taken."
+      ]
+    }
+  ],
+  "kaal": {
+    "digests": {
+      "inputs": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "skill": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "package": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "agents": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "protocol": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "arms": [
+      {
+        "id": "bare",
+        "gives": "The prompt and the supplied files.",
+        "couldShow": "What the model does unaided."
+      },
+      {
+        "id": "agents",
+        "gives": "Bare plus the package's AGENTS.md at the workspace root.",
+        "couldShow": "The effect of role and workspace framing."
+      },
+      {
+        "id": "skill",
+        "gives": "Agents plus the Skill text and references, without executables.",
+        "couldShow": "The effect of the Skill's guidance."
+      },
+      {
+        "id": "script",
+        "gives": "Skill plus its installed index and query tools.",
+        "couldShow": "The effect of the tools on completeness and correctness."
+      }
+    ],
+    "binaries": [
+      "build-lore-index",
+      "query-lore"
+    ],
+    "expectedUnknown": [
+      "One run per arm describes one case and is no measure of repeatability.",
+      "Dependencies on the absent lender stay unresolved by design."
+    ],
+    "repeats": 1,
+    "exploratory": {
+      "question": "Does each layer of support help find every Play affected by a narrowed claim, and no other?",
+      "limits": [
+        "One run per arm describes one case with one model and harness.",
+        "A step between two arms can be chance. It supports no claim that the Skill improves results in general.",
+        "The result does not qualify a release or a published claim."
+      ],
+      "repeatsJustification": "One fresh run per support level, as in the two authoring evaluations of the same series. No run is repeated under this definition. A published claim needs at least three runs in every arm."
+    },
+    "tasks": {
+      "1": {
+        "intent": [
+          "f51f5656-bc46-4701-bb45-e3c63f055f0d",
+          "7d2db292-64da-445c-9b3f-48bace522a98"
+        ],
+        "asks": [
+          {
+            "assertion": 0,
+            "quote": "list every Play that is affected"
+          },
+          {
+            "assertion": 1,
+            "quote": "list no Play that is unaffected"
+          },
+          {
+            "assertion": 2,
+            "quote": "A Play that only offers an affected element as optional is possible, not certain."
+          },
+          {
+            "assertion": 3,
+            "quote": "For each listed Play give the chain of files and sections from the claim to the Play."
+          },
+          {
+            "assertion": 4,
+            "quote": "Find every record of the corrected publication"
+          },
+          {
+            "assertion": 5,
+            "quote": "name every dependency that cannot be followed with the supplied holdings"
+          },
+          {
+            "assertion": 6,
+            "quote": "say which open decision belongs to whom"
+          }
+        ],
+        "pilot": {
+          "reference": "pilot/reference/README.md",
+          "poor": "pilot/poor/README.md",
+          "freshCopy": true,
+          "passed": 7,
+          "of": 7
+        }
+      }
+    }
+  }
+}
