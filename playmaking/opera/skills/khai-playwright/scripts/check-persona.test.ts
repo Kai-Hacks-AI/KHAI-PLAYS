@@ -232,3 +232,33 @@ test('accepts front-matter sections on Persona and refuses HTML elements in the 
   }
 });
 
+test('accepts a House-owned Persona with explicit language and ### Language subsection inside Projection', t => {
+  const cwd = workspace(t);
+  const objectChecker = fileURLToPath(new URL('./check-object.ts', import.meta.url));
+  const housePersona = germanPersona
+    .replace('type: persona\n', 'type: persona\nlanguage: de\n')
+    .replace(
+      'Sie begrüßt Besucher in der Türöffnung.\n',
+      [
+        'Sie begrüßt Besucher in der Türöffnung mit klarem norddeutschen Ton.',
+        '',
+        '### Language',
+        '',
+        'Sie spricht Deutsch im Alltag und liest kurze dänische Notizen langsam.',
+        '',
+        '- Uses (required) [Speaking: mother tongue](../../../patterns/language/process/speaking/mother-tongue.md)',
+        '- Uses (optional) [Danish Tongue](../../../patterns/tongues/position/da.md)',
+        '',
+      ].join('\n'),
+    );
+  writeFileSync(join(cwd, 'house-persona.md'), housePersona);
+
+  const personaResult = run(cwd, 'house-persona.md');
+  assert.equal(personaResult.status, 0, personaResult.stderr);
+  assert.match(personaResult.stdout, /house-persona\.md: Persona structure check passed\./u);
+
+  const objectResult = spawnSync(process.execPath, [objectChecker, 'house-persona.md'], { cwd, encoding: 'utf8' });
+  assert.ifError(objectResult.error);
+  assert.equal(objectResult.status, 0, objectResult.stderr);
+  assert.match(objectResult.stdout, /house-persona\.md: Persona structure check passed\./u);
+});
