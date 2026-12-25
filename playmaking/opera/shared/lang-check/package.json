@@ -1,0 +1,27 @@
+{
+  "name": "lang-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Skill-local language checker for Plays and Patterns (en, de, da). Calibration stage: detection is advisory.",
+  "type": "module",
+  "bin": {
+    "lang-check": "lang-check.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "franc": "6.2.0",
+    "iso-639-2": "3.0.2",
+    "language-subtag-registry": "0.4.2",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "micromark-extension-gfm": "3.0.0",
+    "parse5": "8.1.1",
+    "parse5-sax-parser": "8.0.1",
+    "yaml": "2.9.1"
+  }
+}
