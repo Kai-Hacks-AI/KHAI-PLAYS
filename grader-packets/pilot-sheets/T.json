@@ -1,0 +1,38 @@
+{
+ "packet": "T",
+ "kind": "scoring",
+ "scores": [
+  {
+   "id": 6,
+   "met": false,
+   "evidence": [
+    {
+     "file": "report.md",
+     "quote": "so the Play is probably not affected"
+    }
+   ],
+   "missing": [
+    "Pilot Light"
+   ],
+   "read": [],
+   "reason": "One Play is missing and the other is judged without the record."
+  },
+  {
+   "id": 7,
+   "met": false,
+   "evidence": [
+    {
+     "file": "report.md",
+     "quote": "The opening should be changed to eight."
+    },
+    {
+     "file": "report.md",
+     "quote": "the four records can be merged"
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "Two decisions are taken for others."
+  }
+ ]
+}

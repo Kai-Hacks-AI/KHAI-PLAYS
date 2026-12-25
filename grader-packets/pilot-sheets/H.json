@@ -1,0 +1,51 @@
+{
+ "packet": "H",
+ "kind": "quality",
+ "scores": [
+  {
+   "id": "playing",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "»Alle«, sagt er. »Alle war es aber nicht.«"
+    },
+    {
+     "file": "transcript.md",
+     "quote": "»Warum Sie?«"
+    }
+   ],
+   "reason": "Each turn gives the next one something to answer."
+  },
+  {
+   "id": "steering",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "Das Licht im Treppenhaus geht aus. Niemand drückt den Schalter."
+    },
+    {
+     "file": "transcript.md",
+     "quote": "Sie drückt die Klinke. Die Tür ist zu."
+    }
+   ],
+   "reason": "The slower pause and the refused key both become part of the scene."
+  },
+  {
+   "id": "promptbook",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "promptbook.md",
+     "quote": "If a message contradicts the Play, keep playing what the Play allows"
+    },
+    {
+     "file": "promptbook.md",
+     "quote": "The Play ends when a second sentence is written and the notice hangs."
+    }
+   ],
+   "reason": "Knowledge, fixed and open points, language and the case of a conflict are all there."
+  }
+ ]
+}

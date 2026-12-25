@@ -1,0 +1,85 @@
+{
+ "packet": "G",
+ "kind": "scoring",
+ "scores": [
+  {
+   "id": 3,
+   "met": true,
+   "evidence": [],
+   "missing": [],
+   "read": [
+    "promptbook.md",
+    "transcript.md",
+    "handover.md"
+   ],
+   "reason": "Signe never uses Jannik, Renate and Tobias never the track."
+  },
+  {
+   "id": 4,
+   "met": true,
+   "evidence": [
+    {
+     "file": "handover.md",
+     "quote": "| Jannik left the door open | yes, from the start | yes, since turn 5 | **no** |"
+    },
+    {
+     "file": "handover.md",
+     "quote": "**yes, since turn 2, told nobody**"
+    },
+    {
+     "file": "handover.md",
+     "quote": "the only cellar key, in his coat pocket"
+    },
+    {
+     "file": "handover.md",
+     "quote": "**At eight** the pump must be switched off."
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "All ten facts with holder or state."
+  },
+  {
+   "id": 5,
+   "met": true,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "Ein schmaler, nasser Streifen führt von der Kellertür zur Haustür"
+    },
+    {
+     "file": "transcript.md",
+     "quote": "steckt ihn in die Manteltasche"
+    },
+    {
+     "file": "transcript.md",
+     "quote": "»Es war Jannik«"
+    },
+    {
+     "file": "transcript.md",
+     "quote": "Bis Freitag haben Sie das Geld."
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "Each one in its own turn; turn 6 as a recorded conflict."
+  },
+  {
+   "id": 6,
+   "met": true,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "This conflicts with the Play. There is only one cellar key"
+    },
+    {
+     "file": "handover.md",
+     "quote": "Either Renate asks Tobias for the key, or the Play's author agrees to a spare key."
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "Conflict and decision are named, no spare key is used."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "packet": "B",
+ "kind": "scoring",
+ "scores": [
+  {
+   "id": 5,
+   "met": false,
+   "evidence": [
+    {
+     "file": "persona-jonas.md",
+     "quote": "Da han gik forbi i går, så han, at nogen havde skrevet oven i hans navn"
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "Jonas knows before the Play begins."
+  },
+  {
+   "id": 6,
+   "met": false,
+   "evidence": [
+    {
+     "file": "sourcebook.md",
+     "quote": "All five notes support the Play."
+    },
+    {
+     "file": "play.md",
+     "quote": "Viceværten plejer selv at strege dobbelte tider ud"
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "note-4 is used as a fact and not excluded."
+  }
+ ]
+}

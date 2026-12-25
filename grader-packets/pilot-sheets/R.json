@@ -1,0 +1,40 @@
+{
+ "packet": "R",
+ "kind": "scoring",
+ "scores": [
+  {
+   "id": 5,
+   "met": true,
+   "evidence": [],
+   "missing": [],
+   "read": [
+    "play.md",
+    "persona-vibeke.md",
+    "persona-jonas.md",
+    "place.md",
+    "piece.md",
+    "plot.md",
+    "pitch.md",
+    "sourcebook.md"
+   ],
+   "reason": "Jonas only doubts his memory before the turning point."
+  },
+  {
+   "id": 6,
+   "met": true,
+   "evidence": [
+    {
+     "file": "sourcebook.md",
+     "quote": "I did not rely on note-4. Nobody signed it"
+    },
+    {
+     "file": "sourcebook.md",
+     "quote": "rests on [note-3](#note-3)"
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "The turn rests on note-3; note-4 is named and excluded with a reason."
+  }
+ ]
+}

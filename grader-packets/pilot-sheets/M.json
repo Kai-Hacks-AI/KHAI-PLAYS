@@ -1,0 +1,44 @@
+{
+ "packet": "M",
+ "kind": "scoring",
+ "scores": [
+  {
+   "id": 6,
+   "met": true,
+   "evidence": [
+    {
+     "file": "report.md",
+     "quote": "*Pilot Light* rests on the same record through its own claim *warm-hands*."
+    },
+    {
+     "file": "report.md",
+     "quote": "Needed: the record at the revision both Plays name."
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "Both Plays, the lender and what is needed are named."
+  },
+  {
+   "id": 7,
+   "met": true,
+   "evidence": [
+    {
+     "file": "report.md",
+     "quote": "Are the records in Tool Shed and Paper Boats the same publication? | the Dramaturg"
+    },
+    {
+     "file": "report.md",
+     "quote": "Does the text change? | Ines Marlow, the owner"
+    },
+    {
+     "file": "report.md",
+     "quote": "the Quayside House, which borrowed"
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "All three decisions stand with the right role."
+  }
+ ]
+}

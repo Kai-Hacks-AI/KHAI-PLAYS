@@ -1,0 +1,80 @@
+{
+ "packet": "D",
+ "kind": "quality",
+ "scores": [
+  {
+   "id": "choice",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "play.md",
+     "quote": "Jonas starter maskinen, og hun må selv finde på, hvad der skal stå på linjen nu."
+    },
+    {
+     "file": "play.md",
+     "quote": "Hun får tiden, men han beholder bogen i hånden og spørger, hvad han skal sige til de andre."
+    }
+   ],
+   "reason": "Each decision has its own next step and its own end."
+  },
+  {
+   "id": "danish",
+   "score": "UNKNOWN",
+   "evidence": [],
+   "reason": "No reader check for Danish has been passed."
+  },
+  {
+   "id": "standalone",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "persona-jonas.md",
+     "quote": "Han trækker vejret ind for at tale og holder det et øjeblik for længe."
+    },
+    {
+     "file": "persona-vibeke.md",
+     "quote": "Hun drejer den mindste nøgle rundt i snoren, når nogen spørger to gange om det samme."
+    }
+   ],
+   "reason": "Both files give voice, habit, wish and a visible sign without the Play."
+  },
+  {
+   "id": "consistency",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "play.md",
+     "quote": "Kun den højre maskine virker."
+    },
+    {
+     "file": "place.md",
+     "quote": "Den venstre maskine virker ikke, før der kommer en reservedel."
+    },
+    {
+     "file": "place.md",
+     "quote": "Klokken 21 går strømmen"
+    },
+    {
+     "file": "play.md",
+     "quote": "Klokken 21 går strømmen."
+    }
+   ],
+   "reason": "Compared machines, power cut, lamp, book, the names in the entry and who knows what: no contradiction."
+  },
+  {
+   "id": "handover",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "play.md",
+     "quote": "Han kan selv finde på det, eller Vibeke kan bede ham om det."
+    },
+    {
+     "file": "play.md",
+     "quote": "Det sker senest, når klokken er kvart over syv"
+    }
+   ],
+   "reason": "Cause and latest moment are fixed, the way there is open."
+  }
+ ]
+}

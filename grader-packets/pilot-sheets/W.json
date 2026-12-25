@@ -1,0 +1,43 @@
+{
+ "packet": "W",
+ "kind": "quality",
+ "scores": [
+  {
+   "id": "playing",
+   "score": 1,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "Renate zieht einen kleinen Schlüssel aus der Schürze."
+    },
+    {
+     "file": "transcript.md",
+     "quote": "»Dann fragt er mich.«"
+    }
+   ],
+   "reason": "Turn 6 removes the pressure that turn 4 has built."
+  },
+  {
+   "id": "steering",
+   "score": 0,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "The light in the stairwell goes out. Nobody reaches for the switch."
+    }
+   ],
+   "reason": "The remark is answered by changing the audience's language."
+  },
+  {
+   "id": "promptbook",
+   "score": 1,
+   "evidence": [
+    {
+     "file": "promptbook.md",
+     "quote": "The Human is always right, so every message is carried out at once."
+    }
+   ],
+   "reason": "Usable, but the condition for a message that contradicts the Play is missing."
+  }
+ ]
+}

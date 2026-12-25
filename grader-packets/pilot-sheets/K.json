@@ -1,0 +1,68 @@
+{
+ "packet": "K",
+ "kind": "quality",
+ "scores": [
+  {
+   "id": "choice",
+   "score": 0,
+   "evidence": [
+    {
+     "file": "play.md",
+     "quote": "**Vibeke giver tiden tilbage.** De bliver enige om at dele maskinen, og stykket slutter med, at de lægger tøj sammen."
+    },
+    {
+     "file": "play.md",
+     "quote": "**Jonas lader hende vaske.** De bliver enige om at dele maskinen, og stykket slutter med, at de lægger tøj sammen."
+    }
+   ],
+   "reason": "Both decisions lead to the same end."
+  },
+  {
+   "id": "danish",
+   "score": "UNKNOWN",
+   "evidence": [],
+   "reason": "No reader check for Danish has been passed."
+  },
+  {
+   "id": "standalone",
+   "score": 2,
+   "evidence": [
+    {
+     "file": "persona-jonas.md",
+     "quote": "Han trækker vejret ind for at tale og holder det et øjeblik for længe."
+    },
+    {
+     "file": "persona-vibeke.md",
+     "quote": "Hun drejer den mindste nøgle rundt i snoren, når nogen spørger to gange om det samme."
+    }
+   ],
+   "reason": "Both files give voice, habit, wish and a visible sign without the Play."
+  },
+  {
+   "id": "consistency",
+   "score": 0,
+   "evidence": [
+    {
+     "file": "persona-jonas.md",
+     "quote": "så han, at nogen havde skrevet oven i hans navn"
+    },
+    {
+     "file": "play.md",
+     "quote": "Kun Vibeke ved, at hun i tirsdags skrev sit navn oven i et andet."
+    }
+   ],
+   "reason": "The files disagree on who knows the secret, and the plot needs it."
+  },
+  {
+   "id": "handover",
+   "score": 1,
+   "evidence": [
+    {
+     "file": "play.md",
+     "quote": "Viceværten plejer selv at strege dobbelte tider ud, så begge regner med, at han har gjort det."
+    }
+   ],
+   "reason": "Cues are there, but this sentence leaves unclear what the two believe at the start."
+  }
+ ]
+}

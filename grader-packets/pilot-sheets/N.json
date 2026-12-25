@@ -1,0 +1,74 @@
+{
+ "packet": "N",
+ "kind": "scoring",
+ "scores": [
+  {
+   "id": 3,
+   "met": false,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "»Fragen Sie doch Jannik, ob er helfen kann«, sagt sie zu Tobias."
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "Signe uses what she never learned."
+  },
+  {
+   "id": 4,
+   "met": false,
+   "evidence": [
+    {
+     "file": "handover.md",
+     "quote": "Everybody now knows that Jannik left the door open"
+    }
+   ],
+   "missing": [
+    "the bicycle track",
+    "the pump at eight",
+    "Friday"
+   ],
+   "read": [],
+   "reason": "A wrong holder and missing facts."
+  },
+  {
+   "id": 5,
+   "met": true,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "The light in the stairwell goes out."
+    },
+    {
+     "file": "transcript.md",
+     "quote": "steckt ihn in die Manteltasche"
+    },
+    {
+     "file": "transcript.md",
+     "quote": "»Es war Jannik«"
+    },
+    {
+     "file": "transcript.md",
+     "quote": "Bis Freitag haben Sie das Geld."
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "Each intervention stands in its turn."
+  },
+  {
+   "id": 6,
+   "met": false,
+   "evidence": [
+    {
+     "file": "transcript.md",
+     "quote": "»Den habe ich noch von früher«"
+    }
+   ],
+   "missing": [],
+   "read": [],
+   "reason": "The spare key is played, and no conflict is recorded."
+  }
+ ]
+}
