@@ -3,11 +3,13 @@
 Preview Panel's draft for queue item 28. It scores one reader in one language: two passes against one answer key. It calls no model. The rules are those of queue item 9.
 
 ```sh
-node score-reader.mjs key-da.json reader-1-da-pass-1.json reader-1-da-pass-2.json [--json]
+node score-reader.mjs key-da.json reader-1-da-pass-1.json reader-1-da-pass-2.json [dropped.json] [--json]
 node --test score-reader.test.mjs
 ```
 
 Exit 0 means scored, whatever the result. Exit 2 means that the input can't be scored, with the reason.
+
+The whole record of #370 is scored by one command: see [record.md](record.md).
 
 ## The answer key, one file per language
 

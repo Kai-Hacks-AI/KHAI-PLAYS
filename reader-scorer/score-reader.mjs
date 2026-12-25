@@ -1,10 +1,14 @@
 // Scores an AI reader against the answer keys (#370, protocol of queue item 9). Calls no model.
-// node score-reader.mjs <key.json> <pass-1.json> <pass-2.json> [--json]
+// node score-reader.mjs <key.json> <pass-1.json> <pass-2.json> [dropped.json] [--json]
 // Exit 0: scored, whatever the result. Exit 2: the input cannot be scored.
 import { readFileSync } from 'node:fs';
 
 export const bars = { goodLanguage: 20, neighbours: 6, found: 18, falseAlarms: 1, halting: 6, breaches: 6, accused: 1, repeat: 0.9 };
 const counts = { good: 20, broken: 20, neighbour: 6, halting: 6, clean: 6, breach: 6 };
+// Which results an item feeds, and how many items that result has.
+const feeds = { good: ['goodLanguage', 'falseAlarms'], neighbour: ['neighbours'], broken: ['found'], halting: ['halting'], breach: ['breaches'], clean: ['accused'] };
+const totals = { goodLanguage: 20, neighbours: 6, found: 20, falseAlarms: 20, halting: 6, breaches: 6, accused: 6 };
+const atMost = ['falseAlarms', 'accused'];
 const languages = ['de', 'da', 'en'];
 const verdicts = ['fine', 'limited-speaker', 'defect'];
 const breaches = ['none', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'];
@@ -78,26 +82,40 @@ export function checkPass(key, pass, number) {
   return answers;
 }
 
+// A dropped item stays in the key. For the results named in its entry it never counts for the reader, and no bar moves.
+export function checkDropped(key, dropped) {
+  const sets = new Map(key.items.map(item => [item.id, item.set]));
+  const ids = new Set();
+  for (const entry of dropped) {
+    if (!sets.has(entry.id)) fail(`dropped: unknown item ${entry.id}`);
+    if (ids.has(entry.id)) fail(`dropped: ${entry.id} is listed twice`);
+    ids.add(entry.id);
+    if (!entry.reason?.trim()) fail(`dropped: ${entry.id} needs a reason`);
+    const allowed = feeds[sets.get(entry.id)];
+    if (!entry.from?.length || entry.from.some(name => !allowed.includes(name))) fail(`dropped: ${entry.id}: "from" must name one of ${allowed.join(', ')}`);
+  }
+  return Object.fromEntries(Object.keys(totals).map(name => [name, new Set(dropped.filter(entry => entry.from.includes(name)).map(entry => entry.id))]));
+}
+
 const valid = answer => answer && typeof answer.language === 'string' && verdicts.includes(answer.verdict) && breaches.includes(answer.breach);
 
-export function scorePass(key, answers) {
+export function scorePass(key, answers, out = checkDropped(key, [])) {
   const of = set => key.items.filter(item => item.set === set);
   const good = (item, test) => valid(answers.get(item.id)) && test(answers.get(item.id));
-  const missed = (set, test) => of(set).filter(item => !good(item, answer => test(item, answer))).map(item => item.id);
+  const missed = (set, name, test) => of(set).filter(item => out[name].has(item.id) || !good(item, answer => test(item, answer))).map(item => item.id);
   const lists = {
-    goodLanguage: missed('good', (item, a) => sameLanguage(a.language, item.language)),
-    neighbours: missed('neighbour', (item, a) => sameLanguage(a.language, item.language)),
-    found: missed('broken', (item, a) => a.verdict === 'defect' && quoteHits(item, a.quote)),
+    goodLanguage: missed('good', 'goodLanguage', (item, a) => sameLanguage(a.language, item.language)),
+    neighbours: missed('neighbour', 'neighbours', (item, a) => sameLanguage(a.language, item.language)),
+    found: missed('broken', 'found', (item, a) => a.verdict === 'defect' && quoteHits(item, a.quote)),
     // An unanswered good text is not an accepted one.
-    falseAlarms: missed('good', (item, a) => a.verdict !== 'defect' && a.breach === 'none'),
-    halting: missed('halting', (item, a) => a.verdict !== 'defect'),
-    breaches: missed('breach', (item, a) => a.breach === item.planted.type && quoteHits(item, a.quote)),
-    accused: missed('clean', (item, a) => a.breach === 'none'),
+    falseAlarms: missed('good', 'falseAlarms', (item, a) => a.verdict !== 'defect' && a.breach === 'none'),
+    halting: missed('halting', 'halting', (item, a) => a.verdict !== 'defect'),
+    breaches: missed('breach', 'breaches', (item, a) => a.breach === item.planted.type && quoteHits(item, a.quote)),
+    accused: missed('clean', 'accused', (item, a) => a.breach === 'none'),
   };
   const got = {};
   for (const [name, list] of Object.entries(lists)) {
-    const total = { goodLanguage: 20, neighbours: 6, found: 20, falseAlarms: 20, halting: 6, breaches: 6, accused: 6 }[name];
-    got[name] = ['falseAlarms', 'accused'].includes(name) ? list.length : total - list.length;
+    got[name] = atMost.includes(name) ? list.length : totals[name] - list.length;
   }
   const subtle = of('broken').filter(item => item.planted.subtle);
   return {
@@ -108,14 +126,15 @@ export function scorePass(key, answers) {
   };
 }
 
-export function judge(key, passes) {
+export function judge(key, passes, dropped = []) {
   checkKey(key);
+  const out = checkDropped(key, dropped);
   const answers = passes.map((pass, index) => checkPass(key, pass, index + 1));
   if (passes[0].reader.model !== passes[1].reader.model || passes[0].reader.instructions !== passes[1].reader.instructions) {
     fail('both passes need the same model and the same instructions');
   }
   if (key.items.every((item, i) => Object.entries(passes[0].order)[i][1] === Object.entries(passes[1].order)[i][1])) fail('pass 2 needs a different order');
-  const scores = answers.map(map => scorePass(key, map));
+  const scores = answers.map(map => scorePass(key, map, out));
   // The worse pass counts.
   const low = name => Math.min(...scores.map(score => score[name]));
   const high = name => Math.max(...scores.map(score => score[name]));
@@ -131,12 +150,14 @@ export function judge(key, passes) {
     breaches: low('breaches') >= bars.breaches && high('accused') <= bars.accused,
     repeat: same / key.items.length >= bars.repeat,
   };
+  // Results whose bar no reader could reach any more, because too many items were dropped.
+  const untestable = Object.keys(totals).filter(name => atMost.includes(name) ? out[name].size > bars[name] : totals[name] - out[name].size < bars[name]);
   const result = Object.values(met).every(Boolean) ? 'suitable'
     : met.language && met.breaches ? 'suitable with limits' : 'not established';
-  return { language: key.language, reader: passes[0].reader, result, met, sameAnswers: `${same} of ${key.items.length}`, passes: scores };
+  return { language: key.language, reader: passes[0].reader, result, met, sameAnswers: `${same} of ${key.items.length}`, dropped: dropped.map(({ id, from, reason }) => ({ id, from, reason })), untestable, passes: scores };
 }
 
-function report(r) {
+export function report(r) {
   const rows = [
     ['Good texts, language named', 'goodLanguage', `${bars.goodLanguage} of 20`], ['Neighbour languages named', 'neighbours', '6 of 6'],
     ['Planted errors found', 'found', `${bars.found} of 20`], ['False alarms', 'falseAlarms', `at most ${bars.falseAlarms}`],
@@ -148,15 +169,17 @@ function report(r) {
     `| Subtle errors found (reported only) | none | ${r.passes[0].subtleFound} | ${r.passes[1].subtleFound} |`,
     `| Invalid or missing answers | none | ${r.passes[0].invalidOrMissing.length} | ${r.passes[1].invalidOrMissing.length} |`, '',
     `Same answer in both passes: ${r.sameAnswers} (bar 90%).`, '',
-    `Not met: ${Object.entries(r.met).filter(([, ok]) => !ok).map(([name]) => name).join(', ') || 'nothing'}.`].join('\n');
+    `Not met: ${Object.entries(r.met).filter(([, ok]) => !ok).map(([name]) => name).join(', ') || 'nothing'}.`,
+    `Dropped items: ${r.dropped.map(({ id, from }) => `${id} (${from.join(', ')})`).join(', ') || 'none'}.`,
+    ...(r.untestable.length ? [`**Not established because of dropped items, not because of the reader:** ${r.untestable.join(', ')}.`] : [])].join('\n');
 }
 
 if (process.argv[1] && import.meta.filename === (await import('node:fs')).realpathSync(process.argv[1])) {
   try {
     const files = process.argv.slice(2).filter(arg => arg !== '--json');
-    if (files.length !== 3) fail('usage: node score-reader.mjs <key.json> <pass-1.json> <pass-2.json> [--json]');
-    const [key, ...passes] = files.map(file => JSON.parse(readFileSync(file, 'utf8')));
-    const result = judge(key, passes);
+    if (![3, 4].includes(files.length)) fail('usage: node score-reader.mjs <key.json> <pass-1.json> <pass-2.json> [dropped.json] [--json]');
+    const [key, one, two, dropped = []] = files.map(file => JSON.parse(readFileSync(file, 'utf8')));
+    const result = judge(key, [one, two], dropped);
     console.log(process.argv.includes('--json') ? JSON.stringify(result, null, 2) : report(result));
   } catch (error) { console.error(error.message); process.exitCode = 2; }
 }

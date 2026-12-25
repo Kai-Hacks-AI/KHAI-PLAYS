@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { judge } from './score-reader.mjs';
+import { judge, report } from './score-reader.mjs';
 
 function random(seed) { return () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
 const near = { de: ['nl', 'nds'], da: ['nb', 'nn', 'sv'], en: ['sco', 'nl'] };
@@ -104,6 +104,30 @@ test('typographic quotes and line breaks do not matter', () => {
   const item = key.items.find(entry => entry.set === 'broken');
   item.text = 'Er sagte „ich\nhabe gestern gegangen“ und ging.'; item.planted.quote = '„ich habe gestern gegangen“';
   assert.equal(run(key, entry => entry === item ? { ...truth(item), quote: '"ich habe gestern' } : truth(entry)).result, 'suitable');
+});
+
+test('dropped items never count for the reader, and no bar moves', () => {
+  const key = makeKey('da');
+  const drop = (from, ...names) => names.map(name => ({ id: `da-${name}`, from: [from], reason: 'second error in the text' }));
+  const judged = (dropped, answer = truth) => judge(key, [pass(key, 1, answer), pass(key, 2, answer)], dropped);
+  const two = judged(drop('found', 'broken-1', 'broken-2'));
+  assert.equal(two.result, 'suitable');
+  assert.equal(two.passes[0].found, 18);
+  assert.equal(two.sameAnswers, '64 of 64');
+  const three = judged(drop('found', 'broken-1', 'broken-2', 'broken-3'));
+  assert.equal(three.result, 'suitable with limits');
+  assert.deepEqual(three.untestable, ['found']);
+  assert.match(report(three), /not because of the reader:\*\* found/);
+  assert.equal(judged(drop('found', 'broken-1'), wrongOn('broken-2', 'broken-3')(() => ({ verdict: 'fine', quote: '' }))).met.errors, false);
+  // A good text with a hidden error leaves the false alarms, but its language is still known.
+  const alarm = wrongOn('good-1')(() => ({ verdict: 'defect', quote: 'x' }));
+  assert.equal(judged(drop('falseAlarms', 'good-1'), alarm).result, 'suitable');
+  assert.equal(judged(drop('falseAlarms', 'good-1', 'good-2')).met.falseAlarms, false);
+  assert.equal(judged(drop('breaches', 'breach-1')).result, 'not established');
+  assert.deepEqual(judged(drop('breaches', 'breach-1')).untestable, ['breaches']);
+  assert.throws(() => judged(drop('found', 'good-1')), /"from" must name one of goodLanguage, falseAlarms/);
+  assert.throws(() => judged(drop('found', 'nowhere')), /unknown item/);
+  assert.throws(() => judged([{ id: 'da-broken-1', from: ['found'], reason: ' ' }]), /needs a reason/);
 });
 
 test('faulty input stops with exit 2', t => {
