@@ -6,7 +6,7 @@ Define the standing that can be held, apart from the identity of its holder. Any
 
 Link related objects for navigation. The casting establishes the opening holders or vacancy, the concrete remit and any counterparts or conditions that matter. Performers carry forward changes in holding and their consequences during Performance. The authored Position continues to define the same standing.
 
-Use these headings in order and begin with this front matter.
+Use these headings in order and begin with this front matter. This Position may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; standing does not imply linguistic competence or cultural belonging.
 
 ```yaml
 ---

@@ -4,6 +4,8 @@ Choose a reference when its contribution needs to be defined and carried in play
 
 A character can hold standing and take on an undertaking. Persona defines who the character is. Position Obligations arise from holding standing, irrespective of a particular undertaking. Plan Orders describe commitments, responsibilities and handoffs for a particular undertaking. A characteristic Action can start a Process. The Process describes how the change advances, and a Plot describes the forces bearing on a choice as it advances. A Process Effect is what the change produces or leaves behind. Pitch Echo is what may linger in the audience, and optional `voice` governs the prose of a file.
 
+When reusing material across languages, check each linked object's declared or inherited language rather than translating a loan silently; a shared file reached from Plays in different languages must declare its own `language` (see [Author in the declared language](../SKILL.md#author-in-the-declared-language)).
+
 | Reference | Why use it | What it is for | Where it fits |
 | --- | --- | --- | --- |
 | [Persona · TO PAST](persona.md) | Character identity | A performer can embody this character through Projection, Action, Shadow and Tell. | Cast the character in a Play and state separately any standing they hold at the opening. |

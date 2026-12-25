@@ -4,7 +4,7 @@ The mapping of intent.
 
 Give the Company enough to understand the undertaking and any authored starting progress from this file alone. The Play casts concrete Personas, Places and Pieces. Plans can coexist, compete or continue across Plots. Performers manage what happens after the opening.
 
-Use these headings in order and begin with this front matter.
+Use these headings in order and begin with this front matter. This Plan may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep the target verdict markers unchanged, keep the body clean Markdown without HTML, leave short foreign words unmarked, and declare longer passages in another language via front-matter `sections:` (listing only real exceptions) or a separate file.
 
 ```yaml
 ---
