@@ -367,7 +367,7 @@ const JOIN = '\u0000';
 // Bare URLs that GFM does not autolink (other schemes) are still never judged.
 const BARE_URL = /\b(?:[A-Za-z][A-Za-z0-9+.-]*:\/\/|www\.)[^\s<>()"'`\u0000]+/g;
 
-const BODY_TAG = new RegExp(`^\\((${INLINE_LANGUAGE_TAG})\\)`, 'u');
+const BODY_TAG = new RegExp(`^\\((${INLINE_LANGUAGE_TAG})\\)(?=[\\s:]|$)`, 'u');
 const TITLE_TAG = new RegExp(
   `^\\((${INLINE_LANGUAGE_TAG})\\)(?=\\s|$)|\\((${INLINE_LANGUAGE_TAG}):\\s*[^)]+\\)|\\[(${INLINE_LANGUAGE_TAG})\\](?=\\s|$)`,
   'gu',

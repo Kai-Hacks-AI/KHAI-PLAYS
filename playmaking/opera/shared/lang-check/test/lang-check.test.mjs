@@ -69,6 +69,13 @@ test('body accepts ordinary parentheticals and ignores markers within a paragrap
   assert.equal(file.structural, 'PASS');
 });
 
+test('body inline tag ignores a tag-like bracket inside a word', () => {
+  for (const text of ['(da)mit endet die Szene.', '(de)montiert wird nichts.']) {
+    const result = checkText(doc('de', `## Arc\n\n${text}`));
+    assert.equal(finding(result, 'BODY_INLINE_TAG'), undefined, text);
+  }
+});
+
 test('sections cannot override the billed title language', () => {
   const raw = work('play', 'en', '## Name\n\nThe Last Light' + originalEstate)
     .replace('language: en\n', 'language: en\nsections:\n  Name: de\n');
