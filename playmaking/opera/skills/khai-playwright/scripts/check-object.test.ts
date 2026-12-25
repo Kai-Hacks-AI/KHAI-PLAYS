@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
@@ -714,3 +714,57 @@ test('refuses any HTML element in Markdown bodies while allowing code, autolinks
 });
 
 
+
+test('check-object executes through a symlink or Windows shim and prints valid/invalid outcomes', t => {
+  const cwd = workspace(t);
+  const validPath = join(cwd, 'valid.md');
+  const invalidPath = join(cwd, 'invalid.md');
+  writeFileSync(validPath, germanFixture('place'));
+  writeFileSync(invalidPath, germanFixture('place').replace(/^## .+$/mu, '## Broken'));
+
+  const isWin = process.platform === 'win32';
+  let rValid;
+  let rInvalid;
+  if (isWin) {
+    const shim = join(cwd, 'khai-check-object.cmd');
+    writeFileSync(shim, `@echo off\r\n"${process.execPath}" "${checker}" %*\r\n`);
+    const invoke = (args: string[]) => spawnSync(
+      process.env.ComSpec || 'cmd.exe',
+      ['/d', '/s', '/c', `"${shim} ${args.map(a => `"${a}"`).join(' ')}"`],
+      { cwd, encoding: 'utf8', windowsVerbatimArguments: true, windowsHide: true },
+    );
+    rValid = invoke([validPath]);
+    rInvalid = invoke([invalidPath]);
+  } else {
+    const link = join(cwd, 'khai-check-object.ts');
+    symlinkSync(checker, link);
+    rValid = spawnSync(process.execPath, [link, validPath], { cwd, encoding: 'utf8', windowsHide: true });
+    rInvalid = spawnSync(process.execPath, [link, invalidPath], { cwd, encoding: 'utf8', windowsHide: true });
+  }
+
+  assert.equal(rValid.status, 0, rValid.stderr);
+  assert.match(rValid.stdout, /Place structure check passed\./);
+  assert.equal(rInvalid.status, 1, rInvalid.stdout);
+  assert.match(rInvalid.stderr, /Unexpected level-two heading/);
+});
+
+test('missing template diagnostic uses a native filesystem path without URL encoding', t => {
+  const cwd = workspace(t);
+  const scriptsDir = join(cwd, 'khai template test', 'scripts');
+  mkdirSync(scriptsDir, { recursive: true });
+  const copiedChecker = join(scriptsDir, 'check-object.ts');
+  const copiedStruct = join(scriptsDir, 'object-structure.ts');
+  copyFileSync(checker, copiedChecker);
+  copyFileSync(fileURLToPath(new URL('./object-structure.ts', import.meta.url)), copiedStruct);
+  symlinkSync(fileURLToPath(new URL('../node_modules', import.meta.url)), join(cwd, 'khai template test', 'node_modules'), 'junction');
+  const personaFile = join(cwd, 'persona.md');
+  writeFileSync(personaFile, germanFixture('persona'));
+
+  const result = spawnSync(process.execPath, [copiedChecker, personaFile], {
+    cwd, encoding: 'utf8', windowsHide: true,
+  });
+  assert.equal(result.status, 3, `expected exit 3, got ${result.status}: ${result.stderr}`);
+  assert.ok(result.stderr.includes('khai template test'), `expected native space path in stderr: ${result.stderr}`);
+  assert.ok(!result.stderr.includes('%20'), `unexpected URL-encoded space in stderr: ${result.stderr}`);
+  assert.doesNotMatch(result.stderr, /\/[A-Za-z]:\//, `unexpected leading slash before drive letter: ${result.stderr}`);
+});
