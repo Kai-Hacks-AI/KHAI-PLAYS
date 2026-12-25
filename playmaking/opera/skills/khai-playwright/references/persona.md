@@ -4,7 +4,7 @@ The waking of awareness.
 
 Give one performer enough to embody the Persona alone in an empty room, using this file and any props it defines. Link related objects for navigation. Leave the performer room to respond.
 
-Use these headings in order and begin with this front matter. This Persona may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep spoken dialect as a Persona trait and mark written dialect or foreign-language lines with HTML `lang`.
+Use these headings in order and begin with this front matter. This Persona may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep spoken dialect as a Persona trait, keep the body clean Markdown without HTML, leave short foreign words unmarked, and declare longer passages in another language via front-matter `sections:` (listing only real exceptions) or a separate file.
 
 ```yaml
 ---

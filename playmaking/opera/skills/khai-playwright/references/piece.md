@@ -4,7 +4,7 @@ The bearing of history.
 
 Give one performer enough to recognise the Piece, enact one concrete interaction, and understand what it changes from this file alone. Describe any fitting or stand-in they need. The performer chooses whether and how to use it. Link related objects for navigation.
 
-Use these headings in order and begin with this front matter. This Piece may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; mark quoted inscriptions or voiced text in another tongue with HTML `lang`.
+Use these headings in order and begin with this front matter. This Piece may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep the body clean Markdown without HTML, leave short foreign words or inscriptions unmarked, and declare longer passages in another language via front-matter `sections:` (listing only real exceptions) or a separate file.
 
 ```yaml
 ---

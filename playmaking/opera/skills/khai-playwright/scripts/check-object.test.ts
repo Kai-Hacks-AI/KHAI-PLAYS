@@ -507,7 +507,7 @@ const germanProse: Record<keyof typeof contracts, Record<string, string>> = {
   },
   play: {
     Estate: 'Originalarbeit der Kompanie.\n\nSource: original work',
-    Name: 'Die Nacht am Nordtor\n\n- <span lang="en">The Night at the North Gate</span>',
+    Name: 'Die Nacht am Nordtor',
     Arc: 'Der Einlassdruck steigt bis zum Morgengrauen.',
     Company: 'Wache, Bote, Torhaus und Schlüssel.',
     Triggers: 'Die Lampe brennt bei Beginn.',
@@ -609,156 +609,103 @@ test('still refuses translated headings on German Play and Persona files', t => 
   assert.match(result.stderr, /persona\.md:\d+: Add the required "## Projection"/u);
 });
 
-test('counts real prose inside allowed lang div and span blocks including whole sections and Plan targets', t => {
-  const cwd = workspace(t);
-  const cases = [
-    ['whole-div.md', germanFixture('play').replace('Originalarbeit der Kompanie.', '<div lang="de">\nOriginalarbeit der Kompanie.\n</div>')],
-    ['multi-paragraph-div.md', germanFixture('play').replace('Originalarbeit der Kompanie.', '<div lang="de">\n\nErster Absatz.\n\nZweiter Absatz.\n\n</div>')],
-    ['span-block.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', '<span lang="en">\nQuoted line.\n</span>')],
-    ['nested-lang.md', germanFixture('piece').replace('Die Nachtwache.', '<div lang="de"><span lang="en">Quoted.</span></div>')],
-    ['plan-target.md', germanFixture('plan').replace('- [x] Das Tor bleibt verschlossen.', '- [x] <span lang="de">Das Tor bleibt verschlossen.</span>')],
-  ] as const;
-  for (const [file, content] of cases) writeFileSync(join(cwd, file), content);
-  const result = run(cwd, ...cases.map(([file]) => file));
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stderr, '');
-  assert.equal(result.stdout.trim().split(/\r?\n/u).length, cases.length);
+test('accepts optional titles and sections in Play and sections in non-Play reference contracts', () => {
+  const playReference = readFileSync(new URL('../references/play.md', import.meta.url), 'utf8');
+  assert.deepEqual(readContract(playReference, 'play').sections, contracts.play);
+  assert.deepEqual(
+    readContract(
+      playReference.replace('language: de', 'language: de\nsections:\n  Arc: da'),
+      'play',
+    ).sections,
+    contracts.play,
+  );
+  assert.throws(
+    () => readContract(playReference.replace('en: The Pot on the Table', 'en: " "'), 'play'),
+    /non-empty text mappings/u,
+  );
+
+  const plotReference = readFileSync(new URL('../references/plot.md', import.meta.url), 'utf8');
+  assert.deepEqual(
+    readContract(
+      plotReference.replace('type: plot', 'type: plot\nlanguage: de\nsections:\n  Stage: da'),
+      'plot',
+    ).sections,
+    contracts.plot,
+  );
+  assert.throws(
+    () => readContract(plotReference.replace('type: plot', 'type: plot\ntitles:\n  en: Example'), 'plot'),
+    /needs title and type/u,
+  );
+  assert.throws(
+    () => readContract(plotReference.replace('type: plot', 'type: plot\nsections: {}'), 'plot'),
+    /non-empty text mappings/u,
+  );
 });
 
-test('does not count empty-markup or untagged HTML blocks as section or Plan target content', t => {
+test('validates optional front-matter titles (Play only) and sections (template headings only)', t => {
   const cwd = workspace(t);
-  const emptyCases = [
-    ['empty-div.md', '<div lang="de"></div>'],
-    ['whitespace-div.md', '<div lang="de">\n  \n</div>'],
-    ['comment-div.md', '<div lang="de"><!-- Platzhalter --></div>'],
-    ['empty-nested-span.md', '<div lang="de"><span lang="en">   </span></div>'],
-    ['empty-span.md', '<span lang="de"></span>'],
-    ['untagged-div.md', '<div>Ohne Sprachattribut</div>'],
-    ['empty-lang-attr.md', '<div lang="">Leeres Attribut</div>'],
-  ] as const;
-  for (const [file, markup] of emptyCases) {
-    writeFileSync(join(cwd, file), germanFixture('place').replace('Kopfsteinpflaster im Regen.', markup));
-  }
   writeFileSync(
-    join(cwd, 'empty-target.md'),
-    germanFixture('plan').replace('- [x] Das Tor bleibt verschlossen.', '- [x] <span lang="de"></span>'),
-  );
-  const result = run(cwd, ...emptyCases.map(([file]) => file), 'empty-target.md');
-  assert.equal(result.status, 1, result.stderr);
-  assert.equal(result.stdout, '');
-  for (const [file] of emptyCases) {
-    assert.match(result.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Shown"', 'u'));
-  }
-  assert.match(result.stderr, /empty-target\.md:\d+: Add non-empty result text/u);
-});
-
-test('M1: rejects whitespace entities, script and style inside marked blocks and accepts nested paragraphs', t => {
-  const cwd = workspace(t);
-  const plot = germanFixture('plot');
-  const stageBody = germanProse.plot.Stage;
-  const hiddenCases = [
-    ['nbsp.md', '<div lang="da">&nbsp;</div>'],
-    ['hex-space.md', '<div lang="da">&#x20;</div>'],
-    ['script.md', '<div lang="da"><script>const probe = 1;</script></div>'],
-    ['style.md', '<div lang="da"><style>p { color: black; }</style></div>'],
-  ] as const;
-  for (const [file, markup] of hiddenCases) {
-    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
-  }
-  const rejected = run(cwd, ...hiddenCases.map(([file]) => file));
-  assert.equal(rejected.status, 1, rejected.stderr);
-  assert.equal(rejected.stdout, '');
-  for (const [file] of hiddenCases) {
-    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Stage"', 'u'));
-  }
-
-  writeFileSync(
-    join(cwd, 'nested-p.md'),
-    plot.replace(stageBody, '<div lang="da"><p>Dette er en gyldig sætning.</p></div>'),
+    join(cwd, 'play-titles-sections.md'),
+    germanFixture('play').replace('language: de\n', 'language: de\ntitles:\n  en: The Pot on the Table\nsections:\n  Arc: da\n'),
   );
   writeFileSync(
-    join(cwd, 'fixture-danish.md'),
-    plot.replace(
-      stageBody,
-      '<div lang="da">\n<p>På bordet står en tom gryde, og ved siden af står Liv, som kan se den person, der skal give det aftalte tegn.</p>\n<p>Når tegnet er givet, må Liv lægge hånden på bordet og vise, at hun har hørt det. Ingen skal flytte gryden under prøven.</p>\n</div>',
-    ),
+    join(cwd, 'plot-sections.md'),
+    germanFixture('plot', 'language: de\nsections:\n  Stage: da\n'),
   );
-  const accepted = run(cwd, 'nested-p.md', 'fixture-danish.md');
+  const accepted = run(cwd, 'play-titles-sections.md', 'plot-sections.md');
   assert.equal(accepted.status, 0, accepted.stderr);
   assert.equal(accepted.stderr, '');
   assert.deepEqual(accepted.stdout.trim().split(/\r?\n/u), [
-    'nested-p.md: Plot structure check passed.',
-    'fixture-danish.md: Plot structure check passed.',
+    'play-titles-sections.md: Play structure check passed.',
+    'plot-sections.md: Plot structure check passed.',
   ]);
-});
 
-test('M2: accepts lang with other attributes in any order and rejects unmarked divs', t => {
-  const cwd = workspace(t);
-  const plot = germanFixture('plot');
-  const stageBody = germanProse.plot.Stage;
-  const positiveCases = [
-    ['class-before-lang.md', '<div class="example" lang="da">Dette er en gyldig sætning.</div>'],
-    ['lang-before-class.md', '<div lang="da" class="example">Dette er en gyldig sætning.</div>'],
-    ['span-class-before-lang.md', '<span class="quote" lang="en">\nQuoted line.\n</span>'],
-    ['span-lang-before-class.md', '<span lang="en" class="quote">\nQuoted line.\n</span>'],
+  const invalidCases = [
+    ['non-play-titles.md', germanFixture('plot', 'titles:\n  en: Wrong\n'), /non-play-titles\.md:4: Use YAML metadata "titles" only on a Play\./u],
+    ['empty-titles.md', germanFixture('play').replace('language: de\n', 'language: de\ntitles: {}\n'), /empty-titles\.md:6: Set YAML metadata "titles" to a non-empty mapping of text values\./u],
+    ['blank-title-val.md', germanFixture('play').replace('language: de\n', 'language: de\ntitles:\n  en: " "\n'), /blank-title-val\.md:7: Set each "titles" entry to non-empty text\./u],
+    ['nontext-sections.md', germanFixture('plot', 'sections: [da]\n'), /nontext-sections\.md:4: Set YAML metadata "sections" to a non-empty mapping of text values\./u],
+    ['empty-sections.md', germanFixture('plot', 'sections: {}\n'), /empty-sections\.md:4: Set YAML metadata "sections" to a non-empty mapping of text values\./u],
+    ['blank-section-val.md', germanFixture('plot', 'sections:\n  Stage: ""\n'), /blank-section-val\.md:5: Set each "sections" entry to non-empty text\./u],
+    ['unknown-section.md', germanFixture('plot', 'sections:\n  Bühne: da\n'), /unknown-section\.md:5: Unknown section "Bühne" in YAML metadata "sections"\./u],
   ] as const;
-  for (const [file, markup] of positiveCases) {
-    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
-  }
-  const accepted = run(cwd, ...positiveCases.map(([file]) => file));
-  assert.equal(accepted.status, 0, accepted.stderr);
-  assert.equal(accepted.stderr, '');
-  assert.equal(accepted.stdout.trim().split(/\r?\n/u).length, positiveCases.length);
-
-  const unmarkedCases = [
-    ['unmarked-div.md', '<div class="example">Uden sprogattribut.</div>'],
-    ['data-lang.md', '<div data-lang="da">Ikke et lang-attribut.</div>'],
-    ['class-contains-lang.md', '<div class="lang=da">Kun i class-værdien.</div>'],
-  ] as const;
-  for (const [file, markup] of unmarkedCases) {
-    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
-  }
-  const rejected = run(cwd, ...unmarkedCases.map(([file]) => file));
+  for (const [file, content] of invalidCases) writeFileSync(join(cwd, file), content);
+  const rejected = run(cwd, ...invalidCases.map(([file]) => file));
   assert.equal(rejected.status, 1, rejected.stderr);
   assert.equal(rejected.stdout, '');
-  for (const [file] of unmarkedCases) {
-    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Stage"', 'u'));
-  }
+  for (const [, , pattern] of invalidCases) assert.match(rejected.stderr, pattern);
 });
 
-test('M3: tokenizes quoted attribute values containing > in both quote styles', t => {
+test('refuses any HTML element in Markdown bodies while allowing code, autolinks, comparisons and comments', t => {
   const cwd = workspace(t);
-  const plot = germanFixture('plot');
-  const stageBody = germanProse.plot.Stage;
-  const positiveCases = [
-    ['dbl-before.md', '<div title="2 > 1" lang="da">Dette er en gyldig sætning.</div>'],
-    ['dbl-after.md', '<div lang="da" title="2 > 1">Dette er en gyldig sætning.</div>'],
-    ['dbl-nested-prose.md', '<div lang="da"><p title="2 > 1">Dette er en gyldig sætning.</p></div>'],
-    ['sgl-before.md', "<div title='2 > 1' lang='da'>Dette er en gyldig sætning.</div>"],
-    ['sgl-after.md', "<div lang='da' title='2 > 1'>Dette er en gyldig sætning.</div>"],
-    ['sgl-nested-prose.md', "<div lang='da'><p title='2 > 1'>Dette er en gyldig sætning.</p></div>"],
+  const htmlCases = [
+    ['span-lang.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', 'Vor dem Tor <span lang="en">keep out</span>.')],
+    ['div-lang.md', germanFixture('plot').replace(germanProse.plot.Stage, '<div lang="da">\nPå bordet står en gryde.\n</div>')],
+    ['p-tag.md', germanFixture('piece').replace('Die Nachtwache.', '<p>Die Nachtwache.</p>')],
+    ['br-tag.md', germanFixture('piece').replace('Die Nachtwache.', 'Die<br>Nachtwache.')],
+    ['script-tag.md', germanFixture('plot').replace(germanProse.plot.Stage, '<script>const x = 1;</script>')],
+    ['comment-plus-span.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', '<!-- note --><span>hi</span>')],
+    ['plan-target-html.md', germanFixture('plan').replace('- [x] Das Tor bleibt verschlossen.', '- [x] <span lang="de">Das Tor</span> bleibt verschlossen.')],
   ] as const;
-  for (const [file, markup] of positiveCases) {
-    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
-  }
-  const accepted = run(cwd, ...positiveCases.map(([file]) => file));
-  assert.equal(accepted.status, 0, accepted.stderr);
-  assert.equal(accepted.stderr, '');
-  assert.equal(accepted.stdout.trim().split(/\r?\n/u).length, positiveCases.length);
-
-  const emptyCases = [
-    ['dbl-nested-empty.md', '<div lang="da"><p title="2 > 1"> </p></div>'],
-    ['sgl-nested-empty.md', "<div lang='da'><p title='2 > 1'> </p></div>"],
-    ['script-gt-attr.md', '<div lang="da"><script title="2 > 1">const probe = 1;</script></div>'],
-  ] as const;
-  for (const [file, markup] of emptyCases) {
-    writeFileSync(join(cwd, file), plot.replace(stageBody, markup));
-  }
-  const rejected = run(cwd, ...emptyCases.map(([file]) => file));
+  for (const [file, content] of htmlCases) writeFileSync(join(cwd, file), content);
+  const rejected = run(cwd, ...htmlCases.map(([file]) => file));
   assert.equal(rejected.status, 1, rejected.stderr);
   assert.equal(rejected.stdout, '');
-  for (const [file] of emptyCases) {
-    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Stage"', 'u'));
+  for (const [file] of htmlCases) {
+    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Do not use HTML elements in the Markdown body\\.', 'u'));
   }
+
+  const allowedCases = [
+    ['inline-code.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', 'Verwende kein `<span lang="en">` im Text.')],
+    ['fenced-code.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', '```html\n<div lang="da">Beispiel</div>\n```')],
+    ['autolink.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', 'Siehe <https://example.com> für Details.')],
+    ['comparison.md', germanFixture('place').replace('Kopfsteinpflaster im Regen.', 'Es gilt 1 < 2 und 3 > 2.')],
+  ] as const;
+  for (const [file, content] of allowedCases) writeFileSync(join(cwd, file), content);
+  const accepted = run(cwd, ...allowedCases.map(([file]) => file));
+  assert.equal(accepted.status, 0, accepted.stderr);
+  assert.equal(accepted.stderr, '');
+  assert.equal(accepted.stdout.trim().split(/\r?\n/u).length, allowedCases.length);
 });
+
 

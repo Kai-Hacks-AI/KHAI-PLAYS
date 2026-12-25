@@ -4,7 +4,7 @@ The staging of tales.
 
 Bring independently defined material into one telling. Establish what the performers inherit and leave what follows in their hands.
 
-Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery and a BCP 47 `language` tag for its prose. Linked elements inherit this language unless they declare their own. An optional `voice` governs register, not language.
+Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery and a BCP 47 `language` tag for its prose. Linked elements inherit this language unless they declare their own. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
 
 ```yaml
 ---
@@ -12,6 +12,8 @@ title: Der Topf
 type: play
 description: One sentence describing the Play.
 language: de
+titles:
+  en: The Pot on the Table
 ---
 ```
 
@@ -27,13 +29,10 @@ Source: [Kinder- und Hausmärchen](sourcebook.md#origin)
 
 ## Name
 
-Give the billed title in the Play's declared language as the first paragraph. Put any subtitle in a prose paragraph, never in a list. Alternative titles are list items only; a prose line such as "Alternativtitel: …" is not an alternative title. List each alternative title or translation as its own list item starting with its tag: `- (en) The Pot` or `- <span lang="en">The Pot</span>`.
+Give only the billed title in the Play's declared language. Keep the body clean Markdown with no inline language tags or alternative-title lists; put any existing alternative titles in front-matter `titles:` instead.
 
 ```markdown
 Der Topf
-
-- (en) The Pot
-- <span lang="da">Gryden</span>
 ```
 
 ## Arc

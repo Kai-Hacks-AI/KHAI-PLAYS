@@ -206,30 +206,29 @@ test('rejects a German Persona with translated headings', t => {
   assert.equal(result.stdout, '');
 });
 
-test('accepts a marked whole-section div and rejects empty-markup blocks', t => {
+test('accepts front-matter sections on Persona and refuses HTML elements in the body', t => {
   const cwd = workspace(t);
-  const marked = germanPersona.replace(
-    'Nachtwache am Nordtor.',
-    '<div lang="de">\nNachtwache am Nordtor, mit fremdem Ruf.\n</div>',
+  writeFileSync(
+    join(cwd, 'sections.md'),
+    germanPersona.replace('type: persona\n', 'type: persona\nsections:\n  Owner: da\n'),
   );
-  writeFileSync(join(cwd, 'marked.md'), marked);
-  const accepted = run(cwd, 'marked.md');
+  const accepted = run(cwd, 'sections.md');
   assert.equal(accepted.status, 0, accepted.stderr);
-  assert.match(accepted.stdout, /marked\.md: Persona structure check passed\./u);
+  assert.match(accepted.stdout, /sections\.md: Persona structure check passed\./u);
 
-  const emptyCases = [
-    ['empty-div.md', '<div lang="de"></div>'],
-    ['comment-div.md', '<div lang="de"><!-- TODO --></div>'],
-    ['whitespace-span.md', '<span lang="en">   </span>'],
+  const htmlCases = [
+    ['div-lang.md', '<div lang="de">\nNachtwache am Nordtor.\n</div>'],
+    ['span-lang.md', 'Nachtwache am <span lang="en">North Gate</span>.'],
+    ['bare-p.md', '<p>Nachtwache am Nordtor.</p>'],
   ] as const;
-  for (const [file, markup] of emptyCases) {
+  for (const [file, markup] of htmlCases) {
     writeFileSync(join(cwd, file), germanPersona.replace('Nachtwache am Nordtor.', markup));
   }
-  const rejected = run(cwd, ...emptyCases.map(([file]) => file));
+  const rejected = run(cwd, ...htmlCases.map(([file]) => file));
   assert.equal(rejected.status, 1, rejected.stderr);
   assert.equal(rejected.stdout, '');
-  for (const [file] of emptyCases) {
-    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Add content under "## Owner"', 'u'));
+  for (const [file] of htmlCases) {
+    assert.match(rejected.stderr, new RegExp(file.replace('.', '\\.') + ':\\d+: Do not use HTML elements in the Markdown body\\.', 'u'));
   }
 });
 
