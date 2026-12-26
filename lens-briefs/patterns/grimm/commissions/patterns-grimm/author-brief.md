@@ -119,7 +119,7 @@ What the tales show is attested for the passages that were read. It is no law fo
 
 **The Pitch, `grimm`.** It says only how the telling sounds: spare and sober, with a restrained tone even when danger is present, and at a brisk pace. It contains no step of the telling, and it doesn't claim that the brothers were like that. Somebody can exchange this Pitch for another, and Process and Position still work.
 
-A mechanism stands in one file only. What is done belongs to the Process or the Position. What is heard belongs to the Pitch.
+A mechanism stands in one file only. What is done belongs to the Process or the Position. The tone that a Play takes over belongs to the Pitch. Each file still has a voice of its own, as described below. That voice doesn't move a mechanism from one file to another, and only the Pitch gives the tone a name.
 
 ## Tales that stay out
 
@@ -135,7 +135,17 @@ Don't copy or adapt any private or earlier work of the Owner. You confirm this w
 
 ## How the files are written
 
-They are prose for a company of actors. Write whole sentences everywhere, also in the short chapters, for example "Wer hier erzählt, hat ausgewählt und bearbeitet, was er weitergibt." The example only shows the form. Write no labels, no lists of files and no technical notes.
+These are texts for the theatre, and a company of actors should want to play them. Nothing here is a manual. Each file has a voice of its own and resembles what it speaks of: its rhythm, its sentences, its words and its texture let the reader feel the thing before it is explained.
+
+- **The Play** opens a door. It lets the company sense what a telling of this kind could become, and it tells no tale of its own.
+- **The Process** moves as the telling moves. A sentence may step over a threshold, or come back changed. Deeds carry it forward. No number of returns is required.
+- **The Position** speaks with the teller's voice: somebody who has received stories, chosen among them, worked on them and now passes them on. It is not the voice of Jacob or Wilhelm.
+- **The Pitch** sounds like what it offers: spare, sober, quick on its feet, and quiet where there is danger. Somebody who reads it aloud should already have the tone.
+- **The Sourcebook** may think aloud like a workshop journal. What is attested and what stays open remains exactly as it is.
+
+The voices don't have to match each other. No ornament, no verse and no first person is asked for. Choose the form that the thing itself suggests.
+
+Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link. If you name a work from another language, use its published title in German if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
 

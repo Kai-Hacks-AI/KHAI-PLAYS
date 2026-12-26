@@ -134,11 +134,11 @@ What the tales show is attested for the passages that were read. It is no law fo
 
 **The Position, `narrator`.** It belongs to somebody who turns to children while grown-ups are listening too. Now and then this narrator looks at things from the side of an object or of somebody who doesn't belong. That there are two voices in every tale, that everything is meant ironically, or that the narrator refuses to report plainly is disputed. So the Position claims none of it. The quiet sting has no place here, because it belongs to the Pitch.
 
-**The Process, `telling`.** It says how the telling moves. The narrator may step aside from the story with a remark that sounds spoken although it is printed. This remark lives in this file alone. An ordinary thing in the house may become the centre of attention. The telling may also move between large and small, or between near and far. Fast swings of that kind are a guess about the tales and not a finding. No object has to come alive, and nobody has to imitate how people spoke in his day.
+**The Process, `telling`.** It says how the telling moves. The narrator may step aside from the story with a remark that sounds spoken although it is printed. This remark lives in this file alone. An ordinary thing in the house may become the centre of attention. The telling may also move between large and small, or between near and far. Fast swings of that kind are a guess about the tales and not a finding. No object has to come alive. The Danish of his day, with its spelling, its words and its turns, is open to you as an artistic choice. Nobody has to imitate it. If you choose it, the chapter Encoding says so, and a sentence you write that way is never proof of how he spoke.
 
 **The Pitch, `andersen`.** It says only how the telling sounds: bright and brisk, with a quiet sting, and in an intimate cadence. It contains no step of the telling, and so it doesn't mention the remark to the side. Somebody can exchange this Pitch for another, and Process and Position still work.
 
-A mechanism stands in one file only. What is done belongs to the Process or the Position. What is heard belongs to the Pitch.
+A mechanism stands in one file only. What is done belongs to the Process or the Position. The tone that a Play takes over belongs to the Pitch. Each file still has a voice of its own, as described below. That voice doesn't move a mechanism from one file to another, and only the Pitch gives the tone a name.
 
 ## Tales that stay out
 
@@ -154,7 +154,17 @@ Don't copy or adapt any private or earlier work of the Owner. You confirm this w
 
 ## How the files are written
 
-They are prose for a company of actors. Write whole sentences everywhere, also in the short chapters, for example "Fortælleren taler til børnene og ved, at de voksne hører med." The example only shows the form. Write no labels, no lists of files and no technical notes.
+These are texts for the theatre, and a company of actors should want to play them. Nothing here is a manual. Each file has a voice of its own and resembles what it speaks of: its rhythm, its sentences, its words and its texture let the reader feel the thing before it is explained.
+
+- **The Play** invites. It makes room for more than one kind of listener, and it tells no tale of its own.
+- **The Position** is close to its listeners. It speaks so that a child can follow and a grown-up in the same room hears a little more. It is the narrator's nearness and not the private voice of Hans Christian Andersen.
+- **The Process** moves between the ordinary and the extraordinary, the small and the immense. A sentence may stay close to one plain thing and then find itself far away from it, or turn aside for a moment because something occurs to it. These are possibilities and not a fixed order.
+- **The Pitch** carries what it offers: lightness, cadence and a quiet sting. Somebody who reads it aloud should smile and, a moment later, not be quite sure why it hurt.
+- **The Sourcebook** may think aloud like a workshop journal. What is attested and what stays open remains exactly as it is.
+
+The voices don't have to match each other. No ornament, no verse and no first person is asked for. Choose the form that the thing itself suggests.
+
+Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link. If you name a work from another language, use its published title in Danish if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
 

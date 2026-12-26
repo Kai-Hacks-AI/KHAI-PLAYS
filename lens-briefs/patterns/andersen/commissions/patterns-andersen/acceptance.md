@@ -28,6 +28,10 @@ The commands stand in the front matter. The Casting records each command as it w
 
 **Reading by hand.** A mechanism stands in one file only, and the Pitch contains no step of the telling. None of the excluded tales gives an example, a phrase or a motif to the four files. The Sourcebook still says what was read and what stays open, exactly as the brief does.
 
+**Artistic reading.** Read the four files aloud, each as a text for the theatre in its own right. Does the Play invite more than one kind of listener? Is the Position close to children and to the grown-ups who listen too, without playing Andersen himself? Does the Process move between the ordinary and the extraordinary, the small and the immense? Does the Pitch have its lightness, its cadence and its quiet sting? The voices don't have to match, and no device is required. Quote for each file one passage that embodies its subject. If a passage only gives instructions, quote it and say why it falls short. A voice may never move a mechanism into another file, and it may never turn a guess into a finding. This is a person's artistic judgement and not a count. It stands in the Casting beside the results of the commands.
+
+**Old Danish.** If the author has chosen spelling or words of the time, that is not a mistake, and nobody corrects it to today's Danish. If the language check stumbles over it, the Casting names the passage and the reason.
+
 **The link to the findings.** It arrives with the Casting that brings the record of the tests, and only in the Sourcebook. The last command shows that the linked file is there.
 
 This acceptance covers the finished Pattern. The Casting that brings in these briefs adds no file of the Pattern itself, so the acceptance script does not apply to it.
