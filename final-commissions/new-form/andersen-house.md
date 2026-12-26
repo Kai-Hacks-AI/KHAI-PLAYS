@@ -248,7 +248,7 @@ Scene Shop consulted the Danish letter. Andersen reports there that writing Germ
 
 ### H. C. Andersens Brevveksling med Jonas Collin den Ældre og andre Medlemmer af det Collinske Hus, I
 
-Scene Shop consulted two edited letters. The letter of 26 July 1844 describes the encounter with a Grimm who is not named. It gives no certainty about the first name, the actual words or private motives. The letter of 22 December 1845 documents contacts and where Andersen was staying. Its choice of words, so close to the cutoff, shows how he wrote and does not require anything of his speech.
+Scene Shop consulted two edited letters. The letter of 26 July 1844 describes the encounter with a Grimm whose first name is not stated. It gives no certainty about the first name, the actual words or private motives. The letter of 22 December 1845 documents contacts and where Andersen was staying. Its choice of words, so close to the cutoff, shows how he wrote and does not require anything of his speech.
 
 ### H. C. Andersens Almanakker 1833–1873
 
@@ -264,7 +264,7 @@ Scene Shop consulted the edited letter, not an image of the original. Its respec
 
 ### Dansk Sproglære
 
-Scene Shop checked the four cited printed pages by eye and had looked at selected verb paradigms before. Such a grammar sets rules. It documents which written forms were available at the time, and it does not show how Andersen spoke. It is evidence for a period spelling only if one is chosen. It contains no tale and no model text for the author.
+Scene Shop checked the four cited printed pages by eye and had looked at selected verb paradigms before. A grammar like this one sets rules. It shows which written forms were available at the time, but not how Andersen spoke. It is evidence for a period spelling only if one is chosen. No tale or model text from it is supplied to the author.
 
 ## Restrictions
 
@@ -276,11 +276,11 @@ These words are only suggestions. The Persona uses one of them if the descriptio
 
 No exact transcript from the time, no recording and no witness of his private thinking was found. New sources are wanted only if they are specific and matter, and the team's own access comes first. That no autograph was seen does not mean that none exists, and it does not stand in the way of this limited interpretation. The four wanted sources for translations belong to a possible future Publication and say nothing about competence.
 
-The canonical Persona is an original interpretation for the stage, with knowledge that ends before 27 December 1845, so 26 December is the last day. This book tells apart what a dated source or a reported performance attests, what is a limited inference from it, and what is unknown. Unknown does not mean absent. A later edition may hand down earlier dated evidence, but later knowledge must not enter the Persona. No private thought, no psychological trait stated as fact, no diagnosis and no stereotype of rank or nation may be inferred. Written samples, reading aloud in a performance, reading sources, speaking freely, hearing and drafting without help must be kept apart. There is no exact historical speech, no fixed accent and no regional dialect, because spelling is a habit of writing and not a record of sounds. The author chooses a present-day spelling or a limited period spelling and documents it. Marked quotations keep the spelling of the original edition.
+The canonical Persona is an original interpretation for the stage, with knowledge that ends before 27 December 1845, so 26 December is the last day. This book tells apart what a dated source or a reported performance attests, what is a limited inference from it, and what is unknown. Unknown does not mean absent. A later edition may hand down earlier dated evidence, but later knowledge must not enter the Persona. No private thought, no psychological trait stated as fact, no diagnosis and no stereotype of rank or nation may be inferred. Written samples, reading aloud in a performance, reading sources, speaking freely, hearing and drafting without help must be kept apart. No exact historical speech, fixed accent or regional dialect is established by these sources; spelling is written practice, not a record of sounds. The author chooses a present-day spelling or a limited period spelling and documents it. Marked quotations keep the spelling of the original edition.
 
 Every Shadow, Action and Tell is invented by the author, and so is any motivation, choice of voice or other playable material. The section on the encoding records what was invented and where it stands. That a role can be played from its own prose does not certify it as history. All other Tongues stay open unless they are supported separately, and so do Thinking and Mother Tongue in every case. No private or earlier material of the Owner was copied, and no storytelling device or plot from a tale is used as a trait of a Persona.
 
-The House owns the Danish Persona. Every borrower keeps this file and its language, whether the borrowing work is in German, Danish or another language. Whoever is allowed to borrow the Persona names the House it comes from, the one file and the fixed revision that is used, what it is used for and on which terms, and whose work it is. Nobody translates, rewrites or copies it, a loan never makes it the borrower's own, and a loan is not a license to publish.
+The House owns the Danish Persona. Every borrower keeps this file and its language, whether the borrowing work is in German, Danish or another language. Whoever is allowed to borrow the Persona names the House it comes from, the one file and the full, immutable Git commit revision used, what it is used for and on which terms, and whose work it is. Nobody translates, rewrites or copies it, a loan never makes it the borrower's own, and a loan is not a license to publish.
 ```
 
 ### 9. Front matter for the Sourcebook

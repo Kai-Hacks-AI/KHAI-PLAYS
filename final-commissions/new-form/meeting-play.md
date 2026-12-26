@@ -231,11 +231,11 @@ Scene Shop hat Titel und Katalog sowie einen Text gelesen, der auf dem Scan beru
 
 ### Hans Christian Andersen / Lina von Eisendecher. Briefwechsel
 
-Belegt ist ein deutscher Brief Andersens vom 28. November 1845. Scene Shop hat ihn in der Edition gelesen. Weitere Briefe aus der Zeit vor dem Stichtag stehen im Quellenregister. Autographe wurden nicht eingesehen. Dass der schriftliche Austausch seinen Zweck erfüllte, ist daraus erschlossen. Welche Sprache am Abend gebraucht wurde, ist damit nicht nachgewiesen.
+Belegt ist ein deutscher Brief Andersens vom 28. November 1845. Scene Shop hat ihn in der Edition gelesen. Weitere Briefe aus der Zeit vor dem Stichtag stehen im Quellenregister. Autographe wurden nicht eingesehen. Daraus lässt sich ein zweckgerichteter schriftlicher Austausch erschließen. Welche Sprache am Abend gebraucht wurde, ist damit nicht nachgewiesen.
 
 ### Brief an Robert Schumann, 29.7.1844
 
-Belegt ist ein deutscher Brief, den Scene Shop in der Edition gelesen hat. Er zeigt, dass Andersen auf Deutsch schrieb und mit Schumann in Verbindung stand. Ein Protokoll eines Gesprächs ist er nicht.
+Belegt ist ein Brief Andersens an Schumann. Scene Shop hat die edierte deutsche Passage des Briefs gelesen; der Katalog verzeichnet Dänisch und Deutsch. Der Brief zeigt, dass Andersen auf Deutsch schrieb und mit Schumann in Verbindung stand. Ein Protokoll eines Gesprächs ist er nicht.
 
 ### H. C. Andersens Album
 
@@ -343,13 +343,13 @@ Das Berliner *Britisch Hotel, unter den Linden* ist durch datierte Briefe belegt
 
 ### Sprache, Rollen und Erfindung
 
-Dass im Stück alle Deutsch miteinander sprechen, ist eine praktische Wahl und eine Folgerung daraus, was die drei konnten. Welche Sprache am Abend wirklich gesprochen wurde, ist nicht bezeugt und bleibt offen. Die geliehenen kanonischen Personas bleiben unverändert, die beiden der Brüder auf Deutsch und die von Andersen auf Dänisch. Ihr Wissen reicht bis einschließlich 26. Dezember 1845. Jacob und Wilhelm sind zwei Personen. Alle drei haben die sprachliche Reichweite, die ihre eigenen Quellen belegen und begrenzen. Aus geschriebenen Quellen lässt sich nicht erschließen, wie sie einander genau ansprachen, ob sie übersetzen konnten, wer am Abend zuhörte, welchen Akzent oder Dialekt sie hatten und was sie für sich dachten.
+Deutsch ist als gemeinsame Sprache des Stücks vorgeschlagen; das ist eine praktische Wahl, kein Nachweis des Könnens der drei oder der Sprache des Abends. Welche Sprache am Abend wirklich gesprochen wurde, ist nicht bezeugt und bleibt offen. Die geliehenen kanonischen Personas bleiben unverändert, die beiden der Brüder auf Deutsch und die von Andersen auf Dänisch. Ihr Wissen reicht bis einschließlich 26. Dezember 1845. Jacob und Wilhelm sind zwei Personen. Alle drei haben die sprachliche Reichweite, die ihre eigenen Quellen belegen und begrenzen. Aus geschriebenen Quellen lässt sich nicht erschließen, wie sie einander genau ansprachen, ob sie übersetzen konnten, wer am Abend zuhörte, welchen Akzent oder Dialekt sie hatten und was sie für sich dachten.
 
 Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die Umgebung, für die sie belegt sind. Das Stück altertümelt nicht um jeden Preis, und niemand macht in der fremden Sprache Fehler, nur weil sie ihm fremd ist. Welche Schreibung gewählt ist, welche Stellen echte Zitate sind, wo die Sprache wechselt und was an der Sprache erfunden ist, steht im Abschnitt „Encoding“. Die Ausgaben von 1945, 1974 und anderen späteren Jahren überliefern frühe Dokumente. Sie sind kein Wissen der Figuren.
 
 Die Ausgaben von 1835 und 1843, die Bemerkung von 1844 ohne Vornamen und spätere Aussagen ergeben keine sichere Kette der Überlieferung, keine erwiesene direkte Übernahme und keine gesicherten privaten Motive von Jacob, Wilhelm oder Andersen. Von keiner der genannten Ausgaben ist belegt, dass sie am Abend benutzt wurde. Die beiden Titel des Abends sind historisch genannt. Sie geben keinen Text wieder und schreiben keine Folge der Lesungen vor. Eine historische Quelle darf nicht mit erfundenem Dialog verwechselt werden.
 
-Die historischen Personen gehören den Houses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden, jede in einer festen Fassung, auf die das Stück selbst verweist. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
+Die historischen Personen gehören den Houses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
 
 ### Offene Quellen
 

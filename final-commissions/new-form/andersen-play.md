@@ -192,7 +192,7 @@ Det er belagt, at teatret på Kongens Nytorv i første halvdel af 1800-tallet va
 
 ### Den polytekniske Læreanstalts indvielse, 1829
 
-Det er belagt, at Den polytekniske Læreanstalt i København blev indviet den 5. november 1829 og gav en uddannelse på naturvidenskabeligt grundlag med beskedne midler. Grundlaget er teksten *Indvielsen 1829* fra DTU, læst sammen med den næste kilde og med DTU's tidslinje for årene 1830 til 1846. Optagelse, fag, udstyr og adgang på en bestemt dag er uafklaret.
+Det er belagt, at Den polytekniske Læreanstalt i København blev indviet den 5. november 1829 og gav en uddannelse på naturvidenskabeligt grundlag med beskedne midler. Grundlaget er teksten *Indvielsen 1829* fra DTU, læst sammen med den næste kilde. Til DTU's tidslinje for årene 1830 til 1846 er der kun henvist, og den regnes ikke som en tredje undersøgt kilde. Optagelse, fag, udstyr og adgang på en bestemt dag er uafklaret.
 
 ### Den polytekniske Læreanstalts navn
 
@@ -238,9 +238,9 @@ Det er en afgrænset slutning og ikke et direkte vidnesbyrd, at det senere kommu
 
 Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Trykket viser ikke, hvad forfatteren ville med eventyret, og det bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne giver heller ikke grundlag for, at en historisk forfatter, et privat møde med forfatteren eller noget fra et andet værk optræder som rolle, scene eller rum. Året 1845 er en mulighed, men det ligger ikke fast.
 
-De historiske oplysninger er uafhængige af hinanden. Hver af dem belægger kun det sted og den tid, den nævner, og kun det, der står beskrevet ved den. Rollerne kan ikke vide noget om det, der skete senere, og det uafklarede må ikke fremstilles som en kendsgerning. Gadebelysningen er kun baggrund. Den er ikke stykkets emne, og stykket fortæller heller ikke, hvordan én slags belysning afløste en anden. Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig.
+De historiske oplysninger er uafhængige af hinanden. Hver af dem belægger kun det sted og den tid, den nævner, og kun det, der står beskrevet ved den. »Belagt« betyder her, at den nævnte kilde fortæller det. Det betyder ikke, at hver oplysning er efterprøvet uafhængigt. Senere forhold er ikke belæg for, hvad rollerne ved, og det uafklarede må ikke fremstilles som en kendsgerning. Gadebelysningen er kun baggrund. Den er ikke stykkets emne, og stykket fortæller heller ikke, hvordan én slags belysning afløste en anden. Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig.
 
-Stykket er skrevet på dansk. Gammel stavning hører til det skrift, hvor den står, og viser ikke, hvordan der blev talt. Hvilken stavning stykket bruger, og hvad det overtager, ændrer eller opfinder, bestemmer den, der skriver det. Det er ikke historiske kendsgerninger. En lånt Persona ville forblive uændret, og dens herkomst og vilkår ville stå adskilt fra arbejdet med selve stykket. Kilderne kræver ikke, at noget bliver lånt, oversat eller udgivet, og de beviser ikke, hvad den fortællemåde er værd, som stykket læner sig op ad. Det er ikke afgjort, om stykket nogensinde bliver udgivet.
+Eventyret er oprindelig skrevet på dansk. Gammel stavning hører til det skrift, hvor den står, og viser ikke, hvordan der blev talt. Hvilken stavning stykket bruger, og hvad det overtager, ændrer eller opfinder, bestemmer den, der skriver det. Det er ikke historiske kendsgerninger. En lånt Persona ville forblive uændret, og dens herkomst og vilkår ville stå adskilt fra arbejdet med selve stykket. Kilderne kræver ikke, at noget bliver lånt, oversat eller udgivet, og de beviser ikke, hvad den fortællemåde er værd, som stykket læner sig op ad. Det er ikke afgjort, om stykket nogensinde bliver udgivet.
 ```
 ````
 
