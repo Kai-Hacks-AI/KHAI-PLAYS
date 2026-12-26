@@ -707,3 +707,103 @@ test('#387 X15: filenames with uppercase, underscore, or brackets are checked wh
   assert.equal(controlRes.status, 0, controlRes.stderr);
   assert.deepEqual(controlRes.index.diagnostics, []);
 });
+
+test('step 1 v2: sources validation matches lang-check, kind enforces same type, owner-cycle and self-loan caught', t => {
+  const sb = (sourcesYaml: string) =>
+    `---\nlore: 1\nlanguage: en\n${sourcesYaml}---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\nNone.\n\n## Encoding\n\nNote.\n`;
+  const base = fixture(t, {
+    'plays/bad-sb-empty/sourcebook.md': sb('sources: []\n'),
+    'plays/bad-sb-und/sourcebook.md': sb('sources:\n  - section: work\n    language: und\n    edition: "1843"\n'),
+    'plays/bad-sb-groundated/sourcebook.md': sb('sources:\n  - section: work\n    language: de\n    edition: groundated\n'),
+    'plays/cross-kind/play.md': '---\ntitle: P\ntype: play\nlanguage: en\nsource: original\n---\n\n# P\n',
+    'plays/cross-kind/place.md': '---\ntitle: Room\ntype: place\nowner: plays/cross-kind/play.md\n---\n\n# Room\n',
+    'plays/cross-kind/anna.md': '---\ntitle: Anna\ntype: persona\nowner: plays/cross-kind/play.md\nkind: plays/cross-kind/place.md\n---\n\n# Anna\n',
+    'houses/grimm/house.md': '# Grimm\n',
+    'houses/grimm/personas/self-loan.md': `---\ntitle: SelfLoan\ntype: persona\nowner: houses/grimm/house.md\nuses:\n  required:\n    - houses/grimm/house.md\nlenders:\n  grimm-house: ${'a'.repeat(40)}\n---\n\n# SelfLoan\n`,
+    'plays/owner-cycle/play.md': '# OwnerCycle\n',
+    'plays/owner-cycle/a.md': '---\ntitle: A\ntype: persona\nowner: plays/owner-cycle/b.md\n---\n\n# A\n',
+    'plays/owner-cycle/b.md': '---\ntitle: B\ntype: persona\nowner: plays/owner-cycle/a.md\n---\n\n# B\n',
+  });
+  const res = buildCli(base.repo, base.revision);
+  assert.equal(res.status, 1);
+  const diags: Array<{ code: string; location: string; message: string }> = res.index.diagnostics;
+  assert.ok(diags.some(d => d.location === 'plays/bad-sb-empty/sourcebook.md' && d.code === 'invalid-declaration'));
+  assert.ok(diags.some(d => d.location === 'plays/bad-sb-und/sourcebook.md' && d.code === 'invalid-declaration'));
+  assert.ok(diags.some(d => d.location === 'plays/bad-sb-groundated/sourcebook.md' && d.code === 'invalid-declaration'));
+  assert.ok(diags.some(d => d.location === 'plays/cross-kind/anna.md' && d.code === 'invalid-declaration' && /does not match/.test(d.message)));
+  assert.ok(diags.some(d => d.location === 'houses/grimm/personas/self-loan.md' && d.code === 'unused-lender'));
+  assert.ok(diags.some(d => d.code === 'owner-cycle'));
+});
+
+test('304 (1): kind rejects untyped targets and untyped declaring files, with or without a heading', t => {
+  const base = fixture(t, {
+    'plays/k/play.md': '---\ntitle: P\ntype: play\nlanguage: en\nsource: original\n---\n\n# P\n',
+    'plays/k/untyped-target.md': '# Untyped Target\n',
+    'plays/k/typed-target.md': '---\ntitle: T\ntype: persona\nowner: plays/k/play.md\n---\n\n# T\n',
+    'plays/k/anchored-ok.md': '---\ntitle: OK\ntype: persona\nowner: plays/k/play.md\nkind: plays/k/typed-target.md#t\n---\n\n# OK\n',
+    'plays/k/anchored-untyped.md': '---\ntitle: C\ntype: persona\nowner: plays/k/play.md\nkind: plays/k/untyped-target.md#untyped-target\n---\n\n# C\n',
+    'plays/k/typed-uses-untyped.md': '---\ntitle: A\ntype: persona\nowner: plays/k/play.md\nkind: plays/k/untyped-target.md\n---\n\n# A\n',
+    'plays/k/untyped-uses-typed.md': '---\ntitle: B\nowner: plays/k/play.md\nkind: plays/k/typed-target.md\n---\n\n# B\n',
+  });
+  const res = buildCli(base.repo, base.revision);
+  assert.equal(res.status, 1);
+  const diags: Array<{ code: string; location: string; field?: string; message: string }> = res.index.diagnostics;
+  assert.ok(
+    !diags.some(d => d.location === 'plays/k/anchored-ok.md'),
+    `did not expect diagnostic for a heading in a typed target, got ${JSON.stringify(diags)}`,
+  );
+  assert.ok(
+    diags.some(d => d.location === 'plays/k/typed-uses-untyped.md' && d.code === 'invalid-declaration' && d.field === 'kind' && /no type/.test(d.message)),
+    `expected untyped target rejection, got ${JSON.stringify(diags)}`,
+  );
+  assert.ok(
+    diags.some(d => d.location === 'plays/k/anchored-untyped.md' && d.code === 'invalid-declaration' && d.field === 'kind' && /no type/.test(d.message)),
+    `expected untyped target rejection behind a heading, got ${JSON.stringify(diags)}`,
+  );
+  assert.ok(
+    diags.some(d => d.location === 'plays/k/untyped-uses-typed.md' && d.code === 'invalid-declaration' && d.field === 'kind' && /no type/.test(d.message)),
+    `expected untyped declaring file rejection, got ${JSON.stringify(diags)}`,
+  );
+});
+
+test('304 (2): unused-lender cannot be satisfied by raw YAML text/comment mention, while real depends_on satisfies it', t => {
+  const sha = 'a'.repeat(40);
+  const base = fixture(t, {
+    'plays/ul/play.md': '---\ntitle: P\ntype: play\nlanguage: en\nsource: original\n---\n\n# P\n',
+    'plays/ul/comment-mention.md': `---\ntitle: "Mentions lender:grimm-house/personas/jacob.md"\ndescription: "Text mentions lender:grimm-house/personas/jacob.md"\n# lender:grimm-house/personas/jacob.md\ntype: persona\nowner: plays/ul/play.md\nlenders:\n  grimm-house: ${sha}\n---\n\n# CommentMention\n`,
+    'houses/ext/sourcebook.md': '---\nlore: 1\nlanguage: en\nsources:\n  - section: work\n    language: en\n    edition: "1843"\nclaims:\n  - id: c1\n    evidence: ["doi:10.1000/ext"]\nresearchers:\n  - name: R\n    orcid: 0000-0001-2345-6789\npublications:\n  - id: "doi:10.1000/ext"\n    title: Ext\n    year: 1843\n    authors:\n      - name: A\n---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\n### c1\n\nClaim.\n\n## Encoding\n\nNote.\n',
+    'plays/ul/sourcebook.md': `---\nlore: 1\nlanguage: en\nlenders:\n  ext-house: ${sha}\nsources:\n  - section: work\n    language: en\n    edition: "1844"\nclaims:\n  - id: c2\n    evidence: []\n    depends_on:\n      - "lender:ext-house/sourcebook.md#c1"\n---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\n### c2\n\nClaim.\n\n## Encoding\n\nNote.\n`,
+  });
+  const res = buildCli(base.repo, base.revision);
+  assert.equal(res.status, 1);
+  const diags: Array<{ code: string; location: string; target?: string }> = res.index.diagnostics;
+  assert.ok(
+    diags.some(d => d.location === 'plays/ul/comment-mention.md' && d.code === 'unused-lender' && d.target === 'grimm-house'),
+    `expected unused-lender for text-only mention, got ${JSON.stringify(diags)}`,
+  );
+  assert.ok(
+    !diags.some(d => d.location === 'plays/ul/sourcebook.md' && d.code === 'unused-lender' && d.target === 'ext-house'),
+    `did not expect unused-lender for real claims[].depends_on, got ${JSON.stringify(diags)}`,
+  );
+});
+
+test('304 (3): whole-file vs section conflicting-use caught in both directions and both declaration orders', t => {
+  const mk = (usesYaml: string) =>
+    `---\ntitle: Host\ntype: play\nlanguage: en\nsource: original\nuses:\n${usesYaml}---\n\n# Host\n\n## Beat\n\nScene.\n`;
+  const base = fixture(t, {
+    'plays/cu/target.md': '---\ntitle: T\ntype: persona\n---\n\n# T\n',
+    'plays/cu/req-then-sec-opt.md': mk('  required:\n    - plays/cu/target.md\n  sections:\n    beat:\n      optional:\n        - plays/cu/target.md\n'),
+    'plays/cu/sec-opt-then-req.md': mk('  sections:\n    beat:\n      optional:\n        - plays/cu/target.md\n  required:\n    - plays/cu/target.md\n'),
+    'plays/cu/opt-then-sec-req.md': mk('  optional:\n    - plays/cu/target.md\n  sections:\n    beat:\n      required:\n        - plays/cu/target.md\n'),
+    'plays/cu/sec-req-then-opt.md': mk('  sections:\n    beat:\n      required:\n        - plays/cu/target.md\n  optional:\n    - plays/cu/target.md\n'),
+  });
+  const res = buildCli(base.repo, base.revision);
+  assert.equal(res.status, 1);
+  const diags: Array<{ code: string; location: string }> = res.index.diagnostics;
+  for (const name of ['req-then-sec-opt.md', 'sec-opt-then-req.md', 'opt-then-sec-req.md', 'sec-req-then-opt.md']) {
+    assert.ok(
+      diags.some(d => d.location.startsWith(`plays/cu/${name}`) && d.code === 'conflicting-use'),
+      `expected conflicting-use for ${name}, got ${JSON.stringify(diags.filter(d => d.location.startsWith('plays/cu/' + name)))}`,
+    );
+  }
+});
