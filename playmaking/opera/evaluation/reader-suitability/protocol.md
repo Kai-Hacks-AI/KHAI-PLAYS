@@ -50,3 +50,7 @@ The released plaintext was compared with the hashes posted before the first sess
 | `origin-de.json` | `913e98d294ab421ac60b60c2a9fe12d4819274cccf3fbce1b3f304e4fafafb67` | same |
 | `key-en.json` | `004c2ded1bbe4fad5a56d4bf593d2943fb9fa44fd9f0954e6147fc0714941839` | same |
 | `origin-en.json` | `40fd3ddd28fc55e2bee03c09e15b774d7c519b5b537b41cdc3773f0015596553` | same |
+
+## Line endings of five answer files
+
+Five answer files of Reader 2 (da pass 1 and 2, de pass 1 and 2, en pass 2) were hashed on 2026-12-25 from copies saved with CRLF line endings. Here they are kept with LF, as the reader returned them in its `--output-format json` result. With LF replaced by CRLF, each has the hash posted on 2026-12-25 ([#370](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/370#issuecomment-8078257368)). No other byte differs. Found by Preview Panel in its review of the Casting ([#370](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/370#issuecomment-8088969379)).
