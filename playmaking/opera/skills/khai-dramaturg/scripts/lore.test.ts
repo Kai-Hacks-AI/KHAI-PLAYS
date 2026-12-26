@@ -735,13 +735,13 @@ test('step 1 v2: sources validation matches lang-check, kind enforces same type,
   assert.ok(diags.some(d => d.code === 'owner-cycle'));
 });
 
-test('304 (1): whole-file kind rejects untyped targets and untyped declaring files, while anchored kinds-file heading still passes', t => {
+test('304 (1): kind rejects untyped targets and untyped declaring files, with or without a heading', t => {
   const base = fixture(t, {
-    'playmaking/opera/shared/kinds/persona.md': '# Persona\n\nA Persona is one person in a Play.\n',
     'plays/k/play.md': '---\ntitle: P\ntype: play\nlanguage: en\nsource: original\n---\n\n# P\n',
     'plays/k/untyped-target.md': '# Untyped Target\n',
     'plays/k/typed-target.md': '---\ntitle: T\ntype: persona\nowner: plays/k/play.md\n---\n\n# T\n',
-    'plays/k/anchored-ok.md': '---\ntitle: OK\ntype: persona\nowner: plays/k/play.md\nkind: playmaking/opera/shared/kinds/persona.md#persona\n---\n\n# OK\n',
+    'plays/k/anchored-ok.md': '---\ntitle: OK\ntype: persona\nowner: plays/k/play.md\nkind: plays/k/typed-target.md#t\n---\n\n# OK\n',
+    'plays/k/anchored-untyped.md': '---\ntitle: C\ntype: persona\nowner: plays/k/play.md\nkind: plays/k/untyped-target.md#untyped-target\n---\n\n# C\n',
     'plays/k/typed-uses-untyped.md': '---\ntitle: A\ntype: persona\nowner: plays/k/play.md\nkind: plays/k/untyped-target.md\n---\n\n# A\n',
     'plays/k/untyped-uses-typed.md': '---\ntitle: B\nowner: plays/k/play.md\nkind: plays/k/typed-target.md\n---\n\n# B\n',
   });
@@ -750,11 +750,15 @@ test('304 (1): whole-file kind rejects untyped targets and untyped declaring fil
   const diags: Array<{ code: string; location: string; field?: string; message: string }> = res.index.diagnostics;
   assert.ok(
     !diags.some(d => d.location === 'plays/k/anchored-ok.md'),
-    `did not expect diagnostic for anchored kinds-file heading, got ${JSON.stringify(diags)}`,
+    `did not expect diagnostic for a heading in a typed target, got ${JSON.stringify(diags)}`,
   );
   assert.ok(
     diags.some(d => d.location === 'plays/k/typed-uses-untyped.md' && d.code === 'invalid-declaration' && d.field === 'kind' && /no type/.test(d.message)),
     `expected untyped target rejection, got ${JSON.stringify(diags)}`,
+  );
+  assert.ok(
+    diags.some(d => d.location === 'plays/k/anchored-untyped.md' && d.code === 'invalid-declaration' && d.field === 'kind' && /no type/.test(d.message)),
+    `expected untyped target rejection behind a heading, got ${JSON.stringify(diags)}`,
   );
   assert.ok(
     diags.some(d => d.location === 'plays/k/untyped-uses-typed.md' && d.code === 'invalid-declaration' && d.field === 'kind' && /no type/.test(d.message)),

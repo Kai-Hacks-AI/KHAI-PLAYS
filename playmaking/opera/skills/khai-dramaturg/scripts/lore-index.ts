@@ -453,12 +453,10 @@ export function buildIndex(snapshots: Snapshot[]) {
         if (targetMissing) missing(address, kind, target.address);
         if (kind === 'source' && (fragment !== 'origin' || (found && !isLoreOne(found.metadata)))) throw new Error('source: name a Sourcebook and end with #origin');
         if (kind === 'kind' && !targetMissing && found) {
-          if (!fragment) {
-            // Whole-file kind names a more general object of the same type (#435 §1).
-            if (!found.docType) throw new Error('kind: target has no type');
-            if (!doc.docType) throw new Error('kind: declaring file has no type');
-          }
-          if (doc.docType && found.docType && doc.docType !== found.docType) {
+          // A kind names a more general object of the same type, with or without a heading (#435, section 6).
+          if (!found.docType) throw new Error('kind: target has no type');
+          if (!doc.docType) throw new Error('kind: declaring file has no type');
+          if (doc.docType !== found.docType) {
             throw new Error(`kind: target type "${found.docType}" does not match "${doc.docType}"`);
           }
         }
