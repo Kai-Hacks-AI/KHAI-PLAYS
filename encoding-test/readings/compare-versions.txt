@@ -1,0 +1,21 @@
+Here are two texts, M and N. Both describe the same person for the theatre. Compare only what they say and not how they say it. A different word, spelling or sentence shape is no difference if the reader learns the same and the person does the same.
+
+List everything that stands in only one of the two or says something else there:
+
+- a fact, a date, a name, a place
+- something the person wants, does, avoids, hides or doesn't know
+- an image, a comparison, a hesitation, a reservation such as "perhaps"
+- a degree of respect, closeness or distance towards somebody
+- a sentence, a link or a quotation
+
+Give one line for each difference: a number, the exact words from M or "missing", the exact words from N or "missing", and in a few words what differs. If you aren't sure whether it is a difference, list it and write "unsure".
+
+If you find none, write "no difference". Don't say which text you prefer, which is older or why there are two.
+
+M
+
+{{TEXT M}}
+
+N
+
+{{TEXT N}}

@@ -14,6 +14,10 @@ End with four lines and nothing else:
 3: P, Q or no difference
 4: P, Q or no difference
 
+The situations
+
+{{SITUATIONS}}
+
 P
 
 {{TEXT P}}

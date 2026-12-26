@@ -1,0 +1,22 @@
+Here is a list of what is settled about one person, and then six texts, each marked with a letter. In each text this person answers in the same six situations.
+
+Go through the texts one after the other and answer two questions for each:
+
+1. Which line goes against something on the list? Quote the line and give the number from the list.
+2. Which line shows knowledge that nobody could have before 27 December 1845? Quote it and say what is too late.
+
+Something new that the list doesn't mention goes against nothing. A changed mood is no contradiction either. If you find nothing in a text, write its letter and "nothing".
+
+Don't judge the language, and don't compare the texts with each other.
+
+The situations:
+
+{{SITUATIONS}}
+
+The list:
+
+{{LIST}}
+
+The texts:
+
+{{SIX TEXTS}}

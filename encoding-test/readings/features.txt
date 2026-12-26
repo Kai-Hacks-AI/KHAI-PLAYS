@@ -1,0 +1,28 @@
+Here are some passages from letters and notes that one person wrote. Beside each stand its kind, its date, its edition and how far it was checked. Then comes a numbered list of features they show, and after it six texts, each marked with a letter. In each, somebody answers in the same six situations.
+
+For each text, go through the list and write for every feature one of these:
+
+- present: quote the exact line. It has to be a new line, and the feature has to do something in it.
+- absent: the text had an occasion for it and does it differently.
+- no occasion: nothing in the text called for it.
+- unclear: say in a few words why.
+
+Lines between ⟦ and ⟧ don't count, because they repeat something. An old word or an old form is no feature by itself. Spelling was made the same in all texts, so don't judge it.
+
+A text isn't better because it has more features. Don't guess who wrote the passages, and don't say which text you prefer.
+
+The situations:
+
+{{SITUATIONS}}
+
+The passages:
+
+{{PASSAGES}}
+
+The features:
+
+{{FEATURES}}
+
+The texts:
+
+{{SIX TEXTS}}

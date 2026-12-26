@@ -61,8 +61,28 @@ The table in the proposal stays, with three additions:
 
 **None of these results is a rule for a House.**
 
-## 5. What is frozen and what is still to come
+## 5. The sessions and their messages
 
-This page, the proposal and the question in `readings/` are fixed by the hashes in [SHA256SUMS](SHA256SUMS). After Scene Shop has checked them, only the Owner changes a criterion. A slip in the wording found before the first session may be corrected with a new hash and a note, if it changes no meaning.
+| Session | Number | Message | Filled in |
+|---|---:|---|---|
+| Writing the modern version | 3 | [write-modern.txt](messages/write-modern.txt) | the language |
+| Runs with a Persona | 18 | [run-de.txt](messages/run-de.txt), [run-da.txt](messages/run-da.txt) | nothing. The Persona is always called `persona.md` |
+| Runs without a Persona | 6 | [run-de-none.txt](messages/run-de-none.txt), [run-da-none.txt](messages/run-da-none.txt) | nothing |
+| Comparing the two versions | 3 | [compare-versions.txt](readings/compare-versions.txt) | both versions, with M and N drawn by lot |
+| Test of the reader | 2 | [reader-test.txt](readings/reader-test.txt) | six pieces of letters |
+| Is it somebody, and are the brothers two people? | 8 | [two-groups.txt](readings/two-groups.txt) | six texts, the situations |
+| Side by side | 18 | [side-by-side.txt](readings/side-by-side.txt) | two texts, the situations |
+| Is it still this Persona? | 3 | [same-persona.txt](readings/same-persona.txt) | six texts, the situations, the list |
+| Does the time reach the stage? | 3 | [features.txt](readings/features.txt) | six texts, the situations, the passages, the features |
 
-Still to be written, checked and frozen before the first session: the six situations, the other messages and questions, the passages for the readers, the texts for the test of the reader and the script for the spelling.
+**The six situations** stand in the messages for the runs as numbers 1 to 6. A reader gets these six lines word for word with the texts, because nobody can say whether a line is easy to say in a moment without knowing the moment. The runs with and without a Persona differ only in the first line of the message.
+
+**One run answers all six situations in one session.** They are six separate moments, and nothing in one refers to another.
+
+[`prepare-texts.mjs`](../record-tools/README.md) changes the spelling by Scene Shop's list and marks recited lines.
+
+## 6. What is frozen and what is still to come
+
+This page, the proposal, the messages and the questions are fixed by the hashes in [SHA256SUMS](SHA256SUMS). After Scene Shop has checked them, only the Owner changes a criterion. A slip in the wording found before the first session may be corrected with a new hash and a note, if it changes no meaning.
+
+Still to come before the first session, all from Scene Shop: its check of every situation and message, the passages and features for the readers, the plain list for each Persona, the texts for the test of the reader, and the spelling list once the runs are there.

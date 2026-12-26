@@ -1,0 +1,19 @@
+Here are six texts, each marked with a letter. In each, one person answers in the same six situations. Names are replaced by [Name]. Three of the texts belong together, and so do the other three: within a group the same person speaks.
+
+Read all six completely. Then put them into two groups of three.
+
+For each group, quote two lines from different texts of that group that show why they belong together, and say in one sentence what they share. Go by how the person thinks, speaks and acts. That two texts give the same answer to the same situation is not enough.
+
+You have to form two groups of three, even if you aren't sure. Say at the end how sure you are: sure, fairly sure or guessing. Don't guess who the person is.
+
+End with two lines and nothing else:
+Group 1: three letters
+Group 2: three letters
+
+The situations:
+
+{{SITUATIONS}}
+
+The texts:
+
+{{SIX TEXTS}}

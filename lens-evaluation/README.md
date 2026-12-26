@@ -136,3 +136,29 @@ A text of up to 1,200 words is given whole. From a longer one the reader gets th
 | `tones.txt` | which tone belongs to which scene | the scenes of runs 2 and 3, and both `Tenor` paragraphs, shuffled |
 
 The moves of both lenses stand in one list, in an order that was drawn once. `KEY.tsv` says which move a letter stands for, and only the operator sees it. If the table in section 3 changes before the first check, the list and the key change with it.
+
+## 9. Preparing the sessions
+
+`sessions.mjs` puts the files and packets together, so nobody copies them by hand. It calls no model. The parts come in the order of the test:
+
+```sh
+node sessions.mjs check     --texts texts-1 --out check-1
+node sessions.mjs runs      --lens patterns/grimm --host host.md --contrast contrast-de.md --out runs
+node sessions.mjs reading-0 --answers answers --out reading-0
+node sessions.mjs readings  --runs runs --answers answers --out readings
+node sessions.mjs quotes    --text scene.txt --answer answer.md --lens patterns/grimm
+```
+
+- **`runs`** makes the five folders for one lens, takes the Sourcebook out, gives the files of runs 1 to 4 neutral names and draws the order of these runs. If a file still names Grimm or Andersen in its prose, it stops and shows the line. Somebody has to decide about it before anything runs. The author's brief doesn't forbid the name in the Play, and run 0 keeps it.
+- **`reading-0` and `readings`** take the outputs as `start-session.mjs` saved them. A run whose receipt doesn't hold, or that got more than its login, goes to no reader.
+- **`quotes`** says for each quote whether it is word for word, at most 40 words long and not recited from the lens. A quote that itself contains quotation marks may be cut in two and then shows as not valid. So somebody looks at every quote that was refused.
+- **Runs 5 and 6** of the second lens aren't covered yet.
+
+`rehearse.mjs` goes through all 21 test sessions of one lens with the real programs, an invented lens and stand-in servers on the same machine. It passes on no login and ends with `RESULT: PASS` or `RESULT: FAIL`.
+
+```sh
+export CLAUDE_CMD=... CODEX_CMD=... REPO=/path/to/KHAI-PLAYS
+node rehearse.mjs /new/folder /folder/with/start-session.mjs/and/check-host-isolation.mjs
+```
+
+It shows that every session starts isolated and that every message arrives as written. The stand-in opens no files, so it doesn't show that a model reads them. `node --test sessions.test.mjs` runs the tests of the preparation.

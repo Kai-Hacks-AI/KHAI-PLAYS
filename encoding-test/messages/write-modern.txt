@@ -1,0 +1,7 @@
+Read persona.md. It describes a person for the theatre and is written in {{German or Danish}}. Write the same file again, sentence by sentence, in {{German or Danish}} as it is written today. The new text is just as alive as the old one and just as much a text for actors. It is no summary, no explanation and no simpler version.
+
+You may change the spelling, the shape of a sentence, the rhythm, the idiom, the choice of words and the register. Everything else stays: every image and every hesitation, everything somebody does by speaking, every degree of respect or distance, every fact, want, habit and limit of knowledge, the order, the headings, the front matter, the links and their targets. Add nothing, also nothing that would make it better. If the front matter has a line `voice` that names an older manner, name today's manner there.
+
+A marked quotation from a letter or another source stays exactly as it is.
+
+The new text is at most a tenth longer or shorter. Answer with the complete new file and nothing else.

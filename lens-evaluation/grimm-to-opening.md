@@ -19,7 +19,7 @@ The Owner has [decided](criteria.md) that the Grimm lens may go to its Opening o
 | 11 | **Casting of the finished lens** | Impresario, Owner | – | |
 | 12 | A person who reads German well fills in the [form for the writing](voice-form.md). If a file gets a 0, the Owner decides whether the test goes on | **the Owner names the person** | – | form ready |
 | 13 | The table of moves is matched to the finished files. Scene, second Pitch, texts for the reader's checks and all messages are frozen | Preview Panel, Scene Shop | – | second Pitch, messages and questions are drafted |
-| 14 | One rehearsal with a stand-in program, no model | Impresario | – | |
+| 14 | One rehearsal with a stand-in program, no model | Impresario | – | on Linux all 21 sessions [passed](README.md#9-preparing-the-sessions) with an invented lens. Windows is open |
 | 15 | **Authorization of the test sessions** | Impresario, Owner | – | the number is [approved](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8101044757). See the question below |
 | 16 | The two checks of the reader | Impresario | 2 | stop if one fails |
 | 17 | Run 0, the lens alone, and its reading | Impresario | 2 | stop if material is missing or something is borrowed |
@@ -37,7 +37,7 @@ Syncs come on top when `repertoire` moves in between. Steps 3 and 4 don't depend
 
 ## One question for the Owner
 
-**Does the approval of #473 already authorize the test sessions of step 15?** It approves their number and says that nothing starts at once. For #411 the Owner also asked for a concrete authorization before any session. So we plan one short authorization for the 20 runs, readings and checks and their reserve of 3, which names the frozen files. It comes after step 14.
+**Does the approval of #473 already authorize the test sessions of step 15?** It approves their number and says that nothing starts at once. For #411 the Owner also asked for a concrete authorization before any session. So we plan one short authorization for the 21 runs, readings and checks and their reserve of 3, which names the frozen files. It comes after step 14.
 
 ## What can stop the way
 
