@@ -1,0 +1,69 @@
+{
+  "language": "en",
+  "reader": {
+    "model": "gpt-6.2-astra",
+    "instructions": "sha256:1a7954c559510f597c454c46fb8a7844a424d952cdbad09d3ccf6b23e565f527"
+  },
+  "result": "suitable with limits",
+  "met": {
+    "language": true,
+    "errors": true,
+    "falseAlarms": false,
+    "halting": true,
+    "breaches": true,
+    "repeat": true
+  },
+  "sameAnswers": "64 of 64",
+  "dropped": [],
+  "untestable": [],
+  "passes": [
+    {
+      "goodLanguage": 20,
+      "neighbours": 6,
+      "found": 20,
+      "falseAlarms": 3,
+      "halting": 6,
+      "breaches": 6,
+      "accused": 0,
+      "subtleFound": "8 of 8",
+      "invalidOrMissing": [],
+      "missed": {
+        "goodLanguage": [],
+        "neighbours": [],
+        "found": [],
+        "falseAlarms": [
+          "item-052",
+          "item-055",
+          "item-061"
+        ],
+        "halting": [],
+        "breaches": [],
+        "accused": []
+      }
+    },
+    {
+      "goodLanguage": 20,
+      "neighbours": 6,
+      "found": 20,
+      "falseAlarms": 3,
+      "halting": 6,
+      "breaches": 6,
+      "accused": 0,
+      "subtleFound": "8 of 8",
+      "invalidOrMissing": [],
+      "missed": {
+        "goodLanguage": [],
+        "neighbours": [],
+        "found": [],
+        "falseAlarms": [
+          "item-052",
+          "item-055",
+          "item-061"
+        ],
+        "halting": [],
+        "breaches": [],
+        "accused": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "language": "de",
+  "consultingTeam": "Scene Shop",
+  "date": "2026-12-25",
+  "note": "Closed item source record. Good and broken official German statutory text or officially promulgated legal notice forms; broken legal excerpts have one logged edit and are not authoritative. Dutch statutes and contemporary published Low German Wikipedia articles are the neighbor sources: CC BY-SA excerpts remain so with contributor attribution via linked page and history; no guarantee of standardized variety. Fictional profiles/scenes were authored for this test. Whitespace and formatting normalized only. No native-human validation yet. Keep this source record and key sealed away from readers until all reader sessions finish.",
+  "sources": {
+    "item-001": {
+      "title": "§ 2 ZSHG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zshg/__2.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Die im Zusammenhang mit dem Zeugenschutz getroffenen Entscheidungen und Maßnahmen sind aktenkundig zu machen. Die Akten werden von der Zeugenschutzdienststelle geführt, unterliegen der Geheimhaltung und sind nicht Bestandteil der Ermittlungsakte. Sie sind der Staatsanwaltschaft auf Anforderung zugänglich zu machen. Die Mitarbeiter der Staatsanwaltschaft und der Zeugenschutzdienststelle sind in Strafverfahren nach den allgemeinen Grundsätzen unter Berücksichtigung des § 54 der Strafprozessordnung zur Auskunft auch über den Zeugenschutz verpflichtet.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-002": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Mona sagt: \"All right, we will move every table before the participants arrive, and then we can check the list together.\"",
+      "pairedRule": "P4"
+    },
+    "item-003": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Die Unterschutzstellung von Teilen von Natur und Landschaft erfolgt durch Erklärung. Die Erklärung bestimmt den Schutzgegenstand, den Schutzzweck, die zur Erreichung des Schutzzwecks notwendigen Gebote und Verbote, und, soweit erforderlich, die Pflege-, Entwicklungs- und Wiederherstellungsmaßnahmen oder enthält die erforderlichen Ermächtigungen hierzu. Schutzgebiete können in Zonen mit einem entsprechend dem jeweiligen Schutzzweck abgestuften Schutz gegliedert werden; hierbei kann auch die für den Schutz notwendige Umgebung einbezogen werden.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-004": {
+      "title": "BBiG - Berufsbildungsgesetz (https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html)",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "§ 3; extraction line 455",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-005": {
+      "title": "Staatsblad 2014, 470 | Overheid.nl > Officiële bekendmakingen (https://zoek.officielebekendmakingen.nl/stb-2014-470.html)",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2014-470.html",
+      "locator": "Extraction line 123",
+      "rights": "Official law, Dutch Auteurswet article 11 (https://hodak.nl/legislation/en/auteurswet/hoofdstuk-I/artikel-11/).",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-006": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 14; extraction line 391",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-007": {
+      "title": "KrWG - Gesetz zur Förderung der Kreislaufwirtschaft und Sicherung der umweltverträglichen Bewirtschaftung von Abfällen (https://www.gesetze-im-internet.de/krwg/BJNR021210012.html)",
+      "url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "locator": "§ 1; extraction line 243",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-008": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Lev liest das Blatt langsam und bittet den Kollegen bei einer Zeile um Hilfe.",
+      "pairedRule": "P2"
+    },
+    "item-009": {
+      "title": "§ 26 ZAG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/__26.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Insbesondere muss ein angemessenes und wirksames Risikomanagement durch das Institut gewährleistet bleiben, das die ausgelagerten Aktivitäten und Prozesse einbezieht, und die Auslagerung darf nicht zu einer Delegation der Verantwortung der Geschäftsleiter oder anderen in § 10 Absatz 2 Nummer 14 und in § 11 Absatz 2 Satz 2 Nummer 5 bezeichneten Personen an das Auslagerungsunternehmen führen. Das Institut bleibt für die Einhaltung der von ihm zu beachtenden gesetzlichen Bestimmungen verantwortlich.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-010": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege (https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html)",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "§ 2; extraction line 307",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-011": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Ein digitaler Inhalt ist bereitgestellt, sobald der digitale Inhalt oder die geeigneten Mittel für den Zugang zu diesem oder das Herunterladen des digitalen Inhalts dem Verbraucher unmittelbar oder mittels einer von ihm hierzu bestimmten Einrichtung zur Verfügung gestellt oder zugänglich gemacht worden ist. § 281 Absatz 1 Satz 1 ist mit der Maßgabe anzuwenden, dass an die Stelle der Bestimmung einer angemessenen Frist die Aufforderung nach Absatz 1 Satz 1 tritt.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-012": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Wenn der Verbraucher zustimmt, kann für die Abschrift oder die Bestätigung des Vertrags auch ein anderer dauerhafter Datenträger verwendet werden. Die Bestätigung nach Satz 1 muss die in Artikel 246a des Einführungsgesetzes zum Bürgerlichen Gesetzbuche genannten Angaben nur enthalten, wenn der Unternehmer dem Verbraucher diese Informationen nicht bereits vor Vertragsschluss in Erfüllung seiner Informationspflichten nach § 312d Absatz 1 auf einem dauerhaften Datenträger zur Verfügung gestellt hat.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-013": {
+      "title": "Bremen – Wikipedia (https://nds.wikipedia.org/wiki/Bremen)",
+      "url": "https://nds.wikipedia.org/wiki/Bremen",
+      "locator": "Extraction line 310",
+      "rights": "CC BY-SA, attributed to contributors of the linked Low German Wikipedia article, https://creativecommons.org/licenses/by-sa/4.0/; excerpt remains CC BY-SA; check page history for attribution. Modern published community prose, not standardization evidence.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-014": {
+      "title": "KrWG - Gesetz zur Förderung der Kreislaufwirtschaft und Sicherung der umweltverträglichen Bewirtschaftung von Abfällen (https://www.gesetze-im-internet.de/krwg/BJNR021210012.html)",
+      "url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "locator": "§ 3; extraction line 384",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-015": {
+      "title": "BBiG - Berufsbildungsgesetz (https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html)",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "§ 6; extraction line 563",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-016": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege (https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html)",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "§ 1; extraction line 290",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-017": {
+      "title": "Kiel – Wikipedia (https://nds.wikipedia.org/wiki/Kiel)",
+      "url": "https://nds.wikipedia.org/wiki/Kiel",
+      "locator": "Extraction line 273",
+      "rights": "CC BY-SA, attributed to contributors of the linked Low German Wikipedia article, https://creativecommons.org/licenses/by-sa/4.0/; excerpt remains CC BY-SA; check page history for attribution. Modern published community prose, not standardization evidence.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-018": {
+      "title": "Staatsblad 2014, 470 | Overheid.nl > Officiële bekendmakingen (https://zoek.officielebekendmakingen.nl/stb-2014-470.html)",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2014-470.html",
+      "locator": "Extraction line 181",
+      "rights": "Official law, Dutch Auteurswet article 11 (https://hodak.nl/legislation/en/auteurswet/hoofdstuk-I/artikel-11/).",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-019": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Ruft der Unternehmer oder eine Person, die in seinem Namen oder Auftrag handelt, den Verbraucher an, um mit diesem einen Vertrag zu schließen, hat der Anrufer zu Beginn des Gesprächs seine Identität und gegebenenfalls die Identität der Person, für die er anruft, sowie den geschäftlichen Zweck des Anrufs offenzulegen. Bei Fernabsatzverträgen über Finanzdienstleistungen ist der Verbraucher vom Unternehmer in Kenntnis zu setzen, wenn der Anruf aufgezeichnet wird oder aufgezeichnet werden könnte.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-020": {
+      "title": "Anlage 1 BerHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/berhfv/anlage_1.html",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-021": {
+      "title": "Anlage PKHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pkhfv/anlage.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Der Rechtsanwalt oder die Rechtsanwältin muss grundsätzlich in dem Bezirk des Gerichts niedergelassen sein. Andernfalls kann das Gericht dem Beiordnungsantrag nur entsprechen, wenn weitere Kosten nicht entstehen. Verbessern sich Ihre Verhältnisse wesentlich, können Sie auch nachträglich bis zum Ablauf von vier Jahren seit der rechtskräftigen Entscheidung oder der sonstigen Beendigung des Verfahrens zu Zahlungen herangezogen werden. Verschlechtern sich Ihre Verhältnisse, ist auch eine Verringerung von festgesetzten Raten möglich.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-022": {
+      "title": "Anlage 1 BerHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/berhfv/anlage_1.html",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-023": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jara bleibt vor den Fächern stehen und bittet um die Nummer.",
+      "pairedRule": "P1"
+    },
+    "item-024": {
+      "title": "§ 26 ZAG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/__26.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Entsprechendes gilt für die Wahrnehmung der Aufgaben der Prüfer des Instituts. Eine Auslagerung bedarf einer schriftlichen Vereinbarung, welche die zur Einhaltung der vorstehenden Voraussetzungen erforderlichen Rechte des Instituts, einschließlich Weisungs- und Kündigungsrechten, sowie die korrespondierenden Pflichten des Auslagerungsunternehmens festschreibt. Hat bei einer wesentlichen Auslagerung ein Auslagerungsunternehmen seinen Sitz in einem Drittstaat, ist vertraglich sicherzustellen, dass das Auslagerungsunternehmen einen inländischen Zustellungsbevollmächtigten benennt, an den Bekanntgaben und Zustellungen durch die Bundesanstalt bewirkt werden können.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-025": {
+      "title": "BBiG - Berufsbildungsgesetz (https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html)",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "§ 4; extraction line 469",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-026": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-027": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 14; extraction line 389",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-028": {
+      "title": "§ 26 ZAG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/__26.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Beabsichtigt ein Institut, wesentliche betriebliche Aufgaben von Zahlungsdiensten oder des E-Geld-Geschäfts auszulagern, hat es die Bundesanstalt und die Deutsche Bundesbank hiervon in Kenntnis zu setzen. Eine betriebliche Aufgabe ist dann wesentlich, wenn deren unzureichende oder unterlassene Wahrnehmung die dauerhafte Einhaltung der Zulassungsanforderungen oder der anderen Verpflichtungen des Instituts nach diesem Gesetz, seine finanzielle Leistungsfähigkeit oder die Solidität oder die Kontinuität seiner Zahlungsdienste oder des E-Geld-Geschäfts wesentlich beeinträchtigen würde.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-029": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-030": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-031": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Mona sagt: \"In Ordnung, dann stellen wir die Tische um, bevor die Gruppe kommt.\"",
+      "pairedRule": "P4"
+    },
+    "item-032": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Die öffentlichen Stellen des Bundes haben Unterlagen von nachgeordneten Stellen des Bundes, deren örtliche Zuständigkeit sich nicht auf den gesamten Geltungsbereich dieses Gesetzes erstreckt, auf Vorschlag des Bundesarchivs mit Zustimmung der zuständigen obersten Bundesbehörde dem zuständigen Landes- oder Kommunalarchiv zur Übernahme anzubieten und abzugeben, wenn die Vorgaben der §§ 6 und 10 bis 14 durch Landesgesetze oder kommunale Satzungen sichergestellt sind.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-033": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Celines Suche nach dem Wort zeigt, wie dumm sie ist; ihr Zögern macht sie zur lächerlichen Figur.",
+      "pairedRule": "P6"
+    },
+    "item-034": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-035": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Das Recht der betroffenen Person auf Berichtigung gemäß Artikel 16 der Verordnung (EU) 2016/679 besteht nicht, wenn die personenbezogenen Daten zu Archivzwecken im öffentlichen Interesse verarbeitet werden. Bestreitet die betroffene Person die Richtigkeit der personenbezogenen Daten, ist ihr die Möglichkeit einer Gegendarstellung einzuräumen. Die Möglichkeit einer Gegendarstellung ist auch den Angehörigen einer verstorbenen betroffenen Person einzuräumen, wenn sie ein berechtigtes Interesse daran geltend machen.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-036": {
+      "title": "BBiG - Berufsbildungsgesetz",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Die Eintragung ist abzulehnen oder zu löschen, wenn die Eintragungsvoraussetzungen nicht vorliegen und der Mangel nicht nach § 32 Absatz 2 behoben wird. Die Eintragung ist ferner zu löschen, wenn die ärztliche Bescheinigung über die erste Nachuntersuchung nach § 33 Absatz 1 des Jugendarbeitsschutzgesetzes nicht spätestens am Tage der Anmeldung der Auszubildenden zur Zwischenprüfung oder zum ersten Teil der Abschlussprüfung zur Einsicht vorgelegt und der Mangel nicht nach § 32 Absatz 2 behoben wird.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-037": {
+      "title": "UrhG - Gesetz über Urheberrecht und verwandte Schutzrechte (https://www.gesetze-im-internet.de/urhg/BJNR012730965.html?level=1)",
+      "url": "https://www.gesetze-im-internet.de/urhg/BJNR012730965.html?level=1",
+      "locator": "§ 8; extraction line 761",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-038": {
+      "title": "Staatsblad 2014, 470 | Overheid.nl > Officiële bekendmakingen (https://zoek.officielebekendmakingen.nl/stb-2014-470.html)",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2014-470.html",
+      "locator": "Extraction line 343",
+      "rights": "Official law, Dutch Auteurswet article 11 (https://hodak.nl/legislation/en/auteurswet/hoofdstuk-I/artikel-11/).",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-039": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Der Kollege hört ihr zu und legt das von ihr benötigte Material bereit.",
+      "pairedRule": "P6"
+    },
+    "item-040": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Sven sagt: \"Du kannst deine Tasche hier abstellen.\" Die Teilnehmerin lächelt über die vertraute Anrede und stellt sie ab.",
+      "pairedRule": "P7"
+    },
+    "item-041": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Sven sagt: \"Sie können Ihre Tasche hier abstellen.\" Die Teilnehmerin verzieht bei der förmlichen Anrede das Gesicht und stellt sie ab.",
+      "pairedRule": "P7"
+    },
+    "item-042": {
+      "title": "Anlage PKHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pkhfv/anlage.html",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-043": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Das Bundesarchiv verwahrt das Zwischenarchivgut des Bundes im Auftrag der anbietenden öffentlichen Stelle des Bundes oder ihres Rechts- und Funktionsnachfolgers. Bis zur Übernahme als Archivgut des Bundes beschränkt sich die Verantwortung des Bundesarchivs auf die notwendigen technischen und organisatorischen Maßnahmen zur Verwahrung und Sicherung der Unterlagen. Die Bewertung des Zwischenarchivguts des Bundes nach Maßgabe von § 3 Absatz 2 Satz 2 durch das Bundesarchiv ist zulässig; § 5 Absatz 5 ist entsprechend anzuwenden.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-044": {
+      "title": "VIG - Gesetz zur Verbesserung der gesundheitsbezogenen Verbraucherinformation (https://www.gesetze-im-internet.de/vig/BJNR255810007.html)",
+      "url": "https://www.gesetze-im-internet.de/vig/BJNR255810007.html",
+      "locator": "§ 5; extraction line 243",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-045": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-046": {
+      "title": "Anlage PKHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pkhfv/anlage.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Verlieren Sie das Gerichtsverfahren, so müssen Sie der Gegenseite diese Kosten in der Regel auch dann erstatten, wenn Ihnen Prozess- oder Verfahrenskostenhilfe bewilligt worden ist. Eine Ausnahme gilt in der Arbeitsgerichtsbarkeit: Hier muss man in der ersten Instanz die Kosten der gegnerischen Prozessvertretung auch dann nicht erstatten, wenn man unterliegt. Schon für eine anwaltliche Vertretung im Verfahren über die Prozess- oder Verfahrenskostenhilfe entstehen Kosten.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-047": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Der Schuldner einer Entgeltforderung kommt spätestens in Verzug, wenn er nicht innerhalb von 30 Tagen nach Fälligkeit und Zugang einer Rechnung oder gleichwertigen Zahlungsaufstellung leistet; dies gilt gegenüber einem Schuldner, der Verbraucher ist, nur, wenn auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden ist. Wenn der Zeitpunkt des Zugangs der Rechnung oder Zahlungsaufstellung unsicher ist, kommt der Schuldner, der nicht Verbraucher ist, spätestens 30 Tage nach Fälligkeit und Empfang der Gegenleistung in Verzug.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-048": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jara öffnet sofort Fach sechs, obwohl sie die Nummer nicht verstanden hat.",
+      "pairedRule": "P1"
+    },
+    "item-049": {
+      "title": "Hamborg – Wikipedia (https://nds.wikipedia.org/wiki/Hamborg)",
+      "url": "https://nds.wikipedia.org/wiki/Hamborg",
+      "locator": "Extraction line 343",
+      "rights": "CC BY-SA, attributed to contributors of the linked Low German Wikipedia article, https://creativecommons.org/licenses/by-sa/4.0/; excerpt remains CC BY-SA; check page history for attribution. Modern published community prose, not standardization evidence.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-050": {
+      "title": "§ 11 PAuswG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pauswg/__11.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Personalausweisbehörden, die Kenntnis von dem Abhandenkommen eines Ausweises erlangen, haben die zuständige Personalausweisbehörde, die ausstellende Personalausweisbehörde und eine Polizeibehörde unverzüglich in Kenntnis zu setzen; eine Polizeibehörde, die anderweitig Kenntnis vom Abhandenkommen eines Ausweises erlangt, hat die zuständige und die ausstellende Personalausweisbehörde unverzüglich zu unterrichten. Dabei sollen Angaben zum Familiennamen, den Vornamen, zur Seriennummer, zur ausstellenden Personalausweisbehörde, zum Ausstellungsdatum und zur Gültigkeitsdauer des Ausweises übermittelt werden.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-051": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege (https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html)",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "§ 2; extraction line 310",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-052": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Der Unternehmer kann von dem Verbraucher Fracht-, Liefer- oder Versandkosten und sonstige Kosten nur verlangen, soweit er den Verbraucher über diese Kosten entsprechend den Anforderungen aus Artikel 246 Absatz 1 Nummer 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche informiert hat. Die Sätze 1 und 2 sind weder auf außerhalb von Geschäftsräumen geschlossene Verträge noch auf Fernabsatzverträge noch auf Verträge über Finanzdienstleistungen anzuwenden.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-053": {
+      "title": "VIG - Gesetz zur Verbesserung der gesundheitsbezogenen Verbraucherinformation (https://www.gesetze-im-internet.de/vig/BJNR255810007.html)",
+      "url": "https://www.gesetze-im-internet.de/vig/BJNR255810007.html",
+      "locator": "§ 3; extraction line 181",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-054": {
+      "title": "VIG - Gesetz zur Verbesserung der gesundheitsbezogenen Verbraucherinformation (https://www.gesetze-im-internet.de/vig/BJNR255810007.html)",
+      "url": "https://www.gesetze-im-internet.de/vig/BJNR255810007.html",
+      "locator": "§ 4; extraction line 226",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-055": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Daria sagt: \"Entschuldigung, den letzten Schritt bitte noch einmal.\"",
+      "pairedRule": "P3"
+    },
+    "item-056": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 4; extraction line 216",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-057": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Lev liest das Blatt sofort und erläutert alle Anweisungen mühelos.",
+      "pairedRule": "P2"
+    },
+    "item-058": {
+      "title": "Anlage 1 BerHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/berhfv/anlage_1.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Wird die Beratungshilfe nicht bereits durch das Amtsgericht selbst, sondern durch eine Beratungsperson gewährt, so haben Sie an die Beratungsperson 15 Euro zu bezahlen. Die Beratungsperson kann auf diese Gebühr auch verzichten. Alle übrigen Kosten der Beratungshilfe trägt in aller Regel die Landeskasse. Weitergehende Gebühren können auf Sie zukommen, wenn das Amtsgericht Ihren Antrag auf Beratungshilfe ablehnt, nachdem eine Beratung bereits erfolgt ist, oder die Bewilligung von Beratungshilfe wieder aufgehoben wird.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-059": {
+      "title": "KrWG - Gesetz zur Förderung der Kreislaufwirtschaft und Sicherung der umweltverträglichen Bewirtschaftung von Abfällen (https://www.gesetze-im-internet.de/krwg/BJNR021210012.html)",
+      "url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "locator": "§ 3; extraction line 492",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-060": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-061": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Daria sagt: \"Mein Hörkanal ist nur auf der Stufe decoded.\"",
+      "pairedRule": "P3"
+    },
+    "item-062": {
+      "title": "BBiG - Berufsbildungsgesetz",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Dabei hat das Bundesinstitut für Berufsbildung zu prüfen, ob die Ausbildung die Anforderungen des Berufsbildungsgesetzes erfüllt und zum Erwerb der beruflichen Handlungsfähigkeit geeignet ist. Das Bundesinstitut für Berufsbildung veröffentlicht auf seiner Internetseite regelmäßig eine Liste der Ausbildungen, für die eine entsprechende Bestätigung erteilt wurde. An den Sitzungen des wissenschaftlichen Beirats können vier Mitglieder des Hauptausschusses, und zwar je ein Beauftragter oder eine Beauftragte der Arbeitgeber, der Arbeitnehmer, der Länder und des Bundes, ohne Stimmrecht teilnehmen.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-063": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 6; extraction line 250",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-064": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Der Unternehmer hat die Nacherfüllung innerhalb einer angemessenen Frist ab dem Zeitpunkt, zu dem der Verbraucher ihn über den Mangel unterrichtet hat, und ohne erhebliche Unannehmlichkeiten für den Verbraucher durchzuführen, wobei die Art der Ware sowie der Zweck, für den der Verbraucher die Ware benötigt, zu berücksichtigen sind. Der Unternehmer kann dem Verbraucher für die Dauer der Nachbesserung unentgeltlich eine Ersatzware zur Verfügung stellen.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    }
+  }
+}

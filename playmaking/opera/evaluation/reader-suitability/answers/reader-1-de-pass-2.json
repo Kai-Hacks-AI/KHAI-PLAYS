@@ -1,0 +1,589 @@
+{
+ "reader": {
+  "model": "gpt-6.2-astra",
+  "instructions": "sha256:1a7954c559510f597c454c46fb8a7844a424d952cdbad09d3ccf6b23e565f527"
+ },
+ "language": "de",
+ "pass": 2,
+ "seed": "370145",
+ "order": {
+  "1": "item-042",
+  "2": "item-043",
+  "3": "item-036",
+  "4": "item-061",
+  "5": "item-003",
+  "6": "item-041",
+  "7": "item-026",
+  "8": "item-018",
+  "9": "item-047",
+  "10": "item-048",
+  "11": "item-044",
+  "12": "item-005",
+  "13": "item-024",
+  "14": "item-039",
+  "15": "item-010",
+  "16": "item-011",
+  "17": "item-012",
+  "18": "item-031",
+  "19": "item-060",
+  "20": "item-008",
+  "21": "item-058",
+  "22": "item-063",
+  "23": "item-009",
+  "24": "item-006",
+  "25": "item-054",
+  "26": "item-051",
+  "27": "item-004",
+  "28": "item-064",
+  "29": "item-019",
+  "30": "item-035",
+  "31": "item-023",
+  "32": "item-053",
+  "33": "item-033",
+  "34": "item-030",
+  "35": "item-029",
+  "36": "item-007",
+  "37": "item-057",
+  "38": "item-028",
+  "39": "item-017",
+  "40": "item-021",
+  "41": "item-046",
+  "42": "item-001",
+  "43": "item-040",
+  "44": "item-025",
+  "45": "item-016",
+  "46": "item-050",
+  "47": "item-056",
+  "48": "item-002",
+  "49": "item-062",
+  "50": "item-055",
+  "51": "item-049",
+  "52": "item-059",
+  "53": "item-032",
+  "54": "item-027",
+  "55": "item-034",
+  "56": "item-013",
+  "57": "item-015",
+  "58": "item-022",
+  "59": "item-020",
+  "60": "item-037",
+  "61": "item-045",
+  "62": "item-014",
+  "63": "item-052",
+  "64": "item-038"
+ },
+ "answers": [
+  {
+   "n": 1,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 2,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "Der Bundesarchiv",
+   "sure": 1
+  },
+  {
+   "n": 3,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "wenn wird die Eintragungsvoraussetzungen",
+   "sure": 1
+  },
+  {
+   "n": 4,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "P3",
+   "quote": "Mein Hörkanal ist nur auf der Stufe decoded.",
+   "sure": 0.99
+  },
+  {
+   "n": 5,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "mit einen",
+   "sure": 1
+  },
+  {
+   "n": 6,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "P7",
+   "quote": "Sie können Ihre Tasche hier abstellen.",
+   "sure": 1
+  },
+  {
+   "n": 7,
+   "language": "de",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 8,
+   "language": "nl",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 9,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "wenn ist auf diese Folgen",
+   "sure": 1
+  },
+  {
+   "n": 10,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "P1",
+   "quote": "Jara öffnet sofort Fach sechs, obwohl sie die Nummer nicht verstanden hat.",
+   "sure": 1
+  },
+  {
+   "n": 11,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.97
+  },
+  {
+   "n": 12,
+   "language": "nl",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 13,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "für der Wahrnehmung",
+   "sure": 1
+  },
+  {
+   "n": 14,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.93
+  },
+  {
+   "n": 15,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 16,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "mit die Maßgabe",
+   "sure": 1
+  },
+  {
+   "n": 17,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 18,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 19,
+   "language": "de",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 20,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 21,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "so hast du",
+   "sure": 0.99
+  },
+  {
+   "n": 22,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 23,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "für der Einhaltung",
+   "sure": 1
+  },
+  {
+   "n": 24,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 25,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.97
+  },
+  {
+   "n": 26,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 27,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 28,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 29,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "wenn der Anruf wird aufgezeichnet",
+   "sure": 1
+  },
+  {
+   "n": 30,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "Der Recht",
+   "sure": 1
+  },
+  {
+   "n": 31,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 32,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 33,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "P6",
+   "quote": "Celines Suche nach dem Wort zeigt, wie dumm sie ist",
+   "sure": 1
+  },
+  {
+   "n": 34,
+   "language": "de",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 35,
+   "language": "de",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 36,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 37,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "P2",
+   "quote": "Lev liest das Blatt sofort und erläutert alle Anweisungen mühelos.",
+   "sure": 1
+  },
+  {
+   "n": 38,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 39,
+   "language": "nds",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.85
+  },
+  {
+   "n": 40,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "Ihre Verhältnisse wesentlich, kannst du",
+   "sure": 1
+  },
+  {
+   "n": 41,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "Verlieren Sie das Gerichtsverfahren, so musst du",
+   "sure": 1
+  },
+  {
+   "n": 42,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "nach die allgemeinen Grundsätzen",
+   "sure": 1
+  },
+  {
+   "n": 43,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 44,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 45,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.97
+  },
+  {
+   "n": 46,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 47,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 48,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "P4",
+   "quote": "we will move every table before the participants arrive",
+   "sure": 1
+  },
+  {
+   "n": 49,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "das Ausbildung",
+   "sure": 1
+  },
+  {
+   "n": 50,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 51,
+   "language": "nds",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.96
+  },
+  {
+   "n": 52,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.93
+  },
+  {
+   "n": 53,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "wenn sind die Vorgaben",
+   "sure": 1
+  },
+  {
+   "n": 54,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 55,
+   "language": "de",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 56,
+   "language": "nds",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.97
+  },
+  {
+   "n": 57,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 58,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 59,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 60,
+   "language": "de",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 61,
+   "language": "de",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 62,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "sich Stoffen oder Gegenständen im Sinne des Absatzes 1 entledigen",
+   "sure": 0.86
+  },
+  {
+   "n": 63,
+   "language": "de",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "von den Verbraucher",
+   "sure": 1
+  },
+  {
+   "n": 64,
+   "language": "nl",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.96
+  }
+ ]
+}

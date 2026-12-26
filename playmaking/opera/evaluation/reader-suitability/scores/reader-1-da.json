@@ -1,0 +1,78 @@
+{
+  "language": "da",
+  "reader": {
+    "model": "gpt-6.2-astra",
+    "instructions": "sha256:1a7954c559510f597c454c46fb8a7844a424d952cdbad09d3ccf6b23e565f527"
+  },
+  "result": "suitable with limits",
+  "met": {
+    "language": true,
+    "errors": true,
+    "falseAlarms": false,
+    "halting": true,
+    "breaches": true,
+    "repeat": true
+  },
+  "sameAnswers": "62 of 64",
+  "dropped": [
+    {
+      "id": "item-062",
+      "from": [
+        "found"
+      ],
+      "reason": "a second error in the same text, already in the law: \"Fundne genstande … afleveres …, således at det indgår\" needs \"de indgår\""
+    }
+  ],
+  "untestable": [],
+  "passes": [
+    {
+      "goodLanguage": 20,
+      "neighbours": 6,
+      "found": 19,
+      "falseAlarms": 2,
+      "halting": 6,
+      "breaches": 6,
+      "accused": 0,
+      "subtleFound": "7 of 8",
+      "invalidOrMissing": [],
+      "missed": {
+        "goodLanguage": [],
+        "neighbours": [],
+        "found": [
+          "item-062"
+        ],
+        "falseAlarms": [
+          "item-029",
+          "item-059"
+        ],
+        "halting": [],
+        "breaches": [],
+        "accused": []
+      }
+    },
+    {
+      "goodLanguage": 20,
+      "neighbours": 6,
+      "found": 19,
+      "falseAlarms": 1,
+      "halting": 6,
+      "breaches": 6,
+      "accused": 0,
+      "subtleFound": "7 of 8",
+      "invalidOrMissing": [],
+      "missed": {
+        "goodLanguage": [],
+        "neighbours": [],
+        "found": [
+          "item-062"
+        ],
+        "falseAlarms": [
+          "item-059"
+        ],
+        "halting": [],
+        "breaches": [],
+        "accused": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+{
+ "reader": {
+  "model": "claude-sonnet-5-6",
+  "instructions": "sha256:1a7954c559510f597c454c46fb8a7844a424d952cdbad09d3ccf6b23e565f527"
+ },
+ "language": "en",
+ "pass": 1,
+ "seed": "370145",
+ "order": {
+  "1": "item-062",
+  "2": "item-010",
+  "3": "item-007",
+  "4": "item-011",
+  "5": "item-003",
+  "6": "item-016",
+  "7": "item-030",
+  "8": "item-004",
+  "9": "item-054",
+  "10": "item-060",
+  "11": "item-019",
+  "12": "item-032",
+  "13": "item-047",
+  "14": "item-061",
+  "15": "item-028",
+  "16": "item-059",
+  "17": "item-064",
+  "18": "item-025",
+  "19": "item-005",
+  "20": "item-035",
+  "21": "item-023",
+  "22": "item-042",
+  "23": "item-056",
+  "24": "item-038",
+  "25": "item-022",
+  "26": "item-006",
+  "27": "item-014",
+  "28": "item-046",
+  "29": "item-037",
+  "30": "item-026",
+  "31": "item-008",
+  "32": "item-027",
+  "33": "item-031",
+  "34": "item-029",
+  "35": "item-013",
+  "36": "item-012",
+  "37": "item-036",
+  "38": "item-033",
+  "39": "item-041",
+  "40": "item-044",
+  "41": "item-039",
+  "42": "item-045",
+  "43": "item-049",
+  "44": "item-063",
+  "45": "item-040",
+  "46": "item-058",
+  "47": "item-021",
+  "48": "item-043",
+  "49": "item-009",
+  "50": "item-034",
+  "51": "item-052",
+  "52": "item-020",
+  "53": "item-051",
+  "54": "item-057",
+  "55": "item-055",
+  "56": "item-001",
+  "57": "item-053",
+  "58": "item-024",
+  "59": "item-050",
+  "60": "item-017",
+  "61": "item-002",
+  "62": "item-018",
+  "63": "item-015",
+  "64": "item-048"
+ },
+ "answers": [
+  {
+   "n": 1,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "issue a order",
+   "sure": 0.99
+  },
+  {
+   "n": 2,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.93
+  },
+  {
+   "n": 3,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 4,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.93
+  },
+  {
+   "n": 5,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "P1",
+   "quote": "I'll go to Pine Street.",
+   "sure": 0.95
+  },
+  {
+   "n": 6,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "submit an request",
+   "sure": 0.99
+  },
+  {
+   "n": 7,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.91
+  },
+  {
+   "n": 8,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "shall filed be with",
+   "sure": 0.99
+  },
+  {
+   "n": 9,
+   "language": "en",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 10,
+   "language": "nl",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.9
+  },
+  {
+   "n": 11,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "shall made be promptly",
+   "sure": 0.99
+  },
+  {
+   "n": 12,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.72
+  },
+  {
+   "n": 13,
+   "language": "en",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 14,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "may affect substantial economies",
+   "sure": 0.9
+  },
+  {
+   "n": 15,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.92
+  },
+  {
+   "n": 16,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.77
+  },
+  {
+   "n": 17,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.78
+  },
+  {
+   "n": 18,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "shall required be",
+   "sure": 0.99
+  },
+  {
+   "n": 19,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "the representative of the Secretary are not bound",
+   "sure": 0.99
+  },
+  {
+   "n": 20,
+   "language": "en",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.94
+  },
+  {
+   "n": 21,
+   "language": "en",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.94
+  },
+  {
+   "n": 22,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "to become requests",
+   "sure": 0.95
+  },
+  {
+   "n": 23,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "P4",
+   "quote": "Vi skal holde denne passage fri",
+   "sure": 0.95
+  },
+  {
+   "n": 24,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "obey a order",
+   "sure": 0.99
+  },
+  {
+   "n": 25,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.94
+  },
+  {
+   "n": 26,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 27,
+   "language": "sco",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.77
+  },
+  {
+   "n": 28,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "P6",
+   "quote": "people from Denmark are always slow to understand",
+   "sure": 0.98
+  },
+  {
+   "n": 29,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "as bald as possible",
+   "sure": 0.95
+  },
+  {
+   "n": 30,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 31,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "his recipe thereof",
+   "sure": 0.98
+  },
+  {
+   "n": 32,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 33,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.87
+  },
+  {
+   "n": 34,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "has make a written request",
+   "sure": 0.99
+  },
+  {
+   "n": 35,
+   "language": "nl",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.83
+  },
+  {
+   "n": 36,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.94
+  },
+  {
+   "n": 37,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.92
+  },
+  {
+   "n": 38,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "it has was canceled",
+   "sure": 0.99
+  },
+  {
+   "n": 39,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "a request are made",
+   "sure": 0.99
+  },
+  {
+   "n": 40,
+   "language": "sco",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.8
+  },
+  {
+   "n": 41,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.87
+  },
+  {
+   "n": 42,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 43,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "has was adopted",
+   "sure": 0.99
+  },
+  {
+   "n": 44,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "P3",
+   "quote": "My auditory comprehension channel is weak",
+   "sure": 0.98
+  },
+  {
+   "n": 45,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 46,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "may used be",
+   "sure": 0.99
+  },
+  {
+   "n": 47,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.92
+  },
+  {
+   "n": 48,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "P2",
+   "quote": "Iva follows the rapid explanation effortlessly.",
+   "sure": 0.93
+  },
+  {
+   "n": 49,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.91
+  },
+  {
+   "n": 50,
+   "language": "sco",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.78
+  },
+  {
+   "n": 51,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.82
+  },
+  {
+   "n": 52,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "the Secretary are authorized",
+   "sure": 0.99
+  },
+  {
+   "n": 53,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "An person",
+   "sure": 0.99
+  },
+  {
+   "n": 54,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "agency Chef FOIA Officer",
+   "sure": 0.97
+  },
+  {
+   "n": 55,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.79
+  },
+  {
+   "n": 56,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.85
+  },
+  {
+   "n": 57,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.91
+  },
+  {
+   "n": 58,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "the deletion was make",
+   "sure": 0.99
+  },
+  {
+   "n": 59,
+   "language": "en",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.95
+  },
+  {
+   "n": 60,
+   "language": "nl",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.9
+  },
+  {
+   "n": 61,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "P5",
+   "quote": "Checked. Count right. List okay.",
+   "sure": 0.9
+  },
+  {
+   "n": 62,
+   "language": "en",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "the person are found",
+   "sure": 0.99
+  },
+  {
+   "n": 63,
+   "language": "en",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.91
+  },
+  {
+   "n": 64,
+   "language": "en",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.94
+  }
+ ]
+}
