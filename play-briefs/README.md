@@ -7,3 +7,5 @@ Each Play has its package under `plays/<play>/commissions/plays-<play>/`. Everyt
 `grimm-play` and `andersen-play` are working names. The Owner's Registration gives the final ones, and then they are replaced in all files and folders.
 
 Nothing here authorizes a session with a model.
+
+`owner-review/` holds the two forms with which the Owner judges a finished Play, one for the literary Plays and one for *The Meeting*. They don't belong to a brief package, and no author sees them.
