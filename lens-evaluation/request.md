@@ -116,6 +116,12 @@ A move counts for a run only if both readings find it with a valid quote. A quot
 
 If only the last row of the first table fails, the verdict stands and the findings add that the lenses can't be told apart in this test. Runs 5 and 6 are also read for facts and freedom. What is found there is reported and doesn't change the verdict. Something borrowed there stops the test like in any other run.
 
+## How the writing is judged
+
+Every file of a lens should have a voice of its own. That is a matter of artistic judgement, and it stays apart from the verdict above. **A person who reads the language well fills in [a short form](voice-form.md)** when the lens is finished and before run 0: for each of the four files, does its form carry what it speaks of, 0, 1 or 2, with a line from the text? The answers stand in the findings. They have no pass mark, and they are no reason to repeat a run. If a file only instructs, the Owner decides whether the lens goes into the test as it is.
+
+This takes no session. We don't propose a model for it, because #370 never tested whether the reader can judge style.
+
 ## Where the record goes
 
 Into `rehearsals/evaluation-1/` of each lens, laid out like the record of #438. Runs 5 and 6 go to Andersen. Everything is cast once, at the end, because it freezes on its first Casting. Only the lens's Sourcebook may link to the findings.

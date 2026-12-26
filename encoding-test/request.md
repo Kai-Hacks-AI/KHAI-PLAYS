@@ -23,9 +23,9 @@ You [asked for it](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issueco
 | Written by | the author of the House | one session per Persona, which gets only that Persona and the task. It doesn't hear of a test |
 | May differ in | spelling, sentence shape, rhythm, idiom, choice of words, register | the same six things |
 
-**Everything else is the same:** every fact, want, habit and limit of knowledge, the order, the chapters, the front matter, the links and the linked files. If a `voice` line names the historical manner, the modern version names its own there. The lengths differ by at most a tenth. Quotations from sources stay as they are in both versions, word for word.
+**Everything else is the same:** every image and hesitation, every act of speech, every degree of respect or distance, every fact, want, habit and limit of knowledge, the order, the chapters, the front matter, the links and the linked files. The one exception is a `voice` line: if it names the historical manner, the modern version names its own there. The lengths differ by at most a tenth. Quotations from sources stay as they are in both versions, word for word.
 
-**How we make sure of that.** The modern version keeps every image and every hesitation, and it is not a summary in plain words. Otherwise the test would compare good writing with poor writing. Scene Shop compares the versions sentence by sentence and corrects the modern one. Then a reader who knows neither origin nor purpose gets both and lists everything that stands in only one of them. Real differences are removed and noted. No run starts before Scene Shop and Preview Panel both confirm that the list is empty.
+**How we make sure of that.** The modern version is no summary in plain words. Otherwise the test would compare good writing with poor writing. Scene Shop compares the versions sentence by sentence, corrects only the modern one and records every correction. Nothing new is added to make either version richer, and the House's Persona is never touched. Then a reader gets both under neutral names, without being told which is which or what the test is about. Old language may still show its age. So this reader compares only the content and not the style, and lists everything that stands in only one of the two. Real differences are removed from the modern version and noted. No run starts before Scene Shop and Preview Panel both confirm that the list is empty.
 
 A third version, with the old sentences in today's spelling, would show whether spelling alone does anything. We leave it out, because it would cost many more sessions and wouldn't change the House's choice.
 
@@ -34,7 +34,7 @@ A third version, with the old sentences in today's spelling, would show whether 
 The Persona meets **six short situations, the same six every time**. In each, somebody says or does something, and the Persona answers. The other person's words are fixed in advance and don't come from a model. So nothing differs between two runs but the Persona's text and chance.
 
 - The situations are everyday ones and lie before the end of 26 December 1845. They have nothing to do with a tale, the evening of the 27th or a source.
-- The other person's words are chosen so that they were spelled the same in 1845 as today. The situation then pulls in neither direction.
+- The other person's words sound ordinary for 1845 and for today, and are spelled the same in both where that is possible. They contain no tale, no later knowledge and nothing that is meant to call up an old manner. Scene Shop checks every one of them before the freeze.
 - Three runs also go without a Persona in each language. They get the same situations and show how the model talks when nobody has written it a character.
 
 | Runs | Historical | Modern | Without a Persona | Total |
@@ -46,12 +46,12 @@ The Persona meets **six short situations, the same six every time**. In each, so
 
 ## How the readers stay blind
 
-**Old spelling would give the version away at first sight. On stage nobody hears it.** So the readers get every text in today's spelling, with the words and their order untouched.
+**Old spelling would give the version away at first sight, even where it makes no difference to the ear.** So the readers get every text in today's spelling, with the words and their order untouched. Only spellings are changed that leave the word and its intended sound as they are. If that isn't certain, the form stays and is marked.
 
-1. All texts of a language are shuffled and get random letters. Names of persons are replaced by *[Name]*.
+1. All texts of a language are shuffled and get random letters. Names of persons are replaced by *[Name]*. Titles, forms of address and pronouns stay, because they belong to the register.
 2. Scene Shop gets the shuffled texts and lists the old spellings with today's. It doesn't learn which text belongs to which version.
-3. A script applies the one list to all texts and checks that each still has the same words in the same order.
-4. The key stays with the operator until every reading is saved.
+3. A script applies the one list to all texts in the same way. It records every change, leaves punctuation and word order alone, and checks that the original can be made again from the record. The originals are kept for the separate look at spelling.
+4. Only the Impresario has the key until every reading is saved.
 
 **What can't be hidden:** an old word or an old sentence may still tell a reader which version it is. That is part of the effect we look for. So no reader is told that there are two versions, and none is asked which one is older.
 
@@ -68,10 +68,11 @@ Every answer needs a quote.
 | **Does the time reach the stage?** (fidelity to the witnesses) | All six texts of a Persona, with passages from that person's own letters: which features of sentence, rhythm, idiom, words and address appear, and in which line? | 3 |
 | **Total** | | **32** |
 
-**How fidelity to the witnesses is judged.** Scene Shop's [list of features](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8100611259) says what is attested for each person, and where. Three rules keep this fair:
+**How fidelity to the witnesses is judged.** Scene Shop's [list of features](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8100611259) says what is attested for each person, and where. Four rules keep this fair:
 
 - The reader gets **other passages than the author had.** Otherwise we would only measure how much was copied.
-- A feature counts only with a line that is new. Quotations don't count, and neither do lines that repeat six or more words in a row from the Persona. A program marks both beforehand.
+- A feature counts only with a line that is new. Quotations don't count, and neither do lines that repeat six or more words in a row from the Persona, whichever of its two versions was used. A program compares the texts in today's spelling and marks both beforehand.
+- Beside each passage stand its kind, its date, its edition and how far it could be checked. German and Danish stay apart. **If a feature has no good passage that the author didn't have, it counts as not assessed.** We don't widen a claim to fill the gap.
 - **This reading says nothing about better play.** The historical version was written from evidence of the same kind. The reading shows only whether that reaches the stage at all. A new line is never proof of how somebody really spoke.
 
 Spelling is looked at apart from this, without a session: Scene Shop marks in the texts as played which old forms are attested and which the model made up.
@@ -104,22 +105,25 @@ The reserve is only for technical failures, written down before anyone reads the
 | Tools | Read. The answer is the text, and the operator saves it unchanged | none |
 | Time limit | 20 minutes, 60 for writing | 20 minutes |
 
-- **Operated by** the Impresario on the machine of #438. Preview Panel writes the messages, Scene Shop checks the situations and chooses the passages. Neither team runs or reads.
+- **Operated by** the Impresario on the machine of #438. Preview Panel writes the messages. Scene Shop compares the two versions, checks the situations, chooses the passages, lists the spellings without knowing the versions, and does nothing else in this test. Neither team operates it or serves as its reader.
 - **Isolation** is that of #438: a new session in an empty folder every time, through isolation check v3.3, and nobody reads a session whose receipt failed. No session needs to write files, so all 64 can start this way.
 
-## Before the first session
+## Before each phase
+
+**Before any session:**
 
 1. The three Personas are handed in and pass the acceptance commands. Their hashes are recorded.
 2. The six situations, all messages and questions, the passages for the readers and the script are frozen, with their hashes posted.
-3. **The reader passes its test.** In each language it sorts six short pieces of real letters by two writers of the time, in today's spelling, into two groups of three. In German the two are Jacob and Wilhelm. If it can't tell real people apart, it can't judge invented speech either.
-4. One rehearsal with a stand-in program has passed.
+3. One rehearsal with a stand-in program has passed.
 
-The order of the runs is drawn and written down before the first one.
+**Before the modern versions are written: the reader passes its test in that language.** It sorts six short pieces of real letters by two writers of the time into two groups of three. The pieces are in today's spelling, of the same kind and without names. In German the two writers are Jacob and Wilhelm. In Danish they are Andersen and a second writer of his time, whom Scene Shop still has to choose. Passing shows only that the reader can tell people apart at all, because somebody who guesses is right one time in ten.
+
+**Before the runs of a Persona:** its two versions are confirmed as equal and frozen, with their hashes. The order of the runs is drawn and written down.
 
 ## When we stop
 
-- **The reader fails its test:** the remaining sessions of that language lapse.
-- **The two versions can't be made equal** without spoiling one of them: that Persona drops out, with its sessions.
+- **The reader fails its test:** the remaining sessions of that language lapse. They aren't used for the other language, and the findings count them as not held.
+- **The two versions can't be made equal** without spoiling one of them: that Persona drops out, with its sessions. They aren't used elsewhere.
 - **A fault in the setup:** stop at once, as in #438.
 - **The planned number is reached.** A weak or unwelcome result is never a reason to run again.
 
@@ -130,7 +134,7 @@ These rules are fixed now, before anything has run.
 - **A sorting counts** only if all six texts are in the right group.
 - **A pair counts** for a version only if both sessions choose it, in both orders. Anything else is no difference.
 - **A version is ahead for a Persona** if it wins at least two of the three pairs and loses none.
-- **A version is ahead in this test** if it is ahead for at least two of the three Personas and behind for none. Distinctiveness and naturalness are counted separately.
+- **A version is ahead in this test** if it is ahead for at least two of the three Personas and behind for none. Distinctiveness and naturalness are counted separately. If a Persona has dropped out, both that remain must agree. With only one left, nothing is said about the test as a whole.
 - If the sortings and the pairs point in different directions, distinctiveness counts as *no clear difference*, and the findings show both.
 
 ## What each result would inform
@@ -149,7 +153,7 @@ These rules are fixed now, before anything has run.
 
 ## What this test can't show
 
-Three runs per version can show a strong difference, not a small one, and not how often it occurs. The performer is one model and the readers are another, so both have their own habits. The model may already know the three men, in both versions alike. The modern version is made from the historical one, so it may read like a reworking. For Danish no reader is established that judges style.
+Three runs per version can show a strong difference, not a small one, and not how often it occurs. The two brothers share the three German runs without a Persona, and each pair is read twice, so these results don't count as independent of each other. The sorting shows that texts belong together, not that anybody recognized a historical person. The readers judge how easily a line in today's spelling could be said, and not how it was once pronounced. The performer is one model and the readers are another, so both have their own habits. The model may already know the three men, in both versions alike. The modern version is made from the historical one, so it may read like a reworking. For Danish no reader is established that judges style.
 
 So we also suggest that **somebody who reads German or Danish well reads the same pairs blind.** It takes no session, and it is reported beside the result.
 
