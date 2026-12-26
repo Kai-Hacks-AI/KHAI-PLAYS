@@ -1,6 +1,6 @@
 # For the Owner: may the tests of Tongues and Language start?
 
-**May the 139 planned model sessions for Tongues and Language start on the conditions below, with 11 more only for technical failures?** The first session waits until all five open points are closed. Language also waits for its own Casting and its own frozen inputs. *We recommend yes.*
+**May the 139 planned model sessions for Tongues and Language start on the conditions below, with 11 more only for technical failures?** Tongues comes first, with 23 sessions. It is cast and doesn't have to wait for Language any more. Three points are still open for it, and none of them needs you. Language starts only after its own Casting. *We recommend yes.*
 
 You have already approved [the 50 runs and their sessions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8095727135), and [that these two Patterns may be cast and tested once step 1 has opened](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8099483480). You kept the start of the sessions for a separate decision. This is that decision.
 
@@ -21,29 +21,37 @@ You have already approved [the 50 runs and their sessions](https://github.com/Ka
 | The scene driver passes its tests on the test machine, and all 44 draft packets went through one rehearsal there without a model | [20 of 20 and 44 of 44 on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8100704086) |
 | There is a checklist for run 1 and a layout for the record | [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100442918), [layout](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100055191) |
 
+| **Tongues is cast,** written from within and with a voice for each file, as you asked | [#475](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/475), approved and merged |
+| The test questions still fit the new Tongues texts | [checked by Preview Panel](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102859675) |
+| The six scene packets for Tongues are built from the cast files and went through the scene driver without a model. None of them holds a Language file | [packets](../scene-packets-tongues) |
+
 ## What must be closed first
 
-| | Open point | Who | Closed when | Link |
-|---:|---|---|---|---|
-| 1 | Both Patterns are written from within, with a voice for each file, as you asked in your reviews of [#475](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/475#issuecomment-8101693666) and [#476](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/476#issuecomment-8101718916) | Scene Shop, Preview Panel, Tech Table; then the Owner | you have approved both amended Castings. Tongues is [written and safe for the tests](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102859675). For Language, [our twelve files](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102961667) are ready, and Scene Shop's thirteen need [a few last changes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102961865) | |
-| 2 | Tongues (#475) is merged, and Language (#476) before its own first run | Owner, on the Casting | the Casting is merged | |
-| 3 | The inputs are frozen | Preview Panel, Scene Shop, Tech Table | the hashes for the Pattern that runs next are posted on #438, as described below | |
-| 4 | The rehearsal without a model passes there once more, with the frozen packets | Impresario | 44 of 44 packets on Windows | |
-| 5 | The two program versions for these sessions are installed there, with updates off | Impresario | Claude Code 2.1.358 and Codex 0.179.0 are shown | |
+| | Open point | Who | Closed when |
+|---:|---|---|---|
+| 1 | One sentence in the frame around each person's file: a line `voice` says how the file is written, and not how the person speaks | Scene Shop. The two other teams agree | Scene Shop says yes or no |
+| 2 | The inputs for Tongues are frozen, and the driver goes through its six packets once more on Windows, without a model | Preview Panel, Impresario | the hashes are posted on #438, and 6 of 6 packets pass |
+| 3 | Claude Code 2.1.358 and Codex 0.179.0 are installed there, with updates off | Impresario | both versions are shown |
 
-Run 1 is the Tongues Pattern alone and has no scene. It still waits for all five, because nothing should stop the test halfway for a reason that was known before.
+**For Language there are three more,** and Tongues doesn't wait for them:
+
+| | Open point | Who | Closed when |
+|---:|---|---|---|
+| 4 | The new texts for Language | Scene Shop: [a few last changes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102961865) to its thirteen files. [Ours](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102961667) have [passed its review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8103225166) | you have approved [#476](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/476) and it is merged |
+| 5 | The Language packets are built from the cast files, read once by Scene Shop and frozen | Preview Panel, Scene Shop | their hashes are posted on #438 |
+| 6 | The result for Tongues | Impresario | Tongues hasn't stopped the tests |
 
 ## What freezes, and when
 
 | Inputs | Freezes |
 |---|---|
-| The 44 files with the messages and questions for single sessions and readings | once point 1 is closed. If a level of ability gets another meaning there, the question about it changes too |
-| 35 scene packets for Tongues and Language | after the Castings. The 26 that carry Pattern files are rebuilt from the cast files, read once by Scene Shop, and their hashes are posted. The other 9 stay as they are |
-| 5 more Language packets, which also carry Tongues files | rebuilt too, and frozen after the result for Tongues |
-| The frame around each person's file | one sentence is to be added: a line `voice` says how the file is written and not how the person speaks. Tech Table agrees, Scene Shop's word is open. It goes in before the packets freeze |
+| Messages, files and readings for the seven Tongues runs, and their 6 scene packets | now, once point 1 is closed |
+| The other messages and readings | with the Language packets. If a level of ability gets another meaning, the question about it changes too |
+| 29 scene packets for Language that hold no Tongues file | after the Casting of Language |
+| 5 more Language packets that also carry Tongues files | after the Casting of Language and the result for Tongues |
 | Scene driver and isolation check | already fixed |
 
-The 4 packets for Cultures are not part of this request. Tech Table's [list of all inputs](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100663423) holds the hashes.
+The 4 packets for Cultures are not part of this request.
 
 ## What a yes means
 

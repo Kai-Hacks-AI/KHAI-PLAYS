@@ -6,13 +6,13 @@ The Owner has [decided](criteria.md) that the Grimm lens may go to its Opening o
 
 | | Step | Who | Sessions | State |
 |---:|---|---|---:|---|
-| 1 | Scene Shop confirms its corrections in the revised brief, and Tech Table puts the new Part 1 together | Scene Shop, Tech Table | – | corrections are in, both confirmations are open |
-| 2 | **Accept the new Part 1 of #411** | Owner | – | [returned for the artistic principle](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/411#issuecomment-8100781669), now answered |
-| 3 | **Open step 2 of #435,** the Sourcebook convention | Tech Table prepares, Owner | – | [approved as a plan](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/435#issuecomment-8095710062), [package ready](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100122709), 5 approvals |
-| 4 | **Open part A of #432:** the tools skip the folder with the briefs | Tech Table prepares, Owner | – | [approved as a plan](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/432#issuecomment-8095721108), not yet commissioned |
-| 5 | **Registration** of the unit `patterns/grimm` | Impresario, Owner | – | [prepared](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8101245114) |
-| 6 | **Casting of the four briefs** | Impresario, Owner | – | [prepared](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8101245114), two hashes to fill in |
-| 7 | A trial of the [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100653800) on the Windows machine, with a stand-in program and no model | Impresario | – | open. On Linux [it works](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100587684) |
+| 1 | Scene Shop confirms its corrections in the revised brief, and Tech Table puts the new Part 1 together | Scene Shop, Tech Table | – | done: both briefs and supplements are confirmed |
+| 2 | **Accept the new Part 1 of #411** | Owner | – | done: [approved](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/411#issuecomment-8102752362), and [the supplement](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/411#issuecomment-8103586619) too |
+| 3 | **Open step 2 of #435,** the Sourcebook convention | Tech Table prepares, Owner | – | done: [#485](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/485) |
+| 4 | **Open part A of #432:** the tools skip the folder with the briefs | Tech Table prepares, Owner | – | cast and closed, [#490](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/490). The Opening is missing |
+| 5 | **Registration** of the unit `patterns/grimm` | Impresario, Owner | – | done: [#488](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/488) |
+| 6 | **Casting of the four briefs** | Impresario, Owner | – | being built from `7ce8511` |
+| 7 | A trial of the [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100653800) on the Windows machine, with a stand-in program and no model | Impresario | – | open. Four gaps in the checklist come first |
 | 8 | **Authorization of the writing session,** a Casting of its own | Impresario, Owner | – | [draft](../lens-briefs/patterns/grimm/commissions/patterns-grimm/authorizations/auth-001.md) |
 | 9 | The lens is written. The output of the commands may go back up to three times | Impresario | 1 | [form, filled in as far as possible](writing-session-grimm.md) |
 | 10 | Receipt, acceptance commands, reading by hand and artistic reading | Tech Table, Scene Shop, Preview Panel | – | [acceptance](../lens-briefs/patterns/grimm/commissions/patterns-grimm/acceptance.md) |
