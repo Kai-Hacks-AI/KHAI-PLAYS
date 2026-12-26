@@ -26,7 +26,7 @@ Bo sætter en stol på plads, mens samtalen er i gang.
 
 ## Shadow
 
-Bo regner venlighed for en aftale.
+Bo tager let venlighed som tegn på, at der er indgået en aftale.
 
 ## Tell
 

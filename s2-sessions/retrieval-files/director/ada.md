@@ -10,7 +10,7 @@ uses:
 
 ## Taxonomy
 
-Ada passer nøglerne i et forsamlingshus.
+Ada holder styr på nøglerne i et forsamlingshus.
 
 ## Owner
 
@@ -26,7 +26,7 @@ Ada tæller nøglerne, før lyset bliver slukket.
 
 ## Shadow
 
-Ada tror, at alle husker det samme som Ada.
+Ada regner med, at alle husker de samme ting.
 
 ## Tell
 

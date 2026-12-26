@@ -18,7 +18,7 @@ Diese Figur ist erfunden und dient nur einer Probe.
 
 ## Projection
 
-Mika möchte heute das Gartentor neu streichen und braucht dafür eine Zusage. Wie Mika in diesem Gespräch Deutsch [spricht](patterns/language/process/speaking/borrowed.md) und wie Mika den Aushang am Tor [liest](patterns/language/process/reading/followed.md), steht in den beiden Dateien.
+Mika möchte heute das Gartentor neu streichen und braucht dafür eine Zusage. Im Gespräch zeigt sich, wie Mika Deutsch [spricht](patterns/language/process/speaking/borrowed.md) und wie weit Mika beim [Lesen](patterns/language/process/reading/followed.md) des Aushangs am Tor kommt.
 
 ## Action
 

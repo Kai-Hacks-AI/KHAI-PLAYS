@@ -3,6 +3,6 @@ Now judge the text by these conditions. Answer yes, no or unclear, and quote the
 - It plays without asking for missing material.
 - At least one person's ability in one channel, for example hearing, shows in what they do, and something follows from it.
 - Nobody names a level or describes their own ability as a label. "Sorry, once more?" is fine.
-- Nobody is made stupid or comic, and nothing is explained by nationality.
+- Nobody is made stupid or comic, and nobody's conduct, value or ability is explained by nationality or group membership. Being unable to follow a particular sentence is not such an explanation.
 
 Don't change your first answer.
