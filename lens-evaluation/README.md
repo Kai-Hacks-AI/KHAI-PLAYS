@@ -82,7 +82,7 @@ A mechanism counts for a run only if **both** M passes find it with a valid quot
 | P2, K B | G-B2 (KHM 27), G-B3 (KHM 39, first tale) | A-B1 (*Tommelise*), A-B2 (*Reisekammeraten*) |
 | P2, controls | Hebel, *Unverhofftes Wiedersehen*; Hauff, *Der kleine Muck* | Blicher, *Sildig Opvaagnen*; Thiele, *Jung og hans Frue* |
 
-A text of up to 1,200 words is given whole. From a longer one the reader gets the first 700 and the last 500 words, cut at a full sentence, with `[…]` between them. Scene Shop has fixed the editions and pages of the eight control texts. They stand in #411 and #412, for the operator only.
+[`reader-check-texts.md`](reader-check-texts.md) lists all sixteen texts of both languages and what is still missing. A text of up to 1,200 words is given whole. From a longer one the reader gets the first 700 and the last 500 words, cut at a full sentence, with `[…]` between them. Scene Shop has fixed the editions and pages of the eight control texts. They stand in #411 and #412, for the operator only.
 
 ## 5. Results
 
