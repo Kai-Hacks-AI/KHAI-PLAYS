@@ -1,0 +1,31 @@
+---
+title: "Tongue: German"
+type: position
+language: de
+---
+
+## Taxonomy
+
+Position; sprachliches Medium; Standarddeutsch (`de`) als historisch gewachsenes Repertoire, streng getrennt von individueller Sprachfähigkeit, kultureller Zugehörigkeit und persönlicher Identität.
+
+## Owner
+
+KHAI PLAYS verantwortet diese Positionsbeschreibung auf Grundlage der Umarbeitung von `ChBrain/khai-cultures @ 7a5dbc5f759c054c0744470b741cfcd8427d2e98` (`packages/khai-cultures-tongues/`). Sie stützt sich ausschließlich auf die übergeordnete Position:
+
+- Uses (required) [Tongue](tongue.md)
+
+## Has
+
+Die Position stellt sprachliche Mittel des Deutschen als optionale Werkzeuge der Szene bereit, niemals als starre Eigenschaften einer Figur: Kasusmarkierung für Beziehungen im Satz, bewegliche Wortstellung mit deutlicher Endstellung des Verbs im Nebensatz sowie Abtönungspartikeln zur feinen Färbung von Haltung, Erwartung oder Milderung. Für historische Stoffe bleibt bewusst, dass Rechtschreibung, Satzzeichen und Anrede im neunzehnten Jahrhundert von heutigen Normen abwichen und neben dem Standard auch niederdeutsche und regionale Formen bestanden.
+
+## Obligations
+
+Halte eine einmal gewählte Anredeform in der Szene verlässlich durch oder mache jeden Wechsel zwischen `du` und `Sie` im Gespräch sichtbar. Gib die historische Epoche im Spiel deutlich zu erkennen, sobald ältere Schreibung oder historische Anredekonventionen gelten, und behandle sprachliche Muster niemals als feste Charaktereigenschaft oder Maß individueller Fähigkeit.
+
+## Loses
+
+Wer Standarddeutsch wählt, verliert jede unverbindliche Neutralität in der direkten Anrede und kann Nähe oder Distanz kaum unmarkiert im Raum stehen lassen. Ebenso geht die Annahme verloren, es gebe eine einzige einheitliche Umgangssprache oder eine feste Verknüpfung zwischen Dialekt, Bildung und moralischem Rang.
+
+## Drives
+
+Situativer Druck entsteht besonders durch die markierte Wahl zwischen `du` und `Sie`: Jede Anrede zieht eine spürbare Grenze zwischen Vertraulichkeit, Respekt, Abwehr oder Ranganspruch, ohne den Charakter der sprechenden Person festzulegen. Auch Wortstellung und Abtönungspartikeln drängen dazu, Behauptung, Einschränkung oder Zögern hörbar zu gewichten; was die Beteiligten tatsächlich sagen oder verweigern, bleibt offen.
