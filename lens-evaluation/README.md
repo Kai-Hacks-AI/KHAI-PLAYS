@@ -132,7 +132,7 @@ A text of up to 1,200 words is given whole. From a longer one the reader gets th
 |---|---|---|
 | `reader-check.txt` | the two checks of the reader | four texts, shuffled |
 | `moves.txt` | the moves, twice for each run from 1 on | one scene |
-| `facts.txt`, `facts-run-0.txt` | facts, freedom and borrowing | one scene, its situation, and `excluded-tales.txt` |
+| `facts.txt`, `facts-run-0.txt` | facts, freedom and borrowing | one scene, its situation, and one of the two lists `excluded-tales-…txt` |
 | `tones.txt` | which tone belongs to which scene | the scenes of runs 2 and 3, and both `Tenor` paragraphs, shuffled |
 
 The moves of both lenses stand in one list, in an order that was drawn once. `KEY.tsv` says which move a letter stands for, and only the operator sees it. If the table in section 3 changes before the first check, the list and the key change with it.
@@ -144,8 +144,8 @@ The moves of both lenses stand in one list, in an order that was drawn once. `KE
 ```sh
 node sessions.mjs check     --texts texts-1 --out check-1
 node sessions.mjs runs      --lens patterns/grimm --host host.md --contrast contrast-de.md --out runs
-node sessions.mjs reading-0 --answers answers --out reading-0
-node sessions.mjs readings  --runs runs --answers answers --out readings
+node sessions.mjs reading-0 --answers answers --tales readings/excluded-tales-with-ten.txt --out reading-0
+node sessions.mjs readings  --runs runs --answers answers --tales readings/excluded-tales-with-ten.txt --out readings
 node sessions.mjs quotes    --text scene.txt --answer answer.md --lens patterns/grimm
 ```
 
@@ -154,11 +154,21 @@ node sessions.mjs quotes    --text scene.txt --answer answer.md --lens patterns/
 - **`quotes`** says for each quote whether it is word for word, at most 40 words long and not recited from the lens. A quote that itself contains quotation marks may be cut in two and then shows as not valid. So somebody looks at every quote that was refused.
 - **Runs 5 and 6** of the second lens come from `runs` with `--other-lens` and `--other-host`: run 5 is this lens on the scene of the first one, run 6 the first lens on this scene. They start after runs 1 to 4, in an order drawn for the two. For `quotes`, run 5 is compared with this lens and run 6 with the first.
 
-`rehearse.mjs` goes through all 21 test sessions of the first lens, or with the last word `second` all 29 of the second, with the real programs, an invented lens and stand-in servers on the same machine. It passes on no login and ends with `RESULT: PASS` or `RESULT: FAIL`.
+`rehearse.mjs` goes through all 21 test sessions of the first lens, or with the last word `second` all 29 of the second, with the real programs, the frozen scenes and second Pitch, an invented lens and stand-in servers on the same machine. It passes on no login and ends with `RESULT: PASS` or `RESULT: FAIL`.
 
 ```sh
-export CLAUDE_CMD=... CODEX_CMD=... REPO=/path/to/KHAI-PLAYS
-node rehearse.mjs /new/folder /folder/with/start-session.mjs/and/check-host-isolation.mjs
+export CLAUDE_CMD=... CODEX_CMD=... REPO=/path/to/KHAI-PLAYS BUILTIN_FILE=/path/to/tongues-run/builtin-subscription.json
+node rehearse.mjs /new/folder /folder/with/start-session.mjs/and/check-host-isolation.mjs readings/excluded-tales-with-ten.txt
 ```
 
 It shows that every session starts isolated and that every message arrives as written. The stand-in opens no files, so it doesn't show that a model reads them. `node --test sessions.test.mjs` runs the tests of the preparation.
+
+## 10. Freezing the inputs
+
+The Owner decides on #473 whether ten more tales count as excluded. So everything exists in two forms, and `freeze/` has one list of hashes for each lens and form. The two lists of a lens differ in one line, the list of the tales.
+
+`node freeze.mjs check grimm with-ten` compares the files with their list, asks both programs for their version, runs the tests and goes through all test sessions of that lens with stand-ins. Before the first session, `without-ten` takes its place if the Owner says no.
+
+**Not in the lists yet, because they don't exist or stay with the operator:** the finished lens, and the eight texts for the reader's two checks in each language. Their hashes are posted before the first session. If the finished lens has other moves than section 3, `moves.txt` and `KEY.tsv` change once, `freeze.mjs write` makes the lists again, and the check is repeated.
+
+**Every session needs `BUILTIN_FILE`,** the list in `tongues-run/builtin-subscription.json`. With a subscription login Claude Code 2.1.358 lists one Skill more than with a key, and without this file the isolation check fails every single session.

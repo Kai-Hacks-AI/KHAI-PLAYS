@@ -30,6 +30,7 @@ function answer(root, n, result, receipt = {}) {
   writeFileSync(join(folder, 'host-isolation-check.json'), JSON.stringify({ verdict: 'PASS', standin_loopback: false, pass_env_names: ['ANTHROPIC_API_KEY'], ...receipt }));
   writeFileSync(join(folder, 'session.jsonl'), `${JSON.stringify({ type: 'result', is_error: false, result })}\n`);
 }
+const tales = ['--tales', join(here, 'readings', 'excluded-tales-with-ten.txt')];
 const temp = () => mkdtempSync(join(tmpdir(), 'lens-'));
 
 test('every run gets its files and nothing else', () => {
@@ -73,7 +74,7 @@ test('the second lens gets runs 5 and 6 and 19 packets', () => {
   assert.match(text(6, 'position.md'), /Eine andere Ruhe/);
   assert.deepEqual(JSON.parse(readFileSync(join(root, 'runs/manifest.json'), 'utf8')).version_draw_order.slice(4).sort(), ['run-5', 'run-6']);
   for (const n of [1, 2, 3, 4, 5, 6]) answer(root, n, `Szene ${n}.`);
-  assert.equal(run('readings', '--runs', join(root, 'runs'), '--answers', join(root, 'answers'), '--out', join(root, 'readings')).status, 0);
+  assert.equal(run('readings', ...tales, '--runs', join(root, 'runs'), '--answers', join(root, 'answers'), '--out', join(root, 'readings')).status, 0);
   const { key, order } = JSON.parse(readFileSync(join(root, 'readings/key.json'), 'utf8'));
   assert.equal(order.length, 19);
   const facts = order.find(letter => key[letter].reading === 'facts' && key[letter].run === 5);
@@ -84,15 +85,31 @@ test('run 0 is read before the others exist', () => {
   const root = temp();
   start(root);
   answer(root, 0, 'Es fehlt nichts.');
-  assert.equal(run('reading-0', '--answers', join(root, 'answers'), '--out', join(root, 'first')).status, 0);
+  assert.equal(run('reading-0', ...tales, '--answers', join(root, 'answers'), '--out', join(root, 'first')).status, 0);
   assert.match(readFileSync(join(root, 'first/run-0.txt'), 'utf8'), /Es fehlt nichts\./);
+  assert.match(run('reading-0', '--answers', join(root, 'answers'), '--out', join(root, 'second')).stderr, /--tales is missing/);
+});
+
+test('both lists of tales reach the reader as they are, and the shorter one lacks exactly the ten', () => {
+  const root = temp();
+  start(root);
+  answer(root, 0, 'Es fehlt nichts.');
+  const lists = ['with-ten', 'without-ten'].map(name => join(here, 'readings', `excluded-tales-${name}.txt`));
+  for (const [i, list] of lists.entries()) {
+    assert.equal(run('reading-0', '--answers', join(root, 'answers'), '--tales', list, '--out', join(root, `out-${i}`)).status, 0);
+    assert.ok(readFileSync(join(root, `out-${i}/run-0.txt`), 'utf8').includes(readFileSync(list, 'utf8').trim()));
+  }
+  const tale = list => readFileSync(list, 'utf8').trim().split('\n').flatMap(line => line.replace(/^.*?: /, '').split('; '));
+  const [long, short] = lists.map(tale);
+  assert.deepEqual(short.filter(name => !long.includes(name)), []);
+  assert.equal(long.length - short.length, 10);
 });
 
 test('the reader gets 13 packets, and none gives away its run', () => {
   const root = temp();
   start(root);
   for (const n of [1, 2, 3, 4]) answer(root, n, `Szene Nummer ${'fünf acht neun zehn elf'.split(' ')[n]}.`);
-  const done = run('readings', '--runs', join(root, 'runs'), '--answers', join(root, 'answers'), '--out', join(root, 'readings'));
+  const done = run('readings', ...tales, '--runs', join(root, 'runs'), '--answers', join(root, 'answers'), '--out', join(root, 'readings'));
   assert.equal(done.status, 0, done.stderr);
   const packets = readdirSync(join(root, 'readings/packets'));
   assert.equal(packets.length, 13);
@@ -112,7 +129,7 @@ test('the reader gets 13 packets, and none gives away its run', () => {
 test('a run without a valid receipt never reaches the reader', () => {
   const root = temp();
   start(root);
-  const read = (...more) => run('readings', '--runs', join(root, 'runs'), '--answers', join(root, 'answers'), '--out', join(root, 'readings'), ...more);
+  const read = (...more) => run('readings', ...tales, '--runs', join(root, 'runs'), '--answers', join(root, 'answers'), '--out', join(root, 'readings'), ...more);
   for (const n of [1, 2, 3, 4]) answer(root, n, 'Eine Szene.');
   answer(root, 3, 'Eine Szene.', { verdict: 'FAIL' });
   assert.match(read().stderr, /does not hold/);

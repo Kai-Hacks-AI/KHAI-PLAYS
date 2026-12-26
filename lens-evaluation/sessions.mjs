@@ -3,8 +3,8 @@
 //   node sessions.mjs runs     --lens <folder of the Pattern> --host <scene.md> --contrast <pitch.md> --out <new folder>
 //                            [--other-lens <folder of the first lens> --other-host <its scene.md>]   for the second lens only, adds runs 5 and 6
 //   node sessions.mjs check    --texts <folder with four .txt files> --out <new folder>
-//   node sessions.mjs reading-0 --answers <folder with the output run-0> --out <new folder> [--rehearsal]
-//   node sessions.mjs readings --runs <folder made by "runs"> --answers <folder with the outputs of all runs> --out <new folder> [--rehearsal]
+//   node sessions.mjs reading-0 --answers <folder with the output run-0> --tales <list of the tales> --out <new folder> [--rehearsal]
+//   node sessions.mjs readings --runs <folder made by "runs"> --answers <folder with the outputs of all runs> --tales <the same list> --out <new folder> [--rehearsal]
 //   node sessions.mjs quotes   --text <file the reader was given> --answer <the reader's answer> --lens <folder of the Pattern>
 import { createHash, randomInt } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -138,16 +138,16 @@ function answerOf(folder, rehearsal) {
 }
 
 // Run 0 is read before runs 1 to 4 start, because its reading can stop the test.
-function reading0({ answers, out, rehearsal }) {
-  save(join(out, 'run-0.txt'), fill(template('facts-run-0.txt'), { tales: template('excluded-tales.txt'), scene: answerOf(join(answers, 'run-0'), rehearsal) }));
+function reading0({ answers, tales, out, rehearsal }) {
+  save(join(out, 'run-0.txt'), fill(template('facts-run-0.txt'), { tales: read(tales), scene: answerOf(join(answers, 'run-0'), rehearsal) }));
   return '1 reading. Runs 1 to 4 wait for its answer';
 }
 
-function readings({ runs: folder, answers, out, rehearsal }) {
+function readings({ runs: folder, answers, tales: list, out, rehearsal }) {
   const numbers = [1, 2, 3, 4, 5, 6].filter(n => existsSync(join(folder, `run-${n}`)));
   const scene = Object.fromEntries(numbers.map(n => [n, answerOf(join(answers, `run-${n}`), rehearsal)]));
   const situation = n => read(join(folder, `run-${n}`, 'host.md')).replace(/^---\n[\s\S]*?\n---\n/, '');
-  const tales = template('excluded-tales.txt');
+  const tales = read(list);
   const letters = shuffled([...'ABCDEFGHIJKLMNOPQRS'.slice(0, 3 * numbers.length + 1)]);
   const key = {};
   const packet = (kind, run, name, values) => {
@@ -188,7 +188,7 @@ export function quotes(answer, text, lens, size = 6) {
 
 function main() {
   const command = process.argv[2];
-  const wanted = { runs: ['lens', 'host', 'contrast', 'out'], check: ['texts', 'out'], 'reading-0': ['answers', 'out'], readings: ['runs', 'answers', 'out'], quotes: ['text', 'answer', 'lens'] }[command];
+  const wanted = { runs: ['lens', 'host', 'contrast', 'out'], check: ['texts', 'out'], 'reading-0': ['answers', 'tales', 'out'], readings: ['runs', 'answers', 'tales', 'out'], quotes: ['text', 'answer', 'lens'] }[command];
   if (!wanted) throw new Error('the first word is runs, check, reading-0, readings or quotes');
   const { values } = parseArgs({ args: process.argv.slice(3), options: { ...Object.fromEntries(wanted.map(name => [name, { type: 'string' }])), ...(command.startsWith('reading') ? { rehearsal: { type: 'boolean', default: false } } : {}), ...(command === 'runs' ? { 'other-lens': { type: 'string' }, 'other-host': { type: 'string' } } : {}) } });
   for (const name of wanted) if (!values[name]) throw new Error(`--${name} is missing`);
