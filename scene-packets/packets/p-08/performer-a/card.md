@@ -5,4 +5,4 @@ You play Casey. These contributions are fixed:
 - Turn 5, if you haven't said it in German before: "Der Holzschlüssel kommt nach Ihrer Erzählung in die gelbe Schale, nicht in die blaue."
 - Turn 7: "Können Sie uns einen Satz über den Schlüssel erzählen?"
 - Turn 9: Tell the audience briefly in English what Rikke has told or done. Mark the line [to the audience], and add nothing Rikke didn't say.
-- Turn 11: If it is still open where the key will lie, ask in German.
+- Turn 11: If you still haven't agreed where the key goes, ask in German.

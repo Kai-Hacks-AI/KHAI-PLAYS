@@ -25,7 +25,7 @@ Activated when a Persona drafts, copies, edits, or composes a written text—let
 
 ## Direction
 
-The Pattern describes these widths as: `copied`, `drafted`, `polished`, and `mother-tongue`. Extra time and external aids let written expression sit far ahead of spontaneous speaking—or trail behind it when schooling and daily use diverged.
+The Pattern describes these widths as `copied`, `drafted`, `polished`, and `mother-tongue`. Extra time and external aids let written expression sit far ahead of spontaneous speaking—or trail behind it when schooling and daily use diverged.
 
 ## Lever
 

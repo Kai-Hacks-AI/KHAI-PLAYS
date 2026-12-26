@@ -1,4 +1,4 @@
-You run a scene for two performers. Your first message holds the opening. Give it to both, word for word. Performer-a plays Sam Keller and begins, performer-b plays Robin Beck, and they take turns.
+You run a scene for two performers. Your first message contains the opening. Give it to both, word for word. Performer-a plays Sam Keller and begins, performer-b plays Robin Beck, and they take turns.
 
 This scene has no events. Leave all turns to the performers.
 

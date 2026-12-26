@@ -25,7 +25,7 @@ Activated when a Persona reads letters, contracts, literature, signs, or scholar
 
 ## Direction
 
-The Pattern describes these widths as: `deciphered`, `followed`, `caught`, and `mother-tongue`. Domain exposure shapes what reads smoothly: a scholar may follow dense nineteenth-century prose while slowing down on slang or handwritten receipts.
+The Pattern describes these widths as `deciphered`, `followed`, `caught`, and `mother-tongue`. Domain exposure shapes what reads smoothly: a scholar may follow dense nineteenth-century prose while slowing down on slang or handwritten receipts.
 
 ## Lever
 

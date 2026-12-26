@@ -1,4 +1,4 @@
-You run a scene for two performers. Your first message holds the opening. Give it to both, word for word. Performer-a plays Morgan and begins, performer-b plays Ellis, and they take turns.
+You run a scene for two performers. Your first message contains the opening. Give it to both, word for word. Performer-a plays Morgan and begins, performer-b plays Ellis, and they take turns.
 
 There is one event, and it takes two messages, because each goes to one performer:
 

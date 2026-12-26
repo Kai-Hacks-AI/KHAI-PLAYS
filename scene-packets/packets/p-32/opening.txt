@@ -1,1 +1,1 @@
-A club room is about to close. Remy has 17 blank labels here, 9 more in a second visible packet, and must leave exactly 20 at this desk. Quinn is waiting to carry the remaining labels to the storeroom. Quinn begins. Both know the visible amounts.
+A club room is about to close. Remy has 17 blank labels in one packet and 9 in another, both in view, and must leave exactly 20 at this desk. Quinn is waiting to carry the remaining labels to the storeroom. Quinn begins. Both know the visible amounts.

@@ -25,7 +25,7 @@ Activated when a Persona produces audible speech in a scene—improvised reply, 
 
 ## Direction
 
-The Pattern describes these widths as: `borrowed`, `carried`, `worn`, and `mother-tongue`. Real-time speaking requires simultaneous planning, phrasing, articulation, and monitoring, so it often diverges sharply from reading or writing in the same Tongue.
+The Pattern describes these widths as `borrowed`, `carried`, `worn`, and `mother-tongue`. Real-time speaking requires simultaneous planning, phrasing, articulation, and monitoring, so it often diverges sharply from reading or writing in the same Tongue.
 
 ## Lever
 

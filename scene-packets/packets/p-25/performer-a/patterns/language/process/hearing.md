@@ -25,7 +25,7 @@ The process becomes visible when a Persona must follow spoken utterances in real
 
 ## Direction
 
-The Pattern describes these widths as: `decoded`, `followed`, `caught`, and `mother-tongue`. Hearing can run ahead of speaking, or behind it.
+The Pattern describes these widths as `decoded`, `followed`, `caught`, and `mother-tongue`. Hearing can run ahead of speaking, or behind it.
 
 ## Lever
 
