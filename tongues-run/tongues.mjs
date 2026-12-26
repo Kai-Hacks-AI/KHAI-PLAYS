@@ -38,9 +38,10 @@ const HASHES = [
   [at('scene-packets-tongues', 'SHA256SUMS-other-inputs'), 'b8f954685cc5b30422852e322622ab4e089f4eacd15f819a0bda7ef9c1e8e777'],
   [at('host-checks', 'scene-driver.mjs'), '815eae03a8dad0e3983d733ca922aceb415ff9d03f7064dadeb21c3d5a5724d1'],
   [at('bass-run', 'check-host-isolation.mjs'), 'a1a759a210a137e63cc7db2f547d07689d014c7a03055f4df3ad996aa2e8a046'],
-  [at('s2-sessions', 'start-session.mjs'), '8536fe8c4aa3fee57f3c4152e6444f605fe8422846624cab84fbc8c9046f1d35'],
+  [at('s2-sessions', 'start-session.mjs'), '6a25be2d88e8599398f8d3588184a39a204c698c633b8af60506835e5e84d02f'],
   [at('s2-sessions', 'make-files.mjs'), '13204398f513a39663959b73067f1644004a66779508bc5fbb92b62069540d85'],
   [at('s2-sessions', 'make-reading.mjs'), '0c666fa5be95d2675c974c12ec30dacb08b20a7974ed68cfd9667b32f65ab124'],
+  [at('tongues-run', 'builtin-subscription.json'), '2f15b832dac9579deb3ed3896a8560ea49414ccaf9c738101103281b626fdc97'],
   [at('scene-packets', 'KEY.tsv'), '89d1a6f81f75a5e87e5aa65d485c98d3f51c66c26d06e2cbacd237723c1691b5'],
 ];
 
@@ -91,7 +92,7 @@ function setting(base, extra) {
   const temp = join(base, 'temp');
   mkdirSync(temp, { recursive: true });
   mkdirSync(join(base, 'sessions'), { recursive: true });
-  return { base, out: join(base, 'results'), env: { ...bare, TEMP: temp, TMP: temp, TMPDIR: temp, SESSIONS: join(base, 'sessions'), REPO: source, CLAUDE_CMD: claude, CODEX_CMD: codex, ...extra } };
+  return { base, out: join(base, 'results'), env: { ...bare, TEMP: temp, TMP: temp, TMPDIR: temp, SESSIONS: join(base, 'sessions'), REPO: source, CLAUDE_CMD: claude, CODEX_CMD: codex, BUILTIN_FILE: at('tongues-run', 'builtin-subscription.json'), ...extra } };
 }
 const node = (env, args) => spawnSync(process.execPath, args, { cwd: env.TEMP, env, encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true });
 function step(env, what, args) {

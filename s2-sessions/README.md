@@ -10,6 +10,8 @@ export CLAUDE_LOGIN=ANTHROPIC_API_KEY          # the name of the variable, never
 export CODEX_LOGIN=CODEX_API_KEY               # or: export CODEX_AUTH_FILE=/path/to/auth.json
 ```
 
+With a subscription login, `BUILTIN_FILE` names the list of Skills that Claude Code itself may bring along: `tongues-run/builtin-subscription.json`. Without it the check stops at the Skill `schedule`.
+
 If a command ends in `.js`, the script starts it through Node. That avoids the `.cmd` files on Windows.
 
 A blind reading takes two calls with the same name. The first saves the answer. Only then does the second one start, in the same session, with the pass conditions. Afterwards the login file is deleted. The log of Codex names neither its model nor its version, so the script reads both from the session file that Codex keeps for itself.

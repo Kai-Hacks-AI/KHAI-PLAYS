@@ -68,6 +68,8 @@ const spec = {
 // In the assessment the starter itself allows the Skill folder and nothing else.
 if (files && kind !== 'assessment') spec.allow_work_entries = readdirSync(work).sort();
 if (second) spec.session_id = sessionId;
+// A subscription login brings a Skill of Claude Code's own that an API key doesn't. The file names what is allowed.
+if (!isCodex && process.env.BUILTIN_FILE) spec.builtin_file = resolve(process.env.BUILTIN_FILE);
 const passEnv = (process.env[isCodex ? 'CODEX_LOGIN' : 'CLAUDE_LOGIN'] ?? '').split(',').filter(Boolean);
 if (passEnv.length) spec.pass_env = passEnv;
 else if (isCodex && process.env.CODEX_AUTH_FILE && !second) spec.auth_file = resolve(process.env.CODEX_AUTH_FILE);
