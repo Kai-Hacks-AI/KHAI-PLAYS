@@ -301,7 +301,7 @@ test('default scan covers patterns and houses while treating plain Repertoire li
   const housePersona = 'houses/grimm/personas/jacob.md';
   const houseIndex = 'houses/grimm/house.md';
   const hostPlay = play('meeting');
-  const index = buildIndex([fixture(t, {
+  const base = fixture(t, {
     [patternProc]: '# Speaking\n\n## Lever\n\nBorrowed speech.\n',
     [houseBook]: lore({
       publications: [{ id: nas, title: 'Fixture Source', year: 2016, authors: [{ name: 'National Academies' }] }],
@@ -310,9 +310,18 @@ test('default scan covers patterns and houses while treating plain Repertoire li
     }, ['voice-basis'], ['jacob-voice']),
     [housePersona]: '# Jacob\n\n## Projection\n\n' + uses('../../../' + patternProc + '#lever'),
     [houseIndex]: '# Grimm House\n\n[Jacob](personas/jacob.md)\n[Meeting](../../' + hostPlay + ')\n',
-    [hostPlay]: '# Meeting\n\n' + uses('../../' + housePersona + '#projection'),
-  })]);
+  });
+  const target = join(base.repo, hostPlay);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(
+    target,
+    `# Meeting\n\n## Estate\n\n- Lender: grimm-house at ${base.revision}\n\n${uses('../../' + housePersona + '#projection')}`,
+  );
+  base.git('add', hostPlay);
+  base.git('commit', '-qm', 'Add meeting play with lender revision');
+  const index = buildIndex([{ ...base, revision: base.git('rev-parse', 'HEAD') }]);
   assert.deepEqual(index.diagnostics, []);
+  assert.deepEqual(index.gaps, []);
   assert.ok(index.nodes.includes('authored:' + patternProc));
   assert.ok(index.nodes.includes('authored:' + housePersona));
   assert.ok(index.nodes.includes('authored:' + houseIndex));
@@ -419,4 +428,282 @@ test('readSnapshot scope error states forward slashes are required for backslash
     () => buildIndex([{ ...snap, scope: ['plays\\alpha'] }]),
     /using forward slashes \(\/\)/,
   );
+});
+
+function writeCommit(base: ReturnType<typeof fixture>, files: Record<string, string>, message: string) {
+  for (const [path, content] of Object.entries(files)) {
+    const target = join(base.repo, path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, content);
+  }
+  base.git('add', ...Object.keys(files));
+  base.git('commit', '-qm', message);
+  return base.git('rev-parse', 'HEAD');
+}
+
+function buildCli(repo: string, revision: string, extraArgs: string[] = []) {
+  const scriptPath = fileURLToPath(new URL('./build-lore-index.ts', import.meta.url));
+  const result = spawnSync(
+    process.execPath,
+    [scriptPath, '--repo', repo, '--revision', revision, ...extraArgs],
+    { encoding: 'utf8', windowsHide: true },
+  );
+  return { status: result.status, stderr: result.stderr, index: JSON.parse(result.stdout) };
+}
+
+test('#387 T1–T5: same-repository Uses House loans enforce missing/invalid revisions strictly and report upstream edits as gaps', t => {
+  const jacob = 'houses/grimm/personas/jacob.md';
+  const wilhelm = 'houses/grimm/personas/wilhelm.md';
+  const houseIndex = 'houses/grimm/house.md';
+  const houseRep = 'houses/grimm/repertoire.md';
+  const hostPlay = play('meeting');
+
+  // Initial commit containing only the House index (for missing-path check later)
+  const base = fixture(t, {
+    [houseIndex]: '# Grimm House\n',
+    [houseRep]: '# Grimm Repertoire\n',
+  });
+  const prePersonaSha = base.revision;
+
+  // Commit adding both Personas
+  const lentSha = writeCommit(base, {
+    [jacob]: '# Jacob Grimm\n\n## Projection\n\nInitial text.\n',
+    [wilhelm]: '# Wilhelm Grimm\n\n## Projection\n\nInitial text.\n',
+  }, 'Add Grimm personas');
+  const jacobBlobBefore = base.git('rev-parse', `${lentSha}:${jacob}`);
+
+  // T1: valid SHA, unchanged blob, plus links to top-level house.md / repertoire.md (excluded)
+  const t1Rev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm at ${lentSha}\n\n${uses('../../' + jacob + '#projection')}\n[House](../../${houseIndex})\n[Rep](../../${houseRep})\n`,
+  }, 'T1 borrow');
+  const t1 = buildIndex([{ ...base, revision: t1Rev }]);
+  assert.deepEqual(t1.diagnostics, []);
+  assert.deepEqual(t1.gaps, []);
+
+  // T5: unrelated file in the same House edited after <sha> -> still clean (exit 0)
+  const t5Rev = writeCommit(base, {
+    [wilhelm]: '# Wilhelm Grimm\n\n## Projection\n\nUpdated Wilhelm only.\n',
+  }, 'T5 edit unrelated file');
+  const t5 = buildCli(base.repo, t5Rev);
+  assert.equal(t5.status, 0, t5.stderr);
+  assert.deepEqual(t5.index.diagnostics, []);
+  assert.deepEqual(t5.index.gaps, []);
+
+  // T4: borrowed Persona edited after <sha> -> lender-target-changed in gaps, exit 0
+  const t4Rev = writeCommit(base, {
+    [jacob]: '# Jacob Grimm\n\n## Projection\n\nRevised Jacob.\n',
+  }, 'T4 edit borrowed Jacob');
+  const jacobBlobAfter = base.git('rev-parse', `${t4Rev}:${jacob}`);
+  const t4 = buildCli(base.repo, t4Rev);
+  assert.equal(t4.status, 0, t4.stderr);
+  assert.deepEqual(t4.index.diagnostics, []);
+  assert.equal(t4.index.gaps.length, 1);
+  assert.equal(t4.index.gaps[0].code, 'lender-target-changed');
+  assert.equal(t4.index.gaps[0].target, jacob);
+  assert.ok(t4.index.gaps[0].message.includes(lentSha));
+  assert.ok(t4.index.gaps[0].message.includes(jacobBlobBefore));
+  assert.ok(t4.index.gaps[0].message.includes(jacobBlobAfter));
+
+  // T2: nonexistent commit SHA -> invalid-lender-revision (not-commit), exit 1
+  const badSha = '0'.repeat(40);
+  const t2Rev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm-house at ${badSha}\n\n${uses('../../' + jacob + '#projection')}`,
+  }, 'T2 nonexistent SHA');
+  const t2 = buildCli(base.repo, t2Rev);
+  assert.equal(t2.status, 1);
+  assert.equal(t2.index.diagnostics.length, 1);
+  assert.equal(t2.index.diagnostics[0].code, 'invalid-lender-revision');
+  assert.match(t2.index.diagnostics[0].message, /not-commit/);
+
+  // missing-path: valid ancestor commit before borrowed file existed -> invalid-lender-revision (missing-path), exit 1
+  const missingPathRev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm-house at ${prePersonaSha}\n\n${uses('../../' + jacob + '#projection')}`,
+  }, 'missing-path SHA');
+  const mp = buildCli(base.repo, missingPathRev);
+  assert.equal(mp.status, 1);
+  assert.equal(mp.index.diagnostics.length, 1);
+  assert.equal(mp.index.diagnostics[0].code, 'invalid-lender-revision');
+  assert.match(mp.index.diagnostics[0].message, /missing-path/);
+
+  // T3: missing - Lender: line on Uses borrow -> missing-lender-revision, exit 1
+  const t3Rev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Estate\n\n${uses('../../' + jacob + '#projection')}`,
+  }, 'T3 missing lender');
+  const t3 = buildCli(base.repo, t3Rev);
+  assert.equal(t3.status, 1);
+  assert.equal(t3.index.diagnostics.length, 1);
+  assert.equal(t3.index.diagnostics[0].code, 'missing-lender-revision');
+  assert.equal(t3.index.diagnostics[0].target, jacob);
+});
+
+test('#387 T6: external --lender snapshot behavior remains unchanged alongside same-repo House loans', t => {
+  const jacob = 'houses/grimm/personas/jacob.md';
+  const extPlace = 'playmaking/opera/material/commons/place.md';
+  const lender = fixture(t, { [extPlace]: '# Place\n\n## Threshold\n\nStone.\n' });
+  const otherRevision = '2'.repeat(40);
+  const host = fixture(t, { [jacob]: '# Jacob\n\n## Projection\n\nReady.\n' });
+  const rev = writeCommit(host, {
+    [play('mixed')]: `# Mixed\n\n## Estate\n\n- Lender: grimm-house at ${host.revision}\n- Lender: ext at ${lender.revision}\n\n${uses('../../' + jacob + '#projection')}${uses('lender:ext/' + extPlace + '#threshold')}`,
+  }, 'Add mixed play');
+
+  const ok = buildIndex([{ ...host, revision: rev }, { ...lender, name: 'ext' }]);
+  assert.deepEqual(ok.diagnostics, []);
+  assert.deepEqual(ok.gaps, []);
+
+  const mismatch = buildIndex([{ ...host, revision: rev }, { ...lender, name: 'ext', revision: otherRevision }]);
+  assert.ok(mismatch.diagnostics.some(d => d.code === 'lender-revision-mismatch'));
+  assert.ok(mismatch.gaps.some(g => g.code === 'unavailable-lender'));
+  assert.ok(!mismatch.diagnostics.some(d => d.code === 'invalid-lender-revision' || d.code === 'missing-lender-revision'));
+});
+
+test('#387 T7–T9: Company table links (without Uses label) enforce same-repository House loan checks', t => {
+  const jacob = 'houses/grimm/personas/jacob.md';
+  const hostPlay = play('company-meeting');
+  const base = fixture(t, { [jacob]: '# Jacob\n\n## Projection\n\nInitial.\n' });
+  const lentSha = base.revision;
+  const blobBefore = base.git('rev-parse', `${lentSha}:${jacob}`);
+
+  // T7: table link missing Lender:
+  const t7Rev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n| Role | Persona |\n|---|---|\n| Scholar | [Jacob](../../${jacob}) |\n`,
+  }, 'T7 table missing lender');
+  const t7 = buildCli(base.repo, t7Rev);
+  assert.equal(t7.status, 1);
+  assert.equal(t7.index.diagnostics.length, 1);
+  assert.equal(t7.index.diagnostics[0].code, 'missing-lender-revision');
+  assert.equal(t7.index.diagnostics[0].target, jacob);
+
+  // T8: table link with nonexistent SHA
+  const t8Rev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Owner\n\n- Lender: grimm-house at ${'0'.repeat(40)}\n\n| Role | Persona |\n|---|---|\n| Scholar | [Jacob](../../${jacob}) |\n`,
+  }, 'T8 table nonexistent sha');
+  const t8 = buildCli(base.repo, t8Rev);
+  assert.equal(t8.status, 1);
+  assert.equal(t8.index.diagnostics.length, 1);
+  assert.equal(t8.index.diagnostics[0].code, 'invalid-lender-revision');
+  assert.match(t8.index.diagnostics[0].message, /not-commit/);
+
+  // T9: table link with valid SHA, then Persona edited -> lender-target-changed in gaps, exit 0
+  writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Owner\n\n- Lender: grimm-house at ${lentSha}\n\n| Role | Persona |\n|---|---|\n| Scholar | [Jacob](../../${jacob}) |\n`,
+  }, 'T9 pin valid sha');
+  const t9Rev = writeCommit(base, {
+    [jacob]: '# Jacob\n\n## Projection\n\nUpdated.\n',
+  }, 'T9 edit Jacob');
+  const blobAfter = base.git('rev-parse', `${t9Rev}:${jacob}`);
+  const t9 = buildCli(base.repo, t9Rev);
+  assert.equal(t9.status, 0, t9.stderr);
+  assert.deepEqual(t9.index.diagnostics, []);
+  assert.equal(t9.index.gaps.length, 1);
+  assert.equal(t9.index.gaps[0].code, 'lender-target-changed');
+  assert.ok(t9.index.gaps[0].message.includes(lentSha));
+  assert.ok(t9.index.gaps[0].message.includes(blobBefore));
+  assert.ok(t9.index.gaps[0].message.includes(blobAfter));
+});
+
+test('#387 T10: commit on an unmerged branch is rejected as not-in-history', t => {
+  const jacob = 'houses/grimm/personas/jacob.md';
+  const hostPlay = play('branch-meeting');
+  const base = fixture(t, { [jacob]: '# Jacob\n\n## Projection\n\nMain.\n' });
+  const mainBranch = base.git('rev-parse', '--abbrev-ref', 'HEAD');
+
+  base.git('checkout', '-qb', 'side');
+  const sideSha = writeCommit(base, { [jacob]: '# Jacob\n\n## Projection\n\nSide.\n' }, 'Side branch edit');
+  base.git('checkout', '-q', mainBranch);
+
+  const rev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm at ${sideSha}\n\n${uses('../../' + jacob + '#projection')}`,
+  }, 'Pin unmerged commit');
+  const res = buildCli(base.repo, rev);
+  assert.equal(res.status, 1);
+  assert.equal(res.index.diagnostics.length, 1);
+  assert.equal(res.index.diagnostics[0].code, 'invalid-lender-revision');
+  assert.match(res.index.diagnostics[0].message, /not-in-history/);
+});
+
+test('#387 T11: reference-style links resolved via definition nodes enforce missing/invalid/changed identically', t => {
+  const andersen = 'houses/andersen/personas/hans-christian-andersen.md';
+  const hostPlay = play('ref-meeting');
+  const base = fixture(t, { [andersen]: '# Andersen\n\n## Projection\n\nInitial.\n' });
+  const lentSha = base.revision;
+  const blobBefore = base.git('rev-parse', `${lentSha}:${andersen}`);
+  const refBlock = `\n[Andersen][a]\n\n[a]: ../../${andersen}\n`;
+
+  // missing Lender:
+  const missRev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n${refBlock}`,
+  }, 'T11 missing lender');
+  const miss = buildCli(base.repo, missRev);
+  assert.equal(miss.status, 1);
+  assert.equal(miss.index.diagnostics.length, 1);
+  assert.equal(miss.index.diagnostics[0].code, 'missing-lender-revision');
+  assert.equal(miss.index.diagnostics[0].target, andersen);
+
+  // bad SHA
+  const badRev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: andersen-house at ${'0'.repeat(40)}\n${refBlock}`,
+  }, 'T11 bad sha');
+  const bad = buildCli(base.repo, badRev);
+  assert.equal(bad.status, 1);
+  assert.equal(bad.index.diagnostics.length, 1);
+  assert.equal(bad.index.diagnostics[0].code, 'invalid-lender-revision');
+  assert.match(bad.index.diagnostics[0].message, /not-commit/);
+
+  // valid SHA then upstream edit -> lender-target-changed in gaps, exit 0
+  writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: andersen-house at ${lentSha}\n${refBlock}`,
+  }, 'T11 valid sha');
+  const changedRev = writeCommit(base, {
+    [andersen]: '# Andersen\n\n## Projection\n\nUpdated.\n',
+  }, 'T11 edit Andersen');
+  const blobAfter = base.git('rev-parse', `${changedRev}:${andersen}`);
+  const changed = buildCli(base.repo, changedRev);
+  assert.equal(changed.status, 0, changed.stderr);
+  assert.deepEqual(changed.index.diagnostics, []);
+  assert.equal(changed.index.gaps.length, 1);
+  assert.equal(changed.index.gaps[0].code, 'lender-target-changed');
+  assert.equal(changed.index.gaps[0].target, andersen);
+  assert.ok(changed.index.gaps[0].message.includes(lentSha));
+  assert.ok(changed.index.gaps[0].message.includes(blobBefore));
+  assert.ok(changed.index.gaps[0].message.includes(blobAfter));
+});
+
+test('#387 X12: deleted borrowed Persona linked via Company table reports missing-target', t => {
+  const andersen = 'houses/andersen/personas/hc.md';
+  const hostPlay = play('deleted-persona');
+  const base = fixture(t, { [andersen]: '# Andersen\n\n## Projection\n\nInitial.\n' });
+  const lentSha = base.revision;
+  base.git('rm', '-q', andersen);
+  base.git('commit', '-qm', 'Remove borrowed persona');
+  const rev = writeCommit(base, {
+    [hostPlay]: `# Meeting\n\n## Owner\n\n- Lender: andersen-house at ${lentSha}\n\n| Role | Persona |\n|---|---|\n| Author | [Andersen](../../${andersen}) |\n`,
+  }, 'X12 borrow deleted persona');
+  const res = buildCli(base.repo, rev);
+  assert.equal(res.status, 1, `expected exit 1 for deleted persona, got ${res.status}`);
+  const hit = res.index.diagnostics.find((item: { code: string; field?: string; target?: string }) => item.code === 'missing-target');
+  assert.ok(hit, `expected missing-target diagnostic, got diagnostics=${JSON.stringify(res.index.diagnostics)} gaps=${JSON.stringify(res.index.gaps)}`);
+  assert.equal(hit.field, 'Lender');
+  assert.equal(hit.target, andersen);
+});
+
+test('#387 X15: filenames with uppercase, underscore, or brackets are checked while control chars are skipped', t => {
+  const hostPlay = play('filename-chars');
+  for (const name of ['Jacob.md', 'hans_christian.md', 'h-c-[1].md']) {
+    const target = `houses/andersen/personas/${name}`;
+    const base = fixture(t, { [target]: '# Persona\n' });
+    const rev = writeCommit(base, {
+      [hostPlay]: `# Meeting\n\n[P](<../../${target}>)\n`,
+    }, `X15 link ${name}`);
+    const res = buildCli(base.repo, rev);
+    assert.equal(res.status, 1, `expected exit 1 for ${name}`);
+    assert.deepEqual(res.index.diagnostics.map((item: { code: string }) => item.code), ['missing-lender-revision']);
+    assert.equal(res.index.diagnostics[0].target, target);
+  }
+  const controlBase = fixture(t, { 'houses/andersen/personas/clean.md': '# Clean\n' });
+  const controlRev = writeCommit(controlBase, {
+    [hostPlay]: '# Meeting\n\n[Bad](<../../houses/andersen/personas/bad%00name.md>)\n',
+  }, 'X15 control char link');
+  const controlRes = buildCli(controlBase.repo, controlRev);
+  assert.equal(controlRes.status, 0, controlRes.stderr);
+  assert.deepEqual(controlRes.index.diagnostics, []);
 });
