@@ -12,7 +12,7 @@ Others have used these words before; others will use them again. Their forms car
 
 ## Owner
 
-The general standing belongs to KHAI PLAYS in this interpretation, which grows out of the earlier Tongues package.
+The forms have come down through many mouths and many pages. Where they are taken up in a voice or set down in a letter, they give the exchange its ground; what each person makes of them is their own. The written word can carry that ground after the writer is gone.
 
 ## Has
 

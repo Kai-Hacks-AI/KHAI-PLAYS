@@ -18,7 +18,7 @@ Was heute als Standarddeutsch gilt, ist nicht immer so gewesen. Was einst geläu
 
 ## Owner
 
-Diese Deutung des Deutschen, die KHAI PLAYS aus dem früheren Tongues-Paket herausgearbeitet hat, gehört KHAI PLAYS. Ihre einzige Grundlage innerhalb dieser Positionen ist die [übergeordnete Sprachposition](tongue.md).
+Ob im Gespräch einer den anderen anspricht oder ein Brief sich an jemanden wendet, so kann das Deutsche beiden seine [gemeinsamen sprachlichen Mittel](tongue.md) geben. Was im Satz vorn steht, was erst am Ende sein Gewicht erhält und wie die Anrede ausfällt, trägt die jeweilige Beziehung; über Herkunft und Können des Menschen ist damit noch nichts ausgemacht.
 
 ## Has
 
