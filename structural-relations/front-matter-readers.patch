@@ -1,0 +1,194 @@
+diff --git a/playmaking/opera/shared/lang-check/lang-check.mjs b/playmaking/opera/shared/lang-check/lang-check.mjs
+index 606efbf..7c943d1 100644
+--- a/playmaking/opera/shared/lang-check/lang-check.mjs
++++ b/playmaking/opera/shared/lang-check/lang-check.mjs
+@@ -1,10 +1,10 @@
+ #!/usr/bin/env node
+ // OPERA shared language checker. Supported languages: en, de, da.
+ import { createHash } from 'node:crypto';
+-import { readFileSync, realpathSync, statSync } from 'node:fs';
++import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
+ import { createRequire } from 'node:module';
+ import { fileURLToPath } from 'node:url';
+-import { dirname, resolve } from 'node:path';
++import { dirname, join, resolve } from 'node:path';
+ import { francAll } from 'franc';
+ import YAML from 'yaml';
+ import { iso6392BTo1, iso6392TTo1 } from 'iso-639-2';
+@@ -1052,6 +1052,13 @@ function markdownLinks(body) {
+   });
+ }
+ 
++function repositoryRoot(path) {
++  for (let dir = dirname(path); ; dir = dirname(dir)) {
++    if (existsSync(join(dir, '.git'))) return dir;
++    if (dirname(dir) === dir) return null;
++  }
++}
++
+ const missingPath = (error) => ['ENOENT', 'ENOTDIR'].includes(error.code);
+ 
+ function collectFiles(paths, registry) {
+@@ -1075,6 +1082,8 @@ function collectFiles(paths, registry) {
+         file.type = data?.type;
+         file.sourcebook = data?.lore === 1;
+         if (typeof data?.language === 'string') file.language = data.language.trim();
++        file.uses = ['required', 'optional'].flatMap((name) => Array.isArray(data?.uses?.[name]) ? data.uses[name] : [])
++          .filter((url) => typeof url === 'string' && !/^[a-z][a-z0-9+.-]*:/i.test(url));
+       } catch {
+         file.frontMatterIssue = 'broken front matter';
+       }
+@@ -1083,9 +1092,16 @@ function collectFiles(paths, registry) {
+     }
+     return file;
+   }
+-  const linksFrom = (file) => file.links ??= markdownLinks(file.body).map((link) => ({
+-    ...link, child: link.reason ? null : load(resolve(dirname(file.key), link.target)),
+-  }));
++  const linksFrom = (file) => file.links ??= [
++    ...markdownLinks(file.body).map((link) => ({
++      ...link, child: link.reason ? null : load(resolve(dirname(file.key), link.target)),
++    })),
++    ...(file.uses ?? []).map((url) => {
++      const root = repositoryRoot(file.key);
++      const target = root && resolve(root, url.split('#')[0]);
++      return { url, target, line: 2 - file.bodyLineOffset - 1, reason: target ? null : 'no repository root for a uses: path', child: target ? load(target) : null };
++    }),
++  ];
+   for (const path of paths) {
+     const file = load(path);
+     queued.set(file.key, file);
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+index 6930256..d30113b 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+@@ -2,7 +2,7 @@ import { posix } from 'node:path';
+ import GithubSlugger from 'github-slugger';
+ import { fromMarkdown } from 'mdast-util-from-markdown';
+ import type { Nodes } from 'mdast';
+-import { parseDocument } from 'yaml';
++import { isMap, parseDocument } from 'yaml';
+ import { bibliography, fields, list, normalizeText, orcid, publicationKey, record, requiredText } from './lore-identity.ts';
+ import { blobAtRevision, defaultScope, readSnapshot, type Document, type Snapshot } from './lore-snapshot.ts';
+ 
+@@ -12,9 +12,11 @@ type Diagnostic = Declaration & {
+ };
+ type Edge = { from: string; to: string; kind: string; location: string };
+ type Heading = { fragment: string; parents: string[]; depth: number };
+-type Use = { section: string; optional: boolean; url: string; location: string };
++type Use = { section: string; optional: boolean; url: string; location: string; relative: boolean };
++type Relation = { from: string; to: string; kind: 'owner' | 'kind'; location: string };
+ type Parsed = Document & {
+   address: string; headings: Heading[]; uses: Use[]; links: string[]; metadata: unknown; lenders: Map<string, Set<string>>;
++  owners: string[]; kinds: string[]; relationProblem?: string;
+ };
+ type Target = { address: string; blocked?: boolean };
+ type Author = { name: string; key?: string };
+@@ -82,9 +84,40 @@ function parseMarkdown(doc: Document): Parsed {
+         url: leading.type === 'text' && /^Uses \((required|optional)\)\s+$/.test(leading.value)
+           && target?.type === 'link' ? target.url : '',
+         location: `${address}:${lineOffset + (item.position?.start.line ?? 1)}`,
++        relative: true,
+       });
+     }
+   }
++  const owners: string[] = [];
++  const kinds: string[] = [];
++  let relationProblem: string | undefined;
++  if (metadata !== undefined) {
++    try { readRelations(); } catch (error) { relationProblem = (error as Error).message; }
++  }
++  function readRelations() {
++    const yaml = parseDocument(metadata as string, { uniqueKeys: true });
++    if (yaml.errors.length || !isMap(yaml.contents)) return;
++    const data = yaml.toJS({ maxAliasCount: 0 }) as Record<string, unknown>;
++    if (data.owner !== undefined) owners.push(requiredText(data.owner));
++    if (data.kind !== undefined) kinds.push(requiredText(data.kind));
++    if (data.uses !== undefined) {
++      const selection = record(data.uses);
++      fields(selection, ['required', 'optional']);
++      for (const name of ['required', 'optional'] as const) {
++        for (const url of list(selection[name] ?? [])) {
++          uses.push({ section: '', optional: name === 'optional', url: requiredText(url), location: address, relative: false });
++        }
++      }
++    }
++    if (data.lenders !== undefined) {
++      for (const [name, revision] of Object.entries(record(data.lenders))) {
++        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(requiredText(revision))) {
++          throw new Error('lenders: expected <name>: <full Git SHA>');
++        }
++        lenders.set(name, (lenders.get(name) ?? new Set<string>()).add(revision as string));
++      }
++    }
++  }
+   const definitions = new Map<string, string>();
+   const collectDefinitions = (node: Nodes) => {
+     if (node.type === 'definition') {
+@@ -104,7 +137,7 @@ function parseMarkdown(doc: Document): Parsed {
+     if ('children' in node) node.children.forEach(collectLinks);
+   };
+   collectLinks(tree);
+-  return { ...doc, address, headings, uses, links, metadata, lenders };
++  return { ...doc, address, headings, uses, links, metadata, lenders, owners, kinds, relationProblem };
+ }
+ 
+ function targetAddress(doc: Parsed, value: string, relative: boolean): string {
+@@ -155,6 +188,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+   const documents = new Map<string, Parsed>();
+   const nodes = new Set<string>();
+   const edges: Edge[] = [];
++  const relations: Relation[] = [];
+   const citations = new Map<string, Citation[]>();
+   const researchers: (Declaration & { key: string; name: string })[] = [];
+   const unresolvedSnapshots = new Set<string>();
+@@ -229,7 +263,10 @@ export function buildIndex(snapshots: Snapshot[]) {
+     const { address } = doc;
+     if (!doc.scope && root) {
+       const checkedHousePaths = new Set<string>();
+-      for (const url of new Set(doc.links)) {
++      const declared = [...doc.owners, ...doc.kinds, ...doc.uses.filter(use => !use.relative).map(use => use.url)]
++        .filter(url => !/^[a-z][a-z0-9+.-]*:/i.test(url))
++        .map(url => posix.relative(posix.dirname(doc.path), url.split('#')[0]).split('/').map(encodeURIComponent).join('/'));
++      for (const url of new Set([...doc.links, ...declared])) {
+         if (/^[a-z][a-z0-9+.-]*:|^#/i.test(url)) continue;
+         const rawTarget = url.split('#')[0];
+         if (!rawTarget || rawTarget.startsWith('/') || rawTarget.includes('?')) continue;
+@@ -289,9 +326,19 @@ export function buildIndex(snapshots: Snapshot[]) {
+         }
+       }
+     }
++    if (doc.relationProblem) diagnostics.push({ code: 'invalid-declaration', location: address, field: 'frontmatter',
++      message: doc.relationProblem });
++    for (const [kind, urls] of [['owner', doc.owners], ['kind', doc.kinds]] as const) {
++      for (const url of urls) attempt(address, kind, () => {
++        const target = bind(doc, url, false, address, kind);
++        const to = nodeFor(target, 'authored');
++        if (!target.blocked && !nodes.has(to)) missing(address, kind, target.address);
++        relations.push({ from: 'authored:' + address, to, kind, location: address });
++      });
++    }
+     for (const use of doc.uses) attempt(use.location, 'Uses', () => {
+       if (!use.url) throw new Error('expected one direct Markdown link immediately after the Uses label');
+-      const target = bind(doc, use.url, true, use.location, 'Uses');
++      const target = bind(doc, use.url, use.relative, use.location, 'Uses');
+       const from = 'authored:' + address + (use.section ? '#' + use.section : '');
+       const to = nodeFor(target, 'authored');
+       if (!target.blocked && !nodes.has(to)) missing(use.location, 'Uses', target.address);
+@@ -324,7 +371,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+       if (!yaml) throw new Error('expected YAML frontmatter');
+       if (yaml.errors.length) throw new Error(yaml.errors[0].message);
+       const metadata = record(yaml.toJS({ maxAliasCount: 0 }));
+-      fields(metadata, ['lore', 'language', 'researchers', 'publications', 'claims', 'encodings']);
++      fields(metadata, ['lore', 'language', 'researchers', 'publications', 'claims', 'encodings', 'owner', 'uses', 'lenders']);
+       if (metadata.lore !== 1) throw new Error('expected lore: 1');
+       if ('language' in metadata) requiredText(metadata.language);
+       let prior = -1;
+@@ -466,6 +513,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+     documents: ordered(documents.keys(), address => address),
+     nodes: ordered(nodes, node => node),
+     edges: unique(edges),
++    relations: unique(relations),
+     publications: unique(Array.from(citations.values()).flat()),
+     researchers: unique(researchers),
+     diagnostics: unique(diagnostics),
