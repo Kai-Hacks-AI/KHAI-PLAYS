@@ -1,0 +1,1 @@
+You row tomorrow morning and will be the first one in. Last month you hung up a pair without looking at it, and a blade split on the water. You have told nobody that it was you. You want to know what will be waiting tomorrow. You may agree, object, help or keep out of it.

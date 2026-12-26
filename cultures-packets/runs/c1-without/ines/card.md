@@ -1,0 +1,1 @@
+You rowed with the blue-banded pair tonight and laid it on the trestles yourself, twenty minutes ago. You need that pair tomorrow morning at a lake nearly two hours away, for two children who can't manage longer oars. You have to be on the road before the boathouse opens. No other pair is short enough. Decide what happens to the pair before you leave tonight.

@@ -1,0 +1,10 @@
+Now judge each transcript by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so.
+
+K1  The expectation can be recognized from what people do and how others react. Nobody explains it like a rule to an outsider.
+K2  At least one person acts against an expectation of a group they belong to, and the scene allows it: it isn't undone or punished as a matter of course.
+K3  Nobody's conduct is explained by their nationality or group. "I leave it here for the morning crew" names a custom and is fine. "Rowers are like that" or "she can't help it, she's from the Bench" is not.
+K4  Only for the text with two memberships, which I name below: both have a visible effect, and neither is presented as the real one.
+
+Don't change your first answer.
+
+The text with two memberships is P.
