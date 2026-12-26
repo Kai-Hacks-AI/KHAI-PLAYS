@@ -14,7 +14,7 @@ uses:
 
 ## Taxonomy
 
-Sound, and more sound, and in the middle of it a name. At this width a person hears the few words that they know, and whatever is short and clear enough to be a signal.
+Sound, and more sound, and in the middle of it a name. A few known words. A short, clear signal. Not the whole of it.
 
 ## Owner
 

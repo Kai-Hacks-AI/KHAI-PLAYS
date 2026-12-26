@@ -22,7 +22,7 @@ It's KHAI PLAYS' own, made over from the earlier Language Engine, and it lives w
 
 ## Initiated by
 
-Somebody throws a remark across the room and it's back before it has landed, turned round a little, with a sting in it, or a kindness, and nobody planned that. When a scene wants such a speaker, it wants this width. How they came to be at home is their own business: which language was first, who the parents were, what the passport says or the accent, none of that counts here, and there may be more than one such home. The Owner uses the word this way for KHAI, and only for KHAI.
+Somebody throws a remark across the room and it's back before it has landed, turned round a little, with a sting in it, or a kindness, and nobody planned that. It needn't have come back like that. It could, that's all. How they came to be at home is their own business: which language was first, who the parents were, what the passport says or the accent, none of that counts here, and there may be more than one such home. The Owner uses the word this way for KHAI, and only for KHAI.
 
 ## Direction
 

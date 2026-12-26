@@ -22,7 +22,7 @@ KHAI PLAYS owns this, reworked from its earlier Language Engine. It is one of fi
 
 ## Initiated by
 
-Somebody opens their mouth. It may be an answer nobody prepared, a price to be argued down, a story, a speech from a sheet, and it has begun, and it can't be taken back. The sheet counts for little, by the way: a speech well delivered hasn't met its first question yet.
+Somebody opens their mouth. It may be an answer nobody prepared, a price to be argued down, a story, a speech from a sheet, and it has begun, and it can't be taken back. A speech may run beautifully from the sheet. Then a question comes that was not on it.
 
 ## Direction
 

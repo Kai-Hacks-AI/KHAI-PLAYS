@@ -14,7 +14,7 @@ uses:
 
 ## Taxonomy
 
-After long and varied use a Tongue sits well. A person at this width can go into almost any company in it, and has only not quite forgotten that it was once put on.
+The Tongue sits well through many kinds of company. Only now and then does one feel for the fit.
 
 ## Owner
 
@@ -34,4 +34,4 @@ Daily use keeps it in shape, and so does company that takes its turns in peace, 
 
 ## Effect
 
-It holds its own in demanding company. The weight falls on the right word and the fine difference is made. Only sometimes was a word chosen where, for somebody else, it would simply have come.
+It holds its own in demanding company. The weight falls on the right word and the fine difference is made. Sometimes there is a small adjustment before the word comes.

@@ -14,7 +14,7 @@ uses:
 
 ## Taxonomy
 
-She said she would *try*. A person at this width hears the word, and hears what it was put there for.
+She said she would *try*. The word comes through, and with it the reason it was put there.
 
 ## Owner
 
@@ -26,7 +26,7 @@ The pace is natural, which is to say fast. Somebody becomes a shade more polite 
 
 ## Direction
 
-A warning dressed as a question. Praise with a little too much air in it. A subject dropped just before it could become one. It is all in the ear as soon as it is out of the mouth. It takes the slang of a single street, an old verse in recitation, or a great deal of noise before this listener has to ask.
+A warning dressed as a question. Praise with a little too much air in it. A subject dropped just before it could become one. The warning and the praise come to the ear with their weight. Slang known in a single street, an old verse in recitation, or a great deal of noise may still leave a question.
 
 ## Lever
 
@@ -34,4 +34,4 @@ Among people one knows, and in the sort of talk one knows, the ear grows sharper
 
 ## Effect
 
-The words have arrived. So have their weight, the change of tone, and what was left between them. Whether the reply can be as fine is another matter. The ear has promised nothing on behalf of the mouth.
+The words have arrived. So have their weight, the change of tone, and what was left between them. Whether the reply can be as fine is another matter.

@@ -54,11 +54,11 @@ Then the evening wears on. The task grows harder, somebody is watching, a line h
 
 Five are called, and none speaks for another. [Speaking](process/speaking.md) has to answer now. [Writing](process/writing.md) has until the letter is sent. [Hearing](process/hearing.md) must take it as it passes, and [reading](process/reading.md) may turn back. [Thinking](process/thinking.md) plays with its back to the house, if it plays at all. What they have in common is kept in the [shared account of linguistic ability](process/language.md).
 
-Call those the scene needs, as wide as the scene needs them, and leave the others in the wings. The Tongue itself, the customs of a circle, the language a page is written in and the voice of the artist belong to other companies and come on by their own doors.
+Call those the scene needs, each at the breadth this person can bring to it, and leave the others in the wings. The Tongue itself, the customs of a circle, the language a page is written in and the voice of the artist belong to other companies and come on by their own doors.
 
 ## Triggers
 
-Somebody has to say it, catch it, read it, write it down, or find words for it alone, and the moment is now. That is the cue.
+A mouth opens; a voice goes by; a page stays to be read or written; somewhere there may be words no one else will hear. Which of these the scene asks for, and when, is the cue.
 
 Before the scene opens, set down what is attested: which Tongue, which channel, how wide. Where nothing is known, leave the place empty and say that it is empty. A speech learnt by heart has shown that a speech was learnt by heart.
 

@@ -14,7 +14,7 @@ uses:
 
 ## Taxonomy
 
-What has to be said gets said, in plain sentences of the speaker's own. Where the right word is missing, a person at this width goes round it and comes out on the other side.
+What has to be said gets said, in plain sentences of the speaker's own. Where the right word is missing, the explanation goes round it and may come out on the other side.
 
 ## Owner
 
@@ -34,4 +34,4 @@ With a thing in front of you that you can point to, with a subject you know, wit
 
 ## Effect
 
-It got there. The verbs were plain, the words were near enough, a seam shows, and at the end there is a question, whether the other one has understood. Yes. Then one can act on it. If it was easy, or how it sounds inside, that is a different question, and nobody has answered it.
+It may get there. The verbs were plain, the words were near enough, a seam shows. Was it understood? If the answer is yes, one can act on it. Whether it was easy can't be heard from here.

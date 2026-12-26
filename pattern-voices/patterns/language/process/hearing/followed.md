@@ -14,7 +14,7 @@ uses:
 
 ## Taxonomy
 
-Somebody tells how it was, clearly and at an ordinary pace, and a person at this width goes along with it: who it was, what they did, and when.
+Somebody tells how it was, clearly and at an ordinary pace. Who it was, what they did, when it happened: these come along in order.
 
 ## Owner
 
@@ -22,7 +22,7 @@ KHAI PLAYS owns this account and brought it along, reworked on the way, from its
 
 ## Initiated by
 
-They met at the bridge, then they went to her brother's, and there it turned out that the brother knew. Yes. And after that? No sentence has to be said twice. It may be a talk, an instruction or a plain story, and the listener is on the road behind it.
+They met at the bridge, then they went to her brother's, and there it turned out that the brother knew. Yes. And after that? As long as the telling stays clear, the listener may need no sentence twice. It may be a talk, an instruction or a plain story, and the listener is on the road behind it.
 
 ## Direction
 

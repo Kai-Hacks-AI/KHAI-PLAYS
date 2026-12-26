@@ -22,7 +22,7 @@ KHAI PLAYS owns this, reworked from its earlier Language Engine. With four other
 
 ## Initiated by
 
-Listen. Two at the next table, both at once. A quick quarrel. An accent from beyond the hills. An official sentence, read out as if nobody had to understand it. Perhaps every word arrives. But to hold on to them all costs attention, and it was needed for something else.
+Listen. Two at the next table, both at once. A quick quarrel. An accent from beyond the hills. An official sentence, read out as if nobody had to understand it. Perhaps every word arrives. Holding them all may cost attention; attention may be wanted elsewhere.
 
 ## Direction
 

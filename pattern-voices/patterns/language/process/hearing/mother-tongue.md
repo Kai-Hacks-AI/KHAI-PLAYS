@@ -22,11 +22,11 @@ The house is KHAI PLAYS' own, rebuilt from its earlier Language Engine, and this
 
 ## Initiated by
 
-Three people talk across one another over the potatoes, one of them means the opposite of what they are saying, and the fourth, who is standing with their back to them, laughs in the right place. When a scene needs that fourth person, it needs this width. It doesn't ask where the ear has learnt it. Which language was the first, who the parents were, what the passport says, or the accent, is all the same to it, and one can be at home like this in several Tongues. That is the meaning the Owner has settled on for KHAI.
+Three people talk across one another over the potatoes, one of them means the opposite of what they are saying, and the fourth, who is standing with their back to them, laughs in the right place. It might be other people and another dish, and the meaning would come in as easily. Nobody asks where the ear has learnt it. Which language was the first, who the parents were, what the passport says, or the accent, is all the same here, and one can be at home like this in several Tongues. That is the meaning the Owner has settled on for KHAI.
 
 ## Direction
 
-A sentence trails away, and it was complete. A voice goes up at the end where in the next valley it would have gone down. *Not bad*, says somebody, and it is high praise. Nobody has put any of this together word by word. It comes in all at once, like the smell from the oven.
+A sentence trails away, and it was complete. A voice goes up at the end where in the next valley it would have gone down. *Not bad*, says somebody, and it is high praise. None of this need be put together word by word. It can come in all at once, like the smell from the oven.
 
 ## Lever
 

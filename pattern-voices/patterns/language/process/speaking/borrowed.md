@@ -14,7 +14,7 @@ uses:
 
 ## Taxonomy
 
-Good morning. Thank you. Two coffees, please. The words were learnt whole, or somebody has just supplied them, and with these a person speaks.
+The words come whole, as they were learnt or just supplied by somebody else. A greeting, a thanks, a request already formed: these can be said.
 
 ## Owner
 
@@ -22,15 +22,15 @@ KHAI PLAYS owns this. It is reworked. It is from the earlier Language Engine. It
 
 ## Initiated by
 
-Good morning. Good morning. How are you? Very well, thank you, and you? So far every line was in the book. Then the other one says something that is not in the book.
+The greeting is returned, the familiar question comes, the answer was learnt with it. So far every line was in the book. Then the other one says something that is not in the book.
 
 ## Direction
 
-Very well, thank you. No. That one is used up. A pause. The same phrase again, more slowly. A hand shows what is meant. The other one offers a word, and it is taken at once and given back. Or a different Tongue has to finish the turn. A new sentence, in this one, does not come.
+The phrase again. No. It won't answer this. A pause. The same phrase again, more slowly. A hand shows what is meant. The other one offers a word, and it is taken at once and given back. Or a different Tongue has to finish the turn. A new sentence, in this one, does not come.
 
 ## Lever
 
-A list in the pocket helps. A slow question helps. A patient face helps. A talk that goes as such talks go helps very much, and the phrase comes out whole and clean. Somebody interrupts. Somebody is upset. The phrase is gone.
+A list in the pocket helps. A slow question helps. A patient face helps. As long as the talk follows the familiar turn, the phrase may come whole and clean. An interruption. A change of feeling. Perhaps even the phrase is gone.
 
 ## Effect
 

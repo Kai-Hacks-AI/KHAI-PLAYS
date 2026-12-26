@@ -28,7 +28,7 @@ Three more things like to slide together, so keep a hand between them: what some
 
 ## Lever
 
-Time adds something. So does quiet, a word met before, a chance to prepare, a partner who waits. Haste takes something away, and so do noise, an unfamiliar register, nerves, and having listened too long. What is taken is the way to the knowledge. The knowledge is still there, and the way may be open again when the room has emptied.
+Time adds something. So does quiet, a word met before, a chance to prepare, a partner who waits. Haste takes something away, and so do noise, an unfamiliar register, nerves, and having listened too long. Sometimes it is the way to what was known that has narrowed; when the room has emptied the way may open again. That is not the same as the knowledge being gone.
 
 An author may let a person's language give way altogether under pressure. That is an invention for this one person and no law. A word out of reach tonight, a language worn thin over years, a change of Tongue on purpose: these are three things. Give each its own place.
 
