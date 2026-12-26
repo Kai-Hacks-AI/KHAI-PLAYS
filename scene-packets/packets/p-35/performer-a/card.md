@@ -1,0 +1,1 @@
+You tore the strap yesterday evening and laid it on the trestles. The training boat can't go out without it, and your beginners are already outside. You haven't held a needle since school and don't like being watched while you try something. Get your people onto the water.

@@ -1,0 +1,1 @@
+You have been sewing for forty minutes. The last two stitches take about three more. A friend is waiting for you in the car, and you promised to be there at a quarter to six. The tin comes from the mending table next door. Decide what happens to the strap.

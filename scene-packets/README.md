@@ -1,0 +1,26 @@
+# Scene packets for the evaluation runs (rehearsal)
+
+These are the 44 packets of the twelve test scenes behind proposal #438, built from the current drafts. **They are not frozen.** After the decisions on #435 and #438 and the Casting of the three Patterns, they are built once more from the cast files, checked by Scene Shop and only then frozen. Nothing here authorizes a run.
+
+**For the operator only.** `scenes.py`, `cultures/`, `KEY.tsv` and this file show what each scene tests. No performer, Director or reader may see them. A seat gets the folder of its own part and the text in `seat.txt`, nothing else.
+
+| Path | What it holds |
+|---|---|
+| `packets/p-NN/` | one version of one scene: `director/`, `performer-a/`, `performer-b/` and `opening.txt` |
+| `packets/seat.txt` | how a seat reads its folder and answers the scene driver, the same for all |
+| `packets/SHA256SUMS` | the hashes of all files in `packets/` |
+| `KEY.tsv` | which packet is which version, and which seat is tested |
+| `patterns-draft/` | the Pattern files the packets use, as drafts |
+
+Use the packet's code as `--scene-id`, because the driver sends it to every seat. The numbers are not the order of the runs. The operator draws that order before the first run.
+
+```sh
+python3 build.py --out /tmp/new/packets                           # from the drafts
+python3 build.py --out /tmp/new/packets --patterns <repository>   # from the cast Patterns
+(cd packets && sha256sum -c SHA256SUMS)
+bash rehearse.sh packets <folder with scene-driver.mjs and scene-stub-agent.mjs> /tmp/new/runs
+```
+
+`rehearse.sh` runs the scene driver on every packet with its stand-in program. No model is called. It also checks that each seat got exactly the files of its packet.
+
+The three Pattern-alone runs and the three retrieval runs are single sessions and have no packet here. This folder replaces `cultures-packets/runs/` as soon as Scene Shop has confirmed the new wording.
