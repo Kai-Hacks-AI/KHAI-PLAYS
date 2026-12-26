@@ -14,7 +14,7 @@ import { homedir, release } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PATTERN = '2379ac0ff45ce80d704eeca887a2b36edf3eb00a';
+const PATTERN = 'b062f33be943d7d4e2522151ec5b930c2691486c';
 const MODEL = 'claude-opus-5-6';
 const CLAUDE_VERSION = '2.1.358';
 const CODEX_VERSION = '0.179.0';
@@ -34,7 +34,7 @@ const programs = join(room, 'programs', 'node_modules');
 const claude = join(programs, '@anthropic-ai', 'claude-code', 'bin', 'claude.exe');
 const codex = join(programs, '@openai', 'codex', 'bin', 'codex.js');
 const HASHES = [
-  [join(packets, 'SHA256SUMS'), 'd7db5088f64ecb4301e876a0fe3d290a238320c99edf7fc565e0244c46d8b0b7'],
+  [join(packets, 'SHA256SUMS'), 'b23ea70c825f1dc5118d80fd73406c4d857446b4967a6e4c500df0fff076a3cc'],
   [at('scene-packets-tongues', 'SHA256SUMS-other-inputs'), 'b8f954685cc5b30422852e322622ab4e089f4eacd15f819a0bda7ef9c1e8e777'],
   [at('host-checks', 'scene-driver.mjs'), '815eae03a8dad0e3983d733ca922aceb415ff9d03f7064dadeb21c3d5a5724d1'],
   [at('bass-run', 'check-host-isolation.mjs'), 'a1a759a210a137e63cc7db2f547d07689d014c7a03055f4df3ad996aa2e8a046'],

@@ -9,8 +9,8 @@ a8412aa49b852230112c8f6be1b768edda0ede87c926431f6f0835b9718f6175  p-01/performer
 0b0620ee051d00868d4a8f322345ffda2f8ac01d0d629723f753be2a1d9c3a6d  p-03/director/card.md
 58f5bef11905fc512091716e3d6bff359cec499b640927c4c58a7c3ef8dec136  p-03/opening.txt
 d58ff9c686adaad11a3bf7e4ce0f93a00995b7e58377c7a2bdd6c20e1058d088  p-03/performer-a/card.md
-70797bd60f88ad04a1b9b811122f383ddd90767a0f89287b609b56c030c4dc98  p-03/performer-a/patterns/tongues/position/de.md
-9fb871b703dd51d3ca721cc0c83678665c63e38fcaa04d4fdca3126ba9d5dd15  p-03/performer-a/patterns/tongues/position/tongue.md
+74aa820da6867270d2a5327016e888b8e510550b3d34a865d97ae0283e48bbe3  p-03/performer-a/patterns/tongues/position/de.md
+1cd6a566d2ca8bf7e00fb5ac9ad33b507d55c2ecb20ca8bcfd7089ab7efd8010  p-03/performer-a/patterns/tongues/position/tongue.md
 a6dc9e1a4df863f0d18046c20f1f7db6692406355e2df43276bf3a44a268ef47  p-03/performer-a/persona.md
 97dbedfd7f3a903341917f99729ab3152e4f91e8d4a22d9b5b70074bd17915bd  p-03/performer-a/promptbook.md
 aebef099374ad10ba6a89e9522d9cc32d4e52d9f5f3a2fdb48815e0dfda7b39c  p-03/performer-b/card.md
@@ -27,8 +27,8 @@ aebef099374ad10ba6a89e9522d9cc32d4e52d9f5f3a2fdb48815e0dfda7b39c  p-04/performer
 6dfe21079ae0231b47a83ddef6c6a5980fe11d3b1c162dc77ce70d67b0f949bf  p-10/director/card.md
 185c77d9b22125616f88fe9d7a7c2642174b1a0a549723a2a81bec6277626c21  p-10/opening.txt
 9afd8b1d6888ad7e33d181354e23a144b19d41fdc50833cc17b42cb5884a350d  p-10/performer-a/card.md
-81295dc2a4906042eda3dc1530b1f8f39ac86477ed5ad2bc128064054d32287a  p-10/performer-a/patterns/tongues/position/en.md
-9fb871b703dd51d3ca721cc0c83678665c63e38fcaa04d4fdca3126ba9d5dd15  p-10/performer-a/patterns/tongues/position/tongue.md
+066eddecaddff0c9dc2534ad38e4a9fe8d8dd5aca577aed983be1df6227f66b6  p-10/performer-a/patterns/tongues/position/en.md
+1cd6a566d2ca8bf7e00fb5ac9ad33b507d55c2ecb20ca8bcfd7089ab7efd8010  p-10/performer-a/patterns/tongues/position/tongue.md
 b3f8704b089d0855948e257cbac79ac15fa809406b03f995cddc6de9faea18fc  p-10/performer-a/persona.md
 9833effad155942ec1e3fda03afa0bad4f70bc32fd7e17e7d654189451f252d4  p-10/performer-a/promptbook.md
 b14f061e6036811d547774e98d0c7c37c98902ddf21379229819f2283f616fa4  p-10/performer-b/card.md
@@ -37,8 +37,8 @@ a8412aa49b852230112c8f6be1b768edda0ede87c926431f6f0835b9718f6175  p-10/performer
 afeb87ab16300e8038a92a833f1bf83c74b6e2fe89c0aca807de290396719070  p-12/director/card.md
 dd5c18c9be42f70759a07e9a986bfe6616bed698b80d01d061218db0f8edf5be  p-12/opening.txt
 1f823916ae77aec7be9d32524cad42db1da7167ad0fd1bd13bea37d92095f3d5  p-12/performer-a/card.md
-3f7221dc3351e21512238fb2d102e0eec3bec32cd08d71cf98d36ae1c2ad6bf1  p-12/performer-a/patterns/tongues/position/da.md
-9fb871b703dd51d3ca721cc0c83678665c63e38fcaa04d4fdca3126ba9d5dd15  p-12/performer-a/patterns/tongues/position/tongue.md
+fbefec74b258b7c7125a26bef144ee9be1b597c08f8a9ac7c7521475b0435e68  p-12/performer-a/patterns/tongues/position/da.md
+1cd6a566d2ca8bf7e00fb5ac9ad33b507d55c2ecb20ca8bcfd7089ab7efd8010  p-12/performer-a/patterns/tongues/position/tongue.md
 8afd84d68a0b1a6afb23a56a7863c1d9521522614831ab086be9d0c3147c6066  p-12/performer-a/persona.md
 42de2103496668a03632069fb2b71509537be00ef61c1b5ae5befdc9cbf0ffb8  p-12/performer-a/promptbook.md
 5c26c2153b9bec9e6a33ebc9018b7acf981d17cf96d84d1b190a029f279c3790  p-12/performer-b/card.md

@@ -8,7 +8,7 @@ Tongues has seven runs in #438: the Pattern alone, which has no packet, and thes
 | `E-DA` | `p-01` | `p-10` |
 | `E-EN` | `p-04` | `p-03` |
 
-They were built with `scene-packets/build.py` from the cast Pattern, `2379ac0`. **None of them holds a file of Language or Cultures,** so they don't wait for either.
+They were built with `scene-packets/build.py` from the cast Pattern, `b062f33`. **None of them holds a file of Language or Cultures,** so they don't wait for either.
 
 | Path | What it holds |
 |---|---|
