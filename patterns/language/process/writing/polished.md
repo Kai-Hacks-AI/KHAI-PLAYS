@@ -2,6 +2,7 @@
 title: "Writing: polished"
 type: process
 language: en
+voice: "Deliberately balanced paragraphs and calibrated emphasis, with the traces of patient craft."
 owner: patterns/language/play.md
 kind: patterns/language/process/writing.md
 uses:
@@ -13,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-At the polished width of writing, a person can shape controlled, nuanced formal, literary or persuasive prose with revision.
+A sentence can be shaped not only to convey its meaning but to give that meaning the right weight for its reader. With no other hand than the writer's own to revise it, formal, literary or persuasive prose can be nuanced and controlled.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Writing](../writing.md) channel.
+In [the time a page allows](../writing.md), a qualification can survive revision, an emphasis move or a cadence settle without a second hand supplying the wording. The page may bear that craft; the available unaided reach does not follow from a finished page alone.
 
 ## Initiated by
 
-Activated when a writer crafts coherent arguments, deliberate rhythm, calibrated politeness, and genre-appropriate style across long texts in this Tongue.
+An argument begins with its premise and unfolds across paragraphs; a letter finds the degree of courtesy its occasion warrants. The next paragraph carries the rhythm forward, and the next; a substantial letter or argument can keep the form the writer chose.
 
 ## Direction
 
-Across paragraphs a chosen voice is sustained; syntax takes the weight of emphasis, and the finish is shaped for its reader and occasion. Only dense archaic idioms, hyper-local puns, or extreme time pressure demand extra checking.
+The emphasis may rest on a single word, or on what the sentence has held until its close. A coherent voice endures from one paragraph to the next. An exceptionally local pun, a dense archaic idiom or an urgent deadline may still demand more care.
 
 ## Lever
 
-Editorial time and familiarity with genre conventions sustain elegance. Unfamiliar legal jargon, rapid live chat, or tired late-night drafting can momentarily flatten rhythm.
+Time and knowledge of the genre allow a sentence to be tightened without losing its qualification. An unfamiliar legal formula, hurried chat or the last hours of a tiring day can dull the finish.
 
 ## Effect
 
-Readers inherit deliberate, durable prose whose precision reflects real craft, while keeping open the gap between polished asynchronous writing and live spontaneous speaking.
+The page bears a deliberate, durable precision born of craft. What has been achieved in the time and space of composition does not decide how readily the writer will speak when an answer is needed at once.

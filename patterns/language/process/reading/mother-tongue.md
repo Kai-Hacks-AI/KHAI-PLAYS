@@ -2,6 +2,7 @@
 title: "Reading: mother-tongue"
 type: process
 language: en
+voice: "Unhurried fluency with room for an aside, a nuance or an unexpected turn."
 owner: patterns/language/play.md
 kind: patterns/language/process/reading.md
 uses:
@@ -13,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-In KHAI's definition of the mother-tongue width, a person is fully at home in understanding written language in this Tongue.
+The words do not have to be unlocked before they can be read. Fully at home in written language in this Tongue, there is room for the matter of the sentence, its rhythm and a quiet aside.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Reading](../reading.md) channel.
+[The page can yield its meaning](../reading.md) without a separate labour to find the words. That ease can be available in reading or present in an encounter with a text; no equally ready voice or pen comes with it.
 
 ## Initiated by
 
-Activated when a scene demands reading continuous or nuanced written text in this Tongue—documents, correspondence, subtext, or allusion—by a reader for whom this channel is fully at home (an Owner-defined KHAI adaptation independent of acquisition order, parents, nationality, or schooling). Multiple Tongues may hold this width simultaneously.
+Open the document, the letter, the book. Its current of prose can run without having to unlock every word: the stated matter, the turn of an allusion, the shade of a phrase. More than one Tongue may be home like this; acquisition order, parents, nationality and schooling do not determine it.
 
 ## Direction
 
-A sentence opens easily into its rhythm and register; wordplay and even a quiet omission can be understood in the act of reading, without a separate labour of deciphering.
+The sentence opens into its rhythm as the reader moves through it, and even an aside that quietly alters the meaning or a play upon words may be understood without a separate labour of deciphering.
 
 ## Lever
 
-Archaic script, specialist jargon, unreadable handwriting, and hasty skimming still cause real mistakes; being fully at home never guarantees infallibility.
+There is still a reason to slow down over an old script, an unfamiliar technical term or an illegible hand. A careless reading can miss something quite ordinary; ease is no protection against every error.
 
 ## Effect
 
-Scenes inherit unforced textual feel while keeping writing, speaking, hearing, and private thinking independently assigned.
+The scene can inherit the unforced feel of a text, while the writer's hand, the speaking voice, the listening ear and private thought keep their own independently assigned widths.

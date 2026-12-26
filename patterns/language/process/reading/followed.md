@@ -2,6 +2,7 @@
 title: "Reading: followed"
 type: process
 language: en
+voice: "Connected, straightforward sentences carry one explicit step into the next, with occasional returns for clarification."
 owner: patterns/language/play.md
 kind: patterns/language/process/reading.md
 uses:
@@ -13,15 +14,15 @@ uses:
 
 ## Taxonomy
 
-At the followed width of reading, a person can trace explicit arguments, events and instructions through ordinary prose.
+One fact leads to another; a reason follows, and the next line gives a condition or tells what to do. The thread of ordinary written prose in this Tongue can be held.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Reading](../reading.md) channel.
+Here one can [go along with the text](../reading.md) and turn back to an earlier line when the thread slips, while a quiet hint in the wording may still go unnoticed. What has been followed is there to use, or to leave alone.
 
 ## Initiated by
 
-Activated when a reader moves steadily through letters, news reports, straightforward essays, and clear stories, grasping sequence, cause, and main claims.
+A letter explains a change of plans, a report sets out what happened, or a story moves from one event to another. The connection stays in sight from one sentence to the next; so does the main claim.
 
 ## Direction
 
@@ -29,8 +30,8 @@ One sentence leads into the next, and the reader follows what happened and why. 
 
 ## Lever
 
-Genre familiarity, clean typography, and calm time support accuracy. Dense nineteenth-century orthography, illegible handwriting, or elliptical poetry introduce friction.
+A familiar sort of text, clear print and enough time keep the thread intact. An unfamiliar spelling convention, a barely legible hand or poetry that leaves its connections unspoken can make that thread harder to follow.
 
 ## Effect
 
-Later turns inherit sound factual grasp of the document without guaranteeing full appreciation of literary resonance or unspoken editorial stance.
+The reader can carry forward the facts, the stated reasons and the conditions in their proper order, without necessarily catching the literary resonance or the stance the writer has left unstated.

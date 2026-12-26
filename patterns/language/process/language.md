@@ -2,31 +2,38 @@
 title: Language
 type: process
 language: en
+voice: a steady hand that lays five things side by side and never stacks them
 owner: patterns/language/play.md
 ---
 
 ## Taxonomy
 
-Human linguistic ability can differ across speaking, writing, hearing, reading and thinking, even for one person using the same Tongue.
+A word can go farther on the page than on the lips; a sound can come in that cannot be sent back. Lay five reaches side by side in the same Tongue: spoken, written, heard, read, and what might be put inwardly into words. They need not be of one length.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. It is strictly distinct from the linguistic medium itself, from cultural norms, from the language in which a document is written, from the audience language of a Production, and from the language of a Publication.
+The reaches are held in the ability that is brought to an exchange, or in the particular words that bear its trace. What one reach can give does not decide the others. Lay the Tongue itself, the customs of the people, the language of a document, an audience or a Publication beside them, not on top of them.
 
 ## Initiated by
 
-The process becomes visible whenever a Persona must express, comprehend, or privately formulate meaning in a given Tongue during a scene. Onset is visible through the gap or match between what the scene demands and what that specific channel supports at that moment—never through a single overall fluency score.
+The scene asks for something. Say it. Take it in. Put it to yourself in words. Beside the asking, lay what this one channel can give at this moment. Sometimes the two are the same length and nobody notices. Sometimes one falls short, and there the ability shows, at the edge where they fail to meet. An overall mark for fluency would have covered that edge up.
 
 ## Direction
 
-The Pattern distinguishes five channels: `speaking`, `writing`, `hearing`, `reading`, and `thinking`. Capability operates independently across them. Each channel may sit at a different level for the same Tongue and the same person, and one person may hold multiple Tongues at full ease (`mother-tongue`, an Owner-defined adaptation meaning fully at home in that channel, independent of acquisition order, ancestry, nationality, or accent). Functional skill, relative dominance across domains, and subjective felt ease are kept separate: frequent use in one domain never proves equal strength in another.
+Lay them out: `speaking`, `writing`, `hearing`, `reading`, `thinking`. Set a width beside each, and let none lend its width to the next. The widths may differ in the same person and the same Tongue. One person may also be at home in several Tongues. That is all `mother-tongue` means here: fully at home in this channel. The word doesn't ask which language came first, or about ancestry, nationality or accent.
 
-Inner verbal experience (`thinking`) stays private and cannot be read directly from spoken or written output. When two Tongues appear tied inside `thinking`, record the comparison as not shown rather than forcing a score or translation.
+Three more things like to slide together, so keep a hand between them: what somebody can do, which language leads in which part of a life, and how easy it feels. Years of using a language at work prove nothing about using it at a bedside.
+
+`thinking` lies a little apart, face down. No speech and no page turns it over. If two Tongues seem to weigh the same there, write *not shown* and put the scales away.
 
 ## Lever
 
-Preparation, time to revise, clear acoustics, familiar vocabulary, and supportive interlocutors widen effective access. Unrehearsed speed, competing noise, unfamiliar register, anxiety, and sustained listening effort can temporarily narrow access without erasing underlying knowledge. Optional pressure collapse is a dramatic invention that an author may attach to a specific Persona; transient access friction, long-term attrition, and deliberate code-switching remain distinct phenomena.
+Time adds something. So does quiet, a word met before, a chance to prepare, a partner who waits. Haste takes something away, and so do noise, an unfamiliar register, nerves, and having listened too long. Sometimes it is the way to what was known that has narrowed; when the room has emptied the way may open again. That is not the same as the knowledge being gone.
+
+An author may let a person's language give way altogether under pressure. That is an invention for this one person and no law. A word out of reach tonight, a language worn thin over years, a change of Tongue on purpose: these are three things. Give each its own place.
 
 ## Effect
 
-Each scene takes only what its active channels yield: a fragment understood, a nuance kept, a correction arriving late, an unforced phrase, or effort that never becomes visible. Nothing in this root assigns a width to an unperformed channel, collapses capability into cultural identity, or fixes what the Persona chooses to do with the gap.
+The scene gets what its channels let through. A fragment. A nuance that survived. A correction that comes after the door has closed. A phrase that cost nothing, or an effort that nobody saw.
+
+A channel that wasn't played keeps an empty place beside it. Nothing here says where somebody belongs. And once the gap lies open, what to do with it is not decided here.

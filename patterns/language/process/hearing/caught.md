@@ -2,6 +2,7 @@
 title: "Hearing: caught"
 type: process
 language: en
+voice: alert and dry; it has noticed, and says little about it
 owner: patterns/language/play.md
 kind: patterns/language/process/hearing.md
 uses:
@@ -13,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-At the caught width of hearing, a person can grasp nuance, changes of register, hedging and implied tone as speech unfolds.
+She said she would *try*. The word comes through, and perhaps the hesitation with which it was put there. The change of tone has not gone unnoticed.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Hearing](../hearing.md) channel.
+[What comes to the ear](../hearing.md) can include that small turn in the voice. The words are heard; the hint is available, not an answer already chosen.
 
 ## Initiated by
 
-Activated when a listener tracks fast natural speech, shifting politeness, subtle emphasis, and unspoken hesitation across varied speakers and topics.
+The pace is natural, which is to say fast. Somebody becomes a shade more polite than a moment ago. Somebody else begins one sentence, considers, and ends another. New faces, new subjects. None of this is announced.
 
 ## Direction
 
-Even indirect warnings, faint irony, and delicate topic changes register immediately. Only very dense local slang, archaic recited verse, or severe acoustic masking forces clarification.
+A warning dressed as a question. Praise with a little too much air in it. A subject dropped just before it could become one. The warning and the praise come to the ear with their weight. Slang known in a single street, an old verse in recitation, or a great deal of noise may still leave a question.
 
 ## Lever
 
-Familiarity with speakers and genres sharpens perception further. Extreme fatigue, overlapping shouts, or heavily clipped unfamiliar dialects can still blunt the finest layer of nuance.
+Among people one knows, and in the sort of talk one knows, the ear grows sharper still. At the end of a very long day, or when everybody shouts, or when a strange dialect has been clipped to the bone, the finest layer goes first. It is also the one whose absence isn't noticed.
 
 ## Effect
 
-The listener catches not only the words but the weight laid upon them, the change in tone, the implication between them; the reply need not have the same range.
+The words have arrived. So have their weight, the change of tone, and what was left between them. Whether the reply can be as fine is another matter.

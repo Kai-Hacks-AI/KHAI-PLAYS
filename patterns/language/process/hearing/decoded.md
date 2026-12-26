@@ -2,6 +2,7 @@
 title: "Hearing: decoded"
 type: process
 language: en
+voice: scraps out of a rush of sound, with the gaps left open
 owner: patterns/language/play.md
 kind: patterns/language/process/hearing.md
 uses:
@@ -13,23 +14,23 @@ uses:
 
 ## Taxonomy
 
-At the decoded width of hearing, a person picks out isolated keywords, familiar names and clear short cues.
+Sound, and more sound, and in the middle of it a name. A few known words. A short, clear signal. Not the whole of it.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Hearing](../hearing.md) channel.
+A name. A piece here, a piece there, from [what goes past](../hearing.md). What is caught can be carried away; the rest does not come with it.
 
 ## Initiated by
 
-Activated when a listener extracts scattered familiar words, greetings, numbers, or repeated commands from slow, clearly articulated speech in this Tongue.
+Somebody speaks, slowly, and says it clearly. A greeting, yes. A number. The same few words a second time: they want something done. The rest was long.
 
 ## Direction
 
-Connecting clauses slip past at natural speed. Listeners rely heavily on pointing, facial expression, prior expectation, and repetition to guess the broad purpose of an utterance.
+It might be: something, something, supper. Something. You. Then a finger points up the stairs. The face is friendly, or it was. The finger, the face, *supper*, and what people usually want at this hour: out of these a purpose has to be put together. How the words themselves were joined, nobody here could say. That went past.
 
 ## Lever
 
-Slow pacing, quiet rooms, visual grounding, and familiar names aid pickup. Overlapping voices, idioms, lowered volume, or rapid changes of topic erase the thread quickly.
+A quiet room, and there are more pieces. The same again, slowly, with the thing held up to be seen, and there are more. A name one knows is worth a great deal. Then two of them talk at once, or too low, or they are already talking about something else. No pieces.
 
 ## Effect
 

@@ -2,6 +2,7 @@
 title: Thinking
 type: process
 language: en
+voice: "Private, conditional prose that approaches inward words without claiming to observe what cannot be seen."
 owner: patterns/language/play.md
 kind: patterns/language/process/language.md
 uses:
@@ -13,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-Thinking concerns private inner verbal experience in a given Tongue; its two widths are a speculative dramatic adaptation.
+Sometimes a thought has words; much thought does not. In a private moment expressly opened by its author, inward words in a Tongue may be imagined in two different reaches.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. It belongs to the [shared account of linguistic ability](language.md).
+One of [the possible reaches of words](language.md) is inward and stays where it is. Only an expressly authored private beat can bear it; neither a spoken sentence nor a written object by itself gives access to it.
 
 ## Initiated by
 
-Activated only when an author explicitly stages inner verbal experience—private rehearsal, silent wording, or emotional self-talk—and never inferred solely from audible speech or written drafts. Substantial nonlinguistic cognition exists outside inner speech.
+Only when an author opens an expressly private beat does this channel enter: a sentence rehearsed in silence, a word framed inwardly, an unspoken response. Speech and written drafts cannot establish such a beat from outside.
 
 ## Direction
 
-The Pattern describes these widths as `worn` and `mother-tongue`, a speculative adaptation of inner verbal experience. A person may think silently in different Tongues across different subjects, emotions, or memories without translating word for word. Whenever two Tongues appear tied in inner speech, report the result as not shown rather than forcing a score or ranking.
+One subject may bring inward words in one Tongue, another memory or emotion in another. The word may come without passing through another word. The speculative widths are `worn` and `mother-tongue`; where two Tongues are tied in the authored private experience, the comparison is not shown, not a forced ranking or score.
 
 ## Lever
 
-Privacy, stress, fatigue, emotional salience, and long immersion can shift which words surface first internally. No external observer can measure, certify, or disprove inner verbal ease from a single performance.
+Solitude, stress, fatigue, emotional significance and long immersion may bring different words to the fore. An observer hears nothing of that private movement by right, and cannot measure or refute inward ease from a single performance.
 
 ## Effect
 
-Only within an expressly authored private beat may one phrasing come forward rather than another, or its shape change in solitude. Nothing in this channel yields a public proficiency score, licenses a claim that someone cannot think in a Tongue, or compels translation inside the mind.
+Only the expressly authored private beat may carry a change of inward phrasing. Nothing here gives a public proficiency score, forbids thinking in a Tongue or requires a mind to translate itself.

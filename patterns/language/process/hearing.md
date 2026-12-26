@@ -2,6 +2,7 @@
 title: Hearing
 type: process
 language: en
+voice: leaning towards a sound that will not come back
 owner: patterns/language/play.md
 kind: patterns/language/process/language.md
 uses:
@@ -13,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-Hearing is the channel through which a person understands live or recorded speech in a given Tongue.
+Sound comes and goes. A voice in the room or in a recording carries words in this Tongue. What comes through while it goes by is a different matter from what might be said back.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. It belongs to the [shared account of linguistic ability](language.md).
+This [reach in words](language.md) lies in the capacity to take in the passing voice, or in the portion of a sounding exchange that is actually taken in. What is done with it remains open.
 
 ## Initiated by
 
-The process becomes visible when a Persona must follow spoken utterances in real time—casual banter, rapid debate, overlapping voices, regional accents, or formal delivery. The words may all arrive, yet keeping hold of them may cost attention the listener cannot spare elsewhere.
+Listen. Two at the next table, both at once. A quick quarrel. An accent from beyond the hills. An official sentence, read out as if nobody had to understand it. Perhaps every word arrives. Holding them all may cost attention; attention may be wanted elsewhere.
 
 ## Direction
 
-The Pattern describes these widths as `decoded`, `followed`, `caught`, and `mother-tongue`. Hearing can run ahead of speaking, or behind it.
+`decoded`: there, a word. `followed`: there is a thread, and it leads on. `caught`: the tone has come along with it. `mother-tongue`: there was nothing to do but listen. This ear may be far ahead of the same person's speech. It may also lag behind.
 
 ## Lever
 
-Clear articulation, visual cues, context, repetition, and moderate speed widen what comes through. Background noise, fast overlapping speech, unfamiliar regional features, irony, and prolonged listening fatigue reduce effective uptake even when vocabulary is known.
+Closer. One at a time, and clearly, and not so fast. Let the hands be seen. Again, please, and what is it about? Now more comes through. Then a door, a crowd, voices over voices, the speech of another region, something said that means its opposite, the third hour of it, and less comes through, although every one of the words was known.
 
 ## Effect
 
-What enters the scene depends on what the listener actually caught: missed qualifiers, latched-on gist, picked-up undertone, or quiet exhaustion. Listening strain is never proof of a permanent deficit or universal fatigue law.
+The scene goes on with what was caught. The *unless* that was missed is missing from now on. Or the joke is gone; or the joke was all that stayed; or a coldness under the words; or only tiredness, which nobody else can hear. If it was tiredness tonight, it isn't a verdict on this ear, and it isn't a law for all the others.

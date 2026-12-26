@@ -2,6 +2,7 @@
 title: Writing
 type: process
 language: en
+voice: "A working page, with room for preparation, revision and the marks of other hands."
 owner: patterns/language/play.md
 kind: patterns/language/process/language.md
 uses:
@@ -13,23 +14,23 @@ uses:
 
 ## Taxonomy
 
-Writing is the channel through which a person produces text in a given Tongue, with time to plan, revise and shape it before it reaches its reader.
+Between what is to be said and its reader there is a page. Words in a Tongue can be set down, shaped and changed before another receives them.
 
 ## Owner
 
-KHAI PLAYS owns this description, reworked from its earlier Language Engine. It belongs to the [shared account of linguistic ability](language.md).
+Among [the different reaches of words](language.md), the words left on a page have time to be weighed and made anew. A page may bear the result of that effort and of another hand's help; the reach available for unaided work is not thereby settled.
 
 ## Initiated by
 
-Activated when a Persona drafts, copies, edits, or composes a written text—letters, notes, manuscripts, ledgers, or formal replies. Because writing leaves a durable trace, onset is visible in syntax, register choice, and revision marks rather than spoken pacing.
+A note is copied, a ledger entered, a manuscript revised or a letter begun. Here a sentence can wait. A word can be crossed out; a different courtesy can be written in its place. The syntax and register stay on the page; the corrections and the time taken may not.
 
 ## Direction
 
-The Pattern describes these widths as `copied`, `drafted`, `polished`, and `mother-tongue`. Extra time and external aids let written expression sit far ahead of spontaneous speaking—or trail behind it when schooling and daily use diverged.
+A line may be `copied`, `drafted`, `polished`, or written at `mother-tongue` width. Given time and help, the page may say more than the writer could say at once; where schooling and daily use have taken different paths, speech may instead run ahead of the pen.
 
 ## Lever
 
-Time to revise, reference tools, correspondence models, and editorial feedback strengthen accuracy and tone. Tight deadlines, unfamiliar formal conventions, archaic orthography, or composing under scrutiny expose friction without implying illiteracy or weak speech.
+A model at hand, a reference work, another reader's suggestion or another morning to revise can improve accuracy and tone. A deadline, an unfamiliar formality, old spelling or the sense of being watched can make the writing harder, without saying anything decisive about literacy or speech.
 
 ## Effect
 

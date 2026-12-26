@@ -3,6 +3,7 @@ title: Language Engine
 type: play
 description: A reusable Pattern modeling per-channel linguistic capability independently of linguistic medium, culture, document language, and artistic voice.
 language: en
+voice: a call in the wings before the house opens; five are named, and none answers for another
 source: patterns/language/sourcebook.md#origin
 uses:
   sections:
@@ -37,7 +38,7 @@ uses:
 
 ## Estate
 
-KHAI PLAYS owns this interpretation and reusable dramatic arrangement. It reworks an earlier Language Engine package, whose provenance is recorded in the [research and adaptation record](sourcebook.md#origin), into Opera objects without claiming ownership of the cited scientific research.
+This ground belongs to KHAI PLAYS. An older Language Engine stood here. What was taken from it, what was rebuilt and whose research was consulted is set down in the [research and adaptation record](sourcebook.md#origin). The arrangement is ours. The science it leans on is not.
 
 ## Name
 
@@ -45,16 +46,24 @@ Language Engine
 
 ## Arc
 
-A word may run freely across the page and falter at the lips; an ear may catch what the mouth cannot answer; a private phrase may never find its outward form. The five channels can meet the same demand with very different depths of ability. Each channel shifts with task difficulty, fatigue, social pressure, rehearsal, or long-term use, without reducing the individual to a single global fluency label. No fixed plot sequence or resolution is prescribed.
+A word runs freely across the page and falters at the lips. An ear catches what the mouth cannot answer. A private phrase never finds its outward form. One demand, and five depths from which to meet it.
+
+Then the evening wears on. The task grows harder, somebody is watching, a line has been rehearsed, a language has lain unused for years, and each depth shifts by itself. No single number lies at the bottom of it all. No road leads through it that has to be taken, and no ending waits that has to be reached.
 
 ## Company
 
-This Pattern rests on the [shared account of linguistic ability](process/language.md), which distinguishes [speaking](process/speaking.md), [writing](process/writing.md), [hearing](process/hearing.md), [reading](process/reading.md) and [thinking](process/thinking.md). A person's ability in any of these channels may differ from their ability in the others. A host selects the particular widths a scene needs rather than relying on this Play as a whole. Linguistic medium, culture, document language and artistic voice remain separate.
+Five are called, and none speaks for another. [Speaking](process/speaking.md) has to answer now. [Writing](process/writing.md) has until the letter is sent. [Hearing](process/hearing.md) must take it as it passes, and [reading](process/reading.md) may turn back. [Thinking](process/thinking.md) plays with its back to the house, if it plays at all. What they have in common is kept in the [shared account of linguistic ability](process/language.md).
+
+Call those the scene needs, each at the breadth this person can bring to it, and leave the others in the wings. The Tongue itself, the customs of a circle, the language a page is written in and the voice of the artist belong to other companies and come on by their own doors.
 
 ## Triggers
 
-The Pattern enters play whenever a scene places real communicative or inner-verbal demand on one or more channels. The opening state names each attested capability level per Tongue and per channel while leaving unattested channels explicitly unassigned. One prepared performance never certifies an unperformed spontaneous width.
+A mouth opens; a voice goes by; a page stays to be read or written; somewhere there may be words no one else will hear. Which of these the scene asks for, and when, is the cue.
+
+Before the scene opens, set down what is attested: which Tongue, which channel, how wide. Where nothing is known, leave the place empty and say that it is empty. A speech learnt by heart has shown that a speech was learnt by heart.
 
 ## Stakes
 
-What changes is whether a participant can convey, receive, verify, or sustain meaning under live conditions—what gets misunderstood, smoothed over, left unspoken, or carried accurately across turns. The Pattern describes capability and pressure without prescribing what any Persona chooses to say, hide, or attempt.
+Did it arrive? Did anybody check, or did somebody nod to be kind? What was smoothed over, what stayed unsaid, what came through three turns unharmed? That much can be won here, or lost.
+
+What anyone chooses to say, to hide or to try for is not decided on this page.
