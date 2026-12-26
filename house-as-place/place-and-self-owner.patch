@@ -1,5 +1,5 @@
 diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
-index 8b2373e..3a6e3f6 100644
+index 8b2373e..27ed858 100644
 --- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
 +++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
 @@ -10,7 +10,7 @@ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmakin
@@ -7,24 +7,34 @@ index 8b2373e..3a6e3f6 100644
  The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `houses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
  
 -For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that reference `houses/<house>/<subdir>/.../<file>.md` — in front-matter `uses:`, `owner:`, or `kind:`, or via a relative inline or reference-style Markdown link — must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); top-level House files such as `houses/<house>/house.md` and `houses/<house>/repertoire.md` are excluded. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
-+For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that reference `houses/<house>/<subdir>/.../<file>.md` — in front-matter `uses:`, `owner:`, or `kind:`, or via a relative inline or reference-style Markdown link — must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); `houses/<house>/house.md` counts in the same way, and other top-level House files such as `houses/<house>/repertoire.md` are excluded. A `house.md` or `play.md` may name itself as `owner`, because it stands for the unit. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
++For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that reference any file `houses/<house>/.../<file>.md` — in front-matter `uses:`, `owner:`, or `kind:`, or via a relative inline or reference-style Markdown link — must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); the House’s own page `house.md` counts like every other file, and only its records `repertoire.md` and `sourcebook.md` are excluded. A `house.md` or `play.md` may name itself as `owner`, because it stands for the unit. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
  - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
  - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
  - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
 diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
-index 21d53c6..8d475b3 100644
+index 21d53c6..d0fd01a 100644
 --- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 +++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
-@@ -262,7 +262,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -213,6 +213,9 @@ function targetAddress(doc: Document, value: string, relative: boolean): string
+   return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
+ }
+ 
++// Every file of a House can be borrowed, its own page included. The two records beside it are not dramatic files.
++const houseFile = /^houses\/([^/]+)\/(?!(?:repertoire|sourcebook)\.md$).+\.md$/;
++
+ function hasBackslashOrControlChar(value: string): boolean {
+   for (let i = 0; i < value.length; i += 1) {
+     const code = value.charCodeAt(i);
+@@ -262,7 +265,7 @@ export function buildIndex(snapshots: Snapshot[]) {
      }
      if (!/^[a-z][a-z0-9+.-]*:/i.test(rawUrl)) {
        const resolvedPath = posix.normalize(posix.join(posix.dirname(doc.path), rawUrl.split('#')[0]));
 -      const h = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(resolvedPath)?.[1];
-+      const h = /^houses\/([^/]+)\/(?:.+\/[^/]+|house)\.md$/.exec(resolvedPath)?.[1];
++      const h = houseFile.exec(resolvedPath)?.[1];
        if (h && !doc.path.startsWith(`houses/${h}/`)) {
          const set = consumedLenders.get(doc.address) ?? new Set<string>();
          set.add(h);
-@@ -360,8 +360,10 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -360,8 +363,10 @@ export function buildIndex(snapshots: Snapshot[]) {
        message: `The front matter counts, and the body says something else: ${difference}.` });
      if (doc.owners.length) attempt(address, 'owner', () => {
        const unit = unitOf(doc);
@@ -37,16 +47,16 @@ index 21d53c6..8d475b3 100644
        else if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
          message: `This file lies in the unit of ${unit ?? 'nobody'}.` });
      });
-@@ -383,7 +385,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -383,7 +388,7 @@ export function buildIndex(snapshots: Snapshot[]) {
          }
          if (hasBackslashOrControlChar(decoded)) continue;
          const path = posix.normalize(posix.join(posix.dirname(doc.path), decoded));
 -        const house = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(path)?.[1];
-+        const house = /^houses\/([^/]+)\/(?:.+\/[^/]+|house)\.md$/.exec(path)?.[1];
++        const house = houseFile.exec(path)?.[1];
          if (!house || doc.path.startsWith(`houses/${house}/`) || checkedHousePaths.has(path)) continue;
          checkedHousePaths.add(path);
          const set = consumedLenders.get(doc.address) ?? new Set<string>();
-@@ -668,7 +670,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -668,7 +673,7 @@ export function buildIndex(snapshots: Snapshot[]) {
      if (at === start) diagnostics.push({ code: 'kind-cycle', location: start, field: 'kind', target: kindOf.get(start),
        message: 'The kinds of this file lead back to itself.' });
    }
@@ -90,30 +100,36 @@ index 31aa44d..c1a6e34 100644
 +  assert.deepEqual(codes(buildCli(base.repo, foreign).index)[0], ['owner-cycle', 'owner-mismatch']);
 +});
 diff --git a/playmaking/opera/skills/khai-impresario/SKILL.md b/playmaking/opera/skills/khai-impresario/SKILL.md
-index 8830067..fdc616c 100644
+index 8830067..d65c68d 100644
 --- a/playmaking/opera/skills/khai-impresario/SKILL.md
 +++ b/playmaking/opera/skills/khai-impresario/SKILL.md
-@@ -10,7 +10,9 @@ Work with the Human to establish and govern a House. Maintain its identity, Comp
+@@ -10,9 +10,11 @@ Work with the Human to establish and govern a House. Maintain its identity, Comp
  
  Keep the House home declaration minimal. At the top it gives only the title of the House and the language the page is written in. Two sections usually serve it well, one on ownership and loan terms and one with the Repertoire. Every canonical Persona held by the House declares its own explicit BCP 47 language in its own front matter rather than inheriting a House default, so an English House declaration may own canonical Personas written in other languages. The language of a document governs the file and its design. It does not determine the language in which a person thinks, speaks, reads, writes, or hears.
  
 -Declare the House’s [Repertoire](references/repertoire.md) in its home or link it directly from there. Agree with the Human which Plays, House-owned material, and external collections are available. The Repertoire names the owner and canonical language for every Persona, links existing Plays and material to their sources, and preserves their ownership and provenance.
 +The home may be a Place of its own instead. Then write `house.md` by the Playwright Skill’s Place reference, with all its headings, a voice of its own, and `type: place`, and let `owner` name `house.md` itself. Keep ownership, loan terms and the Repertoire out of its text. They stand in `repertoire.md` beside it, and the Place needs no link to that file.
-+
-+Declare the House’s [Repertoire](references/repertoire.md) in its home or link it directly from there. When the home is a Place, declare it in `repertoire.md` beside the home. Agree with the Human which Plays, House-owned material, and external collections are available. The Repertoire names the owner and canonical language for every Persona, links existing Plays and material to their sources, and preserves their ownership and provenance.
  
- Of a Persona, the House owns only the file it authored, and it approves every change to that file. It does not own the historical person, the public sources, or a way of telling. A loan grants a borrower a read-only link pointing directly to the Persona’s own file, never to the House declaration, pinned to one full Git commit revision that the borrowing work records according to the shared Sourcebook convention. State attribution and the applicable interval for every loan. Loans never transfer ownership, and an independent Play that borrows a House Persona is not governed by the House. Staging, adaptation, translation, and any future Publication each require separate authorization.
+-Of a Persona, the House owns only the file it authored, and it approves every change to that file. It does not own the historical person, the public sources, or a way of telling. A loan grants a borrower a read-only link pointing directly to the Persona’s own file, never to the House declaration, pinned to one full Git commit revision that the borrowing work records according to the shared Sourcebook convention. State attribution and the applicable interval for every loan. Loans never transfer ownership, and an independent Play that borrows a House Persona is not governed by the House. Staging, adaptation, translation, and any future Publication each require separate authorization.
++Declare the House’s [Repertoire](references/repertoire.md) in its home or link it directly from there. When the home is a Place, declare it in `repertoire.md` beside the home. Agree with the Human which Plays, House-owned material, and external collections are available. The Repertoire names the owner and canonical language for every Persona, links existing Plays and material to their sources, and preserves their ownership and provenance.
++
++Of a Persona, the House owns only the file it authored, and it approves every change to that file. It does not own the historical person, the public sources, or a way of telling. A loan grants a borrower a read-only link pointing directly to the Persona’s own file, pinned to one full Git commit revision that the borrowing work records according to the shared Sourcebook convention. State attribution and the applicable interval for every loan. Loans never transfer ownership, and an independent Play that borrows a House Persona is not governed by the House. Staging, adaptation, translation, and any future Publication each require separate authorization.
+ 
+ Never copy, translate, or rewrite a canonical Persona into another language. A canonical Persona keeps its own language when lent to a Play or used in a Production, regardless of the matrix language or the audience’s language. This canonical-language protection does not prohibit separately authorized adaptations: when an adaptation or translation is separately authorized, it stands as its own work without altering or replacing the canonical Persona file.
  
 diff --git a/playmaking/opera/skills/khai-impresario/references/repertoire.md b/playmaking/opera/skills/khai-impresario/references/repertoire.md
-index b4d87d4..43be263 100644
+index b4d87d4..9530162 100644
 --- a/playmaking/opera/skills/khai-impresario/references/repertoire.md
 +++ b/playmaking/opera/skills/khai-impresario/references/repertoire.md
-@@ -4,7 +4,7 @@ The Impresario skill maintains this convention.
+@@ -4,9 +4,9 @@ The Impresario skill maintains this convention.
  
  A Repertoire declares the Plays and reusable material available to its holder. A House can list independently authored Plays it can stage alongside commissions, House-owned work, and reusable material from other Estates or collections.
  
 -Identify who holds the Repertoire. Keep the declaration at that holder’s home or link to it directly from there. A Repertoire can start empty.
 +Identify who holds the Repertoire. Keep the declaration at that holder’s home or link to it directly from there. Beside a home that is a Place, `repertoire.md` stands without a link. A Repertoire can start empty.
  
- For every Persona listed, name its owner and its own explicit BCP 47 canonical language; never assume a House default. For every Play, collection or single piece, say who owns or lends it and link its source. Link an existing Play or canonical Persona directly to its authored entry file—never to the House declaration—so several Houses can list the same work by pointing to the same file. Distinguish the House-owned authored Persona file from the historical person, public sources, and reusable authorial lenses.
+-For every Persona listed, name its owner and its own explicit BCP 47 canonical language; never assume a House default. For every Play, collection or single piece, say who owns or lends it and link its source. Link an existing Play or canonical Persona directly to its authored entry file—never to the House declaration—so several Houses can list the same work by pointing to the same file. Distinguish the House-owned authored Persona file from the historical person, public sources, and reusable authorial lenses.
++For every Persona listed, name its owner and its own explicit BCP 47 canonical language; never assume a House default. For every Play, collection or single piece, say who owns or lends it and link its source. Link an existing Play or canonical Persona directly to its authored entry file, so several Houses can list the same work by pointing to the same file. Distinguish the House-owned authored Persona file from the historical person, public sources, and reusable authorial lenses.
+ 
+ When lending or selecting material to borrow, identify the member and its lender. The borrowing work records the full Git commit that fixes the version, following the shared Sourcebook convention. Record attribution, the loan interval, permissions, and borrowing limits. Use the lender to distinguish members with the same name. A Repertoire listing leaves the Play’s Estate and authored files intact.
  

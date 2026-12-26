@@ -1,0 +1,266 @@
+--- a/check-unit.mjs
++++ b/check-unit.mjs
+@@ -274,6 +274,10 @@
+   return n;
+ }
+ 
++// Every file of a House can be borrowed, its own page included. The two records beside it are not dramatic files.
++const LOAN = String.raw`houses/[a-z0-9-]+/(?!(?:repertoire|sourcebook)\.md)(?:[^/\s"'#]+/)*[^/\s"'#]+\.md`;
++const LOAN_RE = new RegExp(`^${LOAN}$`);
++
+ // In the form of #435, a Play names its lenders and the borrowed files in its front matter.
+ function parseFrontmatterLoans(text) {
+   const block = /^(?:\uFEFF)?---\n([\s\S]*?)\n---(?:\n|$)/.exec(text.replace(/\r\n/g, '\n'))?.[1] ?? '';
+@@ -286,7 +290,7 @@
+       if (entry) lenders.push({ key: entry[2], sha: entry[4] });
+     }
+   }
+-  return { lenders, personas: block.match(/\bhouses\/[a-z0-9-]+\/personas\/[^/\s"'#]+\.md\b/g) ?? [] };
++  return { lenders, files: block.match(new RegExp(String.raw`\b${LOAN}\b`, 'g')) ?? [] };
+ }
+ 
+ function parseEstateLenders(playBody) {
+@@ -573,32 +577,36 @@
+   if (opts.kind === 'house') {
+     const houseMdRel = `${opts.unitRel}/house.md`;
+     const sourcebookRel = `${opts.unitRel}/sourcebook.md`;
+-    const personasDir = join(unitDir, 'personas');
+-    const personaRels = listFiles(personasDir)
+-      .filter(f => f.endsWith('.md'))
+-      .map(f => toPosix(relative(opts.repo, f)));
++    const typeOf = new Map(mdFiles.map(f => [f, parseFrontmatter(readFileSync(join(opts.repo, ...f.split('/')), 'utf8')).type]));
++    const personaRels = mdFiles.filter(f => typeOf.get(f) === 'persona' || f.startsWith(`${opts.unitRel}/personas/`));
++    const objectRels = mdFiles.filter(f => typeOf.get(f) || personaRels.includes(f));
+ 
+     if (!existsSync(join(opts.repo, ...houseMdRel.split('/')))) {
+       report(false, 'house-structure', `missing ${houseMdRel}`);
+     } else {
+       const fm = parseFrontmatter(readFileSync(join(opts.repo, ...houseMdRel.split('/')), 'utf8'));
+-      const ok = Boolean(fm.title) && Boolean(fm.language) && !Object.hasOwn(fm, 'type') && personaRels.length > 0;
++      // The page may be a dramatic file of any kind, and check-object looks at its chapters. It stands for the House, so it owns itself.
++      const ownsItself = fm.owner === undefined ? fm.type === undefined : fm.owner.replace(/^(["'])(.*)\1$/, '$2') === houseMdRel;
++      const ok = Boolean(fm.title) && Boolean(fm.language) && ownsItself && objectRels.length > 0;
+       report(
+         ok,
+         'house-structure',
+-        `title=${Boolean(fm.title)} language=${fm.language || 'MISSING'} has_type=${Object.hasOwn(fm, 'type')} personas=${personaRels.length}`,
++        `title=${Boolean(fm.title)} language=${fm.language || 'MISSING'} type=${fm.type || 'none'} owns_itself=${ownsItself} objects=${objectRels.length}`,
+       );
+     }
+ 
++    const absolute = rels => rels.map(r => join(opts.repo, ...r.split('/')));
++    if (objectRels.length > 0) {
++      const co = runNode(checkObjectBin, absolute(objectRels));
++      report(co.status === 0, 'check-object', `exit=${co.status} files=${objectRels.length}`);
++    } else {
++      report(false, 'check-object', 'no dramatic files found');
++    }
+     if (personaRels.length > 0) {
+-      const pAbs = personaRels.map(r => join(opts.repo, ...r.split('/')));
+-      const co = runNode(checkObjectBin, pAbs);
+-      report(co.status === 0, 'check-object', `exit=${co.status} files=${personaRels.length}`);
+-      const cp = runNode(checkPersonaBin, pAbs);
++      const cp = runNode(checkPersonaBin, absolute(personaRels));
+       report(cp.status === 0, 'check-persona', `exit=${cp.status} files=${personaRels.length}`);
+     } else {
+-      report(false, 'check-object', 'no personas/*.md files found');
+-      report(false, 'check-persona', 'no personas/*.md files found');
++      report(true, 'check-persona', 'the House holds no Persona (skipped)');
+     }
+ 
+     if (existsSync(join(opts.repo, ...houseMdRel.split('/')))) {
+@@ -611,6 +619,9 @@
+       if (fm.language === 'da') daPersonas.push(pRel);
+       runLangPair(`lang-persona:${pRel.split('/').pop()}`, pRel);
+     }
++    for (const rel of mdFiles) {
++      if (rel !== houseMdRel && rel !== sourcebookRel && !personaRels.includes(rel)) runLangPair(`lang-file:${rel.slice(opts.unitRel.length + 1)}`, rel);
++    }
+ 
+     if (existsSync(join(opts.repo, ...sourcebookRel.split('/')))) {
+       const adv = runNode(langCheckBin, ['--json', ...lcRootArgs, join(opts.repo, ...sourcebookRel.split('/'))]);
+@@ -818,17 +829,17 @@
+       report(true, 'lang-coverage', `all ${mdFiles.length} unit files checked`);
+     }
+ 
+-    // Fix 2 (Preview 158 #2): Auto-parse Lender: lines from play.md ## Estate & diff each borrowed Persona file individually!
+-    const borrowedPersonas = new Set();
++    // Fix 2 (Preview 158 #2): Auto-parse Lender: lines from play.md ## Estate & diff each borrowed House file individually!
++    const borrowedFiles = new Set();
+     for (const link of extractLinks(playBody)) {
+       const resolved = resolveRelativePosix(playMdRel, link);
+-      if (resolved && /^houses\/[a-z0-9-]+\/personas\/[^/]+\.md$/.test(resolved)) {
+-        borrowedPersonas.add(resolved);
++      if (resolved && LOAN_RE.test(resolved)) {
++        borrowedFiles.add(resolved);
+       }
+     }
+     const estateLenders = parseEstateLenders(playBody);
+     const declared = parseFrontmatterLoans(playText);
+-    for (const persona of declared.personas) borrowedPersonas.add(persona);
++    for (const file of declared.files) borrowedFiles.add(file);
+     for (const { key, sha } of declared.lenders) {
+       if (!SHA_RE.test(sha)) estateLenders.invalid.push({ key, sha, reason: 'invalid-sha' });
+       else {
+@@ -843,16 +854,16 @@
+     }
+ 
+     const scopes = [opts.unitRel, 'patterns'];
+-    if (borrowedPersonas.size > 0 || estateLenders.map.size > 0 || opts.lenders.length > 0) scopes.push('houses');
++    if (borrowedFiles.size > 0 || estateLenders.map.size > 0 || opts.lenders.length > 0) scopes.push('houses');
+     runLoreScope('lore-scoped', scopes, mdFiles);
+     runLoreUnscoped();
+ 
+-    // Validate Estate Lender: lines + per-file borrowed Persona diffs
++    // Validate Estate Lender: lines + per-file borrowed diffs
+     for (const inv of estateLenders.invalid) {
+       report(false, `loan-diff:${inv.key}`, `invalid Lender SHA "${inv.sha}"`);
+     }
+-    if (borrowedPersonas.size > 0) {
+-      for (const bRel of [...borrowedPersonas].sort()) {
++    if (borrowedFiles.size > 0) {
++      for (const bRel of [...borrowedFiles].sort()) {
+         const houseSlug = bRel.split('/')[1];
+         const pName = bRel.split('/').pop();
+         const estateEntries = estateLenders.map.get(houseSlug) ?? [];
+@@ -884,7 +895,7 @@
+         );
+       }
+     } else if (opts.lenders.length > 0) {
+-      report(false, 'loan-diff', '--lender is given, but the Play borrows no Persona');
++      report(false, 'loan-diff', '--lender is given, but the Play borrows nothing from a House');
+     }
+ 
+     // Fix 4 (Preview 158 #4): Never silently skip --other-play or --check-o10!
+@@ -902,7 +913,6 @@
+         if (
+           resolvedRel.includes('rehearsals/') ||
+           /(?:^|\/)commissions(?:\/|$)/.test(resolvedRel) ||
+-          /(?:^|\/)house\.md$/.test(resolvedRel) ||
+           (opts.checkO10 && (resolvedRel === 'plays/meeting-1845' || resolvedRel.startsWith('plays/meeting-1845/'))) ||
+           (opts.otherPlay && (resolvedRel === opts.otherPlay || resolvedRel.startsWith(`${opts.otherPlay}/`)))
+         ) {
+--- a/check-unit.test.mjs
++++ b/check-unit.test.mjs
+@@ -372,13 +372,13 @@
+   }
+ });
+ 
+-test('3. House: house.md with forbidden type: fails house-structure', () => {
++test('3. House: a type that is no dramatic kind fails check-object', () => {
+   const repo = makeBaseRepo();
+   try {
+     const rev = addValidHouse(repo, 'grimm', { houseMd: VALID_HOUSE_MD.replace('language: en\n', 'type: house\nlanguage: en\n') });
+     const res = runCheck(repo, rev, 'houses/grimm');
+     assert.equal(res.status, 1);
+-    assert.match(res.stdout, /FAIL house-structure:/);
++    assert.match(res.stdout, /FAIL check-object:/);
+   } finally {
+     rmSync(repo, { recursive: true, force: true });
+   }
+@@ -495,14 +495,94 @@
+   }
+ });
+ 
+-test('11. Play: forbidden links to rehearsals/, house.md, and --other-play fail link-isolation', () => {
++test('11. Play: forbidden links to rehearsals/ and --other-play fail link-isolation, a link to house.md does not', () => {
+   const repo = makeBaseRepo();
+   try {
+     const playMd = VALID_PLAY_MD('', '- [x](rehearsals/eval/findings.md)\n- [y](../../houses/grimm/house.md)\n- [z](../other-play/play.md)');
+     const rev = addValidPlay(repo, 'stub-play', { playMd });
+     const res = runCheck(repo, rev, 'plays/stub-play', ['--other-play', 'plays/other-play', '--no-o10']);
+     assert.equal(res.status, 1);
+-    assert.match(res.stdout, /FAIL link-isolation: found 3:/);
++    assert.match(res.stdout, /FAIL link-isolation: found 2:/);
++  } finally {
++    rmSync(repo, { recursive: true, force: true });
++  }
++});
++
++const PLACE_HOUSE = `---
++title: Grimm House
++type: place
++language: en
++owner: houses/grimm/house.md
++---
++
++## Taxonomy
++
++A home in a rented flat, and in that home a room where people write in the morning.
++
++## Owner
++
++The room belongs to whoever sits longest at the table, and the table remembers all of them.
++
++## Shown
++
++Two tables stand by one window. The lamp is on the left one, and a door leads to the stairs.
++
++## Holds
++
++Paper lies on both tables. On the shelf there are more books than the shelf was made for.
++
++## Offers
++
++There is light until four, and two people can work here without speaking to each other.
++
++## Withheld
++
++The second door stays shut. Whoever wants quiet has to ask for it, and asking breaks it.
++`;
++
++test('House: a home that is a Place and owns itself passes, and its chapters are checked', () => {
++  const repo = makeBaseRepo();
++  try {
++    const rev = addValidHouse(repo, 'grimm', { houseMd: PLACE_HOUSE });
++    const res = runCheck(repo, rev, 'houses/grimm', ['--allow-new-form']);
++    // The index of the source accepts the self-reference only with the change to lore-index.ts.
++    assert.match(res.stdout, /PASS house-structure: .*type=place owns_itself=true/, res.stdout);
++    assert.match(res.stdout, /PASS check-object: exit=0 files=2/, res.stdout);
++    assert.match(res.stdout, /PASS lang-house:/, res.stdout);
++  } finally {
++    rmSync(repo, { recursive: true, force: true });
++  }
++});
++
++test('House: a missing chapter, a missing owner or a wrong one is still caught', () => {
++  for (const [houseMd, expected] of [
++    [PLACE_HOUSE.replace(/## Withheld[\s\S]*$/, ''), /FAIL check-object:/],
++    [PLACE_HOUSE.replace(/owner: .*\n/, ''), /FAIL house-structure: .*owns_itself=false/],
++    [PLACE_HOUSE.replace(/owner: .*\n/, 'owner: houses/grimm/personas/jacob-grimm.md\n'), /FAIL house-structure: .*owns_itself=false/],
++  ]) {
++    const repo = makeBaseRepo();
++    try {
++      const res = runCheck(repo, addValidHouse(repo, 'grimm', { houseMd }), 'houses/grimm', ['--allow-new-form']);
++      assert.equal(res.status, 1);
++      assert.match(res.stdout, expected, res.stdout);
++    } finally {
++      rmSync(repo, { recursive: true, force: true });
++    }
++  }
++});
++
++test('Play: a borrowed house.md is compared with its revision like any other loan', () => {
++  const repo = makeBaseRepo();
++  try {
++    const lent = addValidHouse(repo, 'grimm', { houseMd: PLACE_HOUSE });
++    const playMd = VALID_PLAY_MD('', '- [Raum](../../houses/grimm/house.md)').replace('---\n', `---\nlenders:\n  grimm-house: "${lent}"\nuses:\n  required:\n    - houses/grimm/house.md\n`);
++    const same = runCheck(repo, addValidPlay(repo, 'stub-play', { playMd }), 'plays/stub-play', ['--no-other-play', '--no-o10', '--allow-new-form']);
++    assert.match(same.stdout, /PASS loan-diff:grimm\/house\.md: unchanged/, same.stdout);
++    assert.match(same.stdout, /PASS link-isolation/, same.stdout);
++    put(repo, 'houses/grimm/house.md', PLACE_HOUSE.replace('until four', 'until five'));
++    git(repo, 'commit', '-am', 'change the Place');
++    const changed = runCheck(repo, git(repo, 'rev-parse', 'HEAD'), 'plays/stub-play', ['--no-other-play', '--no-o10', '--allow-new-form']);
++    assert.match(changed.stdout, /FAIL loan-diff:grimm\/house\.md: .*modified since/, changed.stdout);
+   } finally {
+     rmSync(repo, { recursive: true, force: true });
+   }
+@@ -1015,7 +1095,7 @@
+     const rev = addValidPlay(repo, 'own-stub');
+     const res = runCheck(repo, rev, 'plays/own-stub', ['--no-other-play', '--no-o10', '--lender', `grimm-house=${lender}`]);
+     assert.equal(res.status, 1);
+-    assert.match(res.stdout, /FAIL loan-diff: --lender is given, but the Play borrows no Persona/);
++    assert.match(res.stdout, /FAIL loan-diff: --lender is given, but the Play borrows nothing from a House/);
+   } finally {
+     rmSync(repo, { recursive: true, force: true });
+   }
