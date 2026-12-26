@@ -19,13 +19,13 @@ You [asked for it](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issueco
 
 | | Historical | Modern |
 |---|---|---|
-| Text | the Persona as its House hands it in | the same Persona, sentence by sentence, in good language of today |
+| Text | the Persona as its House hands it in | the same Persona, sentence by sentence, in language of today that is just as alive |
 | Written by | the author of the House | one session per Persona, which gets only that Persona and the task. It doesn't hear of a test |
 | May differ in | spelling, sentence shape, rhythm, idiom, choice of words, register | the same six things |
 
-**Everything else is the same:** every fact, want, habit and limit of knowledge, the order, the chapters, the front matter, the links and the linked files. The lengths differ by at most a tenth. Quotations from sources stay as they are in both versions, word for word.
+**Everything else is the same:** every fact, want, habit and limit of knowledge, the order, the chapters, the front matter, the links and the linked files. If a `voice` line names the historical manner, the modern version names its own there. The lengths differ by at most a tenth. Quotations from sources stay as they are in both versions, word for word.
 
-**How we make sure of that.** Scene Shop compares the versions sentence by sentence and corrects the modern one. Then a reader who knows neither origin nor purpose gets both and lists everything that stands in only one of them. Real differences are removed and noted. No run starts before Scene Shop and Preview Panel both confirm that the list is empty.
+**How we make sure of that.** The modern version keeps every image and every hesitation, and it is not a summary in plain words. Otherwise the test would compare good writing with poor writing. Scene Shop compares the versions sentence by sentence and corrects the modern one. Then a reader who knows neither origin nor purpose gets both and lists everything that stands in only one of them. Real differences are removed and noted. No run starts before Scene Shop and Preview Panel both confirm that the list is empty.
 
 A third version, with the old sentences in today's spelling, would show whether spelling alone does anything. We leave it out, because it would cost many more sessions and wouldn't change the House's choice.
 
@@ -71,7 +71,7 @@ Every answer needs a quote.
 **How fidelity to the witnesses is judged.** Scene Shop's [list of features](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8100611259) says what is attested for each person, and where. Three rules keep this fair:
 
 - The reader gets **other passages than the author had.** Otherwise we would only measure how much was copied.
-- A feature counts only with a line that is new. Quotations and longer pieces taken from the Persona are marked beforehand and don't count.
+- A feature counts only with a line that is new. Quotations don't count, and neither do lines that repeat six or more words in a row from the Persona. A program marks both beforehand.
 - **This reading says nothing about better play.** The historical version was written from evidence of the same kind. The reading shows only whether that reaches the stage at all. A new line is never proof of how somebody really spoke.
 
 Spelling is looked at apart from this, without a session: Scene Shop marks in the texts as played which old forms are attested and which the model made up.

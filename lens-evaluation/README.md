@@ -71,7 +71,7 @@ If the final lens files name other mechanisms, this table is changed **before se
 
 **16 sessions for the first lens. 22 for the second,** because runs 5 and 6 each add two M and one F. **38 in all.** Together with the 12 runs: 50 sessions.
 
-A mechanism counts for a run only if **both** M passes find it with a valid quote. Scenes carry random letters; a script or a third person draws them, and the reader never sees run numbers, files or the lens.
+A mechanism counts for a run only if **both** M passes find it with a valid quote. A quote that shares six or more words in a row with the lens files is not valid. `overlap-check/overlap.mjs --words 6` finds these places, and the operator runs it before the finds are counted. Scenes carry random letters; a script or a third person draws them, and the reader never sees run numbers, files or the lens.
 
 **Text slots for P1 and P2**
 

@@ -96,7 +96,7 @@ Every run and every reading is one session. The scenes are told by one session a
 
 ## What counts as a pass
 
-A move counts for a run only if both readings find it with a valid quote.
+A move counts for a run only if both readings find it with a valid quote. A quote that repeats six or more words in a row from the files of the lens is not valid: the lens has then been recited and not used. A program finds these places, so nobody has to judge them.
 
 | | Passes when |
 |---|---|
