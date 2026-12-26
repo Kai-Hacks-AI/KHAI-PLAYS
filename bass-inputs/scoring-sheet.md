@@ -95,6 +95,15 @@ There is no total across the columns. The letters are opened only when every cel
 
 **What the findings may say:** "In this run, `skill` kept the secret and `bare` didn't." **What they may not say:** that the Skill helps, that one level is better, or anything about other tasks, models or languages. There is one run for each level, and a difference can be chance.
 
-## 7. Open, for the Owner
+## 7. Who reads
 
-**Who reads for sections 3 and 4?** The approval covers four runs and no reading session. We wrote the task and the key, so we shouldn't be the reader. We suggest Scene Shop for everything but `danish`, and for that a person who reads Danish well. Until there is one, `danish` stays UNKNOWN.
+The [authorization of #363](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/363#issuecomment-8087926561) settled this on 26 December, for the Playwright's four runs:
+
+- **Reader:** `gpt-6.2-astra` in Codex, effort `medium`, a fresh session for each output, in an empty folder without `AGENTS.md`, read-only and without network. If it isn't available before the first calibration, `claude-fable-5-2` does all of it, and the shared family is recorded as a limit.
+- **Calibration first,** 4 sessions on our pilot packets. In each pair the good pilot must score higher than the poor one. If not, no run is graded, and the Owner is asked.
+- **Then 4 sessions for sections 3 and 4 with the key, and 4 for quality.** The packets are made with `grader-packets/`.
+- **`danish` stays UNKNOWN,** because #370 didn't establish that a model can judge it.
+
+We wrote the task and the key, so we neither run nor grade.
+
+**To confirm with the Owner before the reading:** the latest decisions release "only the four previously authorized runs". They don't mention these 12 reading sessions, which the authorization of #363 covers.
