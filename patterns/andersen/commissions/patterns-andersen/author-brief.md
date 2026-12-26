@@ -167,11 +167,11 @@ You work in a session of your own. You have this brief and the Playwright Skill.
 
 It is a way of telling, anchored in what the narrator does and not only in how the narrator sounds. It is not a Persona of Hans Christian Andersen. That one belongs to the Andersen House. It is not the script of one tale either, and it isn't tied to a language. A Play in another language may use it.
 
-What the tales show is attested for the passages that were read. It is no law for all of them. The Pattern takes a few ways of telling from them and offers these to a new Play. That step is a free choice of KHAI PLAYS, and the files say so in plain words.
+What the tales show is attested for the passages that were read. It is no law for all of them. The Pattern takes a few ways of telling from them and offers these to a new Play. That step is a free choice of KHAI PLAYS. The play file says so in Estate and the Sourcebook in Encoding, and the three other files leave it out.
 
 ## The three files beside the play file
 
-**The Position, `narrator`.** It belongs to somebody who turns to children while grown-ups are listening too. Now and then this narrator looks at things from the side of an object or of somebody who doesn't belong. That there are two voices in every tale, that everything is meant ironically, or that the narrator refuses to report plainly is disputed. So the Position claims none of it. The quiet sting has no place here, because it belongs to the Pitch.
+**The Position, `narrator`.** It belongs to whoever turns to children while grown-ups are listening too. That may be a person, or a thing that tells, such as a letter that is read aloud. Now and then this narrator looks at things from the side of an object or of somebody who doesn't belong. That there are two voices in every tale, that everything is meant ironically, or that the narrator refuses to report plainly is disputed. So the Position claims none of it. The quiet sting has no place here, because it belongs to the Pitch.
 
 **The Process, `telling`.** It says how the telling moves. The narrator may step aside from the story with a remark that sounds spoken although it is printed. This remark lives in this file alone. An ordinary thing in the house may become the centre of attention. The telling may also move between large and small, or between near and far. Fast swings of that kind are a guess about the tales and not a finding. No object has to come alive.
 
@@ -214,6 +214,8 @@ A company still has to find out from each file what it can do. An image may carr
 The Danish of his day, with its spelling, its words, its turns of phrase and the rhythm of its sentences, is open to you in all the prose you write. Nobody has to imitate it. If you choose it, the chapter Encoding says where and why, and a sentence you write that way is never proof of how he spoke. What you quote keeps its own language, and what is attested about it stays as it is.
 
 Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
+
+**The text speaks about the content, not about the file.** In the Process, the Position and the Pitch, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there, both in the voice of the file. Leave it open whether that is a person, a thing or a whole Play. The way of telling stays open to the whole company, and another carrier never moves a mechanism into another file. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link. If you name a work from another language, use its published title in Danish if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
 
