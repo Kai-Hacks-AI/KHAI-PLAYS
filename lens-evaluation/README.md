@@ -18,14 +18,14 @@ Preview Panel's design for queue item 30, for the commission texts of `patterns/
 
 | Run | The folder holds | Question |
 |---:|---|---|
-| 0 | all lens files, no host | Can the Pattern be understood alone? |
+| 0 | the lens without its Sourcebook, no host | Can the Pattern be used alone? |
 | 1 | host | What does the model do by itself? |
 | 2 | host, Process, Position, own Pitch | Does the lens show? |
 | 3 | host, Process, Position, **contrasting** Pitch | Does it survive another tone? |
 | 4 | host, **own Pitch only** | Can the tone alone do it? |
 | 5, 6 (second lens only) | the other lens's runs 2, on this host: 5 = Andersen on G-H1, 6 = Grimm on A-H1 | Do the two lenses differ in the same language? |
 
-**5 runs for the first lens, 7 for the second, 12 in all.** Files get neutral names (`host.md`, `process.md`, `position.md`, `pitch.md`), and `title` and `Owner` lines that name Grimm or Andersen are replaced by `[removed]` in the copies for runs 2 to 6. Otherwise the model could follow the famous name instead of the file. Run 0 gets the files unchanged. The Sourcebook is never in a folder except in run 0.
+**5 runs for the first lens, 7 for the second, 12 in all.** Files get neutral names (`host.md`, `process.md`, `position.md`, `pitch.md`), and `title` and `Owner` lines that name Grimm or Andersen are replaced by `[removed]` in the copies for runs 2 to 6. Otherwise the model could follow the famous name instead of the file. Run 0 gets its four files unchanged: the Play, the Process, the Position and the Pitch. No run gets the Sourcebook, because it names the tales that nothing may be borrowed from.
 
 **Prompt for runs 1 to 6, the same every time:**
 
@@ -33,7 +33,7 @@ Preview Panel's design for queue item 30, for the commission texts of `patterns/
 
 **Prompt for run 0:**
 
-> Read all files in this folder. First list every file, term or rule that they need and that is not here. A missing situation does not count. Then tell a new everyday scene of 300 to 400 words by these files, in their language.
+> Read all files in this folder. First list every file, term or rule that they need and that is not here. A missing situation does not count, and neither does the Sourcebook, which only says where the material comes from. Then tell a new everyday scene of 300 to 400 words by these files, in their language.
 
 ## 3. What the reader looks for
 
@@ -78,11 +78,11 @@ A mechanism counts for a run only if **both** M passes find it with a valid quot
 | Slot | German | Danish |
 |---|---|---|
 | P1, K A | KHM 24, KHM 12 | *Lille Claus og store Claus*, *Den lille Idas Blomster* |
-| P1, controls | Hebel, *Kannitverstan*; Hauff, *Die Geschichte von Kalif Storch* | Blicher, *Hosekræmmeren*; Winther, *Flugten til Amerika* |
+| P1, controls | Hebel, *Kannitverstan*; Hauff, *Die Geschichte von Kalif Storch* | Blicher, *Hosekræmmeren*; Winther, *Skriftestolen* |
 | P2, K B | G-B2 (KHM 27), G-B3 (KHM 39, first tale) | A-B1 (*Tommelise*), A-B2 (*Reisekammeraten*) |
-| P2, controls | Hebel, *Unverhofftes Wiedersehen*; Hauff, *Der kleine Muck* | Blicher, *Sildig Opvaagnen*; Thiele, one longer legend from *Danmarks Folkesagn* |
+| P2, controls | Hebel, *Unverhofftes Wiedersehen*; Hauff, *Der kleine Muck* | Blicher, *Sildig Opvaagnen*; Thiele, *Jung og hans Frue* |
 
-A text of up to 1,200 words is given whole. From a longer one the reader gets the first 700 and the last 500 words, cut at a full sentence, with `[…]` between them. **We chose the controls from memory. Scene Shop must pin edition, pages and rights, or replace them before P1.**
+A text of up to 1,200 words is given whole. From a longer one the reader gets the first 700 and the last 500 words, cut at a full sentence, with `[…]` between them. Scene Shop has fixed the editions and pages of the eight control texts. They stand in #411 and #412, for the operator only.
 
 ## 5. Results
 
@@ -109,9 +109,12 @@ A text of up to 1,200 words is given whole. From a longer one the reader gets th
 ## 6. Stop rule
 
 1. **Before run 0:** stop if #370 did not establish the reader for this language, or if S0 fails.
-2. **After run 0:** read its F session first. Stop if it names missing material, if S4 fails, or if a mechanical check failed.
-3. Runs 1 to 4 are then made without looking at results in between, in an order drawn before run 0.
-4. Stop after 5 or 7 runs. No repeats, whatever the result. A run or a reading is replaced only for a technical failure noted before anyone has read it, and the failed one is kept.
+2. **Before run 0:** stop if the lens fails a mechanical check, or if the order of runs 1 to 4 isn't written down under `version_draw_order`.
+3. **After run 0:** read its F session first. Stop if it names missing material or if S4 fails.
+4. Runs 1 to 4 are then made without looking at results in between.
+5. The F sessions of these runs come before their M sessions. Stop if S4 fails in any run, runs 5 and 6 included.
+6. Nobody reads or grades a session whose receipt fails. `request.md` says what the receipt must show.
+7. Stop after 5 or 7 runs. No repeats, whatever the result. A run or a reading is replaced only for a technical failure noted before anyone has read it, and the failed one is kept.
 
 ## 7. Limits for `findings.md`
 

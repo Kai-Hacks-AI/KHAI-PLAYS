@@ -1,6 +1,6 @@
-# Draft request: the tests of the Grimm lens and the Andersen lens
+# PROPOSAL: the tests of the Grimm lens and the Andersen lens
 
-This is a draft for a later PROPOSAL, in the form of #438. It asks for nothing yet and authorizes nothing. Don't show it to a lens author, because it speaks of the tests.
+**For the Owner's decision.** It has the form of #438. Don't show it to a lens author, because it speaks of the tests.
 
 **The Owner would decide two things:**
 
@@ -13,7 +13,7 @@ A lens has two parts: what a storyteller does, in the Process and the Position, 
 
 | Run | The session gets | The question |
 |---:|---|---|
-| 0 | the five files of the lens, no scene | Can the Pattern be used by itself? |
+| 0 | the lens without its Sourcebook, no scene | Can the Pattern be used by itself? |
 | 1 | the everyday scene | What does the model do without help? |
 | 2 | the scene, Process, Position and the lens's own Pitch | Does the lens show? |
 | 3 | the same, with a contrasting Pitch | Does it survive another tone? |
@@ -59,7 +59,9 @@ Every run and every reading is one session. The scenes are told by one session a
 | Time limit | 120 minutes | 20 minutes | 20 minutes |
 
 - **Operated by** the Impresario on the machine of #438. The everyday scenes come from Scene Shop, the contrasting Pitches from Preview Panel. Neither team runs or reads.
-- **Isolation** is that of #438. Every session is new and starts through the isolation check v3.3 in an empty folder outside any repository, without web, connectors, memory or sub-agents.
+- **Isolation** is that of #438. Every run and every reading is a new session and starts through the isolation check v3.3 in an empty folder outside any repository, without web, connectors, memory or sub-agents. The readers get no tools at all, and that includes the two checks of the reader.
+- **The receipt comes first.** Nobody reads or grades a run or a reading unless its `host-isolation-check.json` says `verdict` = `PASS` and `standin_loopback` = `false`, and unless `pass_env_names` holds the one declared login variable and nothing else, so no `ANTHROPIC_BASE_URL`. This is the rule of annex v5.1 of #438.
+- **The Sourcebook goes into no run.** It names the tales that nothing may be borrowed from, so it could itself put them into the text.
 - **One program version throughout.** If it can't be had, the sessions wait and the Owner is asked. No other model steps in.
 - **The two writing sessions** never see each other's lens, a test scene, a tale or a word about the tests. The operator runs the acceptance commands and may hand back their output up to three times, without a comment.
 
@@ -69,23 +71,25 @@ Every run and every reading is one session. The scenes are told by one session a
 
 1. Step 1 and step 2 of #435 and part A of #432 have opened, and the new texts for #411 and #412 are approved.
 2. The brief is merged, and the authorization, a Casting of its own, names its commit.
-3. The two everyday scenes, the two contrasting Pitches, the eight texts for the reader's checks and every message are frozen, with their SHA-256 posted. The texts for the checks stay with the operator.
-4. The starter of #438 can start all kinds of session used here. **Today it can't start a writing session.** The isolation check allows a single session neither the Skill tool with the Playwright Skill nor a second message, and it keeps no conversation to return to.
+3. **The Owner has decided in #469 how a writing session starts.** The isolation check of #438 can't start one. It can start all 12 runs and all 38 readings.
+4. The two everyday scenes, the two contrasting Pitches, the eight texts for each language's two checks of the reader and every message are frozen, with their SHA-256 posted. In each language four of the eight are control texts by other writers. All of them stay with the operator.
 5. One rehearsal with a stand-in program has passed on the machine that runs.
 
 ## Order
 
 1. **Grimm is written,** passes the acceptance commands and is cast. If its files name other moves than our table, the table is changed now and never later.
 2. **The reader's two checks for German.** After the first, an unclear definition may be reworded once. After that, nothing changes.
-3. **Run 0 and its reading.** Then runs 1 to 4, in an order drawn before run 0, without a look at results in between.
-4. **The other readings,** then the findings. They are cast with the record, and Grimm goes on to its Opening.
+3. **Run 0 and its reading.** Then runs 1 to 4, without a look at results in between. Their order is drawn before run 0 and stands in the record under `version_draw_order`.
+4. **The other readings,** first those of the facts, then the moves and the tones. Then the findings. They are cast with the record, and Grimm goes on to its Opening.
 5. **Andersen** goes the same way. It may be written at any time, but its runs start only when the Grimm files are cast, because runs 5 and 6 need both.
 
 ## When we stop
 
 - **The planned number is reached.**
 - **The reader fails one of its checks:** stop before run 0. It passes if its quotes are verbatim and at least three of the five moves turn up more often in the lens's own tales than in the control texts. Otherwise the remaining sessions lapse, and the Owner decides what happens to the lens.
-- **Run 0** asks for missing material, or its reading finds a name, a sentence or a motif from the excluded tales: stop and ask the Owner.
+- **The finished lens fails one of the acceptance commands** of #411 or #412 after the third return: stop before run 0.
+- **Run 0** asks for missing material: stop and ask the Owner.
+- **Any run from 0 to 6** has a name, a sentence or a motif from the excluded tales: stop and ask the Owner.
 - **A fault in the setup:** stop at once. That is a wrong model or tool, a file read outside the folder, use of the network, or another program version.
 - **A time limit is reached:** the run counts as it stands.
 - **A weak result is never a reason to run again,** nor to rewrite the lens. A revised lens needs a new authorization and its own `evaluation-2/`.
