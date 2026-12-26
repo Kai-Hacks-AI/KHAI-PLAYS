@@ -4,12 +4,13 @@ The casting of forces.
 
 Give the Company enough to understand the dramatic forces from this file alone. A Plot can continue across Scenes and share a Scene with other Plots. The Play casts concrete Personas, Places and Pieces. Performers choose what to do and carry what follows.
 
-Use these headings in order and begin with this front matter. This Plot may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep the body clean Markdown without HTML, leave short foreign words unmarked, and declare longer passages in another language via front-matter `sections:` (for example, `Stage: da`, listing only real exceptions) or a separate file.
+For an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Plot may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep the body clean Markdown without HTML, leave short foreign words unmarked, and declare longer passages in another language via front-matter `sections:` (for example, `Stage: da`, listing only real exceptions) or a separate file.
 
 ```yaml
 ---
 title: Plot name
 type: plot
+owner: plays/example/play.md
 ---
 ```
 
