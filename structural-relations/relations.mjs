@@ -80,15 +80,19 @@ for (const path of files) {
     }
   }
   const used = new Set();
-  for (const strength of ['required', 'optional']) {
-    const list = data.uses?.[strength] ?? [];
-    if (!Array.isArray(list)) { say(`uses.${strength} needs a list`); continue; }
-    for (const value of list) {
-      const use = target(value, `uses.${strength}`);
-      if (use) used.add(use.file);
+  const sections = data.uses?.sections ?? {};
+  for (const [name, group] of [['uses', data.uses ?? {}], ...Object.entries(sections).map(([slug, value]) => [`uses.sections.${slug}`, value ?? {}])]) {
+    for (const strength of ['required', 'optional']) {
+      const list = group[strength] ?? [];
+      if (!Array.isArray(list)) { say(`${name}.${strength} needs a list`); continue; }
+      for (const value of list) {
+        const use = target(value, `${name}.${strength}`);
+        if (use) used.add(use.file);
+      }
     }
+    for (const key of Object.keys(group)) if (!['required', 'optional', ...(name === 'uses' ? ['sections'] : [])].includes(key)) say(`${name}.${key} is unknown`);
   }
-  for (const key of Object.keys(data.uses ?? {})) if (!['required', 'optional'].includes(key)) say(`uses.${key} is unknown`);
+  for (const slug of Object.keys(sections)) if (!read(path).anchors.has(slug)) say(`uses.sections names a heading this file does not have: ${slug}`);
 
   // The body is prose: no keyword lines, no bare link labels, no paths as link text.
   const linked = new Set();

@@ -1,8 +1,9 @@
-# Relations in the front matter, draft for item 166
+# Relations in the front matter, draft for item 166, version 2 (item 179)
 
 This replaces the draft for item 160, which kept labelled lines in the body. The Owner decided that the body is prose and the front matter holds technical relations.
 
-- `front-matter-readers.patch` applies to `ca1f71a`. It teaches the LORE index and `lang-check` to read `owner`, `kind`, `uses` and `lenders` from the front matter. The old body lines still work, so existing files keep passing.
+- `front-matter-readers.patch` applies to `ca1f71a` and `0c2f3f6`. It teaches the LORE index and `lang-check` to read `owner`, `kind`, `uses` and `lenders` from the front matter, by whole file or by section. A file without these fields is read as before. In a file with one of them the front matter alone counts, and body lines that disagree are an error. `lang-check` gets `--root <folder>`; without it, it looks for `.git`.
+- `front-matter.test.mjs` holds the acceptance tests for the patched tools: `OPERA=<patched copy of playmaking/opera> node --test front-matter.test.mjs`, with Node 24 and both tools installed.
 - `relations.mjs` reads one commit and compares the front matter with the body.
 
 ```sh

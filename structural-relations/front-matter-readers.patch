@@ -1,5 +1,5 @@
 diff --git a/playmaking/opera/shared/lang-check/lang-check.mjs b/playmaking/opera/shared/lang-check/lang-check.mjs
-index 606efbf..7c943d1 100644
+index 606efbf..12fdfe8 100644
 --- a/playmaking/opera/shared/lang-check/lang-check.mjs
 +++ b/playmaking/opera/shared/lang-check/lang-check.mjs
 @@ -1,10 +1,10 @@
@@ -11,11 +11,20 @@ index 606efbf..7c943d1 100644
  import { createRequire } from 'node:module';
  import { fileURLToPath } from 'node:url';
 -import { dirname, resolve } from 'node:path';
-+import { dirname, join, resolve } from 'node:path';
++import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
  import { francAll } from 'franc';
  import YAML from 'yaml';
  import { iso6392BTo1, iso6392TTo1 } from 'iso-639-2';
-@@ -1052,6 +1052,13 @@ function markdownLinks(body) {
+@@ -1005,7 +1005,7 @@ export function detect(text) {
+ // ---------------------------------------------------------------------------
+ // CLI
+ // ---------------------------------------------------------------------------
+-const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...';
++const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...';
+ const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+ const canonicalPath = (path) => {
+   try { return realpathSync.native(path); } catch { return resolve(path); }
+@@ -1052,9 +1052,16 @@ function markdownLinks(body) {
    });
  }
  
@@ -28,17 +37,25 @@ index 606efbf..7c943d1 100644
 +
  const missingPath = (error) => ['ENOENT', 'ENOTDIR'].includes(error.code);
  
- function collectFiles(paths, registry) {
-@@ -1075,6 +1082,8 @@ function collectFiles(paths, registry) {
+-function collectFiles(paths, registry) {
++function collectFiles(paths, registry, rootPath = null) {
+   const cache = new Map();
+   const queued = new Map();
+   function load(path) {
+@@ -1075,6 +1082,12 @@ function collectFiles(paths, registry) {
          file.type = data?.type;
          file.sourcebook = data?.lore === 1;
          if (typeof data?.language === 'string') file.language = data.language.trim();
-+        file.uses = ['required', 'optional'].flatMap((name) => Array.isArray(data?.uses?.[name]) ? data.uses[name] : [])
-+          .filter((url) => typeof url === 'string' && !/^[a-z][a-z0-9+.-]*:/i.test(url));
++        // One of these fields is enough: from then on the front matter alone says which files belong together.
++        file.frontMatter = ['owner', 'kind', 'uses', 'lenders'].some((name) => data?.[name] !== undefined);
++        const groups = [data?.uses, ...Object.values(data?.uses?.sections ?? {})];
++        file.uses = [...new Set(groups.flatMap((group) => ['required', 'optional'].flatMap((name) => Array.isArray(group?.[name]) ? group[name] : [])))]
++          .filter((url) => typeof url === 'string');
++        file.lineOf = (url) => 2 + front.body.findIndex((text) => text.includes(url));
        } catch {
          file.frontMatterIssue = 'broken front matter';
        }
-@@ -1083,9 +1092,16 @@ function collectFiles(paths, registry) {
+@@ -1083,9 +1096,23 @@ function collectFiles(paths, registry) {
      }
      return file;
    }
@@ -50,16 +67,99 @@ index 606efbf..7c943d1 100644
 +      ...link, child: link.reason ? null : load(resolve(dirname(file.key), link.target)),
 +    })),
 +    ...(file.uses ?? []).map((url) => {
-+      const root = repositoryRoot(file.key);
-+      const target = root && resolve(root, url.split('#')[0]);
-+      return { url, target, line: 2 - file.bodyLineOffset - 1, reason: target ? null : 'no repository root for a uses: path', child: target ? load(target) : null };
++      const link = { url, uses: true, line: file.lineOf(url) - file.bodyLineOffset, target: null, child: null };
++      if (url.startsWith('lender:')) return { ...link, reason: 'a lender path lies in another repository' };
++      const root = rootPath ?? repositoryRoot(file.key);
++      const fromRoot = root && relative(root, file.key);
++      if (root === null || fromRoot.startsWith('..') || isAbsolute(fromRoot)) return { ...link, broken: 'no-root', reason: 'no repository root for this path; pass --root' };
++      const target = resolve(root, url.split('#')[0]);
++      const inside = relative(root, target);
++      if (inside.startsWith('..') || isAbsolute(inside)) return { ...link, broken: 'missing', reason: 'the path leaves the repository' };
++      const child = load(target);
++      return { ...link, target, child, reason: null, broken: child.error ? 'missing' : undefined };
 +    }),
 +  ];
    for (const path of paths) {
      const file = load(path);
      queued.set(file.key, file);
+@@ -1097,8 +1124,8 @@ function collectFiles(paths, registry) {
+     const seen = new Set([root.key]);
+     const owner = { language: root.language, path: root.path };
+     function follow(parent) {
+-      for (const { child } of linksFrom(parent)) {
+-        if (!child || child.sourcebook || seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
++      for (const { child, uses } of linksFrom(parent)) {
++        if ((parent.frontMatter && !uses) || !child || child.sourcebook || seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
+         seen.add(child.key);
+         queued.set(child.key, child);
+         child.parents.set(root.key, owner);
+@@ -1111,7 +1138,7 @@ function collectFiles(paths, registry) {
+     if (parent.error) continue;
+     const links = linksFrom(parent);
+     parent.resolveSourcebook = (url) => links.find((link) => link.url === url && link.child?.sourcebook)?.child.body;
+-    for (const { child, url, target, line, reason: linkIssue } of links) {
++    for (const { child, url, target, line, broken, reason: linkIssue } of links) {
+       const sourcebook = child?.sourcebook || (linkIssue && target && load(resolve(dirname(parent.key), target)).sourcebook);
+       if (sourcebook) {
+         const reason = 'Sourcebook: check it in its own run';
+@@ -1129,6 +1156,14 @@ function collectFiles(paths, registry) {
+         reason = ELEMENT_TYPES.has(child.type) ? 'element not reached from a Play or Pattern with a valid language'
+           : typeof child.type === 'string' ? `unknown or unsupported type ${JSON.stringify(child.type)}` : 'missing or invalid type';
+       }
++      if (broken) {
++        parent[broken === 'no-root' ? 'noRoot' : 'brokenUses'] = true;
++        parent.linkFindings.push({
++          code: 'USES_UNRESOLVED', line: parent.bodyLineOffset + line, target: url, reason,
++          message: `front matter path ${JSON.stringify(url)} cannot be read: ${reason}`,
++        });
++        continue;
++      }
+       if (reason) parent.linkFindings.push({
+         code: 'LINK_NOT_CHECKED', line: parent.bodyLineOffset + line, target: url, reason,
+         message: `local Markdown link ${JSON.stringify(url)} skipped: ${reason}`,
+@@ -1175,6 +1210,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
+   let details = false;
+   let exemptionPath = null;
+   let registryPath = null;
++  let rootPath = null;
+   const files = [];
+   let rest = false;
+   const usage = (msg) => { stderr.write(`lang-check: ${msg}\n${USAGE}\n`); return 2; };
+@@ -1189,6 +1225,14 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
+       exemptionPath = a === '--exemptions' ? argv[++i] : a.slice('--exemptions='.length);
+       if (!exemptionPath) return usage('--exemptions needs a file');
+     }
++    else if (a === '--root' || a.startsWith('--root=')) {
++      if (rootPath !== null) return usage('--root given more than once');
++      const v = a === '--root' ? argv[++i] : a.slice('--root='.length);
++      try {
++        if (!v || !statSync(v).isDirectory()) return usage('--root needs a folder');
++      } catch { return usage('--root needs a folder'); }
++      rootPath = canonicalPath(v);
++    }
+     else if (a === '--registry' || a.startsWith('--registry=')) {
+       if (registryPath !== null) return usage('--registry given more than once');
+       const v = a === '--registry' ? argv[++i] : a.slice('--registry='.length);
+@@ -1217,7 +1261,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
+   let collected = [];
+   const collectedKeys = new Set();
+   try {
+-    collected = collectFiles(files, registry);
++    collected = collectFiles(files, registry, rootPath);
+   } catch (error) {
+     code = 1;
+     for (const path of files) {
+@@ -1254,6 +1298,8 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
+       // Last resort: an unexpected exception still yields this file's JSON record, never a crash.
+       r = internalErrorResult(e, 'on this file');
+     }
++    if (file.brokenUses || file.noRoot) r.structural = 'FAIL';
++    if (file.noRoot) unreadable = true;
+     out.push({ path, ...r, findings: [...r.findings, ...file.linkFindings] });
+     // Calibration aid only: per-window engine scores go to stderr, never stdout.
+     if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
 diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
-index 6930256..d30113b 100644
+index 6930256..9ea67e3 100644
 --- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 +++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 @@ -2,7 +2,7 @@ import { posix } from 'node:path';
@@ -80,11 +180,11 @@ index 6930256..d30113b 100644
 +type Relation = { from: string; to: string; kind: 'owner' | 'kind'; location: string };
  type Parsed = Document & {
    address: string; headings: Heading[]; uses: Use[]; links: string[]; metadata: unknown; lenders: Map<string, Set<string>>;
-+  owners: string[]; kinds: string[]; relationProblem?: string;
++  owners: string[]; kinds: string[]; relationProblem?: string; bodyDiffers: string[]; declaredLenders: string[]; frontMatter: boolean;
  };
  type Target = { address: string; blocked?: boolean };
  type Author = { name: string; key?: string };
-@@ -82,9 +84,40 @@ function parseMarkdown(doc: Document): Parsed {
+@@ -82,9 +84,75 @@ function parseMarkdown(doc: Document): Parsed {
          url: leading.type === 'text' && /^Uses \((required|optional)\)\s+$/.test(leading.value)
            && target?.type === 'link' ? target.url : '',
          location: `${address}:${lineOffset + (item.position?.start.line ?? 1)}`,
@@ -94,6 +194,9 @@ index 6930256..d30113b 100644
    }
 +  const owners: string[] = [];
 +  const kinds: string[] = [];
++  const bodyDiffers: string[] = [];
++  const declaredLenders: string[] = [];
++  let frontMatter = false;
 +  let relationProblem: string | undefined;
 +  if (metadata !== undefined) {
 +    try { readRelations(); } catch (error) { relationProblem = (error as Error).message; }
@@ -102,15 +205,46 @@ index 6930256..d30113b 100644
 +    const yaml = parseDocument(metadata as string, { uniqueKeys: true });
 +    if (yaml.errors.length || !isMap(yaml.contents)) return;
 +    const data = yaml.toJS({ maxAliasCount: 0 }) as Record<string, unknown>;
++    // One field is enough: from then on the front matter alone declares relations, and body lines may only repeat it.
++    frontMatter = ['owner', 'kind', 'uses', 'lenders'].some(name => data[name] !== undefined);
++    if (!frontMatter) return;
++    const bodyUses = uses.splice(0);
++    const bodyLenders = new Map(lenders);
++    lenders.clear();
++    try { readFields(data); } finally { compareBody(bodyUses, bodyLenders); }
++  }
++  function compareBody(bodyUses: Use[], bodyLenders: Map<string, Set<string>>) {
++    const address = (use: Use) => {
++      try { return targetAddress(doc, use.url, use.relative); } catch { return 'invalid: ' + use.url; }
++    };
++    const same = (body: Use, use: Use) => address(body) === address(use) && body.optional === use.optional
++      && (!use.section || use.section === body.section);
++    if (bodyUses.length) {
++      for (const body of bodyUses) if (!uses.some(use => same(body, use))) bodyDiffers.push(`only the body uses ${address(body)}`);
++      for (const use of uses) if (!bodyUses.some(body => same(body, use))) bodyDiffers.push(`only the front matter uses ${address(use)}`);
++    }
++    const revisions = (map: Map<string, Set<string>>) => JSON.stringify(ordered([...map].map(([name, set]) => [name, ...ordered(set, x => x)]), JSON.stringify));
++    if (bodyLenders.size && revisions(bodyLenders) !== revisions(lenders)) bodyDiffers.push('the lenders differ');
++  }
++  function readFields(data: Record<string, unknown>) {
 +    if (data.owner !== undefined) owners.push(requiredText(data.owner));
 +    if (data.kind !== undefined) kinds.push(requiredText(data.kind));
 +    if (data.uses !== undefined) {
 +      const selection = record(data.uses);
-+      fields(selection, ['required', 'optional']);
-+      for (const name of ['required', 'optional'] as const) {
-+        for (const url of list(selection[name] ?? [])) {
-+          uses.push({ section: '', optional: name === 'optional', url: requiredText(url), location: address, relative: false });
++      fields(selection, ['required', 'optional', 'sections']);
++      const read = (group: Record<string, unknown>, section: string) => {
++        for (const name of ['required', 'optional'] as const) {
++          for (const url of list(group[name] ?? [])) {
++            uses.push({ section, optional: name === 'optional', url: requiredText(url), location: address, relative: false });
++          }
 +        }
++      };
++      read(selection, '');
++      for (const [section, value] of Object.entries(selection.sections === undefined ? {} : record(selection.sections))) {
++        if (!headings.some(heading => heading.fragment === section)) throw new Error(`uses.sections: this file has no heading #${section}`);
++        const group = record(value);
++        fields(group, ['required', 'optional']);
++        read(group, section);
 +      }
 +    }
 +    if (data.lenders !== undefined) {
@@ -118,23 +252,28 @@ index 6930256..d30113b 100644
 +        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(requiredText(revision))) {
 +          throw new Error('lenders: expected <name>: <full Git SHA>');
 +        }
-+        lenders.set(name, (lenders.get(name) ?? new Set<string>()).add(revision as string));
++        lenders.set(name, new Set([revision as string]));
++        declaredLenders.push(name);
 +      }
 +    }
 +  }
    const definitions = new Map<string, string>();
    const collectDefinitions = (node: Nodes) => {
      if (node.type === 'definition') {
-@@ -104,7 +137,7 @@ function parseMarkdown(doc: Document): Parsed {
+@@ -104,10 +172,10 @@ function parseMarkdown(doc: Document): Parsed {
      if ('children' in node) node.children.forEach(collectLinks);
    };
    collectLinks(tree);
 -  return { ...doc, address, headings, uses, links, metadata, lenders };
-+  return { ...doc, address, headings, uses, links, metadata, lenders, owners, kinds, relationProblem };
++  return { ...doc, address, headings, uses, links, metadata, lenders, owners, kinds, relationProblem, bodyDiffers, declaredLenders, frontMatter };
  }
  
- function targetAddress(doc: Parsed, value: string, relative: boolean): string {
-@@ -155,6 +188,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+-function targetAddress(doc: Parsed, value: string, relative: boolean): string {
++function targetAddress(doc: Document, value: string, relative: boolean): string {
+   const source = /^lender:([a-z0-9]+(?:-[a-z0-9]+)*)\/(.+)$/.exec(value);
+   if (!source && /^[a-z][a-z0-9+.-]*:/i.test(value)) throw new Error('expected a repository address');
+   const [rawPath, rawFragment, ...rest] = (source?.[2] ?? value).split('#');
+@@ -155,6 +223,7 @@ export function buildIndex(snapshots: Snapshot[]) {
    const documents = new Map<string, Parsed>();
    const nodes = new Set<string>();
    const edges: Edge[] = [];
@@ -142,8 +281,45 @@ index 6930256..d30113b 100644
    const citations = new Map<string, Citation[]>();
    const researchers: (Declaration & { key: string; name: string })[] = [];
    const unresolvedSnapshots = new Set<string>();
-@@ -229,7 +263,10 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -225,11 +294,47 @@ export function buildIndex(snapshots: Snapshot[]) {
+   }
+ 
+   const root = snapshots.find(snapshot => !snapshot.name);
++  // An owner or a kind may lie outside the scope. Read it from the same commit, only to check the declaration.
++  const referenced = new Map(documents);
++  for (const doc of referenced.values()) {
++    const snapshot = snapshots.find(item => item.name === doc.scope);
++    for (const value of [...doc.owners, ...doc.kinds]) {
++      let path: string;
++      try { path = targetAddress({ ...doc, scope: '' }, value, false).split('#')[0]; } catch { continue; }
++      if (!snapshot || referenced.has(namespace(doc.scope) + path)) continue;
++      for (const document of readSnapshot({ ...snapshot, scope: [path] }).map(parseMarkdown)) referenced.set(document.address, document);
++    }
++  }
++  const unitOf = (doc: Parsed) => {
++    const snapshot = snapshots.find(item => item.name === doc.scope)!;
++    for (let dir = posix.dirname(doc.path); dir !== '.'; dir = posix.dirname(dir)) {
++      for (const entry of ['play.md', 'house.md']) {
++        if (blobAtRevision(snapshot.repo, snapshot.revision, `${dir}/${entry}`, snapshot.revision).ok) return `${dir}/${entry}`;
++      }
++    }
++  };
+   for (const doc of documents.values()) {
      const { address } = doc;
++    for (const difference of doc.bodyDiffers) diagnostics.push({ code: 'conflicting-declaration', location: address, field: 'frontmatter',
++      message: `The front matter counts, and the body says something else: ${difference}.` });
++    if (doc.owners.length) attempt(address, 'owner', () => {
++      const unit = unitOf(doc);
++      if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
++        message: `This file lies in the unit of ${unit ?? 'nobody'}.` });
++    });
++    for (const name of doc.declaredLenders) {
++      const house = name.replace(/-house$/, '');
++      const borrows = doc.uses.some(use => use.url.startsWith(`lender:${name}/`) || use.url.startsWith(`houses/${house}/`))
++        || (doc.metadata as string).includes(`lender:${name}/`);
++      if (!borrows) diagnostics.push({ code: 'unused-lender', location: address, field: 'lenders', target: name,
++        message: 'The front matter names a lender and uses nothing from it.' });
++    }
      if (!doc.scope && root) {
        const checkedHousePaths = new Set<string>();
 -      for (const url of new Set(doc.links)) {
@@ -154,7 +330,17 @@ index 6930256..d30113b 100644
          if (/^[a-z][a-z0-9+.-]*:|^#/i.test(url)) continue;
          const rawTarget = url.split('#')[0];
          if (!rawTarget || rawTarget.startsWith('/') || rawTarget.includes('?')) continue;
-@@ -289,9 +326,19 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -251,7 +356,8 @@ export function buildIndex(snapshots: Snapshot[]) {
+             location: address,
+             field: 'Lender',
+             target: path,
+-            message: `Declare - Lender: ${house} at <full Git SHA> (or ${house}-house) in Estate, Owner or Origin.`,
++            message: doc.frontMatter ? `Name ${house}-house under lenders in the front matter, with the full Git SHA.`
++              : `Declare - Lender: ${house} at <full Git SHA> (or ${house}-house) in Estate, Owner or Origin.`,
+           });
+           continue;
+         }
+@@ -289,9 +395,21 @@ export function buildIndex(snapshots: Snapshot[]) {
          }
        }
      }
@@ -164,7 +350,9 @@ index 6930256..d30113b 100644
 +      for (const url of urls) attempt(address, kind, () => {
 +        const target = bind(doc, url, false, address, kind);
 +        const to = nodeFor(target, 'authored');
-+        if (!target.blocked && !nodes.has(to)) missing(address, kind, target.address);
++        const [file, fragment] = target.address.split('#');
++        const found = referenced.get(file);
++        if (!target.blocked && (!found || (fragment && !found.headings.some(heading => heading.fragment === fragment)))) missing(address, kind, target.address);
 +        relations.push({ from: 'authored:' + address, to, kind, location: address });
 +      });
 +    }
@@ -175,7 +363,19 @@ index 6930256..d30113b 100644
        const from = 'authored:' + address + (use.section ? '#' + use.section : '');
        const to = nodeFor(target, 'authored');
        if (!target.blocked && !nodes.has(to)) missing(use.location, 'Uses', target.address);
-@@ -324,7 +371,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -304,6 +422,11 @@ export function buildIndex(snapshots: Snapshot[]) {
+       }
+       kinds.add(kind);
+       declaredUses.set(selection, kinds);
++      const other = kind === 'uses-optional' ? 'uses-required' : 'uses-optional';
++      if (doc.frontMatter && use.section && declaredUses.get(JSON.stringify(['authored:' + address, to]))?.has(other)) {
++        diagnostics.push({ code: 'conflicting-use', location: use.location, field: 'Uses', target: target.address,
++          message: 'The whole file and one of its sections disagree on required and optional.' });
++      }
+       edge(from, to, kind, use.location);
+       if (!use.section) {
+         for (const heading of doc.headings) edge(from + '#' + heading.fragment, to, kind, use.location);
+@@ -324,7 +447,7 @@ export function buildIndex(snapshots: Snapshot[]) {
        if (!yaml) throw new Error('expected YAML frontmatter');
        if (yaml.errors.length) throw new Error(yaml.errors[0].message);
        const metadata = record(yaml.toJS({ maxAliasCount: 0 }));
@@ -184,7 +384,26 @@ index 6930256..d30113b 100644
        if (metadata.lore !== 1) throw new Error('expected lore: 1');
        if ('language' in metadata) requiredText(metadata.language);
        let prior = -1;
-@@ -466,6 +513,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -429,6 +552,18 @@ export function buildIndex(snapshots: Snapshot[]) {
+     });
+   }
+ 
++  const kindOf = new Map<string, string>();
++  for (const doc of referenced.values()) {
++    for (const value of doc.kinds) try { kindOf.set(doc.address, targetAddress(doc, value, false).split('#')[0]); } catch { /* reported above */ }
++  }
++  for (const start of documents.keys()) {
++    const seen = new Set<string>();
++    let at: string | undefined = start;
++    while (at && !seen.has(at)) { seen.add(at); at = kindOf.get(at); }
++    if (at === start) diagnostics.push({ code: 'kind-cycle', location: start, field: 'kind', target: kindOf.get(start),
++      message: 'The kinds of this file lead back to itself.' });
++  }
++
+   const ambiguous = new Set<string>();
+   for (const [key, group] of citations) {
+     if (group.length > 1 && (key.startsWith('bib:') ||
+@@ -466,6 +601,7 @@ export function buildIndex(snapshots: Snapshot[]) {
      documents: ordered(documents.keys(), address => address),
      nodes: ordered(nodes, node => node),
      edges: unique(edges),
