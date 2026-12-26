@@ -9,7 +9,7 @@ unit: patterns/grimm
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: null
+  commit: 7d0f27fef3603599c05c9c8d5e1fe032abc2d929
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
