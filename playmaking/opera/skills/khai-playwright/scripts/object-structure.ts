@@ -71,16 +71,53 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
   if (diagnostics.length || !isMap(document.contents)) {
     throw new Error('The reference needs a valid YAML metadata mapping.');
   }
-  const mapMetadata = new Set(['titles', 'sections']);
+  const mapMetadata = new Set(['titles', 'sections', 'lenders']);
   const metadata = document.contents.items.map(({ key, value }) => {
     if (!isScalar(key) || typeof key.value !== 'string' || !key.value.trim()) {
       throw new Error('Use non-empty text keys and example values in the reference YAML.');
+    }
+    if (key.value === 'uses') {
+      const checkStringList = (node: unknown) => {
+        if (!node || typeof node !== 'object' || !('items' in node) || !Array.isArray((node as { items: unknown[] }).items)) {
+          throw new Error('Use non-empty lists of paths under "uses" in the reference YAML.');
+        }
+        const seq = node as { items: unknown[] };
+        if (seq.items.length === 0 || seq.items.some(item => !isScalar(item) || typeof item.value !== 'string' || !item.value.trim())) {
+          throw new Error('Use non-empty lists of paths under "uses" in the reference YAML.');
+        }
+      };
+      const checkUseGroups = (map: unknown, allowSections: boolean) => {
+        if (!isMap(map) || map.items.length === 0) {
+          throw new Error('Use a non-empty mapping for "uses" in the reference YAML.');
+        }
+        const validKeys = allowSections ? new Set(['required', 'optional', 'sections']) : new Set(['required', 'optional']);
+        for (const item of map.items) {
+          if (!isScalar(item.key) || typeof item.key.value !== 'string' || !validKeys.has(item.key.value)) {
+            throw new Error(`Use only ${[...validKeys].join(', ')} inside "uses" in the reference YAML.`);
+          }
+          if (item.key.value === 'sections') {
+            if (!isMap(item.value) || item.value.items.length === 0) {
+              throw new Error('Use a non-empty mapping for "uses.sections" in the reference YAML.');
+            }
+            for (const sec of item.value.items) {
+              if (!isScalar(sec.key) || typeof sec.key.value !== 'string' || !sec.key.value.trim()) {
+                throw new Error('Use non-empty heading slugs in "uses.sections" in the reference YAML.');
+              }
+              checkUseGroups(sec.value, false);
+            }
+          } else {
+            checkStringList(item.value);
+          }
+        }
+      };
+      checkUseGroups(value, true);
+      return key.value;
     }
     if (mapMetadata.has(key.value)) {
       if (!isMap(value) || value.items.length === 0 || value.items.some(item =>
         !isScalar(item.key) || typeof item.key.value !== 'string' || !item.key.value.trim() ||
         !isScalar(item.value) || typeof item.value.value !== 'string' || !item.value.value.trim())) {
-        throw new Error('Use non-empty text mappings for titles and sections in the reference YAML.');
+        throw new Error('Use non-empty text mappings for titles, sections and lenders in the reference YAML.');
       }
       if (expectedType === 'play' && key.value === 'sections' &&
           value.items.some(item => isScalar(item.key) && item.key.value === 'Name')) {
@@ -100,7 +137,9 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
       return name;
     });
   const required = expectedType === 'play' ? [...requiredMetadata, 'description', 'language'] : [...requiredMetadata];
-  const allowed = expectedType === 'play' ? [...required, 'titles', 'sections'] : [...requiredMetadata, 'language', 'sections'];
+  const allowed = expectedType === 'play'
+    ? [...required, 'titles', 'sections', 'source', 'uses', 'lenders']
+    : [...requiredMetadata, 'language', 'sections', 'owner', 'kind', 'uses', 'lenders'];
   if (required.some(key => !metadata.includes(key)) || metadata.some(key => !allowed.includes(key))) {
     const fields = expectedType === 'play' ? 'title, type, description and language' : 'title and type';
     throw new Error(`The reference needs ${fields} in its YAML example.`);

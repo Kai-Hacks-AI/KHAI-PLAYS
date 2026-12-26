@@ -768,3 +768,53 @@ test('missing template diagnostic uses a native filesystem path without URL enco
   assert.ok(!result.stderr.includes('%20'), `unexpected URL-encoded space in stderr: ${result.stderr}`);
   assert.doesNotMatch(result.stderr, /\/[A-Za-z]:\//, `unexpected leading slash before drive letter: ${result.stderr}`);
 });
+
+test('readContract accepts source, owner, kind, uses (including sections), and lenders and rejects invalid shapes', () => {
+  const mkRef = (type: string, yamlExtra: string) => [
+    `# ${type}`,
+    '',
+    '```yaml',
+    '---',
+    `title: Sample ${type}`,
+    `type: ${type}`,
+    yamlExtra,
+    '---',
+    '```',
+    '',
+    '## A\n\n## B\n\n## C\n\n## D\n\n## E\n\n## F',
+  ].join('\n');
+
+  const personaRef = mkRef('persona', [
+    'language: de',
+    'owner: houses/probe/house.md',
+    'kind: patterns/language/persona/speaker.md',
+    'uses:',
+    '  required:',
+    '    - patterns/tongues/position/de.md',
+    '  optional:',
+    '    - patterns/language/process/reading/deciphered.md',
+    '  sections:',
+    '    projection:',
+    '      required:',
+    '        - patterns/language/process/speaking/mother-tongue.md',
+    'lenders:',
+    '  andersen-house: ' + 'a'.repeat(40),
+  ].join('\n'));
+  assert.equal(readContract(personaRef, 'persona').sections.length, 6);
+
+  const playRef = mkRef('play', [
+    'description: One sentence describing the Play.',
+    'language: de',
+    'source: plays/example/sourcebook.md#origin',
+    'uses:',
+    '  required:',
+    '    - plays/example/persona/a.md',
+    'lenders:',
+    '  grimm: ' + 'b'.repeat(40),
+  ].join('\n'));
+  assert.equal(readContract(playRef, 'play').sections.length, 6);
+
+  assert.throws(() => readContract(mkRef('play', 'description: One.\nlanguage: de\nowner: houses/grimm/house.md'), 'play'));
+  assert.throws(() => readContract(mkRef('persona', 'source: original'), 'persona'));
+  assert.throws(() => readContract(mkRef('persona', 'uses:\n  requird:\n    - patterns/tongues/position/de.md'), 'persona'));
+});
