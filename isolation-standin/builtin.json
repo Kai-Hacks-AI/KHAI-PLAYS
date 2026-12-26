@@ -1,0 +1,64 @@
+{
+  "2.1.358": {
+    "skills": [
+      "batch",
+      "claude-api",
+      "claude-approvals",
+      "code-review",
+      "dataviz",
+      "debug",
+      "deep-research",
+      "design-sync",
+      "doctor",
+      "fewer-permission-prompts",
+      "loop",
+      "plugin-authoring",
+      "run",
+      "run-skill-generator",
+      "simplify",
+      "update-config",
+      "verify",
+      "workflow-authoring"
+    ],
+    "plugins": [
+      "cc-plugin-agents-md@builtin",
+      "cc-plugin-flag-gate@builtin",
+      "cc-plugin-flag@builtin",
+      "cc-plugin-plugin-authoring@builtin",
+      "cc-plugin-privacy@builtin",
+      "cc-plugin-telemetry@builtin",
+      "cc-plugin-verbs@builtin"
+    ]
+  },
+  "2.1.351": {
+    "skills": [
+      "batch",
+      "claude-api",
+      "claude-approvals",
+      "code-review",
+      "dataviz",
+      "debug",
+      "deep-research",
+      "design-sync",
+      "doctor",
+      "fewer-permission-prompts",
+      "loop",
+      "plugin-authoring",
+      "run",
+      "run-skill-generator",
+      "simplify",
+      "update-config",
+      "verify",
+      "workflow-authoring"
+    ],
+    "plugins": [
+      "cc-plugin-agents-md@builtin",
+      "cc-plugin-flag-gate@builtin",
+      "cc-plugin-flag@builtin",
+      "cc-plugin-plugin-authoring@builtin",
+      "cc-plugin-privacy@builtin",
+      "cc-plugin-telemetry@builtin",
+      "cc-plugin-verbs@builtin"
+    ]
+  }
+}
