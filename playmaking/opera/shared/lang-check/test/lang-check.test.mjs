@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { basename, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkText, parseTag, loadRegistry, main } from '../lang-check.mjs';
 
@@ -1539,6 +1539,273 @@ describe('step 1 v2 front-matter uses, source, sources, and --root', () => {
       assert.ok(msgs.some((m) => /ESTATE_SOURCE_UNDECLARED.*disagree with front-matter sources/.test(m)), msgs.join('\n'));
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }  });
+
+  function makePlay(usesLines = '', sourceLine = '\nsource: original', estateBody = EN) {
+    return `---\ntitle: Rain\ntype: play\ndescription: Fixture play.\nlanguage: en${sourceLine}${usesLines}\n---\n\n## Estate\n\n${estateBody}\n\n## Name\n\nRain\n\n## Arc\n\n${EN}\n\n## Company\n\n${EN}\n\n## Triggers\n\n${EN}\n\n## Stakes\n\n${EN}\n`;
+  }
+
+  function makePersona(owner = 'plays/rain/play.md') {
+    return `---\ntitle: Anna\ntype: persona\nowner: ${owner}\n---\n\n## Owner\n\n${EN}\n\n## Taxonomy\n\n${EN}\n`;
+  }
+
+  function makeSourcebook() {
+    return `---\nlore: 1\nlanguage: en\nsources:\n  - section: work\n    id: "url:https://example.org/work"\n    language: en\n    edition: "London, 1843"\n---\n\n## Line of Work\n\n${EN}\n\n## Origin\n\n### Work\n\n${EN}\n\n## Restrictions\n\n${EN}\n\n## Encoding\n\n${EN}\n`;
+  }
+
+  function runCli(args, cwd) {
+    const r = spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8', windowsHide: true });
+    let json = null;
+    try { json = r.stdout ? JSON.parse(r.stdout) : null; } catch { json = null; }
+    const codes = (json?.files ?? []).flatMap((f) => (f.findings ?? []).map((x) => x.code));
+    const messages = (json?.files ?? []).flatMap((f) => (f.findings ?? []).map((x) => `${x.code}: ${x.message}`));
+    return { status: r.status, stderr: r.stderr, stdout: r.stdout, json, codes, messages };
+  }
+
+  function linkOutsideDir(linkPath, targetDir) {
+    symlinkSync(targetDir, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
+    return true;
+  }
+
+  function linkOutsideFileOrJunction(rootDir, relDir, linkName, targetFile) {
+    const fullLink = join(rootDir, relDir, linkName);
+    try {
+      symlinkSync(targetFile, fullLink, 'file');
+      return `${relDir}/${linkName}`;
+    } catch (err) {
+      if (process.platform === 'win32' && (err.code === 'EPERM' || err.code === 'EACCES')) {
+        const juncDir = join(rootDir, relDir, 'ext-junc');
+        symlinkSync(dirname(targetFile), juncDir, 'junction');
+        return `${relDir}/ext-junc/${basename(targetFile)}`;
+      }
+      throw err;
+    }
+  }
+
+  test('414-01 rejects file symlink inside --root whose target lies outside --root (CLI)', () => {
+    const base = mkdtempSync(join(tmpdir(), 'lc-414-01-'));
+    try {
+      const root = join(base, 'repo');
+      const outside = join(base, 'outside');
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      mkdirSync(outside, { recursive: true });
+      const secretFile = join(outside, 'secret.md');
+      writeFileSync(secretFile, makePersona());
+      const relUse = linkOutsideFileOrJunction(root, 'plays/rain', 'escape.md', secretFile);
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay(`\nuses:\n  required:\n    - ${relUse}`));
+      const r = runCli(['--root', root, playPath], base);
+      assert.equal(r.status, 1, `expected exit 1, got ${r.status}: ${r.stdout}`);
+      assert.ok(r.messages.some((m) => m.includes('USES_UNRESOLVED') && m.includes('the path leaves the repository')), r.messages.join('\n'));
+      assert.equal(r.json.files.length, 1, `outside file must not be loaded: ${JSON.stringify(r.json.files.map(f => f.path))}`);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  test('414-02 rejects directory symlink/junction inside --root pointing outside --root (CLI)', () => {
+    const base = mkdtempSync(join(tmpdir(), 'lc-414-02-'));
+    try {
+      const root = join(base, 'repo');
+      const outside = join(base, 'outside');
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      mkdirSync(outside, { recursive: true });
+      writeFileSync(join(outside, 'anna.md'), makePersona());
+      linkOutsideDir(join(root, 'plays', 'rain', 'ext'), outside);
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - plays/rain/ext/anna.md'));
+      const r = runCli(['--root', root, playPath], base);
+      assert.equal(r.status, 1, `expected exit 1, got ${r.status}: ${r.stdout}`);
+      assert.ok(r.messages.some((m) => m.includes('USES_UNRESOLVED') && m.includes('the path leaves the repository')), r.messages.join('\n'));
+      assert.equal(r.json.files.length, 1, `outside file must not be loaded: ${JSON.stringify(r.json.files.map(f => f.path))}`);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  test('414-03 rejects legacy Estate Source body link with wrong fragment (#other) alongside front-matter source', () => {
+    const root = mkdtempSync(join(tmpdir(), 'lc-414-03-'));
+    try {
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(root, 'plays', 'rain', 'sourcebook.md'), makeSourcebook());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('', '\nsource: plays/rain/sourcebook.md#origin', 'Source: [Work](sourcebook.md#other)'));
+      const r = runCli(['--root', root, playPath], root);
+      assert.equal(r.status, 1, `expected exit 1, got ${r.status}: ${r.stdout}`);
+      assert.ok(r.codes.includes('ESTATE_SOURCE_UNDECLARED'), r.messages.join('\n'));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('414-04 rejects legacy Estate Source body link without #origin fragment alongside front-matter source', () => {
+    const root = mkdtempSync(join(tmpdir(), 'lc-414-04-'));
+    try {
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(root, 'plays', 'rain', 'sourcebook.md'), makeSourcebook());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('', '\nsource: plays/rain/sourcebook.md#origin', 'Source: [Work](sourcebook.md)'));
+      const r = runCli(['--root', root, playPath], root);
+      assert.equal(r.status, 1, `expected exit 1, got ${r.status}: ${r.stdout}`);
+      assert.ok(r.codes.includes('ESTATE_SOURCE_UNDECLARED'), r.messages.join('\n'));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('414-05 accepts legacy Estate Source body link with exact #origin fragment alongside front-matter source', () => {
+    const root = mkdtempSync(join(tmpdir(), 'lc-414-05-'));
+    try {
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(root, 'plays', 'rain', 'sourcebook.md'), makeSourcebook());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('', '\nsource: plays/rain/sourcebook.md#origin', 'Source: [Work](sourcebook.md#origin)'));
+      const r = runCli(['--root', root, playPath], root);
+      assert.equal(r.status, 0, `expected exit 0, got ${r.status}: ${r.stdout}`);
+      assert.equal(r.json.files[0].structural, 'PASS');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('414-06 CLI resolves uses: with explicit --root <dir> and --root=<dir> without .git from outside cwd', () => {
+    const base = mkdtempSync(join(tmpdir(), 'lc-414-06-'));
+    try {
+      const root = join(base, 'tree');
+      const otherCwd = join(base, 'elsewhere');
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      mkdirSync(otherCwd, { recursive: true });
+      writeFileSync(join(root, 'plays', 'rain', 'anna.md'), makePersona());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - plays/rain/anna.md'));
+      for (const args of [['--root', root, playPath], [`--root=${root}`, playPath]]) {
+        const r = runCli(args, otherCwd);
+        assert.equal(r.status, 0, r.stdout || r.stderr);
+        assert.equal(r.json.files.length, 2);
+        assert.equal(r.json.files[0].structural, 'PASS');
+      }
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  test('414-07 CLI auto-detects .git directory root without --root', () => {
+    const base = mkdtempSync(join(tmpdir(), 'lc-414-07-'));
+    try {
+      const root = join(base, 'repo');
+      mkdirSync(join(root, '.git'), { recursive: true });
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(root, 'plays', 'rain', 'anna.md'), makePersona());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - plays/rain/anna.md'));
+      const r = runCli([playPath], base);
+      assert.equal(r.status, 0, r.stdout || r.stderr);
+      assert.equal(r.json.files.length, 2);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  test('414-08 CLI auto-detects .git worktree file without --root', () => {
+    const base = mkdtempSync(join(tmpdir(), 'lc-414-08-'));
+    try {
+      const root = join(base, 'wt');
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(root, '.git'), 'gitdir: ../main/.git/worktrees/wt\n');
+      writeFileSync(join(root, 'plays', 'rain', 'anna.md'), makePersona());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - plays/rain/anna.md'));
+      const r = runCli([playPath], base);
+      assert.equal(r.status, 0, r.stdout || r.stderr);
+      assert.equal(r.json.files.length, 2);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  test('414-09 CLI --root overrides an enclosing .git root', () => {
+    const root = mkdtempSync(join(tmpdir(), 'lc-414-09-'));
+    try {
+      mkdirSync(join(root, '.git'), { recursive: true });
+      mkdirSync(join(root, 'export', 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(root, 'export', 'plays', 'rain', 'anna.md'), makePersona());
+      const playPath = join(root, 'export', 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - plays/rain/anna.md'));
+      const without = runCli([playPath], root);
+      assert.equal(without.status, 1);
+      const withRoot = runCli(['--root', join(root, 'export'), playPath], root);
+      assert.equal(withRoot.status, 0, withRoot.stdout || withRoot.stderr);
+      assert.equal(withRoot.json.files.length, 2);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('414-10 CLI exits 2 with USES_UNRESOLVED when no .git and no --root', () => {
+    const root = mkdtempSync(join(tmpdir(), 'lc-414-10-'));
+    try {
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(root, 'plays', 'rain', 'anna.md'), makePersona());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - plays/rain/anna.md'));
+      const r = runCli([playPath], tmpdir());
+      assert.equal(r.status, 2, r.stdout || r.stderr);
+      assert.ok(r.codes.includes('USES_UNRESOLVED'), r.messages.join('\n'));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('414-11a CLI rejects syntactic ../ traversal in uses: with exit 1', () => {
+    const base = mkdtempSync(join(tmpdir(), 'lc-414-11a-'));
+    try {
+      const root = join(base, 'repo');
+      mkdirSync(join(root, 'plays', 'rain'), { recursive: true });
+      writeFileSync(join(base, 'escape.md'), makePersona());
+      const playPath = join(root, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - ../escape.md'));
+      const r = runCli(['--root', root, playPath], root);
+      assert.equal(r.status, 1, r.stdout || r.stderr);
+      assert.ok(r.messages.some((m) => m.includes('USES_UNRESOLVED') && m.includes('the path leaves the repository')), r.messages.join('\n'));
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  test('414-11b CLI rejects input file outside --root with exit 2', () => {
+    const base = mkdtempSync(join(tmpdir(), 'lc-414-11b-'));
+    try {
+      const root = join(base, 'repo');
+      const other = join(base, 'other');
+      mkdirSync(root, { recursive: true });
+      mkdirSync(join(other, 'plays', 'rain'), { recursive: true });
+      const playPath = join(other, 'plays', 'rain', 'play.md');
+      writeFileSync(playPath, makePlay('\nuses:\n  required:\n    - plays/rain/anna.md'));
+      const r = runCli(['--root', root, playPath], base);
+      assert.equal(r.status, 2, r.stdout || r.stderr);
+      assert.ok(r.codes.includes('USES_UNRESOLVED'), r.messages.join('\n'));
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  test('414-11c CLI rejects missing, nonexistent, file, and duplicate --root with exit 2', () => {
+    const root = mkdtempSync(join(tmpdir(), 'lc-414-11c-'));
+    try {
+      const f = join(root, 'play.md');
+      writeFileSync(f, makePlay());
+      for (const args of [
+        ['--root'],
+        ['--root', join(root, 'nowhere'), f],
+        ['--root', f, f],
+        ['--root', root, '--root', root, f],
+      ]) {
+        const r = runCli(args, root);
+        assert.equal(r.status, 2, `expected exit 2 for ${JSON.stringify(args)}, got ${r.status}`);
+        assert.match(r.stderr, /--root/);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
     }
   });
 });

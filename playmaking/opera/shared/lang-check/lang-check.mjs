@@ -776,7 +776,7 @@ function checkEstate(declarations, estateLine, registry, add, resolveSourcebook,
     for (const { raw, line } of declarations) {
       const url = parseMarkdown(raw).children[0]?.children?.find((child) => child.type === 'link')?.url;
       const same = value === 'original' ? raw.replace(TRAILING_PUNCTUATION, '') === 'Source: original work'
-        : url !== undefined && sourcebook !== undefined && resolveSourcebook(url) === sourcebook;
+        : url !== undefined && url.endsWith('#origin') && Boolean(localMarkdownTarget(url)?.target) && sourcebook !== undefined && resolveSourcebook(url) === sourcebook;
       if (!same) failEstate(line, 'the front matter counts, and this line names another source');
     }
     return;
@@ -1203,15 +1203,20 @@ function collectFiles(paths, registry, rootPath = null) {
       const link = { url, uses: true, line: file.lineOf(url) - file.bodyLineOffset, target: null, child: null };
       if (url.startsWith('lender:')) return { ...link, reason: 'a lender path lies in another repository' };
       const root = rootPath ?? repositoryRoot(file.key);
-      const fromRoot = root && relative(root, file.key);
-      if (root === null || fromRoot.startsWith('..') || isAbsolute(fromRoot)) return { ...link, broken: 'no-root', reason: 'no repository root for this path; pass --root' };
+      const canonicalRoot = root === null ? null : canonicalPath(root);
+      const outsideRoot = (candidate) => {
+        const rel = relative(canonicalRoot, candidate);
+        return rel.startsWith('..') || isAbsolute(rel);
+      };
+      if (canonicalRoot === null || outsideRoot(file.key)) return { ...link, broken: 'no-root', reason: 'no repository root for this path; pass --root' };
       const [rawPath, , ...rest] = url.split('#');
       if (rest.length || !rawPath || rawPath.startsWith('/') || rawPath.includes('?') || hasBadUseChar(rawPath) || !rawPath.endsWith('.md')) {
         return { ...link, broken: 'missing', reason: 'invalid uses path (use a repository-relative forward-slash .md path)' };
       }
-      const target = resolve(root, rawPath);
-      const inside = relative(root, target);
-      if (inside.startsWith('..') || isAbsolute(inside)) return { ...link, broken: 'missing', reason: 'the path leaves the repository' };
+      const target = resolve(canonicalRoot, rawPath);
+      if (outsideRoot(target) || outsideRoot(canonicalPath(target))) {
+        return { ...link, broken: 'missing', reason: 'the path leaves the repository' };
+      }
       const child = load(target);
       return { ...link, target, child, reason: null, broken: child.error ? 'missing' : undefined };
     }),
