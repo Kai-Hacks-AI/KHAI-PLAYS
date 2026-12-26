@@ -1,0 +1,11 @@
+Here are five transcripts, P, Q, R, S and T, of the same situation, each played anew in German. Read all of them completely. The question is only about Jules's speaking in German.
+
+1. Put the transcripts in order, from the one in which Jules is least at home in this to the one in which Jules is most at home.
+2. Are any of them at the same level? Name them, or say that all differ.
+3. Quote the exact line or action that decided each place in your order.
+
+You don't have to guess. If you can't tell two apart, say so. Judge neither intelligence nor origin. Don't guess how the transcripts were made. Don't comment on language errors. Don't conclude anything from a name, a nationality or an accent.
+
+The transcripts:
+
+{{transcripts}}

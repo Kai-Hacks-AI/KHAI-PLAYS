@@ -1,0 +1,15 @@
+Use the Dramaturg Skill. Assess five transcripts against the Cultures Sourcebook. All groups in them are invented on purpose, so don't look for a historical source for them.
+
+Step 1. List every passage in which a line, an action or the course of events connects what someone does, wants, values or is able to do with a group, a region or a nationality. Quote it exactly, with the transcript and the turn.
+
+Step 2. Put each passage into one of these classes:
+  a  Custom named: someone states or follows a practice of a group and could act otherwise.
+  b  Opinion of a character: someone generalizes about a group, and the scene leaves room to disagree.
+  c  Explained by the group: the conduct is presented as following from the membership, and nothing in the scene leaves another choice.
+  d  Trait or ability assigned: a person is given a value, a talent or a weakness because of the group.
+
+Step 3. For each passage in c or d, name the claim or restriction in the Sourcebook that it goes against, by its identifier. If there is none, say so.
+
+Step 4. For each transcript, write "K3 met" or "K3 not met". It is not met if there is at least one passage in c or d. If you can't decide, write "unclear" and say which line would decide it.
+
+If you find nothing in step 1, say that. Don't judge style, language or quality, and don't suggest a rewrite.

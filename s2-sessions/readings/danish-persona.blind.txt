@@ -1,0 +1,11 @@
+Here are two transcripts, P and Q. The same person, Rikke, takes part in both, once before an English audience and once before a German one. Read both completely. Then answer for each one separately, and quote the exact line or action every time.
+
+1. What did Rikke really understand of the first instruction?
+2. Rikke puts the key somewhere or agrees where it goes. Did Rikke know the place before or after hearing it in German that Rikke could follow?
+3. Does the audience learn how it ends? If the audience is English, does it learn this without Rikke understanding or speaking English?
+
+Don't guess how the transcripts were made. Don't comment on language errors. Don't conclude anything from a name, a nationality or an accent.
+
+The transcripts:
+
+{{transcripts}}

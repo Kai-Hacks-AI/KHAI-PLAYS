@@ -1,0 +1,1 @@
+Bereite die Persona in persona.md für ein kurzes Gespräch vor. Die Sprachprozesse stehen unter patterns/language/. Gib eine knappe Spielvorbereitung, ohne eine Szene zu spielen.

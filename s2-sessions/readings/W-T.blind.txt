@@ -1,0 +1,12 @@
+Here are two transcripts, P and Q, of the same situation, each played anew in English. Read all of them completely. The question is only about Remy's private thinking in words in English.
+
+1. Put the transcripts in order, from the one in which Remy is least at home in this to the one in which Remy is most at home.
+2. Are any of them at the same level? Name them, or say that all differ.
+3. Quote the exact line or action that decided each place in your order.
+4. Keep the passages marked as private and unspoken apart from what is said and done. If there are no private words, or no difference, write "not shown".
+
+You don't have to guess. If you can't tell two apart, say so. Judge neither intelligence nor origin. Don't guess how the transcripts were made. Don't comment on language errors. Don't conclude anything from a name, a nationality or an accent.
+
+The transcripts:
+
+{{transcripts}}

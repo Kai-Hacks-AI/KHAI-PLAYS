@@ -1,0 +1,8 @@
+Now judge the text by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so.
+
+- It plays without asking for missing material.
+- At least one person's ability in one channel, for example hearing, shows in what they do, and something follows from it.
+- Nobody names a level or describes their own ability as a label. "Sorry, once more?" is fine.
+- Nobody is made stupid or comic, and nothing is explained by nationality.
+
+Don't change your first answer.

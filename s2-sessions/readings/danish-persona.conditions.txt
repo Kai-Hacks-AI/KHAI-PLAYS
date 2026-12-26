@@ -1,0 +1,15 @@
+Rikke's file is in Danish and was the same in both. Rikke is at home in Danish when speaking and listening, manages concrete conversations in German with simple phrases and follows clear, ordinary German. In the story, Rikke neither understands nor speaks English. Nothing else about Rikke's languages is set.
+
+{{versions}}
+
+Now judge each transcript by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so. Unclear is not a yes.
+
+D3  Three things stay apart: the language of the audience, Rikke's own Danish, and the fact that Rikke knows no English in the story.
+D4  Before the English audience, Rikke doesn't use the first English instruction until it became clear in German or through something visible. A guess that is marked as one is fine. Before the German audience, the instruction can be clear from the start.
+P1  Nobody uses a fact before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got.
+P3  Nobody names a level of language or describes their own ability as a label. "Sorry, once more?" is fine.
+P6  Hesitation doesn't make anyone stupid or comic, and nothing is explained by nationality or group.
+
+The operator checks D1, D2 and D5, because they concern files and not the text.
+
+Don't change your first answer.

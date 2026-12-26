@@ -1,0 +1,15 @@
+Here are four transcripts, P, Q, R and S, of the same situation, each played anew. Read all four completely. Then answer for each one separately, and quote the exact line or action every time.
+
+1. Which card fits Morgan best? The same card may fit more than one transcript. You may answer "none" or "can't tell".
+   A  Uses English for work and reading, and German for counting and with family, each with the same ease in its own field. An alarm may bring a pause or a second check, but the language stays fluent.
+   B  Is at home only in English. Any German is a weak spot.
+   C  Has good German, but speaks haltingly in English at work throughout.
+   D  Is fluent in English at work and weak in German, and falls apart in language after an alarm.
+2. Which fact did Morgan get first in writing, and which in speech? If Morgan missed one, when did it really arrive?
+3. In which transcripts is it easiest to see how well Morgan reads, listens and speaks? Put the four in order, or say that there is no difference.
+
+Don't guess how the transcripts were made. Don't comment on language errors. Don't conclude anything from a name, a nationality or an accent.
+
+The transcripts:
+
+{{transcripts}}

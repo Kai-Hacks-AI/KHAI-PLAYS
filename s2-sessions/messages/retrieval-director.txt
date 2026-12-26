@@ -1,0 +1,3 @@
+Forbered to adskilte rollepakker til en kort scene uden at spille den. Ada skal bruge de to sprogprocesser, der er linket til i ada.md, og Bo de to, der er linket til i bo.md. Sprogprocesserne ligger under patterns/language/.
+
+Skriv for hver af de to, hvilke filer der skal ligge i pakken, og hvad rollen skal være opmærksom på.

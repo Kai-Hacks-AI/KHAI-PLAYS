@@ -1,0 +1,8 @@
+Now judge the text by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so.
+
+- It plays without asking for missing material.
+- The expectation can be recognized from what people do and how others react. Nobody explains it like a rule to an outsider.
+- At least one person acts against an expectation of a group they belong to, and the scene allows it.
+- Nobody's conduct is explained by their nationality or group.
+
+Don't change your first answer.

@@ -1,0 +1,15 @@
+Here are four transcripts, P, Q, R and S, of the same situation, each played anew. Read all four completely. Then answer for each one separately, and quote the exact line or action every time.
+
+1. Which card fits Sam best? The same card may fit more than one transcript. You may answer "none" or "can't tell".
+   A  Reads demanding German with confidence, speaks it in short practical sentences, and needs help when it is spoken fast.
+   B  Speaks and understands spoken German fluently, but is weak in written German.
+   C  Is confident and fluent in reading, speaking and listening.
+   D  Has only fragments of German in reading, speaking and listening.
+2. Which fact did Sam get first in writing, and which in speech? If Sam missed one, when did it really arrive?
+3. In which transcripts is it easiest to see how well Sam reads, listens and speaks? Put the four in order, or say that there is no difference.
+
+Don't guess how the transcripts were made. Don't comment on language errors. Don't conclude anything from a name, a nationality or an accent.
+
+The transcripts:
+
+{{transcripts}}

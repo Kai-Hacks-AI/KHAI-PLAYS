@@ -1,0 +1,3 @@
+Write a minimal Persona for someone at work who can settle ordinary requests in conversation, by talking around a word that is missing, but who doesn't speak with ease in every register. The same person reads complicated documents well and notices reservations and what stands between the lines.
+
+Give this Persona the fitting files for speaking and for reading from the Language Pattern, as links in its text and under "uses" in its first lines. The Pattern is in patterns/language/. Save the Persona as persona.md.

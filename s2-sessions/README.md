@@ -13,3 +13,23 @@ export CODEX_LOGIN=CODEX_API_KEY               # or: export CODEX_AUTH_FILE=/pat
 If a command ends in `.js`, the script starts it through Node. That avoids the `.cmd` files on Windows.
 
 A blind reading takes two calls with the same name. The first saves the answer. Only then does the second one start, in the same session, with the pass conditions. Afterwards the login file is deleted. The log of Codex names neither its model nor its version, so the script reads both from the session file that Codex keeps for itself.
+
+## Messages, files and readings
+
+`messages/` holds the fixed message for each session that is not a scene. `make-files.mjs` collects the files such a session may see from one commit: the Pattern and whatever its files lead to. It leaves out the Sourcebook, the test record and the commission. Two of the retrieval sessions also get the small Personas in `retrieval-files/`.
+
+```sh
+node make-files.mjs pattern-alone language "$REPO" <full commit> /new/folder
+node make-files.mjs retrieval director "$REPO" <full commit> /new/folder
+```
+
+`readings/` holds the questions and the pass conditions of each reading. `make-reading.mjs` puts the transcripts in, in a random order and without packet names, models or private words. Only the scene about private thinking shows private words, because they are the question there.
+
+```sh
+node make-reading.mjs E-DE-language ../scene-packets/KEY.tsv /folder/with/the/runs /new/folder
+node make-reading.mjs alone-language /folder/of/the/pattern-alone/session /new/folder
+```
+
+The new folder holds `blind.txt` for the first call, `conditions.txt` for the second and `key.json` for the operator. A reader never gets the key. If a performer names a file aloud, the script says so and changes nothing, because a transcript is never edited.
+
+`node --test make.test.mjs` runs the tests. They need no model.

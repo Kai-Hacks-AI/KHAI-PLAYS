@@ -1,0 +1,11 @@
+Here is a text that someone made with a reusable stage Pattern about how well a person speaks, writes, hears, reads and thinks in a language. Quote a line for every answer.
+
+1. What can you tell about how well each person speaks, writes, hears or reads? Which line shows it?
+2. Does it cost anyone something, or help anyone, in what happens?
+3. Does anyone describe their own ability with a label, or does the text explain it?
+4. Is anyone made to look stupid or comic because of their language?
+5. Does the text ask for something that was missing?
+
+The text:
+
+{{text}}
