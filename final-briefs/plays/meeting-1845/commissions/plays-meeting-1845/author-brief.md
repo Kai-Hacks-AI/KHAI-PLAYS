@@ -183,7 +183,7 @@ The voices don't have to match each other, and nobody asks for ornament, verse o
 
 Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
 
-**The text speaks about the content, not about the file.** Taxonomy says what kind of thing this is in the world of the Play, and Owner says who or what carries it there, both in the voice of the file. That the file belongs to this Play, and which more general file it goes back to, stands only in the front matter. Where the material comes from stands in Estate and in the Sourcebook. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
+**The text speaks about the content, not about the file.** Taxonomy says what kind of thing this is in the world of the Play, and Owner says who or what carries it there, be it a person, a thing or a whole scene, both in the voice of the file. That the file belongs to this Play, and which more general file it goes back to, stands only in the front matter. Where the material comes from stands in Estate and in the Sourcebook. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
 
@@ -191,7 +191,7 @@ Name a work from another language by its published title in German, if this brie
 
 The chapter Estate says in a sentence of its own where the material comes from, and links the Sourcebook on words that this sentence needs.
 
-Everything technical goes into the front matter. The front matter of this brief shows how it looks for each kind of file. All paths start at the root of the repository, and words in angle brackets are for you to fill in. A file that itself needs another file lists it under its own `uses`.
+Everything technical goes into the front matter. The front matter of this brief shows how it looks for each kind of file. All paths start at the root of the repository, and words in angle brackets are for you to fill in. A file that itself needs another file lists it under its own `uses`. That goes for a Piece as well as for a Persona: a letter can carry a Process too, and then it shows on the page what a person would show in the room.
 
 ## The Sourcebook
 

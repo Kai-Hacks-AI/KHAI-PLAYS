@@ -1,0 +1,40 @@
+diff --git a/patterns/andersen/commissions/patterns-andersen/acceptance.md b/patterns/andersen/commissions/patterns-andersen/acceptance.md
+index f9ed7bd..08e360c 100644
+--- a/patterns/andersen/commissions/patterns-andersen/acceptance.md
++++ b/patterns/andersen/commissions/patterns-andersen/acceptance.md
+@@ -28,7 +28,7 @@ The commands stand in the front matter. The Casting records each command as it w
+ 
+ **Reading by hand.** A mechanism stands in one file only, and the Pitch contains no step of the telling. None of the excluded tales gives an example, a phrase or a motif to the four files. The Sourcebook still says what was read and what stays open, exactly as the brief does.
+ 
+-**Artistic reading.** Read the four files aloud, each as a text for the theatre in its own right. Does the Play invite more than one kind of listener? Is the Position close to children and to the grown-ups who listen too, without playing Andersen himself? Does the Process move between the ordinary and the extraordinary, the small and the immense? Does the Pitch have its lightness, its cadence and its quiet sting? The voices don't have to match, and no device is required. Is each file written from within, and does the whole prose keep to what its line `voice` says? Quote for each file one passage that embodies its subject, and one that only describes it from outside, if there is one. If a passage only gives instructions, quote it and say why it falls short. A voice may never move a mechanism into another file, and it may never turn a guess into a finding. Read the Sourcebook in its own register too: its prose lets the reader follow the question, the limits of the evidence and the artistic decisions, and it never dresses a guess as a finding. Quote one passage the author wrote, not a quotation from a source. This is a person's artistic judgement and not a count. It stands in the Casting beside the results of the commands.
++**Artistic reading.** Read the four files aloud, each as a text for the theatre in its own right. Does the Play invite more than one kind of listener? Is the Position close to children and to the grown-ups who listen too, without playing Andersen himself? Does the Process move between the ordinary and the extraordinary, the small and the immense? Does the Pitch have its lightness, its cadence and its quiet sting? The voices don't have to match, and no device is required. Is each file written from within, and does the whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Would the Process and the Position still read true if a thing carried them, such as a letter, and not a person? Quote for each file one passage that embodies its subject, and one that only describes it from outside, if there is one. If a passage only gives instructions, quote it and say why it falls short. A voice may never move a mechanism into another file, and it may never turn a guess into a finding. Read the Sourcebook in its own register too: its prose lets the reader follow the question, the limits of the evidence and the artistic decisions, and it never dresses a guess as a finding. Quote one passage the author wrote, not a quotation from a source. This is a person's artistic judgement and not a count. It stands in the Casting beside the results of the commands.
+ 
+ **Old Danish.** If the author has chosen spelling or words of the time, that is not a mistake, and nobody corrects it to today's Danish. If the language check stumbles over it, the Casting names the passage and the reason. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+ 
+diff --git a/patterns/andersen/commissions/patterns-andersen/author-brief.md b/patterns/andersen/commissions/patterns-andersen/author-brief.md
+index 1dd6071..581e327 100644
+--- a/patterns/andersen/commissions/patterns-andersen/author-brief.md
++++ b/patterns/andersen/commissions/patterns-andersen/author-brief.md
+@@ -167,11 +167,11 @@ You work in a session of your own. You have this brief and the Playwright Skill.
+ 
+ It is a way of telling, anchored in what the narrator does and not only in how the narrator sounds. It is not a Persona of Hans Christian Andersen. That one belongs to the Andersen House. It is not the script of one tale either, and it isn't tied to a language. A Play in another language may use it.
+ 
+-What the tales show is attested for the passages that were read. It is no law for all of them. The Pattern takes a few ways of telling from them and offers these to a new Play. That step is a free choice of KHAI PLAYS, and the files say so in plain words.
++What the tales show is attested for the passages that were read. It is no law for all of them. The Pattern takes a few ways of telling from them and offers these to a new Play. That step is a free choice of KHAI PLAYS. The play file says so in Estate and the Sourcebook in Encoding, and the three other files leave it out.
+ 
+ ## The three files beside the play file
+ 
+-**The Position, `narrator`.** It belongs to somebody who turns to children while grown-ups are listening too. Now and then this narrator looks at things from the side of an object or of somebody who doesn't belong. That there are two voices in every tale, that everything is meant ironically, or that the narrator refuses to report plainly is disputed. So the Position claims none of it. The quiet sting has no place here, because it belongs to the Pitch.
++**The Position, `narrator`.** It belongs to whoever turns to children while grown-ups are listening too. That may be a person, or a thing that tells, such as a letter that is read aloud. Now and then this narrator looks at things from the side of an object or of somebody who doesn't belong. That there are two voices in every tale, that everything is meant ironically, or that the narrator refuses to report plainly is disputed. So the Position claims none of it. The quiet sting has no place here, because it belongs to the Pitch.
+ 
+ **The Process, `telling`.** It says how the telling moves. The narrator may step aside from the story with a remark that sounds spoken although it is printed. This remark lives in this file alone. An ordinary thing in the house may become the centre of attention. The telling may also move between large and small, or between near and far. Fast swings of that kind are a guess about the tales and not a finding. No object has to come alive.
+ 
+@@ -215,6 +215,8 @@ The Danish of his day, with its spelling, its words, its turns of phrase and the
+ 
+ Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
+ 
++**The text speaks about the content, not about the file.** In the Process, the Position and the Pitch, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there, both in the voice of the file. Leave it open whether that is a person, a thing or a whole Play. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
++
+ Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link. If you name a work from another language, use its published title in Danish if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
+ 
+ `play.md` has the chapters Estate, Name, Arc, Company, Triggers and Stakes, in this order. It leads the reader to the three other files, and in Estate it leads to the part of the Sourcebook that tells where all this comes from. The others have these chapters, also in this order:

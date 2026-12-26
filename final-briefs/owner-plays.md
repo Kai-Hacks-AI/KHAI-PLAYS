@@ -17,7 +17,7 @@
 ## Included since the last version
 
 1. Every brief asks for a voice for each file, after your reviews of #475 and #476. Scene Shop read all three briefs and passed them. Its small corrections are in.
-2. `Taxonomy` and `Owner` tell what the thing is and who carries it in the world of the Play. The Playwright Skill still asks for the responsible project there, so the briefs say that they count instead.
+2. `Taxonomy` and `Owner` tell what the thing is and who or what carries it in the world of the Play. Not only a Persona can carry a Process: a Piece can too, for example a letter. The Playwright Skill still asks for the responsible project there, so the briefs say that they count instead.
 3. *The Meeting* also waits for your reading of both literary Plays and for one Watching Performance of each (#489). It waits for that step and not for how it turns out.
 
 ## One point to confirm
