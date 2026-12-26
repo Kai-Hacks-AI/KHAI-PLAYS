@@ -1,0 +1,37 @@
+---
+title: "Speaking: carried"
+type: process
+language: en
+voice: plain words under a load; set down, taken up again, and brought there
+owner: patterns/language/play.md
+kind: patterns/language/process/speaking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/speaking.md
+---
+
+## Taxonomy
+
+What has to be said gets said, in plain sentences of the speaker's own. Where the right word is missing, the explanation goes round it and may come out on the other side.
+
+## Owner
+
+KHAI PLAYS owns this width of [Speaking](../speaking.md).
+
+## Initiated by
+
+There is something to arrange: who comes, and when, and who pays. Or something happened, and somebody wants to hear it. Nobody has written the lines for this. The speaker starts anyway.
+
+## Direction
+
+First this, then that, and because of that the other thing. Perhaps: the thing for the bottles, for opening, you turn it, yes, that. So it goes on. A sentence sets out wrong, no, stops, and sets out again, and arrives. What matters comes across, and the reason with it. When it has to go fast, the joke may stay behind, and so may the careful *perhaps*. There was no hand free for them.
+
+## Lever
+
+With a thing in front of you that you can point to, with a subject you know, with somebody who walks at your pace, it goes a long way. Then the talk turns to principles. Or it gets very formal. Or somebody cuts in, angry, and the words get short, and blunter than they were meant.
+
+## Effect
+
+It may get there. The verbs were plain, the words were near enough, a seam shows. Was it understood? If the answer is yes, one can act on it. Whether it was easy can't be heard from here.
