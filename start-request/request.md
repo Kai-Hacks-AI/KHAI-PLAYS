@@ -1,6 +1,6 @@
 # For the Owner: may the tests of Tongues and Language start?
 
-**May the 139 planned model sessions for Tongues and Language start on the conditions below, with 11 more only for technical failures?** The first session waits until all six open points are closed. Language also waits for its own Casting and its own frozen inputs. *We recommend yes.*
+**May the 139 planned model sessions for Tongues and Language start on the conditions below, with 11 more only for technical failures?** The first session waits until all five open points are closed. Language also waits for its own Casting and its own frozen inputs. *We recommend yes.*
 
 You have already approved [the 50 runs and their sessions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8095727135), and [that these two Patterns may be cast and tested once step 1 has opened](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8099483480). You kept the start of the sessions for a separate decision. This is that decision.
 
@@ -18,6 +18,7 @@ You have already approved [the 50 runs and their sessions](https://github.com/Ka
 | Step 1 is complete: the three tools the Patterns need have opened | [#468](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/468), the last of them |
 | The isolation check passed on the test machine. It runs again with every session | [37 pass, 0 fail, 2 skipped on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8099597602) |
 | The fixed messages and questions are written, corrected and checked | [written by Preview Panel](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8099967407), [passed by Scene Shop](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8100145313) |
+| The scene driver passes its tests on the test machine, and all 44 draft packets went through one rehearsal there without a model | [20 of 20 and 44 of 44 on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8100704086) |
 | There is a checklist for run 1 and a layout for the record | [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100442918), [layout](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100055191) |
 
 ## What must be closed first
@@ -27,18 +28,17 @@ You have already approved [the 50 runs and their sessions](https://github.com/Ka
 | 1 | Both Patterns are reread for the way they are written, as [you asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8100611830) | Scene Shop proposes, the Owner decides | the changes are accepted, or it is decided that there are none | |
 | 2 | Tongues is cast, and Language before its own first run | Owner, on the Casting | the Casting is merged | |
 | 3 | The inputs are frozen | Preview Panel, Scene Shop, Tech Table | the hashes for the Pattern that runs next are posted on #438, as described below | |
-| 4 | The scene driver passes its tests on the test machine | Impresario | 20 of 20 on Windows | |
-| 5 | One rehearsal with a stand-in program, without a model, passes there | Impresario | 44 of 44 packets on Windows | |
-| 6 | The two program versions for these sessions are installed there, with updates off | Impresario | Claude Code 2.1.358 and Codex 0.179.0 are shown | |
+| 4 | The rehearsal without a model passes there once more, with the frozen packets | Impresario | 44 of 44 packets on Windows | |
+| 5 | The two program versions for these sessions are installed there, with updates off | Impresario | Claude Code 2.1.358 and Codex 0.179.0 are shown | |
 
-Run 1 is the Tongues Pattern alone and has no scene. It still waits for all six, because nothing should stop the test halfway for a reason that was known before.
+Run 1 is the Tongues Pattern alone and has no scene. It still waits for all five, because nothing should stop the test halfway for a reason that was known before.
 
 ## What freezes, and when
 
 | Inputs | Freezes |
 |---|---|
 | The 44 files with the messages and questions for single sessions and readings | once point 1 is closed. If a level of ability gets another meaning there, the question about it changes too |
-| 35 scene packets for Tongues and Language | after the Castings. They are rebuilt from the cast files, read once by Scene Shop, and their hashes are posted |
+| 35 scene packets for Tongues and Language | after the Castings. Those that carry Pattern files are rebuilt from the cast files, read once by Scene Shop, and their hashes are posted |
 | 5 more Language packets, which also carry Tongues files | after the result for Tongues |
 | Scene driver and isolation check | already fixed |
 
