@@ -1,5 +1,6 @@
 // Acceptance tests for step 1 of item 166, version 2.
 // Usage: OPERA=<patched copy of playmaking/opera> node --test front-matter.test.mjs   (Node 24)
+// Or, against the installed package: PACKAGE=<node_modules/@kaihacksai/khai-plays-opera> node --test front-matter.test.mjs
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,8 +8,10 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 
-const opera = process.env.OPERA;
-if (!opera) throw new Error('set OPERA to the patched copy of playmaking/opera');
+const { OPERA: opera, PACKAGE: installed } = process.env;
+if (!opera === !installed) throw new Error('set OPERA to the patched copy of playmaking/opera, or PACKAGE to the installed Opera Package');
+const indexTool = opera ? join(opera, 'skills/khai-dramaturg/scripts/build-lore-index.ts') : join(installed, 'skills/khai-dramaturg/scripts/build-lore-index.js');
+const langTool = opera ? join(opera, 'shared/lang-check/lang-check.mjs') : join(installed, 'tools/lang-check/lang-check.mjs');
 const made = [];
 after(() => made.forEach(path => rmSync(path, { recursive: true, force: true })));
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' }).trim();
@@ -27,14 +30,14 @@ function newRepo(files) {
   return { repo, sha: commit(repo, files) };
 }
 function index(repo, sha, ...scope) {
-  const run = spawnSync(process.execPath, [join(opera, 'skills/khai-dramaturg/scripts/build-lore-index.ts'), '--repo', repo, '--revision', sha,
+  const run = spawnSync(process.execPath, [indexTool, '--repo', repo, '--revision', sha,
     ...scope.flatMap(path => ['--scope', path])], { encoding: 'utf8' });
   assert.notEqual(run.status, 2, run.stderr);
   const result = JSON.parse(run.stdout);
   return { ...result, status: run.status, codes: result.diagnostics.map(item => item.code).sort(), output: run.stdout };
 }
 function lang(cwd, ...args) {
-  const run = spawnSync(process.execPath, [join(opera, 'shared/lang-check/lang-check.mjs'), ...args], { cwd, encoding: 'utf8' });
+  const run = spawnSync(process.execPath, [langTool, ...args], { cwd, encoding: 'utf8' });
   const files = run.stdout ? JSON.parse(run.stdout).files : [];
   return { status: run.status, stderr: run.stderr, output: run.stdout, files,
     codes: files.flatMap(file => file.findings.map(item => item.code)) };
