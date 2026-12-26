@@ -105,7 +105,7 @@ Put a link on words that the sentence needs anyway. If you take the link away, t
 
 If you name a work from another language, use its published title in German if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
 
-Everything technical goes into the front matter. The front matter of this brief shows how it looks for your file, under `persona_front_matter`. The path to a width there only shows the form, so replace it with the widths you really use, or drop the line. The files you may use are listed under `may_use`, and all paths start at the root of the repository.
+The front matter of this brief shows how to write yours. Choose only the widths that fit the evidence, or omit them. Use only the files named in the front matter.
 
 ## What you hand in
 
