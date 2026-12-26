@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkText, parseTag, loadRegistry, main } from '../lang-check.mjs';
@@ -1516,6 +1516,27 @@ describe('CLI reports, inheritance and exemptions', () => {
       const faultyJson = JSON.parse(rFaulty.stdout);
       assert.equal(faultyJson.files?.length, 1);
       assert.equal(faultyJson.files[0].detection, 'FAIL');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('step 1 v2 front-matter uses, source, sources, and --root', () => {
+  test('flags invalid uses path and Origin body conflict alongside front-matter sources', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lang-check-v2-'));
+    try {
+      mkdirSync(join(dir, 'plays', 'rain'), { recursive: true });
+      const playPath = join(dir, 'plays', 'rain', 'play.md');
+      const sbPath = join(dir, 'plays', 'rain', 'sourcebook.md');
+      writeFileSync(sbPath, '---\nlore: 1\nlanguage: en\nsources:\n  - section: work\n    language: de\n    edition: "Göttingen, 1843"\n---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nLanguage: da; Edition: Copenhagen, 1835.\n\n## Restrictions\n\nNone.\n\n## Encoding\n\nNote.\n');
+      writeFileSync(playPath, `---\ntitle: Rain\ntype: play\ndescription: Fixture play.\nlanguage: en\nsource: plays/rain/sourcebook.md#origin\nuses:\n  required:\n    - plays/rain/note.txt\n---\n\n## Estate\n\n${EN}\n\n## Name\n\nRain\n\n## Arc\n\n${EN}\n\n## Company\n\n${EN}\n\n## Triggers\n\n${EN}\n\n## Stakes\n\n${EN}\n`);
+
+      const r = run('--root', dir, playPath);
+      assert.equal(r.code, 1);
+      const msgs = r.json.files[0].findings.map((f) => `${f.code}: ${f.message}`);
+      assert.ok(msgs.some((m) => /USES_UNRESOLVED.*invalid uses path/.test(m)), msgs.join('\n'));
+      assert.ok(msgs.some((m) => /ESTATE_SOURCE_UNDECLARED.*disagree with front-matter sources/.test(m)), msgs.join('\n'));
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
