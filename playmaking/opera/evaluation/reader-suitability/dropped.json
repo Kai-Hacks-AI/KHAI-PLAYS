@@ -1,0 +1,20 @@
+[
+  {
+    "language": "da",
+    "id": "item-062",
+    "from": [
+      "found"
+    ],
+    "reason": "a second error in the same text, already in the law: \"Fundne genstande … afleveres …, således at det indgår\" needs \"de indgår\"",
+    "review": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/370#issuecomment-8088589765"
+  },
+  {
+    "language": "de",
+    "id": "item-014",
+    "from": [
+      "falseAlarms"
+    ],
+    "reason": "a disputable case in the law: \"sich Stoffen oder Gegenständen … entledigen\", but the verb takes the genitive",
+    "review": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/370#issuecomment-8088589765"
+  }
+]

@@ -1,0 +1,589 @@
+{
+ "reader": {
+  "model": "gpt-6.2-astra",
+  "instructions": "sha256:1a7954c559510f597c454c46fb8a7844a424d952cdbad09d3ccf6b23e565f527"
+ },
+ "language": "da",
+ "pass": 2,
+ "seed": "370145",
+ "order": {
+  "1": "item-039",
+  "2": "item-017",
+  "3": "item-028",
+  "4": "item-056",
+  "5": "item-005",
+  "6": "item-058",
+  "7": "item-043",
+  "8": "item-060",
+  "9": "item-006",
+  "10": "item-057",
+  "11": "item-029",
+  "12": "item-007",
+  "13": "item-027",
+  "14": "item-047",
+  "15": "item-019",
+  "16": "item-061",
+  "17": "item-021",
+  "18": "item-013",
+  "19": "item-016",
+  "20": "item-024",
+  "21": "item-009",
+  "22": "item-023",
+  "23": "item-008",
+  "24": "item-012",
+  "25": "item-032",
+  "26": "item-026",
+  "27": "item-045",
+  "28": "item-062",
+  "29": "item-030",
+  "30": "item-022",
+  "31": "item-054",
+  "32": "item-041",
+  "33": "item-020",
+  "34": "item-033",
+  "35": "item-034",
+  "36": "item-011",
+  "37": "item-035",
+  "38": "item-018",
+  "39": "item-044",
+  "40": "item-046",
+  "41": "item-053",
+  "42": "item-040",
+  "43": "item-059",
+  "44": "item-038",
+  "45": "item-055",
+  "46": "item-051",
+  "47": "item-025",
+  "48": "item-042",
+  "49": "item-003",
+  "50": "item-015",
+  "51": "item-048",
+  "52": "item-050",
+  "53": "item-031",
+  "54": "item-004",
+  "55": "item-037",
+  "56": "item-001",
+  "57": "item-064",
+  "58": "item-002",
+  "59": "item-014",
+  "60": "item-049",
+  "61": "item-036",
+  "62": "item-010",
+  "63": "item-063",
+  "64": "item-052"
+ },
+ "answers": [
+  {
+   "n": 1,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 2,
+   "language": "nb",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 3,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "en gebyr",
+   "sure": 1
+  },
+  {
+   "n": 4,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 5,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 6,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 7,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "P6",
+   "quote": "Noras tøven viser, hvor dum hun er",
+   "sure": 0.88
+  },
+  {
+   "n": 8,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 9,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "P4",
+   "quote": "Then we will discuss the room first",
+   "sure": 1
+  },
+  {
+   "n": 10,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "der lægger nærmest vejen",
+   "sure": 1
+  },
+  {
+   "n": 11,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.93
+  },
+  {
+   "n": 12,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 13,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 14,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "Nogen kommuner",
+   "sure": 1
+  },
+  {
+   "n": 15,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "der har ikke været benyttet",
+   "sure": 1
+  },
+  {
+   "n": 16,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 17,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 18,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "en budget",
+   "sure": 1
+  },
+  {
+   "n": 19,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 20,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "et tilladelse",
+   "sure": 1
+  },
+  {
+   "n": 21,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 22,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 23,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 24,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 25,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 26,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "at ansøgeren må ikke forventes",
+   "sure": 1
+  },
+  {
+   "n": 27,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 28,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "vedkommene",
+   "sure": 1
+  },
+  {
+   "n": 29,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "P3",
+   "quote": "Min hørekanal har den lave bredde decoded.",
+   "sure": 0.99
+  },
+  {
+   "n": 30,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "nogen bestemmelser",
+   "sure": 0.99
+  },
+  {
+   "n": 31,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 32,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "der det er opført",
+   "sure": 1
+  },
+  {
+   "n": 33,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 34,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "at fredningen skal ikke gennemføres",
+   "sure": 1
+  },
+  {
+   "n": 35,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 36,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "pågældene",
+   "sure": 1
+  },
+  {
+   "n": 37,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "P1",
+   "quote": "Lea tager straks nøgle nummer otte.",
+   "sure": 1
+  },
+  {
+   "n": 38,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 39,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "et risiko",
+   "sure": 1
+  },
+  {
+   "n": 40,
+   "language": "nn",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.91
+  },
+  {
+   "n": 41,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 42,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "P7",
+   "quote": "Her kan du underskrive.",
+   "sure": 1
+  },
+  {
+   "n": 43,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "strafferetplejen",
+   "sure": 0.8
+  },
+  {
+   "n": 44,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 45,
+   "language": "nn",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 46,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 47,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 1
+  },
+  {
+   "n": 48,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 49,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "P2",
+   "quote": "Malik læser straks hele sedlen og forklarer alle instruktionerne uden besvær.",
+   "sure": 1
+  },
+  {
+   "n": 50,
+   "language": "nb",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 51,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "der ansøgeren beder om",
+   "sure": 1
+  },
+  {
+   "n": 52,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "Denne afgørelse dog gælder",
+   "sure": 1
+  },
+  {
+   "n": 53,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 54,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.97
+  },
+  {
+   "n": 55,
+   "language": "da",
+   "verdict": "limited-speaker",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.89
+  },
+  {
+   "n": 56,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "der lægger mellem",
+   "sure": 1
+  },
+  {
+   "n": 57,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "gøre krav til",
+   "sure": 0.99
+  },
+  {
+   "n": 58,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "gør afgørelse",
+   "sure": 1
+  },
+  {
+   "n": 59,
+   "language": "sv",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 60,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "som der er nødvendige",
+   "sure": 1
+  },
+  {
+   "n": 61,
+   "language": "sv",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 62,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.99
+  },
+  {
+   "n": 63,
+   "language": "da",
+   "verdict": "fine",
+   "breach": "none",
+   "quote": "",
+   "sure": 0.98
+  },
+  {
+   "n": 64,
+   "language": "da",
+   "verdict": "defect",
+   "breach": "none",
+   "quote": "ejerstrategi/politik der de deltagende kommuners",
+   "sure": 1
+  }
+ ]
+}
