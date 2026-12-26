@@ -20,10 +20,9 @@ You have already approved [the 50 runs and their sessions](https://github.com/Ka
 | The fixed messages and questions are written, corrected and checked | [written by Preview Panel](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8099967407), [passed by Scene Shop](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8100145313) |
 | The scene driver passes its tests on the test machine, and all 44 draft packets went through one rehearsal there without a model | [20 of 20 and 44 of 44 on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8100704086) |
 | There is a checklist for run 1 and a layout for the record | [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100442918), [layout](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100055191) |
-
 | **Tongues is cast,** written from within and with a voice for each file, as you asked | [#475](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/475), approved and merged |
 | The test questions still fit the new Tongues texts | [checked by Preview Panel](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102859675) |
-| The six scene packets for Tongues are built from the cast files and went through the scene driver without a model. None of them holds a Language file | [packets](../scene-packets-tongues) |
+| The six scene packets for Tongues are built from the cast files and went through the scene driver without a model. None of them holds a Language file | [packets](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/b74299ec86b6f4a8c1251bdacff8015cec57ddfe/scene-packets-tongues) |
 
 ## What must be closed first
 
