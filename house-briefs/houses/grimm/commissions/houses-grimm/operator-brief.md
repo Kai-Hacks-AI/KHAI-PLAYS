@@ -25,7 +25,7 @@ sourcebook_front_matter:
     - section: "jacob-grimm--deutsche-biographie"
       id: "url:https://www.deutsche-biographie.de/sfz27875.html"
       language: de
-      edition: "undated online institutional biography"
+      edition: "Deutsche Biographie, Grimm, Jakob, undated online person record"
     - section: "jacob-grimm--lemo"
       id: "url:https://www.dhm.de/lemo/biografie/jacob-grimm"
       language: de
@@ -33,7 +33,7 @@ sourcebook_front_matter:
     - section: "wilhelm-grimm--deutsche-biographie"
       id: "url:https://www.deutsche-biographie.de/gnd118542265.html"
       language: de
-      edition: "undated online institutional biography"
+      edition: "Deutsche Biographie, Grimm, Wilhelm, undated online person record"
     - section: "lippische-landesbibliothek--grimm-exhibition"
       id: "url:https://www.llb-detmold.de/aus-unserer-arbeit/ausstellungen/a-2011-2020/a-2012-2-grimms-maerchen/grimms/"
       language: de
@@ -90,10 +90,10 @@ sourcebook_front_matter:
       id: "url:https://digital.ub.uni-paderborn.de/ihd/content/structure/6595629"
       language: de
       edition: "Hans Gürtler collected, Albert Leitzmann ed., Jena, Frommann, 1923"
-    - section: "bernhard-lauer--scholarly-household-study"
+    - section: "bernhard-lauer--authentische-orte-und-rekonstruierte-erinnerungsstätten-am-beispiel-der-brüder-grimm"
       id: "doi:10.1515/9783839403143-012"
       language: de
-      edition: "undated in current register, DOI-linked chapter, PDF p.12"
+      edition: "Atelier und Dichterzimmer in neuen Medienwelten, Bielefeld, transcript Verlag, 2005 print; DOI-linked 2015 digital chapter, pp. 165–186; p. 178 (chapter PDF p. 14)"
   publications:
     - id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
       title: "Kinder und Hausmärchen, Zweiter Band"
@@ -262,7 +262,7 @@ Scene Shop consulted the title, the catalogue and a text taken from a scan. Wilh
 
 ### The Grimm Tales in 19th Century Denmark
 
-Scene Shop consulted this scholarly discussion of how the old ballads were rendered and of the correspondence. Its evidence has limits, so neither fluent Danish nor a lack of spoken Danish may be inferred from it. No story and no sample text was taken from it.
+Scene Shop consulted this scholarly discussion of how the old ballads were rendered and of the correspondence. The accessible witness was the author manuscript, not the printed article pages. Its evidence has limits, so neither fluent Danish nor a lack of spoken Danish may be inferred from it. No story and no sample text was taken from it.
 
 ### H. C. Andersens Brevveksling med Jonas Collin den Ældre og andre Medlemmer af det Collinske Hus, I
 
@@ -280,9 +280,9 @@ Scene Shop checked the letter pages printed in 1927 by eye, not the original aut
 
 Scene Shop checked single edited letter pages by eye. They are Jacob's letter to Reyscher of 23 November 1845 (no. 3, p. 120) and Wilhelm's letters to Smidt of 16 February 1838 (pp. 239–240) and to Freytag of 1 November 1843 (pp. 209–210). No autograph was consulted, and nothing is inferred about what either brother intended in later events.
 
-### Bernhard Lauer — scholarly household study
+### Bernhard Lauer — Authentische Orte und rekonstruierte Erinnerungsstätten am Beispiel der Brüder Grimm
 
-Scene Shop consulted the scholarly text on page 12 of the PDF. That the brothers lived together at Lennéstraße 8 from 1841 to 1846 only confirms the context. The exact room, private conditions and behavior cannot be deduced from it. The formal title and the year of the publication are not verified.
+Scene Shop consulted the indexed chapter text, including the caption on printed page 178 (chapter PDF page 14). That the brothers lived together at Lennéstraße 8 from 1841 to 1846 only confirms the context. The exact room, private conditions and behavior cannot be deduced from it.
 
 ## Restrictions
 

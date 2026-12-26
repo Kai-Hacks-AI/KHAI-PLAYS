@@ -123,46 +123,46 @@ sources:
     edition: "Første Hefte. Kjøbenhavn, Forlagt af Universitets-Boghandler C. A. Reitzel, Trykt hos Bianco Luno & Schneider, 1835, s. 42–44"
   - section: "skolereformerne-1814"
     language: da
-    edition: "undated, faglig netoversigt"
+    edition: "Danmarkshistorien, Birgit Løgstrup, Skole og undervisning efter 1814, undated netartikel"
   - section: "det-første-teaterhus-på-kongens-nytorv"
     language: da
-    edition: "undated, institutionshistorier"
+    edition: "Det Kongelige Teater, Teatrets historie, undated netudgave, Det første teaterhus"
   - section: "skuespillet-i-guldalderen"
     language: da
-    edition: "undated, institutionshistorier"
+    edition: "Det Kongelige Teater, Skuespillets historie, undated netudgave, Guldalderen"
   - section: "den-polytekniske-læreanstalts-indvielse-1829"
     language: da
-    edition: "undated, universitetshistorie, tekst"
+    edition: "DTU, Indvielsen 1829, undated universitetshistorisk netartikel"
   - section: "den-polytekniske-læreanstalts-navn"
     language: da
-    edition: "undated, universitetshistorie, tekst"
+    edition: "DTU, Navn og logo, undated universitetshistorisk netartikel"
   - section: "dampskibene-over-storebælt-og-til-aarhus"
     language: da
-    edition: "undated, netudgave, historisk fremstilling"
+    edition: "Gyldendal og Politikens Danmarkshistorie, Landet bindes sammen, undated netudgave"
   - section: "de-rådgivende-stænderforsamlinger-18341848"
     language: da
-    edition: "undated, faglig netoversigt"
+    edition: "Danmarkshistorien, De rådgivende stænderforsamlinger, 1834–1848, undated netartikel"
   - section: "stænderforsamlingen-i-viborg"
     language: da
-    edition: "undated, museumsbeskrivelse"
+    edition: "Viborg Museum, Stænderforsamling, undated netartikel"
   - section: "rigsarkivets-vejledning-om-stænderforsamlingerne"
     language: da
-    edition: "undated, indekseret vejledning; ikke forhandlingsprotokoller"
+    edition: "Rigsarkivet og hjælpemidlerne til dets benyttelse, I: Indtil 1848, 1. bind, Rigsarkivet 1983, PDF s. 163"
   - section: "københavns-første-valgte-borgerrepræsentation-1840"
     language: da
-    edition: "undated, kommunal tilbageblikspublikation, ikke protokol fra 1840"
+    edition: "København 1840–1940. Det københavnske bysamfund og kommunens økonomi, Axel Holm og Kjeld Johansen, Københavns Borgerrepræsentation, København 1941, forord PDF s. 3"
   - section: "tivolis-åbning-1843"
     language: en
-    edition: "undated, institutionshistorie"
+    edition: "Tivoli, The history of Tivoli Gardens, undated engelsksproget netudgave"
   - section: "jernbanen-fra-altona-til-kiel-1844"
     language: da
-    edition: "undated, udateret museumsoversigt"
+    edition: "Danmarks Jernbanemuseum, Historien om DSB, undated netoversigt"
   - section: "folketællingen-i-københavn-1845"
     language: da
-    edition: "undated, arkivregistratur, ikke de enkelte tællingsblade"
+    edition: "Rigsarkivet, Folketælling 1845, København, registratur 16439444, undated netregistratur"
   - section: "gadebelysningen-i-københavn-før-bygassen"
     language: da
-    edition: "undated, forsyningshistorie, tekst"
+    edition: "HOFOR, Historien om bygas, undated netartikel"
 ```
 
 You write `Line of Work` before them and `Encoding` after them. The operator adds the publication metadata.
@@ -216,7 +216,7 @@ Første bind af *Rigsarkivet og hjælpemidlerne til dets benyttelse* støtter op
 
 ### Københavns første valgte Borgerrepræsentation, 1840
 
-Det er belagt, at en anordning af 1. januar 1840 blev grundlaget for en valgt kommunal repræsentation i København, og at Borgerrepræsentationen holdt sit første møde den 23. april 1840. Det står i forordet til *Københavns kommune 1840–1940* på PDF-side 3. Kun den søgbare tekst er læst. Bogen ser tilbage og er ikke en protokol fra 1840. Beføjelser, valgbarhed, forretningsgang og øvrige møder er uafklarede.
+Det er belagt, at en anordning af 1. januar 1840 blev grundlaget for en valgt kommunal repræsentation i København, og at Borgerrepræsentationen holdt sit første møde den 23. april 1840. Det står i forordet til *København 1840–1940* på PDF-side 3. Titelbladet og forordet er begge kontrolleret i billedet. Bogen ser tilbage og er ikke en protokol fra 1840. Beføjelser, valgbarhed, forretningsgang og øvrige møder er uafklarede.
 
 ### Tivolis åbning, 1843
 

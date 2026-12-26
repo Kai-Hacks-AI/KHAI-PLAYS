@@ -36,7 +36,7 @@ sources:
   - section: "His life and work"
     read:
       - language: de
-        edition: "Deutsche Biographie, Jacob Grimm, undated online biography"
+        edition: "Deutsche Biographie, Grimm, Jakob, undated online person record"
       - language: de
         edition: "Deutsches Historisches Museum, LeMO, Jacob Grimm, undated online biography"
       - language: de
@@ -64,9 +64,9 @@ sources:
       - language: de
         edition: "Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II, ed. Albert Leitzmann, Jena, Frommann, 1927, no.171 p.646, 23 July 1835"
       - language: de
-        edition: "the same edition, no.210 p.718, 5 February 1841"
+        edition: "Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II, ed. Albert Leitzmann, Jena, Frommann, 1927, no.210 p.718, 5 February 1841"
       - language: de
-        edition: "the same edition, p.722, before no.213, 13 March 1841"
+        edition: "Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II, ed. Albert Leitzmann, Jena, Frommann, 1927, p.722, before no.213, 13 March 1841"
       - language: de
         edition: "Briefe der Brüder Grimm, collected by Hans Gürtler, ed. Albert Leitzmann, Jena, Frommann, 1923, no.3 p.120, 23 November 1845"
 ---

@@ -36,7 +36,7 @@ sources:
   - section: "His life and work"
     read:
       - language: de
-        edition: "Deutsche Biographie, Wilhelm Grimm, undated online biography"
+        edition: "Deutsche Biographie, Grimm, Wilhelm, undated online person record"
       - language: de
         edition: "Staatsbibliothek zu Berlin, Grimm exhibition, Berlin section, undated"
       - language: de

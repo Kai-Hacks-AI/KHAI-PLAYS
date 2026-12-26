@@ -231,7 +231,7 @@ Scene Shop hat Titel und Katalog sowie einen Text gelesen, der auf dem Scan beru
 
 ### Hans Christian Andersen / Lina von Eisendecher. Briefwechsel
 
-Belegt ist ein deutscher Brief Andersens vom 28. November 1845. Scene Shop hat ihn in der Edition gelesen. Weitere Briefe aus der Zeit vor dem Stichtag stehen im Quellenregister. Autographe wurden nicht eingesehen. Daraus lässt sich ein zweckgerichteter schriftlicher Austausch erschließen. Welche Sprache am Abend gebraucht wurde, ist damit nicht nachgewiesen.
+Belegt ist ein deutscher Brief Andersens vom 28. November 1845. Scene Shop hat ihn als edierten digitalen Brief gelesen, der zur Druckausgabe von 2003 gehört. Die gedruckte Seite ist nicht geprüft. Weitere Briefe aus der Zeit vor dem Stichtag stehen im Quellenregister. Autographe wurden nicht eingesehen. Daraus lässt sich ein zweckgerichteter schriftlicher Austausch erschließen. Welche Sprache am Abend gebraucht wurde, ist damit nicht nachgewiesen.
 
 ### Brief an Robert Schumann, 29.7.1844
 
@@ -389,7 +389,7 @@ sources:
   - section: "h-c-andersens-brevveksling-med-edvard-og-henriette-collin-v-kommentar"
     id: "url:https://tekstnet.dk/facs/andersen-hc_breve-collin_5/andersen-hc_breve-collin_5.pdf"
     language: da
-    edition: "Kommentar von H. Topsøe-Jensen, C. Behrend und H. Topsøe-Jensen (Hrsg.), København: Levin & Munksgaard, 1936, S.133/PDF141, zu Brief 159"
+    edition: "Kommentar zu H. C. Andersens Brevveksling med Edvard og Henriette Collin, V, von H. Topsøe-Jensen, C. Behrend und H. Topsøe-Jensen (Hrsg.), København: Levin & Munksgaard, 1936, S.133/PDF141, Brief 159, II 44,30"
   - section: "om-oldnordiske-egennavne-i-en-i-reichenau-skreven-necrolog-fra-det-9de-og-10de-aarhundrede"
     id: "url:https://upload.wikimedia.org/wikipedia/commons/8/86/Antiquarisk_tidsskrift_%28IA_gri_33125013379710%29.pdf"
     language: da
@@ -401,11 +401,11 @@ sources:
   - section: "hans-christian-andersen--lina-von-eisendecher-briefwechsel"
     id: "url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=11007"
     language: de
-    edition: "Paul Raabe und Erik Dal (Hrsg.), Göttingen: Wallstein, 2003; SDU16994, 28.11.1845"
+    edition: "Hans Christian Andersen / Lina von Eisendecher. Briefwechsel, Paul Raabe und Erik Dal (Hrsg.), Göttingen: Wallstein, 2003; SDU16994, 28.11.1845, edierter digitaler Brief; gedruckte Seitenzahl nicht geprüft"
   - section: "brief-an-robert-schumann-2971844"
     id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3319"
     language: de
-    edition: "undated SDU edierter Brief 3319, ausgewählte deutsche Passage; der Katalog verzeichnet da und de"
+    edition: "SDU Brevbase, bearbeiteter Brief 3319, 29.7.1844, undated digitale Ausgabe"
   - section: "h-c-andersens-album"
     id: "url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=4660"
     language: de
@@ -437,7 +437,7 @@ sources:
   - section: "abhandlungen-der-königlichen-akademie-der-wissenschaften-zu-berlin-aus-dem-jahre-1883"
     id: "url:https://upload.wikimedia.org/wikipedia/commons/e/ed/Abhandlungen_der_K%C3%B6niglichen_Akademie_der_Wissenschaften_zu_Berlin._Aus_dem_Jahre_1883._%28IA_abhandlungenderk1883deut%29.pdf"
     language: de
-    edition: "Band für 1883, PDF S.43; tatsächliches Erscheinungsjahr der Ausgabe undated"
+    edition: "Abhandlungen der Königlichen Akademie der Wissenschaften zu Berlin. Aus dem Jahre 1883, Berlin, Verlag der Königlichen Akademie der Wissenschaften, 1884, PDF S.43"
   - section: "udsigt-fra-mit-vindue-i-kjøbenhavn"
     id: "url:https://museumodense.dk/udgivelser/udsigt-fra-mit-vindue-i-kjoebenhavn/"
     language: da

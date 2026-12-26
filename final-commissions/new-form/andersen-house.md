@@ -292,11 +292,11 @@ sources:
   - section: "h-c-andersen--lex-biography"
     id: "url:https://lex.dk/H.C._Andersen"
     language: da
-    edition: "undated online biographical reference"
+    edition: "Lex, H. C. Andersen, undated online biographical entry"
   - section: "h-c-andersen-institute--biography"
     id: "url:https://hans-christian-andersen.dk/da/biografi/"
     language: da
-    edition: "undated online biographical reference"
+    edition: "H. C. Andersen Institute, Biografi, undated online entry"
   - section: "eventyr-fortalte-for-børn-første-hefte--title-leaf"
     id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16"
     language: da
@@ -312,7 +312,7 @@ sources:
   - section: "hans-christian-andersen--lina-von-eisendecher-briefwechsel"
     id: "url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=11007"
     language: de
-    edition: "Paul Raabe and Erik Dal ed., Göttingen, Wallstein 2003, correspondence pp.43–289, SDU16941 (5 Mar), 16952 (12 May), 16989 (19 Oct), 16994 (28 Nov 1845)"
+    edition: "Hans Christian Andersen / Lina von Eisendecher. Briefwechsel, ed. Paul Raabe and Erik Dal, Göttingen, Wallstein 2003; SDU edited digital witnesses 16941, 16952, 16989, 16994 (1845); printed page locators unverified"
   - section: "letter-to-heinrich-zeise-3-november-1845"
     id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3830"
     language: da

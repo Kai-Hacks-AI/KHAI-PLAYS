@@ -36,9 +36,9 @@ sources:
   - section: "His life and work"
     read:
       - language: da
-        edition: "Lex, H. C. Andersen, undated online reference"
+        edition: "Lex, H. C. Andersen, undated online biographical entry"
       - language: da
-        edition: "H. C. Andersen Institute, biography, undated online reference"
+        edition: "H. C. Andersen Institute, Biografi, undated online entry"
       - language: da
         edition: "Eventyr, fortalte for Børn, Første Hefte, Kjøbenhavn, C.A. Reitzel, 1835, title leaf only"
   - section: "Telling and reading aloud in German"
@@ -52,7 +52,7 @@ sources:
       - language: de
         edition: "Hans Christian Andersen / Lina von Eisendecher. Briefwechsel, ed. Paul Raabe and Erik Dal, Göttingen, Wallstein, 2003, SDU 16941, 16952, 16989, 16994, 5 March to 28 November 1845; SDU edited digital witnesses linked to this edition, printed page locators not verified"
       - language: da
-        edition: "Letter to Heinrich Zeise, 3 November 1845, SDU 3830"
+        edition: "undated SDU edited digital witness, letter to Heinrich Zeise, 3 November 1845, SDU 3830"
   - section: "His meetings with the Grimms"
     read:
       - language: da
@@ -64,11 +64,11 @@ sources:
   - section: "Four passages in his own words"
     read:
       - language: da
-        edition: "Letter to Edvard Collin, 2 July 1844, no.140, SDU 3288"
+        edition: "undated SDU edited digital witness, letter to Edvard Collin, 2 July 1844, no.140, SDU 3288"
       - language: da
         edition: "H. C. Andersens Dagbøger III, 1974, p.7 (PDF p.30), 14 November 1845"
       - language: da
-        edition: "Letter to H. C. Ørsted, 12 December 1845, SDU 3880"
+        edition: "undated SDU edited digital witness, letter to H. C. Ørsted, 12 December 1845, SDU 3880"
       - language: da
         edition: "H. C. Andersens Brevveksling med Jonas Collin den Ældre og andre Medlemmer af det Collinske Hus, I, 1945, no.149 p.276, 22 December 1845, SDU 3892"
 ---

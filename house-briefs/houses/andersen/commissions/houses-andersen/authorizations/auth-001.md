@@ -24,7 +24,7 @@ sessions:
     minutes: 120
     inputs:
       - path: houses/andersen/commissions/houses-andersen/author-brief-andersen.md
-        sha256: 629b484940a68506041d5774bbf9666637e2e75005fb357b4abfd2d979a556f1
+        sha256: 4f33fb3adad285cbbd23ca6a7035377f221fe890e08f7f8a80e45c77abfb6885
       - path: patterns/tongues/position/de.md
         sha256: null
       - path: patterns/tongues/position/da.md
