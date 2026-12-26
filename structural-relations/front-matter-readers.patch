@@ -309,7 +309,7 @@ index 606efbf..64ffa02 100644
      // Calibration aid only: per-window engine scores go to stderr, never stdout.
      if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
 diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
-index 6930256..30f3c05 100644
+index 6930256..358b39e 100644
 --- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 +++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 @@ -2,7 +2,7 @@ import { posix } from 'node:path';
@@ -435,7 +435,7 @@ index 6930256..30f3c05 100644
    const citations = new Map<string, Citation[]>();
    const researchers: (Declaration & { key: string; name: string })[] = [];
    const unresolvedSnapshots = new Set<string>();
-@@ -225,11 +298,47 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -225,11 +298,49 @@ export function buildIndex(snapshots: Snapshot[]) {
    }
  
    const root = snapshots.find(snapshot => !snapshot.name);
@@ -464,7 +464,9 @@ index 6930256..30f3c05 100644
 +      message: `The front matter counts, and the body says something else: ${difference}.` });
 +    if (doc.owners.length) attempt(address, 'owner', () => {
 +      const unit = unitOf(doc);
-+      if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
++      if (/(?:^|\/)(?:play|house)\.md$/.test(doc.path)) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
++        message: 'A Play or a House owns itself and names no owner.' });
++      else if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
 +        message: `This file lies in the unit of ${unit ?? 'nobody'}.` });
 +    });
 +    for (const name of doc.declaredLenders) {
@@ -484,7 +486,7 @@ index 6930256..30f3c05 100644
          if (/^[a-z][a-z0-9+.-]*:|^#/i.test(url)) continue;
          const rawTarget = url.split('#')[0];
          if (!rawTarget || rawTarget.startsWith('/') || rawTarget.includes('?')) continue;
-@@ -251,7 +360,8 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -251,7 +362,8 @@ export function buildIndex(snapshots: Snapshot[]) {
              location: address,
              field: 'Lender',
              target: path,
@@ -494,7 +496,7 @@ index 6930256..30f3c05 100644
            });
            continue;
          }
-@@ -289,9 +399,22 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -289,9 +401,22 @@ export function buildIndex(snapshots: Snapshot[]) {
          }
        }
      }
@@ -518,7 +520,7 @@ index 6930256..30f3c05 100644
        const from = 'authored:' + address + (use.section ? '#' + use.section : '');
        const to = nodeFor(target, 'authored');
        if (!target.blocked && !nodes.has(to)) missing(use.location, 'Uses', target.address);
-@@ -304,6 +427,11 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -304,6 +429,11 @@ export function buildIndex(snapshots: Snapshot[]) {
        }
        kinds.add(kind);
        declaredUses.set(selection, kinds);
@@ -530,7 +532,7 @@ index 6930256..30f3c05 100644
        edge(from, to, kind, use.location);
        if (!use.section) {
          for (const heading of doc.headings) edge(from + '#' + heading.fragment, to, kind, use.location);
-@@ -324,7 +452,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -324,7 +454,7 @@ export function buildIndex(snapshots: Snapshot[]) {
        if (!yaml) throw new Error('expected YAML frontmatter');
        if (yaml.errors.length) throw new Error(yaml.errors[0].message);
        const metadata = record(yaml.toJS({ maxAliasCount: 0 }));
@@ -539,7 +541,7 @@ index 6930256..30f3c05 100644
        if (metadata.lore !== 1) throw new Error('expected lore: 1');
        if ('language' in metadata) requiredText(metadata.language);
        let prior = -1;
-@@ -388,6 +516,15 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -388,6 +518,15 @@ export function buildIndex(snapshots: Snapshot[]) {
            throw new Error(`missing #${slug} under ${chapter}`);
          }
        }
@@ -555,7 +557,7 @@ index 6930256..30f3c05 100644
        entries('claims', (entry, field) => {
          fields(entry, ['id', 'evidence', 'depends_on']);
          const slug = localSlug(entry.id);
-@@ -429,6 +566,18 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -429,6 +568,18 @@ export function buildIndex(snapshots: Snapshot[]) {
      });
    }
  
@@ -574,7 +576,7 @@ index 6930256..30f3c05 100644
    const ambiguous = new Set<string>();
    for (const [key, group] of citations) {
      if (group.length > 1 && (key.startsWith('bib:') ||
-@@ -466,6 +615,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -466,6 +617,7 @@ export function buildIndex(snapshots: Snapshot[]) {
      documents: ordered(documents.keys(), address => address),
      nodes: ordered(nodes, node => node),
      edges: unique(edges),

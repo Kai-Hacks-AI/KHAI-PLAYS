@@ -91,7 +91,7 @@ const differing = {
   'one line more in the body': play(useAnna, '- Uses (required) [Anna](anna.md).\n- Uses (required) [Bo](bo.md).'),
   'one entry more in the front matter': play(`${useAnna}\n    - plays/rain/bo.md`, '- Uses (required) [Anna](anna.md).'),
   'other section': play('\nuses:\n  sections:\n    estate:\n      required:\n        - plays/rain/anna.md', '- Uses (required) [Anna](anna.md).'),
-  'only owner in the front matter': play('\nowner: plays/rain/play.md', '- Uses (required) [Anna](anna.md).'),
+  'no uses in the front matter': play('\nsource: original', '- Uses (required) [Anna](anna.md).', ''),
 };
 for (const [name, text] of Object.entries(differing)) test(`B3 the forms disagree (${name}): exit 1, and only the front matter builds the graph`, () => {
   const files = { ...good, 'plays/rain/bo.md': anna('\nowner: plays/rain/play.md') };
@@ -145,6 +145,10 @@ test('C5 an owner that is not the unit of the file fails', () => {
   const { repo, sha } = newRepo({ ...good, 'plays/sun/play.md': play(), 'plays/rain/anna.md': anna('\nowner: plays/sun/play.md') });
   assert.deepEqual(index(repo, sha, 'plays').codes, ['owner-mismatch']);
 });
+test('C5b a Play that names an owner fails', () => {
+  const { repo, sha } = newRepo({ ...good, 'plays/rain/play.md': play(`\nowner: plays/rain/play.md${useAnna}`) });
+  assert.ok(index(repo, sha, 'plays').codes.includes('owner-mismatch'));
+});
 test('C6 loans: right revision passes; none, wrong, or unused lender fails', () => {
   const { repo, sha: first } = newRepo({ 'houses/oak/house.md': md('title: Oak\nlanguage: en', '# Oak'), 'houses/oak/personas/lotte.md': anna('\nowner: houses/oak/house.md') });
   const uses = '\nuses:\n  required:\n    - houses/oak/personas/lotte.md';
@@ -157,7 +161,7 @@ test('C6 loans: right revision passes; none, wrong, or unused lender fails', () 
 });
 
 test('D1 a link in the prose creates no edge', () => {
-  const { repo, sha } = newRepo({ ...good, 'plays/rain/play.md': play('\nowner: plays/rain/play.md', 'In the evening [Anna](anna.md) sits by the window and listens to the rain.') });
+  const { repo, sha } = newRepo({ ...good, 'plays/rain/play.md': play('\nsource: original', 'In the evening [Anna](anna.md) sits by the window and listens to the rain.', '') });
   const result = index(repo, sha, 'plays');
   assert.equal(result.status, 0); assert.ok(result.edges.every(edge => !edge.kind.startsWith('uses')));
 });
@@ -239,7 +243,7 @@ test('G1 source: original, or a Sourcebook with sources, passes both tools witho
   }
 });
 test('G2 a Play in the new form without source, or with a wrong one, fails in lang-check', () => {
-  for (const source of ['\nowner: plays/rain/play.md', '\nsource: original work', '\nsource: plays/rain/sourcebook.md', '\nsource: plays/rain/anna.md#origin', '\nsource: plays/rain/nobody.md#origin']) {
+  for (const source of ['\nuses:\n  required:\n    - plays/rain/anna.md', '\nsource: original work', '\nsource: plays/rain/sourcebook.md', '\nsource: plays/rain/anna.md#origin', '\nsource: plays/rain/nobody.md#origin']) {
     const { repo } = newRepo(adapted(oneSource(), { 'plays/rain/play.md': play('', undefined, source) }));
     assert.equal(lang(repo, 'plays/rain/play.md').status, 1, source);
   }
