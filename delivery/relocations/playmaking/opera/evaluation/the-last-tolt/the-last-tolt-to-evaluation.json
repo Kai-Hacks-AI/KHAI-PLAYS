@@ -1,0 +1,141 @@
+{
+  "kind": "relocation",
+  "commission": "the-last-tolt-to-evaluation",
+  "baseline": "3ca40811e494c2c847a962f8c50b8d8eacf43af2",
+  "moves": [
+    {
+      "from": "plays/the-last-tolt/performances/watching-2026-12-20/README.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/performances/watching-2026-12-20/README.md"
+    },
+    {
+      "from": "plays/the-last-tolt/performances/watching-2026-12-20/raw-performance.jsonl",
+      "to": "playmaking/opera/evaluation/the-last-tolt/performances/watching-2026-12-20/raw-performance.jsonl"
+    },
+    {
+      "from": "plays/the-last-tolt/performances/watching-2026-12-20/run-evidence.json",
+      "to": "playmaking/opera/evaluation/the-last-tolt/performances/watching-2026-12-20/run-evidence.json"
+    },
+    {
+      "from": "plays/the-last-tolt/persona/einar.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/persona/einar.md"
+    },
+    {
+      "from": "plays/the-last-tolt/persona/mosa.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/persona/mosa.md"
+    },
+    {
+      "from": "plays/the-last-tolt/persona/rokkur.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/persona/rokkur.md"
+    },
+    {
+      "from": "plays/the-last-tolt/persona/thora.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/persona/thora.md"
+    },
+    {
+      "from": "plays/the-last-tolt/piece/the-blue-lead.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/piece/the-blue-lead.md"
+    },
+    {
+      "from": "plays/the-last-tolt/pitch/four-in-the-gravel.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/pitch/four-in-the-gravel.md"
+    },
+    {
+      "from": "plays/the-last-tolt/place/the-sale-yard.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/place/the-sale-yard.md"
+    },
+    {
+      "from": "plays/the-last-tolt/play.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/play.md"
+    },
+    {
+      "from": "plays/the-last-tolt/plot/one-pass.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/plot/one-pass.md"
+    },
+    {
+      "from": "plays/the-last-tolt/plot/the-home-rail.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/plot/the-home-rail.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/execution.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/execution.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/performance-promptbook.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/performance-promptbook.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/preflight-status.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/preflight-status.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/production-promptbook.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/production-promptbook.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/roles/director.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/roles/director.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/roles/einar.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/roles/einar.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/roles/mosa.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/roles/mosa.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/roles/rokkur.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/roles/rokkur.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/roles/thora.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/roles/thora.md"
+    },
+    {
+      "from": "plays/the-last-tolt/productions/watching/roles/world.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/productions/watching/roles/world.md"
+    },
+    {
+      "from": "plays/the-last-tolt/sourcebook.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/sourcebook.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/agency-staging-execution/evaluation.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/agency-staging-execution/evaluation.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/agency-staging-execution/execution-options.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/agency-staging-execution/execution-options.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/agency-staging-execution/performance-promptbook.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/agency-staging-execution/performance-promptbook.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/agency-staging-execution/production-selection.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/agency-staging-execution/production-selection.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/dramatic-agency.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/dramatic-agency.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/staging-and-audience-knowledge/README.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/staging-and-audience-knowledge/README.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/staging-and-audience-knowledge/situated-rail.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/staging-and-audience-knowledge/situated-rail.md"
+    },
+    {
+      "from": "plays/the-last-tolt/workshop/staging-and-audience-knowledge/theatrical-stage.md",
+      "to": "playmaking/opera/evaluation/the-last-tolt/workshop/staging-and-audience-knowledge/theatrical-stage.md"
+    }
+  ],
+  "edits": [],
+  "consumers": [
+    "delivery/plan-collection-routes.md",
+    "playmaking/opera/architecture/migration-impact.md",
+    "playmaking/opera/evaluation/scientific-provenance-and-poetic-ownership.md"
+  ]
+}
