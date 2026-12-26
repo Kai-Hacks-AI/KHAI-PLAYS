@@ -4,7 +4,7 @@ The staging of tales.
 
 Bring independently defined material into one telling. Establish what the performers inherit and leave what follows in their hands.
 
-Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery and a BCP 47 `language` tag for its prose. Linked elements inherit this language unless they declare their own. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
+Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery, a BCP 47 `language` tag for its prose, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`). Elements selected through front-matter `uses:` inherit this language unless they declare their own; prose-only links are not followed for language checking on new-form files. List selected material in front-matter `uses:` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and borrowed revisions in `lenders:`. Record the technical relation in YAML. Write any prose link around words the sentence already needs. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
 
 ```yaml
 ---
@@ -12,20 +12,18 @@ title: Der Topf
 type: play
 description: One sentence describing the Play.
 language: de
+source: original
 titles:
   en: The Pot on the Table
+uses:
+  required:
+    - plays/example/place/kitchen.md
 ---
 ```
 
 ## Estate
 
-Record the Play's authorship, ownership or stewardship, and heritage. Distinguish the Play's ownership or stewardship from that of its sources and borrowed objects. Link sources, identify lenders and note relevant provenance and terms. Casting or reuse preserves their ownership. For a translation, link the original as its own file set.
-
-Include exactly one `Source:` line: either `Source: [title](<sourcebook path>#origin)` or `Source: original work`. Record the source's language (a BCP 47 tag), edition and transcription or translation practice in the Sourcebook's Origin, not in Estate.
-
-```markdown
-Source: [Kinder- und Hausmärchen](sourcebook.md#origin)
-```
+Write the Play's authorship, ownership or stewardship, and heritage in natural Estate sentences. Distinguish the Play's ownership or stewardship from that of its sources and borrowed objects, identifying lenders and noting provenance and loan terms here. Record each lender's pinned commit SHA in front-matter `lenders:` and declare `source:` (`original` or a repository-relative `<sourcebook path>#origin`) in front matter — do not add a bare `Source:` line to new files. Record each source's BCP 47 `language`, quoted `edition`, optional literal `id`, and `section` anchor in the Sourcebook's front-matter `sources:`, keeping consulted passage, inspection depth, provenance, and transcription or translation practice in natural Origin prose. Casting or reuse preserves ownership. For a translation, link the original as its own file set.
 
 ## Name
 

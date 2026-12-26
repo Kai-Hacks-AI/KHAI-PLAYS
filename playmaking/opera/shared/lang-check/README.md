@@ -8,7 +8,7 @@ From the shared unit, install the locked dependencies with `npm ci --offline` if
 
 ```sh
 npm ci --offline
-node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...
+node lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...
 npm test
 ```
 
@@ -23,7 +23,7 @@ npm test
 
 ## Declarations and linked elements
 
-Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies, including through linked elements. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. Under #215, an element reached from roots with distinct full BCP 47 tags must declare its own language. The comparison ignores case and includes region and private-use subtags. For example, `de-CH` and `de-x-khm1812` each conflict with `de`, and `DE` matches `de`.
+Plays and Patterns require a valid YAML `language:` declaration. The checker follows relative Markdown links and reference links from their bodies for legacy files. Once a file declares any of `owner`, `kind`, `uses`, `lenders`, or `source`, it is checked in new form: the checker follows only repository-relative paths declared in front-matter `uses:` (both whole-file and nested `sections:` under `uses:`), leaving prose-only links unchecked for language inheritance. Pass `--root <folder>` when running outside a Git checkout; otherwise the checker discovers the repository root by looking upward for `.git`. Missing root or a file outside it exits `2` with `USES_UNRESOLVED`; a missing, escaping, or invalid `uses:` path exits `1` with `USES_UNRESOLVED`. Each recognized element type (Persona, Piece, Place, Plot, Pitch, Plan, Position and Process) uses its own declaration when present and inherits from the supplied Play or Pattern otherwise. Linked files are checked once per run. Pass multiple roots in one invocation to check sharing. Under #215, an element reached from roots with distinct full BCP 47 tags must declare its own language. The comparison ignores case and includes region and private-use subtags. For example, `de-CH` and `de-x-khm1812` each conflict with `de`, and `DE` matches `de`.
 
 Standalone elements without a declaration show advisory `LANG_INHERIT_UNRESOLVED`. Their declared section exceptions can still be judged. Matches, short passages and inconclusive calls leave file detection at advisory `UNKNOWN` with exit `0` when structure passes. A confident mismatch makes detection `FAIL` and exits `1` under `--gate-detection`. An empty or invalid file declaration fails structurally.
 
@@ -63,7 +63,7 @@ Hun l?fter lampen, f?r d?ren lukkes.
 
 ## Estate
 
-Source: original work
+This work is original to this example.
 ~~~
 
 Leave short foreign sayings and loanwords unmarked. Put a longer passage in a section or a file with its own declaration. Outside `## Name`, a paragraph or list item that starts with an inline marker such as `(de)` or `(de-CH)` fails with `BODY_INLINE_TAG`. The rule recognizes the lowercase language codes `en`, `de`, and `da` in valid BCP 47 forms, including region, script, variant, and private-use subtags.
@@ -72,28 +72,14 @@ Leave short foreign sayings and loanwords unmarked. Put a longer passage in a se
 
 In a Play or Pattern's `## Name` section, put the billed title in a single paragraph on one line. A section without a billed-title paragraph fails with `NAME_TITLE_MISSING`. A second line or additional blocks such as lists or paragraphs fail with `NAME_TITLE_EXTRA`. Language markers such as `(en-US)` at the start, `(en: The Pot)`, and `[en] The Pot` fail with `NAME_TITLE_TAGGED`. The same supported tags apply here.
 
-Estate requires exactly one fixed `Source:` line. The checker ignores trailing punctuation after the declaration. For an original work, use this declaration.
+On a new-form Play or Pattern, declare `source:` in YAML front matter: either `source: original` or a repository-relative `<sourcebook path>#origin`. Do not add a bare `Source:` line to the body; if both are present and disagree, `lang-check` fails with `ESTATE_SOURCE_UNDECLARED`.
 
-~~~markdown
-## Estate
-
-Source: original work
-~~~
-
-For an adaptation, link to `#origin` in a local Markdown Sourcebook. Declare the Sourcebook's own prose language with `language:` in its front matter alongside `lore: 1`. A missing declaration fails with `LANG_MISSING` when the Sourcebook is checked directly. Origin's `Language:` names each source's language. Its level-two Origin section may describe several sources. Give each source exactly one language field and one edition field, and finish each pair before starting the next. All three languages use the fixed `Source:` label.
-
-| | Estate in the Play or Pattern | Fields under `## Origin` in the Sourcebook |
-| --- | --- | --- |
-| German | `Source: [The Last Light](the-last-light.md#origin)` | `Sprache: en; Ausgabe: London, 1812.` |
-| English | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Language: de; Edition: Berlin, 1817.` |
-| Danish | `Source: [Nachtstücke](nachtstuecke.md#origin)` | `Sprog: de; Udgave: Göttingen, 1857.` |
-
-Origin can put each pair on one line or split its fields across lines or list items. Use angle brackets around a link destination that contains spaces. Each edition must contain a four-digit year or the word `undated`. The match ignores case and allows surrounding punctuation and edition text, as in `Ausgabe: Undated, Göttingen.`. Titles, sections and source language tags use the same IANA and private-use registry checks and exclude `und`, `zxx`, `mul` and `mis`. An invalid declaration or unresolved Sourcebook fails with `ESTATE_SOURCE_UNDECLARED`.
+For an adaptation, point `source:` to `#origin` in a local Markdown Sourcebook. Declare the Sourcebook's own prose language with `language:` in its front matter alongside `lore: 1` (a missing declaration fails with `LANG_MISSING` when the Sourcebook is checked directly), and list each consulted source under front-matter `sources:` with `section` (matching a heading anchor under `## Origin`), optional literal `id`, one specific BCP 47 `language` tag (`und`, `zxx`, `mul`, and `mis` are refused), and a quoted `edition` string containing a four-digit year or `undated`. Quote year-only strings such as `"1843"`. Do not add legacy `Language:` / `Edition:` (or German `Sprache:` / `Ausgabe:`, Danish `Sprog:` / `Udgave:`) lines alongside `sources:`; disagreeing legacy Origin lines fail with `ESTATE_SOURCE_UNDECLARED`. An invalid `source:` or `sources:` declaration or unresolved Sourcebook fails with `ESTATE_SOURCE_UNDECLARED`. Existing legacy files without new-form front-matter fields continue to be checked against their body `Source:` and `Language:` / `Edition:` lines until revised.
 
 
 ## Windows and reports
 
-The checker strips YAML front matter and Markdown headings before detection. It starts a separate word stream at the start and end of each section covered by `sections:`. Paragraphs, short dialogue lines, lists, blockquotes and table cells contribute in source order. Table header cells contribute too. Code, URLs, the fixed Estate `Source:` line, the fixed Uses prefix and link, and the Lender declaration's name and revision are excluded. Authored prose after fixed dependency declarations contributes to the stream.
+The checker strips YAML front matter and Markdown headings before detection. It starts a separate word stream at the start and end of each section covered by `sections:`. Paragraphs, short dialogue lines, lists, blockquotes and table cells contribute in source order. Table header cells contribute too. Code, URLs, and (for legacy files) the fixed Estate `Source:` line, the fixed Uses prefix and link, the Lender declaration's name and revision, and fixed Origin `Language:` / `Edition:` lines are excluded. In new-form files those declarations live in YAML front matter, which is already stripped before detection, so the entire Markdown body is checked as authored prose. Authored prose after fixed dependency declarations contributes to the stream.
 
 The calibration constants `WINDOW_WORDS` and `WINDOW_STEP_WORDS` set the window to 20 words and the step to 5. A stream of 15 to 20 words is scored once. Streams below 15 words are reported as too short. Longer streams use full windows at regular steps. If the last regular window ends before the stream does, one extra window covers the final 20 words so that every word is covered. Below about 12 words language detection is unreliable. A future calibration may use 25 words if false mismatches matter more than catching short switches.
 
@@ -101,7 +87,7 @@ A window is accepted whenever the declared base language ranks first, at any mar
 
 Every flagged window reports the declared and detected language, margin and source span. Overlapping windows of the same verdict in the same stream merge into a single finding. The merged finding carries the strongest member's score, and its `windows` list retains the span, detected language and margin of each member. `--json` emits the `result@1` envelope with files sorted by path and findings by byte span, including accepted windows and exemptions.
 
-Stdout is JSON in both modes. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `BODY_HTML`, `BODY_INLINE_TAG`, `TITLES_INVALID`, `SECTIONS_INVALID`, `NAME_TITLE_MISSING`, `NAME_TITLE_EXTRA`, `NAME_TITLE_TAGGED`, `ESTATE_SOURCE_UNDECLARED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
+Stdout is JSON in both modes. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `BODY_HTML`, `BODY_INLINE_TAG`, `TITLES_INVALID`, `SECTIONS_INVALID`, `NAME_TITLE_MISSING`, `NAME_TITLE_EXTRA`, `NAME_TITLE_TAGGED`, `ESTATE_SOURCE_UNDECLARED`, `USES_UNRESOLVED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
 
 Spans are zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including any BOM and CRLF line endings. Each window begins at its first word and ends immediately after its last word. Spans may include Markdown markup and other skipped text within a stream. The start or end of a declared section splits spans. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for per-window scores on stderr.
 
