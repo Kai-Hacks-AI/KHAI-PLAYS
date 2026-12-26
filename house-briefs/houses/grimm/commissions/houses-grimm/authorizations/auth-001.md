@@ -24,7 +24,7 @@ sessions:
     minutes: 120
     inputs:
       - path: houses/grimm/commissions/houses-grimm/author-brief-jacob.md
-        sha256: d39ca3ceb37bc3b9fd6cf5f678f0b311c8acf2b890bf9c5161ac293f7fba3de4
+        sha256: 460df88b754f0bde0bd5ddc71b8a9f7099a54ec01268a4d1bf6e71dabaad00d1
       - path: patterns/tongues/position/de.md
         sha256: null
       - path: patterns/tongues/position/da.md
@@ -66,7 +66,7 @@ sessions:
     minutes: 120
     inputs:
       - path: houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md
-        sha256: 9b014b8d7ee1003fefd40109db0dd4bb85157872a1a859626b9fdd5611d2c54d
+        sha256: 401a58fe9ef5cfbd18499ae0f4530500a67a900a1139851361f69bf80c5c342a
       - path: patterns/tongues/position/de.md
         sha256: null
       - path: patterns/tongues/position/da.md

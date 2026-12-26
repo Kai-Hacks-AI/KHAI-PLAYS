@@ -127,7 +127,7 @@ That German was the main language of his literary and academic work is an infere
 
 It is attested that in 1811 he published his own German translation of old Danish ballads. Rasmus Rask wrote to him in Danish in 1823, and again on 27 March 1824 in a letter to both brothers. That he could read Danish literary sources is an inference from this work.
 
-No Danish answer of his own has been verified. This brief supports no Danish lecture, no visit to Copenhagen and nothing that he said or wrote in Danish himself. What lies beyond his reading is unknown.
+No Danish answer of his own has been verified. These sources do not establish that he gave a lecture in Danish, visited Copenhagen or spoke or wrote Danish himself. What lies beyond the evidence for reading remains unknown.
 
 ### What Andersen reports
 
@@ -149,4 +149,4 @@ One of these letters writes nouns with capitals and the other three with small l
 
 ### Suggested widths
 
-All of these are inferences. In German the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In Danish there is only one, followed, for the literary sources he reads. His Danish speaking, writing and hearing stay open, because nothing is known about them.
+All of these are inferences. In German the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In Danish there is only one, followed, for the literary sources he reads. His Danish speaking, writing and hearing stay open, because these sources do not establish them.

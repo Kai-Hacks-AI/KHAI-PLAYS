@@ -50,7 +50,7 @@ sources:
   - section: "Writing in German"
     read:
       - language: de
-        edition: "Hans Christian Andersen / Lina von Eisendecher. Briefwechsel, ed. Paul Raabe and Erik Dal, Göttingen, Wallstein, 2003, SDU 16941, 16952, 16989, 16994, 5 March to 28 November 1845"
+        edition: "Hans Christian Andersen / Lina von Eisendecher. Briefwechsel, ed. Paul Raabe and Erik Dal, Göttingen, Wallstein, 2003, SDU 16941, 16952, 16989, 16994, 5 March to 28 November 1845; SDU edited digital witnesses linked to this edition, printed page locators not verified"
       - language: da
         edition: "Letter to Heinrich Zeise, 3 November 1845, SDU 3830"
   - section: "His meetings with the Grimms"

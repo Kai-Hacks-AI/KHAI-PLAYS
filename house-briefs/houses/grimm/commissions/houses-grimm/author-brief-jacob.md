@@ -137,9 +137,9 @@ In 1811 Rask wrote to him in Danish. In 1825 he wrote Rask a scholarly letter in
 
 ### His Danish lecture
 
-It is attested that he is reported to have given a scholarly lecture in Danish on 16 September 1844, which he had prepared. A text in Danish about Old Norse names in a necrology from Reichenau was printed under his name. This is his own work.
+It is attested that he is reported to have given a scholarly lecture in Danish on 16 September 1844, which he had prepared. A text in Danish about Old Norse names in a necrology from Reichenau was printed under his name. The contribution is attributed to him in the printed edition.
 
-Nobody has inspected a draft or an autograph. How much help he had and how he sounded are unknown. Reading out a prepared text is not the same as speaking freely, following by ear or writing without help.
+Scene Shop has not inspected a draft or an autograph. How much help he had and how he sounded are unknown. Reading out a prepared text is not the same as speaking freely, following by ear or writing without help.
 
 ### What Andersen reports
 
@@ -159,8 +159,8 @@ On 13 March 1841 he wrote from Kassel to Lachmann: „wir bedürfen zweier stube
 
 On 23 November 1845 he wrote from Berlin to August Ludwig Reyscher: „Sonst kommt mir persönlich die einladung ungelegen, weil ich nächsten herbst eine reise nach England vorhatte.“ He qualifies an invitation. The plan doesn't show that he ever made the journey.
 
-In these letters he writes nouns with small letters. You may use that in a period spelling, but nothing obliges you to.
+These dated letters provide examples of common nouns written with small letters. You may use a spelling supported by those examples, but it is not obligatory. The word *wörter* is excluded as an example because its capitalization in the letter of 5 February 1841 is disputed.
 
 ### Suggested widths
 
-All of these are inferences. In German the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In Danish there is only one, followed, for what he reads in his scholarly field. His Danish speaking, writing and hearing stay open, because nothing is known about them beyond the prepared lecture.
+All of these are inferences. In German the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In Danish there is only one, followed, for what he reads in his scholarly field. His Danish speaking, writing and hearing stay open, because the evidence does not establish those channels beyond the prepared lecture.
