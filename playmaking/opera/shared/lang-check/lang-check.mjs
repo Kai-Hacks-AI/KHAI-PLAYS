@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // OPERA shared language checker. Supported languages: en, de, da.
 import { createHash } from 'node:crypto';
-import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { francAll } from 'franc';
 import YAML from 'yaml';
 import { iso6392BTo1, iso6392TTo1 } from 'iso-639-2';
@@ -588,7 +588,80 @@ function paragraphs(node) {
   return [];
 }
 
-function originIssue(body, registry) {
+// The same rules for one source, wherever its language and edition are written.
+function languageIssue(value, registry) {
+  const tag = checkTag(value, registry, 'LANG_INVALID');
+  if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
+  return NON_SPECIFIC_LANGUAGES.has(tag.expected) ? 'Origin must declare a specific source language' : null;
+}
+
+const editionIssue = (value) => /(?<![\p{L}\p{M}\p{N}\p{Pc}])undated(?![\p{L}\p{M}\p{N}\p{Pc}])/iu.test(value) ||
+  /(?<![\p{L}\p{N}])[0-9]{4}(?![\p{L}\p{N}])/u.test(value) ? null
+  : 'Origin must declare a source edition with a four-digit year or undated';
+
+function sourcesIssue(sources, registry) {
+  if (!Array.isArray(sources) || !sources.length) return 'sources: must be a list with at least one source';
+  for (const source of sources) {
+    if (typeof source?.language !== 'string' || !source.language.trim()) return 'every source needs a language';
+    if (typeof source.edition !== 'string' || !source.edition.trim()) return 'every source needs an edition';
+    const issue = languageIssue(source.language.trim(), registry) ?? editionIssue(source.edition);
+    if (issue) return issue;
+  }
+  return null;
+}
+
+function parseLegacyOriginSources(body) {
+  let origin = false;
+  let fields = {};
+  const found = [];
+  let incomplete = false;
+  let hasAnyField = false;
+  for (const node of parseMarkdown(body).children) {
+    if (node.type === 'heading') {
+      if (origin && (fields.language || fields.edition)) incomplete = true;
+      if (node.depth <= 2) origin = node.depth === 2 && inlineText(node).trim() === 'Origin';
+      continue;
+    }
+    if (!origin) continue;
+    for (const paragraph of paragraphs(node)) {
+      for (const field of inlineText(paragraph).split(/[;\n]/u)) {
+        const match = field.trim().match(SOURCE_FIELD);
+        if (!match) continue;
+        hasAnyField = true;
+        const [, languageLabel, raw] = match;
+        const key = languageLabel ? 'language' : 'edition';
+        const value = raw.replace(TRAILING_PUNCTUATION, '');
+        if (fields[key]) incomplete = true;
+        fields[key] = value;
+        if (fields.language && fields.edition) {
+          found.push({ language: fields.language.trim().toLowerCase(), edition: fields.edition.trim() });
+          fields = {};
+        }
+      }
+    }
+  }
+  if (fields.language || fields.edition) incomplete = true;
+  return { hasAnyField, incomplete, found };
+}
+
+function originIssue(sourcebook, registry) {
+  // Callers may hand over the bare body, as before.
+  const { body, sources } = typeof sourcebook === 'string' ? { body: sourcebook } : sourcebook;
+  if (sources !== undefined) {
+    const issue = sourcesIssue(sources, registry);
+    if (issue) return issue;
+    if (typeof body === 'string') {
+      const legacy = parseLegacyOriginSources(body);
+      if (legacy.hasAnyField) {
+        const fmKey = JSON.stringify(sources.map((s) => [s.language.trim().toLowerCase(), s.edition.trim().replace(TRAILING_PUNCTUATION, '')]).sort());
+        const bodyKey = JSON.stringify(legacy.found.map((s) => [s.language, s.edition]).sort());
+        if (legacy.incomplete || fmKey !== bodyKey) {
+          return 'Origin has legacy Language:/Edition: lines that disagree with front-matter sources';
+        }
+      }
+    }
+    return null;
+  }
   let origin = false;
   let fields = {};
   let hasSource = false;
@@ -614,13 +687,9 @@ function originIssue(body, registry) {
         if (fields[key]) return missing();
         if (languageLabel) {
           if (!value) return 'Origin must declare one source language per source';
-          const tag = checkTag(value, registry, 'LANG_INVALID');
-          if (!tag.ok) return 'Origin has an invalid source language: ' + tag.message;
-          if (NON_SPECIFIC_LANGUAGES.has(tag.expected)) return 'Origin must declare a specific source language';
-        } else if (!/(?<![\p{L}\p{M}\p{N}\p{Pc}])undated(?![\p{L}\p{M}\p{N}\p{Pc}])/iu.test(value) &&
-          !/(?<![\p{L}\p{N}])[0-9]{4}(?![\p{L}\p{N}])/u.test(value)) {
-          return 'Origin must declare a source edition with a four-digit year or undated';
-        }
+          const issue = languageIssue(value, registry);
+          if (issue) return issue;
+        } else if (editionIssue(value)) return editionIssue(value);
         fields[key] = value;
         if (fields.language && fields.edition) {
           hasSource = true;
@@ -632,7 +701,7 @@ function originIssue(body, registry) {
   return hasSource && !fields.language && !fields.edition ? null : missing();
 }
 
-function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
+function checkWorkSections(tree, text, registry, add, resolveSourcebook, frontMatterSource) {
   let section = '';
   let nameLine = null;
   let billed = false;
@@ -690,12 +759,28 @@ function checkWorkSections(tree, text, registry, add, resolveSourcebook) {
     }
   }
   finishName();
-  checkEstate(declarations, estateLine, registry, add, resolveSourcebook);
+  checkEstate(declarations, estateLine, registry, add, resolveSourcebook, frontMatterSource);
   return billedTitles;
 }
 
-function checkEstate(declarations, estateLine, registry, add, resolveSourcebook) {
+function checkEstate(declarations, estateLine, registry, add, resolveSourcebook, frontMatterSource) {
   const failEstate = (line, message) => add('ESTATE_SOURCE_UNDECLARED', line, message);
+  if (frontMatterSource) {
+    const { value, sourcebook } = frontMatterSource;
+    if (value === undefined) return failEstate(null, 'the front matter needs source: original, or source: <path>#origin');
+    if (value !== 'original') {
+      if (typeof value !== 'string' || !value.endsWith('#origin')) return failEstate(null, 'use source: original, or source: <path>#origin');
+      const issue = sourcebook === undefined ? 'cannot resolve a local Sourcebook (lore: 1)' : originIssue(sourcebook, registry);
+      if (issue) failEstate(null, 'Sourcebook ' + JSON.stringify(value) + ': ' + issue);
+    }
+    for (const { raw, line } of declarations) {
+      const url = parseMarkdown(raw).children[0]?.children?.find((child) => child.type === 'link')?.url;
+      const same = value === 'original' ? raw.replace(TRAILING_PUNCTUATION, '') === 'Source: original work'
+        : url !== undefined && url.endsWith('#origin') && Boolean(localMarkdownTarget(url)?.target) && sourcebook !== undefined && resolveSourcebook(url) === sourcebook;
+      if (!same) failEstate(line, 'the front matter counts, and this line names another source');
+    }
+    return;
+  }
   if (declarations.length !== 1) {
     failEstate(declarations[1]?.line ?? estateLine, 'Estate must contain exactly one Source: line');
     return;
@@ -710,8 +795,8 @@ function checkEstate(declarations, estateLine, registry, add, resolveSourcebook)
     failEstate(line, 'use Source: original work or Source: [title](<path>#origin)');
     return;
   }
-  const body = resolveSourcebook(link.url);
-  const issue = body === undefined ? 'cannot resolve a local Sourcebook (lore: 1)' : originIssue(body, registry);
+  const sourcebook = resolveSourcebook(link.url);
+  const issue = sourcebook === undefined ? 'cannot resolve a local Sourcebook (lore: 1)' : originIssue(sourcebook, registry);
   if (issue) failEstate(line, 'Sourcebook ' + JSON.stringify(link.url) + ': ' + issue);
 }
 
@@ -725,7 +810,7 @@ const normalized = (raw) => raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 
 export function checkText(raw, {
   registry = [], trace = null, path = null, details = false, exemptions = [],
-  inherited = null, conflict = false, resolveSourcebook = () => undefined,
+  inherited = null, conflict = false, resolveSourcebook = () => undefined, resolveSource = () => undefined,
 } = {}) {
   const text = normalized(raw);
   const lines = text.split('\n');
@@ -746,6 +831,7 @@ export function checkText(raw, {
   let fileExpected; // undefined = file tag unusable
   let structuralFail = false;
   let isWork = false;
+  let frontMatterSource;
   let metadata;
   let fileLine;
   let inheritanceUnresolved = false;
@@ -765,6 +851,7 @@ export function checkText(raw, {
     if (!badWhy) try { data = doc.toJS(); } catch (e) { badWhy = e; }
     if (!badWhy && YAML.isMap(doc.contents)) metadata = doc;
     isWork = !badWhy && ROOT_TYPES.has(data?.type);
+    if (isWork && hasRelations(data)) frontMatterSource = { value: data.source, sourcebook: resolveSource() };
     if (data === Symbol.for('bad')) {
       // An invalid document's recovered nodes are not trustworthy; point at the parser's first error.
       const errLine = badWhy?.pos ? fileLine(badWhy.pos[0]) : keyLine;
@@ -804,7 +891,7 @@ export function checkText(raw, {
   const { masked, regions, sourceStarts, sourceEnds, tree, headings, htmlLines } = layout(text, bodyFrom, add);
   const workIssues = [];
   const addWorkIssue = (code, line, message) => workIssues.push({ code, line, message });
-  const billedTitles = isWork ? checkWorkSections(tree, text, registry, addWorkIssue, resolveSourcebook) : null;
+  const billedTitles = isWork ? checkWorkSections(tree, text, registry, addWorkIssue, resolveSourcebook, frontMatterSource) : null;
   const sections = languageMetadata(metadata, {
     isWork, billedTitles, language, fileLine, headings, registry, add,
   });
@@ -1005,7 +1092,7 @@ export function detect(text) {
 // ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
-const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...';
+const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...';
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const canonicalPath = (path) => {
   try { return realpathSync.native(path); } catch { return resolve(path); }
@@ -1052,9 +1139,18 @@ function markdownLinks(body) {
   });
 }
 
+const hasRelations = (data) => ['owner', 'kind', 'uses', 'lenders', 'source'].some((name) => data?.[name] !== undefined);
+
+function repositoryRoot(path) {
+  for (let dir = dirname(path); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, '.git'))) return dir;
+    if (dirname(dir) === dir) return null;
+  }
+}
+
 const missingPath = (error) => ['ENOENT', 'ENOTDIR'].includes(error.code);
 
-function collectFiles(paths, registry) {
+function collectFiles(paths, registry, rootPath = null) {
   const cache = new Map();
   const queued = new Map();
   function load(path) {
@@ -1075,6 +1171,15 @@ function collectFiles(paths, registry) {
         file.type = data?.type;
         file.sourcebook = data?.lore === 1;
         if (typeof data?.language === 'string') file.language = data.language.trim();
+        // One of these fields is enough: from then on the front matter alone says which files belong together.
+        file.frontMatter = hasRelations(data);
+        file.sources = data?.sources;
+        file.source = data?.source;
+        const sectionsObj = data?.uses?.sections && typeof data.uses.sections === 'object' && !Array.isArray(data.uses.sections) ? data.uses.sections : {};
+        const groups = [data?.uses, ...Object.values(sectionsObj)];
+        file.uses = [...new Set(groups.flatMap((group) => ['required', 'optional'].flatMap((name) => Array.isArray(group?.[name]) ? group[name] : [])))]
+          .filter((url) => typeof url === 'string');
+        file.lineOf = (url) => 2 + front.body.findIndex((text) => text.includes(url));
       } catch {
         file.frontMatterIssue = 'broken front matter';
       }
@@ -1083,9 +1188,39 @@ function collectFiles(paths, registry) {
     }
     return file;
   }
-  const linksFrom = (file) => file.links ??= markdownLinks(file.body).map((link) => ({
-    ...link, child: link.reason ? null : load(resolve(dirname(file.key), link.target)),
-  }));
+  const hasBadUseChar = (text) => {
+    for (let i = 0; i < text.length; i += 1) {
+      const code = text.charCodeAt(i);
+      if (code === 92 || code <= 31) return true;
+    }
+    return false;
+  };
+  const linksFrom = (file) => file.links ??= [
+    ...markdownLinks(file.body).map((link) => ({
+      ...link, child: link.reason ? null : load(resolve(dirname(file.key), link.target)),
+    })),
+    ...[...(file.uses ?? []), ...(typeof file.source === 'string' && file.source !== 'original' ? [file.source] : [])].map((url) => {
+      const link = { url, uses: true, line: file.lineOf(url) - file.bodyLineOffset, target: null, child: null };
+      if (url.startsWith('lender:')) return { ...link, reason: 'a lender path lies in another repository' };
+      const root = rootPath ?? repositoryRoot(file.key);
+      const canonicalRoot = root === null ? null : canonicalPath(root);
+      const outsideRoot = (candidate) => {
+        const rel = relative(canonicalRoot, candidate);
+        return rel.startsWith('..') || isAbsolute(rel);
+      };
+      if (canonicalRoot === null || outsideRoot(file.key)) return { ...link, broken: 'no-root', reason: 'no repository root for this path; pass --root' };
+      const [rawPath, , ...rest] = url.split('#');
+      if (rest.length || !rawPath || rawPath.startsWith('/') || rawPath.includes('?') || hasBadUseChar(rawPath) || !rawPath.endsWith('.md')) {
+        return { ...link, broken: 'missing', reason: 'invalid uses path (use a repository-relative forward-slash .md path)' };
+      }
+      const target = resolve(canonicalRoot, rawPath);
+      if (outsideRoot(target) || outsideRoot(canonicalPath(target))) {
+        return { ...link, broken: 'missing', reason: 'the path leaves the repository' };
+      }
+      const child = load(target);
+      return { ...link, target, child, reason: null, broken: child.error ? 'missing' : undefined };
+    }),
+  ];
   for (const path of paths) {
     const file = load(path);
     queued.set(file.key, file);
@@ -1097,8 +1232,8 @@ function collectFiles(paths, registry) {
     const seen = new Set([root.key]);
     const owner = { language: root.language, path: root.path };
     function follow(parent) {
-      for (const { child } of linksFrom(parent)) {
-        if (!child || child.sourcebook || seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
+      for (const { child, uses } of linksFrom(parent)) {
+        if ((parent.frontMatter && !uses) || !child || child.sourcebook || seen.has(child.key) || !ELEMENT_TYPES.has(child.type)) continue;
         seen.add(child.key);
         queued.set(child.key, child);
         child.parents.set(root.key, owner);
@@ -1110,8 +1245,9 @@ function collectFiles(paths, registry) {
   for (const parent of queued.values()) {
     if (parent.error) continue;
     const links = linksFrom(parent);
-    parent.resolveSourcebook = (url) => links.find((link) => link.url === url && link.child?.sourcebook)?.child.body;
-    for (const { child, url, target, line, reason: linkIssue } of links) {
+    parent.resolveSourcebook = (url) => links.find((link) => link.url === url && link.child?.sourcebook)?.child;
+    parent.resolveSource = () => links.find((link) => link.uses && link.url === parent.source && link.child?.sourcebook)?.child;
+    for (const { child, url, target, line, broken, reason: linkIssue } of links) {
       const sourcebook = child?.sourcebook || (linkIssue && target && load(resolve(dirname(parent.key), target)).sourcebook);
       if (sourcebook) {
         const reason = 'Sourcebook: check it in its own run';
@@ -1128,6 +1264,14 @@ function collectFiles(paths, registry) {
       else if (child && !queued.has(child.key)) {
         reason = ELEMENT_TYPES.has(child.type) ? 'element not reached from a Play or Pattern with a valid language'
           : typeof child.type === 'string' ? `unknown or unsupported type ${JSON.stringify(child.type)}` : 'missing or invalid type';
+      }
+      if (broken) {
+        parent[broken === 'no-root' ? 'noRoot' : 'brokenUses'] = true;
+        parent.linkFindings.push({
+          code: 'USES_UNRESOLVED', line: parent.bodyLineOffset + line, target: url, reason,
+          message: `front matter path ${JSON.stringify(url)} cannot be read: ${reason}`,
+        });
+        continue;
       }
       if (reason) parent.linkFindings.push({
         code: 'LINK_NOT_CHECKED', line: parent.bodyLineOffset + line, target: url, reason,
@@ -1175,6 +1319,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
   let details = false;
   let exemptionPath = null;
   let registryPath = null;
+  let rootPath = null;
   const files = [];
   let rest = false;
   const usage = (msg) => { stderr.write(`lang-check: ${msg}\n${USAGE}\n`); return 2; };
@@ -1188,6 +1333,14 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
       if (exemptionPath !== null) return usage('--exemptions given more than once');
       exemptionPath = a === '--exemptions' ? argv[++i] : a.slice('--exemptions='.length);
       if (!exemptionPath) return usage('--exemptions needs a file');
+    }
+    else if (a === '--root' || a.startsWith('--root=')) {
+      if (rootPath !== null) return usage('--root given more than once');
+      const v = a === '--root' ? argv[++i] : a.slice('--root='.length);
+      try {
+        if (!v || !statSync(v).isDirectory()) return usage('--root needs a folder');
+      } catch { return usage('--root needs a folder'); }
+      rootPath = canonicalPath(v);
     }
     else if (a === '--registry' || a.startsWith('--registry=')) {
       if (registryPath !== null) return usage('--registry given more than once');
@@ -1217,7 +1370,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
   let collected = [];
   const collectedKeys = new Set();
   try {
-    collected = collectFiles(files, registry);
+    collected = collectFiles(files, registry, rootPath);
   } catch (error) {
     code = 1;
     for (const path of files) {
@@ -1248,12 +1401,14 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
     try {
       r = check(raw, {
         registry, trace, path, details, exemptions: entries,
-        inherited: parents[0], conflict: parentLanguages.size > 1, resolveSourcebook: file.resolveSourcebook,
+        inherited: parents[0], conflict: parentLanguages.size > 1, resolveSourcebook: file.resolveSourcebook, resolveSource: file.resolveSource,
       });
     } catch (e) {
       // Last resort: an unexpected exception still yields this file's JSON record, never a crash.
       r = internalErrorResult(e, 'on this file');
     }
+    if (file.brokenUses || file.noRoot) r.structural = 'FAIL';
+    if (file.noRoot) unreadable = true;
     out.push({ path, ...r, findings: [...r.findings, ...file.linkFindings] });
     // Calibration aid only: per-window engine scores go to stderr, never stdout.
     if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
