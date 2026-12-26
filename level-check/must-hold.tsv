@@ -1,0 +1,29 @@
+file	what a performer must still be able to find out	test that depends on it
+language/process/language.md	five channels, and each may be at a different level for the same person	P2, retrieval
+language/process/speaking.md	the four levels by name; speaking says nothing certain about reading or thinking	W-S, E, retrieval
+language/process/speaking/borrowed.md	set phrases and prompts work; an unexpected question stops the turn	W-S: works with fixed phrases and needs prompting
+language/process/speaking/carried.md	own simple sentences get the practical point across; missing words are talked around; repairs show	W-S: new sentences, with repairs. D-EN, D-DE
+language/process/speaking/worn.md	register and nuance change freely; now and then a word is still chosen on purpose	W-S: changes register and nuance freely
+language/process/speaking/mother-tongue.md	nuance comes by itself, without translation; tiredness and grief still count	W-S: at home. D-EN, D-DE
+language/process/hearing.md	the four levels by name; pace, noise and overlap change what arrives	W-H, E, retrieval
+language/process/hearing/decoded.md	single words, names and numbers arrive; the small word that limits or negates may be lost	W-H: single words
+language/process/hearing/followed.md	who, when and what plainly was said arrives; undertone and reservation may not	W-H: the literal content. D-EN, D-DE
+language/process/hearing/caught.md	reservation, hint and undertone arrive too; only extremes blunt them	W-H: also the reservation and the undertone
+language/process/hearing/mother-tongue.md	all of it at natural speed, without assembling words; not all-knowing	W-H: at home, also at natural speed. D-EN, D-DE
+language/process/reading.md	the four levels by name; a reader can stop and go back	W-R, E, retrieval
+language/process/reading/deciphered.md	words, dates and names come out; the clause that limits them may stay unread	W-R: single words
+language/process/reading/followed.md	main statement, order and stated conditions; what is only hinted may need a second reading	W-R: the main statement and its conditions
+language/process/reading/caught.md	structure, reservation, tone and what is left out	W-R: also the structure, the reservations and the politeness
+language/process/reading/mother-tongue.md	also what is only implied, without extra work; mistakes still happen	W-R: at home, also with what is only implied
+language/process/writing.md	the four levels by name; time and other hands can improve a page	W-W, retrieval
+language/process/writing/copied.md	leans on a model; no original text of its own that is safe	W-W: leans on the words that are lying there
+language/process/writing/drafted.md	own plain sentences that can be used; often better after revision or editing	W-W: own simple sentences that can be used
+language/process/writing/polished.md	revises alone, clear and in the right tone	W-W: revises alone, clear and in the right tone
+language/process/writing/mother-tongue.md	short, natural and fitting for the reader, without strain	W-W: at home, short and natural for the reader
+language/process/thinking.md	the two levels by name; private, never read from outside; a tie is not shown	W-T, retrieval
+language/process/thinking/worn.md	private words come and are usable, and may need a deliberate start	W-T: may need a deliberate start
+language/process/thinking/mother-tongue.md	private words come directly and without translation	W-T: with ease and without translation
+tongues/position/tongue.md	address, register and period are held or visibly changed; nothing about ability or character	E tongues, P7
+tongues/position/de.md	du and Sie: the choice is held or visibly changed, and it does something between the two	E-DE, P7
+tongues/position/da.md	du and De; small words such as jo and vel; forms that tell one thing from another	E-DA, P7
+tongues/position/en.md	no du and Sie; what someone does against what they are doing	E-EN, P7

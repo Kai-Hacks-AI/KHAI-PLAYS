@@ -152,9 +152,9 @@ node sessions.mjs quotes    --text scene.txt --answer answer.md --lens patterns/
 - **`runs`** makes the five folders for one lens, takes the Sourcebook out, gives the files of runs 1 to 4 neutral names and draws the order of these runs. If a file still names Grimm or Andersen in its prose, it stops and shows the line. Somebody has to decide about it before anything runs. The author's brief doesn't forbid the name in the Play, and run 0 keeps it.
 - **`reading-0` and `readings`** take the outputs as `start-session.mjs` saved them. A run whose receipt doesn't hold, or that got more than its login, goes to no reader.
 - **`quotes`** says for each quote whether it is word for word, at most 40 words long and not recited from the lens. A quote that itself contains quotation marks may be cut in two and then shows as not valid. So somebody looks at every quote that was refused.
-- **Runs 5 and 6** of the second lens aren't covered yet.
+- **Runs 5 and 6** of the second lens come from `runs` with `--other-lens` and `--other-host`: run 5 is this lens on the scene of the first one, run 6 the first lens on this scene. They start after runs 1 to 4, in an order drawn for the two. For `quotes`, run 5 is compared with this lens and run 6 with the first.
 
-`rehearse.mjs` goes through all 21 test sessions of one lens with the real programs, an invented lens and stand-in servers on the same machine. It passes on no login and ends with `RESULT: PASS` or `RESULT: FAIL`.
+`rehearse.mjs` goes through all 21 test sessions of the first lens, or with the last word `second` all 29 of the second, with the real programs, an invented lens and stand-in servers on the same machine. It passes on no login and ends with `RESULT: PASS` or `RESULT: FAIL`.
 
 ```sh
 export CLAUDE_CMD=... CODEX_CMD=... REPO=/path/to/KHAI-PLAYS

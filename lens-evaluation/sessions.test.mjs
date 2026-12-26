@@ -56,6 +56,30 @@ test('a famous name in the prose stops the preparation', () => {
   assert.throws(() => neutral(element('pitch', '## Tenor\n\nWie bei Grimm.'), 'pitch/grimm.md', {}), /Wie bei Grimm/);
 });
 
+test('the second lens gets runs 5 and 6 and 19 packets', () => {
+  const root = temp();
+  const first = temp();
+  const other = lens(first);
+  writeFileSync(join(other, 'position/teller.md'), element('position', '## Has\n\nEine andere Ruhe.'));
+  writeFileSync(join(first, 'host.md'), 'En mand venter på en færge.\n');
+  const more = (...args) => run('runs', '--lens', lens(root), '--host', join(root, 'host.md'), '--contrast', join(here, 'contrast-da.md'), '--out', join(root, 'runs'), ...args);
+  assert.match(more('--other-lens', other).stderr, /belong together/);
+  const done = more('--other-lens', other, '--other-host', join(first, 'host.md'));
+  assert.equal(done.status, 0, done.stderr);
+  const text = (n, name) => readFileSync(join(root, 'runs', `run-${n}`, name), 'utf8');
+  assert.match(text(5, 'host.md'), /færge/);
+  assert.equal(text(5, 'position.md'), text(2, 'position.md'));
+  assert.equal(text(6, 'host.md'), text(2, 'host.md'));
+  assert.match(text(6, 'position.md'), /Eine andere Ruhe/);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, 'runs/manifest.json'), 'utf8')).version_draw_order.slice(4).sort(), ['run-5', 'run-6']);
+  for (const n of [1, 2, 3, 4, 5, 6]) answer(root, n, `Szene ${n}.`);
+  assert.equal(run('readings', '--runs', join(root, 'runs'), '--answers', join(root, 'answers'), '--out', join(root, 'readings')).status, 0);
+  const { key, order } = JSON.parse(readFileSync(join(root, 'readings/key.json'), 'utf8'));
+  assert.equal(order.length, 19);
+  const facts = order.find(letter => key[letter].reading === 'facts' && key[letter].run === 5);
+  assert.match(readFileSync(join(root, 'readings/packets', `${facts}.txt`), 'utf8'), /færge/);
+});
+
 test('run 0 is read before the others exist', () => {
   const root = temp();
   start(root);

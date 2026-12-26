@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Goes through all 21 test sessions of one lens with the real programs, an invented lens and stand-in servers. No model is reached.
-//   node rehearse.mjs <new folder outside any repository> <folder with start-session.mjs and check-host-isolation.mjs>
+// Goes through all test sessions of one lens, 21 for the first and 29 for the second, with the real programs, an invented lens and stand-in servers. No model is reached.
+//   node rehearse.mjs <new folder outside any repository> <folder with start-session.mjs and check-host-isolation.mjs> [second]
 // Set CLAUDE_CMD, CODEX_CMD and REPO as for start-session.mjs. No other variable is passed on, and the keys are invented here.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -10,9 +10,10 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const standins = join(here, '..', 'isolation-standin');
-const [outArg, starterArg] = process.argv.slice(2);
+const [outArg, starterArg, which] = process.argv.slice(2);
 const stop = message => { console.error(message); process.exit(2); };
-if (!outArg || !starterArg) stop('Usage: node rehearse.mjs <new folder> <folder with start-session.mjs and check-host-isolation.mjs>');
+if (!outArg || !starterArg || ![undefined, 'second'].includes(which)) stop('Usage: node rehearse.mjs <new folder> <folder with start-session.mjs and check-host-isolation.mjs> [second]');
+const expected = which ? 29 : 21;
 for (const name of ['CLAUDE_CMD', 'CODEX_CMD', 'REPO']) if (!process.env[name]) stop(`Set ${name} first`);
 const out = resolve(outArg);
 if (existsSync(out)) stop(`${out} exists already`);
@@ -20,12 +21,15 @@ const put = (name, text) => { mkdirSync(dirname(join(out, name)), { recursive: t
 
 // An invented lens, scene and texts. They say nothing about the real ones, which only the operator holds.
 const file = (type, body) => `---\ntitle: Probe der Brüder Grimm\ntype: ${type}\nlanguage: de\nowner: patterns/grimm/play.md\n---\n\n## Owner\n\nEr gehört zum [Probestück](../play.md).\n\n${body}\n`;
-put('lens/play.md', '---\ntitle: Grimm, eine Probe\ntype: play\nlanguage: de\n---\n\n## Estate\n\nEin leeres Zimmer, in dem [jemand erzählt](process/telling.md).\n');
-put('lens/process/telling.md', file('process', '## Direction\n\nJemand geht hinaus und kommt verändert zurück.'));
-put('lens/position/teller.md', file('position', '## Has\n\nEinen Stuhl und Zeit.'));
-put('lens/pitch/grimm.md', file('pitch', '## Tenor\n\nKurz und trocken.'));
-put('lens/sourcebook.md', 'SOURCEBOOK');
+for (const lens of which ? ['lens', 'other-lens'] : ['lens']) {
+  put(`${lens}/play.md`, '---\ntitle: Grimm, eine Probe\ntype: play\nlanguage: de\n---\n\n## Estate\n\nEin leeres Zimmer, in dem [jemand erzählt](process/telling.md).\n');
+  put(`${lens}/process/telling.md`, file('process', `## Direction\n\nJemand geht hinaus und kommt verändert zurück, ${lens}.`));
+  put(`${lens}/position/teller.md`, file('position', '## Has\n\nEinen Stuhl und Zeit.'));
+  put(`${lens}/pitch/grimm.md`, file('pitch', '## Tenor\n\nKurz und trocken.'));
+  put(`${lens}/sourcebook.md`, 'SOURCEBOOK');
+}
 put('host.md', 'Zwei Nachbarn wollen denselben Schlüssel holen.\n');
+if (which) put('other-host.md', 'To naboer vil hente den samme nøgle.\n');
 for (const check of [1, 2]) for (const name of ['a', 'b', 'c', 'd']) put(`texts-${check}/${name}.txt`, `Probetext ${name} für Prüfung ${check}.\n`);
 
 const freePort = () => new Promise(done => { const server = createServer().listen(0, '127.0.0.1', () => { const { port } = server.address(); server.close(() => done(port)); }); });
@@ -74,7 +78,7 @@ function session(kind, part, name, prompt, files) {
   if (faults.length) wrong.push(name);
 }
 
-prepare('runs', '--lens', join(out, 'lens'), '--host', join(out, 'host.md'), '--contrast', join(here, 'contrast-de.md'), '--out', join(out, 'runs'));
+prepare('runs', '--lens', join(out, 'lens'), '--host', join(out, 'host.md'), '--contrast', join(here, 'contrast-de.md'), '--out', join(out, 'runs'), ...(which ? ['--other-lens', join(out, 'other-lens'), '--other-host', join(out, 'other-host.md')] : []));
 const order = JSON.parse(readFileSync(join(out, 'runs', 'manifest.json'), 'utf8')).version_draw_order;
 for (const n of [1, 2]) {
   prepare('check', '--texts', join(out, `texts-${n}`), '--out', join(out, `check-${n}`));
@@ -91,7 +95,7 @@ if (!wrong.length) {
   for (const letter of JSON.parse(readFileSync(join(out, 'readings', 'key.json'), 'utf8')).order) session('reading-blind', 'reading', `reading-${letter}`, join(out, 'readings', 'packets', `${letter}.txt`));
 }
 const total = counts.check + counts.run + counts.reading;
-const pass = !wrong.length && total === 21;
-console.log(`${counts.check} checks of the reader, ${counts.run} runs, ${counts.reading} readings, ${total} of 21 sessions`);
+const pass = !wrong.length && total === expected;
+console.log(`${counts.check} checks of the reader, ${counts.run} runs, ${counts.reading} readings, ${total} of ${expected} sessions`);
 console.log(`RESULT: ${pass ? 'PASS' : 'FAIL'}`);
 process.exit(pass ? 0 : 1);

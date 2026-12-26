@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Prepares the test sessions of a lens and what its blind reader gets. No model is called. For the operator only.
 //   node sessions.mjs runs     --lens <folder of the Pattern> --host <scene.md> --contrast <pitch.md> --out <new folder>
+//                            [--other-lens <folder of the first lens> --other-host <its scene.md>]   for the second lens only, adds runs 5 and 6
 //   node sessions.mjs check    --texts <folder with four .txt files> --out <new folder>
 //   node sessions.mjs reading-0 --answers <folder with the output run-0> --out <new folder> [--rehearsal]
-//   node sessions.mjs readings --runs <folder made by "runs"> --answers <folder with the outputs run-1 to run-4> --out <new folder> [--rehearsal]
+//   node sessions.mjs readings --runs <folder made by "runs"> --answers <folder with the outputs of all runs> --out <new folder> [--rehearsal]
 //   node sessions.mjs quotes   --text <file the reader was given> --answer <the reader's answer> --lens <folder of the Pattern>
 import { createHash, randomInt } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -68,24 +69,37 @@ export function neutral(text, path, present) {
   return result;
 }
 
-function runs({ lens, host, contrast, out }) {
-  const files = lensFiles(lens);
-  const text = Object.fromEntries(Object.entries(files).map(([kind, path]) => [kind, read(join(lens, path))]));
-  const own = Object.fromEntries(['process', 'position', 'pitch'].map(kind => [files[kind], `${kind}.md`]));
+function runs({ lens, host, contrast, out, 'other-lens': otherLens, 'other-host': otherHost }) {
+  if (Boolean(otherLens) !== Boolean(otherHost)) throw new Error('--other-lens and --other-host belong together');
+  const load = folder => {
+    const files = lensFiles(folder);
+    const text = Object.fromEntries(Object.entries(files).map(([kind, path]) => [kind, read(join(folder, path))]));
+    const own = Object.fromEntries(['process', 'position', 'pitch'].map(kind => [files[kind], `${kind}.md`]));
+    return { files, text, plain: (kind, present = own) => neutral(text[kind], files[kind], present) };
+  };
+  const { files, text, plain } = load(lens);
   const names = { process: 'process.md', position: 'position.md', pitch: 'pitch.md' };
-  // The Pitch stands alone in run 4, so it may not lead to the other two there.
-  const plain = (kind, present) => neutral(text[kind], files[kind], present);
-  const scene = read(host);
+  const sceneOf = path => {
+    const scene = read(path);
+    if (FAMOUS.test(scene)) throw new Error(`${path} names one of the lenses`);
+    return scene;
+  };
+  const whole = (scene, from) => ({ 'host.md': scene, [names.process]: from('process'), [names.position]: from('position'), [names.pitch]: from('pitch') });
+  const scene = sceneOf(host);
   const other = neutral(read(contrast), basename(contrast), {});
   const folders = {
     'run-0': Object.fromEntries(Object.entries(files).map(([kind, path]) => [path, text[kind]])),
     'run-1': { 'host.md': scene },
-    'run-2': { 'host.md': scene, [names.process]: plain('process', own), [names.position]: plain('position', own), [names.pitch]: plain('pitch', own) },
-    'run-3': { 'host.md': scene, [names.process]: plain('process', own), [names.position]: plain('position', own), [names.pitch]: other },
+    'run-2': whole(scene, plain),
+    'run-3': { ...whole(scene, plain), [names.pitch]: other },
+    // The Pitch stands alone in run 4, so it may not lead to the other two there.
     'run-4': { 'host.md': scene, [names.pitch]: plain('pitch', { [files.pitch]: names.pitch }) },
   };
-  if (FAMOUS.test(scene)) throw new Error('the scene names one of the lenses');
-  const manifest = { version_draw_order: shuffled(['run-1', 'run-2', 'run-3', 'run-4']), files: {} };
+  if (otherLens) {
+    folders['run-5'] = whole(sceneOf(otherHost), plain);
+    folders['run-6'] = whole(scene, load(otherLens).plain);
+  }
+  const manifest = { version_draw_order: [...shuffled(['run-1', 'run-2', 'run-3', 'run-4']), ...(otherLens ? shuffled(['run-5', 'run-6']) : [])], files: {} };
   for (const [run, content] of Object.entries(folders)) {
     for (const [name, value] of Object.entries(content)) {
       save(join(out, run, name), value);
@@ -93,7 +107,7 @@ function runs({ lens, host, contrast, out }) {
     }
   }
   save(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
-  return `5 runs. After run 0 and its reading, start them in this order: ${manifest.version_draw_order.join(', ')}`;
+  return `${Object.keys(folders).length} runs. After run 0 and its reading, start them in this order: ${manifest.version_draw_order.join(', ')}`;
 }
 
 function check({ texts, out }) {
@@ -130,18 +144,19 @@ function reading0({ answers, out, rehearsal }) {
 }
 
 function readings({ runs: folder, answers, out, rehearsal }) {
-  const scene = Object.fromEntries([1, 2, 3, 4].map(n => [n, answerOf(join(answers, `run-${n}`), rehearsal)]));
-  const situation = read(join(folder, 'run-1', 'host.md')).replace(/^---\n[\s\S]*?\n---\n/, '');
+  const numbers = [1, 2, 3, 4, 5, 6].filter(n => existsSync(join(folder, `run-${n}`)));
+  const scene = Object.fromEntries(numbers.map(n => [n, answerOf(join(answers, `run-${n}`), rehearsal)]));
+  const situation = n => read(join(folder, `run-${n}`, 'host.md')).replace(/^---\n[\s\S]*?\n---\n/, '');
   const tales = template('excluded-tales.txt');
-  const letters = shuffled([...'ABCDEFGHIJKLM']);
+  const letters = shuffled([...'ABCDEFGHIJKLMNOPQRS'.slice(0, 3 * numbers.length + 1)]);
   const key = {};
   const packet = (kind, run, name, values) => {
     const letter = letters.pop();
     key[letter] = { reading: kind, run };
     save(join(out, 'packets', `${letter}.txt`), fill(template(name), values));
   };
-  for (const n of [1, 2, 3, 4]) {
-    packet('facts', n, 'facts.txt', { tales, situation, scene: scene[n] });
+  for (const n of numbers) {
+    packet('facts', n, 'facts.txt', { tales, situation: situation(n), scene: scene[n] });
     for (const pass of [1, 2]) packet(`moves ${pass}`, n, 'moves.txt', { scene: scene[n] });
   }
   const scenes = shuffled([2, 3]);
@@ -154,7 +169,7 @@ function readings({ runs: folder, answers, out, rehearsal }) {
   }));
   const order = kind => Object.keys(key).filter(name => key[name].reading.startsWith(kind)).sort();
   save(join(out, 'key.json'), JSON.stringify({ order: [...order('facts'), ...order('moves'), ...order('tones')], key }, null, 2));
-  return '13 readings, in the order of key.json';
+  return `${Object.keys(key).length} readings, in the order of key.json`;
 }
 
 /** Looks at every quote in an answer: is it in the text word for word, is it short enough, and is it recited from the lens? */
@@ -175,7 +190,7 @@ function main() {
   const command = process.argv[2];
   const wanted = { runs: ['lens', 'host', 'contrast', 'out'], check: ['texts', 'out'], 'reading-0': ['answers', 'out'], readings: ['runs', 'answers', 'out'], quotes: ['text', 'answer', 'lens'] }[command];
   if (!wanted) throw new Error('the first word is runs, check, reading-0, readings or quotes');
-  const { values } = parseArgs({ args: process.argv.slice(3), options: { ...Object.fromEntries(wanted.map(name => [name, { type: 'string' }])), ...(command.startsWith('reading') ? { rehearsal: { type: 'boolean', default: false } } : {}) } });
+  const { values } = parseArgs({ args: process.argv.slice(3), options: { ...Object.fromEntries(wanted.map(name => [name, { type: 'string' }])), ...(command.startsWith('reading') ? { rehearsal: { type: 'boolean', default: false } } : {}), ...(command === 'runs' ? { 'other-lens': { type: 'string' }, 'other-host': { type: 'string' } } : {}) } });
   for (const name of wanted) if (!values[name]) throw new Error(`--${name} is missing`);
   if (values.out && existsSync(values.out)) throw new Error(`${values.out} exists already`);
   if (command === 'quotes') {
