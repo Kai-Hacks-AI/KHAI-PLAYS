@@ -1,0 +1,180 @@
+--- a/check-unit.mjs
++++ b/check-unit.mjs
+@@ -9,7 +9,7 @@
+ import { parseArgs } from 'node:util';
+ 
+ const USAGE =
+-  'Usage: node check-unit.mjs <unit-folder> --repo <dir> --revision <full-40-hex-sha> --package-dir <dir> ' +
++  'Usage: node check-unit.mjs <unit-folder> --repo <dir> --revision <full-40-hex-sha> [--source-dir <dir> | --package-dir <dir>] ' +
+   '[--kind house|play] [--expect-file <path> ...] [--other-play <plays/slug> | --no-other-play] ' +
+   '[--check-o10 | --no-o10] [--allow-new-form] [--expect-legacy-gaps <n>] [--combined-houses] [--test-loan-da] ' +
+   '[--lender <house>=<full-40-hex-sha> ...]';
+@@ -299,6 +299,7 @@
+         repo: { type: 'string' },
+         revision: { type: 'string' },
+         'package-dir': { type: 'string' },
++        'source-dir': { type: 'string' },
+         kind: { type: 'string' },
+         'expect-file': { type: 'string', multiple: true, default: [] },
+         'other-play': { type: 'string' },
+@@ -318,10 +319,14 @@
+     process.exit(2);
+   }
+   const { values, positionals } = parsed;
+-  if (values.help || positionals.length !== 1 || !values.repo || !values.revision || !values['package-dir']) {
++  if (values.help || positionals.length !== 1 || !values.repo || !values.revision) {
+     console.error(USAGE);
+     process.exit(values.help ? 0 : 2);
+   }
++  if (values['package-dir'] !== undefined && values['source-dir'] !== undefined) {
++    console.error('Error: give --source-dir or --package-dir, not both.');
++    process.exit(2);
++  }
+   if (!SHA_RE.test(values.revision)) {
+     console.error('Error: --revision must be a full 40-hex (or 64-hex) Git commit SHA.');
+     process.exit(2);
+@@ -359,7 +364,8 @@
+     kind,
+     repo: resolve(values.repo),
+     revision: values.revision,
+-    packageDir: resolve(values['package-dir']),
++    packageDir: values['package-dir'] === undefined ? '' : resolve(values['package-dir']),
++    sourceDir: resolve(values['source-dir'] ?? values.repo),
+     expectFiles: values['expect-file'].map(f => {
+       const p = toPosix(f).replace(/^\.\//, '');
+       return p.startsWith(`${unitRel}/`) ? p : `${unitRel}/${p}`;
+@@ -376,17 +382,49 @@
+   };
+ }
+ 
++// The tools as an installed Opera Package holds them.
++function packageTools(dir) {
++  return {
++    origin: 'package',
++    needInstall: [],
++    checkObjectBin: join(dir, 'skills', 'khai-playwright', 'scripts', 'check-object.js'),
++    checkPersonaBin: join(dir, 'skills', 'khai-playwright', 'scripts', 'check-persona.js'),
++    langCheckBin: join(dir, 'tools', 'lang-check', 'lang-check.mjs'),
++    loreIndexBin: join(dir, 'skills', 'khai-dramaturg', 'scripts', 'build-lore-index.js'),
++  };
++}
++
++// The same tools in a clone of KHAI-PLAYS. Node runs the .ts files itself.
++function sourceTools(dir) {
++  const opera = join(dir, 'playmaking', 'opera');
++  const playwright = join(opera, 'skills', 'khai-playwright');
++  const dramaturg = join(opera, 'skills', 'khai-dramaturg');
++  const langCheck = join(opera, 'shared', 'lang-check');
++  return {
++    origin: 'source',
++    needInstall: [playwright, dramaturg, langCheck],
++    checkObjectBin: join(playwright, 'scripts', 'check-object.ts'),
++    checkPersonaBin: join(playwright, 'scripts', 'check-persona.ts'),
++    langCheckBin: join(langCheck, 'lang-check.mjs'),
++    loreIndexBin: join(dramaturg, 'scripts', 'build-lore-index.ts'),
++  };
++}
++
+ function main() {
+   const opts = parseArgsOrExit(process.argv.slice(2));
+-  const checkObjectBin = join(opts.packageDir, 'skills', 'khai-playwright', 'scripts', 'check-object.js');
+-  const checkPersonaBin = join(opts.packageDir, 'skills', 'khai-playwright', 'scripts', 'check-persona.js');
+-  const langCheckBin = join(opts.packageDir, 'tools', 'lang-check', 'lang-check.mjs');
++  const tools = opts.packageDir ? packageTools(opts.packageDir) : sourceTools(opts.sourceDir);
++  const { checkObjectBin, checkPersonaBin, langCheckBin, loreIndexBin } = tools;
+   const lcRootArgs = opts.allowNewForm ? ['--root', opts.repo] : [];
+-  const loreIndexBin = join(opts.packageDir, 'skills', 'khai-dramaturg', 'scripts', 'build-lore-index.js');
+ 
+   for (const tool of [checkObjectBin, checkPersonaBin, langCheckBin, loreIndexBin]) {
+     if (!existsSync(tool)) {
+-      console.error(`FAIL package-tools: missing tool ${tool}`);
++      console.error(`FAIL ${tools.origin}-tools: missing tool ${tool}`);
++      process.exit(1);
++    }
++  }
++  for (const dir of tools.needInstall) {
++    if (!existsSync(join(dir, 'node_modules'))) {
++      console.error(`FAIL source-tools: dependencies missing, run "npm ci --ignore-scripts" in ${dir}`);
+       process.exit(1);
+     }
+   }
+--- a/check-unit.test.mjs
++++ b/check-unit.test.mjs
+@@ -1,5 +1,6 @@
+ // check-unit.test.mjs — stub tests for check-unit.mjs v2 (Item 163; covers all 7 Preview Panel 158 fixes).
+-// Run: PACKAGE_DIR=/path/to/installed/@kaihacksai/khai-plays-opera node --test check-unit.test.mjs
++// Run against the source:  SOURCE_DIR=/path/to/KHAI-PLAYS node --test check-unit.test.mjs
++// Run against a package:   PACKAGE_DIR=/path/to/installed/@kaihacksai/khai-plays-opera node --test check-unit.test.mjs
+ import assert from 'node:assert/strict';
+ import { execFileSync, spawnSync } from 'node:child_process';
+ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+@@ -10,11 +11,12 @@
+ 
+ const HERE = dirname(fileURLToPath(import.meta.url));
+ const SCRIPT = join(HERE, 'check-unit.mjs');
+-const PKG_DIR = process.env.PACKAGE_DIR;
++const { PACKAGE_DIR, SOURCE_DIR } = process.env;
+ 
+-if (!PKG_DIR) {
+-  throw new Error('Set PACKAGE_DIR to an installed @kaihacksai/khai-plays-opera directory.');
++if (Boolean(PACKAGE_DIR) === Boolean(SOURCE_DIR)) {
++  throw new Error('Set SOURCE_DIR to a clone of KHAI-PLAYS, or PACKAGE_DIR to an installed @kaihacksai/khai-plays-opera directory.');
+ }
++const TOOLS = SOURCE_DIR ? ['--source-dir', SOURCE_DIR] : ['--package-dir', PACKAGE_DIR];
+ 
+ function git(repo, ...args) {
+   return execFileSync('git', ['-C', repo, '-c', 'user.name=test', '-c', 'user.email=test@example.invalid', '-c', 'core.autocrlf=false', ...args], {
+@@ -328,7 +330,7 @@
+ function runCheck(repo, rev, unitRel, extra = []) {
+   return spawnSync(
+     process.execPath,
+-    [SCRIPT, unitRel, '--repo', repo, '--revision', rev, '--package-dir', PKG_DIR, '--expect-legacy-gaps', '0', ...extra],
++    [SCRIPT, unitRel, '--repo', repo, '--revision', rev, ...TOOLS, '--expect-legacy-gaps', '0', ...extra],
+     { encoding: 'utf8', windowsHide: true },
+   );
+ }
+@@ -944,4 +946,44 @@
+   } finally {
+     rmSync(repo, { recursive: true, force: true });
+   }
++});
++
++function runBare(repo, ...extra) {
++  const rev = git(repo, 'rev-parse', 'HEAD');
++  return spawnSync(process.execPath, [SCRIPT, 'houses/grimm', '--repo', repo, '--revision', rev, ...extra], { encoding: 'utf8', windowsHide: true });
++}
++
++test('refuses --source-dir together with --package-dir', () => {
++  const repo = makeBaseRepo();
++  try {
++    const res = runBare(repo, '--source-dir', repo, '--package-dir', repo);
++    assert.equal(res.status, 2);
++    assert.match(res.stderr, /not both/);
++  } finally {
++    rmSync(repo, { recursive: true, force: true });
++  }
++});
++
++test('takes the tools from --repo when no folder is given, and says so when they are not there', () => {
++  const repo = makeBaseRepo();
++  try {
++    const res = runBare(repo);
++    assert.equal(res.status, 1);
++    assert.ok(res.stderr.includes(`FAIL source-tools: missing tool ${join(repo, 'playmaking', 'opera')}`), res.stderr);
++  } finally {
++    rmSync(repo, { recursive: true, force: true });
++  }
++});
++
++test('says which folder needs its dependencies installed', () => {
++  const repo = makeBaseRepo();
++  try {
++    const opera = 'playmaking/opera/';
++    for (const file of ['skills/khai-playwright/scripts/check-object.ts', 'skills/khai-playwright/scripts/check-persona.ts', 'skills/khai-dramaturg/scripts/build-lore-index.ts', 'shared/lang-check/lang-check.mjs']) put(repo, opera + file, '');
++    const res = runBare(repo);
++    assert.equal(res.status, 1);
++    assert.match(res.stderr, /npm ci --ignore-scripts" in .*khai-playwright/);
++  } finally {
++    rmSync(repo, { recursive: true, force: true });
++  }
+ });

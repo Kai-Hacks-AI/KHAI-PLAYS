@@ -1,0 +1,35 @@
+--- a/check-unit.mjs
++++ b/check-unit.mjs
+@@ -461,10 +461,11 @@
+   }
+ 
+   const commissionsPrefix = `${opts.unitRel}/commissions/`;
++  const rehearsalsPrefix = `${opts.unitRel}/rehearsals/`;
+   const mdFiles = listFiles(unitDir)
+     .filter(f => f.endsWith('.md'))
+     .map(f => toPosix(relative(opts.repo, f)))
+-    .filter(rel => !rel.startsWith(commissionsPrefix));
++    .filter(rel => !rel.startsWith(commissionsPrefix) && !rel.startsWith(rehearsalsPrefix));
+   if (mdFiles.length === 0) {
+     report(false, 'unit-files', `no Markdown files found under ${opts.unitRel}`);
+     process.exit(1);
+@@ -865,6 +866,10 @@
+       failed += 1;
+     }
+ 
++    // Only a Pattern's own Sourcebook may point to the findings of its own evaluation, and to nothing else there.
++    const isOwnFindings = (from, to) => opts.unitRel.startsWith('patterns/') && from === `${opts.unitRel}/sourcebook.md`
++      && to.startsWith(rehearsalsPrefix) && /^evaluation-\d+\/findings\.md$/.test(to.slice(rehearsalsPrefix.length));
++
+     const badLinks = [];
+     for (const f of mdFiles) {
+       const txt = readFileSync(join(opts.repo, ...f.split('/')), 'utf8');
+@@ -872,7 +877,7 @@
+         const resolvedRel = resolveRelativePosix(f, link);
+         if (!resolvedRel) continue;
+         if (
+-          resolvedRel.includes('rehearsals/') ||
++          (resolvedRel.includes('rehearsals/') && !isOwnFindings(f, resolvedRel)) ||
+           /(?:^|\/)commissions(?:\/|$)/.test(resolvedRel) ||
+           /(?:^|\/)house\.md$/.test(resolvedRel) ||
+           (opts.checkO10 && (resolvedRel === 'plays/meeting-1845' || resolvedRel.startsWith('plays/meeting-1845/'))) ||
