@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import type { Code, Heading, ListItem, Nodes } from 'mdast';
-import { isAlias, isMap, isNode, isScalar, LineCounter, parseDocument, visit } from 'yaml';
+import { isAlias, isMap, isNode, isScalar, isSeq, LineCounter, parseDocument, visit } from 'yaml';
 
 const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch'] as const;
 type ObjectType = (typeof objectTypes)[number];
@@ -71,16 +71,53 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
   if (diagnostics.length || !isMap(document.contents)) {
     throw new Error('The reference needs a valid YAML metadata mapping.');
   }
-  const mapMetadata = new Set(['titles', 'sections']);
+  const mapMetadata = new Set(['titles', 'sections', 'lenders']);
   const metadata = document.contents.items.map(({ key, value }) => {
     if (!isScalar(key) || typeof key.value !== 'string' || !key.value.trim()) {
       throw new Error('Use non-empty text keys and example values in the reference YAML.');
+    }
+    if (key.value === 'uses') {
+      const checkStringList = (node: unknown) => {
+        if (!node || typeof node !== 'object' || !('items' in node) || !Array.isArray((node as { items: unknown[] }).items)) {
+          throw new Error('Use non-empty lists of paths under "uses" in the reference YAML.');
+        }
+        const seq = node as { items: unknown[] };
+        if (seq.items.length === 0 || seq.items.some(item => !isScalar(item) || typeof item.value !== 'string' || !item.value.trim())) {
+          throw new Error('Use non-empty lists of paths under "uses" in the reference YAML.');
+        }
+      };
+      const checkUseGroups = (map: unknown, allowSections: boolean) => {
+        if (!isMap(map) || map.items.length === 0) {
+          throw new Error('Use a non-empty mapping for "uses" in the reference YAML.');
+        }
+        const validKeys = allowSections ? new Set(['required', 'optional', 'sections']) : new Set(['required', 'optional']);
+        for (const item of map.items) {
+          if (!isScalar(item.key) || typeof item.key.value !== 'string' || !validKeys.has(item.key.value)) {
+            throw new Error(`Use only ${[...validKeys].join(', ')} inside "uses" in the reference YAML.`);
+          }
+          if (item.key.value === 'sections') {
+            if (!isMap(item.value) || item.value.items.length === 0) {
+              throw new Error('Use a non-empty mapping for "uses.sections" in the reference YAML.');
+            }
+            for (const sec of item.value.items) {
+              if (!isScalar(sec.key) || typeof sec.key.value !== 'string' || !sec.key.value.trim()) {
+                throw new Error('Use non-empty heading slugs in "uses.sections" in the reference YAML.');
+              }
+              checkUseGroups(sec.value, false);
+            }
+          } else {
+            checkStringList(item.value);
+          }
+        }
+      };
+      checkUseGroups(value, true);
+      return key.value;
     }
     if (mapMetadata.has(key.value)) {
       if (!isMap(value) || value.items.length === 0 || value.items.some(item =>
         !isScalar(item.key) || typeof item.key.value !== 'string' || !item.key.value.trim() ||
         !isScalar(item.value) || typeof item.value.value !== 'string' || !item.value.value.trim())) {
-        throw new Error('Use non-empty text mappings for titles and sections in the reference YAML.');
+        throw new Error('Use non-empty text mappings for titles, sections and lenders in the reference YAML.');
       }
       if (expectedType === 'play' && key.value === 'sections' &&
           value.items.some(item => isScalar(item.key) && item.key.value === 'Name')) {
@@ -100,7 +137,9 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
       return name;
     });
   const required = expectedType === 'play' ? [...requiredMetadata, 'description', 'language'] : [...requiredMetadata];
-  const allowed = expectedType === 'play' ? [...required, 'titles', 'sections'] : [...requiredMetadata, 'language', 'sections'];
+  const allowed = expectedType === 'play'
+    ? [...required, 'titles', 'sections', 'source', 'uses', 'lenders']
+    : [...requiredMetadata, 'language', 'sections', 'owner', 'kind', 'uses', 'lenders'];
   if (required.some(key => !metadata.includes(key)) || metadata.some(key => !allowed.includes(key))) {
     const fields = expectedType === 'play' ? 'title, type, description and language' : 'title and type';
     throw new Error(`The reference needs ${fields} in its YAML example.`);
@@ -178,18 +217,82 @@ function checkMetadata(source: string, expectedType?: ObjectType): {
   } else if (declaration && !type) {
     diagnostics.push({ line: declaration.line, message: `Unsupported YAML metadata "type" "${declaration.value}". Use ${objectTypes.join(', ')}.` });
   }
+  const nodeLine = (node: unknown) =>
+    lineCounter.linePos((isNode(node) ? node.range?.[0] : undefined) ?? 0).line + 1;
+
+  const checkPathList = (node: unknown, label: string) => {
+    const resolved = isAlias(node) ? node.resolve(document) : node;
+    const line = nodeLine(node);
+    if (!isSeq(resolved) || resolved.items.length === 0) {
+      diagnostics.push({ line, message: `Set YAML metadata "${label}" to a non-empty list of paths.` });
+      return;
+    }
+    for (const item of resolved.items) {
+      const val = isAlias(item) ? item.resolve(document) : item;
+      if (!isScalar(val) || typeof val.value !== 'string' || !val.value.trim()) {
+        diagnostics.push({ line: nodeLine(item), message: `Set each "${label}" entry to non-empty text.` });
+      }
+    }
+  };
+
+  const checkUseGroups = (node: unknown, allowSections: boolean, label: string) => {
+    const resolved = isAlias(node) ? node.resolve(document) : node;
+    const line = nodeLine(node);
+    const validKeys = allowSections ? new Set(['required', 'optional', 'sections']) : new Set(['required', 'optional']);
+    if (!isMap(resolved) || resolved.items.length === 0) {
+      diagnostics.push({ line, message: `Set YAML metadata "${label}" to a non-empty mapping.` });
+      return;
+    }
+    for (const pair of resolved.items) {
+      const k = isAlias(pair.key) ? pair.key.resolve(document) : pair.key;
+      const keyLine = nodeLine(pair.key);
+      if (!isScalar(k) || typeof k.value !== 'string' || !validKeys.has(k.value)) {
+        diagnostics.push({ line: keyLine, message: `Use only ${[...validKeys].join(', ')} inside YAML metadata "${label}".` });
+        continue;
+      }
+      if (k.value === 'sections') {
+        const secMap = isAlias(pair.value) ? pair.value.resolve(document) : pair.value;
+        if (!isMap(secMap) || secMap.items.length === 0) {
+          diagnostics.push({ line: nodeLine(pair.value), message: 'Set YAML metadata "uses.sections" to a non-empty mapping.' });
+          continue;
+        }
+        for (const sec of secMap.items) {
+          const sk = isAlias(sec.key) ? sec.key.resolve(document) : sec.key;
+          if (!isScalar(sk) || typeof sk.value !== 'string' || !sk.value.trim()) {
+            diagnostics.push({ line: nodeLine(sec.key), message: 'Use non-empty heading slugs in YAML metadata "uses.sections".' });
+            continue;
+          }
+          checkUseGroups(sec.value, false, `uses.sections.${sk.value}`);
+        }
+      } else {
+        checkPathList(pair.value, `${label}.${k.value}`);
+      }
+    }
+  };
+
+  const forbidField = (key: string, message: string) => {
+    const entry = entries.find(item => isScalar(item.key) && item.key.value === key);
+    if (entry) diagnostics.push({ line: nodeLine(entry.key), message });
+  };
+
   if ((expectedType ?? type) === 'play') {
     readField('description');
     readField('language');
+    readField('source', false);
+    forbidField('owner', 'Do not use YAML metadata "owner" on a Play.');
+    forbidField('kind', 'Do not use YAML metadata "kind" on a Play.');
     readTextMap('titles');
   } else {
     readField('language', false);
-    const titlesEntry = entries.find(item => isScalar(item.key) && item.key.value === 'titles');
-    if (titlesEntry) {
-      const line = lineCounter.linePos(titlesEntry.key?.range?.[0] ?? 0).line + 1;
-      diagnostics.push({ line, message: 'Use YAML metadata "titles" only on a Play.' });
-    }
+    readField('owner', false);
+    readField('kind', false);
+    forbidField('source', 'Use YAML metadata "source" only on a Play.');
+    forbidField('titles', 'Use YAML metadata "titles" only on a Play.');
   }
+  const usesEntry = entries.find(item => isScalar(item.key) && item.key.value === 'uses');
+  if (usesEntry) checkUseGroups(usesEntry.value, true, 'uses');
+  // Shape only: Git/SHA validation of lenders belongs to the Dramaturg LORE index.
+  readTextMap('lenders');
   const declaredSections = readTextMap('sections');
   return { type, sections: declaredSections, diagnostics };
 }
