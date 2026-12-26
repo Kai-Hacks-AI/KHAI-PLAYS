@@ -40,8 +40,8 @@ function lang(cwd, ...args) {
     codes: files.flatMap(file => file.findings.map(item => item.code)) };
 }
 const md = (front, body) => `---\n${front}\n---\n\n${body}\n`;
-const play = (uses = '', body = 'Two people meet in the evening and talk about the rain that has fallen all day.') =>
-  md(`title: Rain\ntype: play\nlanguage: en${uses}`, `## Estate\n\nSource: original work\n\nThis Play belongs to the people who made it.\n\n## Company\n\n${body}`);
+const play = (uses = '', body = 'Two people meet in the evening and talk about the rain that has fallen all day.', source = uses ? '\nsource: original' : '') =>
+  md(`title: Rain\ntype: play\nlanguage: en${source}${uses}`, `## Estate\n\n${source ? '' : 'Source: original work\n\n'}This Play belongs to the people who made it.\n\n## Company\n\n${body}`);
 const anna = (extra = '', body = 'She belongs to the Play and lives nowhere else.') =>
   md(`title: Anna\ntype: persona${extra}`, `## Owner\n\n${body}\n\n## Taxonomy\n\nAnna is a grown woman who keeps the house in order.`);
 const useAnna = '\nuses:\n  required:\n    - plays/rain/anna.md';
@@ -222,4 +222,49 @@ test('F2 a file with the new fields and broken YAML, or an empty field, fails', 
     const { repo, sha } = newRepo({ ...good, 'plays/rain/play.md': play(uses) });
     assert.equal(index(repo, sha, 'plays').status, 1);
   }
+});
+
+const book = (sources, origin = 'The House read the printed book of 1843 from cover to cover.') => md(`lore: 1\nlanguage: en${sources}`,
+  `## Line of Work\n\nThis book says what the Play rests on.\n\n## Origin\n\n### Kinder- und Hausmärchen, Band II\n\n${origin}\n\n## Restrictions\n\nNothing here shows how the tale was told aloud.\n\n## Encoding\n\nThe rain is made up.`);
+const oneSource = (language = 'de', edition = '"Göttingen, 1843, fifth edition"', section = 'kinder--und-hausmärchen-band-ii') =>
+  `\nsources:\n  - section: ${section}\n    id: "url:https://example.org/khm"\n    language: ${language}\n    edition: ${edition}`;
+const adapted = (sources, extra = {}) => ({ ...good, 'plays/rain/play.md': play(useAnna, undefined, '\nsource: plays/rain/sourcebook.md#origin'), 'plays/rain/sourcebook.md': book(sources), ...extra });
+
+test('G1 source: original, or a Sourcebook with sources, passes both tools without a fixed line in either body', () => {
+  for (const files of [good, adapted(oneSource())]) {
+    const { repo, sha } = newRepo(files);
+    const result = index(repo, sha, 'plays');
+    assert.deepEqual([result.status, lang(repo, 'plays/rain/play.md').status], [0, 0]);
+    if (files !== good) assert.ok(result.relations.some(item => item.kind === 'source' && item.to === 'authored:plays/rain/sourcebook.md#origin'));
+  }
+});
+test('G2 a Play in the new form without source, or with a wrong one, fails in lang-check', () => {
+  for (const source of ['\nowner: plays/rain/play.md', '\nsource: original work', '\nsource: plays/rain/sourcebook.md', '\nsource: plays/rain/anna.md#origin', '\nsource: plays/rain/nobody.md#origin']) {
+    const { repo } = newRepo(adapted(oneSource(), { 'plays/rain/play.md': play('', undefined, source) }));
+    assert.equal(lang(repo, 'plays/rain/play.md').status, 1, source);
+  }
+});
+test('G3 a source without language, edition or a year, with a wrong tag, or no source at all fails', () => {
+  for (const sources of ['', '\nsources: []', oneSource('und'), oneSource('Deutsch123456'), oneSource('de', '"fifth edition"'), '\nsources:\n  - section: kinder--und-hausmärchen-band-ii\n    language: de']) {
+    const { repo } = newRepo(adapted(sources));
+    assert.equal(lang(repo, 'plays/rain/play.md').status, 1, sources);
+  }
+  const { repo } = newRepo(adapted(oneSource('de', 'undated')));
+  assert.equal(lang(repo, 'plays/rain/play.md').status, 0);
+});
+test('G4 the index checks sources in every Sourcebook, also one that no Play names', () => {
+  for (const sources of [oneSource('de', '"fifth edition"'), oneSource('de', undefined, 'another-book'), oneSource('de').replace('url:', 'link:'), oneSource('de').replace('edition:', 'editon:')]) {
+    const { repo, sha } = newRepo({ ...good, 'plays/rain/sourcebook.md': book(sources) });
+    assert.deepEqual(index(repo, sha, 'plays').codes, ['invalid-declaration'], sources);
+  }
+});
+test('G5 both forms: the same source passes, another one fails, the old form alone passes', () => {
+  const run = (source, line, sources, origin) => lang(newRepo({ ...good, 'plays/rain/sourcebook.md': book(sources, origin),
+    'plays/rain/play.md': play(source && useAnna, undefined, source).replace(/## Estate\n\n(?:Source: original work\n\n)?/, `## Estate\n\n${line}\n\n`) }).repo, 'plays/rain/play.md').status;
+  const link = 'Source: [The tale](sourcebook.md#origin)', path = '\nsource: plays/rain/sourcebook.md#origin';
+  assert.equal(run(path, link, oneSource()), 0);
+  assert.equal(run(path, 'Source: original work', oneSource()), 1);
+  assert.equal(run('\nsource: original', link, oneSource()), 1);
+  assert.equal(run('', link, '', 'Language: de; Edition: Göttingen, 1843.'), 0);
+  assert.equal(run('', link, oneSource()), 0);
 });

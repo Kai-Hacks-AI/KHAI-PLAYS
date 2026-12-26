@@ -72,8 +72,8 @@ for (const path of files) {
       if (owner && owner.file !== unit) say(`owner names ${owner.file}, the file lies in the unit of ${unit ?? 'nobody'}`);
       else if (owner) owners += 1;
     }
-    if (data.kind === undefined) say('kind is missing');
-    else {
+    // Without kind, the type is the kind. Version 2 needs no separate kinds files.
+    if (data.kind !== undefined) {
       const kind = target(data.kind, 'kind');
       if (kind && !kind.anchor && read(kind.file).data.type !== data.type) say(`kind names an object of another type: ${kind.file}`);
       else if (kind) kinds.set(path, kind.anchor ? `${kind.file}#${kind.anchor}` : kind.file);
