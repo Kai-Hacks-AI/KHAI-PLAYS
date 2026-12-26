@@ -1,0 +1,83 @@
+diff --git a/playmaking/opera/skills/khai-playwright/SKILL.md b/playmaking/opera/skills/khai-playwright/SKILL.md
+index 4a6cc7a..a94e411 100644
+--- a/playmaking/opera/skills/khai-playwright/SKILL.md
++++ b/playmaking/opera/skills/khai-playwright/SKILL.md
+@@ -58,7 +58,7 @@ For a whole Play, deliver the linked set of authored files. The Play file (`play
+ 
+ Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
+ 
+-Before handing off new or revised objects, follow each selected reference for its ordered canonical English headings and metadata, and keep bodies clean Markdown without HTML elements. Give each file a non-empty YAML `title` and the literal `type` from its reference. A Play or Pattern also needs a one-sentence English `description`, a BCP 47 `language` tag, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`), and may declare `titles` for existing alternative titles. Keep structural relations in YAML front matter: for an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Any Play, Pattern, or element may declare `uses` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and `lenders` when it draws on other files or borrowed stock. Existing standalone language checks stay unchanged. Any object may declare top-level `sections` for real per-section language exceptions; see [Author in the declared language](#author-in-the-declared-language) for element declarations and `voice`. Add any missing required metadata when revising an older file to the current contract.
++Before handing off new or revised objects, follow each selected reference for its ordered canonical English headings and metadata, and keep bodies clean Markdown without HTML elements. Give each file a non-empty YAML `title` and the literal `type` from its reference. A Play or Pattern also needs a one-sentence English `description`, a BCP 47 `language` tag, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`), and may declare `titles` for existing alternative titles. Keep structural relations in YAML front matter: for an element in a Play or House directory, name that unit's Play or House in `owner`. `play.md` and `house.md` stand for their unit and name themselves. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Any Play, Pattern, or element may declare `uses` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and `lenders` when it draws on other files or borrowed stock. Existing standalone language checks stay unchanged. Any object may declare top-level `sections` for real per-section language exceptions; see [Author in the declared language](#author-in-the-declared-language) for element declarations and `voice`. Add any missing required metadata when revising an older file to the current contract.
+ 
+ Run the shared [object checker](scripts/check-object.ts) from this Skill directory with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file's YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/play.md b/playmaking/opera/skills/khai-playwright/references/play.md
+index 9db882d..34c864a 100644
+--- a/playmaking/opera/skills/khai-playwright/references/play.md
++++ b/playmaking/opera/skills/khai-playwright/references/play.md
+@@ -4,7 +4,7 @@ The staging of tales.
+ 
+ Bring independently defined material into one telling. Establish what the performers inherit and leave what follows in their hands.
+ 
+-Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery, a BCP 47 `language` tag for its prose, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`). Elements selected through front-matter `uses:` inherit this language unless they declare their own; prose-only links are not followed for language checking on new-form files. List selected material in front-matter `uses:` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and borrowed revisions in `lenders:`. Record the technical relation in YAML. Write any prose link around words the sentence already needs. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
++Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery, a BCP 47 `language` tag for its prose, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`). `play.md` stands for the Play, so `owner` names `play.md` itself. Elements selected through front-matter `uses:` inherit this language unless they declare their own; prose-only links are not followed for language checking on new-form files. List selected material in front-matter `uses:` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and borrowed revisions in `lenders:`. Record the technical relation in YAML. Write any prose link around words the sentence already needs. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
+ 
+ ```yaml
+ ---
+@@ -13,6 +13,7 @@ type: play
+ description: One sentence describing the Play.
+ language: de
+ source: original
++owner: plays/example/play.md
+ titles:
+   en: The Pot on the Table
+ uses:
+diff --git a/playmaking/opera/skills/khai-playwright/scripts/check-object.test.ts b/playmaking/opera/skills/khai-playwright/scripts/check-object.test.ts
+index 019e736..eec90c5 100644
+--- a/playmaking/opera/skills/khai-playwright/scripts/check-object.test.ts
++++ b/playmaking/opera/skills/khai-playwright/scripts/check-object.test.ts
+@@ -814,7 +814,7 @@ test('readContract accepts source, owner, kind, uses (including sections), and l
+   ].join('\n'));
+   assert.equal(readContract(playRef, 'play').sections.length, 6);
+ 
+-  assert.throws(() => readContract(mkRef('play', 'description: One.\nlanguage: de\nowner: houses/grimm/house.md'), 'play'));
++  assert.equal(readContract(mkRef('play', 'description: One.\nlanguage: de\nowner: plays/example/play.md'), 'play').sections.length, 6);
+   assert.throws(() => readContract(mkRef('persona', 'source: original'), 'persona'));
+   assert.throws(() => readContract(mkRef('persona', 'uses:\n  requird:\n    - patterns/tongues/position/de.md'), 'persona'));
+ });
+@@ -884,10 +884,9 @@ test('check-object CLI accepts valid new-form Play and Persona (including non-SH
+   assert.equal(rBadLenders.status, 1);
+   assert.match(rBadLenders.stderr, /"lenders".*non-empty mapping/);
+ 
+-  writeFileSync(join(cwd, 'bad-play-owner.md'), mkPlay('owner: houses/grimm/house.md'));
+-  const rPlayOwner = run(cwd, 'bad-play-owner.md');
+-  assert.equal(rPlayOwner.status, 1);
+-  assert.match(rPlayOwner.stderr, /"owner"/);
++  writeFileSync(join(cwd, 'play-owner.md'), mkPlay('owner: plays/example/play.md'));
++  const rPlayOwner = run(cwd, 'play-owner.md');
++  assert.equal(rPlayOwner.status, 0, rPlayOwner.stderr);
+ 
+   writeFileSync(join(cwd, 'bad-persona-source.md'), mkPersona('source: original'));
+   const rPersonaSource = run(cwd, 'bad-persona-source.md');
+diff --git a/playmaking/opera/skills/khai-playwright/scripts/object-structure.ts b/playmaking/opera/skills/khai-playwright/scripts/object-structure.ts
+index dd860f1..41a4fd2 100644
+--- a/playmaking/opera/skills/khai-playwright/scripts/object-structure.ts
++++ b/playmaking/opera/skills/khai-playwright/scripts/object-structure.ts
+@@ -138,7 +138,7 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
+     });
+   const required = expectedType === 'play' ? [...requiredMetadata, 'description', 'language'] : [...requiredMetadata];
+   const allowed = expectedType === 'play'
+-    ? [...required, 'titles', 'sections', 'source', 'uses', 'lenders']
++    ? [...required, 'titles', 'sections', 'source', 'owner', 'uses', 'lenders']
+     : [...requiredMetadata, 'language', 'sections', 'owner', 'kind', 'uses', 'lenders'];
+   if (required.some(key => !metadata.includes(key)) || metadata.some(key => !allowed.includes(key))) {
+     const fields = expectedType === 'play' ? 'title, type, description and language' : 'title and type';
+@@ -279,7 +279,7 @@ function checkMetadata(source: string, expectedType?: ObjectType): {
+     readField('description');
+     readField('language');
+     readField('source', false);
+-    forbidField('owner', 'Do not use YAML metadata "owner" on a Play.');
++    readField('owner', false);
+     forbidField('kind', 'Do not use YAML metadata "kind" on a Play.');
+     readTextMap('titles');
+   } else {

@@ -14,6 +14,6 @@ Install the dependencies first, with `npm ci --ignore-scripts` in `skills/khai-p
 
 `loans-and-paths.patch` closes three gaps. The check now reads the lenders and the borrowed Personas from a Play's front matter, and it fails when `--lender` names another revision than the Play does. It refuses `--lender` for a Play that borrows nothing. And it works when `--repo` leads through a link or a short Windows name. The patch goes on top of the source version, before or after `record-in-pattern.patch`.
 
-`any-home.patch` goes on top of `loans-and-paths.patch`. A House page may be a dramatic file such as a Place: the check looks at its chapters and wants it to name itself as owner. A Play may link and borrow any file of a House, and each one is compared with its pinned revision. The index accepts such a House only with the change in `house-as-place/`.
+`any-home.patch` goes on top of `loans-and-paths.patch`. A House page may be a dramatic file such as a Place: the check looks at its chapters and wants it to name itself as owner. A Play names itself as owner too. It may link and borrow any file of a House and borrow any file of another Play, and each one is compared with its pinned revision. The index accepts such a House only with the change in `house-as-place/`.
 
 The two test commands above are written for a POSIX shell. In PowerShell, set the variable first: `$env:SOURCE_DIR = '<clone of KHAI-PLAYS>'`.

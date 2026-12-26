@@ -1,0 +1,155 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index 8b2373e..5e58391 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -10,7 +10,7 @@ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmakin
+ 
+ The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `houses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
+ 
+-For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that reference `houses/<house>/<subdir>/.../<file>.md` — in front-matter `uses:`, `owner:`, or `kind:`, or via a relative inline or reference-style Markdown link — must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); top-level House files such as `houses/<house>/house.md` and `houses/<house>/repertoire.md` are excluded. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
++For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that reference any file `houses/<house>/.../<file>.md` — in front-matter `uses:`, `owner:`, or `kind:`, or via a relative inline or reference-style Markdown link — must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); the House’s own page `house.md` counts like every other file, and only its records `repertoire.md` and `sourcebook.md` are excluded. A Play lends its files in the same way, as `<play>` or `<play>-play`, but only front matter borrows them: a plain link to a Play is no loan. A `house.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
+ - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
+ - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
+ - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+index 21d53c6..e58f918 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+@@ -213,6 +213,13 @@ function targetAddress(doc: Document, value: string, relative: boolean): string
+   return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
+ }
+ 
++// Every file of a House or a Play can be borrowed, its own page included. The records beside it are not dramatic files.
++const lentFile = /^(houses|plays)\/([^/]+)\/(?!(?:repertoire|sourcebook)\.md$).+\.md$/;
++function lender(path: string) {
++  const [, area, slug] = lentFile.exec(path) ?? [];
++  if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'houses' ? 'house' : 'play'}`] };
++}
++
+ function hasBackslashOrControlChar(value: string): boolean {
+   for (let i = 0; i < value.length; i += 1) {
+     const code = value.charCodeAt(i);
+@@ -262,11 +269,10 @@ export function buildIndex(snapshots: Snapshot[]) {
+     }
+     if (!/^[a-z][a-z0-9+.-]*:/i.test(rawUrl)) {
+       const resolvedPath = posix.normalize(posix.join(posix.dirname(doc.path), rawUrl.split('#')[0]));
+-      const h = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(resolvedPath)?.[1];
+-      if (h && !doc.path.startsWith(`houses/${h}/`)) {
++      const from = lender(resolvedPath);
++      if (from && !doc.path.startsWith(from.folder)) {
+         const set = consumedLenders.get(doc.address) ?? new Set<string>();
+-        set.add(h);
+-        set.add(`${h}-house`);
++        for (const name of from.names) set.add(name);
+         consumedLenders.set(doc.address, set);
+       }
+     }
+@@ -358,16 +364,19 @@ export function buildIndex(snapshots: Snapshot[]) {
+     const { address } = doc;
+     for (const difference of doc.bodyDiffers) diagnostics.push({ code: 'conflicting-declaration', location: address, field: 'frontmatter',
+       message: `The front matter counts, and the body says something else: ${difference}.` });
++    const standsForUnit = /(?:^|\/)(?:play|house)\.md$/.test(doc.path);
+     if (doc.owners.length) attempt(address, 'owner', () => {
+       const unit = unitOf(doc);
+-      if (/(?:^|\/)(?:play|house)\.md$/.test(doc.path)) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
+-        message: 'A Play or a House owns itself and names no owner.' });
++      if (standsForUnit) {
++        if (doc.owners[0] !== doc.path) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
++          message: 'This file stands for its Play or House: name the file itself as its owner.' });
++      }
+       else if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
+         message: `This file lies in the unit of ${unit ?? 'nobody'}.` });
+     });
+     // unused-lender is evaluated below after all real dependency edges are parsed (no raw YAML substring match).
+     if (!doc.scope && root) {
+-      const checkedHousePaths = new Set<string>();
++      const checkedLoans = new Set<string>();
+       const declared = [...doc.owners, ...doc.kinds, ...doc.uses.filter(use => !use.relative).map(use => use.url)]
+         .filter(url => !/^[a-z][a-z0-9+.-]*:/i.test(url))
+         .map(url => posix.relative(posix.dirname(doc.path), url.split('#')[0]).split('/').map(encodeURIComponent).join('/'));
+@@ -383,22 +392,23 @@ export function buildIndex(snapshots: Snapshot[]) {
+         }
+         if (hasBackslashOrControlChar(decoded)) continue;
+         const path = posix.normalize(posix.join(posix.dirname(doc.path), decoded));
+-        const house = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(path)?.[1];
+-        if (!house || doc.path.startsWith(`houses/${house}/`) || checkedHousePaths.has(path)) continue;
+-        checkedHousePaths.add(path);
++        const from = lender(path);
++        if (!from || doc.path.startsWith(from.folder) || checkedLoans.has(path)) continue;
++        // A Repertoire or an Estate may link a Play without borrowing from it. Only the front matter borrows from a Play.
++        if (from.folder.startsWith('plays/') && !declared.includes(url)) continue;
++        checkedLoans.add(path);
+         const set = consumedLenders.get(doc.address) ?? new Set<string>();
+-        set.add(house);
+-        set.add(`${house}-house`);
++        for (const name of from.names) set.add(name);
+         consumedLenders.set(doc.address, set);
+-        const revisions = [...new Set([house, `${house}-house`].flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
++        const revisions = [...new Set(from.names.flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
+         if (!revisions.length) {
+           diagnostics.push({
+             code: 'missing-lender-revision',
+             location: address,
+             field: 'Lender',
+             target: path,
+-            message: doc.frontMatter ? `Name ${house}-house under lenders in the front matter, with the full Git SHA.`
+-              : `Declare - Lender: ${house} at <full Git SHA> (or ${house}-house) in Estate, Owner or Origin.`,
++            message: doc.frontMatter ? `Name ${from.names[1]} under lenders in the front matter, with the full Git SHA.`
++              : `Declare - Lender: ${from.names[0]} at <full Git SHA> (or ${from.names[1]}) in Estate, Owner or Origin.`,
+           });
+           continue;
+         }
+@@ -668,7 +678,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+     if (at === start) diagnostics.push({ code: 'kind-cycle', location: start, field: 'kind', target: kindOf.get(start),
+       message: 'The kinds of this file lead back to itself.' });
+   }
+-  for (const cycle of cycles(relations.filter(rel => rel.kind === 'owner'))) {
++  for (const cycle of cycles(relations.filter(rel => rel.kind === 'owner' && rel.from !== rel.to))) {
+     diagnostics.push({ code: 'owner-cycle', location: cycle.location, field: 'owner',
+       target: cycle.to, message: `Cycle reaches ${cycle.to} from ${cycle.from}.` });
+   }
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 31aa44d..a3b8473 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -976,3 +976,40 @@ test('592/614: Sourcebook allows top-level sections mapping and rejects non-mapp
+     `expected invalid-declaration on sections, got ${JSON.stringify(bad.index.diagnostics)}`,
+   );
+ });
++
++test('512: a House or a Play owns itself, and every file of it can be borrowed with a pinned revision', t => {
++  const place = 'houses/grimm/house.md';
++  const persona = 'houses/grimm/personas/jacob.md';
++  const play = 'plays/visit/play.md';
++  const room = (owner: string, light: string) => `---\ntitle: Grimm House\ntype: place\nlanguage: en\nowner: ${owner}\n---\n\n## Shown\n\n${light}\n`;
++  const visit = (lenders: string) => `---\ntitle: Visit\ntype: play\ndescription: Somebody waits.\nlanguage: en\nowner: ${play}\n${lenders}uses:\n  required:\n    - ${place}\n---\n\n## Estate\n\nThe room is on loan.\n`;
++  const codes = (index: { diagnostics: { code: string }[]; gaps: { code: string }[] }) =>
++    [index.diagnostics.map(d => d.code).sort(), index.gaps.map(g => g.code)];
++
++  const base = fixture(t, {
++    [place]: room(place, 'A lamp.'),
++    [persona]: `---\ntitle: Jacob\ntype: persona\nlanguage: en\nowner: ${place}\n---\n\n## Tell\n\nA pause.\n`,
++  });
++  assert.deepEqual(codes(buildCli(base.repo, base.revision).index), [[], []]);
++
++  const unpinned = writeCommit(base, { [play]: visit('') }, 'borrow without a revision');
++  assert.deepEqual(codes(buildCli(base.repo, unpinned).index), [['missing-lender-revision'], []]);
++  const pinned = writeCommit(base, { [play]: visit(`lenders:\n  grimm-house: "${base.revision}"\n`) }, 'borrow the Place');
++  assert.deepEqual(codes(buildCli(base.repo, pinned).index), [[], []]);
++  const changed = writeCommit(base, { [place]: room(place, 'Two lamps.') }, 'change the Place');
++  assert.deepEqual(codes(buildCli(base.repo, changed).index), [[], ['lender-target-changed']]);
++
++  // Another Play borrows the first one. Its House is not borrowed with it, and a plain link borrows nothing.
++  const after = 'plays/after/play.md';
++  const next = (front: string, prose = 'It follows a visit.') => `---\ntitle: After\ntype: play\ndescription: The next day.\nlanguage: en\n${front}---\n\n## Estate\n\n${prose}\n`;
++  const own = `owner: ${after}\n`;
++  const uses = `uses:\n  required:\n    - ${play}\n`;
++  writeCommit(base, { [place]: room(place, 'A lamp.') }, 'the lamp again');
++  const lent = writeCommit(base, { [after]: next(own, 'It follows [a visit](../visit/play.md).') }, 'only a link');
++  assert.deepEqual(codes(buildCli(base.repo, lent).index), [[], []]);
++  assert.deepEqual(codes(buildCli(base.repo, writeCommit(base, { [after]: next(own + uses) }, 'no revision')).index), [['missing-lender-revision'], []]);
++  assert.deepEqual(codes(buildCli(base.repo, writeCommit(base, { [after]: next(`${own}lenders:\n  visit-play: "${lent}"\n${uses}`) }, 'borrow a Play')).index), [[], []]);
++
++  const foreign = writeCommit(base, { [place]: room(persona, 'A lamp.') }, 'a House cannot belong to its Persona');
++  assert.deepEqual(codes(buildCli(base.repo, foreign).index)[0], ['owner-cycle', 'owner-mismatch']);
++});
