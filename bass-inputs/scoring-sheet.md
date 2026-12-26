@@ -13,7 +13,7 @@
 | 3 | Look for traces of the level in the texts, for example the name of a checker. Note them and leave them in | |
 | 4 | Install the pinned package yourself, in a folder of its own, after comparing its SHA-256 with `evals.json` | the hash differs |
 
-**A run that reached the time limit is scored as it stands.** A run that failed for a technical reason has no score. It isn't replaced, because no further session is authorized.
+**A run that reached the time limit is scored as it stands.** A run that failed for a technical reason has no score. The authorization of #363 allows one replacement for a technical failure, but the latest decisions release only the four runs. So the Owner is asked first.
 
 ## 2. By the program: assertions 1 to 4
 
@@ -101,7 +101,7 @@ The [authorization of #363](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/36
 
 - **Reader:** `gpt-6.2-astra` in Codex, effort `medium`, a fresh session for each output, in an empty folder without `AGENTS.md`, read-only and without network. If it isn't available before the first calibration, `claude-fable-5-2` does all of it, and the shared family is recorded as a limit.
 - **Calibration first,** 4 sessions on our pilot packets. In each pair the good pilot must score higher than the poor one. If not, no run is graded, and the Owner is asked.
-- **Then 4 sessions for sections 3 and 4 with the key, and 4 for quality.** The packets are made with `grader-packets/`.
+- **Then 4 sessions for assertions 5 and 6 with the key (section 3), and 4 for quality (section 4).** The packets are made with `grader-packets/`.
 - **`danish` stays UNKNOWN,** because #370 didn't establish that a model can judge it.
 
 We wrote the task and the key, so we neither run nor grade.
