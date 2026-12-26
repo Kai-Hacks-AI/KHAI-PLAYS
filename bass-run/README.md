@@ -8,6 +8,7 @@ For the operator of `bass-1/laundry-booking-danish` ([#363](https://github.com/K
 | `check-host-isolation.mjs` | Tech Table, [v3.3](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8097482111), unchanged | `a1a759a2…a046` |
 | `check-host-isolation.test.mjs` | Tech Table, [v3.3](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8097482701), unchanged | `dc6e0186…8578` |
 | `bass.mjs` | Preview Panel | starts the others with fixed values and writes `conditions.json` |
+| `claude/` | Preview Panel | the exact Claude Code to install, with the hash of every package. npm 12 blocks install scripts, and `allowScripts` lets only this one run, in this one version |
 
 `bass.mjs` compares every file with its pinned hash before each step. It never judges a result and never starts a run a second time.
 

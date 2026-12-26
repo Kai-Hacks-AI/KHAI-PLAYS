@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.358"
+  },
+  "allowScripts": {
+    "@anthropic-ai/claude-code@2.1.358": true
+  }
+}
