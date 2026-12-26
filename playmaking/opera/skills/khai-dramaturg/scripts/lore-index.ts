@@ -138,18 +138,26 @@ function parseMarkdown(doc: Document): Parsed {
       const selection = record(data.uses);
       fields(selection, ['required', 'optional', 'sections']);
       const read = (group: Record<string, unknown>, section: string) => {
-        for (const name of ['required', 'optional'] as const) {
+        for (const name of Object.keys(group)) {
+          if (name !== 'required' && name !== 'optional') continue;
           for (const url of list(group[name] ?? [])) {
             uses.push({ section, optional: name === 'optional', url: requiredText(url), location: address, relative: false });
           }
         }
       };
-      read(selection, '');
-      for (const [section, value] of Object.entries(selection.sections === undefined ? {} : record(selection.sections))) {
-        if (!headings.some(heading => heading.fragment === section)) throw new Error(`uses.sections: this file has no heading #${section}`);
-        const group = record(value);
-        fields(group, ['required', 'optional']);
-        read(group, section);
+      for (const key of Object.keys(selection)) {
+        if (key === 'required' || key === 'optional') {
+          for (const url of list(selection[key] ?? [])) {
+            uses.push({ section: '', optional: key === 'optional', url: requiredText(url), location: address, relative: false });
+          }
+        } else if (key === 'sections') {
+          for (const [section, value] of Object.entries(selection.sections === undefined ? {} : record(selection.sections))) {
+            if (!headings.some(heading => heading.fragment === section)) throw new Error(`uses.sections: this file has no heading #${section}`);
+            const group = record(value);
+            fields(group, ['required', 'optional']);
+            read(group, section);
+          }
+        }
       }
     }
     if ('lenders' in data) {
@@ -242,6 +250,27 @@ export function buildIndex(snapshots: Snapshot[]) {
   const claims = new Set<string>();
   const claimedEdges: (Declaration & { from: string; target: Target; kind: 'evidence' | 'basis' | 'depends-on' })[] = [];
   const declaredUses = new Map<string, Set<string>>();
+  const sectionUseKinds = new Map<string, Set<string>>();
+  const consumedLenders = new Map<string, Set<string>>();
+  const noteLenderUrl = (doc: Parsed, rawUrl: string) => {
+    const m = /^lender:([^/]+)\//.exec(rawUrl);
+    if (m) {
+      const set = consumedLenders.get(doc.address) ?? new Set<string>();
+      set.add(m[1]);
+      consumedLenders.set(doc.address, set);
+      return;
+    }
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(rawUrl)) {
+      const resolvedPath = posix.normalize(posix.join(posix.dirname(doc.path), rawUrl.split('#')[0]));
+      const h = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(resolvedPath)?.[1];
+      if (h && !doc.path.startsWith(`houses/${h}/`)) {
+        const set = consumedLenders.get(doc.address) ?? new Set<string>();
+        set.add(h);
+        set.add(`${h}-house`);
+        consumedLenders.set(doc.address, set);
+      }
+    }
+  };
   function edge(from: string, to: string, kind: string, location: string) {
     edges.push({ from, to, kind, location });
   }
@@ -336,14 +365,7 @@ export function buildIndex(snapshots: Snapshot[]) {
       else if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
         message: `This file lies in the unit of ${unit ?? 'nobody'}.` });
     });
-    for (const name of doc.declaredLenders) {
-      const house = name.replace(/-house$/, '');
-      const borrows = doc.uses.some(use => use.url.startsWith(`lender:${name}/`)
-        || (!doc.path.startsWith(`houses/${house}/`) && use.url.startsWith(`houses/${house}/`)))
-        || (doc.metadata as string).includes(`lender:${name}/`);
-      if (!borrows) diagnostics.push({ code: 'unused-lender', location: address, field: 'lenders', target: name,
-        message: 'The front matter names a lender and uses nothing from it.' });
-    }
+    // unused-lender is evaluated below after all real dependency edges are parsed (no raw YAML substring match).
     if (!doc.scope && root) {
       const checkedHousePaths = new Set<string>();
       const declared = [...doc.owners, ...doc.kinds, ...doc.uses.filter(use => !use.relative).map(use => use.url)]
@@ -364,6 +386,10 @@ export function buildIndex(snapshots: Snapshot[]) {
         const house = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(path)?.[1];
         if (!house || doc.path.startsWith(`houses/${house}/`) || checkedHousePaths.has(path)) continue;
         checkedHousePaths.add(path);
+        const set = consumedLenders.get(doc.address) ?? new Set<string>();
+        set.add(house);
+        set.add(`${house}-house`);
+        consumedLenders.set(doc.address, set);
         const revisions = [...new Set([house, `${house}-house`].flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
         if (!revisions.length) {
           diagnostics.push({
@@ -426,9 +452,17 @@ export function buildIndex(snapshots: Snapshot[]) {
         const targetMissing = !target.blocked && (!found || (fragment && !found.headings.some(heading => heading.fragment === fragment)));
         if (targetMissing) missing(address, kind, target.address);
         if (kind === 'source' && (fragment !== 'origin' || (found && !isLoreOne(found.metadata)))) throw new Error('source: name a Sourcebook and end with #origin');
-        if (kind === 'kind' && !targetMissing && doc.docType && found?.docType && doc.docType !== found.docType) {
-          throw new Error(`kind: target type "${found.docType}" does not match "${doc.docType}"`);
+        if (kind === 'kind' && !targetMissing && found) {
+          if (!fragment) {
+            // Whole-file kind names a more general object of the same type (#435 §1).
+            if (!found.docType) throw new Error('kind: target has no type');
+            if (!doc.docType) throw new Error('kind: declaring file has no type');
+          }
+          if (doc.docType && found.docType && doc.docType !== found.docType) {
+            throw new Error(`kind: target type "${found.docType}" does not match "${doc.docType}"`);
+          }
         }
+        noteLenderUrl(doc, url);
         relations.push({ from: 'authored:' + address, to, kind, location: address });
       });
     }
@@ -448,10 +482,22 @@ export function buildIndex(snapshots: Snapshot[]) {
       kinds.add(kind);
       declaredUses.set(selection, kinds);
       const other = kind === 'uses-optional' ? 'uses-required' : 'uses-optional';
-      if (doc.frontMatter && use.section && declaredUses.get(JSON.stringify(['authored:' + address, to]))?.has(other)) {
-        diagnostics.push({ code: 'conflicting-use', location: use.location, field: 'Uses', target: target.address,
-          message: 'The whole file and one of its sections disagree on required and optional.' });
+      if (doc.frontMatter) {
+        const pairKey = JSON.stringify([address, to]);
+        if (use.section) {
+          const secKinds = sectionUseKinds.get(pairKey) ?? new Set<string>();
+          secKinds.add(kind);
+          sectionUseKinds.set(pairKey, secKinds);
+          if (declaredUses.get(JSON.stringify(['authored:' + address, to]))?.has(other)) {
+            diagnostics.push({ code: 'conflicting-use', location: use.location, field: 'Uses', target: target.address,
+              message: 'The whole file and one of its sections disagree on required and optional.' });
+          }
+        } else if (sectionUseKinds.get(pairKey)?.has(other)) {
+          diagnostics.push({ code: 'conflicting-use', location: use.location, field: 'Uses', target: target.address,
+            message: 'The whole file and one of its sections disagree on required and optional.' });
+        }
       }
+      noteLenderUrl(doc, use.url);
       edge(from, to, kind, use.location);
       if (!use.section) {
         for (const heading of doc.headings) edge(from + '#' + heading.fragment, to, kind, use.location);
@@ -559,7 +605,11 @@ export function buildIndex(snapshots: Snapshot[]) {
         if (claims.has(from)) throw new Error(`duplicate claim ID ${slug}`);
         const evidence = list(entry.evidence).map(value => publicationKey(requiredText(value)));
         const upstream = ('depends_on' in entry ? list(entry.depends_on) : [])
-          .map(value => bind(doc, requiredText(value), false, address, field));
+          .map(value => {
+            const raw = requiredText(value);
+            noteLenderUrl(doc, raw);
+            return bind(doc, raw, false, address, field);
+          });
         if (!evidence.length && !upstream.length) throw new Error('declare evidence or upstream claims');
         claims.add(from);
         nodes.add(from);
@@ -573,8 +623,14 @@ export function buildIndex(snapshots: Snapshot[]) {
         const slug = localSlug(entry.id);
         headingFor(slug, 'encoding');
         if (ownDecisions.has(slug)) throw new Error(`duplicate Encoding ID ${slug}`);
-        const target = bind(doc, requiredText(entry.target), false, address, field);
-        const basis = list(entry.basis).map(value => bind(doc, requiredText(value), false, address, field));
+        const rawTarget = requiredText(entry.target);
+        noteLenderUrl(doc, rawTarget);
+        const target = bind(doc, rawTarget, false, address, field);
+        const basis = list(entry.basis).map(value => {
+          const raw = requiredText(value);
+          noteLenderUrl(doc, raw);
+          return bind(doc, raw, false, address, field);
+        });
         if (!basis.length) throw new Error('declare at least one basis claim');
         ownDecisions.add(slug);
         const decision = 'decision:' + address + '#' + slug;
@@ -590,6 +646,16 @@ export function buildIndex(snapshots: Snapshot[]) {
         for (const claim of basis) claimedEdges.push({ from: decision, target: claim, kind: 'basis', field, location: address });
       });
     });
+  }
+
+  for (const doc of documents.values()) {
+    const used = consumedLenders.get(doc.address);
+    for (const name of doc.declaredLenders) {
+      if (!used?.has(name)) {
+        diagnostics.push({ code: 'unused-lender', location: doc.address, field: 'lenders', target: name,
+          message: 'The front matter names a lender and uses nothing from it.' });
+      }
+    }
   }
 
   const kindOf = new Map<string, string>();
