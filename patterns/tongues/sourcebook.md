@@ -1,44 +1,95 @@
 ---
 lore: 1
 language: en
+sources:
+  - section: ids-grammis-german-kasus-reference
+    language: de
+    edition: "IDS grammis, Verzeichnis grundlegender grammatischer Fachausdrücke, Kasus entry, revision 19 January 2021"
+  - section: ids-grammis-german-wortstellung-reference
+    language: de
+    edition: "IDS grammis, Wissenschaftliche Terminologie, Wortstellung entry, revision 17 March 2021"
+  - section: ids-grammis-german-abtönungspartikel-reference
+    language: de
+    edition: "IDS grammis, Wissenschaftliche Terminologie, Abtönungspartikel entry, revision 8 September 2023"
+  - section: cambridge-english-grammar-today-word-order-and-focus
+    id: "url:https://dictionary.cambridge.org/grammar/british-grammar/word-order-and-focus_2"
+    language: en
+    edition: "English Grammar Today, Word order and focus, undated online entry"
+  - section: cambridge-english-grammar-today-present-continuous
+    id: "url:https://dictionary.cambridge.org/grammar/british-grammar/present-continuous"
+    language: en
+    edition: "English Grammar Today, Present continuous, undated online entry"
+  - section: christensen-christensen-and-jensen-danish-clause-word-order
+    language: en
+    edition: "Linguistics 58(1), 2020, pp. 245–273"
+  - section: elvira-krylova-danske-modalpartikler-som-indikatorer-på-afsenders-forskellige-kommunikationsstrategier
+    language: da
+    edition: "Globe, special issue 1, 2016, pp. 87–95"
+  - section: eli-fischer-jørgensen-standard-danish-stød-analysis
+    language: en
+    edition: "Phonetica 46(1–3), 1989, pp. 1–59"
+  - section: markus-schiegg-and-stephan-elspaß-historical-german-address
+    language: en
+    edition: "Journal of Historical Sociolinguistics 11(2), 2025, pp. 331–362"
+  - section: official-danish-spelling-reform-of-1948
+    language: da
+    edition: "Danish ministerial order no. 128 of 1948"
+  - section: kirsten-jeppesen-kragh-and-erling-strudsholm-comparative-address
+    language: en
+    edition: "Scandinavian Studies in Language 14(2), 2023, pp. 117–147, section 3.3"
+  - section: charlotte-brewer-standard-varieties-of-english
+    language: en
+    edition: "The Cambridge World History of Lexicography, 2019, chapter 23, pp. 484–508"
+  - section: jonathan-hope-historical-english-address-pronouns
+    language: en
+    edition: "The Authorship of Shakespeare's Plays: A Socio-linguistic Study, 1994, chapter 4, pp. 54–64; online edition 2009"
+  - section: elin-fredsted-flensburg-urban-language-contact
+    language: de
+    edition: "Deutsch im Kontakt mit germanischen Sprachen, ed. Horst Haider Munske, 2004, pp. 31–54"
+  - section: elin-fredsted-historical-petuh-encyclopedia-entry
+    language: da
+    edition: "Sønderjylland A-Å, 2011, Petuh entry, online reproduction"
+  - section: karen-margrethe-pedersen-nordic-lexicography-study
+    language: da
+    edition: "Nordiske Studier i Leksikografi 8, 2006, section 6.2, p. 339"
+  - section: lars-behnke-morphosyntactic-innovations-in-border-zones
+    language: en
+    edition: "Globe 15, special issue Neighbour languages in Europe, 2023, p. 24"
+  - section: rfc-5646-and-the-iana-language-subtag-registry
+    language: en
+    edition: "RFC 5646, BCP 47, September 2009"
+  - section: else-prahl-petuh-tante-snak-project-page
+    id: "url:https://rostra.dk/pt/"
+    language: da
+    edition: "Undated online reproduction of Petuh-Tante-Snak introduction and glossary, introduction signed May 1984"
 publications:
   - id: "url:https://grammis.ids-mannheim.de/vggf/2218?termini=term"
     title: "IDS Grammis Kasus terminology"
-    year: 2019
+    year: 2021
     authors:
       - name: "Leibniz-Institut für Deutsche Sprache"
   - id: "url:https://grammis.ids-mannheim.de/terminologie/294"
     title: "IDS Grammis Wortstellung"
-    year: 2024
+    year: 2021
     authors:
       - name: "Leibniz-Institut für Deutsche Sprache"
   - id: "url:https://grammis.ids-mannheim.de/terminologie/2"
     title: "IDS Grammis Abtönungspartikel"
-    year: 2024
+    year: 2023
     authors:
       - name: "Leibniz-Institut für Deutsche Sprache"
-  - id: "url:https://dictionary.cambridge.org/grammar/british-grammar/word-order-and-focus_2"
-    title: "Cambridge Grammar Today Word order and focus"
-    year: 2024
-    authors:
-      - name: "Cambridge University Press"
-  - id: "url:https://dictionary.cambridge.org/grammar/british-grammar/present-continuous"
-    title: "Cambridge Grammar Today Present continuous"
-    year: 2024
-    authors:
-      - name: "Cambridge University Press"
   - id: "doi:10.1515/ling-2019-0040"
-    title: "Foregrounding of subordinate clauses by word order"
-    year: 2021
+    title: "Foregrounding of subordinate clauses by word order: Psycholinguistic evidence of the function of V>Adv (V2) word order in Danish"
+    year: 2020
     authors:
-      - name: "Christensen, Ken Ramshøj"
+      - name: "Christensen, Marie Herget"
       - name: "Christensen, Tanya Karoli"
       - name: "Jensen, Torben Juel"
   - id: "url:https://journals.aau.dk/index.php/globe/article/view/1484"
     title: "Danske modalpartikler som indikatorer på afsenders forskellige kommunikationsstrategier"
     year: 2016
     authors:
-      - name: "Krylova, Maria"
+      - name: "Krylova, Elvira"
   - id: "url:https://pubmed.ncbi.nlm.nih.gov/2608724/"
     title: "Phonetic analysis of the stød in standard Danish"
     year: 1989
@@ -56,19 +107,19 @@ publications:
     authors:
       - name: "Danish Ministry of Education"
   - id: "url:https://tidsskrift.dk/sss/article/download/142545/186309/311240#page=6"
-    title: "Comparative address analysis, Danish section"
+    title: "Address pronouns in a diasystematic perspective"
     year: 2023
     authors:
       - name: "Kragh, Kirsten Jeppesen"
       - name: "Strudsholm, Erling"
   - id: "doi:10.1017/9781316827437.024"
     title: "Standard Varieties of English from c. 1700"
-    year: 2017
+    year: 2019
     authors:
       - name: "Brewer, Charlotte"
   - id: "doi:10.1017/cbo9780511518942.005"
     title: "Thou and you"
-    year: 2003
+    year: 1994
     authors:
       - name: "Hope, Jonathan"
   - id: "doi:10.1515/9783110911954.31"
@@ -82,8 +133,8 @@ publications:
     authors:
       - name: "Fredsted, Elin"
   - id: "url:https://tidsskrift.dk/nsil/article/download/19306/16931/43941#page=18"
-    title: "Nordiske Studier i Leksikografi, section 6.2"
-    year: 2010
+    title: "Sprogbrug og sprogsyn hos flertal og mindretal i den dansk-tyske grænseregion"
+    year: 2006
     authors:
       - name: "Pedersen, Karen Margrethe"
   - id: "doi:10.54337/ojs.globe.v15i.8036"
@@ -97,19 +148,12 @@ publications:
     authors:
       - name: "Phillips, Addison"
       - name: "Davis, Mark"
-  - id: "url:https://rostra.dk/pt/"
-    title: "Petuh-Tante-Snak project page"
-    year: 1984
-    authors:
-      - name: "Prahl, Else"
 claims:
   - id: "standard-tongue-structures"
     evidence:
       - "url:https://grammis.ids-mannheim.de/vggf/2218?termini=term"
       - "url:https://grammis.ids-mannheim.de/terminologie/294"
       - "url:https://grammis.ids-mannheim.de/terminologie/2"
-      - "url:https://dictionary.cambridge.org/grammar/british-grammar/word-order-and-focus_2"
-      - "url:https://dictionary.cambridge.org/grammar/british-grammar/present-continuous"
       - "doi:10.1515/ling-2019-0040"
       - "url:https://journals.aau.dk/index.php/globe/article/view/1484"
       - "url:https://pubmed.ncbi.nlm.nih.gov/2608724/"
@@ -127,7 +171,6 @@ claims:
       - "url:https://tidsskrift.dk/nsil/article/download/19306/16931/43941#page=18"
       - "doi:10.54337/ojs.globe.v15i.8036"
       - "url:https://www.rfc-editor.org/rfc/rfc5646"
-      - "url:https://rostra.dk/pt/"
   - id: "tongue-to-culture-pathway"
     evidence:
       - "doi:10.1515/jhsl-2023-0036"
@@ -172,135 +215,97 @@ This Sourcebook gathers the linguistic, historical, and contact-variety sources 
 
 ## Origin
 
-All entries below follow Scene Shop's confirmed register handoff for issue `#372` and the finalized three-seat Petuh source-access closeout. Foreign-language titles sit inside headings so the English prose around them stays clear for checking.
+The entries draw on Scene Shop's research register for issue 372 and the three teams' review of access to the Petuh sources.
 
 ### IDS Grammis German Kasus reference
 
-This official German grammar reference documents grammatical case marking (`Kasus`) as a structural tool for expressing relations in a clause rather than a personal trait.
-Language: de; Edition: 2019 terminology guide consulted in 2026.
-Consulted: Scene Shop reference inspection.
+This official German grammar reference documents grammatical case marking (`Kasus`) as a structural tool for expressing relations in a clause rather than a personal trait. Scene Shop inspected the reference.
 
 ### IDS Grammis German Wortstellung reference
 
-This official German grammar reference documents clause word order (`Wortstellung`), including verb-final placement in subordinate clauses, as an optional structural resource.
-Language: de; Edition: 2024 online terminology page.
-Consulted: Scene Shop reference inspection.
+This official German grammar reference documents clause word order (`Wortstellung`), including verb-final placement in subordinate clauses, as an optional structural resource. Scene Shop inspected the reference.
 
 ### IDS Grammis German Abtönungspartikel reference
 
-This official German grammar reference documents modal particles (`Abtönungspartikel`) that modulate stance, expectation, or softening without encoding fixed personality traits.
-Language: de; Edition: 2024 online terminology page.
-Consulted: Scene Shop reference inspection.
+This official German grammar reference documents modal particles (`Abtönungspartikel`) that modulate stance, expectation, or softening without encoding fixed personality traits. Scene Shop inspected the reference.
 
 ### Cambridge English Grammar Today, Word order and focus
 
-This English grammar guide documents flexible word order and focus placement as contextual tools rather than mandatory stylistic markers.
-Language: en; Edition: 2024 online British grammar reference page.
-Consulted: Scene Shop official grammar entry.
+This undated online English grammar guide (https://dictionary.cambridge.org/grammar/british-grammar/word-order-and-focus_2) documents flexible word order and focus placement as contextual tools rather than mandatory stylistic markers. Scene Shop consulted the official grammar entry; no publication year is established, so it is recorded under Origin only.
 
 ### Cambridge English Grammar Today, Present continuous
 
-This English grammar guide documents aspectual contrast between the present continuous and simple present as an optional framing resource.
-Language: en; Edition: 2024 online British grammar reference page.
-Consulted: Scene Shop official grammar entry.
+This undated online English grammar guide (https://dictionary.cambridge.org/grammar/british-grammar/present-continuous) documents aspectual contrast between the present continuous and simple present as an optional framing resource. Scene Shop consulted the official grammar entry; no publication year is established, so it is recorded under Origin only.
 
 ### Christensen, Christensen and Jensen, Danish clause word order
 
-This empirical linguistic study documents foregrounding of subordinate clauses in Danish syntax.
-Language: en; Edition: 2021 journal article in Linguistics.
-Consulted: Scene Shop study record and accessible findings.
+This empirical linguistic study documents foregrounding of subordinate clauses in Danish syntax. Scene Shop consulted the study record and the accessible findings.
 
-### Maria Krylova, `Danske modalpartikler som indikatorer på afsenders forskellige kommunikationsstrategier`
+### Elvira Krylova, `Danske modalpartikler som indikatorer på afsenders forskellige kommunikationsstrategier`
 
-This Danish article analyzes modal particles as optional indicators of communication strategy rather than fixed personality markers.
-Language: da; Edition: 2016 journal article in Globe.
-Consulted: Scene Shop accessible article summary.
+This Danish article analyzes modal particles as optional indicators of communication strategy rather than fixed personality markers. Scene Shop consulted the accessible article summary.
 
 ### Eli Fischer-Jørgensen, Standard Danish stød analysis
 
-This phonetic study describes acoustic features of the Danish glottal feature alongside historical and geographic variation.
-Language: en; Edition: 1989 journal article indexed in PubMed.
-Consulted: Scene Shop abstract record.
+This phonetic study describes acoustic features of the Danish glottal feature alongside historical and geographic variation. Scene Shop consulted the abstract record.
 
 ### Markus Schiegg and Stephan Elspaß, Historical German address
 
-This study examines variation and change in pronominal address within nineteenth- and early twentieth-century German private letters.
-Language: en; Edition: 2025 journal article in Journal of Historical Sociolinguistics.
-Consulted: Scene Shop study record and accessible sections.
+This study examines variation and change in pronominal address within nineteenth- and early twentieth-century German private letters. Scene Shop consulted the study record and the accessible sections.
 
 ### Official Danish spelling reform of 1948
 
-This statutory order documents the historical boundary between older pre-reform spelling conventions and later standard Danish orthography.
-Language: da; Edition: 1948 official Danish ministerial order.
-Consulted: Scene Shop primary legal text record.
+This statutory order documents the historical boundary between older pre-reform spelling conventions and later standard Danish orthography. Scene Shop consulted the primary legal text record.
 
 ### Kirsten Jeppesen Kragh and Erling Strudsholm, Comparative address
 
-This comparative study describes historical and modern shifts in Danish and European address forms without claiming uniform classroom or event speech.
-Language: en; Edition: 2023 journal article, section 3.3.
-Consulted: Scene Shop accessible article section.
+This comparative study describes historical and modern shifts in Danish and European address forms without claiming uniform classroom or event speech. Scene Shop consulted the accessible article section.
 
 ### Charlotte Brewer, Standard Varieties of English
 
-This historical chapter outlines how standard varieties of English developed across multiple codifications after 1700.
-Language: en; Edition: 2017 book chapter.
-Consulted: Scene Shop chapter summary.
+This historical chapter outlines how standard varieties of English developed across multiple codifications after 1700. Scene Shop consulted the chapter summary.
 
 ### Jonathan Hope, Historical English address pronouns
 
-This chapter describes how second-person pronoun choice shifted across ordinary use, dialect survivals, and formal contexts.
-Language: en; Edition: 2003 book chapter.
-Consulted: Scene Shop chapter summary.
+This chapter describes how second-person pronoun choice shifted across ordinary use, dialect survivals, and formal contexts. Scene Shop consulted the chapter summary.
 
 ### Elin Fredsted, Flensburg urban language contact
 
-This scholarly chapter presents the High German matrix, documented historical contact with Low German and Southern Jutlandic, and contested claims about single ancestry or direct Danish structural descent.
-Language: de; Edition: 2004 chapter in Munske (ed.), pages 31 to 54.
-Consulted: Scene Shop accessible manuscript and metadata; original archive witnesses were not inspected directly.
+This scholarly chapter presents the High German matrix, documented historical contact with Low German and Southern Jutlandic, and contested claims about single ancestry or direct Danish structural descent. Scene Shop consulted the accessible manuscript and its metadata; the original archival witnesses were not inspected directly.
 
 ### Elin Fredsted, Historical Petuh encyclopedia entry
 
-This public historical overview summarizes reported Flensburg language history while leaving exact prevalence and genesis disputed.
-Language: da; Edition: 2011 encyclopedia entry.
-Consulted: Scene Shop online encyclopedia entry.
+This public historical overview summarizes reported Flensburg language history while leaving exact prevalence and genesis disputed. Scene Shop consulted the online encyclopedia entry.
 
 ### Karen Margrethe Pedersen, Nordic lexicography study
 
-This article reports pronunciation perceptions and written specimens, quoting Christiansen indirectly without direct access to the original booklet.
-Language: da; Edition: 2010 journal article, section 6.2, page 339.
-Consulted: Scene Shop accessible article text; original booklet not inspected.
+This article reports pronunciation perceptions and written specimens, quoting Christiansen indirectly without direct access to the original booklet. Scene Shop consulted the accessible article text but did not inspect the original booklet.
 
 ### Lars Behnke, Morphosyntactic innovations in border zones
 
-This corpus study documents conjunction-plus-infinitive patterns across two literary sources without equating literary counts to spontaneous speech rates.
-Language: en; Edition: 2023 journal article, Globe 15, page 24.
-Consulted: Scene Shop accessible PDF pages.
+This corpus study documents conjunction-plus-infinitive patterns across two literary sources without equating literary counts to spontaneous speech rates. Scene Shop consulted the accessible PDF pages.
 
 ### RFC 5646 and the IANA Language Subtag Registry
 
-This standard defines BCP 47 syntax and shows that private-use subtags record project decisions rather than official language registration or genetic ancestry.
-Language: en; Edition: 2009 standard with IANA registry checked on 25 December 2026.
-Consulted: Scene Shop and Preview Panel registry checks; no Petuh entry found under its own name.
+This standard defines BCP 47 syntax and shows that private-use subtags record project decisions rather than official language registration or genetic ancestry. Scene Shop and Preview Panel checked the registry and found no Petuh entry under its own name.
 
 ### Else Prahl, Petuh-Tante-Snak project page
 
-This web page lists four linked audio recordings and performer credits, but no team seat has been able to play or transcribe the audio files.
-Language: da; Edition: 1984 project introduction and glossary page (May 1984).
-Consulted: Scene Shop and Preview Panel page metadata only; audio not played.
+This undated online web page (https://rostra.dk/pt/, reproducing an introduction signed May 1984) lists four linked audio recordings and performer credits, but no team seat has been able to play or transcribe the audio files. Scene Shop and Preview Panel inspected only the page metadata; neither played the audio. Because no publication date is established for the online reproduction, it is recorded under Origin only.
 
 ## Restrictions
 
 ### standard-tongue-structures
 
-Established: standard grammar references document optional structural tools in German, English, and Danish. Limit: these structures never define personality, national character, or compulsory dialogue traits, and they remain strictly separate from individual capability widths, document language, Production audience language, and Publication language. Authoring boundary: never link from a Tongue Position to a Culture Position, and never link directly from a standard Tongue Position to an unsupported contact variety.
+Standard grammar references document optional structural tools in German, English and Danish. These structures do not define personality, national character or compulsory dialogue traits. They are distinct from an individual's capability, the language of a document, the audience language of a Production and the language of a Publication. A Tongue Position does not select a Culture Position, and a standard Tongue Position does not select an unsupported contact variety.
 
 ### historical-orthography-and-address
 
-Established per language (strictly what the cited sources cover): in **German**, nineteenth- and early twentieth-century private letters show variation and change in pronominal address (`du`/`Sie` and related historical forms, Schiegg and Elspaß 2025). In **Danish**, the 1948 official spelling order (no. 128) separates older pre-reform spelling conventions from contemporary standard orthography, and comparative research describes historical and modern shifts between informal and formal pronouns depending on period and relationship (Kragh and Strudsholm 2023). In **English**, standard varieties developed across multiple codifications after 1700 (Brewer 2017) and second-person `thou` and `you` shifted unevenly across time, genre, and dialect (Hope 2003). Limit: historical examples belong to documented texts, statutory orders, and letters, never proving exact unrecorded speech at a specific gathering.
+In **German**, nineteenth- and early twentieth-century private letters show variation and change in pronominal address (`du`/`Sie` and related historical forms, Schiegg and Elspaß 2025). In **Danish**, the 1948 official spelling order (no. 128) separates older pre-reform spelling conventions from contemporary standard orthography, and comparative research describes historical and modern shifts between informal and formal pronouns depending on period and relationship (Kragh and Strudsholm 2023). In **English**, standard varieties developed across multiple codifications after 1700 (Brewer 2017) and second-person `thou` and `you` shifted unevenly across time, genre, and dialect (Hope 2003). These historical examples belong to documented texts, statutory orders and letters; they do not prove exact unrecorded speech at a specific gathering.
 
 ### petuh-contact-variety
 
-Worked example written about Petuh (no Petuh Position file ships in this initial Pattern): Fredsted's sampled material shows a High German matrix with documented regional Low German and Southern Jutlandic contact. Contested: discrete taxonomy, exclusive ancestry, causal allocation of forms, and speaker population counts. Project decision: `de-x-petuh` is used only as a provisional private-use project tag (not an ISO assignment); `nds-x-petuh` is dropped. When both a standard Tongue Position and a variety Position exist as authored files later, record the relation here as two `encodings:` entries resting on one shared claim, each with its own heading.
+Petuh appears here as a worked example, not as a Position in this Pattern. Fredsted's sampled material shows a High German matrix with documented regional Low German and Southern Jutlandic contact. A discrete taxonomy, exclusive ancestry, causal allocation of forms and speaker population counts remain contested. The Pattern uses `de-x-petuh` only as a provisional private-use tag, not an ISO assignment; it no longer uses `nds-x-petuh`. If a standard Tongue Position and a variety Position are later written, each should have its own encoding of the shared claim.
 
 | Variety or tag | Automated `lang-check` behaviour | Required handling |
 |---|---|---|
@@ -309,8 +314,8 @@ Worked example written about Petuh (no Petuh Position file ships in this initial
 | Low German (`nds`) and South Jutlandic | Outside the three-language detector; a pass under `de` proves nothing | Declare true BCP 47 tag and record detector limit; require qualified reader (D13) |
 | Norwegian / Swedish neighbours | Read as `da` advisory neighbour warning (D10), not full support | Treat as advisory review cue, not automated rejection |
 
-Finalized nonblocking wanted sources (all three seats negative on direct access, recorded in issue `#372` comment 8076620971; no nonexistence or licence assumed):
-1. The four linked audio tracks on the May 1984 page by Else Prahl (`Petuh-Tante-Snak`) remain unheard; only the public web page metadata was inspected.
+The [three-seat source-access review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/372#issuecomment-8076620971) could not directly inspect the following sources. The gaps do not block the work and do not establish nonexistence or a licence.
+1. The four linked audio tracks on the undated page by Else Prahl (`Petuh-Tante-Snak`, introduction signed May 1984) remain unheard; only the public web page metadata was inspected.
 2. The original booklet by W. L. Christiansen (`Petuh-ABC`, listed as 2003 in catalogue leads and cited as 2004 by Pedersen) could not be opened on page 16.
 3. The exact editions analyzed by Behnke for the works by Gerty Molzen (`Petuhfahrt nach Glücksburg`, c. 1966 and 1976 collection) and Renate Delfs (`Ohaueha, was'n Aggewars`, 1995) were not inspected directly.
 4. The authoritative complete SIL ISO 639-3 code table with alternative names was unavailable; only reference-name snapshots (`pycountry` and npm `iso-639-3`) were checked, so absence as an alternative name remains open.
@@ -318,38 +323,30 @@ Finalized nonblocking wanted sources (all three seats negative on direct access,
 
 ### tongue-to-culture-pathway
 
-Established: documented address systems and linguistic framing make specific social boundaries visible in interaction. Contested: strong linguistic determinism is not supported.
+Documented address systems and linguistic framing can make social boundaries visible in an interaction. The evidence does not support strong linguistic determinism.
 
 ### culture-to-tongue-pathway
 
-Established: institutional reforms, printing standards, and shifting social norms shape which orthographic and register forms remain unmarked over time. Limit: separate pathway from Tongue to Culture; loading stays strictly one-way from Culture to Tongue.
+Institutional reforms, printing standards and shifting social norms shape which orthographic and register forms remain unmarked over time. This is a separate pathway from the influence of linguistic forms on interaction. Cultural material may draw on a Tongue, not the reverse.
 
 ### reinforcing-loop-hypothesis
 
-Hypothesis only: any closed reinforcing loop coupling Tongue-to-Culture and Culture-to-Tongue pathways is a conjectural hypothesis for future study, not an established universal law.
+A closed loop in which the two pathways reinforce one another remains a conjecture for future study, not an established universal law.
 
 ## Encoding
 
 ### general-tongue-boundary
 
-This entry binds the medium-consistency, period-marking, and non-essentialist obligations in the general Tongue Position; file-link boundaries sit under Restrictions.
-
-Target: [Tongue obligations](position/tongue.md#obligations)
+The [obligations of a Tongue](position/tongue.md#obligations) carry the requirements of medium consistency, period marking and separation from personal identity; Restrictions explains the limits on file relations.
 
 ### german-address-pressure
 
-This entry binds the marked choice between familiar and formal German address in the German Position drives section.
-
-Target: [German drives](position/de.md#drives)
+The [pressure of familiar and formal address](position/de.md#drives) in the German Position draws on the documented distinction between those forms.
 
 ### danish-register-pressure
 
-This entry binds Danish register and address situational pressure in the Danish Position drives section.
-
-Target: [Danish drives](position/da.md#drives)
+The Danish Position draws on historical and situational evidence when describing [the pressure of register and address](position/da.md#drives).
 
 ### english-historical-norms
 
-This entry binds historical English variation and non-identity-marking norms in the English Position obligations section.
-
-Target: [English obligations](position/en.md#obligations)
+The [obligations of English usage](position/en.md#obligations) reflect historical variation and the distinction between linguistic convention and personal identity.

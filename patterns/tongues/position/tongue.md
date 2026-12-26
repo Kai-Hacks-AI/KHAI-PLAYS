@@ -2,28 +2,30 @@
 title: Tongue
 type: position
 language: en
+voice: "Measured, relational prose: a repeated balance between what the medium makes possible and what remains the speaker’s own."
+owner: patterns/tongues/play.md
 ---
 
 ## Taxonomy
 
-Position; linguistic medium; general standing of a historically situated language variety held independently of any speaker's individual capability or cultural identity.
+Others have used these words before; others will use them again. Their forms carry a history. In them people can meet, but neither how well a person can use them nor where that person belongs is written into the tongue.
 
 ## Owner
 
-KHAI PLAYS owns this general standing definition, reworked from `ChBrain/khai-cultures @ 7a5dbc5f759c054c0744470b741cfcd8427d2e98` (`packages/khai-cultures-tongues/`).
+The general standing belongs to KHAI PLAYS in this interpretation, which grows out of the earlier Tongues package.
 
 ## Has
 
-Holding a Tongue standing in a scene places a concrete linguistic medium—its grammar, orthography, register repertoire, and conventional address choices—in view as a shared resource. It grants authors and performers an explicit anchor for how the medium behaves without certifying any holder's proficiency or ancestry.
+Grammar bears the words in relation to one another; spelling bears them on the page. A form of address can bring a person near without a change of place, and register can leave a distance where the words themselves are friendly. The company has these forms to work with, not a certificate of anyone’s proficiency or ancestry. Here the name comes first; there it waits until the end. There is more than one way for a word to find its place.
 
 ## Obligations
 
-While a Tongue standing is active, hold the medium steady in the scene: keep any chosen address register consistent or make a shift visibly deliberate, signal the historical period when older spelling or address norms are used, and keep linguistic habit distinct from a speaker's personal character, capability, or cultural belonging.
+A form of address once chosen carries its relation into the next exchange. It can hold, or change so that the change itself is perceptible. An older spelling or way of addressing another person belongs to a time that the scene makes clear. The forms and their history remain the medium’s; the character, ability and cultural belonging of the one who uses them remain that person’s.
 
 ## Loses
 
-Adopting a specific Tongue narrows which forms pass as unmarked inside that moment. It relinquishes timeless neutrality, single-ancestry explanations of borderland speech, and automatic equations between register, class, or personal worth.
+A form that passed without remark in another place, or at another time, may stand out here. Not everything travels unnoticed from one tongue into another. Borderland speech cannot be put back into one neat line of ancestry; neither register nor class follows automatically from the other, and neither tells what a person is worth.
 
 ## Drives
 
-Situational pressure pushes participants to choose between available grammatical and address forms—proximity versus distance, explicit marking versus quiet evasion, standard norm versus local texture—without deciding in advance whether they conform, negotiate, or break convention.
+One form brings a person nearer; another leaves room between. One makes a relation explicit; another lets it rest in what the company already understands. A standard form may pass quietly where a local form carries a different weight. People can choose among these possibilities, keep a convention, negotiate it or break with it. The medium gives them a ground on which to do so; it does not choose for them.

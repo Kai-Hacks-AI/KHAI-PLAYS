@@ -2,30 +2,36 @@
 title: "Tongue: German"
 type: position
 language: de
+voice: "Abgewogene, bewegliche Prosa, in der Satzstellung, Bedingung, Gegenwendung und Anrede das Gewicht verlagern."
+owner: patterns/tongues/play.md
+kind: patterns/tongues/position/tongue.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/tongues/position/tongue.md
 ---
 
 ## Taxonomy
 
-Position; sprachliches Medium; Standarddeutsch (`de`) als historisch gewachsenes Repertoire, streng getrennt von individueller Sprachfähigkeit, kultureller Zugehörigkeit und persönlicher Identität.
+Was heute als Standarddeutsch gilt, ist nicht immer so gewesen. Was einst geläufig war, ist es heute vielleicht nicht mehr. Die Sprache trägt ihre Geschichte; wer sich ihrer bedient, wie gut er es vermag und wo er sich zugehörig fühlt, steht darum noch nicht fest.
 
 ## Owner
 
-KHAI PLAYS verantwortet diese Positionsbeschreibung auf Grundlage der Umarbeitung von `ChBrain/khai-cultures @ 7a5dbc5f759c054c0744470b741cfcd8427d2e98` (`packages/khai-cultures-tongues/`). Sie stützt sich ausschließlich auf die übergeordnete Position:
-
-- Uses (required) [Tongue](tongue.md)
+Diese Deutung des Deutschen, die KHAI PLAYS aus dem früheren Tongues-Paket herausgearbeitet hat, gehört KHAI PLAYS. Ihre einzige Grundlage innerhalb dieser Positionen ist die [übergeordnete Sprachposition](tongue.md).
 
 ## Has
 
-Die Position stellt sprachliche Mittel des Deutschen als optionale Werkzeuge der Szene bereit, niemals als starre Eigenschaften einer Figur: Kasusmarkierung für Beziehungen im Satz, bewegliche Wortstellung mit deutlicher Endstellung des Verbs im Nebensatz sowie Abtönungspartikeln zur feinen Färbung von Haltung, Erwartung oder Milderung. Für historische Stoffe bleibt bewusst, dass Rechtschreibung, Satzzeichen und Anrede im neunzehnten Jahrhundert von heutigen Normen abwichen und neben dem Standard auch niederdeutsche und regionale Formen bestanden.
+Wer wem etwas gibt, wer wen anspricht, lässt sich an vielem im Satz erkennen, auch am Kasus. Ob aber einer zuerst den Namen nennt oder ihn erst später hinzufügt, kann einen Unterschied machen; und bis einer im Nebensatz, Wort um Wort, zu dem kommt, was er sagen will, mag man auf das Verb warten. Ein kleines *doch* kann einer Behauptung eine andere Wendung geben, ein *wohl* kann etwas in der Schwebe lassen. Alle diese Mittel stehen zur Wahl, ohne einer Figur als Eigenschaft anzuhaften. Soll die Szene im neunzehnten Jahrhundert liegen, so haben Schreibung, Satzzeichen und Anrede ihren damaligen Ort; neben der Standardsprache bestanden niederdeutsche und andere regionale Formen. Aus der Schreibung allein ergibt sich kein Klang.
 
 ## Obligations
 
-Halte eine einmal gewählte Anredeform in der Szene verlässlich durch oder mache jeden Wechsel zwischen `du` und `Sie` im Gespräch sichtbar. Gib die historische Epoche im Spiel deutlich zu erkennen, sobald ältere Schreibung oder historische Anredekonventionen gelten, und behandle sprachliche Muster niemals als feste Charaktereigenschaft oder Maß individueller Fähigkeit.
+Ein gewähltes `du` oder `Sie` trägt die Beziehung durch das Gespräch, solange die Anrede dieselbe bleibt; soll sie sich ändern, so tritt auch der Wechsel in der Szene hervor. Wo ältere Schreibweisen oder andere Anredegewohnheiten gelten, muss die Zeit, zu der sie gehören, erkennbar sein. Was die Sprache nahelegt, darf dabei weder als feste Eigenschaft einer Figur noch als Maß ihres Könnens gelten.
 
 ## Loses
 
-Wer Standarddeutsch wählt, verliert jede unverbindliche Neutralität in der direkten Anrede und kann Nähe oder Distanz kaum unmarkiert im Raum stehen lassen. Ebenso geht die Annahme verloren, es gebe eine einzige einheitliche Umgangssprache oder eine feste Verknüpfung zwischen Dialekt, Bildung und moralischem Rang.
+Nicht gleichgültig ist es, ob jemand mit Du oder mit Sie angeredet wird; doch lässt sich bisweilen gerade durch eine andere Wendung die Entscheidung darüber vermeiden. Nicht zu haben ist eine Umgangssprache, die überall und jederzeit dieselbe wäre, und Dialekt, Bildung und der Wert eines Menschen lassen sich nicht in eine feste Rangordnung bringen.
 
 ## Drives
 
-Situativer Druck entsteht besonders durch die markierte Wahl zwischen `du` und `Sie`: Jede Anrede zieht eine spürbare Grenze zwischen Vertraulichkeit, Respekt, Abwehr oder Ranganspruch, ohne den Charakter der sprechenden Person festzulegen. Auch Wortstellung und Abtönungspartikeln drängen dazu, Behauptung, Einschränkung oder Zögern hörbar zu gewichten; was die Beteiligten tatsächlich sagen oder verweigern, bleibt offen.
+Sollten zwei Menschen einander näherkommen, so könnte ihnen ein anderes Wort der Anrede dazu dienen; aber auch ein höfliches Sie kann von Wärme zeugen, und ein Du kann abwehren. Je nachdem, wer wen anspricht und aus welchem Anlass, mag dieselbe Anrede vertraut klingen, Achtung bezeugen, jemanden abwehren oder einen Rang geltend machen. Was vorne im Satz seinen Platz findet, was in einem Nebensatz bis zuletzt zurückgehalten wird und was ein kleines *doch* in der Schwebe hält oder anders wiegen lässt, kann Behauptung, Einschränkung oder Zögern hörbar machen. Ob die Sprechenden sich dem fügen, es anders wenden oder schweigen, steht ihnen frei.
