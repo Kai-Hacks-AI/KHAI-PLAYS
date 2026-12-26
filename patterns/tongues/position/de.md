@@ -2,6 +2,7 @@
 title: "Tongue: German"
 type: position
 language: de
+voice: "Abgewogene, bewegliche Prosa, in der Satzstellung, Bedingung, Gegenwendung und Anrede das Gewicht verlagern."
 owner: patterns/tongues/play.md
 kind: patterns/tongues/position/tongue.md
 uses:
@@ -13,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-Das Standarddeutsche ist ein historisch gewachsenes sprachliches Repertoire, unabhängig von den individuellen Fähigkeiten, der kulturellen Zugehörigkeit und der persönlichen Identität seiner Sprecher.
+Was heute als Standarddeutsch gilt, ist nicht immer so gewesen. Was einst geläufig war, ist es heute vielleicht nicht mehr. Die Sprache trägt ihre Geschichte; wer sich ihrer bedient, wie gut er es vermag und wo er sich zugehörig fühlt, steht darum noch nicht fest.
 
 ## Owner
 
-KHAI PLAYS verantwortet diese Beschreibung des Deutschen als Umarbeitung des früheren Tongues-Pakets. Sie stützt sich ausschließlich auf die [übergeordnete Sprachposition](tongue.md).
+Diese Deutung des Deutschen, die KHAI PLAYS aus dem früheren Tongues-Paket herausgearbeitet hat, gehört KHAI PLAYS. Ihre einzige Grundlage innerhalb dieser Positionen ist die [übergeordnete Sprachposition](tongue.md).
 
 ## Has
 
-Die Position stellt sprachliche Mittel des Deutschen als optionale Werkzeuge der Szene bereit, niemals als starre Eigenschaften einer Figur: Kasusmarkierung für Beziehungen im Satz, bewegliche Wortstellung mit deutlicher Endstellung des Verbs im Nebensatz sowie Abtönungspartikeln zur feinen Färbung von Haltung, Erwartung oder Milderung. Für historische Stoffe bleibt bewusst, dass Rechtschreibung, Satzzeichen und Anrede im neunzehnten Jahrhundert von heutigen Normen abwichen und neben dem Standard auch niederdeutsche und regionale Formen bestanden.
+Wer wem etwas gibt, wer wen anspricht, lässt sich an vielem im Satz erkennen, auch am Kasus. Ob aber einer zuerst den Namen nennt oder ihn erst später hinzufügt, kann einen Unterschied machen; und bis einer im Nebensatz, Wort um Wort, zu dem kommt, was er sagen will, mag man auf das Verb warten. Ein kleines *doch* kann einer Behauptung eine andere Wendung geben, ein *wohl* kann etwas in der Schwebe lassen. Alle diese Mittel stehen zur Wahl, ohne einer Figur als Eigenschaft anzuhaften. Soll die Szene im neunzehnten Jahrhundert liegen, so haben Schreibung, Satzzeichen und Anrede ihren damaligen Ort; neben der Standardsprache bestanden niederdeutsche und andere regionale Formen. Aus der Schreibung allein ergibt sich kein Klang.
 
 ## Obligations
 
-Halte eine einmal gewählte Anredeform in der Szene verlässlich durch oder mache jeden Wechsel zwischen `du` und `Sie` im Gespräch sichtbar. Gib die historische Epoche im Spiel deutlich zu erkennen, sobald ältere Schreibung oder historische Anredekonventionen gelten, und behandle sprachliche Muster niemals als feste Charaktereigenschaft oder Maß individueller Fähigkeit.
+Ein gewähltes `du` oder `Sie` trägt die Beziehung durch das Gespräch, solange die Anrede dieselbe bleibt; soll sie sich ändern, so tritt auch der Wechsel in der Szene hervor. Wo ältere Schreibweisen oder andere Anredegewohnheiten gelten, muss die Zeit, zu der sie gehören, erkennbar sein. Was die Sprache nahelegt, darf dabei weder als feste Eigenschaft einer Figur noch als Maß ihres Könnens gelten.
 
 ## Loses
 
-Im Standarddeutschen können Anredeformen Nähe oder Distanz markieren; wer diesen Unterschied vermeiden will, muss unter Umständen auf eine andere Formulierung ausweichen. Ebenso geht die Annahme verloren, es gebe eine einzige einheitliche Umgangssprache oder eine feste Verknüpfung zwischen Dialekt, Bildung und moralischem Rang.
+Nicht gleichgültig ist es, ob jemand mit Du oder mit Sie angeredet wird; doch lässt sich bisweilen gerade durch eine andere Wendung die Entscheidung darüber vermeiden. Nicht zu haben ist eine Umgangssprache, die überall und jederzeit dieselbe wäre, und Dialekt, Bildung und der Wert eines Menschen lassen sich nicht in eine feste Rangordnung bringen.
 
 ## Drives
 
-Die Wahl zwischen du und Sie kann Vertrautheit, Respekt, Abwehr oder einen Ranganspruch ausdrücken, abhängig von der Situation und der Beziehung der Beteiligten; sie legt den Charakter der sprechenden Person nicht fest. Was im Satz nach vorn tritt, was erst am Ende des Nebensatzes sein Verb findet und was durch ein kleines *doch* anders wiegt, kann Behauptung, Einschränkung oder Zögern hörbar machen; was die Beteiligten sagen oder verweigern, bleibt offen.
+Sollten zwei Menschen einander näherkommen, so könnte ihnen ein anderes Wort der Anrede dazu dienen; aber auch ein höfliches Sie kann von Wärme zeugen, und ein Du kann abwehren. Je nachdem, wer wen anspricht und aus welchem Anlass, mag dieselbe Anrede vertraut klingen, Achtung bezeugen, jemanden abwehren oder einen Rang geltend machen. Was vorne im Satz seinen Platz findet, was in einem Nebensatz bis zuletzt zurückgehalten wird und was ein kleines *doch* in der Schwebe hält oder anders wiegen lässt, kann Behauptung, Einschränkung oder Zögern hörbar machen. Ob die Sprechenden sich dem fügen, es anders wenden oder schweigen, steht ihnen frei.
