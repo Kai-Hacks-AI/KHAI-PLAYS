@@ -18,7 +18,8 @@ if (!message.session_id) {
   const queue = message.seat === 'director' ? named.slice(0, 1) : [...new Set(named)];
   const read = new Set();
   while (queue.length) {
-    const file = queue.shift();
+    // `uses` is written with slashes, but Windows lists files with backslashes.
+    const file = normalize(queue.shift());
     if (read.has(file) || !existsSync(file)) continue;
     read.add(file);
     emit({ type: 'assistant', message: { model: 'stub-model-1', content: [{ type: 'tool_use', name: 'Read', input: { file_path: join(process.cwd(), file) } }] } });
