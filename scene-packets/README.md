@@ -18,9 +18,9 @@ Use the packet's code as `--scene-id`, because the driver sends it to every seat
 python3 build.py --out /tmp/new/packets                           # from the drafts
 python3 build.py --out /tmp/new/packets --patterns <repository>   # from the cast Patterns
 (cd packets && sha256sum -c SHA256SUMS)
-bash rehearse.sh packets <folder with scene-driver.mjs and scene-stub-agent.mjs> /tmp/new/runs
+bash rehearse.sh packets <folder with scene-driver.mjs> /tmp/new/runs
 ```
 
-`rehearse.sh` runs the scene driver on every packet with its stand-in program. No model is called. It also checks that each seat got exactly the files of its packet.
+`rehearse.sh` runs the scene driver on every packet with a stand-in program, `seat-only-agent.mjs`. No model is called. The stand-in knows only `seat.txt`: it takes the form of its answers from there and must reach every file of its seat by the links. It also checks that each seat got exactly the files of its packet.
 
 The three Pattern-alone runs and the three retrieval runs are single sessions and have no packet here. This folder replaces `cultures-packets/runs/` as soon as Scene Shop has confirmed the new wording.

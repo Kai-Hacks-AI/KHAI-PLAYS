@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # Runs the scene driver on every packet with the stand-in program. No model is called.
-#   bash rehearse.sh <packets folder> <folder with scene-driver.mjs and scene-stub-agent.mjs> <new output folder>
+#   bash rehearse.sh <packets folder> <folder with scene-driver.mjs> <new output folder>
+# The stand-in, seat-only-agent.mjs, knows only seat.txt and must reach every file of its seat.
 set -euo pipefail
-packets=$(cd "$1" && pwd); tools=$(cd "$2" && pwd); out=$3; node=$(command -v node)
+packets=$(cd "$1" && pwd); tools=$(cd "$2" && pwd); out=$3; agent=$(cd "$(dirname "$0")" && pwd)/seat-only-agent.mjs; node=$(command -v node)
 [ ! -e "$out" ] || { echo "$out exists already"; exit 2; }
 (cd "$packets" && sha256sum --quiet -c SHA256SUMS)
 n=0; failed=0
 for p in "$packets"/p-*/; do
   id=$(basename "$p"); n=$((n + 1))
   if ! node "$tools/scene-driver.mjs" --scene-id "$id" --out-dir "$out/$id" --agent-cmd "$node" \
-    --first-arg="$tools/scene-stub-agent.mjs" --first-arg=--append-system-prompt-file --first-arg="$packets/seat.txt" \
-    --next-arg="$tools/scene-stub-agent.mjs" --next-arg=--append-system-prompt-file --next-arg="$packets/seat.txt" \
+    --first-arg="$agent" --first-arg=--append-system-prompt-file --first-arg="$packets/seat.txt" \
+    --next-arg="$agent" --next-arg=--append-system-prompt-file --next-arg="$packets/seat.txt" \
     --model stub-model-1 --program-version 2.0.0-stub \
     --director-dir "$p/director" --performer-a-dir "$p/performer-a" --performer-b-dir "$p/performer-b" \
     --opening-prompt "$(cat "$p/opening.txt")" --max-turns 12 > "$out.log" 2>&1
