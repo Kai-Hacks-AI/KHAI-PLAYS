@@ -18,7 +18,7 @@ Det dansk, der i dag gælder som standardsprog, har jo ikke altid set sådan ud 
 
 ## Owner
 
-I et brev såvel som i det, der bliver sagt, kan dansk bære [de former, sproget stiller til rådighed](tongue.md). Et lille ord kan jo få det, der står eller bliver sagt, til at veje lidt anderledes. Formen hører til sproget, men hvad den får at betyde i netop dette møde, er ikke givet med den.
+I et brev såvel som i det, der bliver sagt, kan dansk bære [de former, sproget stiller til rådighed](tongue.md). Et lille ord kan jo få det, der står eller bliver sagt, til at veje lidt anderledes. Formen hører til sproget, men hvad den kommer til at betyde i netop dette møde, er ikke givet med den.
 
 ## Has
 

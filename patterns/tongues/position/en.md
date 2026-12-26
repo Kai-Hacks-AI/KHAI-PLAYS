@@ -18,7 +18,7 @@ It was said one way then; it is said another now. What passes for standard Engli
 
 ## Owner
 
-A question asked in English and a question left on a page can both draw on [the forms held in common](tongue.md). This word comes first, or that one does; the sentence bears the choice. Neither the voice nor the page makes that choice a measure of the person's skill or belonging.
+A question asked in English and a question left on a page can both draw on [the forms held in common](tongue.md). This word comes first, or that one does; the sentence bears the choice. Neither the voice nor the page makes that choice a measure of the person’s skill or belonging.
 
 ## Has
 

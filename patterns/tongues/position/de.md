@@ -18,7 +18,7 @@ Was heute als Standarddeutsch gilt, ist nicht immer so gewesen. Was einst geläu
 
 ## Owner
 
-Ob im Gespräch einer den anderen anspricht oder ein Brief sich an jemanden wendet, so kann das Deutsche beiden seine [gemeinsamen sprachlichen Mittel](tongue.md) geben. Was im Satz vorn steht, was erst am Ende sein Gewicht erhält und wie die Anrede ausfällt, trägt die jeweilige Beziehung; über Herkunft und Können des Menschen ist damit noch nichts ausgemacht.
+Wo im Gespräch einer den anderen anspricht oder ein Brief sich an jemanden wendet, da stehen die [gemeinsamen sprachlichen Mittel](tongue.md) des Deutschen zur Wahl. Was im Satz vorn steht, was erst am Ende sein Gewicht erhält und wie die Anrede ausfällt, trägt die jeweilige Beziehung; über Herkunft und Können des Menschen ist damit noch nichts ausgemacht.
 
 ## Has
 
