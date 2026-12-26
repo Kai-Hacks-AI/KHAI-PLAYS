@@ -28,7 +28,7 @@ sessions:
     minutes: 120
     inputs:
       - path: patterns/grimm/commissions/patterns-grimm/author-brief.md
-        sha256: e48c57b8cfb61c0eb29f3edd1f6cc89b990eab71844e14e1f88989eec2a7b98f
+        sha256: 582520a78ca55b08ed6bad3cd542055f3e558df6de0e86edcc76425371e41dc0
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: null
       - path: every file under playmaking/opera/skills/khai-playwright/references/

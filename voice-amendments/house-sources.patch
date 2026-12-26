@@ -1,0 +1,236 @@
+diff --git a/houses/andersen/commissions/houses-andersen/author-brief-andersen.md b/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
+index d68c820..bf14635 100644
+--- a/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
++++ b/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
+@@ -47,9 +47,15 @@ sources:
+       - language: da
+         edition: "H. C. Andersens Dagbøger I, 1825–1834, ed. Helga Vang Lauridsen, København, 1971, p.62, 20 May 1831"
+       - language: da
+-        edition: "H. C. Andersens Dagbøger III, 1845–1850, ed. Helga Vang Lauridsen and Tue Gad, København, G.E.C. Gads Forlag, 1974, p.7 (PDF p.30), 14 November 1845"
++        edition: "H. C. Andersens Dagbøger III, 1845–1850, ed. Helga Vang Lauridsen and Tue Gad, København, G.E.C. Gads Forlag, 1974, p.7 (PDF p.30), 14 November 1845, and p.21 (PDF p.44), 8 December 1845"
++      - language: da
++        edition: "undated SDU edited digital witnesses, letters to Edvard Collin, 2 July 1844, SDU 3288, and 19 December 1845, SDU 3888"
+   - section: "Writing in German"
+     read:
++      - language: de
++        edition: "undated SDU edited digital witnesses, letters to Robert Schumann, 29 July 1844, SDU 3319, and to Karl Gottlieb Theodor Winkler, 27 March 1845, SDU 16945"
++      - language: da
++        edition: "H. C. Andersens Dagbøger III, 1974, p.18 (PDF p.41), 4 December 1845"
+       - language: de
+         edition: "Hans Christian Andersen / Lina von Eisendecher. Briefwechsel, ed. Paul Raabe and Erik Dal, Göttingen, Wallstein, 2003, SDU 16941, 16952, 16989, 16994, 5 March to 28 November 1845; SDU edited digital witnesses linked to this edition, printed page locators not verified"
+       - language: da
+@@ -146,9 +152,13 @@ That Danish was the main language of his work is an inference from these records
+ 
+ His diary for 20 May 1831 reports that he told stories and talked with people in German. The diary for 14 November 1845 reports that he gave readings in German and in Danish, which he had prepared. Both are his own reports. That his German worked on such occasions is an inference. The actual words, his accent and how far he could speak freely are unknown.
+ 
++In his letter of 2 July 1844 he says that he had read and told stories in German in Weimar. On 8 December 1845, after a reading in Oldenburg, he noted that he was told about mistakes in his German and that he held back his irritation. What the mistakes were is unknown, and so is whether he made them in reading or in conversation. On 19 December he wrote to Edvard Collin that his German was doubted at home, while in Germany people asked him to read. All of this is his own report. A correction doesn't prove that his German was poor, and a success doesn't prove that it was faultless.
++
+ ### Writing in German
+ 
+-From March to November 1845 he and Lina von Eisendecher wrote each other German letters with real content. That is attested. In a Danish letter to Heinrich Zeise of 3 November 1845 he says that writing German costs him effort. How easily he wrote and whether he had help are unknown. The evidence warrants neither a uniformly faultless nor a broken-German portrayal.
++From March to November 1845 he and Lina von Eisendecher wrote each other German letters with real content. That is attested. On 5 March he told her that he had neither written nor spoken a word of German for two months, and he feared that she would hardly understand him. Then he went on at length. Other German letters show other sides: a warm one to Robert Schumann of 29 July 1844, and a careful, formal one to Karl Gottlieb Theodor Winkler of 27 March 1845.
++
++In a Danish letter to Heinrich Zeise of 3 November 1845 he says that writing German comes less easily to him, and that he therefore prefers to write to Zeise. On 4 December 1845 he noted that Frau Eisendecker had corrected a letter for him. In which language it was written is not certain. So help is attested once. How often he had it, and how easily he wrote without it, is unknown. The evidence warrants neither a uniformly faultless nor a broken-German portrayal.
+ 
+ ### His meetings with the Grimms
+ 
+diff --git a/houses/andersen/commissions/houses-andersen/operator-brief.md b/houses/andersen/commissions/houses-andersen/operator-brief.md
+index 31b2a06..af772de 100644
+--- a/houses/andersen/commissions/houses-andersen/operator-brief.md
++++ b/houses/andersen/commissions/houses-andersen/operator-brief.md
+@@ -36,7 +36,7 @@ sourcebook_front_matter:
+     - section: "h-c-andersens-dagbøger-iii-18451850"
+       id: "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf"
+       language: da
+-      edition: "Helga Vang Lauridsen and Tue Gad ed., København, G.E.C. Gads Forlag, 1974; 14 Nov p.7/PDF30, 24 Dec p.31/PDF54, 25 Dec p.33/PDF56"
++      edition: "Helga Vang Lauridsen and Tue Gad ed., København, G.E.C. Gads Forlag, 1974; 14 Nov p.7/PDF30, 4 Dec p.18/PDF41, 8 Dec p.21/PDF44, 24 Dec p.31/PDF54, 25 Dec p.33/PDF56"
+     - section: "hans-christian-andersen--lina-von-eisendecher-briefwechsel"
+       id: "url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=11007"
+       language: de
+@@ -45,6 +45,18 @@ sourcebook_front_matter:
+       id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3830"
+       language: da
+       edition: "undated SDU edited digital witness, letter to Heinrich Zeise, 3 November 1845, SDU 3830"
++    - section: "letter-to-robert-schumann-29-july-1844"
++      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3319"
++      language: de
++      edition: "undated SDU edited digital witness, letter to Robert Schumann, 29 July 1844, SDU 3319"
++    - section: "letter-to-karl-gottlieb-theodor-winkler-27-march-1845"
++      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16945"
++      language: de
++      edition: "undated SDU edited digital witness, letter to Karl Gottlieb Theodor Winkler, 27 March 1845, SDU 16945"
++    - section: "letter-to-edvard-collin-19-december-1845"
++      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3888"
++      language: da
++      edition: "undated SDU edited digital witness, letter to Edvard Collin, 19 December 1845, no.158 pp.282–283, SDU 3888"
+     - section: "h-c-andersens-brevveksling-med-jonas-collin-den-ældre-og-andre-medlemmer-af-det-collinske-hus-i"
+       id: "url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=2748"
+       language: da
+@@ -183,15 +195,27 @@ Scene Shop consulted the edited text of the entry for 20 May 1831 on page 62. An
+ 
+ ### H. C. Andersens Dagbøger III, 1845–1850
+ 
+-Scene Shop consulted the edited, dated record up to the cutoff, not an autograph. For 14 November Andersen reports that he gave readings in German and in Danish which he had prepared. For 24 and 25 December he reports that he met the brothers on separate occasions. What he observed in writing and what he reports of a performance must be kept apart from how he spoke and what he understood by ear. Only passages with their own date before the cutoff were used.
++Scene Shop consulted the edited, dated record up to the cutoff, not an autograph. For 14 November Andersen reports that he gave readings in German and in Danish which he had prepared. For 4 December he notes that Frau Eisendecker corrected a letter of his, whose language is not certain. For 8 December he notes, after a reading, that he was told about mistakes in his German and held back his irritation. What the mistakes were is not recorded. For 24 and 25 December he reports that he met the brothers on separate occasions. What he observed in writing and what he reports of a performance must be kept apart from how he spoke and what he understood by ear. Only passages with their own date before the cutoff were used.
+ 
+ ### Hans Christian Andersen / Lina von Eisendecher. Briefwechsel
+ 
+-Scene Shop consulted the edited German letters between the two, not autographs. A sustained exchange with real content is attested. Whether he had help, how easily he wrote and the exact pages of the printed letters are not resolved. The letters justify neither faultless German nor a caricature of it.
++Scene Shop consulted the edited German letters between the two, not autographs. A sustained exchange with real content is attested. On 5 March 1845 he writes that he has not used the language for two months and fears that he is hardly understood, and then he goes on at length. How often he had help, how easily he wrote and the exact pages of the printed letters are not resolved. The letters justify neither faultless German nor a caricature of it.
+ 
+ ### Letter to Heinrich Zeise, 3 November 1845
+ 
+-Scene Shop consulted the Danish letter. Andersen reports there that writing German costs him effort. No general inability, no exact history of corrections and no score for speaking may be inferred from it.
++Scene Shop consulted the Danish letter. Andersen reports there that writing German comes less easily to him and that he therefore prefers to write to Zeise. No general inability, no exact history of corrections and no score for speaking may be inferred from it.
++
++### Letter to Robert Schumann, 29 July 1844
++
++Scene Shop read the edited German letter, not the autograph. It is warm, uses the formal address and discusses literary work. How much help he had is not known.
++
++### Letter to Karl Gottlieb Theodor Winkler, 27 March 1845
++
++Scene Shop read the edited German letter. Its long and careful sentences show a formal register in writing. They do not show how it was drafted, and they prove nothing about speech.
++
++### Letter to Edvard Collin, 19 December 1845
++
++Scene Shop read the edited Danish letter. Andersen compares the doubts about his German at home with the wish to hear him read in Germany. That is how he saw it himself and not a measure of his German.
+ 
+ ### H. C. Andersens Brevveksling med Jonas Collin den Ældre og andre Medlemmer af det Collinske Hus, I
+ 
+@@ -203,7 +227,7 @@ Scene Shop consulted the edited almanac. The entry for 10 August 1844 records th
+ 
+ ### Letter to Edvard Collin, 2 July 1844
+ 
+-Scene Shop read the edited letter. What he says there about his own languages belongs to that occasion and does not measure his skill. The two men were close, and he still writes to him with the respectful form of address. The letter does not show a familiar form.
++Scene Shop read the edited letter. What he says there about his own languages belongs to that occasion and does not measure his skill. He also reports there that he read and told stories in German in Weimar. The two men were close, and he still writes to him with the respectful form of address. The letter does not show a familiar form.
+ 
+ ### Letter to H. C. Ørsted, 12 December 1845
+ 
+@@ -215,7 +239,7 @@ Scene Shop checked the four cited printed pages by eye and had looked at selecte
+ 
+ ## Restrictions
+ 
+-Andersen's Danish writing, his letters, his dated diary and the relevant literary and social activities are attested. That Danish was his main working language is an inference from these records. Also attested are his report of telling stories and talking in German in 1831, his report of a prepared German reading in 1845 and a sustained series of his own German letters. That his German worked is an inference, and only for these fields. He must not be given the same fluency everywhere, nor broken German throughout. Whether he revised without help, how precisely he understood by ear, which errors he made, how he pronounced and whether he spoke a particular dialect are unknown. His childhood on Funen, his career in Copenhagen and his travels are historical contexts, not a description of sounds. No office at court or at a university may be inferred from his social contacts.
++Andersen's Danish writing, his letters, his dated diary and the relevant literary and social activities are attested. That Danish was his main working language is an inference from these records. Also attested are his report of telling stories and talking in German in 1831, his report of a prepared German reading in 1845 and a sustained series of his own German letters. One correction of a letter by somebody else and one report of mistakes in his German, both from December 1845, are attested by his diary. That his German worked is an inference, and only for these fields. He must not be given the same fluency everywhere, nor broken German throughout. Whether he revised without help, how precisely he understood by ear, which errors he made, how he pronounced and whether he spoke a particular dialect are unknown. His childhood on Funen, his career in Copenhagen and his travels are historical contexts, not a description of sounds. No office at court or at a university may be inferred from his social contacts.
+ 
+ All candidate widths are inferences. In Danish, the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In German, they are carried for his speaking, drafted for his writing, and followed for both what he hears and what he reads. Thinking stays unassigned in both languages, because it is unknown.
+ 
+diff --git a/houses/grimm/commissions/houses-grimm/author-brief-jacob.md b/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
+index 422e89f..0de4eb4 100644
+--- a/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
++++ b/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
+@@ -70,6 +70,12 @@ sources:
+         edition: "Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II, ed. Albert Leitzmann, Jena, Frommann, 1927, p.722, before no.213, 13 March 1841"
+       - language: de
+         edition: "Briefe der Brüder Grimm, collected by Hans Gürtler, ed. Albert Leitzmann, Jena, Frommann, 1923, no.3 p.120, 23 November 1845"
++  - section: "An early letter and a preface"
++    read:
++      - language: de
++        edition: "Briefwechsel zwischen Jacob und Wilhelm Grimm, critical edition, part 1, Stuttgart, 2001, p.86, 12 July 1805, in the excerpt on the project page of the edition"
++      - language: de
++        edition: "Jacob Grimm, Deutsche Mythologie, preface dated 28 April 1844, in the scanned text of the third edition of 1854 (PDF p.46)"
+ ---
+ 
+ # Brief for the author of Jacob Grimm
+@@ -170,6 +176,12 @@ On 23 November 1845 he wrote from Berlin to August Ludwig Reyscher: „Sonst kom
+ 
+ These dated letters provide examples of common nouns written with small letters. They may inform the form you choose, but they are no rule for every noun. The word *wörter* is excluded as an example because its capitalization in the letter of 5 February 1841 is disputed.
+ 
++### An early letter and a preface
++
++On 12 July 1805, at the age of twenty, he wrote to his brother from Paris: „lieber Wilhelm wir wollen uns einmal nie trennen“. This is attested for that day in his youth. It doesn't show how the two spoke to each other forty years later, and no feeling in 1845 may be read from it.
++
++The preface to the second edition of his *Deutsche Mythologie* is dated 28 April 1844. He writes there in the first person and with small letters, and he tells how one piece of work grew out of another. It shows how he wrote for the public, which the letters above don't show. Scene Shop could read it only in a scan of the edition of 1854, so this brief gives no quotation, and you don't make one up.
++
+ ### Suggested widths
+ 
+ All of these are inferences. In German the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In Danish there is only one, followed, for what he reads in his scholarly field. His Danish speaking, writing and hearing stay open, because the evidence does not establish those channels beyond the prepared lecture.
+diff --git a/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md b/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md
+index 0ae28ca..9e7ad38 100644
+--- a/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md
++++ b/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md
+@@ -62,6 +62,12 @@ sources:
+         edition: "Briefe der Brüder Grimm, 1923, pp.209–210, 1 November 1843"
+       - language: de
+         edition: "Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II, 1927, no.59 p.908, 3 June 1844"
++  - section: "Two more letters"
++    read:
++      - language: de
++        edition: "Briefwechsel zwischen Jacob und Wilhelm Grimm, critical edition, part 1, Stuttgart, 2001, p.93, 10 August 1805, in the excerpt on the project page of the edition"
++      - language: de
++        edition: "Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II, 1927, no.44 p.886, 18 January 1838, digital text of the edition"
+ ---
+ 
+ # Brief for the author of Wilhelm Grimm
+@@ -156,6 +162,12 @@ On 3 June 1844 he wrote from Berlin to Lachmann: „aber meine frau liegt seit g
+ 
+ The selected passage from 1838 uses noun capitals; the other three passages include lowercase nouns. Both may inform the form you choose, and neither is an obligation. Don't take over Jacob's small letters without a reason of Wilhelm's own.
+ 
++### Two more letters
++
++On 10 August 1805, at the age of nineteen, he wrote to his brother: „Sonst lieber Jakob was du schreibst von Zusammenbleiben ist alles recht schön und hat mich gerührt.“ This is attested for that day in his youth. It doesn't show how the two spoke to each other forty years later, and no feeling in 1845 may be read from it.
++
++On 18 January 1838 he wrote from Göttingen to Karl Lachmann. He calls him „Liebster Lachmann“ and „von Herzen geliebter Freund“ and still says *Sie* to him. Warm words and the formal pronoun go together here. That is attested for this friend and is no rule for other people. Scene Shop read the digital text of the edition and didn't check the printed page by eye.
++
+ ### Suggested widths
+ 
+ All of these are inferences. In German the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In Danish there is only one, followed, for the literary sources he reads. His Danish speaking, writing and hearing stay open, because these sources do not establish them.
+diff --git a/houses/grimm/commissions/houses-grimm/operator-brief.md b/houses/grimm/commissions/houses-grimm/operator-brief.md
+index 7130c7f..39a8177 100644
+--- a/houses/grimm/commissions/houses-grimm/operator-brief.md
++++ b/houses/grimm/commissions/houses-grimm/operator-brief.md
+@@ -90,6 +90,14 @@ sourcebook_front_matter:
+       id: "url:https://digital.ub.uni-paderborn.de/ihd/content/structure/6595629"
+       language: de
+       edition: "Hans Gürtler collected, Albert Leitzmann ed., Jena, Frommann, 1923"
++    - section: "briefwechsel-zwischen-jacob-und-wilhelm-grimm"
++      id: "url:https://www.grimmbriefwechsel.de/bw/bw1/bw1.html"
++      language: de
++      edition: "critical edition, part 1, Stuttgart, 2001, 12 July 1805 p.86 and 10 August 1805 p.93, excerpt on the project page"
++    - section: "deutsche-mythologie--preface-of-1844"
++      id: "url:https://prussia.online/Data/Book/de/deutsche-mythologie/Grimm%20J.%20Deutsche%20Mythologie%20%281854%29%20Google%20v2%2C%20OCR.pdf"
++      language: de
++      edition: "third edition, 1854, scanned text, PDF p.46, preface dated 28 April 1844"
+     - section: "bernhard-lauer--authentische-orte-und-rekonstruierte-erinnerungsstätten-am-beispiel-der-brüder-grimm"
+       id: "doi:10.1515/9783839403143-012"
+       language: de
+@@ -150,6 +158,17 @@ sourcebook_front_matter:
+       authors:
+         - name: "Jacob Grimm"
+         - name: "Wilhelm Grimm"
++    - id: "url:https://www.grimmbriefwechsel.de/bw/bw1/bw1.html"
++      title: "Briefwechsel zwischen Jacob und Wilhelm Grimm, Teil 1"
++      year: 2001
++      authors:
++        - name: "Jacob Grimm"
++        - name: "Wilhelm Grimm"
++    - id: "url:https://prussia.online/Data/Book/de/deutsche-mythologie/Grimm%20J.%20Deutsche%20Mythologie%20%281854%29%20Google%20v2%2C%20OCR.pdf"
++      title: "Deutsche Mythologie, third edition"
++      year: 1854
++      authors:
++        - name: "Jacob Grimm"
+ ---
+ 
+ # Operator's brief for the Grimm House
+@@ -274,12 +293,20 @@ Scene Shop consulted the edited, dated reports. On the 24th Andersen visited Jac
+ 
+ ### Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II
+ 
+-Scene Shop checked the letter pages printed in 1927 by eye, not the original autographs. The letters by Jacob are those of 23 July 1835 (no. 171, p. 646), 5 February 1841 (no. 210, p. 718) and 13 March 1841 (p. 722, before no. 213). The letters by Wilhelm are those of 20 November 1841 (no. 58) and 3 June 1844 (no. 59), both on p. 908. Only written examples that are attributed to one brother may be used. Their spelling, forms of address and sentences belong to their context and are not speech brought back to life.
++Scene Shop checked the letter pages printed in 1927 by eye, not the original autographs. The letters by Jacob are those of 23 July 1835 (no. 171, p. 646), 5 February 1841 (no. 210, p. 718) and 13 March 1841 (p. 722, before no. 213). The letters by Wilhelm are those of 20 November 1841 (no. 58) and 3 June 1844 (no. 59), both on p. 908. His letter of 18 January 1838 (no. 44, p. 886) was read in the digital text of the edition and not checked by eye. Only written examples that are attributed to one brother may be used. Their spelling, forms of address and sentences belong to their context and are not speech brought back to life.
+ 
+ ### Briefe der Brüder Grimm
+ 
+ Scene Shop checked single edited letter pages by eye. They are Jacob's letter to Reyscher of 23 November 1845 (no. 3, p. 120) and Wilhelm's letters to Smidt of 16 February 1838 (pp. 239–240) and to Freytag of 1 November 1843 (pp. 209–210). No autograph was consulted, and nothing is inferred about what either brother intended in later events.
+ 
++### Briefwechsel zwischen Jacob und Wilhelm Grimm
++
++Scene Shop read two short excerpts on the project page of the critical edition, not the printed volume. In July 1805 Jacob wrote to Wilhelm from Paris that they should never part, and in August Wilhelm answered that he was moved. That is attested for two young men. It establishes neither how they addressed each other in 1845 nor what they felt then.
++
++### Deutsche Mythologie — preface of 1844
++
++Scene Shop read the preface to the second edition, dated 28 April 1844, only in a scan of the third edition of 1854. The page of 1844 itself was not checked, so nothing is quoted from it. It attests a register that the letters do not show, Jacob's writing for the public. Additions of 1854 were left out.
++
+ ### Bernhard Lauer — Authentische Orte und rekonstruierte Erinnerungsstätten am Beispiel der Brüder Grimm
+ 
+ Scene Shop consulted the indexed chapter text, including the caption on printed page 178 (chapter PDF page 14). That the brothers lived together at Lennéstraße 8 from 1841 to 1846 only confirms the context. The exact room, private conditions and behavior cannot be deduced from it.

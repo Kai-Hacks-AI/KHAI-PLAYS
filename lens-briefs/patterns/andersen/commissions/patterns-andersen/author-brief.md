@@ -80,6 +80,38 @@ sourcebook_front_matter:
     id: isbn:9788774216780
     language: da
     edition: 'H. C. Andersens Eventyr, VII: Kommentar, Flemming Hovmann (efter forarbejder af Erling Nielsen), 1990, p. 26 / PDF 24, ISBN 9788774216780'
+  - section: fyrtøiet
+    id: url:https://tekstnet.dk/books/andersen-hc_fyrtoeiet/
+    language: da
+    edition: 'H. C. Andersen, Eventyr, fortalte for Børn, første hefte, 1835, s. 1; redigeret digital tekst'
+  - section: den-uartige-dreng
+    id: url:https://tekstnet.dk/books/andersen-hc_den-uartige-dreng/
+    language: da
+    edition: 'H. C. Andersen, Eventyr, fortalte for Børn, andet hefte, 1835, s. 31–32; redigeret digital tekst'
+  - section: den-lille-havfrue
+    id: url:https://tekstnet.dk/books/andersen-hc_den-lille-havfrue/
+    language: da
+    edition: 'H. C. Andersen, Eventyr, fortalte for Børn, tredje hefte, 1837, s. 5–7; redigeret digital tekst'
+  - section: keiserens-nye-klæder
+    id: url:https://tekstnet.dk/books/andersen-hc_keiserens-nye-klaeder/
+    language: da
+    edition: 'H. C. Andersen, Eventyr, fortalte for Børn, tredje hefte, 1837, s. 59–60; redigeret digital tekst'
+  - section: h-c-andersens-dagbøger-iii-18451850
+    id: url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf
+    language: da
+    edition: 'H. C. Andersens Dagbøger III, 1845–1850, ed. Helga Vang Lauridsen and Tue Gad, København: G.E.C. Gads Forlag, 1974, s. 4–21, 8. november til 8. december 1845'
+  - section: dansk-litteratur-tidende
+    id: url:https://andersen.sdu.dk/forskning/anmeldelser/anmeldelse.html?aid=9673
+    language: da
+    edition: 'Anonym anmeldelse, underskrevet H.T., Dansk Litteratur-Tidende, 6. januar 1836; redigeret digital tekst'
+  - section: fædrelandet
+    id: url:https://andersen.sdu.dk/forskning/anmeldelser/anmeldelse.html?aid=9682
+    language: da
+    edition: 'Anonym anmeldelse, underskrevet 64, Fædrelandet, 19. november 1843; redigeret digital tekst'
+  - section: brevet-til-heinrich-zeise
+    id: url:https://andersen.sdu.dk/brevbase/brev.html?bid=3559
+    language: da
+    edition: 'H. C. Andersen til Heinrich Zeise, 6. marts 1845, SDU 3559; redigeret digital tekst'
   publications:
   - id: url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=12
     title: Eventyr, fortalte for Børn (1837 collected binding, preface)
@@ -118,6 +150,11 @@ sourcebook_front_matter:
     year: 1990
     authors:
     - name: Flemming Hovmann
+  - id: url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf
+    title: H. C. Andersens Dagbøger III, 1845–1850
+    year: 1974
+    authors:
+    - name: Hans Christian Andersen
 ---
 
 # Brief for the author of the Andersen lens
@@ -151,6 +188,8 @@ These tales, with every translation, retelling and variant, give no example, no 
 - *Snedronningen* and *Svinedrengen*
 
 The Sourcebook may compare the first two in its chapter Origin, to show where they come from. It never uses them as evidence for a way of telling. The other two don't appear at all.
+
+The chapter Origin names more tales, because each of them shows a way of telling. Their people, their things and their sentences don't enter the four files either.
 
 Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the files.
 
@@ -254,8 +293,40 @@ Scene Shop læste det redigerede brev, ikke det originale manuskript. I brevet f
 
 Scene Shop læste den senere redaktionelle kommentar i forbindelse med sammenligningen. Kommentaren peger på en mulig mundtlig overlevering, men er ikke et direkte vidnesbyrd om, hvordan stoffet blev overleveret, og den kan ikke fastslå, hvad de involverede vidste ved et bestemt møde.
 
+### Fyrtøiet
+
+Scene Shop læste den redigerede digitale tekst, ikke det trykte hæfte. I åbningen følger sætningens takt den bevægelse, der fortælles om, uden at fortælleren behøver at forklare den. Det er belagt på dette sted og er ikke en regel for andre fortællinger.
+
+### Den uartige Dreng
+
+Scene Shop læste den redigerede digitale tekst. En hverdagsscene i en stue får en anden betydning, da læseren forstår, hvem gæsten er, mens fortælleren bliver ved med at omtale ham lige så hverdagsagtigt som før. Et barn kan følge handlingen, og en voksen kan høre noget mere. Om tilhørere faktisk hørte det sådan, er ikke belagt.
+
+### Den lille Havfrue
+
+Scene Shop læste den redigerede digitale tekst. Fortælleren retter en forestilling, som læseren kunne have, og sammenligner det fremmede med noget velkendt derhjemme. Det er en trykt henvendelse og ikke et vidnesbyrd om en samtale. Afstanden mellem det nære og det fjerne ændrer sig på dette sted, men teksten viser ikke, hvor ofte det sker andre steder.
+
+### Keiserens nye Klæder
+
+Scene Shop læste den redigerede digitale tekst. Det, der bliver sagt, og det, der er at se, står lige ved siden af hinanden, og fortælleren forklarer ikke forskellen. En lille bemærkning ændrer hele situationen, og fortællingen slutter uden en udtalt morale. At læse stedet som ironi er en tolkning.
+
+### H. C. Andersens Dagbøger III, 1845–1850
+
+Scene Shop læste de redigerede optegnelser fra 8. november til 8. december 1845, ikke håndskriftet. Andersen skriver, at han læste eventyr højt i private hjem og ved et hof, og han fortæller om tilhørere, der lyttede og lo. Det er hans egne beretninger. Tilhørernes egne ord er næsten ikke kendt, og optegnelserne viser ikke, hvordan han lød. Udvalget slutter den 8. december.
+
+### Dansk Litteratur-Tidende
+
+Scene Shop læste den redigerede digitale tekst af anmeldelsen. Anmelderen finder, at de trykte eventyr efterligner den mundtlige fortællings livligere og mindre ordnede foredrag, og foretrækker en roligere fremstilling. Alligevel har begge hæfter moret ham. Det samme træk kunne altså opleves både som liv og som uorden.
+
+### Fædrelandet
+
+Scene Shop læste den redigerede digitale tekst af anmeldelsen. Anmelderen roser umiddelbarheden og skelner mellem fine følelser, satire og humor i de enkelte fortællinger. Ingen af disse egenskaber gælder dem alle, og anmelderens ideal om det barnlige er en vurdering fra hans tid.
+
+### Brevet til Heinrich Zeise
+
+Scene Shop læste det redigerede brev, ikke håndskriftet. Andersen klager over, at en tysk oversættelse har fået en affekteret tone, som strider mod tonen i hans eventyr. Det er hans egen dom over en oversættelse og ikke et vidnesbyrd om, hvordan han selv lød.
+
 ## From the sources to the Pattern
 
 This passage is a help for the chapter Encoding. You may use it in your own words.
 
-De belagte greb er hverken nødvendige eller enestående for Andersen. En KHAI-fortæller kan lejlighedsvis anvende et fortællerindskud, der i en trykt tekst virker mundtligt, som en handling i Process, en almindelig genstand som omdrejningspunkt, et valgfrit skift i målestok eller nærhed og et perspektiv hos en mindre central figur. En fortælling henvendt til børn kan også give mening for voksne, uden at figurerne dermed tillægges en dobbelt bevidsthed. Der kræves hverken levende genstande, overnaturlige hændelser, ironi i alle fortællinger eller bestemte motiver. En lys, rask fortællertone, et diskret bid og en fortrolig rytme hører alene til det udskiftelige Pitch. De er hverken en genskabt Persona eller en binding til én Tongue. Udskiftning af klang fjerner ikke Position- eller Process-mekanismer. De to tryk, som sammenligningen angår, må kun bruges som oprindelsesbelæg i Origin. Efter afprøvning af adgangen hos de medvirkende teams blev ingen yderligere kilde udpeget som en kilde, der endnu skulle skaffes. Et direkte vidnesbyrd om den mulige mundtlige overlevering er fortsat ikke fundet.
+De belagte greb er hverken nødvendige eller enestående for Andersen. En KHAI-fortæller kan lejlighedsvis anvende et fortællerindskud, der i en trykt tekst virker mundtligt, som en handling i Process, en almindelig genstand som omdrejningspunkt, et valgfrit skift i målestok eller nærhed og et perspektiv hos en mindre central figur. En fortælling henvendt til børn kan også give mening for voksne, uden at figurerne dermed tillægges en dobbelt bevidsthed. At fortælleren retter tilhørerens forestilling, og at en lille bemærkning ændrer en situation, er belagt på enkelte steder og kan bruges frit. Der kræves hverken levende genstande, overnaturlige hændelser, ironi i alle fortællinger eller bestemte motiver. En lys, rask fortællertone, et diskret bid og en fortrolig rytme hører alene til det udskiftelige Pitch. De er hverken en genskabt Persona eller en binding til én Tongue. Udskiftning af klang fjerner ikke Position- eller Process-mekanismer. De to tryk, som sammenligningen angår, må kun bruges som oprindelsesbelæg i Origin. Efter afprøvning af adgangen hos de medvirkende teams blev ingen yderligere kilde udpeget som en kilde, der endnu skulle skaffes. Et direkte vidnesbyrd om den mulige mundtlige overlevering er fortsat ikke fundet.

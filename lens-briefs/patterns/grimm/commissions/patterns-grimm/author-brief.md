@@ -55,11 +55,51 @@ sourcebook_front_matter:
   - section: hänsel-und-grethel
     id: url:https://de.wikisource.org/wiki/H%C3%A4nsel_und_Grethel_%281843%29
     language: de
-    edition: 'Kinder- und Hausmärchen, fünfte große Auflage, Göttingen: Dieterich, 1843, Band I, Nr. 15, S. 91–100 (S. 92)'
+    edition: 'Kinder- und Hausmärchen, fünfte große Auflage, Göttingen: Dieterich, 1843, Band I, Nr. 15, S. 91–100 (S. 92 und 96–97)'
   - section: hänsel-und-gretel
     id: url:https://de.wikisource.org/wiki/H%C3%A4nsel_und_Gretel_%281812%29
     language: de
-    edition: 'Kinder- und Hausmärchen, erste Auflage, Berlin: Realschulbuchhandlung, 1812, Band I, Nr. 15, S. 52–53'
+    edition: 'Kinder- und Hausmärchen, erste Auflage, Berlin: Realschulbuchhandlung, 1812, Band I, Nr. 15, S. 52–54'
+  - section: hänsel-und-grethel-ausgabe-von-1840
+    id: url:https://de.wikisource.org/wiki/H%C3%A4nsel_und_Grethel_%281840%29
+    language: de
+    edition: 'Kinder- und Hausmärchen, vierte große Auflage, Göttingen: Dieterich, 1840, Band I, Nr. 15, S. 97–98'
+  - section: hans-jörg-uther
+    id: doi:10.1515/9783110317633
+    language: de
+    edition: 'Hans-Jörg Uther, Handbuch zu den Kinder- und Hausmärchen der Brüder Grimm, Berlin: De Gruyter, 2013, S. 34'
+  - section: rothkäppchen
+    id: url:https://de.wikisource.org/wiki/Rothk%C3%A4ppchen_%281843%29
+    language: de
+    edition: 'Kinder- und Hausmärchen, fünfte große Auflage, Göttingen: Dieterich, 1843, Band I, Nr. 26, S. 163'
+  - section: rothkäppchen
+    id: url:https://de.wikisource.org/wiki/Rothk%C3%A4ppchen_%281850%29
+    language: de
+    edition: 'Kinder- und Hausmärchen, sechste große Auflage, Göttingen: Dieterich, 1850, Band I, Nr. 26, S. 164–165'
+  - section: aschenputtel
+    id: url:https://de.wikisource.org/wiki/Seite:Kinder_und_Hausm%C3%A4rchen_Grimm_1843_I_144.jpg
+    language: de
+    edition: 'Kinder- und Hausmärchen, fünfte große Auflage, Göttingen: Dieterich, 1843, Band I, Nr. 21, S. 144'
+  - section: fundevogel
+    id: url:https://de.wikisource.org/wiki/Seite:Kinder_und_Hausm%C3%A4rchen_Grimm_1843_I_301.jpg
+    language: de
+    edition: 'Kinder- und Hausmärchen, fünfte große Auflage, Göttingen: Dieterich, 1843, Band I, Nr. 51, S. 301'
+  - section: fundevogel
+    id: url:https://de.wikisource.org/wiki/Fundevogel_%281850%29
+    language: de
+    edition: 'Kinder- und Hausmärchen, sechste große Auflage, Göttingen: Dieterich, 1850, Band I, Nr. 51, S. 297–299'
+  - section: rumpelstilzchen
+    id: url:https://de.wikisource.org/wiki/Rumpelstilzchen_%281850%29
+    language: de
+    edition: 'Kinder- und Hausmärchen, sechste große Auflage, Göttingen: Dieterich, 1850, Band I, Nr. 55, S. 328–329'
+  - section: der-froschkönig-oder-der-eiserne-heinrich
+    id: url:https://de.wikisource.org/wiki/Seite:Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1812_I_001.jpg
+    language: de
+    edition: 'Kinder- und Hausmärchen, erste Auflage, Berlin: Realschulbuchhandlung, 1812, Band I, Nr. 1, S. 1'
+  - section: der-froschkönig-oder-der-eiserne-heinrich
+    id: url:https://de.wikisource.org/wiki/Der_Froschk%C3%B6nig_oder_der_eiserne_Heinrich_%281843%29
+    language: de
+    edition: 'Kinder- und Hausmärchen, fünfte große Auflage, Göttingen: Dieterich, 1843, Band I, Nr. 1, S. 1'
   - section: die-erbsenprobe
     id: url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg
     language: de
@@ -76,6 +116,14 @@ sourcebook_front_matter:
     id: url:https://de.wikisource.org/wiki/Kinder-_und_Haus-M%C3%A4rchen_Band_2_%281850%29
     language: de
     edition: Kinder- und Hausmärchen, sechste große Auflage, Band II, 1850, Inhaltsverzeichnis
+  - section: clemens-brentano-an-achim-von-arnim
+    id: url:https://api.pageplace.de/preview/DT0400.9783653031744_A31442549/preview-9783653031744_A31442549.pdf#page=75
+    language: de
+    edition: 'Brief von Anfang Februar 1813, zitiert in Märchen, Mythen und Moderne, PDF 75'
+  - section: walter-scott-an-edgar-taylor
+    id: url:https://open.journals.ed.ac.uk/ScottishStudies/article/download/80/78/118#page=4
+    language: en
+    edition: 'Brief vom 16. Januar 1823, zitiert in einem Aufsatz von Lindahl in Scottish Studies, PDF 4, nach Grierson VII, S. 310–311'
   publications:
   - id: isbn:9780691173221
     title: 'The Original Folk and Fairy Tales of the Brothers Grimm: The Complete First Edition'
@@ -99,6 +147,11 @@ sourcebook_front_matter:
     authors:
     - name: Johannes Bolte
     - name: Jiří Polívka
+  - id: doi:10.1515/9783110317633
+    title: 'Handbuch zu den "Kinder- und Hausmärchen" der Brüder Grimm: Entstehung, Wirkung, Interpretation'
+    year: 2013
+    authors:
+    - name: Hans-Jörg Uther
 ---
 
 # Brief for the author of the Grimm lens
@@ -117,7 +170,7 @@ What the tales show is attested for the passages that were read. It is no law fo
 
 **The Process, `telling`.** It says how the telling moves. It may open on a threshold that somebody crosses. It may repeat a step under changed conditions, three times or any other number, or not at all. It shows what happens in actions and in speech rather than in long accounts of what somebody feels. It may close in different ways. The narrator may comment, and there may be humour. These ways of telling are attested in some of the tales and not in all of them. So the Process offers them and prescribes none.
 
-**The Position, `teller`.** It belongs to somebody who presents stories that were handed down, and who has chosen and edited them. Two editions show the editing at work: in 1812 the woman in one tale is called the mother, and in 1843 the stepmother. That the word changed is attested. Who changed it, why, and whether it was changed throughout are not known. The teller doesn't promise to be faithful to the letter and may step in with a word. That such a teller gives up long looks into modern inner life is a choice of KHAI PLAYS, not a finding.
+**The Position, `teller`.** It belongs to somebody who presents stories that were handed down, and who has chosen and edited them. Two editions show the editing at work: in 1812 the woman in one tale is called the mother, and in 1843 the stepmother. That the word changed is attested. Who changed it, why, and whether it was changed throughout are not known. For one addition in the same tale a scholarly handbook names Wilhelm's hand. That shows an editor at work on something he was given, and not where the words came from. The teller doesn't promise to be faithful to the letter and may step in with a word. That such a teller gives up long looks into modern inner life is a choice of KHAI PLAYS, not a finding.
 
 **The Pitch, `grimm`.** It says only how the telling sounds: spare and sober, with a restrained tone even when danger is present, and at a brisk pace. It contains no step of the telling, and it doesn't claim that the brothers were like that. Somebody can exchange this Pitch for another, and Process and Position still work.
 
@@ -132,6 +185,8 @@ These tales, with every translation, retelling and variant, give no example, no 
 - *Snedronningen* and *Svinedrengen*
 
 The Sourcebook may compare the first two in its chapter Origin, to show where they come from. It never uses them as evidence for a way of telling. The other two don't appear at all.
+
+The chapter Origin names more tales, because each of them shows a way of telling. Their people, their things, their verses and their sentences don't enter the four files either.
 
 Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the files.
 
@@ -207,11 +262,47 @@ Scene Shop las die Forschungsdarstellung zur Auswahl und Bearbeitung im Verlauf 
 
 ### Hänsel und Grethel
 
-Scene Shop las die seitenbezogene Transkription, nicht das vollständige Faksimile. In diesem Text sind die anfängliche Not, wiederholte Gänge unter veränderten Bedingungen, konkrete Handlungen und direkte Rede belegt. Gefühle und Gedanken kommen ebenfalls vor. Der Text verbindet eine eröffnende Situation mit raschen Übergängen; am Schluss tritt die Erzählerstimme deutlich hervor. In der entsprechenden Konfliktpassage bezeichnet der Erzähler die Frau auf S. 92 als Stiefmutter. Dieser letzte Befund beruht auf Scene Shops Vergleich der Transkriptionen und ist noch nicht unabhängig geprüft.
+Scene Shop las die seitenbezogene Transkription, nicht das vollständige Faksimile. In diesem Text sind die anfängliche Not, wiederholte Gänge unter veränderten Bedingungen, konkrete Handlungen und direkte Rede belegt. Gefühle und Gedanken kommen ebenfalls vor. Der Text verbindet eine eröffnende Situation mit raschen Übergängen; am Schluss tritt die Erzählerstimme deutlich hervor. In der entsprechenden Konfliktpassage bezeichnet der Erzähler die Frau auf S. 92 als Stiefmutter. Dieser letzte Befund beruht auf Scene Shops Vergleich der Transkriptionen und ist noch nicht unabhängig geprüft. Auf S. 96–97 erhält ein Ruf eine Antwort in Versen, bevor es zur Begegnung kommt, und ein eingefügter Augenblick des Innehaltens geht der Ankunft voraus. Die Wendung wird dadurch aufgeschoben.
 
 ### Hänsel und Gretel
 
-Scene Shop verglich die entsprechenden transkribierten Stellen mit der Ausgabe von 1843. In der früheren Konfliktpassage heißt die Frau Mutter. Die beiden Fassungen bezeichnen die familiäre Rolle unterschiedlich. Offen bleibt, wer die Änderung vornahm, was sie veranlasste und ob die Bezeichnung in der ganzen Erzählung vereinheitlicht wurde. Die unabhängige Prüfung der Seiten steht aus.
+Scene Shop verglich die entsprechenden transkribierten Stellen mit der Ausgabe von 1843. In der früheren Konfliktpassage heißt die Frau Mutter. Die beiden Fassungen bezeichnen die familiäre Rolle unterschiedlich. Offen bleibt, wer die Änderung vornahm, was sie veranlasste und ob die Bezeichnung in der ganzen Erzählung vereinheitlicht wurde. Die unabhängige Prüfung der Seiten steht aus. Auf S. 54 folgt der Schrecken dem Ruf unmittelbar; die spätere Antwort fehlt.
+
+### Hänsel und Grethel, Ausgabe von 1840
+
+Scene Shop las die Transkription mit Seitenangaben. Die Antwort auf den Ruf steht hier bereits, der Augenblick des Innehaltens vor der Ankunft noch nicht. Die beiden Änderungen gehören also nicht zusammen. Die Erzählung ist im Druck schrittweise gewachsen.
+
+### Hans-Jörg Uther
+
+Scene Shop las die Seite des Handbuchs, nicht die Handschrift. Das Handbuch erkennt in der Antwort auf den Ruf einen handschriftlichen Nachtrag Wilhelms, der fast unverändert in die Ausgabe von 1819 einging. Der Beitrag soll von Henriette Dorothea Wild stammen. Spätere Erweiterungen bringt das Handbuch mit einer Mundartfassung in Verbindung, die August Stöber 1842 veröffentlichte. Wilhelm ist hier als Bearbeiter eines weitergegebenen Beitrags belegt, nicht als Urheber der Worte. Für andere Änderungen folgt daraus nichts.
+
+### Rothkäppchen
+
+Scene Shop las die Transkriptionen mit Seitenangaben, nicht die Drucke selbst. In der Ausgabe von 1843 bringt ein knapper Nebensatz die Handlung an einen anderen Ort, und die Erzählung geht ohne Pause weiter. In der Ausgabe von 1850 kehrt eine Frage in gleicher Form viermal wieder, während sich das Gewicht des Gesprächs verschiebt. Nach dem ersten Schluss setzt die Erzählung noch einmal an und gibt eine weitere Fassung wieder. Wiederkehr ist hier nicht an die Zahl drei gebunden, und ein Schluss kann wieder geöffnet werden.
+
+### Aschenputtel
+
+Scene Shop las die transkribierte Seite. Die dritte Gelegenheit setzt die Bewegung der beiden früheren fort, doch ein veränderter Umstand gibt ihr eine bleibende Folge. Eine feste Dreizahl für alle Erzählungen ist damit nicht belegt.
+
+### Fundevogel
+
+Scene Shop las die transkribierten Stellen in den Ausgaben von 1843 und 1850. Dieselbe gegenseitige Zusage kehrt in veränderten Lagen wieder. Der letzte Satz lässt das Leben unter einer Bedingung über das Erzählte hinaus weitergehen. Nicht jede Erzählung schließt so.
+
+### Rumpelstilzchen
+
+Scene Shop las die transkribierten Seiten der Ausgabe von 1850. Eine Frage wird mehrmals gestellt und bleibt ohne Erfolg, bis eine neue Nachricht hinzukommt. Die Wendung folgt aus dem veränderten Umstand und nicht aus der dritten Wiederholung allein.
+
+### Der Froschkönig oder der eiserne Heinrich
+
+Scene Shop verglich die transkribierten Anfänge von 1812 und 1843. Die frühere Fassung beginnt mit einer Formel und einer Person. Die spätere stellt eine ferne Zeit voran und führt den Schauplatz weiter aus. Zwei Formeln führen also auf verschiedene Weise aus dem Alltag hinaus. Wer diese Änderung vornahm, ist nicht festgestellt.
+
+### Clemens Brentano an Achim von Arnim
+
+Scene Shop las den Brief nur als Zitat in der späteren Forschung. Brentano lobt die Vorrede der ersten Ausgabe, findet die Sammlung aber weniger befriedigend als erwartet und stört sich an der Kürze mancher Erzählungen. Ein Leser der Zeit konnte die Knappheit also auch als Mangel empfinden. Der Brief gilt nicht der Ausgabe von 1843.
+
+### Walter Scott an Edgar Taylor
+
+Scene Shop las den Brief nur als Zitat in einem späteren Aufsatz. Scott schreibt über die englische Übersetzung und nennt den Reiz des Wunderbaren, den er in den Erzählungen findet. Nüchternes Erzählen schließt Staunen nicht aus. Ein unabhängiges Urteil eines Lesers über die Ausgabe von 1843 hat Scene Shop nicht gefunden.
 
 ### Die Erbsenprobe
 
@@ -233,4 +324,4 @@ Scene Shop las den Inhaltsnachweis. In der sechsten Auflage steht unter Nummer 1
 
 This passage is a help for the chapter Encoding. You may use it in your own words.
 
-Belegte Textbefunde sind keine universellen Stilgesetze. Als mögliche erzählerische Verfahren kann KHAI eine eröffnende Schwelle, bei Bedarf wiederholte und gesteigerte Handlungsschritte, konkrete Handlung und Rede statt ausgedehnter Innenschau, unterschiedliche Arten des Schlusses und die Auswahl und Bearbeitung überlieferten Stoffs anbieten. Humor, Erzählerkommentar, Gefühle, Wahl und Abweichung bleiben möglich. Nüchterne Knappheit, ein verhaltener Ton bei Gefahr und ein zügiger Satzrhythmus gehören allein zum austauschbaren Pitch. Sie schreiben kein erzählerisches Verfahren vor. Es gibt keine Bindung an eine Tongue. Der Vergleich der beiden Erzählungen dient ausschließlich als Herkunftsbeleg im Abschnitt Origin. Nach der Abfrage bei den beteiligten Teams wurde keine weitere Quelle für diese Einträge als noch zu beschaffen eingestuft.
+Belegte Textbefunde sind keine universellen Stilgesetze. Als mögliche erzählerische Verfahren kann KHAI eine eröffnende Schwelle, bei Bedarf wiederholte und gesteigerte Handlungsschritte, konkrete Handlung und Rede statt ausgedehnter Innenschau, unterschiedliche Arten des Schlusses und die Auswahl und Bearbeitung überlieferten Stoffs anbieten. Humor, Erzählerkommentar, Gefühle, Wahl und Abweichung bleiben möglich. Nüchterne Knappheit, ein verhaltener Ton bei Gefahr und ein zügiger Satzrhythmus gehören allein zum austauschbaren Pitch. Sie schreiben kein erzählerisches Verfahren vor. Es gibt keine Bindung an eine Tongue. Der Vergleich der beiden Erzählungen dient ausschließlich als Herkunftsbeleg im Abschnitt Origin. Eine dritte und eine vierfache Wiederkehr sind belegt; eine feste Zahl folgt daraus nicht. Nach der Abfrage bei den beteiligten Teams wurde keine weitere Quelle für diese Einträge als noch zu beschaffen eingestuft.

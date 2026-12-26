@@ -5,6 +5,7 @@
 | Patch | Changes | Apply after |
 |---|---|---|
 | `houses.patch` | the three author's briefs and both acceptances | the House packages of item 505 |
+| `house-sources.patch` | the three author's briefs and both operator's briefs: new voice witnesses of item 659 | `houses.patch` |
 | `plays.patch` | the three author's briefs and acceptances | the Play packages 506 v1.2. The correction in 554 touches another file |
 | `playwright-skill.patch` | `SKILL.md` and `references/persona.md` | step 2 of #435 |
 
