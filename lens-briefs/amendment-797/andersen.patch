@@ -12,7 +12,7 @@ index f9ed7bd..08e360c 100644
  **Old Danish.** If the author has chosen spelling or words of the time, that is not a mistake, and nobody corrects it to today's Danish. If the language check stumbles over it, the Casting names the passage and the reason. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
  
 diff --git a/patterns/andersen/commissions/patterns-andersen/author-brief.md b/patterns/andersen/commissions/patterns-andersen/author-brief.md
-index 1dd6071..581e327 100644
+index 1dd6071..c43cf2d 100644
 --- a/patterns/andersen/commissions/patterns-andersen/author-brief.md
 +++ b/patterns/andersen/commissions/patterns-andersen/author-brief.md
 @@ -167,11 +167,11 @@ You work in a session of your own. You have this brief and the Playwright Skill.
@@ -33,7 +33,7 @@ index 1dd6071..581e327 100644
  
  Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
  
-+**The text speaks about the content, not about the file.** In the Process, the Position and the Pitch, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there, both in the voice of the file. Leave it open whether that is a person, a thing or a whole Play. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
++**The text speaks about the content, not about the file.** In the Process, the Position and the Pitch, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there, both in the voice of the file. Leave it open whether that is a person, a thing or a whole Play. The way of telling stays open to the whole company, and another carrier never moves a mechanism into another file. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
 +
  Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link. If you name a work from another language, use its published title in Danish if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
  

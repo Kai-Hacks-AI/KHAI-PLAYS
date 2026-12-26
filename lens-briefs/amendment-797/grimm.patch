@@ -12,7 +12,7 @@ index 18a54fb..4109c30 100644
  **The link to the findings.** It arrives with the Casting that brings the record of the tests, and only in the Sourcebook. The last command shows that the linked file is there.
  
 diff --git a/patterns/grimm/commissions/patterns-grimm/author-brief.md b/patterns/grimm/commissions/patterns-grimm/author-brief.md
-index 9247fb7..e0429ca 100644
+index 9247fb7..84b2914 100644
 --- a/patterns/grimm/commissions/patterns-grimm/author-brief.md
 +++ b/patterns/grimm/commissions/patterns-grimm/author-brief.md
 @@ -164,13 +164,13 @@ You work in a session of your own. You have this brief and the Playwright Skill.
@@ -35,7 +35,7 @@ index 9247fb7..e0429ca 100644
  
  Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
  
-+**The text speaks about the content, not about the file.** In the Process, the Position and the Pitch, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there, both in the voice of the file. Leave it open whether that is a person, a thing or a whole Play. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
++**The text speaks about the content, not about the file.** In the Process, the Position and the Pitch, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there, both in the voice of the file. Leave it open whether that is a person, a thing or a whole Play. The way of telling stays open to the whole company, and another carrier never moves a mechanism into another file. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
 +
  Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link. If you name a work from another language, use its published title in German if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
  
