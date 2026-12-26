@@ -42,7 +42,7 @@ The commands and the requirements stand in the front matter. The Casting records
 
 **Index.** The index runs without an error and lists every file of the Play. A mistyped scope also ends without an error, so the list must be read.
 
-**The unit.** The acceptance script passes with this folder in place. It also looks for links to the other literary Play, to a rehearsal, to this folder and to the page of a House, and for the people and places of *The Meeting*. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed.
+**The unit.** The acceptance script passes with this folder in place. It also looks for links to the other literary Play, to a rehearsal and to this folder, and for the people and places of *The Meeting*. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed.
 
 **The wording.** The comparison with the tale finds no run of nine words. Every run it lists is a marked quotation that was accepted by hand.
 

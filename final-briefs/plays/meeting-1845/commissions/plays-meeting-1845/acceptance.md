@@ -33,7 +33,7 @@ The commands and the requirements stand in the front matter. The Casting records
 
 **Index.** The index runs without an error and lists every file of the Play. It needs the Houses for the three borrowed Personas and the Patterns for the links inside them. A mistyped scope also ends without an error, so the list must be read.
 
-**The unit.** The acceptance script passes with this folder in place. It also looks for links to a rehearsal, to this folder and to the page of a House. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed. The links to the two literary Plays are searched by hand as soon as their names are final.
+**The unit.** The acceptance script passes with this folder in place. It also looks for links to a rehearsal and to this folder. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed. The links to the two literary Plays are searched by hand as soon as their names are final.
 
 **The loans.** Each of the two comparisons shows no difference, so the three Personas are the same as in the versions that the Play names.
 

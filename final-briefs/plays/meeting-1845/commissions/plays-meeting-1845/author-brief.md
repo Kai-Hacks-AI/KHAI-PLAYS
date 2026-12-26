@@ -165,7 +165,7 @@ Nothing on stage is presented as attested unless this brief calls it attested. A
 
 The Personas of Jacob and Wilhelm come from the Grimm House and are written in German. The Persona of Andersen comes from the Andersen House and is written in Danish. You borrow all three as they are. Don't copy, translate or rewrite them, not even Andersen's into German. Jacob and Wilhelm are two people and never one role.
 
-What the three know ends before 27 December 1845. The chapter Estate says in sentences whose Personas they are and on what terms the Play uses them. The front matter names both Houses with the full version of the loan and the three files themselves, never the page of a House.
+What the three know ends before 27 December 1845. The chapter Estate says in sentences whose Personas they are and on what terms the Play uses them. The front matter names both Houses with the full version of the loan and the three files themselves.
 
 If the Play needs more roles, for example in the household, write them as roles of the Play. Each needs a want and something in the way, both in its own file.
 
@@ -225,7 +225,7 @@ His diary for the 27th describes terrible mud and a downpour earlier in the day.
 
 ### The house
 
-A learned family received guests at home. That is an inference. Everything about the place is unknown: the address in 1845, the entrance, the room, the light, the furniture, the seats, the clothes, the food, the number of guests, the hour, how long it lasted and who could hear whom. An address at Pariser Platz 3 is attested only for earlier years. If the Play needs a room, you invent it, and the file of the place says so.
+A learned family received guests at home. That is an inference. Everything about the place is unknown: the address in 1845, the entrance, the room, the light, the furniture, the seats, the clothes, the food, the number of guests, the hour, how long it lasted and who could hear whom. An address at Pariser Platz 3 is attested only for earlier years. If the Play needs a room, you invent it, and the Sourcebook's Encoding says so; the Place keeps its own embodied voice rather than explaining what is historical or invented.
 
 Four other places must stay apart from it. The Grimms lived at Lennéstraße 8 from 1841 to 1846. Andersen stayed at the Britisch Hotel in Unter den Linden. His home in Copenhagen was the Hotel du Nord. And on 25 December he was a guest of Count Bismark-Bohlen. None of them lends the Savigny house a room, a seat or a guest.
 
