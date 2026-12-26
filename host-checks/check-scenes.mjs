@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Checks on the test machine that the scenes of #438 can run there. No model is called and nothing is downloaded.
-// node check-scenes.mjs <tests|rehearsal|both> <new folder outside the user profile>
+// node check-scenes.mjs <tests|rehearsal|both> <new folder outside the user profile> [folder with the packets]
 //   tests      the 20 tests of the scene driver v3.2
 //   rehearsal  every packet once through the driver, with a stand-in program in place of the model
+// Without the last argument it takes the 44 packets in scene-packets/packets.
 // Everything is written into the new folder, and the temporary files of the driver go there too.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -13,7 +14,6 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const scenes = resolve(here, '..', 'scene-packets');
-const packets = join(scenes, 'packets');
 const HASHES = {
   'scene-driver.mjs': '815eae03a8dad0e3983d733ca922aceb415ff9d03f7064dadeb21c3d5a5724d1',
   'scene-driver.test.mjs': 'be602be20e6ed1c1fdbea8d7f5ad31baecd59048dde291208af4b74351013adb',
@@ -31,8 +31,10 @@ const filesIn = folder => readdirSync(folder, { recursive: true, withFileTypes: 
   .map(entry => relative(folder, join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
   .sort();
 
-const [what, folder] = process.argv.slice(2);
-if (!['tests', 'rehearsal', 'both'].includes(what) || !folder) stop('Usage: node check-scenes.mjs <tests|rehearsal|both> <new folder>');
+const [what, folder, given] = process.argv.slice(2);
+const packets = given ? resolve(given) : join(scenes, 'packets');
+if (!['tests', 'rehearsal', 'both'].includes(what) || !folder) stop('Usage: node check-scenes.mjs <tests|rehearsal|both> <new folder> [folder with the packets]');
+if (!existsSync(join(packets, 'SHA256SUMS'))) stop(`${packets} has no SHA256SUMS`);
 const room = resolve(folder);
 if (existsSync(room)) stop(`${room} exists already`);
 const fromHome = relative(realpathSync(homedir()), room);
@@ -58,6 +60,8 @@ function driverTests() {
 function rehearsal() {
   const listed = readFileSync(join(packets, 'SHA256SUMS'), 'utf8').trim().split('\n').map(line => line.split('  '));
   for (const [hash, file] of listed) if (sha256(join(packets, file)) !== hash) stop(`${file} is not the listed one. Git may have changed its line ends`);
+  const expected = listed.map(([, file]) => file).concat('SHA256SUMS').sort();
+  if (filesIn(packets).join('\n') !== expected.join('\n')) stop('The folder with the packets holds other files than its list');
   const seat = join(packets, 'seat.txt');
   const agent = join(scenes, 'seat-only-agent.mjs');
   const names = readdirSync(packets).filter(name => /^p-\d\d$/.test(name)).sort();

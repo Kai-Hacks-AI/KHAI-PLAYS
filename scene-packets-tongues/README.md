@@ -10,6 +10,13 @@ Tongues has seven runs in #438: the Pattern alone, which has no packet, and thes
 
 They were built with `scene-packets/build.py` from the cast Pattern, `2379ac0`. **None of them holds a file of Language or Cultures,** so they don't wait for either.
 
-`packets/SHA256SUMS` belongs to today's `seat.txt`. If both other teams agree to the sentence on `voice`, `seat-with-voice.txt` takes its place under the name `seat.txt`, and `SHA256SUMS-with-voice` the place of the list. Only that one line differs. Until then nothing here is frozen.
+| Path | What it holds |
+|---|---|
+| `packets/` | the six packets and `seat.txt`, with their hashes in `SHA256SUMS` |
+| `SHA256SUMS-other-inputs` | the hashes of the message for the Pattern alone and of the eight texts for the readings, seen from the root of the repository |
+
+`seat.txt` has the sentence on the line `voice` that all three teams agreed to. Without it the file was the same as in `scene-packets/`.
+
+They are frozen once their hashes are posted on #438. After that, nothing here changes. A fault in a packet means a new list and a new post.
 
 For the operator only, like the table above.
