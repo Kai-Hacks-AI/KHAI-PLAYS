@@ -11,3 +11,7 @@ PACKAGE_DIR=<installed Opera Package> node --test check-unit.test.mjs
 Install the dependencies first, with `npm ci --ignore-scripts` in `skills/khai-playwright`, `skills/khai-dramaturg` and `shared/lang-check` under `playmaking/opera`. If one is missing, the check says which folder needs it.
 
 `v4.4-to-source.patch` holds the change to Tech Table's version 4.4. `record-in-pattern.patch` goes on top of it and is a separate proposal: once a Pattern holds the record of its evaluation, the check leaves that folder out, and it lets the Pattern's own Sourcebook point to its own findings and to nothing else there.
+
+`loans-and-paths.patch` closes three gaps. The check now reads the lenders and the borrowed Personas from a Play's front matter, and it fails when `--lender` names another revision than the Play does. It refuses `--lender` for a Play that borrows nothing. And it works when `--repo` leads through a link or a short Windows name. The patch goes on top of the source version, before or after `record-in-pattern.patch`.
+
+The two test commands above are written for a POSIX shell. In PowerShell, set the variable first: `$env:SOURCE_DIR = '<clone of KHAI-PLAYS>'`.
