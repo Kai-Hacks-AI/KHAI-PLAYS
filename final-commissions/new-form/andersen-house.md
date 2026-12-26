@@ -216,6 +216,8 @@ The House offers [Hans Christian Andersen](personas/hans-christian-andersen.md).
 ```markdown
 ## Origin
 
+Scene Shop is the team that looked for the sources and read them. For each source this book says what was read and what it can show.
+
 ### H. C. Andersen — Lex biography
 
 Scene Shop consulted the encyclopedia's text on his birth in Odense on 2 April 1805, his career in Copenhagen from 1819, his writing, his travels, the theatre and his personal networks. It is not a record of a dialect or of speech.
@@ -270,7 +272,7 @@ Andersen's Danish writing, his letters, his dated diary and the relevant literar
 
 All candidate widths are inferences. For Danish they are worn for speaking, polished for writing, followed for hearing and caught for reading. For German they are carried for speaking, drafted for writing, followed for hearing and followed for reading. Thinking stays unassigned in both languages, because it is unknown.
 
-These candidates are only labels. The opened definitions of the Pattern and actual decisions based on sources are required. The literary, domestic and critical circles of Copenhagen around 1846, with the theatre, and his limited social contacts with the learned circles of Berlin around 1845 are attested by records, and how far they reach is an inference. They are neither a fixed identity nor duties of the role. Nothing that another person knew, thought or felt passes to him automatically. The formal address *De* can go together with closeness, so the address follows from the situation and not from nationality. The repetition, the imagery and the German loan word in the letter, and the short style of the diary, must not become compulsory mannerisms. Historical Danish forms such as *aa*, capital letters for nouns and older inflections that are attested independently may inform one declared written register. Archaic spellings and uniform plural verbs must not be forced. No accent may be inferred from spelling.
+These words are only suggestions. The Persona uses one of them if the description in the Pattern really fits and the author chooses it on the evidence. The literary, domestic and critical circles of Copenhagen around 1846, with the theatre, and his limited social contacts with the learned circles of Berlin around 1845 are attested by records, and how far they reach is an inference. They are neither a fixed identity nor duties of the role. Nothing that another person knew, thought or felt passes to him automatically. The formal address *De* can go together with closeness, so the address follows from the situation and not from nationality. The repetition, the imagery and the German loan word in the letter, and the short style of the diary, must not become compulsory mannerisms. Historical Danish forms such as *aa*, capital letters for nouns and older inflections that are attested independently may inform one declared written register. Archaic spellings and uniform plural verbs must not be forced. No accent may be inferred from spelling.
 
 No exact transcript from the time, no recording and no witness of his private thinking was found. New sources are wanted only if they are specific and matter, and the team's own access comes first. That no autograph was seen does not mean that none exists, and it does not stand in the way of this limited interpretation. The four wanted sources for translations belong to a possible future Publication and say nothing about competence.
 
@@ -278,7 +280,7 @@ The canonical Persona is an original interpretation for the stage, with knowledg
 
 Every Shadow, Action and Tell is invented by the author, and so is any motivation, choice of voice or other playable material. The section on the encoding records what was invented and where it stands. That a role can be played from its own prose does not certify it as history. All other Tongues stay open unless they are supported separately, and so do Thinking and Mother Tongue in every case. No private or earlier material of the Owner was copied, and no storytelling device or plot from a tale is used as a trait of a Persona.
 
-The House owns the Danish Persona. Every borrower keeps this file and its language, whether the borrowing work is in German, Danish or another language. A permitted loan names the authorized lender, the single canonical file, one full revision that cannot change, the scope and terms, and the attribution. Nothing is translated, rewritten or copied, nothing is transferred automatically, and no loan pretends to be a license to publish.
+The House owns the Danish Persona. Every borrower keeps this file and its language, whether the borrowing work is in German, Danish or another language. Whoever is allowed to borrow the Persona names the House it comes from, the one file and the fixed revision that is used, what it is used for and on which terms, and whose work it is. Nobody translates, rewrites or copies it, a loan never makes it the borrower's own, and a loan is not a license to publish.
 ```
 
 ### 9. Front matter for the Sourcebook

@@ -156,9 +156,9 @@ You write `Line of Work` before them and `Encoding` after them. The operator add
 
 ### Das Märchen „Die Erbsenprobe“
 
-Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe von 1843, auf den Seiten 433 bis 435. Das Titelblatt und diese drei Druckseiten sind kollationiert, und zwar an digitalisierten Einzelseiten des Göttinger Drucks. Zum Vergleich der Transkription diente Wikisource in der Revision 3491274.
+Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe von 1843, auf den Seiten 433 bis 435. Das Titelblatt und diese drei Seiten sind an Digitalisaten des Göttinger Drucks geprüft. Zum Vergleich diente die Abschrift bei Wikisource in der Revision 3491274.
 
-Maßgeblich ist der Druck, nicht die automatische Texterkennung und nicht eine spätere Ausgabe. Wer daraus überträgt, löst die Zeilenumbrüche auf und setzt Frakturbuchstaben in die entsprechenden Unicode-Buchstaben um, bewahrt aber Wortlaut, historische Schreibung, Satzzeichen und Auszeichnungen. Jede Abweichung wird ausdrücklich vermerkt. Der Druck belegt, woher der Stoff kommt. Er schreibt keine Handlung vor.
+Maßgeblich ist der Druck, nicht die automatische Texterkennung und nicht eine spätere Ausgabe. Wer daraus zitiert, schreibt die Zeilen fortlaufend und setzt für die Frakturbuchstaben die heute üblichen, lässt aber Wortlaut, alte Schreibung, Satzzeichen und Hervorhebungen, wie sie sind. Jede Abweichung wird vermerkt. Der Druck belegt, woher der Stoff kommt. Er schreibt keine Handlung vor.
 
 Die folgenden historischen Angaben sind freiwilliges Material. Sie sind unabhängig voneinander und legen weder Zeit noch Schauplatz fest. Im fertigen Sourcebook stehen nur Quellen, die tatsächlich verwendet wurden.
 
@@ -196,15 +196,15 @@ Belegt ist, dass 1838 zwischen Berlin und Potsdam die erste preußische Eisenbah
 
 ### Die Fernbahn von Leipzig nach Dresden, 1839
 
-Belegt ist, dass die Fernbahn zwischen Leipzig und Dresden am 7. April 1839 eröffnet wurde. Das steht auf der Folie 7 mit der Überschrift „Historie“ in einer Präsentation der Deutschen Bahn für das ZIB-Fachforum. Gelesen wurde der indexierte Text dieser Präsentation, kein Fahrplan aus der Zeit. Offen bleiben Fahrzeiten, Wagen, Fahrkarten und Anschlüsse.
+Belegt ist, dass die Fernbahn zwischen Leipzig und Dresden am 7. April 1839 eröffnet wurde. Das steht auf der Folie 7 mit der Überschrift „Historie“ in einer Präsentation der Deutschen Bahn für das ZIB-Fachforum. Gelesen wurde nur der durchsuchbare Text dieser Präsentation, kein Fahrplan aus der Zeit. Offen bleiben Fahrzeiten, Wagen, Fahrkarten und Anschlüsse.
 
 ## Restrictions
 
-Die Überlieferung, Einflussrichtung und gemeinsame Herkunft der Stoffe sind nicht geklärt. Der Herkunftsbeleg belegt weder eine bestimmte Absicht der Verfasser noch eine notwendige Handlung, Figurenkonstellation oder einen Schluss des neuen Plays. Ein historischer Verfasser, eine private Begegnung mit ihm oder aus einem anderen Werk entnommenes Material ist nicht durch diese Origin als Rolle, Szene oder Raum begründet. 1845 ist ein möglicher Zeitpunkt, keine Festlegung.
+Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Dass ein historischer Verfasser, eine private Begegnung mit ihm oder etwas aus einem anderen Werk als Rolle, Szene oder Raum vorkommt, lässt sich mit diesen Quellen nicht begründen. Das Jahr 1845 ist möglich, aber nicht festgelegt.
 
-Die historischen Materialeinträge sind voneinander unabhängig und belegen lediglich den ausdrücklich datierten Ort, Zeitraum und die im jeweiligen Eintrag beschriebene Reichweite. Spätere Ereignisse belegen kein Wissen der Rollen; offene Einzelheiten sind keine feststehenden Tatsachen. Der Straßenbeleuchtungsbeleg beschreibt Infrastruktur als Hintergrund, keinen literarischen Gegenstand und keine Geschichte über den Wechsel der Beleuchtung. Aus den Quellen folgen weder individueller Dialekt noch Stimme oder Verhalten.
+Die historischen Angaben sind voneinander unabhängig. Jede belegt nur den Ort und die Zeit, die sie nennt, und nur das, was bei ihr beschrieben steht. Von späteren Ereignissen können die Rollen nichts wissen, und was offen ist, darf nicht als Tatsache erscheinen. Die Straßenbeleuchtung ist nur Hintergrund. Sie ist nicht das Thema des Stücks, und das Stück erzählt auch nicht, wie eine Beleuchtung die andere ablöst. Welchen Dialekt oder welche Stimme jemand hatte und wie er sich verhielt, folgt aus den Quellen nicht.
 
-Das Originalwerk ist auf Deutsch geschrieben. Historische Schreibung gehört zum jeweiligen schriftlichen Zeugnis und ist nicht gesprochene Sprache. Die tatsächliche neue Schreibweise sowie verwendete, veränderte und erfundene Elemente sind Entscheidungen der Autorschaft, keine historischen Befunde. Eine etwa geliehene Persona bliebe unverändert und ihre Herkunft und Nutzungsbedingungen getrennt von der Originalautorschaft. Die Quelle begründet weder einen Ausleihebedarf noch eine Translation, Publication oder einen Wertnachweis der Linse. Publication bleibt unentschieden.
+Das Stück ist auf Deutsch geschrieben. Alte Schreibung gehört zu dem Schriftstück, in dem sie steht, und zeigt nicht, wie gesprochen wurde. Welche Schreibung das Stück benutzt und was es übernimmt, verändert oder erfindet, entscheidet, wer es schreibt. Historische Befunde sind das nicht. Eine ausgeliehene Persona bliebe unverändert, und ihre Herkunft und ihre Bedingungen stünden getrennt von der eigenen Arbeit am Stück. Die Quellen verlangen nicht, dass etwas ausgeliehen, übersetzt oder veröffentlicht wird, und sie beweisen nicht, was die Erzählweise wert ist, an die sich das Stück anlehnt. Ob das Stück je veröffentlicht wird, ist nicht entschieden.
 ```
 ````
 

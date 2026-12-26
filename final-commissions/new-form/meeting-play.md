@@ -189,11 +189,13 @@ Replace the two placeholder lines in `plays/meeting-1845/sourcebook.md` with the
 ```markdown
 ## Origin
 
+Scene Shop ist das Team, das die Quellen für dieses Stück gesucht und gelesen hat. Zu jeder Quelle steht hier, was davon gelesen wurde und wofür sie taugt.
+
 ### H. C. Andersens Dagbøger III, 1845–1850
 
 In diesem Tagebuch berichtet Andersen selbst von den Tagen in Berlin. Herangezogen sind die Einträge vom 14. November (S. 7, PDF-Seite 30), vom 19. Dezember (S. 27, aus dem Seitenversatz erschlossen, PDF-Seite 50), vom 24. Dezember (S. 31, PDF-Seite 54), vom 25. Dezember (S. 33, PDF-Seite 56), vom 27. Dezember (S. 34, PDF-Seite 57), vom 30. Dezember (S. 36, PDF-Seite 59) und vom 1. Januar 1846 (S. 38, PDF-Seite 61).
 
-Scene Shop hat den edierten und indexierten Text gelesen und für die Angaben aus dem Dezember eine zweite Textschicht verglichen, aber kein Autograph gesehen. Für den 19. Dezember ist die Scan-Seite 50 bestätigt, nicht die sichtbare Seitenzahl des Drucks. Der 1. Januar ist nur in der indexierten Textschicht geprüft. Belegt ist damit, was Andersen in seiner Zeit berichtet. Ein vollständiges Protokoll der Gespräche ist das nicht.
+Scene Shop hat den edierten Text in einer durchsuchbaren Fassung gelesen und die Angaben aus dem Dezember mit einer zweiten durchsuchbaren Fassung verglichen, aber kein Autograph gesehen. Für den 19. Dezember ist die Scan-Seite 50 bestätigt, nicht die sichtbare Seitenzahl des Drucks. Der 1. Januar ist nur in der ersten Fassung geprüft. Belegt ist damit, was Andersen in seiner Zeit berichtet. Ein vollständiges Protokoll der Gespräche ist das nicht.
 
 ### H. C. Andersens Almanakker 1833–1873
 
@@ -217,7 +219,7 @@ Dieser Aufsatz berichtet als Sekundärquelle. Scene Shop hat den Artikel gelesen
 
 ### H. C. Andersens Brevveksling med Jonas Collin den Ældre og andre Medlemmer af det Collinske Hus, V
 
-Hier geht es um eine Deutung. Scene Shop hat den indexierten Kommentar gelesen. Er hält den jüngeren Savigny für Carl Friedrich von Savigny. Das ist eine spätere Zuordnung der Herausgeber, denn das Tagebuch nennt keinen Vornamen. Sie darf nicht als gesichert übernommen werden. Offen bleibt auch, welche Schreibung des Titels gilt, denn Index und Textschicht weichen voneinander ab.
+Hier geht es um eine Deutung. Scene Shop hat den Kommentar in einer durchsuchbaren Fassung gelesen. Er hält den jüngeren Savigny für Carl Friedrich von Savigny. Das ist eine spätere Zuordnung der Herausgeber, denn das Tagebuch nennt keinen Vornamen. Sie darf nicht als gesichert übernommen werden. Offen bleibt auch, welche Schreibung des Titels gilt, denn das Register und der Text weichen voneinander ab.
 
 ### Om oldnordiske egennavne i en i Reichenau skreven necrolog fra det 9de og 10de aarhundrede
 
@@ -245,7 +247,7 @@ Scene Shop hat den biographischen Text gelesen. Er belegt den Zusammenhang: Savi
 
 ### Friedrich Carl von Savigny — Biographie
 
-Scene Shop hat den Text der Universitätsbibliothek gelesen. Er belegt den Zusammenhang der Gesetzesrevision. Er belegt weder eine Anrede noch die Wohnadresse noch, wer am Abend da war.
+Scene Shop hat den Text der Universitätsbibliothek gelesen. Er belegt, dass Savigny mit der Revision der Gesetze zu tun hatte. Er belegt weder eine Anrede noch die Wohnadresse noch, wer am Abend da war.
 
 ### Grimm-Ausstellung: Berlin
 
@@ -289,7 +291,7 @@ Belegt ist die Ausgabe selbst. Scene Shop hat das ursprüngliche Titelblatt und 
 
 ### Sneedronningen — Titelbibliographie
 
-Belegt ist der Titel. Scene Shop hat die Bibliographie gelesen. Der Originaltitel hat zwei e. Der indexierte Text des Tagebuchs hat für den 27. Dezember ein e, die zweite Textschicht hat zwei. Wie Andersen selbst schrieb, lässt sich daraus nicht schließen.
+Belegt ist der Titel. Scene Shop hat die Bibliographie gelesen. Der Originaltitel hat zwei e. In der ersten durchsuchbaren Fassung des Tagebuchs steht er am 27. Dezember mit einem e, in der zweiten mit zwei. Wie Andersen selbst schrieb, lässt sich daraus nicht schließen.
 
 ### Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II
 
@@ -309,7 +311,7 @@ Dieses Buch unterscheidet in Worten, was eine Quelle belegt, was daraus erschlos
 
 ### Berlin, der Abend des 27. Dezember 1845 bei Savigny
 
-Andersen berichtet selbst, dass beide Brüder Grimm da waren. Er berichtet von zwei vorgelesenen Werken. Das eine heißt in der indexierten Fassung des Tagebuchs *Snedronningen* und in der zweiten Textschicht *Sneedronningen*, das andere *Svinedrengen*. Er nennt eine Anzahl von Menschen, die ihm unbekannt waren und nicht unbedingt Ausländer. Er nennt auch einen jüngeren Savigny, der Spanien kannte, und ein Empfehlungsschreiben, das ihm angeboten wurde. Nasses, schmutziges Wetter und Briefe verzeichnet er früher am selben Tag, was im Haus nicht spürbar gewesen sein muss. Die Reihenfolge der Notiz ist keine gesicherte Reihenfolge der Ereignisse.
+Andersen berichtet selbst, dass beide Brüder Grimm da waren. Er berichtet von zwei vorgelesenen Werken. Das eine heißt in der ersten durchsuchbaren Fassung des Tagebuchs *Snedronningen* und in der zweiten *Sneedronningen*, das andere *Svinedrengen*. Er nennt eine Anzahl von Menschen, die ihm unbekannt waren und nicht unbedingt Ausländer. Er nennt auch einen jüngeren Savigny, der Spanien kannte, und ein Empfehlungsschreiben, das ihm angeboten wurde. Nasses, schmutziges Wetter und Briefe verzeichnet er früher am selben Tag, was im Haus nicht spürbar gewesen sein muss. Die Reihenfolge der Notiz ist keine gesicherte Reihenfolge der Ereignisse.
 
 Erschlossen ist, dass Friedrich Carl von Savigny der Gastgeber war und dass es sich um eine gelehrte häusliche Geselligkeit handelte. Die datierten Beziehungen und Ämter legen das nahe.
 
@@ -329,11 +331,11 @@ Belegt ist Andersens Bericht, dass Wilhelm da war und eine Lesung gut aufgenomme
 
 ### Berlin, 30. Dezember 1845 bei Savigny
 
-Belegt ist ein späterer Bericht über eine andere Mahlzeit und eine andere Lesung, bei der sich Andersen nach eigenen Worten unbehaglich fühlte. Offen bleibt, ob die Brüder Grimm da waren, wie die Räume beschaffen waren und ob es dieselben waren. Für die Stimmung oder die Reaktionen am 27. Dezember belegt das nichts. Die Stelle dient nur der Gegenprobe in der Quellenkritik und ist kein Wissen der Rollen.
+Belegt ist ein späterer Bericht über eine andere Mahlzeit und eine andere Lesung, bei der sich Andersen nach eigenen Worten unbehaglich fühlte. Offen bleibt, ob die Brüder Grimm da waren, wie die Räume beschaffen waren und ob es dieselben waren. Für die Stimmung oder die Reaktionen am 27. Dezember belegt das nichts. Die Stelle hilft nur, die Quellen gegeneinander zu prüfen, und die Rollen wissen nichts davon.
 
 ### Berlin, 1. Januar 1846 beim älteren Professor Horkel
 
-Belegt ist ein späterer Bericht. Der Almanach nennt eine Mahlzeit, und das indexierte Tagebuch nennt beide Grimm, Weisz und dessen Frau. Wer der Professor war, ist nur als Möglichkeit erschlossen. Offen bleiben, wer Weisz genau war, die Anschrift, der Raum, weitere Personen, die Sprache und ein direktes Zeugnis der Grimms. Die zweite Textschicht hat diese Stelle des Tagebuchs diesmal nicht bestätigt. Der Abend liegt später. Aus ihm folgt keine Rolle und keine Szene für den 27. Dezember.
+Belegt ist ein späterer Bericht. Der Almanach nennt eine Mahlzeit, und das Tagebuch nennt in der ersten durchsuchbaren Fassung beide Grimm, Weisz und dessen Frau. Wer der Professor war, ist nur als Möglichkeit erschlossen. Offen bleiben, wer Weisz genau war, die Anschrift, der Raum, weitere Personen, die Sprache und ein direktes Zeugnis der Grimms. An der zweiten Fassung ließ sich diese Stelle des Tagebuchs nicht bestätigen. Der Abend liegt später. Aus ihm folgt keine Rolle und keine Szene für den 27. Dezember.
 
 ### Vier verschiedene Orte
 
@@ -343,15 +345,15 @@ Das Berliner *Britisch Hotel, unter den Linden* ist durch datierte Briefe belegt
 
 Dass im Stück alle Deutsch miteinander sprechen, ist eine praktische Wahl und eine Folgerung daraus, was die drei konnten. Welche Sprache am Abend wirklich gesprochen wurde, ist nicht bezeugt und bleibt offen. Die geliehenen kanonischen Personas bleiben unverändert, die beiden der Brüder auf Deutsch und die von Andersen auf Dänisch. Ihr Wissen reicht bis einschließlich 26. Dezember 1845. Jacob und Wilhelm sind zwei Personen. Alle drei haben die sprachliche Reichweite, die ihre eigenen Quellen belegen und begrenzen. Aus geschriebenen Quellen lässt sich nicht erschließen, wie sie einander genau ansprachen, ob sie übersetzen konnten, wer am Abend zuhörte, welchen Akzent oder Dialekt sie hatten und was sie für sich dachten.
 
-Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die Umgebung, für die sie belegt sind. Es gibt kein mechanisches Altertümeln und keine erzwungenen Fehler in der fremden Sprache. Der Abschnitt zum Encoding vermerkt die gewählte Schreibung, jede echte angeführte Stelle, jede Kennzeichnung einer Sprache und jede erfundene sprachliche Entscheidung. Die Ausgaben von 1945, 1974 und anderen späteren Jahren überliefern frühe Dokumente. Sie sind kein Wissen der Figuren.
+Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die Umgebung, für die sie belegt sind. Das Stück altertümelt nicht um jeden Preis, und niemand macht in der fremden Sprache Fehler, nur weil sie ihm fremd ist. Welche Schreibung gewählt ist, welche Stellen echte Zitate sind, wo die Sprache wechselt und was an der Sprache erfunden ist, steht im Abschnitt „Encoding“. Die Ausgaben von 1945, 1974 und anderen späteren Jahren überliefern frühe Dokumente. Sie sind kein Wissen der Figuren.
 
 Die Ausgaben von 1835 und 1843, die Bemerkung von 1844 ohne Vornamen und spätere Aussagen ergeben keine sichere Kette der Überlieferung, keine erwiesene direkte Übernahme und keine gesicherten privaten Motive von Jacob, Wilhelm oder Andersen. Von keiner der genannten Ausgaben ist belegt, dass sie am Abend benutzt wurde. Die beiden Titel des Abends sind historisch genannt. Sie geben keinen Text wieder und schreiben keine Folge der Lesungen vor. Eine historische Quelle darf nicht mit erfundenem Dialog verwechselt werden.
 
-Die historischen Personen gehören den Houses nicht. Ausgeliehen werden nur deren kanonische Personas, jede in einer vollständigen, unveränderlichen Revision und mit einem direkten Verweis. Nichts wird kopiert, übersetzt oder neu gefasst. Keine private frühere Arbeit des Owners ist übernommen. Keine historische oder künstlerische Absicht wird als Tatsache zugeschrieben.
+Die historischen Personen gehören den Houses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden, jede in einer festen Fassung, auf die das Stück selbst verweist. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
 
 ### Offene Quellen
 
-Nicht eingesehen sind die Autographe von Tagebuch und Briefen, ein eigener Bericht der Grimms über den Abend, die genauen Einträge für Savigny und Horkel im Adressbuch von 1845, ein Nachweis des Raums und die Originalseite bei Schoof. Dass der Zugang fehlt, heißt nicht, dass es sie nicht gibt. Die Entwürfe oder Antworten der Grimms auf Dänisch bleiben offen, wie es die Houses in ihren Sourcebooks beschreiben. Sie begründen keine neue Behauptung über ihr Können. Kommt es auf eine bestimmte Frage an, so wird zuerst der Zugang im Team geklärt. Für den begrenzten Abend reichen die edierten Zeugen aus. Kein späteres Ereignis wird zum Wissen der Rollen. Eine Publication bleibt unentschieden.
+Nicht eingesehen sind die Autographe von Tagebuch und Briefen, ein eigener Bericht der Grimms über den Abend, die genauen Einträge für Savigny und Horkel im Adressbuch von 1845, ein Nachweis des Raums und die Originalseite bei Schoof. Dass der Zugang fehlt, heißt nicht, dass es sie nicht gibt. Die Entwürfe oder Antworten der Grimms auf Dänisch bleiben offen, wie es die Houses in ihren Sourcebooks beschreiben. Sie begründen keine neue Behauptung über ihr Können. Kommt es auf eine bestimmte Frage an, so wird zuerst der Zugang im Team geklärt. Für den begrenzten Abend reichen die edierten Zeugen aus. Kein späteres Ereignis wird zum Wissen der Rollen. Ob das Stück je veröffentlicht wird, ist nicht entschieden.
 ```
 
 ### Sources for the front matter of the Sourcebook

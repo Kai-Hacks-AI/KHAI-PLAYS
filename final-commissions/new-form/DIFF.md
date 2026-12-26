@@ -39,7 +39,7 @@ The Sourcebook sections were rewritten sentence by sentence, so they stand in th
 + - **The rule for prose and front matter (item 166, #435) decided by the Owner,** and its first two steps opened: the tools read `owner`, `uses`, `lenders`, `source` and `sources`, and the Sourcebook convention and Playwright references say so.
 `````
 
-**Origin as prose: every source has a heading of its own, and its language and edition move to the front matter (188). The grades A, I and O are now words**
+**Origin and Restrictions as prose: every source has a heading of its own, and its language and edition move to the front matter (188). The grades A, I and O are now words, and terms such as Publication and lens are said in plain words (222)**
 
 **New: the front matter for the sources, without ids, and marks as words**
 
@@ -112,7 +112,7 @@ The Sourcebook sections were rewritten sentence by sentence, so they stand in th
 + - **The rule for prose and front matter (item 166, #435) decided by the Owner,** and its first two steps opened: the tools read `owner`, `uses`, `lenders`, `source` and `sources`, and the Sourcebook convention and Playwright references say so.
 `````
 
-**Origin as prose: every source has a heading of its own, and its language and edition move to the front matter (188). The grades A, I and O are now words**
+**Origin and Restrictions as prose: every source has a heading of its own, and its language and edition move to the front matter (188). The grades A, I and O are now words, and terms such as Publication and lens are said in plain words (222)**
 
 **New: the front matter for the sources, without ids, and marks as words**
 

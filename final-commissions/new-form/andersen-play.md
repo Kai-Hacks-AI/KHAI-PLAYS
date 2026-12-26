@@ -172,9 +172,9 @@ You write `Line of Work` before them and `Encoding` after them. The operator add
 
 ### Eventyret „Prindsessen paa Ærten“
 
-H. C. Andersens *Prindsessen paa Ærten* står på side 42 til 44 i *Eventyr, fortalte for Børn af H. C. Andersen. Første Hefte.* fra 1835. Titelbladet og alle tre tryksider er kollationeret i Det Kgl. Biblioteks eksemplar 130014824392, som er hæftet i et samlingsbind fra 1837. I filen er det PDF-side 16 og 59 til 61. Teksten er sammenholdt med ADL, bind I, side 41 til 42.
+H. C. Andersens *Prindsessen paa Ærten* står på side 42 til 44 i *Eventyr, fortalte for Børn af H. C. Andersen. Første Hefte.* fra 1835. Titelbladet og de tre sider er kontrolleret i Det Kgl. Biblioteks eksemplar 130014824392, som er hæftet i et samlingsbind fra 1837. I den digitale fil er det side 16 og side 59 til 61. Teksten er sammenholdt med udgaven i ADL, bind I, side 41 til 42.
 
-Trykket fra 1835 er afgørende, ikke den automatiske tekstgenkendelse og ikke en senere udgave. Når teksten skrives af, opløses de fysiske linjeskift, mens historisk stavning, store bogstaver, tegnsætning, sammensætninger og betydningsbærende fremhævelser bevares. Typografisk omkodning og eventuelle afvigelser anføres. Trykket viser, hvor stoffet kommer fra. Det foreskriver ikke noget handlingsforløb.
+Trykket fra 1835 er afgørende, ikke den automatiske tekstgenkendelse og ikke en senere udgave. Den, der citerer teksten, skriver linjerne ud i ét, men beholder den gamle stavning, de store bogstaver, tegnsætningen, sammensætningerne og de fremhævelser, der betyder noget. Enhver afvigelse bliver nævnt, også når et trykt tegn er skiftet ud med et andet. Trykket viser, hvor stoffet kommer fra. Det foreskriver ikke noget handlingsforløb.
 
 De følgende historiske oplysninger er frivilligt materiale. De er uafhængige af hinanden og fastlægger hverken tid eller sted. I den færdige Sourcebook står kun de kilder, der faktisk er brugt.
 
@@ -212,11 +212,11 @@ Viborg Museums artikel *Stænderforsamling* støtter oplysningerne om stænderfo
 
 ### Rigsarkivets vejledning om stænderforsamlingerne
 
-Første bind af *Rigsarkivet og hjælpemidlerne til dets benyttelse* støtter oplysningerne om stænderforsamlingerne på PDF-side 163, sammen med de to forrige kilder. Kun den indekserede tekst er læst. Vejledningen gengiver ikke forhandlingerne.
+Første bind af *Rigsarkivet og hjælpemidlerne til dets benyttelse* støtter oplysningerne om stænderforsamlingerne på PDF-side 163, sammen med de to forrige kilder. Kun den søgbare tekst er læst. Vejledningen gengiver ikke forhandlingerne.
 
 ### Københavns første valgte Borgerrepræsentation, 1840
 
-Det er belagt i indekseret tekst, at en anordning af 1. januar 1840 blev grundlaget for en valgt kommunal repræsentation i København, og at Borgerrepræsentationen holdt sit første møde den 23. april 1840. Det står i forordet til *Københavns kommune 1840–1940* på PDF-side 3. Bogen ser tilbage og er ikke en protokol fra 1840. Beføjelser, valgbarhed, forretningsgang og øvrige møder er uafklarede.
+Det er belagt, at en anordning af 1. januar 1840 blev grundlaget for en valgt kommunal repræsentation i København, og at Borgerrepræsentationen holdt sit første møde den 23. april 1840. Det står i forordet til *Københavns kommune 1840–1940* på PDF-side 3. Kun den søgbare tekst er læst. Bogen ser tilbage og er ikke en protokol fra 1840. Beføjelser, valgbarhed, forretningsgang og øvrige møder er uafklarede.
 
 ### Tivolis åbning, 1843
 
@@ -236,11 +236,11 @@ Det er en afgrænset slutning og ikke et direkte vidnesbyrd, at det senere kommu
 
 ## Restrictions
 
-Overlevering, påvirkningsretning og fælles ophav er uafklarede. Oprindelsesbelægget fastlægger hverken en bestemt forfatterhensigt eller den nye handlingsgang, figurkonstellation og slutning. En historisk forfatter, et privat historisk møde med vedkommende eller materiale hentet fra et andet værk er ikke belagt af Origin som rolle, scene eller rum. Året 1845 er muligt, ikke fastlagt.
+Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Trykket viser ikke, hvad forfatteren ville med eventyret, og det bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne giver heller ikke grundlag for, at en historisk forfatter, et privat møde med forfatteren eller noget fra et andet værk optræder som rolle, scene eller rum. Året 1845 er en mulighed, men det ligger ikke fast.
 
-De historiske oplysninger er uafhængige og belægger kun det daterede sted, tidspunkt og den rækkevidde, der står ved hver oplysning. Senere forhold er ikke belæg for rollernes viden, uafklarede enkeltheder er ikke fakta. Gadebelysningen er infrastrukturel baggrund, ikke et litterært emne eller en historie om skiftet i belysning. Kilderne fastlægger hverken den enkeltes talesprog, udtale eller adfærd.
+De historiske oplysninger er uafhængige af hinanden. Hver af dem belægger kun det sted og den tid, den nævner, og kun det, der står beskrevet ved den. Rollerne kan ikke vide noget om det, der skete senere, og det uafklarede må ikke fremstilles som en kendsgerning. Gadebelysningen er kun baggrund. Den er ikke stykkets emne, og stykket fortæller heller ikke, hvordan én slags belysning afløste en anden. Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig.
 
-Originalsproget er dansk. Historisk stavning hører til det enkelte skriftlige vidne, ikke talesprog. Det nye værks stavepraksis og overtagne, ændrede og opfundne elementer er redaktionelle og kunstneriske valg, ikke historiske fakta. En eventuelt lånt Persona ville forblive uændret, og dens herkomst og vilkår står adskilt fra originalværket. Kilden begrunder hverken et krav om lån, oversættelse, Publication eller et værdibevis for linsen. Publication er uafklaret.
+Stykket er skrevet på dansk. Gammel stavning hører til det skrift, hvor den står, og viser ikke, hvordan der blev talt. Hvilken stavning stykket bruger, og hvad det overtager, ændrer eller opfinder, bestemmer den, der skriver det. Det er ikke historiske kendsgerninger. En lånt Persona ville forblive uændret, og dens herkomst og vilkår ville stå adskilt fra arbejdet med selve stykket. Kilderne kræver ikke, at noget bliver lånt, oversat eller udgivet, og de beviser ikke, hvad den fortællemåde er værd, som stykket læner sig op ad. Det er ikke afgjort, om stykket nogensinde bliver udgivet.
 ```
 ````
 
