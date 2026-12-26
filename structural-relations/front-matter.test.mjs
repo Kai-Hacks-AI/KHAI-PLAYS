@@ -49,7 +49,7 @@ const anna = (extra = '', body = 'She belongs to the Play and lives nowhere else
   md(`title: Anna\ntype: persona${extra}`, `## Owner\n\n${body}\n\n## Taxonomy\n\nAnna is a grown woman who keeps the house in order.`);
 const useAnna = '\nuses:\n  required:\n    - plays/rain/anna.md';
 const good = { 'plays/rain/play.md': play(useAnna), 'plays/rain/anna.md': anna('\nowner: plays/rain/play.md') };
-const kindsFile = '# Persona\n\nA Persona is one person in a Play.\n';
+const kindsFile = md('title: Persona\ntype: persona', '# Persona\n\nA Persona is one person in a Play.');
 
 test('A1 whole-file use: required and optional edges, exit 0', () => {
   const { repo, sha } = newRepo({ ...good, 'plays/rain/play.md': play('\nuses:\n  optional:\n    - plays/rain/anna.md') });
