@@ -316,7 +316,7 @@ sources:
   - section: "letter-to-heinrich-zeise-3-november-1845"
     id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3830"
     language: da
-    edition: "undated SDU edited digital witness, ID3830"
+    edition: "undated SDU edited digital witness, letter to Heinrich Zeise, 3 November 1845, SDU 3830"
   - section: "h-c-andersens-brevveksling-med-jonas-collin-den-ældre-og-andre-medlemmer-af-det-collinske-hus-i"
     id: "url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=2748"
     language: da
@@ -328,11 +328,11 @@ sources:
   - section: "letter-to-edvard-collin-2-july-1844"
     id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3288"
     language: da
-    edition: "undated, SDU edited text 3288, letter 140"
+    edition: "undated SDU edited digital witness, letter to Edvard Collin, 2 July 1844, no.140, SDU 3288"
   - section: "letter-to-h-c-ørsted-12-december-1845"
     id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3880"
     language: da
-    edition: "undated SDU edited text 3880, bib1775, microfilm 58 271–72, opening after salutation"
+    edition: "undated SDU edited digital witness, letter to H. C. Ørsted, 12 December 1845, SDU 3880"
   - section: "dansk-sproglære"
     id: "url:https://www.kb.dk/e-mat/dod/130021857301-bw.pdf"
     language: da

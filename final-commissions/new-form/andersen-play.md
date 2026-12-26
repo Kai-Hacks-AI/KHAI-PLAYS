@@ -216,7 +216,7 @@ Første bind af *Rigsarkivet og hjælpemidlerne til dets benyttelse* støtter op
 
 ### Københavns første valgte Borgerrepræsentation, 1840
 
-Det er belagt, at en anordning af 1. januar 1840 blev grundlaget for en valgt kommunal repræsentation i København, og at Borgerrepræsentationen holdt sit første møde den 23. april 1840. Det står i forordet til *København 1840–1940* på PDF-side 3. Titelbladet og forordet er begge kontrolleret i billedet. Bogen ser tilbage og er ikke en protokol fra 1840. Beføjelser, valgbarhed, forretningsgang og øvrige møder er uafklarede.
+Det er belagt, at en anordning af 1. januar 1840 blev grundlaget for en valgt kommunal repræsentation i København, og at Borgerrepræsentationen holdt sit første møde den 23. april 1840. Det står i forordet til *København 1840–1940* på PDF-side 3. Titelbladet og forordet på PDF-side 3 er også kontrolleret i billedet. Bogen ser tilbage og er ikke en protokol fra 1840. Beføjelser, valgbarhed, forretningsgang og øvrige møder er uafklarede.
 
 ### Tivolis åbning, 1843
 

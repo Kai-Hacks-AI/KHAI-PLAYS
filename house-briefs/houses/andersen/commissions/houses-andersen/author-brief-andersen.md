@@ -36,9 +36,9 @@ sources:
   - section: "His life and work"
     read:
       - language: da
-        edition: "Lex, H. C. Andersen, undated online biographical entry"
+        edition: "Lex, H. C. Andersen, undated online reference"
       - language: da
-        edition: "H. C. Andersen Institute, Biografi, undated online entry"
+        edition: "H. C. Andersen Institute, biography, undated online reference"
       - language: da
         edition: "Eventyr, fortalte for Børn, Første Hefte, Kjøbenhavn, C.A. Reitzel, 1835, title leaf only"
   - section: "Telling and reading aloud in German"

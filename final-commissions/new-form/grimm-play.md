@@ -122,7 +122,7 @@ sources:
     edition: "Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, II, S. 433–435"
   - section: "der-börsenverein-der-buchhändler-in-leipzig"
     language: de
-    edition: "Börsenverein des Deutschen Buchhandels, Geschichte, undated institutionelle Online-Geschichte"
+    edition: "Börsenverein des Deutschen Buchhandels, Geschichte, undated online institutionelle Geschichte"
   - section: "ein-leipziger-gesellschaftsvertrag-von-1796"
     language: de
     edition: "Stadtgeschichtliches Museum Leipzig, Sammlungskatalog Z0050398, Inv. A/4787/2006, undated Online-Datensatz zum Vertrag vom 1. Juli 1796"
@@ -131,19 +131,19 @@ sources:
     edition: "Deutsches Historisches Museum, LeMO Chronik 1834, undated Online-Ausgabe, Eintrag 1. Januar"
   - section: "gaslicht-unter-den-linden-1826"
     language: en
-    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik, Eintrag 1826"
+    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik"
   - section: "mietshäuser-in-der-gartenstraße-1824"
     language: en
-    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik, Eintrag 1824"
+    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik"
   - section: "das-museum-am-lustgarten-1830"
     language: en
-    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik, Eintrag 1830"
+    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik"
   - section: "eine-maschinenfabrik-in-der-chausseestraße-1837"
     language: en
-    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik, Eintrag 1837"
+    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik"
   - section: "die-eisenbahn-von-berlin-nach-potsdam-1838"
     language: en
-    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik, Eintrag 1838"
+    edition: "Stadt Berlin, The royal capital, undated englischsprachige Online-Chronik"
   - section: "die-fernbahn-von-leipzig-nach-dresden-1839"
     language: de
     edition: "Deutsche Bahn, ZIB-Fachforum, Präsentation vom 21. Januar 2026, Folie 7 (Historie)"
