@@ -2,17 +2,22 @@
 title: "Reading: followed"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/reading.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/reading.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; reading width; Practical written comprehension tracing explicit arguments, events, and instructions across ordinary prose.
+At the followed width of reading, a person can trace explicit arguments, events and instructions through ordinary prose.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Reading](../reading.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Reading](../reading.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a reader moves steadily through letters, news reports, straightfo
 
 ## Direction
 
-Explicit logic and narrative events come across clearly, while oblique allusion, period slang, dry understatement, and intricate syntactic rhythm may require rereading.
+One sentence leads into the next, and the reader follows what happened and why. When the writer hints at something without saying it outright, uses slang from an earlier time, makes a dry understatement or winds one clause around another, the eye may need to go back and read the sentence again.
 
 ## Lever
 

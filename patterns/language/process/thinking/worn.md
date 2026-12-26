@@ -2,17 +2,22 @@
 title: "Thinking: worn"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/thinking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/thinking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; thinking width; Speculative two-width KHAI adaptation: lived private inner verbal experience shaped by sustained use.
+In KHAI's speculative adaptation, the worn width describes private inner verbal experience shaped by sustained use of a Tongue.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Thinking](../thinking.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Thinking](../thinking.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated only when an author explicitly stages private inner speech in this Ton
 
 ## Direction
 
-Certain topics, memories, arguments, or routines surface silently in this Tongue alongside nonlinguistic cognition or another Tongue. Phrases feel familiar and usable privately without requiring translation.
+Some inward words have familiar paths: a routine, a remembered argument, a particular subject may return in this Tongue beside other Tongues or thought without words. Phrases feel familiar and usable privately without requiring translation.
 
 ## Lever
 

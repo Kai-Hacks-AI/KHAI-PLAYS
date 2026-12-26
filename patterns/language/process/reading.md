@@ -2,25 +2,30 @@
 title: Reading
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/language.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/language.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; channel; Written comprehension of texts in a given Tongue across print, manuscript, and varied genres.
+Reading is the channel through which a person understands written language in a given Tongue, whether in print, manuscript or other genres.
 
 ## Owner
 
-KHAI PLAYS owns this channel definition, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It depends on the shared root Process below:
-
-- Uses (required) [Language](language.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. It belongs to the [shared account of linguistic ability](language.md).
 
 ## Initiated by
 
-Activated when a Persona reads letters, contracts, literature, signs, or scholarly records. Unlike hearing, reading permits rereading and pausing, making it a common area of asymmetric strength.
+Activated when a Persona reads letters, contracts, literature, signs, or scholarly records. The page stays. A reader can stop, return to a clause, begin a sentence again; this freedom can give reading a strength that hearing does not share.
 
 ## Direction
 
-Written comprehension ranges across four distinct widths named here for orientation only: `deciphered`, `followed`, `caught`, and `mother-tongue`. Domain exposure shapes what reads smoothly: a scholar may follow dense nineteenth-century prose while slowing down on slang or handwritten receipts.
+The Pattern describes these widths as `deciphered`, `followed`, `caught`, and `mother-tongue`. Domain exposure shapes what reads smoothly: a scholar may follow dense nineteenth-century prose while slowing down on slang or handwritten receipts.
 
 ## Lever
 

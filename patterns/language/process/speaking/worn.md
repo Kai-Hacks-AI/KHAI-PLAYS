@@ -2,17 +2,22 @@
 title: "Speaking: worn"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/speaking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/speaking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; speaking width; Sustained, flexible spoken production shaped by broad active use, short of effortless home ease.
+At the worn width of speaking, a person can sustain flexible speech shaped by broad active use, without yet feeling wholly at home in it.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Speaking](../speaking.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Speaking](../speaking.md) channel.
 
 ## Initiated by
 
@@ -28,4 +33,4 @@ Immersion, calm turn-taking, and domain familiarity keep delivery natural. Exhau
 
 ## Effect
 
-Listeners inherit nuanced, reliable speech that holds its own in demanding company, while still allowing subtle moments of deliberate choice rather than automatic reflex.
+Speech holds its own in demanding company; the fitting emphasis and fine distinctions come readily, though at times a word is still deliberately chosen rather than arriving of itself.

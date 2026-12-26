@@ -2,25 +2,30 @@
 title: Hearing
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/language.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/language.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; channel; Auditory comprehension of live or recorded speech in a given Tongue.
+Hearing is the channel through which a person understands live or recorded speech in a given Tongue.
 
 ## Owner
 
-KHAI PLAYS owns this channel definition, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It depends on the shared root Process below:
-
-- Uses (required) [Language](language.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. It belongs to the [shared account of linguistic ability](language.md).
 
 ## Initiated by
 
-Activated when a Persona must follow spoken utterances in real time—casual banter, rapid debate, overlapping voices, regional accents, or formal delivery. Effortful comprehension can appear intact on the surface while draining attention underneath.
+The process becomes visible when a Persona must follow spoken utterances in real time—casual banter, rapid debate, overlapping voices, regional accents, or formal delivery. The words may all arrive, yet keeping hold of them may cost attention the listener cannot spare elsewhere.
 
 ## Direction
 
-Auditory comprehension ranges across four distinct widths named here for orientation only: `decoded`, `followed`, `caught`, and `mother-tongue`. Hearing can run ahead of speaking, or behind it.
+The Pattern describes these widths as `decoded`, `followed`, `caught`, and `mother-tongue`. Hearing can run ahead of speaking, or behind it.
 
 ## Lever
 

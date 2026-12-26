@@ -2,17 +2,22 @@
 title: "Writing: mother-tongue"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/writing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/writing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; writing width; Owner-defined KHAI adaptation: fully at home in written production for this channel.
+In KHAI's definition of the mother-tongue width, a person is fully at home in writing this Tongue.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Writing](../writing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Writing](../writing.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a scene demands composed written text in this Tongue—letters, a
 
 ## Direction
 
-Sentence rhythm, voice, implication, restraint, and playful bending of convention arrive naturally during drafting and revision alike. Plain style or ornate form is a free artistic choice.
+A line can be lengthened, held back, made to imply or made to play against convention; its rhythm and voice lie readily to hand in the first draft as in revision. Plain style or ornate form is a free artistic choice.
 
 ## Lever
 

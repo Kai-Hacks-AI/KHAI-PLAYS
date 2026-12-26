@@ -2,17 +2,22 @@
 title: "Thinking: mother-tongue"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/thinking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/thinking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; thinking width; Owner-defined speculative KHAI adaptation: fully at home in private inner verbal experience.
+In KHAI's speculative adaptation, the mother-tongue width describes being fully at home in private inner verbal experience in a Tongue.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Thinking](../thinking.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Thinking](../thinking.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated only when an author explicitly stages a scene demand for private inner
 
 ## Direction
 
-Reflexive phrasing, private shorthand, emotional self-talk, and unguarded recollection arrive effortlessly without mediating through another Tongue. Nonlinguistic thought remains distinct.
+A remembered phrase, a half-formed inward reply, a private shortening of what need never be said aloud: the words may arrive directly, without passage through another Tongue. Nonlinguistic thought remains distinct.
 
 ## Lever
 

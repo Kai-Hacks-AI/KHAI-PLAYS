@@ -2,17 +2,22 @@
 title: "Speaking: borrowed"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/speaking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/speaking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; speaking width; Minimal spoken production relying on rehearsed fragments, memorized phrases, or direct cues.
+At the borrowed width of speaking, a person relies on rehearsed fragments, memorized phrases or direct cues to produce utterances.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Speaking](../speaking.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Speaking](../speaking.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a speaker has only isolated stock expressions, set greetings, or 
 
 ## Direction
 
-Turns stay brief and formulaic. Novel questions force long pauses, repetition, switching to another Tongue, or falling back on someone else to explain.
+A greeting is ready. So is an answer learnt beforehand. An unexpected question breaks the borrowed pattern: a pause, a repeated phrase, another Tongue, or someone else's words may have to carry the turn.
 
 ## Lever
 

@@ -2,17 +2,22 @@
 title: "Writing: copied"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/writing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/writing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; writing width; Minimal written production limited to copying models, short labels, names, or formulaic lines.
+At the copied width of writing, a person relies on models to write short labels, names or formulaic lines.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Writing](../writing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Writing](../writing.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a writer can transcribe accurately, fill standard forms, or adapt
 
 ## Direction
 
-Original sentences lean heavily on visible models, dictionary lookups, and short fixed clauses. Unfamiliar spelling rules or formal salutations create conspicuous hesitation.
+The model lies beside the page. A clause is taken from it; a word is looked up; the next original sentence still leans on what can be seen. Unfamiliar spelling rules or formal salutations create conspicuous hesitation.
 
 ## Lever
 

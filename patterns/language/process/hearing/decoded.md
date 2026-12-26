@@ -2,17 +2,22 @@
 title: "Hearing: decoded"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/hearing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/hearing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; hearing width; Minimal auditory comprehension catching isolated keywords, familiar names, and clear short cues.
+At the decoded width of hearing, a person picks out isolated keywords, familiar names and clear short cues.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Hearing](../hearing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Hearing](../hearing.md) channel.
 
 ## Initiated by
 
@@ -28,4 +33,4 @@ Slow pacing, quiet rooms, visual grounding, and familiar names aid pickup. Overl
 
 ## Effect
 
-The scene inherits partial fragments and genuine risk of confident misunderstanding; catching a keyword never means catching the qualifier or negation attached to it.
+A name. A number. A familiar word in a rush of sound. From such fragments a meaning may seem certain even when the small word that qualifies or negates it has been lost.

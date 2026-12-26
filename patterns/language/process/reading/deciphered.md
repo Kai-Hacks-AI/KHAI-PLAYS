@@ -2,17 +2,22 @@
 title: "Reading: deciphered"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/reading.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/reading.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; reading width; Minimal written comprehension picking out words, dates, names, signs, and simple explicit clauses.
+At the deciphered width of reading, a person picks out words, dates, names, signs and simple explicit clauses.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Reading](../reading.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Reading](../reading.md) channel.
 
 ## Initiated by
 
@@ -28,4 +33,4 @@ Clear type, familiar layouts, cognates, and dictionaries unlock basic meaning. C
 
 ## Effect
 
-The scene inherits concrete surface items pulled from the page, alongside realistic risk of missing caveats, scope conditions, or ironic framing.
+A date emerges. A name resolves. The page gives up its plain particulars, though the clause limiting them or the irony surrounding them may still be unread.

@@ -2,17 +2,22 @@
 title: "Hearing: followed"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/hearing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/hearing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; hearing width; practical comprehension that tracks the main thread and concrete facts of clear everyday speech.
+At the followed width of hearing, a person can track the main thread and concrete facts of clear everyday speech.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Hearing](../hearing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Hearing](../hearing.md) channel.
 
 ## Initiated by
 
@@ -28,4 +33,4 @@ Direct eye contact, shared practical context, clear acoustics, and steady pacing
 
 ## Effect
 
-Later turns in the scene inherit reliable gist and explicit factual claims while leaving room for missed undertone, dry wit, or quiet mental exhaustion behind an outwardly calm response.
+The thread holds: the main point and the facts spoken plainly can travel into the next turn. A dry joke, an undertone, or the cost of following may remain out of sight.

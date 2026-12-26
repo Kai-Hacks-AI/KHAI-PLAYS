@@ -2,17 +2,22 @@
 title: "Writing: polished"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/writing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/writing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; writing width; Controlled, nuanced written production suited to formal, literary, or persuasive prose with revision.
+At the polished width of writing, a person can shape controlled, nuanced formal, literary or persuasive prose with revision.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Writing](../writing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Writing](../writing.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a writer crafts coherent arguments, deliberate rhythm, calibrated
 
 ## Direction
 
-Voice stays controlled across paragraphs, syntax bends to emphasis, and register fits audience and occasion. Only dense archaic idioms, hyper-local puns, or extreme time pressure demand extra checking.
+Across paragraphs a chosen voice is sustained; syntax takes the weight of emphasis, and the finish is shaped for its reader and occasion. Only dense archaic idioms, hyper-local puns, or extreme time pressure demand extra checking.
 
 ## Lever
 

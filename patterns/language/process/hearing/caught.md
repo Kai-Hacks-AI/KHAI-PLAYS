@@ -2,17 +2,22 @@
 title: "Hearing: caught"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/hearing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/hearing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; hearing width; Keen auditory comprehension capturing nuance, register shifts, hedging, and implied tone in real time.
+At the caught width of hearing, a person can grasp nuance, changes of register, hedging and implied tone as speech unfolds.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Hearing](../hearing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Hearing](../hearing.md) channel.
 
 ## Initiated by
 
@@ -28,4 +33,4 @@ Familiarity with speakers and genres sharpens perception further. Extreme fatigu
 
 ## Effect
 
-The scene inherits rich, accurate uptake of both text and delivery—without automatically guaranteeing matching expressive range when the listener speaks back.
+The listener catches not only the words but the weight laid upon them, the change in tone, the implication between them; the reply need not have the same range.

@@ -2,17 +2,22 @@
 title: "Reading: mother-tongue"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/reading.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/reading.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; reading width; Owner-defined KHAI adaptation: fully at home in written comprehension for this channel.
+In KHAI's definition of the mother-tongue width, a person is fully at home in understanding written language in this Tongue.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Reading](../reading.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Reading](../reading.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a scene demands reading continuous or nuanced written text in thi
 
 ## Direction
 
-Syntax, rhythm, register, quiet omission, and playful wordplay register immediately as lived reading rather than decoded text.
+A sentence opens easily into its rhythm and register; wordplay and even a quiet omission can be understood in the act of reading, without a separate labour of deciphering.
 
 ## Lever
 

@@ -2,17 +2,22 @@
 title: "Writing: drafted"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/writing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/writing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; writing width; Working written production that conveys original content plainly, benefiting from revision or editing.
+At the drafted width of writing, a person can put original content into plain written language, often with the benefit of revision or editing.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Writing](../writing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Writing](../writing.md) channel.
 
 ## Initiated by
 
@@ -28,4 +33,4 @@ Quiet revision, spellchecks, reference texts, and a second reader sharpen drafts
 
 ## Effect
 
-Recipients inherit legible original intent rather than finished literary voice. A revised published piece never proves the first draft flowed unaided.
+The draft bears its writer's own meaning, legible even where the phrasing has not found its final cadence. A revised published piece never proves the first draft flowed unaided.

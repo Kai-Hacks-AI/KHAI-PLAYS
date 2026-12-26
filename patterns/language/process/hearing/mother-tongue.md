@@ -2,17 +2,22 @@
 title: "Hearing: mother-tongue"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/hearing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/hearing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; hearing width; Owner-defined KHAI adaptation: fully at home in auditory comprehension for this channel.
+In KHAI's definition of the mother-tongue width, a person is fully at home in understanding spoken language in this Tongue.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Hearing](../hearing.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Hearing](../hearing.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a scene demands following live speech in this Tongue—fast inter
 
 ## Direction
 
-Rapid conversation, half-finished sentences, local cadence, dry understatement, and simultaneous emotional cues register automatically without effortful decoding.
+Conversation moves; a sentence trails away, a local cadence changes, understatement carries its own weight. The listener takes in these cues together without having to assemble them word by word.
 
 ## Lever
 

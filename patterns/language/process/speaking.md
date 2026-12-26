@@ -2,17 +2,22 @@
 title: Speaking
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/language.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/language.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; channel; Spoken production in a given Tongue under real-time conversational or performance pressure.
+Speaking is the channel through which a person produces utterances in a given Tongue under the immediate demands of conversation or performance.
 
 ## Owner
 
-KHAI PLAYS owns this channel definition, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It depends on the shared root Process below:
-
-- Uses (required) [Language](language.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. It belongs to the [shared account of linguistic ability](language.md).
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a Persona produces audible speech in a scene—improvised reply, 
 
 ## Direction
 
-Spoken production ranges across four distinct widths named here for orientation only: `borrowed`, `carried`, `worn`, and `mother-tongue`. Real-time speaking requires simultaneous planning, phrasing, articulation, and monitoring, so it often diverges sharply from reading or writing in the same Tongue.
+The Pattern describes these widths as `borrowed`, `carried`, `worn`, and `mother-tongue`. Real-time speaking requires simultaneous planning, phrasing, articulation, and monitoring, so it often diverges sharply from reading or writing in the same Tongue.
 
 ## Lever
 
@@ -28,4 +33,4 @@ Rehearsal, familiar topics, sympathetic turn-taking, and low stakes steady phras
 
 ## Effect
 
-Listeners receive only what reaches the air: rehearsed phrases, workable paraphrases, nuanced idioms, or sudden silences. A spoken lapse never licenses inferences about the speaker's private thinking or reading depth.
+The air carries only what leaves the mouth: a rehearsed phrase, a way around a missing word, an idiom finely turned, or silence where a reply might have been. A spoken lapse never licenses inferences about the speaker's private thinking or reading depth.

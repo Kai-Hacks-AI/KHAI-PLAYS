@@ -2,17 +2,22 @@
 title: "Speaking: mother-tongue"
 type: process
 language: en
+owner: patterns/language/play.md
+kind: patterns/language/process/speaking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/speaking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; speaking width; Owner-defined KHAI adaptation: fully at home in spoken production for this channel.
+In KHAI's definition of the mother-tongue width, a person is fully at home in speaking this Tongue.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Speaking](../speaking.md)
+KHAI PLAYS owns this description, reworked from its earlier Language Engine. This width belongs to the [Speaking](../speaking.md) channel.
 
 ## Initiated by
 
@@ -20,7 +25,7 @@ Activated when a scene demands spontaneous spoken turns in this Tongue—rapid e
 
 ## Direction
 
-Cadence, idiom, hedging, abrupt interruption, and tonal shifts flow without conscious translation or safety-first simplification. The speaker chooses plainness or complexity for dramatic reason rather than forced limit.
+A sentence can turn on a qualification, change its cadence, break off or take up an idiom without first passing through translation or retreating to safer words. The speaker chooses plainness or complexity for dramatic reason rather than forced limit.
 
 ## Lever
 
