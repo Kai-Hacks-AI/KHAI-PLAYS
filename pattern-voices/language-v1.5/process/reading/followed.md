@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-One fact leads to another; a reason follows, and the next line tells what to do. The thread of ordinary written prose in this Tongue can be held.
+One fact leads to another; a reason follows, and the next line gives a condition or tells what to do. The thread of ordinary written prose in this Tongue can be held.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Reading](../reading.md).
+Here one can [go along with the text](../reading.md) and turn back to an earlier line when the thread slips, while a quiet hint in the wording may still go unnoticed. What has been followed is there to use, or to leave alone.
 
 ## Initiated by
 

@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-The Tongue sits well through many kinds of company. Only now and then does one feel for the fit.
+The Tongue sits well through many kinds of company. The argument, the story, a finer turn of phrase can go along together. Only now and then is there a little checking of the fit.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Speaking](../speaking.md).
+In [the talk of the moment](../speaking.md) there is room to turn and move. The fit is accustomed; once in a while a hand goes to the button. The coat is there to be worn or left alone.
 
 ## Initiated by
 

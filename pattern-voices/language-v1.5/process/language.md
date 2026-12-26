@@ -8,11 +8,11 @@ owner: patterns/language/play.md
 
 ## Taxonomy
 
-One person, one Tongue, and five different reaches: what can be spoken, written, heard, read and thought in it need not lie level.
+A word can go farther on the page than on the lips; a sound can come in that cannot be sent back. Lay five reaches side by side in the same Tongue: spoken, written, heard, read, and what might be put inwardly into words. They need not be of one length.
 
 ## Owner
 
-KHAI PLAYS owns this account. Much that looks like it lies elsewhere and stays there: the Tongue itself, the customs of a culture, the language a document is written in, the language an audience hears, the language of a Publication.
+The reaches are held in the ability that is brought to an exchange, or in the particular words that bear its trace. What one reach can give does not decide the others. Lay the Tongue itself, the customs of the people, the language of a document, an audience or a Publication beside them, not on top of them.
 
 ## Initiated by
 
@@ -20,7 +20,7 @@ The scene asks for something. Say it. Take it in. Put it to yourself in words. B
 
 ## Direction
 
-Lay them out: `speaking`, `writing`, `hearing`, `reading`, `thinking`. Set a width beside each, and let none lend its width to the next. The widths may differ in the same person and the same Tongue. One person may also be at home in several Tongues. That is all `mother-tongue` means here: fully at home in this channel. The Owner has given the word this use, and it doesn't ask which language came first, or about ancestry, nationality or accent.
+Lay them out: `speaking`, `writing`, `hearing`, `reading`, `thinking`. Set a width beside each, and let none lend its width to the next. The widths may differ in the same person and the same Tongue. One person may also be at home in several Tongues. That is all `mother-tongue` means here: fully at home in this channel. The word doesn't ask which language came first, or about ancestry, nationality or accent.
 
 Three more things like to slide together, so keep a hand between them: what somebody can do, which language leads in which part of a life, and how easy it feels. Years of using a language at work prove nothing about using it at a bedside.
 
@@ -36,4 +36,4 @@ An author may let a person's language give way altogether under pressure. That i
 
 The scene gets what its channels let through. A fragment. A nuance that survived. A correction that comes after the door has closed. A phrase that cost nothing, or an effort that nobody saw.
 
-A channel that wasn't played keeps an empty place beside it. Nothing here says where somebody belongs. And once the gap lies open, what to do with it is the Persona's affair.
+A channel that wasn't played keeps an empty place beside it. Nothing here says where somebody belongs. And once the gap lies open, what to do with it is not decided here.

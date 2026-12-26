@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-The words are at hand when there is something to write. KHAI calls this being fully at home in the written Tongue.
+The words are at hand when there is something to write. Fully at home in the written Tongue, a plain first phrase or a much more elaborate turn can be made without having to fetch the language first.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Writing](../writing.md).
+[The words left for another to read](../writing.md) can have this ease from their first shape to their last. The small note or long account may bear it; the pen's freedom makes no promise about the voice or ear.
 
 ## Initiated by
 

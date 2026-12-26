@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-A name. A date. A short clause whose words can be put together. These are the particulars that deciphering can bring out of a written Tongue.
+A name. A date. A short clause whose words can be put together. Here and there, written particulars in this Tongue emerge. Between them there are gaps.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Reading](../reading.md).
+[The page stays open](../reading.md). What has been made out can be kept; what has not need not be guessed.
 
 ## Initiated by
 

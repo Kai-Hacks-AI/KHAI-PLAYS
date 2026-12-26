@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-Somebody is speaking. Hearing is what a person gets of it, in this Tongue, while it goes by, whether the voice is in the room or on a recording.
+Sound comes and goes. A voice in the room or in a recording carries words in this Tongue. What comes through while it goes by is a different matter from what might be said back.
 
 ## Owner
 
-KHAI PLAYS owns this part of the [shared account of linguistic ability](language.md).
+This [reach in words](language.md) lies in the capacity to take in the passing voice, or in the portion of a sounding exchange that is actually taken in. What is done with it remains open.
 
 ## Initiated by
 

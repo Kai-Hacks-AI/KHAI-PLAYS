@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-The words come whole, as they were learnt or just supplied by somebody else. A greeting, a thanks, a request already formed: these can be said.
+The words come whole, as learnt or just supplied. A greeting. A thanks. A request already formed. These can be said.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Speaking](../speaking.md).
+[The turn aloud](../speaking.md). Here are some words to fill it, learnt or supplied. Where the words given end, the new sentence may not come.
 
 ## Initiated by
 

@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-She said she would *try*. The word comes through, and perhaps the hesitation with which it was put there.
+She said she would *try*. The word comes through, and perhaps the hesitation with which it was put there. The change of tone has not gone unnoticed.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Hearing](../hearing.md).
+[What comes to the ear](../hearing.md) can include that small turn in the voice. The words are heard; the hint is available, not an answer already chosen.
 
 ## Initiated by
 

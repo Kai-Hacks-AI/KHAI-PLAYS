@@ -18,7 +18,7 @@ Sound, and more sound, and in the middle of it a name. A few known words. A shor
 
 ## Owner
 
-KHAI PLAYS owns this width of [Hearing](../hearing.md).
+A name. A piece here, a piece there, from [what goes past](../hearing.md). What is caught can be carried away; the rest does not come with it.
 
 ## Initiated by
 

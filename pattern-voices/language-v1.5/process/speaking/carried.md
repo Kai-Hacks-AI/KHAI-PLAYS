@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-What has to be said gets said, in plain sentences of the speaker's own. Where the right word is missing, the explanation goes round it and may come out on the other side.
+What has to be said can be brought in plain original sentences. Where the right word goes missing, an explanation goes round it and may come out on the other side.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Speaking](../speaking.md).
+What matters can be [brought there in words](../speaking.md), even if the fine wrapping cannot always be carried along. The meaning may get there; what is to be done with it is still open.
 
 ## Initiated by
 

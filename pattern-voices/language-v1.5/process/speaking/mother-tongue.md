@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-You talk, and you don't notice that there is a language in it. That is all KHAI means by the mother-tongue width: fully at home in speaking this Tongue.
+Fully at home in speaking this Tongue, the words are ready for a plain answer or a turn nobody planned. The language need not draw attention to itself.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Speaking](../speaking.md).
+[What can be said aloud](../speaking.md) is there to be used, or not used. Ease may be borne by a few words or a long turn; neither the pen nor the ear borrows it merely by being there.
 
 ## Initiated by
 
@@ -34,4 +34,4 @@ Mind you, one can be dog-tired at home as well. Grief gets in, and nerves in fro
 
 ## Effect
 
-The whole range is there, and it needn't be used. It promises no perfect grammar and no pure accent. What gets said with it, and whether anything gets said at all, is up to the Persona and to what hangs on it.
+The whole range is there, and it needn't be used. It promises no perfect grammar and no pure accent. What gets said with it, and whether anything gets said at all, depends on who has the word and on what hangs on it.

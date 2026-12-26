@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-There is talk in the house, and one understands it the way one knows the stairs in the dark. KHAI calls this the mother-tongue width: fully at home in hearing this Tongue.
+The meaning of familiar or changing talk is simply there, the way the stairs are known in the dark. Fully at home with the sound of this Tongue, the words and their turns can come through together.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Hearing](../hearing.md).
+In [what comes in at the ear](../hearing.md) there is room for the casual aside, the unfinished sentence and the joke, without having to assemble the words first. That ease can be present without a word back; the other reaches have doors of their own.
 
 ## Initiated by
 

@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-An inward reply may begin almost before it has taken shape in words. In KHAI's speculative mother-tongue width, the words of that private beat are fully at home in the Tongue.
+Only in an expressly authored private beat: an inward reply may begin almost before it has taken shape in words. Those words are fully at home in this Tongue; thought need not have words at all.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Thinking](../thinking.md).
+[What might be put inwardly into words](../thinking.md) can come directly and stay private. If expressly given, the private moment may bear this ease; nothing on a page or in a voice establishes it from outside.
 
 ## Initiated by
 

@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-Speaking is making words aloud in a Tongue while somebody is already waiting for them.
+A word leaves the mouth in this Tongue, and the next one has to follow. The spoken turn cannot wait like a line on a page.
 
 ## Owner
 
-KHAI PLAYS owns this part of the [shared account of linguistic ability](language.md).
+This [reach in words](language.md) is available in the voice or borne by the particular turn made aloud. There is the breath, the word, if it comes; no answer is owed merely because it can be given.
 
 ## Initiated by
 

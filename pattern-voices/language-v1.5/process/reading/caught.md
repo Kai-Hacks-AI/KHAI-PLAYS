@@ -18,7 +18,7 @@ The sentence makes its claim, but that is not all it does. The word that was not
 
 ## Owner
 
-KHAI PLAYS owns this width of [Reading](../reading.md).
+[What is taken from a page](../reading.md) can include a meaning the wording leaves just below its surface, without requiring the same sort of sentence to be composed in return.
 
 ## Initiated by
 

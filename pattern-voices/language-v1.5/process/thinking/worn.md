@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-A phrase that was once unfamiliar can now come inwardly with an ease grown through use. Here this is a speculative KHAI width, nothing an observer can measure.
+Only in an expressly authored private moment: a phrase once unfamiliar can now come inwardly with an ease grown through use. At times it may still have to be sought. Nothing here is observable by someone else.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Thinking](../thinking.md).
+[Among the words that may remain inward](../thinking.md), those made familiar by use may return to a memory or subject; others and wordless thought remain possible. A private beat may bear that turn only if the author expressly gives it.
 
 ## Initiated by
 

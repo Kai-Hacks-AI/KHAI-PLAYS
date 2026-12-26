@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-A model supplies the words for a name, a label or a short familiar formula. The writer can set them down in this Tongue.
+A model supplies the words for a name, a label or a short familiar formula. Look, transfer, check. The next original line in this Tongue is not yet secure.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Writing](../writing.md).
+[Words can be left on the page](../writing.md). They may be quite right, although the wording of a new paragraph is still out of reach without the example.
 
 ## Initiated by
 

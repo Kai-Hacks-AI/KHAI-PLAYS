@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-The words do not have to be unlocked before they can be read. In KHAI's mother-tongue width, the reader is fully at home with written language in this Tongue.
+The words do not have to be unlocked before they can be read. Fully at home in written language in this Tongue, there is room for the matter of the sentence, its rhythm and a quiet aside.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Reading](../reading.md).
+[The page can yield its meaning](../reading.md) without a separate labour to find the words. That ease can be available in reading or present in an encounter with a text; no equally ready voice or pen comes with it.
 
 ## Initiated by
 

@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-The writer has something of their own to say, and can put it into straightforward written words. The draft may still need another reading or another hand.
+Something original is put into straightforward written words. The meaning stands. The draft may still need another reading or another hand.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Writing](../writing.md).
+What [this page can carry](../writing.md) is an original connected account. The finer phrasing may wait without losing that account; another hand's later work does not become part of the original draft.
 
 ## Initiated by
 

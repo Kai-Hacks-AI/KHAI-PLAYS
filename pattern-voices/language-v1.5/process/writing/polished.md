@@ -18,7 +18,7 @@ A sentence can be shaped not only to convey its meaning but to give that meaning
 
 ## Owner
 
-KHAI PLAYS owns this width of [Writing](../writing.md).
+In [the time a page allows](../writing.md), a qualification can survive revision, an emphasis move or a cadence settle without a second hand supplying the wording. The page may bear that craft; the available unaided reach does not follow from a finished page alone.
 
 ## Initiated by
 

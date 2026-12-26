@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-Somebody tells how it was, clearly and at an ordinary pace. Who it was, what they did, when it happened: these come along in order.
+A plain account passes at an ordinary pace. Who it was, what happened, when and the reason why: these come along in order.
 
 ## Owner
 
-KHAI PLAYS owns this width of [Hearing](../hearing.md).
+On [the road the voice takes](../hearing.md), the main thread can be followed, step after step. The small turn at the last corner may have gone by unseen.
 
 ## Initiated by
 

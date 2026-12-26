@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-Between the thought and the reader there is a page. Writing gives a person time to shape words in a Tongue, to put them down and to change them before another reads them.
+Between what is to be said and its reader there is a page. Words in a Tongue can be set down, shaped and changed before another receives them.
 
 ## Owner
 
-KHAI PLAYS owns this part of the [shared account of linguistic ability](language.md).
+Among [the different reaches of words](language.md), the words left on a page have time to be weighed and made anew. A page may bear the result of that effort and of another hand's help; the reach available for unaided work is not thereby settled.
 
 ## Initiated by
 

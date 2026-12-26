@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-A page lies still while its reader moves through it. Reading is the understanding of written language in a Tongue, in print, manuscript or another written form.
+A written line lies still. Its words in this Tongue await understanding, in print, manuscript or another written form; they can be approached, passed and returned to.
 
 ## Owner
 
-KHAI PLAYS owns this part of the [shared account of linguistic ability](language.md).
+Among [the different ways meaning comes and goes](language.md), a written word permits a return where understanding stopped. That return, whether possible or actually carried out in the encounter with the page, need not give the meaning a spoken voice.
 
 ## Initiated by
 

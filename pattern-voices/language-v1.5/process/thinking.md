@@ -14,11 +14,11 @@ uses:
 
 ## Taxonomy
 
-Sometimes a thought has words; much thought does not. Thinking concerns the inward verbal experience in a Tongue, in two speculative dramatic widths.
+Sometimes a thought has words; much thought does not. In a private moment expressly opened by its author, inward words in a Tongue may be imagined in two different reaches.
 
 ## Owner
 
-KHAI PLAYS owns this part of the [shared account of linguistic ability](language.md).
+One of [the possible reaches of words](language.md) is inward and stays where it is. Only an expressly authored private beat can bear it; neither a spoken sentence nor a written object by itself gives access to it.
 
 ## Initiated by
 
