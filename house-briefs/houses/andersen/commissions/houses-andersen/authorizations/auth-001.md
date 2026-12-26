@@ -1,5 +1,5 @@
 ---
-title: "Authorization of the writing and reading sessions for the Andersen House"
+title: "Authorization of the session that writes Hans Christian Andersen"
 language: en
 type: run-authorization
 id: auth-001
@@ -13,7 +13,11 @@ definition_pin:
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
-  harness_commit: 58bc2e8c186b7fb3278eb8a53c31647f5045109a
+  harness_commit: null
+start:
+  way: "by hand, with the checklist chosen in #469"
+  checklist: "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100653800"
+  receipt: manual-receipt.json
 sessions:
   - id: W1
     role: writing
@@ -24,7 +28,7 @@ sessions:
     minutes: 120
     inputs:
       - path: houses/andersen/commissions/houses-andersen/author-brief-andersen.md
-        sha256: 0069fcc77efb1f695dd1e505c31407eb1ddb5a5793bc13841acaa70e001650d6
+        sha256: 5b3be0ab45482acbdf3581d020e11e634909331604caf308fb21cc25ce8361e7
       - path: patterns/tongues/position/de.md
         sha256: null
       - path: patterns/tongues/position/da.md
@@ -57,45 +61,31 @@ sessions:
         sha256: null
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: null
-  - id: R1
-    role: reading
-    model: claude-sonnet-5-6
-    effort: medium
-    program: "Claude Code 2.1.351"
-    tools: []
-    minutes: 30
-    binds_to: W1
-    inputs: []
-  - id: R2
-    role: reading
-    model: gpt-6.2-astra
-    effort: medium
-    program: "Codex CLI 0.179.0"
-    tools: []
-    minutes: 30
-    binds_to: W1
-    inputs: []
+      - path: every file under playmaking/opera/skills/khai-playwright/references/
+        sha256: null
 reserve:
   writing: 1
-  reading: 1
-ceiling: 5
+ceiling: 2
 stop_rules:
-  - "The planned number of sessions is reached."
-  - "A reader misses a planted error: no repeat, and nothing found counts as unknown."
-  - "The file fails a question and no source supports a correction by hand: ask the Owner, no new writing session."
-  - "Wrong model, tool list or program version, a tool call in a reading, a file read outside the folder, or use of the network: stop at once."
+  - "The session has ended."
+  - "Wrong model, tool list or program version, a file read outside the folder, or use of the network: stop at once."
   - "A weak text is never a reason to run again."
+  - "The time is used up, or the output of the checks would have to go back a fourth time."
 cost_ceiling: null
 ---
 
-# Authorization of the writing and reading sessions for the Andersen House
+# Authorization of the session that writes Hans Christian Andersen
 
-This authorization covers three sessions. One writes the Persona and two read it. Two more are held back for technical failures, one for writing and one for reading. A failure must be written down before anyone reads the output, and the failed session is kept.
+This authorization covers one session, which writes the Persona of Hans Christian Andersen for the Andersen House. One more is held back for a technical failure. A failure must be written down before anyone reads the output, and the failed session is kept.
 
-The Impresario operates the sessions on one machine. Every session is new and starts in an empty folder outside any repository, without web, connectors, memory or sub-agents. The second reading looks at the language only. The hash of each finished file is written into the results before its reading starts.
+The Impresario operates the session on one machine. It is new and starts in an empty folder outside any repository, without web, connectors, memory or sub-agents. It may get the output of the format checks back up to three times in the same conversation. The checklist of #469 says how it is started, and its receipt has to pass before anyone uses the text.
 
-If one of the programs or models can't be had, the sessions wait and the Owner is asked. No other model steps in. If a brief or any other fixed input changes, this authorization no longer holds and a new one is needed.
+**How the text is written is the author's and the House's choice.** Language of the time or of today, plain or rich: none of it is a reason to stop a session, to hand a text back or to run again. The program that checks the format gives its output back unchanged, and nobody adds a word about style.
 
-It does not cover a second version of a Persona, a new test of the readers, a Play, a Performance or a Publication.
+The Skill is given as `SKILL.md` and its folder `references/`, with one hash for each file, and without its tests and evaluations.
+
+If the program or the model can't be had, the session waits and the Owner is asked. No other model steps in. If the brief or any other fixed input changes, this authorization no longer holds and a new one is needed.
+
+It does not cover a second version, a reading, a Play, a Performance or a Publication.
 
 Not a content approval.
