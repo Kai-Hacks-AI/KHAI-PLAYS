@@ -10,7 +10,7 @@ Tonefald, nøgternt, sagligt, afdæmpet.
 
 ## Owner
 
-Denne tone hører til afprøvningen af fortællemåden og bruges kun der.
+Denne tone er frit opfundet og hører ikke til noget bestemt stykke.
 
 ## Tenor
 

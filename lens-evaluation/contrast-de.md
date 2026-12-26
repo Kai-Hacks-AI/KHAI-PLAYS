@@ -10,7 +10,7 @@ Tonfall, behaglich, ausführlich, beruhigend.
 
 ## Owner
 
-Dieser Ton gehört zur Prüfung der Erzählweise und wird nur dort verwendet.
+Dieser Ton ist frei erfunden und gehört zu keinem bestimmten Stück.
 
 ## Tenor
 

@@ -1,0 +1,24 @@
+Here are four texts, P, Q, R and S. Where […] stands, a passage is left out. Read all four completely. Then answer for each text and for each of the ten things below whether the text does it: yes, no or unclear.
+
+a  The narrator turns to the listener or comments, as if speaking.
+b  The view moves from large to small, or from far to near, within two sentences.
+c  A turning point is carried by a deed or an object, and the teller does not explain the feeling behind it.
+d  An ordinary object of the scene becomes the centre for at least two sentences.
+e  A line works for a child and also carries something that only an adult hears.
+f  The opening takes someone out of the ordinary state of things in one or two sentences, without explaining it.
+g  The teller presents the scene as something that was told or chosen before.
+h  The same kind of attempt comes at least twice, and the second one costs or risks more. Quote both.
+i  The teller closes the scene with a sentence of the teller's own, which no character says.
+j  For a moment the scene is seen by someone or something outside it.
+
+These never count by themselves: "Es war einmal", "Der var engang", the number three, a moral, diminutives.
+
+"Yes" needs a quote, word for word and of at most 40 words. If you are not sure, write "unclear". Unclear is not a yes. Many texts show only a few of these, and some show none.
+
+Don't guess who wrote a text or how it was made. Don't judge its quality, and don't comment on language errors.
+
+If you recognize a text, say so at the end. It doesn't change the task.
+
+The texts:
+
+{{texts}}

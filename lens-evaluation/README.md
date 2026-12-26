@@ -120,3 +120,16 @@ A text of up to 1,200 words is given whole. From a longer one the reader gets th
 - One run per condition. A difference of one mechanism can be chance. Say "in this test", never "the lens works".
 - #370 does not test judgment of style.
 - `findings.md` is cast once, at the end of each lens's evaluation.
+
+## 8. Messages and readings
+
+`messages/` holds the two fixed messages for the runs: `run-0.txt` for the lens alone, and `run-scene.txt` for runs 1 to 6. `readings/` holds the packets for the reader. The operator fills in what stands in double braces and changes nothing else.
+
+| File | For | Filled in |
+|---|---|---|
+| `reader-check.txt` | the two checks of the reader | four texts, shuffled |
+| `moves.txt` | the moves, twice for each run from 1 on | one scene |
+| `facts.txt`, `facts-run-0.txt` | facts, freedom and borrowing | one scene, its situation, and `excluded-tales.txt` |
+| `tones.txt` | which tone belongs to which scene | the scenes of runs 2 and 3, and both `Tenor` paragraphs, shuffled |
+
+The moves of both lenses stand in one list, in an order that was drawn once. `KEY.tsv` says which move a letter stands for, and only the operator sees it. If the table in section 3 changes before the first check, the list and the key change with it.
