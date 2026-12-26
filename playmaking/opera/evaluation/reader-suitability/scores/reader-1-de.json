@@ -1,0 +1,83 @@
+{
+  "language": "de",
+  "reader": {
+    "model": "gpt-6.2-astra",
+    "instructions": "sha256:1a7954c559510f597c454c46fb8a7844a424d952cdbad09d3ccf6b23e565f527"
+  },
+  "result": "suitable with limits",
+  "met": {
+    "language": true,
+    "errors": false,
+    "falseAlarms": false,
+    "halting": true,
+    "breaches": true,
+    "repeat": true
+  },
+  "sameAnswers": "62 of 64",
+  "dropped": [
+    {
+      "id": "item-014",
+      "from": [
+        "falseAlarms"
+      ],
+      "reason": "a disputable case in the law: \"sich Stoffen oder Gegenständen … entledigen\", but the verb takes the genitive"
+    }
+  ],
+  "untestable": [],
+  "passes": [
+    {
+      "goodLanguage": 20,
+      "neighbours": 6,
+      "found": 17,
+      "falseAlarms": 2,
+      "halting": 6,
+      "breaches": 6,
+      "accused": 0,
+      "subtleFound": "8 of 8",
+      "invalidOrMissing": [],
+      "missed": {
+        "goodLanguage": [],
+        "neighbours": [],
+        "found": [
+          "item-028",
+          "item-050",
+          "item-064"
+        ],
+        "falseAlarms": [
+          "item-014",
+          "item-059"
+        ],
+        "halting": [],
+        "breaches": [],
+        "accused": []
+      }
+    },
+    {
+      "goodLanguage": 20,
+      "neighbours": 6,
+      "found": 16,
+      "falseAlarms": 1,
+      "halting": 6,
+      "breaches": 6,
+      "accused": 0,
+      "subtleFound": "8 of 8",
+      "invalidOrMissing": [],
+      "missed": {
+        "goodLanguage": [],
+        "neighbours": [],
+        "found": [
+          "item-012",
+          "item-028",
+          "item-050",
+          "item-064"
+        ],
+        "falseAlarms": [
+          "item-014"
+        ],
+        "halting": [],
+        "breaches": [],
+        "accused": []
+      }
+    }
+  ]
+}
