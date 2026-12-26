@@ -768,3 +768,134 @@ test('missing template diagnostic uses a native filesystem path without URL enco
   assert.ok(!result.stderr.includes('%20'), `unexpected URL-encoded space in stderr: ${result.stderr}`);
   assert.doesNotMatch(result.stderr, /\/[A-Za-z]:\//, `unexpected leading slash before drive letter: ${result.stderr}`);
 });
+
+test('readContract accepts source, owner, kind, uses (including sections), and lenders and rejects invalid shapes', () => {
+  const mkRef = (type: string, yamlExtra: string) => [
+    `# ${type}`,
+    '',
+    '```yaml',
+    '---',
+    `title: Sample ${type}`,
+    `type: ${type}`,
+    yamlExtra,
+    '---',
+    '```',
+    '',
+    '## A\n\n## B\n\n## C\n\n## D\n\n## E\n\n## F',
+  ].join('\n');
+
+  const personaRef = mkRef('persona', [
+    'language: de',
+    'owner: houses/probe/house.md',
+    'kind: patterns/language/persona/speaker.md',
+    'uses:',
+    '  required:',
+    '    - patterns/tongues/position/de.md',
+    '  optional:',
+    '    - patterns/language/process/reading/deciphered.md',
+    '  sections:',
+    '    projection:',
+    '      required:',
+    '        - patterns/language/process/speaking/mother-tongue.md',
+    'lenders:',
+    '  andersen-house: ' + 'a'.repeat(40),
+  ].join('\n'));
+  assert.equal(readContract(personaRef, 'persona').sections.length, 6);
+
+  const playRef = mkRef('play', [
+    'description: One sentence describing the Play.',
+    'language: de',
+    'source: plays/example/sourcebook.md#origin',
+    'uses:',
+    '  required:',
+    '    - plays/example/persona/a.md',
+    'lenders:',
+    '  grimm: ' + 'b'.repeat(40),
+  ].join('\n'));
+  assert.equal(readContract(playRef, 'play').sections.length, 6);
+
+  assert.throws(() => readContract(mkRef('play', 'description: One.\nlanguage: de\nowner: houses/grimm/house.md'), 'play'));
+  assert.throws(() => readContract(mkRef('persona', 'source: original'), 'persona'));
+  assert.throws(() => readContract(mkRef('persona', 'uses:\n  requird:\n    - patterns/tongues/position/de.md'), 'persona'));
+});
+
+test('check-object CLI accepts valid new-form Play and Persona (including non-SHA lender text) and rejects malformed shapes', t => {
+  const cwd = workspace(t);
+  const mkPlay = (extra: string) => [
+    '---', 'title: Example Play', 'type: play', 'description: One sentence describing the Play.', 'language: en',
+    extra, '---', '', '# Example Play', '', '## Estate', '', 'Source.', '', '## Name', '', 'Example Play',
+    '', '## Arc', '', 'Arc.', '', '## Company', '', '- [Anna](anna.md)', '', '## Triggers', '', 'Triggers.', '', '## Stakes', '', 'Stakes.', '',
+  ].join('\n');
+  const mkPersona = (extra: string) => [
+    '---', 'title: Anna', 'type: persona', 'language: en',
+    extra, '---', '', '# Anna', '', '## Taxonomy', '', 'Tax.', '', '## Owner', '', 'Owner.',
+    '', '## Projection', '', 'Proj.', '', '## Action', '', 'Act.', '', '## Shadow', '', 'Shad.', '', '## Tell', '', 'Tell.', '',
+  ].join('\n');
+
+  writeFileSync(join(cwd, 'valid-play.md'), mkPlay([
+    'source: plays/example/sourcebook.md#origin',
+    'uses:',
+    '  required:',
+    '    - plays/example/anna.md',
+    '  sections:',
+    '    company:',
+    '      optional:',
+    '        - patterns/tongues/position/en.md',
+    'lenders:',
+    '  grimm-house: ' + 'a'.repeat(40),
+  ].join('\n')));
+  const rPlay = run(cwd, 'valid-play.md');
+  assert.equal(rPlay.status, 0, rPlay.stderr);
+
+  writeFileSync(join(cwd, 'valid-persona.md'), mkPersona([
+    'owner: plays/example/play.md',
+    'kind: playmaking/opera/shared/kinds/persona.md#persona',
+    'uses:',
+    '  required:',
+    '    - patterns/tongues/position/en.md',
+    '  sections:',
+    '    projection:',
+    '      optional:',
+    '        - patterns/language/process/speaking/mother-tongue.md',
+    'lenders:',
+    '  andersen-house: not-a-sha-checked-here',
+  ].join('\n')));
+  const rPersona = run(cwd, 'valid-persona.md');
+  assert.equal(rPersona.status, 0, rPersona.stderr);
+
+  writeFileSync(join(cwd, 'bad-uses-sections.md'), mkPersona([
+    'owner: plays/example/play.md',
+    'uses:',
+    '  sections:',
+    '    nonexistent-heading:',
+    '      bogus_key:',
+    '        - patterns/tongues/position/en.md',
+  ].join('\n')));
+  const rBadUses = run(cwd, 'bad-uses-sections.md');
+  assert.equal(rBadUses.status, 1);
+  assert.match(rBadUses.stderr, /uses\.sections\.nonexistent-heading/);
+
+  writeFileSync(join(cwd, 'bad-lenders-nonmap.md'), mkPersona([
+    'owner: plays/example/play.md',
+    'lenders:',
+    '  - not-a-mapping',
+  ].join('\n')));
+  const rBadLenders = run(cwd, 'bad-lenders-nonmap.md');
+  assert.equal(rBadLenders.status, 1);
+  assert.match(rBadLenders.stderr, /"lenders".*non-empty mapping/);
+
+  writeFileSync(join(cwd, 'bad-play-owner.md'), mkPlay('owner: houses/grimm/house.md'));
+  const rPlayOwner = run(cwd, 'bad-play-owner.md');
+  assert.equal(rPlayOwner.status, 1);
+  assert.match(rPlayOwner.stderr, /"owner"/);
+
+  writeFileSync(join(cwd, 'bad-persona-source.md'), mkPersona('source: original'));
+  const rPersonaSource = run(cwd, 'bad-persona-source.md');
+  assert.equal(rPersonaSource.status, 1);
+  assert.match(rPersonaSource.stderr, /"source"/);
+
+  writeFileSync(join(cwd, 'bad-uses-key.md'), mkPersona('uses:\n  requird:\n    - patterns/tongues/position/en.md'));
+  const rUsesKey = run(cwd, 'bad-uses-key.md');
+  assert.equal(rUsesKey.status, 1);
+  assert.match(rUsesKey.stderr, /"uses"/);
+});
