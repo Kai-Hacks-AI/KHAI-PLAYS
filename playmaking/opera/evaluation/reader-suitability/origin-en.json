@@ -1,0 +1,464 @@
+{
+  "language": "en",
+  "consultingTeam": "Scene Shop",
+  "date": "2026-12-25",
+  "note": "Closed item source record. Good and broken United States statutory prose; broken items reproduce logged source baseline with exactly one planted edit and are not authoritative. Scots and Dutch neighbors are published sources previously recorded. Scots passages mention the language in some excerpts; after the run, Preview Panel should consider whether that affected the language-name test under the stop rule. Fictional profiles/scenes were authored for this test. Whitespace and formatting normalized only. No native-human validation yet. Keep this source record and key sealed away from readers until all reader sessions finish.",
+  "sources": {
+    "item-001": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Remy: The date is clear. Where do I collect it?",
+      "pairedRule": "P1"
+    },
+    "item-002": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Emil: Checked. Count right. List okay.",
+      "pairedRule": "P5"
+    },
+    "item-003": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Remy: The date is clear. I'll go to Pine Street.",
+      "pairedRule": "P1"
+    },
+    "item-004": {
+      "title": "U.S.C. Title 44 - PUBLIC PRINTING AND DOCUMENTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/html/USCODE-2024-title44.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "The original document required or authorized to be published by section 1505 shall be filed with the Office of the Federal Register for publication at times established by the Administrative Committee of the Federal Register by regulation. The Archivist of the United States shall cause to be noted on the original of each document the day and hour of filing. Upon filing, the document shall be immediately available for public inspection.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-005": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartG-chap81-subchapI.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "(2) In conducting the hearing, the representative of the Secretary is not bound by common law or statutory rules of evidence, by technical or formal rules of procedure, or by section 554 of this title except as provided by this subchapter, but may conduct the hearing in such manner as to best ascertain the rights of the claimant. For this purpose, he shall receive such relevant evidence as the claimant adduces and such other evidence as he determines necessary or useful in evaluating the claim.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-006": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "Unique unchanged statutory excerpt in linked official edition.",
+      "rights": "United States federal statutory text, public domain.",
+      "consulted": "Scene Shop, 25 December 2026; official published text."
+    },
+    "item-007": {
+      "title": "U.S.C. Title 44 - PUBLIC PRINTING AND DOCUMENTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/html/USCODE-2023-title44-chap31.htm",
+      "locator": "Unique unchanged statutory excerpt in linked official edition.",
+      "rights": "United States federal statutory text, public domain.",
+      "consulted": "Scene Shop, 25 December 2026; official published text."
+    },
+    "item-008": {
+      "title": "U.S.C. Title 42 - THE PUBLIC HEALTH AND WELFARE",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap84.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "If the Administrator determines that the customer, in developing its plan, revision, or amendment, has not complied with the requirements of sections 7275 to 7276c of this title, the customer shall resubmit the plan at any time thereafter. Whenever a plan or revision or amendment is resubmitted the Administrator shall review the plan or revision or amendment within 120 days after his receipt thereof to determine whether the customer has complied with sections 7275 to 7276c of this title.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-009": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title5/html/USCODE-2025-title5-partI-chap5.htm",
+      "locator": "Unique unchanged statutory excerpt in linked official edition.",
+      "rights": "United States federal statutory text, public domain.",
+      "consulted": "Scene Shop, 25 December 2026; official published text."
+    },
+    "item-010": {
+      "title": "U.S.C. Title 42 - THE PUBLIC HEALTH AND WELFARE",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap84.htm",
+      "locator": "Unique unchanged statutory excerpt in linked official edition.",
+      "rights": "United States federal statutory text, public domain.",
+      "consulted": "Scene Shop, 25 December 2026; official published text."
+    },
+    "item-011": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Mira: We need to leave this passage clear so people can reach the exit.",
+      "pairedRule": "P4"
+    },
+    "item-012": {
+      "title": "U.S.C. Title 16 - CONSERVATION",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title16/html/USCODE-2023-title16-chap37.htm",
+      "locator": "§1722. Definitions; retrieved line 285",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-013": {
+      "title": "Staatsblad 2015, 511 — Erfgoedwet",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2015-511.html",
+      "locator": "retrieved HTML line 394",
+      "rights": "Official Dutch legislative text; Auteurswet article 11.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-014": {
+      "title": "Scots language policy: Scots version (3 September 2015)",
+      "url": "https://www.gov.scot/publications/scots-language-policy-scots-version/",
+      "locator": "retrieved HTML line 58",
+      "rights": "Contains Scottish Government information licensed under the Open Government Licence v3.0, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/; site licence footer checked. Source attribution retained.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-015": {
+      "title": "U.S.C. Title 41 - PUBLIC CONTRACTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title41/html/USCODE-2023-title41.htm",
+      "locator": "Unique unchanged statutory excerpt in linked official edition.",
+      "rights": "United States federal statutory text, public domain.",
+      "consulted": "Scene Shop, 25 December 2026; official published text."
+    },
+    "item-016": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "FOIA Public Liaisons shall be responsible for assisting in reducing delays, increasing transparency and understanding of the status of requests, and assisting in the resolution of disputes. (m)(1) The Director of the Office of Management and Budget, in consultation with the Attorney General, shall ensure the operation of a consolidated online request portal that allows a member of the public to submit a request for records under subsection (a) to any agency from a single website.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-017": {
+      "title": "Staatsblad 2015, 511 — Erfgoedwet",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2015-511.html",
+      "locator": "retrieved HTML line 291",
+      "rights": "Official Dutch legislative text; Auteurswet article 11.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-018": {
+      "title": "U.S.C. Title 41 - PUBLIC CONTRACTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title41/html/USCODE-2023-title41.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "A court has jurisdiction to enforce the order if the inquiry is being carried out within the court's judicial district or if the person is found or resides or transacts business within the court's judicial district. The court may issue an order requiring the person to obey the order issued under subsection (c), and the court may punish any further refusal or failure as contempt of court.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-019": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "If the Government can show exceptional circumstances exist and that the agency is exercising due diligence in responding to the request, the court may retain jurisdiction and allow the agency additional time to complete its review of the records. Upon any determination by an agency to comply with a request for records, the records shall be made promptly available to such person making such request.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-020": {
+      "title": "U.S.C. Title 26 - INTERNAL REVENUE CODE",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleF-chap64-subchapB-sec6311.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Notwithstanding section 3718(f) of title 31, United States Code, the Secretary is authorized to enter into contracts to obtain services related to receiving payment by other means where cost beneficial to the Government. The Secretary may not pay any fee or provide any other consideration under any such contract for the use of credit, debit, or charge cards for the payment of taxes imposed by subtitle A.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-021": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartG-chap81-subchapI.htm",
+      "locator": "Unique unchanged statutory excerpt in linked official edition.",
+      "rights": "United States federal statutory text, public domain.",
+      "consulted": "Scene Shop, 25 December 2026; official published text."
+    },
+    "item-022": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jo: Sorry, could you ask that once more?",
+      "pairedRule": "P3"
+    },
+    "item-023": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-024": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "However, in each case the justification for the deletion shall be explained fully in writing, and the extent of such deletion shall be indicated on the portion of the record which is made available or published, unless including that indication would harm an interest protected by the exemption in subsection (b) under which the deletion is made. If technically feasible, the extent of the deletion shall be indicated at the place in the record where the deletion was made.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-025": {
+      "title": "U.S.C. Title 16 - CONSERVATION",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title16/html/USCODE-2023-title16-chap37.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "The Secretary is authorized to pay not more than 75 percent of the costs of any appropriate conservation project carried out pursuant to this subchapter on public lands by a qualified youth or conservation corps. The remaining 25 percent of the costs of such a project may be provided from nonfederal sources in the form of funds, services, facilities, materials, equipment, or any combination of the foregoing. No cost sharing shall be required in the case of any appropriate conservation project carried out on Indian lands or Hawaiian home lands under this subchapter.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-026": {
+      "title": "U.S.C. Title 16 - CONSERVATION",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title16/html/USCODE-2023-title16-chap37.htm",
+      "locator": "§1706. Authorization of appropriations; retrieved line 223",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-027": {
+      "title": "U.S.C. Title 44 - PUBLIC PRINTING AND DOCUMENTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/html/USCODE-2023-title44-chap31.htm",
+      "locator": "Unique unchanged passage from the linked statute.",
+      "rights": "US federal law, public domain.",
+      "consulted": "Scene Shop, 25 December 2026."
+    },
+    "item-028": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "5 USC §552; retrieved line 126",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-029": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partI-chap5-subchapII-sec552a.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "(7) to another agency or to an instrumentality of any governmental jurisdiction within or under the control of the United States for a civil or criminal law enforcement activity if the activity is authorized by law, and if the head of the agency or instrumentality has made a written request to the agency which maintains the record specifying the particular portion desired and the law enforcement activity for which the record is sought;",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-030": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "5 USC §552; retrieved line 81",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-031": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Emil: I've checked each entry, and the total matches the delivery record.",
+      "pairedRule": "P5"
+    },
+    "item-032": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Iva: Room twelve, yes. Which stairs? Please show me.",
+      "pairedRule": "P2"
+    },
+    "item-033": {
+      "title": "U.S.C. Title 41 - PUBLIC CONTRACTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title41/html/USCODE-2023-title41.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "(3) restrict the disclosure or receipt of information relating to a Federal agency procurement after it has been canceled by the Federal agency before contract award unless the Federal agency plans to resume the procurement; (4) prohibit individual meetings between a Federal agency official and an offeror or potential offeror for, or a recipient of, a contract or subcontract under a Federal agency procurement, provided that unauthorized disclosure or receipt of contractor bid or proposal information or source selection information does not occur;",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-034": {
+      "title": "Scots Government Commitments tae Gaelic an Scots an Scots Langages Bill: consultation (24 August 2022)",
+      "url": "https://www.gov.scot/publications/consultation-scots-government-commitments-tae-gaelic-scots-scots-langages-bill/pages/6/",
+      "locator": "retrieved HTML line 60",
+      "rights": "Contains Scottish Government information licensed under the Open Government Licence v3.0, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/; site licence footer checked. Source attribution retained.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-035": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-036": {
+      "title": "U.S.C. Title 44 - PUBLIC PRINTING AND DOCUMENTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/html/USCODE-2023-title44-chap31.htm",
+      "locator": "§3106. Unlawful removal, destruction of records; retrieved line 204",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-037": {
+      "title": "U.S.C. Title 41 - PUBLIC CONTRACTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title41/html/USCODE-2023-title41.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Once an applicant submits a waiver request application, the reviewing agency should seek to finalize its decision, including negotiations with the applicant as needed, as soon as possible. (h) Within 270 days of the date of this order, the heads of agencies identified in section 3(a) of this order shall establish agency guidelines for negotiating with waiver applicants to retain as much value or benefit to the United States as possible, as appropriate and consistent with applicable law, while considering technical, business, social, environmental, and economic realities.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-038": {
+      "title": "U.S.C. Title 41 - PUBLIC CONTRACTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title41/html/USCODE-2023-title41.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Witnesses shall be paid fees and mileage at the same rates as witnesses in courts of the United States. (d) Enforcement of Orders.—If a person refuses or fails to obey an order issued under subsection (c), the Secretary or an impartial representative designated by the Secretary may bring an action to enforce the order in a district court of the United States or in the district court of a territory or possession of the United States.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-039": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "5 USC §552; retrieved line 157",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-040": {
+      "title": "U.S.C. Title 16 - CONSERVATION",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title16/html/USCODE-2023-title16-chap37.htm",
+      "locator": "§1722. Definitions; retrieved line 307",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-041": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "(3) Whenever a request is made which involves access to records maintained by the Federal Bureau of Investigation pertaining to foreign intelligence or counterintelligence, or international terrorism, and the existence of the records is classified information as provided in subsection (b)(1), the Bureau may, as long as the existence of the records remains classified information, treat the records as not subject to the requirements of this section. (d) This section does not authorize withholding of information or limit the availability of records to the public, except as specifically stated in this section.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-042": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "The 20-day period under clause (i) shall commence on the date on which the request is first received by the appropriate component of the agency, but in any event not later than ten days after the request is first received by any component of the agency that is designated in the agency's regulations under this section to receive requests under this section.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-043": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Iva follows the rapid explanation effortlessly. Iva: Room twelve, yes. North stairs. I know where to go.",
+      "pairedRule": "P2"
+    },
+    "item-044": {
+      "title": "Scottish Government policy regarding the Scots Language: FOI release (2024)",
+      "url": "https://www.gov.scot/publications/foi-202400425200/",
+      "locator": "retrieved HTML line 82",
+      "rights": "Contains Scottish Government information licensed under the Open Government Licence v3.0, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/; site licence footer checked. Source attribution retained.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-045": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "5 USC §552; retrieved line 65",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-046": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "The colleague laughs at Ali's hesitation, saying people from Denmark are always slow to understand.",
+      "pairedRule": "P6"
+    },
+    "item-047": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-048": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-049": {
+      "title": "U.S.C. Title 1 - GENERAL PROVISIONS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title1/html/USCODE-2023-title1.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "Whenever official notice is received at the National Archives and Records Administration that any amendment proposed to the Constitution of the United States has been adopted, according to the provisions of the Constitution, the Archivist of the United States shall forthwith cause the amendment to be published, with his certificate, specifying the States by which the same may have been adopted, and that the same has become valid, to all intents and purposes, as a part of the Constitution of the United States.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-050": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-051": {
+      "title": "U.S.C. Title 41 - PUBLIC CONTRACTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title41/html/USCODE-2023-title41.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "A person may not file a protest against the award or proposed award of a Federal agency procurement contract alleging a violation of section 2102, 2103, or 2104 of this title, and the Comptroller General may not consider that allegation in deciding a protest, unless the person, no later than 14 days after the person first discovered the possible violation, reported to the Federal agency responsible for the procurement the information that the person believed constitutes evidence of the offense.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-052": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "5 USC §552; retrieved line 70",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-053": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "5 USC §552; retrieved line 135",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-054": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-055": {
+      "title": "U.S.C. Title 44 - PUBLIC PRINTING AND DOCUMENTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/html/USCODE-2023-title44-chap31.htm",
+      "locator": "§3104. Certifications and determinations on transferred records; retrieved line 158",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-056": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Mira: Vi skal holde denne passage fri, så folk kan komme hen til udgangen.",
+      "pairedRule": "P4"
+    },
+    "item-057": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec552.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "The minutes shall be redacted as necessary and made publicly available. (l) FOIA Public Liaisons shall report to the agency Chief FOIA Officer and shall serve as supervisory officials to whom a requester under this section can raise concerns about the service the requester has received from the FOIA Requester Center, following an initial response from the FOIA Requester Center Staff.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-058": {
+      "title": "U.S.C. Title 16 - CONSERVATION",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title16/html/USCODE-2023-title16-chap37.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "The Secretary may make arrangements with the Secretary of Defense to identify military installations and other facilities of the Department of Defense and, in consultation with the adjutant generals of the State National Guards, National Guard facilities that may be used, in whole or in part, by the Corps for training or housing Corps participants.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-059": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "The colleague waits and asks the question again, recognizing that the hinge repair is already underway.",
+      "pairedRule": "P6"
+    },
+    "item-060": {
+      "title": "Staatsblad 2015, 511 — Erfgoedwet",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2015-511.html",
+      "locator": "retrieved HTML line 94",
+      "rights": "Official Dutch legislative text; Auteurswet article 11.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-061": {
+      "title": "U.S.C. Title 44 - PUBLIC PRINTING AND DOCUMENTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/html/USCODE-2023-title44-chap31.htm",
+      "locator": "§3103. Transfer of records to records centers; retrieved line 138",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    },
+    "item-062": {
+      "title": "U.S.C. Title 5 - GOVERNMENT ORGANIZATION AND EMPLOYEES",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title5/html/USCODE-2025-title5-partI-chap5.htm",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": "In a proceeding for enforcement, the court shall issue an order requiring the appearance of the witness or the production of the evidence or data within a reasonable time under penalty of punishment for contempt in case of contumacious failure to comply. (e) Prompt notice shall be given of the denial in whole or in part of a written application, petition, or other request of an interested person made in connection with any agency proceeding.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-063": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jo: My auditory comprehension channel is weak; could you ask that once more?",
+      "pairedRule": "P3"
+    },
+    "item-064": {
+      "title": "U.S.C. Title 44 - PUBLIC PRINTING AND DOCUMENTS",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/html/USCODE-2023-title44-chap31.htm",
+      "locator": "§3106. Unlawful removal, destruction of records; retrieved line 205",
+      "rights": "United States Code official legal text; U.S. federal government works, 17 USC §105.",
+      "consulted": "Scene Shop 2026-12-25, GovInfo 2023 edition HTML body, retrieved textual excerpt; unchanged except extraction/whitespace."
+    }
+  }
+}
