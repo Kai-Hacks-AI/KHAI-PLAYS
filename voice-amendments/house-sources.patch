@@ -1,5 +1,5 @@
 diff --git a/houses/andersen/commissions/houses-andersen/author-brief-andersen.md b/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
-index d68c820..bf14635 100644
+index d68c820..ad70616 100644
 --- a/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
 +++ b/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
 @@ -47,9 +47,15 @@ sources:
@@ -19,12 +19,15 @@ index d68c820..bf14635 100644
        - language: de
          edition: "Hans Christian Andersen / Lina von Eisendecher. Briefwechsel, ed. Paul Raabe and Erik Dal, Göttingen, Wallstein, 2003, SDU 16941, 16952, 16989, 16994, 5 March to 28 November 1845; SDU edited digital witnesses linked to this edition, printed page locators not verified"
        - language: da
-@@ -146,9 +152,13 @@ That Danish was the main language of his work is an inference from these records
+@@ -144,11 +150,15 @@ That Danish was the main language of his work is an inference from these records
  
- His diary for 20 May 1831 reports that he told stories and talked with people in German. The diary for 14 November 1845 reports that he gave readings in German and in Danish, which he had prepared. Both are his own reports. That his German worked on such occasions is an inference. The actual words, his accent and how far he could speak freely are unknown.
+ ### Telling and reading aloud in German
  
-+In his letter of 2 July 1844 he says that he had read and told stories in German in Weimar. On 8 December 1845, after a reading in Oldenburg, he noted that he was told about mistakes in his German and that he held back his irritation. What the mistakes were is unknown, and so is whether he made them in reading or in conversation. On 19 December he wrote to Edvard Collin that his German was doubted at home, while in Germany people asked him to read. All of this is his own report. A correction doesn't prove that his German was poor, and a success doesn't prove that it was faultless.
+-His diary for 20 May 1831 reports that he told stories and talked with people in German. The diary for 14 November 1845 reports that he gave readings in German and in Danish, which he had prepared. Both are his own reports. That his German worked on such occasions is an inference. The actual words, his accent and how far he could speak freely are unknown.
++His diary for 20 May 1831 reports that he told stories and talked with people in German. The diary for 14 November 1845 reports that he gave readings in German and in Danish. Both are his own reports. That his German worked on such occasions is an inference. The actual words, his accent and how far he could speak freely are unknown.
 +
++In his letter of 2 July 1844 he says that he had read and told stories in German in Weimar. On 8 December 1845, after a reading in Oldenburg, he noted that he was told about mistakes in his German and that he held back his irritation. What the mistakes were is unknown, and so is whether he made them in reading or in conversation. On 19 December he wrote to Edvard Collin that his German was doubted at home, while in Germany people asked him to read. All of this is his own report. A correction doesn't prove that his German was poor, and a success doesn't prove that it was faultless.
+ 
  ### Writing in German
  
 -From March to November 1845 he and Lina von Eisendecher wrote each other German letters with real content. That is attested. In a Danish letter to Heinrich Zeise of 3 November 1845 he says that writing German costs him effort. How easily he wrote and whether he had help are unknown. The evidence warrants neither a uniformly faultless nor a broken-German portrayal.
@@ -35,7 +38,7 @@ index d68c820..bf14635 100644
  ### His meetings with the Grimms
  
 diff --git a/houses/andersen/commissions/houses-andersen/operator-brief.md b/houses/andersen/commissions/houses-andersen/operator-brief.md
-index 31b2a06..af772de 100644
+index 31b2a06..2de5bbc 100644
 --- a/houses/andersen/commissions/houses-andersen/operator-brief.md
 +++ b/houses/andersen/commissions/houses-andersen/operator-brief.md
 @@ -36,7 +36,7 @@ sourcebook_front_matter:
@@ -71,7 +74,7 @@ index 31b2a06..af772de 100644
  ### H. C. Andersens Dagbøger III, 1845–1850
  
 -Scene Shop consulted the edited, dated record up to the cutoff, not an autograph. For 14 November Andersen reports that he gave readings in German and in Danish which he had prepared. For 24 and 25 December he reports that he met the brothers on separate occasions. What he observed in writing and what he reports of a performance must be kept apart from how he spoke and what he understood by ear. Only passages with their own date before the cutoff were used.
-+Scene Shop consulted the edited, dated record up to the cutoff, not an autograph. For 14 November Andersen reports that he gave readings in German and in Danish which he had prepared. For 4 December he notes that Frau Eisendecker corrected a letter of his, whose language is not certain. For 8 December he notes, after a reading, that he was told about mistakes in his German and held back his irritation. What the mistakes were is not recorded. For 24 and 25 December he reports that he met the brothers on separate occasions. What he observed in writing and what he reports of a performance must be kept apart from how he spoke and what he understood by ear. Only passages with their own date before the cutoff were used.
++Scene Shop consulted the edited, dated record up to the cutoff, not an autograph. In the entry for 14 November Andersen reports that he gave readings in German and in Danish; how he had prepared them is not stated. For 4 December he notes that Frau Eisendecker corrected a letter of his, whose language is not certain. For 8 December he notes, after a reading, that he was told about mistakes in his German and held back his irritation. What the mistakes were is not recorded. For 24 and 25 December he reports that he met the brothers on separate occasions. What he observed in writing and what he reports of a performance must be kept apart from how he spoke and what he understood by ear. Only passages with their own date before the cutoff were used.
  
  ### Hans Christian Andersen / Lina von Eisendecher. Briefwechsel
  
@@ -111,12 +114,12 @@ index 31b2a06..af772de 100644
  ## Restrictions
  
 -Andersen's Danish writing, his letters, his dated diary and the relevant literary and social activities are attested. That Danish was his main working language is an inference from these records. Also attested are his report of telling stories and talking in German in 1831, his report of a prepared German reading in 1845 and a sustained series of his own German letters. That his German worked is an inference, and only for these fields. He must not be given the same fluency everywhere, nor broken German throughout. Whether he revised without help, how precisely he understood by ear, which errors he made, how he pronounced and whether he spoke a particular dialect are unknown. His childhood on Funen, his career in Copenhagen and his travels are historical contexts, not a description of sounds. No office at court or at a university may be inferred from his social contacts.
-+Andersen's Danish writing, his letters, his dated diary and the relevant literary and social activities are attested. That Danish was his main working language is an inference from these records. Also attested are his report of telling stories and talking in German in 1831, his report of a prepared German reading in 1845 and a sustained series of his own German letters. One correction of a letter by somebody else and one report of mistakes in his German, both from December 1845, are attested by his diary. That his German worked is an inference, and only for these fields. He must not be given the same fluency everywhere, nor broken German throughout. Whether he revised without help, how precisely he understood by ear, which errors he made, how he pronounced and whether he spoke a particular dialect are unknown. His childhood on Funen, his career in Copenhagen and his travels are historical contexts, not a description of sounds. No office at court or at a university may be inferred from his social contacts.
++Andersen's Danish writing, his letters, his dated diary and the relevant literary and social activities are attested. That Danish was his main working language is an inference from these records. Also attested are his report of telling stories and talking in German in 1831, his report of a reading in German in 1845 and a sustained series of his own German letters. One correction of a letter by somebody else and one report of mistakes in his German, both from December 1845, are attested by his diary. That his German worked is an inference, and only for these fields. He must not be given the same fluency everywhere, nor broken German throughout. Whether he revised without help, how precisely he understood by ear, which errors he made, how he pronounced and whether he spoke a particular dialect are unknown. His childhood on Funen, his career in Copenhagen and his travels are historical contexts, not a description of sounds. No office at court or at a university may be inferred from his social contacts.
  
  All candidate widths are inferences. In Danish, the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In German, they are carried for his speaking, drafted for his writing, and followed for both what he hears and what he reads. Thinking stays unassigned in both languages, because it is unknown.
  
 diff --git a/houses/grimm/commissions/houses-grimm/author-brief-jacob.md b/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
-index 422e89f..0de4eb4 100644
+index 422e89f..087ab56 100644
 --- a/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
 +++ b/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
 @@ -70,6 +70,12 @@ sources:
@@ -128,7 +131,7 @@ index 422e89f..0de4eb4 100644
 +      - language: de
 +        edition: "Briefwechsel zwischen Jacob und Wilhelm Grimm, critical edition, part 1, Stuttgart, 2001, p.86, 12 July 1805, in the excerpt on the project page of the edition"
 +      - language: de
-+        edition: "Jacob Grimm, Deutsche Mythologie, preface dated 28 April 1844, in the scanned text of the third edition of 1854 (PDF p.46)"
++        edition: "Jacob Grimm, Deutsche Mythologie, preface dated 28 April 1844, in the scanned text of the third edition of 1854 (PDF p.46), its ending checked against the OCR text of a digitized second edition of 1844"
  ---
  
  # Brief for the author of Jacob Grimm
@@ -140,7 +143,7 @@ index 422e89f..0de4eb4 100644
 +
 +On 12 July 1805, at the age of twenty, he wrote to his brother from Paris: „lieber Wilhelm wir wollen uns einmal nie trennen“. This is attested for that day in his youth. It doesn't show how the two spoke to each other forty years later, and no feeling in 1845 may be read from it.
 +
-+The preface to the second edition of his *Deutsche Mythologie* is dated 28 April 1844. He writes there in the first person and with small letters, and he tells how one piece of work grew out of another. It shows how he wrote for the public, which the letters above don't show. Scene Shop could read it only in a scan of the edition of 1854, so this brief gives no quotation, and you don't make one up.
++The preface to the second edition of his *Deutsche Mythologie* is dated 28 April 1844. He writes there in the first person and with small letters, and he tells how one piece of work grew out of another. It shows how he wrote for the public, which the letters above don't show. Scene Shop read it in the reprint of 1854 and checked its ending against the OCR of a digitized second edition of 1844. The print page has not been visually collated, so this brief gives no quotation, and you don't make one up.
 +
  ### Suggested widths
  
@@ -176,10 +179,10 @@ index 0ae28ca..9e7ad38 100644
  
  All of these are inferences. In German the suggestions are worn for his speaking, polished for his writing, followed for what he hears and caught for what he reads. In Danish there is only one, followed, for the literary sources he reads. His Danish speaking, writing and hearing stay open, because these sources do not establish them.
 diff --git a/houses/grimm/commissions/houses-grimm/operator-brief.md b/houses/grimm/commissions/houses-grimm/operator-brief.md
-index 7130c7f..39a8177 100644
+index 7130c7f..fb9dbb1 100644
 --- a/houses/grimm/commissions/houses-grimm/operator-brief.md
 +++ b/houses/grimm/commissions/houses-grimm/operator-brief.md
-@@ -90,6 +90,14 @@ sourcebook_front_matter:
+@@ -90,6 +90,18 @@ sourcebook_front_matter:
        id: "url:https://digital.ub.uni-paderborn.de/ihd/content/structure/6595629"
        language: de
        edition: "Hans Gürtler collected, Albert Leitzmann ed., Jena, Frommann, 1923"
@@ -191,10 +194,14 @@ index 7130c7f..39a8177 100644
 +      id: "url:https://prussia.online/Data/Book/de/deutsche-mythologie/Grimm%20J.%20Deutsche%20Mythologie%20%281854%29%20Google%20v2%2C%20OCR.pdf"
 +      language: de
 +      edition: "third edition, 1854, scanned text, PDF p.46, preface dated 28 April 1844"
++    - section: "deutsche-mythologie--preface-of-1844"
++      id: "url:https://archive.org/details/deutschemytholog00grim"
++      language: de
++      edition: "second edition, 1844, OCR text of a digitized copy, last page of the preface, before p. XLIX"
      - section: "bernhard-lauer--authentische-orte-und-rekonstruierte-erinnerungsstätten-am-beispiel-der-brüder-grimm"
        id: "doi:10.1515/9783839403143-012"
        language: de
-@@ -150,6 +158,17 @@ sourcebook_front_matter:
+@@ -150,6 +162,22 @@ sourcebook_front_matter:
        authors:
          - name: "Jacob Grimm"
          - name: "Wilhelm Grimm"
@@ -209,10 +216,15 @@ index 7130c7f..39a8177 100644
 +      year: 1854
 +      authors:
 +        - name: "Jacob Grimm"
++    - id: "url:https://archive.org/details/deutschemytholog00grim"
++      title: "Deutsche Mythologie, second edition"
++      year: 1844
++      authors:
++        - name: "Jacob Grimm"
  ---
  
  # Operator's brief for the Grimm House
-@@ -274,12 +293,20 @@ Scene Shop consulted the edited, dated reports. On the 24th Andersen visited Jac
+@@ -274,12 +302,22 @@ Scene Shop consulted the edited, dated reports. On the 24th Andersen visited Jac
  
  ### Briefwechsel der Brüder Jacob und Wilhelm Grimm mit Karl Lachmann, II
  
@@ -229,7 +241,9 @@ index 7130c7f..39a8177 100644
 +
 +### Deutsche Mythologie — preface of 1844
 +
-+Scene Shop read the preface to the second edition, dated 28 April 1844, only in a scan of the third edition of 1854. The page of 1844 itself was not checked, so nothing is quoted from it. It attests a register that the letters do not show, Jacob's writing for the public. Additions of 1854 were left out.
++Scene Shop read the preface dated 28 April 1844 in the 1854 reprint and checked its corresponding ending against the OCR of a digitized second edition (1844). The print page has not been visually collated; no quotation is given. The preface attests a register that the letters do not show, Jacob's writing for the public.
++
++A separate notice of 1854 follows it in the reprint and says that the third edition is the same as the second. That notice is later than the cutoff. It supports the use of the reprint and is no evidence for Jacob in 1845.
 +
  ### Bernhard Lauer — Authentische Orte und rekonstruierte Erinnerungsstätten am Beispiel der Brüder Grimm
  

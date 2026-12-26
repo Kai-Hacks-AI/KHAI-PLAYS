@@ -1,0 +1,1 @@
+Read patterns/andersen/commissions/patterns-andersen/author-brief.md and write the five files that it asks for, at the paths that it names, in this folder. Use the khai-playwright Skill. The programs that the Skill mentions are not here. Someone else runs them and sends you their output. When you have finished, say in a few sentences whether anything was missing.
