@@ -1,0 +1,160 @@
+diff --git a/houses/andersen/commissions/houses-andersen/acceptance.md b/houses/andersen/commissions/houses-andersen/acceptance.md
+index 62ec611..501bc8c 100644
+--- a/houses/andersen/commissions/houses-andersen/acceptance.md
++++ b/houses/andersen/commissions/houses-andersen/acceptance.md
+@@ -37,4 +37,6 @@ The commands stand in the front matter. The Casting records each command as it w
+ 
+ **Facts and invention.** For each Persona, verify every claimed historical fact against the packet and every inference or invented playable choice against its documented status; reject statements presented as historical that exceed the witnesses.
+ 
++**Artistic reading.** Read each Persona aloud. Which passage could belong to nobody else? Which passage only gives instructions? Quote them. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++
+ This acceptance covers the finished House. The Casting that brings in these briefs adds no file of the House itself, so the acceptance script does not apply to it.
+diff --git a/houses/andersen/commissions/houses-andersen/author-brief-andersen.md b/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
+index e3c14e7..988ec66 100644
+--- a/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
++++ b/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
+@@ -95,7 +95,11 @@ Keep apart what he wrote, what he prepared and read aloud, what he read, and how
+ 
+ What he does, what he hides and what gives him away are yours to invent. That is welcome, as long as your text for the Sourcebook says that you invented it.
+ 
+-Choose one spelling and keep to it. It can be today's, or a limited period spelling that the letters below support. Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the file.
++The way this Persona is written is the House's artistic choice. **Choose a written form that is true to his time and to him.** Spelling, sentences, cadence, idiom, words and address work together, and the dated letters below show what is attested for him. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
++
++Keep two things apart. A quotation from a letter stays exactly as this brief gives it, and is marked. Every sentence you write yourself is yours, however old it looks. It proves nothing about what he said or how he sounded, and nobody may take it for a source.
++
++Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the file.
+ 
+ ## Languages and Cultures
+ 
+@@ -109,7 +113,9 @@ A Culture is a circle he moved in at a certain time. It is never a character tra
+ 
+ The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose, written for a company of actors.
+ 
+-Write whole sentences everywhere, also in the first two chapters, for example "En ældre kvinde, der kender alle i huset." and "Hun hører til vores hus og bliver kun lånt ud.". These examples only show the form. Write no labels, no lists of files and no technical notes.
++This is a figure for the theatre, and an actor should want to play him. It is not an instruction about Andersen. Let the prose have a voice of its own, one that can change its pace and its way of speaking to somebody, as his letters and his diary do. It is the voice of a person in a room and not that of a teller of tales. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Don't make one image, one apology or one mistake in German into a tic.
++
++Write whole sentences everywhere, also where Taxonomy and Owner are short. Write no labels, no lists of files and no technical notes.
+ 
+ Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
+ 
+@@ -119,7 +125,7 @@ The front matter of this brief shows how to write yours. Replace the example wid
+ 
+ ## What you hand in
+ 
+-Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which spelling you chose, which widths, Tongues and Cultures you used and which facts below support them, and what you invented in each chapter. For every claim about him, distinguish attested facts, bounded inferences and invented playable choices, including in the Projection.
++Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which written form you chose, what speaks for it in his letters and what you made up for it, which widths, Tongues and Cultures you used and which facts below support them, and what you invented in each chapter. For every claim about him, distinguish attested facts, bounded inferences and invented playable choices, including in the Projection.
+ 
+ You may get the output of the format checks back and correct the file, up to three times.
+ 
+@@ -159,7 +165,7 @@ On 12 December 1845 he wrote from Oldenburg to H. C. Ørsted: „Dem og alle Der
+ 
+ On 22 December 1845 he wrote from Berlin to Jonas Collin the elder: „Hu, det var nok en slem Witz, men jeg kunde ikke gjøre for den! – Om Forladelse!“ He borrows a German word and comments on it himself. He doesn't have to speak like that.
+ 
+-His dated writing has *aa*, capital letters for nouns and older forms. They may inform a limited period spelling, but don't make everything old and don't force plural forms on the verbs. The formal *De* and *Dem* in these letters don't decide how he addresses everyone.
++His dated writing has *aa*, capital letters for nouns and older forms. They may inform the form you choose, but don't make everything old and don't force plural forms on the verbs. The formal *De* and *Dem* in these letters don't decide how he addresses everyone.
+ 
+ ### Suggested widths
+ 
+diff --git a/houses/grimm/commissions/houses-grimm/acceptance.md b/houses/grimm/commissions/houses-grimm/acceptance.md
+index 7ecd848..2fe38e1 100644
+--- a/houses/grimm/commissions/houses-grimm/acceptance.md
++++ b/houses/grimm/commissions/houses-grimm/acceptance.md
+@@ -40,4 +40,6 @@ The commands stand in the front matter. The Casting records each command as it w
+ 
+ **Facts and invention.** For each Persona, verify every claimed historical fact against the packet and every inference or invented playable choice against its documented status; reject statements presented as historical that exceed the witnesses. Review the Projection and any invented motives alongside Action, Shadow and Tell.
+ 
++**Artistic reading.** Read each Persona aloud. Which passage could belong to nobody else? Do Jacob and Wilhelm have voices that couldn't change places? Which passage only gives instructions? Quote them. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++
+ This acceptance covers the finished House. The Casting that brings in these briefs adds no file of the House itself, so the acceptance script does not apply to it.
+diff --git a/houses/grimm/commissions/houses-grimm/author-brief-jacob.md b/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
+index 37b210b..ef096a1 100644
+--- a/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
++++ b/houses/grimm/commissions/houses-grimm/author-brief-jacob.md
+@@ -93,7 +93,11 @@ Keep apart what he wrote, what he prepared and read aloud, what he read, and how
+ 
+ What he does, what he hides and what gives him away are yours to invent. That is welcome, as long as your text for the Sourcebook says that you invented it.
+ 
+-Choose one spelling and keep to it. It can be today's, or a limited period spelling that the letters below support. Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the file.
++The way this Persona is written is the House's artistic choice. **Choose a written form that is true to his time and to him.** Spelling, sentences, cadence, idiom, words and address work together, and the dated letters below show what is attested for him. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
++
++Keep two things apart. A quotation from a letter stays exactly as this brief gives it, and is marked. Every sentence you write yourself is yours, however old it looks. It proves nothing about what he said or how he sounded, and nobody may take it for a source.
++
++Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the file.
+ 
+ ## Languages and Cultures
+ 
+@@ -107,7 +111,9 @@ A Culture is a circle he moved in at a certain time. It is never a character tra
+ 
+ The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose, written for a company of actors.
+ 
+-Write whole sentences everywhere, also in the first two chapters, for example "Eine ältere Frau, die jeden im Haus kennt." and "Sie gehört zu unserem Haus und wird nur ausgeliehen.". These examples only show the form. Write no labels, no lists of files and no technical notes.
++This is a figure for the theatre, and an actor should want to play him. It is not an instruction about Jacob. Let the prose have a rhythm and a texture of its own, and find them in the way his letters set one thing beside another, qualify it, and change with the person they are written to. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Don't borrow Wilhelm's voice, and don't make one habit of his letters into a tic.
++
++Write whole sentences everywhere, also where Taxonomy and Owner are short. Write no labels, no lists of files and no technical notes.
+ 
+ Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
+ 
+@@ -117,7 +123,7 @@ The front matter of this brief shows how to write yours. Replace the example wid
+ 
+ ## What you hand in
+ 
+-Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which spelling you chose, which widths, Tongues and Cultures you used and which facts below support them, and what you invented in each chapter. For every claim about him, distinguish attested facts, bounded inferences and invented playable choices, including in the Projection.
++Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which written form you chose, what speaks for it in his letters and what you made up for it, which widths, Tongues and Cultures you used and which facts below support them, and what you invented in each chapter. For every claim about him, distinguish attested facts, bounded inferences and invented playable choices, including in the Projection.
+ 
+ You may get the output of the format checks back and correct the file, up to three times.
+ 
+@@ -159,7 +165,7 @@ On 13 March 1841 he wrote from Kassel to Lachmann: „wir bedürfen zweier stube
+ 
+ On 23 November 1845 he wrote from Berlin to August Ludwig Reyscher: „Sonst kommt mir persönlich die einladung ungelegen, weil ich nächsten herbst eine reise nach England vorhatte.“ He qualifies an invitation. The plan doesn't show that he ever made the journey.
+ 
+-These dated letters provide examples of common nouns written with small letters. You may use a spelling supported by those examples, but it is not obligatory. The word *wörter* is excluded as an example because its capitalization in the letter of 5 February 1841 is disputed.
++These dated letters provide examples of common nouns written with small letters. They may inform the form you choose, but they are no rule for every noun. The word *wörter* is excluded as an example because its capitalization in the letter of 5 February 1841 is disputed.
+ 
+ ### Suggested widths
+ 
+diff --git a/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md b/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md
+index f483695..3f2bed0 100644
+--- a/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md
++++ b/houses/grimm/commissions/houses-grimm/author-brief-wilhelm.md
+@@ -85,7 +85,11 @@ Keep apart what he wrote, what he prepared and read aloud, what he read, and how
+ 
+ What he does, what he hides and what gives him away are yours to invent. That is welcome, as long as your text for the Sourcebook says that you invented it.
+ 
+-Choose one spelling and keep to it. It can be today's, or a limited period spelling that the letters below support. Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the file.
++The way this Persona is written is the House's artistic choice. **Choose a written form that is true to his time and to him.** Spelling, sentences, cadence, idiom, words and address work together, and the dated letters below show what is attested for him. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
++
++Keep two things apart. A quotation from a letter stays exactly as this brief gives it, and is marked. Every sentence you write yourself is yours, however old it looks. It proves nothing about what he said or how he sounded, and nobody may take it for a source.
++
++Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the file.
+ 
+ ## Languages and Cultures
+ 
+@@ -99,7 +103,9 @@ A Culture is a circle he moved in at a certain time. It is never a character tra
+ 
+ The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose, written for a company of actors.
+ 
+-Write whole sentences everywhere, also in the first two chapters, for example "Eine ältere Frau, die jeden im Haus kennt." and "Sie gehört zu unserem Haus und wird nur ausgeliehen.". These examples only show the form. Write no labels, no lists of files and no technical notes.
++This is a figure for the theatre, and an actor should want to play him. It is not an instruction about Wilhelm. Let the prose have a voice of its own, and find it in his own letters: where a condition turns a sentence, where a doubt stays open, where a practical matter changes the tone. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Don't borrow Jacob's voice, and don't make one habit of his letters into a tic.
++
++Write whole sentences everywhere, also where Taxonomy and Owner are short. Write no labels, no lists of files and no technical notes.
+ 
+ Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
+ 
+@@ -109,7 +115,7 @@ The front matter of this brief shows how to write yours. Replace the example wid
+ 
+ ## What you hand in
+ 
+-Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which spelling you chose, which widths, Tongues and Cultures you used and which facts below support them, and what you invented in each chapter. For every claim about him, distinguish attested facts, bounded inferences and invented playable choices, including in the Projection.
++Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which written form you chose, what speaks for it in his letters and what you made up for it, which widths, Tongues and Cultures you used and which facts below support them, and what you invented in each chapter. For every claim about him, distinguish attested facts, bounded inferences and invented playable choices, including in the Projection.
+ 
+ You may get the output of the format checks back and correct the file, up to three times.
+ 
+@@ -145,7 +151,7 @@ On 1 November 1843 he wrote from Berlin to Gustav Freytag: „sollten Sie auch e
+ 
+ On 3 June 1844 he wrote from Berlin to Lachmann: „aber meine frau liegt seit gestern wieder zu bett, wir können sie also nicht annehmen“. He gives a practical reason on that day. It says nothing about anyone's health in December 1845.
+ 
+-The selected passage from 1838 uses noun capitals; the other three passages include lowercase nouns. Both are possible in a period spelling, and neither is an obligation.
++The selected passage from 1838 uses noun capitals; the other three passages include lowercase nouns. Both may inform the form you choose, and neither is an obligation. Don't take over Jacob's small letters without a reason of Wilhelm's own.
+ 
+ ### Suggested widths
+ 

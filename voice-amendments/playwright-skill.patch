@@ -1,0 +1,35 @@
+diff --git a/playmaking/opera/skills/khai-playwright/SKILL.md b/playmaking/opera/skills/khai-playwright/SKILL.md
+index 4a6cc7a..d7675e1 100644
+--- a/playmaking/opera/skills/khai-playwright/SKILL.md
++++ b/playmaking/opera/skills/khai-playwright/SKILL.md
+@@ -10,6 +10,8 @@ Work with the Human to author the material they request. The Playwright is the s
+ 
+ Author the Play from its brief and available material. A House is optional. When a House commission includes a Repertoire from the Impresario, use it to find eligible material. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources. Borrowed House stock (such as a historical Persona owned by a House) declares its own `language:`, stays owned by its House under explicit loan terms and revision provenance, and is cited in the borrowing Play’s `Estate` without transferring ownership.
+ 
++KHAI PLAYS is theatrical by design. Give each content file, in a Pattern as much as in a Play, a voice that resembles its own subject: let its rhythm, sentences, words and texture carry what it offers. A Place has its atmosphere, a Process moves, a Plot pulls, a Position stands somewhere, a Pitch sounds like its own quality, and a Persona sounds like nobody else. No file has to match another, and none needs verse, ornament or a first person. Metadata, operational instructions, and the line between evidence and invention stay exact.
++
+ ## Build the material inventory for a whole Play
+ 
+ Use the brief to choose the authoring route.
+@@ -56,6 +58,8 @@ A file has two parts: YAML front matter for machine-readable identity and langua
+ 
+ For a whole Play, deliver the linked set of authored files. The Play file (`play.md`) gives the reader an entry point into the work. Link the appropriate Promptbook when the brief specifies one. The Director owns both Promptbooks for their Production. For a House commission, the Director prepares the Performance Promptbook under the Impresario’s commission. Include the authored objects the brief needs. Use any applicable reference as many times as needed, and link to existing files where they already serve the Play.
+ 
++Before handing off, read each file aloud for its own voice as well as for what it lets the Company play. No checker can judge this.
++
+ Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
+ 
+ Before handing off new or revised objects, follow each selected reference for its ordered canonical English headings and metadata, and keep bodies clean Markdown without HTML elements. Give each file a non-empty YAML `title` and the literal `type` from its reference. A Play or Pattern also needs a one-sentence English `description`, a BCP 47 `language` tag, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`), and may declare `titles` for existing alternative titles. Keep structural relations in YAML front matter: for an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Any Play, Pattern, or element may declare `uses` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and `lenders` when it draws on other files or borrowed stock. Existing standalone language checks stay unchanged. Any object may declare top-level `sections` for real per-section language exceptions; see [Author in the declared language](#author-in-the-declared-language) for element declarations and `voice`. Add any missing required metadata when revising an older file to the current contract.
+diff --git a/playmaking/opera/skills/khai-playwright/references/persona.md b/playmaking/opera/skills/khai-playwright/references/persona.md
+index 17c7d4c..5f2d0d5 100644
+--- a/playmaking/opera/skills/khai-playwright/references/persona.md
++++ b/playmaking/opera/skills/khai-playwright/references/persona.md
+@@ -27,7 +27,7 @@ Identify the work or project responsible for this interpretation. Distinguish th
+ 
+ ## Projection
+ 
+-Show what others can perceive of the Persona, including bearing and speech. State in plain prose what others hear, read or perceive of the Persona’s languages so the file stays playable alone in an empty room, keeping the Persona’s language capability distinct from the Persona’s document language, the Play’s language, the audience language and the language of any Publication. Where language ability matters in play and the Pattern files exist, record the Persona’s channel widths, Tongue `Position`(s), and any Culture `Position`(s) in front-matter `uses:` (illustrative width paths are examples, not mandatory Persona competence). Otherwise the prose is enough. Record the technical relation in YAML. Write any prose link around words the sentence already needs. When a Persona works across several languages, you may gather those notes under an optional `### Language` subsection inside `Projection`. Keep spoken dialect as a Persona trait rather than a `sections:` override.
++Show what others can perceive of the Persona, including bearing and speech. Make clear, in the Persona’s own prose, what others hear, read or perceive of the Persona’s languages so the file stays playable alone in an empty room, keeping the Persona’s language capability distinct from the Persona’s document language, the Play’s language, the audience language and the language of any Publication. Where language ability matters in play and the Pattern files exist, record the Persona’s channel widths, Tongue `Position`(s), and any Culture `Position`(s) in front-matter `uses:` (illustrative width paths are examples, not mandatory Persona competence). Otherwise the prose is enough. Record the technical relation in YAML. Write any prose link around words the sentence already needs. When a Persona works across several languages, you may gather those notes under an optional `### Language` subsection inside `Projection`. Keep spoken dialect as a Persona trait rather than a `sections:` override.
+ 
+ ## Action
+ 

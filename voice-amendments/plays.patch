@@ -1,0 +1,141 @@
+diff --git a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
+index fa5f6dc..0164b43 100644
+--- a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
++++ b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
+@@ -16,7 +16,7 @@ requirements:
+   O10: nothing from The Meeting and nothing from earlier work of the Owner; the year 1845 is allowed
+   V7: the decision comes from a character's want
+   F1: "written in Danish, not translated"
+-  F2: "one spelling, named in Encoding"
++  F2: "the written form is named and explained in Encoding, and every file keeps to its own"
+   F3: complete Sourcebook with the exact edition and pages
+   F4: every role playable from its own file
+   F5: "no Publication named, planned or counted"
+@@ -50,4 +50,6 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
+ 
++**Artistic reading.** Quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++
+ This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
+diff --git a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
+index 166ab2a..50268b6 100644
+--- a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
++++ b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
+@@ -133,9 +133,11 @@ You will hardly need a Persona from a House. If you want to borrow one that isn'
+ 
+ ## How the files are written
+ 
+-The chapters are prose. They read like something a person wrote for a company of actors, never like a specification.
++Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play asks its question in a voice that retells no tale. In a Plot, what people want runs up against what others want. A Place has its own air and its own possibilities. A Piece has its own shape, and somebody depends on it. A Persona you write yourself is present like that person and not like the narrator. A Process may move in its sentences the way it moves on stage. The lens offers you ways of telling, and its Pitch is not the tone of every file.
+ 
+-Write no labels, no pointer lines and no lists of files in the chapters. This also goes for the short ones, Taxonomy and Owner. They are whole sentences, for example "En ældre kvinde, der kender alle i huset." and "Hun hører til stykket og findes kun i dette stykke." These examples only show the form, so don't use the people in them.
++The voices don't have to match each other, and nobody asks for ornament, verse or a first person.
++
++Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
+ 
+ Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
+ 
+@@ -149,7 +151,7 @@ Everything technical goes into the front matter. The front matter of this brief
+ 
+ The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. Origin and Restrictions are at the end of this brief and are already checked. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. Some of them rest on more than one source and have more than one section. The front matter says which sections belong together. Keep or remove those as a group. When you remove a section, remove its entry from `sources` too. Don't add a source.
+ 
+-You write the Line of Work and the Encoding. The Encoding names the one spelling you chose. That is today's spelling, unless you give a reason for another one. Old spelling inside a marked quotation is no mistake. The Encoding also says in words what is attested, what is inferred, what stays open and what you invented, and it confirms that you copied no private or earlier work of the Owner.
++You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also says in words what is attested, what is inferred, what stays open and what you invented, and it confirms that you copied no private or earlier work of the Owner.
+ 
+ ## What you hand in
+ 
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
+index f6beebf..092ae71 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
+@@ -16,7 +16,7 @@ requirements:
+   O10: nothing from The Meeting and nothing from earlier work of the Owner; the year 1845 is allowed
+   V7: the decision comes from a character's want
+   F1: "written in German, not translated"
+-  F2: "one spelling, named in Encoding"
++  F2: "the written form is named and explained in Encoding, and every file keeps to its own"
+   F3: complete Sourcebook with the exact edition and pages
+   F4: every role playable from its own file
+   F5: "no Publication named, planned or counted"
+@@ -50,4 +50,6 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
+ 
++**Artistic reading.** Quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++
+ This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+index 1c6cfdb..856d437 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+@@ -110,9 +110,11 @@ You will hardly need a Persona from a House. If you want to borrow one that isn'
+ 
+ ## How the files are written
+ 
+-The chapters are prose. They read like something a person wrote for a company of actors, never like a specification.
++Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play carries its question and lets the pressure gather. In a Plot, what people want runs up against what others want. A Place has its own air, and one can feel where a decision could be taken there. A Piece has the weight that hands have given it. A Persona you write yourself speaks like that person and not like the teller. The lens offers you ways of telling, and its Pitch is not the tone of every file.
+ 
+-Write no labels, no pointer lines and no lists of files in the chapters. This also goes for the short ones, Taxonomy and Owner. They are whole sentences, for example "Eine ältere Frau, die jeden im Haus kennt." and "Sie gehört zum Stück und kommt nur dort vor." These examples only show the form, so don't use the people in them.
++The voices don't have to match each other, and nobody asks for ornament, verse or a first person.
++
++Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
+ 
+ Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
+ 
+@@ -126,7 +128,7 @@ Everything technical goes into the front matter. The front matter of this brief
+ 
+ The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. Origin and Restrictions are at the end of this brief and are already checked. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source.
+ 
+-You write the Line of Work and the Encoding. The Encoding names the one spelling you chose. That is today's spelling, unless you give a reason for another one. Old spelling inside a marked quotation is no mistake. The Encoding also says in words what is attested, what is inferred, what stays open and what you invented, and it confirms that you copied no private or earlier work of the Owner.
++You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also says in words what is attested, what is inferred, what stays open and what you invented, and it confirms that you copied no private or earlier work of the Owner.
+ 
+ ## What you hand in
+ 
+diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
+index dd01daa..3b59d90 100644
+--- a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
++++ b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
+@@ -39,4 +39,6 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The points under "What must hold in the end" in the operator's brief are checked one by one. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
+ 
++**Artistic reading.** Quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++
+ This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
+diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
+index 49aabda..373b507 100644
+--- a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
++++ b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
+@@ -173,9 +173,11 @@ The front matter lists the files. The Play itself is the way in. Write as many p
+ 
+ ## How the files are written
+ 
+-The chapters are prose. They read like something a person wrote for a company of actors, never like a specification.
++Everything here is written for the theatre. It is neither a report of the evening nor a specification. Each file has a voice of its own and resembles what it speaks of. The question of the evening lives in the Play. In each Plot the possible decisions pull against each other. A Place has its own air, and a Piece the weight it could have for a decision. The three Personas on loan keep the voice their House gave them, unchanged. A role you add has its own. **However vividly you write, no room, object, sentence or outcome becomes a fact by it.**
+ 
+-Write no labels, no pointer lines and no lists of files in the chapters. This also goes for the short ones, Taxonomy and Owner. They are whole sentences, for example "Eine ältere Frau, die jeden im Haus kennt." and "Sie gehört zum Stück und kommt nur dort vor." These examples only show the form, so don't use the people in them.
++The voices don't have to match each other, and nobody asks for ornament, verse or a first person.
++
++Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
+ 
+ Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
+ 
+@@ -189,7 +191,7 @@ Everything technical goes into the front matter. The front matter of this brief
+ 
+ The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. You write the Line of Work and the Encoding. Under Origin and under Restrictions write only the line "Der Operator setzt diesen Abschnitt ein." The operator puts the checked text there.
+ 
+-The Encoding is where you say what you did with the sources. Name the source and the place in the Play each time. Say in words what is attested, what is inferred, what stays open and what you invented: every condition of the room, every sentence spoken, every use you make of a relationship and every change of language. Quote old spelling exactly. Name the spelling you chose for the Play and anything you made regular. Confirm that you copied no private or earlier work of the Owner.
++The Encoding is where you say what you did with the sources, and how the prose of each kind of file serves what it speaks of. Name the source and the place in the Play each time. Say in words what is attested, what is inferred, what stays open and what you invented: every condition of the room, every sentence spoken, every use you make of a relationship and every change of language. Quote old spelling exactly. Name the spelling you chose for the Play and anything you made regular. Confirm that you copied no private or earlier work of the Owner.
+ 
+ ## What you hand in
+ 
+@@ -247,7 +249,7 @@ German is the most practical language for the Play, and that is a choice. It res
+ 
+ ### Spelling and address
+ 
+-You choose the spelling, today's or a limited one of the time. Don't force old forms, dialect or accent on anyone, and draw no sound from a spelling. An old form that a source shows is not a mistake, and you don't have to use it everywhere.
++You choose the written form of the Play, today's or one of the time. The borrowed Personas keep their own, and theirs doesn't decide yours. Don't force old forms, dialect or accent on anyone, and draw no sound from a spelling. An old form that a source shows is not a mistake, and you don't have to use it everywhere.
+ 
+ German print of the time has forms such as *Thüre*, *gieng*, *Rath*, *Aeusserungen*, *ermuthigt* and *nothwendig*. Print writes nouns with a capital. The brothers' private letters vary, and four words from a letter by Jacob of 5 February 1841 are checked in small letters: *freund*, *brief*, *grundstein* and *thaler*. Don't make a rule of them. In address, letters of the time show *Sie*, *Ihnen*, *Ihrer*, *Ihre* and also *Ihr*, and the tales show *du*, *dich* and *dir*. How the three addressed each other is not attested.
+ 

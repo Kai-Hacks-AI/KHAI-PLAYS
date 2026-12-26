@@ -34,6 +34,10 @@ The operator has already filled in the last section. You don't have to repeat an
 
 **Does the language hold: yes, no or unknown?** ______  **Lines that show it:** ______
 
+**The writing.** Every file should have a voice of its own. Quote one line each from two files that couldn't change places. Then look for a file that only gives instructions, and quote it if there is one. The voices don't have to match, and no verse or ornament is expected. One file that only instructs is a remark. If most of them do, the answer is no.
+
+**Does the writing hold: yes or no?** ______  **Lines that show it:** ______
+
 ## Only when both Plays are there
 
 Each Play is decided on its own. Fill this in once the second one exists. Until then nothing is said about the pair.
@@ -45,9 +49,9 @@ Each Play is decided on its own. Fill this in once the second one exists. Until 
 
 ## Your decision
 
-- **Accepted:** all six questions have their lines and a yes, the two things are absent, every row of the last section is filled in and passes, and the language is not a no.
+- **Accepted:** all six questions have their lines and a yes, the two things are absent, every row of the last section is filled in and passes, the writing holds, and the language is not a no.
 - **Accepted with remarks:** the same conditions hold, and you name what a later version should change. This Play goes on unchanged.
-- **Not accepted:** one of the six is a no or has no line, something is there that must not be, a row of the last section fails, or the language is a no. An unknown is not a no. Name the number and the reason.
+- **Not accepted:** one of the six is a no or has no line, something is there that must not be, a row of the last section fails, or the writing or the language is a no. An unknown is not a no. Name the number and the reason.
 
 "Not accepted" has a price you should know. The writing session is over by then, and its three returns are only for the output of the checks. So a changed Play needs a new writing session, and you authorize that one separately.
 

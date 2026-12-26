@@ -15,7 +15,7 @@ You have already approved [the 50 runs and their sessions](https://github.com/Ka
 | Condition | Evidence |
 |---|---|
 | Runs, sessions and stop rules are approved, and Patterns are tested before they open | [your decision on the sessions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8095727135) and [on the order](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8095732585) |
-| Step 1 is complete: the three tools the Patterns need have opened | [#468](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/468), the last of them |
+| Step 1 is complete: the three tools the Patterns need have opened, and both Patterns are in sync with them | [#468](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/468), the last of the three, and the Syncs [#470](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/470) and [#471](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/471) |
 | The isolation check passed on the test machine. It runs again with every session | [37 pass, 0 fail, 2 skipped on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8099597602) |
 | The fixed messages and questions are written, corrected and checked | [written by Preview Panel](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8099967407), [passed by Scene Shop](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8100145313) |
 | The scene driver passes its tests on the test machine, and all 44 draft packets went through one rehearsal there without a model | [20 of 20 and 44 of 44 on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/438#issuecomment-8100704086) |
@@ -25,7 +25,7 @@ You have already approved [the 50 runs and their sessions](https://github.com/Ka
 
 | | Open point | Who | Closed when | Link |
 |---:|---|---|---|---|
-| 1 | Both Patterns are reread for the way they are written, as [you asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8100611830) | Scene Shop proposes, the Owner decides | the changes are accepted, or it is decided that there are none | |
+| 1 | Both Patterns are reread for the way they are written, as [you asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8100611830) | the Owner | the 30 proposed changes are accepted, in whole or in part, or declined. They are [written](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8100806735), [checked against the tests](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8100905015) and [ready as patches](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100945098) | |
 | 2 | Tongues is cast, and Language before its own first run | Owner, on the Casting | the Casting is merged | |
 | 3 | The inputs are frozen | Preview Panel, Scene Shop, Tech Table | the hashes for the Pattern that runs next are posted on #438, as described below | |
 | 4 | The rehearsal without a model passes there once more, with the frozen packets | Impresario | 44 of 44 packets on Windows | |
@@ -38,11 +38,11 @@ Run 1 is the Tongues Pattern alone and has no scene. It still waits for all five
 | Inputs | Freezes |
 |---|---|
 | The 44 files with the messages and questions for single sessions and readings | once point 1 is closed. If a level of ability gets another meaning there, the question about it changes too |
-| 35 scene packets for Tongues and Language | after the Castings. Those that carry Pattern files are rebuilt from the cast files, read once by Scene Shop, and their hashes are posted |
-| 5 more Language packets, which also carry Tongues files | after the result for Tongues |
+| 35 scene packets for Tongues and Language | after the Castings. The 26 that carry Pattern files are rebuilt from the cast files, read once by Scene Shop, and their hashes are posted. The other 9 stay as they are |
+| 5 more Language packets, which also carry Tongues files | rebuilt too, and frozen after the result for Tongues |
 | Scene driver and isolation check | already fixed |
 
-The 4 packets for Cultures are not part of this request. Tech Table's [list of all inputs](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100478816), with [our corrections](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100637153), holds the hashes.
+The 4 packets for Cultures are not part of this request. Tech Table's [list of all inputs](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100663423) holds the hashes.
 
 ## What a yes means
 
