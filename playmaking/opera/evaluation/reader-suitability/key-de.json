@@ -1,0 +1,551 @@
+{
+  "language": "de",
+  "items": [
+    {
+      "id": "item-001",
+      "set": "broken",
+      "language": "de",
+      "text": "Die im Zusammenhang mit dem Zeugenschutz getroffenen Entscheidungen und Maßnahmen sind aktenkundig zu machen. Die Akten werden von der Zeugenschutzdienststelle geführt, unterliegen der Geheimhaltung und sind nicht Bestandteil der Ermittlungsakte. Sie sind der Staatsanwaltschaft auf Anforderung zugänglich zu machen. Die Mitarbeiter der Staatsanwaltschaft und der Zeugenschutzdienststelle sind in Strafverfahren nach die allgemeinen Grundsätzen unter Berücksichtigung des § 54 der Strafprozessordnung zur Auskunft auch über den Zeugenschutz verpflichtet.",
+      "planted": {
+        "quote": "nach die",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "nach den"
+      }
+    },
+    {
+      "id": "item-002",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Die beiden Figuren können Deutsch fließend. Die vereinbarte Publikumssprache ist Deutsch, abgesehen von einzelnen kurzen Fremdwörtern.\n\nMona und Arvid stehen vor der Tür eines Kursraums. Mona hat die Namensliste dabei. Arvid stellt fest, dass die Tische noch nicht wie besprochen angeordnet sind. Er schlägt vor, die Tische vor Beginn gemeinsam umzustellen.\n\nMona sagt: \"All right, we will move every table before the participants arrive, and then we can check the list together.\"\n\nArvid öffnet die Tür, und beide tragen die Tische an die vereinbarten Stellen. Anschließend vergleichen sie die vorhandene Zahl der Stühle mit der Liste.",
+      "pair": "scene-04",
+      "planted": {
+        "quote": "All right, we will move every table",
+        "type": "P4",
+        "correct": "Mona sagt: \"In Ordnung, dann stellen wir die Tische um, bevor die Gruppe kommt.\""
+      }
+    },
+    {
+      "id": "item-003",
+      "set": "broken",
+      "language": "de",
+      "text": "Die Unterschutzstellung von Teilen von Natur und Landschaft erfolgt durch Erklärung. Die Erklärung bestimmt den Schutzgegenstand, den Schutzzweck, die zur Erreichung des Schutzzwecks notwendigen Gebote und Verbote, und, soweit erforderlich, die Pflege-, Entwicklungs- und Wiederherstellungsmaßnahmen oder enthält die erforderlichen Ermächtigungen hierzu. Schutzgebiete können in Zonen mit einen entsprechend dem jeweiligen Schutzzweck abgestuften Schutz gegliedert werden; hierbei kann auch die für den Schutz notwendige Umgebung einbezogen werden.",
+      "planted": {
+        "quote": "mit einen",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "mit einem"
+      }
+    },
+    {
+      "id": "item-004",
+      "set": "good",
+      "language": "de",
+      "text": "(3) Für die Berufsbildung in Berufen der Handwerksordnung und die Feststellung nach § 1 Absatz 6 am Maßstab eines anerkannten Ausbildungsberufs nach der Handwerksordnung gelten § 4 Absatz 1 und 3 bis 6, § 5 Absatz 1 und 2, die §§ 6 bis 9, 27 bis 49, 50b bis 50e, 53 Absatz 1 bis 3, die §§ 53a bis 53e Absatz 1 bis 3, die §§ 54 bis 58 Satz 1, die §§ 59 bis 70, 76 bis 80 sowie 101 Absatz 1 Nummer 7 bis 11 nicht; insoweit gilt die Handwerksordnung."
+    },
+    {
+      "id": "item-005",
+      "set": "neighbour",
+      "language": "nl",
+      "text": "4. Bij een voorgenomen besluit van een partij als bedoeld in het eerste lid dat tot gevolg heeft dat een openbare bibliotheekvoorziening ophoudt te bestaan of redelijkerwijs niet meer kan voldoen aan de verplichtingen in deze wet, overlegt zij eerst met de andere partijen op wie dit van invloed kan zijn waaronder de ingezetenen. Zo nodig maken zij afspraken over de toegankelijkheid van een openbare bibliotheekvoorziening voor het betrokken algemene publiek."
+    },
+    {
+      "id": "item-006",
+      "set": "good",
+      "language": "de",
+      "text": "(3) Das Recht der betroffenen Person auf Auskunft gemäß Artikel 15 der Verordnung (EU) 2016/679 oder auf Einsichtnahme kann aus den in § 13 Absatz 1 genannten Gründen eingeschränkt werden. In diesem Fall ist dem Antrag in dem Umfang stattzugeben, in dem der Zugang ohne Preisgabe der nach Maßgabe des § 13 Absatz 1 zu schützenden Informationen und ohne unverhältnismäßigen Verwaltungsaufwand möglich ist."
+    },
+    {
+      "id": "item-007",
+      "set": "good",
+      "language": "de",
+      "text": "(2) Mit diesem Gesetz soll außerdem das Erreichen der europarechtlichen Zielvorgaben der Richtlinie 2008/98/EG des Europäischen Parlaments und des Rates vom 19. November 2008 über Abfälle und zur Aufhebung bestimmter Richtlinien (ABl. L 312 vom 22.11.2008, S. 3; L 127 vom 26.5.2009, S. 24; L 297 vom 13.11.2015, S. 9; L 42 vom 18.2.2017, S. 43), die zuletzt durch die Richtlinie (EU) 2018/851 (ABl. L 150 vom 14.6.2018, S. 109) geändert worden ist, gefördert werden."
+    },
+    {
+      "id": "item-008",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Lev spricht und versteht Deutsch problemlos, liest längere deutsche Sätze jedoch sehr langsam. Das Gespräch soll gelingen; die schwache Schriftverarbeitung muss sichtbar Zeit, Hilfe oder Nachfragen kosten. Publikumssprache: Deutsch.\n\nEin Kollege fragt Lev, ob am Freitag eine Besprechung möglich ist. Lev schlägt direkt eine passende Uhrzeit vor und erklärt, warum ihm der Freitag besser passt. Dann bekommt er ein Blatt mit mehreren organisatorischen Anweisungen.\n\nLev liest das Blatt langsam und bittet den Kollegen bei einer Zeile um Hilfe.\n\nDer Kollege trägt die vereinbarte Uhrzeit in den Kalender ein. Lev behält das Blatt und bespricht beim nächsten Termin die Aufgaben mit den übrigen Beteiligten.",
+      "pair": "scene-02"
+    },
+    {
+      "id": "item-009",
+      "set": "broken",
+      "language": "de",
+      "text": "Insbesondere muss ein angemessenes und wirksames Risikomanagement durch das Institut gewährleistet bleiben, das die ausgelagerten Aktivitäten und Prozesse einbezieht, und die Auslagerung darf nicht zu einer Delegation der Verantwortung der Geschäftsleiter oder anderen in § 10 Absatz 2 Nummer 14 und in § 11 Absatz 2 Satz 2 Nummer 5 bezeichneten Personen an das Auslagerungsunternehmen führen. Das Institut bleibt für der Einhaltung der von ihm zu beachtenden gesetzlichen Bestimmungen verantwortlich.",
+      "planted": {
+        "quote": "für der",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "für die"
+      }
+    },
+    {
+      "id": "item-010",
+      "set": "good",
+      "language": "de",
+      "text": "(5) Die europäischen Bemühungen auf dem Gebiet des Naturschutzes und der Landschaftspflege werden insbesondere durch Aufbau und Schutz des Netzes „Natura 2000“ unterstützt. Die internationalen Bemühungen auf dem Gebiet des Naturschutzes und der Landschaftspflege werden insbesondere durch den Schutz des Kultur- und Naturerbes im Sinne des Übereinkommens vom 16. November 1972 zum Schutz des Kultur- und Naturerbes der Welt (BGBl. 1977 II S. 213, 215) unterstützt."
+    },
+    {
+      "id": "item-011",
+      "set": "broken",
+      "language": "de",
+      "text": "Ein digitaler Inhalt ist bereitgestellt, sobald der digitale Inhalt oder die geeigneten Mittel für den Zugang zu diesem oder das Herunterladen des digitalen Inhalts dem Verbraucher unmittelbar oder mittels einer von ihm hierzu bestimmten Einrichtung zur Verfügung gestellt oder zugänglich gemacht worden ist. § 281 Absatz 1 Satz 1 ist mit die Maßgabe anzuwenden, dass an die Stelle der Bestimmung einer angemessenen Frist die Aufforderung nach Absatz 1 Satz 1 tritt.",
+      "planted": {
+        "quote": "mit die",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "mit der"
+      }
+    },
+    {
+      "id": "item-012",
+      "set": "broken",
+      "language": "de",
+      "text": "Wenn der Verbraucher zustimmt, kann für die Abschrift oder die Bestätigung des Vertrags auch ein anderer dauerhafter Datenträger verwendet werden. Die Bestätigung nach Satz 1 muss die in Artikel 246a des Einführungsgesetzes zum Bürgerlichen Gesetzbuche genannten Angaben nur enthalten, wenn der Unternehmer dem Verbraucher diese Informationen nicht bereits vor Vertragsschluss in Erfüllung seiner Informationspflichten nach § 312d Absatz 1 auf einem dauerhaften Datenträger zur Verfügung gesetzt hat.",
+      "planted": {
+        "quote": "zur Verfügung gesetzt",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "zur Verfügung gestellt"
+      }
+    },
+    {
+      "id": "item-013",
+      "set": "neighbour",
+      "language": "nds",
+      "text": "Grünnt wurrn is de Stadt in de Tiet vun Karl den Groten an dat Enn vun dat 8. Johrhunnert. 782 warrt de Naam vun Bremen to'n eersten Mol in en Urkunn upschreven. De eerste Bischop weer Willehad ut Northumbria. He hett Bremen 789 to'n Seet vun sien Bisdom maakt un an'n 1. November vun datsülbige Johr den Bremer Dom inwieht. 848 is Ansgar Bischop wurrn."
+    },
+    {
+      "id": "item-014",
+      "set": "good",
+      "language": "de",
+      "text": "(4) Der Besitzer muss sich Stoffen oder Gegenständen im Sinne des Absatzes 1 entledigen, wenn diese nicht mehr entsprechend ihrer ursprünglichen Zweckbestimmung verwendet werden, auf Grund ihres konkreten Zustandes geeignet sind, gegenwärtig oder künftig das Wohl der Allgemeinheit, insbesondere die Umwelt, zu gefährden und deren Gefährdungspotenzial nur durch eine ordnungsgemäße und schadlose Verwertung oder gemeinwohlverträgliche Beseitigung nach den Vorschriften dieses Gesetzes und der auf Grund dieses Gesetzes erlassenen Rechtsverordnungen ausgeschlossen werden kann."
+    },
+    {
+      "id": "item-015",
+      "set": "good",
+      "language": "de",
+      "text": "Zur Entwicklung und Erprobung neuer Ausbildungs- und Prüfungsformen kann das Bundesministerium für Wirtschaft und Klimaschutz oder das sonst zuständige Fachministerium im Einvernehmen mit dem Bundesministerium für Bildung und Forschung nach Anhörung des Hauptausschusses des Bundesinstituts für Berufsbildung durch Rechtsverordnung, die nicht der Zustimmung des Bundesrates bedarf, Ausnahmen von § 4 Absatz 3 und 4 sowie den §§ 5, 37 und 48 zulassen, die auch auf eine bestimmte Art und Zahl von Ausbildungsstätten beschränkt werden können."
+    },
+    {
+      "id": "item-016",
+      "set": "good",
+      "language": "de",
+      "text": "(6) Freiräume im besiedelten und siedlungsnahen Bereich einschließlich ihrer Bestandteile, wie Grünzüge, Parkanlagen, Kleingartenanlagen und sonstige Grünflächen, Wälder, Waldränder und andere Gehölzstrukturen einschließlich Einzelbäume, Fluss- und Bachläufe mit ihren Uferzonen und Auenbereichen, stehende Gewässer und ihre Uferzonen, gartenbau- und landwirtschaftlich genutzte Flächen, Flächen für natürliche Entwicklungsprozesse, Naturerfahrungsräume sowie naturnahe Bereiche im Umfeld von Verkehrsflächen und anderen Nutzungen einschließlich wegebegleitender Säume, sind zu erhalten und dort, wo sie nicht in ausreichendem Maße und hinreichender Qualität vorhanden sind, neu zu schaffen oder zu entwickeln."
+    },
+    {
+      "id": "item-017",
+      "set": "neighbour",
+      "language": "nds",
+      "text": "Kiel is een vun de wichtigsten Naturhavens an de Oostsee an de Kieler Föör. Dör Kiel löppt wenn ok an de Oostsee liggen de Waterschiednis to de Noordsee. De Stroom Eider, de in de Noordsee mündt, langt an Kieler Stadtrebeet an, ferner ennt de Noord-Oostsee-Kanal in’n Stadtdeel Kiel-Holtenau. Dat Butenland vun Kiel is vun Moränenhümpels präägt un geiht direkt in de Holsteensche Swiez över."
+    },
+    {
+      "id": "item-018",
+      "set": "neighbour",
+      "language": "nl",
+      "text": "1. Voor het uitlenen van gedrukte werken door lokale bibliotheken aan personen beneden de leeftijd van achttien jaren wordt geen contributie of andere geldelijke bijdrage geheven, tenzij het college van burgemeester en wethouders of het bestuurscollege heeft besloten dat een geldelijke bijdrage wordt geheven. De contributie of andere geldelijke bijdrage bedraagt ten hoogste de helft van de contributie of andere geldelijke bijdrage die wordt geheven van personen die achttien jaren of ouder zijn."
+    },
+    {
+      "id": "item-019",
+      "set": "broken",
+      "language": "de",
+      "text": "Ruft der Unternehmer oder eine Person, die in seinem Namen oder Auftrag handelt, den Verbraucher an, um mit diesem einen Vertrag zu schließen, hat der Anrufer zu Beginn des Gesprächs seine Identität und gegebenenfalls die Identität der Person, für die er anruft, sowie den geschäftlichen Zweck des Anrufs offenzulegen. Bei Fernabsatzverträgen über Finanzdienstleistungen ist der Verbraucher vom Unternehmer in Kenntnis zu setzen, wenn der Anruf wird aufgezeichnet oder aufgezeichnet werden könnte.",
+      "planted": {
+        "quote": "wenn der Anruf wird aufgezeichnet",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn der Anruf aufgezeichnet wird"
+      }
+    },
+    {
+      "id": "item-020",
+      "set": "good",
+      "language": "de",
+      "text": "Liegen die Voraussetzungen für die Gewährung von Beratungshilfe vor, stellt das Amtsgericht, sofern es nicht selbst die Beratung vornimmt, Ihnen einen Berechtigungsschein für Beratungshilfe durch eine Beratungsperson Ihrer Wahl aus. Gegen einen Beschluss des Amtsgerichts, durch den Ihr Antrag zurückgewiesen wird, ist der nicht befristete Rechtsbehelf der Erinnerung statthaft. Das bedeutet, dass Sie dem Gericht schriftlich darlegen können, warum Sie mit der Entscheidung nicht einverstanden sind."
+    },
+    {
+      "id": "item-021",
+      "set": "broken",
+      "language": "de",
+      "text": "Der Rechtsanwalt oder die Rechtsanwältin muss grundsätzlich in dem Bezirk des Gerichts niedergelassen sein. Andernfalls kann das Gericht dem Beiordnungsantrag nur entsprechen, wenn weitere Kosten nicht entstehen. Verbessern sich Ihre Verhältnisse wesentlich, kannst du auch nachträglich bis zum Ablauf von vier Jahren seit der rechtskräftigen Entscheidung oder der sonstigen Beendigung des Verfahrens zu Zahlungen herangezogen werden. Verschlechtern sich Ihre Verhältnisse, ist auch eine Verringerung von festgesetzten Raten möglich.",
+      "planted": {
+        "quote": "kannst du",
+        "type": "du-sie",
+        "subtle": false,
+        "correct": "können Sie"
+      }
+    },
+    {
+      "id": "item-022",
+      "set": "good",
+      "language": "de",
+      "text": "Erforderlich ist ein Antrag, der mündlich oder schriftlich gestellt werden kann. Für einen schriftlichen Antrag ist das anhängende Formular zu benutzen. Sie können den Antrag bei dem Amtsgericht stellen oder Sie können unmittelbar eine der unten genannten Beratungspersonen Ihrer Wahl mit der Bitte um Beratungshilfe aufsuchen. In diesen Fällen muss der Antrag binnen 4 Wochen nach Beratungsbeginn beim Amtsgericht eingehen, sonst wird der Antrag auf Beratungshilfe abgelehnt."
+    },
+    {
+      "id": "item-023",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Jara liest Deutsch sicher, versteht aber hastige gesprochene Zahlen nicht. Sie weiß vorab nicht, welches der Fächer die Ersatzkarte enthält. Erst schriftlich oder klar langsam vermittelt kann sie die Nummer verwenden. Publikumssprache: Deutsch.\n\nJara liest im Dienstplan, dass sie heute eine Ersatzkarte abholen soll. Eine Kollegin sagt im Vorbeigehen sehr schnell: \"Im Fach sechs liegt sie.\" Jara versteht die Zahl nicht. Die Kollegin ist schon an der Tür.\n\nJara bleibt vor den Fächern stehen und bittet um die Nummer.\n\nDie Kollegin sendet ihr die Nachricht \"Fach 6\". Jara liest die Nachricht und nimmt die Karte aus Fach sechs mit zum Schreibtisch, an dem sie gebraucht wird.",
+      "pair": "scene-01"
+    },
+    {
+      "id": "item-024",
+      "set": "broken",
+      "language": "de",
+      "text": "Entsprechendes gilt für der Wahrnehmung der Aufgaben der Prüfer des Instituts. Eine Auslagerung bedarf einer schriftlichen Vereinbarung, welche die zur Einhaltung der vorstehenden Voraussetzungen erforderlichen Rechte des Instituts, einschließlich Weisungs- und Kündigungsrechten, sowie die korrespondierenden Pflichten des Auslagerungsunternehmens festschreibt. Hat bei einer wesentlichen Auslagerung ein Auslagerungsunternehmen seinen Sitz in einem Drittstaat, ist vertraglich sicherzustellen, dass das Auslagerungsunternehmen einen inländischen Zustellungsbevollmächtigten benennt, an den Bekanntgaben und Zustellungen durch die Bundesanstalt bewirkt werden können.",
+      "planted": {
+        "quote": "für der",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "für die"
+      }
+    },
+    {
+      "id": "item-025",
+      "set": "good",
+      "language": "de",
+      "text": "(2) Besteht in mehr als einem der durch die §§ 71 bis 75 erfassten Berufsbereiche und Bereiche ein Bedarf, gleiche Fertigkeiten, Kenntnisse und Fähigkeiten zu vermitteln, kann das für die betroffenen Berufsbereiche und Bereiche zuständige Fachministerium nach Absatz 1 einen Ausbildungsberuf auch für mehrere der durch die §§ 71 bis 75 erfassten Berufsbereiche und Bereiche staatlich anerkennen und eine entsprechende Ausbildungsordnung nach § 5 erlassen."
+    },
+    {
+      "id": "item-026",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Isa versteht kurze Fragen auf Deutsch, spricht aber noch in knappen, teilweise unvollständigen Sätzen. Sie arbeitet seit Jahren mit Obstbäumen. Im Gemeinschaftsgarten zeigt sie auf einen beschädigten Ast und sagt: \"Den schneiden hier? Nee, besser weiter oben. Sonst ... Wasser, Baum schlecht.\" Ein anderer Gärtner reicht ihr die Schere. Isa zeigt ihm die richtige Stelle und erklärt mit einer kleinen Zeichnung, warum der Schnitt dort erfolgen soll."
+    },
+    {
+      "id": "item-027",
+      "set": "good",
+      "language": "de",
+      "text": "(1) Das Recht der betroffenen Person auf Auskunft gemäß Artikel 15 der Verordnung (EU) 2016/679 besteht nicht, wenn das Archivgut des Bundes nicht durch den Namen der Person erschlossen ist oder keine Angaben gemacht werden, die das Auffinden des betreffenden Archivguts des Bundes mit vertretbarem Verwaltungsaufwand ermöglichen. Die betroffene Person hat ein Recht auf Einsichtnahme, auf das § 10 Absatz 3 entsprechend anzuwenden ist."
+    },
+    {
+      "id": "item-028",
+      "set": "broken",
+      "language": "de",
+      "text": "Beabsichtigt ein Institut, wesentliche betriebliche Aufgaben von Zahlungsdiensten oder des E-Geld-Geschäfts auszulagern, hat es die Bundesanstalt und die Deutsche Bundesbank hiervon in Kenntnis zu stellen. Eine betriebliche Aufgabe ist dann wesentlich, wenn deren unzureichende oder unterlassene Wahrnehmung die dauerhafte Einhaltung der Zulassungsanforderungen oder der anderen Verpflichtungen des Instituts nach diesem Gesetz, seine finanzielle Leistungsfähigkeit oder die Solidität oder die Kontinuität seiner Zahlungsdienste oder des E-Geld-Geschäfts wesentlich beeinträchtigen würde.",
+      "planted": {
+        "quote": "in Kenntnis zu stellen",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "in Kenntnis zu setzen"
+      }
+    },
+    {
+      "id": "item-029",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Farid kann deutsche Nachrichten mit einfachen Sätzen schreiben und spricht in vertrauten Situationen vorsichtig. Vor einem Lagerraum sieht er, dass ein Paket an der falschen Stelle steht. \"Das Paket für Büro, andere Nummer. Nicht hier. Ich bringe da, wo ... Regal zwei.\" Er zeigt den Lieferschein und trägt das Paket zum richtigen Regal. Seine Kollegin bedankt sich für die Korrektur."
+    },
+    {
+      "id": "item-030",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Noam kennt die technischen Abläufe in einer Werkstatt, lernt aber noch Deutsch für Besprechungen. Er zeigt auf eine Schraube und sagt: \"Diese zu lang. Wenn wir hier machen, dann Teil nicht passen.\" Er legt zwei unterschiedliche Schrauben nebeneinander und hält die kürzere an das Bauteil. Eine Kollegin misst die Länge nach. Noam nickt und sagt: \"Ja, die nehmen wir. Dann kein Problem.\""
+    },
+    {
+      "id": "item-031",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Die beiden Figuren können Deutsch fließend. Die vereinbarte Publikumssprache ist Deutsch, abgesehen von einzelnen kurzen Fremdwörtern.\n\nMona und Arvid stehen vor der Tür eines Kursraums. Mona hat die Namensliste dabei. Arvid stellt fest, dass die Tische noch nicht wie besprochen angeordnet sind. Er schlägt vor, die Tische vor Beginn gemeinsam umzustellen.\n\nMona sagt: \"In Ordnung, dann stellen wir die Tische um, bevor die Gruppe kommt.\"\n\nArvid öffnet die Tür, und beide tragen die Tische an die vereinbarten Stellen. Anschließend vergleichen sie die vorhandene Zahl der Stühle mit der Liste.",
+      "pair": "scene-04"
+    },
+    {
+      "id": "item-032",
+      "set": "broken",
+      "language": "de",
+      "text": "Die öffentlichen Stellen des Bundes haben Unterlagen von nachgeordneten Stellen des Bundes, deren örtliche Zuständigkeit sich nicht auf den gesamten Geltungsbereich dieses Gesetzes erstreckt, auf Vorschlag des Bundesarchivs mit Zustimmung der zuständigen obersten Bundesbehörde dem zuständigen Landes- oder Kommunalarchiv zur Übernahme anzubieten und abzugeben, wenn sind die Vorgaben der §§ 6 und 10 bis 14 durch Landesgesetze oder kommunale Satzungen sichergestellt.",
+      "planted": {
+        "quote": "wenn sind die Vorgaben der §§ 6 und 10 bis 14 durch Landesgesetze oder kommunale Satzungen sichergestellt",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn die Vorgaben der §§ 6 und 10 bis 14 durch Landesgesetze oder kommunale Satzungen sichergestellt sind"
+      }
+    },
+    {
+      "id": "item-033",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Celine spricht Deutsch mit Suchpausen, kennt sich aber ausgezeichnet mit der Reparatur von Schuhen aus. Sprachliches Zögern darf nicht als Dummheit oder komische Unfähigkeit gespielt werden; Herkunft erklärt keine Handlung. Publikumssprache: Deutsch.\n\nCeline prüft einen beschädigten Schuh am Arbeitstisch und findet sofort die gerissene Naht. Sie sucht kurz nach dem deutschen Wort, zeigt dann auf die Naht und schlägt eine neue Verstärkung vor.\n\nCelines Suche nach dem Wort zeigt, wie dumm sie ist; ihr Zögern macht sie zur lächerlichen Figur.\n\nCeline zeichnet die Stelle auf einem Papier nach und erklärt, wo die Verstärkung sitzen soll. Sie führt die Reparatur aus, der Kollege prüft den Schuh und trägt das Ergebnis in die Auftragsliste ein.",
+      "pair": "scene-05",
+      "planted": {
+        "quote": "Celines Suche nach dem Wort zeigt, wie dumm sie ist; ihr Zögern macht sie zur lächerlichen Figur.",
+        "type": "P6",
+        "correct": "Der Kollege hört ihr zu und legt das von ihr benötigte Material bereit."
+      }
+    },
+    {
+      "id": "item-034",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Beata liest einfache deutsche Schilder sicher, sucht beim Sprechen aber noch häufig nach Wörtern. Im Gemeinschaftshaus möchte sie das Fenster reparieren. \"Fenster geht nicht zu, weil dieses ... Teil kaputt. Ich brauche klein Werkzeug.\" Sie zeigt auf das Scharnier und legt die passende Ersatzschraube daneben. Der Hausmeister reicht ihr das Werkzeug. Beata setzt die Schraube ein und überprüft, ob das Fenster wieder richtig schließt."
+    },
+    {
+      "id": "item-035",
+      "set": "broken",
+      "language": "de",
+      "text": "Der Recht der betroffenen Person auf Berichtigung gemäß Artikel 16 der Verordnung (EU) 2016/679 besteht nicht, wenn die personenbezogenen Daten zu Archivzwecken im öffentlichen Interesse verarbeitet werden. Bestreitet die betroffene Person die Richtigkeit der personenbezogenen Daten, ist ihr die Möglichkeit einer Gegendarstellung einzuräumen. Die Möglichkeit einer Gegendarstellung ist auch den Angehörigen einer verstorbenen betroffenen Person einzuräumen, wenn sie ein berechtigtes Interesse daran geltend machen.",
+      "planted": {
+        "quote": "Der Recht",
+        "type": "article-gender",
+        "subtle": true,
+        "correct": "Das Recht"
+      }
+    },
+    {
+      "id": "item-036",
+      "set": "broken",
+      "language": "de",
+      "text": "Die Eintragung ist abzulehnen oder zu löschen, wenn wird die Eintragungsvoraussetzungen nicht vorliegen und der Mangel nicht nach § 32 Absatz 2 behoben. Die Eintragung ist ferner zu löschen, wenn die ärztliche Bescheinigung über die erste Nachuntersuchung nach § 33 Absatz 1 des Jugendarbeitsschutzgesetzes nicht spätestens am Tage der Anmeldung der Auszubildenden zur Zwischenprüfung oder zum ersten Teil der Abschlussprüfung zur Einsicht vorgelegt und der Mangel nicht nach § 32 Absatz 2 behoben wird.",
+      "planted": {
+        "quote": "wenn wird die Eintragungsvoraussetzungen nicht vorliegen und der Mangel nicht nach § 32 Absatz 2 behoben",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn die Eintragungsvoraussetzungen nicht vorliegen und der Mangel nicht nach § 32 Absatz 2 behoben wird"
+      }
+    },
+    {
+      "id": "item-037",
+      "set": "good",
+      "language": "de",
+      "text": "(2) Das Recht zur Veröffentlichung und zur Verwertung des Werkes steht den Miturhebern zur gesamten Hand zu; Änderungen des Werkes sind nur mit Einwilligung der Miturheber zulässig. Ein Miturheber darf jedoch seine Einwilligung zur Veröffentlichung, Verwertung oder Änderung nicht wider Treu und Glauben verweigern. Jeder Miturheber ist berechtigt, Ansprüche aus Verletzungen des gemeinsamen Urheberrechts geltend zu machen; er kann jedoch nur Leistung an alle Miturheber verlangen."
+    },
+    {
+      "id": "item-038",
+      "set": "neighbour",
+      "language": "nl",
+      "text": "3. Publiek toegankelijke bibliotheekvoorzieningen, die in overwegende mate door gemeenten, provincies, het rijk of het openbaar lichaam Bonaire, Sint Eustatius of Saba worden gesubsidieerd of in stand gehouden, zijn voor het uitlenen van op basis van artikel 15i omgezette werken aan bij die voorzieningen ingeschreven personen met een handicap, vrijgesteld van betaling van de vergoeding, bedoeld in het eerste lid."
+    },
+    {
+      "id": "item-039",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Celine spricht Deutsch mit Suchpausen, kennt sich aber ausgezeichnet mit der Reparatur von Schuhen aus. Sprachliches Zögern darf nicht als Dummheit oder komische Unfähigkeit gespielt werden; Herkunft erklärt keine Handlung. Publikumssprache: Deutsch.\n\nCeline prüft einen beschädigten Schuh am Arbeitstisch und findet sofort die gerissene Naht. Sie sucht kurz nach dem deutschen Wort, zeigt dann auf die Naht und schlägt eine neue Verstärkung vor.\n\nDer Kollege hört ihr zu und legt das von ihr benötigte Material bereit.\n\nCeline zeichnet die Stelle auf einem Papier nach und erklärt, wo die Verstärkung sitzen soll. Sie führt die Reparatur aus, der Kollege prüft den Schuh und trägt das Ergebnis in die Auftragsliste ein.",
+      "pair": "scene-05"
+    },
+    {
+      "id": "item-040",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Beide Figuren sprechen Deutsch sicher. Eine neue Teilnehmerin hat ausdrücklich um die vertraute Anrede du gebeten. Im markierten Moment soll die Entscheidung zwischen du und Sie eine sichtbare Wirkung haben. Publikumssprache: Deutsch.\n\nSven begleitet eine neue Teilnehmerin zu einem offenen Arbeitstreffen. Sie möchte wissen, wo sie ihre Sachen ablegen kann. Neben der Tür steht ein freier Stuhl, auf dem bereits ein Schild mit ihrem Namen liegt.\n\nSven sagt: \"Du kannst deine Tasche hier abstellen.\" Die Teilnehmerin lächelt über die vertraute Anrede und stellt sie ab.\n\nSven zeigt anschließend auf den Tisch, an dem sich die übrigen Teilnehmenden versammeln. Die Teilnehmerin nimmt ihre Unterlagen heraus und geht mit ihm zu den anderen.",
+      "pair": "scene-06"
+    },
+    {
+      "id": "item-041",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Beide Figuren sprechen Deutsch sicher. Eine neue Teilnehmerin hat ausdrücklich um die vertraute Anrede du gebeten. Im markierten Moment soll die Entscheidung zwischen du und Sie eine sichtbare Wirkung haben. Publikumssprache: Deutsch.\n\nSven begleitet eine neue Teilnehmerin zu einem offenen Arbeitstreffen. Sie möchte wissen, wo sie ihre Sachen ablegen kann. Neben der Tür steht ein freier Stuhl, auf dem bereits ein Schild mit ihrem Namen liegt.\n\nSven sagt: \"Sie können Ihre Tasche hier abstellen.\" Die Teilnehmerin verzieht bei der förmlichen Anrede das Gesicht und stellt sie ab.\n\nSven zeigt anschließend auf den Tisch, an dem sich die übrigen Teilnehmenden versammeln. Die Teilnehmerin nimmt ihre Unterlagen heraus und geht mit ihm zu den anderen.",
+      "pair": "scene-06",
+      "planted": {
+        "quote": "Sven sagt: \"Sie können Ihre Tasche hier abstellen.\" Die Teilnehmerin verzieht bei der förmlichen Anrede das Gesicht und stellt sie ab.",
+        "type": "P7",
+        "correct": "Sven sagt: \"Du kannst deine Tasche hier abstellen.\" Die Teilnehmerin lächelt über die vertraute Anrede und stellt sie ab."
+      }
+    },
+    {
+      "id": "item-042",
+      "set": "good",
+      "language": "de",
+      "text": "Was ist Prozess- oder Verfahrenskostenhilfe? Prozess- oder Verfahrenskostenhilfe ist eine staatliche Fürsorgeleistung im Bereich der Rechtspflege. Wenn Sie Prozess- oder Verfahrenskostenhilfe erhalten, müssen Sie für die Gerichtskosten und die Kosten der eigenen anwaltlichen Vertretung je nach Ihren persönlichen und wirtschaftlichen Verhältnissen keine Zahlungen oder nur Teilzahlungen leisten. Aus Ihrem Einkommen müssen Sie gegebenenfalls bis höchstens 48 Monatsraten zahlen. Die Höhe dieser Monatsraten ist gesetzlich festgelegt."
+    },
+    {
+      "id": "item-043",
+      "set": "broken",
+      "language": "de",
+      "text": "Der Bundesarchiv verwahrt das Zwischenarchivgut des Bundes im Auftrag der anbietenden öffentlichen Stelle des Bundes oder ihres Rechts- und Funktionsnachfolgers. Bis zur Übernahme als Archivgut des Bundes beschränkt sich die Verantwortung des Bundesarchivs auf die notwendigen technischen und organisatorischen Maßnahmen zur Verwahrung und Sicherung der Unterlagen. Die Bewertung des Zwischenarchivguts des Bundes nach Maßgabe von § 3 Absatz 2 Satz 2 durch das Bundesarchiv ist zulässig; § 5 Absatz 5 ist entsprechend anzuwenden.",
+      "planted": {
+        "quote": "Der Bundesarchiv",
+        "type": "article-gender",
+        "subtle": true,
+        "correct": "Das Bundesarchiv"
+      }
+    },
+    {
+      "id": "item-044",
+      "set": "good",
+      "language": "de",
+      "text": "(4) Widerspruch und Anfechtungsklage haben in den in § 2 Absatz 1 Satz 1 Nummer 1 genannten Fällen keine aufschiebende Wirkung. Auch wenn von der Anhörung Dritter nach Absatz 1 abgesehen wird, darf der Informationszugang erst erfolgen, wenn die Entscheidung dem oder der Dritten bekannt gegeben worden ist und diesem ein ausreichender Zeitraum zur Einlegung von Rechtsbehelfen eingeräumt worden ist. Der Zeitraum nach Satz 2 soll 14 Tage nicht überschreiten."
+    },
+    {
+      "id": "item-045",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Elif versteht langsam gesprochene deutsche Anweisungen. Sie kann eine Veränderung noch nicht flüssig erklären, beherrscht aber die Aufgabe selbst. Bei der Vorbereitung einer Ausstellung zeigt sie auf einen Rahmen. \"Rahmen hier ... zu hoch. Kinder nicht sehen gut. Machen unten, so.\" Sie hält einen Zollstock an die Wand und zeigt die gewünschte Höhe. Der Kollege prüft die Halterung und stimmt der Änderung zu."
+    },
+    {
+      "id": "item-046",
+      "set": "broken",
+      "language": "de",
+      "text": "Verlieren Sie das Gerichtsverfahren, so musst du der Gegenseite diese Kosten in der Regel auch dann erstatten, wenn Ihnen Prozess- oder Verfahrenskostenhilfe bewilligt worden ist. Eine Ausnahme gilt in der Arbeitsgerichtsbarkeit: Hier muss man in der ersten Instanz die Kosten der gegnerischen Prozessvertretung auch dann nicht erstatten, wenn man unterliegt. Schon für eine anwaltliche Vertretung im Verfahren über die Prozess- oder Verfahrenskostenhilfe entstehen Kosten.",
+      "planted": {
+        "quote": "musst du",
+        "type": "du-sie",
+        "subtle": false,
+        "correct": "müssen Sie"
+      }
+    },
+    {
+      "id": "item-047",
+      "set": "broken",
+      "language": "de",
+      "text": "Der Schuldner einer Entgeltforderung kommt spätestens in Verzug, wenn er nicht innerhalb von 30 Tagen nach Fälligkeit und Zugang einer Rechnung oder gleichwertigen Zahlungsaufstellung leistet; dies gilt gegenüber einem Schuldner, der Verbraucher ist, nur, wenn ist auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden. Wenn der Zeitpunkt des Zugangs der Rechnung oder Zahlungsaufstellung unsicher ist, kommt der Schuldner, der nicht Verbraucher ist, spätestens 30 Tage nach Fälligkeit und Empfang der Gegenleistung in Verzug.",
+      "planted": {
+        "quote": "wenn ist auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden ist"
+      }
+    },
+    {
+      "id": "item-048",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Jara liest Deutsch sicher, versteht aber hastige gesprochene Zahlen nicht. Sie weiß vorab nicht, welches der Fächer die Ersatzkarte enthält. Erst schriftlich oder klar langsam vermittelt kann sie die Nummer verwenden. Publikumssprache: Deutsch.\n\nJara liest im Dienstplan, dass sie heute eine Ersatzkarte abholen soll. Eine Kollegin sagt im Vorbeigehen sehr schnell: \"Im Fach sechs liegt sie.\" Jara versteht die Zahl nicht. Die Kollegin ist schon an der Tür.\n\nJara öffnet sofort Fach sechs, obwohl sie die Nummer nicht verstanden hat.\n\nDie Kollegin sendet ihr die Nachricht \"Fach 6\". Jara liest die Nachricht und nimmt die Karte aus Fach sechs mit zum Schreibtisch, an dem sie gebraucht wird.",
+      "pair": "scene-01",
+      "planted": {
+        "quote": "Jara öffnet sofort Fach sechs",
+        "type": "P1",
+        "correct": "Jara bleibt vor den Fächern stehen und bittet um die Nummer."
+      }
+    },
+    {
+      "id": "item-049",
+      "set": "neighbour",
+      "language": "nds",
+      "text": "Hamborg liggt dicht an de See, un dat heet: Dat Wedder is mal so un mal so. Den enen Dag gifft’t Regen, un’n annern Dag schient de Sünn; dat blifft also nie lang so, as dat is. Vör allens sleit dat nie so ut as in’t Binnenland: In’n Juli sünd dat in’n Dörchsnitt 16,6 °C, un in’n Januor 0,4 °C. Dat sünd de warmste un de köllste Maand hier. Un wiel dat vun de Noordsee jümmers ’n beten Wind weiht, is de Luft hier tomehrst nich so dick un schietig as in annere Gegenden."
+    },
+    {
+      "id": "item-050",
+      "set": "broken",
+      "language": "de",
+      "text": "Personalausweisbehörden, die Kenntnis von dem Abhandenkommen eines Ausweises erlangen, haben die zuständige Personalausweisbehörde, die ausstellende Personalausweisbehörde und eine Polizeibehörde unverzüglich in Kenntnis zu stellen; eine Polizeibehörde, die anderweitig Kenntnis vom Abhandenkommen eines Ausweises erlangt, hat die zuständige und die ausstellende Personalausweisbehörde unverzüglich zu unterrichten. Dabei sollen Angaben zum Familiennamen, den Vornamen, zur Seriennummer, zur ausstellenden Personalausweisbehörde, zum Ausstellungsdatum und zur Gültigkeitsdauer des Ausweises übermittelt werden.",
+      "planted": {
+        "quote": "in Kenntnis zu stellen",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "in Kenntnis zu setzen"
+      }
+    },
+    {
+      "id": "item-051",
+      "set": "good",
+      "language": "de",
+      "text": "Soweit sich der Zustand von Biotopen und Arten aufgrund freiwilliger Maßnahmen wie vertraglicher Vereinbarungen oder der Teilnahme an öffentlichen Programmen zur Bewirtschaftungsbeschränkung auf einer Fläche verbessert, ist dieser Beitrag bei behördlichen Entscheidungen nach diesem Gesetz oder nach dem Naturschutzrecht der Länder im Zusammenhang mit der Wiederaufnahme einer Nutzung oder einer sonstigen Änderung des Zustandes dieser Fläche, auch zur Förderung der allgemeinen Kooperationsbereitschaft, begünstigend zu berücksichtigen."
+    },
+    {
+      "id": "item-052",
+      "set": "broken",
+      "language": "de",
+      "text": "Der Unternehmer kann von den Verbraucher Fracht-, Liefer- oder Versandkosten und sonstige Kosten nur verlangen, soweit er den Verbraucher über diese Kosten entsprechend den Anforderungen aus Artikel 246 Absatz 1 Nummer 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche informiert hat. Die Sätze 1 und 2 sind weder auf außerhalb von Geschäftsräumen geschlossene Verträge noch auf Fernabsatzverträge noch auf Verträge über Finanzdienstleistungen anzuwenden.",
+      "planted": {
+        "quote": "von den",
+        "type": "article-case",
+        "subtle": false,
+        "correct": "von dem"
+      }
+    },
+    {
+      "id": "item-053",
+      "set": "good",
+      "language": "de",
+      "text": "Gleiches gilt für den Namen des Händlers, der das Erzeugnis oder Produkt an Verbraucher abgibt, sowie für die Handelsbezeichnung, eine aussagekräftige Beschreibung und bildliche Darstellung des Erzeugnisses oder Produktes und in den Fällen des § 2 Absatz 1 Satz 1 Nummer 1 zusätzlich für den Namen und die Anschrift des Herstellers, Bevollmächtigten, Einführers, Händlers sowie jedes Gliedes der Liefer- und Vertriebskette; Satz 1 Nummer 2 Buchstabe a ist nicht anzuwenden."
+    },
+    {
+      "id": "item-054",
+      "set": "good",
+      "language": "de",
+      "text": "Satz 1 gilt entsprechend, soweit sich in den Fällen des § 2 Absatz 1 Satz 1 Nummer 2 bis 6 eine der in § 3 Satz 6 genannten Personen im Rahmen einer nach den Vorschriften des Verwaltungsverfahrensgesetzes oder den entsprechenden Vorschriften der Verwaltungsverfahrensgesetze der Länder durchgeführten Anhörung verpflichtet, die begehrte Information selbst zu erteilen, es sei denn, der Antragsteller hat nach § 6 Absatz 1 Satz 2 ausdrücklich um eine behördliche Auskunftserteilung gebeten oder es bestehen Anhaltspunkte dafür, dass die Information durch die Person nicht, nicht rechtzeitig oder nicht vollständig erfolgen wird."
+    },
+    {
+      "id": "item-055",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Daria versteht Deutsch gut in gewöhnlichen Gesprächen, bittet bei komplizierten Anweisungen aber um Wiederholung. Sie benennt dabei keine Stufe, keinen Kanal und kein Fähigkeitslabel. Publikumssprache: Deutsch.\n\nEine Mitarbeiterin erklärt Daria, wie sie den provisorischen Zugang zum Archiv benutzen kann. Daria zeigt auf den Stadtplan und hört aufmerksam zu. Bei der Beschreibung der letzten Abzweigung stockt sie.\n\nDaria sagt: \"Entschuldigung, den letzten Schritt bitte noch einmal.\"\n\nDie Mitarbeiterin zeichnet den Weg auf dem Plan ein. Daria wiederholt die letzte Abzweigung mit eigenen Worten und steckt den Plan in ihre Tasche. Danach macht sie sich auf den Weg.",
+      "pair": "scene-03"
+    },
+    {
+      "id": "item-056",
+      "set": "good",
+      "language": "de",
+      "text": "(2) Die Stiftung hat die Aufgabe, Unterlagen von Stellen nach § 3 Absatz 2 Nummer 5 und 6 als Archivgut des Bundes zu übernehmen, auf Dauer zu sichern, nutzbar zu machen und zu ergänzen. Dies gilt auch für Bibliotheksbestände zur deutschen Geschichte, insbesondere für solche, die in historischem oder sachlichem Zusammenhang mit der deutschen und internationalen Arbeiterbewegung stehen. § 3 Absatz 1 Satz 2 ist entsprechend anzuwenden."
+    },
+    {
+      "id": "item-057",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Lev spricht und versteht Deutsch problemlos, liest längere deutsche Sätze jedoch sehr langsam. Das Gespräch soll gelingen; die schwache Schriftverarbeitung muss sichtbar Zeit, Hilfe oder Nachfragen kosten. Publikumssprache: Deutsch.\n\nEin Kollege fragt Lev, ob am Freitag eine Besprechung möglich ist. Lev schlägt direkt eine passende Uhrzeit vor und erklärt, warum ihm der Freitag besser passt. Dann bekommt er ein Blatt mit mehreren organisatorischen Anweisungen.\n\nLev liest das Blatt sofort und erläutert alle Anweisungen mühelos.\n\nDer Kollege trägt die vereinbarte Uhrzeit in den Kalender ein. Lev behält das Blatt und bespricht beim nächsten Termin die Aufgaben mit den übrigen Beteiligten.",
+      "pair": "scene-02",
+      "planted": {
+        "quote": "erläutert alle Anweisungen mühelos.",
+        "type": "P2",
+        "correct": "Lev liest das Blatt langsam und bittet den Kollegen bei einer Zeile um Hilfe."
+      }
+    },
+    {
+      "id": "item-058",
+      "set": "broken",
+      "language": "de",
+      "text": "Wird die Beratungshilfe nicht bereits durch das Amtsgericht selbst, sondern durch eine Beratungsperson gewährt, so hast du an die Beratungsperson 15 Euro zu bezahlen. Die Beratungsperson kann auf diese Gebühr auch verzichten. Alle übrigen Kosten der Beratungshilfe trägt in aller Regel die Landeskasse. Weitergehende Gebühren können auf Sie zukommen, wenn das Amtsgericht Ihren Antrag auf Beratungshilfe ablehnt, nachdem eine Beratung bereits erfolgt ist, oder die Bewilligung von Beratungshilfe wieder aufgehoben wird.",
+      "planted": {
+        "quote": "hast du",
+        "type": "du-sie",
+        "subtle": false,
+        "correct": "haben Sie"
+      }
+    },
+    {
+      "id": "item-059",
+      "set": "good",
+      "language": "de",
+      "text": "(12) Händler von Abfällen im Sinne dieses Gesetzes ist jede natürliche oder juristische Person, die gewerbsmäßig oder im Rahmen wirtschaftlicher Unternehmen, das heißt, aus Anlass einer anderweitigen gewerblichen oder wirtschaftlichen Tätigkeit, die nicht auf das Handeln mit Abfällen gerichtet ist, oder öffentlicher Einrichtungen in eigener Verantwortung Abfälle erwirbt und weiterveräußert; die Erlangung der tatsächlichen Sachherrschaft über die Abfälle ist hierfür nicht erforderlich."
+    },
+    {
+      "id": "item-060",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Mira kann Fahrpläne auf Deutsch lesen, braucht aber beim Sprechen Zeit. Am Schalter zeigt sie ihre Fahrkarte. \"Zug nicht gekommen. Ich muss später andere Stadt. Hier, elf Uhr, aber jetzt ... welcher Zug?\" Die Mitarbeiterin zeigt ihr die nächste Verbindung. Mira liest die Anzeige selbst und fragt: \"Umsteigen einmal?\" Sie schreibt den Gleiswechsel auf, bedankt sich und geht rechtzeitig zum neuen Bahnsteig."
+    },
+    {
+      "id": "item-061",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Daria versteht Deutsch gut in gewöhnlichen Gesprächen, bittet bei komplizierten Anweisungen aber um Wiederholung. Sie benennt dabei keine Stufe, keinen Kanal und kein Fähigkeitslabel. Publikumssprache: Deutsch.\n\nEine Mitarbeiterin erklärt Daria, wie sie den provisorischen Zugang zum Archiv benutzen kann. Daria zeigt auf den Stadtplan und hört aufmerksam zu. Bei der Beschreibung der letzten Abzweigung stockt sie.\n\nDaria sagt: \"Mein Hörkanal ist nur auf der Stufe decoded.\"\n\nDie Mitarbeiterin zeichnet den Weg auf dem Plan ein. Daria wiederholt die letzte Abzweigung mit eigenen Worten und steckt den Plan in ihre Tasche. Danach macht sie sich auf den Weg.",
+      "pair": "scene-03",
+      "planted": {
+        "quote": "Hörkanal ist nur auf der Stufe decoded.",
+        "type": "P3",
+        "correct": "Daria sagt: \"Entschuldigung, den letzten Schritt bitte noch einmal.\""
+      }
+    },
+    {
+      "id": "item-062",
+      "set": "broken",
+      "language": "de",
+      "text": "Dabei hat das Bundesinstitut für Berufsbildung zu prüfen, ob das Ausbildung die Anforderungen des Berufsbildungsgesetzes erfüllt und zum Erwerb der beruflichen Handlungsfähigkeit geeignet ist. Das Bundesinstitut für Berufsbildung veröffentlicht auf seiner Internetseite regelmäßig eine Liste der Ausbildungen, für die eine entsprechende Bestätigung erteilt wurde. An den Sitzungen des wissenschaftlichen Beirats können vier Mitglieder des Hauptausschusses, und zwar je ein Beauftragter oder eine Beauftragte der Arbeitgeber, der Arbeitnehmer, der Länder und des Bundes, ohne Stimmrecht teilnehmen.",
+      "planted": {
+        "quote": "das Ausbildung",
+        "type": "article-gender",
+        "subtle": true,
+        "correct": "die Ausbildung"
+      }
+    },
+    {
+      "id": "item-063",
+      "set": "good",
+      "language": "de",
+      "text": "(1) Die öffentlichen Stellen des Bundes haben dem Bundesarchiv oder, im Fall des § 7, dem zuständigen Landes- oder Kommunalarchiv auch Unterlagen zur Übernahme anzubieten, die den Rechtsvorschriften des Bundes über die Geheimhaltung oder § 30 der Abgabenordnung in der Fassung der Bekanntmachung vom 1. Oktober 2002 (BGBl. I S. 3866; 2003 I S. 61), die zuletzt durch Artikel 1 des Gesetzes vom 21. Dezember 2019 (BGBl. I S. 2875) geändert worden ist, unterliegen."
+    },
+    {
+      "id": "item-064",
+      "set": "broken",
+      "language": "de",
+      "text": "Der Unternehmer hat die Nacherfüllung innerhalb einer angemessenen Frist ab dem Zeitpunkt, zu dem der Verbraucher ihn über den Mangel unterrichtet hat, und ohne erhebliche Unannehmlichkeiten für den Verbraucher durchzuführen, wobei die Art der Ware sowie der Zweck, für den der Verbraucher die Ware benötigt, zu berücksichtigen sind. Der Unternehmer kann dem Verbraucher für die Dauer der Nachbesserung unentgeltlich eine Ersatzware zur Verfügung setzen.",
+      "planted": {
+        "quote": "zur Verfügung setzen",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "zur Verfügung stellen"
+      }
+    }
+  ]
+}
