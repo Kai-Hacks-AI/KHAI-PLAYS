@@ -6,15 +6,15 @@ commission: houses-andersen
 expected_documents: 3
 commands:
   format:
-    - khai-check-object houses/andersen/personas/hans-christian-andersen.md
-    - khai-check-persona houses/andersen/personas/hans-christian-andersen.md
+    - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts houses/andersen/personas/hans-christian-andersen.md
+    - node playmaking/opera/skills/khai-playwright/scripts/check-persona.ts houses/andersen/personas/hans-christian-andersen.md
   language:
-    - lang-check --gate-detection houses/andersen/house.md
-    - lang-check --gate-detection houses/andersen/personas/hans-christian-andersen.md
-    - lang-check houses/andersen/sourcebook.md
-  index: khai-build-lore-index --repo . --revision <full sha> --scope houses/andersen --scope patterns
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/andersen/house.md
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/andersen/personas/hans-christian-andersen.md
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . houses/andersen/sourcebook.md
+  index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope houses/andersen --scope patterns
   unit: >-
-    node check-unit.mjs houses/andersen --repo . --revision <full sha> --package-dir <dir> --kind house
+    node check-unit.mjs houses/andersen --repo . --revision <full sha> --package-dir <tools> --kind house
     --allow-new-form --expect-legacy-gaps 1 --expect-file houses/andersen/house.md --expect-file houses/andersen/personas/hans-christian-andersen.md --expect-file houses/andersen/sourcebook.md
   loan: git diff --exit-code <lender sha> HEAD -- houses/andersen/personas
 ---
@@ -29,7 +29,7 @@ The commands stand in the front matter. The Casting records each command as it w
 
 **Index.** The index runs without an error and lists all three files of the House. A mistyped scope also ends without an error, so the list must be read.
 
-**The unit.** The acceptance script passes with this folder in place. It must run on the full revision in a clean copy.
+**The unit.** The acceptance script passes with this folder in place. It must run on the full revision in a clean copy. It starts the tools from the source, through a small folder made for this, so no built package is needed.
 
 **A loan.** In a scratch copy, the Persona is lent unchanged to a German Play that names the House as its lender. The file stays the same Git blob, and the language check passes on the Play.
 

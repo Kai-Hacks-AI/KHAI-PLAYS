@@ -14,7 +14,7 @@ files:
 author_briefs:
   - houses/andersen/commissions/houses-andersen/author-brief-andersen.md
 waits_for:
-  - "#435 step 1: #439, #440, #441, #442"
+  - "#435 step 1: #439, #440, #441"
   - "#435 step 2: Sourcebook convention"
   - "#432 part A: tools skip commissions, authorizations are frozen"
   - "#433 and #434: Skill guidance"

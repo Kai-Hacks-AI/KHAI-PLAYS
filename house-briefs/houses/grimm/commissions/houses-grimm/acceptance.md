@@ -6,18 +6,18 @@ commission: houses-grimm
 expected_documents: 4
 commands:
   format:
-    - khai-check-object houses/grimm/personas/jacob-grimm.md
-    - khai-check-persona houses/grimm/personas/jacob-grimm.md
-    - khai-check-object houses/grimm/personas/wilhelm-grimm.md
-    - khai-check-persona houses/grimm/personas/wilhelm-grimm.md
+    - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts houses/grimm/personas/jacob-grimm.md
+    - node playmaking/opera/skills/khai-playwright/scripts/check-persona.ts houses/grimm/personas/jacob-grimm.md
+    - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts houses/grimm/personas/wilhelm-grimm.md
+    - node playmaking/opera/skills/khai-playwright/scripts/check-persona.ts houses/grimm/personas/wilhelm-grimm.md
   language:
-    - lang-check --gate-detection houses/grimm/house.md
-    - lang-check --gate-detection houses/grimm/personas/jacob-grimm.md
-    - lang-check --gate-detection houses/grimm/personas/wilhelm-grimm.md
-    - lang-check houses/grimm/sourcebook.md
-  index: khai-build-lore-index --repo . --revision <full sha> --scope houses/grimm --scope patterns
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/grimm/house.md
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/grimm/personas/jacob-grimm.md
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/grimm/personas/wilhelm-grimm.md
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . houses/grimm/sourcebook.md
+  index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope houses/grimm --scope patterns
   unit: >-
-    node check-unit.mjs houses/grimm --repo . --revision <full sha> --package-dir <dir> --kind house
+    node check-unit.mjs houses/grimm --repo . --revision <full sha> --package-dir <tools> --kind house
     --allow-new-form --expect-legacy-gaps 1 --expect-file houses/grimm/house.md --expect-file houses/grimm/personas/jacob-grimm.md --expect-file houses/grimm/personas/wilhelm-grimm.md --expect-file houses/grimm/sourcebook.md
   loan: git diff --exit-code <lender sha> HEAD -- houses/grimm/personas
 ---
@@ -32,7 +32,7 @@ The commands stand in the front matter. The Casting records each command as it w
 
 **Index.** The index runs without an error and lists all four files of the House. A mistyped scope also ends without an error, so the list must be read.
 
-**The unit.** The acceptance script passes with this folder in place. It must run on the full revision in a clean copy.
+**The unit.** The acceptance script passes with this folder in place. It must run on the full revision in a clean copy. It starts the tools from the source, through a small folder made for this, so no built package is needed.
 
 **A loan.** In a scratch copy, one of the two Personas is lent unchanged to a Danish Play that names the House as its lender. The file stays the same Git blob, and the language check passes on the Play.
 
