@@ -11,9 +11,7 @@ author_gets:
   - "the files under patterns/ that these three Personas name, never a rehearsals/ folder"
   - playmaking/opera/skills/khai-playwright/SKILL.md
 author_never_gets:
-  - houses/grimm/house.md
   - houses/grimm/sourcebook.md
-  - houses/andersen/house.md
   - houses/andersen/sourcebook.md
   - plays/grimm-play/
   - plays/andersen-play/
@@ -271,6 +269,8 @@ This text is for the operator and the graders. No author and no reader sees it.
 ## Running the writing
 
 Give the session its brief, the three Personas from the opened Houses, the Pattern files that they name and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in: no web, no connectors, no memory and no other brief. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
+
+This Play borrows the three Personas and makes its own room, so the Places of the two Houses are not in the folder. That is the choice of this commission and no general rule. If the author asks for one of them, the Owner decides on the loan.
 
 The titles of the tales that Andersen read on other days are left out of the brief on purpose. Don't tell the author that something was left out.
 

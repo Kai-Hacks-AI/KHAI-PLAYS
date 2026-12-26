@@ -3,40 +3,44 @@ title: "Acceptance of the Andersen House"
 language: en
 unit: houses/andersen
 commission: houses-andersen
-expected_documents: 3
+expected_documents: 4
 commands:
   format:
+    - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts houses/andersen/house.md
     - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts houses/andersen/personas/hans-christian-andersen.md
     - node playmaking/opera/skills/khai-playwright/scripts/check-persona.ts houses/andersen/personas/hans-christian-andersen.md
   language:
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/andersen/repertoire.md
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/andersen/house.md
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection houses/andersen/personas/hans-christian-andersen.md
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . houses/andersen/sourcebook.md
   index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope houses/andersen --scope patterns
   unit: >-
     node check-unit.mjs houses/andersen --repo . --revision <full sha> --package-dir <tools> --kind house
-    --allow-new-form --expect-legacy-gaps 1 --expect-file houses/andersen/house.md --expect-file houses/andersen/personas/hans-christian-andersen.md --expect-file houses/andersen/sourcebook.md
-  loan: git diff --exit-code <lender sha> HEAD -- houses/andersen/personas
+    --allow-new-form --expect-legacy-gaps 1 --expect-file houses/andersen/house.md --expect-file houses/andersen/personas/hans-christian-andersen.md --expect-file houses/andersen/sourcebook.md --expect-file houses/andersen/repertoire.md
+  loan: git diff --exit-code <lender sha> HEAD -- <selected House file>
 ---
 
 # Acceptance of the Andersen House
 
 The commands stand in the front matter. The Casting records each command as it was run, the revision and the result.
 
-**Format.** The Persona passes the object check and the Persona check. The House page has no type, so these checks do not run on it.
+**Format.** The Place and each Persona pass the object check. The Place has type place, language, voice, its self owner houses/andersen/house.md and all six Place chapters in order. Each Persona also passes the Persona check and names the same House as owner. This is an ownership relation, not a uses edge. The Repertoire and Sourcebook are records, not dramatic objects.
 
-**Language.** The House page and the Persona pass the language check on their own. The output must not say `LANG_INHERIT_UNRESOLVED`, because the check still ends without an error when a file does not name its language. The Sourcebook runs separately and must show no language that differs from the one it declares. A passage that stays unclear gets one line in the Casting.
+**Language.** The Place, each Persona and the Repertoire pass the language check on their own. The output must not say `LANG_INHERIT_UNRESOLVED`, because the check still ends without an error when a file does not name its language. The Sourcebook runs separately and must show no language that differs from the one it declares. A passage that stays unclear gets one line in the Casting.
 
-**Index.** The index runs without an error and lists all three files of the House. A mistyped scope also ends without an error, so the list must be read.
+**Index.** The index runs without an error, lists all four files of the House and identifies house.md as both the unit root and a Place. The root's permitted self-ownership is neither a composition dependency nor an owner-cycle. A mistyped scope also ends without an error, so the list must be read.
 
 **The unit.** The acceptance script passes with this folder in place. It must run on the full revision in a clean copy. It starts the tools from the source, through a small folder made for this, so no built package is needed.
 
-**A loan.** In a scratch copy, the Persona is lent unchanged to a German Play that names the House as its lender. The file stays the same Git blob, and the language check passes on the Play.
+**A loan.** In scratch copies, a Play in German borrows the Place alone, one Persona alone, and then both through explicit separate selections. In each case its Estate and front matter name the lender and pinned full revision and its selections name precisely what is borrowed. Each selected file stays the same Git blob and its original language and voice remain. Check the loan and language on the Play. No Persona or Place is inserted because of ownership, and neither record is a loan. The check must reject a modified selected file, wrong or missing owner and unresolved link where the approved contract requires them, not refuse the Place because it is a root. These are scratch checks, not new Play or Performance commissions.
 
 **Reading.** The readings follow the operator's brief and the authorization. Every quoted error has been settled by hand, and the Casting says what stays unknown.
 
 **Facts and invention.** For each Persona, verify every claimed historical fact against the packet and every inference or invented playable choice against its documented status; reject statements presented as historical that exceed the witnesses.
 
-**Artistic reading.** Read each Persona aloud. Which passage makes this one Persona perceptible through its own prose? Quote it. Does the whole prose keep to what the line `voice` says? Do Taxonomy and Owner speak about the person, with the facts about the file left to the front matter? Does no sentence of a Persona link to the House page? If a passage only gives instructions or describes the person from outside, quote it and say why it falls short. Otherwise say that you found none. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+**Artistic reading.** Read each Persona aloud. Which passage makes this one Persona perceptible through its own prose? Quote it. Does the whole prose keep to what the line `voice` says? Do Taxonomy and Owner speak about the person, with the facts about the file left to the front matter? Can this Persona be borrowed independently with only its authorized selections, without requiring the Place or another Persona? If a passage only gives instructions or describes the person from outside, quote it and say why it falls short. Otherwise say that you found none. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+
+Read the Place aloud on its own. Quote where its own voice makes a spatial relation, pressure or actual possibility palpable. Does Taxonomy make a kind of place present and Owner a relation within the Place, rather than a file notice? Do Shown and Holds give bearings and material conditions, Offers an available action and Withheld a boundary or conditional cost? Are there choices without a required visitor, a preassigned feeling or a forced act? Quote an exception, or say none. Read it beside each Persona without making either speak like the other. In a hypothetical Village made from twenty borrowed Places, read two selected Places side by side or describe the independent borrowing from the actual available Place file; do not invent a second result. The host chooses their relation, and the borrowed prose remains the same. A Place may deliberately resemble a literary style but need not. Check every claim made as historical against the named witness and every inference or invented detail against its recorded status in the Sourcebook. Invention is not a fault for want of a witness; presenting it as obtained history is. This is a person's judgement, not a score; no model, new authoring or performance test is required by this paragraph.
 
 This acceptance covers the finished House. The Casting that brings in these briefs adds no file of the House itself, so the acceptance script does not apply to it.

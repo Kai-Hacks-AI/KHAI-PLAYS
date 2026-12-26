@@ -106,6 +106,38 @@ sourcebook_front_matter:
       id: "doi:10.1515/9783839403143-012"
       language: de
       edition: "Atelier und Dichterzimmer in neuen Medienwelten, Bielefeld, transcript Verlag, 2005 print; DOI-linked 2015 digital chapter, pp. 165–186; p. 178 (chapter PDF p. 14)"
+    - section: "grimm-dwelling--dated-letter-and-berlin-residence-records"
+      id: "url:https://digital.ub.uni-paderborn.de/ihd/content/structure/6595629"
+      language: de
+      edition: "Hans Gürtler collected, Albert Leitzmann ed., Jena, Frommann, 1923, Jacob to Blume, 13 March 1841 p.30 (PDF p.33)"
+    - section: "grimm-dwelling--dated-letter-and-berlin-residence-records"
+      id: "url:https://staatsbibliothek-berlin.de/die-staatsbibliothek/abteilungen/kinder-und-jugendbuecher/aktuelles/ausstellung/spuren-im-stadtbild/karten-und-stadtplaene"
+      language: de
+      edition: "undated institutional Berlin maps exhibition, residence chronology"
+    - section: "grimm-dwelling--dated-letter-and-berlin-residence-records"
+      id: "doi:10.1515/9783839403143-012"
+      language: de
+      edition: "Bernhard Lauer, 2005 print; DOI-linked 2015 digital chapter, residence chronology"
+    - section: "grimm-dwelling--dated-letter-and-berlin-residence-records"
+      id: "url:https://landkreistag.de/images/stories/publikationen/bd-95.pdf"
+      language: de
+      edition: "undated for this register, property history, PDF p.42"
+    - section: "grimm-dwelling--family-and-visits"
+      id: "url:https://www.grimmnetz.de/old-content/bv/tb/tb.html"
+      language: de
+      edition: "undated correspondence register, SBB Nachl. Grimm 151,1, nos.2903–2923, July–August 1845"
+    - section: "grimm-dwelling--family-and-visits"
+      id: "url:https://api.pageplace.de/preview/DT0400.9783777624709_A24245496/preview-9783777624709_A24245496.pdf"
+      language: de
+      edition: "Stephan Bialas, Brüder Grimm Gedenken, 2005, letter 20 October 1838, p.15/PDF24"
+    - section: "grimm-dwelling--family-and-visits"
+      id: "url:https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/24120_wild-henriette-dorothea-dortchen"
+      language: de
+      edition: "undated historical-biographical entry, Wild, Henriette Dorothea (Dortchen)"
+    - section: "grimm-dwelling--family-and-visits"
+      id: "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf"
+      language: da
+      edition: "Helga Vang Lauridsen and Tue Gad ed., København, G.E.C. Gads Forlag, 1974, 24 Dec 1845 p.31/PDF54"
   publications:
     - id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
       title: "Kinder und Hausmärchen, Zweiter Band"
@@ -188,13 +220,15 @@ This text is for the operator and the graders. No author and no reader sees it.
 
 Give each session its own brief, the Pattern files the brief allows and the Playwright Skill, in an empty folder outside any repository. Nothing else goes in: no web, no connectors, no memory, no other brief. The sessions may get the output of the format checks back up to three times in the same conversation. Say nothing else to them.
 
+The existing Persona sessions and inputs stay separate. If the Owner authorizes a Place session, give it only author-brief-place.md and the Playwright Skill in the same isolated conditions, without any Persona or other House file, control passage, other brief, output, research link or repository access. Do not append the evidence register or full source page. The Place author returns the dramatic file and its own English encoding statements. The operator keeps them distinct from Persona encodings. The proposed allocation is one independent Place-writing session per House and one reserve per House, subject to the Owner's explicit decision; no model reading of a Place is assumed to fit the earlier Persona allocation.
+
 The Mother Tongue widths and the widths for thinking are left out of the list of allowed files on purpose. No Persona gets either.
 
 ## Putting the House together
 
-Take the House page below as it stands. The House page is the House's ownership and repertoire record, and the Sourcebook is its record of evidence and invention. Neither is a dramatic Persona file; the Persona has its own voice, and the records do not take that voice on. Nobody plays from the House page. It goes to no author and into no role packet, and a Play that borrows the Persona never links it. The Impresario and a Director read it to see who owns what and on which terms. For the Sourcebook, take the two sections below word for word and the front matter from this brief, where `sources` and `publications` stand ready. Keep only publications that the final Sourcebook cites. If an opened Pattern or House already declares one of them, copy its title, year and authors exactly, or the index reports a conflict.
+Take house.md from the Place author. It is a Place with its own language and voice, its own six chapters and its own root owner address. Do not assemble dramatic prose from the Repertoire, borrow the Persona's voice or put an ownership notice in the Place. Ownership, loan terms and the Repertoire stand in repertoire.md beside it, and evidence and invention in sourcebook.md. A House's dramatic files, including its Place, can be lent individually or deliberately selected together. Its two records are not loaned. Owning a file pulls nothing into a Play. The Place may go into a role or production packet when selected by the authorized composition, just like another artistic file. For the Sourcebook take the Origin and Restrictions below, with the Place additions, and front matter from this brief. Keep only the publications actually cited; reuse exact existing publication identifiers and title, year and authors where already declared.
 
-Write one or two English sentences for the Line of Work. Put the section on the encoding together from what the two writing sessions handed in. Then replace the suggested widths in the Restrictions with the ones the Personas really use, or say that a channel stays open. Never make up a width.
+Write one or two English sentences for the Line of Work. Put the section on the encoding together from what the separate authors handed in, distinguishing the Place and each Persona. Then replace the suggested widths in the Restrictions with the ones the Personas really use, or say that a channel stays open. Never make up a width.
 
 The sources that are still wanted stay as the Restrictions list them. They hold nothing up.
 
@@ -202,7 +236,7 @@ The learned circles of Berlin around 1845 are attested for both brothers, and ho
 
 ## What a borrowing Play does
 
-A Play that borrows one of these Personas says in its Estate, in whole sentences, whose Persona it is and on what terms. Its front matter names the House and the full Git revision of the loan, and it lists the Persona file itself, never the House page.
+A Play that borrows one or more files of this House says in its Estate in whole sentences what it borrows, whose work it is and on what terms. Its front matter names the House and the full immutable Git revision of the loan and selects the file or files actually used. It may select house.md alone, or a Persona alone, or an intentional combination. An owner relation is not a selection. The Repertoire and Sourcebook are records rather than loaned material. No unselected file is admitted to a packet merely because it has the same owner.
 
 ## Running the readings
 
@@ -212,25 +246,27 @@ Reader 2 reads each file once, first for the language and then with questions on
 
 Every quoted error is checked by hand, without saying which reader found it. Scene Shop checks it against the register and its sources, and Preview Panel checks the language. Confirmed errors are corrected before the Casting. A person reading the files is recommended but not required.
 
-## The House page
+Keep these calibrated Persona readings, controls, order, questions and session counts unchanged. Review the Place as a separate artistic file according to the acceptance; no new model reading is authorized. A competent human artistic reading is suitable. The existing Danish reader limitation remains as stated; it is not remedied by the addition of a Place.
+
+## The Repertoire record
 
 `````markdown
 ---
-title: Grimm House
+title: "Grimm House — Repertoire"
 language: en
 ---
 
-# Grimm House
+# Grimm House — Repertoire
 
 ## Ownership and loan terms
 
-The Grimm House keeps two Personas, one of Jacob Grimm and one of Wilhelm Grimm. They are two people and never one role. The House owns these two files and decides on every change to them. It does not own the historical brothers, their writings or any Pattern made from their way of telling.
+The Grimm House owns its Place and its Persona files and decides on every change to them. It does not own the historical persons, their writings, the historical place or any Pattern made from their way of telling.
 
-Another work may borrow a Persona. It then points to the file itself at one full Git revision, names the House as its owner, says for how long and for what it borrows, and leaves the file as it is. Nobody copies, translates or rewrites a borrowed Persona. A loan never passes on ownership, and a Play that borrows from the House is not governed by it. Staging, adapting, translating and publishing each need their own permission.
+Another work may borrow a dramatic file. It then points to the file itself at one full Git revision, names the House as its owner, says for how long and for what it borrows, and leaves the file as it is. Nobody copies, translates or rewrites a borrowed dramatic file. Ownership and the loan do not of themselves bring another file into the work. A loan never passes on ownership, and a Play that borrows from the House is not governed by it. Staging, adapting, translating and publishing each need their own permission. The Repertoire and Sourcebook are records, not dramatic loans.
 
 ## Repertoire
 
-The House offers [Jacob Grimm](personas/jacob-grimm.md) and [Wilhelm Grimm](personas/wilhelm-grimm.md). Both Personas are written in German and stay in German wherever they are borrowed.
+The House offers the [Grimm House Place](house.md), [Jacob Grimm](personas/jacob-grimm.md) and [Wilhelm Grimm](personas/wilhelm-grimm.md). All three are written in German and belong to the Grimm House. Each can be lent on its own; Jacob and Wilhelm are two people and never one role. Each file keeps its own voice and language wherever it is borrowed.
 `````
 
 ## Origin and Restrictions for the Sourcebook
@@ -321,6 +357,16 @@ A separate notice of 1854 follows it in the reprint and says that the third edit
 ### Bernhard Lauer — Authentische Orte und rekonstruierte Erinnerungsstätten am Beispiel der Brüder Grimm
 
 Scene Shop consulted the indexed chapter text, including the caption on printed page 178 (chapter PDF page 14). That the brothers lived together at Lennéstraße 8 from 1841 to 1846 only confirms the context. The exact room, private conditions and behavior cannot be deduced from it.
+
+### Grimm dwelling — dated letter and Berlin residence records
+
+Scene Shop consulted the indexed text of the 13 March 1841 letter from Jacob to Blume in Briefe der Brüder Grimm, collected Hans Gürtler, edited Albert Leitzmann, Jena, Frommann, 1923, printed p.30 (PDF p.33); the page image and autograph were not obtained. The reported choice of the outlying Lennéstraße address and the freight of the move belong to that date. The institutional Berlin maps exhibition and Lauer's residence chronology corroborate the family's occupancy; these are later historical accounts, not a contemporary plan. The Deutscher Landkreistag property history, PDF p.42, records the developing residential street and a visitor during this occupancy. The exact room, view, furniture and access arrangements remain unknown. The later Linkstraße plan and later study images are not evidence of this interior.
+
+### Grimm dwelling — family and visits
+
+Scene Shop consulted the indexed Grimm correspondence register, SBB Nachl. Grimm 151,1, numbers 2903–2923, July and August 1845, not the underlying letter texts. The entries establish addressed correspondence and some practical family business, not exact contents, receipt or whereabouts. The Berlin institutional account and Lauer identify the family; the earlier Dortchen letter of 20 October 1838 and the biographical account of her literary participation witness her independent relationships, not words or conduct in this Place on a later date. The 24 December 1845 Andersen diary (III p.31/PDF54) is a dated visit report, not a room record. These sources informed the Place-author packet in the limited form actually supplied.
+
+The Place is an original interpretation for the stage, not a reconstruction certified by the witnesses. The English encoding records particular claims, their witness depth and limits; it distinguishes bounded inferences, unknowns and deliberately invented physical and dramatic conditions and the Place's chosen voice. A historical gap is not a limit on invention. Neither the presence of an actual person nor the Persona's voice is established or required by the Place. The Place and each Persona remain separately lendable in their own language and voice as their Repertoire describes; owning a file does not select it for another work. The two records do not become dramatic loans.
 
 ## Restrictions
 
