@@ -56,3 +56,24 @@ export function readSnapshot(snapshot: Snapshot): Document[] {
     }
   });
 }
+
+export function blobAtRevision(
+  repo: string,
+  revision: string,
+  path: string,
+  snapshot: string,
+): { ok: true; blob: string } | { ok: false; reason: 'not-commit' | 'not-in-history' | 'missing-path' } {
+  const read = (...args: string[]) => {
+    try {
+      return execFileSync('git', args, { cwd: repo, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true })
+        .toString()
+        .trim();
+    } catch {
+      return undefined;
+    }
+  };
+  if (read('cat-file', '-t', revision) !== 'commit') return { ok: false, reason: 'not-commit' };
+  if (read('merge-base', '--is-ancestor', revision, snapshot) === undefined) return { ok: false, reason: 'not-in-history' };
+  const blob = read('rev-parse', '--verify', `${revision}:${path}`);
+  return blob ? { ok: true, blob } : { ok: false, reason: 'missing-path' };
+}

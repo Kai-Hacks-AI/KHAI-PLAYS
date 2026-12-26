@@ -4,7 +4,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import type { Nodes } from 'mdast';
 import { parseDocument } from 'yaml';
 import { bibliography, fields, list, normalizeText, orcid, publicationKey, record, requiredText } from './lore-identity.ts';
-import { defaultScope, readSnapshot, type Document, type Snapshot } from './lore-snapshot.ts';
+import { blobAtRevision, defaultScope, readSnapshot, type Document, type Snapshot } from './lore-snapshot.ts';
 
 type Declaration = { location: string; field: string };
 type Diagnostic = Declaration & {
@@ -14,7 +14,7 @@ type Edge = { from: string; to: string; kind: string; location: string };
 type Heading = { fragment: string; parents: string[]; depth: number };
 type Use = { section: string; optional: boolean; url: string; location: string };
 type Parsed = Document & {
-  address: string; headings: Heading[]; uses: Use[]; metadata: unknown; lenders: Map<string, Set<string>>;
+  address: string; headings: Heading[]; uses: Use[]; links: string[]; metadata: unknown; lenders: Map<string, Set<string>>;
 };
 type Target = { address: string; blocked?: boolean };
 type Author = { name: string; key?: string };
@@ -51,7 +51,8 @@ function parseMarkdown(doc: Document): Parsed {
   const lenders = new Map<string, Set<string>>();
   const ancestors: Heading[] = [];
   const slugger = new GithubSlugger();
-  for (const node of fromMarkdown(body).children) {
+  const tree = fromMarkdown(body);
+  for (const node of tree.children) {
     if (node.type === 'heading') {
       while (ancestors.length && ancestors.at(-1)!.depth >= node.depth) ancestors.pop();
       const heading = {
@@ -84,7 +85,26 @@ function parseMarkdown(doc: Document): Parsed {
       });
     }
   }
-  return { ...doc, address, headings, uses, metadata, lenders };
+  const definitions = new Map<string, string>();
+  const collectDefinitions = (node: Nodes) => {
+    if (node.type === 'definition') {
+      const key = node.identifier.toLowerCase();
+      if (!definitions.has(key)) definitions.set(key, node.url);
+    }
+    if ('children' in node) node.children.forEach(collectDefinitions);
+  };
+  collectDefinitions(tree);
+  const links: string[] = [];
+  const collectLinks = (node: Nodes) => {
+    if (node.type === 'link') links.push(node.url);
+    else if (node.type === 'linkReference') {
+      const url = definitions.get(node.identifier.toLowerCase());
+      if (url !== undefined) links.push(url);
+    }
+    if ('children' in node) node.children.forEach(collectLinks);
+  };
+  collectLinks(tree);
+  return { ...doc, address, headings, uses, links, metadata, lenders };
 }
 
 function targetAddress(doc: Parsed, value: string, relative: boolean): string {
@@ -103,6 +123,14 @@ function targetAddress(doc: Parsed, value: string, relative: boolean): string {
     throw new Error('target escapes the repository or does not name Markdown');
   }
   return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
+}
+
+function hasBackslashOrControlChar(value: string): boolean {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code === 92 || code <= 31) return true;
+  }
+  return false;
 }
 
 function compatible(left: Citation, right: Citation): boolean {
@@ -196,8 +224,71 @@ export function buildIndex(snapshots: Snapshot[]) {
     }
   }
 
+  const root = snapshots.find(snapshot => !snapshot.name);
   for (const doc of documents.values()) {
     const { address } = doc;
+    if (!doc.scope && root) {
+      const checkedHousePaths = new Set<string>();
+      for (const url of new Set(doc.links)) {
+        if (/^[a-z][a-z0-9+.-]*:|^#/i.test(url)) continue;
+        const rawTarget = url.split('#')[0];
+        if (!rawTarget || rawTarget.startsWith('/') || rawTarget.includes('?')) continue;
+        let decoded: string;
+        try {
+          decoded = decodeURIComponent(rawTarget);
+        } catch {
+          continue;
+        }
+        if (hasBackslashOrControlChar(decoded)) continue;
+        const path = posix.normalize(posix.join(posix.dirname(doc.path), decoded));
+        const house = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(path)?.[1];
+        if (!house || doc.path.startsWith(`houses/${house}/`) || checkedHousePaths.has(path)) continue;
+        checkedHousePaths.add(path);
+        const revisions = [...new Set([house, `${house}-house`].flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
+        if (!revisions.length) {
+          diagnostics.push({
+            code: 'missing-lender-revision',
+            location: address,
+            field: 'Lender',
+            target: path,
+            message: `Declare - Lender: ${house} at <full Git SHA> (or ${house}-house) in Estate, Owner or Origin.`,
+          });
+          continue;
+        }
+        const now = blobAtRevision(root.repo, root.revision, path, root.revision);
+        if (!now.ok) {
+          diagnostics.push({
+            code: 'missing-target',
+            location: address,
+            field: 'Lender',
+            target: path,
+            message: 'The borrowed file does not exist in the indexed snapshot.',
+          });
+        }
+        for (const sha of revisions) {
+          const lent = blobAtRevision(root.repo, sha, path, root.revision);
+          if (!lent.ok) {
+            diagnostics.push({
+              code: 'invalid-lender-revision',
+              location: address,
+              field: 'Lender',
+              target: path,
+              suppliedRevision: sha,
+              message: `${sha}: ${lent.reason}`,
+            });
+          } else if (now.ok && now.blob !== lent.blob) {
+            gaps.push({
+              code: 'lender-target-changed',
+              location: address,
+              field: 'Lender',
+              target: path,
+              expectedRevision: sha,
+              message: `Borrowed file changed since ${sha} (lender blob ${lent.blob}, snapshot blob ${now.blob}).`,
+            });
+          }
+        }
+      }
+    }
     for (const use of doc.uses) attempt(use.location, 'Uses', () => {
       if (!use.url) throw new Error('expected one direct Markdown link immediately after the Uses label');
       const target = bind(doc, use.url, true, use.location, 'Uses');
