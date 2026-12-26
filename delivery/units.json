@@ -25,6 +25,13 @@
     "playmaking/opera/foundations/**",
     "playmaking/opera/architecture/**",
     "patterns/*/rehearsals/**",
-    "playmaking/opera/skills/*/evaluation/**"
+    "playmaking/opera/skills/*/evaluation/**",
+    "patterns/*/commissions/*/authorizations/**",
+    "houses/*/commissions/*/authorizations/**",
+    "plays/*/commissions/*/authorizations/**",
+    "productions/*/commissions/*/authorizations/**",
+    "performances/*/*/commissions/*/authorizations/**",
+    "publications/*/*/commissions/*/authorizations/**",
+    "playmaking/opera/skills/*/commissions/*/authorizations/**"
   ]
 }
