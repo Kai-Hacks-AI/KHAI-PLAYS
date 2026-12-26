@@ -1,6 +1,6 @@
 # For the Owner: may the briefs for the three Plays be cast?
 
-**Do you accept the briefs for the Grimm Play (#503), the Andersen Play (#504) and *The Meeting* (#505) as they stand in [`final-briefs/plays`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/37749cac8a7dfe64ea9e4794c3283251323491c7/final-briefs/plays)?**
+**Do you accept the briefs for the Grimm Play (#503), the Andersen Play (#504) and *The Meeting* (#505) as they stand in [`final-briefs/plays`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/1fd708d5f96be51fe519ef69c2c4b44b0f03e77d/final-briefs/plays)?**
 
 | Your answer | What happens |
 |---|---|

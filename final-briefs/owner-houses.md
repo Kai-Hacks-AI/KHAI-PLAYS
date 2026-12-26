@@ -1,6 +1,6 @@
 # For the Owner: may the briefs for the two Houses be cast?
 
-**Do you accept the briefs for the Grimm House (#499) and the Andersen House (#500) as they stand in [`final-briefs/houses`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/37749cac8a7dfe64ea9e4794c3283251323491c7/final-briefs/houses)?**
+**Do you accept the briefs for the Grimm House (#499) and the Andersen House (#500) as they stand in [`final-briefs/houses`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/1fd708d5f96be51fe519ef69c2c4b44b0f03e77d/final-briefs/houses)?**
 
 | Your answer | What happens |
 |---|---|
