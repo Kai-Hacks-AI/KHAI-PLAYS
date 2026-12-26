@@ -2,21 +2,26 @@
 title: "Tongue: English"
 type: position
 language: en
+owner: patterns/tongues/play.md
+kind: patterns/tongues/position/tongue.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/tongues/position/tongue.md
 ---
 
 ## Taxonomy
 
-Position; linguistic medium; standardized modern English (`en`) as a historically evolving repertoire, distinct from any speaker's capability profile or nationality.
+Standardized modern English is a historically evolving linguistic medium, distinct from the ability or nationality of any person who uses it.
 
 ## Owner
 
-KHAI PLAYS owns this standing description, reworked from `ChBrain/khai-cultures @ 7a5dbc5f759c054c0744470b741cfcd8427d2e98` (`packages/khai-cultures-tongues/`). It depends on the general Tongue standing:
-
-- Uses (required) [Tongue](tongue.md)
+KHAI PLAYS owns this description of English, reworked from its earlier Tongues package. It builds on the [general Tongue standing](tongue.md).
 
 ## Has
 
-Provides English structural resources that remain optional dramatic tools rather than mandatory traits: flexible word order and focus placement, article definiteness and personal pronoun reference, and aspectual contrast such as present continuous versus simple present. Supplies historical awareness that nineteenth-century standard usage differed from present-day prose and that `thou` and `you` shifted unevenly across time, genre, and dialect.
+English offers structural resources that remain optional dramatic tools rather than mandatory traits: flexible word order and focus placement, article definiteness and personal pronoun reference, and aspectual contrast such as present continuous versus simple present. A historical scene also needs to account for the fact that nineteenth-century standard usage differed from present-day prose and that `thou` and `you` shifted unevenly across time, genre, and dialect.
 
 ## Obligations
 
@@ -28,4 +33,4 @@ Choosing modern English loses explicit second-person intimacy markers equivalent
 
 ## Drives
 
-Situational pressure pulls speakers toward choosing between indirect politeness and blunt directness, marked emphasis and plain word order, or ongoing progressive framing and settled habit—while leaving every actual utterance and motive open to the performer.
+A request may go straight to its point or make its way there by courtesy. Stress shifts; a plain order gives way to emphasis; what someone does may differ from what they are doing. No such choice settles the words or motives of the performer.

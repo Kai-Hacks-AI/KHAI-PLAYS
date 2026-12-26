@@ -2,17 +2,22 @@
 title: "Tongue: German"
 type: position
 language: de
+owner: patterns/tongues/play.md
+kind: patterns/tongues/position/tongue.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/tongues/position/tongue.md
 ---
 
 ## Taxonomy
 
-Position; sprachliches Medium; Standarddeutsch (`de`) als historisch gewachsenes Repertoire, streng getrennt von individueller Sprachfähigkeit, kultureller Zugehörigkeit und persönlicher Identität.
+Das Standarddeutsche ist ein historisch gewachsenes sprachliches Repertoire, unabhängig von den individuellen Fähigkeiten, der kulturellen Zugehörigkeit und der persönlichen Identität seiner Sprecher.
 
 ## Owner
 
-KHAI PLAYS verantwortet diese Positionsbeschreibung auf Grundlage der Umarbeitung von `ChBrain/khai-cultures @ 7a5dbc5f759c054c0744470b741cfcd8427d2e98` (`packages/khai-cultures-tongues/`). Sie stützt sich ausschließlich auf die übergeordnete Position:
-
-- Uses (required) [Tongue](tongue.md)
+KHAI PLAYS verantwortet diese Beschreibung des Deutschen als Umarbeitung des früheren Tongues-Pakets. Sie stützt sich ausschließlich auf die [übergeordnete Sprachposition](tongue.md).
 
 ## Has
 
@@ -24,8 +29,8 @@ Halte eine einmal gewählte Anredeform in der Szene verlässlich durch oder mach
 
 ## Loses
 
-Wer Standarddeutsch wählt, verliert jede unverbindliche Neutralität in der direkten Anrede und kann Nähe oder Distanz kaum unmarkiert im Raum stehen lassen. Ebenso geht die Annahme verloren, es gebe eine einzige einheitliche Umgangssprache oder eine feste Verknüpfung zwischen Dialekt, Bildung und moralischem Rang.
+Im Standarddeutschen können Anredeformen Nähe oder Distanz markieren; wer diesen Unterschied vermeiden will, muss unter Umständen auf eine andere Formulierung ausweichen. Ebenso geht die Annahme verloren, es gebe eine einzige einheitliche Umgangssprache oder eine feste Verknüpfung zwischen Dialekt, Bildung und moralischem Rang.
 
 ## Drives
 
-Situativer Druck entsteht besonders durch die markierte Wahl zwischen `du` und `Sie`: Jede Anrede zieht eine spürbare Grenze zwischen Vertraulichkeit, Respekt, Abwehr oder Ranganspruch, ohne den Charakter der sprechenden Person festzulegen. Auch Wortstellung und Abtönungspartikeln drängen dazu, Behauptung, Einschränkung oder Zögern hörbar zu gewichten; was die Beteiligten tatsächlich sagen oder verweigern, bleibt offen.
+Die Wahl zwischen du und Sie kann Vertrautheit, Respekt, Abwehr oder einen Ranganspruch ausdrücken, abhängig von der Situation und der Beziehung der Beteiligten; sie legt den Charakter der sprechenden Person nicht fest. Was im Satz nach vorn tritt, was erst am Ende des Nebensatzes sein Verb findet und was durch ein kleines *doch* anders wiegt, kann Behauptung, Einschränkung oder Zögern hörbar machen; was die Beteiligten sagen oder verweigern, bleibt offen.

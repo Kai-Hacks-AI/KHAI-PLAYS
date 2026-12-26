@@ -2,19 +2,20 @@
 title: Tongue
 type: position
 language: en
+owner: patterns/tongues/play.md
 ---
 
 ## Taxonomy
 
-Position; linguistic medium; general standing of a historically situated language variety held independently of any speaker's individual capability or cultural identity.
+A Tongue is a historically situated linguistic medium, independent of the ability or cultural identity of any person who uses it.
 
 ## Owner
 
-KHAI PLAYS owns this general standing definition, reworked from `ChBrain/khai-cultures @ 7a5dbc5f759c054c0744470b741cfcd8427d2e98` (`packages/khai-cultures-tongues/`).
+KHAI PLAYS owns this description of the general Tongue standing, reworked from its earlier Tongues package.
 
 ## Has
 
-Holding a Tongue standing in a scene places a concrete linguistic medium—its grammar, orthography, register repertoire, and conventional address choices—in view as a shared resource. It grants authors and performers an explicit anchor for how the medium behaves without certifying any holder's proficiency or ancestry.
+A Tongue lays a common ground beneath the scene: grammar bears the words, spelling gives them a visible form, and register and address make different distances possible. It grants authors and performers an explicit anchor for how the medium behaves without certifying any holder's proficiency or ancestry.
 
 ## Obligations
 

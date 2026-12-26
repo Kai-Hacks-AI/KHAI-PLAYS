@@ -3,13 +3,21 @@ title: Tongues
 type: play
 description: A reusable Pattern modeling historically situated linguistic media, variation, and bounded bidirectional links with Culture separately from individual capability.
 language: en
+source: patterns/tongues/sourcebook.md#origin
+uses:
+  sections:
+    company:
+      required:
+        - patterns/tongues/position/tongue.md
+      optional:
+        - patterns/tongues/position/en.md
+        - patterns/tongues/position/de.md
+        - patterns/tongues/position/da.md
 ---
 
 ## Estate
 
-KHAI PLAYS owns this interpretation and reusable dramatic arrangement. It reworks the earlier Tongues package (`ChBrain/khai-cultures @ 7a5dbc5f759c054c0744470b741cfcd8427d2e98`, `packages/khai-cultures-tongues/`) into Opera objects without claiming ownership of the cited linguistic or historical scholarship.
-
-Source: [Tongues Research and Adaptation](sourcebook.md#origin)
+KHAI PLAYS owns this interpretation and reusable dramatic arrangement. It reworks an earlier Tongues package, whose provenance is recorded in the [research and adaptation record](sourcebook.md#origin), into Opera objects without claiming ownership of the cited linguistic or historical scholarship.
 
 ## Name
 
@@ -17,16 +25,13 @@ Tongues
 
 ## Arc
 
-Participants speak, write, listen, or negotiate within historically situated linguistic media whose grammatical habits, address systems, and regional norms press on every exchange without dictating anyone's character or beliefs. A Tongue exists independently of how skillfully any individual handles it (`patterns/language/`), independently of cultural membership (`patterns/cultures/`), and independently of document language or artistic voice. No fixed plot sequence or resolution is prescribed.
+Every exchange enters a tongue already shaped by its time: grammar gives a sentence its bearings, address marks the distance between people, and regional habits colour what can pass unnoticed. None decides the character or beliefs of those who meet there. The medium is distinct from the skill with which a person uses it, from cultural membership, and from the language or voice in which the work is written. No fixed plot sequence or resolution is prescribed.
 
 ## Company
 
-- Uses (required) [Tongue](position/tongue.md)
-- Uses (optional) [English](position/en.md)
-- Uses (optional) [German](position/de.md)
-- Uses (optional) [Danish](position/da.md)
+This Pattern rests on the general [Tongue standing](position/tongue.md), with optional profiles for [English](position/en.md), [German](position/de.md), and [Danish](position/da.md).
 
-Standard Tongues and this Play never link directly to unsupported or contact varieties; the Petuh worked example lives solely inside `sourcebook.md` as an authored analysis written about Petuh. Loading stays strictly one-way from Culture to Tongue: no Tongue Position links to a Culture Position.
+The Sourcebook discusses Petuh as a worked example rather than offering it as a Position for a scene. A scene using a standard Tongue cannot select an unsupported or contact variety through that Position. Cultural material may draw on a Tongue, but a Tongue does not select cultural material.
 
 ## Triggers
 
