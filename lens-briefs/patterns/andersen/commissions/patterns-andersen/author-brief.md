@@ -15,6 +15,7 @@ play_front_matter:
   type: play
   description: <one sentence in English>
   language: da
+  voice: <one line on how this file is written>
   source: patterns/andersen/sourcebook.md#origin
   uses:
     required:
@@ -25,6 +26,7 @@ element_front_matter:
   title: <title>
   type: <process, position or pitch>
   language: da
+  voice: <one line on how this file is written>
   owner: patterns/andersen/play.md
 sourcebook_front_matter:
   lore: 1
@@ -156,6 +158,8 @@ Don't copy or adapt any private or earlier work of the Owner. You confirm this w
 
 These are texts for the theatre, and a company of actors should want to play them. Nothing here is a manual. Each file has a voice of its own and resembles what it speaks of: its rhythm, its sentences, its words and its texture let the reader feel the thing before it is explained.
 
+**Write from within.** Don't stand beside the thing and describe it. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
+
 - **The Play** invites. It makes room for more than one kind of listener, and it tells no tale of its own.
 - **The Position** is close to its listeners. It speaks so that a child can follow and a grown-up in the same room hears a little more. It is the narrator's nearness and not the private voice of Hans Christian Andersen.
 - **The Process** moves between the ordinary and the extraordinary, the small and the immense. A sentence may stay close to one plain thing and then find itself far away from it, or turn aside for a moment because something occurs to it. These are possibilities and not a fixed order.
@@ -163,6 +167,10 @@ These are texts for the theatre, and a company of actors should want to play the
 - **The Sourcebook** may think aloud like a workshop journal. What is attested and what stays open remains exactly as it is.
 
 The voices don't have to match each other. No ornament, no verse and no first person is asked for. Choose the form that the thing itself suggests.
+
+Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. In the Play, the Process and the Position that line speaks only of the prose of this one file. If it would also serve as advice on how a tale should sound, it belongs to the Pitch. The Sourcebook needs no such line.
+
+A company still has to find out from each file what it can do. An image may carry that, but it may not hide it.
 
 The Danish of his day, with its spelling, its words, its turns of phrase and the rhythm of its sentences, is open to you in all the prose you write. Nobody has to imitate it. If you choose it, the chapter Encoding says where and why, and a sentence you write that way is never proof of how he spoke. What you quote keeps its own language, and what is attested about it stays as it is.
 

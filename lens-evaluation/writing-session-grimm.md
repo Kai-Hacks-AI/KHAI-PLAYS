@@ -25,7 +25,7 @@ This fills in Tech Table's [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAY
 
 | File in `$WORK` | Bytes | SHA-256 | State |
 |---|---:|---|---|
-| `patterns/grimm/commissions/patterns-grimm/author-brief.md` | 16190 | `281c72274c4bdf08d3d1b1906b71247636cc4e3604902808b4d201bd1f6b539a` | **OPEN** until the Owner accepts it and it is cast |
+| `patterns/grimm/commissions/patterns-grimm/author-brief.md` | 17045 | `e48c57b8cfb61c0eb29f3edd1f6cc89b990eab71844e14e1f88989eec2a7b98f` | **OPEN** until the Owner accepts it and it is cast |
 | `.claude/skills/khai-playwright/`, 13 files | | see below | **OPEN** until step 2 opens |
 
 Nothing else goes in: not the issue, the other three files of the package, the Andersen brief, a Pattern, a tale or this page.
@@ -88,7 +88,7 @@ The step `Start-Turn` checks the exit code, the model, the version, the tools an
   "skill_name": "khai-playwright",
   "skill_file_hashes": null,
   "input_hashes": {
-    "patterns/grimm/commissions/patterns-grimm/author-brief.md": "281c72274c4bdf08d3d1b1906b71247636cc4e3604902808b4d201bd1f6b539a"
+    "patterns/grimm/commissions/patterns-grimm/author-brief.md": "e48c57b8cfb61c0eb29f3edd1f6cc89b990eab71844e14e1f88989eec2a7b98f"
   },
   "env_allowlist_names": null,
   "anthropic_base_url_absent": null,

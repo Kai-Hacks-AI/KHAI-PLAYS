@@ -2,28 +2,29 @@
 title: Der gemütliche Plauderton
 type: pitch
 language: de
+voice: ein Satz, der im Warmen sitzt und nicht aufstehen mag
 ---
 
 ## Taxonomy
 
-Tonfall, behaglich, ausführlich, beruhigend.
+Ein Tonfall, behaglich und ausführlich, einer von denen, die einem die Schuhe ausziehen und eine Decke bringen.
 
 ## Owner
 
-Dieser Ton ist frei erfunden und gehört zu keinem bestimmten Stück.
+Er ist frei erfunden und gehört zu keinem bestimmten Stück, und das macht ihm auch gar nichts aus.
 
 ## Tenor
 
-Warm und weitläufig. Die Sätze dürfen lang sein und sich Zeit nehmen, die Stimmen bleiben weich, und niemand hat es eilig.
+Ein Satz kommt zum anderen und bleibt gern ein wenig, weil es warm ist und weil niemand auf die Uhr sieht, und wenn er eigentlich fertig wäre, fällt ihm noch etwas Freundliches ein, weich gesagt und ohne jede Eile.
 
 ## Undertow
 
-Eine Zufriedenheit, die sich von nichts aus der Ruhe bringen lässt.
+Es wird schon gut sein, und wenn nicht heute, dann eben morgen, und bis dahin ist es ja auch so recht schön.
 
 ## Nerve
 
-Das Publikum soll sich zurücklehnen und sich gut aufgehoben fühlen.
+Zurücklehnen, die Schultern sinken lassen, gut aufgehoben sein, und irgendwann merken, dass man längst nicht mehr friert.
 
 ## Echo
 
-Zurück bleibt das Gefühl eines langen, warmen Nachmittags.
+Noch auf dem Heimweg ist es Nachmittag, lang und warm, und so bald hört er nicht auf.

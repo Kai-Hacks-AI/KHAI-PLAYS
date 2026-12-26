@@ -15,6 +15,7 @@ play_front_matter:
   type: play
   description: <one sentence in English>
   language: de
+  voice: <one line on how this file is written>
   source: patterns/grimm/sourcebook.md#origin
   uses:
     required:
@@ -25,6 +26,7 @@ element_front_matter:
   title: <title>
   type: <process, position or pitch>
   language: de
+  voice: <one line on how this file is written>
   owner: patterns/grimm/play.md
 sourcebook_front_matter:
   lore: 1
@@ -137,6 +139,8 @@ Don't copy or adapt any private or earlier work of the Owner. You confirm this w
 
 These are texts for the theatre, and a company of actors should want to play them. Nothing here is a manual. Each file has a voice of its own and resembles what it speaks of: its rhythm, its sentences, its words and its texture let the reader feel the thing before it is explained.
 
+**Write from within.** Don't stand beside the thing and describe it. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
+
 - **The Play** opens a door. It lets the company sense what a telling of this kind could become, and it tells no tale of its own.
 - **The Process** moves as the telling moves. A sentence may step over a threshold, or come back changed. Deeds carry it forward. No number of returns is required.
 - **The Position** speaks with the teller's voice: somebody who has received stories, chosen among them, worked on them and now passes them on. It is not the voice of Jacob or Wilhelm.
@@ -144,6 +148,10 @@ These are texts for the theatre, and a company of actors should want to play the
 - **The Sourcebook** may think aloud like a workshop journal. What is attested and what stays open remains exactly as it is.
 
 The voices don't have to match each other. No ornament, no verse and no first person is asked for. Choose the form that the thing itself suggests.
+
+Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. In the Play, the Process and the Position that line speaks only of the prose of this one file. If it would also serve as advice on how a tale should sound, it belongs to the Pitch. The Sourcebook needs no such line.
+
+A company still has to find out from each file what it can do. An image may carry that, but it may not hide it.
 
 Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
 

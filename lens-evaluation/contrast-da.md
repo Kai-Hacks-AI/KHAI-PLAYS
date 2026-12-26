@@ -2,28 +2,29 @@
 title: Den tørre protokoltone
 type: pitch
 language: da
+voice: tør som et mødereferat, i lige lange sætninger
 ---
 
 ## Taxonomy
 
-Tonefald, nøgternt, sagligt, afdæmpet.
+Tonefaldet er nøgternt. Det er sagligt. Det er dæmpet.
 
 ## Owner
 
-Denne tone er frit opfundet og hører ikke til noget bestemt stykke.
+Tonen er frit opfundet. Den hører ikke til noget bestemt stykke.
 
 ## Tenor
 
-Fladt og korrekt. Sætningerne er lige lange, stemmerne holder samme leje, og ingen lægger tryk på noget.
+Sætningen begynder. Sætningen slutter. Stemmen bliver i sit leje. Ingen ord vejer mere end andre.
 
 ## Undertow
 
-En træthed, som ingen nævner.
+Det er blevet sent. Det bliver ikke nævnt.
 
 ## Nerve
 
-Publikum skal selv finde ud af, hvad der er vigtigt, for tonen hjælper dem ikke.
+Publikum får ordene at vide. Hvad der er vigtigt, bliver ikke oplyst.
 
 ## Echo
 
-Man husker, hvad der blev sagt, men ikke hvordan det lød.
+Man husker, hvad der blev sagt. Man husker ikke, hvordan det lød.
