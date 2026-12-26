@@ -1,0 +1,1 @@
+Kläre den Abholtag und ob dein geplanter Besuch am Vormittag möglich ist. Du möchtest nach Möglichkeit morgens kommen. Entscheide die Anrede, sobald Robin danach fragt. Streiche oder bestätige einen Termin im Kalender erst, wenn du ihn tatsächlich verstanden hast.
