@@ -707,3 +707,30 @@ test('#387 X15: filenames with uppercase, underscore, or brackets are checked wh
   assert.equal(controlRes.status, 0, controlRes.stderr);
   assert.deepEqual(controlRes.index.diagnostics, []);
 });
+
+test('step 1 v2: sources validation matches lang-check, kind enforces same type, owner-cycle and self-loan caught', t => {
+  const sb = (sourcesYaml: string) =>
+    `---\nlore: 1\nlanguage: en\n${sourcesYaml}---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\nNone.\n\n## Encoding\n\nNote.\n`;
+  const base = fixture(t, {
+    'plays/bad-sb-empty/sourcebook.md': sb('sources: []\n'),
+    'plays/bad-sb-und/sourcebook.md': sb('sources:\n  - section: work\n    language: und\n    edition: "1843"\n'),
+    'plays/bad-sb-groundated/sourcebook.md': sb('sources:\n  - section: work\n    language: de\n    edition: groundated\n'),
+    'plays/cross-kind/play.md': '---\ntitle: P\ntype: play\nlanguage: en\nsource: original\n---\n\n# P\n',
+    'plays/cross-kind/place.md': '---\ntitle: Room\ntype: place\nowner: plays/cross-kind/play.md\n---\n\n# Room\n',
+    'plays/cross-kind/anna.md': '---\ntitle: Anna\ntype: persona\nowner: plays/cross-kind/play.md\nkind: plays/cross-kind/place.md\n---\n\n# Anna\n',
+    'houses/grimm/house.md': '# Grimm\n',
+    'houses/grimm/personas/self-loan.md': `---\ntitle: SelfLoan\ntype: persona\nowner: houses/grimm/house.md\nuses:\n  required:\n    - houses/grimm/house.md\nlenders:\n  grimm-house: ${'a'.repeat(40)}\n---\n\n# SelfLoan\n`,
+    'plays/owner-cycle/play.md': '# OwnerCycle\n',
+    'plays/owner-cycle/a.md': '---\ntitle: A\ntype: persona\nowner: plays/owner-cycle/b.md\n---\n\n# A\n',
+    'plays/owner-cycle/b.md': '---\ntitle: B\ntype: persona\nowner: plays/owner-cycle/a.md\n---\n\n# B\n',
+  });
+  const res = buildCli(base.repo, base.revision);
+  assert.equal(res.status, 1);
+  const diags: Array<{ code: string; location: string; message: string }> = res.index.diagnostics;
+  assert.ok(diags.some(d => d.location === 'plays/bad-sb-empty/sourcebook.md' && d.code === 'invalid-declaration'));
+  assert.ok(diags.some(d => d.location === 'plays/bad-sb-und/sourcebook.md' && d.code === 'invalid-declaration'));
+  assert.ok(diags.some(d => d.location === 'plays/bad-sb-groundated/sourcebook.md' && d.code === 'invalid-declaration'));
+  assert.ok(diags.some(d => d.location === 'plays/cross-kind/anna.md' && d.code === 'invalid-declaration' && /does not match/.test(d.message)));
+  assert.ok(diags.some(d => d.location === 'houses/grimm/personas/self-loan.md' && d.code === 'unused-lender'));
+  assert.ok(diags.some(d => d.code === 'owner-cycle'));
+});
