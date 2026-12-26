@@ -541,6 +541,18 @@ for (const [unit, file, baseFiles = {}, route, proposedRecords] of [
       rehearsal: 'rehearsal/fixture/study', unit: 'playmaking/opera/evaluation/new-study', issue: 1,
     }) },
   }],
+  ['patterns/alpha', 'rehearsals/record.md', {}, {
+    checker: liveChecker, from: 'workshop/fixture/scope/edit', to: 'rehearsal/fixture/pattern',
+    registrations: { 'delivery/commissions/pattern.json': JSON.stringify({
+      rehearsal: 'rehearsal/fixture/pattern', unit: 'patterns/alpha', issue: 1,
+    }) },
+  }],
+  ['playmaking/opera/skills/khai-playwright', 'evaluation/bass-1/evals.json', {}, {
+    checker: liveChecker, from: 'workshop/fixture/scope/edit', to: 'rehearsal/fixture/skill-eval',
+    registrations: { 'delivery/commissions/skill-eval.json': JSON.stringify({
+      rehearsal: 'rehearsal/fixture/skill-eval', unit: 'playmaking/opera/skills/khai-playwright', issue: 1,
+    }) },
+  }],
 ]) {
   const path = `${unit}/${file}`;
   const fixture = {
@@ -556,6 +568,45 @@ for (const [unit, file, baseFiles = {}, route, proposedRecords] of [
     expectRefusal(t, { ...fixture, existing: [path], headIndexFiles: proposedRecords }, /Preservation rules protect/));
   test(`Preservation refuses deleting ${path}`, t =>
     expectRefusal(t, { ...fixture, existing: [path], changes: [], removed: [path] }, /Preservation rules protect/));
+}
+
+for (const [label, unit, castRecord, siblingRecord, rehearsal, slug] of [
+  [
+    'Pattern rehearsal (D5)',
+    'patterns/alpha',
+    'patterns/alpha/rehearsals/r1/record.md',
+    'patterns/alpha/rehearsals/r2/record.md',
+    'rehearsal/fixture/pattern',
+    'pattern-freeze',
+  ],
+  [
+    'Skill evaluation (§12)',
+    'playmaking/opera/skills/khai-playwright',
+    'playmaking/opera/skills/khai-playwright/evaluation/bass-1/evals.json',
+    'playmaking/opera/skills/khai-playwright/evaluation/bass-1/runs/261226-01/run.json',
+    'rehearsal/fixture/skill-eval',
+    'skill-eval-freeze',
+  ],
+]) {
+  const registration = `delivery/commissions/${slug}.json`;
+  const baseRegistration = JSON.stringify({ rehearsal, unit, issue: 1 });
+  const spentRegistration = JSON.stringify({ rehearsal, unit, issue: 1, spent: true });
+  test(`${label} refuses modifying a cast record at Hotfix Casting`, t => expectRefusal(t, {
+    checker: liveChecker, from: 'hotfix/fixture/repair', to: rehearsal,
+    registrations: { [registration]: baseRegistration },
+    existing: [castRecord], changes: [castRecord],
+  }, /Preservation rules protect/));
+  test(`${label} refuses modifying a cast record at Opening`, t => expectRefusal(t, {
+    checker: liveChecker, from: rehearsal, to: 'main',
+    registrations: { [registration]: baseRegistration },
+    headFiles: { [registration]: spentRegistration },
+    existing: [castRecord], changes: [castRecord],
+  }, /Preservation rules protect/));
+  test(`${label} allows appending a sibling record while keeping the cast record intact`, t => expectRoute(t, {
+    checker: liveChecker, from: 'workshop/fixture/scope/add', to: rehearsal,
+    registrations: { [registration]: baseRegistration },
+    existing: [castRecord], changes: [siblingRecord],
+  }, 'Casting'));
 }
 
 for (const operation of ['adding', 'modifying', 'deleting']) {
