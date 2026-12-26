@@ -1,5 +1,7 @@
 # PROPOSAL: does a Persona play differently in historical or in modern writing?
 
+**[Approved](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/472#issuecomment-8101034426) on 26 December 2026, with clarifications.** They stand in [criteria.md](criteria.md), which counts where the two differ. Below is the text as it was approved.
+
 **For the Owner's decision.** It has the form of #438. Don't show it to an author of a House, because it speaks of the test.
 
 **The Owner would decide two things:**

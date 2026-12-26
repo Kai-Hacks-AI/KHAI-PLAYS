@@ -1,0 +1,23 @@
+Here are two texts, P and Q. In each, the same person answers in the same six situations. Read both completely. Then answer the four questions one after the other, each for itself, and quote the exact line every time. "No difference" is a full answer, and so is a different answer to every question.
+
+1. From which text do you learn more about this one person? Quote the line that tells you, and say in one sentence what it tells you.
+
+2. Which text could somebody more easily say aloud in this moment? Quote the line in the other text that is harder to say.
+
+3. In which text does more happen between the lines? Look for a hesitation, a change of direction, an image, something held back or a way of coming closer or stepping away. Quote it, and say what happens there. More words are not more life, and neither is a rare or old word by itself.
+
+4. Which text leaves the other person more to answer? Quote the line, and name two different replies it invites. A line that anybody could follow with anything doesn't count.
+
+End with four lines and nothing else:
+1: P, Q or no difference
+2: P, Q or no difference
+3: P, Q or no difference
+4: P, Q or no difference
+
+P
+
+{{TEXT P}}
+
+Q
+
+{{TEXT Q}}

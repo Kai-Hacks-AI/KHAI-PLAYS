@@ -1,5 +1,7 @@
 # PROPOSAL: the tests of the Grimm lens and the Andersen lens
 
+**[Approved](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8101044757) on 26 December 2026.** The conditions stand in [criteria.md](criteria.md). Below is the text as it was approved.
+
 **For the Owner's decision.** It has the form of #438. Don't show it to a lens author, because it speaks of the tests.
 
 **The Owner would decide two things:**

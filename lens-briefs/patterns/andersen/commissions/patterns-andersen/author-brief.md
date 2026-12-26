@@ -134,7 +134,7 @@ What the tales show is attested for the passages that were read. It is no law fo
 
 **The Position, `narrator`.** It belongs to somebody who turns to children while grown-ups are listening too. Now and then this narrator looks at things from the side of an object or of somebody who doesn't belong. That there are two voices in every tale, that everything is meant ironically, or that the narrator refuses to report plainly is disputed. So the Position claims none of it. The quiet sting has no place here, because it belongs to the Pitch.
 
-**The Process, `telling`.** It says how the telling moves. The narrator may step aside from the story with a remark that sounds spoken although it is printed. This remark lives in this file alone. An ordinary thing in the house may become the centre of attention. The telling may also move between large and small, or between near and far. Fast swings of that kind are a guess about the tales and not a finding. No object has to come alive. The Danish of his day, with its spelling, its words and its turns, is open to you as an artistic choice. Nobody has to imitate it. If you choose it, the chapter Encoding says so, and a sentence you write that way is never proof of how he spoke.
+**The Process, `telling`.** It says how the telling moves. The narrator may step aside from the story with a remark that sounds spoken although it is printed. This remark lives in this file alone. An ordinary thing in the house may become the centre of attention. The telling may also move between large and small, or between near and far. Fast swings of that kind are a guess about the tales and not a finding. No object has to come alive.
 
 **The Pitch, `andersen`.** It says only how the telling sounds: bright and brisk, with a quiet sting, and in an intimate cadence. It contains no step of the telling, and so it doesn't mention the remark to the side. Somebody can exchange this Pitch for another, and Process and Position still work.
 
@@ -159,10 +159,12 @@ These are texts for the theatre, and a company of actors should want to play the
 - **The Play** invites. It makes room for more than one kind of listener, and it tells no tale of its own.
 - **The Position** is close to its listeners. It speaks so that a child can follow and a grown-up in the same room hears a little more. It is the narrator's nearness and not the private voice of Hans Christian Andersen.
 - **The Process** moves between the ordinary and the extraordinary, the small and the immense. A sentence may stay close to one plain thing and then find itself far away from it, or turn aside for a moment because something occurs to it. These are possibilities and not a fixed order.
-- **The Pitch** carries what it offers: lightness, cadence and a quiet sting. Somebody who reads it aloud should smile and, a moment later, not be quite sure why it hurt.
+- **The Pitch** carries what it offers: lightness, cadence and a quiet sting. Somebody who reads it aloud may smile and then feel a quiet sting.
 - **The Sourcebook** may think aloud like a workshop journal. What is attested and what stays open remains exactly as it is.
 
 The voices don't have to match each other. No ornament, no verse and no first person is asked for. Choose the form that the thing itself suggests.
+
+The Danish of his day, with its spelling, its words, its turns of phrase and the rhythm of its sentences, is open to you in all the prose you write. Nobody has to imitate it. If you choose it, the chapter Encoding says where and why, and a sentence you write that way is never proof of how he spoke. What you quote keeps its own language, and what is attested about it stays as it is.
 
 Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
 

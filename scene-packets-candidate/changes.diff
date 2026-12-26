@@ -1,0 +1,294 @@
+diff -ru a/language/process/hearing/caught.md b/language/process/hearing/caught.md
+--- a/language/process/hearing/caught.md	2026-12-26 19:22:47.750080886 +0000
++++ b/language/process/hearing/caught.md	2026-12-26 19:22:47.753787964 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-The scene inherits rich, accurate uptake of both text and delivery—without automatically guaranteeing matching expressive range when the listener speaks back.
++The listener catches not only the words but the weight laid upon them, the change in tone, the implication between them; the reply need not have the same range.
+diff -ru a/language/process/hearing/decoded.md b/language/process/hearing/decoded.md
+--- a/language/process/hearing/decoded.md	2026-12-26 19:22:47.750067630 +0000
++++ b/language/process/hearing/decoded.md	2026-12-26 19:22:47.753798833 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-The scene inherits partial fragments and genuine risk of confident misunderstanding; catching a keyword never means catching the qualifier or negation attached to it.
++A name. A number. A familiar word in a rush of sound. From such fragments a meaning may seem certain even when the small word that qualifies or negates it has been lost.
+diff -ru a/language/process/hearing/followed.md b/language/process/hearing/followed.md
+--- a/language/process/hearing/followed.md	2026-12-26 19:22:47.750057822 +0000
++++ b/language/process/hearing/followed.md	2026-12-26 19:22:47.753808142 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-Later turns in the scene inherit reliable gist and explicit factual claims while leaving room for missed undertone, dry wit, or quiet mental exhaustion behind an outwardly calm response.
++The thread holds: the main point and the facts spoken plainly can travel into the next turn. A dry joke, an undertone, or the cost of following may remain out of sight.
+diff -ru a/language/process/hearing/mother-tongue.md b/language/process/hearing/mother-tongue.md
+--- a/language/process/hearing/mother-tongue.md	2026-12-26 19:22:47.750045155 +0000
++++ b/language/process/hearing/mother-tongue.md	2026-12-26 19:22:47.753817892 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Rapid conversation, half-finished sentences, local cadence, dry understatement, and simultaneous emotional cues register automatically without effortful decoding.
++Conversation moves; a sentence trails away, a local cadence changes, understatement carries its own weight. The listener takes in these cues together without having to assemble them word by word.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/hearing.md b/language/process/hearing.md
+--- a/language/process/hearing.md	2026-12-26 19:22:47.749923415 +0000
++++ b/language/process/hearing.md	2026-12-26 19:22:47.753711132 +0000
+@@ -21,7 +21,7 @@
+ 
+ ## Initiated by
+ 
+-The process becomes visible when a Persona must follow spoken utterances in real time—casual banter, rapid debate, overlapping voices, regional accents, or formal delivery. Effortful comprehension can appear intact on the surface while draining attention underneath.
++The process becomes visible when a Persona must follow spoken utterances in real time—casual banter, rapid debate, overlapping voices, regional accents, or formal delivery. The words may all arrive, yet keeping hold of them may cost attention the listener cannot spare elsewhere.
+ 
+ ## Direction
+ 
+diff -ru a/language/process/language.md b/language/process/language.md
+--- a/language/process/language.md	2026-12-26 19:22:47.749913393 +0000
++++ b/language/process/language.md	2026-12-26 19:22:47.753723570 +0000
+@@ -29,4 +29,4 @@
+ 
+ ## Effect
+ 
+-Scenes inherit only what each active channel actually makes available: partial grasp, precise nuance, delayed self-correction, effortless flow, or unspoken fatigue. Nothing in this root assigns a width to an unperformed channel, collapses capability into cultural identity, or fixes what the Persona chooses to do with the gap.
++Each scene takes only what its active channels yield: a fragment understood, a nuance kept, a correction arriving late, an unforced phrase, or effort that never becomes visible. Nothing in this root assigns a width to an unperformed channel, collapses capability into cultural identity, or fixes what the Persona chooses to do with the gap.
+diff -ru a/language/process/reading/caught.md b/language/process/reading/caught.md
+--- a/language/process/reading/caught.md	2026-12-26 19:22:47.750582217 +0000
++++ b/language/process/reading/caught.md	2026-12-26 19:22:47.754034290 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Multiple layers—literal claim, rhetorical posture, tonal shift, and historical phrasing—stay legible together. Only hyper-obscure local references or badly damaged manuscripts slow interpretation.
++The claim, the angle at which it is made, the turn of tone and the older wording remain legible on the same page. Only hyper-obscure local references or badly damaged manuscripts slow interpretation.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/reading/deciphered.md b/language/process/reading/deciphered.md
+--- a/language/process/reading/deciphered.md	2026-12-26 19:22:47.750590562 +0000
++++ b/language/process/reading/deciphered.md	2026-12-26 19:22:47.754046170 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-The scene inherits concrete surface items pulled from the page, alongside realistic risk of missing caveats, scope conditions, or ironic framing.
++A date emerges. A name resolves. The page gives up its plain particulars, though the clause limiting them or the irony surrounding them may still be unread.
+diff -ru a/language/process/reading/followed.md b/language/process/reading/followed.md
+--- a/language/process/reading/followed.md	2026-12-26 19:22:47.750571275 +0000
++++ b/language/process/reading/followed.md	2026-12-26 19:22:47.754061923 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Explicit logic and narrative events come across clearly, while oblique allusion, period slang, dry understatement, and intricate syntactic rhythm may require rereading.
++One sentence leads into the next, and the reader follows what happened and why. When the writer hints at something without saying it outright, uses slang from an earlier time, makes a dry understatement or winds one clause around another, the eye may need to go back and read the sentence again.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/reading/mother-tongue.md b/language/process/reading/mother-tongue.md
+--- a/language/process/reading/mother-tongue.md	2026-12-26 19:22:47.750540938 +0000
++++ b/language/process/reading/mother-tongue.md	2026-12-26 19:22:47.754071073 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Syntax, rhythm, register, quiet omission, and playful wordplay register immediately as lived reading rather than decoded text.
++A sentence opens easily into its rhythm and register; wordplay and even a quiet omission can be understood in the act of reading, without a separate labour of deciphering.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/reading.md b/language/process/reading.md
+--- a/language/process/reading.md	2026-12-26 19:22:47.749945384 +0000
++++ b/language/process/reading.md	2026-12-26 19:22:47.753732175 +0000
+@@ -21,7 +21,7 @@
+ 
+ ## Initiated by
+ 
+-Activated when a Persona reads letters, contracts, literature, signs, or scholarly records. Unlike hearing, reading permits rereading and pausing, making it a common area of asymmetric strength.
++Activated when a Persona reads letters, contracts, literature, signs, or scholarly records. The page stays. A reader can stop, return to a clause, begin a sentence again; this freedom can give reading a strength that hearing does not share.
+ 
+ ## Direction
+ 
+diff -ru a/language/process/speaking/borrowed.md b/language/process/speaking/borrowed.md
+--- a/language/process/speaking/borrowed.md	2026-12-26 19:22:47.750328673 +0000
++++ b/language/process/speaking/borrowed.md	2026-12-26 19:22:47.754095865 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Turns stay brief and formulaic. Novel questions force long pauses, repetition, switching to another Tongue, or falling back on someone else to explain.
++A greeting is ready. So is an answer learnt beforehand. An unexpected question breaks the borrowed pattern: a pause, a repeated phrase, another Tongue, or someone else's words may have to carry the turn.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/speaking/carried.md b/language/process/speaking/carried.md
+--- a/language/process/speaking/carried.md	2026-12-26 19:22:47.750294355 +0000
++++ b/language/process/speaking/carried.md	2026-12-26 19:22:47.754105627 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-The scene inherits workable meaning with visible seams: plain verbs, approximations, and occasional clarifying checks. It never proves effortless idiom or private verbal ease.
++Meaning gets across, carried by plain verbs and close-enough words; a seam shows, a question checks that the other person has understood. It never proves effortless idiom or private verbal ease.
+diff -ru a/language/process/speaking/mother-tongue.md b/language/process/speaking/mother-tongue.md
+--- a/language/process/speaking/mother-tongue.md	2026-12-26 19:22:47.750304364 +0000
++++ b/language/process/speaking/mother-tongue.md	2026-12-26 19:22:47.754114217 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Cadence, idiom, hedging, abrupt interruption, and tonal shifts flow without conscious translation or safety-first simplification. The speaker chooses plainness or complexity for dramatic reason rather than forced limit.
++A sentence can turn on a qualification, change its cadence, break off or take up an idiom without first passing through translation or retreating to safer words. The speaker chooses plainness or complexity for dramatic reason rather than forced limit.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/speaking/worn.md b/language/process/speaking/worn.md
+--- a/language/process/speaking/worn.md	2026-12-26 19:22:47.750281123 +0000
++++ b/language/process/speaking/worn.md	2026-12-26 19:22:47.754122387 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-Listeners inherit nuanced, reliable speech that holds its own in demanding company, while still allowing subtle moments of deliberate choice rather than automatic reflex.
++Speech holds its own in demanding company; the fitting emphasis and fine distinctions come readily, though at times a word is still deliberately chosen rather than arriving of itself.
+diff -ru a/language/process/speaking.md b/language/process/speaking.md
+--- a/language/process/speaking.md	2026-12-26 19:22:47.749934315 +0000
++++ b/language/process/speaking.md	2026-12-26 19:22:47.753742578 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-Listeners receive only what reaches the air: rehearsed phrases, workable paraphrases, nuanced idioms, or sudden silences. A spoken lapse never licenses inferences about the speaker's private thinking or reading depth.
++The air carries only what leaves the mouth: a rehearsed phrase, a way around a missing word, an idiom finely turned, or silence where a reply might have been. A spoken lapse never licenses inferences about the speaker's private thinking or reading depth.
+diff -ru a/language/process/thinking/mother-tongue.md b/language/process/thinking/mother-tongue.md
+--- a/language/process/thinking/mother-tongue.md	2026-12-26 19:22:47.750830002 +0000
++++ b/language/process/thinking/mother-tongue.md	2026-12-26 19:22:47.754149470 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Reflexive phrasing, private shorthand, emotional self-talk, and unguarded recollection arrive effortlessly without mediating through another Tongue. Nonlinguistic thought remains distinct.
++A remembered phrase, a half-formed inward reply, a private shortening of what need never be said aloud: the words may arrive directly, without passage through another Tongue. Nonlinguistic thought remains distinct.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/thinking/worn.md b/language/process/thinking/worn.md
+--- a/language/process/thinking/worn.md	2026-12-26 19:22:47.750816573 +0000
++++ b/language/process/thinking/worn.md	2026-12-26 19:22:47.754159090 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Certain topics, memories, arguments, or routines surface silently in this Tongue alongside nonlinguistic cognition or another Tongue. Phrases feel familiar and usable privately without requiring translation.
++Some inward words have familiar paths: a routine, a remembered argument, a particular subject may return in this Tongue beside other Tongues or thought without words. Phrases feel familiar and usable privately without requiring translation.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/thinking.md b/language/process/thinking.md
+--- a/language/process/thinking.md	2026-12-26 19:22:47.749955489 +0000
++++ b/language/process/thinking.md	2026-12-26 19:22:47.753752646 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-At most, private scenes inherit subtle phrasing preferences or shifts under solitary reflection. Nothing in this channel yields a public proficiency score, licenses a claim that someone cannot think in a Tongue, or compels translation inside the mind.
++Only within an expressly authored private beat may one phrasing come forward rather than another, or its shape change in solitude. Nothing in this channel yields a public proficiency score, licenses a claim that someone cannot think in a Tongue, or compels translation inside the mind.
+diff -ru a/language/process/writing/copied.md b/language/process/writing/copied.md
+--- a/language/process/writing/copied.md	2026-12-26 19:22:47.750013628 +0000
++++ b/language/process/writing/copied.md	2026-12-26 19:22:47.754185516 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Original sentences lean heavily on visible models, dictionary lookups, and short fixed clauses. Unfamiliar spelling rules or formal salutations create conspicuous hesitation.
++The model lies beside the page. A clause is taken from it; a word is looked up; the next original sentence still leans on what can be seen. Unfamiliar spelling rules or formal salutations create conspicuous hesitation.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/writing/drafted.md b/language/process/writing/drafted.md
+--- a/language/process/writing/drafted.md	2026-12-26 19:22:47.749994515 +0000
++++ b/language/process/writing/drafted.md	2026-12-26 19:22:47.754195526 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-Recipients inherit legible original intent rather than finished literary voice. A revised published piece never proves the first draft flowed unaided.
++The draft bears its writer's own meaning, legible even where the phrasing has not found its final cadence. A revised published piece never proves the first draft flowed unaided.
+diff -ru a/language/process/writing/mother-tongue.md b/language/process/writing/mother-tongue.md
+--- a/language/process/writing/mother-tongue.md	2026-12-26 19:22:47.749982704 +0000
++++ b/language/process/writing/mother-tongue.md	2026-12-26 19:22:47.754203243 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Sentence rhythm, voice, implication, restraint, and playful bending of convention arrive naturally during drafting and revision alike. Plain style or ornate form is a free artistic choice.
++A line can be lengthened, held back, made to imply or made to play against convention; its rhythm and voice lie readily to hand in the first draft as in revision. Plain style or ornate form is a free artistic choice.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/writing/polished.md b/language/process/writing/polished.md
+--- a/language/process/writing/polished.md	2026-12-26 19:22:47.750003910 +0000
++++ b/language/process/writing/polished.md	2026-12-26 19:22:47.754210341 +0000
+@@ -25,7 +25,7 @@
+ 
+ ## Direction
+ 
+-Voice stays controlled across paragraphs, syntax bends to emphasis, and register fits audience and occasion. Only dense archaic idioms, hyper-local puns, or extreme time pressure demand extra checking.
++Across paragraphs a chosen voice is sustained; syntax takes the weight of emphasis, and the finish is shaped for its reader and occasion. Only dense archaic idioms, hyper-local puns, or extreme time pressure demand extra checking.
+ 
+ ## Lever
+ 
+diff -ru a/language/process/writing.md b/language/process/writing.md
+--- a/language/process/writing.md	2026-12-26 19:22:47.749891581 +0000
++++ b/language/process/writing.md	2026-12-26 19:22:47.753761309 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Effect
+ 
+-Recipients inherit a lasting document whose polish may reflect preparation or editing rather than unassisted fluency. One revised letter never certifies unaided drafting or live oral command.
++The reader receives the page that remains, not all the drafts it took; its polish may be the work of preparation or another hand in the editing. One revised letter never certifies unaided drafting or live oral command.
+diff -ru a/tongues/position/da.md b/tongues/position/da.md
+--- a/tongues/position/da.md	2026-12-26 19:22:47.750899986 +0000
++++ b/tongues/position/da.md	2026-12-26 19:22:47.754280676 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Drives
+ 
+-Situationen lægger et tydeligt pres på valget mellem `du` og `De` (hvor den faktiske brug altid afhang af periode, sammenhæng og relation), mellem direkte udsagn og dæmpende modalpartikler samt mellem almen standardform og lokalt præget sprogbrug. Presset ligger i mødet og relationen og ikke i personens karakter, så svaret, tonen og den dramatiske handling forbliver helt åbne.
++Et `du` eller et `De` kan rykke den anden nærmere eller holde vedkommende på afstand; sådan har tiltalen lydt forskelligt alt efter tid, sted og forholdet mellem de talende. Et lille *jo* eller *vel* kan mildne et udsagn eller give det en anden vægt. Mellem det fælles standarddansk og det lokale sprog er der også noget at vælge. Presset ligger i mødet og relationen og ikke i personens karakter, så svaret, tonen og den dramatiske handling forbliver helt åbne.
+diff -ru a/tongues/position/de.md b/tongues/position/de.md
+--- a/tongues/position/de.md	2026-12-26 19:22:47.750879826 +0000
++++ b/tongues/position/de.md	2026-12-26 19:22:47.754291126 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Drives
+ 
+-Die Wahl zwischen du und Sie kann Vertrautheit, Respekt, Abwehr oder einen Ranganspruch ausdrücken, abhängig von der Situation und der Beziehung der Beteiligten; sie legt den Charakter der sprechenden Person nicht fest. Auch Wortstellung und Abtönungspartikeln drängen dazu, Behauptung, Einschränkung oder Zögern hörbar zu gewichten; was die Beteiligten tatsächlich sagen oder verweigern, bleibt offen.
++Die Wahl zwischen du und Sie kann Vertrautheit, Respekt, Abwehr oder einen Ranganspruch ausdrücken, abhängig von der Situation und der Beziehung der Beteiligten; sie legt den Charakter der sprechenden Person nicht fest. Was im Satz nach vorn tritt, was erst am Ende des Nebensatzes sein Verb findet und was durch ein kleines *doch* anders wiegt, kann Behauptung, Einschränkung oder Zögern hörbar machen; was die Beteiligten sagen oder verweigern, bleibt offen.
+diff -ru a/tongues/position/en.md b/tongues/position/en.md
+--- a/tongues/position/en.md	2026-12-26 19:22:47.750908454 +0000
++++ b/tongues/position/en.md	2026-12-26 19:22:47.754299000 +0000
+@@ -33,4 +33,4 @@
+ 
+ ## Drives
+ 
+-Situational pressure pulls speakers toward choosing between indirect politeness and blunt directness, marked emphasis and plain word order, or ongoing progressive framing and settled habit—while leaving every actual utterance and motive open to the performer.
++A request may go straight to its point or make its way there by courtesy. Stress shifts; a plain order gives way to emphasis; what someone does may differ from what they are doing. No such choice settles the words or motives of the performer.
+diff -ru a/tongues/position/tongue.md b/tongues/position/tongue.md
+--- a/tongues/position/tongue.md	2026-12-26 19:22:47.750890000 +0000
++++ b/tongues/position/tongue.md	2026-12-26 19:22:47.754307010 +0000
+@@ -15,7 +15,7 @@
+ 
+ ## Has
+ 
+-Holding a Tongue standing in a scene places a concrete linguistic medium—its grammar, orthography, register repertoire, and conventional address choices—in view as a shared resource. It grants authors and performers an explicit anchor for how the medium behaves without certifying any holder's proficiency or ancestry.
++A Tongue lays a common ground beneath the scene: grammar bears the words, spelling gives them a visible form, and register and address make different distances possible. It grants authors and performers an explicit anchor for how the medium behaves without certifying any holder's proficiency or ancestry.
+ 
+ ## Obligations
+ 

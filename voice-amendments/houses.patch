@@ -1,12 +1,12 @@
 diff --git a/houses/andersen/commissions/houses-andersen/acceptance.md b/houses/andersen/commissions/houses-andersen/acceptance.md
-index 62ec611..501bc8c 100644
+index 62ec611..c418fd3 100644
 --- a/houses/andersen/commissions/houses-andersen/acceptance.md
 +++ b/houses/andersen/commissions/houses-andersen/acceptance.md
 @@ -37,4 +37,6 @@ The commands stand in the front matter. The Casting records each command as it w
  
  **Facts and invention.** For each Persona, verify every claimed historical fact against the packet and every inference or invented playable choice against its documented status; reject statements presented as historical that exceed the witnesses.
  
-+**Artistic reading.** Read each Persona aloud. Which passage could belong to nobody else? Which passage only gives instructions? Quote them. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++**Artistic reading.** Read each Persona aloud. Which passage makes this one Persona perceptible through its own prose? Quote it. If a passage only gives instructions, quote it and say why it falls short. Otherwise say that you found none. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 +
  This acceptance covers the finished House. The Casting that brings in these briefs adds no file of the House itself, so the acceptance script does not apply to it.
 diff --git a/houses/andersen/commissions/houses-andersen/author-brief-andersen.md b/houses/andersen/commissions/houses-andersen/author-brief-andersen.md
@@ -56,14 +56,14 @@ index e3c14e7..988ec66 100644
  ### Suggested widths
  
 diff --git a/houses/grimm/commissions/houses-grimm/acceptance.md b/houses/grimm/commissions/houses-grimm/acceptance.md
-index 7ecd848..2fe38e1 100644
+index 7ecd848..1ebe7bc 100644
 --- a/houses/grimm/commissions/houses-grimm/acceptance.md
 +++ b/houses/grimm/commissions/houses-grimm/acceptance.md
 @@ -40,4 +40,6 @@ The commands stand in the front matter. The Casting records each command as it w
  
  **Facts and invention.** For each Persona, verify every claimed historical fact against the packet and every inference or invented playable choice against its documented status; reject statements presented as historical that exceed the witnesses. Review the Projection and any invented motives alongside Action, Shadow and Tell.
  
-+**Artistic reading.** Read each Persona aloud. Which passage could belong to nobody else? Do Jacob and Wilhelm have voices that couldn't change places? Which passage only gives instructions? Quote them. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++**Artistic reading.** Read each Persona aloud. Which passage makes this one Persona perceptible through its own prose? Quote it. If a passage only gives instructions, quote it and say why it falls short. Otherwise say that you found none. Then compare the brothers: do they have voices that couldn't change places? That is an artistic judgement and no proof of who wrote or said something. Then name what in the written form is attested and what is the House's own choice. This is a person's judgement and not a count, and no device is required. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 +
  This acceptance covers the finished House. The Casting that brings in these briefs adds no file of the House itself, so the acceptance script does not apply to it.
 diff --git a/houses/grimm/commissions/houses-grimm/author-brief-jacob.md b/houses/grimm/commissions/houses-grimm/author-brief-jacob.md

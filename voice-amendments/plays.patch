@@ -1,5 +1,5 @@
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
-index fa5f6dc..0164b43 100644
+index fa5f6dc..b8ed88b 100644
 --- a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
 +++ b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
 @@ -16,7 +16,7 @@ requirements:
@@ -7,7 +7,7 @@ index fa5f6dc..0164b43 100644
    V7: the decision comes from a character's want
    F1: "written in Danish, not translated"
 -  F2: "one spelling, named in Encoding"
-+  F2: "the written form is named and explained in Encoding, and every file keeps to its own"
++  F2: "the written form of each file, or of files that belong together, is named and explained in Encoding; quotations and borrowed files keep their own"
    F3: complete Sourcebook with the exact edition and pages
    F4: every role playable from its own file
    F5: "no Publication named, planned or counted"
@@ -15,7 +15,7 @@ index fa5f6dc..0164b43 100644
  
  **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
  
-+**Artistic reading.** Quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages serve the question and its evidence and carry no character's voice. A borrowed Persona is only checked for being unchanged. Then quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 +
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
@@ -46,7 +46,7 @@ index 166ab2a..50268b6 100644
  ## What you hand in
  
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
-index f6beebf..092ae71 100644
+index f6beebf..48293bb 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 @@ -16,7 +16,7 @@ requirements:
@@ -54,7 +54,7 @@ index f6beebf..092ae71 100644
    V7: the decision comes from a character's want
    F1: "written in German, not translated"
 -  F2: "one spelling, named in Encoding"
-+  F2: "the written form is named and explained in Encoding, and every file keeps to its own"
++  F2: "the written form of each file, or of files that belong together, is named and explained in Encoding; quotations and borrowed files keep their own"
    F3: complete Sourcebook with the exact edition and pages
    F4: every role playable from its own file
    F5: "no Publication named, planned or counted"
@@ -62,7 +62,7 @@ index f6beebf..092ae71 100644
  
  **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
  
-+**Artistic reading.** Quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages serve the question and its evidence and carry no character's voice. A borrowed Persona is only checked for being unchanged. Then quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 +
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
@@ -93,18 +93,18 @@ index 1c6cfdb..856d437 100644
  ## What you hand in
  
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
-index dd01daa..3b59d90 100644
+index dd01daa..9d23022 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
 @@ -39,4 +39,6 @@ The commands and the requirements stand in the front matter. The Casting records
  
  **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The points under "What must hold in the end" in the operator's brief are checked one by one. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
  
-+**Artistic reading.** Quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language.
++**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages serve the question and its evidence and carry no character's voice. A borrowed Persona is only checked for being unchanged. Then quote one passage each from two files that couldn't change places, and one that only gives instructions, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 +
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
-index 49aabda..373b507 100644
+index 49aabda..241ab6a 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 @@ -173,9 +173,11 @@ The front matter lists the files. The Play itself is the way in. Write as many p
@@ -126,7 +126,7 @@ index 49aabda..373b507 100644
  The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. You write the Line of Work and the Encoding. Under Origin and under Restrictions write only the line "Der Operator setzt diesen Abschnitt ein." The operator puts the checked text there.
  
 -The Encoding is where you say what you did with the sources. Name the source and the place in the Play each time. Say in words what is attested, what is inferred, what stays open and what you invented: every condition of the room, every sentence spoken, every use you make of a relationship and every change of language. Quote old spelling exactly. Name the spelling you chose for the Play and anything you made regular. Confirm that you copied no private or earlier work of the Owner.
-+The Encoding is where you say what you did with the sources, and how the prose of each kind of file serves what it speaks of. Name the source and the place in the Play each time. Say in words what is attested, what is inferred, what stays open and what you invented: every condition of the room, every sentence spoken, every use you make of a relationship and every change of language. Quote old spelling exactly. Name the spelling you chose for the Play and anything you made regular. Confirm that you copied no private or earlier work of the Owner.
++The Encoding is where you say what you did with the sources, and how the prose of each kind of file serves what it speaks of. Name the source and the place in the Play each time. Say in words what is attested, what is inferred, what stays open and what you invented: every condition of the room, every sentence spoken, every use you make of a relationship and every change of language. Quote old spelling exactly. Name the written form you chose for the Play, with your reason and anything you made regular, and keep it apart from the form of the borrowed Personas, which stays unchanged. Confirm that you copied no private or earlier work of the Owner.
  
  ## What you hand in
  

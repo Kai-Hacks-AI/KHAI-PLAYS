@@ -1,0 +1,1 @@
+Der Kopierer hat die erste Seite ausgegeben; die zweite blieb im Ausgabefach stecken. Als du abgebrochen hast, kam eine leere Seite hinterher. Die Datei enthält drei Seiten. Du hast keine andere Taste als „Abbrechen“ gedrückt. Erkläre den Ablauf und schlage eine vernünftige nächste Handlung vor. Du wolltest den Ausdruck heute noch mitnehmen.
