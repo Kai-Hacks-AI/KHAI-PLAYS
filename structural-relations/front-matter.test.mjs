@@ -210,3 +210,16 @@ test('E5 the same input gives the same output, byte for byte', () => {
   assert.equal(index(repo, sha, 'plays').output, index(repo, sha, 'plays').output);
   assert.equal(lang(repo, 'plays/rain/play.md').output, lang(repo, 'plays/rain/play.md').output);
 });
+
+test('F1 a file without the new fields never gets a new finding, whatever its front matter holds', () => {
+  for (const front of ['title: &a Rain\ntype: play\nlanguage: en\nother: *a', 'title: [Rain\ntype: play', 'title: Rain\ntitle: Rain']) {
+    const { repo, sha } = newRepo({ 'plays/rain/play.md': md(front, '## Estate\n\nSource: original work') });
+    assert.equal(index(repo, sha, 'plays').status, 0);
+  }
+});
+test('F2 a file with the new fields and broken YAML, or an empty field, fails', () => {
+  for (const uses of ['\nuses:\n  required:\n    - [plays/rain/anna.md', '\nuses:', '\nowner:']) {
+    const { repo, sha } = newRepo({ ...good, 'plays/rain/play.md': play(uses) });
+    assert.equal(index(repo, sha, 'plays').status, 1);
+  }
+});

@@ -159,7 +159,7 @@ index 606efbf..12fdfe8 100644
      // Calibration aid only: per-window engine scores go to stderr, never stdout.
      if (trace) for (const t of trace) stderr.write(`trace ${path}:${t.line} ${t.where} expected ${t.expected} (${t.words} words): ${t.summary}\n`);
 diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
-index 6930256..9ea67e3 100644
+index 6930256..6af5fb7 100644
 --- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 +++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 @@ -2,7 +2,7 @@ import { posix } from 'node:path';
@@ -184,7 +184,7 @@ index 6930256..9ea67e3 100644
  };
  type Target = { address: string; blocked?: boolean };
  type Author = { name: string; key?: string };
-@@ -82,9 +84,75 @@ function parseMarkdown(doc: Document): Parsed {
+@@ -82,9 +84,77 @@ function parseMarkdown(doc: Document): Parsed {
          url: leading.type === 'text' && /^Uses \((required|optional)\)\s+$/.test(leading.value)
            && target?.type === 'link' ? target.url : '',
          location: `${address}:${lineOffset + (item.position?.start.line ?? 1)}`,
@@ -203,11 +203,13 @@ index 6930256..9ea67e3 100644
 +  }
 +  function readRelations() {
 +    const yaml = parseDocument(metadata as string, { uniqueKeys: true });
-+    if (yaml.errors.length || !isMap(yaml.contents)) return;
-+    const data = yaml.toJS({ maxAliasCount: 0 }) as Record<string, unknown>;
 +    // One field is enough: from then on the front matter alone declares relations, and body lines may only repeat it.
-+    frontMatter = ['owner', 'kind', 'uses', 'lenders'].some(name => data[name] !== undefined);
++    const names = ['owner', 'kind', 'uses', 'lenders'];
++    frontMatter = yaml.errors.length ? new RegExp(`^(?:${names.join('|')})[ \\t]*:`, 'm').test(metadata as string)
++      : isMap(yaml.contents) && names.some(name => yaml.has(name));
 +    if (!frontMatter) return;
++    if (yaml.errors.length) throw new Error(yaml.errors[0].message);
++    const data = yaml.toJS({ maxAliasCount: 0 }) as Record<string, unknown>;
 +    const bodyUses = uses.splice(0);
 +    const bodyLenders = new Map(lenders);
 +    lenders.clear();
@@ -227,9 +229,9 @@ index 6930256..9ea67e3 100644
 +    if (bodyLenders.size && revisions(bodyLenders) !== revisions(lenders)) bodyDiffers.push('the lenders differ');
 +  }
 +  function readFields(data: Record<string, unknown>) {
-+    if (data.owner !== undefined) owners.push(requiredText(data.owner));
-+    if (data.kind !== undefined) kinds.push(requiredText(data.kind));
-+    if (data.uses !== undefined) {
++    if ('owner' in data) owners.push(requiredText(data.owner));
++    if ('kind' in data) kinds.push(requiredText(data.kind));
++    if ('uses' in data) {
 +      const selection = record(data.uses);
 +      fields(selection, ['required', 'optional', 'sections']);
 +      const read = (group: Record<string, unknown>, section: string) => {
@@ -247,7 +249,7 @@ index 6930256..9ea67e3 100644
 +        read(group, section);
 +      }
 +    }
-+    if (data.lenders !== undefined) {
++    if ('lenders' in data) {
 +      for (const [name, revision] of Object.entries(record(data.lenders))) {
 +        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(requiredText(revision))) {
 +          throw new Error('lenders: expected <name>: <full Git SHA>');
@@ -260,7 +262,7 @@ index 6930256..9ea67e3 100644
    const definitions = new Map<string, string>();
    const collectDefinitions = (node: Nodes) => {
      if (node.type === 'definition') {
-@@ -104,10 +172,10 @@ function parseMarkdown(doc: Document): Parsed {
+@@ -104,10 +174,10 @@ function parseMarkdown(doc: Document): Parsed {
      if ('children' in node) node.children.forEach(collectLinks);
    };
    collectLinks(tree);
@@ -273,7 +275,7 @@ index 6930256..9ea67e3 100644
    const source = /^lender:([a-z0-9]+(?:-[a-z0-9]+)*)\/(.+)$/.exec(value);
    if (!source && /^[a-z][a-z0-9+.-]*:/i.test(value)) throw new Error('expected a repository address');
    const [rawPath, rawFragment, ...rest] = (source?.[2] ?? value).split('#');
-@@ -155,6 +223,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -155,6 +225,7 @@ export function buildIndex(snapshots: Snapshot[]) {
    const documents = new Map<string, Parsed>();
    const nodes = new Set<string>();
    const edges: Edge[] = [];
@@ -281,7 +283,7 @@ index 6930256..9ea67e3 100644
    const citations = new Map<string, Citation[]>();
    const researchers: (Declaration & { key: string; name: string })[] = [];
    const unresolvedSnapshots = new Set<string>();
-@@ -225,11 +294,47 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -225,11 +296,47 @@ export function buildIndex(snapshots: Snapshot[]) {
    }
  
    const root = snapshots.find(snapshot => !snapshot.name);
@@ -330,7 +332,7 @@ index 6930256..9ea67e3 100644
          if (/^[a-z][a-z0-9+.-]*:|^#/i.test(url)) continue;
          const rawTarget = url.split('#')[0];
          if (!rawTarget || rawTarget.startsWith('/') || rawTarget.includes('?')) continue;
-@@ -251,7 +356,8 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -251,7 +358,8 @@ export function buildIndex(snapshots: Snapshot[]) {
              location: address,
              field: 'Lender',
              target: path,
@@ -340,7 +342,7 @@ index 6930256..9ea67e3 100644
            });
            continue;
          }
-@@ -289,9 +395,21 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -289,9 +397,21 @@ export function buildIndex(snapshots: Snapshot[]) {
          }
        }
      }
@@ -363,7 +365,7 @@ index 6930256..9ea67e3 100644
        const from = 'authored:' + address + (use.section ? '#' + use.section : '');
        const to = nodeFor(target, 'authored');
        if (!target.blocked && !nodes.has(to)) missing(use.location, 'Uses', target.address);
-@@ -304,6 +422,11 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -304,6 +424,11 @@ export function buildIndex(snapshots: Snapshot[]) {
        }
        kinds.add(kind);
        declaredUses.set(selection, kinds);
@@ -375,7 +377,7 @@ index 6930256..9ea67e3 100644
        edge(from, to, kind, use.location);
        if (!use.section) {
          for (const heading of doc.headings) edge(from + '#' + heading.fragment, to, kind, use.location);
-@@ -324,7 +447,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -324,7 +449,7 @@ export function buildIndex(snapshots: Snapshot[]) {
        if (!yaml) throw new Error('expected YAML frontmatter');
        if (yaml.errors.length) throw new Error(yaml.errors[0].message);
        const metadata = record(yaml.toJS({ maxAliasCount: 0 }));
@@ -384,7 +386,7 @@ index 6930256..9ea67e3 100644
        if (metadata.lore !== 1) throw new Error('expected lore: 1');
        if ('language' in metadata) requiredText(metadata.language);
        let prior = -1;
-@@ -429,6 +552,18 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -429,6 +554,18 @@ export function buildIndex(snapshots: Snapshot[]) {
      });
    }
  
@@ -403,7 +405,7 @@ index 6930256..9ea67e3 100644
    const ambiguous = new Set<string>();
    for (const [key, group] of citations) {
      if (group.length > 1 && (key.startsWith('bib:') ||
-@@ -466,6 +601,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -466,6 +603,7 @@ export function buildIndex(snapshots: Snapshot[]) {
      documents: ordered(documents.keys(), address => address),
      nodes: ordered(nodes, node => node),
      edges: unique(edges),
