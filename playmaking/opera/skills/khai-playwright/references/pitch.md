@@ -8,12 +8,13 @@ Any P-type can link a Pitch for its own scope. The Play names its default. For a
 
 The authored Pitch supplies the register. The Director can select a different Pitch for a run and applies the active Pitch within the Human's production and enactment instructions, using the existing Performance Promptbook where overlap needs clarification. An optional `voice` governs the prose of the file that carries it.
 
-Use these headings in order and begin with this front matter. This Pitch may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; `voice` and Pitch govern register, not language.
+For an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Pitch may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; `voice` and Pitch govern register, not language.
 
 ```yaml
 ---
 title: Pitch name
 type: pitch
+owner: plays/example/play.md
 ---
 ```
 
