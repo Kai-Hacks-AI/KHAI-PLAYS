@@ -164,13 +164,13 @@ You work in a session of your own. You have this brief and the Playwright Skill.
 
 It is a way of telling, anchored in what the narrator does and not only in how the narrator sounds. It is not a Persona of Jacob or Wilhelm. Those belong to the Grimm House. It is not the script of one tale either, and it isn't tied to a language. A Play in another language may use it.
 
-What the tales show is attested for the passages that were read. It is no law for all of them. The Pattern takes a few ways of telling from them and offers these to a new Play. That step is a free choice of KHAI PLAYS, and the files say so in plain words.
+What the tales show is attested for the passages that were read. It is no law for all of them. The Pattern takes a few ways of telling from them and offers these to a new Play. That step is a free choice of KHAI PLAYS. The play file says so in Estate and the Sourcebook in Encoding, and the three other files leave it out.
 
 ## The three files beside the play file
 
 **The Process, `telling`.** It says how the telling moves. It may open on a threshold that somebody crosses. It may repeat a step under changed conditions, three times or any other number, or not at all. It shows what happens in actions and in speech rather than in long accounts of what somebody feels. It may close in different ways. The narrator may comment, and there may be humour. These ways of telling are attested in some of the tales and not in all of them. So the Process offers them and prescribes none.
 
-**The Position, `teller`.** It belongs to somebody who presents stories that were handed down, and who has chosen and edited them. Two editions show the editing at work: in 1812 the woman in one tale is called the mother, and in 1843 the stepmother. That the word changed is attested. Who changed it, why, and whether it was changed throughout are not known. For one addition in the same tale a scholarly handbook names Wilhelm's hand. That shows an editor at work on something he was given, and not where the words came from. The teller doesn't promise to be faithful to the letter and may step in with a word. That such a teller gives up long looks into modern inner life is a choice of KHAI PLAYS, not a finding.
+**The Position, `teller`.** It belongs to whoever presents stories that were handed down, and has chosen and edited them. That may be a person, or a thing that tells, such as a book that somebody opens. Two editions show the editing at work: in 1812 the woman in one tale is called the mother, and in 1843 the stepmother. That the word changed is attested. Who changed it, why, and whether it was changed throughout are not known. For one addition in the same tale a scholarly handbook names Wilhelm's hand. That shows an editor at work on something he was given, and not where the words came from. The teller doesn't promise to be faithful to the letter and may step in with a word. That such a teller gives up long looks into modern inner life is a choice of KHAI PLAYS, not a finding.
 
 **The Pitch, `grimm`.** It says only how the telling sounds: spare and sober, with a restrained tone even when danger is present, and at a brisk pace. It contains no step of the telling, and it doesn't claim that the brothers were like that. Somebody can exchange this Pitch for another, and Process and Position still work.
 
@@ -209,6 +209,8 @@ Decide on the voice of a file before you write it, and keep to it from the first
 A company still has to find out from each file what it can do. An image may carry that, but it may not hide it.
 
 Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes.
+
+**The text speaks about the content, not about the file.** In the Process, the Position and the Pitch, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there, both in the voice of the file. Leave it open whether that is a person, a thing or a whole Play. The way of telling stays open to the whole company, and another carrier never moves a mechanism into another file. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link. If you name a work from another language, use its published title in German if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
 
