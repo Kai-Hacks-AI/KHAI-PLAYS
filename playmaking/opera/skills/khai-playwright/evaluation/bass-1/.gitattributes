@@ -1,0 +1,2 @@
+# Frozen evaluation: check out byte-for-byte on every platform; never convert line endings, or the digests break.
+* -text
