@@ -117,7 +117,7 @@ What the tales show is attested for the passages that were read. It is no law fo
 
 **The Position, `teller`.** It belongs to somebody who presents stories that were handed down, and who has chosen and edited them. Two editions show the editing at work: in 1812 the woman in one tale is called the mother, and in 1843 the stepmother. That the word changed is attested. Who changed it, why, and whether it was changed throughout are not known. The teller doesn't promise to be faithful to the letter and may step in with a word. That such a teller gives up long looks into modern inner life is a choice of KHAI PLAYS, not a finding.
 
-**The Pitch, `grimm`.** It says only how the telling sounds: spare and sober, with danger kept low, and at a brisk pace. It contains no step of the telling, and it doesn't claim that the brothers were like that. Somebody can exchange this Pitch for another, and Process and Position still work.
+**The Pitch, `grimm`.** It says only how the telling sounds: spare and sober, with a restrained tone even when danger is present, and at a brisk pace. It contains no step of the telling, and it doesn't claim that the brothers were like that. Somebody can exchange this Pitch for another, and Process and Position still work.
 
 A mechanism stands in one file only. What is done belongs to the Process or the Position. What is heard belongs to the Pitch.
 
@@ -165,7 +165,7 @@ Hand in the five files. You may get the output of the format checks back and cor
 
 ## The chapter Origin
 
-Scene Shop looked for the sources and read them. Each section says how thoroughly.
+Scene Shop hat die Quellen gesucht und gelesen. Jeder Abschnitt hält fest, wie eingehend die jeweilige Quelle geprüft wurde.
 
 ### Vorrede der Brüder Grimm
 
@@ -215,4 +215,4 @@ Scene Shop las den Inhaltsnachweis. In der sechsten Auflage steht unter Nummer 1
 
 This passage is a help for the chapter Encoding. You may use it in your own words.
 
-Belegte Textbefunde sind keine universellen Stilgesetze. Als mögliche erzählerische Verfahren kann KHAI eine eröffnende Schwelle, bei Bedarf wiederholte und gesteigerte Handlungsschritte, konkrete Handlung und Rede statt ausgedehnter Innenschau, unterschiedliche Arten des Schlusses und die Auswahl und Bearbeitung überlieferten Stoffs anbieten. Humor, Erzählerkommentar, Gefühle, Wahl und Abweichung bleiben möglich. Nüchterne Knappheit, ein verhaltener Ton bei Gefahr und ein zügiger Satzrhythmus gehören allein zum austauschbaren Pitch. Sie schreiben kein erzählerisches Verfahren vor. Es gibt keine Bindung an eine Tongue. Der Vergleich der beiden namensgebenden Erzählungen dient ausschließlich als Herkunftsbeleg. Nach der Abfrage bei den beteiligten Teams wurde keine weitere Quelle für diese Einträge als noch zu beschaffen eingestuft.
+Belegte Textbefunde sind keine universellen Stilgesetze. Als mögliche erzählerische Verfahren kann KHAI eine eröffnende Schwelle, bei Bedarf wiederholte und gesteigerte Handlungsschritte, konkrete Handlung und Rede statt ausgedehnter Innenschau, unterschiedliche Arten des Schlusses und die Auswahl und Bearbeitung überlieferten Stoffs anbieten. Humor, Erzählerkommentar, Gefühle, Wahl und Abweichung bleiben möglich. Nüchterne Knappheit, ein verhaltener Ton bei Gefahr und ein zügiger Satzrhythmus gehören allein zum austauschbaren Pitch. Sie schreiben kein erzählerisches Verfahren vor. Es gibt keine Bindung an eine Tongue. Der Vergleich der beiden Erzählungen dient ausschließlich als Herkunftsbeleg im Abschnitt Origin. Nach der Abfrage bei den beteiligten Teams wurde keine weitere Quelle für diese Einträge als noch zu beschaffen eingestuft.

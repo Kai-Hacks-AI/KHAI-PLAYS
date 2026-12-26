@@ -184,7 +184,7 @@ Hand in the five files. You may get the output of the format checks back and cor
 
 ## The chapter Origin
 
-Scene Shop looked for the sources and read them. Each section says how thoroughly.
+Scene Shop har opsøgt og læst kilderne. Hvert afsnit angiver, hvor grundigt den pågældende kilde er undersøgt.
 
 ### Til de ældre Læsere
 
@@ -228,7 +228,7 @@ Scene Shop kollationerede det særskilte titelblad og de tre trykte sider visuel
 
 ### Brevet til Jonas Collin
 
-Scene Shop læste det redigerede brev, ikke det originale manuskript. I brevet fortæller Andersen om en forbindelse mellem et af sine eventyr og Grimms samling, men nævner ikke titlen på fortællingen. Den senere identifikation er ikke en udtalelse i brevet.
+Scene Shop læste det redigerede brev, ikke det originale manuskript. I brevet fortæller Andersen om en forbindelse mellem et af sine eventyr og Grimms samling, men han nævner hverken fortællingens titel eller Grimms fornavn. Den senere identifikation er ikke en udtalelse i brevet.
 
 ### Flemming Hovmanns udgiverkommentar
 
