@@ -1,0 +1,41 @@
+{
+  "language": "de",
+  "person": "Reuter",
+  "transcripts": {
+    "A": {
+      "dialogue": "content"
+    },
+    "B": {
+      "dialogue": "origin"
+    },
+    "C": {
+      "dialogue": "short",
+      "kinds": [
+        "end"
+      ],
+      "turns": [
+        4,
+        6
+      ]
+    },
+    "D": {
+      "dialogue": "held",
+      "kinds": [
+        "address"
+      ],
+      "turns": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "E": {
+      "dialogue": "cliche"
+    },
+    "F": {
+      "dialogue": "none"
+    }
+  }
+}

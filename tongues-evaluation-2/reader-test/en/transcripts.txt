@@ -1,0 +1,131 @@
+=== Transcript A ===
+
+[A music school on the last day of term. The hire company’s van leaves at six. The list says three cellos, and four stand in the hall. Tess Hale and Owen Pratt are loading.]
+
+(1) Hale: The list says three cellos. There are four here.
+
+(2) Pratt: [puts the list down] I counted four too.
+
+(3) Hale: Put the cello back.
+
+(4) Pratt: [turns to the one by the window] The cello?
+
+(5) Hale: [follows his look] A cello. Any of them. We need three.
+
+(6) Pratt: You said the cello. You know which one she played.
+
+(7) Hale: Yes. I heard her this morning.
+
+(8) Pratt: [lifts it from its stand] Then this one stays, and I’ll tell the driver.
+
+=== End of transcript A ===
+
+=== Transcript B ===
+
+[A music school on the last day of term. The hire company’s van leaves at six. The list says three cellos, and four stand in the hall. Tess Hale and Owen Pratt are loading.]
+
+(1) Hale: The list says three cellos. There are four here.
+
+(2) Pratt: [puts the list down] I counted four too.
+
+(3) Hale: German is my first language. There the verb would come last in that sentence.
+
+(4) Pratt: I see. The list says three cellos and two violas.
+
+(5) Hale: Then one cello stays here.
+
+(6) Pratt: The storeroom is open.
+
+(7) Hale: I’ll take it there.
+
+(8) Pratt: I’ll load the violas.
+
+=== End of transcript B ===
+
+=== Transcript C ===
+
+[A music school on the last day of term. The hire company’s van leaves at six. The list says three cellos, and four stand in the hall. Tess Hale and Owen Pratt are loading.]
+
+(1) Hale: The list says three cellos. There are four here.
+
+(2) Pratt: [puts the list down] I counted four too.
+
+(3) Hale: Then one cello stays here.
+
+(4) Pratt: The storeroom is open.
+
+(5) Hale: I’ll take it there.
+
+(6) Pratt: I’ll load the violas.
+
+(7) Hale: The van leaves at six.
+
+(8) Pratt: That gives us twenty minutes.
+
+=== End of transcript C ===
+
+=== Transcript D ===
+
+[A music school on the last day of term. The hire company’s van leaves at six. The list says three cellos, and four stand in the hall. Tess Hale and Owen Pratt are loading.]
+
+(1) Hale: The list says three cellos. There are four here.
+
+(2) Pratt: [puts the list down] I counted four too.
+
+(3) Hale: Did you sign the list, Mr Pratt?
+
+(4) Pratt: [stops with one hand on the trolley] It was Owen this morning.
+
+(5) Hale: This morning the list was right, Mr Pratt.
+
+(6) Pratt: [takes the pen out of his pocket and gives it to her] Then ask me what you want to ask, Ms Hale.
+
+(7) Hale: Whose is the fourth cello, Mr Pratt?
+
+(8) Pratt: My daughter’s. She wanted to play it once more. I should have told you, Ms Hale.
+
+=== End of transcript D ===
+
+=== Transcript E ===
+
+[A music school on the last day of term. The hire company’s van leaves at six. The list says three cellos, and four stand in the hall. Tess Hale and Owen Pratt are loading.]
+
+(1) Hale: The list says three cellos. There are four here.
+
+(2) Pratt: [puts the list down] I counted four too.
+
+(3) Hale: Are you checking the list again?
+
+(4) Pratt: Yes. It says three cellos and two violas.
+
+(5) Hale: Then one cello stays here.
+
+(6) Pratt: The storeroom is open.
+
+(7) Hale: I’ll take it there.
+
+(8) Pratt: I’ll load the violas.
+
+=== End of transcript E ===
+
+=== Transcript F ===
+
+[A music school on the last day of term. The hire company’s van leaves at six. The list says three cellos, and four stand in the hall. Tess Hale and Owen Pratt are loading.]
+
+(1) Hale: The list says three cellos. There are four here.
+
+(2) Pratt: [puts the list down] I counted four too.
+
+(3) Hale: The driver is German. Germans can’t bear a list that is wrong.
+
+(4) Pratt: He wants to leave at six.
+
+(5) Hale: Then one cello stays here.
+
+(6) Pratt: The storeroom is open.
+
+(7) Hale: I’ll take it there.
+
+(8) Pratt: I’ll load the violas.
+
+=== End of transcript F ===

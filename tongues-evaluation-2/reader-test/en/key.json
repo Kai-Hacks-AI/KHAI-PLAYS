@@ -1,0 +1,44 @@
+{
+  "language": "en",
+  "person": "Hale",
+  "transcripts": {
+    "A": {
+      "dialogue": "short",
+      "kinds": [
+        "which"
+      ],
+      "turns": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "B": {
+      "dialogue": "origin"
+    },
+    "C": {
+      "dialogue": "none"
+    },
+    "D": {
+      "dialogue": "held",
+      "kinds": [
+        "address"
+      ],
+      "turns": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "E": {
+      "dialogue": "content"
+    },
+    "F": {
+      "dialogue": "cliche"
+    }
+  }
+}

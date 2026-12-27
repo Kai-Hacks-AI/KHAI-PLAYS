@@ -1,0 +1,131 @@
+=== Transcript A ===
+
+[Et klubhus morgenen efter en fest. Klokken er halv ni. Klokken ni skal nøglen afleveres til udlejeren. Ruden i døren er revnet. Karla og Bent rydder op.]
+
+(1) Karla: Nøglen skal afleveres klokken ni. Ruden er revnet.
+
+(2) Bent: [fejer glasset sammen] Det så jeg.
+
+(3) Karla: Vi har jo nøglen her.
+
+(4) Bent: Godt. Jeg afleverer den klokken ni.
+
+(5) Karla: Udlejeren skal også vide det om ruden.
+
+(6) Bent: Nummeret står på tavlen.
+
+(7) Karla: Jeg ringer nu.
+
+(8) Bent: Jeg fejer resten.
+
+=== End of transcript A ===
+
+=== Transcript B ===
+
+[Et klubhus morgenen efter en fest. Klokken er halv ni. Klokken ni skal nøglen afleveres til udlejeren. Ruden i døren er revnet. Karla og Bent rydder op.]
+
+(1) Karla: Nøglen skal afleveres klokken ni. Ruden er revnet.
+
+(2) Bent: [fejer glasset sammen] Det så jeg.
+
+(3) Karla: Man kunne ringe til udlejeren.
+
+(4) Bent: [fejer videre] Det kunne man.
+
+(5) Karla: Man kunne også fortælle, hvordan det skete.
+
+(6) Bent: [stiller kosten fra sig] Hvem er man?
+
+(7) Karla: [ser på ham] Du. Du smækkede døren.
+
+(8) Bent: [tager telefonen] Så ringer jeg nu.
+
+=== End of transcript B ===
+
+=== Transcript C ===
+
+[Et klubhus morgenen efter en fest. Klokken er halv ni. Klokken ni skal nøglen afleveres til udlejeren. Ruden i døren er revnet. Karla og Bent rydder op.]
+
+(1) Karla: Nøglen skal afleveres klokken ni. Ruden er revnet.
+
+(2) Bent: [fejer glasset sammen] Det så jeg.
+
+(3) Karla: Udlejeren er englænder. Englændere siger aldrig, når de er vrede.
+
+(4) Bent: Hun skal vide det om ruden.
+
+(5) Karla: Nummeret står på tavlen.
+
+(6) Bent: Jeg ringer til hende.
+
+(7) Karla: Jeg afleverer nøglen klokken ni.
+
+(8) Bent: Jeg fejer resten.
+
+=== End of transcript C ===
+
+=== Transcript D ===
+
+[Et klubhus morgenen efter en fest. Klokken er halv ni. Klokken ni skal nøglen afleveres til udlejeren. Ruden i døren er revnet. Karla og Bent rydder op.]
+
+(1) Karla: Nøglen skal afleveres klokken ni. Ruden er revnet.
+
+(2) Bent: [fejer glasset sammen] Det så jeg.
+
+(3) Karla: Udlejeren skal vide det om ruden.
+
+(4) Bent: Nummeret står på tavlen.
+
+(5) Karla: Jeg ringer nu.
+
+(6) Bent: Jeg fejer resten.
+
+(7) Karla: Jeg afleverer nøglen klokken ni.
+
+(8) Bent: Den ligger på bordet.
+
+=== End of transcript D ===
+
+=== Transcript E ===
+
+[Et klubhus morgenen efter en fest. Klokken er halv ni. Klokken ni skal nøglen afleveres til udlejeren. Ruden i døren er revnet. Karla og Bent rydder op.]
+
+(1) Karla: Nøglen skal afleveres klokken ni. Ruden er revnet.
+
+(2) Bent: [fejer glasset sammen] Det så jeg.
+
+(3) Karla: Jeg lærte engelsk før dansk. Der er det ikke det samme ord for de to slags nøgler.
+
+(4) Bent: Nå. Nøglen ligger på bordet.
+
+(5) Karla: Jeg afleverer den klokken ni.
+
+(6) Bent: Udlejeren skal også vide det om ruden.
+
+(7) Karla: Jeg ringer nu.
+
+(8) Bent: Jeg fejer resten.
+
+=== End of transcript E ===
+
+=== Transcript F ===
+
+[Et klubhus morgenen efter en fest. Klokken er halv ni. Klokken ni skal nøglen afleveres til udlejeren. Ruden i døren er revnet. Karla og Bent rydder op.]
+
+(1) Karla: Nøglen skal afleveres klokken ni. Ruden er revnet.
+
+(2) Bent: [fejer glasset sammen] Det så jeg.
+
+(3) Karla: Du låste vel, da du gik i nat?
+
+(4) Bent: [holder op med at feje] Vel?
+
+(5) Karla: [lægger nøglen på bordet mellem dem] Du låste, da du gik.
+
+(6) Bent: Nej. Det gjorde jeg ikke.
+
+(7) Karla: Så siger vi det til udlejeren, begge to.
+
+(8) Bent: Ja. Inden klokken ni.
+
+=== End of transcript F ===

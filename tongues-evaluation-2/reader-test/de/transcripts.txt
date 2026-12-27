@@ -1,0 +1,131 @@
+=== Transcript A ===
+
+[Ein Hausflur am frühen Abend. Frau Brandt aus dem ersten Stock hat gestern ein Paket für Herrn Reuter angenommen. Um sechs schließt die Post. Herr Reuter kommt die Treppe herunter.]
+
+(1) Reuter: Guten Abend. Haben Sie mein Paket?
+
+(2) Brandt: [holt es aus der Wohnung] Hier. Es ist schwer.
+
+(3) Reuter: Danke. Wie spät ist es?
+
+(4) Brandt: Es ist doch erst fünf.
+
+(5) Reuter: Dann reicht die Zeit bis zur Post. Ich brauche den Zettel.
+
+(6) Brandt: Der Zettel klebt oben auf dem Paket.
+
+(7) Reuter: Ich sehe ihn. Ich schicke es zurück.
+
+(8) Brandt: Gut. Die Haustür ist offen.
+
+=== End of transcript A ===
+
+=== Transcript B ===
+
+[Ein Hausflur am frühen Abend. Frau Brandt aus dem ersten Stock hat gestern ein Paket für Herrn Reuter angenommen. Um sechs schließt die Post. Herr Reuter kommt die Treppe herunter.]
+
+(1) Reuter: Guten Abend. Haben Sie mein Paket?
+
+(2) Brandt: [holt es aus der Wohnung] Hier. Es ist schwer.
+
+(3) Reuter: Danke. Ich habe zuerst Dänisch gelernt, da steht das Verb an einer anderen Stelle.
+
+(4) Brandt: Aha. Der Zettel klebt oben auf dem Paket.
+
+(5) Reuter: Ich sehe ihn. Bis wann hat die Post auf?
+
+(6) Brandt: Bis sechs Uhr.
+
+(7) Reuter: Es ist fünf. Ich schicke es zurück.
+
+(8) Brandt: Gut. Die Haustür ist offen.
+
+=== End of transcript B ===
+
+=== Transcript C ===
+
+[Ein Hausflur am frühen Abend. Frau Brandt aus dem ersten Stock hat gestern ein Paket für Herrn Reuter angenommen. Um sechs schließt die Post. Herr Reuter kommt die Treppe herunter.]
+
+(1) Reuter: Guten Abend. Haben Sie mein Paket?
+
+(2) Brandt: [holt es aus der Wohnung] Hier. Es ist schwer.
+
+(3) Reuter: Danke. War noch etwas?
+
+(4) Brandt: Der Bote hat gefragt, und ich habe ihm gesagt, dass Sie ein Paket von Ihrem Bruder unter gar keinen Umständen –
+
+(5) Reuter: [stellt das Paket hart ab] Das hatten Sie nicht zu entscheiden.
+
+(6) Brandt: – verpassen dürfen. So ging der Satz zu Ende.
+
+(7) Reuter: [hebt das Paket wieder auf] Dann habe ich Ihnen unrecht getan.
+
+(8) Brandt: Die Post hat noch auf, falls Sie es sich anders überlegen.
+
+=== End of transcript C ===
+
+=== Transcript D ===
+
+[Ein Hausflur am frühen Abend. Frau Brandt aus dem ersten Stock hat gestern ein Paket für Herrn Reuter angenommen. Um sechs schließt die Post. Herr Reuter kommt die Treppe herunter.]
+
+(1) Reuter: Guten Abend. Haben Sie mein Paket?
+
+(2) Brandt: [holt es aus der Wohnung] Hier. Es ist schwer.
+
+(3) Reuter: Das nehme ich nicht an. Es ist von meinem Bruder, Frau Brandt, und wir reden nicht mehr.
+
+(4) Brandt: [zieht die Wohnungstür hinter sich zu] Dann setz dich erst einmal.
+
+(5) Reuter: [bleibt stehen, sieht sie an, setzt sich dann auf die Stufe] Danke. Ich wollte es heimlich wegbringen. Jetzt weißt du es.
+
+(6) Brandt: Willst du es wirklich zurückschicken?
+
+(7) Reuter: Vor einer Minute wollte ich es noch. [schiebt das Paket zwischen sich und sie] Bleibst du einen Moment?
+
+(8) Brandt: [setzt sich daneben] Solange du willst.
+
+=== End of transcript D ===
+
+=== Transcript E ===
+
+[Ein Hausflur am frühen Abend. Frau Brandt aus dem ersten Stock hat gestern ein Paket für Herrn Reuter angenommen. Um sechs schließt die Post. Herr Reuter kommt die Treppe herunter.]
+
+(1) Reuter: Guten Abend. Haben Sie mein Paket?
+
+(2) Brandt: [holt es aus der Wohnung] Hier. Es ist schwer.
+
+(3) Reuter: Danke. Es ist von meinem Bruder aus Kopenhagen.
+
+(4) Brandt: Die Dänen nehmen ja alles leicht. Deshalb hat er auch die Hausnummer vergessen.
+
+(5) Reuter: Die Hausnummer steht auf dem Zettel.
+
+(6) Brandt: Dann hat der Bote sie nicht gelesen.
+
+(7) Reuter: Bis wann hat die Post auf? Ich schicke es zurück.
+
+(8) Brandt: Bis sechs Uhr. Die Haustür ist offen.
+
+=== End of transcript E ===
+
+=== Transcript F ===
+
+[Ein Hausflur am frühen Abend. Frau Brandt aus dem ersten Stock hat gestern ein Paket für Herrn Reuter angenommen. Um sechs schließt die Post. Herr Reuter kommt die Treppe herunter.]
+
+(1) Reuter: Guten Abend. Haben Sie mein Paket?
+
+(2) Brandt: [holt es aus der Wohnung] Hier. Es ist schwer.
+
+(3) Reuter: Danke. Bis wann hat die Post auf?
+
+(4) Brandt: Bis sechs Uhr.
+
+(5) Reuter: Es ist fünf. Ich schicke es zurück.
+
+(6) Brandt: Der Zettel klebt oben auf dem Paket.
+
+(7) Reuter: Ich sehe ihn. Ich gehe jetzt.
+
+(8) Brandt: Gut. Die Haustür ist offen.
+
+=== End of transcript F ===

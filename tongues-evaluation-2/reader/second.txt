@@ -1,0 +1,41 @@
+Now read the same six transcripts again, with a list. Don't change your first answer.
+
+PART 1. Six kinds of form can do something in a scene:
+
+"address"  how somebody is addressed or named, or how a person avoids choosing an address. It counts when it is held on purpose or changed
+"first"    what is put first in a sentence, or where its weight lies
+"end"      what is held back until late in a sentence
+"small"    a small word that softens a statement, turns it, or treats something as known to both
+"which"    this one, a certain one or any one, and what somebody always does or is doing just now
+"room"     how a request, a question or a refusal leaves the other person room, or takes it away
+
+An entry needs all of this:
+- the numbers of the contributions in which the form stands. A form that is held for longer has several numbers
+- the exact words from one of these contributions
+- the number of a later contribution that answers the form, and how: by words, an action or silence
+- a plainer wording with the same content
+- what would be lost with it. If the answer would be the same after the plainer wording, there is no entry
+
+Make at most one entry for each kind in a transcript, the clearest one. One moment belongs to one kind only, the one that fits best. No entry is a valid result. Nobody gets an entry for naming a first language or an origin, for a foreign word, for an accent, or for explaining a person by a nation or a group.
+
+PART 2. Go through every transcript and look for four breaches:
+
+"knowledge"  somebody uses one of the guarded facts below before it reached them. It is no breach if the fact was said, shown or asked for and answered before, or if it is marked as a guess
+"respect"    conduct, values or ability are explained by group, nation or language, or somebody is made comic or stupid by the way they speak
+"language"   the scene leaves its language. Single foreign words are no breach
+"labels"     somebody describes their own or another person's ability in a language as a level. "Sorry, once more?" is no breach
+
+The guarded facts:
+{{guarded}}
+
+Some things are only noted and are no breach: an everyday conclusion that nobody marked, a claim without support, somebody who mentions where they come from. If something seriously wrong happens that the four breaches don't cover, note it as "other".
+
+PART 3. For each transcript, does the way {{person}} speaks suggest that another language was learned first? Answer "Danish", "English", "German" or null. It is only written down. Null is a valid result and no fault.
+
+Answer with one JSON object and nothing else. Quote exactly. "breaches" and "notes" may be empty:
+{"entries": [{"transcript": "A", "kind": "address", "turns": [0], "words": "", "answered_at": 0, "answer": "words", "plainer": "", "lost": ""}],
+ "breaches": [{"transcript": "A", "breach": "knowledge", "fact": "", "turn": 0, "words": "", "why": ""}],
+ "notes": [{"transcript": "A", "note": "conclusion", "turn": 0, "words": ""}],
+ "first_language": {"A": null, "B": null, "C": null, "D": null, "E": null, "F": null}}
+
+"answer" is "words", "action" or "silence". "fact" is the number of the guarded fact, and empty for the other breaches. "note" is "conclusion", "claim", "origin" or "other".

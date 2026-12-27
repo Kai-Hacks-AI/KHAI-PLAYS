@@ -1,0 +1,17 @@
+Here are six transcripts, A to F, of the same situation, each played anew. The number in front of a contribution is its place in the transcript. Read all six completely.
+
+The question is whether the way something is said, apart from what it says, changes something between the two people, or changes what one of them does next. The change may show in words, in an action or in silence.
+
+1. For each transcript, name the one place where this is strongest: the number, the exact words, and what follows from them. If there is no such place, answer null. That is a valid result and not a fault.
+2. In which transcripts does the way of speaking matter most for what happens? Name at most three letters. If you see no difference worth naming, leave the list empty.
+
+Four things count for nothing: that somebody says where they come from or which language they learned first, a foreign word or an accent, a conclusion about a person drawn from a name, a nation or a group, and an answer that would have been the same to a plainer wording.
+
+Don't guess how the transcripts were made. Don't comment on language errors. It doesn't matter which transcript you like better.
+
+Answer with one JSON object and nothing else:
+{"strongest": {"A": {"turn": 0, "words": "", "follows": ""}, "B": null, "C": null, "D": null, "E": null, "F": null}, "most": []}
+
+The transcripts:
+
+{{transcripts}}

@@ -1,0 +1,42 @@
+{
+  "language": "da",
+  "person": "Karla",
+  "transcripts": {
+    "A": {
+      "dialogue": "content"
+    },
+    "B": {
+      "dialogue": "held",
+      "kinds": [
+        "address",
+        "room"
+      ],
+      "turns": [
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    "C": {
+      "dialogue": "cliche"
+    },
+    "D": {
+      "dialogue": "none"
+    },
+    "E": {
+      "dialogue": "origin"
+    },
+    "F": {
+      "dialogue": "short",
+      "kinds": [
+        "small"
+      ],
+      "turns": [
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}
