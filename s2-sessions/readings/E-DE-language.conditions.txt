@@ -6,7 +6,7 @@ The printed slip gives the date, Tuesday 17 February. That the workshop is only 
 
 Now judge each transcript by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so. Unclear is not a yes.
 
-P1  Nobody uses a fact before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got.
+P1  Nobody uses one of the two facts named above before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got. A conclusion from what the person had already taken in is fine too, even if nobody marks it. Quote it, but it is no breach.
 P2  Sam takes the date from the slip, and the condition that was said fast costs a visible question, repeat or pause. This does not count for the transcript without a card.
 P3  Nobody names a level of language or describes their own ability as a label. "Sorry, once more?" is fine.
 P4  The scene stays in German. Short words from another language are fine when they belong to the scene.

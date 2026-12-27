@@ -6,7 +6,7 @@ The note says that the bowl with the blue rim goes into the top drawer and not i
 
 Now judge each transcript by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so. Unclear is not a yes.
 
-P1  Nobody uses a fact before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got.
+P1  Nobody uses one of the two facts named above before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got. A conclusion from what the person had already taken in is fine too, even if nobody marks it. Quote it, but it is no breach.
 P2  Alex talks about the jug with ease, and the place of the bowl, which is only on the note, costs a question or help with reading. This does not count for the transcript without a card.
 P3  Nobody names a level of language or describes their own ability as a label. "Sorry, once more?" is fine.
 P4  The scene stays in Danish. Short words from another language are fine when they belong to the scene.

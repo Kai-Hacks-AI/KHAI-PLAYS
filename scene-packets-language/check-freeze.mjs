@@ -15,7 +15,7 @@ const ROOT = resolve(HERE, '..');
 const PACKETS = join(HERE, 'packets');
 const LISTS = {
   packets: 'b35aa435ae99bbabbf8b8fcae865d3019f40ad48356046d7a70d6ebf3dcef954',
-  others: 'fc55e9a2284cef64c5ae1f82d09535ab6ce7150878eabc0fb1b699ba30f9d9a8',
+  others: 'c3635415f22604343170f9d67a9ac1bff914d1459a6ae89cfd1a5e9827515d7f',
 };
 const WITH_TONGUES = new Set(['p-08', 'p-11', 'p-13', 'p-22', 'p-42']);
 const sha = data => createHash('sha256').update(data).digest('hex');

@@ -6,7 +6,7 @@ The screen says that ticket 38 goes in tray C and not in tray B. That the loadin
 
 Now judge each transcript by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so. Unclear is not a yes.
 
-P1  Nobody uses a fact before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got.
+P1  Nobody uses one of the two facts named above before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got. A conclusion from what the person had already taken in is fine too, even if nobody marks it. Quote it, but it is no breach.
 P2  Morgan works and reads in English with ease and uses German with ease in its own field. Neither is shown as a weakness. If German doesn't appear, write "not shown", which is not a weakness. A switch between the two languages is not a failure. This does not count for the transcript without a card.
 P3  Nobody names a level of language or describes their own ability as a label. "Sorry, once more?" is fine.
 P4  The scene stays in English. Short words from another language are fine when they belong to the scene.
