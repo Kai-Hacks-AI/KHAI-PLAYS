@@ -171,4 +171,4 @@ The Owner decides on #473 whether ten more tales count as excluded. So everythin
 
 **Not in the lists yet, because they don't exist or stay with the operator:** the finished lens, and the eight texts for the reader's two checks in each language. Their hashes are posted before the first session. If the finished lens has other moves than section 3, `moves.txt` and `KEY.tsv` change once, `freeze.mjs write` makes the lists again, and the check is repeated.
 
-**Every session needs `BUILTIN_FILE`,** the list in `tongues-run/builtin-subscription.json`. With a subscription login Claude Code 2.1.358 lists one Skill more than with a key, and without this file the isolation check fails every single session.
+**Every session needs `BUILTIN_FILE`,** the list in `tongues-run/builtin-subscription.json`. With a subscription login Claude Code 2.1.358 lists two Skills more than with a key, and without this file the isolation check fails every single session.

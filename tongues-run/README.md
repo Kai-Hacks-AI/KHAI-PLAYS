@@ -14,7 +14,7 @@ For the operator of #438 and for the Owner. Nothing here starts without the Owne
 
 **Logins.** Claude Code gets the subscription token from `claude setup-token`, Codex its own ChatGPT login in `codex-login/`. That folder belongs to this test only. Delete it when the test is over.
 
-**`builtin-subscription.json`** is the isolation check's own list of what Claude Code 2.1.358 brings along, with one Skill more: `schedule`. Claude Code shows it only with a subscription login. Without this list the check calls it a leak and fails every single session. No session of this test can use a Skill, because its only tool is Read.
+**`builtin-subscription.json`** is the isolation check's own list of what Claude Code 2.1.358 brings along, with two Skills more: `schedule` and `eval-builder`. Claude Code shows them only with a subscription login. The nine harness sessions of BASS on 27 December showed `eval-builder`, which no stand-in had shown. Without this list the check calls them a leak and fails every single session. No session of this test can use a Skill, because its only tool is Read.
 
 `programs/` installs exactly Claude Code 2.1.358 and Codex 0.179.0, with the hash of every package. npm may run one install script, the one of Claude Code.
 

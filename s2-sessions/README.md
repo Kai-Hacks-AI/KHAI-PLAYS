@@ -10,7 +10,7 @@ export CLAUDE_LOGIN=ANTHROPIC_API_KEY          # the name of the variable, never
 export CODEX_LOGIN=CODEX_API_KEY               # or: export CODEX_AUTH_FILE=/path/to/auth.json
 ```
 
-With a subscription login, `BUILTIN_FILE` names the list of Skills that Claude Code itself may bring along: `tongues-run/builtin-subscription.json`. Without it the check stops at the Skill `schedule`.
+With a subscription login, `BUILTIN_FILE` names the list of Skills that Claude Code itself may bring along: `tongues-run/builtin-subscription.json`. Without it the check stops at the Skills `schedule` and `eval-builder`.
 
 If a command ends in `.js`, the script starts it through Node. That avoids the `.cmd` files on Windows.
 

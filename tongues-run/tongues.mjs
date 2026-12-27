@@ -41,7 +41,7 @@ const HASHES = [
   [at('s2-sessions', 'start-session.mjs'), '6a25be2d88e8599398f8d3588184a39a204c698c633b8af60506835e5e84d02f'],
   [at('s2-sessions', 'make-files.mjs'), '13204398f513a39663959b73067f1644004a66779508bc5fbb92b62069540d85'],
   [at('s2-sessions', 'make-reading.mjs'), '0c666fa5be95d2675c974c12ec30dacb08b20a7974ed68cfd9667b32f65ab124'],
-  [at('tongues-run', 'builtin-subscription.json'), '2f15b832dac9579deb3ed3896a8560ea49414ccaf9c738101103281b626fdc97'],
+  [at('tongues-run', 'builtin-subscription.json'), 'db3203e7b36cd5e6008140fc054d0da6873c76e36972ec4ef02936a1180e203a'],
   [at('scene-packets', 'KEY.tsv'), '89d1a6f81f75a5e87e5aa65d485c98d3f51c66c26d06e2cbacd237723c1691b5'],
 ];
 
