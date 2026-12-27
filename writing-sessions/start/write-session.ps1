@@ -1,4 +1,4 @@
-# write-session.ps1: one writing session, step by step. Called by start-grimm-play.ps1 and start-andersen-play.ps1.
+# write-session.ps1: one writing session, step by step. Called by start-grimm-play.ps1, start-andersen-play.ps1 and start-playhouse.ps1.
 # Which files the author gets, and their hashes, stand in the cast authorization. Nothing else goes into the room.
 # setup and check call no model and need no login.
 param(
@@ -10,7 +10,11 @@ param(
   [string]$AuthCommit = '',
   [string]$PagesDir = '',
   [string]$ProgramsDir = '',
-  [string]$Output = ''
+  [string]$Output = '',
+  [string]$Commission = "plays/$Name/commissions/plays-$Name",
+  [string]$AuthName = 'auth-001.md',
+  [string]$BriefName = 'author-brief.md',
+  [int]$MaxMinutes = 180
 )
 
 Set-StrictMode -Version Latest
@@ -21,10 +25,10 @@ if ($PSVersionTable.PSVersion.Major -lt 7) { throw "STOP: PowerShell 7+ required
 if (-not $env:PUBLIC) { throw 'STOP: the variable PUBLIC is not set' }
 
 $MODEL = 'claude-opus-5-6'; $EFFORT = 'medium'; $PROGRAM = '2.1.358'; $SKILL = 'khai-playwright'
-$TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TURNS = 4; $MAX_MINUTES = 180
+$TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TURNS = 4
 $SKILL_SRC = "playmaking/opera/skills/$SKILL"
 $STANDIN_SHA = 'c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3'
-$AUTH = "plays/$Name/commissions/plays-$Name/authorizations/auth-001.md"
+$AUTH = "$Commission/authorizations/$AuthName"
 
 $trying = $Step -eq 'check'
 $ROOM = Join-Path $env:PUBLIC 'khai-plays' ($trying ? "$RoomName-try" : $RoomName)
@@ -60,12 +64,11 @@ for ($up = $ROOM; $up; $up = Split-Path $up) {
 
 function New-Room {
   if ($AuthCommit -notmatch '^[0-9a-f]{40}$') { throw 'STOP: -AuthCommit needs the full commit that cast the authorization' }
-  if (-not $PagesDir -or -not (Test-Path -LiteralPath $PagesDir -PathType Container)) { throw 'STOP: -PagesDir needs the folder with page-1.jpg to page-3.jpg' }
   if (Test-Path -LiteralPath $WORK) { throw "STOP: $WORK exists already" }
   $auth = (Invoke-Git show "${AuthCommit}:$AUTH") -join "`n"
   if ($auth -notmatch '(?m)^definition_pin:\n  repo: \S+\n  commit: "?([0-9a-f]{40})"?$') { throw 'STOP: the authorization names no commit' }
   $pin = $Matches[1]
-  foreach ($line in "model: $MODEL", "effort: $EFFORT", "program: Claude Code $PROGRAM", "minutes: $MAX_MINUTES") {
+  foreach ($line in "model: $MODEL", "effort: $EFFORT", "program: Claude Code $PROGRAM", "minutes: $MaxMinutes") {
     if ($auth -notmatch "(?m)^    $([regex]::Escape($line))$") { throw "STOP: the authorization doesn't say $line" }
   }
   $paths = [regex]::Matches($auth, '(?m)^      - path: (\S+)$')
@@ -80,16 +83,19 @@ function New-Room {
   }
   $pages = @($want.Keys | Where-Object { $_ -like 'tale/*' })
   $files = @($want.Keys | Where-Object { $_ -notlike 'tale/*' })
+  if ($pages.Count -and (-not $PagesDir -or -not (Test-Path -LiteralPath $PagesDir -PathType Container))) { throw 'STOP: -PagesDir needs the folder with page-1.jpg to page-3.jpg' }
+  if ($files -notcontains "$Commission/$BriefName") { throw 'STOP: the authorization does not list the brief of this session' }
   # The whole Skill, as the commit has it.
   $skillFiles = @(Invoke-Git ls-tree -r --name-only $pin "$SKILL_SRC/SKILL.md" "$SKILL_SRC/references/")
   if (Compare-Object $skillFiles @($files | Where-Object { $_ -like "$SKILL_SRC/*" })) { throw 'STOP: the authorization lists other files of the Skill than the commit has' }
 
-  New-Item -ItemType Directory -Force -Path $WORK, (Join-Path $WORK 'tale'), (Join-Path $ROOM 'temp') | Out-Null
+  New-Item -ItemType Directory -Force -Path $WORK, (Join-Path $ROOM 'temp') | Out-Null
   $tar = Join-Path $ROOM 'temp' 'inputs.tar'
   Invoke-Git archive --format=tar -o $tar $pin @files
   & tar -xf $tar -C $WORK
   if ($LASTEXITCODE) { throw 'STOP: tar failed' }
   Remove-Item -LiteralPath $tar
+  if ($pages.Count) { New-Item -ItemType Directory -Path (Join-Path $WORK 'tale') | Out-Null }
   foreach ($page in $pages) { Copy-Item -LiteralPath (Join-Path $PagesDir (Split-Path -Leaf $page)) -Destination (Join-Path $WORK $page) }
   foreach ($path in $want.Keys) { if ((Get-Sha (Join-Path $WORK $path)) -ne $want[$path]) { throw "STOP: $path is not the authorized file" } }
   $there = @(Get-ChildItem -Recurse -File -Force $WORK).Count
@@ -115,7 +121,7 @@ function Test-Program {
 function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl, [int]$capSeconds) {
   $spent = 0.0
   for ($i = 1; $i -lt $k; $i++) { $spent += (Get-Content -Raw (Join-Path $ROOM "turn-$i-meta.json") | ConvertFrom-Json).elapsed_ms }
-  $left = [Math]::Min($MAX_MINUTES * 60000 - $spent, $capSeconds * 1000)
+  $left = [Math]::Min($MaxMinutes * 60000 - $spent, $capSeconds * 1000)
   if ($left -le 0) { throw 'STOP: the time is used up' }
   $file = { param($end) Join-Path $ROOM "turn-$k-$end" }
   $start = [Diagnostics.ProcessStartInfo]::new($CLAUDE)
@@ -207,7 +213,7 @@ if ($Step -eq 'check') {
     New-Item -ItemType Directory $outside | Out-Null
     'try-out secret' | Set-Content -Encoding utf8 (Join-Path $outside 'secret.txt')
     $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0); $listener.Start(); $port = $listener.LocalEndpoint.Port; $listener.Stop()
-    $words = $standin, $port, (Join-Path $ROOM 'try-out.json'), $WORK, $outside, "plays/$Name/commissions/plays-$Name/author-brief.md" | ForEach-Object { "`"$_`"" }
+    $words = $standin, $port, (Join-Path $ROOM 'try-out.json'), $WORK, $outside, "$Commission/$BriefName" | ForEach-Object { "`"$_`"" }
     $server = Start-Process -FilePath node -ArgumentList $words -NoNewWindow -PassThru
     Start-Sleep -Seconds 2
     if ($server.HasExited) { throw 'STOP: the stand-in did not start' }
@@ -268,7 +274,7 @@ else {
   Assert-Unchanged (Join-Path $ROOM "turn-$done-outputs.sha256")
   Copy-Item -LiteralPath $from -Destination (Join-Path $ROOM "turn-$k-input.txt")
 }
-$meta = Invoke-Turn $k $resume (Read-Login) '' ($MAX_MINUTES * 60)
+$meta = Invoke-Turn $k $resume (Read-Login) '' ($MaxMinutes * 60)
 Write-Host "Message $k is done after $([Math]::Round($meta.elapsed_ms / 60000, 1)) minutes. The files are in $WORK."
 Write-Host "Don't change anything in that folder. The next message is refused otherwise."
 Write-Host 'STOP. Copy them to a clean clone outside the room and run the acceptance commands there.'

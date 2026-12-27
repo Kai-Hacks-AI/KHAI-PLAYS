@@ -1,18 +1,16 @@
 #!/usr/bin/env node
-// Fills the commit and every hash into the draft authorization of a Princess Play.
-// node stamp-authorization.mjs <grimm-play|andersen-play> <clone> <full commit> <folder with page-1.jpg to page-3.jpg> <new file>
-// The commit is the tip of rehearsal/plays/<name> once the brief is cast and everything it waits for has arrived by a Sync.
+// Fills the commit and every hash into the draft authorization of a writing session.
+// node stamp-authorization.mjs <draft> <clone> <full commit> <new file> [folder with page-1.jpg to page-3.jpg, for the Princess Plays]
+// The commit is the tip of the unit's Rehearsal once the brief is cast and everything it waits for has arrived by a Sync.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, join } from 'node:path';
 
-const [name, clone, commit, pages, target] = process.argv.slice(2);
-if (!['grimm-play', 'andersen-play'].includes(name) || !target) throw new Error('usage: stamp-authorization.mjs <name> <clone> <commit> <pages> <new file>');
+const [draft, clone, commit, target, pages] = process.argv.slice(2);
+if (!target) throw new Error('usage: stamp-authorization.mjs <draft> <clone> <commit> <new file> [pages]');
 if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('the full commit is needed');
 
-const draft = join(dirname(fileURLToPath(import.meta.url)), 'plays', name, 'commissions', `plays-${name}`, 'authorizations', 'auth-001.md');
 const git = (...args) => {
   const run = spawnSync('git', ['-C', clone, ...args], { maxBuffer: 1 << 26 });
   if (run.status) throw new Error(run.stderr.toString());
@@ -20,13 +18,20 @@ const git = (...args) => {
 };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const SKILL = 'playmaking/opera/skills/khai-playwright';
+// Handed over only if its Pattern has opened. The Playhouse commissions say so.
+const OPTIONAL = 'patterns/cultures/position/culture.md';
 
 let text = readFileSync(draft, 'utf8');
+if (text.includes(OPTIONAL) && !git('ls-tree', '-r', '--name-only', commit, OPTIONAL).length) {
+  text = text.replace(`      - path: ${OPTIONAL}\n        sha256: null\n`, '');
+  console.log(`left out, not in this commit: ${OPTIONAL}`);
+}
 const listed = [...text.matchAll(/^ {6}- path: (\S+)$/gm)].map(match => match[1]);
 const skill = git('ls-tree', '-r', '--name-only', commit, `${SKILL}/SKILL.md`, `${SKILL}/references/`).toString().trim().split('\n').sort();
 if (listed.filter(path => path.startsWith(SKILL)).sort().join() !== skill.join()) throw new Error('the Skill has other files now than the draft lists');
 text = text.replace(/^( {2}commit:).*$/m, `$1 "${commit}"`);
 text = text.replace(/^( {6}- path: (\S+)\n {8}sha256:).*$/gm, (whole, head, path) => {
+  if (path.startsWith('tale/') && !pages) throw new Error('the folder with the page images is needed');
   const bytes = path.startsWith('tale/') ? readFileSync(join(pages, basename(path))) : git('cat-file', 'blob', `${commit}:${path}`);
   return `${head} "${sha256(bytes)}"`;
 });

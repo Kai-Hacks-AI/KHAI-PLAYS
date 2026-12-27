@@ -50,7 +50,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `92bec6817af3c5768832bd33781e33d0324b97f84be43ab2b6e3187133b55aed` |
+| `write-session.ps1`, does the work | `7def0fe2a482712e1512bfa1b89e9edb1bc2e526581ade3920431235d715f3dd` |
 | `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `967b8a2393ba8f602de835846fb3ce6dfa4483da551f7be96dca2a0ccd361e16` |
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `016986e8e74df6e4051cdda78f03729cf8b17afc61150b1caef7cdd568bed780` |
 | `write-grimm-play.txt`, the first message | `91cbf80b40d77e3dfcef75c0fade65fb3e86c0779411ef94f2d7d183b8910ba7` |
@@ -64,7 +64,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 Once the brief is cast and the Sync has arrived, this fills the commit and all 21 hashes into the draft:
 
 ```
-node writing-sessions/stamp-authorization.mjs grimm-play <clone> <tip of rehearsal/plays/grimm-play> <folder with page-1.jpg to page-3.jpg> <new file>
+node writing-sessions/stamp-authorization.mjs writing-sessions/plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md <clone> <tip of rehearsal/plays/grimm-play> <new file> <folder with page-1.jpg to page-3.jpg>
 ```
 
 Cast the new file as `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md`. The page images stay on the machine, and only their hashes are published. If any file changes afterwards, the authorization no longer holds.

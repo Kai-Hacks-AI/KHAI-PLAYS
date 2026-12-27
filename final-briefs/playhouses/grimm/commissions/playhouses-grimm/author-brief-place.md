@@ -1,38 +1,38 @@
 ---
-title: "Brief for the author of the Grimm House Place"
+title: "Brief for the author of the Grimm Playhouse Place"
 language: en
-unit: houses/grimm
-commission: houses-grimm
+unit: playhouses/grimm
+commission: playhouses-grimm
 session: place
-deliverable: houses/grimm/house.md
+deliverable: playhouses/grimm/playhouse.md
 place_front_matter:
-  title: "Grimm House"
+  title: "Grimm Playhouse"
   type: place
   language: de
   voice: <one line on how this Place is written>
-  owner: houses/grimm/house.md
+  owner: playhouses/grimm/playhouse.md
 may_use: []
 ---
 
-# Brief for the author of the Grimm House Place
+# Brief for the author of the Grimm Playhouse Place
 
-Write one Place in German from the first words, not by translating. It belongs to the House and is the House's own dramatic page. It is an original work for a company, not a description written by a historian or a list of the House's files. In another Play it must remain a place where something can happen without the presence of the historical person or anyone else named here.
+Write one Place in German from the first words, not by translating. It belongs to the Playhouse and is the Playhouse's own dramatic page. It is an original work for a company, not a description written by a historian or a list of the Playhouse's files. In another Play it must remain a place where something can happen without the presence of the historical person or anyone else named here.
 
-You have this brief and the Playwright Skill in a separate session. Do not look for other sources. Neither the Persona files nor their briefs are supplied. Choose how the Place is written before you begin. Let its voice be its own: a shape, cadence and manner of making the possibilities and boundaries of a place felt. It may recall a literary world or way of telling if that serves the Place, or it may be wholly different. It need not copy anyone's manner, and no surrounding Play, neighbouring House or Persona must take on that voice.
+You have this brief and the Playwright Skill in a separate session. Do not look for other sources. Neither the Persona files nor their briefs are supplied. Choose how the Place is written before you begin. Let its voice be its own: a shape, cadence and manner of making the possibilities and boundaries of a place felt. It may recall a literary world or way of telling if that serves the Place, or it may be wholly different. It need not copy anyone's manner, and no surrounding Play, neighbouring Playhouse or Persona must take on that voice.
 
 Write from within the Place. Let the physical and dramatic relations give an arriving performer bearings, something they can actually do and something at stake. The Place may be quiet or active, hospitable or difficult, large or small; choose what belongs together. It can act or speak if that belongs to the fiction you make. Do not settle how a particular visitor feels, speaks, responds or what the visit must accomplish. The Place may bear a voice, a welcome or a resistance of its own; its material conditions need not make a visitor feel any particular way. Account for invented speech or linguistic form in the Sourcebook if used. Let the author of a Play decide the circumstances of its use.
 
 Use exactly these six headings, in this order, and write natural prose under each:
 - **Taxonomy:** make the kind of place, from general to particular, present through its own prose.
-- **Owner:** let the relation of custody, claim, belonging or control in the depicted Place be perceptible. This is about the Place, not the owner of the file. The first lines of the file name its House; the records carry provenance and terms.
+- **Owner:** let the relation of custody, claim, belonging or control in the depicted Place be perceptible. This is about the Place, not the owner of the file. The first lines of the file name its Playhouse; the records carry provenance and terms.
 - **Shown:** show enough of the spatial and material conditions on arrival that one can orient oneself and act.
-- **Holds:** show the things, arrangements, practices or resources that belong here or can be accommodated here. No list of other House files.
+- **Holds:** show the things, arrangements, practices or resources that belong here or can be accommodated here. No list of other Playhouse files.
 - **Offers:** show what can become possible here and where or under which conditions. Leave the choice to the performer.
 - **Withheld:** show what is beyond reach or the conditions and cost of obtaining access. Let the performer decide how to answer. A research gap is not by itself a barrier in a Place.
 
 If the Skill asks for anything else under one of these headings, such as the project responsible under Owner, follow this brief instead.
 
-Write whole sentences, also in Taxonomy and Owner. No technical notes, sources, provenance statements, instructions to the Director, lists of files, or predetermined scene or ending. Declare the voice in the line `voice:`; name the Place itself in `owner:` as shown. No kind or uses is necessary. For this single authoring task no other dramatic file has been supplied or selected. That is the scope of this particular task, not a rule restricting what a future House or Play may use. A Place's ownership never makes its resident or another file part of a Play.
+Write whole sentences, also in Taxonomy and Owner. No technical notes, sources, provenance statements, instructions to the Director, lists of files, or predetermined scene or ending. Declare the voice in the line `voice:`; name the Place itself in `owner:` as shown. No kind or uses is necessary. For this single authoring task no other dramatic file has been supplied or selected. That is the scope of this particular task, not a rule restricting what a future Playhouse or Play may use. A Place's ownership never makes its resident or another file part of a Play.
 
 ## Material for the Place
 

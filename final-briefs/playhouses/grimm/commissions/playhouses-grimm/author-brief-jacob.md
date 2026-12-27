@@ -1,16 +1,16 @@
 ---
 title: "Brief for the author of Jacob Grimm"
 language: en
-unit: houses/grimm
-commission: houses-grimm
+unit: playhouses/grimm
+commission: playhouses-grimm
 session: jacob
-deliverable: houses/grimm/personas/jacob-grimm.md
+deliverable: playhouses/grimm/personas/jacob-grimm.md
 persona_front_matter:
   title: Jacob Grimm
   type: persona
   language: de
   voice: <one line on how this file is written>
-  owner: houses/grimm/house.md
+  owner: playhouses/grimm/playhouse.md
   uses:
     required:
       - patterns/tongues/position/de.md
@@ -80,13 +80,13 @@ sources:
 
 # Brief for the author of Jacob Grimm
 
-You write one file, the Persona of Jacob Grimm for the Grimm House. Write it in German from the first word, never by translating.
+You write one file, the Persona of Jacob Grimm for the Grimm Playhouse. Write it in German from the first word, never by translating.
 
 You work in a session of your own, on this one person. You have this brief, the Pattern files it allows and the Playwright Skill. Please don't look for more sources. If something is missing, say so when you hand in the file.
 
-## What a House Persona is
+## What a Playhouse Persona is
 
-It is an original interpretation for actors, not a portrait that claims to be the real man. The House owns the file. It doesn't own the historical person or his writings.
+It is an original interpretation for actors, not a portrait that claims to be the real man. The Playhouse owns the file. It doesn't own the historical person or his writings.
 
 Other works will borrow the file without changing a word. So it must be playable by itself in an empty room, without a Play around it, and it names no Play, no scene and no evening. That it is written in German is a choice for the file and doesn't say which language he knew best.
 
@@ -100,7 +100,7 @@ Keep apart what he wrote, what he prepared and read aloud, what he read, and how
 
 What he does, what he hides and what gives him away are yours to invent. That is welcome, as long as your text for the Sourcebook says that you invented it.
 
-The way this Persona is written is the House's artistic choice. **Choose a written form that gives this Persona its own embodied voice; let the witnesses inform rather than prescribe it.** Spelling, sentences, cadence, idiom, words and address work together, and the dated letters below show what is attested for him. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
+The way this Persona is written is the Playhouse's artistic choice. **Choose a written form that gives this Persona its own embodied voice; let the witnesses inform rather than prescribe it.** Spelling, sentences, cadence, idiom, words and address work together, and the dated letters below show what is attested for him. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
 
 Keep two things apart. A quotation from a letter stays exactly as this brief gives it, and is marked. Every sentence you write yourself is yours, however old it looks. It proves nothing about what he said or how he sounded, and nobody may take it for a source.
 
@@ -124,7 +124,7 @@ Decide on the voice before you write, and keep to it through all six chapters. T
 
 Write whole sentences everywhere, also where Taxonomy and Owner are short. Write no labels, no lists of files and no technical notes.
 
-**The text speaks about Jacob, not about the file.** Taxonomy says what kind of person he is on the stage, and Owner says to whom or to what he belongs, both in the voice of the file. That the House owns this file stands only in the front matter, and where the material comes from stands in the Sourcebook. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
+**The text speaks about Jacob, not about the file.** Taxonomy says what kind of person he is on the stage, and Owner says to whom or to what he belongs, both in the voice of the file. That the Playhouse owns this file stands only in the front matter, and where the material comes from stands in the Sourcebook. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
 

@@ -1,8 +1,8 @@
 ---
-title: "Operator's brief for the Andersen House"
+title: "Operator's brief for the Andersen Playhouse"
 language: en
-unit: houses/andersen
-commission: houses-andersen
+unit: playhouses/andersen
+commission: playhouses-andersen
 control_text_sha256:
   andersen:
     - 1f280fd57dc4ec2c22bc5b9da07f3c331e143803f4324c02e52cb14a1a3abc92
@@ -129,7 +129,7 @@ sourcebook_front_matter:
         - name: "C. C. Mønster"
 ---
 
-# Operator's brief for the Andersen House
+# Operator's brief for the Andersen Playhouse
 
 This text is for the operator and the graders. No author and no reader sees it.
 
@@ -137,13 +137,13 @@ This text is for the operator and the graders. No author and no reader sees it.
 
 Give the session its own brief, the Pattern files the brief allows and the Playwright Skill, in an empty folder outside any repository. Nothing else goes in: no web, no connectors, no memory, no other brief. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 
-The existing Persona sessions and inputs stay separate. If the Owner authorizes a Place session, give it only author-brief-place.md and the Playwright Skill in the same isolated conditions, without any Persona or other House file, control passage, other brief, output, research link or repository access. Do not append the evidence register or full source page. The Place author returns the dramatic file and its own English encoding statements. The operator keeps them distinct from Persona encodings. The proposed allocation is one independent Place-writing session per House and one reserve per House, subject to the Owner's explicit decision; no model reading of a Place is assumed to fit the earlier Persona allocation.
+The existing Persona sessions and inputs stay separate. If the Owner authorizes a Place session, give it only author-brief-place.md and the Playwright Skill in the same isolated conditions, without any Persona or other Playhouse file, control passage, other brief, output, research link or repository access. Do not append the evidence register or full source page. The Place author returns the dramatic file and its own English encoding statements. The operator keeps them distinct from Persona encodings. The proposed allocation is one independent Place-writing session per Playhouse and one reserve per Playhouse, subject to the Owner's explicit decision; no model reading of a Place is assumed to fit the earlier Persona allocation.
 
 An invented mother tongue may be written in the Persona's own prose and recorded in the Sourcebook. No thinking width is assigned. Select only the Pattern files explicitly supplied; a mother-tongue width link requires that actual leaf to be supplied and authorized. Feelings and loyalties may be authored or emerge in Performance; no operational direction prescribes their resolution.
 
-## Putting the House together
+## Putting the Playhouse together
 
-Take house.md from the Place author. It is a Place with its own language and voice, its own six chapters and its own root owner address. Do not assemble dramatic prose from the Repertoire, borrow the Persona's voice or put an ownership notice in the Place. Ownership, loan terms and the Repertoire stand in repertoire.md beside it, and evidence and invention in sourcebook.md. A House's dramatic files, including its Place, can be lent individually or deliberately selected together. Its two records are not loaned. Owning a file pulls nothing into a Play. The Place may go into a role or production packet when selected by the authorized composition, just like another artistic file. For the Sourcebook take the Origin and Restrictions below, with the Place additions, and front matter from this brief. Keep only the publications actually cited; reuse exact existing publication identifiers and title, year and authors where already declared.
+Take playhouse.md from the Place author. It is a Place with its own language and voice, its own six chapters and its own root owner address. Do not assemble dramatic prose from the Repertoire, borrow the Persona's voice or put an ownership notice in the Place. Ownership, loan terms and the Repertoire stand in repertoire.md beside it, and evidence and invention in sourcebook.md. A Playhouse's dramatic files, including its Place, can be lent individually or deliberately selected together. Its two records are not loaned. Owning a file pulls nothing into a Play. The Place may go into a role or production packet when selected by the authorized composition, just like another artistic file. For the Sourcebook take the Origin and Restrictions below, with the Place additions, and front matter from this brief. Keep only the publications actually cited; reuse exact existing publication identifiers and title, year and authors where already declared.
 
 Write one or two English sentences for the Line of Work. Put the section on the encoding together from what the separate authors handed in, distinguishing the Place and each Persona. Then replace the suggested widths in the Restrictions with the ones the Persona really uses, or say that a channel stays open. Never make up a width.
 
@@ -153,13 +153,13 @@ Andersen's visits to the learned circles of Berlin and his place in the literary
 
 ## What a borrowing Play does
 
-A Play that borrows one or more files of this House says in its Estate, in its own voice, what it borrows and whose work it is. The terms stand in its Sourcebook. Its front matter names the House and the full immutable Git revision of the loan and selects the file or files actually used. It may select house.md alone, or a Persona alone, or an intentional combination. An owner relation is not a selection. The Repertoire and Sourcebook are records rather than loaned material. No unselected file is admitted to a packet merely because it has the same owner.
+A Play that borrows one or more files of this Playhouse says in its Estate, in its own voice, what it borrows and whose work it is. The terms stand in its Sourcebook. Its front matter names the Playhouse and the full immutable Git revision of the loan and selects the file or files actually used. It may select playhouse.md alone, or a Persona alone, or an intentional combination. An owner relation is not a selection. The Repertoire and Sourcebook are records rather than loaned material. No unselected file is admitted to a packet merely because it has the same owner.
 
 ## Running the readings
 
 The control texts and their keys stay with the operator. This folder holds only their hashes until the last reading is over. The reading packets are built with the script named in the front matter, from the finished file.
 
-Reader 2 reads the file for the language and then answers questions on it. Reader 1 reads it for the language only. This second reading is the one extra session the Owner allowed. A spelling that the register for the Danish of 1845 allows, such as *Aar*, is not an error. Whatever the readers find, finding errors in Danish stays unknown, because no reader was established for it. The Casting says so. That alone does not hold up the House.
+Reader 2 reads the file for the language and then answers questions on it. Reader 1 reads it for the language only. This second reading is the one extra session the Owner allowed. A spelling that the register for the Danish of 1845 allows, such as *Aar*, is not an error. Whatever the readers find, finding errors in Danish stays unknown, because no reader was established for it. The Casting says so. That alone does not hold up the Playhouse.
 
 Every quoted error is checked by hand, without saying which reader found it. Scene Shop checks it against the register and its sources, and Preview Panel checks the language. Confirmed errors are corrected before the Casting. A person reading the file is recommended but not required.
 
@@ -169,21 +169,21 @@ Keep these calibrated Persona readings, controls, order, questions and session c
 
 `````markdown
 ---
-title: "Andersen House — Repertoire"
+title: "Andersen Playhouse — Repertoire"
 language: en
 ---
 
-# Andersen House — Repertoire
+# Andersen Playhouse — Repertoire
 
 ## Ownership and loan terms
 
-The Andersen House owns its Place and its Persona and decides on every change to them. It does not own the historical person, his writings, the historical place or any Pattern made from his way of telling.
+The Andersen Playhouse owns its Place and its Persona and decides on every change to them. It does not own the historical person, his writings, the historical place or any Pattern made from his way of telling.
 
-Another work may borrow a dramatic file. It then points to the file itself at one full Git revision, names the House as its owner, says for how long and for what it borrows, and leaves the file as it is. Nobody copies, translates or rewrites a borrowed dramatic file. Ownership and the loan do not of themselves bring another file into the work. A loan never passes on ownership, and a Play that borrows from the House is not governed by it. Staging, adapting, translating and publishing each need their own permission. The Repertoire and Sourcebook are records, not dramatic loans.
+Another work may borrow a dramatic file. It then points to the file itself at one full Git revision, names the Playhouse as its owner, says for how long and for what it borrows, and leaves the file as it is. Nobody copies, translates or rewrites a borrowed dramatic file. Ownership and the loan do not of themselves bring another file into the work. A loan never passes on ownership, and a Play that borrows from the Playhouse is not governed by it. Staging, adapting, translating and publishing each need their own permission. The Repertoire and Sourcebook are records, not dramatic loans.
 
 ## Repertoire
 
-The House offers the [Andersen House Place](house.md) and [Hans Christian Andersen](personas/hans-christian-andersen.md). Both are written in Danish and belong to the Andersen House. Each can be lent on its own and keeps its own voice and language wherever it is borrowed.
+The Playhouse offers the [Andersen Playhouse Place](playhouse.md) and [Hans Christian Andersen](personas/hans-christian-andersen.md). Both are written in Danish and belong to the Andersen Playhouse. Each can be lent on its own and keeps its own voice and language wherever it is borrowed.
 `````
 
 ## Origin and Restrictions for the Sourcebook
@@ -273,5 +273,5 @@ The canonical Persona is an original interpretation for the stage, with knowledg
 
 Every Shadow, Action and Tell is invented by the author, and so is any motivation, choice of voice or other playable material. The section on the encoding records what was invented and where it stands. That a role can be played from its own prose does not certify it as history. The witnesses do not establish a mother tongue or other unrecorded linguistic traits. The author may invent a mother tongue, dialect or accent, marked as invention in the Sourcebook. Thinking width is not assigned. No private or earlier material of the Owner was copied, and no storytelling device or plot from a tale is used as a trait of a Persona.
 
-The House owns the Danish Persona. Every borrower keeps this file and its language, whether the borrowing work is in German, Danish or another language. Whoever is allowed to borrow the Persona names the House it comes from, the one file and the full, immutable Git commit revision used, what it is used for and on which terms, and whose work it is. Nobody translates, rewrites or copies it, a loan never makes it the borrower's own, and a loan is not a license to publish.
+The Playhouse owns the Danish Persona. Every borrower keeps this file and its language, whether the borrowing work is in German, Danish or another language. Whoever is allowed to borrow the Persona names the Playhouse it comes from, the one file and the full, immutable Git commit revision used, what it is used for and on which terms, and whose work it is. Nobody translates, rewrites or copies it, a loan never makes it the borrower's own, and a loan is not a license to publish.
 `````

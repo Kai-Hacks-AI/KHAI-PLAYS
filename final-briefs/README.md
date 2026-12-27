@@ -16,6 +16,10 @@ The folders `play-briefs/` and `house-briefs/` hold older texts and are replaced
 
 `owner-plays.md` and `owner-houses.md` are the two requests to the Owner. Nothing here authorizes a session with a model.
 
+## The Playhouses, 28 December 2026
+
+`houses/` is `playhouses/` now, with the new name in every text, as the Owner decided on #217 (#550). It is cast only after the rename has registered `playhouses/`. The briefs also carry the Owner's decision on #553: an author may invent a mother tongue, a dialect or an accent and accounts for it in the Sourcebook. Nobody assigns a width for thinking; that question is still open. The texts before the new name are one commit earlier.
+
 ## State of 27 December 2026
 
 The two Houses and *The Meeting* carry the reviewed lines of Scene Shop's items 975, 976 and 996, with Preview Panel's corrections from 997, 1013 and 1014. Nothing here is approved or cast. The earlier texts are at `9ba2375`. *The Meeting* is the same as #519 at `9482b79`, with the Owner's decision on the loan (#505). The two Princess Plays in this folder are unchanged; their current texts are in #513 and #514.

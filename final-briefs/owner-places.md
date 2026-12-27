@@ -1,5 +1,7 @@
 # HELD. For the Owner: may the two House Places be written?
 
+**Replaced by [`start-request/playhouses.md`](../start-request/playhouses.md).**
+
 *Held until #512 is decided and the House briefs are accepted (#499, #500). Don't show it to a House author.*
 
 **Two questions, Grimm first. Each yes covers one writing session.** These sessions are new: two, and two in reserve. They come on top of what you have approved so far.
