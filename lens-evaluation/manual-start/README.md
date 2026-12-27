@@ -21,4 +21,14 @@ For Andersen, change the session, the commit, the brief, both hashes and `$MSG_F
 
 The program is the one that the BASS runs install in `C:\khai-bass\claude` ([925](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8107608559)), so that folder has to stay until the lens sessions are over.
 
-Tried on Linux with PowerShell 7 and a stand-in for the program: a good message, one that ends with an error, one over the time limit and one that breaks off. **Not yet tried on Windows.**
+## The try-out without a model
+
+`try-start.ps1` goes through `start-lens.ps1` once with the real Claude Code. `tryout-standin.mjs` answers in place of the model, on this machine. It makes the room of the real session, has eight tool calls tried, sends a second message, lets a third one run into the time limit, and removes the room again. It takes the values from `start-lens.ps1`, so it works for both lenses.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\try-start.ps1
+```
+
+It needs no login and refuses to start where one is set. The last line is `TRY-OUT PASSED` or `TRY-OUT FAILED`.
+
+Tried on Linux with PowerShell 7 and Claude Code 2.1.358. Earlier, `start-lens.ps1` was tried there with a stand-in for the program: a good message, one that ends with an error, one over the time limit and one that breaks off. **Not yet tried on Windows.**
