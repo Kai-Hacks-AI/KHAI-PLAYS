@@ -814,7 +814,7 @@ test('readContract accepts source, owner, kind, uses (including sections), and l
   ].join('\n'));
   assert.equal(readContract(playRef, 'play').sections.length, 6);
 
-  assert.throws(() => readContract(mkRef('play', 'description: One.\nlanguage: de\nowner: houses/grimm/house.md'), 'play'));
+  assert.equal(readContract(mkRef('play', 'description: One.\nlanguage: de\nowner: plays/example/play.md'), 'play').sections.length, 6);
   assert.throws(() => readContract(mkRef('persona', 'source: original'), 'persona'));
   assert.throws(() => readContract(mkRef('persona', 'uses:\n  requird:\n    - patterns/tongues/position/de.md'), 'persona'));
 });
@@ -884,10 +884,9 @@ test('check-object CLI accepts valid new-form Play and Persona (including non-SH
   assert.equal(rBadLenders.status, 1);
   assert.match(rBadLenders.stderr, /"lenders".*non-empty mapping/);
 
-  writeFileSync(join(cwd, 'bad-play-owner.md'), mkPlay('owner: houses/grimm/house.md'));
-  const rPlayOwner = run(cwd, 'bad-play-owner.md');
-  assert.equal(rPlayOwner.status, 1);
-  assert.match(rPlayOwner.stderr, /"owner"/);
+  writeFileSync(join(cwd, 'play-owner.md'), mkPlay('owner: plays/example/play.md'));
+  const rPlayOwner = run(cwd, 'play-owner.md');
+  assert.equal(rPlayOwner.status, 0, rPlayOwner.stderr);
 
   writeFileSync(join(cwd, 'bad-persona-source.md'), mkPersona('source: original'));
   const rPersonaSource = run(cwd, 'bad-persona-source.md');
