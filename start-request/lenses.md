@@ -56,7 +56,7 @@ The others come from [Scene Shop's reading](https://github.com/Kai-Hacks-AI/KHAI
 
 ## What is ready
 
-- **Both lenses are written.** [Grimm's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524) is cast. You accepted Andersen's in [#537](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537). Scene Shop's reading passes as well. Its Casting waits for your formal approval there, and its sessions wait for the Casting.
+- **Both lenses are written, accepted by you and cast,** [Grimm's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524) and [Andersen's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537).
 - **There is one command for each step.** Both tests went through on Linux with stand-ins for the models and with the finished lenses, 21 and 29 sessions.
 - **Still open, without a model:** the same run on Windows. If it fails, nothing starts.
 
