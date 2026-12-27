@@ -8,7 +8,7 @@ requirements:
   M2: "someone in the room decides something, two playable outcomes"
   M3: each of the three has something to want and something to lose; Jacob and Wilhelm do not want the same
   M4: understandable without the sources
-  M5: nothing on stage is presented as attested unless the brief calls it attested
+  M5: artistic invention is freely made and accounted for in the Sourcebook; historical claims do not misrepresent the witnesses
 commands:
   format:
     - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts <every file with a type>
@@ -39,6 +39,6 @@ The commands and the requirements stand in the front matter. The Casting records
 
 **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The points under "What must hold in the end" in the operator's brief are checked one by one. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
 
-**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages serve the question and its evidence and carry no character's voice. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 
 This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.

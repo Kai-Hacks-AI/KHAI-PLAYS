@@ -29,7 +29,7 @@ decisions: [D11, D12, D13, D15, D17, D19, "#432 part A", "#435"]
 
 # Commission for the Grimm House
 
-The Grimm House keeps a Place and two separate Personas, one of Jacob Grimm and one of Wilhelm Grimm. This commission asks for the Place, the two Personas, a Repertoire recording the ownership and terms of loans, and a Sourcebook recording what is attested, inferred, unknown and invented. Another work may borrow the Place alone, either Persona alone, or a separately chosen combination.
+The Grimm House keeps a Place and two separate Personas, one of Jacob Grimm and one of Wilhelm Grimm. This commission asks for the Place, the two Personas, a Repertoire recording the ownership and terms of loans, and a Sourcebook recording the artistic choices, their origins, grounding in witnesses, restrictions and encoding. Another work may borrow the Place alone, either Persona alone, or a separately chosen combination.
 
 Each brother is written in his own session, and the Place is written in a session of its own if the Owner authorizes it. No session sees the other briefs or their results. The operator puts the Repertoire and Sourcebook together from checked texts and the authors' encoding returns.
 

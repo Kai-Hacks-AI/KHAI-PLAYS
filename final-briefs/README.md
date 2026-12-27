@@ -15,3 +15,7 @@ These are the texts for the first Casting of each Commission: #499, #500, #503, 
 The folders `play-briefs/` and `house-briefs/` hold older texts and are replaced by this folder. Only their `authorizations/` still count as drafts. The hash of each author's brief in them must be filled in again from the merged briefs.
 
 `owner-plays.md` and `owner-houses.md` are the two requests to the Owner. Nothing here authorizes a session with a model.
+
+## State of 27 December 2026
+
+The two Houses and *The Meeting* carry the reviewed lines of Scene Shop's items 975, 976 and 996, with Preview Panel's corrections from 997, 1013 and 1014. Nothing here is approved or cast. The earlier texts are at `9ba2375`. The two Princess Plays in this folder are unchanged; their current texts are in #513 and #514.

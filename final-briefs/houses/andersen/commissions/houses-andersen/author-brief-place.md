@@ -42,6 +42,6 @@ The distinction between a lodging and the city around it, an interval of staying
 
 ## What you hand in
 
-Hand in the Place file and a short text for the Sourcebook in English, in whole sentences. For the Place's six chapters state what you drew from the given witnesses, what is a bounded inference, what remains unknown and which material relations, conditions, objects, voice and possibilities you invented. Invention is an artistic choice and is welcome; the Place does not need to announce whether each detail is witnessed. Mark any literal source quotation as such, if used, and distinguish your own words. Do not give the fiction a later historical development as an established earlier fact.
+Hand in the Place file and a short text for the Sourcebook in English, in whole sentences. For the Place's six chapters account for your artistic choices, their origins, grounding in witnesses, restrictions and encoding: the material relations, conditions, objects, voice and possibilities you chose, what you inferred, what remains unknown and what you invented. Invention is an artistic choice and is welcome; the Place does not need to announce whether each detail is witnessed. Mark any literal source quotation as such, if used, and distinguish your own words. Do not give the fiction a later historical development as an established earlier fact.
 
 Confirm that no private or earlier work of the Owner was copied or adapted. You may receive only the format check output back, up to three times in the same conversation, if this is included in the eventual authorization.

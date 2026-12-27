@@ -94,13 +94,13 @@ Other works will borrow the file without changing a word. So it must be playable
 
 **His knowledge ends before 27 December 1845.** The last day he knows is the 26th. The Persona says so in its own prose, and so does your text for the Sourcebook.
 
-This brief tells you for every fact whether it is attested, inferred or unknown. An inference stays an inference, and what is unknown stays open. Unknown never means that something was absent.
+This brief distinguishes what witnesses report, what is inferred and what remains unknown. These inform your artistic choices without limiting invention; account for the choices and their grounding in the Sourcebook. Unknown never means that something was absent.
 
-Keep apart what he wrote, what he prepared and read aloud, what he read, and how he spoke freely. One doesn't prove the other. Give him no dialect, no accent, no diagnosis and no trait that comes from his nation or rank. Claim no private thought as fact.
+Keep apart what he wrote, what he prepared and read aloud, what he read, and how he spoke freely. One doesn't prove the other. Give him no dialect, no accent, no diagnosis and no trait that comes from his nation or rank. Invent private thought as artistic material where it serves the Persona; account for it in the Sourcebook without claiming it as historical fact.
 
 What he does, what he hides and what gives him away are yours to invent. That is welcome, as long as your text for the Sourcebook says that you invented it.
 
-The way this Persona is written is the House's artistic choice. **Choose a written form that is true to his time and to him.** Spelling, sentences, cadence, idiom, words and address work together, and the dated letters below show what is attested for him. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
+The way this Persona is written is the House's artistic choice. **Choose a written form that gives this Persona its own embodied voice; let the witnesses inform rather than prescribe it.** Spelling, sentences, cadence, idiom, words and address work together, and the dated letters below show what is attested for him. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
 
 Keep two things apart. A quotation from a letter stays exactly as this brief gives it, and is marked. Every sentence you write yourself is yours, however old it looks. It proves nothing about what he said or how he sounded, and nobody may take it for a source.
 
@@ -108,7 +108,7 @@ Don't copy or adapt any private or earlier work of the Owner. You confirm this w
 
 ## Languages and Cultures
 
-In the chapter about how he comes across, say in plain sentences what others hear and read from him in each language. The last part of this brief suggests widths. They are suggestions, not findings. Use one only if the Pattern file really describes what the facts support. Otherwise leave it out and let the prose say what isn't known.
+In the chapter about how he comes across, let what others hear and read from him in each language show in the Persona's own prose. The last part of this brief offers possible widths, not findings. Choose a permitted width where it serves the Persona and the Pattern describes the artistic choice; otherwise leave it out. The witnesses inform your choices without limiting invention, and the Sourcebook records their grounding, including anything you invent or leave open.
 
 **Never give him a mother tongue, and never give him a width for thinking.**
 
@@ -118,7 +118,7 @@ A Culture is a circle he moved in at a certain time. It is never a character tra
 
 The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose, written for a company of actors.
 
-This is a figure for the theatre, and an actor should want to play him. It is not an instruction about Jacob, and it is written from within: the prose doesn't stand beside him and describe him. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it. That doesn't ask for the first person. Let the prose have a rhythm and a texture of its own, and find them in the way his letters set one thing beside another, qualify it, and change with the person they are written to. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Don't borrow Wilhelm's voice, and don't make one habit of his letters into a tic.
+This is a figure for the theatre, and an actor should want to play him. It is not an instruction about Jacob, and it is written from within: the prose doesn't stand beside him and describe him. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it. That doesn't ask for the first person. Let the prose have a rhythm and a texture of its own. It may recall the way his letters set one thing beside another, qualify it, and change with the person they are written to, or it may find a wholly different form. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Don't borrow Wilhelm's voice, and don't make one habit of his letters into a tic.
 
 Decide on the voice before you write, and keep to it through all six chapters. The line `voice` in the front matter names it in a few words. It says how you wrote this Persona, and never how the historical man spoke.
 
@@ -130,11 +130,11 @@ Put a link on words that the sentence needs anyway. If you take the link away, t
 
 If you name a work from another language, use its published title in German if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
 
-The front matter of this brief shows how to write yours. Replace the example width path only with actual chosen required leaves; if no width is warranted, remove the placeholder entirely. Do not select one merely to satisfy the template. Use only the files named in the front matter.
+The front matter of this brief shows how to write yours. Replace the example width path only with actual chosen required leaves; if no width is chosen, remove the placeholder entirely. Do not select one merely to satisfy the template. Use only the files named in the front matter.
 
 ## What you hand in
 
-Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which written form you chose, what speaks for it in his letters and what you made up for it, which widths, Tongues and Cultures you used and which facts below support them, and what you invented in each chapter. For every claim about him, distinguish attested facts, bounded inferences and invented playable choices, including in the Projection.
+Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which written form you chose, what speaks for it in his letters and what you made up for it, which widths, Tongues and Cultures you chose and how the witnesses informed those choices, and what you invented in each chapter. Account for the artistic choices, their origins, grounding, restrictions and encoding, including in the Projection; distinguish invention and inference from any claim presented as historical.
 
 You may get the output of the format checks back and correct the file, up to three times.
 

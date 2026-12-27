@@ -27,7 +27,7 @@ decisions: [D11, D12, D13, D15, D17, D19, "#432 part A", "#435"]
 
 # Commission for the Andersen House
 
-The Andersen House keeps a Place and a separate Persona of Hans Christian Andersen. This commission asks for the Place, the Persona, a Repertoire recording the ownership and terms of loans, and a Sourcebook recording what is attested, inferred, unknown and invented. Another work may borrow either file alone or both by separate selection.
+The Andersen House keeps a Place and a separate Persona of Hans Christian Andersen. This commission asks for the Place, the Persona, a Repertoire recording the ownership and terms of loans, and a Sourcebook recording the artistic choices, their origins, grounding in witnesses, restrictions and encoding. Another work may borrow either file alone or both by separate selection.
 
 The Persona and the Place are written in separate sessions if the Owner authorizes the additional writing. Each sees only its own brief and permitted inputs. The operator puts the Repertoire and Sourcebook together from checked texts and the authors' encoding returns.
 

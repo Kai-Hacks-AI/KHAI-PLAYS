@@ -153,19 +153,19 @@ You work in a session of your own, on this one Play. You have this brief, the Pe
 
 ## What the Play has to do
 
-Three things are fixed: the evening at Savigny's on 27 December 1845, that both brothers are there, and that Andersen reads. Everything else is open or yours to invent. History sets limits here. It doesn't ask for a certain outcome.
+Three things are fixed: the evening at Savigny's on 27 December 1845, that both brothers are there, and that Andersen reads. Everything else is open or yours to invent. These are choices of this commission. The historical witnesses inform your invention without limiting it or asking for a certain outcome.
 
 The Play asks one question of its own. You can say it in one sentence, and one line in the Play carries it. Somebody in the room decides something, and two outcomes can be played. Each of the three has something to want and something to lose that evening, and Jacob and Wilhelm don't want the same. Somebody who knows none of the sources can follow who wants what from whom.
 
 It is a Play that a company can perform. It is not a transcript of history, not a script for one Production and not a Publication. Don't write a part that a person from outside must take, so that a Production in which people only watch fits without changes. Prescribe neither the dialogue nor the end.
 
-Nothing on stage is presented as attested unless this brief calls it attested. A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language is invented as soon as you choose it. A gap in the sources doesn't prove it. This also goes for any scene about the tale with the pea.
+A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language may all be your invention. Account for these artistic choices in the Sourcebook; if you present something as historically attested, distinguish that claim from invention and ground it in the witnesses. A gap in the sources proves nothing. This also goes for any scene about the tale with the pea.
 
 ## The three borrowed Personas
 
 The Personas of Jacob and Wilhelm come from the Grimm House and are written in German. The Persona of Andersen comes from the Andersen House and is written in Danish. You borrow all three as they are. Don't copy, translate or rewrite them, not even Andersen's into German. Jacob and Wilhelm are two people and never one role.
 
-What the three know ends before 27 December 1845. The chapter Estate says in sentences whose Personas they are and on what terms the Play uses them. The front matter names both Houses with the full version of the loan and the three files themselves.
+What the three know ends before 27 December 1845. In Estate, let the Play speak in its own voice of the three people who come together in it, and say in a natural sentence that their Personas come from the Grimm House and the Andersen House. The exact selections, lenders and full versions of the loans stand in the front matter, and the text the operator puts into the Sourcebook records the terms. If the Skill asks for loan terms in Estate, follow this brief instead.
 
 If the Play needs more roles, for example in the household, write them as roles of the Play. Each needs a want and something in the way, both in its own file.
 
@@ -195,9 +195,9 @@ Everything technical goes into the front matter. The front matter of this brief 
 
 ## The Sourcebook
 
-The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. You write the Line of Work and the Encoding. Under Origin and under Restrictions write only the line "Der Operator setzt diesen Abschnitt ein." The operator puts the checked text there.
+The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. You write the Line of Work and the Encoding. Under Origin and under Restrictions write only the line "Der Operator setzt diesen Abschnitt ein." The operator puts the checked text there. If you set limits of your own for the Play, write them under Restrictions below that line, and they stay there as you wrote them.
 
-The Encoding is where you say what you did with the sources, and how the prose of each kind of file serves what it speaks of. Name the source and the place in the Play each time. Say in words what is attested, what is inferred, what stays open and what you invented: every condition of the room, every sentence spoken, every use you make of a relationship and every change of language. Quote old spelling exactly. Name the written form you chose for the Play, with your reason and anything you made regular, and keep it apart from the form of the borrowed Personas, which stays unchanged. Confirm that you copied no private or earlier work of the Owner.
+The Encoding is where you account for your artistic choices, how the witnesses informed them and how the prose of each kind of file serves what it speaks of. Name the source where you drew on one and the place in the Play. Record the choices of room, speech, relationships and language, distinguishing what the witnesses report, what you inferred, what remains open and what you invented. Invention does not require a witness; a claim presented as historical must have honest grounding. Quote old spelling exactly. Name the written form you chose for the Play, with your reason and anything you made regular, and keep it apart from the form of the borrowed Personas, which stays unchanged. Confirm that you copied no private or earlier work of the Owner.
 
 ## What you hand in
 
