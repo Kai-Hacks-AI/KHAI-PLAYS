@@ -98,7 +98,7 @@ Other works will borrow the file without changing a word. So it must be playable
 
 This brief distinguishes what witnesses report, what is inferred and what remains unknown. These inform your artistic choices without limiting invention; account for the choices and their grounding in the Sourcebook. Unknown never means that something was absent.
 
-Keep apart what he wrote, what he prepared and read aloud, what he read, and how he spoke freely. One doesn't prove the other. Give him no dialect, no accent, no diagnosis and no trait that comes from his nation or rank. Invent private thought as artistic material where it serves the Persona; account for it in the Sourcebook without claiming it as historical fact.
+Keep apart what he wrote, what he prepared and read aloud, what he read, and how he spoke freely. One doesn't prove the other. You may invent a dialect or accent that gives this Persona a voice. Give him no diagnosis and derive no trait from his nation or rank. Distinguish your invention from anything the witnesses establish in the Sourcebook. Invent private thought as artistic material where it serves the Persona; account for it in the Sourcebook without claiming it as historical fact.
 
 What he does, what he hides and what gives him away are yours to invent. That is welcome, as long as your text for the Sourcebook says that you invented it.
 
@@ -112,7 +112,7 @@ Don't copy or adapt any private or earlier work of the Owner. You confirm this w
 
 In the chapter about how he comes across, let what others hear and read from him in each language show in the Persona's own prose. The last part of this brief offers possible widths, not findings. Choose a permitted width where it serves the Persona and the Pattern describes the artistic choice; otherwise leave it out. The witnesses inform your choices without limiting invention, and the Sourcebook records their grounding, including anything you invent or leave open.
 
-**Never give him a mother tongue, and never give him a width for thinking.**
+You may invent a mother tongue for this Persona and account for that choice in the Sourcebook. **Do not assign a thinking width.**
 
 A Culture is a circle he moved in at a certain time. It is never a character trait. The Cultures Pattern describes what such a belonging is and has no file for a particular circle. So name the circle in your own words, and use the Pattern file only if you need it.
 
@@ -136,7 +136,7 @@ The front matter of this brief shows how to write yours. Replace the example wid
 
 ## What you hand in
 
-Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which written form you chose, what speaks for it in his letters and what you made up for it, which widths, Tongues and Cultures you chose and how the witnesses informed those choices, and what you invented in each chapter. Account for the artistic choices, their origins, grounding, restrictions and encoding, including in the Projection; distinguish invention and inference from any claim presented as historical.
+Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. That text says which written form you chose, what speaks for it in his letters and what you made up for it, which widths, Tongues and Cultures you chose and how the witnesses informed those choices, and what you invented in each chapter. Account for the artistic choices, their origins, grounding, restrictions and encoding, including in the Projection; distinguish invention and inference from any claim presented as historical. Account for any invented mother tongue, dialect, accent, feelings and loyalties as artistic choices; do not claim them as historical discoveries.
 
 You may get the output of the format checks back and correct the file, up to three times.
 
@@ -148,7 +148,7 @@ Scene Shop looked for the sources and read them, mostly in printed or digital ed
 
 It is attested that Hans Christian Andersen was born in Odense on 2 April 1805 and made his career in Copenhagen from 1819. He published in Danish, travelled, and moved in literary, theatrical and personal circles. His first booklet of tales in Danish came out in 1835. You get no tale with this brief.
 
-That Danish was the main language of his work is an inference from these records. The places where he lived give him no dialect and no accent. He held no academic office in Berlin.
+That Danish was the main language of his work is an inference from these records. The places where he lived do not establish his dialect or accent. He held no academic office in Berlin.
 
 ### Telling and reading aloud in German
 
