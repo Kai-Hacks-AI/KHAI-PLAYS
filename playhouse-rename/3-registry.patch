@@ -1,0 +1,21 @@
+diff --git a/delivery/units.json b/delivery/units.json
+index 4907249..fa8348d 100644
+--- a/delivery/units.json
++++ b/delivery/units.json
+@@ -2,7 +2,7 @@
+   "collections": {
+     "patterns": 1,
+     "plays": 1,
+-    "houses": 1,
++    "playhouses": 1,
+     "productions": 1,
+     "performances": 2,
+     "publications": 2,
+@@ -28,6 +28,7 @@
+     "playmaking/opera/skills/*/evaluation/**",
+     "patterns/*/commissions/*/authorizations/**",
+     "houses/*/commissions/*/authorizations/**",
++    "playhouses/*/commissions/*/authorizations/**",
+     "plays/*/commissions/*/authorizations/**",
+     "productions/*/commissions/*/authorizations/**",
+     "performances/*/*/commissions/*/authorizations/**",

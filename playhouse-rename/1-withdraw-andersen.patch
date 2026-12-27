@@ -1,0 +1,7 @@
+diff --git a/delivery/commissions/houses-andersen.json b/delivery/commissions/houses-andersen.json
+index fd833e7..463e79a 100644
+--- a/delivery/commissions/houses-andersen.json
++++ b/delivery/commissions/houses-andersen.json
+@@ -1 +1 @@
+-{"rehearsal":"rehearsal/houses/andersen","unit":"houses/andersen","issue":500}
++{"rehearsal":"rehearsal/houses/andersen","unit":"houses/andersen","issue":500,"withdrawn":true}

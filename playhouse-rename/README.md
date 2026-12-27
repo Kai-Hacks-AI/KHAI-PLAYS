@@ -1,0 +1,12 @@
+# House becomes Playhouse, the first three steps (1125)
+
+**Held until the Owner says yes to the plan on [#550](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550).** Every patch applies on `repertoire` at `aceb503`, in this order, one PR each.
+
+| Step | Patch | Branch | Route |
+|---|---|---|---|
+| 1 | `1-withdraw-grimm.patch` | `commission/houses-grimm` | Withdrawal |
+| 1 | `1-withdraw-andersen.patch` | `commission/houses-andersen` | Withdrawal |
+| 2 | `2-checker.patch` | `rigging/<topic>` | Rigging |
+| 3 | `3-registry.patch`, `units.json` alone | `rigging/<topic>` | Rigging |
+
+Step 3 is refused before step 2 has landed. After step 3 a registry with `houses` is refused, so the rename can't be undone by a simple revert of step 3.

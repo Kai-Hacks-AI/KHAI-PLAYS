@@ -1,0 +1,137 @@
+diff --git a/delivery/README.md b/delivery/README.md
+index 4d45b2d..53aa12e 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -28,6 +28,8 @@ The checker verifies each Casting and the Rehearsal's total change against the r
+ 
+ OPERA's registered units live under `playmaking/opera/` at `skills/<skill>`, `shared/<asset>`, `company` and `evaluation/<study>`. A folder outside the registry has no Solution route. Establish new units with a registry change before registering a commission.
+ 
++The collection `playhouses/` was called `houses/`. Older records and protected evidence keep that name, and `houses/` there means `playhouses/`. Both names stay reserved.
++
+ A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+ 
+ **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+diff --git a/delivery/check.mjs b/delivery/check.mjs
+index 93c9bf1..c258a25 100644
+--- a/delivery/check.mjs
++++ b/delivery/check.mjs
+@@ -6,9 +6,11 @@ import { pathToFileURL } from 'node:url';
+ 
+ const slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
+ const slugName = new RegExp(`^${slug}(?![\\s\\S])`);
+-const collections = ['patterns', 'plays', 'houses', 'productions', 'performances', 'publications', 'playmaking'];
++const collections = ['patterns', 'plays', 'playhouses', 'productions', 'performances', 'publications', 'playmaking'];
++// Playhouses were called houses. A registry names the collection one way or the other, never both.
++const formerCollections = collections.map(name => name === 'playhouses' ? 'houses' : name);
+ const playmakingGroups = ['skills', 'foundations', 'evidence', 'architecture'];
+-const reserved = new Set([...collections, ...playmakingGroups]);
++const reserved = new Set([...collections, ...formerCollections, ...playmakingGroups]);
+ const commit = /^[a-f0-9]{40}$/;
+ const foundingBase = 'ef6e9fe384565961315c57052707cad3cad6e6ee';
+ const deliveryPath = /^(?:\.github|\.kaal|delivery)\/.+/s;
+@@ -43,22 +45,25 @@ function parseRegistry(contents) {
+   const hasKeys = (tree, keys) => tree && typeof tree === 'object' && !Array.isArray(tree) &&
+     Object.keys(tree).length === keys.length && keys.every(key => Object.hasOwn(tree, key));
+   const tree = registry?.collections;
++  const names = [collections, formerCollections].find(list => hasKeys(tree, list));
+   const groups = tree?.playmaking;
+   const opera = groups?.opera;
+   const legacy = hasKeys(groups, playmakingGroups) &&
+     playmakingGroups.every(name => groups[name] === (name === 'architecture' ? 0 : 1));
+   const stepB = hasKeys(groups, ['opera']) && hasKeys(opera, ['skills', 'shared', 'company', 'evaluation']) &&
+     ['skills', 'shared', 'evaluation'].every(name => opera[name] === 1) && opera.company === 0;
+-  if (!hasKeys(registry, ['collections', 'historicalEvidence']) || !hasKeys(tree, collections) ||
++  if (!hasKeys(registry, ['collections', 'historicalEvidence']) || !names ||
+       (!legacy && !stepB) ||
+-      collections.slice(0, -1).some(name => tree[name] !== (['performances', 'publications'].includes(name) ? 2 : 1))) {
++      names.slice(0, -1).some(name => tree[name] !== (['performances', 'publications'].includes(name) ? 2 : 1))) {
+     throw new Error('Invalid units registry collection tree.');
+   }
+   const evidence = registry.historicalEvidence;
++  // No pattern may be dropped, so a renamed collection keeps the patterns of its former name.
++  const evidenceRoots = new Set(names === collections ? [...names, ...formerCollections] : names);
+   if (!Array.isArray(evidence) || !evidence.length || new Set(evidence).size !== evidence.length ||
+       evidence.some(pattern => typeof pattern !== 'string' ||
+         !/^(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)(?:(?:[a-z0-9]+(?:-[a-z0-9]+)*|\*)\/)*\*\*(?![\s\S])/.test(pattern) ||
+-        !Object.hasOwn(tree, pattern.split('/')[0]))) {
++        !evidenceRoots.has(pattern.split('/')[0]))) {
+     throw new Error('Invalid units registry historical evidence patterns.');
+   }
+   if (stepB && ['material', 'foundations', 'architecture'].some(folder =>
+diff --git a/delivery/check.test.mjs b/delivery/check.test.mjs
+index aa38f7f..27aa89b 100644
+--- a/delivery/check.test.mjs
++++ b/delivery/check.test.mjs
+@@ -1255,7 +1255,7 @@ const withRegistry = edit => {
+ const expandedRegistry = withRegistry(next => { next.collections.festivals = 1; });
+ const compatibleChecker = currentChecker
+   .replace("'publications', 'playmaking']", "'publications', 'festivals', 'playmaking']")
+-  .replace('!hasKeys(tree, collections)', "!hasKeys(tree, collections.filter(name => name !== 'festivals' || Object.hasOwn(tree, name)))")
++  .replace('hasKeys(tree, list)', "hasKeys(tree, list.filter(name => name !== 'festivals' || Object.hasOwn(tree, name)))")
+   .replace('some(name => tree[name] !==', 'some(name => Object.hasOwn(tree, name) && tree[name] !==');
+ 
+ test('RC-1 1a directs a combined structural change to two Rigging PRs', t => expectRefusal(t, {
+@@ -1295,6 +1295,50 @@ test('RC-1 lands a compatible checker, then the structural registry change', t =
+   }, 'Casting');
+ });
+ 
++const renamedRegistry = withRegistry(next => {
++  next.historicalEvidence.push('houses/*/commissions/*/authorizations/**', 'playhouses/*/commissions/*/authorizations/**');
++  next.collections = Object.fromEntries(Object.entries(next.collections)
++    .map(([name, depth]) => [name === 'houses' ? 'playhouses' : name, depth]));
++});
++const editRenamed = edit => {
++  const next = JSON.parse(renamedRegistry);
++  edit(next);
++  return JSON.stringify(next);
++};
++
++test('RC-5 accepts the rename of houses to playhouses, and the units move with it', t => {
++  const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-rename-'));
++  t.after(() => rmSync(cwd, { recursive: true, force: true }));
++  const installed = join(cwd, 'check.mjs');
++  copyFileSync(installedChecker, installed);
++  expectRoute(t, {
++    ...riggingRegistry, headFiles: { [registryPath]: renamedRegistry },
++    onPassedMerge: read => writeFileSync(join(cwd, 'units.json'), read(registryPath)),
++  }, 'Rigging');
++  const renamed = { checker: installed, baseFiles: { [registryPath]: renamedRegistry } };
++  const into = unit => ({
++    ...renamed, changes: [`${unit}/record.md`], from: `workshop/${unit}/scene/topic`, to: `rehearsal/${unit}/scene`,
++  });
++  expectRoute(t, into('playhouses/probe'), 'Casting');
++  expectRefusal(t, into('houses/probe'));
++  expectRefusal(t, into('patterns/houses'));
++  // A registry can't go back, because the pattern of the new name would be dropped.
++  expectRefusal(t, { ...renamed, from: 'rigging/routes', to: 'main', changes: [], headFiles: { [registryPath]: currentRegistry } },
++    /drops historical evidence pattern/);
++});
++
++for (const [label, proposed] of [
++  ['both names', editRenamed(next => { next.collections.houses = 1; })],
++  ['neither name', editRenamed(next => { delete next.collections.playhouses; })],
++  ['a deeper Playhouse', editRenamed(next => { next.collections.playhouses = 2; })],
++  ['the new pattern before the new name', withRegistry(next => { next.historicalEvidence.push('playhouses/*/rehearsals/**'); })],
++  ['a pattern of an unknown collection', editRenamed(next => { next.historicalEvidence.push('festivals/*/rehearsals/**'); })],
++]) {
++  test(`RC-5 refuses a registry with ${label}`, t => expectRefusal(t, {
++    ...riggingRegistry, headFiles: { [registryPath]: proposed },
++  }, /Invalid proposed delivery\/units\.json/));
++}
++
+ const studyFile = 'playmaking/evidence/study/x';
+ const studyEdit = {
+   from: 'workshop/playmaking/evidence/study/scene/topic', to: 'rehearsal/playmaking/evidence/study/scene',
+diff --git a/delivery/controls/intent.md b/delivery/controls/intent.md
+index cb5c733..fccac02 100644
+--- a/delivery/controls/intent.md
++++ b/delivery/controls/intent.md
+@@ -4,7 +4,7 @@ Deliver each Solution unit independently, while giving agents feedback early and
+ 
+ ## Requirements
+ 
+-- A Solution change stays within one registered unit in `patterns`, `plays`, `houses`, `productions`, `performances`, `publications`, or `playmaking`. The [units registry](../units.json) defines their depths, including the OPERA groups `skills`, `shared`, `company` and `evaluation`. Changes to a new unit require a registry change before commission registration. Any npm manifest and lockfile travel with its unit.
++- A Solution change stays within one registered unit in `patterns`, `plays`, `playhouses` (`houses` until the registry takes the new name), `productions`, `performances`, `publications`, or `playmaking`. The [units registry](../units.json) defines their depths, including the OPERA groups `skills`, `shared`, `company` and `evaluation`. Changes to a new unit require a registry change before commission registration. Any npm manifest and lockfile travel with its unit.
+ - Each independently deliverable commission has its own Rehearsal, bound to its unit through its registration on the default tip. The checker derives ownership from paths. Casting, Sync and Opening use it so commissions in one unit can deliver independently. Delivery infrastructure moves through Rigging.
+ - GitHub requires the Delivery route verdict and approval for merges into protected targets. Missing merge evidence cannot pass the check.
+ 
