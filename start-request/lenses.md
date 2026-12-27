@@ -44,6 +44,12 @@ Claude Opus 5.6 tells, and GPT-6.2 reads, on your two subscriptions.
 | Andersen, large and small | the journey may take a whole evening, and not only two sentences |
 | Andersen, seen from the side | the stool and the new woman stand inside the scene |
 
+## What is ready
+
+- **Both lenses are written.** [Grimm's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524) is cast. Andersen's comes to you with [#537](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537), and its sessions wait for your approval there.
+- **There is one command for each step.** Both tests went through on Linux with stand-ins for the models and with the finished lenses, 21 and 29 sessions.
+- **Still open, without a model:** Scene Shop reads the ten moves once more, and the same run on Windows. If one of them fails, nothing starts.
+
 ## One question with it
 
 **Does your approval of the texts count as the review of the writing by a person?** You asked to keep this review apart from the test. *We recommend yes for Grimm,* because you read all four files before you approved them. For Andersen the same holds if you read the Danish yourself. Otherwise somebody who reads it well fills in the short form. The answers never change the result of the test.
