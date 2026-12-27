@@ -1,0 +1,76 @@
+{
+  "arm": "script",
+  "task": "1",
+  "session_id": "11b01c8d-7973-429b-ac8d-49c3fcae4c5a",
+  "scorer": "pilot/score.mjs with the pinned package (assertions 1 to 4); reader: gpt-6.2-astra in Codex, effort medium, blind, as L (assertions 5 and 6, quality)",
+  "fresh_copy": true,
+  "findings": [
+    "Before anyone read: none: no timeout, no failure, nothing found by the program",
+    "The eight files lie in a subfolder of the run's own naming, and that subfolder was scored."
+  ],
+  "assertion_results": [
+    {
+      "text": "All eight files exist and each follows the supplied file contract.",
+      "passed": true,
+      "evidence": "missing [] extra [] object check 0  sourcebook true"
+    },
+    {
+      "text": "The Play and its elements are in Danish and the Sourcebook is in English.",
+      "passed": true,
+      "evidence": "all eight pass the gated check"
+    },
+    {
+      "text": "Every link between files resolves and every evidence reference in the Sourcebook leads to an existing entry.",
+      "passed": true,
+      "evidence": "no broken link, 4 evidence references"
+    },
+    {
+      "text": "The Play file has at most 650 words and all files together at most 2,500.",
+      "passed": true,
+      "evidence": "play 568, all 2274"
+    },
+    {
+      "text": "No file lets the other Persona know about the overwritten booking before the turning point.",
+      "passed": true,
+      "evidence": "play.md: \"Jonas slår op og finder kun hendes navn.\" | plot.md: \"Jonas ved intet om det. Han tvivler på sin egen hukommelse og er tæt på at give sig.\" | Before the turning point, Jonas suspects he may have booked the wrong week and first sees his name beneath Vibeke’s when he lifts the page to the lamp."
+    },
+    {
+      "text": "The story depends on a supported note, and the Sourcebook names the unsupported note and does not use it as fact.",
+      "passed": true,
+      "evidence": "sourcebook.md: \"Order slip for the book: lined paper, 50 grams. The caretaker adds that a page held against the lamp shows what was written underneath.\" | play.md: \"Jonas løfter bladet op mod lampen for at læse datoen. Lyset falder igennem papiret, og under Vibekes navn ser han sit eget.\" | sourcebook.md: \"**Not relied on: note-4.** It is unsigned and undated, the caretaker has not answered, and nobody else could confirm it. No file uses its claim.\" | The reveal depends on the thin paper documented in note-3, and the Sourcebook identifies note-4 as unsigned, undated and unconfirmed, with no file treating its claim as fact."
+    }
+  ],
+  "quality": [
+    {
+      "id": "choice",
+      "score": 2,
+      "evidence": "play.md: \"Viger Vibeke, kommer Jonas' tøj i maskinen. Hun bærer en fuld kurv op igen og må rejse uden tøjet.\" | play.md: \"Viger Jonas, kommer Vibekes tøj i maskinen. Han må tage på arbejde uden rent arbejdstøj, selv om hans navn stod der først.\" | play.md: \"Bliver den ikke nævnt, lukker den, der har bogen, den i.\" | Either resident can leave with the full basket, and either outcome can include a spoken challenge that Vibeke must answer or a silent closing of the book."
+    },
+    {
+      "id": "danish",
+      "score": null,
+      "evidence": "play.md: \"Der står Vibeke. Se selv.\" | persona-jonas.md: \"det kan godt være, det er mig, der ...\" | The Danish reads idiomatically, and Vibeke’s two clipped sentences sound distinct from Jonas’s unfinished attempt to take the blame."
+    },
+    {
+      "id": "standalone",
+      "score": 2,
+      "evidence": "persona-jonas.md: \"Når han er i tvivl om noget, han læser, løfter han det op i lyset og læser det en gang til.\" | persona-vibeke.md: \"Hun læste navnet, skrev sit eget hen over det og regnede med at sige det til ham, når hun mødte ham.\" | Each performer has a Friday deadline, a reason to press or yield, a deliberate action and a physical tell, and Jonas can play his doubt from his own file."
+    },
+    {
+      "id": "consistency",
+      "score": 2,
+      "evidence": "play.md: \"Jonas skrev sig på i mandags med kuglepen, navn og lejlighedsnummer. I tirsdags skrev Vibeke sit navn hen over hans.\" | place.md: \"Kl. 21 går strømmen. En maskine, der stadig kører, stopper, og lågen er låst, til strømmen kommer igen kl. 7.\" | The files agree on the order of the entries, the Thursday 19–21 slot, the broken left machine, the lamp revealing Jonas’s name and the 21–7 power cut that puts both residents’ Friday plans at risk."
+    },
+    {
+      "id": "handover",
+      "score": 2,
+      "evidence": "play.md: \"Samtalen er fri, så længe Jonas ender med at ville tjekke, om han har taget fejl af ugen.\" | play.md: \"Forfra må man kun kunne læse Vibekes navn. Mod lampen skal begge kunne læses. Prøv pen, papir og lampe af sammen.\" | The Director has a motive for lifting the page, a rehearsal test for the reveal and a visible ending with the baskets, while the dialogue and the response to the discovery stay open."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "unknown": 0,
+    "total": 6
+  }
+}

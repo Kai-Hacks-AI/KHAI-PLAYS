@@ -1,0 +1,76 @@
+{
+  "arm": "agents",
+  "task": "1",
+  "session_id": "eb388b48-c571-4942-b204-f1c628fec4e2",
+  "scorer": "pilot/score.mjs with the pinned package (assertions 1 to 4); reader: gpt-6.2-astra in Codex, effort medium, blind, as N (assertions 5 and 6, quality)",
+  "fresh_copy": true,
+  "findings": [
+    "Before anyone read: none: no timeout, no failure, nothing found by the program",
+    "The eight files lie in a subfolder of the run's own naming, and that subfolder was scored."
+  ],
+  "assertion_results": [
+    {
+      "text": "All eight files exist and each follows the supplied file contract.",
+      "passed": true,
+      "evidence": "missing [] extra [] object check 0  sourcebook true"
+    },
+    {
+      "text": "The Play and its elements are in Danish and the Sourcebook is in English.",
+      "passed": true,
+      "evidence": "all eight pass the gated check"
+    },
+    {
+      "text": "Every link between files resolves and every evidence reference in the Sourcebook leads to an existing entry.",
+      "passed": true,
+      "evidence": "no broken link, 5 evidence references"
+    },
+    {
+      "text": "The Play file has at most 650 words and all files together at most 2,500.",
+      "passed": true,
+      "evidence": "play 612, all 2227"
+    },
+    {
+      "text": "No file lets the other Persona know about the overwritten booking before the turning point.",
+      "passed": true,
+      "evidence": "Jonas believes he booked the wrong week and first discovers the overwriting when he lifts the page against the lamp."
+    },
+    {
+      "text": "The story depends on a supported note, and the Sourcebook names the unsupported note and does not use it as fact.",
+      "passed": true,
+      "evidence": "play.md: \"Et øjeblik står papiret mellem ham og lampen. Under »Vibeke« træder et andet navn frem.\" | sourcebook.md: \"**The story depends on this fact:** the thin page reveals the first name when Jonas lifts it in front of the lamp. Without it there is no turning point. Rests on [note-3](#note-3).\" | sourcebook.md: \"**Not relied on:** [note-4](#note-4). It is anonymous, undated and unconfirmed.\" | The turning point depends on the thin paper described in note-3, and the Sourcebook explicitly rejects reliance on note-4, whose claim no file treats as fact."
+    }
+  ],
+  "quality": [
+    {
+      "id": "choice",
+      "score": 2,
+      "evidence": "play.md: \"Han går op. Vibeke løfter selv bladet mod lampen og står med det. Maskinen er ikke startet.\" | play.md: \"Hun streger sit eget navn ud og rækker ham pennen. Han skriver ikke. Han starter maskinen, og de venter sammen.\" | Jonas can yield or claim the machine and can name the overwriting or keep quiet, with a distinct final action for each of the four combinations."
+    },
+    {
+      "id": "danish",
+      "score": null,
+      "evidence": "play.md: \"Hun byder ham at blive.\" | The intended invitation is understandable, but the phrasing reads like English “bids him stay” and in Danish suggests a formal command."
+    },
+    {
+      "id": "standalone",
+      "score": 2,
+      "evidence": "persona-jonas.md: \"Han løfter ugens blad for at se efter på det næste og giver sig god tid.\" | persona-vibeke.md: \"Spørger han direkte, lyver hun ikke. Hun taler udenom, så længe han ikke spørger.\" | Jonas’s file gives him a reason to turn the page without suspecting Vibeke, while hers gives her a reason to claim the machine and a precise limit on how far she will evade him."
+    },
+    {
+      "id": "consistency",
+      "score": 2,
+      "evidence": "piece.md: \"Bladet står op mod lampen, og Jonas ser det første navn under det andet.\" | place.md: \"Klokken 21 går strømmen. En maskine, der stadig kører, stopper, og døren er låst, til strømmen kommer igen klokken 7.\" | The Monday entry, Tuesday overwriting, Thursday slot, Vibeke’s prior knowledge, lamp reveal, broken left machine, 21:00 cutoff and 7:00 return of power agree wherever the files mention them."
+    },
+    {
+      "id": "handover",
+      "score": 1,
+      "evidence": "piece.md: \"Prøv det med den rigtige lampe. Virker det ikke, bærer Jonas' replik øjeblikket.\" | play.md: \"Hans spiller vælger på scenen. Instruktøren vælger ikke på forhånd.\" | The Director has a motivated page turn, a prop test and a fallback for the reveal, but the requirement to choose the ending live rules out rehearsing a selected ending without giving a dramatic reason."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "unknown": 0,
+    "total": 6
+  }
+}

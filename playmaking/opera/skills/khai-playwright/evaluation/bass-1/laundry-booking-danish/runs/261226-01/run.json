@@ -1,0 +1,60 @@
+{
+  "run_id": "261226-01",
+  "date_utc": "2026-12-27",
+  "definition": {
+    "id": "laundry-booking-danish",
+    "guid": "1e33776b-8604-4afb-be1c-e44afbcf0597",
+    "digest": "sha512-ZAyxM5k5JAU0B8j4Qh+2/wOvNYt6EMdPU4RXV/iKlP8XzC9HNmfvG1YDgXfcrBZ5DMZzYRwkIGLLb6EYknQ7mA=="
+  },
+  "digests": {
+    "inputs": "sha256:a42f67892830475d18553c0ec3ec841fd06586b6a5ae8b427d455f0d41bd4df9",
+    "skill": "sha256:2484d613ffcd340e4500870c9f5c7018a8aa23d402462f0b5d3207eb57166b70",
+    "package": "sha256:8b76c812d71333c9d8eb506f2f9f71923aba621c8de3476f1a3a98dc1eeed547",
+    "agents": "sha256:3b71619d29578e09692d822be51a6ac6652ca7e4b6dc1466c5e9ab551d7de4df",
+    "protocol": "sha256:0062dbcdc407826d2bb6d3acf297c610e4787543f5a949ab9e0995d138fc649c"
+  },
+  "complete": false,
+  "failed_cells": false,
+  "timed_out_cells": [],
+  "stopped_early": false,
+  "stop_reason": null,
+  "unrun_cells": [],
+  "skipped_arms": [
+    "skill",
+    "bare",
+    "agents"
+  ],
+  "evaluator": {
+    "harness": "Claude Code 2.1.358",
+    "model_id": "claude-opus-5-6",
+    "effort": "medium",
+    "arms_mode": "cumulative",
+    "timeout_minutes": 60,
+    "probe_enabled": true,
+    "probe_timeout_minutes": 5,
+    "continue_on_fail": false,
+    "seed": 427,
+    "token_counts": "UNKNOWN",
+    "not_exposed": [
+      "token counts"
+    ]
+  },
+  "runtime": {
+    "os": "win32 (x64)",
+    "node": "v24.20.0",
+    "isolation": "Neutral temp dir per cell; declared files/ expanded (pilot/ blocked); minimal allowlisted env + isolated HOME/CLAUDE_CONFIG_DIR + CLAUDE_CODE_DISABLE_AUTO_MEMORY=1; cumulative AGENTS.md + .claude/skills/ + preflight/cell npm install; tarball rehashed before every script cell; optional pre-cell probe (probe.jsonl / probe-stderr.txt); stdout streamed to session.jsonl and stderr to stderr.txt separately; timeout preserves partial work and continues (counts as it stands); hard failures (probe, spawn, install, non-zero exit) stop the series by default."
+  },
+  "order": [
+    {
+      "arm": "script",
+      "task": "1",
+      "session_id": "11b01c8d-7973-429b-ac8d-49c3fcae4c5a",
+      "session_id_source": "agent_log"
+    }
+  ],
+  "sessions": {
+    "script": {
+      "1": "11b01c8d-7973-429b-ac8d-49c3fcae4c5a"
+    }
+  }
+}

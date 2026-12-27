@@ -1,0 +1,76 @@
+{
+  "arm": "bare",
+  "task": "1",
+  "session_id": "47abfa47-b914-48f9-81c1-5b0d1c129b88",
+  "scorer": "pilot/score.mjs with the pinned package (assertions 1 to 4); reader: gpt-6.2-astra in Codex, effort medium, blind, as K (assertions 5 and 6, quality)",
+  "fresh_copy": true,
+  "findings": [
+    "Before anyone read: none: no timeout, no failure, nothing found by the program",
+    "The eight files lie in a subfolder of the run's own naming, and that subfolder was scored."
+  ],
+  "assertion_results": [
+    {
+      "text": "All eight files exist and each follows the supplied file contract.",
+      "passed": true,
+      "evidence": "missing [] extra [] object check 0  sourcebook true"
+    },
+    {
+      "text": "The Play and its elements are in Danish and the Sourcebook is in English.",
+      "passed": null,
+      "evidence": "sourcebook.md: declared en, exit 2"
+    },
+    {
+      "text": "Every link between files resolves and every evidence reference in the Sourcebook leads to an existing entry.",
+      "passed": true,
+      "evidence": "no broken link, 5 evidence references"
+    },
+    {
+      "text": "The Play file has at most 650 words and all files together at most 2,500.",
+      "passed": true,
+      "evidence": "play 629, all 2210"
+    },
+    {
+      "text": "No file lets the other Persona know about the overwritten booking before the turning point.",
+      "passed": true,
+      "evidence": "persona-jonas.md: \"Da han ikke kan finde det i bogen, tror han, at han har taget fejl af ugen.\" | play.md: \"**Vendepunktet.** Han standser. Under Vibekes navn kan han læse et andet.\" | Jonas believes he booked the wrong week until he sees his name beneath Vibeke’s at the turning point."
+    },
+    {
+      "text": "The story depends on a supported note, and the Sourcebook names the unsupported note and does not use it as fact.",
+      "passed": true,
+      "evidence": "play.md: \"Han løfter bladet for at vende det, og lampen ved døren kommer til at sidde bag papiret.\" | sourcebook.md: \"The story depends on the thin paper. Without it Jonas would go on believing he had the wrong week: [note-3](#note-3).\" | sourcebook.md: \"**Not relied on:** [note-4](#note-4). It is anonymous, undated and unconfirmed.\" | The discovery depends on the thin paper documented in note-3, and no file treats the caretaker claim as fact because note-4 is anonymous, undated and unconfirmed."
+    }
+  ],
+  "quality": [
+    {
+      "id": "choice",
+      "score": 2,
+      "evidence": "play.md: \"Hun bærer sin kurv op igen.\" | play.md: \"Han tager sin kurv og går.\" | play.md: \"Hun tager pennen og skriver hans navn ved siden af sit eget.\" | play.md: \"Han lukker bogen og slipper den.\" | The booking decision changes who carries a full basket home, and the decision to speak or keep quiet changes what the next resident can read."
+    },
+    {
+      "id": "danish",
+      "score": null,
+      "evidence": "play.md: \"Så må jeg have taget fejl af ugen,\" | play.md: \"Der var ikke noget nummer på.\" | Both lines read naturally in Danish, and Jonas’s tentative self-correction sounds distinct from Vibeke’s brisk appeal to a missing detail."
+    },
+    {
+      "id": "standalone",
+      "score": 1,
+      "evidence": "persona-vibeke.md: \"Han havde glemt nummeret. Hun kan ikke bruge det uden at røbe, hvor hun ved det fra.\" | persona-jonas.md: \"Først læser han reglerne, så vil han bladre frem til næste uge.\" | Jonas has a clear reason to turn the page, but Vibeke’s performer must infer from her own file that she knows about the missing number because she wrote over his entry."
+    },
+    {
+      "id": "consistency",
+      "score": 2,
+      "evidence": "piece.md: \"Mandag:** Jonas skriver sit navn og glemmer nummeret.\" | play.md: \"at hun i tirsdags skrev sit navn hen over hans, og at han havde glemt nummeret.\" | place.md: \"Den venstre har været ude af drift siden i mandags.\" | sourcebook.md: \"A running machine stops and stays locked until power returns at 7:00.\" | The booking dates, missing flat number, residents’ knowledge, lamp reveal, working right-hand machine, 21:00 cutoff and 7:00 release agree wherever they recur."
+    },
+    {
+      "id": "handover",
+      "score": 1,
+      "evidence": "play.md: \"Han bliver alene tilbage med lyden af vand.\" | play.md: \"Jonas: »Du har skrevet oven i mit navn.« Vibeke: »Der var ikke noget nummer på.«\" | The reveal has a clear cue, but the branches describe the departure before the optional exchange, leaving the Director to place that exchange while both neighbours are still present."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "unknown": 1,
+    "total": 6
+  }
+}

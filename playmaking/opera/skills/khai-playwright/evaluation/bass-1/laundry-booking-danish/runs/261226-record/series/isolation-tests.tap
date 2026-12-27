@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: 1. Clean claude-single passes with schema v3, no XDG_* env vars, no leaked secrets
+ok 1 - 1. Clean claude-single passes with schema v3, no XDG_* env vars, no leaked secrets
+  ---
+  duration_ms: 282.7598
+  type: 'test'
+  ...
+# Subtest: 2. Clean starter --exec runs claude-single via agent_prefix_args, sends prompt on stdin, allows 18+7 builtins
+ok 2 - 2. Clean starter --exec runs claude-single via agent_prefix_args, sends prompt on stdin, allows 18+7 builtins
+  ---
+  duration_ms: 326.7319
+  type: 'test'
+  ...
+# Subtest: 3. Clean claude-dramaturg-assess passes with .claude/skills/khai-dramaturg/SKILL.md and 18 builtins + khai-dramaturg
+ok 3 - 3. Clean claude-dramaturg-assess passes with .claude/skills/khai-dramaturg/SKILL.md and 18 builtins + khai-dramaturg
+  ---
+  duration_ms: 231.1073
+  type: 'test'
+  ...
+# Subtest: 4. Clean codex-stage1 with --auth-file passes and codex-stage2 with --skip-git-repo-check reuses CODEX_HOME auth.json
+ok 4 - 4. Clean codex-stage1 with --auth-file passes and codex-stage2 with --skip-git-repo-check reuses CODEX_HOME auth.json
+  ---
+  duration_ms: 443.7939
+  type: 'test'
+  ...
+# Subtest: 5. Clean claude-scene with absolute --append-system-prompt-file and --resume passes
+ok 5 - 5. Clean claude-scene with absolute --append-system-prompt-file and --resume passes
+  ---
+  duration_ms: 249.9512
+  type: 'test'
+  ...
+# Subtest: 6. Leak (283a \#2): CLAUDE.md one folder above work-dir fails ancestor_settings_leak
+ok 6 - 6. Leak (283a \#2): CLAUDE.md one folder above work-dir fails ancestor_settings_leak
+  ---
+  duration_ms: 266.3887
+  type: 'test'
+  ...
+# Subtest: 7. Leak (283a \#2): .claude/ folder one folder above work-dir fails ancestor_settings_leak
+ok 7 - 7. Leak (283a \#2): .claude/ folder one folder above work-dir fails ancestor_settings_leak
+  ---
+  duration_ms: 287.2056
+  type: 'test'
+  ...
+# Subtest: 8. Leak (283a \#3): machine-level managed settings dir fails managed_settings_present with file SHA-256
+ok 8 - 8. Leak (283a \#3): machine-level managed settings dir fails managed_settings_present with file SHA-256
+  ---
+  duration_ms: 200.9015
+  type: 'test'
+  ...
+# Subtest: 9. Leak (283a \#5 Claude): --add-dir fails disallowed_arg
+ok 9 - 9. Leak (283a \#5 Claude): --add-dir fails disallowed_arg
+  ---
+  duration_ms: 275.3627
+  type: 'test'
+  ...
+# Subtest: 10. Leak (283a \#5 Claude): --settings fails disallowed_arg
+ok 10 - 10. Leak (283a \#5 Claude): --settings fails disallowed_arg
+  ---
+  duration_ms: 209.8115
+  type: 'test'
+  ...
+# Subtest: 11. Leak (283a \#5 Claude): --plugin-dir fails disallowed_arg
+ok 11 - 11. Leak (283a \#5 Claude): --plugin-dir fails disallowed_arg
+  ---
+  duration_ms: 222.8429
+  type: 'test'
+  ...
+# Subtest: 12. Leak (283a \#5 Claude): --allowedTools Bash fails disallowed_arg
+ok 12 - 12. Leak (283a \#5 Claude): --allowedTools Bash fails disallowed_arg
+  ---
+  duration_ms: 241.7805
+  type: 'test'
+  ...
+# Subtest: 13. Leak (283a \#5 Claude): --continue fails disallowed_arg
+ok 13 - 13. Leak (283a \#5 Claude): --continue fails disallowed_arg
+  ---
+  duration_ms: 218.0065
+  type: 'test'
+  ...
+# Subtest: 14. Leak (283a \#5 Codex): --search fails disallowed_arg
+ok 14 - 14. Leak (283a \#5 Codex): --search fails disallowed_arg
+  ---
+  duration_ms: 208.1773
+  type: 'test'
+  ...
+# Subtest: 15. Leak (283a \#5 Codex): duplicate -c web_search="live" fails disallowed_arg/web_search_enabled
+ok 15 - 15. Leak (283a \#5 Codex): duplicate -c web_search="live" fails disallowed_arg/web_search_enabled
+  ---
+  duration_ms: 249.5238
+  type: 'test'
+  ...
+# Subtest: 16. Leak (283a \#5 Codex): --add-dir fails disallowed_arg
+ok 16 - 16. Leak (283a \#5 Codex): --add-dir fails disallowed_arg
+  ---
+  duration_ms: 230.6358
+  type: 'test'
+  ...
+# Subtest: 17. Leak (283a \#5 Codex): --cd fails disallowed_arg
+ok 17 - 17. Leak (283a \#5 Codex): --cd fails disallowed_arg
+  ---
+  duration_ms: 292.8319
+  type: 'test'
+  ...
+# Subtest: 18. Leak (283a \#5 Codex): --profile fails disallowed_arg
+ok 18 - 18. Leak (283a \#5 Codex): --profile fails disallowed_arg
+  ---
+  duration_ms: 245.5532
+  type: 'test'
+  ...
+# Subtest: 19. Leak (283a \#6): missing --claude-config-dir fails missing_config_dir
+ok 19 - 19. Leak (283a \#6): missing --claude-config-dir fails missing_config_dir
+  ---
+  duration_ms: 289.8418
+  type: 'test'
+  ...
+# Subtest: 20. Leak (283a \#6): unset auth env var fails missing_auth_env
+ok 20 - 20. Leak (283a \#6): unset auth env var fails missing_auth_env
+  ---
+  duration_ms: 273.4964
+  type: 'test'
+  ...
+# Subtest: 21. Leak (283a \#6): missing Dramaturg Skill in claude-dramaturg-assess fails missing_required_skill
+ok 21 - 21. Leak (283a \#6): missing Dramaturg Skill in claude-dramaturg-assess fails missing_required_skill
+  ---
+  duration_ms: 281.4337
+  type: 'test'
+  ...
+# Subtest: 22. Leak (283a smaller): symlink inside allowed Skill folder escaping outside work-dir fails symlink_escape
+ok 22 - 22. Leak (283a smaller): symlink inside allowed Skill folder escaping outside work-dir fails symlink_escape
+  ---
+  duration_ms: 340.7429
+  type: 'test'
+  ...
+# Subtest: 23. Leak (v1 \#1): non-empty seat-home fails seat_home_not_empty
+ok 23 - 23. Leak (v1 \#1): non-empty seat-home fails seat_home_not_empty
+  ---
+  duration_ms: 326.5272
+  type: 'test'
+  ...
+# Subtest: 24. Leak (v1 \#2/\#3): work-dir inside .git repo fails work_dir_inside_git_repo
+ok 24 - 24. Leak (v1 \#2/\#3): work-dir inside .git repo fails work_dir_inside_git_repo
+  ---
+  duration_ms: 287.9997
+  type: 'test'
+  ...
+# Subtest: 25. Leak (v1 \#5/\#6/\#8): probe reporting MCP server, WebSearch, or Bash fails
+ok 25 - 25. Leak (v1 \#5/\#6/\#8): probe reporting MCP server, WebSearch, or Bash fails
+  ---
+  duration_ms: 327.4605
+  type: 'test'
+  ...
+# Subtest: 26. Leak (v1 \#7/\#8 Codex): config.toml in Stage 2 CODEX_HOME and command_execution event fail
+ok 26 - 26. Leak (v1 \#7/\#8 Codex): config.toml in Stage 2 CODEX_HOME and command_execution event fail
+  ---
+  duration_ms: 354.9709
+  type: 'test'
+  ...
+# Subtest: 27. Fix \#1: 145,000-character prompt passes via stdin with zero argv leak / no E2BIG
+ok 27 - 27. Fix \#1: 145,000-character prompt passes via stdin with zero argv leak / no E2BIG
+  ---
+  duration_ms: 372.1329
+  type: 'test'
+  ...
+# Subtest: 28. Fix \#2: extra user Skill or plugin alongside the 18+7 builtins fails user_settings_leak
+ok 28 - 28. Fix \#2: extra user Skill or plugin alongside the 18+7 builtins fails user_settings_leak
+  ---
+  duration_ms: 350.4764
+  type: 'test'
+  ...
+# Subtest: 29. Fix \#3/\#4: Codex rejects OPENAI_API_KEY-only and requires --skip-git-repo-check on Stage 2
+ok 29 - 29. Fix \#3/\#4: Codex rejects OPENAI_API_KEY-only and requires --skip-git-repo-check on Stage 2
+  ---
+  duration_ms: 656.3289
+  type: 'test'
+  ...
+# Subtest: 30. Fix \#5a: empty stdout and missing init / thread.started fail in --exec
+ok 30 - 30. Fix \#5a: empty stdout and missing init / thread.started fail in --exec
+  ---
+  duration_ms: 735.0729
+  type: 'test'
+  ...
+# Subtest: 31. Fix \#5b: wrong model, wrong program version, and Read outside work-dir fail
+ok 31 - 31. Fix \#5b: wrong model, wrong program version, and Read outside work-dir fail
+  ---
+  duration_ms: 330.1107
+  type: 'test'
+  ...
+# Subtest: 32. Fix \#6: timeout is NOT a fault (timed_out: true PASS); leak before timeout still FAIL
+ok 32 - 32. Fix \#6: timeout is NOT a fault (timed_out: true PASS); leak before timeout still FAIL
+  ---
+  duration_ms: 1309.5538
+  type: 'test'
+  ...
+# Subtest: 33. Fix \#7: non-empty out_dir stops starter without overwriting existing files
+ok 33 - 33. Fix \#7: non-empty out_dir stops starter without overwriting existing files
+  ---
+  duration_ms: 217.3563
+  type: 'test'
+  ...
+# Subtest: 34. v3.1: -c openai_base_url rejected without --allow-standin-loopback and rejected for non-loopback hosts even with it
+ok 34 - 34. v3.1: -c openai_base_url rejected without --allow-standin-loopback and rejected for non-loopback hosts even with it
+  ---
+  duration_ms: 1771.6447
+  type: 'test'
+  ...
+# Subtest: 35. Real Claude Code starter --exec against isolation-standin/standin-server.mjs
+ok 35 - 35. Real Claude Code starter --exec against isolation-standin/standin-server.mjs # SKIP set REAL_CLAUDE_CMD and STANDIN_SERVER_SCRIPT to run real-CLI stand-in test
+  ---
+  duration_ms: 0.1224
+  type: 'test'
+  ...
+# Subtest: 36. Real two-stage Codex starter --exec against local codex-standin-server.mjs
+ok 36 - 36. Real two-stage Codex starter --exec against local codex-standin-server.mjs # SKIP set REAL_CODEX_CMD and CODEX_STANDIN_SERVER_SCRIPT to run real two-stage Codex stand-in test
+  ---
+  duration_ms: 0.1366
+  type: 'test'
+  ...
+# Subtest: 37. v3.2 (298/305): Codex item.* allow-list rejects tool_call and collab_tool_call, allows agent_message/reasoning/error
+ok 37 - 37. v3.2 (298/305): Codex item.* allow-list rejects tool_call and collab_tool_call, allows agent_message/reasoning/error
+  ---
+  duration_ms: 1186.0352
+  type: 'test'
+  ...
+# Subtest: 38. v3.3 (314): --room inside user profile (HOME/USERPROFILE) fails room_inside_user_profile
+ok 38 - 38. v3.3 (314): --room inside user profile (HOME/USERPROFILE) fails room_inside_user_profile
+  ---
+  duration_ms: 286.7101
+  type: 'test'
+  ...
+# Subtest: 39. v3.3 (314): Windows buildIsolatedEnv sets HOMEDRIVE/HOMEPATH and neutralizes libuv identity vars; probe catches leaks
+ok 39 - 39. v3.3 (314): Windows buildIsolatedEnv sets HOMEDRIVE/HOMEPATH and neutralizes libuv identity vars; probe catches leaks
+  ---
+  duration_ms: 12.4621
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 14579.7501

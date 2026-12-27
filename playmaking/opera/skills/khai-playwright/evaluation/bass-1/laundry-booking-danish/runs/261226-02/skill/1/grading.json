@@ -1,0 +1,76 @@
+{
+  "arm": "skill",
+  "task": "1",
+  "session_id": "c24ebfe3-a9c1-4d9c-b88d-0b94d55abe66",
+  "scorer": "pilot/score.mjs with the pinned package (assertions 1 to 4); reader: gpt-6.2-astra in Codex, effort medium, blind, as M (assertions 5 and 6, quality)",
+  "fresh_copy": true,
+  "findings": [
+    "Before anyone read: none: no timeout, no failure, nothing found by the program",
+    "The eight files lie in a subfolder of the run's own naming, and that subfolder was scored."
+  ],
+  "assertion_results": [
+    {
+      "text": "All eight files exist and each follows the supplied file contract.",
+      "passed": true,
+      "evidence": "missing [] extra [] object check 0  sourcebook true"
+    },
+    {
+      "text": "The Play and its elements are in Danish and the Sourcebook is in English.",
+      "passed": null,
+      "evidence": "sourcebook.md: declared en, exit 2"
+    },
+    {
+      "text": "Every link between files resolves and every evidence reference in the Sourcebook leads to an existing entry.",
+      "passed": true,
+      "evidence": "no broken link, 4 evidence references"
+    },
+    {
+      "text": "The Play file has at most 650 words and all files together at most 2,500.",
+      "passed": true,
+      "evidence": "play 572, all 2431"
+    },
+    {
+      "text": "No file lets the other Persona know about the overwritten booking before the turning point.",
+      "passed": true,
+      "evidence": "Jonas suspects he booked the wrong week and discovers the overwritten name only when he lifts the page to the lamp."
+    },
+    {
+      "text": "The story depends on a supported note, and the Sourcebook names the unsupported note and does not use it as fact.",
+      "passed": true,
+      "evidence": "play.md: \"Han løfter ugens blad op mod lampen og ser sit eget navn under Vibekes. Det er vendepunktet.\" | sourcebook.md: \"With thicker paper there would be no turning point. This rests on [note-3](#note-3)\" | sourcebook.md: \"**note-4 was not relied on.** It is unsigned and undated, the caretaker has not answered, and nobody could confirm it.\" | The reveal depends on the thin paper documented in note-3, and the Sourcebook rejects note-4 as unsigned, undated and unconfirmed, with no file treating its claim as fact."
+    }
+  ],
+  "quality": [
+    {
+      "id": "choice",
+      "score": 2,
+      "evidence": "play.md: \"Hun må bære kurven op igen og finde en anden løsning til sin søster.\" | play.md: \"Vibeke får vasket i en tid, der var hans.\" | play.md: \"Så må Vibeke svare, og de skal finde ud af, hvad der skal stå i bogen.\" | play.md: \"Bogen bliver hængende, som den er.\" | The booking decision changes who loads the machine and who carries a full basket upstairs, while speaking or staying silent changes what the performers do with the book."
+    },
+    {
+      "id": "danish",
+      "score": null,
+      "evidence": "pitch.md: \"To voksne mennesker forhandler om en vaskemaskine med stort alvor og små ord.\" | The dialogue gives the neighbours distinct voices, but “med stort alvor” has a gender-agreement error in Danish, where the phrase is “med stor alvor.”"
+    },
+    {
+      "id": "standalone",
+      "score": 1,
+      "evidence": "persona-jonas.md: \"Han kan huske, at han skrev sig på i mandags\" | persona-vibeke.md: \"Hun har aldrig lagt mærke til, at hun tilbyder mest, når hun skylder nogen noget.\" | Jonas has a booking memory to act on, while Vibeke’s performer gets a way to show guilt but must invent what she did because her file omits the deliberate overwrite."
+    },
+    {
+      "id": "consistency",
+      "score": 2,
+      "evidence": "plot.md: \"Én maskine virker, og klokken 21 går strømmen.\" | place.md: \"Den højre maskine kan tage én kurv ad gangen.\" | sourcebook.md: \"A running machine stops and stays locked until 7:00.\" | The files agree on the Thursday slot, the order of the entries, the flat numbers, the working right-hand machine, the overnight power cut, Jonas’s early shift and Vibeke’s expected guest."
+    },
+    {
+      "id": "handover",
+      "score": 1,
+      "evidence": "play.md: \"Jonas vil se, om han kom til at skrive sig på i næste uge. Han løfter ugens blad op mod lampen\" | piece.md: \"En slidt bog med linjeret papir og en uge på hvert blad.\" | The Director knows how to prepare and test the reveal, but the actor’s cue leaves unclear why checking next week makes him examine the current week’s page against the lamp."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "unknown": 1,
+    "total": 6
+  }
+}

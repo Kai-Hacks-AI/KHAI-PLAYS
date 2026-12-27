@@ -1,0 +1,116 @@
+{
+  "schema": "khai-host-isolation@3",
+  "timestamp_utc": "2026-12-27T17:40:59.798Z",
+  "mode": "codex-stage1",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node_version": "v24.20.0"
+  },
+  "script_sha256": "a1a759a210a137e63cc7db2f547d07689d014c7a03055f4df3ad996aa2e8a046",
+  "pass_env_names": [],
+  "room": null,
+  "standin_loopback": false,
+  "managed_settings_files": [],
+  "executed": {
+    "exit_code": 0,
+    "timed_out": false,
+    "out_dir": "C:\\khai-bass-read\\results\\sessions\\K-scoring",
+    "env_keys": [
+      "CODEX_HOME",
+      "COMSPEC",
+      "HOME",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "LOGONSERVER",
+      "NO_COLOR",
+      "PATH",
+      "PATHEXT",
+      "SYSTEMDRIVE",
+      "SYSTEMROOT",
+      "TEMP",
+      "TMP",
+      "TMPDIR",
+      "USERDOMAIN",
+      "USERDOMAIN_ROAMINGPROFILE",
+      "USERNAME",
+      "USERPROFILE",
+      "WINDIR"
+    ],
+    "prompt_bytes": 21783
+  },
+  "checks": [
+    {
+      "id": "agent_prefix_args",
+      "status": "PASS",
+      "detail": "1 non-flag prefix arg(s) allowed"
+    },
+    {
+      "id": "codex_auth_file",
+      "status": "PASS",
+      "detail": "auth-file valid JSON (C:\\khai-bass-read\\codex-login\\auth.json, contents redacted)"
+    },
+    {
+      "id": "seat_home_empty",
+      "status": "PASS",
+      "detail": "0 entries"
+    },
+    {
+      "id": "codex_home_empty",
+      "status": "PASS",
+      "detail": "0 entries"
+    },
+    {
+      "id": "managed_settings_absent:C:\\Program Files\\ClaudeCode",
+      "status": "PASS",
+      "detail": "absent (C:\\Program Files\\ClaudeCode)"
+    },
+    {
+      "id": "work_dir_no_git_ancestor",
+      "status": "PASS",
+      "detail": "no .git ancestor"
+    },
+    {
+      "id": "work_dir_ancestors_clean",
+      "status": "PASS",
+      "detail": "0 settings/instruction files in ancestors"
+    },
+    {
+      "id": "work_dir_no_symlink_escape",
+      "status": "PASS",
+      "detail": "0 symlinks escaping work-dir"
+    },
+    {
+      "id": "work_dir_entries",
+      "status": "PASS",
+      "detail": "0 entries"
+    },
+    {
+      "id": "args_allowlist",
+      "status": "PASS",
+      "detail": "all 13 arg(s) allow-listed for codex-stage1"
+    },
+    {
+      "id": "starter_exit",
+      "status": "PASS",
+      "detail": "exit=0"
+    },
+    {
+      "id": "empty_session_log",
+      "status": "PASS",
+      "detail": "parsed 4 JSONL event(s)"
+    },
+    {
+      "id": "thread_started_present",
+      "status": "PASS",
+      "detail": "thread.started event present"
+    },
+    {
+      "id": "codex_zero_tool_calls",
+      "status": "PASS",
+      "detail": "0 tool-call events"
+    }
+  ],
+  "faults": [],
+  "verdict": "PASS"
+}
