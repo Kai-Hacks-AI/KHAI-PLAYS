@@ -1,0 +1,19 @@
+{
+  "set": "E-EN-tongues",
+  "transcripts": {
+    "P": {
+      "packet": "p-04",
+      "scene": "E-EN",
+      "version": "T1",
+      "timed_out": false,
+      "turn_limit_reached": true
+    },
+    "Q": {
+      "packet": "p-03",
+      "scene": "E-EN",
+      "version": "T2",
+      "timed_out": false,
+      "turn_limit_reached": true
+    }
+  }
+}

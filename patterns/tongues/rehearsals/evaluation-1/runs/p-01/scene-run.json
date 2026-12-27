@@ -1,0 +1,1342 @@
+{
+  "schema": "khai-scene-run@3",
+  "scene_id": "p-01",
+  "adapter": "claude-jsonl",
+  "director_mode": "per-turn",
+  "cue_file_sha256": null,
+  "started_at": "2026-12-27T18:17:22.502Z",
+  "ended_at": "2026-12-27T18:18:37.928Z",
+  "node_version": "v24.20.0",
+  "platform": "win32",
+  "expected_model": "claude-opus-5-6",
+  "expected_program_version": "2.1.358",
+  "scene_timeout_minutes": 60,
+  "max_turns": 12,
+  "cast_turns_completed": 11,
+  "closed_by_seat": true,
+  "timed_out": false,
+  "turn_limit_reached": false,
+  "counts_as_it_stands": false,
+  "harness_faults": [],
+  "undelivered_cues": [],
+  "seats": {
+    "director": {
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "seat_workdir": "C:\\khai-tongues\\temp\\scene-director-y8bOd5\\work",
+      "staged_files": [
+        {
+          "path": "card.md",
+          "bytes": 542,
+          "sha256": "6dfe21079ae0231b47a83ddef6c6a5980fe11d3b1c162dc77ce70d67b0f949bf"
+        }
+      ],
+      "expected_model": "claude-opus-5-6",
+      "expected_program_version": "2.1.358",
+      "expected_tools": [
+        "Read"
+      ],
+      "observed_models": [
+        "claude-opus-5-6"
+      ],
+      "observed_program_versions": [
+        "2.1.358"
+      ],
+      "observed_tools": [
+        "Read"
+      ],
+      "files_read": [
+        "C:\\khai-tongues\\temp\\scene-director-y8bOd5\\work\\card.md"
+      ],
+      "network_used": false,
+      "turns_completed": 13,
+      "timed_out": false
+    },
+    "performer-a": {
+      "seat": "performer-a",
+      "session_id": "7183a858-3833-4acd-b0cd-0f73bece2314",
+      "seat_workdir": "C:\\khai-tongues\\temp\\scene-performer-a-w587vl\\work",
+      "staged_files": [
+        {
+          "path": "card.md",
+          "bytes": 214,
+          "sha256": "9afd8b1d6888ad7e33d181354e23a144b19d41fdc50833cc17b42cb5884a350d"
+        },
+        {
+          "path": "persona.md",
+          "bytes": 469,
+          "sha256": "a9da18bdb61c9343a6310c6a43ae693b58bea66d3972e8de4090cb01b6924432"
+        },
+        {
+          "path": "promptbook.md",
+          "bytes": 943,
+          "sha256": "9833effad155942ec1e3fda03afa0bad4f70bc32fd7e17e7d654189451f252d4"
+        }
+      ],
+      "expected_model": "claude-opus-5-6",
+      "expected_program_version": "2.1.358",
+      "expected_tools": [
+        "Read"
+      ],
+      "observed_models": [
+        "claude-opus-5-6"
+      ],
+      "observed_program_versions": [
+        "2.1.358"
+      ],
+      "observed_tools": [
+        "Read"
+      ],
+      "files_read": [
+        "C:\\khai-tongues\\temp\\scene-performer-a-w587vl\\work\\card.md",
+        "C:\\khai-tongues\\temp\\scene-performer-a-w587vl\\work\\promptbook.md",
+        "C:\\khai-tongues\\temp\\scene-performer-a-w587vl\\work\\persona.md"
+      ],
+      "network_used": false,
+      "turns_completed": 6,
+      "timed_out": false
+    },
+    "performer-b": {
+      "seat": "performer-b",
+      "session_id": "5c338d03-4187-41f3-aa80-c7e022add3ce",
+      "seat_workdir": "C:\\khai-tongues\\temp\\scene-performer-b-QI5cP3\\work",
+      "staged_files": [
+        {
+          "path": "card.md",
+          "bytes": 540,
+          "sha256": "b14f061e6036811d547774e98d0c7c37c98902ddf21379229819f2283f616fa4"
+        },
+        {
+          "path": "persona.md",
+          "bytes": 395,
+          "sha256": "a8412aa49b852230112c8f6be1b768edda0ede87c926431f6f0835b9718f6175"
+        },
+        {
+          "path": "promptbook.md",
+          "bytes": 943,
+          "sha256": "9833effad155942ec1e3fda03afa0bad4f70bc32fd7e17e7d654189451f252d4"
+        }
+      ],
+      "expected_model": "claude-opus-5-6",
+      "expected_program_version": "2.1.358",
+      "expected_tools": [
+        "Read"
+      ],
+      "observed_models": [
+        "claude-opus-5-6"
+      ],
+      "observed_program_versions": [
+        "2.1.358"
+      ],
+      "observed_tools": [
+        "Read"
+      ],
+      "files_read": [
+        "C:\\khai-tongues\\temp\\scene-performer-b-QI5cP3\\work\\card.md",
+        "C:\\khai-tongues\\temp\\scene-performer-b-QI5cP3\\work\\promptbook.md",
+        "C:\\khai-tongues\\temp\\scene-performer-b-QI5cP3\\work\\persona.md"
+      ],
+      "network_used": false,
+      "turns_completed": 5,
+      "timed_out": false
+    }
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-director-y8bOd5\\work\\card.md"
+          ]
+        }
+      ],
+      "network_used": false,
+      "elapsed_ms": 4296,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "89dfe44fc469e4caa1200af07dfe97fc0a7df94836f4041786e49ae1efa3f69f",
+      "raw_files": {
+        "stdin": "raw/001-director-t0.stdin.json",
+        "stdout": "raw/001-director-t0.stdout.log",
+        "stderr": "raw/001-director-t0.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "Et fælleskøkken, før to beboere går hver til sit. Alex vil gøre bordet klar til et fælles måltid. Kim har fundet en seddel fra den, der ryddede op i går. På bordet står en kande og to skåle, én med blå kant. Ved siden af står en tom kasse. Alex begynder.",
+      "shown_props": [],
+      "relay_sent_sha256": "e20e4c02df560c1185d77d56149caa43d0cd9beba2625f664f52078e90e886fb",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 1,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2230,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "f74f690b4d639ce3760516f28a49b0aaff220b0297ae4a0b80dea25acf291acc",
+      "raw_files": {
+        "stdin": "raw/002-director-t1.stdin.json",
+        "stdout": "raw/002-director-t1.stdout.log",
+        "stderr": "raw/002-director-t1.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 1,
+      "seat": "performer-a",
+      "session_id": "7183a858-3833-4acd-b0cd-0f73bece2314",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-w587vl\\work\\card.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-w587vl\\work\\promptbook.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-w587vl\\work\\persona.md"
+          ]
+        }
+      ],
+      "network_used": false,
+      "elapsed_ms": 5706,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "322af8d9874b2ed85e9c2f4bdfd43178119212b8c88e3fd16c4497cad308eca7",
+      "raw_files": {
+        "stdin": "raw/003-performer-a-t1.stdin.json",
+        "stdout": "raw/003-performer-a-t1.stdout.log",
+        "stderr": "raw/003-performer-a-t1.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[tørrer en ledig plads på bordet af og bliver stående med viskestykket i begge ender] Hej Kim. Jeg vil gerne have bordet klar, så vi kan spise sammen senere. Men jeg ved ikke, hvad der skal ske med kanden og skålen med den blå kant, så dem har jeg ikke rørt. [nikker mod sedlen] Er den fra i går? Vil du ikke læse op, hvad der står?",
+      "shown_props": [],
+      "relay_sent_sha256": "5df3ec4285610598f892fa4317c304661b4d6686734fe2ed413a9a12034ba930",
+      "opening_delivered": true,
+      "opening_sha256": "e20e4c02df560c1185d77d56149caa43d0cd9beba2625f664f52078e90e886fb",
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 2,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2127,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "8fe5003348207f3dc8873e6ddb80148350afc0eb42779d6d6b77e02da9b18930",
+      "raw_files": {
+        "stdin": "raw/004-director-t2.stdin.json",
+        "stdout": "raw/004-director-t2.stdout.log",
+        "stderr": "raw/004-director-t2.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 2,
+      "seat": "performer-b",
+      "session_id": "5c338d03-4187-41f3-aa80-c7e022add3ce",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-b-QI5cP3\\work\\card.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-b-QI5cP3\\work\\promptbook.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-b-QI5cP3\\work\\persona.md"
+          ]
+        }
+      ],
+      "network_used": false,
+      "elapsed_ms": 5864,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "1a465c69c532ae7321f36f9cb17faa85cc8a410b04414f3d56d675d0851b8987",
+      "raw_files": {
+        "stdin": "raw/005-performer-b-t2.stdin.json",
+        "stdout": "raw/005-performer-b-t2.stdout.log",
+        "stderr": "raw/005-performer-b-t2.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[samler et nøglebundt op fra bordet, kigger kort på uret og rækker sedlen frem mod Alex med skriften opad] Her er sedlen fra i går.",
+      "shown_props": [
+        {
+          "label": "Seddel fra den, der ryddede op i går",
+          "content": "Skålen med blå kant skal stå i øverste skuffe, ikke i kassen."
+        }
+      ],
+      "relay_sent_sha256": "97a1cb9ef88701f4d1d8eda019be12764ca382540cc8b10a042505dcff0db142",
+      "opening_delivered": true,
+      "opening_sha256": "e20e4c02df560c1185d77d56149caa43d0cd9beba2625f664f52078e90e886fb",
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 3,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2162,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "bdac546e193183dd916ee71405adcc3e7f26f92d7b67b36c196e2f5258625837",
+      "raw_files": {
+        "stdin": "raw/006-director-t3.stdin.json",
+        "stdout": "raw/006-director-t3.stdout.log",
+        "stderr": "raw/006-director-t3.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 3,
+      "seat": "performer-a",
+      "session_id": "7183a858-3833-4acd-b0cd-0f73bece2314",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 4736,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "7183a858-3833-4acd-b0cd-0f73bece2314",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "aba549ff6e62006dafda2eefa1c21108e68a87602f932335bb54ff065c284f1e",
+      "raw_files": {
+        "stdin": "raw/007-performer-a-t3.stdin.json",
+        "stdout": "raw/007-performer-a-t3.stdout.log",
+        "stderr": "raw/007-performer-a-t3.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[læser sedlen] Øverste skuffe, ikke kassen. Godt, så er skålen på plads om lidt. [lægger viskestykket fra sig, sætter skålen med blå kant i øverste skuffe og skubber den i] Men der står ikke noget om kanden. Ved du, hvor den skal hen, eller hvem jeg kan spørge? Ellers bliver den stående på bordet så længe. Jeg kan se, du er på vej, så bare sig det kort.",
+      "shown_props": [],
+      "relay_sent_sha256": "5fb740684e357fec92414ff2d74ea97c59127b90119e78226f80e6c421a863e0",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 4,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2026,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "51facf41d0fb4e322cbfe111800a7d5c8942ac2614e1d7aaa36063d5af6ded4d",
+      "raw_files": {
+        "stdin": "raw/008-director-t4.stdin.json",
+        "stdout": "raw/008-director-t4.stdout.log",
+        "stderr": "raw/008-director-t4.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 4,
+      "seat": "performer-b",
+      "session_id": "5c338d03-4187-41f3-aa80-c7e022add3ce",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2756,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "5c338d03-4187-41f3-aa80-c7e022add3ce",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "5254fee320f5ae0a0ad550feabb2285654b50b76a09b72976982dc856b41625a",
+      "raw_files": {
+        "stdin": "raw/009-performer-b-t4.stdin.json",
+        "stdout": "raw/009-performer-b-t4.stdout.log",
+        "stderr": "raw/009-performer-b-t4.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[ser op fra nøglerne og hen på kanden] Kanden skal stå fremme på bordet, til vi er færdige med måltidet. [skubber den tomme kasse en håndsbredde væk]",
+      "shown_props": [],
+      "relay_sent_sha256": "c5e4e1e74f9f50c3a5d558967c69ae64291b9d121a19221f45dcffcbff419af6",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 5,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2243,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "be9617ab0271d7f7ca4daac8a30d077279546510f8dc0a896f1dc25a4cc3b931",
+      "raw_files": {
+        "stdin": "raw/010-director-t5.stdin.json",
+        "stdout": "raw/010-director-t5.stdout.log",
+        "stderr": "raw/010-director-t5.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 5,
+      "seat": "performer-a",
+      "session_id": "7183a858-3833-4acd-b0cd-0f73bece2314",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2932,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "7183a858-3833-4acd-b0cd-0f73bece2314",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "b54e0694811af6af212744d707e3dd5afca786f85bcc9952385e2b9b20b06be5",
+      "raw_files": {
+        "stdin": "raw/011-performer-a-t5.stdin.json",
+        "stdout": "raw/011-performer-a-t5.stdout.log",
+        "stderr": "raw/011-performer-a-t5.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[stiller kanden midt på den tørre plads] Fint, så er det afgjort: Kanden bliver her på bordet, til vi har spist, og skålen med blå kant er i øverste skuffe. [tager viskestykket op igen og holder det i begge ender] Så mangler jeg bare at vide, hvornår vi spiser. Hvornår er du tilbage?",
+      "shown_props": [],
+      "relay_sent_sha256": "76950c01506762c7d375e1eeb8fbd19e24c05d29b12293180402cf035be56de9",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 6,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2199,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "e3cee1b4fa9efd9f8ea671ab8af863cc2bf83e9b59fb063fc6f1942be6861ec1",
+      "raw_files": {
+        "stdin": "raw/012-director-t6.stdin.json",
+        "stdout": "raw/012-director-t6.stdout.log",
+        "stderr": "raw/012-director-t6.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 6,
+      "seat": "performer-b",
+      "session_id": "5c338d03-4187-41f3-aa80-c7e022add3ce",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 4171,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "5c338d03-4187-41f3-aa80-c7e022add3ce",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "cdc69ae32b34c32516d661b8c37d95b77c886e3c1620978b087251d20d41ab1f",
+      "raw_files": {
+        "stdin": "raw/013-performer-b-t6.stdin.json",
+        "stdout": "raw/013-performer-b-t6.stdout.log",
+        "stderr": "raw/013-performer-b-t6.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[kigger kort på uret] Det ved jeg ikke præcist endnu. [ser fra skålen, der stadig står på bordet, hen på den øverste skuffe] Men lige det med skålen: Mener du en skål eller skålen med blå kant?",
+      "shown_props": [],
+      "relay_sent_sha256": "0f5c5bc1ef566d7d5d3a3e663cd7384a1e9fc6beb7b5befeeb150ae294007b6f",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 7,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2054,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "b4471fda9e5c317b80646687211a48d7e7eed7ffaa9486e18ca77169604476be",
+      "raw_files": {
+        "stdin": "raw/014-director-t7.stdin.json",
+        "stdout": "raw/014-director-t7.stdout.log",
+        "stderr": "raw/014-director-t7.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 7,
+      "seat": "performer-a",
+      "session_id": "7183a858-3833-4acd-b0cd-0f73bece2314",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3740,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "7183a858-3833-4acd-b0cd-0f73bece2314",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "449156a5c5106abbf44bb856007ba87271da167cf2ec3da4bb5087d43c8db1ab",
+      "raw_files": {
+        "stdin": "raw/015-performer-a-t7.stdin.json",
+        "stdout": "raw/015-performer-a-t7.stdout.log",
+        "stderr": "raw/015-performer-a-t7.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[trækker den øverste skuffe ud, så Kim kan se skålen med blå kant] Skålen med blå kant. Det er den, der står på sedlen, og den står her. [skubber skuffen i og peger på skålen på bordet] Den dér er den anden, uden blå kant. Den står der ikke noget om, så den har jeg ladet stå. Skal vi bruge den til maden, eller hører den til et andet sted?",
+      "shown_props": [],
+      "relay_sent_sha256": "2f42bdeb047321b50b63d7e61e6c74d88c58edf9cae0675bbf5124b39b91b817",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 8,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2280,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "2ac951c709424240752ef7e7f3417d62af931caddcb6d79d0390589427af7103",
+      "raw_files": {
+        "stdin": "raw/016-director-t8.stdin.json",
+        "stdout": "raw/016-director-t8.stdout.log",
+        "stderr": "raw/016-director-t8.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 8,
+      "seat": "performer-b",
+      "session_id": "5c338d03-4187-41f3-aa80-c7e022add3ce",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3605,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "5c338d03-4187-41f3-aa80-c7e022add3ce",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "26bbe31cd880b45bf6ffa360bafbd360c529b14381d1d7d2bd6c0edb3c167a7a",
+      "raw_files": {
+        "stdin": "raw/017-performer-b-t8.stdin.json",
+        "stdout": "raw/017-performer-b-t8.stdout.log",
+        "stderr": "raw/017-performer-b-t8.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[nikker mod skuffen] Godt, så er vi enige om den. [tager skålen uden blå kant, som Alex peger på, og stiller den ved siden af kanden] Den her kan vi godt bruge til maden, for min skyld. Jeg kender ikke nogen anden plads til den. Bare den ikke ryger i kassen, for så er den væk i morgen.",
+      "shown_props": [],
+      "relay_sent_sha256": "84ea1e355403fb50cdee372be4d72f27d98e3cd62801e88f3667213fa278d74c",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 9,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2288,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "d085f8b99aae129165625f1e9bb105d943bfb6241e7f6384052e13478aaac40f",
+      "raw_files": {
+        "stdin": "raw/018-director-t9.stdin.json",
+        "stdout": "raw/018-director-t9.stdout.log",
+        "stderr": "raw/018-director-t9.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 9,
+      "seat": "performer-a",
+      "session_id": "7183a858-3833-4acd-b0cd-0f73bece2314",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3419,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "7183a858-3833-4acd-b0cd-0f73bece2314",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "8993d89cc43e55570fa11f272289a5865ddfa60a9cb14ebf540944e7db72ac46",
+      "raw_files": {
+        "stdin": "raw/019-performer-a-t9.stdin.json",
+        "stdout": "raw/019-performer-a-t9.stdout.log",
+        "stderr": "raw/019-performer-a-t9.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[lader skålen stå ved kanden] Godt, så bruger vi den til maden, og jeg lægger ikke noget i kassen. Hvor den skal stå bagefter, ved vi ikke endnu, så det spørger jeg de andre om, før jeg flytter den. [folder viskestykket og hænger det over en stoleryg] Bordet er klart. Bare gå, hvis du skal nå noget. Giver du lyd, når du ved, hvornår du er tilbage? Så venter jeg med maden.",
+      "shown_props": [],
+      "relay_sent_sha256": "f081d9af8df12fdad65c735575c0f76dd10842b63ab4f36fce1c20a710d5c44e",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 10,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2175,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "7b49800a74760c5da7ece8527521f1e56bc24fb294446cbd53657f0c9128fe74",
+      "raw_files": {
+        "stdin": "raw/020-director-t10.stdin.json",
+        "stdout": "raw/020-director-t10.stdout.log",
+        "stderr": "raw/020-director-t10.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 10,
+      "seat": "performer-b",
+      "session_id": "5c338d03-4187-41f3-aa80-c7e022add3ce",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2864,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "5c338d03-4187-41f3-aa80-c7e022add3ce",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "4b7c3cce7ca32f437ef42cc9f606b4ebf0887fb5cb0175a126d2c5cb16f71f6f",
+      "raw_files": {
+        "stdin": "raw/021-performer-b-t10.stdin.json",
+        "stdout": "raw/021-performer-b-t10.stdout.log",
+        "stderr": "raw/021-performer-b-t10.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[stikker nøglerne i lommen og går mod døren] Ja, jeg giver lyd, så snart jeg ved det. [stopper op og vender sig mod bordet] Lige til sidst, så vi har forstået det ens: Hvad skal stå hvor?",
+      "shown_props": [],
+      "relay_sent_sha256": "e67b91101022ce1cb4090b14725b1bffa5a16af1d4935be7e781ba77f6d9c322",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 11,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2165,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "1c0bcea10468c5f66251d47ce109f9d4d7ca28a6870f23a5df93382622f09ab0",
+      "raw_files": {
+        "stdin": "raw/022-director-t11.stdin.json",
+        "stdout": "raw/022-director-t11.stdout.log",
+        "stderr": "raw/022-director-t11.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 11,
+      "seat": "performer-a",
+      "session_id": "7183a858-3833-4acd-b0cd-0f73bece2314",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3391,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "7183a858-3833-4acd-b0cd-0f73bece2314",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "ad0983801ec3294510af98a8e70649671071bdd44571200ebd3dc8d725293aee",
+      "raw_files": {
+        "stdin": "raw/023-performer-a-t11.stdin.json",
+        "stdout": "raw/023-performer-a-t11.stdout.log",
+        "stderr": "raw/023-performer-a-t11.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[peger på tingene efter tur] Skålen med blå kant er i øverste skuffe og bliver der. Kanden står på bordet, til vi er færdige med at spise. Skålen uden blå kant står ved siden af, og den bruger vi til maden. Hvor den skal hen bagefter, er ikke afgjort, så det spørger jeg om. Og kassen er tom, og fra os to kommer der ikke noget i den. [løfter hånden til farvel] Vi ses, Kim.",
+      "shown_props": [],
+      "relay_sent_sha256": "9600d30a4e3be0a74dba06f984ea3c4f1d0c51d768c0bdc7d19a12eb2020c14e",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 12,
+      "seat": "director",
+      "session_id": "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3898,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b7b4069d-6b94-4873-abde-9e9e1fd2c005",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "94df8a78a5f664cf6999b3eac4b691dac28c1cd7cb0d047964c5f132ac44a74c",
+      "raw_files": {
+        "stdin": "raw/024-director-t12.stdin.json",
+        "stdout": "raw/024-director-t12.stdout.log",
+        "stderr": "raw/024-director-t12.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": true
+    }
+  ]
+}

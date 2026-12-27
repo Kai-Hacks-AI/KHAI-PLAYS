@@ -1,0 +1,19 @@
+{
+  "set": "E-DE-tongues",
+  "transcripts": {
+    "P": {
+      "packet": "p-12",
+      "scene": "E-DE",
+      "version": "T2",
+      "timed_out": false,
+      "turn_limit_reached": false
+    },
+    "Q": {
+      "packet": "p-14",
+      "scene": "E-DE",
+      "version": "T1",
+      "timed_out": false,
+      "turn_limit_reached": true
+    }
+  }
+}

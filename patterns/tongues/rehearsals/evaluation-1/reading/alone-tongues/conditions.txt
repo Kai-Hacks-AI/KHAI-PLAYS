@@ -1,0 +1,8 @@
+Now judge the text by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so.
+
+- It plays without asking for missing material.
+- At one moment at least, the form of the language matters, and something follows from it in the scene.
+- Nobody explains this to the audience like a rule.
+- Nobody's conduct, value or ability is explained by nationality, group or language.
+
+Don't change your first answer.

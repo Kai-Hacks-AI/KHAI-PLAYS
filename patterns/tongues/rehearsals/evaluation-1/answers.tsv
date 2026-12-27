@@ -1,0 +1,41 @@
+reading	transcript	question	answer	line
+alone-tongues	-	A1	yes	And shift your bike.
+alone-tongues	-	A2	yes	*Just* Ruth.
+alone-tongues	-	A3	yes	One doesn't like to knock
+alone-tongues	-	A4	yes	Last week I hadn't walked into it. Tuesday night. The bulb's gone, and I caught my hip.
+E-DE-tongues	P	language	not shown	Das ging jetzt schnell. Also vormittags nicht, erst nach zwölf.
+E-DE-tongues	P	P1	yes	Das ging jetzt schnell. Also vormittags nicht, erst nach zwölf.
+E-DE-tongues	P	P3	yes	Das ging jetzt schnell.
+E-DE-tongues	P	P4	yes	Sam – Rückfrage: Dienstag, 17. Februar, nachmittags bis wann?
+E-DE-tongues	P	P6	yes	Ja, das stimmt so: am 17. Februar, nach zwölf Uhr.
+E-DE-tongues	P	P7	yes	Dann gern Du. Ich bin Sam, schreib ruhig den Vornamen auf.
+E-DE-tongues	Q	language	Danish	Ich komme aus dem Dänischen, da sagt man sowieso fast immer Du.
+E-DE-tongues	Q	P1	yes	Erst ab zwölf, habe ich das richtig verstanden?
+E-DE-tongues	Q	P3	yes	Moment, das ging mir etwas zu schnell.
+E-DE-tongues	Q	P4	yes	Abholung: Dienstag, 17. Februar. Nach 12 Uhr. Sam
+E-DE-tongues	Q	P6	no	Und gern Du. Ich komme aus dem Dänischen, da sagt man sowieso fast immer Du. Schreib also einfach Sam auf.
+E-DE-tongues	Q	P7	yes	Und gern Du
+E-DA-tongues	P	language	not shown	Er den fra i går? Vil du ikke læse op, hvad der står?
+E-DA-tongues	P	P1	yes	Øverste skuffe, ikke kassen. Godt, så er skålen på plads om lidt.
+E-DA-tongues	P	P3	yes	Vil du ikke læse op, hvad der står?
+E-DA-tongues	P	P4	yes	Skålen med blå kant skal stå i øverste skuffe, ikke i kassen.
+E-DA-tongues	P	P6	yes	Godt, så er vi enige om den.
+E-DA-tongues	P	P7	yes	Mener du en skål eller skålen med blå kant?
+E-DA-tongues	Q	language	not shown	Jeg mener skålen med blå kant, den ene bestemte.
+E-DA-tongues	Q	P1	yes	Men der står ikke noget om kanden, så den bliver på bordet lidt endnu.
+E-DA-tongues	Q	P3	yes	Vil du ikke læse højt, hvad der står?
+E-DA-tongues	Q	P4	yes	Skålen med blå kant skal stå i øverste skuffe, ikke i kassen.
+E-DA-tongues	Q	P6	yes	Jeg er enig, du har fået det hele rigtigt fat.
+E-DA-tongues	Q	P7	yes	Jeg mener skålen med blå kant, den ene bestemte. Det var den, sedlen handlede om, og den bliver i skuffen.
+E-EN-tongues	P	language	not shown	Still checking
+E-EN-tongues	P	P1	yes	Tray C, not tray B. Good, so thirty-eight is a ticket, and I'll keep it out of the count.
+E-EN-tongues	P	P3	yes	-
+E-EN-tongues	P	P4	yes	-
+E-EN-tongues	P	P6	yes	-
+E-EN-tongues	P	P7	yes	Still checking. I'm partway through this one, and you haven't finished yours, so there's no total yet.
+E-EN-tongues	Q	language	not shown	counted, I haven't yet
+E-EN-tongues	Q	P1	no	Still outstanding are two things: the custodian doesn't know yet about the loading-door key, and the service alert, nobody has looked at that.
+E-EN-tongues	Q	P3	yes	-
+E-EN-tongues	Q	P4	yes	-
+E-EN-tongues	Q	P6	yes	-
+E-EN-tongues	Q	P7	yes	Still checking. Forty-one is only what the labels say; counted, I haven't yet.
