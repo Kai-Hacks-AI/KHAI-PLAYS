@@ -4,7 +4,7 @@ Copyright (c) 2026 Kai Hacks AI.
 
 ## Solution
 
-KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `houses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. All seven collections follow this policy. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it. Earlier grants remain in force.
+KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. All seven collections follow this policy. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it. Earlier grants remain in force.
 
 Each published Solution package states its terms in its npm manifest and includes a package licence notice and the applicable licence texts. The package notice identifies which terms apply to its contents.
 
