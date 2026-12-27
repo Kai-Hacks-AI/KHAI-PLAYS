@@ -5,7 +5,7 @@ unit: plays/andersen-play
 commission: plays-andersen-play
 requirements:
   O1: "own question, one sentence, one quoted line"
-  O2: "a decision the tale does not have, two playable outcomes with different ends"
+  O2: "a decision the tale does not have, both answers playable, each at a cost, no list of endings"
   O3: the end does not follow from the tale's events alone
   O4: understandable without the tale
   O5: each main role has a want and an obstacle in its own file
@@ -46,12 +46,12 @@ The commands and the requirements stand in the front matter. The Casting records
 
 **The wording.** The comparison with the tale finds no run of nine words. Every run it lists is a marked quotation that was accepted by hand.
 
-**A loan.** If the Play borrows a Persona from a House, the index also covers that House, and the file is the same as at the revision that the Play names.
+**A loan.** If the Play borrows a Persona from a Playhouse, the index also covers that Playhouse, and the file is the same as at the revision that the Play names.
 
 **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
 
 **Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 
-**A further reading question.** It asks and does not gate. Quote the want, the obstacle, the decision taken and what each playable end costs, and say whether the tale would still run if the decision were taken out. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
+**A further reading question.** It asks and does not gate. Quote the want, the obstacle, the decision taken and what each answer costs, and say whether the tale would still run if the decision were taken out. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
 
 This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.

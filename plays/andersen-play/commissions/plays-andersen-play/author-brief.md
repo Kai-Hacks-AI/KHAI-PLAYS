@@ -19,6 +19,7 @@ play_front_matter:
   language: da
   voice: <one line on how this file is written>
   source: "plays/andersen-play/sourcebook.md#origin"
+  owner: plays/andersen-play/play.md
   uses:
     required:
       - patterns/andersen/play.md
@@ -109,11 +110,11 @@ You work in a session of your own, on this one Play. You have this brief, three 
 
 The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. You can say it in one sentence, and one line in the Play carries it.
 
-Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
+Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and the Play marks neither as the right one. Name the forces that meet and the costs of their choices, and say what brings the Play to a stop. Do not list the endings. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
 
 Let the question of your own Play determine what the company cannot have both ways. Give the decision a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
 
-Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it a Andersen Play.
+Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it an Andersen Play.
 
 Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
 
@@ -133,7 +134,7 @@ Choose how time works in the Play; account for that choice in Encoding. If you p
 
 The front matter lists the files. The Play itself is the way in, and it names the Pattern and its own objects as its material. Write as many places, pieces, plots and roles as the Play needs and no more. It names no other Play and doesn't point to a rehearsal.
 
-You will hardly need a Persona from a House. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
+You will hardly need a Persona from a Playhouse. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
 
 ## How the files are written
 

@@ -49,7 +49,7 @@ The brief keeps street lighting in the background because Andersen published *De
 
 ## After the writing
 
-Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The other sections keep the locators they have, because they share no source with another work. If an opened Pattern or House already declares the same publication, copy its title, year and authors exactly.
+Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The other sections keep the locators they have, because they share no source with another work. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
 
 Compare the finished Play with the tale by the script named in the front matter, at nine words. Type the tale off cleanly and keep it outside the repository, with a note of the edition, the first and last words and its hash. The script lists marked quotations too. Accept those by hand. Compare the two finished literary Plays with each other in the same way, on your side only.
 
@@ -57,6 +57,6 @@ Compare the finished Play with the tale by the script named in the front matter,
 
 A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. When both literary Plays are finished and their names and titles are removed, a reader should tell which manner belongs to which, with at least two quoted lines each. The two Plays must ask different questions and turn on different decisions, and neither may link to the other.
 
-No reader is established for finding errors in Danish. The Owner's permission for a second Danish reading covers the Andersen House only, not this Play, so reading it needs a permission of its own. The quoted lines count, not the verdict. The Owner decides.
+No reader is established for finding errors in Danish. The Owner's permission for a second Danish reading covers the Andersen Playhouse only, not this Play, so reading it needs a permission of its own. The quoted lines count, not the verdict. The Owner decides.
 
 These readings are not part of the first authorization. They need one of their own when the files exist.
