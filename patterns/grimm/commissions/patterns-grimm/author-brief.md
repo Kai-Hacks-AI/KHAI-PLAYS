@@ -184,7 +184,7 @@ These tales, with every translation, retelling and variant, give no example, no 
 - *Prindsessen paa Ærten*, printed in 1835
 - *Snedronningen* and *Svinedrengen*
 
-The Sourcebook may compare the first two in its chapter Origin, to show where they come from. It never uses them as evidence for a way of telling. The other two don't appear at all.
+The Sourcebook may compare the first two in its chapter Origin, to show where they come from. This comparison records their origins only; neither tale informs the artistic choices of the ways of telling. The other two don't appear at all.
 
 The chapter Origin names more tales, because each of them shows a way of telling. Their people, their things, their verses and their sentences don't enter the four files either.
 
@@ -200,7 +200,7 @@ These are texts for the theatre, and a company of actors should want to play the
 - **The Process** moves as the telling moves. A sentence may step over a threshold, or come back changed. Deeds carry it forward. No number of returns is required.
 - **The Position** speaks with the teller's voice: somebody who has received stories, chosen among them, worked on them and now passes them on. It is not the voice of Jacob or Wilhelm.
 - **The Pitch** sounds like what it offers: spare, sober, quick on its feet, and quiet where there is danger. Somebody who reads it aloud should already have the tone.
-- **The Sourcebook** may think aloud like a workshop journal. What is attested and what stays open remains exactly as it is.
+- **The Sourcebook** may think aloud like a workshop journal. It accounts for artistic choices without changing the status of the witnesses or treating what stays open as a limit on invention.
 
 The voices don't have to match each other. No ornament, no verse and no first person is asked for. Choose the form that the thing itself suggests.
 
@@ -230,9 +230,9 @@ It has the chapters Line of Work, Origin, Restrictions and Encoding, and it is w
 
 Take its front matter and the chapter Origin from this brief. You may join sentences so that they read well. Don't change what was read, how thoroughly it was read, or what stays open.
 
-You write the other three chapters. Line of Work says what question the Pattern answers. Restrictions says how far the evidence carries. Encoding says how each way of telling came from the sources into its file, and what was invented on the way.
+You write the other three chapters. Line of Work says what question the Pattern answers. Restrictions records the chosen artistic boundaries and the grounding of any claim. Encoding says how each way of telling took its own form, how the witnesses informed it and what was invented on the way.
 
-If you declare a claim in the front matter, give it a heading of its own under Restrictions. Say in a sentence whether it is attested, disputed or a guess, and where it ends.
+If you declare a claim in the front matter, give it a heading of its own under Restrictions. Say in a sentence whether it is attested, disputed or a guess, and where its grounding ends. That goes for claims about the sources, about how the tales are told and about what scholars have found. An artistic choice is no such claim, so record it as a choice.
 
 ## What you hand in
 
