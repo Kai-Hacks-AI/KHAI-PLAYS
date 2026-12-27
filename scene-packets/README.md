@@ -24,3 +24,7 @@ bash rehearse.sh packets <folder with scene-driver.mjs> /tmp/new/runs
 `rehearse.sh` runs the scene driver on every packet with a stand-in program, `seat-only-agent.mjs`. No model is called. The stand-in knows only `seat.txt`: it takes the form of its answers from there and must reach every file of its seat by the links. It also checks that each seat got exactly the files of its packet.
 
 The three Pattern-alone runs and the three retrieval runs are single sessions and have no packet here. This folder replaces `cultures-packets/runs/` as soon as Scene Shop has confirmed the new wording.
+
+`seat.txt` in this folder now has the sentence about `voice`, as in the frozen Tongues packets. The older copies in `packets/` were built before it and are drafts only.
+
+The 34 packets with Language files are rebuilt with `--patterns` once #476 is merged. From the revision `daecfd7` of that pull request, with Tongues from `b062f33`, the list over their 405 files is `13a8d7215c5b9045c92f652a60dbf78ee8e0788f6150cabf234766a93eef444e`.
