@@ -982,6 +982,19 @@ test('512: a House or a Play owns itself, and every file of it can be borrowed w
   const changed = writeCommit(base, { [place]: room(place, 'Two lamps.') }, 'change the Place');
   assert.deepEqual(codes(buildCli(base.repo, changed).index), [[], ['lender-target-changed']]);
 
+  // The records of the House follow the same rule: a link borrows nothing, and what the front matter names needs its revision.
+  for (const name of ['sourcebook', 'repertoire']) {
+    const record = `houses/grimm/${name}.md`;
+    const reader = 'plays/reader/play.md';
+    const held = writeCommit(base, { [record]: name === 'sourcebook' ? lore({ language: 'en' }) : '# Repertoire\n' }, name);
+    const read = (files: string[], lenders: string, body = '') => codes(buildCli(base.repo, writeCommit(base, { [reader]: borrower(reader, files, lenders, body) }, `read ${name}`)).index);
+    assert.deepEqual(read([], '', `[The record](../../${record}) says more.\n`), [[], ['lender-target-changed']]);
+    assert.deepEqual(read([record], ''), [['missing-lender-revision'], ['lender-target-changed']]);
+    assert.deepEqual(read([record], `grimm-house: "${held}"`), [[], ['lender-target-changed']]);
+    base.git('rm', '-q', reader);
+    base.git('commit', '-qm', 'without the reader');
+  }
+
   // Another Play borrows the first one. Its House is not borrowed with it, and a plain link borrows nothing.
   const after = 'plays/after/play.md';
   const next = (front: string, prose = 'It follows a visit.') => `---\ntitle: After\ntype: play\ndescription: The next day.\nlanguage: en\n${front}---\n\n## Estate\n\n${prose}\n`;

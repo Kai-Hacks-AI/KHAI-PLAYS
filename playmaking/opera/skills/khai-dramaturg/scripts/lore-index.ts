@@ -213,8 +213,8 @@ function targetAddress(doc: Document, value: string, relative: boolean): string 
   return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
 }
 
-// Every file of a House or a Play can be borrowed, its own page included. The records beside it are not dramatic files.
-const lentFile = /^(houses|plays)\/([^/]+)\/(?!(?:repertoire|sourcebook)\.md$).+\.md$/;
+// Every file of a House or a Play can be borrowed, its own page included. What makes a loan is the front matter that names it, not the name of the file.
+const lentFile = /^(houses|plays)\/([^/]+)\/.+\.md$/;
 function lender(path: string) {
   const [, area, slug] = lentFile.exec(path) ?? [];
   if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'houses' ? 'house' : 'play'}`] };
