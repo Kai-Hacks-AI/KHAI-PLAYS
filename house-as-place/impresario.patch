@@ -1,5 +1,5 @@
 diff --git a/playmaking/opera/skills/khai-impresario/SKILL.md b/playmaking/opera/skills/khai-impresario/SKILL.md
-index 8830067..d65c68d 100644
+index 8830067..f125637 100644
 --- a/playmaking/opera/skills/khai-impresario/SKILL.md
 +++ b/playmaking/opera/skills/khai-impresario/SKILL.md
 @@ -10,9 +10,11 @@ Work with the Human to establish and govern a House. Maintain its identity, Comp
@@ -12,12 +12,12 @@ index 8830067..d65c68d 100644
 -Of a Persona, the House owns only the file it authored, and it approves every change to that file. It does not own the historical person, the public sources, or a way of telling. A loan grants a borrower a read-only link pointing directly to the Persona’s own file, never to the House declaration, pinned to one full Git commit revision that the borrowing work records according to the shared Sourcebook convention. State attribution and the applicable interval for every loan. Loans never transfer ownership, and an independent Play that borrows a House Persona is not governed by the House. Staging, adaptation, translation, and any future Publication each require separate authorization.
 +Declare the House’s [Repertoire](references/repertoire.md) in its home or link it directly from there. When the home is a Place, declare it in `repertoire.md` beside the home. Agree with the Human which Plays, House-owned material, and external collections are available. The Repertoire names the owner and canonical language for every Persona, links existing Plays and material to their sources, and preserves their ownership and provenance.
 +
-+Of a Persona, the House owns only the file it authored, and it approves every change to that file. It does not own the historical person, the public sources, or a way of telling. A loan grants a borrower a read-only link pointing directly to the Persona’s own file, pinned to one full Git commit revision that the borrowing work records according to the shared Sourcebook convention. State attribution and the applicable interval for every loan. Loans never transfer ownership, and an independent Play that borrows a House Persona is not governed by the House. Staging, adaptation, translation, and any future Publication each require separate authorization.
++Of a Persona, the House owns only the file it authored, and it approves every change to that file. It does not own the historical person, the public sources, or a way of telling. A loan grants the borrower read-only use of the selected authored file. The borrowing work declares the selection in its front matter and records the lender and pinned full Git commit according to the shared Sourcebook convention. A Markdown link navigates to a file; it does not itself constitute a loan. State attribution and the applicable interval for every loan. Loans never transfer ownership, and an independent Play that borrows a House Persona is not governed by the House. Staging, adaptation, translation, and any future Publication each require separate authorization.
  
  Never copy, translate, or rewrite a canonical Persona into another language. A canonical Persona keeps its own language when lent to a Play or used in a Production, regardless of the matrix language or the audience’s language. This canonical-language protection does not prohibit separately authorized adaptations: when an adaptation or translation is separately authorized, it stands as its own work without altering or replacing the canonical Persona file.
  
 diff --git a/playmaking/opera/skills/khai-impresario/references/repertoire.md b/playmaking/opera/skills/khai-impresario/references/repertoire.md
-index b4d87d4..9530162 100644
+index b4d87d4..f7a4629 100644
 --- a/playmaking/opera/skills/khai-impresario/references/repertoire.md
 +++ b/playmaking/opera/skills/khai-impresario/references/repertoire.md
 @@ -4,9 +4,9 @@ The Impresario skill maintains this convention.
@@ -25,7 +25,7 @@ index b4d87d4..9530162 100644
  A Repertoire declares the Plays and reusable material available to its holder. A House can list independently authored Plays it can stage alongside commissions, House-owned work, and reusable material from other Estates or collections.
  
 -Identify who holds the Repertoire. Keep the declaration at that holder’s home or link to it directly from there. A Repertoire can start empty.
-+Identify who holds the Repertoire. Keep the declaration at that holder’s home or link to it directly from there. Beside a home that is a Place, `repertoire.md` stands without a link. A Repertoire can start empty.
++Identify who holds the Repertoire. Keep the declaration at that holder’s home or link to it directly from there. Beside a home that is a Place, `repertoire.md` stands without a link. A Repertoire can start empty. A Repertoire link points to material that can be found; it does not select that material for a Play or require a pinned loan revision.
  
 -For every Persona listed, name its owner and its own explicit BCP 47 canonical language; never assume a House default. For every Play, collection or single piece, say who owns or lends it and link its source. Link an existing Play or canonical Persona directly to its authored entry file—never to the House declaration—so several Houses can list the same work by pointing to the same file. Distinguish the House-owned authored Persona file from the historical person, public sources, and reusable authorial lenses.
 +For every Persona listed, name its owner and its own explicit BCP 47 canonical language; never assume a House default. For every Play, collection or single piece, say who owns or lends it and link its source. Link an existing Play or canonical Persona directly to its authored entry file, so several Houses can list the same work by pointing to the same file. Distinguish the House-owned authored Persona file from the historical person, public sources, and reusable authorial lenses.

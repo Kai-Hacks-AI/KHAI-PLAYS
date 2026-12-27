@@ -10,4 +10,4 @@ A proposal for #512, on `41a78d0`. Nothing of it is applied. It holds what the O
 | `dramaturg-must.patch` | last, on top of `dramaturg.patch`: the index reports a `play.md` or `house.md` without an owner, once it keeps its relations in the front matter |
 | [`any-home.patch`](../check-unit-source/any-home.patch) | our draft `check-unit.mjs`, on top of `loans-and-paths.patch`: it checks chapters, owner and loans, and no longer the name of the file. It gives a hint, not a failure, when *Arc* or *Company* links a file that `uses:` doesn't name |
 
-The v3 patches wait for the Owner's choice of option A on [#512](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/512). `playwright.patch` and `impresario.patch` are the same under v2 and v3.
+The Owner chose option A on [#512](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/512). `impresario.patch` and `playwright.patch` also hold Scene Shop's sentences of 1047, word for word. The rest of the Playwright guidance follows after them, in [`voice-amendments/after-512`](../voice-amendments/after-512).
