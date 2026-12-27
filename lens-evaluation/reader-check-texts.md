@@ -30,7 +30,7 @@ The first list of the controls ([8076481839](https://github.com/Kai-Hacks-AI/KHA
 ## What is missing
 
 1. ~~Two page ranges and one end in German~~: found by Scene Shop in [921](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8114066726). A page on Wikisource can change without a new version of the text that shows it, so only the comparison with the print counts.
-2. **Eight Danish transcriptions.** None has been proofread against its scan. This is most of the work.
+2. **Eight Danish transcriptions.** None has been proofread against its scan. This is most of the work. [`prepare-danish-scans.mjs`](prepare-danish-scans.mjs) (Tech Table 941, with our corrections of 950) gets the page images and the text layer ready.
 3. **A look at the print for the eight German texts.** The transcriptions exist and most were proofread on Wikisource, but nobody of ours has compared the lines the reader gets.
 4. **The sixteen reader's copies with their hashes,** and one line of record for each.
 
