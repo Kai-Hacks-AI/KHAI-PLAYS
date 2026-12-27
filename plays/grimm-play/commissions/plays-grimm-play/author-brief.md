@@ -88,6 +88,8 @@ The Play is not the tale retold. It asks one question of its own that differs fr
 
 Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
 
+Let the question of your own Play determine what the company cannot have both ways. Give the decision a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
+
 Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it a Grimm Play.
 
 Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
