@@ -8,6 +8,7 @@ A proposal for #512, on `41a78d0`. Nothing of it is applied. It holds what the O
 | `playwright.patch` | the object check accepts `owner` on a Play, and the Skill and its Play reference ask for it |
 | `impresario.patch` | the home may be a Place, and then ownership, loan terms and the Repertoire stand in `repertoire.md`. The ban on linking the House page is gone |
 | `records-follow-the-rule.patch` | a proposal on top of `dramaturg.patch`, after the Owner's question on #521: `repertoire.md` and `sourcebook.md` are no exception any more. If it is accepted, `dramaturg-must.patch` and `any-home.patch` have to follow |
+| `records-by-declaration.patch` | the other variant for the same question, also on `20e91d7`: the front matter decides. A Sourcebook (`lore: 1` or `type: sourcebook`) and a Repertoire (`type: repertoire`) are not lent, wherever they lie and whatever their name. A file with one of the nine types, or without any declaration, is lent. Use one of the two, never both. A Repertoire declares nothing today, so this one also needs a sentence in the Impresario's `references/repertoire.md` |
 | `dramaturg-must.patch` | last, on top of `dramaturg.patch`: the index reports a `play.md` or `house.md` without an owner, once it keeps its relations in the front matter |
 | [`any-home.patch`](../check-unit-source/any-home.patch) | our draft `check-unit.mjs`, on top of `loans-and-paths.patch`: it checks chapters, owner and loans, and no longer the name of the file. It gives a hint, not a failure, when *Arc* or *Company* links a file that `uses:` doesn't name |
 
