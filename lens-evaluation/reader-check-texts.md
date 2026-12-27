@@ -39,15 +39,32 @@ The first list of the controls ([8076481839](https://github.com/Kai-Hacks-AI/KHA
 | Step | Who | What |
 |---:|---|---|
 | 1 | Scene Shop | fills the three gaps in the German pages: **done** |
-| 2 | Scene Shop, or a seat on the operator's machine if the Owner decides so on #473 | writes each text out from its print, in the print's own spelling: no title, no author, no heading, no caption, no note, no page number and no hyphen from a line break. For a long text only two stretches need the full care, see below |
+| 2 | a local seat on the operator's machine, as the [Owner decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8114537099) | writes each text out from its print, in the print's own spelling: no title, no author, no heading, no caption, no note, no page number and no hyphen from a line break. For a long text only two stretches need the full care, see below |
 | 3 | a second person or a fresh session, never the one that made the copy | compares every line the reader will get with the page image |
 | 4 | the operator | runs [`cut-text.mjs`](cut-text.mjs) once for each text. It keeps a text of up to 1,200 words whole. From a longer one it keeps the first 700 and the last 500 words, cut at a full sentence. It prints both hashes, the word counts and both edges |
-| 5 | the operator | puts four copies in one folder for each check, with neutral names, and records source, pages, both hashes and counts |
-| 6 | the Impresario | posts the sixteen hashes, **without titles**, before the first session of that lens. `sessions.mjs check` then shuffles each four and keeps the key |
+| 5 | the operator | runs [`verify-copy.mjs`](verify-copy.mjs) once for each text, against a source file saved separately. It compares every word and prints only counts and places |
+| 6 | the operator | puts four copies in one folder for each check, with neutral names, and records source, pages, both hashes and counts |
+| 7 | Preview Panel | checks the sixteen records, without seeing a text |
+| 8 | the Impresario | posts the sixteen hashes, **without titles**, before the first session of that lens. `sessions.mjs check` then shuffles each four and keeps the key |
 
 **Saving work in step 2:** from a long text the reader gets about 1,200 words. Its beginning and its end need the comparison with the page. The middle only has to be complete enough for the count to be above 1,200, so an uncorrected scan text will do there. That helps with *Hosekræmmeren*, *Sildig Opvaagnen*, *Reisekammeraten*, *Lille Claus og store Claus*, *Kalif Storch* and *Der kleine Muck*.
 
 **The German texts can go first.** The Grimm lens is tested first, and the Danish texts aren't needed before the second lens.
+
+## The record of one text
+
+The operator posts one record for each text, **with a letter from A to P instead of the title**. Which letter is which text stays on the operator's machine.
+
+| Field | From |
+|---|---|
+| language, day the source was saved | the operator |
+| everything that `verify-copy.mjs` prints | the program. It holds no word of the text |
+| `compared_with_print_by`: another session than the one that made the copy, yes or no | the operator |
+| `corrected_against_print`: how many words | the session that compared |
+
+**When a record passes:** `cut_is_right` is true, all `traces` are 0, and every place where the copy differs from the source has been looked at in the print. **German:** the source is the saved page of Wikisource, so the differences are exactly the corrections, usually very few. **Danish:** the source is the text layer of the scan, which is full of reading errors. There the number says little, and each place in the two stretches has to be looked up.
+
+The sources and pages are the ones in the table above. They are posted as one list and not beside the hashes.
 
 ## What stays closed
 
