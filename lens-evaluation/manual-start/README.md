@@ -17,7 +17,7 @@ In a new PowerShell 7 window, after the login:
 $id = Start-Turn 1 $null
 ```
 
-For Andersen, change the session, the commit, the brief, both hashes and `$MSG_FILE`.
+For Andersen the folder [`manual-start-andersen`](../manual-start-andersen) holds the same page with its own values. The two files for the try-out are the same there.
 
 The program is the one that the BASS runs install in `C:\khai-bass\claude` ([925](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8107608559)), so that folder has to stay until the lens sessions are over.
 
@@ -31,4 +31,4 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\try-start.ps1
 
 It needs no login and refuses to start where one is set. The last line is `TRY-OUT PASSED` or `TRY-OUT FAILED`.
 
-Tried on Linux with PowerShell 7 and Claude Code 2.1.358. Earlier, `start-lens.ps1` was tried there with a stand-in for the program: a good message, one that ends with an error, one over the time limit and one that breaks off. **Not yet tried on Windows.**
+Tried on Linux with PowerShell 7 and Claude Code 2.1.358. Earlier, `start-lens.ps1` was tried there with a stand-in for the program: a good message, one that ends with an error, one over the time limit and one that breaks off. On Windows the try-out [passed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8118878230) with the values for Grimm. Start it from a normal PowerShell 7 window and never from Git Bash, because Git Bash brings another `tar`.

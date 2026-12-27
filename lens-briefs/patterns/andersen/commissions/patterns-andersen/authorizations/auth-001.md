@@ -9,7 +9,7 @@ unit: patterns/andersen
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: 2e2e8b4a85151497d40a54eab5d08128c050cd3e
+  commit: null
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
@@ -28,7 +28,7 @@ sessions:
     minutes: 120
     inputs:
       - path: patterns/andersen/commissions/patterns-andersen/author-brief.md
-        sha256: 6cea48ce057df4817f93ee53b90598bf776ce1f94717ce783ca6fcb14d0d6174
+        sha256: 67fb8967e15ef39ca7276e683c354fca66ca8330515420c03ef81ea3ea346bdd
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: b6e45f30ca3e5395d27cea8ffa1142442bba36fb5e6a64442bf96825cfeff592
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md
@@ -73,6 +73,8 @@ cost_ceiling: null
 # Authorization of the session that writes the Andersen lens
 
 This authorization covers one session, which writes the five files of the Pattern. One more is held back for a technical failure. A failure must be written down before anyone reads the output, and the failed session is kept.
+
+It takes effect only when the conditions named in its pull request are met: the inputs of the test are frozen, the start by hand was tried once without a model, and the Danish reader texts are checked. The Impresario records this on #473 before the session starts.
 
 The Impresario operates the session on one machine. It is new and starts in an empty folder outside any repository, without web, connectors, memory or sub-agents. It gets the author's brief and the Playwright Skill and nothing else, and nobody tells it what happens to the Pattern afterwards. It may get the output of the acceptance commands back up to three times in the same conversation. The checklist of #469 says how it is started, and its receipt has to pass before anyone uses the text.
 
