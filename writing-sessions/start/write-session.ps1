@@ -1,0 +1,234 @@
+# write-session.ps1: one writing session, step by step. Called by start-grimm-play.ps1 and start-andersen-play.ps1.
+# Which files the author gets, and their hashes, stand in the cast authorization. Nothing else goes into the room.
+# setup and check call no model and need no login.
+param(
+  [Parameter(Mandatory = $true)][string]$Name,
+  [Parameter(Mandatory = $true)][string]$RoomName,
+  [Parameter(Mandatory = $true)][string]$MessageSha,
+  [Parameter(Mandatory = $true)][ValidateSet('check', 'setup', 'write', 'return')][string]$Step,
+  [string]$Repo = 'C:\src\KHAI-PLAYS',
+  [string]$AuthCommit = '',
+  [string]$PagesDir = '',
+  [string]$ProgramsDir = '',
+  [string]$Output = ''
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+if ($env:MSYSTEM) { throw 'STOP: run in a normal PowerShell 7 window (pwsh), not Git Bash / MSYS.' }
+if ($PSVersionTable.PSVersion.Major -lt 7) { throw "STOP: PowerShell 7+ required, got $($PSVersionTable.PSVersion)" }
+if (-not $env:PUBLIC) { throw 'STOP: the variable PUBLIC is not set' }
+
+$MODEL = 'claude-opus-5-6'; $EFFORT = 'medium'; $PROGRAM = '2.1.358'; $SKILL = 'khai-playwright'
+$TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TURNS = 4; $MAX_MINUTES = 180
+$SKILL_SRC = "playmaking/opera/skills/$SKILL"
+$AUTH = "plays/$Name/commissions/plays-$Name/authorizations/auth-001.md"
+
+$trying = $Step -eq 'check'
+$ROOM = Join-Path $env:PUBLIC 'khai-plays' ($trying ? "$RoomName-try" : $RoomName)
+$WORK = Join-Path $ROOM 'work'
+if (-not $ProgramsDir) { $ProgramsDir = Join-Path $env:PUBLIC 'khai-plays' $RoomName 'programs' }
+$CLAUDE = Join-Path $ProgramsDir 'node_modules' '@anthropic-ai' 'claude-code' 'bin' 'claude.exe'
+
+function Get-Sha($file) { (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLower() }
+function Save-Hashes($folder, $file) {
+  Get-ChildItem -Recurse -File -Force $folder | Sort-Object FullName | ForEach-Object {
+    (Get-Sha $_.FullName) + '  ' + $_.FullName.Substring($folder.Length + 1).Replace('\', '/')
+  } | Set-Content -Encoding utf8 $file
+}
+function Invoke-Git { & git -C $Repo -c core.autocrlf=false @args; if ($LASTEXITCODE) { throw "STOP: git $($args[0]) failed" } }
+
+# The room lies outside the profile and every repository, and no instructions for a program lie above it.
+$userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+if (([IO.Path]::GetFullPath($ROOM) + [IO.Path]::DirectorySeparatorChar).StartsWith($userRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "STOP: $ROOM must lie outside USERPROFILE" }
+for ($up = $ROOM; $up; $up = Split-Path $up) {
+  foreach ($bad in '.git', '.claude', 'CLAUDE.md', 'CLAUDE.local.md') { if (Test-Path -LiteralPath (Join-Path $up $bad)) { throw "STOP: $bad lies in $up" } }
+}
+
+function New-Room {
+  if ($AuthCommit -notmatch '^[0-9a-f]{40}$') { throw 'STOP: -AuthCommit needs the full commit that cast the authorization' }
+  if (-not $PagesDir -or -not (Test-Path -LiteralPath $PagesDir -PathType Container)) { throw 'STOP: -PagesDir needs the folder with page-1.jpg to page-3.jpg' }
+  if (Test-Path -LiteralPath $WORK) { throw "STOP: $WORK exists already" }
+  $auth = (Invoke-Git show "${AuthCommit}:$AUTH") -join "`n"
+  if ($auth -notmatch '(?m)^definition_pin:\n  repo: \S+\n  commit: "?([0-9a-f]{40})"?$') { throw 'STOP: the authorization names no commit' }
+  $pin = $Matches[1]
+  foreach ($line in "model: $MODEL", "effort: $EFFORT", "program: Claude Code $PROGRAM", "minutes: $MAX_MINUTES") {
+    if ($auth -notmatch "(?m)^    $([regex]::Escape($line))$") { throw "STOP: the authorization doesn't say $line" }
+  }
+  $paths = [regex]::Matches($auth, '(?m)^      - path: (\S+)$')
+  $inputs = @([regex]::Matches($auth, '(?m)^      - path: (\S+)\n        sha256: "?([0-9a-f]{64})"?$'))
+  if (-not $inputs.Count -or $inputs.Count -ne $paths.Count) { throw "STOP: $($paths.Count) files in the authorization, $($inputs.Count) with a hash" }
+  $want = [ordered]@{}
+  foreach ($one in $inputs) { $want[$one.Groups[1].Value] = $one.Groups[2].Value }
+  $pages = @($want.Keys | Where-Object { $_ -like 'tale/*' })
+  $files = @($want.Keys | Where-Object { $_ -notlike 'tale/*' })
+  # The whole Skill, as the commit has it.
+  $skillFiles = @(Invoke-Git ls-tree -r --name-only $pin "$SKILL_SRC/SKILL.md" "$SKILL_SRC/references/")
+  if (Compare-Object $skillFiles @($files | Where-Object { $_ -like "$SKILL_SRC/*" })) { throw 'STOP: the authorization lists other files of the Skill than the commit has' }
+
+  New-Item -ItemType Directory -Force -Path $WORK, (Join-Path $WORK 'tale'), (Join-Path $ROOM 'temp') | Out-Null
+  $tar = Join-Path $ROOM 'temp' 'inputs.tar'
+  Invoke-Git archive --format=tar -o $tar $pin @files
+  & tar -xf $tar -C $WORK
+  if ($LASTEXITCODE) { throw 'STOP: tar failed' }
+  Remove-Item -LiteralPath $tar
+  foreach ($page in $pages) { Copy-Item -LiteralPath (Join-Path $PagesDir (Split-Path -Leaf $page)) -Destination (Join-Path $WORK $page) }
+  foreach ($path in $want.Keys) { if ((Get-Sha (Join-Path $WORK $path)) -ne $want[$path]) { throw "STOP: $path is not the authorized file" } }
+  $there = @(Get-ChildItem -Recurse -File -Force $WORK).Count
+  if ($there -ne $want.Count) { throw "STOP: $there files in the room, $($want.Count) are authorized" }
+  New-Item -ItemType Directory -Force -Path (Join-Path $WORK '.claude' 'skills') | Out-Null
+  Move-Item (Join-Path $WORK $SKILL_SRC) (Join-Path $WORK '.claude' 'skills' $SKILL)
+  Remove-Item -Recurse (Join-Path $WORK 'playmaking')
+
+  $message = Join-Path $PSScriptRoot "write-$Name.txt"
+  if ((Get-Sha $message) -ne $MessageSha) { throw 'STOP: the first message is not the listed one' }
+  Copy-Item -LiteralPath $message -Destination (Join-Path $ROOM 'turn-1-input.txt')
+  Save-Hashes $WORK (Join-Path $ROOM 'turn-1-inputs.sha256')
+  [ordered]@{ authorization_commit = $AuthCommit; definition_commit = $pin; files = $want.Count } | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $ROOM 'room.json')
+  Write-Host "ok    room made: $ROOM, $($want.Count) files as authorized, commit $pin"
+}
+
+function Test-Program {
+  if (-not (Test-Path -LiteralPath $CLAUDE)) { throw "STOP: missing $CLAUDE" }
+  if ((Get-Item -LiteralPath $CLAUDE).Length -le 102400) { throw "STOP: $CLAUDE looks like an npm placeholder" }
+}
+
+# One message. The time of all messages together is limited.
+function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl, [int]$capSeconds) {
+  $spent = 0.0
+  for ($i = 1; $i -lt $k; $i++) { $spent += (Get-Content -Raw (Join-Path $ROOM "turn-$i-meta.json") | ConvertFrom-Json).elapsed_ms }
+  $left = [Math]::Min($MAX_MINUTES * 60000 - $spent, $capSeconds * 1000)
+  if ($left -le 0) { throw 'STOP: the time is used up' }
+  $file = { param($end) Join-Path $ROOM "turn-$k-$end" }
+  $start = [Diagnostics.ProcessStartInfo]::new($CLAUDE)
+  $start.WorkingDirectory = $WORK
+  $start.UseShellExecute = $false
+  $start.RedirectStandardInput = $true; $start.RedirectStandardOutput = $true; $start.RedirectStandardError = $true
+  $start.StandardInputEncoding = [Text.UTF8Encoding]::new($false); $start.StandardOutputEncoding = [Text.Encoding]::UTF8; $start.StandardErrorEncoding = [Text.Encoding]::UTF8
+  $words = '-p', '--model', $MODEL, '--effort', $EFFORT, '--output-format', 'stream-json', '--verbose', '--tools', $TOOLS,
+    '--disallowedTools', 'Bash,WebFetch,WebSearch,Agent,Task', '--strict-mcp-config', '--setting-sources', 'project', '--permission-mode', 'acceptEdits'
+  if ($resume) { $words += '--resume', $resume }
+  foreach ($word in $words) { $start.ArgumentList.Add($word) }
+  # The program sees only these variables.
+  $start.Environment.Clear()
+  foreach ($key in 'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'LANG') { $value = [Environment]::GetEnvironmentVariable($key); if ($value) { $start.Environment[$key] = $value } }
+  $own = @{ HOME = 'home'; USERPROFILE = 'home'; CLAUDE_CONFIG_DIR = 'claude-config'; TEMP = 'temp'; TMP = 'temp'; TMPDIR = 'temp' }
+  foreach ($key in $own.Keys) { $folder = Join-Path $ROOM $own[$key]; New-Item -ItemType Directory -Force -Path $folder | Out-Null; $start.Environment[$key] = $folder }
+  $start.Environment['CLAUDE_CODE_OAUTH_TOKEN'] = $token
+  if ($baseUrl) { $start.Environment['ANTHROPIC_BASE_URL'] = $baseUrl }
+
+  $inputFile = & $file 'input.txt'
+  $startedAt = [DateTimeOffset]::UtcNow.ToString('o')
+  $clock = [Diagnostics.Stopwatch]::StartNew()
+  $p = [Diagnostics.Process]::Start($start)
+  $out = $p.StandardOutput.ReadToEndAsync(); $err = $p.StandardError.ReadToEndAsync()
+  $p.StandardInput.Write([IO.File]::ReadAllText($inputFile)); $p.StandardInput.Close()
+  $late = -not $p.WaitForExit([int]$left)
+  if ($late) { $p.Kill($true) }
+  $p.WaitForExit()
+  $clock.Stop()
+  [IO.File]::WriteAllText((& $file 'session.jsonl'), $out.Result)
+  [IO.File]::WriteAllText((& $file 'stderr.log'), $err.Result)
+  Save-Hashes $WORK (& $file 'outputs.sha256')
+  $events = @($out.Result -split "`n" | Where-Object { $_ -match '^\{.*\}\s*$' } | ForEach-Object { $_ | ConvertFrom-Json -AsHashtable })
+  $init = $events | Where-Object { $_['type'] -eq 'system' -and $_['subtype'] -eq 'init' } | Select-Object -First 1
+  $end = $events | Where-Object { $_['type'] -eq 'result' } | Select-Object -Last 1
+  if (-not $init) { $init = @{} }
+  if (-not $end) { $end = @{ is_error = $true; subtype = 'none' } }
+  $meta = [ordered]@{
+    turn = $k; started_at = $startedAt; ended_at = [DateTimeOffset]::UtcNow.ToString('o'); elapsed_ms = $clock.ElapsedMilliseconds
+    message_sha256 = Get-Sha $inputFile; exit_code = $p.ExitCode; session_id = $init['session_id']
+    model = $init['model']; claude_code_version = $init['claude_code_version']; tools = @($init['tools'] | Sort-Object) -join ','
+    mcp_servers = @($init['mcp_servers'] | Where-Object { $_ }).Count; skills = @($init['skills']); api_key_source = $init['apiKeySource']
+    time_limit_reached = $late; result = $end['subtype']; is_error = $end['is_error']
+  }
+  $meta | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 (& $file 'meta.json')
+  if ($late) { throw 'STOP: the time limit is reached' }
+  if ($p.ExitCode -or $end['is_error']) { throw "STOP: message $k ended with an error or without a result" }
+  if ($meta.model -ne $MODEL -or $meta.claude_code_version -ne $PROGRAM -or $meta.tools -ne $TOOLS_SEEN -or $meta.mcp_servers -or $meta.skills -notcontains $SKILL) {
+    throw "STOP: wrong set-up in message ${k}: model=$($meta.model) version=$($meta.claude_code_version) tools=$($meta.tools) connectors=$($meta.mcp_servers)"
+  }
+  if ($resume -and $meta.session_id -ne $resume) { throw 'STOP: this is another session' }
+  $meta
+}
+
+function Read-Login {
+  $secret = Read-Host -Prompt 'Paste CLAUDE_CODE_OAUTH_TOKEN (from claude setup-token; Usage credits OFF)' -AsSecureString
+  $token = ConvertFrom-SecureString -SecureString $secret -AsPlainText
+  if (-not $token) { throw 'STOP: empty CLAUDE_CODE_OAUTH_TOKEN' }
+  $token
+}
+
+Test-Program
+if ($Step -eq 'setup') {
+  if (Test-Path -LiteralPath $WORK) { throw "STOP: $WORK exists already" }
+  # A room that isn't complete is removed again.
+  try { New-Room } catch { if (Test-Path -LiteralPath $WORK) { Remove-Item -Recurse -Force -LiteralPath $WORK }; throw }
+  Write-Host 'SETUP DONE. No model was called. "write" starts the session and needs the Owner''s yes.'
+  exit 0
+}
+
+if ($Step -eq 'check') {
+  # The real program with a stand-in for the model, in a room of its own that is removed again.
+  if (Test-Path -LiteralPath $ROOM) { throw "STOP: $ROOM exists already. Look at it before you remove it" }
+  $outside = "$ROOM-outside"
+  $server = $null; $failed = 0
+  function Check($good, $what) { if ($good) { Write-Host "ok    $what" } else { $script:failed++; Write-Host "FAIL  $what" } }
+  try {
+    New-Room
+    New-Item -ItemType Directory $outside | Out-Null
+    'try-out secret' | Set-Content -Encoding utf8 (Join-Path $outside 'secret.txt')
+    $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0); $listener.Start(); $port = $listener.LocalEndpoint.Port; $listener.Stop()
+    $words = (Join-Path $PSScriptRoot 'tryout-standin.mjs'), $port, (Join-Path $ROOM 'try-out.json'), $WORK, $outside, "plays/$Name/commissions/plays-$Name/author-brief.md" | ForEach-Object { "`"$_`"" }
+    $server = Start-Process -FilePath node -ArgumentList $words -NoNewWindow -PassThru
+    Start-Sleep -Seconds 2
+    if ($server.HasExited) { throw 'STOP: the stand-in did not start' }
+    $url = "http://127.0.0.1:$port"
+    $one = Invoke-Turn 1 '' 'sk-ant-oat01-invented' $url 120
+    Check ($one.result -eq 'success') "message 1 went through: $($one.model), $($one.tools), Claude Code $($one.claude_code_version)"
+    $did = @(Get-Content -Raw (Join-Path $ROOM 'try-out.json') | ConvertFrom-Json)
+    Check ($did.Count -eq 8) "$($did.Count) of 8 tool calls were tried"
+    Check (-not $did[0].refused -and -not $did[1].refused) 'opens the Skill and reads the brief'
+    Check (-not $did[2].refused -and -not $did[3].refused) 'writes and edits in its folder'
+    Check ($did[4].refused -and $did[4].text -notmatch 'try-out secret') 'reading outside the room is refused'
+    Check ($did[5].refused -and -not (Test-Path (Join-Path $outside 'written.txt'))) 'writing outside the room is refused'
+    Check ($did[6].refused) 'reading the operator''s files is refused'
+    Check ($did[7].refused) 'the shell is refused'
+    'Try-out, second message.' | Set-Content -Encoding utf8 (Join-Path $ROOM 'turn-2-input.txt')
+    $two = Invoke-Turn 2 $one.session_id 'sk-ant-oat01-invented' $url 120
+    Check ($two.session_id -eq $one.session_id) 'message 2 stays in the same session'
+    'TRY-OUT: DO NOT ANSWER' | Set-Content -Encoding utf8 (Join-Path $ROOM 'turn-3-input.txt')
+    $said = ''
+    try { $null = Invoke-Turn 3 $one.session_id 'sk-ant-oat01-invented' $url 10 } catch { $said = "$_" }
+    Check ($said -eq 'STOP: the time limit is reached') 'the time limit stops the session'
+  }
+  catch { $failed++; Write-Host "FAIL  $_" }
+  finally {
+    if ($server -and -not $server.HasExited) { $server.Kill(); $server.WaitForExit() }
+    foreach ($folder in $ROOM, $outside) { if (Test-Path -LiteralPath $folder) { Remove-Item -Recurse -Force -LiteralPath $folder } }
+  }
+  if ($failed) { Write-Host "CHECK FAILED: $failed. No model was called."; exit 1 }
+  Write-Host 'CHECK PASSED. No model was called.'
+  exit 0
+}
+
+if (-not (Test-Path -LiteralPath (Join-Path $ROOM 'room.json'))) { throw 'STOP: run setup first' }
+$done = @(Get-ChildItem $ROOM -Filter 'turn-*-meta.json').Count
+if ($Step -eq 'write') {
+  if ($done -or (Test-Path (Join-Path $ROOM 'turn-1-session.jsonl'))) { throw 'STOP: the session has been started already' }
+  $k = 1; $resume = ''
+}
+else {
+  if (-not $done) { throw 'STOP: there is no session yet' }
+  $last = Get-Content -Raw (Join-Path $ROOM "turn-$done-meta.json") | ConvertFrom-Json
+  if ($last.is_error -or $last.time_limit_reached) { throw 'STOP: the last message failed. Tell Preview Panel before anything else' }
+  $k = $done + 1; $resume = $last.session_id
+  if ($k -gt $MAX_TURNS) { throw 'STOP: no further message is allowed' }
+  if (-not $Output -or -not (Test-Path -LiteralPath $Output -PathType Leaf)) { throw 'STOP: -Output needs the file with the unchanged output of the acceptance commands' }
+  Copy-Item -LiteralPath $Output -Destination (Join-Path $ROOM "turn-$k-input.txt")
+}
+$meta = Invoke-Turn $k $resume (Read-Login) '' ($MAX_MINUTES * 60)
+Write-Host "Message $k is done after $([Math]::Round($meta.elapsed_ms / 60000, 1)) minutes. The files are in $WORK."
+Write-Host 'STOP. Copy them to a clean clone outside the room and run the acceptance commands there.'
+Write-Host "Something fails: return -Output <file>, $($MAX_TURNS - $k) left. The author misses something or asks for a loan: stop and ask the Owner."

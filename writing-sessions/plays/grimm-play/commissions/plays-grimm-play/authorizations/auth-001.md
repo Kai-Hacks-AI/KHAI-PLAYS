@@ -28,7 +28,7 @@ sessions:
     minutes: 180
     inputs:
       - path: plays/grimm-play/commissions/plays-grimm-play/author-brief.md
-        sha256: "bfb222c9b13773ae93a861a36c5d44773a897e872e00ff473ca6ecd961a638ab"
+        sha256: null
       - path: patterns/grimm/play.md
         sha256: null
       - path: patterns/grimm/process/telling.md
@@ -44,31 +44,31 @@ sessions:
       - path: tale/page-3.jpg
         sha256: null
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
-        sha256: "b6e45f30ca3e5395d27cea8ffa1142442bba36fb5e6a64442bf96825cfeff592"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md
-        sha256: "4dde29d8baedb42828c7f406eee52489192035a766d661d11f36b3dde2ffc075"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/persona.md
-        sha256: "5e882bbc69cbcadf2d76182c8eaf031fd42955dcda0c94f797420fd96a665c33"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/piece.md
-        sha256: "0df7fc69efc844078d072d5e958ee4f76708507744b9865d9c2d44632b74e82c"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/pitch-defaults.md
-        sha256: "51da0b465d101573bb13646b93fb95dc02e89f3d4b967a8a409a2391980d1a84"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/pitch.md
-        sha256: "4fff7182e49d3e968b1eaadb4dcd2811429b804659ecdf19fb51e0dafc557aeb"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/place.md
-        sha256: "dbddf5ecdce8c235cd43eee8beb15456cd9ed9226fe8295bcbf53b2b3a170d48"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/plan.md
-        sha256: "a81cee4bab2634effdb2a890c64a0cc65a7c25f577cd0319853edba4985feefc"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/play.md
-        sha256: "c5364a24c8b3d4f92cc38ceb5f895e460ffef134d364c4a3801e181c0bc364bc"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/plot.md
-        sha256: "4cc940879c9a6d19cb39a37c1130075bd302e84333d23e4365955555eeda04fe"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/position.md
-        sha256: "191d4df99b1f718874c5ca7fac0a65e8c809295ca6f4efcf6ed19c4f1606bcaa"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/process.md
-        sha256: "4686c21b496f34315bd060751a54fde56293e5c1988cf72a9b185fe51e5c3e25"
+        sha256: null
       - path: playmaking/opera/skills/khai-playwright/references/sourcebook.md
-        sha256: "6de765109ce9d0bf215c4ba3e7524e4d82653699579ca3d4709938198ac1f91c"
+        sha256: null
 reserve:
   writing: 1
 ceiling: 2

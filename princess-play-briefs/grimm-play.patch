@@ -1,8 +1,17 @@
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
-index f433684..70b1f80 100644
+index f433684..1e6baf0 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
-@@ -46,11 +46,11 @@ The commands and the requirements stand in the front matter. The Casting records
+@@ -5,7 +5,7 @@ unit: plays/grimm-play
+ commission: plays-grimm-play
+ requirements:
+   O1: "own question, one sentence, one quoted line"
+-  O2: "a decision the tale does not have, two playable outcomes with different ends"
++  O2: "a decision the tale does not have, both answers playable, each at a cost, no list of endings"
+   O3: the end does not follow from the tale's events alone
+   O4: understandable without the tale
+   O5: each main role has a want and an obstacle in its own file
+@@ -46,12 +46,12 @@ The commands and the requirements stand in the front matter. The Casting records
  
  **The wording.** The comparison with the tale finds no run of nine words. Every run it lists is a marked quotation that was accepted by hand.
  
@@ -14,10 +23,12 @@ index f433684..70b1f80 100644
 -**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages serve the question and its evidence and carry no character's voice. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 +**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
  
- **A further reading question.** It asks and does not gate. Quote the want, the obstacle, the decision taken and what each playable end costs, and say whether the tale would still run if the decision were taken out. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
+-**A further reading question.** It asks and does not gate. Quote the want, the obstacle, the decision taken and what each playable end costs, and say whether the tale would still run if the decision were taken out. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
++**A further reading question.** It asks and does not gate. Quote the want, the obstacle, the decision taken and what each answer costs, and say whether the tale would still run if the decision were taken out. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
  
+ This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
-index 4e70db6..350b243 100644
+index 4e70db6..e3f89cd 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 @@ -19,6 +19,7 @@ play_front_matter:
@@ -28,6 +39,15 @@ index 4e70db6..350b243 100644
    uses:
      required:
        - patterns/grimm/play.md
+@@ -86,7 +87,7 @@ You work in a session of your own, on this one Play. You have this brief, three
+ 
+ The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. You can say it in one sentence, and one line in the Play carries it.
+ 
+-Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
++Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and the Play marks neither as the right one. Name the forces that meet and the costs of their choices, and say what brings the Play to a stop. Do not list the endings. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
+ 
+ Let the question of your own Play determine what the company cannot have both ways. Give the decision a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
+ 
 @@ -104,13 +105,13 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
  
  The last part of this brief also holds some dated facts about places and institutions. They come from Leipzig, Saxony, Prussia and above all Berlin, between 1796 and 1839. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
