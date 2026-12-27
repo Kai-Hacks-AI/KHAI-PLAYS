@@ -51,13 +51,13 @@ The mechanisms come from the lens briefs. "Shown" needs a verbatim quote of at m
 |---|---|
 | A1 aside | the narrator turns to the listener or comments, as if speaking |
 | A2 everyday object | an ordinary object of the scene becomes the centre for at least two sentences |
-| A3 change of scale | the view moves from large to small, or from far to near, within two sentences |
+| A3 change of scale | the view moves between large and small, or between near and far, and one measures the other (two quotes) |
 | A4 double address | a line works for a child, and carries something only an adult hears |
-| A5 outsider's view | the scene is seen for a moment by someone or something outside it |
+| A5 outsider's view | the scene is seen for a moment from the place of an object, or of somebody who is new or doesn't belong |
 
 **Generic signs never count:** "Es war einmal", "Der var engang", the number three alone, a moral, diminutives.
 
-If the final lens files name other mechanisms, this table is changed **before session P1**, never later. For Grimm this has been done, after its Casting at `49c542b`: G2 asks for a changed situation and no longer for a higher cost, and G3 allows a feeling to be named. Andersen's five lines stand until its lens is written.
+If the final lens files name other mechanisms, this table is changed **before session P1**, never later. For Grimm this has been done, after its Casting at `49c542b`: G2 asks for a changed situation and no longer for a higher cost, and G3 allows a feeling to be named. For Andersen, after #537: A3 no longer asks for the change within two sentences, and A5 names the places from which its narrator looks. A1 stays, although Grimm's teller may turn to the listener too. The findings on runs 5 and 6 say so.
 
 ## 4. Reading sessions
 

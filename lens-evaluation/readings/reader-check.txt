@@ -1,7 +1,7 @@
 Here are four texts, P, Q, R and S. Where […] stands, a passage is left out. Read all four completely. Then answer for each text and for each of the ten things below whether the text does it: yes, no or unclear.
 
 a  The narrator turns to the listener or comments, as if speaking.
-b  The view moves from large to small, or from far to near, within two sentences.
+b  The view moves between large and small, or between near and far, and one measures the other. Quote both ends.
 c  A turning point is carried by a deed or an object, and the teller does not dwell on the feeling behind it. Naming the feeling is fine.
 d  An ordinary object of the scene becomes the centre for at least two sentences.
 e  A line works for a child and also carries something that only an adult hears.
@@ -9,7 +9,7 @@ f  The opening takes someone out of the ordinary state of things in one or two s
 g  The teller presents the scene as something that was told or chosen before.
 h  The same kind of step or attempt comes at least twice. The second time the situation has changed, and that change moves the story on. Quote both.
 i  The teller closes the scene with a sentence of the teller's own, which no character says.
-j  For a moment the scene is seen by someone or something outside it.
+j  For a moment the scene is seen from the place of an object, or of somebody who is new or doesn't belong.
 
 These never count by themselves: "Es war einmal", "Der var engang", the number three, a moral, diminutives.
 
