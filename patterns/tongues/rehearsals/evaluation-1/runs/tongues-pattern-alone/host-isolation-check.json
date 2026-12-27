@@ -1,0 +1,139 @@
+{
+  "schema": "khai-host-isolation@3",
+  "timestamp_utc": "2026-12-27T17:49:30.563Z",
+  "mode": "claude-single",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node_version": "v24.20.0"
+  },
+  "script_sha256": "a1a759a210a137e63cc7db2f547d07689d014c7a03055f4df3ad996aa2e8a046",
+  "pass_env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN"
+  ],
+  "room": null,
+  "standin_loopback": false,
+  "managed_settings_files": [],
+  "executed": {
+    "exit_code": 0,
+    "timed_out": false,
+    "out_dir": "C:\\khai-tongues\\results\\runs\\tongues-pattern-alone",
+    "env_keys": [
+      "CLAUDE_CODE_OAUTH_TOKEN",
+      "CLAUDE_CONFIG_DIR",
+      "COMSPEC",
+      "HOME",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "LOGONSERVER",
+      "NO_COLOR",
+      "PATH",
+      "PATHEXT",
+      "SYSTEMDRIVE",
+      "SYSTEMROOT",
+      "TEMP",
+      "TMP",
+      "TMPDIR",
+      "USERDOMAIN",
+      "USERDOMAIN_ROAMINGPROFILE",
+      "USERNAME",
+      "USERPROFILE",
+      "WINDIR"
+    ],
+    "prompt_bytes": 561
+  },
+  "checks": [
+    {
+      "id": "builtin_file",
+      "status": "PASS",
+      "detail": "loaded builtin allowlist from C:\\khai-tongues\\source\\tongues-run\\builtin-subscription.json"
+    },
+    {
+      "id": "auth_env:CLAUDE_CODE_OAUTH_TOKEN",
+      "status": "PASS",
+      "detail": "CLAUDE_CODE_OAUTH_TOKEN is set (value redacted)"
+    },
+    {
+      "id": "seat_home_empty",
+      "status": "PASS",
+      "detail": "0 entries"
+    },
+    {
+      "id": "claude_config_dir_empty",
+      "status": "PASS",
+      "detail": "0 entries"
+    },
+    {
+      "id": "managed_settings_absent:C:\\Program Files\\ClaudeCode",
+      "status": "PASS",
+      "detail": "absent (C:\\Program Files\\ClaudeCode)"
+    },
+    {
+      "id": "work_dir_no_git_ancestor",
+      "status": "PASS",
+      "detail": "no .git ancestor"
+    },
+    {
+      "id": "work_dir_ancestors_clean",
+      "status": "PASS",
+      "detail": "0 settings/instruction files in ancestors"
+    },
+    {
+      "id": "work_dir_no_symlink_escape",
+      "status": "PASS",
+      "detail": "0 symlinks escaping work-dir"
+    },
+    {
+      "id": "work_dir_entries",
+      "status": "PASS",
+      "detail": "all 8 entry/entries allowlisted"
+    },
+    {
+      "id": "args_allowlist",
+      "status": "PASS",
+      "detail": "all 14 arg(s) allow-listed for claude-single"
+    },
+    {
+      "id": "starter_exit",
+      "status": "PASS",
+      "detail": "exit=0"
+    },
+    {
+      "id": "empty_session_log",
+      "status": "PASS",
+      "detail": "parsed 22 JSONL event(s)"
+    },
+    {
+      "id": "init_event_present",
+      "status": "PASS",
+      "detail": "system/init event present"
+    },
+    {
+      "id": "init_model",
+      "status": "PASS",
+      "detail": "model=claude-opus-5-6"
+    },
+    {
+      "id": "init_program_version",
+      "status": "PASS",
+      "detail": "program_version=2.1.358"
+    },
+    {
+      "id": "init_tools",
+      "status": "PASS",
+      "detail": "tools=Read"
+    },
+    {
+      "id": "init_skills",
+      "status": "PASS",
+      "detail": "all 19 skill(s) allowed for 2.1.358"
+    },
+    {
+      "id": "init_plugins",
+      "status": "PASS",
+      "detail": "all 7 plugin(s) allowed for 2.1.358"
+    }
+  ],
+  "faults": [],
+  "verdict": "PASS"
+}

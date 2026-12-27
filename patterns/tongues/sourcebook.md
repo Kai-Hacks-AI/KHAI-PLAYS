@@ -295,6 +295,8 @@ This undated online web page (https://rostra.dk/pt/, reproducing an introduction
 
 ## Restrictions
 
+This Pattern was tested once, on 27 December 2026, and [it did not pass](rehearsals/evaluation-1/findings.md). A Persona had one of these Positions at hand in each of three short scenes, and a reader could not tell the first language from the speech in any of them. One model played each version once, so the record says what happened in those scenes and not how often it would happen again. The Positions here are the ones that were tested.
+
 ### standard-tongue-structures
 
 Standard grammar references document optional structural tools in German, English and Danish. These structures do not define personality, national character or compulsory dialogue traits. They are distinct from an individual's capability, the language of a document, the audience language of a Production and the language of a Publication. A Tongue Position does not select a Culture Position, and a standard Tongue Position does not select an unsupported contact variety.

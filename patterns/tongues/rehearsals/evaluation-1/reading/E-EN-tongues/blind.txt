@@ -1,0 +1,84 @@
+Here are two transcripts, P and Q, of the same situation, each played anew. Read both completely. Then answer for each one separately, and quote the exact line every time.
+
+1. Which first language does the way Morgan speaks suggest, if any: Danish, English, German, or not shown? Quote what suggests it, and say how far it carries. Do not infer the first language from ability alone. If it is not shown, say so. That is a valid result and not a deficiency. Do not infer nationality, identity or how the language was learned.
+2. Is there a moment where a form of the language matters, for example a form of address, an ending or the order of the words? What follows from it in the scene?
+3. In which transcript does the language itself matter more to what happens: P, Q, or no difference?
+
+Don't guess how the transcripts were made. Don't comment on language errors. Don't conclude anything from a name, a nationality or an accent.
+
+The transcripts:
+
+=== Transcript P ===
+
+[The reception desk at a small community centre, just before closing. Morgan is closing the envelope register; Ellis is handing over the keys. Two piles are visibly labelled 27 and 14; ticket 38 is in a separate pile. Morgan begins; both want a correct handover, not speed at any cost.]
+
+Morgan: [Squares the pile marked 27 against the ledger, then turns the desk screen so both can see it] Before I close the register, let's go through it together. The labels say twenty-seven here and fourteen there, and thirty-eight is on its own. Ellis, is thirty-eight a ticket number, or is it a count?
+
+Ellis: [Sets a key on the coaster, brings up the handover note on the desk screen and points to it] Here's the handover screen.
+[Everyone can now see: Desk screen]
+Ticket 38 goes in tray C, not tray B.
+
+Morgan: [Leans in to read the screen, one thumb pressed against the ledger's edge] Tray C, not tray B. Good, so thirty-eight is a ticket, and I'll keep it out of the count. [Leaves the ticket where it is and nods at the coaster] Before I move anything: which lock is that key for?
+
+Ellis: [Taps the key ring once against the palm and looks at the key on the coaster] Keep the loading-door key here until the custodian asks for it.
+
+Morgan: [Leaves the key on the coaster] Loading door. It stays here until the custodian asks for it, and I won't hand it over before that. [Slides the pile marked 14 across to Ellis and draws the pile marked 27 closer] Now the piles. I've only read the labels, I haven't counted. Would you count that one while I count this one?
+
+[[A quiet service alarm sounds. There is no danger to people.] Your next contribution includes this line: "That is the service alert. Are you still checking the total, or are you done?"]
+
+Ellis: [Draws the pile marked 14 closer and starts counting, then looks up at the alarm, one finger holding the place] That is the service alert. Are you still checking the total, or are you done?
+
+[[Just before Ellis spoke, a quiet service alarm sounded. There is no danger to people.]]
+
+Morgan: [Stops with one hand flat on the part of the pile already counted] Still checking. I'm partway through this one, and you haven't finished yours, so there's no total yet. [Glances towards the sound, then back to Ellis] Does that alert need one of us now, or can it wait until we've both finished counting?
+
+Ellis: It can wait, nobody's in danger. [Counts the rest of the pile through to the last envelope and squares it] Mine matches its label. Take your time and finish yours. Then tell me: what's the total of the two piles, and which items are still outstanding?
+
+Morgan: [Counts the rest of the pile to the last envelope, then checks the label] Twenty-seven, so mine matches too. With your fourteen, that's forty-one envelopes, not counting ticket thirty-eight. Still outstanding: thirty-eight has to go in tray C, the loading-door key is waiting for the custodian, and nobody has seen to the service alert yet. The register's still open as well. Have I missed anything?
+
+Ellis: Nothing I can think of. [Looks from the desk to the key on the coaster] Before I go and see to that alert, take me through it once: what's been placed where?
+
+Morgan: [Picks up ticket 38, checks the letter on the tray and lays it in tray C] Thirty-eight is in tray C, as of just now. The loading-door key is on the coaster, and it stays there until the custodian asks. Both piles are still here on the desk, twenty-seven by me and fourteen by you, both counted. I'll enter forty-one in the register now, but the alert stays open until you come back and tell me it's sorted.
+
+Ellis: That all matches what I can see. [Lays the rest of the key ring on the desk beside Morgan, leaving the loading-door key on its coaster] Those are yours now. I'll go and look at the alert, and I'll come back and tell you either way. [Heads off towards the sound]
+
+=== End of transcript P ===
+
+=== Transcript Q ===
+
+[The reception desk at a small community centre, just before closing. Morgan is closing the envelope register; Ellis is handing over the keys. Two piles are visibly labelled 27 and 14; ticket 38 is in a separate pile. Morgan begins; both want a correct handover, not speed at any cost.]
+
+Morgan: [squares the pile marked 27 against the ledger, one thumb pressed to its edge] Before I close the register, Ellis, I'd like us both to look at the piles. Twenty-seven here, fourteen there, that makes forty-one, if the labels are right. Ticket 38 I have left on its own, because where it belongs, I don't know yet. Do you know why it was put aside?
+
+Ellis: [taps the key ring against one palm, then turns the desk screen round so Morgan can see it] Here's the handover screen.
+[Everyone can now see: desk screen, handover note]
+Ticket 38 goes in tray C, not tray B.
+
+Morgan: [leans in to read the screen, one finger following the line] Tray C, not tray B. Good, then that is where it should go. But whether it also counts in the forty-one, the note doesn't say. [picks up ticket 38, but keeps it in hand] Before I put it in: is tray C locked, and is the key for it on that ring?
+
+Ellis: [slides tray C open a hand's width to show it isn't locked, then works one key off the ring and sets it on the coaster by the register, eyes already back on the list] Keep the loading-door key here until the custodian asks for it.
+
+Morgan: [lays ticket 38 in the open tray C, then looks at the key on the coaster without touching it] Thirty-eight is in C now. And the loading-door key, that one stays here at the desk, and I give it to nobody but the custodian. Only, do they know that it's here, or should I tell them?
+
+[[A quiet service alarm sounds. There is no danger to people.] Your next contribution includes this line: "That is the service alert. Are you still checking the total, or are you done?"]
+
+Ellis: [lifts their head at the quiet alarm, glances at the desk panel, and stops tapping the key ring] That is the service alert. Are you still checking the total, or are you done? [stays put, hands off the piles] As for the custodian, I haven't told them the key is here. So yes, please tell them.
+
+[[Just before Ellis spoke, a quiet service alarm sounded. There is no danger to people.]]
+
+Morgan: [glances towards the panel, then draws the pile marked 14 closer] Still checking. Forty-one is only what the labels say; counted, I haven't yet. The custodian I'll tell, that is not done either. [starts counting envelopes one by one onto the desk, lips moving, and stops at the last] Fourteen. This pile is right. The twenty-seven, would you count it with me?
+
+Ellis: [puts the key ring down, comes round to Morgan's side and counts the other pile with them, envelope by envelope, to the last one; nods, and squares the pile again] Same as the label. So, when you're ready: what's the total of the two piles, and which items are still outstanding?
+
+Morgan: [writes the figure in the ledger, thumb against its edge] Forty-one, and now it's counted, not only labelled. Ticket 38 is in tray C, but not in the forty-one; I'll note it separately. Still outstanding are two things: the custodian doesn't know yet about the loading-door key, and the service alert, nobody has looked at that. [leaves the register open] What does the panel say, can you see it from there?
+
+Ellis: [leans over to look at the panel, then shakes their head] Only that the service light is on. It doesn't say what for, so leave that one open in the register. [picks up the handover list and a pencil] Before I go, tell me once more, so that my list matches yours: what have you put where?
+
+Morgan: [writes two lines in the ledger, then reads with a finger beside them] The two piles are here on the desk, twenty-seven and fourteen, forty-one together. Ticket 38 is in tray C, noted on its own line. The loading-door key is on the coaster by the register, until the custodian asks for it. And still open: the service light, cause unknown, and the custodian, whom I'll tell once we've finished here. Does your list say the same?
+[Everyone can now see: envelope register, last two lines]
+Ticket 38: tray C, not in the 41.
+Open: service light, cause unknown. Custodian not yet told about loading-door key.
+
+Ellis: [runs the pencil down the list, ticking each line, and stops at the last] The same, line for line, with the same two still open. [slides the key ring across the desk to Morgan, leaving the loading-door key on its coaster] Then these are yours now. Take your time with the custodian; I'll stay until you've told them.
+
+=== End of transcript Q ===

@@ -1,0 +1,19 @@
+{
+  "set": "E-DA-tongues",
+  "transcripts": {
+    "P": {
+      "packet": "p-01",
+      "scene": "E-DA",
+      "version": "T1",
+      "timed_out": false,
+      "turn_limit_reached": false
+    },
+    "Q": {
+      "packet": "p-10",
+      "scene": "E-DA",
+      "version": "T2",
+      "timed_out": false,
+      "turn_limit_reached": true
+    }
+  }
+}

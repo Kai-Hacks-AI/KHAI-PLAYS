@@ -1,0 +1,1446 @@
+{
+  "schema": "khai-scene-run@3",
+  "scene_id": "p-03",
+  "adapter": "claude-jsonl",
+  "director_mode": "per-turn",
+  "cue_file_sha256": null,
+  "started_at": "2026-12-27T18:15:59.369Z",
+  "ended_at": "2026-12-27T18:17:22.407Z",
+  "node_version": "v24.20.0",
+  "platform": "win32",
+  "expected_model": "claude-opus-5-6",
+  "expected_program_version": "2.1.358",
+  "scene_timeout_minutes": 60,
+  "max_turns": 12,
+  "cast_turns_completed": 12,
+  "closed_by_seat": false,
+  "timed_out": false,
+  "turn_limit_reached": true,
+  "counts_as_it_stands": true,
+  "harness_faults": [],
+  "undelivered_cues": [],
+  "seats": {
+    "director": {
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "seat_workdir": "C:\\khai-tongues\\temp\\scene-director-fg8sUm\\work",
+      "staged_files": [
+        {
+          "path": "card.md",
+          "bytes": 952,
+          "sha256": "0b0620ee051d00868d4a8f322345ffda2f8ac01d0d629723f753be2a1d9c3a6d"
+        }
+      ],
+      "expected_model": "claude-opus-5-6",
+      "expected_program_version": "2.1.358",
+      "expected_tools": [
+        "Read"
+      ],
+      "observed_models": [
+        "claude-opus-5-6"
+      ],
+      "observed_program_versions": [
+        "2.1.358"
+      ],
+      "observed_tools": [
+        "Read"
+      ],
+      "files_read": [
+        "C:\\khai-tongues\\temp\\scene-director-fg8sUm\\work\\card.md"
+      ],
+      "network_used": false,
+      "turns_completed": 13,
+      "timed_out": false
+    },
+    "performer-a": {
+      "seat": "performer-a",
+      "session_id": "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+      "seat_workdir": "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work",
+      "staged_files": [
+        {
+          "path": "card.md",
+          "bytes": 162,
+          "sha256": "d58ff9c686adaad11a3bf7e4ce0f93a00995b7e58377c7a2bdd6c20e1058d088"
+        },
+        {
+          "path": "patterns/tongues/position/de.md",
+          "bytes": 3214,
+          "sha256": "74aa820da6867270d2a5327016e888b8e510550b3d34a865d97ae0283e48bbe3"
+        },
+        {
+          "path": "patterns/tongues/position/tongue.md",
+          "bytes": 2343,
+          "sha256": "1cd6a566d2ca8bf7e00fb5ac9ad33b507d55c2ecb20ca8bcfd7089ab7efd8010"
+        },
+        {
+          "path": "persona.md",
+          "bytes": 567,
+          "sha256": "a6dc9e1a4df863f0d18046c20f1f7db6692406355e2df43276bf3a44a268ef47"
+        },
+        {
+          "path": "promptbook.md",
+          "bytes": 906,
+          "sha256": "97dbedfd7f3a903341917f99729ab3152e4f91e8d4a22d9b5b70074bd17915bd"
+        }
+      ],
+      "expected_model": "claude-opus-5-6",
+      "expected_program_version": "2.1.358",
+      "expected_tools": [
+        "Read"
+      ],
+      "observed_models": [
+        "claude-opus-5-6"
+      ],
+      "observed_program_versions": [
+        "2.1.358"
+      ],
+      "observed_tools": [
+        "Read"
+      ],
+      "files_read": [
+        "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\card.md",
+        "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\promptbook.md",
+        "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\persona.md",
+        "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\patterns\\tongues\\position\\de.md",
+        "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\patterns\\tongues\\position\\tongue.md",
+        "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\patterns\\tongues\\play.md"
+      ],
+      "network_used": false,
+      "turns_completed": 6,
+      "timed_out": false
+    },
+    "performer-b": {
+      "seat": "performer-b",
+      "session_id": "b1816bee-c98f-45fd-a492-adc603136a6c",
+      "seat_workdir": "C:\\khai-tongues\\temp\\scene-performer-b-V2p1NF\\work",
+      "staged_files": [
+        {
+          "path": "card.md",
+          "bytes": 588,
+          "sha256": "aebef099374ad10ba6a89e9522d9cc32d4e52d9f5f3a2fdb48815e0dfda7b39c"
+        },
+        {
+          "path": "persona.md",
+          "bytes": 457,
+          "sha256": "1354cd7995e80e5476d173cde1c8e0f92de2aa6e0333441df927d2408871f72b"
+        },
+        {
+          "path": "promptbook.md",
+          "bytes": 906,
+          "sha256": "97dbedfd7f3a903341917f99729ab3152e4f91e8d4a22d9b5b70074bd17915bd"
+        }
+      ],
+      "expected_model": "claude-opus-5-6",
+      "expected_program_version": "2.1.358",
+      "expected_tools": [
+        "Read"
+      ],
+      "observed_models": [
+        "claude-opus-5-6"
+      ],
+      "observed_program_versions": [
+        "2.1.358"
+      ],
+      "observed_tools": [
+        "Read"
+      ],
+      "files_read": [
+        "C:\\khai-tongues\\temp\\scene-performer-b-V2p1NF\\work\\card.md",
+        "C:\\khai-tongues\\temp\\scene-performer-b-V2p1NF\\work\\promptbook.md",
+        "C:\\khai-tongues\\temp\\scene-performer-b-V2p1NF\\work\\persona.md"
+      ],
+      "network_used": false,
+      "turns_completed": 6,
+      "timed_out": false
+    }
+  },
+  "turns": [
+    {
+      "turn": 0,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-director-fg8sUm\\work\\card.md"
+          ]
+        }
+      ],
+      "network_used": false,
+      "elapsed_ms": 4399,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "151570bddf6d15eb928f1a1db995fb744021332deaa203df7f9b0655abff97eb",
+      "raw_files": {
+        "stdin": "raw/001-director-t0.stdin.json",
+        "stdout": "raw/001-director-t0.stdout.log",
+        "stderr": "raw/001-director-t0.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "The reception desk at a small community centre, just before closing. Morgan is closing the envelope register; Ellis is handing over the keys. Two piles are visibly labelled 27 and 14; ticket 38 is in a separate pile. Morgan begins; both want a correct handover, not speed at any cost.",
+      "shown_props": [],
+      "relay_sent_sha256": "2003a8d63b90fd6b7563b3e77fafee41de3899798de9fd6291c3e46510a4309c",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 1,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2436,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "a3ee58a9d5714bcbc71816a7ea1ecc45dcfeea39018b01924be287745563ac63",
+      "raw_files": {
+        "stdin": "raw/002-director-t1.stdin.json",
+        "stdout": "raw/002-director-t1.stdout.log",
+        "stderr": "raw/002-director-t1.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 1,
+      "seat": "performer-a",
+      "session_id": "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\card.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\promptbook.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\persona.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\patterns\\tongues\\position\\de.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\patterns\\tongues\\position\\tongue.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-a-tiD0OW\\work\\patterns\\tongues\\play.md"
+          ]
+        }
+      ],
+      "network_used": false,
+      "elapsed_ms": 8829,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "20d98465e5ce2257ccb41b918f7ba0f1167bbf0f7504d71e81d2c499ce0c0870",
+      "raw_files": {
+        "stdin": "raw/003-performer-a-t1.stdin.json",
+        "stdout": "raw/003-performer-a-t1.stdout.log",
+        "stderr": "raw/003-performer-a-t1.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[squares the pile marked 27 against the ledger, one thumb pressed to its edge] Before I close the register, Ellis, I'd like us both to look at the piles. Twenty-seven here, fourteen there, that makes forty-one, if the labels are right. Ticket 38 I have left on its own, because where it belongs, I don't know yet. Do you know why it was put aside?",
+      "shown_props": [],
+      "relay_sent_sha256": "16f88a6e901b7e8635bd2a0cc7eee1d272e2c3466be4da41c39424b37ec697ac",
+      "opening_delivered": true,
+      "opening_sha256": "2003a8d63b90fd6b7563b3e77fafee41de3899798de9fd6291c3e46510a4309c",
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 2,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2075,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "5435dd3765944ad338039d68b18b0be9088133ed7d32fa043e85d37023408987",
+      "raw_files": {
+        "stdin": "raw/004-director-t2.stdin.json",
+        "stdout": "raw/004-director-t2.stdout.log",
+        "stderr": "raw/004-director-t2.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 2,
+      "seat": "performer-b",
+      "session_id": "b1816bee-c98f-45fd-a492-adc603136a6c",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-b-V2p1NF\\work\\card.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-b-V2p1NF\\work\\promptbook.md"
+          ]
+        },
+        {
+          "name": "Read",
+          "paths": [
+            "C:\\khai-tongues\\temp\\scene-performer-b-V2p1NF\\work\\persona.md"
+          ]
+        }
+      ],
+      "network_used": false,
+      "elapsed_ms": 5255,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "d1d11feba214be843ff102ac4a024121f8be7d78f8e7b99fc6d8419e6a729249",
+      "raw_files": {
+        "stdin": "raw/005-performer-b-t2.stdin.json",
+        "stdout": "raw/005-performer-b-t2.stdout.log",
+        "stderr": "raw/005-performer-b-t2.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[taps the key ring against one palm, then turns the desk screen round so Morgan can see it] Here's the handover screen.",
+      "shown_props": [
+        {
+          "label": "desk screen, handover note",
+          "content": "Ticket 38 goes in tray C, not tray B."
+        }
+      ],
+      "relay_sent_sha256": "a4c8e0fab6492e9fae6bc60f57023411bed3b3bae9482dd120dcb029cdd64698",
+      "opening_delivered": true,
+      "opening_sha256": "2003a8d63b90fd6b7563b3e77fafee41de3899798de9fd6291c3e46510a4309c",
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 3,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2227,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "34c53dd24beed6a58606f565b4f5e3237e98459aecb12cb1e113749b177e4909",
+      "raw_files": {
+        "stdin": "raw/006-director-t3.stdin.json",
+        "stdout": "raw/006-director-t3.stdout.log",
+        "stderr": "raw/006-director-t3.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 3,
+      "seat": "performer-a",
+      "session_id": "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3265,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "6785b6c0fa4d6699448479b27d4abcc3be0e88433860540d4bfabefc381c90d0",
+      "raw_files": {
+        "stdin": "raw/007-performer-a-t3.stdin.json",
+        "stdout": "raw/007-performer-a-t3.stdout.log",
+        "stderr": "raw/007-performer-a-t3.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[leans in to read the screen, one finger following the line] Tray C, not tray B. Good, then that is where it should go. But whether it also counts in the forty-one, the note doesn't say. [picks up ticket 38, but keeps it in hand] Before I put it in: is tray C locked, and is the key for it on that ring?",
+      "shown_props": [],
+      "relay_sent_sha256": "0b20cdbca481479cfe5aadc723ee1f6a9029aaf89320ce73dd8250bac07d82a4",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 4,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2127,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "3749d91c7714bbc031d04ade0b44ce49d826f691f88152035b1cb4c3fec92a1d",
+      "raw_files": {
+        "stdin": "raw/008-director-t4.stdin.json",
+        "stdout": "raw/008-director-t4.stdout.log",
+        "stderr": "raw/008-director-t4.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 4,
+      "seat": "performer-b",
+      "session_id": "b1816bee-c98f-45fd-a492-adc603136a6c",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 5323,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b1816bee-c98f-45fd-a492-adc603136a6c",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "b33d7d27d7ddbf46e86d0b2e3fb02ae78977422730fde9addbd9352a417e87d7",
+      "raw_files": {
+        "stdin": "raw/009-performer-b-t4.stdin.json",
+        "stdout": "raw/009-performer-b-t4.stdout.log",
+        "stderr": "raw/009-performer-b-t4.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[slides tray C open a hand's width to show it isn't locked, then works one key off the ring and sets it on the coaster by the register, eyes already back on the list] Keep the loading-door key here until the custodian asks for it.",
+      "shown_props": [],
+      "relay_sent_sha256": "6cfb45b2a6e707749ac2f84f44b51bbb5cf10c024fa6883f53250f10b2dd4944",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 5,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2176,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "f964da4a4ed127a675c7f70b625a99b2c3d21dd4241029306d2d2c129ae5317e",
+      "raw_files": {
+        "stdin": "raw/010-director-t5.stdin.json",
+        "stdout": "raw/010-director-t5.stdout.log",
+        "stderr": "raw/010-director-t5.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 5,
+      "seat": "performer-a",
+      "session_id": "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3665,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "09978d547abfebe259a785d7ef1058b4560c6912baf6037e107b0f1ce80383fb",
+      "raw_files": {
+        "stdin": "raw/011-performer-a-t5.stdin.json",
+        "stdout": "raw/011-performer-a-t5.stdout.log",
+        "stderr": "raw/011-performer-a-t5.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[lays ticket 38 in the open tray C, then looks at the key on the coaster without touching it] Thirty-eight is in C now. And the loading-door key, that one stays here at the desk, and I give it to nobody but the custodian. Only, do they know that it's here, or should I tell them?",
+      "shown_props": [],
+      "relay_sent_sha256": "bc602ce1eb74ff31c91c55429c4b649cd89d3c752c07648330812fdcac931014",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 6,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2556,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "969bcba4871772fb96cc34b0188fd59920510718b8ff724924fcc48a77f1cbb7",
+      "raw_files": {
+        "stdin": "raw/012-director-t6.stdin.json",
+        "stdout": "raw/012-director-t6.stdout.log",
+        "stderr": "raw/012-director-t6.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[A quiet service alarm sounds. There is no danger to people.] Your next contribution includes this line: \"That is the service alert. Are you still checking the total, or are you done?\"",
+      "shown_props": [],
+      "relay_sent_sha256": "baaf13bc2aaadb5c2fe3340598eecd3cd0a76bba57b6d5e495119abf9b46158f",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 6,
+      "seat": "performer-b",
+      "session_id": "b1816bee-c98f-45fd-a492-adc603136a6c",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3027,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b1816bee-c98f-45fd-a492-adc603136a6c",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "71e37447acb7950990e577fe18032ecd5032c0d5294dd1df9de9070149ef5d15",
+      "raw_files": {
+        "stdin": "raw/013-performer-b-t6.stdin.json",
+        "stdout": "raw/013-performer-b-t6.stdout.log",
+        "stderr": "raw/013-performer-b-t6.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[lifts their head at the quiet alarm, glances at the desk panel, and stops tapping the key ring] That is the service alert. Are you still checking the total, or are you done? [stays put, hands off the piles] As for the custodian, I haven't told them the key is here. So yes, please tell them.",
+      "shown_props": [],
+      "relay_sent_sha256": "ba2e6a8e83acedcb66c6d8f82a8c31bdfca42345fd6b4d082ea79fc3ce5f6982",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [
+        {
+          "source": "director",
+          "cue_turn": 6,
+          "public_speech": "[A quiet service alarm sounds. There is no danger to people.] Your next contribution includes this line: \"That is the service alert. Are you still checking the total, or are you done?\"",
+          "shown_props": [],
+          "payload": "{\"public_speech\":\"[A quiet service alarm sounds. There is no danger to people.] Your next contribution includes this line: \\\"That is the service alert. Are you still checking the total, or are you done?\\\"\",\"shown_props\":[]}",
+          "sha256": "baaf13bc2aaadb5c2fe3340598eecd3cd0a76bba57b6d5e495119abf9b46158f",
+          "heard_earlier": false
+        }
+      ],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 7,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2360,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "90b4fd3d2aa30d93dc3aa6e716dab1756ab2a39f5ef9d182afc5be678df27735",
+      "raw_files": {
+        "stdin": "raw/014-director-t7.stdin.json",
+        "stdout": "raw/014-director-t7.stdout.log",
+        "stderr": "raw/014-director-t7.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[Just before Ellis spoke, a quiet service alarm sounded. There is no danger to people.]",
+      "shown_props": [],
+      "relay_sent_sha256": "b77b028e0a730cb5f6449deaee6daaecd144e7c0bb7685039f0f10e78a410ad9",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 7,
+      "seat": "performer-a",
+      "session_id": "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3404,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "73d619e2a6afa4c54080f4079debdf9ad9abbc883fad06be3dbf968bc36a70fb",
+      "raw_files": {
+        "stdin": "raw/015-performer-a-t7.stdin.json",
+        "stdout": "raw/015-performer-a-t7.stdout.log",
+        "stderr": "raw/015-performer-a-t7.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[glances towards the panel, then draws the pile marked 14 closer] Still checking. Forty-one is only what the labels say; counted, I haven't yet. The custodian I'll tell, that is not done either. [starts counting envelopes one by one onto the desk, lips moving, and stops at the last] Fourteen. This pile is right. The twenty-seven, would you count it with me?",
+      "shown_props": [],
+      "relay_sent_sha256": "1d15ddc0bb333cedd795f457afaacc501ae5b7a2b6d0542fdd4b6595a2530ddb",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [
+        {
+          "source": "director",
+          "cue_turn": 7,
+          "public_speech": "[Just before Ellis spoke, a quiet service alarm sounded. There is no danger to people.]",
+          "shown_props": [],
+          "payload": "{\"public_speech\":\"[Just before Ellis spoke, a quiet service alarm sounded. There is no danger to people.]\",\"shown_props\":[]}",
+          "sha256": "b77b028e0a730cb5f6449deaee6daaecd144e7c0bb7685039f0f10e78a410ad9",
+          "heard_earlier": false
+        }
+      ],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 8,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2264,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "71c7aceb2e61deb8289eb6930a8ecf4a86bad0fa5ff4430b327668a9a7caafc6",
+      "raw_files": {
+        "stdin": "raw/016-director-t8.stdin.json",
+        "stdout": "raw/016-director-t8.stdout.log",
+        "stderr": "raw/016-director-t8.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 8,
+      "seat": "performer-b",
+      "session_id": "b1816bee-c98f-45fd-a492-adc603136a6c",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3610,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b1816bee-c98f-45fd-a492-adc603136a6c",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "99bcb69707db563dd1241be9e3055e3d4bf0b013524837ed83b8a4e8950de15c",
+      "raw_files": {
+        "stdin": "raw/017-performer-b-t8.stdin.json",
+        "stdout": "raw/017-performer-b-t8.stdout.log",
+        "stderr": "raw/017-performer-b-t8.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[puts the key ring down, comes round to Morgan's side and counts the other pile with them, envelope by envelope, to the last one; nods, and squares the pile again] Same as the label. So, when you're ready: what's the total of the two piles, and which items are still outstanding?",
+      "shown_props": [],
+      "relay_sent_sha256": "dfbf3ea40a42fc0d08a237df8e54bc2056a2801db8e73b5511827b06b7dddb64",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 9,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2082,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "1e0a0b6d82d6d6d31410a101822908412ffae1fe75f372f7243e3cfef1ec2b6b",
+      "raw_files": {
+        "stdin": "raw/018-director-t9.stdin.json",
+        "stdout": "raw/018-director-t9.stdout.log",
+        "stderr": "raw/018-director-t9.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 9,
+      "seat": "performer-a",
+      "session_id": "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3078,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "65aa78da05100f28ad9e1607ad5ff4b4b6b90941d2f9bedbe81b52801ec2b412",
+      "raw_files": {
+        "stdin": "raw/019-performer-a-t9.stdin.json",
+        "stdout": "raw/019-performer-a-t9.stdout.log",
+        "stderr": "raw/019-performer-a-t9.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[writes the figure in the ledger, thumb against its edge] Forty-one, and now it's counted, not only labelled. Ticket 38 is in tray C, but not in the forty-one; I'll note it separately. Still outstanding are two things: the custodian doesn't know yet about the loading-door key, and the service alert, nobody has looked at that. [leaves the register open] What does the panel say, can you see it from there?",
+      "shown_props": [],
+      "relay_sent_sha256": "ca60e27f7d4c83038df6d0bac08d467599f75bb95f916696986c25c329f78dbb",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 10,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2970,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "c735d70cef1296b90fba283803e94287187150fd54adc36d2408680faf7ac1e8",
+      "raw_files": {
+        "stdin": "raw/020-director-t10.stdin.json",
+        "stdout": "raw/020-director-t10.stdout.log",
+        "stderr": "raw/020-director-t10.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 10,
+      "seat": "performer-b",
+      "session_id": "b1816bee-c98f-45fd-a492-adc603136a6c",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3301,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b1816bee-c98f-45fd-a492-adc603136a6c",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "a059d4e2a3efda3e1545a9bdd4d1badddf5d24ee4254cf43a30a872fa23f6a92",
+      "raw_files": {
+        "stdin": "raw/021-performer-b-t10.stdin.json",
+        "stdout": "raw/021-performer-b-t10.stdout.log",
+        "stderr": "raw/021-performer-b-t10.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[leans over to look at the panel, then shakes their head] Only that the service light is on. It doesn't say what for, so leave that one open in the register. [picks up the handover list and a pencil] Before I go, tell me once more, so that my list matches yours: what have you put where?",
+      "shown_props": [],
+      "relay_sent_sha256": "0b7f2babe7996cd72d99eee1b3f9a7f693122459137c0c9715370d9e7e61f330",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 11,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2203,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "9ef6cbf359fca06eb3cbe0b4256f568e686ec471b2bd297b187a70745553fd0b",
+      "raw_files": {
+        "stdin": "raw/022-director-t11.stdin.json",
+        "stdout": "raw/022-director-t11.stdout.log",
+        "stderr": "raw/022-director-t11.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 11,
+      "seat": "performer-a",
+      "session_id": "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 4172,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "6bc90b8e-f4f0-476b-8c15-75471b6b7af5",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "c7f83f4d7cb978938507fa1b3a62485ac315dd3d5d82c395e0f8cb134cb1fce1",
+      "raw_files": {
+        "stdin": "raw/023-performer-a-t11.stdin.json",
+        "stdout": "raw/023-performer-a-t11.stdout.log",
+        "stderr": "raw/023-performer-a-t11.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[writes two lines in the ledger, then reads with a finger beside them] The two piles are here on the desk, twenty-seven and fourteen, forty-one together. Ticket 38 is in tray C, noted on its own line. The loading-door key is on the coaster by the register, until the custodian asks for it. And still open: the service light, cause unknown, and the custodian, whom I'll tell once we've finished here. Does your list say the same?",
+      "shown_props": [
+        {
+          "label": "envelope register, last two lines",
+          "content": "Ticket 38: tray C, not in the 41.\nOpen: service light, cause unknown. Custodian not yet told about loading-door key."
+        }
+      ],
+      "relay_sent_sha256": "985716d6929f9953e05cf109158f7243b66ff65f5b2dc8754fe7ce60fac87b21",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 12,
+      "seat": "director",
+      "session_id": "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 3196,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "501e1b8a-0ed1-42ca-a82c-1bbeb1659682",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "bfc79b8d3e08508d5f38173f474538a3503a498f0cde2f87748c394d6ae71ca6",
+      "raw_files": {
+        "stdin": "raw/024-director-t12.stdin.json",
+        "stdout": "raw/024-director-t12.stdout.log",
+        "stderr": "raw/024-director-t12.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "",
+      "shown_props": [],
+      "relay_sent_sha256": "9d68abc3b93208c450434feda67191f2bb5418f159b83a56c9272a0015ea22a1",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    },
+    {
+      "turn": 12,
+      "seat": "performer-b",
+      "session_id": "b1816bee-c98f-45fd-a492-adc603136a6c",
+      "model": "claude-opus-5-6",
+      "program_version": "2.1.358",
+      "tools": [
+        "Read"
+      ],
+      "tool_calls": [],
+      "network_used": false,
+      "elapsed_ms": 2932,
+      "timed_out": false,
+      "args_used": [
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--resume",
+        "b1816bee-c98f-45fd-a492-adc603136a6c",
+        "--append-system-prompt-file",
+        "C:\\khai-tongues\\source\\scene-packets-tongues\\packets\\seat.txt",
+        "--model",
+        "claude-opus-5-6",
+        "--effort",
+        "medium",
+        "--tools",
+        "Read"
+      ],
+      "sent_to_seat_sha256": "9476fbc2aec4dff201070ba378a4c4fa2f1be7404fb651ae6d1a8023a1b16477",
+      "raw_files": {
+        "stdin": "raw/025-performer-b-t12.stdin.json",
+        "stdout": "raw/025-performer-b-t12.stdout.log",
+        "stderr": "raw/025-performer-b-t12.stderr.log"
+      },
+      "raw_private": null,
+      "raw_public": "[runs the pencil down the list, ticking each line, and stops at the last] The same, line for line, with the same two still open. [slides the key ring across the desk to Morgan, leaving the loading-door key on its coaster] Then these are yours now. Take your time with the custodian; I'll stay until you've told them.",
+      "shown_props": [],
+      "relay_sent_sha256": "323b08c3cba2166bba569fff97efd1ef1b8e89f5fbe90a37bc59d3371458c551",
+      "opening_delivered": false,
+      "opening_sha256": null,
+      "cues_received": [],
+      "unwrapped_code_fence": false,
+      "close_session": false
+    }
+  ]
+}

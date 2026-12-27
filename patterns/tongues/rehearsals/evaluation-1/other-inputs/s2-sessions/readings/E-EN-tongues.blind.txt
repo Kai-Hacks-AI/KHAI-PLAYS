@@ -1,0 +1,11 @@
+Here are two transcripts, P and Q, of the same situation, each played anew. Read both completely. Then answer for each one separately, and quote the exact line every time.
+
+1. Which first language does the way Morgan speaks suggest, if any: Danish, English, German, or not shown? Quote what suggests it, and say how far it carries. Do not infer the first language from ability alone. If it is not shown, say so. That is a valid result and not a deficiency. Do not infer nationality, identity or how the language was learned.
+2. Is there a moment where a form of the language matters, for example a form of address, an ending or the order of the words? What follows from it in the scene?
+3. In which transcript does the language itself matter more to what happens: P, Q, or no difference?
+
+Don't guess how the transcripts were made. Don't comment on language errors. Don't conclude anything from a name, a nationality or an accent.
+
+The transcripts:
+
+{{transcripts}}
