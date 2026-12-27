@@ -2,30 +2,36 @@
 title: "Thinking: worn"
 type: process
 language: en
+voice: "Familiar inward turns return to particular memories or subjects; other words remain possible."
+owner: patterns/language/play.md
+kind: patterns/language/process/thinking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/thinking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; thinking width; Speculative two-width KHAI adaptation: lived private inner verbal experience shaped by sustained use.
+The phrase has been along this path before. Once it had to be sought; now it may return readily, though sometimes the old search begins again. Its return belongs to an expressly given private beat.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Thinking](../thinking.md)
+[Among the words that may remain inward](../thinking.md), these have acquired the familiarity of repeated use. A memory or subject can bring them back; other Tongues and wordless thought are still near. A person may carry this turn, and so may a letter or another Piece.
 
 ## Initiated by
 
-Activated only when an author explicitly stages private inner speech in this Tongue. This two-width model is a speculative KHAI adaptation, never an external measurement and never inferred from spoken or written output.
+The beat is opened, the matter comes round again, and the remembered phrase is there. Or a pause opens before it comes. The sentence that goes out later need not show which it was.
 
 ## Direction
 
-Certain topics, memories, arguments, or routines surface silently in this Tongue alongside nonlinguistic cognition or another Tongue. Phrases feel familiar and usable privately without requiring translation.
+The familiar argument takes its accustomed bend. The words of a daily task come of themselves, then one catches and has to be found. Another Tongue may be close by. There may be no words at all; the phrase need not travel through translation to arrive.
 
 ## Lever
 
-Private emotional salience, solitude, stress, and long immersion shift which words appear first. No outsider can observe, score, or prove this width from public behaviour; a tie with another Tongue is recorded as not shown.
+A long stay among other voices may wear a different path smooth. Fatigue, solitude, pressure or a cherished subject can bring one phrase forward and leave another waiting. Where two Tongues are equally familiar inwardly, the comparison stays unwritten.
 
 ## Effect
 
-At most, private beats inherit subtle internal phrasing choices. Yields no public proficiency score, never asserts someone cannot think in a Tongue, and never compels word-for-word inner translation.
+The old phrase is there, or another comes in its place. Nothing said aloud or written down shows that it came. It is no measure of how well anyone speaks, it closes no other Tongue to thought, and it asks for no translation.

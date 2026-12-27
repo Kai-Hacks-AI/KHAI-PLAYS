@@ -2,30 +2,36 @@
 title: "Writing: mother-tongue"
 type: process
 language: en
+voice: "Supple, readily available prose; able to be plain or elaborate without making either compulsory."
+owner: patterns/language/play.md
+kind: patterns/language/process/writing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/writing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; writing width; Owner-defined KHAI adaptation: fully at home in written production for this channel.
+The words are at hand when there is something to write. Fully at home in the written Tongue, a plain first phrase or a much more elaborate turn can be made without having to fetch the language first.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Writing](../writing.md)
+[The words left for another to read](../writing.md) can have this ease from their first shape to their last. The small note or long account may bear it; the pen's freedom makes no promise about the voice or ear.
 
 ## Initiated by
 
-Activated when a scene demands composed written text in this Tongue—letters, argument, narrative, or revision under tone and register demands—by a writer for whom this channel is fully at home (an Owner-defined KHAI adaptation independent of acquisition order, parents, nationality, or schooling). Multiple Tongues may hold this width simultaneously.
+A letter may need warmth, an argument restraint, a narrative a different cadence again. The word that came readily may be quite right, or it may be set aside for a gentler one; the line can be made anew. One writer may find that same freedom on a page in another Tongue, learnt early or late, in the family, at school or far from either.
 
 ## Direction
 
-Sentence rhythm, voice, implication, restraint, and playful bending of convention arrive naturally during drafting and revision alike. Plain style or ornate form is a free artistic choice.
+A line can be lengthened, held back, made to imply or made to play against convention; its rhythm and voice lie readily to hand in the first draft as in revision. A few plain words may be exactly right, or a richer form may be freely chosen.
 
 ## Lever
 
-Even home ease still benefits from fact-checking, proofreading, and domain familiarity; a fluent writer can still stumble over unfamiliar orthographic conventions or technical genres.
+A fact still needs checking and a proof still needs reading. An old spelling convention or a technical genre outside the writer's experience may interrupt even a fluent passage.
 
 ## Effect
 
-Readers inherit authoritative compositional ease without implying uniform command of spoken delivery, hearing, or reading across historical periods.
+The page can be made anew with ease; a voice may pause at the first word of an answer, an ear at a passing phrase, an eye at a line in another hand. Each has its own reach.

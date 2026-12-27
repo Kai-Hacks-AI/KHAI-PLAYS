@@ -2,30 +2,36 @@
 title: Writing
 type: process
 language: en
+voice: "A working page, with room for preparation, revision and the marks of other hands."
+owner: patterns/language/play.md
+kind: patterns/language/process/language.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/language.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; channel; Written production in a given Tongue, allowing planning, revision, and asynchronous craft.
+Between what is to be said and its reader there is a page. Words in a Tongue can be set down, shaped and changed before another receives them.
 
 ## Owner
 
-KHAI PLAYS owns this channel definition, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It depends on the shared root Process below:
-
-- Uses (required) [Language](language.md)
+Among [the different reaches of words](language.md), the words left on a page have time to be weighed and made anew. A page may bear the result of that effort and of another hand's help. Beside it lies the unwritten page that the first hand would have to fill alone.
 
 ## Initiated by
 
-Activated when a Persona drafts, copies, edits, or composes a written text—letters, notes, manuscripts, ledgers, or formal replies. Because writing leaves a durable trace, onset is visible in syntax, register choice, and revision marks rather than spoken pacing.
+A note is copied, a ledger entered, a manuscript revised or a letter begun. Here a sentence can wait. A word can be crossed out; a different courtesy can be written in its place. The syntax and register stay on the page; the corrections and the time taken may not.
 
 ## Direction
 
-Written production ranges across four distinct widths named here for orientation only: `copied`, `drafted`, `polished`, and `mother-tongue`. Extra time and external aids let written expression sit far ahead of spontaneous speaking—or trail behind it when schooling and daily use diverged.
+A line may be `copied`, `drafted`, `polished`, or written at `mother-tongue` width. Given time and help, the page may say more than the writer could say at once; where schooling and daily use have taken different paths, speech may instead run ahead of the pen.
 
 ## Lever
 
-Time to revise, reference tools, correspondence models, and editorial feedback strengthen accuracy and tone. Tight deadlines, unfamiliar formal conventions, archaic orthography, or composing under scrutiny expose friction without implying illiteracy or weak speech.
+A model at hand, a reference work, another reader's suggestion or another morning to revise can improve accuracy and tone. A deadline, an unfamiliar formality, old spelling or the sense of being watched can make the writing harder. Once the hour has passed or the watcher has gone, the next line may come more easily, and the voice may have been ready all along.
 
 ## Effect
 
-Recipients inherit a lasting document whose polish may reflect preparation or editing rather than unassisted fluency. One revised letter never certifies unaided drafting or live oral command.
+The reader receives the page that remains, not all the drafts it took; its polish may be the work of preparation or another hand in the editing. Beside that finished letter the first draft may lie heavily scored, or a fresh page may await the writer alone. An answer needed aloud has no such margin.

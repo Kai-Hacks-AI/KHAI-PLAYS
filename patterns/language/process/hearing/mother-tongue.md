@@ -2,30 +2,36 @@
 title: "Hearing: mother-tongue"
 type: process
 language: en
+voice: unhurried, the way one listens in one's own kitchen
+owner: patterns/language/play.md
+kind: patterns/language/process/hearing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/hearing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; hearing width; Owner-defined KHAI adaptation: fully at home in auditory comprehension for this channel.
+The meaning of familiar or changing talk is simply there, the way the stairs are known in the dark. Fully at home with the sound of this Tongue, the words and their turns can come through together.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Hearing](../hearing.md)
+In [what comes in at the ear](../hearing.md) there is room for the casual aside, the unfinished sentence and the joke, without having to assemble the words first. That ease can be present without a word back; the other reaches have doors of their own.
 
 ## Initiated by
 
-Activated when a scene demands following live speech in this Tongue—fast interplay, implication, shifting register, or overlapping talk—by a listener for whom this channel is fully at home (an Owner-defined KHAI adaptation independent of acquisition order, parents, nationality, or accent). Multiple Tongues may hold this width simultaneously.
+Imagine three people talking across one another over the potatoes. One of them means the opposite of what they are saying, and a fourth, standing with their back to them, laughs in the right place. It might be other people and another dish, and the meaning would come in as easily. The talk might have been learnt early or late, in a family or far from it; a different accent might answer. There can be several kitchens in which the ear is just as much at home.
 
 ## Direction
 
-Rapid conversation, half-finished sentences, local cadence, dry understatement, and simultaneous emotional cues register automatically without effortful decoding.
+A sentence trails away, and it was complete. A voice goes up at the end where in the next valley it would have gone down. *Not bad*, says somebody, and it is high praise. None of this need be put together word by word. It can come in all at once, like the smell from the oven.
 
 ## Lever
 
-Deafening noise, mumbling, unfamiliar specialist jargon, or exhausted attention still block or distort what reaches the ear; home ease is never omniscient hearing.
+Perhaps the mixer is running, or somebody mumbles, or two of them talk shop in words that only the shop knows, or one simply hasn't been attending, and then one has to ask, at home as anywhere. An ear that is at home doesn't therefore hear everything.
 
 ## Effect
 
-Scenes inherit intuitive uptake of spoken nuance without inferring anything about how the listener speaks, writes, or thinks privately.
+What was meant comes in together with what was said, and the evening goes on without an explanation. How the same person speaks, or writes, or thinks when alone, is kept in other rooms.

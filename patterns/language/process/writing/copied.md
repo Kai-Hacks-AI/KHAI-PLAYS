@@ -2,30 +2,36 @@
 title: "Writing: copied"
 type: process
 language: en
+voice: "A cautious rhythm of looking, transferring and checking; the next original line is not yet secure."
+owner: patterns/language/play.md
+kind: patterns/language/process/writing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/writing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; writing width; Minimal written production limited to copying models, short labels, names, or formulaic lines.
+A model supplies the words for a name, a label or a short familiar formula. Look, transfer, check. The next original line in this Tongue is not yet secure.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Writing](../writing.md)
+[Words can be left on the page](../writing.md). They may be quite right, although the wording of a new paragraph is still out of reach without the example.
 
 ## Initiated by
 
-Activated when a writer can transcribe accurately, fill standard forms, or adapt short template sentences in this Tongue, but cannot safely draft original prose alone.
+The form has a place for an entry. The example lies open: a short sentence to adapt, a passage to transcribe. The next line is blank; without that support the draft may not come.
 
 ## Direction
 
-Original sentences lean heavily on visible models, dictionary lookups, and short fixed clauses. Unfamiliar spelling rules or formal salutations create conspicuous hesitation.
+The model lies beside the page. A clause is taken from it; a word is looked up; the next original sentence still leans on what can be seen. An unfamiliar spelling or salutation may require a pause before the pen moves.
 
 ## Lever
 
-Clear exemplars, printed forms, and unhurried time make copied entries dependable. Original correspondence, persuasive essays, or live note-taking quickly exceed what this width supports.
+With a clear example, a printed form and time to check, the entries can be dependable. Take the example away and ask for an original letter, a persuasive essay or notes made as someone speaks: the available support may no longer be enough.
 
 ## Effect
 
-Readers inherit accurate copied wording or brief functional notes that carry no guarantee of unaided authorship or spontaneous speech.
+The reader may receive accurate copied words or a short note that does its work. Take away the model: a new line may stay blank, or it may begin. Asked aloud for the same words without a model, the voice may have to find its own way.

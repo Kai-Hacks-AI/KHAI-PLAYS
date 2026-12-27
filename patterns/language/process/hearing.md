@@ -2,30 +2,36 @@
 title: Hearing
 type: process
 language: en
+voice: leaning towards a sound that will not come back
+owner: patterns/language/play.md
+kind: patterns/language/process/language.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/language.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; channel; Auditory comprehension of live or recorded speech in a given Tongue.
+Sound comes and goes. A voice in the room or in a recording carries words in this Tongue. What comes through while it goes by is a different matter from what might be said back.
 
 ## Owner
 
-KHAI PLAYS owns this channel definition, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It depends on the shared root Process below:
-
-- Uses (required) [Language](language.md)
+This [reach in words](language.md) lies in the capacity to take in the passing voice, or in the portion of a sounding exchange that is actually taken in. What is done with it remains open.
 
 ## Initiated by
 
-Activated when a Persona must follow spoken utterances in real time—casual banter, rapid debate, overlapping voices, regional accents, or formal delivery. Effortful comprehension can appear intact on the surface while draining attention underneath.
+Listen. Two at the next table, both at once. A quick quarrel. An accent from beyond the hills. An official sentence, read out as if nobody had to understand it. Perhaps every word arrives. Holding them all may cost attention; attention may be wanted elsewhere.
 
 ## Direction
 
-Auditory comprehension ranges across four distinct widths named here for orientation only: `decoded`, `followed`, `caught`, and `mother-tongue`. Hearing can run ahead of speaking, or behind it.
+`decoded`: there, a word. `followed`: there is a thread, and it leads on. `caught`: the tone has come along with it. `mother-tongue`: there was nothing to do but listen. This ear may be far ahead of the same person's speech. It may also lag behind.
 
 ## Lever
 
-Clear articulation, visual cues, context, repetition, and moderate speed widen what comes through. Background noise, fast overlapping speech, unfamiliar regional features, irony, and prolonged listening fatigue reduce effective uptake even when vocabulary is known.
+Closer. One at a time, and clearly, and not so fast. Let the hands be seen. Again, please, and what is it about? Now more comes through. Then a door, a crowd, voices over voices, the speech of another region, something said that means its opposite, the third hour of it, and less comes through, although every one of the words was known.
 
 ## Effect
 
-What enters the scene depends on what the listener actually caught: missed qualifiers, latched-on gist, picked-up undertone, or quiet exhaustion. Listening strain is never proof of a permanent deficit or universal fatigue law.
+The scene goes on with what was caught. The *unless* that was missed is missing from now on. Or the joke is gone; or the joke was all that stayed; or a coldness under the words; or only tiredness, which nobody else can hear. Tonight the sound has come a long way. Tomorrow, rested, the same ear may take it in at once; beside it another ear may have heard differently tonight.

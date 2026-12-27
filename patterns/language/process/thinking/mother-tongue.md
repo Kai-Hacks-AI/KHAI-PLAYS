@@ -2,30 +2,36 @@
 title: "Thinking: mother-tongue"
 type: process
 language: en
+voice: "Quiet ease, with the brevity of what need not be explained to anyone else."
+owner: patterns/language/play.md
+kind: patterns/language/process/thinking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/thinking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; thinking width; Owner-defined speculative KHAI adaptation: fully at home in private inner verbal experience.
+Already there. The inward reply is at home in its words. In an expressly given private beat there may be this ease; there may also be thought without a word.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Thinking](../thinking.md)
+[What might be put inwardly into words](../thinking.md) is near enough to need no intermediary. It stays where it is, whether a person carries it or a letter or another Piece.
 
 ## Initiated by
 
-Activated only when an author explicitly stages a scene demand for private inner verbalization in this Tongue—hesitation, silent framing, or inward reflection—by a Persona for whom this channel is fully at home internally (an Owner-defined KHAI adaptation independent of acquisition order, ancestry, or nationality). Multiple Tongues may qualify independently.
+A reply, not yet said. A hesitation, already worded. Open the beat, and the words are there. More than one Tongue may be equally at home here; neither first learning, descent nor country settles which.
 
 ## Direction
 
-Reflexive phrasing, private shorthand, emotional self-talk, and unguarded recollection arrive effortlessly without mediating through another Tongue. Nonlinguistic thought remains distinct.
+A word comes. No other word has to come first. A phrase shortens to what is needed and need never be said. Wordless thought is still distinct.
 
 ## Lever
 
-Private reflection stays unobservable from outside; stress or shifting life contexts can still draw forward another Tongue. When two Tongues feel tied here, report the comparison as not shown rather than forcing a ranking.
+Under pressure, or as the circumstances of a life change, another Tongue may come nearer. Two may be equally near. Their comparison is left unwritten.
 
 ## Effect
 
-Shapes only explicitly authored inner beats, never licensing external inference, stereotype, or a public fluency score.
+The inward words stay inside. What is said or written outside tells nothing about that ease. No score comes of it, no stereotype and no rule against other Tongues.

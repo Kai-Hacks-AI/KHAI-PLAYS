@@ -2,30 +2,36 @@
 title: "Writing: drafted"
 type: process
 language: en
+voice: "Plain original sentences that carry their meaning before the finer phrasing has settled."
+owner: patterns/language/play.md
+kind: patterns/language/process/writing.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/writing.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; writing width; Working written production that conveys original content plainly, benefiting from revision or editing.
+Something original is put into straightforward written words. The meaning stands. The draft may still need another reading or another hand.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Writing](../writing.md)
+What [this page can carry](../writing.md) is an original connected account. The finer phrasing may wait without losing that account; another hand's later work does not become part of the original draft.
 
 ## Initiated by
 
-Activated when a writer composes original letters, summaries, reports, or narrative notes in this Tongue using straightforward grammar and clear paragraph structure.
+The first paragraph sets out the matter. One clear sentence, then another: the letter, report, summary or narrative note begins to take shape. The wording is the writer's own.
 
 ## Direction
 
-Core facts and sequence come through reliably, while subtle tone, idiomatic cadence, and complex subordination may feel stiff, repetitive, or slightly off-register before review.
+The facts stand in order and the meaning is there. A phrase may recur because the better turn has not yet been found; the tone of a complex sentence may not quite fit the occasion. The draft remains readable while those choices wait for review.
 
 ## Lever
 
-Quiet revision, spellchecks, reference texts, and a second reader sharpen drafts markedly. Short deadlines or high-stakes formal letters expose register seams and literal phrasing.
+There is time to try another phrasing, check a spelling, consult a reference or ask a second reader. A formal letter that must go at once may leave a literal expression or an awkward shift of register on the page.
 
 ## Effect
 
-Recipients inherit legible original intent rather than finished literary voice. A revised published piece never proves the first draft flowed unaided.
+The draft bears its writer's own meaning, legible even where the phrasing has not found its final cadence. The published piece may stand smooth and clear while the first draft still bears the place where another hand helped it along.

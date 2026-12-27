@@ -2,30 +2,36 @@
 title: "Speaking: worn"
 type: process
 language: en
+voice: like a good coat after years of wear, easy in the shoulders, with a hand now and then at the button
+owner: patterns/language/play.md
+kind: patterns/language/process/speaking.md
+uses:
+  sections:
+    owner:
+      required:
+        - patterns/language/process/speaking.md
 ---
 
 ## Taxonomy
 
-Process; human linguistic capability; speaking width; Sustained, flexible spoken production shaped by broad active use, short of effortless home ease.
+The Tongue sits well through many kinds of company. The argument, the story, a finer turn of phrase can go along together. Only now and then is there a little checking of the fit.
 
 ## Owner
 
-KHAI PLAYS owns this width description, reworked from `ChBrain/khai @ c8c56c7e843eac2eb33709d06ad1d7aca4dd8c00` (`packages/engines/language/`). It links upward only to its parent channel Process:
-
-- Uses (required) [Speaking](../speaking.md)
+In [the talk of the moment](../speaking.md) there is room to turn and move. The fit is accustomed; once in a while a hand goes to the button. The coat is there to be worn or left alone.
 
 ## Initiated by
 
-Activated when a speaker sustains debate, persuasion, narrative pacing, and calibrated register across varied topics. Hesitation appears mainly under sharp nuance, unfamiliar idiom, or extreme fatigue.
+The conversation turns from business to gossip and from gossip to an objection, and the speaker turns with it, persuades, holds back the best of a story for its end, is courteous to one neighbour and a little dry with the next. There is nothing to notice, unless the distinction is a very fine one, the idiom a stranger, or the hour extremely late.
 
 ## Direction
 
-Arguments land cleanly with appropriate politeness, shifts in emphasis, and spontaneous repair. Only tightly local jokes, rare cultural allusions, or sudden emotional spikes reveal careful monitoring underneath.
+The argument lands, and it lands politely. An emphasis is moved, a slip is mended in passing, and nobody looks up. Only at a joke that is known in three streets and nowhere else, at an allusion from far off, or when feeling comes all at once, does the hand go to the button: a small check, hardly longer than a breath, whether everything still sits.
 
 ## Lever
 
-Immersion, calm turn-taking, and domain familiarity keep delivery natural. Exhaustion, rapid overlapping banter, or unfamiliar regional registers can briefly pull phrasing toward safer textbook forms.
+Daily use keeps it in shape, and so does company that takes its turns in peace, and a subject one has worked in. Exhaustion creases it. So does banter that runs over itself, or the speech of a region one has never lived in, and then the phrasing may go back for a while to something safer and rather stiff, as if it had been taken from a very good textbook.
 
 ## Effect
 
-Listeners inherit nuanced, reliable speech that holds its own in demanding company, while still allowing subtle moments of deliberate choice rather than automatic reflex.
+It holds its own in demanding company. The weight falls on the right word and the fine difference is made. Sometimes there is a small adjustment before the word comes.
