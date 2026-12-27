@@ -22,7 +22,7 @@ const TALES = 'excluded-tales-with-ten.txt';
 // The four files a run may see, as they were cast. The Sourcebook goes into no run.
 const LENSES = {
   grimm: {
-    list: '7b7442f287d0f58367f1f167a0ec1e52bf5ebc118dd7bbe4c03755d19a0298a6', host: 'host-de.md', contrast: 'contrast-de.md', runs: 4,
+    list: 'e3e27e743434b1dc8251fd5565e455c10fbdd0c1797dd3283c1839569bab272e', host: 'host-de.md', contrast: 'contrast-de.md', runs: 4,
     files: {
       'play.md': 'aeabf19b1d3782180894f5c93dd0a5924f20c3632335d7b9346c7ba291906032',
       'process/telling.md': '09cc23fc6327197db57e9371c3b628cdfdfc6d5a0c611f84ce799bb0b44573a4',
@@ -33,7 +33,7 @@ const LENSES = {
     texts: ['1418b7ba29504120c3aeff300d66a829dabf6cc9c40c2fa6a5ee50a21c5ee5d1', '3866c42a61160100b8fa0f75b1630cbe8e081e9dd3730eba95f1375a260819eb', '69682293484b1dd58f350637a7c51ab2962d1a6d225c8bd4ea98884f075c80e9', '7ef82d14fe02583ca50505baf148079a3e2d309a791c4deb4cc6495fad688d49', 'b8f77c77d840d0524cbcbec2ca73cf0f448c32625d59a71cf8665b53213b631a', 'cd4184049e45fdde9f4e17c6c12e7a30033966b10ccb3d73b08fc0fa8194bbcc', 'd74c27baca1e54e7cb53aa1358409a6ee31cfacce8c3537b215da266cd5ca884', 'f418ff036cd3e3393f3615e44f1141c90ad54de7c922148abd2e5f245b9c9e65'],
   },
   andersen: {
-    list: '9de4fa215733c55d40fdb2b48893a3e61a725534d868aef61cdd408e804406ee', host: 'host-da.md', contrast: 'contrast-da.md', runs: 6, other: 'grimm',
+    list: 'f86ce53c28e472afd1a6ceda81f063b12cfc8c7da4316c9fe434140238210dd7', host: 'host-da.md', contrast: 'contrast-da.md', runs: 6, other: 'grimm',
     files: {
       'play.md': '6891b39671b6a99fcbaff48bd16cc0d21c8e3eff1bddf622b59c9a39d136c482',
       'process/telling.md': 'cba360482eb66911d8b6f89b06c42082e8b2441cbe5b9368222cf96928eb686d',

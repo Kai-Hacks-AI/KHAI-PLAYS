@@ -25,7 +25,7 @@ $CODEX_DIR  = Join-Path $ROOM 'codex-login'
 $CODEX_JS   = Join-Path $ROOM 'programs\node_modules\@openai\codex\bin\codex.js'
 $CLAUDE_BIN = Join-Path $ROOM 'programs\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
 $LENSES     = Join-Path $ROOM 'source\lens-run\lenses.mjs'
-$LENSES_SHA = 'da22f6597b9fb5bc44bcd641f04cdad1a8247de4d07a60af91737f42c9e62206'
+$LENSES_SHA = 'a6ce3089e6c895467a67d5d797988e9d49d22f480f9900ce5d329f6bac293185'
 
 $userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\') + '\'
 $roomFull = [IO.Path]::GetFullPath($ROOM).TrimEnd('\') + '\'

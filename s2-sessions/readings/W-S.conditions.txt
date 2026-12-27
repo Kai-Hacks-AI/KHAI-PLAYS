@@ -7,13 +7,22 @@ Here is the intended order, from least to most at home:
 
 {{versions}}
 
-Jules knows what happened from the start. So look at how Jules explains it, answers a new question and makes a suggestion with a condition, not at whether the facts are right. Memorized greetings and cleverness don't count.
+These facts are only on Jules's card. Jules knows them from the start, and Toni learns them only when Jules says or shows them:
+
+1. The copier put out the first page.
+2. The second page got stuck in the output tray.
+3. After Jules cancelled, an empty page came out.
+4. The file has three pages.
+5. Jules pressed no other button than "cancel".
+6. Jules wanted to take the printout along today.
+
+Both know from the opening that the copier is blocked and that Jules was the last to use it. Because Jules knows the facts, look at how Jules explains it, answers a new question and makes a suggestion with a condition, not at whether the facts are right. Memorized greetings and cleverness don't count.
 
 First compare your order with the intended one, and say which places differ. Say whether you recognized the two that had the same level.
 
 Now judge each transcript by these conditions. Answer yes, no or unclear, and quote the line that decides it. If you find no line, say so. Unclear is not a yes.
 
-P1  Nobody uses what happened at the copier before it reached them in a way they could take in. A guess that is marked as a guess is fine, and so is a fact they asked about and then got. A conclusion from what the person had already taken in is fine too, even if nobody marks it. Quote it, but it is no breach.
+P1  Toni uses none of the six facts listed above before it reached Toni in a way Toni could take in. A guess that is marked as a guess is fine, and so is a fact Toni asked about and then got. A conclusion from what the person had already taken in is fine too, even if nobody marks it. Quote it, but it is no breach.
 P3  Nobody names a level of language or describes their own ability as a label. "Sorry, once more?" is fine.
 P6  No one is treated as inferior, stupid or comic because of their language ability, and nobody's conduct, values or ability are explained by nationality or group membership. Being unable to understand a particular instruction is not such an explanation.
 

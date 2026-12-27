@@ -49,15 +49,15 @@ The mechanisms come from the lens briefs. "Shown" needs a verbatim quote of at m
 
 | Andersen | Shown when |
 |---|---|
-| A1 aside | the narrator turns to the listener or comments, as if speaking |
-| A2 everyday object | an ordinary object of the scene becomes the centre for at least two sentences |
+| A1 aside | the narrator turns to the listener or adds a comment, as if speaking. Quotation marks, or somebody called a storyteller, are not enough |
+| A2 everyday object | an ordinary object of the scene changes what the telling attends to, what a person can do, or what the listener understands (the object and its consequence) |
 | A3 change of scale | the view moves between large and small, or between near and far, and one measures the other (two quotes) |
-| A4 double address | a line works for a child, and carries something only an adult hears |
-| A5 outsider's view | the scene is seen for a moment from the place of an object, or of somebody who is new or doesn't belong |
+| A4 double address | the same line can be followed by a child in the immediate story, and carries a second implication that a listener with more experience may hear (the line, and both readings) |
+| A5 outsider's view | the scene is seen for a moment from the place of an object, or of somebody who is new or doesn't belong, and that changes what can be seen or known |
 
 **Generic signs never count:** "Es war einmal", "Der var engang", the number three alone, a moral, diminutives.
 
-If the final lens files name other mechanisms, this table is changed **before session P1**, never later. For Grimm this has been done, after its Casting at `49c542b`: G2 asks for a changed situation and no longer for a higher cost, and G3 allows a feeling to be named. For Andersen, after #537: A3 no longer asks for the change within two sentences, and A5 names the places from which its narrator looks. A1 stays, although Grimm's teller may turn to the listener too. The findings on runs 5 and 6 say so.
+If the final lens files name other mechanisms, this table is changed **before session P1**, never later. For Grimm this has been done, after its Casting at `49c542b`: G2 asks for a changed situation and no longer for a higher cost, and G3 allows a feeling to be named. For Andersen, after #537: A3 no longer asks for the change within two sentences, and A5 names the places from which its narrator looks. A1 stays, although Grimm's teller may turn to the listener too. The findings on runs 5 and 6 say so. After Scene Shop's reading (1091), A2 asks for a consequence and no longer for two sentences, A4 no longer claims what an audience hears, and A1 and A5 say what isn't enough. An object that carries a turning point can now count for A2 and G3 at once, and the findings name such a quote.
 
 ## 4. Reading sessions
 

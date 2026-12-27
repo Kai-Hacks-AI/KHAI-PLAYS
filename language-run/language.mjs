@@ -40,7 +40,7 @@ const claude = join(programs, '@anthropic-ai', 'claude-code', 'bin', 'claude.exe
 const codex = join(programs, '@openai', 'codex', 'bin', 'codex.js');
 const HASHES = [
   [join(packets, 'SHA256SUMS'), 'b35aa435ae99bbabbf8b8fcae865d3019f40ad48356046d7a70d6ebf3dcef954'],
-  [at('scene-packets-language', 'SHA256SUMS-other-inputs'), 'c3635415f22604343170f9d67a9ac1bff914d1459a6ae89cfd1a5e9827515d7f'],
+  [at('scene-packets-language', 'SHA256SUMS-other-inputs'), '472746c47bb7077da114ee11011c9bde9b87bb28b967f4b4edf4359e70fa87a6'],
   [at('host-checks', 'scene-driver.mjs'), '815eae03a8dad0e3983d733ca922aceb415ff9d03f7064dadeb21c3d5a5724d1'],
   [at('bass-run', 'check-host-isolation.mjs'), 'a1a759a210a137e63cc7db2f547d07689d014c7a03055f4df3ad996aa2e8a046'],
   [at('s2-sessions', 'start-session.mjs'), '6a25be2d88e8599398f8d3588184a39a204c698c633b8af60506835e5e84d02f'],

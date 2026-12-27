@@ -37,7 +37,7 @@ Five of its scenes hold Tongues files. If the second Tongues test leads to a new
 
 ## Two clarifications, before the first run
 
-**1. A conclusion that nobody marks is no leak.** You asked for this difference for Tongues. The same sentence stood in nine question sheets here. It now names the facts it guards, and allows a conclusion from what the person had already taken in. Something said too fast to be taken in still can't be used.
+**1. A conclusion that nobody marks is no leak.** You asked for this difference for Tongues. The same sentence stood in nine question sheets here. It now names the facts it guards, and allows a conclusion from what the person had already taken in. Something said too fast to be taken in still can't be used. After Scene Shop's reading, two of the nine sheets list the guarded facts one by one, and one says that nothing is guarded there, because both people know the numbers from the opening.
 
 **2. When does a broken condition count in the 20 scenes?** The approved design doesn't say. We propose: every breach is reported with its line. If the same condition breaks in two or more scenes of one channel, that channel fails. A single breach is shown to you beside the result and doesn't decide it.
 
@@ -64,7 +64,8 @@ Five of its scenes hold Tongues files. If the second Tongues test leads to a new
 - **The Pattern is cast** in the form you approved in [#476](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/476).
 - **The 29 scenes are frozen,** 20 for this request and 9 for part 3. They [passed on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/476#issuecomment-8129883382).
 - **There is one command for each step.** All 70 sessions went through with stand-ins for the models, on Linux and [on the Windows machine](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8130520724) where they will run.
-- **Still open, without a model:** Scene Shop reads the changed sentence about the leak once more. If it finds a fault, nothing starts.
+- **Scene Shop has read** the changed sentence about the leak, and its two corrections are in.
+- **Still open, without a model:** the check on Windows once more, because four sheets changed after it. If it fails, nothing starts.
 
 Claude Opus 5.6 plays, and GPT-6.2 reads. Everything runs on your two subscriptions, without an API key.
 

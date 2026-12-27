@@ -35,7 +35,7 @@ Claude Opus 5.6 tells, and GPT-6.2 reads, on your two subscriptions.
 
 ## What changed since your approval
 
-**The five moves now fit the finished lenses,** as the plan asked before the first check. Four of the ten lines are different:
+**The five moves now fit the finished lenses,** as the plan asked before the first check. Seven of the ten lines are different. The first four follow the finished texts:
 
 | Move | It was too narrow, because the finished text says |
 |---|---|
@@ -44,11 +44,21 @@ Claude Opus 5.6 tells, and GPT-6.2 reads, on your two subscriptions.
 | Andersen, large and small | the journey may take a whole evening, and not only two sentences |
 | Andersen, seen from the side | the stool and the new woman stand inside the scene |
 
+The others come from [Scene Shop's reading](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8131155956):
+
+| Move | It was | It is now |
+|---|---|---|
+| Andersen, the everyday object | the object is the centre for at least two sentences | the object changes what the telling attends to, what a person can do, or what the listener understands |
+| Andersen, two listeners at once | the line carries something only an adult hears | a child can follow the line, and somebody with more experience may hear a second meaning in it. Nobody claims what an audience really hears |
+| Andersen, the aside | – | it adds that quotation marks alone aren't enough |
+
+"Seen from the side" now also has to change what can be seen or known. **These lines count for both lenses,** because the reader looks for all ten moves in every text.
+
 ## What is ready
 
-- **Both lenses are written.** [Grimm's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524) is cast. You accepted Andersen's in [#537](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537). Its Casting waits for Scene Shop's reading, and its sessions wait for the Casting.
+- **Both lenses are written.** [Grimm's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524) is cast. You accepted Andersen's in [#537](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537). Scene Shop's reading passes as well. Its Casting waits for your formal approval there, and its sessions wait for the Casting.
 - **There is one command for each step.** Both tests went through on Linux with stand-ins for the models and with the finished lenses, 21 and 29 sessions.
-- **Still open, without a model:** Scene Shop reads the ten moves once more, and the same run on Windows. If one of them fails, nothing starts.
+- **Still open, without a model:** the same run on Windows. If it fails, nothing starts.
 
 ## The review of the writing
 
