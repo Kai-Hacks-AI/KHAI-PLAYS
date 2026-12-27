@@ -1,0 +1,1 @@
+Du singst gern mit Robin, aber morgen möchtest du nicht wieder nur zuhören. Du willst deinen Platz nicht auf Kosten der Freundschaft gewinnen. Die Liste liegt zwischen euch; du kannst sie ausfüllen, gemeinsam mit Robin eine Entscheidung treffen oder auf den Platz verzichten. Du kannst nicht für die Botin oder andere Menschen sprechen.

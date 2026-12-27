@@ -20,7 +20,7 @@ $TEMP_ISO  = Join-Path $ROOM 'temp'
 $CODEX_DIR = Join-Path $ROOM 'codex-login'
 $CODEX_JS  = Join-Path $ROOM 'programs\node_modules\@openai\codex\bin\codex.js'
 $PROGRAM   = Join-Path $ROOM 'source\tongues-evaluation-2\evaluation-2.mjs'
-$PROGRAM_SHA = 'NOT FROZEN YET'
+$PROGRAM_SHA = '0b825bb6d8535f4bb3d0f82e88b72d50f69c9daf78c5ff18cf4e035effac454d'
 
 if ($ROOM.StartsWith($env:USERPROFILE, [StringComparison]::OrdinalIgnoreCase)) { throw "STOP: $ROOM must lie outside USERPROFILE" }
 foreach ($f in $PROGRAM, $CODEX_JS) { if (-not (Test-Path $f)) { throw "STOP: missing $f" } }

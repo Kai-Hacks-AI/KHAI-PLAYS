@@ -26,3 +26,7 @@ One folder for each scene, named after the language it is played in: `de`, `da`,
 - **A always begins.** The two take turns, for 8 to 12 contributions. There is no Director, so no card may wait for a cue.
 - **No card and no promptbook names a form of language,** asks for an address, or says that language matters here.
 - Persona B has no first language noted.
+
+## Where these three come from
+
+Scene Shop wrote the openings and the cards ([1095](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8131126628)). They stand here word for word, with one move: the sentence about the first language left card A and stands in persona A. Preview Panel added the short personas, the promptbooks and `scene.json`. The first language itself isn't on the guarded list, because the list would tell the blind reader about it.

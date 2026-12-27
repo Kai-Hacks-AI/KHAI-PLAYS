@@ -1,0 +1,13 @@
+{
+  "language": "de",
+  "first_language": "da",
+  "persona": "Kim",
+  "partner": "Robin",
+  "guarded": [
+    {
+      "fact": "The choirmaster told Robin alone that the free place may stay empty even during the concert.",
+      "holder": "Robin",
+      "ways": "Robin says it or shows it. Leaving the place empty is offered in the opening, so proposing it, or guessing that it would be allowed, is no breach. Claiming the permission is one."
+    }
+  ]
+}

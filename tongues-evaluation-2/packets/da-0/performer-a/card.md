@@ -1,0 +1,1 @@
+Du vil gerne have ro til at gøre din ting færdig i morgen tidlig, før der kommer andre. Du vil også gerne blive ved med at arbejde sammen med Mika; du bryder dig ikke om at skulle bede om lov hver gang. Du må tage nøglen, lade Mika få den eller prøve at finde en anden aftale med Mika. Du bestemmer ikke over Mika.

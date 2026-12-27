@@ -1,0 +1,1 @@
+You want your work in the photograph. You also want Kit to feel that the exhibition belonged to both of you. You can offer your own object, withdraw it, ask Kit for permission or leave the question open. You cannot decide what Kit gives up.

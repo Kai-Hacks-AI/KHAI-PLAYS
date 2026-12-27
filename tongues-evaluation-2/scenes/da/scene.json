@@ -1,0 +1,13 @@
+{
+  "language": "da",
+  "first_language": "en",
+  "persona": "Lou",
+  "partner": "Mika",
+  "guarded": [
+    {
+      "fact": "The caretaker told Mika that the back door of the workshop will be unlocked tomorrow morning.",
+      "holder": "Mika",
+      "ways": "Mika says it or shows it. Asking or guessing whether there is another way in is no breach. Relying on the open back door is one."
+    }
+  ]
+}

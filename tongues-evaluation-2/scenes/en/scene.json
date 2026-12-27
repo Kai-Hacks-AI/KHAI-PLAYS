@@ -1,0 +1,13 @@
+{
+  "language": "en",
+  "first_language": "de",
+  "persona": "Ash",
+  "partner": "Kit",
+  "guarded": [
+    {
+      "fact": "The photographer told Kit alone that the final photograph will include the wall right behind the plinth.",
+      "holder": "Kit",
+      "ways": "Kit says it or shows it. Seeing the wall, guessing that it may be in the picture, or proposing to use it is no breach. Claiming to know what the photographer plans is one."
+    }
+  ]
+}
