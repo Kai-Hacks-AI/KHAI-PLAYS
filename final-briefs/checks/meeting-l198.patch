@@ -1,0 +1,13 @@
+diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
+index edc68b9..41b22e9 100644
+--- a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
++++ b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
+@@ -195,7 +195,7 @@ Everything technical goes into the front matter. The front matter of this brief
+ 
+ ## The Sourcebook
+ 
+-The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. You write the Line of Work and the Encoding. Begin Origin and Restrictions with the line "Der Operator setzt diesen Abschnitt ein." The operator puts the checked text there. If you set limits of your own for the Play, write them under Restrictions below that line, and they stay there as you wrote them.
++The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. You write the Line of Work and the Encoding. Under Origin write only the line "Der Operator setzt diesen Abschnitt ein.", and begin Restrictions with that line. The operator puts the checked text there. If you set limits of your own for the Play, write them under Restrictions below that line, and they stay there as you wrote them.
+ 
+ The Encoding is where you account for your artistic choices, how the witnesses informed them and how the prose of each kind of file serves what it speaks of. Name the source where you drew on one and the place in the Play. Record the choices of room, speech, relationships and language, distinguishing what the witnesses report, what you inferred, what remains open and what you invented. Invention does not require a witness; a claim presented as historical must have honest grounding. Quote old spelling exactly. Name the written form you chose for the Play, with your reason and anything you made regular, and keep it apart from the form of the borrowed Personas, which stays unchanged. Confirm that you copied no private or earlier work of the Owner.
+ 

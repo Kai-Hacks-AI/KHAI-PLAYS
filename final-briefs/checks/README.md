@@ -2,5 +2,14 @@
 
 | File | What it is for |
 |---|---|
-| `meeting-operator-brief.patch` | puts the last section of `operator-brief.md`, which stood in German, into English. Applies on `ab3ddc6` (#519) |
-| `meeting-author-brief-reviewed.json` | the six passages in `author-brief.md` that a person has read and that are plain English. Copied to the root of a clean clone and passed with `--exemptions`, it makes the gated check end with 0. If one byte of a passage changes, the check fails |
+| `meeting-operator-brief.patch` | puts the last section of `operator-brief.md`, which stood in German, into English. Applied in #519 |
+| `meeting-author-brief-read.json` | the 23 paragraphs of `author-brief.md` from "What is known" to the end that a person has read and that are English, pinned by hash |
+| `renew-reviewed.mjs` | finds the passages the check is unsure about, makes sure that each lies in a paragraph that was read, writes the list for `--exemptions` and runs the check with it. It stops at a wrong language, a changed paragraph or one that wasn't read |
+| `meeting-author-brief-reviewed.json` | its result for `eec0fac` (#519). Copy it to the root of a clean clone |
+| `meeting-l198.patch`, `meeting-author-brief-reviewed-l198.json` | a clearer line 198, and the result for that text |
+
+After an edit elsewhere in the file:
+
+```powershell
+node renew-reviewed.mjs meeting-author-brief-read.json <clone>\playmaking\opera\shared\lang-check\lang-check.mjs <clone> <clone>\meeting-author-brief-reviewed.json
+```

@@ -1,0 +1,65 @@
+[
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 17278,
+      "end": 17412
+    },
+    "text_hash": "2b0c8a14785ee2ce9396512c82e260c8b013290e6e1dd9d0ac558c661090aeac",
+    "reason": "Reviewed. English. It names German and Danish titles of tales."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 19499,
+      "end": 19625
+    },
+    "text_hash": "ce07e73acc8f56b7627630479232fca3b28c1651741d3136b542491c6c4103f7",
+    "reason": "Reviewed. English. It names a street, two hotels and families."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 20890,
+      "end": 21019
+    },
+    "text_hash": "5d0f9b3ea5c5837dec999e1108a9a475c11cedee2c3c156448d0ef7b8d0c9f5d",
+    "reason": "Reviewed. English. It names Hertz and Grimm."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 22790,
+      "end": 23020
+    },
+    "text_hash": "3111657d51f113329a05397e6961f03271ba24175cfc1358b76f82b38b59b1ba",
+    "reason": "Reviewed. English. It is about languages and names people."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 23752,
+      "end": 23866
+    },
+    "text_hash": "53fa36112ea036fa541936d75a6f7cafbb7ec9e1eaac893f4d4b29ce108bf274",
+    "reason": "Reviewed. English. It lists German word forms."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 23925,
+      "end": 24172
+    },
+    "text_hash": "9c770bc985ec499022ea78beaf9d18ce41a6478c24b020108ad425ea635c4999",
+    "reason": "Reviewed. English. It lists Danish word forms."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 24644,
+      "end": 24791
+    },
+    "text_hash": "75a61e490de4a4c3b9ca809a7c9f01211414a9f5e68402528bd4f8b5e6908912",
+    "reason": "Reviewed. English. It lists Prussian and Danish measures."
+  }
+]
