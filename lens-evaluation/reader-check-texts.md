@@ -8,12 +8,12 @@
 
 | Check | Text | Print that counts | Where it is |
 |---|---|---|---|
-| **German 1**, own | *Frau Holle*, KHM 24 | 1843, volume I | [transcription](https://de.wikisource.org/wiki/Frau_Holle_%281843%29), **pages missing in the record** |
-| own | *Rapunzel*, KHM 12 | 1843, volume I | [volume](https://de.wikisource.org/wiki/Kinder-_und_Haus-M%C3%A4rchen_Band_1_%281843%29), **pages missing in the record** |
+| **German 1**, own | *Frau Holle*, KHM 24 | 1843, volume I, pp. 155–158 | [transcription](https://de.wikisource.org/wiki/Frau_Holle_%281843%29) |
+| own | *Rapunzel*, KHM 12 | 1843, volume I, pp. 74–78 | [volume](https://de.wikisource.org/wiki/Kinder-_und_Haus-M%C3%A4rchen_Band_1_%281843%29) |
 | control | Hebel, *Kannitverstan* | 1811, pp. 154–157 | [version 3790917](https://de.wikisource.org/w/index.php?title=Kannitverstan&oldid=3790917) |
 | control | Hauff, *Die Geschichte von Kalif Storch* | Mendheim II, pp. 72–83 | [version 2365372](https://de.wikisource.org/w/index.php?title=Die_Geschichte_von_Kalif_Storch&oldid=2365372) |
 | **German 2**, own | *Die Bremer Stadtmusikanten*, KHM 27 | 1843, volume I, pp. 168–172 | [transcription](https://de.wikisource.org/wiki/Die_Bremer_Stadtmusikanten_%281843%29) |
-| own | *Die Wichtelmänner*, KHM 39, **first tale only** | 1843, volume I, from p. 238; the end of the first tale is missing in the record | [transcription](https://de.wikisource.org/wiki/Die_Wichtelm%C3%A4nner_%281843%29) |
+| own | *Die Wichtelmänner*, KHM 39, **first tale only** | 1843, volume I, pp. 238–240, up to the heading of the second tale | [transcription](https://de.wikisource.org/wiki/Die_Wichtelm%C3%A4nner_%281843%29) |
 | control | Hebel, *Unverhoftes Wiedersehen* | 1811, pp. 292–294 | [version 3790800](https://de.wikisource.org/w/index.php?title=Unverhoftes_Wiedersehen&oldid=3790800) |
 | control | Hauff, *Die Geschichte von dem kleinen Muck* | Mendheim II, pp. 131–148 | [version 2365387](https://de.wikisource.org/w/index.php?title=Die_Geschichte_von_dem_kleinen_Muck&oldid=2365387) |
 | **Danish 1**, own | *Lille Claus og store Claus* | first booklet 1835, pp. 17–42, only up to the next tale | [KB scan](https://www.kb.dk/e-mat/dod/130014824392.pdf) |
@@ -29,7 +29,7 @@ The first list of the controls ([8076481839](https://github.com/Kai-Hacks-AI/KHA
 
 ## What is missing
 
-1. **Two page ranges and one end** in German: *Frau Holle*, *Rapunzel*, and the last line of the first tale of the *Wichtelmänner*.
+1. ~~Two page ranges and one end in German~~: found by Scene Shop in [921](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8114066726). A page on Wikisource can change without a new version of the text that shows it, so only the comparison with the print counts.
 2. **Eight Danish transcriptions.** None has been proofread against its scan. This is most of the work.
 3. **A look at the print for the eight German texts.** The transcriptions exist and most were proofread on Wikisource, but nobody of ours has compared the lines the reader gets.
 4. **The sixteen reader's copies with their hashes,** and one line of record for each.
@@ -38,9 +38,9 @@ The first list of the controls ([8076481839](https://github.com/Kai-Hacks-AI/KHA
 
 | Step | Who | What |
 |---:|---|---|
-| 1 | Scene Shop | fills the three gaps in the German pages |
-| 2 | Scene Shop | writes each text out from its print, in the print's own spelling: no title, no author, no heading, no caption, no note, no page number and no hyphen from a line break. For a long text only two stretches need the full care, see below |
-| 3 | another seat of Scene Shop | compares every line the reader will get with the page image |
+| 1 | Scene Shop | fills the three gaps in the German pages: **done** |
+| 2 | Scene Shop, or a seat on the operator's machine if the Owner decides so on #473 | writes each text out from its print, in the print's own spelling: no title, no author, no heading, no caption, no note, no page number and no hyphen from a line break. For a long text only two stretches need the full care, see below |
+| 3 | a second person or a fresh session, never the one that made the copy | compares every line the reader will get with the page image |
 | 4 | the operator | runs [`cut-text.mjs`](cut-text.mjs) once for each text. It keeps a text of up to 1,200 words whole. From a longer one it keeps the first 700 and the last 500 words, cut at a full sentence. It prints both hashes, the word counts and both edges |
 | 5 | the operator | puts four copies in one folder for each check, with neutral names, and records source, pages, both hashes and counts |
 | 6 | the Impresario | posts the sixteen hashes, **without titles**, before the first session of that lens. `sessions.mjs check` then shuffles each four and keeps the key |
