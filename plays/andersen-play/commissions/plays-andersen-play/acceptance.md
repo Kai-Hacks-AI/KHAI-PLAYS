@@ -1,0 +1,55 @@
+---
+title: Acceptance of the Andersen Play
+language: en
+unit: plays/andersen-play
+commission: plays-andersen-play
+requirements:
+  O1: "own question, one sentence, one quoted line"
+  O2: "a decision the tale does not have, two playable outcomes with different ends"
+  O3: the end does not follow from the tale's events alone
+  O4: understandable without the tale
+  O5: each main role has a want and an obstacle in its own file
+  O6: "no run of more than 8 words shared with Prindsessen paa Ærten, marked quotations excepted"
+  O7: "Encoding lists everything borrowed, changed and invented"
+  O8: Restrictions leave the way of the tale open
+  O9: "none of the three writers on stage, no line about what they meant"
+  O10: nothing from The Meeting and nothing from earlier work of the Owner; the year 1845 is allowed
+  V7: the decision comes from a character's want
+  F1: "written in Danish, not translated"
+  F2: "the written form of each file, or of files that belong together, is named and explained in Encoding; quotations and borrowed files keep their own"
+  F3: complete Sourcebook with the exact edition and pages
+  F4: every role playable from its own file
+  F5: "no Publication named, planned or counted"
+commands:
+  format:
+    - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts <every file with a type>
+    - node playmaking/opera/skills/khai-playwright/scripts/check-persona.ts <every file in plays/andersen-play/persona>
+  language:
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection plays/andersen-play/play.md <every other file with a type>
+    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . plays/andersen-play/sourcebook.md
+  index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope plays/andersen-play --scope patterns
+  unit: node check-unit.mjs plays/andersen-play --repo . --revision <full sha> --package-dir <tools> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/grimm-play
+  overlap: node overlap.mjs --play plays/andersen-play --source <text of the tale pages> --words 9
+---
+
+# Acceptance of the Andersen Play
+
+The commands and the requirements stand in the front matter. The Casting records each command as it was run, the revision and the result.
+
+**Format.** The Play and each of its objects pass the object check, and each role also passes the Persona check. The Sourcebook has no type, so these checks do not run on it.
+
+**Language.** The Play and its objects pass the language check. The output must not say `LANG_INHERIT_UNRESOLVED`, because the check still ends without an error when a file does not name its language. The Sourcebook runs separately and must show no language that differs from the one it declares. A passage that stays unclear gets one line in the Casting.
+
+**Index.** The index runs without an error and lists every file of the Play. A mistyped scope also ends without an error, so the list must be read.
+
+**The unit.** The acceptance script passes with this folder in place. It also looks for links to the other literary Play, to a rehearsal and to this folder, and for the people and places of *The Meeting*. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed.
+
+**The wording.** The comparison with the tale finds no run of nine words. Every run it lists is a marked quotation that was accepted by hand.
+
+**A loan.** If the Play borrows a Persona from a House, the index also covers that House, and the file is the same as at the revision that the Play names.
+
+**Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
+
+**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+
+This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
