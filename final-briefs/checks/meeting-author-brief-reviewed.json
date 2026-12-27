@@ -1,0 +1,56 @@
+[
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 17246,
+      "end": 17384
+    },
+    "text_hash": "f4a140f9f5455816ff549c68059a150e8993cf5300b025b2623e6a4c832b1725",
+    "reason": "Reviewed. English sentence with three German and Danish titles and a German name"
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 19471,
+      "end": 19627
+    },
+    "text_hash": "e469e101370d7fb6ef7ed5637fdac1753df243ba2fbbcdd8548bc43da3ad67e2",
+    "reason": "Reviewed. English sentences with four street, hotel and family names"
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 21966,
+      "end": 22144
+    },
+    "text_hash": "526dd779b5163cc9a798efa77a25752e622ac6efd721814f33a3ec6ac9aefa06",
+    "reason": "Reviewed. Plain English, a false positive without foreign words"
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 22762,
+      "end": 22896
+    },
+    "text_hash": "9e2a4ca9a9f7d15b883886ac7f7cc7b0b5335359b75ac383f9c888a0224e8d06",
+    "reason": "Reviewed. English sentences about languages, with several names"
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 23920,
+      "end": 24144
+    },
+    "text_hash": "3dc9bdfb75779dc5391a905e08865a01a88ad293ac2ffb0dcba1abf5444a9169",
+    "reason": "Reviewed. English sentence that lists Danish word forms"
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 24568,
+      "end": 24792
+    },
+    "text_hash": "78f29c657c29a69a287ec8e0f7b26dec271a357fc0576dbb6ece620f1bb44eb7",
+    "reason": "Reviewed. English sentences with German names"
+  }
+]
