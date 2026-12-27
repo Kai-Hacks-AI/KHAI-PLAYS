@@ -4,7 +4,7 @@
 # Starts no session without the Owner's explicit yes.
 param(
   [Parameter(Mandatory = $true)]
-  [ValidateSet('check', 'codex-login', 'reader', 'scenes', 'readings', 'again')]
+  [ValidateSet('setup', 'check', 'codex-login', 'reader', 'scenes', 'readings', 'again')]
   [string]$Step,
   [string]$Id = ''
 )
@@ -15,21 +15,56 @@ $ErrorActionPreference = 'Stop'
 if ($env:MSYSTEM) { throw 'STOP: run in a normal PowerShell 7 window (pwsh), not Git Bash / MSYS.' }
 if ($PSVersionTable.PSVersion.Major -lt 7) { throw "STOP: PowerShell 7+ required, got $($PSVersionTable.PSVersion)" }
 
-$ROOM      = 'C:\khai-tongues-2'
-$TEMP_ISO  = Join-Path $ROOM 'temp'
-$CODEX_DIR = Join-Path $ROOM 'codex-login'
-$CODEX_JS  = Join-Path $ROOM 'programs\node_modules\@openai\codex\bin\codex.js'
-$PROGRAM   = Join-Path $ROOM 'source\tongues-evaluation-2\evaluation-2.mjs'
+if ($Step -eq 'again' -and -not $Id) { throw 'STOP: -Step again requires -Id <run or reading>' }
+if ($Step -ne 'again' -and $Id) { throw "STOP: -Id is only valid with -Step again (got -Step $Step -Id $Id)" }
+
+$ROOM       = 'C:\khai-tongues-2'
+$TEMP_ISO   = Join-Path $ROOM 'temp'
+$SOURCE_DIR = Join-Path $ROOM 'source'
+$PROG_DIR   = Join-Path $ROOM 'programs'
+$CODEX_DIR  = Join-Path $ROOM 'codex-login'
+$CODEX_JS   = Join-Path $ROOM 'programs\node_modules\@openai\codex\bin\codex.js'
+$CLAUDE_BIN = Join-Path $ROOM 'programs\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
+$PROGRAM    = Join-Path $ROOM 'source\tongues-evaluation-2\evaluation-2.mjs'
 $PROGRAM_SHA = '0b825bb6d8535f4bb3d0f82e88b72d50f69c9daf78c5ff18cf4e035effac454d'
 
-if ($ROOM.StartsWith($env:USERPROFILE, [StringComparison]::OrdinalIgnoreCase)) { throw "STOP: $ROOM must lie outside USERPROFILE" }
-foreach ($f in $PROGRAM, $CODEX_JS) { if (-not (Test-Path $f)) { throw "STOP: missing $f" } }
+$userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\') + '\'
+$roomFull = [IO.Path]::GetFullPath($ROOM).TrimEnd('\') + '\'
+if ($roomFull.StartsWith($userRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "STOP: $ROOM must lie outside USERPROFILE" }
+
+$nodeVer = (& node -v 2>$null)
+if ($LASTEXITCODE -ne 0 -or $nodeVer -notmatch '^v(22|24)\.') {
+  throw "STOP: Node v22 or v24 required, got '$nodeVer'"
+}
+
+if ($Step -eq 'setup') {
+  foreach ($d in $ROOM, $TEMP_ISO, $SOURCE_DIR, $PROG_DIR) {
+    New-Item -ItemType Directory -Force -Path $d | Out-Null
+  }
+  if (Test-Path -LiteralPath $PROGRAM) {
+    $got = (Get-FileHash -Algorithm SHA256 $PROGRAM).Hash.ToLower()
+    if ($got -ne $PROGRAM_SHA) { throw "STOP: evaluation-2.mjs SHA-256 mismatch: got $got want $PROGRAM_SHA" }
+    Write-Host "Found pinned evaluation-2.mjs ($got)."
+  }
+  else {
+    Write-Host "Missing $PROGRAM. Clone the frozen commit into $SOURCE_DIR with git -c core.autocrlf=false."
+  }
+  Write-Host "SETUP DONE for $ROOM (outside USERPROFILE)."
+  Write-Host "Next: ensure $PROG_DIR has Claude Code 2.1.358 and Codex 0.179.0, then run: -Step check"
+  exit 0
+}
+
+foreach ($f in $PROGRAM, $CODEX_JS, $CLAUDE_BIN) { if (-not (Test-Path -LiteralPath $f)) { throw "STOP: missing $f" } }
+$claudeBytes = (Get-Item -LiteralPath $CLAUDE_BIN).Length
+if ($claudeBytes -le 102400) {
+  throw "STOP: $CLAUDE_BIN is only $claudeBytes bytes (looks like an npm placeholder, not the real native binary)"
+}
 $got = (Get-FileHash -Algorithm SHA256 $PROGRAM).Hash.ToLower()
 if ($got -ne $PROGRAM_SHA) { throw "STOP: evaluation-2.mjs SHA-256 mismatch: got $got want $PROGRAM_SHA" }
 
 New-Item -ItemType Directory -Force -Path $TEMP_ISO | Out-Null
 foreach ($k in 'TEMP', 'TMP', 'TMPDIR') { Set-Item "Env:$k" $TEMP_ISO }
-foreach ($k in 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'CLAUDE_API_KEY', 'ANTHROPIC_AUTH_TOKEN') {
+foreach ($k in 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL', 'OPENAI_API_KEY', 'CLAUDE_API_KEY', 'CODEX_API_KEY') {
   Remove-Item "Env:$k" -ErrorAction SilentlyContinue
 }
 
@@ -53,5 +88,17 @@ try {
 finally {
   foreach ($k in 'CLAUDE_CODE_OAUTH_TOKEN', 'CODEX_HOME') { Remove-Item "Env:$k" -ErrorAction SilentlyContinue }
 }
-if ($rc -ne 0) { Write-Host "STOPPED at: $Step (exit code $rc)" } else { Write-Host "exit code 0 ($Step)" }
+if ($rc -ne 0) {
+  Write-Host "STOPPED at: $Step (exit code $rc)"
+}
+else {
+  Write-Host "exit code 0 ($Step)"
+  switch ($Step) {
+    'check'    { Write-Host 'CHECK DONE: 45 stand-in sessions passed; order of 18 runs and Owner-read scene drawn. No model was called. Next: codex-login (once), then reader only after Owner start authorization.' }
+    'reader'   { Write-Host "STOP 1 OF 2 (reader): Review the three language pass/fail lines ($ROOM\results\reader-test.json). If 2+ fail, the test ends (report to Owner). If 1 fails, stop and report before going on (the other two scenes must agree). Otherwise: scenes." }
+    'scenes'   { Write-Host "SCENES DONE: $ROOM\results\for-the-owner.txt is ready for the Owner. Keep $ROOM\private\owner-key.json closed until the Owner answers or declines. Report any NOT OPENED lines (counts as it stands, do not repeat). Next: readings." }
+    'readings' { Write-Host "STOP 2 OF 2 (readings): Inspect $ROOM\results\count.json (check any toCheck lines / CAN'T BE COUNTED answers by a person; do not repeat). Delete $CODEX_DIR when the test is over. Only $ROOM\results\ enters the record." }
+    'again'    { Write-Host "AGAIN DONE: $Id moved to $ROOM\results\failed\$Id. Re-run the interrupted step (reader, scenes, or readings)." }
+  }
+}
 exit $rc

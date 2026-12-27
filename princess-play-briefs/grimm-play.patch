@@ -1,8 +1,13 @@
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
-index 386a513..38d9dae 100644
+index 386a513..b788cfd 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
-@@ -50,6 +50,6 @@ The commands and the requirements stand in the front matter. The Casting records
+@@ -46,10 +46,10 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **The wording.** The comparison with the tale finds no run of nine words. Every run it lists is a marked quotation that was accepted by hand.
+ 
+-**A loan.** If the Play borrows a Persona from a House, the index also covers that House, and the file is the same as at the revision that the Play names.
++**A loan.** If the Play borrows a Persona from a Playhouse, the index also covers that Playhouse, and the file is the same as at the revision that the Play names.
  
  **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
  
@@ -11,7 +16,7 @@ index 386a513..38d9dae 100644
  
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
-index c68dc51..23d8f19 100644
+index c68dc51..350b243 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 @@ -19,6 +19,7 @@ play_front_matter:
@@ -22,7 +27,16 @@ index c68dc51..23d8f19 100644
    uses:
      required:
        - patterns/grimm/play.md
-@@ -102,7 +103,7 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
+@@ -88,6 +89,8 @@ The Play is not the tale retold. It asks one question of its own that differs fr
+ 
+ Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
+ 
++Let the question of your own Play determine what the company cannot have both ways. Give the decision a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
++
+ Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it a Grimm Play.
+ 
+ Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
+@@ -102,13 +105,13 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
  
  The last part of this brief also holds some dated facts about places and institutions. They come from Leipzig, Saxony, Prussia and above all Berlin, between 1796 and 1839. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
  
@@ -31,7 +45,14 @@ index c68dc51..23d8f19 100644
  
  ## The files
  
-@@ -132,9 +133,9 @@ Everything technical goes into the front matter. The front matter of this brief
+ The front matter lists the files. The Play itself is the way in, and it names the Pattern and its own objects as its material. Write as many places, pieces, plots and roles as the Play needs and no more. It names no other Play and doesn't point to a rehearsal.
+ 
+-You will hardly need a Persona from a House. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
++You will hardly need a Persona from a Playhouse. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
+ 
+ ## How the files are written
+ 
+@@ -132,9 +135,9 @@ Everything technical goes into the front matter. The front matter of this brief
  
  ## The Sourcebook
  
@@ -42,4 +63,17 @@ index c68dc51..23d8f19 100644
 +You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for your artistic choices in words: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
  
  ## What you hand in
+ 
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
+index 4482604..a62d267 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
+@@ -60,7 +60,7 @@ The brief keeps street lighting in the background because Andersen published *De
+ 
+ ## After the writing
+ 
+-Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or House already declares the same publication, copy its title, year and authors exactly.
++Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
+ 
+ Compare the finished Play with the tale by the script named in the front matter, at nine words. Type the tale off cleanly and keep it outside the repository, with a note of the edition, the first and last words and its hash. The script lists marked quotations too. Accept those by hand. Compare the two finished literary Plays with each other in the same way, on your side only.
  
