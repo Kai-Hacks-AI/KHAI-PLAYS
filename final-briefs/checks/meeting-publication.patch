@@ -1,0 +1,13 @@
+diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
+index d3eade5..dc55846 100644
+--- a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
++++ b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
+@@ -495,7 +495,7 @@ Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die
+ 
+ Die Ausgaben von 1835 und 1843, die Bemerkung von 1844 ohne Vornamen und spätere Aussagen ergeben keine sichere Kette der Überlieferung, keine erwiesene direkte Übernahme und keine gesicherten privaten Motive von Jacob, Wilhelm oder Andersen. Von keiner der genannten Ausgaben ist belegt, dass sie am Abend benutzt wurde. Andersen nennt im Tagebuch die Titel der beiden vorgelesenen Werke. Sie geben keinen Text wieder und schreiben keine Folge der Lesungen vor. Eine historische Quelle darf nicht mit erfundenem Dialog verwechselt werden.
+ 
+-Die historischen Personen gehören den Houses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Die Personas von Jacob und Wilhelm gehören dem Grimm House, die von Andersen dem Andersen House. Geliehen sind sie für dieses Stück und seine Aufführungen, solange es das Stück gibt. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
++Die historischen Personen gehören den Houses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Die Personas von Jacob und Wilhelm gehören dem Grimm House, die von Andersen dem Andersen House. Geliehen sind sie für dieses Stück und seine Aufführungen, solange es das Stück gibt. Für eine Veröffentlichung gilt die Leihe nicht. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
+ 
+ ### Offene Quellen
+ 
