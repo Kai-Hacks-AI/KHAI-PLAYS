@@ -5,7 +5,7 @@ One folder for each scene, named after the language it is played in: `de`, `da`,
 | File | What it holds |
 |---|---|
 | `opening.txt` | the opening, as the audience hears it |
-| `persona-a.md`, `persona-b.md` | both people. **Persona A carries the first language that isn't the scene's,** named in one sentence in `## Projection` and without a link. The program adds the link for the versions S and B |
+| `persona-a.md`, `persona-b.md` | both people. **Persona A carries the first language that isn't the scene's,** named in one sentence in `## Projection` and without a link. The program adds the file under `uses` in the first lines for the versions S and B, and changes nothing else |
 | `card-a.md`, `card-b.md` | the private cards |
 | `promptbook.md` | the same rules for both, in the language of the scene |
 | `scene.json` | see below |

@@ -46,13 +46,13 @@ Claude Opus 5.6 tells, and GPT-6.2 reads, on your two subscriptions.
 
 ## What is ready
 
-- **Both lenses are written.** [Grimm's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524) is cast. Andersen's comes to you with [#537](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537), and its sessions wait for your approval there.
+- **Both lenses are written.** [Grimm's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524) is cast. You accepted Andersen's in [#537](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537). Its Casting waits for Scene Shop's reading, and its sessions wait for the Casting.
 - **There is one command for each step.** Both tests went through on Linux with stand-ins for the models and with the finished lenses, 21 and 29 sessions.
 - **Still open, without a model:** Scene Shop reads the ten moves once more, and the same run on Windows. If one of them fails, nothing starts.
 
-## One question with it
+## The review of the writing
 
-**Does your approval of the texts count as the review of the writing by a person?** You asked to keep this review apart from the test. *We recommend yes for Grimm,* because you read all four files before you approved them. For Andersen the same holds if you read the Danish yourself. Otherwise somebody who reads it well fills in the short form. The answers never change the result of the test.
+You answered this [on 27 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8130727071): **your artistic approval of each lens is its review by a person.** The form only records that judgement and any revision, and nobody has to read twice. Grimm's lens has it with [#524](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/524). Andersen's has it with [your yes on #537](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/537#issuecomment-8130816096). The test stays separate, and the review never changes its result.
 
 ## Where it stops
 
