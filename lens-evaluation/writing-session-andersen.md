@@ -10,11 +10,11 @@ This fills in Tech Table's [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAY
 |---|---|
 | `$SESSION_ID` | `patterns-andersen-w1` |
 | `$REPO` | **OPEN:** the clone on the Windows machine. It never enters the room |
-| `$PIN_COMMIT` | **OPEN:** the full commit at the tip of `rehearsal/patterns/andersen` once the brief is cast there. It holds the brief and the Skill |
+| `$PIN_COMMIT` | `2e2e8b4a85151497d40a54eab5d08128c050cd3e`, the tip of `rehearsal/patterns/andersen`. It holds the brief and the Skill |
 | `$SKILL_NAME` | `khai-playwright` |
 | `$ROOM` | `C:\khai-rooms\patterns-andersen-w1`, outside the clone and the user's folder |
 | `$CLAUDE_CMD` | `C:\khai-tools\claude-2.1.358\node_modules\@anthropic-ai\claude-code\bin\claude.exe`, installed from [this lock file](../bass-run/claude). Not `Get-Command claude`: with npm 12 that may be an empty placeholder |
-| `$LOGIN_VAR` | **OPEN:** the name of the one login variable. Its value is never written down |
+| `$LOGIN_VAR` | `CLAUDE_CODE_OAUTH_TOKEN`, the subscription token of the BASS runs. No API key, because no metered use is allowed. Its value is never written down |
 | `$MAX_MINUTES` | `120` |
 | `$TOOLS` | `Read,Write,Edit,Skill` |
 | `$TOOLS_SEEN` | `Edit,Read,Skill,Write` |
@@ -25,7 +25,7 @@ This fills in Tech Table's [checklist](https://github.com/Kai-Hacks-AI/KHAI-PLAY
 
 | File in `$WORK` | Bytes | SHA-256 | State |
 |---|---:|---|---|
-| `patterns/andersen/commissions/patterns-andersen/author-brief.md` | 24613 | `28eab0d7b0019f91c84e8fa6eb1804f688f8f9eda22e64093da04d0ac1856dd1` | [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/412#issuecomment-8103593735). **OPEN** until it is cast |
+| `patterns/andersen/commissions/patterns-andersen/author-brief.md` | 25345 | `6cea48ce057df4817f93ee53b90598bf776ce1f94717ce783ca6fcb14d0d6174` | [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/412#issuecomment-8105369213) and [cast](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/511) |
 | `.claude/skills/khai-playwright/`, 13 files | | see below | in place: all 13 have these hashes on `rehearsal/patterns/andersen` |
 
 Nothing else goes in: not the issue, the other files of the package, the Grimm brief, a Pattern, a tale or this page.
@@ -59,12 +59,14 @@ Step 2 opened with [#485](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/485), 
 | | Condition | State |
 |---:|---|---|
 | 1 | The Owner has accepted the new Part 1 of #412, and its supplement | Part 1 [approved](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/412#issuecomment-8102766788); supplement [approved](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/412#issuecomment-8103593735) |
-| 2 | Step 2 of #435 and part A of #432 have opened | step 2 [opened](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/485). Part A **OPEN:** cast and closed, its Opening is missing |
-| 3 | The unit is registered and the briefs are cast | [registered](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/491). Casting **OPEN** |
+| 2 | Step 2 of #435 and part A of #432 have opened | done. The Skill on `rehearsal/patterns/andersen` is the one listed above |
+| 3 | The unit is registered and the briefs are cast | [registered](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/491) and [cast](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/511) |
 | 4 | The [authorization](../lens-briefs/patterns/andersen/commissions/patterns-andersen/authorizations/auth-001.md) is cast and names the commit and every hash | **OPEN:** draft |
 | 5 | The checklist has been tried once on Windows, with a stand-in and no model: only this Skill loads, the four tools are the right ones, and reading and writing outside the room are refused | **OPEN.** On Linux [all three were seen](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100587684) |
 | 6 | The five gaps in the checklist are closed: start of the room, check of the login, a command for the hash of the brief, times and message hash in the receipt, deleting `temp` ([623](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8102515297)) | **OPEN:** the room is made, but an old one is accepted, and the other four are missing in [653](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8102631982) |
 | 7 | Claude Code 2.1.358 is installed on that machine | **OPEN** |
+| 8 | The texts for the reader's checks in this language are ready and their hashes are posted. #473 asks for that before the first session, and this is the first one | **OPEN:** [list and plan](reader-check-texts.md) |
+| 9 | The four BASS runs are finished, because they use the same machine and the same subscription limit | **OPEN** |
 
 ## After every message
 
@@ -89,7 +91,7 @@ The step `Start-Turn` checks the exit code, the model, the version, the tools an
   "skill_name": "khai-playwright",
   "skill_file_hashes": null,
   "input_hashes": {
-    "patterns/andersen/commissions/patterns-andersen/author-brief.md": "28eab0d7b0019f91c84e8fa6eb1804f688f8f9eda22e64093da04d0ac1856dd1"
+    "patterns/andersen/commissions/patterns-andersen/author-brief.md": "6cea48ce057df4817f93ee53b90598bf776ce1f94717ce783ca6fcb14d0d6174"
   },
   "env_allowlist_names": null,
   "anthropic_base_url_absent": null,

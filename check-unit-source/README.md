@@ -16,4 +16,6 @@ Install the dependencies first, with `npm ci --ignore-scripts` in `skills/khai-p
 
 `any-home.patch` goes on top of `loans-and-paths.patch`. A House page may be a dramatic file such as a Place: the check looks at its chapters and wants it to name itself as owner. A Play names itself as owner too. It may link and borrow any file of a House and borrow any file of another Play, and each one is compared with its pinned revision. The index accepts such a House only with the change in `house-as-place/`.
 
+`any-folder.patch` goes on top of `any-home.patch`. A Play's own Persona is found by its `type` in whatever folder it lies, and a folder `personas/` no longer fails a Play. The kind of a unit comes from its own page, `house.md` or `play.md`, and from the folder above it only if there is no page.
+
 The two test commands above are written for a POSIX shell. In PowerShell, set the variable first: `$env:SOURCE_DIR = '<clone of KHAI-PLAYS>'`.

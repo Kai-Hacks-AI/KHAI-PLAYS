@@ -9,14 +9,14 @@ unit: patterns/grimm
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: 7d0f27fef3603599c05c9c8d5e1fe032abc2d929
+  commit: a4aa02dbdb457dc699a61f05b7d6948344345c8e
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
   harness_commit: null
 start:
   way: "by hand, with the checklist chosen in #469"
-  checklist: "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100653800"
+  checklist: "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8102631982"
   receipt: manual-receipt.json
 sessions:
   - id: W1
@@ -28,7 +28,7 @@ sessions:
     minutes: 120
     inputs:
       - path: patterns/grimm/commissions/patterns-grimm/author-brief.md
-        sha256: d0ef69597f09d8cb758baf5be233d59dac23f4004abe25cc4213449dea2acbef
+        sha256: cb66685b67ed2b7ec1274e2df834404e4db88cd23eb96278c0810a72e14396cf
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: b6e45f30ca3e5395d27cea8ffa1142442bba36fb5e6a64442bf96825cfeff592
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md

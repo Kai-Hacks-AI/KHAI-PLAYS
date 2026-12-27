@@ -9,14 +9,14 @@ unit: patterns/andersen
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: 354cfcdf29905495958578a5b3d86e829595d714
+  commit: 2e2e8b4a85151497d40a54eab5d08128c050cd3e
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
   harness_commit: null
 start:
   way: "by hand, with the checklist chosen in #469"
-  checklist: "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8100653800"
+  checklist: "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8102631982"
   receipt: manual-receipt.json
 sessions:
   - id: W1
@@ -28,7 +28,7 @@ sessions:
     minutes: 120
     inputs:
       - path: patterns/andersen/commissions/patterns-andersen/author-brief.md
-        sha256: 28eab0d7b0019f91c84e8fa6eb1804f688f8f9eda22e64093da04d0ac1856dd1
+        sha256: 6cea48ce057df4817f93ee53b90598bf776ce1f94717ce783ca6fcb14d0d6174
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: b6e45f30ca3e5395d27cea8ffa1142442bba36fb5e6a64442bf96825cfeff592
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md

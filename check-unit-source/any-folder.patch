@@ -1,0 +1,91 @@
+--- a/check-unit.mjs
++++ b/check-unit.mjs
+@@ -365,6 +365,7 @@
+   const unitRel = toPosix(positionals[0]).replace(/\/+$/, '');
+   const kind =
+     values.kind ||
++    ['house', 'play'].filter(name => existsSync(join(values.repo ?? '', ...unitRel.split('/'), `${name}.md`))).join() ||
+     (unitRel.startsWith('houses/') ? 'house' : unitRel.startsWith('plays/') ? 'play' : '');
+   if (kind !== 'house' && kind !== 'play') {
+     console.error('Error: cannot infer --kind; pass --kind house or --kind play.');
+@@ -770,11 +771,11 @@
+     // Play (literary Play v3 or Meeting Play v2)
+     const playMdRel = `${opts.unitRel}/play.md`;
+     const sourcebookRel = `${opts.unitRel}/sourcebook.md`;
+-    const wrongPersonasDir = join(unitDir, 'personas');
+-    const personaDir = join(unitDir, 'persona');
+-    const personaRels = listFiles(personaDir)
+-      .filter(f => f.endsWith('.md'))
+-      .map(f => toPosix(relative(opts.repo, f)));
++    // A Persona is known by its type. The folder counts only for the older form, which has no type.
++    const personaRels = mdFiles.filter(f => {
++      const { type } = parseFrontmatter(readFileSync(join(opts.repo, ...f.split('/')), 'utf8'));
++      return type ? type === 'persona' : /^personas?\//.test(f.slice(opts.unitRel.length + 1));
++    });
+     const objectRels = mdFiles.filter(f => f !== sourcebookRel);
+     const playText = existsSync(join(opts.repo, ...playMdRel.split('/')))
+       ? readFileSync(join(opts.repo, ...playMdRel.split('/')), 'utf8')
+@@ -785,15 +786,14 @@
+       report(false, 'play-structure', `missing ${playMdRel}`);
+     } else {
+       const fm = parseFrontmatter(playText);
+-      const hasWrongDir = existsSync(wrongPersonasDir);
+       // play.md stands for the Play, so it owns itself as soon as it keeps its relations in the front matter.
+       const ownsItself = fm.owner === undefined ? !parseFrontmatterLoans(playText).relations : unquoted(fm.owner) === playMdRel;
+-      const ok = fm.type === 'play' && Boolean(fm.title) && Boolean(fm.description) && Boolean(fm.language) && !hasWrongDir && ownsItself;
++      const ok = fm.type === 'play' && Boolean(fm.title) && Boolean(fm.description) && Boolean(fm.language) && ownsItself;
+       report(
+         ok,
+         'play-structure',
+         `type=${fm.type || 'MISSING'} title=${Boolean(fm.title)} description=${Boolean(fm.description)} ` +
+-          `language=${fm.language || 'MISSING'} wrong_personas_dir=${hasWrongDir} owns_itself=${ownsItself}`,
++          `language=${fm.language || 'MISSING'} owns_itself=${ownsItself}`,
+       );
+     }
+ 
+@@ -810,7 +810,7 @@
+       const cp = runNode(checkPersonaBin, pAbs);
+       report(cp.status === 0, 'check-persona', `exit=${cp.status} files=${personaRels.length}`);
+     } else {
+-      report(true, 'check-persona', '0 Play-local persona/*.md files (skipped)');
++      report(true, 'check-persona', 'the Play has no Persona of its own (skipped)');
+     }
+ 
+     let playGatedJson = null;
+--- a/check-unit.test.mjs
++++ b/check-unit.test.mjs
+@@ -483,13 +483,29 @@
+   }
+ });
+ 
+-test('10. Play: wrong personas/ directory fails play-structure', () => {
++test('10. Play: a Persona is found by its type, in whatever folder it lies', () => {
++  for (const personaDir of ['personas', 'figuren']) {
++    const repo = makeBaseRepo();
++    try {
++      const rev = addValidPlay(repo, 'stub-play', { personaDir });
++      const res = runCheck(repo, rev, 'plays/stub-play', ['--no-other-play', '--no-o10']);
++      assert.match(res.stdout, /PASS play-structure:/);
++      assert.match(res.stdout, /PASS check-persona: exit=0 files=1/);
++    } finally {
++      rmSync(repo, { recursive: true, force: true });
++    }
++  }
++});
++
++test('takes the kind from the unit\'s own page, and not from the folder above it', () => {
+   const repo = makeBaseRepo();
+   try {
+-    const rev = addValidPlay(repo, 'stub-play', { personaDir: 'personas' });
+-    const res = runCheck(repo, rev, 'plays/stub-play', ['--no-other-play', '--no-o10']);
+-    assert.equal(res.status, 1);
+-    assert.match(res.stdout, /FAIL play-structure:.*wrong_personas_dir=true/);
++    addValidPlay(repo, 'stub-play');
++    git(repo, 'mv', 'plays/stub-play', 'elsewhere');
++    git(repo, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'move');
++    const res = runCheck(repo, git(repo, 'rev-parse', 'HEAD'), 'elsewhere', ['--no-other-play', '--no-o10']);
++    assert.match(res.stdout, /PASS play-structure:/);
++    assert.match(runCheck(repo, git(repo, 'rev-parse', 'HEAD'), 'nowhere', []).stderr, /cannot infer --kind/);
+   } finally {
+     rmSync(repo, { recursive: true, force: true });
+   }
