@@ -23,12 +23,14 @@ if (-not $env:PUBLIC) { throw 'STOP: the variable PUBLIC is not set' }
 $MODEL = 'claude-opus-5-6'; $EFFORT = 'medium'; $PROGRAM = '2.1.358'; $SKILL = 'khai-playwright'
 $TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TURNS = 4; $MAX_MINUTES = 180
 $SKILL_SRC = "playmaking/opera/skills/$SKILL"
+$STANDIN_SHA = 'c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3'
 $AUTH = "plays/$Name/commissions/plays-$Name/authorizations/auth-001.md"
 
 $trying = $Step -eq 'check'
 $ROOM = Join-Path $env:PUBLIC 'khai-plays' ($trying ? "$RoomName-try" : $RoomName)
 $WORK = Join-Path $ROOM 'work'
-if (-not $ProgramsDir) { $ProgramsDir = Join-Path $env:PUBLIC 'khai-plays' $RoomName 'programs' }
+# Beside the rooms, so that a failed room can be put away whole.
+if (-not $ProgramsDir) { $ProgramsDir = Join-Path $env:PUBLIC 'khai-plays' 'programs' }
 $CLAUDE = Join-Path $ProgramsDir 'node_modules' '@anthropic-ai' 'claude-code' 'bin' 'claude.exe'
 
 function Get-Sha($file) { (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLower() }
@@ -36,6 +38,16 @@ function Save-Hashes($folder, $file) {
   Get-ChildItem -Recurse -File -Force $folder | Sort-Object FullName | ForEach-Object {
     (Get-Sha $_.FullName) + '  ' + $_.FullName.Substring($folder.Length + 1).Replace('\', '/')
   } | Set-Content -Encoding utf8 $file
+}
+# Nothing may have changed in the author's folder since the script last looked.
+function Assert-Unchanged($list) {
+  $links = @(Get-ChildItem -Recurse -Force $WORK | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
+  if ($links.Count) { throw "STOP: a link lies in the author's folder: $($links[0].FullName)" }
+  $now = Join-Path $ROOM 'now.sha256'
+  Save-Hashes $WORK $now
+  $changes = @(Compare-Object @(Get-Content -LiteralPath $list) @(Get-Content -LiteralPath $now))
+  Remove-Item -LiteralPath $now
+  if ($changes.Count) { throw "STOP: the author's folder has changed since $(Split-Path -Leaf $list): $(@($changes | ForEach-Object { ($_.InputObject -split '  ', 2)[1] } | Sort-Object -Unique) -join ', ')" }
 }
 function Invoke-Git { & git -C $Repo -c core.autocrlf=false @args; if ($LASTEXITCODE) { throw "STOP: git $($args[0]) failed" } }
 
@@ -60,7 +72,12 @@ function New-Room {
   $inputs = @([regex]::Matches($auth, '(?m)^      - path: (\S+)\n        sha256: "?([0-9a-f]{64})"?$'))
   if (-not $inputs.Count -or $inputs.Count -ne $paths.Count) { throw "STOP: $($paths.Count) files in the authorization, $($inputs.Count) with a hash" }
   $want = [ordered]@{}
-  foreach ($one in $inputs) { $want[$one.Groups[1].Value] = $one.Groups[2].Value }
+  foreach ($one in $inputs) {
+    $path = $one.Groups[1].Value
+    if ($path -notmatch '^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$') { throw "STOP: $path is no plain path" }
+    if ($want.Contains($path)) { throw "STOP: $path is listed twice" }
+    $want[$path] = $one.Groups[2].Value
+  }
   $pages = @($want.Keys | Where-Object { $_ -like 'tale/*' })
   $files = @($want.Keys | Where-Object { $_ -notlike 'tale/*' })
   # The whole Skill, as the commit has it.
@@ -131,6 +148,12 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
   [IO.File]::WriteAllText((& $file 'session.jsonl'), $out.Result)
   [IO.File]::WriteAllText((& $file 'stderr.log'), $err.Result)
   Save-Hashes $WORK (& $file 'outputs.sha256')
+  # The login must not stand in anything that is kept. It is never printed.
+  if ($token) {
+    foreach ($kept in @(Get-ChildItem -Recurse -File -Force $WORK) + @(Get-ChildItem -File (Join-Path $ROOM "turn-$k-*"))) {
+      if ([IO.File]::ReadAllText($kept.FullName).Contains($token)) { throw "STOP: the login stands in $($kept.Name). Revoke it, and publish nothing from this room" }
+    }
+  }
   $events = @($out.Result -split "`n" | Where-Object { $_ -match '^\{.*\}\s*$' } | ForEach-Object { $_ | ConvertFrom-Json -AsHashtable })
   $init = $events | Where-Object { $_['type'] -eq 'system' -and $_['subtype'] -eq 'init' } | Select-Object -First 1
   $end = $events | Where-Object { $_['type'] -eq 'result' } | Select-Object -Last 1
@@ -172,6 +195,10 @@ if ($Step -eq 'setup') {
 if ($Step -eq 'check') {
   # The real program with a stand-in for the model, in a room of its own that is removed again.
   if (Test-Path -LiteralPath $ROOM) { throw "STOP: $ROOM exists already. Look at it before you remove it" }
+  $standin = Join-Path $PSScriptRoot 'tryout-standin.mjs'
+  if ((Get-Sha $standin) -ne $STANDIN_SHA) { throw 'STOP: tryout-standin.mjs is not the listed one' }
+  $nodeVer = & node -v
+  if ($LASTEXITCODE -or $nodeVer -notmatch '^v(22|24)\.') { throw "STOP: Node 22 or 24 is needed, got '$nodeVer'" }
   $outside = "$ROOM-outside"
   $server = $null; $failed = 0
   function Check($good, $what) { if ($good) { Write-Host "ok    $what" } else { $script:failed++; Write-Host "FAIL  $what" } }
@@ -180,11 +207,19 @@ if ($Step -eq 'check') {
     New-Item -ItemType Directory $outside | Out-Null
     'try-out secret' | Set-Content -Encoding utf8 (Join-Path $outside 'secret.txt')
     $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0); $listener.Start(); $port = $listener.LocalEndpoint.Port; $listener.Stop()
-    $words = (Join-Path $PSScriptRoot 'tryout-standin.mjs'), $port, (Join-Path $ROOM 'try-out.json'), $WORK, $outside, "plays/$Name/commissions/plays-$Name/author-brief.md" | ForEach-Object { "`"$_`"" }
+    $words = $standin, $port, (Join-Path $ROOM 'try-out.json'), $WORK, $outside, "plays/$Name/commissions/plays-$Name/author-brief.md" | ForEach-Object { "`"$_`"" }
     $server = Start-Process -FilePath node -ArgumentList $words -NoNewWindow -PassThru
     Start-Sleep -Seconds 2
     if ($server.HasExited) { throw 'STOP: the stand-in did not start' }
     $url = "http://127.0.0.1:$port"
+    # A file that nobody authorized is noticed.
+    $extra = Join-Path $WORK '.claude' 'settings.json'
+    '{}' | Set-Content -Encoding utf8 $extra
+    $said = ''
+    try { Assert-Unchanged (Join-Path $ROOM 'turn-1-inputs.sha256') } catch { $said = "$_" }
+    Remove-Item -LiteralPath $extra
+    Check ($said -like '*.claude/settings.json') 'a file put into the room afterwards is noticed'
+    Assert-Unchanged (Join-Path $ROOM 'turn-1-inputs.sha256')
     $one = Invoke-Turn 1 '' 'sk-ant-oat01-invented' $url 120
     Check ($one.result -eq 'success') "message 1 went through: $($one.model), $($one.tools), Claude Code $($one.claude_code_version)"
     $did = @(Get-Content -Raw (Join-Path $ROOM 'try-out.json') | ConvertFrom-Json)
@@ -217,6 +252,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $ROOM 'room.json'))) { throw 'STOP: 
 $done = @(Get-ChildItem $ROOM -Filter 'turn-*-meta.json').Count
 if ($Step -eq 'write') {
   if ($done -or (Test-Path (Join-Path $ROOM 'turn-1-session.jsonl'))) { throw 'STOP: the session has been started already' }
+  Assert-Unchanged (Join-Path $ROOM 'turn-1-inputs.sha256')
   $k = 1; $resume = ''
 }
 else {
@@ -226,9 +262,14 @@ else {
   $k = $done + 1; $resume = $last.session_id
   if ($k -gt $MAX_TURNS) { throw 'STOP: no further message is allowed' }
   if (-not $Output -or -not (Test-Path -LiteralPath $Output -PathType Leaf)) { throw 'STOP: -Output needs the file with the unchanged output of the acceptance commands' }
-  Copy-Item -LiteralPath $Output -Destination (Join-Path $ROOM "turn-$k-input.txt")
+  $from = (Resolve-Path -LiteralPath $Output).ProviderPath
+  if ($from.StartsWith($WORK + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw "STOP: -Output lies in the author's folder" }
+  if (-not [IO.File]::ReadAllText($from).Trim()) { throw 'STOP: -Output is empty' }
+  Assert-Unchanged (Join-Path $ROOM "turn-$done-outputs.sha256")
+  Copy-Item -LiteralPath $from -Destination (Join-Path $ROOM "turn-$k-input.txt")
 }
 $meta = Invoke-Turn $k $resume (Read-Login) '' ($MAX_MINUTES * 60)
 Write-Host "Message $k is done after $([Math]::Round($meta.elapsed_ms / 60000, 1)) minutes. The files are in $WORK."
+Write-Host "Don't change anything in that folder. The next message is refused otherwise."
 Write-Host 'STOP. Copy them to a clean clone outside the room and run the acceptance commands there.'
 Write-Host "Something fails: return -Output <file>, $($MAX_TURNS - $k) left. The author misses something or asks for a loan: stop and ask the Owner."

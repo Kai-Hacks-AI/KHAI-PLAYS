@@ -2,16 +2,11 @@
 
 *Don't show this page to an author. It names both Plays.*
 
-**May the Grimm Play be written in one model session, and after it the Andersen Play in another? One more session for each is only for a technical failure.** Today the honest answer is "not yet", because two things come first. One of them is a condition we recommend to drop.
+**May the Grimm Play be written in one model session, and after it the Andersen Play in another? One more session for each is only for a technical failure.**
 
-| Your answer | What happens |
-|---|---|
-| **"Don't wait for Tongues and Language"**, *we recommend this* | each Play waits only for its own lens. A one-line Casting takes the condition out of both commissions |
-| **"Keep it as it is"** | both Plays also wait until Language and Tongues are tested and opened. The first test of Tongues failed, so that may take long |
+**Not yet: this page shows what the question will be.** Each Play waits for the test and the Opening of its own lens. Then the authorization names every file with its hash, and we ask for each Play separately.
 
-**Why we recommend it.** The authors get four files of their own lens and nothing of Language or Tongues. The condition comes from a plan in which the Plays used them.
-
-**The yes to a writing session itself comes later,** when the lens has opened. Then the authorization names every file with its hash, and we ask for each Play separately.
+**Language and Tongues no longer hold the Plays up.** That is your [decision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8132647908): a Play takes one of them in only where it adds meaningful dramatic tension.
 
 ## What is written
 
@@ -41,9 +36,8 @@ It stands in the cast `acceptance.md` of each Play, with one change that waits f
 | | Grimm Play | Andersen Play |
 |---|---|---|
 | The lens is tested and opened with its findings | the test waits for your yes on #473 | after Grimm's |
-| The brief changes once more (1122) | a small Casting | a small Casting |
+| The brief and the commission change once more (1122, 1135) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
 | The changes to the Playwright Skill (1119) have opened and arrived by a Sync | open | open |
-| Language and Tongues opened | **your decision above** | **your decision above** |
 | Three page images, checked against the print | the Impresario fetches them | the same |
 | `check` has passed on Windows | can run as soon as the brief is cast | the same |
 | The authorization is stamped and cast | last | last |
@@ -56,7 +50,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `766ca307996d73c3b2a025bb410486a9922f82667553c5a9cbaf770dad8fadd2` |
+| `write-session.ps1`, does the work | `92bec6817af3c5768832bd33781e33d0324b97f84be43ab2b6e3187133b55aed` |
 | `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `967b8a2393ba8f602de835846fb3ce6dfa4483da551f7be96dca2a0ccd361e16` |
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `016986e8e74df6e4051cdda78f03729cf8b17afc61150b1caef7cdd568bed780` |
 | `write-grimm-play.txt`, the first message | `91cbf80b40d77e3dfcef75c0fade65fb3e86c0779411ef94f2d7d183b8910ba7` |
@@ -77,7 +71,7 @@ Cast the new file as `plays/grimm-play/commissions/plays-grimm-play/authorizatio
 
 ## The steps
 
-In a normal PowerShell 7 window. Claude Code 2.1.358 lies in `room-4\programs`, installed as for the lens tests, or name another folder with `-ProgramsDir`. The clone is `C:\src\KHAI-PLAYS`, or name another one with `-Repo`. Lock the room to the Owner's account as you did for room-2.
+In a normal PowerShell 7 window. Claude Code 2.1.358 lies in `%PUBLIC%\khai-plays\programs`, beside the rooms, installed as for the lens tests, or name another folder with `-ProgramsDir`. The clone is `C:\src\KHAI-PLAYS`, or name another one with `-Repo`. Lock `%PUBLIC%\khai-plays` before `setup`, as you did for room-2, but give the right also to `SYSTEM` and `Administrators`, or Windows itself can't work there.
 
 ```powershell
 $S = "$env:PUBLIC\khai-plays\start\start-grimm-play.ps1"
@@ -95,3 +89,15 @@ pwsh -ExecutionPolicy Bypass -File "$S" return -Output <file with the output of 
 | `return` | the unchanged output of the acceptance commands, at most three times, in the same session | the same session |
 
 After each message the script checks model, version, tools, Skill and connectors, and writes a `turn-<n>-meta.json` with times and hashes. Copy the new files to a clean clone outside the room and run the commands of `acceptance.md` there. Nobody uses the text before Tech Table or Preview Panel has read these records. The operator isn't the one who judges the text.
+
+**Between two messages nobody touches the author's folder.** Before `write` and before `return` the script compares every file with what it saw last, and stops if a file was added, changed or removed, or if a link lies there. It also stops if the login stands in anything it keeps.
+
+## If the reserve is needed
+
+Only for a technical failure, written down before anybody reads the text.
+
+1. Rename the whole room, for example `room-4` to `room-4-failed`. Nothing in it is changed or deleted, because it is the evidence.
+2. Write next to it what failed, with the time and the last line of the script.
+3. Run `setup` again with the same commit. The hashes must be the same, and then `write` starts the second and last session.
+
+A third session is never allowed.
