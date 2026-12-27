@@ -1,5 +1,5 @@
 # start-lenses.ps1: starts one step of the lens tests (#473). After Tech Table's start-language.ps1 (1087).
-# Save OUTSIDE the room at C:\khai-start\start-lenses.ps1.
+# Save OUTSIDE the room at %PUBLIC%\khai-plays\start\start-lenses.ps1.
 # Run in a normal PowerShell 7 window (pwsh), NOT Git Bash.
 # Starts no session without the Owner's explicit yes.
 param(
@@ -17,7 +17,12 @@ $ErrorActionPreference = 'Stop'
 if ($env:MSYSTEM) { throw 'STOP: run in a normal PowerShell 7 window (pwsh), not Git Bash / MSYS.' }
 if ($PSVersionTable.PSVersion.Major -lt 7) { throw "STOP: PowerShell 7+ required, got $($PSVersionTable.PSVersion)" }
 
-$ROOM       = 'C:\khai-lenses'
+# The rooms lie in the public folder: outside the user profile, and no name of a person or a test is in the path,
+# because every session is told its folder and the records keep it.
+$BASE       = Join-Path $env:PUBLIC 'khai-plays'
+$ROOM       = Join-Path $BASE 'room-2'
+# The folder of a test doesn't name its lens, for the same reason.
+$OWN        = Join-Path $ROOM ($Lens -eq 'grimm' ? '1' : '2')
 $TEMP_ISO   = Join-Path $ROOM 'temp'
 $SOURCE_DIR = Join-Path $ROOM 'source'
 $PROG_DIR   = Join-Path $ROOM 'programs'
@@ -25,7 +30,7 @@ $CODEX_DIR  = Join-Path $ROOM 'codex-login'
 $CODEX_JS   = Join-Path $ROOM 'programs\node_modules\@openai\codex\bin\codex.js'
 $CLAUDE_BIN = Join-Path $ROOM 'programs\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
 $LENSES     = Join-Path $ROOM 'source\lens-run\lenses.mjs'
-$LENSES_SHA = 'a6ce3089e6c895467a67d5d797988e9d49d22f480f9900ce5d329f6bac293185'
+$LENSES_SHA = '6c03886398424ccaac841ea1628a340f580cef9d23595dba167bcfd5b04e0987'
 
 $userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\') + '\'
 $roomFull = [IO.Path]::GetFullPath($ROOM).TrimEnd('\') + '\'
@@ -129,11 +134,11 @@ if ($rc -ne 0) {
 else {
   Write-Host "exit code 0 ($Lens $Step)"
   switch ($Step) {
-    'reader-1' { Write-Host "STOP 1 OF 4 (reader-1): Compare $ROOM\$Lens\results\reading\check-1\answer.md with $ROOM\$Lens\private\check-1\key.json. Any unclear line may be reworded once only after telling Preview Panel first. Never copy private\ or texts-* into results\." }
-    'reader-2' { Write-Host "STOP 2 OF 4 (reader-2): Compare $ROOM\$Lens\results\reading\check-2\answer.md with $ROOM\$Lens\private\check-2\key.json. Nothing changes after check 2; a failed check is not repeated." }
-    'alone'    { Write-Host "STOP 3 OF 4 (alone): Read $ROOM\$Lens\results\reading\reading-0. Missing material or something borrowed: stop and ask the Owner before running scenes." }
-    'facts'    { Write-Host "STOP 4 OF 4 (facts): Read $ROOM\$Lens\results\reading\. Something borrowed from an excluded tale: stop and ask the Owner before running moves." }
-    'moves'    { Write-Host "ALL STEPS COMPLETE ($Lens). Delete $CODEX_DIR when the test is over. Only $ROOM\$Lens\results\ enters the record." }
+    'reader-1' { Write-Host "STOP 1 OF 4 (reader-1): Compare $OWN\results\reading\check-1\answer.md with $OWN\private\check-1\key.json. Any unclear line may be reworded once only after telling Preview Panel first. Never copy private\ or texts-* into results\." }
+    'reader-2' { Write-Host "STOP 2 OF 4 (reader-2): Compare $OWN\results\reading\check-2\answer.md with $OWN\private\check-2\key.json. Nothing changes after check 2; a failed check is not repeated." }
+    'alone'    { Write-Host "STOP 3 OF 4 (alone): Read $OWN\results\reading\reading-0. Missing material or something borrowed: stop and ask the Owner before running scenes." }
+    'facts'    { Write-Host "STOP 4 OF 4 (facts): Read $OWN\results\reading\. Something borrowed from an excluded tale: stop and ask the Owner before running moves." }
+    'moves'    { Write-Host "ALL STEPS COMPLETE ($Lens). Delete $CODEX_DIR when the test is over. Only $OWN\results\ enters the record." }
   }
 }
 exit $rc

@@ -20,7 +20,7 @@ In a normal PowerShell 7 window, not in Git Bash. It calls no model. Two values 
 ```powershell
 $MERGE = '<merge commit of #476, 40 characters>'
 $TOOLS = '<commit of this branch, 40 characters>'
-$r = 'C:\khai-language'
+$r = "$env:PUBLIC\khai-plays\packets"
 if (Test-Path $r) { throw "STOP: $r exists already" }
 git init -q "$r\source"
 Set-Location "$r\source"

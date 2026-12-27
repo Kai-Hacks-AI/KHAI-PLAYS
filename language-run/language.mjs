@@ -106,8 +106,10 @@ function step(env, what, args) {
   if (done.status !== 0) stop(`${what} ended with ${done.status}:\n${`${done.stdout}${done.stderr}`.trim().split('\n').slice(-12).join('\n')}`);
   return done;
 }
+// A session is told the path of its own folder. So its folder has a name that says nothing about the test.
+const place = name => createHash('sha256').update(name).digest('hex').slice(0, 8);
 function session(set, kind, name, prompt, out, files) {
-  step(set.env, `${name} (${kind})`, [join(tools, 'start-session.mjs'), kind, name, prompt, out, ...(files ? [files] : [])]);
+  step(set.env, `${name} (${kind})`, [join(tools, 'start-session.mjs'), kind, place(name), prompt, out, ...(files ? [files] : [])]);
   const receipt = readJson(join(out, 'host-isolation-check.json'));
   if (receipt.verdict !== 'PASS' || receipt.standin_loopback) stop(`the receipt of ${name} says ${receipt.verdict}. Nobody reads or grades this session`);
   return receipt.executed.timed_out;
@@ -128,7 +130,7 @@ function retrieval(set, [who, kind]) {
   const out = join(set.out, 'runs', name);
   const timedOut = session(set, kind, name, at('s2-sessions', 'messages', `${name}.txt`), out, files);
   // The Playwright saves its Persona in the session's own folder, so it is copied into the record.
-  const made = join(set.base, 'sessions', name, 'work', 'persona.md');
+  const made = join(set.base, 'sessions', place(name), 'work', 'persona.md');
   if (who === 'playwright' && existsSync(made)) copyFileSync(made, join(out, 'persona.md'));
   console.log(`${name}: done${timedOut ? ', time limit reached, counts as it stands' : ''}`);
 }
@@ -211,6 +213,10 @@ async function check(listed) {
   const messages = [ALONE, ...RETRIEVALS.map(([who]) => `retrieval-${who}`)].map(name => at('s2-sessions', 'messages', `${name}.txt`));
   if (![...messages, join(packets, 'seat.txt')].every(file => arrived(sent[0], file))) stop('a message to Claude did not arrive as written');
   for (const file of filesIn(join(base, 'readings')).filter(name => name.endsWith('.txt'))) if (!arrived(sent[1], file)) stop(`${file} did not arrive as written`);
+  // No session may learn from its path what is tested.
+  const paths = sent.flatMap(text => [...text.matchAll(/(?:Primary working directory: |<cwd>)(.*?)(?:\\+n|<\/cwd>)/g)].map(found => found[1]));
+  const telling = paths.find(path => /grimm|andersen|lens|tongues|language|evaluation|test|retrieval|alone/i.test(path));
+  if (!paths.length || telling) stop(`a session is told a folder that says what is tested: ${telling ?? 'no path was found'}`);
   servers.forEach(server => server.kill());
   rmSync(base, { recursive: true, force: true });
   mkdirSync(results, { recursive: true });

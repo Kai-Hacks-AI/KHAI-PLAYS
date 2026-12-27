@@ -1,6 +1,6 @@
 # start-language.ps1: starts one step of the Language run (#438). Written by Tech Table (1087),
 # room name set by Preview Panel.
-# Save OUTSIDE the room at C:\khai-start\start-language.ps1.
+# Save OUTSIDE the room at %PUBLIC%\khai-plays\start\start-language.ps1.
 # Run in a normal PowerShell 7 window (pwsh), NOT Git Bash.
 # Starts no session without the Owner's explicit yes.
 param(
@@ -16,12 +16,15 @@ $ErrorActionPreference = 'Stop'
 if ($env:MSYSTEM) { throw 'STOP: run in a normal PowerShell 7 window (pwsh), not Git Bash / MSYS.' }
 if ($PSVersionTable.PSVersion.Major -lt 7) { throw "STOP: PowerShell 7+ required, got $($PSVersionTable.PSVersion)" }
 
-$ROOM          = 'C:\khai-language-run'
+# The rooms lie in the public folder: outside the user profile, and no name of a person or a test is in the path,
+# because every session is told its folder and the records keep it.
+$BASE          = Join-Path $env:PUBLIC 'khai-plays'
+$ROOM          = Join-Path $BASE 'room-1'
 $SOURCE        = Join-Path $ROOM 'source'
 $TEMP_ISO      = Join-Path $ROOM 'temp'
 $CODEX_DIR     = Join-Path $ROOM 'codex-login'
 $LANG_MJS      = Join-Path $SOURCE 'language-run\language.mjs'
-$LANG_MJS_SHA  = '0c55476afb359121fa2067d3f05b0fbe5a714d142e325aa623fdcd14ce9bda2e'
+$LANG_MJS_SHA  = '834e3ca5fa97bfea4d29afa14594eb02dc5c84ae0fee73a18196ad0f9d5f39fd'
 $PKTS_SUMS     = Join-Path $SOURCE 'scene-packets-language\packets\SHA256SUMS'
 $PKTS_SUMS_SHA = 'b35aa435ae99bbabbf8b8fcae865d3019f40ad48356046d7a70d6ebf3dcef954'
 $OTHERS_SUMS   = Join-Path $SOURCE 'scene-packets-language\SHA256SUMS-other-inputs'
@@ -35,7 +38,9 @@ if ($Step -eq 'part3') {
 }
 
 # Room must exist outside USERPROFILE.
-if ($ROOM.StartsWith($env:USERPROFILE, [StringComparison]::OrdinalIgnoreCase)) {
+$userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\') + '\'
+$roomFull = [IO.Path]::GetFullPath($ROOM).TrimEnd('\') + '\'
+if ($roomFull.StartsWith($userRoot, [StringComparison]::OrdinalIgnoreCase)) {
   throw "STOP: $ROOM must lie outside USERPROFILE ($env:USERPROFILE)"
 }
 if (-not (Test-Path $SOURCE)) { throw "STOP: missing frozen source clone at $SOURCE" }
@@ -73,7 +78,7 @@ foreach ($pair in @(
 if ($Step -eq 'codex-login') {
   New-Item -ItemType Directory -Force -Path $CODEX_DIR | Out-Null
   $env:CODEX_HOME = $CODEX_DIR
-  Write-Host 'Starting isolated Codex ChatGPT login (delete C:\khai-language-run\codex-login\ when the test ends)...'
+  Write-Host "Starting isolated Codex ChatGPT login (delete $CODEX_DIR when the test ends)..."
   & node $CODEX_JS login
   if ($LASTEXITCODE -ne 0) { throw "STOPPED at: codex-login (exit code $LASTEXITCODE)" }
   Write-Host 'exit code 0'
@@ -112,5 +117,5 @@ if ($Step -eq 'alone') {
   Write-Host 'HUMAN GATE: read whether the Pattern asked for missing material (if yes -> STOP for Owner).'
 }
 if ($Step -eq 'readings') {
-  Write-Host 'Parts 1 & 2 complete (70 planned sessions). Delete C:\khai-language-run\codex-login\ once verified.'
+  Write-Host "Parts 1 & 2 complete (70 planned sessions). Delete $CODEX_DIR once verified."
 }

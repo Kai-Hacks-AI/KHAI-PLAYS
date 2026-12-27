@@ -50,7 +50,10 @@ const source = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const room = resolve(source, '..');
 const at = (...parts) => join(source, ...parts);
 const evaluation = (...parts) => at('lens-evaluation', ...parts);
-const base = join(room, lens);
+// A session is told the path of its own folder. So the folders don't name the lens or the run.
+const number = { grimm: '1', andersen: '2' }[lens];
+const place = name => createHash('sha256').update(name).digest('hex').slice(0, 8);
+const base = join(room, number);
 const results = join(base, 'results');
 const stateFile = join(results, 'state.json');
 const tools = join(room, 'tools');
@@ -124,7 +127,7 @@ function node(env, name, args) {
 const prepare = (set, ...args) => node(set.env, `sessions.mjs ${args[0]}`, [evaluation('sessions.mjs'), ...args]);
 function session(set, kind, name, prompt, files) {
   const out = join(set.out, files ? 'runs' : 'reading', name);
-  node(set.env, name, [join(tools, 'start-session.mjs'), kind, name, prompt, out, ...(files ? [files] : [])]);
+  node(set.env, name, [join(tools, 'start-session.mjs'), kind, place(name), prompt, out, ...(files ? [files] : [])]);
   const receipt = readJson(join(out, 'host-isolation-check.json'));
   if (receipt.verdict !== 'PASS' || receipt.standin_loopback) stop(`the receipt of ${name} says ${receipt.verdict}. Nobody reads or grades this session`);
   console.log(`${name}: done${receipt.executed.timed_out ? ', time limit reached, counts as it stands' : ''}`);
@@ -174,7 +177,7 @@ async function check(listed) {
   copyFileSync(at('bass-run', 'check-host-isolation.mjs'), join(tools, 'check-host-isolation.mjs'));
 
   // The whole test once, with the real programs, the real lens, invented logins and texts, and servers on this machine that answer with fixed words.
-  const trial = join(room, `rehearsal-${lens}`);
+  const trial = join(room, `rehearsal-${number}`);
   rmSync(trial, { recursive: true, force: true });
   mkdirSync(trial);
   const ports = [await freePort(), await freePort()];
@@ -208,6 +211,10 @@ async function check(listed) {
   for (const name of ['run-0.txt', 'run-scene.txt']) if (!arrived(sent[0], evaluation('messages', name))) stop(`${name} did not arrive as written`);
   const packets = [set.private, join(set.out, 'packets-0'), join(set.out, 'packets')].flatMap(filesIn).filter(file => file.endsWith('.txt'));
   for (const file of packets) if (!arrived(sent[1], file)) stop(`${file} did not arrive as written`);
+  // No session may learn from its path what is tested.
+  const paths = sent.flat().flatMap(text => [...text.matchAll(/(?:Primary working directory: |<cwd>)(.*?)(?:\\+n|<\/cwd>)/g)].map(found => found[1]));
+  const telling = paths.find(path => /grimm|andersen|lens|tongues|language|evaluation|test|retrieval|alone/i.test(path));
+  if (!paths.length || telling) stop(`a session is told a folder that says what is tested: ${telling ?? 'no path was found'}`);
   servers.forEach(server => server.kill());
   rmSync(trial, { recursive: true, force: true });
 

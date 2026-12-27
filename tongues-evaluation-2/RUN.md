@@ -2,7 +2,7 @@
 
 **Nothing here starts without the Owner's yes to the start request.** Only `check` may run before it. It calls no model.
 
-The room is `C:\khai-tongues-2`, outside the user profile. It holds `source` (a fresh clone of the frozen commit, with `core.autocrlf false`) and `programs` (Claude Code 2.1.358 and Codex 0.179.0). Save `start-evaluation-2.ps1` as `C:\khai-start\start-evaluation-2.ps1`, compare its hash with the posted one, and run it in PowerShell 7. `-Step setup` makes the folders and says what is still missing.
+The room is `%PUBLIC%\khai-plays\room-3`, outside the user profile. It holds `source` (a fresh clone of the frozen commit, with `core.autocrlf false`) and `programs` (Claude Code 2.1.358 and Codex 0.179.0). Save `start-evaluation-2.ps1` as `%PUBLIC%\khai-plays\start\start-evaluation-2.ps1`, compare its hash with the posted one, and run it in PowerShell 7. `-Step setup` makes the folders and says what is still missing.
 
 | Step | Sessions | What comes after it |
 |---|---:|---|

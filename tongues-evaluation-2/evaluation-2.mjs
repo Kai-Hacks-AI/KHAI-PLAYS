@@ -122,12 +122,14 @@ function scene(set, name) {
   const unread = linked.filter(file => !run.seats['performer-a'].files_read.some(path => path.replaceAll('\\', '/').endsWith(`/${file}`)));
   console.log(`${name}: ${run.cast_turns_completed} contributions${run.timed_out ? ', time limit reached, counts as it stands' : ''}${unread.length ? `, NOT OPENED: ${unread.join(', ')}. Report this, it is no fault of the machinery` : ''}`);
 }
+// A session is told the path of its own folder. So its folder has a name that says nothing about the test.
+const place = name => createHash('sha256').update(name).digest('hex').slice(0, 8);
 function reading(set, name, args, suffix = '') {
   const out = join(set.out, 'reading', name);
   step(set.env, `make-reading ${name}`, [own('make-reading.mjs'), ...args, out]);
   sessions += 1;
   for (const [kind, part] of [['reading-blind', 'first'], ['reading-conditions', 'second']]) {
-    step(set.env, `${name} (${part})`, [join(tools, 'start-session.mjs'), kind, `${name}${suffix}`, join(out, `${part}.txt`), join(out, part)]);
+    step(set.env, `${name} (${part})`, [join(tools, 'start-session.mjs'), kind, place(`${name}${suffix}`), join(out, `${part}.txt`), join(out, part)]);
     const receipt = readJson(join(out, part, 'host-isolation-check.json'));
     if (receipt.verdict !== 'PASS' || receipt.standin_loopback) stop(`the receipt of ${name} says ${receipt.verdict}. Nobody uses this reading`);
   }
@@ -210,6 +212,10 @@ async function check(listed) {
   const arrived = (bodies, file) => bodies.some(body => body.includes(JSON.stringify(readFileSync(file, 'utf8').trim()).slice(1, -1)));
   if (!arrived(sent[0], own('seat.txt'))) stop('seat.txt did not arrive as written');
   for (const file of filesIn(join(set.out, 'reading')).filter(name => /[\\/](first|second)\.txt$/.test(name))) if (!arrived(sent[1], file)) stop(`${file} did not arrive as written`);
+  // No session may learn from its path what is tested.
+  const paths = sent.flat().flatMap(text => [...text.matchAll(/(?:Primary working directory: |<cwd>)(.*?)(?:\\+n|<\/cwd>)/g)].map(found => found[1]));
+  const telling = paths.find(path => /grimm|andersen|lens|tongues|language|evaluation|test|retrieval|alone/i.test(path));
+  if (!paths.length || telling) stop(`a session is told a folder that says what is tested: ${telling ?? 'no path was found'}`);
   servers.forEach(server => server.kill());
   rmSync(trial, { recursive: true, force: true });
 

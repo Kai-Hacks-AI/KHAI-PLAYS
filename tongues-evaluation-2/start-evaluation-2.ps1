@@ -1,5 +1,5 @@
 # start-evaluation-2.ps1: starts one step of Tongues evaluation-2 (#438). After Tech Table's start-language.ps1 (1087).
-# Save OUTSIDE the room at C:\khai-start\start-evaluation-2.ps1.
+# Save OUTSIDE the room at %PUBLIC%\khai-plays\start\start-evaluation-2.ps1.
 # Run in a normal PowerShell 7 window (pwsh), NOT Git Bash.
 # Starts no session without the Owner's explicit yes.
 param(
@@ -18,7 +18,10 @@ if ($PSVersionTable.PSVersion.Major -lt 7) { throw "STOP: PowerShell 7+ required
 if ($Step -eq 'again' -and -not $Id) { throw 'STOP: -Step again requires -Id <run or reading>' }
 if ($Step -ne 'again' -and $Id) { throw "STOP: -Id is only valid with -Step again (got -Step $Step -Id $Id)" }
 
-$ROOM       = 'C:\khai-tongues-2'
+# The rooms lie in the public folder: outside the user profile, and no name of a person or a test is in the path,
+# because every session is told its folder and the records keep it.
+$BASE       = Join-Path $env:PUBLIC 'khai-plays'
+$ROOM       = Join-Path $BASE 'room-3'
 $TEMP_ISO   = Join-Path $ROOM 'temp'
 $SOURCE_DIR = Join-Path $ROOM 'source'
 $PROG_DIR   = Join-Path $ROOM 'programs'
@@ -26,7 +29,7 @@ $CODEX_DIR  = Join-Path $ROOM 'codex-login'
 $CODEX_JS   = Join-Path $ROOM 'programs\node_modules\@openai\codex\bin\codex.js'
 $CLAUDE_BIN = Join-Path $ROOM 'programs\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
 $PROGRAM    = Join-Path $ROOM 'source\tongues-evaluation-2\evaluation-2.mjs'
-$PROGRAM_SHA = '0b825bb6d8535f4bb3d0f82e88b72d50f69c9daf78c5ff18cf4e035effac454d'
+$PROGRAM_SHA = '01883a65c4ec41023ad4a785ff2f8a3421bc467fe0a64def4823f77feb2e0828'
 
 $userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\') + '\'
 $roomFull = [IO.Path]::GetFullPath($ROOM).TrimEnd('\') + '\'
