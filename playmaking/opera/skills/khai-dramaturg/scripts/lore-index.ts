@@ -516,9 +516,10 @@ export function buildIndex(snapshots: Snapshot[]) {
       if (!yaml) throw new Error('expected YAML frontmatter');
       if (yaml.errors.length) throw new Error(yaml.errors[0].message);
       const metadata = record(yaml.toJS({ maxAliasCount: 0 }));
-      fields(metadata, ['lore', 'language', 'researchers', 'publications', 'claims', 'encodings', 'sources', 'owner', 'uses', 'lenders']);
+      fields(metadata, ['lore', 'language', 'sections', 'researchers', 'publications', 'claims', 'encodings', 'sources', 'owner', 'uses', 'lenders']);
       if (metadata.lore !== 1) throw new Error('expected lore: 1');
       if ('language' in metadata) requiredText(metadata.language);
+      if ('sections' in metadata) attempt(address, 'sections', () => { record(metadata.sections); });
       let prior = -1;
       for (const fragment of loreHeadings) {
         const index = doc.headings.findIndex(heading => heading.fragment === fragment);

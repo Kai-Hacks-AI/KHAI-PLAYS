@@ -385,6 +385,109 @@ test('D5 exclusions skip rehearsals, evaluations and skills even under parent --
   assert.ok(leakIdx.diagnostics.some(item => item.code === 'missing-target'));
 });
 
+test('#432 part A skips unit-root commissions/ even under parent --scope unless explicitly opted in', t => {
+  const playDoc = 'plays/demo/play.md';
+  const playBrief = 'plays/demo/commissions/first/brief.md';
+  const playAuth = 'plays/demo/commissions/first/authorizations/auth-1.md';
+  const houseDoc = 'houses/demo/house.md';
+  const houseBrief = 'houses/demo/commissions/first/author-brief-jacob.md';
+  const patDoc = 'patterns/demo/play.md';
+  const patBrief = 'patterns/demo/commissions/first/brief.md';
+  const prodDoc = 'productions/demo/plan.md';
+  const prodBrief = 'productions/demo/commissions/first/brief.md';
+  const perfDoc = 'performances/house-a/demo/notes.md';
+  const perfBrief = 'performances/house-a/demo/commissions/first/brief.md';
+  const pubDoc = 'publications/house-a/demo/notes.md';
+  const pubBrief = 'publications/house-a/demo/commissions/first/brief.md';
+  const companyDoc = `${root}/company/notes.md`;
+  const companyBrief = `${root}/company/commissions/first/brief.md`;
+  const skillDoc = `${root}/skills/khai-dramaturg/SKILL.md`;
+  const skillBrief = `${root}/skills/khai-dramaturg/commissions/first/brief.md`;
+  const sharedDoc = `${root}/shared/sourcebook/notes.md`;
+  const sharedBrief = `${root}/shared/sourcebook/commissions/first/brief.md`;
+  const evalDoc = `${root}/evaluation/room-tone/play.md`;
+  const evalBrief = `${root}/evaluation/room-tone/commissions/first/brief.md`;
+  const nestedNonUnit = 'plays/demo/nested/commissions/note.md';
+  const allBriefs = [
+    playBrief,
+    playAuth,
+    houseBrief,
+    patBrief,
+    prodBrief,
+    perfBrief,
+    pubBrief,
+    companyBrief,
+    skillBrief,
+    sharedBrief,
+    evalBrief,
+  ];
+  const files: Record<string, string> = {
+    [playDoc]: '# Demo Play\n',
+    [houseDoc]: '# Demo House\n',
+    [patDoc]: '# Demo Pattern\n',
+    [prodDoc]: '# Demo Production\n',
+    [perfDoc]: '# Demo Performance\n',
+    [pubDoc]: '# Demo Publication\n',
+    [companyDoc]: '# Company Notes\n',
+    [skillDoc]: '# Skill\n',
+    [sharedDoc]: '# Shared Notes\n',
+    [evalDoc]: '# Room Tone\n',
+    [nestedNonUnit]: '# Nested Note\n',
+  };
+  for (const brief of allBriefs) {
+    files[brief] = '# Commission Brief\n\nMentions Grimm and Savigny.\n';
+  }
+  const base = fixture(t, files);
+
+  const defaultIdx = buildIndex([base]);
+  assert.deepEqual(defaultIdx.diagnostics, []);
+  assert.ok(defaultIdx.nodes.includes('authored:' + playDoc));
+  assert.ok(defaultIdx.nodes.includes('authored:' + houseDoc));
+  assert.ok(defaultIdx.nodes.includes('authored:' + patDoc));
+  assert.ok(defaultIdx.nodes.includes('authored:' + companyDoc));
+  assert.ok(defaultIdx.nodes.includes('authored:' + sharedDoc));
+  assert.ok(defaultIdx.nodes.includes('authored:' + nestedNonUnit), 'non-unit nested commissions/ stays indexed');
+  for (const brief of allBriefs) {
+    assert.ok(!defaultIdx.nodes.includes('authored:' + brief), `default should skip ${brief}`);
+  }
+
+  const scopedChecks: Array<[string, string, string]> = [
+    ['plays', playDoc, playBrief],
+    ['plays/demo', playDoc, playBrief],
+    ['houses/demo', houseDoc, houseBrief],
+    ['patterns/demo', patDoc, patBrief],
+    ['productions/demo', prodDoc, prodBrief],
+    ['performances/house-a/demo', perfDoc, perfBrief],
+    ['publications/house-a/demo', pubDoc, pubBrief],
+    [`${root}/company`, companyDoc, companyBrief],
+    [`${root}/shared/sourcebook`, sharedDoc, sharedBrief],
+    [`${root}/skills/khai-dramaturg`, skillDoc, skillBrief],
+    [`${root}/evaluation/room-tone`, evalDoc, evalBrief],
+  ];
+  for (const [parentScope, keepDoc, skipBrief] of scopedChecks) {
+    const idx = buildIndex([{ ...base, scope: [parentScope] }]);
+    assert.ok(idx.nodes.includes('authored:' + keepDoc), `${parentScope} should keep ${keepDoc}`);
+    assert.ok(!idx.nodes.includes('authored:' + skipBrief), `${parentScope} should skip ${skipBrief}`);
+  }
+
+  const optInDir = buildIndex([{ ...base, scope: ['plays/demo/commissions'] }]);
+  assert.ok(optInDir.nodes.includes('authored:' + playBrief));
+  assert.ok(optInDir.nodes.includes('authored:' + playAuth));
+
+  const optInDouble = buildIndex([{ ...base, scope: [`${root}/skills/khai-dramaturg/commissions`] }]);
+  assert.ok(optInDouble.nodes.includes('authored:' + skillBrief), 'double-excluded historical+commissions still opts in');
+
+  const optInFile = buildIndex([{ ...base, scope: [houseBrief] }]);
+  assert.ok(optInFile.nodes.includes('authored:' + houseBrief));
+
+  const leak = fixture(t, {
+    [playDoc]: '# Demo Play\n\n' + uses('commissions/first/brief.md'),
+    [playBrief]: '# Brief\n',
+  });
+  const leakIdx = buildIndex([leak]);
+  assert.ok(leakIdx.diagnostics.some(item => item.code === 'missing-target'));
+});
+
 test('query-lore executes and prints JSON when invoked through a symlink or Windows shim', t => {
   const play = 'plays/alpha/play.md';
   const note = 'plays/alpha/note.md';
@@ -806,4 +909,70 @@ test('304 (3): whole-file vs section conflicting-use caught in both directions a
       `expected conflicting-use for ${name}, got ${JSON.stringify(diags.filter(d => d.location.startsWith('plays/cu/' + name)))}`,
     );
   }
+});
+
+test('592/614: Sourcebook allows top-level sections mapping and rejects non-mapping sections', t => {
+  const valid = fixture(t, {
+    'plays/sb-sec/sourcebook.md': [
+      '---',
+      'lore: 1',
+      'language: de',
+      'sections:',
+      '  Encoding: da',
+      '---',
+      '',
+      '## Line of Work',
+      '',
+      'Line.',
+      '',
+      '## Origin',
+      '',
+      'Ursprung.',
+      '',
+      '## Restrictions',
+      '',
+      'Grenzen.',
+      '',
+      '## Encoding',
+      '',
+      'Prindsessen stod paa Trappen.',
+      '',
+    ].join('\n'),
+  });
+  const ok = buildCli(valid.repo, valid.revision, ['--scope', 'plays/sb-sec']);
+  assert.equal(ok.status, 0, JSON.stringify(ok.index.diagnostics));
+  assert.equal(ok.index.diagnostics.length, 0);
+
+  const invalid = fixture(t, {
+    'plays/sb-bad/sourcebook.md': [
+      '---',
+      'lore: 1',
+      'language: de',
+      'sections: da',
+      '---',
+      '',
+      '## Line of Work',
+      '',
+      'Line.',
+      '',
+      '## Origin',
+      '',
+      'Ursprung.',
+      '',
+      '## Restrictions',
+      '',
+      'Grenzen.',
+      '',
+      '## Encoding',
+      '',
+      'Text.',
+      '',
+    ].join('\n'),
+  });
+  const bad = buildCli(invalid.repo, invalid.revision, ['--scope', 'plays/sb-bad']);
+  assert.equal(bad.status, 1);
+  assert.ok(
+    bad.index.diagnostics.some((d: { code: string; field: string }) => d.code === 'invalid-declaration' && d.field === 'sections'),
+    `expected invalid-declaration on sections, got ${JSON.stringify(bad.index.diagnostics)}`,
+  );
 });
