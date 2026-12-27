@@ -14,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-Only in an expressly authored private beat: an inward reply may begin almost before it has taken shape in words. Those words are fully at home in this Tongue; thought need not have words at all.
+Already there. The inward reply is at home in its words. In an expressly given private beat there may be this ease; there may also be thought without a word.
 
 ## Owner
 
-[What might be put inwardly into words](../thinking.md) can come directly and stay private. If expressly given, the private moment may bear this ease; nothing on a page or in a voice establishes it from outside.
+[What might be put inwardly into words](../thinking.md) is near enough to need no intermediary. It stays where it is, whether a person carries it or a letter or another Piece.
 
 ## Initiated by
 
-A hesitation that has gone no farther than inward words; a reply that never reaches the lips. Only if the author expressly gives the private moment such words is this channel in play. This width is independent of acquisition order, ancestry and nationality; more than one Tongue may qualify independently.
+A reply, not yet said. A hesitation, already worded. Open the beat, and the words are there. More than one Tongue may be equally at home here; neither first learning, descent nor country settles which.
 
 ## Direction
 
-A remembered phrase, a half-formed inward reply, a private shortening of what need never be said aloud: the words may arrive directly, without passage through another Tongue. Thought without words remains something distinct.
+A word comes. No other word has to come first. A phrase shortens to what is needed and need never be said. Wordless thought is still distinct.
 
 ## Lever
 
-Nobody else has access to that ease merely by being present. Stress or a change in the circumstances of a life may bring another Tongue forward; if two are tied, the comparison is not shown rather than ranked.
+Under pressure, or as the circumstances of a life change, another Tongue may come nearer. Two may be equally near. Their comparison is left unwritten.
 
 ## Effect
 
-Only the explicitly authored private moment receives this possibility. It licenses no external inference, no stereotype and no public score of fluency.
+The inward words stay inside. What is said or written outside tells nothing about that ease. No score comes of it, no stereotype and no rule against other Tongues.

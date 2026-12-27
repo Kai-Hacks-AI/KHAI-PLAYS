@@ -34,4 +34,4 @@ With a clear example, a printed form and time to check, the entries can be depen
 
 ## Effect
 
-The reader may receive accurate copied words or a short note that does its work. The line itself cannot tell whether its writer could have composed it alone, or spoken it spontaneously.
+The reader may receive accurate copied words or a short note that does its work. Take away the model: a new line may stay blank, or it may begin. Asked aloud for the same words without a model, the voice may have to find its own way.

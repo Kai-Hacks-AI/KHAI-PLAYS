@@ -22,7 +22,7 @@ The words are at hand when there is something to write. Fully at home in the wri
 
 ## Initiated by
 
-A letter may need warmth, an argument restraint, a narrative a different cadence again. The word that came readily may be quite right, or it may be set aside for a gentler one; the line can be made anew. Being at home in the written Tongue can hold for more than one Tongue; acquisition order, parents, nationality and schooling do not fix that width.
+A letter may need warmth, an argument restraint, a narrative a different cadence again. The word that came readily may be quite right, or it may be set aside for a gentler one; the line can be made anew. One writer may find that same freedom on a page in another Tongue, learnt early or late, in the family, at school or far from either.
 
 ## Direction
 
@@ -34,4 +34,4 @@ A fact still needs checking and a proof still needs reading. An old spelling con
 
 ## Effect
 
-The page can carry this compositional ease without deciding the writer's skill in speaking, hearing or reading in this or any other register. Those widths remain their own.
+The page can be made anew with ease; a voice may pause at the first word of an answer, an ear at a passing phrase, an eye at a line in another hand. Each has its own reach.

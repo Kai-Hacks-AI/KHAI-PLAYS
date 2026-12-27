@@ -14,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-Only in an expressly authored private moment: a phrase once unfamiliar can now come inwardly with an ease grown through use. At times it may still have to be sought. Nothing here is observable by someone else.
+The phrase has been along this path before. Once it had to be sought; now it may return readily, though sometimes the old search begins again. Its return belongs to an expressly given private beat.
 
 ## Owner
 
-[Among the words that may remain inward](../thinking.md), those made familiar by use may return to a memory or subject; others and wordless thought remain possible. A private beat may bear that turn only if the author expressly gives it.
+[Among the words that may remain inward](../thinking.md), these have acquired the familiarity of repeated use. A memory or subject can bring them back; other Tongues and wordless thought are still near. A person may carry this turn, and so may a letter or another Piece.
 
 ## Initiated by
 
-Only an expressly authored moment of private inner speech lets such words appear here. The two widths are dramatic speculation, not a measurement; no public word or written line establishes them.
+The beat is opened, the matter comes round again, and the remembered phrase is there. Or a pause opens before it comes. The sentence that goes out later need not show which it was.
 
 ## Direction
 
-A remembered argument returns along a familiar path. A routine or a particular subject may bring its own words, with other Tongues nearby, or with thought that has no words at all. The familiar phrase need not have been translated before it comes, though now and then it has to be sought first.
+The familiar argument takes its accustomed bend. The words of a daily task come of themselves, then one catches and has to be found. Another Tongue may be close by. There may be no words at all; the phrase need not travel through translation to arrive.
 
 ## Lever
 
-Solitude, stress, a matter close to the heart or long immersion may alter which words come first. Nobody outside can observe, prove or score that movement. If another Tongue is tied with this one, the comparison is not shown.
+A long stay among other voices may wear a different path smooth. Fatigue, solitude, pressure or a cherished subject can bring one phrase forward and leave another waiting. Where two Tongues are equally familiar inwardly, the comparison stays unwritten.
 
 ## Effect
 
-A word may be there in the expressly authored private beat; what was not expressed remains private. It gives no public proficiency score, asserts no inability to think in another Tongue and requires no word-for-word translation.
+The old phrase is there, or another comes in its place. Nothing said aloud or written down shows that it came. It is no measure of how well anyone speaks, it closes no other Tongue to thought, and it asks for no translation.
