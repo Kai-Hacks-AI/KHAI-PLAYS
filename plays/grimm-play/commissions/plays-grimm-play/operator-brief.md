@@ -60,7 +60,7 @@ The brief keeps street lighting in the background because Andersen published *De
 
 ## After the writing
 
-Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or House already declares the same publication, copy its title, year and authors exactly.
+Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
 
 Compare the finished Play with the tale by the script named in the front matter, at nine words. Type the tale off cleanly and keep it outside the repository, with a note of the edition, the first and last words and its hash. The script lists marked quotations too. Accept those by hand. Compare the two finished literary Plays with each other in the same way, on your side only.
 

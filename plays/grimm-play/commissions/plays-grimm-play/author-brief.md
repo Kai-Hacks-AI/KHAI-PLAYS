@@ -19,6 +19,7 @@ play_front_matter:
   language: de
   voice: <one line on how this file is written>
   source: "plays/grimm-play/sourcebook.md#origin"
+  owner: plays/grimm-play/play.md
   uses:
     required:
       - patterns/grimm/play.md
@@ -86,7 +87,7 @@ You work in a session of your own, on this one Play. You have this brief, three 
 
 The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. You can say it in one sentence, and one line in the Play carries it.
 
-Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
+Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and the Play marks neither as the right one. Name the forces that meet and the costs of their choices, and say what brings the Play to a stop. Do not list the endings. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
 
 Let the question of your own Play determine what the company cannot have both ways. Give the decision a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
 
@@ -104,13 +105,13 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
 
 The last part of this brief also holds some dated facts about places and institutions. They come from Leipzig, Saxony, Prussia and above all Berlin, between 1796 and 1839. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
 
-Don't put an event into a year before it happened, and let nobody know what came later. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
+Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
 
 ## The files
 
 The front matter lists the files. The Play itself is the way in, and it names the Pattern and its own objects as its material. Write as many places, pieces, plots and roles as the Play needs and no more. It names no other Play and doesn't point to a rehearsal.
 
-You will hardly need a Persona from a House. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
+You will hardly need a Persona from a Playhouse. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
 
 ## How the files are written
 
@@ -134,9 +135,9 @@ Everything technical goes into the front matter. The front matter of this brief 
 
 ## The Sourcebook
 
-The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. Origin and Restrictions are at the end of this brief and are already checked. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source.
+The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
 
-You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also says in words what is attested, what is inferred, what stays open and what you invented, and it confirms that you copied no private or earlier work of the Owner.
+You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for your artistic choices in words: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
 
 ## What you hand in
 
