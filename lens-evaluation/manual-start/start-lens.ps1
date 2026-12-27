@@ -13,7 +13,7 @@ $MSG_FILE     = 'write-grimm.txt'
 $SKILL_NAME   = 'khai-playwright'
 $LOGIN_VAR    = 'CLAUDE_CODE_OAUTH_TOKEN'
 $MAX_MINUTES  = 120
-$CLAUDE_CMD   = 'C:\khai-tools\claude-2.1.358\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
+$CLAUDE_CMD   = 'C:\khai-bass\claude\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
 
 $ROOM     = "C:\khai-rooms\$SESSION_ID"
 $WORK     = Join-Path $ROOM 'work'

@@ -19,4 +19,6 @@ $id = Start-Turn 1 $null
 
 For Andersen, change the session, the commit, the brief, both hashes and `$MSG_FILE`.
 
+The program is the one that the BASS runs install in `C:\khai-bass\claude` ([925](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8107608559)), so that folder has to stay until the lens sessions are over.
+
 Tried on Linux with PowerShell 7 and a stand-in for the program: a good message, one that ends with an error, one over the time limit and one that breaks off. **Not yet tried on Windows.**

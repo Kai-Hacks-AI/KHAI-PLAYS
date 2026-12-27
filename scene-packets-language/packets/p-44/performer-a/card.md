@@ -1,0 +1,1 @@
+Gør køkkenet klar, og find ud af, hvad der skal ske med kanden og skålen med blå kant. Du må bede om hjælp, men flyt ikke tingene efter oplysninger, du ikke har fået fat i. Fortæl Kim, hvad der er afgjort.

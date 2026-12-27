@@ -16,7 +16,7 @@ evidence_pins:
   harness_commit: null
 start:
   way: "by hand, with the checklist chosen in #469"
-  checklist: "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8102631982"
+  checklist: "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8107608559"
   receipt: manual-receipt.json
 sessions:
   - id: W1
