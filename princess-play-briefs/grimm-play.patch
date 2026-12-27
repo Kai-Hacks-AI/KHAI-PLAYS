@@ -1,0 +1,45 @@
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
+index 386a513..38d9dae 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
+@@ -50,6 +50,6 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
+ 
+-**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages serve the question and its evidence and carry no character's voice. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
++**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+ 
+ This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+index c68dc51..23d8f19 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+@@ -19,6 +19,7 @@ play_front_matter:
+   language: de
+   voice: <one line on how this file is written>
+   source: "plays/grimm-play/sourcebook.md#origin"
++  owner: plays/grimm-play/play.md
+   uses:
+     required:
+       - patterns/grimm/play.md
+@@ -102,7 +103,7 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
+ 
+ The last part of this brief also holds some dated facts about places and institutions. They come from Leipzig, Saxony, Prussia and above all Berlin, between 1796 and 1839. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
+ 
+-Don't put an event into a year before it happened, and let nobody know what came later. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
++Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
+ 
+ ## The files
+ 
+@@ -132,9 +133,9 @@ Everything technical goes into the front matter. The front matter of this brief
+ 
+ ## The Sourcebook
+ 
+-The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. Origin and Restrictions are at the end of this brief and are already checked. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source.
++The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
+ 
+-You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also says in words what is attested, what is inferred, what stays open and what you invented, and it confirms that you copied no private or earlier work of the Owner.
++You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for your artistic choices in words: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
+ 
+ ## What you hand in
+ 

@@ -25,7 +25,7 @@ One new session writes the whole Play in German. It is started by hand from the 
 
 | File in `$WORK` | SHA-256 | State |
 |---|---|---|
-| `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `bfb222c9b13773ae93a861a36c5d44773a897e872e00ff473ca6ecd961a638ab` | 17857 bytes, from [`final-briefs`](../final-briefs/plays/grimm-play/commissions/plays-grimm-play). In [#513](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/513) for the Owner's review. **It changes once more,** see below |
+| `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `bfb222c9b13773ae93a861a36c5d44773a897e872e00ff473ca6ecd961a638ab` | 17857 bytes, from [`final-briefs`](../final-briefs/plays/grimm-play/commissions/plays-grimm-play). [Cast](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/513) at `291c930`. **It changes once more,** see condition 5 |
 | `patterns/grimm/play.md` | `null` | **OPEN:** the opened lens (#411) |
 | `patterns/grimm/process/telling.md` | `null` | **OPEN:** the opened lens (#411) |
 | `patterns/grimm/position/teller.md` | `null` | **OPEN:** the opened lens (#411) |
@@ -43,11 +43,11 @@ The [draft of the authorization](plays/grimm-play/commissions/plays-grimm-play/a
 
 | | Condition | State |
 |---:|---|---|
-| 1 | The Owner has accepted the brief, and it is cast | accepted on [#503](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/503#issuecomment-8105381988) with one correction. Casting **OPEN** |
+| 1 | The Owner has accepted the brief, and it is cast | accepted on [#503](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/503#issuecomment-8105381988) with one correction, and cast with [#513](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/513) |
 | 2 | The Grimm lens has been written, tested and opened with its findings (#411, #473) | **OPEN** |
 | 3 | Language and Tongues have been tested and opened (#371, #372) | **OPEN** |
 | 4 | The Skill's new guidance has opened (#433, #434), with the wording of `voice` after the four BASS runs | **OPEN** |
-| 5 | #512 is decided and built. Then the front matter for `play.md` in the brief gets the line `owner: plays/grimm-play/play.md` | **OPEN** |
+| 5 | #512 is built. Then [`grimm-play.patch`](../princess-play-briefs) is cast: the line `owner: plays/grimm-play/play.md` and the Owner's clarification of #217 | [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/512#issuecomment-8118807619), **OPEN:** not built |
 | 6 | A Sync has brought all this to `rehearsal/plays/grimm-play`, and every hash above is filled in again | **OPEN** |
 | 7 | The Owner has authorized this one session | **OPEN** |
 

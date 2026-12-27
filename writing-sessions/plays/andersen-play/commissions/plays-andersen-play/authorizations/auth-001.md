@@ -28,7 +28,7 @@ sessions:
     minutes: 180
     inputs:
       - path: plays/andersen-play/commissions/plays-andersen-play/author-brief.md
-        sha256: "eb1cf545bcd46b438fe632ee6a88907dbdb497129800b0b893400d7ac984c096"
+        sha256: "074cd22e64c99615e81b157e2673198af55085279c4c5d1b31a542ea87f048ba"
       - path: patterns/andersen/play.md
         sha256: null
       - path: patterns/andersen/position/narrator.md

@@ -1,0 +1,21 @@
+diff --git a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
+index aa7b6b1..bf40ca8 100644
+--- a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
++++ b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
+@@ -19,6 +19,7 @@ play_front_matter:
+   language: da
+   voice: <one line on how this file is written>
+   source: "plays/andersen-play/sourcebook.md#origin"
++  owner: plays/andersen-play/play.md
+   uses:
+     required:
+       - patterns/andersen/play.md
+@@ -111,7 +112,7 @@ The Play is not the tale retold. It asks one question of its own that differs fr
+ 
+ Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
+ 
+-Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it a Andersen Play.
++Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it an Andersen Play.
+ 
+ Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
+ 

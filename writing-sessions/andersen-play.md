@@ -25,13 +25,13 @@ One new session writes the whole Play in Danish. It is started by hand from the 
 
 | File in `$WORK` | SHA-256 | State |
 |---|---|---|
-| `plays/andersen-play/commissions/plays-andersen-play/author-brief.md` | `eb1cf545bcd46b438fe632ee6a88907dbdb497129800b0b893400d7ac984c096` | 21513 bytes, from [`final-briefs`](../final-briefs/plays/andersen-play/commissions/plays-andersen-play). **OPEN:** not cast yet. **It changes once more,** see below |
+| `plays/andersen-play/commissions/plays-andersen-play/author-brief.md` | `074cd22e64c99615e81b157e2673198af55085279c4c5d1b31a542ea87f048ba` | 21923 bytes, [cast](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/514) at `1db7fd6` on `rehearsal/plays/andersen-play`. **It changes once more,** see condition 5 |
 | `patterns/andersen/play.md` | `null` | **OPEN:** the opened lens (#412) |
 | `patterns/andersen/position/narrator.md` | `null` | **OPEN:** the opened lens (#412) |
 | `patterns/andersen/process/telling.md` | `null` | **OPEN:** the opened lens (#412) |
 | `patterns/andersen/pitch/andersen.md` | `null` | **OPEN:** the opened lens (#412) |
 | `tale/page-1.jpg` to `page-3.jpg` | `null` | **OPEN:** *Prindsessen paa Ærten*, 1835, first booklet, pp. 42–44, as images of the print. The brief says that the print counts and not a machine reading |
-| `.claude/skills/khai-playwright/`, 13 files | see the authorization | **OPEN:** the Skill of today is listed. #433, the wording of `voice` after BASS and #512 will change it |
+| `.claude/skills/khai-playwright/`, 13 files | see the authorization | **OPEN:** the Skill of today is listed. The wording of `voice` and #512 will change it |
 
 Nothing else goes in: not the issue, not the other files of the commission, no Sourcebook, no findings, no other file of the Pattern, no House, and nothing about the Grimm Play.
 
@@ -43,11 +43,11 @@ The [draft of the authorization](plays/andersen-play/commissions/plays-andersen-
 
 | | Condition | State |
 |---:|---|---|
-| 1 | The Owner has accepted the brief, and it is cast | **OPEN** (#504) |
+| 1 | The Owner has accepted the brief, and it is cast | done, [#514](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/514) |
 | 2 | The Andersen lens has been written, tested and opened with its findings (#412, #473) | **OPEN** |
 | 3 | Language and Tongues have been tested and opened (#371, #372) | **OPEN** |
 | 4 | The Skill's new guidance has opened (#433, #434), with the wording of `voice` after the four BASS runs | **OPEN** |
-| 5 | #512 is decided and built. Then the front matter for `play.md` in the brief gets the line `owner: plays/andersen-play/play.md` | **OPEN** |
+| 5 | #512 is built. Then [`andersen-play.patch`](../princess-play-briefs) is cast: the line `owner: plays/andersen-play/play.md`, and "an Andersen Play" for "a Andersen Play" | [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/512#issuecomment-8118807619), **OPEN:** not built |
 | 6 | A Sync has brought all this to `rehearsal/plays/andersen-play`, and every hash above is filled in again | **OPEN** |
 | 7 | The Owner has authorized this one session | **OPEN** |
 
@@ -55,7 +55,7 @@ The [draft of the authorization](plays/andersen-play/commissions/plays-andersen-
 
 ## After every message
 
-1. Copy the new files to a clean clone outside the room and run the commands of [`acceptance.md`](../final-briefs/plays/andersen-play/commissions/plays-andersen-play/acceptance.md) there.
+1. Copy the new files to a clean clone outside the room and run the commands of [`acceptance.md`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/1db7fd62da7c21d1db1b53ce8ac011f79f5a2d0e/plays/andersen-play/commissions/plays-andersen-play/acceptance.md) there.
 2. If a command fails and fewer than three returns are used, its unchanged output is the next message.
 3. If the author says that something is missing, or asks for a loan, stop and ask the Owner.
 
