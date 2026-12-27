@@ -5,6 +5,7 @@ export type Document = { scope: string; path: string; text: string };
 
 export const defaultScope = ['playmaking', 'plays', 'patterns', 'houses'];
 const historical = /^(?:playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)|patterns\/[^/]+\/rehearsals|plays\/[^/]+\/rehearsals)\//;
+const commissions = /^(?:(?:patterns|plays|houses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
 const vendor = /(?:^|\/)(?:vendor|node_modules)\//;
 const optedIn = (scope: string[], file: string, pattern: RegExp) =>
   scope.some(s => pattern.test(`${s}/`) && (file === s || file.startsWith(`${s}/`)));
@@ -31,7 +32,8 @@ export function readSnapshot(snapshot: Snapshot): Document[] {
       const match = /^100(?:644|755) blob ([a-f0-9]+)\t(.+\.md)$/s.exec(entry);
       const excluded = match && (
         (historical.test(match[2]) && !optedIn(scope, match[2], historical)) ||
-        (vendor.test(match[2]) && !optedIn(scope, match[2], vendor))
+        (vendor.test(match[2]) && !optedIn(scope, match[2], vendor)) ||
+        (commissions.test(match[2]) && !optedIn(scope, match[2], commissions))
       );
       if (!match || excluded) return [];
       return [{ sha: match[1], path: match[2] }];
