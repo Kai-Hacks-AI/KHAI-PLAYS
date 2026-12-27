@@ -1,0 +1,190 @@
+diff --git a/playmaking/opera/skills/khai-playwright/SKILL.md b/playmaking/opera/skills/khai-playwright/SKILL.md
+index 46ac47b..ca2bfca 100644
+--- a/playmaking/opera/skills/khai-playwright/SKILL.md
++++ b/playmaking/opera/skills/khai-playwright/SKILL.md
+@@ -10,6 +10,10 @@ Work with the Human to author the material they request. The Playwright is the s
+ 
+ Author the Play from its brief and available material. A House is optional. When a House commission includes a Repertoire from the Impresario, use it to find eligible material. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources. Borrowed House stock (such as a historical Persona owned by a House) declares its own `language:`, stays owned by its House under explicit loan terms and revision provenance, and is cited in the borrowing Play’s `Estate` without transferring ownership.
+ 
++KHAI PLAYS is theatrical by design. Give each content file, in a Pattern as much as in a Play, a voice that resembles its own subject: let its rhythm, sentences, words and texture carry what it offers. A Place has its atmosphere, a Process moves, a Plot pulls, a Position stands somewhere, a Pitch sounds like its own quality, and a Persona sounds like nobody else. Write from within: let the prose be the thing it speaks of, instead of standing beside it and describing it. A voice is how the prose notices, moves and gives weight; it may observe from outside a person and still be close to the work. Where a file makes a deliberate choice of voice, name it in the optional `voice` line of its front matter and keep to it through the whole prose. That line speaks of how the file is written, never of how a character talks. No file has to match another, and none needs verse, ornament or a first person. Metadata, operational instructions, and the line between evidence and invention stay exact.
++
++Let the artistic files embody their choices, and let the Sourcebook explain them: the choices, their origins, reasoning, grounding and limitations. Do not make the artistic prose defend its own research or announce that its outcome is open. Retain uncertainty where it belongs to the art, and retain Estate’s necessary authorship, ownership and loan facts.
++
+ ## Build the material inventory for a whole Play
+ 
+ Use the brief to choose the authoring route.
+@@ -17,7 +21,7 @@ Use the brief to choose the authoring route.
+ - For original work, develop the playable possibilities of the brief. Choose which material merits its own object from the full set of references below.
+ - For source-based work, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use Dramaturg assessment when available. If you assess sources yourself, distinguish what you inspected from indirect accounts and surface gaps before treating the inventory as complete.
+ 
+-Map the available theatrical material to KHAI objects, including possibilities you may leave unused. Use the shared [Sourcebook · LORE](references/sourcebook.md) to record the evidence and interpretation behind source-based authoring decisions. You can write the Sourcebook independently. Link the authored file and section that carry each decision, and identify additions and inferences.
++Map the available theatrical material to KHAI objects, including possibilities you may leave unused. Use the shared [Sourcebook · LORE](references/sourcebook.md) to document the artistic choices, their origins, evidential grounding, restrictions and encoding behind authoring decisions (including where invention departs from or goes beyond witnesses). You can write the Sourcebook independently. Evidence informs artistic choices without delimiting invention. Link the authored file and section that carry each decision, and identify additions, inventions and inferences.
+ 
+ Build the Play from this inventory and link the material the telling needs. Make the full authored Play available to the Director with the linked objects it needs. When a Director commissions authored material or Sourcebook documentation for a Production, record the Director’s staging rationale with them and keep the documents with that work.
+ 
+@@ -25,7 +29,9 @@ Build the Play from this inventory and link the material the telling needs. Make
+ 
+ Start with the Human’s intended change. Reuse the authored objects that already serve it. Create or revise only the objects the brief calls for.
+ 
+-Before authoring shared material, search for both the playable mechanism and the evidence it uses. Use Propsmaster findings or the available LORE index to find prior encodings. Compare the trigger, change, constraint, choice and consequence before deciding to recast, compose or author a distinct treatment. Keep ownership and terms with the canonical file. Record the warrant and the dependencies you select in the YAML front matter, following the [Sourcebook metadata convention](references/sourcebook.md#metadata-and-declared-dependencies), and write the body as natural prose with any links placed around words the sentence already needs.
++Compose conditions and forces rather than outcomes. Let Personas have feelings and agency of their own, whether you author them or they emerge in play; write what a feeling presses against without deciding how it will be resolved. Give decisions costs where the work calls for them, and do not list the endings.
++
++Before authoring shared material, search for both the playable mechanism and the artistic choices and grounding behind it. Use Propsmaster findings or the available LORE index to find prior encodings. Compare the trigger, change, constraint, choice and consequence before deciding to recast, compose or author a distinct treatment. Keep ownership and terms with the canonical file. Record the warrant and the dependencies you select in the YAML front matter, following the [Sourcebook metadata convention](references/sourcebook.md#metadata-and-declared-dependencies), and write the body as natural prose with any links placed around words the sentence already needs.
+ 
+ Use [Choosing material](references/choosing-material.md) to decide what needs a separate file and how the objects fit together. Choose by what the material contributes in play. A commission can use any combination the work needs.
+ 
+@@ -41,21 +47,23 @@ Author a Pattern using the same Play and material references. Use the purpose, s
+ 
+ Any KHAI PLAYS type can link to any other type. An object can link to many others and be linked from many others. Follow the links that matter to the brief and read the selected references for their authoring details.
+ 
+-Keep facts and times precise where a choice, consequence, or handoff depends on them. Leave timing loose where it makes no difference. A Persona’s recollection can be uncertain or mistaken. When bringing material into a Play, say when the Company can learn it.
++Keep in-world continuity and times precise where a choice, consequence, or handoff depends on them. Leave timing loose where it makes no difference. A Persona’s recollection can be uncertain or mistaken. When bringing material into a Play, say when the Company can learn it.
+ 
+ ## Author in the declared language
+ 
+ A file has two parts: YAML front matter for machine-readable identity and language metadata, and a clean Markdown body with no HTML elements and no inline language tags. `description` stays English; the six canonical architectural Markdown headings stay English and unchanged; authored prose is native to the declared language.
+ 
+-- **Declaration and precedence:** Every Play and Pattern declares one BCP 47 IANA `language:` tag (for example `en`, `de`, `da`, `de-CH`, `gsw`, or a project-registered private-use tag — not detector codes such as `deu`). For 1812 Grimm (*KHM*) spelling, use plain `de` until a project registry exists, and record the 1812 edition in Origin’s `Edition:` (a private-use tag such as `de-x-khm1812` is a future option that requires a project registry and `--registry <file>`); reserve `de-1901` and `de-1996` for their own rule sets, and treat an invalid tag as a finding, never a fallback. An element may declare `language:`, and must declare it when owned by a House or shared across Plays with different languages; when omitted, it inherits from its Play or Pattern through links (not directory scanning), and never from a House. Without a declared or inherited language, `lang-check.mjs` reports advisory `LANG_INHERIT_UNRESOLVED` rather than falling back to `en`. Check a House Persona on its own as well; `LANG_INHERIT_UNRESOLVED` there means its `language:` is missing. A House’s commissioning language preference is a commissioning instruction governed by the Impresario, not file-level inheritance. `voice` and Pitch govern register, not language.
++- **Declaration and precedence:** Every Play and Pattern declares one BCP 47 IANA `language:` tag (for example `en`, `de`, `da`, `de-CH`, `gsw`, or a project-registered private-use tag — not detector codes such as `deu`). For 1812 Grimm (*KHM*) spelling, use plain `de` until a project registry exists, and record the 1812 edition in Origin’s `Edition:` (a private-use tag such as `de-x-khm1812` is a future option that requires a project registry and `--registry <file>`); reserve `de-1901` and `de-1996` for their own rule sets, and treat an invalid tag as a finding, never a fallback. An element may declare `language:`, and must declare it when owned by a House or shared across Plays with different languages; when omitted, it inherits from its Play or Pattern through links (not directory scanning), and never from a House. Without a declared or inherited language, `lang-check.mjs` reports advisory `LANG_INHERIT_UNRESOLVED` rather than falling back to `en`. Check a House Persona on its own as well; `LANG_INHERIT_UNRESOLVED` there means its `language:` is missing. A House’s commissioning language preference is a commissioning instruction governed by the Impresario, not file-level inheritance. An optional `voice` articulates the intended artistic character of the prose of the file that carries it; it does not prescribe the voice of another file. An active Pitch supplies the expressive register for its declared scope during a run. Neither declares a language.
+ - **Multi-language files and foreign words:** Keep the Markdown body clean: use no HTML elements (`<span lang>`, `<div lang>`) and no inline tag forms such as `(en)`. When a section is written in another language, declare it in front-matter `sections:` keyed by its canonical architecture heading (for example, `Stage: da` under `sections:`). List only real exceptions: never list a section in the matrix language and never pre-fill the map. Never list `Name` in `sections:`; the billed title always stays in the Play’s declared language (put alternative titles in `titles:`). Short foreign words or sayings inside a paragraph stay unmarked; anything longer goes into a section declared in `sections:` or a file of its own with `language:`. Keep front matter, link targets, code and a Persona’s spoken dialect (a Persona trait) out of `sections:`.
+-- **Titles, translations and sources:** Prefer original-language authorship for literary adaptations unless another language is deliberately commissioned, preserving source edition and register. Fidelity concerns recognised names and defining characteristics, not the detected language. In `Name`, give only the billed title in the declared language (no inline language tags and no alternative-title lists). Put alternative titles on a Play or Pattern in front-matter `titles:`, keyed by BCP 47 tag (for example, `en: The Pot on the Table` under `titles:`). List only titles that actually exist; never pre-fill the map with empty, placeholder or machine-generated entries. On a Play or Pattern, declare `source:` in YAML front matter: either `source: original` or a repository-relative `<sourcebook path>#origin`. In the Sourcebook, list each consulted witness under front-matter `sources:` with its `section` anchor under `## Origin`, optional literal `id`, one specific BCP 47 `language` tag, and a quoted `edition` string containing a four-digit year or `undated`; keep the consulted passage, depth of inspection, provenance, transcription or translation practice, and evidentiary limits in natural Origin prose (distinguishing fact, inference, unresolved claim, and invention in words, never detached grade labels; never inventing missing editions or forcing undated witnesses into `publications`). Distinguish a source-attested report from an independently established event; keep uncertainty and the actual depth of inspection explicit. Keep authorship, heritage, attribution, and loan terms in natural `Estate` prose. Author a translation as its own file set with its own `language:` linking the original in `Estate`, and record translation losses as traceable departures.
++- **Titles, translations and sources:** Prefer original-language authorship for literary adaptations unless another language is deliberately commissioned, preserving source edition and register. Fidelity concerns recognised names and defining characteristics, not the detected language; evidence informs artistic choices without delimiting invention, so record deliberate departures and inventions in the Sourcebook. In `Name`, give only the billed title in the declared language (no inline language tags and no alternative-title lists). Put alternative titles on a Play or Pattern in front-matter `titles:`, keyed by BCP 47 tag (for example, `en: The Pot on the Table` under `titles:`). List only titles that actually exist; never pre-fill the map with empty, placeholder or machine-generated entries. On a Play or Pattern, declare `source:` in YAML front matter: either `source: original` or a repository-relative `<sourcebook path>#origin`. In the Sourcebook, list each consulted witness under front-matter `sources:` with its `section` anchor under `## Origin`, optional literal `id`, one specific BCP 47 `language` tag, and a quoted `edition` string containing a four-digit year or `undated`; keep the consulted passage, depth of inspection, provenance, transcription or translation practice, and evidentiary limits in natural Origin prose (distinguishing fact, inference, unresolved claim, and invention in words, never detached grade labels; never inventing missing editions or forcing undated witnesses into `publications`). Distinguish a source-attested report from an independently established event; keep uncertainty and the actual depth of inspection explicit. Keep authorship, heritage, attribution, and loan terms in natural `Estate` prose. Author a translation as its own file set with its own `language:` linking the original in `Estate`, and record translation losses as traceable departures.
+ - **Boundaries:** The resolved language is the audience’s surface and is never switched silently. Artistic fidelity, quality, Persona linguistic competence (Language Engine), Tongues and Cultures remain separate from language checks and stay under Company judgement.
+ 
+ ## Deliver the work
+ 
+ For a whole Play, deliver the linked set of authored files. The Play file (`play.md`) gives the reader an entry point into the work. Link the appropriate Promptbook when the brief specifies one. The Director owns both Promptbooks for their Production. For a House commission, the Director prepares the Performance Promptbook under the Impresario’s commission. Include the authored objects the brief needs. Use any applicable reference as many times as needed, and link to existing files where they already serve the Play.
+ 
++Before handing off, read each file aloud for its own voice as well as for what it lets the Company play. Openness is shown by the outcome not being written; it need not be announced in an artistic file. No checker can judge this.
++
+ Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
+ 
+ Before handing off new or revised objects, follow each selected reference for its ordered canonical English headings and metadata, and keep bodies clean Markdown without HTML elements. Give each file a non-empty YAML `title` and the literal `type` from its reference. A Play or Pattern also needs a one-sentence English `description`, a BCP 47 `language` tag, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`), and may declare `titles` for existing alternative titles. Keep structural relations in YAML front matter: for an element in a Play or House directory, name that unit's Play or House in `owner`. `play.md` and `house.md` stand for their unit and name themselves. For other elements in a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Any Play, Pattern, or element may declare `uses` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and `lenders` when it draws on other files or borrowed stock. Across all nine types, a Markdown link navigates; it does not declare composition, ownership, a loan or enactment. Declare composition in front matter through `uses`, and pin a loan from another owner through `lenders`. Put links only on words the prose already needs; no technical dependency requires a link in the prose. Existing standalone language checks stay unchanged. Any object may declare top-level `sections` for real per-section language exceptions; see [Author in the declared language](#author-in-the-declared-language) for element declarations and `voice`. Add any missing required metadata when revising an older file to the current contract.
+@@ -68,7 +76,7 @@ node scripts/check-object.ts /path/to/first-object.md /path/to/second-object.md
+ node scripts/check-object.ts --type plan /path/to/plan.md
+ ```
+ 
+-Before handoff, run this final check sequence:
++Follow the applicable canonical template and verify its required headings, metadata and structural relationships before handoff; the required CI check must pass. Run this final check sequence first:
+ 
+ 1. Run `node scripts/check-object.ts` (from this Skill directory) on each authored object.
+ 2. From a KHAI PLAYS checkout, after `npm ci` in `playmaking/opera/shared/lang-check`, run the separate language checker (`playmaking/opera/shared/lang-check/lang-check.mjs`) on the Play or Pattern root — first advisory (`node lang-check.mjs /path/to/play.md`), then gated (`node lang-check.mjs --gate-detection /path/to/play.md`).
+diff --git a/playmaking/opera/skills/khai-playwright/references/choosing-material.md b/playmaking/opera/skills/khai-playwright/references/choosing-material.md
+index 0e935ad..5319299 100644
+--- a/playmaking/opera/skills/khai-playwright/references/choosing-material.md
++++ b/playmaking/opera/skills/khai-playwright/references/choosing-material.md
+@@ -19,5 +19,5 @@ When reusing material across languages, check each linked object's declared or i
+ | [Play · ENACTS](play.md) | Composition | Brings material into a telling through its Estate, Name, Arc, Company, Triggers and Stakes. | Link the cast material, establish what is inherited and known at opening, and leave the unfolding to Performance. |
+ | Promptbook | Give the Director and cast conditions they can act on. | How the Human and agents collaborate, what they can know, and the rules in force. | The Director owns both uses for their Production. The Production Promptbook carries the commission. The Performance Promptbook carries the conditions for enactment. |
+ | Performance · TO LOAN | Bring something that happened into another Play. | A captured occasion, its consequences, and what remains open. | The Director captures it. The Playwright links the card in the receiving Play’s Triggers and states when it enters; the Promptbook governs who can learn what. |
+-| [Sourcebook · LORE](sourcebook.md) | Record the evidence behind a decision. | Sources, evidence limits and where their implications enter the work. | Dramaturg owns the convention. Playwrights and Directors can apply it independently. Keep the record with the work or Production. |
++| [Sourcebook · LORE](sourcebook.md) | Document artistic choices and their grounding. | Artistic choices, origins, evidential grounding, restrictions and how choices enter the work. | Dramaturg owns the convention. Playwrights and Directors can apply it independently. Keep the record with the work or Production. |
+ | Dramaturgy · TO GROW | Bring a reusable Pattern into a Play. | What the Pattern offers and what the Play must supply. | Link the Pattern and author its requirements in the Play, Plot, or Company member that owns them. |
+diff --git a/playmaking/opera/skills/khai-playwright/references/persona.md b/playmaking/opera/skills/khai-playwright/references/persona.md
+index 17c7d4c..d81947b 100644
+--- a/playmaking/opera/skills/khai-playwright/references/persona.md
++++ b/playmaking/opera/skills/khai-playwright/references/persona.md
+@@ -2,7 +2,7 @@
+ 
+ The waking of awareness.
+ 
+-Give one performer enough to embody the Persona alone in an empty room, using this file and any props it defines. Link related objects for navigation. Leave the performer room to respond.
++Give one performer enough to embody the Persona alone in an empty room, using this file and any props it defines. Link related objects for navigation. Leave the performer room to respond. Feelings may belong to the Persona at the opening or emerge in Performance. Write their pressure, not their compulsory resolution.
+ 
+ Use these headings in order and begin with this front matter. For an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. This Persona may declare a BCP 47 `language` field, and must declare it when owned by a House or shared across Plays with different languages; keep spoken dialect as a Persona trait, keep the body clean natural prose without HTML or keyword lines, leave short foreign words unmarked, and declare longer passages in another language via top-level front-matter `sections:` (listing only real exceptions) or a separate file. Check a House Persona on its own as well; `LANG_INHERIT_UNRESOLVED` there means its `language:` is missing.
+ 
+@@ -27,7 +27,7 @@ Identify the work or project responsible for this interpretation. Distinguish th
+ 
+ ## Projection
+ 
+-Show what others can perceive of the Persona, including bearing and speech. State in plain prose what others hear, read or perceive of the Persona’s languages so the file stays playable alone in an empty room, keeping the Persona’s language capability distinct from the Persona’s document language, the Play’s language, the audience language and the language of any Publication. Where language ability matters in play and the Pattern files exist, record the Persona’s channel widths, Tongue `Position`(s), and any Culture `Position`(s) in front-matter `uses:` (illustrative width paths are examples, not mandatory Persona competence). Otherwise the prose is enough. Record the technical relation in YAML. Write any prose link around words the sentence already needs. When a Persona works across several languages, you may gather those notes under an optional `### Language` subsection inside `Projection`. Keep spoken dialect as a Persona trait rather than a `sections:` override.
++Show what others can perceive of the Persona, including bearing and speech. Make clear, in the Persona’s own prose, what others hear, read or perceive of the Persona’s languages so the file stays playable alone in an empty room, keeping the Persona’s language capability distinct from the Persona’s document language, the Play’s language, the audience language and the language of any Publication. Where language ability matters in play and the Pattern files exist, record the Persona’s channel widths, Tongue `Position`(s), and any Culture `Position`(s) in front-matter `uses:` (illustrative width paths are examples, not mandatory Persona competence). Otherwise the prose is enough. Record the technical relation in YAML. Write any prose link around words the sentence already needs. When a Persona works across several languages, you may gather those notes under an optional `### Language` subsection inside `Projection`. Keep spoken dialect as a Persona trait rather than a `sections:` override.
+ 
+ ## Action
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/pitch.md b/playmaking/opera/skills/khai-playwright/references/pitch.md
+index f65c1e3..aa16315 100644
+--- a/playmaking/opera/skills/khai-playwright/references/pitch.md
++++ b/playmaking/opera/skills/khai-playwright/references/pitch.md
+@@ -2,13 +2,13 @@
+ 
+ The tuning of tone.
+ 
+-Define an expressive register that can be recognised across different material. Give the Company a way to tune pacing, attention, delivery and staging while preserving the material's identity, circumstances and dramatic forces. Leave choices and outcomes to Performance.
++Define an expressive register that can be recognised across different material. Give the Company a way to tune pacing, attention, delivery and staging while preserving the material's identity, circumstances and dramatic forces. Write the register, not the result of its use.
+ 
+ Any P-type can link a Pitch for its own scope. The Play names its default. For alternative Pitches at the same scope, say which is the default and when each alternative applies. Local Pitches can reinforce or contrast with the surrounding register, and the active Pitch can change during Performance. Make the intended scopes and their interaction clear where they meet. Related links can also serve navigation.
+ 
+-The authored Pitch supplies the register. The Director can select a different Pitch for a run and applies the active Pitch within the Human's production and enactment instructions, using the existing Performance Promptbook where overlap needs clarification. An optional `voice` governs the prose of the file that carries it.
++The authored Pitch supplies the register. The Director can select a different Pitch for a run and applies the active Pitch within the Human's production and enactment instructions, using the existing Performance Promptbook where overlap needs clarification. An optional `voice` articulates the intended artistic character of the prose of the file that carries it; it does not prescribe a shared house style.
+ 
+-For an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Pitch may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; `voice` and Pitch govern register, not language.
++For an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Pitch may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages. Neither `voice` nor the active Pitch declares a language.
+ 
+ ```yaml
+ ---
+diff --git a/playmaking/opera/skills/khai-playwright/references/place.md b/playmaking/opera/skills/khai-playwright/references/place.md
+index aa03aa6..7f71df2 100644
+--- a/playmaking/opera/skills/khai-playwright/references/place.md
++++ b/playmaking/opera/skills/khai-playwright/references/place.md
+@@ -20,7 +20,7 @@ Classify from general to specific. Each category must be a specialisation of its
+ 
+ ## Owner
+ 
+-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
++Let the relation of custody, claim, belonging or control in the Place be perceptible in its own voice; file ownership and provenance belong in the front matter and records.
+ 
+ ## Shown
+ 
+@@ -28,7 +28,7 @@ Show what someone senses on arrival. Give the spatial relations that matter to a
+ 
+ ## Holds
+ 
+-Name what belongs here and what the Place normally accommodates. Link Pieces whose default Place is here.
++Name what belongs here and what the Place normally accommodates. Link a Piece only where the words naturally lead there.
+ 
+ ## Offers
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/play.md b/playmaking/opera/skills/khai-playwright/references/play.md
+index 9045338..93b6cc3 100644
+--- a/playmaking/opera/skills/khai-playwright/references/play.md
++++ b/playmaking/opera/skills/khai-playwright/references/play.md
+@@ -4,7 +4,7 @@ The staging of tales.
+ 
+ Bring independently defined material into one telling. Establish what the performers inherit and leave what follows in their hands.
+ 
+-Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery, a BCP 47 `language` tag for its prose, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`). `play.md` stands for the Play, so `owner` names `play.md` itself. Elements selected through front-matter `uses:` inherit this language unless they declare their own; prose-only links are not followed for language checking on new-form files. List selected material in front-matter `uses:` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and borrowed revisions in `lenders:`. Record the technical relation in YAML. A Play may select another Play in `uses` without acquiring its ownership or prescribing its enactment. Whether and how that Play enters the telling remains an artistic choice. Write any prose link around words the sentence already needs. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
++Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery, a BCP 47 `language` tag for its prose, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`). `play.md` stands for the Play, so `owner` names `play.md` itself. Elements selected through front-matter `uses:` inherit this language unless they declare their own; prose-only links are not followed for language checking on new-form files. List selected material in front-matter `uses:` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and borrowed revisions in `lenders:`. Record the technical relation in YAML. A Play may select another Play in `uses` without acquiring its ownership or prescribing its enactment. Whether and how that Play enters the telling remains an artistic choice. Write any prose link around words the sentence already needs. An optional `voice` articulates the intended artistic character of this file's prose, not its language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
+ 
+ ```yaml
+ ---
+@@ -48,6 +48,6 @@ Set what is true and who knows it at the opening, including each Plan's inherite
+ 
+ ## Stakes
+ 
+-Name what matters across the telling and what the performers' choices can change. Let competing Plans, unsettled targets and the consequences of earlier choices press on what comes next.
++Name what matters across the telling and what the performers' choices can change. Let competing Plans, unsettled targets and the consequences of earlier choices press on what comes next. Name the forces that meet, their costs and the end conditions; do not list the endings.
+ 
+ Estate and Name give the telling its identity. Company and Triggers put it in play. Arc and Stakes give it shape and pressure.
+diff --git a/playmaking/opera/skills/khai-playwright/references/plot.md b/playmaking/opera/skills/khai-playwright/references/plot.md
+index 393d100..0154d0f 100644
+--- a/playmaking/opera/skills/khai-playwright/references/plot.md
++++ b/playmaking/opera/skills/khai-playwright/references/plot.md
+@@ -36,6 +36,6 @@ Set where participants are at the opening, how they can reach or affect one anot
+ 
+ ## Tension
+ 
+-Name who privately carries the knowledge, motive or resistance that complicates an Aim at the opening. Leave what they do with it to play.
++Name who privately carries the knowledge, motive or resistance that complicates an Aim at the opening. Give that pressure something to act upon; do not write its resolution.
+ 
+ Cue and Stage establish the setup. Aim and Tension give the forces movement.
+diff --git a/playmaking/opera/skills/khai-playwright/references/position.md b/playmaking/opera/skills/khai-playwright/references/position.md
+index f7f3a83..0080d36 100644
+--- a/playmaking/opera/skills/khai-playwright/references/position.md
++++ b/playmaking/opera/skills/khai-playwright/references/position.md
+@@ -38,4 +38,4 @@ Name the options, privileges or claims that holding costs, limits or excludes.
+ 
+ ## Drives
+ 
+-Name the direction of pressure created by what the Position grants, requires and costs. Leave conduct and outcomes open.
++Name the direction of pressure created by what the Position grants, requires and costs. Give the holder competing pressures where they belong; show openness by leaving the conduct and its consequences unwritten.

@@ -1,0 +1,8 @@
+# The next changes to the Playwright and Director Skills (1119)
+
+**Proposals for the Owner's review.** Both patches apply on `repertoire` at `aceb503`. Each needs its own registration, Casting, Closing and Opening.
+
+| Patch | What it holds |
+|---|---|
+| `playwright.patch` | Scene Shop's 1101, 1114 and 1118, joined with the four older patches in [`voice-amendments/after-512`](../voice-amendments/after-512), which it replaces |
+| `director.patch` | Scene Shop's 1114 and 1118 for `SKILL.md`, `agent.md` and `promptbook.md` |
