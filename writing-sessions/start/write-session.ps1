@@ -185,7 +185,7 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
 function Read-Login {
   $secret = Read-Host -Prompt 'Paste CLAUDE_CODE_OAUTH_TOKEN (from claude setup-token; Usage credits OFF)' -AsSecureString
   $token = ConvertFrom-SecureString -SecureString $secret -AsPlainText
-  if (-not $token) { throw 'STOP: empty CLAUDE_CODE_OAUTH_TOKEN' }
+  if ("$token".Length -lt 40) { throw 'STOP: CLAUDE_CODE_OAUTH_TOKEN is empty or was not pasted whole' }
   $token
 }
 

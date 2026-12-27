@@ -13,3 +13,5 @@ After an edit elsewhere in the file:
 ```powershell
 node renew-reviewed.mjs meeting-author-brief-read.json <clone>\playmaking\opera\shared\lang-check\lang-check.mjs <clone> <clone>\meeting-author-brief-reviewed.json
 ```
+
+`meeting-author-brief-reviewed-1153.json` belongs to the author's brief after [`playhouse-rename/7-meeting.patch`](../../playhouse-rename/7-meeting.patch).

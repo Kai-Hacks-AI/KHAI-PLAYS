@@ -53,7 +53,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). It is the same scr
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `a57c034b55de9e41084ecfadbef6cec136994da14fb0aa3772689b2da07ded1e` |
+| `write-session.ps1`, does the work | `8916655993d56485a9b77619c0051a94f5816c57eefdc0872eefedeac4b9bd71` |
 | `start-playhouse.ps1`, for all five texts | `6b6d60df1478f3c09b3f12a8d865f7d904f2a6d78d55a540280ef005c04ec635` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 | `write-grimm-place.txt` | `3fcd33712a20f9a44213c5d06f1958a3ded96d916f573451e5fa9957d351d7c4` |
