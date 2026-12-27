@@ -42,8 +42,8 @@ The mechanisms come from the lens briefs. "Shown" needs a verbatim quote of at m
 | Grimm | Shown when |
 |---|---|
 | G1 threshold | the opening takes someone out of the ordinary state in one or two sentences, without explaining it |
-| G2 escalation | the same kind of attempt comes at least twice, and the second costs or risks more (two quotes) |
-| G3 outward action | a turning point is carried by a deed or an object, and the teller does not explain the feeling |
+| G2 return | the same kind of step or attempt comes at least twice, the second time in a changed situation, and that change moves the story on (two quotes) |
+| G3 outward action | a turning point is carried by a deed or an object, and the teller does not dwell on the feeling. Naming it is fine |
 | G4 closure | the teller closes the scene with an own sentence that no character says |
 | G5 passed-on story | the teller presents the scene as something told or selected before |
 
@@ -57,7 +57,7 @@ The mechanisms come from the lens briefs. "Shown" needs a verbatim quote of at m
 
 **Generic signs never count:** "Es war einmal", "Der var engang", the number three alone, a moral, diminutives.
 
-If the final lens files name other mechanisms, this table is changed **before session P1**, never later.
+If the final lens files name other mechanisms, this table is changed **before session P1**, never later. For Grimm this has been done, after its Casting at `49c542b`: G2 asks for a changed situation and no longer for a higher cost, and G3 allows a feeling to be named. Andersen's five lines stand until its lens is written.
 
 ## 4. Reading sessions
 

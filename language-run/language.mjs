@@ -263,7 +263,7 @@ const commands = {
     end('first', 'Next: speaking');
   },
   speaking: () => { reading(begin('speaking', 'first'), 'W-S'); end('speaking', `STOP HERE. A person compares the order in ${join(results, 'reading', 'W-S')} with key.json, by the rule in the README. "No effect" ends the test. Otherwise: alone`); },
-  alone: () => { alone(begin('alone', 'speaking')); end('alone', `STOP HERE. A person reads ${join(results, 'reading', 'alone-language')}. If the Pattern asked for missing material, the test ends here. Otherwise: widths`); },
+  alone: () => { alone(begin('alone', 'speaking')); end('alone', `STOP HERE. A person reads ${join(results, 'reading', 'alone-language')}. If the Pattern asked for missing material, stop and ask the Owner. Otherwise: widths`); },
   widths: () => {
     const set = begin('widths', 'alone');
     hostCheck({ ...set, name: 'widths' });
