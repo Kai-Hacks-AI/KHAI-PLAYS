@@ -213,6 +213,13 @@ function targetAddress(doc: Document, value: string, relative: boolean): string 
   return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
 }
 
+// Every file of a House or a Play can be borrowed, its own page included. The records beside it are not dramatic files.
+const lentFile = /^(houses|plays)\/([^/]+)\/(?!(?:repertoire|sourcebook)\.md$).+\.md$/;
+function lender(path: string) {
+  const [, area, slug] = lentFile.exec(path) ?? [];
+  if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'houses' ? 'house' : 'play'}`] };
+}
+
 function hasBackslashOrControlChar(value: string): boolean {
   for (let i = 0; i < value.length; i += 1) {
     const code = value.charCodeAt(i);
@@ -262,11 +269,10 @@ export function buildIndex(snapshots: Snapshot[]) {
     }
     if (!/^[a-z][a-z0-9+.-]*:/i.test(rawUrl)) {
       const resolvedPath = posix.normalize(posix.join(posix.dirname(doc.path), rawUrl.split('#')[0]));
-      const h = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(resolvedPath)?.[1];
-      if (h && !doc.path.startsWith(`houses/${h}/`)) {
+      const from = lender(resolvedPath);
+      if (from && !doc.path.startsWith(from.folder)) {
         const set = consumedLenders.get(doc.address) ?? new Set<string>();
-        set.add(h);
-        set.add(`${h}-house`);
+        for (const name of from.names) set.add(name);
         consumedLenders.set(doc.address, set);
       }
     }
@@ -358,20 +364,24 @@ export function buildIndex(snapshots: Snapshot[]) {
     const { address } = doc;
     for (const difference of doc.bodyDiffers) diagnostics.push({ code: 'conflicting-declaration', location: address, field: 'frontmatter',
       message: `The front matter counts, and the body says something else: ${difference}.` });
+    const standsForUnit = /(?:^|\/)(?:play|house)\.md$/.test(doc.path);
     if (doc.owners.length) attempt(address, 'owner', () => {
       const unit = unitOf(doc);
-      if (/(?:^|\/)(?:play|house)\.md$/.test(doc.path)) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
-        message: 'A Play or a House owns itself and names no owner.' });
+      if (standsForUnit) {
+        if (doc.owners[0] !== doc.path) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
+          message: 'This file stands for its Play or House: name the file itself as its owner.' });
+      }
       else if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
         message: `This file lies in the unit of ${unit ?? 'nobody'}.` });
     });
     // unused-lender is evaluated below after all real dependency edges are parsed (no raw YAML substring match).
     if (!doc.scope && root) {
-      const checkedHousePaths = new Set<string>();
+      const checkedLoans = new Set<string>();
       const declared = [...doc.owners, ...doc.kinds, ...doc.uses.filter(use => !use.relative).map(use => use.url)]
         .filter(url => !/^[a-z][a-z0-9+.-]*:/i.test(url))
         .map(url => posix.relative(posix.dirname(doc.path), url.split('#')[0]).split('/').map(encodeURIComponent).join('/'));
-      for (const url of new Set([...doc.links, ...declared])) {
+      // A link navigates. Only what the front matter declares is a loan, and in the old form the lines that begin with Uses.
+      for (const url of new Set([...declared, ...doc.uses.filter(use => use.relative).map(use => use.url)])) {
         if (/^[a-z][a-z0-9+.-]*:|^#/i.test(url)) continue;
         const rawTarget = url.split('#')[0];
         if (!rawTarget || rawTarget.startsWith('/') || rawTarget.includes('?')) continue;
@@ -383,22 +393,21 @@ export function buildIndex(snapshots: Snapshot[]) {
         }
         if (hasBackslashOrControlChar(decoded)) continue;
         const path = posix.normalize(posix.join(posix.dirname(doc.path), decoded));
-        const house = /^houses\/([^/]+)\/.+\/[^/]+\.md$/.exec(path)?.[1];
-        if (!house || doc.path.startsWith(`houses/${house}/`) || checkedHousePaths.has(path)) continue;
-        checkedHousePaths.add(path);
+        const from = lender(path);
+        if (!from || doc.path.startsWith(from.folder) || checkedLoans.has(path)) continue;
+        checkedLoans.add(path);
         const set = consumedLenders.get(doc.address) ?? new Set<string>();
-        set.add(house);
-        set.add(`${house}-house`);
+        for (const name of from.names) set.add(name);
         consumedLenders.set(doc.address, set);
-        const revisions = [...new Set([house, `${house}-house`].flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
+        const revisions = [...new Set(from.names.flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
         if (!revisions.length) {
           diagnostics.push({
             code: 'missing-lender-revision',
             location: address,
             field: 'Lender',
             target: path,
-            message: doc.frontMatter ? `Name ${house}-house under lenders in the front matter, with the full Git SHA.`
-              : `Declare - Lender: ${house} at <full Git SHA> (or ${house}-house) in Estate, Owner or Origin.`,
+            message: doc.frontMatter ? `Name ${from.names[1]} under lenders in the front matter, with the full Git SHA.`
+              : `Declare - Lender: ${from.names[0]} at <full Git SHA> (or ${from.names[1]}) in Estate, Owner or Origin.`,
           });
           continue;
         }
@@ -668,7 +677,7 @@ export function buildIndex(snapshots: Snapshot[]) {
     if (at === start) diagnostics.push({ code: 'kind-cycle', location: start, field: 'kind', target: kindOf.get(start),
       message: 'The kinds of this file lead back to itself.' });
   }
-  for (const cycle of cycles(relations.filter(rel => rel.kind === 'owner'))) {
+  for (const cycle of cycles(relations.filter(rel => rel.kind === 'owner' && rel.from !== rel.to))) {
     diagnostics.push({ code: 'owner-cycle', location: cycle.location, field: 'owner',
       target: cycle.to, message: `Cycle reaches ${cycle.to} from ${cycle.from}.` });
   }
