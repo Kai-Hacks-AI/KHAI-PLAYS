@@ -34,4 +34,4 @@ Closer. One at a time, and clearly, and not so fast. Let the hands be seen. Agai
 
 ## Effect
 
-The scene goes on with what was caught. The *unless* that was missed is missing from now on. Or the joke is gone; or the joke was all that stayed; or a coldness under the words; or only tiredness, which nobody else can hear. If it was tiredness tonight, it isn't a verdict on this ear, and it isn't a law for all the others.
+The scene goes on with what was caught. The *unless* that was missed is missing from now on. Or the joke is gone; or the joke was all that stayed; or a coldness under the words; or only tiredness, which nobody else can hear. Tonight the sound has come a long way. Tomorrow, rested, the same ear may take it in at once; beside it another ear may have heard differently tonight.

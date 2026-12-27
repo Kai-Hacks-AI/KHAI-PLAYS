@@ -22,7 +22,7 @@ In [what comes in at the ear](../hearing.md) there is room for the casual aside,
 
 ## Initiated by
 
-Imagine three people talking across one another over the potatoes. One of them means the opposite of what they are saying, and a fourth, standing with their back to them, laughs in the right place. It might be other people and another dish, and the meaning would come in as easily. Nobody asks where the ear has learnt it. Which language was the first, who the parents were, what the passport says, or the accent, is all the same here, and one can be at home like this in several Tongues.
+Imagine three people talking across one another over the potatoes. One of them means the opposite of what they are saying, and a fourth, standing with their back to them, laughs in the right place. It might be other people and another dish, and the meaning would come in as easily. The talk might have been learnt early or late, in a family or far from it; a different accent might answer. There can be several kitchens in which the ear is just as much at home.
 
 ## Direction
 

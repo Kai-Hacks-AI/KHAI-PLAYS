@@ -32,8 +32,8 @@ And how wide is it? `borrowed`, `carried`, `worn`, `mother-tongue`: four widths,
 
 ## Lever
 
-Say it over beforehand, and it steadies. Keep to what you know, let the other one leave you room, let little hang on it, and it runs. Then an interruption, or anger, or a row of solemn faces, or the clock, or a stranger, and the sentence halts, or shrinks, or crosses into another Tongue on purpose. Understood? Quite possibly everything. The halting doesn't prove otherwise.
+Say it over beforehand, and it steadies. Keep to what you know, let the other one leave you room, let little hang on it, and it runs. Then an interruption, or anger, or a row of solemn faces, or the clock, or a stranger, and the sentence halts, or shrinks, or crosses into another Tongue on purpose. Every word of the question may have arrived, and still the breath catches on the answer.
 
 ## Effect
 
-The air carries only what leaves the mouth: a rehearsed phrase, a way around a missing word, an idiom finely turned, or silence where a reply might have been. Then the next one speaks. What this one was thinking, or how deeply this one reads, a slip of the tongue doesn't tell.
+The air carries only what leaves the mouth: a rehearsed phrase, a way around a missing word, an idiom finely turned, or silence where a reply might have been. Then the next one speaks. The tongue trips. The page may be read without a stumble, and of the inward words nothing was heard.

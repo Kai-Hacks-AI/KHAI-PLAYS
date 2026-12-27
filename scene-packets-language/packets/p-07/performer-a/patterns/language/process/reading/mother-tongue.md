@@ -22,7 +22,7 @@ The words do not have to be unlocked before they can be read. Fully at home in w
 
 ## Initiated by
 
-Open the document, the letter, the book. Its current of prose can run without having to unlock every word: the stated matter, the turn of an allusion, the shade of a phrase. More than one Tongue may be home like this; acquisition order, parents, nationality and schooling do not determine it.
+Open the document, the letter, the book. Its current of prose can run without having to unlock every word: the stated matter, the turn of an allusion, the shade of a phrase. More than one Tongue may be home like this, whether its books came early or late, at home, at school or much farther afield.
 
 ## Direction
 
@@ -34,4 +34,4 @@ There is still a reason to slow down over an old script, an unfamiliar technical
 
 ## Effect
 
-The scene can inherit the unforced feel of a text, while the writer's hand, the speaking voice, the listening ear and private thought keep their own independently assigned widths.
+The text yields its sense with room for an aside. Elsewhere a hand may pause over a word, a voice may stumble, an ear may miss a turn; the page has not opened the inward door.

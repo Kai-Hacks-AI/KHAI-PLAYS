@@ -34,4 +34,4 @@ There is time to try another phrasing, check a spelling, consult a reference or 
 
 ## Effect
 
-The draft bears its writer's own meaning, legible even where the phrasing has not found its final cadence. A revised published piece never proves the first draft flowed unaided.
+The draft bears its writer's own meaning, legible even where the phrasing has not found its final cadence. The published piece may stand smooth and clear while the first draft still bears the place where another hand helped it along.

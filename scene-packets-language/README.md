@@ -1,6 +1,6 @@
 # The 34 scene packets for Language
 
-**A candidate, not frozen.** It is built with `scene-packets/build.py` from Language at `daecfd7`, the state of #476, and from Tongues at `b062f33`. If the merged files are the same, the packets are too, and this folder can be frozen as it is.
+**A candidate, not frozen.** It is built with `scene-packets/build.py` from Language at `cff18bf`, the state of #476, and from Tongues at `b062f33`. If the merged files are the same, the packets are too, and this folder can be frozen as it is.
 
 | Packets | Freeze when |
 |---|---|
@@ -9,7 +9,7 @@
 
 | Path | What it holds |
 |---|---|
-| `packets/` | the packets and `seat.txt`, with their hashes in `SHA256SUMS`. That list has the hash `13a8d7215c5b9045c92f652a60dbf78ee8e0788f6150cabf234766a93eef444e` |
+| `packets/` | the packets and `seat.txt`, with their hashes in `SHA256SUMS`. That list has the hash `b35aa435ae99bbabbf8b8fcae865d3019f40ad48356046d7a70d6ebf3dcef954` |
 | `SHA256SUMS-other-inputs` | the 27 messages, files and readings, seen from the root of the repository |
 
 For the operator only.

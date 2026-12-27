@@ -34,4 +34,4 @@ With a thing in front of you that you can point to, with a subject you know, wit
 
 ## Effect
 
-It may get there. The verbs were plain, the words were near enough, a seam shows. Was it understood? If the answer is yes, one can act on it. Whether it was easy can't be heard from here.
+It may get there. The verbs were plain, the words were near enough, a seam shows. Was it understood? If the answer is yes, one can act on it. The same words might have come a long way under their load, or have been carried here lightly.

@@ -14,24 +14,24 @@ uses:
 
 ## Taxonomy
 
-Sometimes a thought has words; much thought does not. In a private moment expressly opened by its author, inward words in a Tongue may be imagined in two different reaches.
+A thought may be a word, or the whole of it may pass without one. Where a private beat is expressly opened, there are two possible reaches of these inward words.
 
 ## Owner
 
-One of [the possible reaches of words](language.md) is inward and stays where it is. Only an expressly authored private beat can bear it; neither a spoken sentence nor a written object by itself gives access to it.
+[Words have this inward reach too](language.md). A person may keep them close; a letter or another Piece may carry the beat in which they arise. What comes out in public is another matter.
 
 ## Initiated by
 
-Only when an author opens an expressly private beat does this channel enter: a sentence rehearsed in silence, a word framed inwardly, an unspoken response. Speech and written drafts cannot establish such a beat from outside.
+A sentence begins and stays inside. A reply is tried and left unsaid. Let the private beat open expressly here, or let the inward words remain unspoken even by the work itself.
 
 ## Direction
 
-One subject may bring inward words in one Tongue, another memory or emotion in another. The word may come without passing through another word. The speculative widths are `worn` and `mother-tongue`; where two Tongues are tied in the authored private experience, the comparison is not shown, not a forced ranking or score.
+One subject brings one Tongue near; a memory or an affection may bring another. A word can arrive without another word going before it. In this private moment the possible reaches are `worn` and `mother-tongue`. Where two Tongues come equally near, leave their comparison unwritten.
 
 ## Lever
 
-Solitude, stress, fatigue, emotional significance and long immersion may bring different words to the fore. An observer hears nothing of that private movement by right, and cannot measure or refute inward ease from a single performance.
+Alone, tired, pressed for time, or long among other voices, the inward words may take a different turn. Something close to the heart may bring a word nearer than years of use have done.
 
 ## Effect
 
-Only the expressly authored private beat may carry a change of inward phrasing. Nothing here gives a public proficiency score, forbids thinking in a Tongue or requires a mind to translate itself.
+Inside the beat the wording may change. The sentence on the lips and the sentence on the page may be quite different ones, and neither tells what went before it. No score follows the words out, no ban on another Tongue and no duty to translate.

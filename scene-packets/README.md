@@ -27,4 +27,4 @@ The three Pattern-alone runs and the three retrieval runs are single sessions an
 
 `seat.txt` in this folder now has the sentence about `voice`, as in the frozen Tongues packets. The older copies in `packets/` were built before it and are drafts only.
 
-The 34 packets with Language files are rebuilt with `--patterns` once #476 is merged. From the revision `daecfd7` of that pull request, with Tongues from `b062f33`, the list over their 405 files is `13a8d7215c5b9045c92f652a60dbf78ee8e0788f6150cabf234766a93eef444e`.
+The 34 packets with Language files are rebuilt with `--patterns` once #476 is merged. From the revision `cff18bf` of that pull request, with Tongues from `b062f33`, the list over their 405 files is `b35aa435ae99bbabbf8b8fcae865d3019f40ad48356046d7a70d6ebf3dcef954`.

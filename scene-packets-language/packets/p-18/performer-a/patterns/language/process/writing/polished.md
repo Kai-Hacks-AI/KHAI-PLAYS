@@ -18,7 +18,7 @@ A sentence can be shaped not only to convey its meaning but to give that meaning
 
 ## Owner
 
-In [the time a page allows](../writing.md), a qualification can survive revision, an emphasis move or a cadence settle without a second hand supplying the wording. The page may bear that craft; the available unaided reach does not follow from a finished page alone.
+In [the time a page allows](../writing.md), a qualification can survive revision, an emphasis move or a cadence settle without a second hand supplying the wording. The page may bear that craft, or bear a similar finish from another hand; a fresh page and the writer alone would be a different undertaking.
 
 ## Initiated by
 
@@ -34,4 +34,4 @@ Time and knowledge of the genre allow a sentence to be tightened without losing 
 
 ## Effect
 
-The page bears a deliberate, durable precision born of craft. What has been achieved in the time and space of composition does not decide how readily the writer will speak when an answer is needed at once.
+The page bears a deliberate, durable precision born of craft. The qualification had time to find its place on the page. A question aloud may leave no such interval before the answer.

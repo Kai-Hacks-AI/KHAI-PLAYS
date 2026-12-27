@@ -16,7 +16,7 @@ The reaches are held in the ability that is brought to an exchange, or in the pa
 
 ## Initiated by
 
-The scene asks for something. Say it. Take it in. Put it to yourself in words. Beside the asking, lay what this one channel can give at this moment. Sometimes the two are the same length and nobody notices. Sometimes one falls short, and there the ability shows, at the edge where they fail to meet. An overall mark for fluency would have covered that edge up.
+The scene asks for something. Say it. Take it in. Put it to yourself in words. Beside the asking, lay what this one channel can give at this moment. Sometimes the two are the same length and nobody notices. Sometimes one falls short, and there the ability shows, at the edge where they fail to meet. Lay one broad strip over the five, and the short edge disappears.
 
 ## Direction
 
@@ -36,4 +36,4 @@ An author may let a person's language give way altogether under pressure. That i
 
 The scene gets what its channels let through. A fragment. A nuance that survived. A correction that comes after the door has closed. A phrase that cost nothing, or an effort that nobody saw.
 
-A channel that wasn't played keeps an empty place beside it. Nothing here says where somebody belongs. And once the gap lies open, what to do with it is not decided here.
+A channel that wasn't played keeps an empty place beside it. The five lengths lie beside one another, and where somebody belongs is marked on none of them. And once the gap lies open, what to do with it is not decided here.
