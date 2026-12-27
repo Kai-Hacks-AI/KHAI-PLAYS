@@ -4,7 +4,7 @@ The staging of tales.
 
 Bring independently defined material into one telling. Establish what the performers inherit and leave what follows in their hands.
 
-Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery, a BCP 47 `language` tag for its prose, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`). Elements selected through front-matter `uses:` inherit this language unless they declare their own; prose-only links are not followed for language checking on new-form files. List selected material in front-matter `uses:` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and borrowed revisions in `lenders:`. Record the technical relation in YAML. Write any prose link around words the sentence already needs. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
+Use these headings in order and begin with this front matter. Give the Play a one-sentence English description for discovery, a BCP 47 `language` tag for its prose, and `source:` (`original` or a repository-relative `<sourcebook path>#origin`). `play.md` stands for the Play, so `owner` names `play.md` itself. Elements selected through front-matter `uses:` inherit this language unless they declare their own; prose-only links are not followed for language checking on new-form files. List selected material in front-matter `uses:` (whole-file `required:`/`optional:`, or nested `sections:` under `uses:` keyed by heading anchor — `uses.sections`, distinct from language overrides in top-level `sections:`) and borrowed revisions in `lenders:`. Record the technical relation in YAML. A Play may select another Play in `uses` without acquiring its ownership or prescribing its enactment. Whether and how that Play enters the telling remains an artistic choice. Write any prose link around words the sentence already needs. An optional `voice` governs register, not language. An optional `titles` map lists only existing alternative titles (never pre-filled), and an optional `sections` map lists only real per-section language exceptions (never pre-filled).
 
 ```yaml
 ---
@@ -13,6 +13,7 @@ type: play
 description: One sentence describing the Play.
 language: de
 source: original
+owner: plays/example/play.md
 titles:
   en: The Pot on the Table
 uses:
