@@ -1,0 +1,52 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index 23d7fa4..dc03a09 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -10,7 +10,7 @@ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmakin
+ 
+ The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `houses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
+ 
+-For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that name any file `houses/<house>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); the House’s own page `house.md` counts like every other file, and only its records `repertoire.md` and `sourcebook.md` are excluded. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `house.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
++For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that name any file `houses/<house>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); every file of the House counts, its own page `house.md` and its records included. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `house.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
+ - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
+ - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
+ - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+index 750c2d8..c94d4c4 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+@@ -213,8 +213,8 @@ function targetAddress(doc: Document, value: string, relative: boolean): string
+   return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
+ }
+ 
+-// Every file of a House or a Play can be borrowed, its own page included. The records beside it are not dramatic files.
+-const lentFile = /^(houses|plays)\/([^/]+)\/(?!(?:repertoire|sourcebook)\.md$).+\.md$/;
++// Every file of a House or a Play can be borrowed, its own page included. What makes a loan is the front matter that names it, not the name of the file.
++const lentFile = /^(houses|plays)\/([^/]+)\/.+\.md$/;
+ function lender(path: string) {
+   const [, area, slug] = lentFile.exec(path) ?? [];
+   if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'houses' ? 'house' : 'play'}`] };
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 851f0c9..779c514 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -982,6 +982,19 @@ test('512: a House or a Play owns itself, and every file of it can be borrowed w
+   const changed = writeCommit(base, { [place]: room(place, 'Two lamps.') }, 'change the Place');
+   assert.deepEqual(codes(buildCli(base.repo, changed).index), [[], ['lender-target-changed']]);
+ 
++  // The records of the House follow the same rule: a link borrows nothing, and what the front matter names needs its revision.
++  for (const name of ['sourcebook', 'repertoire']) {
++    const record = `houses/grimm/${name}.md`;
++    const reader = 'plays/reader/play.md';
++    const held = writeCommit(base, { [record]: name === 'sourcebook' ? lore({ language: 'en' }) : '# Repertoire\n' }, name);
++    const read = (files: string[], lenders: string, body = '') => codes(buildCli(base.repo, writeCommit(base, { [reader]: borrower(reader, files, lenders, body) }, `read ${name}`)).index);
++    assert.deepEqual(read([], '', `[The record](../../${record}) says more.\n`), [[], ['lender-target-changed']]);
++    assert.deepEqual(read([record], ''), [['missing-lender-revision'], ['lender-target-changed']]);
++    assert.deepEqual(read([record], `grimm-house: "${held}"`), [[], ['lender-target-changed']]);
++    base.git('rm', '-q', reader);
++    base.git('commit', '-qm', 'without the reader');
++  }
++
+   // Another Play borrows the first one. Its House is not borrowed with it, and a plain link borrows nothing.
+   const after = 'plays/after/play.md';
+   const next = (front: string, prose = 'It follows a visit.') => `---\ntitle: After\ntype: play\ndescription: The next day.\nlanguage: en\n${front}---\n\n## Estate\n\n${prose}\n`;
