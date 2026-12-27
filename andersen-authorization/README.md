@@ -1,8 +1,8 @@
-# Authorization of the Andersen lens session, held (1065)
+# Authorization of the Andersen lens session (1065, 1080)
 
 *For Tech Table and the Impresario. Nothing here starts a session, and the author never sees it.*
 
-One value is missing: the merge commit of [#518](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/518). Everything else follows from it.
+**Stamped with `04d0d9e`, the merge of [#518](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/518).** Use `auth-001.patch` and `pr-body-final.md`. `pr-body.md` is the form they were made from, and step 1 below is done.
 
 | File | For |
 |---|---|

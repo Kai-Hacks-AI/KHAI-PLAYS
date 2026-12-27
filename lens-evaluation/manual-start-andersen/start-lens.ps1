@@ -4,7 +4,7 @@
 # From the merged auth-001.md for the Andersen lens:
 $SESSION_ID   = 'patterns-andersen-w1'
 $REPO         = 'C:\src\KHAI-PLAYS'   # operator clone; never enters $WORK
-$PIN_COMMIT   = 'OPEN: the merge of #518'
+$PIN_COMMIT   = '04d0d9e374b923f170292e37b046d480ea9b9ea6'
 $BRIEF_REL    = 'patterns/andersen/commissions/patterns-andersen/author-brief.md'
 $BRIEF_SHA256 = '67fb8967e15ef39ca7276e683c354fca66ca8330515420c03ef81ea3ea346bdd'
 $MSG_SHA256   = '44bb05fffb5bdf5bb979223cd4c78e9b64a478897ed91753c9802f1ddd659f31'

@@ -9,7 +9,7 @@ unit: patterns/andersen
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: null
+  commit: 04d0d9e374b923f170292e37b046d480ea9b9ea6
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
