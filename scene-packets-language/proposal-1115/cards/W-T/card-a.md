@@ -1,1 +1,1 @@
-You play Quinn. You take the labels that aren't needed here to the storeroom in your envelope, before it is locked. Other people are waiting for you there. Twenty have to stay at this desk, and Remy decides which ones and says when it is settled. You take nothing that Remy hasn't given you.
+You play Quinn. You want to get the spare labels to the storeroom before it is locked. Your envelope is ready. Other people are waiting for you there. Twenty have to stay at this desk, and Remy decides which ones and says when it is settled. You take nothing that Remy hasn't given you.

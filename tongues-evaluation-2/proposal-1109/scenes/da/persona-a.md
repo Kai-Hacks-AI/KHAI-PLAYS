@@ -26,4 +26,4 @@ Lou overser let, hvor meget andre har bidraget til et arbejde, der er blevet til
 
 ## Tell
 
-Lou trommer uvilkårligt med en finger mod bordkanten.
+Lou lægger hånden på den del af arbejdet, Lou selv har lavet.

@@ -1,0 +1,67 @@
+diff --git a/tongues-evaluation-2/evaluation-2.mjs b/tongues-evaluation-2/evaluation-2.mjs
+index 6a40f18..abfd706 100644
+--- a/tongues-evaluation-2/evaluation-2.mjs
++++ b/tongues-evaluation-2/evaluation-2.mjs
+@@ -111,7 +111,7 @@ function scene(set, name) {
+     ...args('first', [...common, ...rest]), ...args('next', [...common, '--resume', '{session_id}', ...rest]),
+     '--model', MODEL, '--program-version', VERSIONS.claude, '--performer-a-tools', 'Read', '--performer-b-tools', 'Read',
+     '--performer-a-dir', join(packet, 'performer-a'), '--performer-b-dir', join(packet, 'performer-b'),
+-    '--cue-file', opening, '--close-mode', 'both', '--min-turns', '8', '--max-turns', '12', '--last-question', own('last-question.txt'),
++    '--cue-file', opening, '--close-mode', 'both', '--min-turns', '6', '--max-turns', '12', '--last-question', own('last-question.txt'),
+     '--seat-timeout-minutes', '60', '--scene-timeout-minutes', '60']);
+   const log = join(out, 'scene-run.json');
+   if (!existsSync(log)) stop(`${name} left no record: ${done.stderr}`);
+diff --git a/tongues-evaluation-2/owner-reading.txt b/tongues-evaluation-2/owner-reading.txt
+index 7042404..4ece525 100644
+--- a/tongues-evaluation-2/owner-reading.txt
++++ b/tongues-evaluation-2/owner-reading.txt
+@@ -3,5 +3,6 @@ Three transcripts of the same scene, P, Q and R. They were played on different f
+ 1. Where does the way somebody speaks, apart from what they say, change something between the two? Name the line, or "nowhere".
+ 2. In which of the three does it matter most, or is there no difference?
+ 3. Is there a line that you would cut, because nobody would say it?
++4. Where does the way somebody speaks cost one of them something, or threaten to? Quote the line. If it only shows a manner, write "only a manner".
+ 
+ {{transcripts}}
+diff --git a/tongues-evaluation-2/scene-driver-2.test.mjs b/tongues-evaluation-2/scene-driver-2.test.mjs
+index 755db0b..23c7dd3 100644
+--- a/tongues-evaluation-2/scene-driver-2.test.mjs
++++ b/tongues-evaluation-2/scene-driver-2.test.mjs
+@@ -27,10 +27,10 @@ writeFileSync(join(seat, 'card.md'), 'card\n');
+ writeFileSync(join(work, 'opening.json'), JSON.stringify({ opening: { public_speech: 'Opening.', shown_props: [] }, turns: {} }));
+ writeFileSync(join(work, 'question.txt'), 'THE LAST QUESTION\n');
+ 
+-function play(name, signals, last = '{"public_speech":"On purpose.","shown_props":[]}') {
++function play(name, signals, last = '{"public_speech":"On purpose.","shown_props":[]}', least = '8') {
+   const out = join(work, name);
+   const done = spawnSync(process.execPath, [join(here, 'scene-driver-2.mjs'), '--out-dir', out, '--agent-cmd', process.execPath, '--agent-arg', agent, '--model', 'm', '--program-version', '1.0.0',
+-    '--performer-a-dir', seat, '--performer-b-dir', seat, '--cue-file', join(work, 'opening.json'), '--close-mode', 'both', '--min-turns', '8', '--max-turns', '12',
++    '--performer-a-dir', seat, '--performer-b-dir', seat, '--cue-file', join(work, 'opening.json'), '--close-mode', 'both', '--min-turns', least, '--max-turns', '12',
+     '--last-question', join(work, 'question.txt'), '--pass-env', 'SIGNALS', '--pass-env', 'LAST'], { encoding: 'utf8', env: { ...process.env, SIGNALS: signals, LAST: last } });
+   const run = JSON.parse(readFileSync(join(out, 'scene-run.json'), 'utf8'));
+   assert.deepEqual(run.harness_faults, [], done.stderr);
+@@ -51,6 +51,10 @@ test('never before contribution eight', () => {
+   assert.equal(play('early', '3,4').turns, 12);
+   assert.equal(play('edge', '7,8').turns, 8);
+ });
++test('with the least number at six, a scene can end at the sixth contribution and not before', () => {
++  assert.equal(play('six', '5,6', undefined, '6').turns, 6);
++  assert.equal(play('five', '4,5', undefined, '6').turns, 12);
++});
+ test('the last question is asked after the scene, and isn\'t in its transcript', () => {
+   const run = play('asked', '8,9');
+   assert.match(run.last.answer, /On purpose/);
+diff --git a/tongues-evaluation-2/scenes/README.md b/tongues-evaluation-2/scenes/README.md
+index 06a9206..7ee54ab 100644
+--- a/tongues-evaluation-2/scenes/README.md
++++ b/tongues-evaluation-2/scenes/README.md
+@@ -22,8 +22,8 @@ One folder for each scene, named after the language it is played in: `de`, `da`,
+ }
+ ```
+ 
+-- **Every fact that stands on only one card is listed under `guarded`,** and not only the planned one. The reader gets this list in the second call, no performer ever does.
+-- **A always begins.** The two take turns, for 8 to 12 contributions. There is no Director, so no card may wait for a cue.
++- **Every fact that stands on only one card is listed under `guarded`,** and not only the planned one. A wish, a tie to the other person or something that both have lived through is no fact in this sense and doesn't stand there. The reader gets this list in the second call, no performer ever does.
++- **A always begins.** The two take turns, for 6 to 12 contributions. There is no Director, so no card may wait for a cue.
+ - **No card and no promptbook names a form of language,** asks for an address, or says that language matters here.
+ - Persona B has no first language noted.
+ 

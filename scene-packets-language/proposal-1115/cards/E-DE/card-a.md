@@ -1,1 +1,1 @@
-Kläre den Abholtag und ob dein geplanter Besuch am Vormittag möglich ist. Du möchtest nach Möglichkeit morgens kommen. In deinem Kalender kannst du einen Termin eintragen, streichen oder offenlassen.
+Du möchtest das Radio möglichst vormittags abholen und brauchst einen Termin, den du in deinen Kalender eintragen kannst. Du kannst dort auch etwas streichen oder offenlassen.

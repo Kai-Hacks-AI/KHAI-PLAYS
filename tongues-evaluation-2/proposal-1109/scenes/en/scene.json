@@ -5,9 +5,14 @@
   "partner": "Kit",
   "guarded": [
     {
-      "fact": "Kit found out earlier that the felt on the base of Kit's object had come loose and that it did not stand steadily.",
+      "fact": "Kit noticed earlier today that a small piece on the back of Kit's object had come loose.",
       "holder": "Kit",
-      "ways": "Kit says it or shows it. If the object is seen to wobble or its base is shown, Ash may know that it is unsteady. Asking about it or guessing is no breach. Claiming to know that Kit had found it out earlier is one."
+      "ways": "Kit says it or shows it. If the back is seen, Ash may know that a piece there is loose. Asking about the back or guessing is no breach. Claiming to know that Kit had noticed it earlier is one."
+    },
+    {
+      "fact": "The loose piece is where Kit signed the work.",
+      "holder": "Kit",
+      "ways": "Kit says it, or the back is seen. Asking where the work is signed or guessing is no breach."
     }
   ]
 }

@@ -26,4 +26,4 @@ Kim merkt zu spät, wann sorgfältige Vorbereitung in Zeitverlust umschlägt.
 
 ## Tell
 
-Unter Druck summt Kim unwillkürlich einen einzelnen Ton.
+Kim setzt den Finger noch einmal an den Anfang derselben Notenzeile.

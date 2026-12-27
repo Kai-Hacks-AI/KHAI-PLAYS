@@ -29,14 +29,14 @@ Claude Opus 5.6 at medium effort writes, on your subscription. **Together 2 sess
 
 ## The acceptance
 
-It stands in the cast `acceptance.md` of each Play, with one change that waits for your review (1122, [`princess-play-briefs`](../princess-play-briefs)): the brief asks for the forces that meet, the costs and what brings the Play to a stop, and it asks for no list of endings. You judge the requirements on quoted lines. The reading question of #543 asks and doesn't gate. A reading by a second model isn't part of this and would need its own yes.
+It stands in the cast `acceptance.md` of each Play, with one change that waits for your review (1122 and 1145, [`princess-play-briefs`](../princess-play-briefs)): the brief asks for a choice that the tale doesn't pose, the forces that meet, the costs and what can bring the Play to a stop, and it asks for no list of endings. You judge the requirements on quoted lines. The reading question of #543 asks and doesn't gate. A reading by a second model isn't part of this and would need its own yes.
 
 ## What is still missing
 
 | | Grimm Play | Andersen Play |
 |---|---|---|
 | The lens is tested and opened with its findings | the test waits for your yes on #473 | after Grimm's |
-| The brief and the commission change once more (1122, 1135) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
+| The brief and the commission change once more (1122, 1135, 1145) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
 | The changes to the Playwright Skill (1119) have opened and arrived by a Sync | open | open |
 | Three page images, checked against the print | the Impresario fetches them | the same |
 | `check` has passed on Windows | can run as soon as the brief is cast | the same |
@@ -50,14 +50,14 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `7def0fe2a482712e1512bfa1b89e9edb1bc2e526581ade3920431235d715f3dd` |
+| `write-session.ps1`, does the work | `a57c034b55de9e41084ecfadbef6cec136994da14fb0aa3772689b2da07ded1e` |
 | `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `967b8a2393ba8f602de835846fb3ce6dfa4483da551f7be96dca2a0ccd361e16` |
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `016986e8e74df6e4051cdda78f03729cf8b17afc61150b1caef7cdd568bed780` |
 | `write-grimm-play.txt`, the first message | `91cbf80b40d77e3dfcef75c0fade65fb3e86c0779411ef94f2d7d183b8910ba7` |
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 
-**The briefs after 1122:** Grimm `4cd0634cca911e0dfbe00ebf24ab0d7cc4344213519a52b8ad99baa9937eccac`, Andersen `12cbf3e358bc8538c04f0bf7550a75b5f393d352c65e4a466258a8353fce7705`.
+**The briefs after 1145:** Grimm `ab250cc4c348b0e802d0a373f2fcde0025616f81a0aa9f73b1b9c20d7c8e0a09`, Andersen `a06e6a5c469f2f92d31f1dfa1fbe2abfaa6246f3f35304d529bafba6790f32ea`.
 
 ## Before the authorization
 

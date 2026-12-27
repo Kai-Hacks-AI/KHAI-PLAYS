@@ -26,4 +26,4 @@ Mika forveksler det at være til nytte med det at være uundværlig.
 
 ## Tell
 
-Mika knytter uvilkårligt hånden, når presset stiger.
+Mika samler en løs del op, som Lou er ved at række ud efter.

@@ -12,7 +12,7 @@ index 4d45b2d..53aa12e 100644
  
  **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index 93c9bf1..c258a25 100644
+index 93c9bf1..89c877c 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
 @@ -6,9 +6,11 @@ import { pathToFileURL } from 'node:url';
@@ -29,7 +29,7 @@ index 93c9bf1..c258a25 100644
  const commit = /^[a-f0-9]{40}$/;
  const foundingBase = 'ef6e9fe384565961315c57052707cad3cad6e6ee';
  const deliveryPath = /^(?:\.github|\.kaal|delivery)\/.+/s;
-@@ -43,22 +45,25 @@ function parseRegistry(contents) {
+@@ -43,24 +45,30 @@ function parseRegistry(contents) {
    const hasKeys = (tree, keys) => tree && typeof tree === 'object' && !Array.isArray(tree) &&
      Object.keys(tree).length === keys.length && keys.every(key => Object.hasOwn(tree, key));
    const tree = registry?.collections;
@@ -57,9 +57,14 @@ index 93c9bf1..c258a25 100644
 +        !evidenceRoots.has(pattern.split('/')[0]))) {
      throw new Error('Invalid units registry historical evidence patterns.');
    }
++  if (names === collections && !evidence.includes('playhouses/*/commissions/*/authorizations/**')) {
++    throw new Error('Invalid units registry: playhouses needs the evidence pattern of its authorizations.');
++  }
    if (stepB && ['material', 'foundations', 'architecture'].some(folder =>
+     !evidence.includes(`playmaking/opera/${folder}/**`))) {
+     throw new Error('The OPERA registry requires the three additional historical evidence patterns.');
 diff --git a/delivery/check.test.mjs b/delivery/check.test.mjs
-index aa38f7f..27aa89b 100644
+index aa38f7f..3684f1c 100644
 --- a/delivery/check.test.mjs
 +++ b/delivery/check.test.mjs
 @@ -1255,7 +1255,7 @@ const withRegistry = edit => {
@@ -71,7 +76,7 @@ index aa38f7f..27aa89b 100644
    .replace('some(name => tree[name] !==', 'some(name => Object.hasOwn(tree, name) && tree[name] !==');
  
  test('RC-1 1a directs a combined structural change to two Rigging PRs', t => expectRefusal(t, {
-@@ -1295,6 +1295,50 @@ test('RC-1 lands a compatible checker, then the structural registry change', t =
+@@ -1295,6 +1295,53 @@ test('RC-1 lands a compatible checker, then the structural registry change', t =
    }, 'Casting');
  });
  
@@ -112,6 +117,9 @@ index aa38f7f..27aa89b 100644
 +  ['neither name', editRenamed(next => { delete next.collections.playhouses; })],
 +  ['a deeper Playhouse', editRenamed(next => { next.collections.playhouses = 2; })],
 +  ['the new pattern before the new name', withRegistry(next => { next.historicalEvidence.push('playhouses/*/rehearsals/**'); })],
++  ['the new name without the pattern of its authorizations', editRenamed(next => {
++    next.historicalEvidence = next.historicalEvidence.filter(pattern => !pattern.startsWith('playhouses/'));
++  })],
 +  ['a pattern of an unknown collection', editRenamed(next => { next.historicalEvidence.push('festivals/*/rehearsals/**'); })],
 +]) {
 +  test(`RC-5 refuses a registry with ${label}`, t => expectRefusal(t, {

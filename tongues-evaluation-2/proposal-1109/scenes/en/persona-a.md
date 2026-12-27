@@ -26,4 +26,4 @@ Ash assumes a work speaks for itself and overlooks the effort another person may
 
 ## Tell
 
-Ash presses their tongue against their cheek when under pressure.
+Ash turns their own object toward Kit instead of beginning an explanation.

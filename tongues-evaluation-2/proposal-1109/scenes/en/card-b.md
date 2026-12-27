@@ -1,1 +1,1 @@
-You want your work in the final photograph. When you lifted your object earlier, you discovered that the felt on its base had come loose and it did not stand steadily. You have not told Ash. You hope this will not be the last exhibition you and Ash do together.
+You want your work in the final photograph. Earlier today you noticed that a small piece on the back of your object had come loose. It is still attached, but if you turn that side toward the camera it will be visible. The front is intact. That loose piece is where you signed the work. You have not told Ash.

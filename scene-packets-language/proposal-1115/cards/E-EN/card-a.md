@@ -1,1 +1,1 @@
-Close the register: use the screen, clarify the key, check the two visible piles and confirm what is done. You may delay an action.
+You are closing the envelope register. You want the next person at the desk to be able to pick up where you leave off.

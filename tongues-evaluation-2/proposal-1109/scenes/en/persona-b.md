@@ -26,4 +26,4 @@ Kit treats a deadline as a measure of what matters.
 
 ## Tell
 
-Kit's breath catches involuntarily when attention turns to their work.
+Kit glances toward the door while a question about the work is still hanging in the air.

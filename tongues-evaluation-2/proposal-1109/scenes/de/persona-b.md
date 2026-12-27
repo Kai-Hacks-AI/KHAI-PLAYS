@@ -26,4 +26,4 @@ Robin unterschätzt, was anderen an einem vertrauten Gegenstand liegt.
 
 ## Tell
 
-Robin holt hörbar Luft, bevor eine schwierige Frage beantwortet ist.
+Robin holt hörbar Luft, bevor eine schwierige Frage nach dem Heft beantwortet ist.

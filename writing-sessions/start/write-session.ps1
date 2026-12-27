@@ -45,7 +45,7 @@ function Save-Hashes($folder, $file) {
 }
 # Nothing may have changed in the author's folder since the script last looked.
 function Assert-Unchanged($list) {
-  $links = @(Get-ChildItem -Recurse -Force $WORK | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
+  $links = @(@(Get-Item -Force -LiteralPath $WORK) + @(Get-ChildItem -Recurse -Force $WORK) | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
   if ($links.Count) { throw "STOP: a link lies in the author's folder: $($links[0].FullName)" }
   $now = Join-Path $ROOM 'now.sha256'
   Save-Hashes $WORK $now
@@ -259,6 +259,7 @@ $done = @(Get-ChildItem $ROOM -Filter 'turn-*-meta.json').Count
 if ($Step -eq 'write') {
   if ($done -or (Test-Path (Join-Path $ROOM 'turn-1-session.jsonl'))) { throw 'STOP: the session has been started already' }
   Assert-Unchanged (Join-Path $ROOM 'turn-1-inputs.sha256')
+  if ((Get-Sha (Join-Path $ROOM 'turn-1-input.txt')) -ne $MessageSha) { throw 'STOP: the first message is not the listed one' }
   $k = 1; $resume = ''
 }
 else {
@@ -269,7 +270,7 @@ else {
   if ($k -gt $MAX_TURNS) { throw 'STOP: no further message is allowed' }
   if (-not $Output -or -not (Test-Path -LiteralPath $Output -PathType Leaf)) { throw 'STOP: -Output needs the file with the unchanged output of the acceptance commands' }
   $from = (Resolve-Path -LiteralPath $Output).ProviderPath
-  if ($from.StartsWith($WORK + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw "STOP: -Output lies in the author's folder" }
+  if ($from.StartsWith([IO.Path]::GetFullPath($ROOM) + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'STOP: -Output lies in the room' }
   if (-not [IO.File]::ReadAllText($from).Trim()) { throw 'STOP: -Output is empty' }
   Assert-Unchanged (Join-Path $ROOM "turn-$done-outputs.sha256")
   Copy-Item -LiteralPath $from -Destination (Join-Path $ROOM "turn-$k-input.txt")
