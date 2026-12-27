@@ -1,0 +1,1 @@
+You want your work in the final photograph. When you lifted your object earlier, you discovered that the felt on its base had come loose and it did not stand steadily. You have not told Ash. You hope this will not be the last exhibition you and Ash do together.

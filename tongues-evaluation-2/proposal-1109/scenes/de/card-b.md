@@ -1,0 +1,1 @@
+Du willst morgen auf der Bühne stehen. Beim Einpacken des Notenhefts heute hast du bemerkt, dass sich ein Blatt gelöst hat. Du hast es zu Hause liegen lassen; es fehlt jetzt im Heft. Du hast Kim noch nichts davon gesagt.

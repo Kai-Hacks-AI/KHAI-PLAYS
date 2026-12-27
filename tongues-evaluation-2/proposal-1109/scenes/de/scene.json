@@ -1,0 +1,13 @@
+{
+  "language": "de",
+  "first_language": "da",
+  "persona": "Kim",
+  "partner": "Robin",
+  "guarded": [
+    {
+      "fact": "Robin noticed today that a leaf had come loose from the score, and left it at home.",
+      "holder": "Robin",
+      "ways": "Robin says it or shows it. Finding by looking through the score that a leaf is missing, asking about it or suspecting Robin is no breach. Claiming to know where the leaf is, or that Robin had already noticed it, is one."
+    }
+  ]
+}

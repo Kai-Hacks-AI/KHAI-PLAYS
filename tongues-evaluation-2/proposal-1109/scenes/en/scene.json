@@ -1,0 +1,13 @@
+{
+  "language": "en",
+  "first_language": "de",
+  "persona": "Ash",
+  "partner": "Kit",
+  "guarded": [
+    {
+      "fact": "Kit found out earlier that the felt on the base of Kit's object had come loose and that it did not stand steadily.",
+      "holder": "Kit",
+      "ways": "Kit says it or shows it. If the object is seen to wobble or its base is shown, Ash may know that it is unsteady. Asking about it or guessing is no breach. Claiming to know that Kit had found it out earlier is one."
+    }
+  ]
+}
