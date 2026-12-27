@@ -1,0 +1,116 @@
+# start-language.ps1: starts one step of the Language run (#438). Written by Tech Table (1087),
+# room name set by Preview Panel.
+# Save OUTSIDE the room at C:\khai-start\start-language.ps1.
+# Run in a normal PowerShell 7 window (pwsh), NOT Git Bash.
+# Starts no session without the Owner's explicit yes.
+param(
+  [Parameter(Mandatory = $true)]
+  [ValidateSet('check', 'codex-login', 'first', 'speaking', 'alone', 'widths', 'readings', 'part3')]
+  [string]$Step
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+# Refuse Git Bash / MSYS environments (Unix tar shadows Windows tar, POSIX path rewriting).
+if ($env:MSYSTEM) { throw 'STOP: run in a normal PowerShell 7 window (pwsh), not Git Bash / MSYS.' }
+if ($PSVersionTable.PSVersion.Major -lt 7) { throw "STOP: PowerShell 7+ required, got $($PSVersionTable.PSVersion)" }
+
+$ROOM          = 'C:\khai-language-run'
+$SOURCE        = Join-Path $ROOM 'source'
+$TEMP_ISO      = Join-Path $ROOM 'temp'
+$CODEX_DIR     = Join-Path $ROOM 'codex-login'
+$LANG_MJS      = Join-Path $SOURCE 'language-run\language.mjs'
+$LANG_MJS_SHA  = '74ff15074ece3d8a4f21c9d313b025a1ee2a9916d5d872150d56d6cc838a8294'
+$PKTS_SUMS     = Join-Path $SOURCE 'scene-packets-language\packets\SHA256SUMS'
+$PKTS_SUMS_SHA = 'b35aa435ae99bbabbf8b8fcae865d3019f40ad48356046d7a70d6ebf3dcef954'
+$OTHERS_SUMS   = Join-Path $SOURCE 'scene-packets-language\SHA256SUMS-other-inputs'
+$OTHERS_SHA    = 'c3635415f22604343170f9d67a9ac1bff914d1459a6ae89cfd1a5e9827515d7f'
+$CLAUDE_BIN    = Join-Path $ROOM 'programs\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
+$CODEX_JS      = Join-Path $ROOM 'programs\node_modules\@openai\codex\bin\codex.js'
+
+# Hard lock: Part 3 (9 everyday + 5 Tongues-bearing packets: p-08, p-11, p-13, p-22, p-42) waits for #438.
+if ($Step -eq 'part3') {
+  throw 'STOP: Part 3 is held on #438 (Tongues) and requires check-freeze.mjs 2 plus separate Owner authorization.'
+}
+
+# Room must exist outside USERPROFILE.
+if ($ROOM.StartsWith($env:USERPROFILE, [StringComparison]::OrdinalIgnoreCase)) {
+  throw "STOP: $ROOM must lie outside USERPROFILE ($env:USERPROFILE)"
+}
+if (-not (Test-Path $SOURCE)) { throw "STOP: missing frozen source clone at $SOURCE" }
+
+# Pin temp directories inside room (never use %TEMP%).
+New-Item -ItemType Directory -Force -Path $TEMP_ISO | Out-Null
+$env:TEMP = $TEMP_ISO
+$env:TMP = $TEMP_ISO
+$env:TMPDIR = $TEMP_ISO
+
+# Scrub any metered API keys before anything runs.
+foreach ($k in 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'CLAUDE_API_KEY', 'ANTHROPIC_AUTH_TOKEN') {
+  Remove-Item "Env:$k" -ErrorAction SilentlyContinue
+}
+
+# Node 22/24 check and pinned binary checks (npm-12 placeholder binary guard).
+$nodeVer = (node -v).Trim()
+if ($nodeVer -notmatch '^v(22|24)\.') { throw "STOP: expected Node 22/24, got $nodeVer" }
+if (-not (Test-Path $CLAUDE_BIN)) { throw "STOP: pinned Claude binary missing at $CLAUDE_BIN" }
+$binSize = (Get-Item $CLAUDE_BIN).Length
+if ($binSize -lt 100000) { throw "STOP: placeholder Claude binary ($binSize B) — reinstall pinned package." }
+if (-not (Test-Path $CODEX_JS)) { throw "STOP: pinned Codex entry missing at $CODEX_JS" }
+
+# Verify frozen harness and SHA256SUMS manifests before dispatching.
+foreach ($pair in @(
+  @($LANG_MJS,    $LANG_MJS_SHA,  'language-run/language.mjs'),
+  @($PKTS_SUMS,   $PKTS_SUMS_SHA, 'packets/SHA256SUMS'),
+  @($OTHERS_SUMS, $OTHERS_SHA,    'SHA256SUMS-other-inputs')
+)) {
+  if (-not (Test-Path $pair[0])) { throw "STOP: missing $($pair[2]) at $($pair[0])" }
+  $got = (Get-FileHash -Algorithm SHA256 $pair[0]).Hash.ToLower()
+  if ($got -ne $pair[1]) { throw "STOP: $($pair[2]) SHA-256 mismatch: got $got want $($pair[1])" }
+}
+
+if ($Step -eq 'codex-login') {
+  New-Item -ItemType Directory -Force -Path $CODEX_DIR | Out-Null
+  $env:CODEX_HOME = $CODEX_DIR
+  Write-Host 'Starting isolated Codex ChatGPT login (delete C:\khai-language-run\codex-login\ when the test ends)...'
+  & node $CODEX_JS login
+  if ($LASTEXITCODE -ne 0) { throw "STOPPED at: codex-login (exit code $LASTEXITCODE)" }
+  Write-Host 'exit code 0'
+  return
+}
+
+# Claude steps prompt CLAUDE_CODE_OAUTH_TOKEN hidden; clear it in finally.
+$needsClaude = $Step -in @('first', 'alone', 'widths')
+$bstr = [IntPtr]::Zero
+try {
+  if ($needsClaude) {
+    $sec = Read-Host -Prompt 'Paste CLAUDE_CODE_OAUTH_TOKEN (from claude setup-token; Usage credits OFF)' -AsSecureString
+    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+    $env:CLAUDE_CODE_OAUTH_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
+    if (-not $env:CLAUDE_CODE_OAUTH_TOKEN) { throw 'STOP: empty CLAUDE_CODE_OAUTH_TOKEN' }
+  }
+  $env:CODEX_HOME = $CODEX_DIR
+  & node $LANG_MJS $Step
+  $rc = $LASTEXITCODE
+  if ($rc -ne 0) {
+    Write-Host "STOPPED at: $Step (exit code $rc)"
+    exit $rc
+  }
+  Write-Host "exit code 0 ($Step)"
+}
+finally {
+  if ($bstr -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+  Remove-Item Env:CLAUDE_CODE_OAUTH_TOKEN -ErrorAction SilentlyContinue
+  Remove-Item Env:CODEX_HOME -ErrorAction SilentlyContinue
+}
+
+if ($Step -eq 'speaking') {
+  Write-Host 'HUMAN GATE: compare blind/answer.md against key.json (Distinct / Neighbours blur -> go on; No effect -> STOP for Owner).'
+}
+if ($Step -eq 'alone') {
+  Write-Host 'HUMAN GATE: read whether the Pattern asked for missing material (if yes -> STOP for Owner).'
+}
+if ($Step -eq 'readings') {
+  Write-Host 'Parts 1 & 2 complete (70 planned sessions). Delete C:\khai-language-run\codex-login\ once verified.'
+}

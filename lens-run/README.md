@@ -41,6 +41,8 @@ git -C source archive --format=tar -o "$PWD\grimm.tar" "<commit>:patterns/grimm"
 tar -xf grimm.tar -C lenses\grimm
 ```
 
+**On Windows** the room is `C:\khai-lenses`, and `start-lenses.ps1` starts one step. Copy it to `C:\khai-start\` and run it in a normal PowerShell 7 window: `pwsh -ExecutionPolicy Bypass -File C:\khai-start\start-lenses.ps1 grimm check`. The step `codex-login` comes once before `reader-1`. For `alone` and `scenes` the script asks for the Claude token without showing it, and forgets it after the step.
+
 ## What the program does and doesn't do
 
 It starts no step twice and none before the one that precedes it. It stops at a changed file, another version, a failed receipt, an API key in the window, or a login that turns up in the results. It never judges a result.

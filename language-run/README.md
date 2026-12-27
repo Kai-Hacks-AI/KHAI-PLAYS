@@ -30,3 +30,5 @@ It starts no step twice and none before the one that precedes it. It stops at a 
 **Not in here:** the nine everyday scenes and the five packets with Tongues files. The readings need them together.
 
 **Room, logins and programs** are those of [the Tongues test](../tongues-run/README.md): `source` is a git clone that also holds the merge commit of #476, `programs/` lies beside it, and the reader's ChatGPT login lies in `codex-login/`. The room lies outside the user profile.
+
+**On Windows,** `start-language.ps1` starts one step in the room `C:\khai-language-run`. Copy it to `C:\khai-start\` and run it in a normal PowerShell 7 window: `pwsh -ExecutionPolicy Bypass -File C:\khai-start\start-language.ps1 <step>`. The step `codex-login` comes once before `first`. The script asks for the Claude token without showing it, and forgets it after the step.

@@ -63,8 +63,8 @@ Five of its scenes hold Tongues files. If the second Tongues test leads to a new
 
 - **The Pattern is cast** in the form you approved in [#476](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/476).
 - **The 29 scenes are frozen,** 20 for this request and 9 for part 3. They [passed on Windows](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/476#issuecomment-8129883382).
-- **There is one command for each step.** All 70 sessions went through on Linux with stand-ins for the models.
-- **Still open, without a model:** the same run on Windows. If it fails, nothing starts.
+- **There is one command for each step.** All 70 sessions went through with stand-ins for the models, on Linux and [on the Windows machine](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/241#issuecomment-8130520724) where they will run.
+- **Still open, without a model:** Scene Shop reads the changed sentence about the leak once more. If it finds a fault, nothing starts.
 
 Claude Opus 5.6 plays, and GPT-6.2 reads. Everything runs on your two subscriptions, without an API key.
 
