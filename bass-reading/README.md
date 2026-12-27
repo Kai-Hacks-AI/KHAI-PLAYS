@@ -18,3 +18,14 @@ For the operator of #363. The Owner [released](https://github.com/Kai-Hacks-AI/K
 **It stops** at a changed file, another version, an API key in the window, a failed receipt, a calibration that doesn't hold, or a login that turns up in the results. No step starts twice. A sheet without a valid quote is reported and not asked again, because the released number has no room for it.
 
 Tried on Linux with Node 24 and the real Codex, with invented logins and stand-ins: the good way, a calibration that fails, a sheet with an invented quote, a changed file. Windows and the real model are untried.
+
+## Opening the letters
+
+`open-letters.mjs` does it without the sealed key: `conditions.json` lists the files of each run, and its hash was posted before the reading. It calls no model and prints no text of a run.
+
+| Step | What it does |
+|---|---|
+| `before <folder with the copies>` | compares the results with the posted hash, and looks for links that the scoring program can't see |
+| `open <results folder of the four runs>` | prints which letter was which level, the full table and the summary for the Owner |
+
+The wording of the summary was fixed before anyone knew the letters. Tried on Linux with invented files, in all 24 possible orders.
