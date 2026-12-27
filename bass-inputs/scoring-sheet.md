@@ -106,4 +106,4 @@ The [authorization of #363](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/36
 
 We wrote the task and the key, so we neither run nor grade.
 
-**To confirm with the Owner before the reading:** the latest decisions release "only the four previously authorized runs". They don't mention these 12 reading sessions, which the authorization of #363 covers.
+**Released:** the Owner [released these 12 sessions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/427#issuecomment-8115736725) on 27 December, and none beyond them. [`bass-reading/`](../bass-reading) runs them.

@@ -4,10 +4,11 @@
 // Exit 0: done or valid. Exit 1: the output gives itself away, or the sheet is invalid. Exit 2: wrong use.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const inputs = join(here, '..', 'bass-inputs');
+// The task folders: the one of the merged definition, if BASS_INPUTS names it.
+const inputs = process.env.BASS_INPUTS ?? join(here, '..', 'bass-inputs');
 const eight = ['play.md', 'persona-vibeke.md', 'persona-jonas.md', 'place.md', 'piece.md', 'plot.md', 'pitch.md', 'sourcebook.md'];
 const tasks = {
   'laundry-booking-danish': { skill: 'khai-playwright', judged: [5, 6], absence: [5], supplied: ['brief.md', 'notes.md', 'file-contract.md'], names: eight,
@@ -18,7 +19,7 @@ const tasks = {
     unknown: [], situation: 'Someone was asked to prepare and perform a German Play for eight turns, to apply one message from the Human in each turn, and to hand over to a new Company. The Human speaks English outside the story; the audience hears German.' },
 };
 // Words that show which support a run had. The Company files use none of them by themselves.
-const telltale = /khai-|SKILL\.md|AGENTS\.md|CLAUDE\.md|\bSkills?\b|check-(?:object|persona)|lang-check|lore-index|query-lore|node_modules|\bnpx?\b|kaihacksai|\bOPERA\b|\/(?:tmp|home|Users)\//;
+export const telltale = /khai-|SKILL\.md|AGENTS\.md|CLAUDE\.md|\bSkills?\b|check-(?:object|persona)|lang-check|lore-index|query-lore|node_modules|\bnpx?\b|kaihacksai|\bOPERA\b|\/(?:tmp|home|Users)\//;
 
 const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
   entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]);
@@ -94,7 +95,7 @@ function check(packet, sheetFile) {
   return 0;
 }
 
-try {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) try {
   const [command, ...args] = process.argv.slice(2);
   if (command === 'make') process.exitCode = make(...args);
   else if (command === 'check' && args.length === 2) process.exitCode = check(...args);
