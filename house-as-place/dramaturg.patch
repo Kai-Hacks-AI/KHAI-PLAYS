@@ -1,5 +1,5 @@
 diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
-index 8b2373e..5e58391 100644
+index 8b2373e..23d7fa4 100644
 --- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
 +++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
 @@ -10,7 +10,7 @@ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmakin
@@ -7,12 +7,12 @@ index 8b2373e..5e58391 100644
  The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `houses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
  
 -For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that reference `houses/<house>/<subdir>/.../<file>.md` — in front-matter `uses:`, `owner:`, or `kind:`, or via a relative inline or reference-style Markdown link — must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); top-level House files such as `houses/<house>/house.md` and `houses/<house>/repertoire.md` are excluded. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
-+For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that reference any file `houses/<house>/.../<file>.md` — in front-matter `uses:`, `owner:`, or `kind:`, or via a relative inline or reference-style Markdown link — must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); the House’s own page `house.md` counts like every other file, and only its records `repertoire.md` and `sourcebook.md` are excluded. A Play lends its files in the same way, as `<play>` or `<play>-play`, but only front matter borrows them: a plain link to a Play is no loan. A `house.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
++For **same-repository House loans**, root-snapshot documents outside `houses/<house>/` that name any file `houses/<house>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<house>: "<full Git SHA>"` (or `<house>-house`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); the House’s own page `house.md` counts like every other file, and only its records `repertoire.md` and `sourcebook.md` are excluded. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `house.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a House Persona does not break default scans across borrowing Plays:
  - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
  - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
  - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
 diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
-index 21d53c6..e58f918 100644
+index 21d53c6..750c2d8 100644
 --- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 +++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
 @@ -213,6 +213,13 @@ function targetAddress(doc: Document, value: string, relative: boolean): string
@@ -44,7 +44,7 @@ index 21d53c6..e58f918 100644
          consumedLenders.set(doc.address, set);
        }
      }
-@@ -358,16 +364,19 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -358,20 +364,24 @@ export function buildIndex(snapshots: Snapshot[]) {
      const { address } = doc;
      for (const difference of doc.bodyDiffers) diagnostics.push({ code: 'conflicting-declaration', location: address, field: 'frontmatter',
        message: `The front matter counts, and the body says something else: ${difference}.` });
@@ -67,7 +67,13 @@ index 21d53c6..e58f918 100644
        const declared = [...doc.owners, ...doc.kinds, ...doc.uses.filter(use => !use.relative).map(use => use.url)]
          .filter(url => !/^[a-z][a-z0-9+.-]*:/i.test(url))
          .map(url => posix.relative(posix.dirname(doc.path), url.split('#')[0]).split('/').map(encodeURIComponent).join('/'));
-@@ -383,22 +392,23 @@ export function buildIndex(snapshots: Snapshot[]) {
+-      for (const url of new Set([...doc.links, ...declared])) {
++      // A link navigates. Only what the front matter declares is a loan, and in the old form the lines that begin with Uses.
++      for (const url of new Set([...declared, ...doc.uses.filter(use => use.relative).map(use => use.url)])) {
+         if (/^[a-z][a-z0-9+.-]*:|^#/i.test(url)) continue;
+         const rawTarget = url.split('#')[0];
+         if (!rawTarget || rawTarget.startsWith('/') || rawTarget.includes('?')) continue;
+@@ -383,22 +393,21 @@ export function buildIndex(snapshots: Snapshot[]) {
          }
          if (hasBackslashOrControlChar(decoded)) continue;
          const path = posix.normalize(posix.join(posix.dirname(doc.path), decoded));
@@ -76,8 +82,6 @@ index 21d53c6..e58f918 100644
 -        checkedHousePaths.add(path);
 +        const from = lender(path);
 +        if (!from || doc.path.startsWith(from.folder) || checkedLoans.has(path)) continue;
-+        // A Repertoire or an Estate may link a Play without borrowing from it. Only the front matter borrows from a Play.
-+        if (from.folder.startsWith('plays/') && !declared.includes(url)) continue;
 +        checkedLoans.add(path);
          const set = consumedLenders.get(doc.address) ?? new Set<string>();
 -        set.add(house);
@@ -99,7 +103,7 @@ index 21d53c6..e58f918 100644
            });
            continue;
          }
-@@ -668,7 +678,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+@@ -668,7 +677,7 @@ export function buildIndex(snapshots: Snapshot[]) {
      if (at === start) diagnostics.push({ code: 'kind-cycle', location: start, field: 'kind', target: kindOf.get(start),
        message: 'The kinds of this file lead back to itself.' });
    }
@@ -109,10 +113,183 @@ index 21d53c6..e58f918 100644
        target: cycle.to, message: `Cycle reaches ${cycle.to} from ${cycle.from}.` });
    }
 diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
-index 31aa44d..a3b8473 100644
+index 31aa44d..851f0c9 100644
 --- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
 +++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
-@@ -976,3 +976,40 @@ test('592/614: Sourcebook allows top-level sections mapping and rejects non-mapp
+@@ -659,40 +659,46 @@ test('#387 T6: external --lender snapshot behavior remains unchanged alongside s
+   assert.ok(!mismatch.diagnostics.some(d => d.code === 'invalid-lender-revision' || d.code === 'missing-lender-revision'));
+ });
+ 
+-test('#387 T7–T9: Company table links (without Uses label) enforce same-repository House loan checks', t => {
++// A Play that declares its loans in the front matter. The body can add a link, which borrows nothing by itself.
++const borrower = (path: string, files: string[], lenders: string, body = '') =>
++  `---\ntitle: Meeting\ntype: play\ndescription: Somebody waits.\nlanguage: en\nowner: ${path}\n${lenders ? `lenders:\n  ${lenders}\n` : ''}`
++  + `${files.length ? `uses:\n  required:\n${files.map(file => `    - "${file}"\n`).join('')}` : ''}---\n\n## Estate\n\nThe voices are on loan.\n\n${body}`;
++
++test('#387 T7–T9, 512: a link in Company borrows nothing, and a declared House loan is checked', t => {
+   const jacob = 'houses/grimm/personas/jacob.md';
+   const hostPlay = play('company-meeting');
+   const base = fixture(t, { [jacob]: '# Jacob\n\n## Projection\n\nInitial.\n' });
+   const lentSha = base.revision;
+   const blobBefore = base.git('rev-parse', `${lentSha}:${jacob}`);
++  const table = `## Company\n\n| Role | Persona |\n|---|---|\n| Scholar | [Jacob](../../${jacob}) |\n`;
++
++  // Only linked, in either form of the file: no loan, and no revision is asked for.
++  for (const text of [`# Meeting\n\n${table}`, borrower(hostPlay, [], '', table)]) {
++    const linked = buildCli(base.repo, writeCommit(base, { [hostPlay]: text }, 'only linked'));
++    assert.equal(linked.status, 0, linked.stderr);
++    assert.deepEqual([linked.index.diagnostics, linked.index.gaps], [[], []]);
++  }
++  // A lender without a loan stays an error, however many links lead there.
++  const idle = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [], `grimm-house: "${lentSha}"`, table) }, 'lender without a loan'));
++  assert.deepEqual(idle.index.diagnostics.map((item: { code: string }) => item.code), ['unused-lender']);
+ 
+-  // T7: table link missing Lender:
+-  const t7Rev = writeCommit(base, {
+-    [hostPlay]: `# Meeting\n\n| Role | Persona |\n|---|---|\n| Scholar | [Jacob](../../${jacob}) |\n`,
+-  }, 'T7 table missing lender');
+-  const t7 = buildCli(base.repo, t7Rev);
++  // T7: declared without a revision
++  const t7 = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [jacob], '', table) }, 'T7 missing lender'));
+   assert.equal(t7.status, 1);
+   assert.equal(t7.index.diagnostics.length, 1);
+   assert.equal(t7.index.diagnostics[0].code, 'missing-lender-revision');
+   assert.equal(t7.index.diagnostics[0].target, jacob);
+ 
+-  // T8: table link with nonexistent SHA
+-  const t8Rev = writeCommit(base, {
+-    [hostPlay]: `# Meeting\n\n## Owner\n\n- Lender: grimm-house at ${'0'.repeat(40)}\n\n| Role | Persona |\n|---|---|\n| Scholar | [Jacob](../../${jacob}) |\n`,
+-  }, 'T8 table nonexistent sha');
+-  const t8 = buildCli(base.repo, t8Rev);
++  // T8: declared with a revision that doesn't exist
++  const t8 = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [jacob], `grimm-house: "${'0'.repeat(40)}"`, table) }, 'T8 nonexistent sha'));
+   assert.equal(t8.status, 1);
+   assert.equal(t8.index.diagnostics.length, 1);
+   assert.equal(t8.index.diagnostics[0].code, 'invalid-lender-revision');
+   assert.match(t8.index.diagnostics[0].message, /not-commit/);
+ 
+-  // T9: table link with valid SHA, then Persona edited -> lender-target-changed in gaps, exit 0
+-  writeCommit(base, {
+-    [hostPlay]: `# Meeting\n\n## Owner\n\n- Lender: grimm-house at ${lentSha}\n\n| Role | Persona |\n|---|---|\n| Scholar | [Jacob](../../${jacob}) |\n`,
+-  }, 'T9 pin valid sha');
+-  const t9Rev = writeCommit(base, {
+-    [jacob]: '# Jacob\n\n## Projection\n\nUpdated.\n',
+-  }, 'T9 edit Jacob');
++  // T9: valid revision, then the Persona is edited -> lender-target-changed in gaps, exit 0
++  writeCommit(base, { [hostPlay]: borrower(hostPlay, [jacob], `grimm-house: "${lentSha}"`, table) }, 'T9 pin valid sha');
++  const t9Rev = writeCommit(base, { [jacob]: '# Jacob\n\n## Projection\n\nUpdated.\n' }, 'T9 edit Jacob');
+   const blobAfter = base.git('rev-parse', `${t9Rev}:${jacob}`);
+   const t9 = buildCli(base.repo, t9Rev);
+   assert.equal(t9.status, 0, t9.stderr);
+@@ -724,83 +730,60 @@ test('#387 T10: commit on an unmerged branch is rejected as not-in-history', t =
+   assert.match(res.index.diagnostics[0].message, /not-in-history/);
+ });
+ 
+-test('#387 T11: reference-style links resolved via definition nodes enforce missing/invalid/changed identically', t => {
++test('#387 T11, 512: a reference-style link borrows nothing either, and changes nothing about a declared loan', t => {
+   const andersen = 'houses/andersen/personas/hans-christian-andersen.md';
+   const hostPlay = play('ref-meeting');
+   const base = fixture(t, { [andersen]: '# Andersen\n\n## Projection\n\nInitial.\n' });
+   const lentSha = base.revision;
+   const blobBefore = base.git('rev-parse', `${lentSha}:${andersen}`);
+-  const refBlock = `\n[Andersen][a]\n\n[a]: ../../${andersen}\n`;
+-
+-  // missing Lender:
+-  const missRev = writeCommit(base, {
+-    [hostPlay]: `# Meeting\n${refBlock}`,
+-  }, 'T11 missing lender');
+-  const miss = buildCli(base.repo, missRev);
+-  assert.equal(miss.status, 1);
+-  assert.equal(miss.index.diagnostics.length, 1);
+-  assert.equal(miss.index.diagnostics[0].code, 'missing-lender-revision');
+-  assert.equal(miss.index.diagnostics[0].target, andersen);
+-
+-  // bad SHA
+-  const badRev = writeCommit(base, {
+-    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: andersen-house at ${'0'.repeat(40)}\n${refBlock}`,
+-  }, 'T11 bad sha');
+-  const bad = buildCli(base.repo, badRev);
+-  assert.equal(bad.status, 1);
+-  assert.equal(bad.index.diagnostics.length, 1);
+-  assert.equal(bad.index.diagnostics[0].code, 'invalid-lender-revision');
+-  assert.match(bad.index.diagnostics[0].message, /not-commit/);
+-
+-  // valid SHA then upstream edit -> lender-target-changed in gaps, exit 0
+-  writeCommit(base, {
+-    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: andersen-house at ${lentSha}\n${refBlock}`,
+-  }, 'T11 valid sha');
+-  const changedRev = writeCommit(base, {
+-    [andersen]: '# Andersen\n\n## Projection\n\nUpdated.\n',
+-  }, 'T11 edit Andersen');
++  const refBlock = `[Andersen][a] is expected.\n\n[a]: ../../${andersen}\n`;
++
++  const linked = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [], '', refBlock) }, 'only linked'));
++  assert.equal(linked.status, 0, linked.stderr);
++  assert.deepEqual([linked.index.diagnostics, linked.index.gaps], [[], []]);
++
++  for (const [lenders, code] of [['', 'missing-lender-revision'], [`andersen-house: "${'0'.repeat(40)}"`, 'invalid-lender-revision']]) {
++    const res = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], lenders, refBlock) }, code));
++    assert.equal(res.status, 1);
++    assert.deepEqual(res.index.diagnostics.map((item: { code: string; target?: string }) => [item.code, item.target]), [[code, andersen]]);
++  }
++
++  writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], `andersen-house: "${lentSha}"`, refBlock) }, 'T11 valid sha');
++  const changedRev = writeCommit(base, { [andersen]: '# Andersen\n\n## Projection\n\nUpdated.\n' }, 'T11 edit Andersen');
+   const blobAfter = base.git('rev-parse', `${changedRev}:${andersen}`);
+   const changed = buildCli(base.repo, changedRev);
+   assert.equal(changed.status, 0, changed.stderr);
+   assert.deepEqual(changed.index.diagnostics, []);
+-  assert.equal(changed.index.gaps.length, 1);
+-  assert.equal(changed.index.gaps[0].code, 'lender-target-changed');
+-  assert.equal(changed.index.gaps[0].target, andersen);
+-  assert.ok(changed.index.gaps[0].message.includes(lentSha));
+-  assert.ok(changed.index.gaps[0].message.includes(blobBefore));
+-  assert.ok(changed.index.gaps[0].message.includes(blobAfter));
++  assert.deepEqual(changed.index.gaps.map((item: { code: string; target?: string }) => [item.code, item.target]), [['lender-target-changed', andersen]]);
++  for (const part of [lentSha, blobBefore, blobAfter]) assert.ok(changed.index.gaps[0].message.includes(part));
+ });
+ 
+-test('#387 X12: deleted borrowed Persona linked via Company table reports missing-target', t => {
++test('#387 X12: a borrowed Persona that was deleted reports missing-target', t => {
+   const andersen = 'houses/andersen/personas/hc.md';
+   const hostPlay = play('deleted-persona');
+   const base = fixture(t, { [andersen]: '# Andersen\n\n## Projection\n\nInitial.\n' });
+   const lentSha = base.revision;
+   base.git('rm', '-q', andersen);
+   base.git('commit', '-qm', 'Remove borrowed persona');
+-  const rev = writeCommit(base, {
+-    [hostPlay]: `# Meeting\n\n## Owner\n\n- Lender: andersen-house at ${lentSha}\n\n| Role | Persona |\n|---|---|\n| Author | [Andersen](../../${andersen}) |\n`,
+-  }, 'X12 borrow deleted persona');
++  const rev = writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], `andersen-house: "${lentSha}"`) }, 'X12 borrow deleted persona');
+   const res = buildCli(base.repo, rev);
+   assert.equal(res.status, 1, `expected exit 1 for deleted persona, got ${res.status}`);
+-  const hit = res.index.diagnostics.find((item: { code: string; field?: string; target?: string }) => item.code === 'missing-target');
++  const hit = res.index.diagnostics.find((item: { code: string; field?: string }) => item.code === 'missing-target' && item.field === 'Lender');
+   assert.ok(hit, `expected missing-target diagnostic, got diagnostics=${JSON.stringify(res.index.diagnostics)} gaps=${JSON.stringify(res.index.gaps)}`);
+-  assert.equal(hit.field, 'Lender');
+   assert.equal(hit.target, andersen);
+ });
+ 
+-test('#387 X15: filenames with uppercase, underscore, or brackets are checked while control chars are skipped', t => {
++test('#387 X15: borrowed files with uppercase, underscore, or brackets are checked, and links to such names borrow nothing', t => {
+   const hostPlay = play('filename-chars');
+   for (const name of ['Jacob.md', 'hans_christian.md', 'h-c-[1].md']) {
+     const target = `houses/andersen/personas/${name}`;
+     const base = fixture(t, { [target]: '# Persona\n' });
+-    const rev = writeCommit(base, {
+-      [hostPlay]: `# Meeting\n\n[P](<../../${target}>)\n`,
+-    }, `X15 link ${name}`);
+-    const res = buildCli(base.repo, rev);
++    const res = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [target], '') }, `X15 borrow ${name}`));
+     assert.equal(res.status, 1, `expected exit 1 for ${name}`);
+     assert.deepEqual(res.index.diagnostics.map((item: { code: string }) => item.code), ['missing-lender-revision']);
+     assert.equal(res.index.diagnostics[0].target, target);
++    const linked = buildCli(base.repo, writeCommit(base, { [hostPlay]: `# Meeting\n\n[P](<../../${target}>)\n` }, `X15 link ${name}`));
++    assert.deepEqual(linked.index.diagnostics, []);
+   }
+   const controlBase = fixture(t, { 'houses/andersen/personas/clean.md': '# Clean\n' });
+   const controlRev = writeCommit(controlBase, {
+@@ -976,3 +959,40 @@ test('592/614: Sourcebook allows top-level sections mapping and rejects non-mapp
      `expected invalid-declaration on sections, got ${JSON.stringify(bad.index.diagnostics)}`,
    );
  });
