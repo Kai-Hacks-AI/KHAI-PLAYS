@@ -1,0 +1,82 @@
+{
+  "schema": "khai-bass-reading@1",
+  "check": "2026-12-27T08:41:28.591Z",
+  "host": "win32 10.0.26300, Node v24.20.0",
+  "reader": "gpt-6.2-astra, effort medium, Codex 0.179.0",
+  "pilotKey": {
+    "T": {
+      "kind": "quality",
+      "which": "reference"
+    },
+    "S": {
+      "kind": "quality",
+      "which": "poor"
+    },
+    "P": {
+      "kind": "scoring",
+      "which": "reference"
+    },
+    "R": {
+      "kind": "scoring",
+      "which": "poor"
+    }
+  },
+  "calibrate": [
+    "S-quality",
+    "P-scoring",
+    "T-quality",
+    "R-scoring"
+  ],
+  "read": [
+    "M-quality",
+    "K-quality",
+    "L-quality",
+    "N-quality",
+    "M-scoring",
+    "K-scoring",
+    "N-scoring",
+    "L-scoring"
+  ],
+  "packets": {
+    "S-quality": "f8d62a160da179d0c264dc8144ceb13d425325e4de8ed4d405a4e6d2ed67dbe8",
+    "P-scoring": "386c85009ef96b568d755588348e49235ba2c774b19b968f48ae18466d361a06",
+    "T-quality": "64818348caf58596c2b0bd2c79474daaceb9d9e0452602edfc72fbe28ee5b667",
+    "R-scoring": "a403181f5a6a54b52f3e6205533155c4b25bffe4003d5ca4c34e95e493865681",
+    "M-quality": "44f7247d2def80b47c3cac431029640c31af42de0bfd277025cd98bae4708b29",
+    "K-quality": "4c72de0d0064aa8d55df629f3259d0083d8a7f18289566ae284e4cb383a929bd",
+    "L-quality": "e0ecc796f3d4a056ec5e8380fcbe7335dac28e1858dd1c73710b2d58ba6fcde1",
+    "N-quality": "e123818ed9c3320153d9f34164566de2830552e3f42443418f17fed59ea7b3d0",
+    "M-scoring": "a9bd6a64dce6f0663f4991be275f92fffdb145ae3d730c58a3c550fe64fe9029",
+    "K-scoring": "a761fc018bc90aabec63d5ff741248a3c1a2288d4adc937d09d496684b773771",
+    "N-scoring": "d19b07045da096eff7b4df4b4bb328784c3858b4e5b018c7ee77615253dfb2b3",
+    "L-scoring": "b54d81b1468b15d501201244b801d5041922a35c37f156be3374bf3ce56cd18b"
+  },
+  "steps": {
+    "calibrate": {
+      "started": "2026-12-27T17:35:12.265Z",
+      "passed": true,
+      "invalid": [],
+      "pairs": [
+        {
+          "kind": "quality",
+          "good": 5,
+          "poor": 2,
+          "holds": true
+        },
+        {
+          "kind": "scoring",
+          "good": 2,
+          "poor": 0,
+          "holds": true
+        }
+      ],
+      "done": "2026-12-27T17:36:23.681Z"
+    },
+    "read": {
+      "started": "2026-12-27T17:39:03.489Z",
+      "passed": true,
+      "invalid": [],
+      "done": "2026-12-27T17:41:27.294Z"
+    }
+  }
+}

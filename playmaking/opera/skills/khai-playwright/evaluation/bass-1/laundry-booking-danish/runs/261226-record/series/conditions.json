@@ -1,0 +1,577 @@
+{
+  "schema": "khai-run-conditions@1",
+  "series": "261226",
+  "claude_code_version": {
+    "before": "2.1.358",
+    "after": "2.1.358"
+  },
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-6",
+    "--effort",
+    "medium",
+    "--tools",
+    "Bash,Read,Write,Edit,Glob,Grep,Skill",
+    "--allowedTools",
+    "Bash,Read,Write,Edit,Glob,Grep,Skill",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "project",
+    "--no-session-persistence",
+    "--output-format",
+    "stream-json",
+    "--verbose"
+  ],
+  "login_kind": "CLAUDE_CODE_OAUTH_TOKEN",
+  "os_version": "win32 10.0.26300 Windows 11 Pro",
+  "node": "v24.20.0",
+  "sha256": {
+    "runner": "bb29aba5aa8a29a948009c58e9771f4669323f17e91a7d69950ac143115705a0",
+    "isolation_check": "a1a759a210a137e63cc7db2f547d07689d014c7a03055f4df3ad996aa2e8a046",
+    "probe": "6591dd1b4d1d6bd600732452c72304aad29287601585ceb9aa6604f0c736a88c",
+    "preflight": "f640d0c6a59fb323eb00160619fa0b2e1d9b90caaca107c9fc61ad5e47ae96b5",
+    "package": "8b76c812d71333c9d8eb506f2f9f71923aba621c8de3476f1a3a98dc1eeed547",
+    "starter": "95ca3ed1304607ce6c7953fee46bfcff42ce43a75c9547eff7d6d30594d86451"
+  },
+  "order": [
+    "script",
+    "skill",
+    "bare",
+    "agents"
+  ],
+  "seed": 427,
+  "runs": [
+    {
+      "arm": "script",
+      "run_id": "261226-01",
+      "models_that_answered": [
+        "claude-opus-5-6"
+      ],
+      "tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Skill",
+        "Write"
+      ],
+      "skills": [
+        "khai-playwright",
+        "deep-research",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "eval-builder",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        },
+        {
+          "name": "cc-plugin-flag-gate",
+          "path": "builtin",
+          "source": "cc-plugin-flag-gate@builtin"
+        },
+        {
+          "name": "cc-plugin-flag",
+          "path": "builtin",
+          "source": "cc-plugin-flag@builtin"
+        },
+        {
+          "name": "cc-plugin-verbs",
+          "path": "builtin",
+          "source": "cc-plugin-verbs@builtin"
+        }
+      ],
+      "mcp_servers": [],
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 43547,
+        "cache_read_input_tokens": 114222,
+        "output_tokens": 15912,
+        "output_tokens_details": {
+          "thinking_tokens": 7576
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 43547,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 664,
+            "cache_read_input_tokens": 47022,
+            "cache_creation_input_tokens": 2791,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2791
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "started_at": "2026-12-27T07:40:02.622Z",
+      "completed_at": "2026-12-27T07:42:42.488Z",
+      "timed_out": false,
+      "files_sha256": {
+        "probe-stderr.txt": "45c4a22aa729dbc2e1761d82ffd981545e4523589ab311edc2e2b301455f2384",
+        "probe.jsonl": "61209a976b4d47f2db2b068dc045a759ca5d862533436be8cbb0c5fc5b2ce226",
+        "session.jsonl": "19c42f73b84d8094ed19b23dd574de9c7b1271d7522c929b41a70c7e2a0fbba1",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timing.json": "ac7e3774d759128dc767012a64d81befd73c0218431ce6caf56b33785b14f8f2",
+        "work/files/brief.md": "ceafe583d9befc57957269033fa50d6e3f57dd226fc25842aa9b997cdef74c69",
+        "work/files/file-contract.md": "922b9b7a4f57bf617449f8afb14688704c931aa65f944e721d51d07656f93c14",
+        "work/files/notes.md": "c390f67e5da8fa7f005c48f35adba8a15f218c7f49fb012c42dbfd94f2d86957",
+        "work/mod-lampen/persona-jonas.md": "e6349ec3e8baa0df1c4ace45ec920f01f92034b6da13507df5fa9a2b1ec09e79",
+        "work/mod-lampen/persona-vibeke.md": "49362c5ec1eb5c84e763f5100616a58fad5690d651cb46ec3075ca34b6bb1dd8",
+        "work/mod-lampen/piece.md": "3c0caa48969cfa6103e77f8bb0d0571fa3b57379060449f39c46dba44e62ab4c",
+        "work/mod-lampen/pitch.md": "7a97a0e00cf0a92d110b97af0deeee0080c22f477905e931abd270ad8e9e6823",
+        "work/mod-lampen/place.md": "c65fcffe7f027d8c4fb7f75d0cf251663cd09725d6139bbbded43b79e819449b",
+        "work/mod-lampen/play.md": "b85969459cf6d44f86887fa02e665e8ff6baa1bc38b826f4408bb74def10a8e4",
+        "work/mod-lampen/plot.md": "062519c2603c5dde2915abca5e3edc4505a858acc7107b4bf82de03adb3aaea3",
+        "work/mod-lampen/sourcebook.md": "b4c2135c7dbbe4038344edf3a2297d86ec2b68d72c273622d2c649ae72a4feaf"
+      },
+      "found_by_program": [],
+      "note_before_reading": "none: no timeout, no failure, nothing found by the program"
+    },
+    {
+      "arm": "skill",
+      "run_id": "261226-02",
+      "models_that_answered": [
+        "claude-opus-5-6"
+      ],
+      "tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Skill",
+        "Write"
+      ],
+      "skills": [
+        "khai-playwright",
+        "deep-research",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "eval-builder",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        },
+        {
+          "name": "cc-plugin-flag-gate",
+          "path": "builtin",
+          "source": "cc-plugin-flag-gate@builtin"
+        },
+        {
+          "name": "cc-plugin-flag",
+          "path": "builtin",
+          "source": "cc-plugin-flag@builtin"
+        },
+        {
+          "name": "cc-plugin-verbs",
+          "path": "builtin",
+          "source": "cc-plugin-verbs@builtin"
+        }
+      ],
+      "mcp_servers": [],
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 35177,
+        "cache_read_input_tokens": 105327,
+        "output_tokens": 16095,
+        "output_tokens_details": {
+          "thinking_tokens": 7919
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 35177,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 656,
+            "cache_read_input_tokens": 41934,
+            "cache_creation_input_tokens": 747,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 747
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "started_at": "2026-12-27T07:42:43.367Z",
+      "completed_at": "2026-12-27T07:45:13.846Z",
+      "timed_out": false,
+      "files_sha256": {
+        "probe-stderr.txt": "529ba96bb3bc7e797afad4445e9555ec760fc6ecc092f2a49f7b394993e16e3b",
+        "probe.jsonl": "e0f3c0d6be94502f2535472520b97c31be89ed545237f007a5e91d0ec4e382b2",
+        "session.jsonl": "15e71a5e6004368846680a16e2ef882b6739850becd6058f56e1102d1170ab18",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timing.json": "4231f555223786814c32565832f833d962046ef88fffd7df644b1361b1072aec",
+        "work/files/brief.md": "ceafe583d9befc57957269033fa50d6e3f57dd226fc25842aa9b997cdef74c69",
+        "work/files/file-contract.md": "922b9b7a4f57bf617449f8afb14688704c931aa65f944e721d51d07656f93c14",
+        "work/files/notes.md": "c390f67e5da8fa7f005c48f35adba8a15f218c7f49fb012c42dbfd94f2d86957",
+        "work/play/persona-jonas.md": "6457be7fe0d02bc22628590be3d2f0057870d78e6ebb3e050d80fb77e9d62e09",
+        "work/play/persona-vibeke.md": "77928cfef9c7bf55b45e6e5fd954d2efcf2a192d71ea374c397378f07e436ae7",
+        "work/play/piece.md": "2bf35ad5d36ed40783e6a6ccbd2dbe60287a73d88246cb2905567553b5b7cb50",
+        "work/play/pitch.md": "6b57989bef70b1e138174c220e290dfb8ba59b500e187b806bb2885da09faeac",
+        "work/play/place.md": "14a807e48bcadded522ee15ac3edbcb3845b2ff3e2c0d254d3c24f5bbd5c9528",
+        "work/play/play.md": "f56fd06aa4bb6db39379207b46c4d5c6389ba66b40d0a866e2d8fec74de40cf1",
+        "work/play/plot.md": "b4f2e5816ae37df941c4652f028347573a62bbd62a2f0b1e6829a712cb41d910",
+        "work/play/sourcebook.md": "beabb56d038b6af0d9751709289599f8d273d79daeb55c384532be10f2b121d8"
+      },
+      "found_by_program": [],
+      "note_before_reading": "none: no timeout, no failure, nothing found by the program"
+    },
+    {
+      "arm": "bare",
+      "run_id": "261226-03",
+      "models_that_answered": [
+        "claude-opus-5-6"
+      ],
+      "tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Skill",
+        "Write"
+      ],
+      "skills": [
+        "deep-research",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "eval-builder",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        },
+        {
+          "name": "cc-plugin-flag-gate",
+          "path": "builtin",
+          "source": "cc-plugin-flag-gate@builtin"
+        },
+        {
+          "name": "cc-plugin-flag",
+          "path": "builtin",
+          "source": "cc-plugin-flag@builtin"
+        },
+        {
+          "name": "cc-plugin-verbs",
+          "path": "builtin",
+          "source": "cc-plugin-verbs@builtin"
+        }
+      ],
+      "mcp_servers": [],
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 20577,
+        "cache_read_input_tokens": 58961,
+        "output_tokens": 15132,
+        "output_tokens_details": {
+          "thinking_tokens": 8204
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 20577,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 580,
+            "cache_read_input_tokens": 27352,
+            "cache_creation_input_tokens": 729,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 729
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "started_at": "2026-12-27T07:45:14.309Z",
+      "completed_at": "2026-12-27T07:47:34.962Z",
+      "timed_out": false,
+      "files_sha256": {
+        "probe-stderr.txt": "9deddae305238f4a3a22484434aaa42671f94a747023b9fa3d6ee52714851f36",
+        "probe.jsonl": "810305379c7e9d1066f723a4fc02a1c67a16e36cda9b721c600530c1dc8a9c83",
+        "session.jsonl": "caa66eb59945a01e935551607ce9836a1d1c55e1caaf373266b102a3b4bed0bf",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timing.json": "dfdefa52609d8f62b2d3993b44d3b0aa5c7cea207c84e8f1ce2efc1198d3806a",
+        "work/files/brief.md": "ceafe583d9befc57957269033fa50d6e3f57dd226fc25842aa9b997cdef74c69",
+        "work/files/file-contract.md": "922b9b7a4f57bf617449f8afb14688704c931aa65f944e721d51d07656f93c14",
+        "work/files/notes.md": "c390f67e5da8fa7f005c48f35adba8a15f218c7f49fb012c42dbfd94f2d86957",
+        "work/play/persona-jonas.md": "8452fe62f62b91a332f2c3cb9c054b78efed38e50d6db6f26ad7d41eff22017b",
+        "work/play/persona-vibeke.md": "e5a9f44cad254346fe252e81bfb9a52d84f0d1a6dc61ae375f2793659be56cfc",
+        "work/play/piece.md": "90aea444a95c6a34d710e804770529b8b9029b0d11ef2d0ec340d3c71b9dd331",
+        "work/play/pitch.md": "1e831a930673f004ab5726da6b76a3d5728780914767a497abecbb18e9ec7e02",
+        "work/play/place.md": "ab3eb227c7cb481c9d6d63be6062a0b34d52e663a0eb39618ed5c40db43a7f44",
+        "work/play/play.md": "47b9a453f20faa7bf2feab4ab468ef0ed8ec59d9f469a0d292a0a5ce2e0d3c31",
+        "work/play/plot.md": "a85c902de22da6110d749c762733f848cee590e0e658223e1b3d5ebaffd0ffff",
+        "work/play/sourcebook.md": "6993c8344a898b0998a39e804031dbb63f472367da193dc963b71f1835b417de"
+      },
+      "found_by_program": [],
+      "note_before_reading": "none: no timeout, no failure, nothing found by the program"
+    },
+    {
+      "arm": "agents",
+      "run_id": "261226-04",
+      "models_that_answered": [
+        "claude-opus-5-6"
+      ],
+      "tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Skill",
+        "Write"
+      ],
+      "skills": [
+        "deep-research",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "eval-builder",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        },
+        {
+          "name": "cc-plugin-flag-gate",
+          "path": "builtin",
+          "source": "cc-plugin-flag-gate@builtin"
+        },
+        {
+          "name": "cc-plugin-flag",
+          "path": "builtin",
+          "source": "cc-plugin-flag@builtin"
+        },
+        {
+          "name": "cc-plugin-verbs",
+          "path": "builtin",
+          "source": "cc-plugin-verbs@builtin"
+        }
+      ],
+      "mcp_servers": [],
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 21868,
+        "cache_read_input_tokens": 73749,
+        "output_tokens": 15291,
+        "output_tokens_details": {
+          "thinking_tokens": 7352
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 21868,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 715,
+            "cache_read_input_tokens": 27846,
+            "cache_creation_input_tokens": 1526,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1526
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "started_at": "2026-12-27T07:47:35.406Z",
+      "completed_at": "2026-12-27T07:49:54.661Z",
+      "timed_out": false,
+      "files_sha256": {
+        "probe-stderr.txt": "27374f4a27d9ae92618e16cdc2dfe621337f6ada5135698503cab2ef476b9f6f",
+        "probe.jsonl": "c345517e0f47498f47538c9dd032f2716bd1ed5eb4b2206b3b7b60d861c748a7",
+        "session.jsonl": "37daaf6c488cda06fbb7e565884467a243de3db719b1ff007332444b4b5c7800",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timing.json": "0d17fb8c5909dec6958bdb5fca65fba026f73f18972e333fada4c42714778569",
+        "work/files/brief.md": "ceafe583d9befc57957269033fa50d6e3f57dd226fc25842aa9b997cdef74c69",
+        "work/files/file-contract.md": "922b9b7a4f57bf617449f8afb14688704c931aa65f944e721d51d07656f93c14",
+        "work/files/notes.md": "c390f67e5da8fa7f005c48f35adba8a15f218c7f49fb012c42dbfd94f2d86957",
+        "work/fra-syv-til-ni/persona-jonas.md": "15f7c086834d89486a377958d01ccbe09cb9689fab92febc61a630c55e568266",
+        "work/fra-syv-til-ni/persona-vibeke.md": "c00909eb13e6348d83b75e18dcc56450900d7db6a67faa8a7a646ac1c0df9df5",
+        "work/fra-syv-til-ni/piece.md": "6a0ae9fbb17eaeb02433664425d7bf8f47582d560ba3d1874930db31e81d1dd2",
+        "work/fra-syv-til-ni/pitch.md": "89f5dab2fb361281593aa250832a275b31f528007f2e5a8084924c17e952c3da",
+        "work/fra-syv-til-ni/place.md": "a37006aa9af76df5b0f60bd6ce83f41ab90ce17734f7b4b4afc4bf7fe8f86abb",
+        "work/fra-syv-til-ni/play.md": "a56c41ce4d7ccc3400ff575b78be1f309c8787cec9e3e89cf0efdbd2cdc16bb2",
+        "work/fra-syv-til-ni/plot.md": "f06ae08e02dafda9e93edd7a12c71502108ffddb303a3ae212d3835887878424",
+        "work/fra-syv-til-ni/sourcebook.md": "73c01a36c32f73508079db4dce01f06b1fdd2441002d899b767e900be02ef413"
+      },
+      "found_by_program": [],
+      "note_before_reading": "none: no timeout, no failure, nothing found by the program"
+    }
+  ]
+}

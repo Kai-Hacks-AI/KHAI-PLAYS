@@ -1,0 +1,55 @@
+{
+  "arm": "agents",
+  "task": "1",
+  "session_id": "eb388b48-c571-4942-b204-f1c628fec4e2",
+  "session_id_source": "agent_log",
+  "runner_session_id": "fb05bee7-dbdb-43cd-a4d8-3efd137aadbc",
+  "harness": "Claude Code 2.1.358",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "started_at": "2026-12-27T07:47:35.406Z",
+  "completed_at": "2026-12-27T07:49:54.661Z",
+  "duration_seconds": 139,
+  "timeout_minutes": 60,
+  "timed_out": false,
+  "signal": null,
+  "exit_code": 0,
+  "failed": false,
+  "probe": {
+    "executed": true,
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "timeout_minutes": 5,
+    "duration_seconds": 2,
+    "log": "probe.jsonl",
+    "stderr": "probe-stderr.txt"
+  },
+  "session_log": "session.jsonl",
+  "stderr_log": "stderr.txt",
+  "staged_inputs": [
+    "files/brief.md",
+    "files/file-contract.md",
+    "files/notes.md"
+  ],
+  "staged_support": [
+    "AGENTS.md"
+  ],
+  "kept_work": [
+    "files/brief.md",
+    "files/file-contract.md",
+    "files/notes.md",
+    "fra-syv-til-ni/persona-jonas.md",
+    "fra-syv-til-ni/persona-vibeke.md",
+    "fra-syv-til-ni/piece.md",
+    "fra-syv-til-ni/pitch.md",
+    "fra-syv-til-ni/place.md",
+    "fra-syv-til-ni/play.md",
+    "fra-syv-til-ni/plot.md",
+    "fra-syv-til-ni/sourcebook.md"
+  ],
+  "excluded_from_work": [
+    "AGENTS.md"
+  ],
+  "token_counts": "UNKNOWN"
+}
