@@ -1,0 +1,63 @@
+# For the Owner: may the tests of the two lenses start, Grimm first?
+
+*Don't show this page to an author of a lens. It speaks of the tests.*
+
+**May the Grimm lens be tested with 21 model sessions, and after it the Andersen lens with 29? Up to 6 more are only for technical failures.** You approved the design and these numbers [on 26 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8101044757). This is the start.
+
+| Your answer | What happens |
+|---|---|
+| **"Yes, both"**, *we recommend this* | Grimm runs first. Its result comes to you, and Andersen follows |
+| **"Grimm only"** | Andersen gets its own question afterwards |
+| **"Not yet"** | Nothing starts |
+
+## What we want to find out
+
+**Does a lens do something in a scene, or does it only sound like something?** An everyday scene is told: two groups were promised the same room. A reader who doesn't know what was used looks for five moves for each lens, and every find needs a quote.
+
+| The session gets | The question |
+|---|---|
+| the lens alone, without a scene | Can somebody play with it? |
+| the scene alone | What does the model do by itself? |
+| the scene and the whole lens | Does the lens show? |
+| the same with another tone | Does it hold without its own tone? |
+| the scene and only the tone | Can the tone do it alone? |
+| Andersen only: each lens on the scene of the other | Can the two be told apart? |
+
+| | Grimm | Andersen | Together |
+|---|---:|---:|---:|
+| Two checks of the reader | 2 | 2 | 4 |
+| Runs | 5 | 7 | 12 |
+| Blind readings | 14 | 20 | 34 |
+| **Planned** | **21** | **29** | **50** |
+| Reserve, only for technical failures | 3 | 3 | 6 |
+
+Claude Opus 5.6 tells, and GPT-6.2 reads, on your two subscriptions.
+
+## What changed since your approval
+
+**The five moves now fit the finished lenses,** as the plan asked before the first check. Four of the ten lines are different:
+
+| Move | It was too narrow, because the finished text says |
+|---|---|
+| Grimm, a step comes back | the second time the situation has changed. It needn't cost more |
+| Grimm, deeds instead of feelings | a feeling may be named, as long as nobody dwells on it |
+| Andersen, large and small | the journey may take a whole evening, and not only two sentences |
+| Andersen, seen from the side | the stool and the new woman stand inside the scene |
+
+## One question with it
+
+**Does your approval of the texts count as the review of the writing by a person?** You asked to keep this review apart from the test. *We recommend yes for Grimm,* because you read all four files before you approved them. For Andersen the same holds if you read the Danish yourself. Otherwise somebody who reads it well fills in the short form. The answers never change the result of the test.
+
+## Where it stops
+
+1. **The reader fails one of its two checks:** that lens isn't tested, and you are asked.
+2. **The lens alone asks for something that is missing,** or a run takes a name, a sentence or a motif from an excluded tale: stop, and you are asked.
+3. **Any fault of the setup.**
+
+**A weak result is never repeated.** The possible results are *Value shown in this test*, *Safe, value not shown*, *Not established* and *Revise*. On the second one you decide.
+
+## What it won't show
+
+**Every condition is played once.** A difference of one move can be chance. For Tongues we now propose to play everything twice. Here that would need at least 32 more sessions, and we don't propose it: the findings will say "in this test", and never "the lens works".
+
+A yes covers no change to a lens, no Casting, no Closing and no Opening.
