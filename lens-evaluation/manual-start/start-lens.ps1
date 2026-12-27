@@ -4,9 +4,9 @@
 # Fill from the merged auth-001.md (Grimm shown; Andersen values in 924):
 $SESSION_ID   = 'patterns-grimm-w1'
 $REPO         = 'C:\src\KHAI-PLAYS'   # operator clone; never enters $WORK
-$PIN_COMMIT   = 'a4aa02dbdb457dc699a61f05b7d6948344345c8e'
+$PIN_COMMIT   = '6560cf8a7124986d3303498bca46a9a20bfe5e94'
 $BRIEF_REL    = 'patterns/grimm/commissions/patterns-grimm/author-brief.md'
-$BRIEF_SHA256 = 'cb66685b67ed2b7ec1274e2df834404e4db88cd23eb96278c0810a72e14396cf'
+$BRIEF_SHA256 = 'fd4ad3cbd823bcc78399858fc1fa5bca15190ee24a2b12261bf4fd96567f1b96'
 $MSG_SHA256   = '9c5d4e990cdc9ab32907411eab69a98baae770b419e2db03d9d078cea6849bad'
 $MSG_COMMIT   = 'a80358e4fef6317a0c5c32e5524c7db2dc167b1b'
 $MSG_FILE     = 'write-grimm.txt'
