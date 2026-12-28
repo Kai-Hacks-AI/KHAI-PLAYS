@@ -1,15 +1,38 @@
-# The commission protocol: a draft, and where it could live (1291)
+# The commission protocol: the adopted text and its way into the repository
 
-[`protocol.md`](protocol.md) collects each item of [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572) as it is decided. An item moves to *Decided for the draft* with the link to the decision, and never before. The whole is in force once the Owner adopts it.
+*1489. [`protocol.md`](protocol.md) is the prose of #572, revision 2 as amended by revision 3, which the Owner [adopted for the pilot](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8154005888) on 28 December 2026. **The patch is held.** Nobody has authorized a pull request yet.*
 
-**We propose `delivery/protocol.md`, with one line in the root `AGENTS.md` that points to it.**
+**It goes to `delivery/protocol.md`.** `delivery/` says how work moves, a change there goes through Rigging with the Owner's approval, and every session reads the root `AGENTS.md` first. `company/` would be the wrong place: the units aren't Positions, and the Company gives nobody rules for work.
 
-| Place | For | Against |
-|---|---|---|
-| **`delivery/protocol.md`** | `delivery/` already says how work moves. A change goes through a Rigging pull request with the Owner's approval, and every session reads `AGENTS.md` first | the folder is technical so far |
-| `company/protocol.md` | it stands near the three Positions | the units aren't Positions of the Company, and `company/` gives nobody rules for work. The template check would also need an exception |
-| the text of #572 | no file is needed | a new session doesn't find it, and anybody can change it without a review |
+## Opening it
 
-**When:** once all items are decided, the Critic has challenged the whole and the Owner has adopted it. Until then it stays here, and the claim line and the delivery line are in use anyway.
+From a fresh `repertoire`, on a branch `rigging/commission-protocol`:
 
-**The name** is open. "Commission protocol" fits as long as it is about commissions only.
+```
+git apply --check --index commission-protocol/protocol-rigging.patch
+git apply --index commission-protocol/protocol-rigging.patch
+```
+
+It depends on nothing, and merges with the held patches for the post and the packing list. It changes no script.
+
+**Title:** `Rigging: the commission protocol gets a page`
+
+**Description:**
+
+> Position: Impresario, the commission protocol raised | the text adopted for the pilot, on one page, with a pointer from the root | for the Owner: approve
+>
+> Until now the protocol stands in two letters of #572, and the second one amends the first. A new session has to find both and join them. This page holds the joined text in prose. Nothing is added and nothing is left out. If the page and the letters disagree, the letters hold.
+>
+> - `delivery/protocol.md` is the protocol.
+> - `AGENTS.md` points those to it who hold a Position or work for a unit, and tells authors and performers that they don't need it.
+> - `delivery/README.md` gets one sentence that tells the two pages apart.
+>
+> `<packing list: node delivery/packing-list.mjs --base origin/repertoire>`
+>
+> Handed over: one page instead of two letters. Written by Preview Panel, after the text of the Impresario, the challenge of the Critic and the grammar of Tech Table.
+>
+> The Impresario
+
+## What we didn't change
+
+The Owner's [fourth decision on the post](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8155400704) came after the adoption: references point backwards only. **The protocol still allows one dated pointer from an old letter to its successor.** The two don't fit together. We left the sentence as it was adopted, because changing it needs a decision.

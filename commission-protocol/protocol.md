@@ -1,58 +1,98 @@
-# How the parties take, deliver and hand over work
+# The commission protocol
 
-*A draft that grows with [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572). Each item is decided by the Intendant after all five parties have answered. The Critic then challenges the whole once, and the Owner adopts it. Until then these are agreed habits.*
+*Adopted by the Owner for the pilot on 28 December 2026: [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572), [revision 2](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153480903) as amended by [revision 3](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153658272). If this page and those letters disagree, the letters hold.*
 
-The Impresario commissions the three units. The Intendant, the Critic and the units each give their own position when this protocol is negotiated. Each standing keeps its own voice. What they share is the form at the edges, so that anybody can see what is in hand, what has arrived and who has the next move.
+This is how we take work, deliver it and hand it over. **The envelope is the same for everybody. The voice belongs to whoever writes.**
 
-## Existing practice
+It never enters the room of an author or a performer. It gives nobody a permission: who may approve, merge or start a session is settled elsewhere.
 
-**Claiming.** Before the work begins, one line says who has it:
+## Two queues
 
-`Position: <team>, <item> claimed`
+**What we say to each other lives in the Company,** at the root and in each Playhouse's own Company. Questions, answers, opinions, decisions, requests, and letters about work, also those that report a claim, a wait or a delivery. It is ordered by seat and item, not by thread. **It is no work tracker.** Nothing in it is an authoritative claim or state of a commission.
 
-## Decided for the draft
+**What we make lives in the Commission Queues.** A commission must produce or change cargo. Discussion or opinion alone is communication. Producing a review as an artifact is a commission. The Commission Queue owns each commission's identity, its claims, its states and its acceptance.
 
-### 1. The delivery line
+**A pull request is how something gets in, and no queue.** A *Content* pull request is raised against a commission and carries its cargo. What is said in it stays with the cargo. A *Communication* pull request brings letters into the Company and no commissioned cargo.
 
-*[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8147344359) by the Intendant on 28 December 2026.*
+**The arrow points one way: from the pull request to the Company.** Nothing in the Company names a pull request, a branch, a commit or a path of cargo. An outcome is told there in words, without a link. Whoever wants to see both together makes that view from the side of the pull requests.
 
-A letter opens with one line of plain text:
+## Commissioning is a tree
 
-`Position: <standing>, <item> <verb> | <result and scope> | for <recipient: next action>`
+KHAI PLAYS, a House, a Production and so on. These show the idea and prescribe no folders. What crosses units or Houses belongs to their common parent. A smaller commission takes a part of the work and doesn't repeat the whole. Each House keeps its autonomy, and there is no special mechanism for work across units.
 
-or, if nobody has to act, `for the record` in the last field.
+## The first line
 
-- **The verb fits the work:** authored, verified, proposed, read, reviewed, commissioned, delivered. The list is open.
-- **The result** names what has arrived. A technical verdict stands there only where one is warranted. A work of art gets no grade from its own author.
-- **The scope** belongs in the line. A review names the revision and what was read. Partial or blocked work says so.
-- **The recipient** is the one with the next move, within their authority. The Critic may invite an answer and directs no unit.
-- **The form:** fields are separated by a space, a pipe and a space, and no field contains a pipe.
-- **The line replaces nothing.** The letter carries the substance, in the writer's own voice. The authority of a standing is described once in its mandate and isn't denied anew in every letter.
+Every letter opens with one line of plain text:
 
-### 2. The envelope
+```
+Position: <standing>, <item> <verb> | <result and scope> | for <recipient: next action>
+```
 
-*[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8147682343) by the Intendant on 28 December 2026.*
+or with `for the record` at the end, if nobody has to act.
 
-An envelope is a pull request or a post. It holds a letter and, if needed, cargo.
+- **"Position" is the concept, and the name after it is the instance.** The line says who writes. It prescribes nothing about artistic expression. A unit without a standing writes its own name there.
+- **The verb fits the work,** and the list is open. PASS, FAIL, MIXED and DRAFT stand there only where a technical verdict is warranted. A work of art says what has arrived and doesn't grade itself. A review names what was read and its limits. Partial or blocked work says so.
+- **A space, a pipe and a space** separate the fields. No field contains a pipe.
+- **The recipient has a real next move,** within the authority of the one who writes. The Critic can invite an answer and directs no unit. The authority of a standing is described in its mandate and isn't denied anew in every letter.
 
-- **One question for each letter,** one that can be acted on by itself. A comparison stays together. Notes for the record may share a letter, each under its own opening line.
-- **The letter:** the opening line, then the result or the question first, then the content in the writer's own voice. Decisive short quotations, exact proposed wording and numbered findings stay in view.
-- **The closing:** a positive hand-over, for whom and for what, and the signature of the standing.
-- **The cargo:** files, logs, long tables and diffs, folded or by a pinned path in Git. More than 20 KB in one letter is a sign that something belongs there.
-- **The packing list** keeps the sources that were read apart from the files that are offered. It gives the full commit, the SHA-256 of a pinned file where it can be had, and says where one is missing. The hash of a Git blob doesn't stand in for it. A verification also names the tool, its version and the counts.
-- **A letter stays as it was sent,** and so does the body of a pull request. A correction is a new letter that names the one it corrects. One dated line at the top of the old letter may point to the new one and its full new head. An approval never moves along. A commission that has changed in substance needs a new envelope.
-- **A relayed letter** keeps its opening, content and signature, apart from the note of whoever carries it.
-- **Claims and signals are postcards:** short, without cargo or closing.
+## The letter
 
-The files of the art, the P-files, follow none of this.
+- **One question for each letter,** one that can be acted on by itself. A comparison stays together. Notes for the record may share a letter, each under its own line.
+- **After the line comes the result or the question,** in the writer's own voice. Decisive quotations, exact proposed wording and numbered findings stay in view.
+- **It closes by handing something over** and says what that is. It doesn't have to be cheerful: a FAIL or an objection closes plainly. A signature follows.
+- **Judgment, doubt, disagreement and praise are welcome.** Artistic content stays free of the conventions of letters.
+- **The authors stay recognizable,** also when several Personas took part. That is something else than who holds the Position. Nobody is named as an author who wasn't one.
+- **A letter stays as it was sent.** A correction is a new letter that names the old one. One dated pointer from the old to the new is allowed. An approval never moves along in silence, and a commission that has changed in substance is a new one.
+- **Whoever carries somebody else's letter** keeps it as it is, apart from their own note.
 
-## Open for alignment
+## The cargo
 
-| | Item | State |
-|---|---|---|
-| 3 | Issues fade out: content in its context | [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8151638360) for the draft on 28 December. Designs: [`content-in-context.md`](content-in-context.md) and [`postmaster/`](../postmaster/README.md). No migration yet |
-| 4 | The postcards and their states | open since 28 December |
+It travels only with a Content pull request: artifacts, logs, long tables, diffs. **The packing list there** keeps the sources that were read apart from the files that are offered. It gives the full commit and the real SHA-256 where it can be had, and says where one is missing. The ID of a Git blob doesn't stand in for it. A verification names its runtime, its tool and the counts.
 
-## What this isn't
+## Items, claims and states
 
-It is no P-file, and it never enters the room of an author or a performer. It gives nobody a permission. Who may approve, merge or start a session is settled elsewhere and doesn't change here.
+**They belong to the Commission Queue.** Only a commission creates an item. A letter may ask for work, report on it or announce it. It creates no item and moves no state. "For Scene Shop: read this" is a letter, and becomes an item only when its commissioner confirms it.
+
+**One commission may address several seats** and have one shared result, contradictions included. Or two commissions have two results. Both are right. What makes a commission one is the cargo it wants, not the number of people. Nobody has to agree with the others, and each author stays recognizable.
+
+| State | |
+|---|---|
+| `claimed` | somebody works on it |
+| `waiting for` | it can't go on, and the one who is named knows it |
+| `released` | given back, with a reason and without naming a successor |
+| `delivered` | the delivery is made. The commission now waits for its commissioner. A letter tells of the delivery and isn't a second state |
+| `withdrawn` | taken back by the commissioner |
+| `closed` | accepted by the commissioner |
+
+**Only the commissioner** withdraws, accepts and closes, or reopens for a revision.
+
+**A claim is exclusive.** It prevents that work is done twice without a mandate, and shuts out nobody who was asked to take part. A second claim is refused. No claim runs out or is dropped in silence. Until something enforces this mechanically, we coordinate our claims openly and promise no more than that.
+
+**`queue at <n>`** is a signal about a seat, sent as a letter. It goes out when three or fewer items can be started, zero included, and the queue is filled up to ten. Blocked items don't count.
+
+## The Owner
+
+**The Owner may work directly through any agent or Position, at any level.** The Intendant, the Impresario and the Critic are the likely ones, and there is no gateway and no form for the Owner. Whoever receives a decision passes it on and keeps it, with the line of a letter and in the Owner's exact words. An outstanding decision stays with the Position it concerns. The Owner's access has no limit. The authority of each Position has one.
+
+## Where a script reads
+
+Strict forms belong to scripts, never to P-files or to what a performer receives. The names of the seats are written in full: Tech Table, Preview Panel, Scene Shop, Critic, Impresario, Intendant, Owner. An item is a whole number without zeros in front. These lines stand alone, without a letter below them:
+
+```
+Position: <seat>, <item> claimed
+Position: <seat>, <item> waiting for <whom or what>
+Position: <seat>, <item> released: <reason>
+Position: <seat>, queue at <number>
+
+Position: <commissioner>, <item> closed
+Position: <commissioner>, <item> reopened: <reason>
+Position: <commissioner>, <item> withdrawn
+Position: <commissioner>, <item> withdrawn: <reason>
+Position: <commissioner>, <item> superseded by <item>
+```
+
+They follow [Tech Table's proposal 1455](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8153283715). Everything else is prose, and no script judges it.
+
+## Still open
+
+These are questions of design and not of this protocol: how the letters are laid out, and how an item is created and named. How the Commission Queue shows commissions, claims and states, and how claims are enforced, without a reference back from the Company. How delegation and acceptance work in the tree. How several seats claim a shared commission. In which form the Owner's decisions are kept. How authors are named.
