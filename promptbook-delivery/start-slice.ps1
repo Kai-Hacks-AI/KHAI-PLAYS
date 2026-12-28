@@ -27,7 +27,7 @@ $SOURCE_DIR  = Join-Path $ROOM 'source'
 $PROG_DIR    = Join-Path $ROOM 'programs'
 $CLAUDE_BIN  = Join-Path $ROOM 'programs\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
 $PROGRAM     = Join-Path $ROOM 'source\promptbook-delivery\run-slice.mjs'
-$PROGRAM_SHA = '83efe62b071982e23bb9bdf63b712f90779404263d8df07b2ed27c966e8f6f21'
+$PROGRAM_SHA = '70ff63a5ec688ed39c83d7019298adaa3241c47106a59c9d399f52f6987e3129'
 
 $userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\') + '\'
 $roomFull = [IO.Path]::GetFullPath($ROOM).TrimEnd('\') + '\'

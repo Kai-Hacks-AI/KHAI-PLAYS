@@ -7,7 +7,7 @@ language: en
 
 ## Human
 
-The Owner commissions this evaluation, decides on every session and judges what it means. A person reads the first scenes before a model does.
+The Owner commissions this evaluation, decides on every session and judges what it means. A person reads the first completed comparison before the Owner decides whether any further comparison is commissioned.
 
 ## Agent
 

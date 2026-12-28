@@ -26,7 +26,7 @@ It is played twice. Everything is the same except one file for Jules: once Germa
 
 ## Who reads
 
-One person who reads German well, about fifteen minutes. **That can be you.** The page shows the two scenes as P and Q, in an order drawn by lot, and [asks](../promptbook-delivery/reader-page.txt) about tension, voice, agency and what you would go on watching, always with a quote. Which is which comes only after the answer.
+One person who reads German well, about fifteen minutes. **That can be you.** The page shows the two scenes as P and Q, in an order drawn by lot, and [asks](../promptbook-delivery/reader-page.txt) about tension, voice, agency and what you would go on watching, always with a quote. Which is which comes only after the answer. Whoever wants to say more can fill in [the review page](../artistic-profile/form.md) for each scene.
 
 **If there is no difference, that says nothing against the artistic value of the files.** It is one pair of scenes. A difference may be chance too.
 
@@ -55,9 +55,9 @@ Tongues, a repeat, a reading by a model, a change to the Pattern files, a Castin
 
 | File | SHA-256 |
 |---|---|
-| `promptbook-delivery/slice-1/SHA256SUMS` | `06ec1403d0367139bb9040cd6fd01e5d7b321d789c91458fb71cff8bc6781962` |
-| `promptbook-delivery/run-slice.mjs` | `83efe62b071982e23bb9bdf63b712f90779404263d8df07b2ed27c966e8f6f21` |
-| `promptbook-delivery/start-slice.ps1` | `81bf00c48335e847f08d1ea516254e15c4e8d056ea94666678962a22f0ea4160` |
+| `promptbook-delivery/slice-1/SHA256SUMS` | `fddf6241cbe26f89fc7557afacec2bd7e2ef2ecbc3b6f9c372e61c36e6e671da` |
+| `promptbook-delivery/run-slice.mjs` | `70ff63a5ec688ed39c83d7019298adaa3241c47106a59c9d399f52f6987e3129` |
+| `promptbook-delivery/start-slice.ps1` | `f273e0f98908969fccd47cba1927a7e390510a33d9538ca57097515733a4fed3` |
 
 Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-11`. Take the commit that the pull request or comment names.
 

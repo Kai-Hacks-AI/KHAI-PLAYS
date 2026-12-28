@@ -14,7 +14,7 @@ import { homedir, release } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FROZEN = '06ec1403d0367139bb9040cd6fd01e5d7b321d789c91458fb71cff8bc6781962'; // the hash of slice-1/SHA256SUMS
+const FROZEN = 'fddf6241cbe26f89fc7557afacec2bd7e2ef2ecbc3b6f9c372e61c36e6e671da'; // the hash of slice-1/SHA256SUMS
 const MODEL = 'claude-opus-5-6';
 const VERSION = '2.1.358';
 const TOKEN = 'CLAUDE_CODE_OAUTH_TOKEN';

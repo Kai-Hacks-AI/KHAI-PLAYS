@@ -7,7 +7,7 @@ language: en
 
 ## Human
 
-The Owner commissions this evaluation, decides on every session and judges what it means. A person reads the first scenes before a model does.
+The Owner commissions this evaluation, decides on every session and judges what it means. A person reads the first completed comparison before the Owner decides whether any further comparison is commissioned.
 
 ## Agent
 
@@ -27,7 +27,7 @@ The reader gets the transcripts, their own instructions and the list of guarded 
 
 ## System
 
-**Words are fixed only where a measurement needs exactly these words:** something that is read, something that is heard once, or an exact repeat. Each has an entry in `fixed.json` with who gives it to whom, when, and why. Everything else is in the performers' own words.
+**No participant's speech is fixed in the first eight sessions.** An authored inscription or an event may have exact words where the scene needs them. These are conditions, and nobody has to say them. In a controlled test that the Owner authorizes later, a fixed spoken line has to be justified before the test. Each fixed wording has an entry in `fixed.json` with who gives it to whom, when, and why. Everything else is in the performers' own words.
 
 A fixed line counts as what was given, never as something a Persona achieved. If an occasion doesn't arise, the reader notes *not shown*, and that isn't a failure.
 

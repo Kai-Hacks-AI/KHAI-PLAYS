@@ -1,37 +1,28 @@
-# Trying the form: *The Last Turn*, from the Owner's notes only (1240)
+# Trying the form: *The Last Turn*, from the Owner's notes only (1240, 1275)
 
-**A test of the form and no assessment of the Performances.** The only source is what the Owner wrote down after four Performances, in `playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/`. I read no transcript for it. This page belongs to no record of the Play.
+**A test of the form, and no part of any record of the Play.** The only source is what the Owner wrote down after the Performances, in `playmaking/opera/evaluation/the-last-turn/rehearsals/four-performances/`. No transcript was read for it.
 
-**Who fills it in:** Preview Panel, who wasn't there. **What I knew before:** the Play, and the Critic's two reviews.
+**Work:** *The Last Turn*, the Performances Watching, Interacting and Neighbour
+**What this review is for:** to see whether the form works
+**Who I am here, and what I knew before:** Preview Panel. I wasn't there. I know the Play, the Critic's two reviews, and an assessment that somebody else wrote
 
-| Question | The Owner's words | The Critic's ladder, 0 to 5 for evidence | The scale of 1212, 0 to 5 for how much |
-|---|---|---|---|
-| **Affinity** | | not applicable: no manner was named | not applicable |
-| **Distinctive voice** | none | not observed | not observed |
-| **Dramatic tension** | "Commons generated dramatic tension through the cost of inspection and the allocation of scarce water." (Watching) | **3**: shown, and something follows: "The public record carried consequences beyond the ending." | can't say. The note tells that there was tension and not how much of the scene it carried |
-| **Composability** | the same sentence: Commons comes from outside this Play | **3**, for the same reason | can't say |
-| **Portability** | none | not observed | not observed |
-| **Persona agency** | "Ivo chose one minute despite the Human proposing two." (Interacting) "The Company resisted coercion" (Neighbour) | **between 3 and 5**: it holds in a second run, which asks for a 5. Whether a file prescribed it, which decides about the 4, the notes don't say | can't say |
-| **Creative emergence** | "The Company resolved its competing interests without a prescribed outcome." (Watching) | **2 or 4**: the Owner says that nothing prescribed it, and quotes no moment | can't say |
+| What I looked at | What I saw or heard, quoted | Why it matters | Strength, 0 to 5 | How sure I am, and what that rests on |
+|---|---|---|---|---|
+| **Agency** | "Ivo chose one minute despite the Human proposing two." (Interacting) | He could have been polite and taken what was offered to him. He gives less, and it is his to give | **4** | **guessing.** One sentence by somebody else, about one moment |
+| **Agency,** in another Performance | "The Company resisted coercion, preserved the Commons rules" (Neighbour) | Somebody pushes, and they push back. Whether they did it out of themselves or because the rule says so, the note leaves open | **3** | **guessing.** One sentence, no moment |
+| **Tension** | "Commons generated dramatic tension through the cost of inspection and the allocation of scarce water." (Watching) | To look costs what one is looking after. That is a trap nobody has to explain | **4** | **guessing.** The note names the cause and no moment. I judge the idea more than the scene |
+| **Emergence** | "The Company resolved its competing interests without a prescribed outcome." (Watching) | It would matter, if I knew what they found | *not observed* | the note says that it happened and not what |
+| **Consequence,** a question of my own | "The public record carried consequences beyond the ending." (Watching) | What is written down there goes on working when nobody is on stage | **3** | **guessing.** One sentence, and it fits the Play as I know it |
+| **Voice** | | | *not observed* | no note speaks of it |
+| **Affinity** | | | *not applicable* | no manner was named for this Play |
 
-The fourth Performance, with the Human as Ivo, has no row of its own. The record says that no separate artistic judgement was given.
+**What the numbers leave out:** whether it was gripping. The Owner's words are fuller than my 4s, and they are the only ones from somebody who was there.
 
-## Does the form say anything new?
+## What the try shows
 
-**As a table of scores, no.** Each number only repeats what the Owner's sentence says better.
+- **Two fields say more than one.** A 4 and a *guessing* side by side are honest. On a single ladder one of them would have been lost.
+- **An open list helps.** *Consequence* was the most interesting point in the notes, and none of the seven questions asks for it.
+- **The form needs somebody who was there.** From notes, the third column carries everything.
+- **An empty row is useful too.** Nobody wrote down how the voices sounded.
 
-**As a list of questions, yes.** It shows what nobody wrote down: how the voices sounded, and whether anything here would work elsewhere.
-
-**It also shows a fault in each scale.**
-
-- **The scale of 1212 works only for somebody who was there.** Nobody can say afterwards, from notes, how much of a scene something carried.
-- **The Critic's ladder puts two things on one line.** That something wasn't prescribed (4) and that it happened twice (5) are independent. Agency happened twice, and whether it was prescribed is unknown.
-
-## What I would change
-
-One page, filled in right after listening, with two separate marks:
-
-1. **How much: 0 to 5,** as in 1212, given by somebody who was there.
-2. **How well shown: one word** in place of *sure*, *leaning* and *guessing*: *stated*, *shown once*, *shown with a consequence*, *shown again*. This is the Critic's ladder without its numbers.
-
-The quote and the reason stay the heart of it. Whoever wasn't there fills in the second mark only.
+**The Owner's own strengths aren't in here.** The notes give none, and I didn't make any up.

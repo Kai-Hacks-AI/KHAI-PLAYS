@@ -21,7 +21,7 @@ d4fc8775c9f2150fb866b6c669b2dcf26f4e57c2ba6e62f0a441732a87e61c0d  promptbook-del
 57405b9bbf823d731b7af2eebaac698521eb8131f32b0fea252255e97e94126c  promptbook-delivery/slice-1/k3/opening.txt
 fd9518a7d733e5ec6d08bdec7f5c9840fb4aadccb4581b1936c6feb2a7828764  promptbook-delivery/slice-1/k3/performer-a/persona/kim.md
 9bdf178015833008aae1c646f05d1797b0e0e9be6b01f55025445cd88aacb409  promptbook-delivery/slice-1/k3/performer-a/promptbook.md
-37b0b5501eceb5aef5e919dad5d6dd7b1f5eb5f80431f32e48d47eb3dc35a4d7  promptbook-delivery/slice-1/k3/performer-b/persona/robin.md
+c999abb50e86fbfe938bc973775205b5ce3d441ff82fdf984edb2f23e25dc8a5  promptbook-delivery/slice-1/k3/performer-b/persona/robin.md
 0b400a244d5b3c7872194c6cfd1561b23a41d4c70b9c735488bc384cd3869d10  promptbook-delivery/slice-1/k3/performer-b/promptbook.md
 5c157974783ff22ffc7a55ac12469fc513ad959ae65c34aa81ab215239b785eb  promptbook-delivery/slice-1/k3/run.json
 57405b9bbf823d731b7af2eebaac698521eb8131f32b0fea252255e97e94126c  promptbook-delivery/slice-1/k4/opening.txt
@@ -29,8 +29,8 @@ fbefec74b258b7c7125a26bef144ee9be1b597c08f8a9ac7c7521475b0435e68  promptbook-del
 1cd6a566d2ca8bf7e00fb5ac9ad33b507d55c2ecb20ca8bcfd7089ab7efd8010  promptbook-delivery/slice-1/k4/performer-a/patterns/tongues/position/tongue.md
 a95284c4a2e4dc9683d9bed5bccb558e3b087f3ea509557c682c0db2d0f19217  promptbook-delivery/slice-1/k4/performer-a/persona/kim.md
 9bdf178015833008aae1c646f05d1797b0e0e9be6b01f55025445cd88aacb409  promptbook-delivery/slice-1/k4/performer-a/promptbook.md
-37b0b5501eceb5aef5e919dad5d6dd7b1f5eb5f80431f32e48d47eb3dc35a4d7  promptbook-delivery/slice-1/k4/performer-b/persona/robin.md
+c999abb50e86fbfe938bc973775205b5ce3d441ff82fdf984edb2f23e25dc8a5  promptbook-delivery/slice-1/k4/performer-b/persona/robin.md
 0b400a244d5b3c7872194c6cfd1561b23a41d4c70b9c735488bc384cd3869d10  promptbook-delivery/slice-1/k4/performer-b/promptbook.md
 5c157974783ff22ffc7a55ac12469fc513ad959ae65c34aa81ab215239b785eb  promptbook-delivery/slice-1/k4/run.json
-dc7533e66f0b7edbfdf0fd3a3831f75dc5260dd6623e10515448c4ddb6427b6c  promptbook-delivery/slice-1/slice.json
+54359677db9a6e00edf6921b473023ddaae9028bbaa2d1dcec8ea59a1d23bcb0  promptbook-delivery/slice-1/slice.json
 a0813a0c36a5633851f9da7508cc74fc75d0e108257ab4fc419de9060b68f61f  tongues-evaluation-2/scene-driver-2.mjs
