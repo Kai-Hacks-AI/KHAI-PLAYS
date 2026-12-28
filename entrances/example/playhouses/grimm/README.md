@@ -1,27 +1,23 @@
 # Grimm
 
-**Treten Sie ein.** Hier nimmt ein Schauspielhaus Gestalt an. Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? [Schreiben Sie dem Owner hier](LINK-TO-THE-CONVERSATION) – gern in Ihrer eigenen Sprache.
-
-**Kom indenfor.** Her er et teater ved at finde sin form. Hvad lægger du mærke til, og hvad savner du? [Skriv til ejeren af KHAI PLAYS her](LINK-TO-THE-CONVERSATION), på det sprog, du helst vil bruge.
-
-**Come in.** This is a Playhouse in the making. What do you hear in these voices, and what is missing? [Speak with the Owner here](LINK-TO-THE-CONVERSATION) in the language that comes naturally to you.
+**Treten Sie ein.** Hier nimmt ein Schauspielhaus Gestalt an. Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? [Schreiben Sie hier dem Inhaber von KHAI PLAYS](LINK-TO-THE-CONVERSATION) – gern in Ihrer eigenen Sprache.
 
 ---
 
 | | |
 |---|---|
-| [The house itself](playhouse.md) | start here |
-| [Its Company](company) | the standings of this house |
+| [Das Haus selbst](playhouse.md) | hier beginnen |
+| [Seine Gesellschaft](company) | die Positionen dieses Hauses |
 
-## The works
+## Die Werke
 
 <!-- BEGIN WORK INDEX -->
-| Register | Work | Where it stands | Commission |
+| Verzeichnis | Werk | Stand | Auftrag |
 |---|---|---|---|
-| `KHM-1843-182` | *Die Erbsenprobe*, from the edition of 1843 | in preparation | [503](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/503) |
-| `meeting-1845` | *The Meeting*, shared with [Andersen](../andersen) | planned | [505](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505) |
+| `KHM-1843-182` | *Die Erbsenprobe*, nach der Ausgabe von 1843 | in Vorbereitung | [503](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/503) |
+| `meeting-1845` | *The Meeting*, gemeinsam mit [Andersen](../andersen) | geplant | [505](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505) |
 <!-- END WORK INDEX -->
 
-KHM is the numbering of the *Kinder- und Hausmärchen* by the Brothers Grimm. The year names the edition, because one number did not always hold the same tale. A work without a number there gets one of our own, which then stays.
+KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Die Jahreszahl nennt die Ausgabe, denn unter einer Nummer stand nicht immer dasselbe Märchen. Ein Werk ohne eine solche Nummer bekommt eine von uns und behält sie.
 
-*You need a free GitHub account to write. Everybody can read what you write. The texts of this house are written with the help of an AI.*
+*Zum Schreiben brauchen Sie ein kostenloses GitHub-Konto. Was Sie schreiben, können alle lesen. Die Texte dieses Hauses entstehen mit Hilfe einer KI.*

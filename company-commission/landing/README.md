@@ -41,6 +41,15 @@
 
 The values hold whatever else lands. If something lands between 1 and 4, the Rehearsal needs a Sync before 4.
 
+## The invitation
+
+**The overview gets one line in English at its end,** as soon as Discussions are switched on and there is a conversation for the Company:
+
+> [Write to the Owner of KHAI PLAYS here](LINK-TO-THE-CONVERSATION), in any language you like.
+
+- **If the conversation exists before pull request 2,** the line goes in there, with the real link. Then the blob of `company/README.md` is a new one, and the letter names it.
+- **If not, the page lands without it,** with the blob above. A link that leads nowhere is worse than none. The line comes with the first Casting after that, together with the longer overview.
+
 ## The commands
 
 In PowerShell 7. `$Src` is the usual clone, `$Ours` and `$Work` are new folders.

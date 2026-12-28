@@ -2,9 +2,9 @@
 
 *Approved by the Owner on 28 December 2026: the conventions, the root pointer and a work index in the README of each house. Discussions are approved in principle, and the Owner switches them on. No file here is cast.*
 
-**Each Playhouse and each Play gets one conversation in GitHub Discussions, as soon as there is something to read.** The README of a house or a Play then invites people into exactly that conversation, in their own language.
+**Each Playhouse and each Play gets one conversation in GitHub Discussions, as soon as there is something to read.** The README of a house or a Play then invites people into exactly that conversation, in the language of the house.
 
-**What it looks like:** Grimm ([README](example/playhouses/grimm/README.md), [AGENTS.md](example/playhouses/grimm/AGENTS.md)) and Andersen ([README](example/playhouses/andersen/README.md), [AGENTS.md](example/playhouses/andersen/AGENTS.md)). The invitation is Scene Shop's (1555), word for word.
+**What it looks like:** Grimm ([README](example/playhouses/grimm/README.md), [AGENTS.md](example/playhouses/grimm/AGENTS.md)) and Andersen ([README](example/playhouses/andersen/README.md), [AGENTS.md](example/playhouses/andersen/AGENTS.md)). The invitation is Scene Shop's (1555), with the words that the Owner chose for it on [28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161960676).
 
 ## Where people write to you
 
@@ -34,7 +34,15 @@ GitHub shows only the README of the folder one is in, and not that of the folder
 
 **One exception: `company/README.md`.** It is the overview with the casting, and a script checks it. It gets no invitation of its own. The door is the README of the house.
 
-**In which languages:** the language of the house or the Play first, then the other two of German, Danish and English. Everybody may answer in any language.
+**In which language: each place speaks its own, and only that** ([the Owner, 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8162111494)). The Grimm pages are German, the Andersen pages Danish, and the root is English. That goes for the whole front page, with its table of works and its small print. Visitors may write in any language, and the invitation of each house says so.
+
+| Place | The invitation, linked to its own conversation |
+|---|---|
+| Grimm | *Schreiben Sie hier dem Inhaber von KHAI PLAYS* |
+| Andersen | *Skriv til ejeren af KHAI PLAYS her* |
+| the root | *Write to the Owner of KHAI PLAYS here* |
+
+**AGENTS.md stays English everywhere.** No visitor is meant to read it.
 
 **AGENTS.md, for agents:** only where something holds that doesn't hold one folder higher. Most folders need none.
 
@@ -93,7 +101,7 @@ Each is a PR of its own, for review. The first two are built on `f068512`. The t
 
 **In the first Opening of each house, together with the Place.** The files above are ready for that. Two things are filled in then:
 
-- **the link to the conversation.** It exists once the Owner has switched Discussions on and opened one for the house. If that comes later, the README goes out without the three invitations and gets them through Rigging
+- **the link to the conversation.** It exists once the Owner has switched Discussions on and opened one for the house. If that comes later, the README goes out without its first paragraph and gets it through Rigging
 - **the row of each work,** if anything has moved
 
 **The work index** uses the numbers that Tech Table proposed (1558): the established register of the author first, a number of our own only where there is none. The page is for visitors, so it says in words where a work stands, and leaves branches, hashes and open decisions to the commission it links to. **Whoever raises the PR that changes a work's state changes its row.** A script can take that over once there are more than a handful.

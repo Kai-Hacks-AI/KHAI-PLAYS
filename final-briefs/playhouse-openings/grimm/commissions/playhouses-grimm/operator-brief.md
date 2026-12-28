@@ -64,10 +64,10 @@ Hier hat eine Gesellschaft ihren Platz, die Worte und Geschichten von anderen em
 - [<name of the Position>](teller.md): unbesetzt
 - [<name of the Director's standing>](director.md): unbesetzt
 
-Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? [Schreiben Sie dem Owner hier](LINK-TO-THE-CONVERSATION) – gern in Ihrer eigenen Sprache.
+Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? [Schreiben Sie hier dem Inhaber von KHAI PLAYS](LINK-TO-THE-CONVERSATION) – gern in Ihrer eigenen Sprache.
 `````
 
-- **The first paragraph is accepted** and stays word for word.
+- **The first paragraph and the [invitation](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161960676) are accepted** and stay word for word.
 - **The invitation is the one from the front page of the house.** Leave the line out until there is a conversation to link to.
 - **The heading is ours** and only a label.
 - Leave out the line of a Position that wasn't accepted. If the author gave it another name, that name stands here.
