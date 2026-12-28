@@ -1,0 +1,18 @@
+{
+  "schema": "khai-lens-steps@1",
+  "lens": "grimm",
+  "check": "2026-12-27T22:37:53.069Z",
+  "host": "win32 10.0.26300, Node v24.20.0",
+  "order": [
+    "run-2",
+    "run-3",
+    "run-4",
+    "run-1"
+  ],
+  "steps": {
+    "reader-1": {
+      "started": "2026-12-28T07:37:32.010Z",
+      "done": "2026-12-28T07:38:22.642Z"
+    }
+  }
+}

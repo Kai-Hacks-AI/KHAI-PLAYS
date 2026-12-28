@@ -73,7 +73,7 @@ sources:
 - section: die-erbsenprobe
   id: url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg
   language: de
-  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 433–435'
+  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 441–443'
 - section: prindsessen-paa-ærten
   id: url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16
   language: da
@@ -142,6 +142,8 @@ encodings:
 Was kann ein neues Stück von den gedruckten Märchen der Brüder Grimm lernen, wenn es keines von ihnen nacherzählt? Mit dieser Frage hat die Arbeit angefangen. Schnell lag die nächste daneben: Was bleibt übrig, wenn jemand den Ton austauscht oder in einer anderen Sprache spielt?
 
 Gesucht war also etwas, das im Tun des Erzählens sitzt. Zu entscheiden war, welche der belegten Erzählweisen wir anbieten, wo jede von ihnen ihren Platz bekommt und wie frei ein Stück mit ihnen umgehen darf. Die Entscheidungen gelten für dieses Pattern. Über die Märchen im Ganzen oder über die Brüder als Personen entscheiden sie nichts.
+
+Vor der Öffnung wurde eine Probe begonnen. Sie endete schon bei der Prüfung des Lesers, ehe eine Szene entstand, und sagt nichts für oder gegen dieses Pattern. Was dabei geschah, steht in den [Befunden](rehearsals/evaluation-1/findings.md).
 
 ## Origin
 
