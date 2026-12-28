@@ -11,7 +11,7 @@
 | House | Up to three texts | Language | The author gets | Time | Reserve |
 |---|---|---|---|---|---|
 | Grimm | somebody who passes stories on, a Process that the author names, a Pitch | German, today's spelling | [the brief](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/author-brief-company.md) and the Playwright Skill, 14 files in all | 120 minutes | 1 |
-| Andersen | somebody who tells to children and grown-ups at once, a Process that the author names, a Pitch | Danish, today's spelling | [the brief](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/author-brief-company.md) and the same Skill | 120 minutes | 1 |
+| Andersen | somebody who tells, and is heard differently from every seat, a Process that the author names, a Pitch | Danish, today's spelling | [the brief](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/author-brief-company.md) and the same Skill | 120 minutes | 1 |
 
 Claude Opus 5.6 at medium effort writes, on your subscription. Each author also writes a short English account for the Sourcebook.
 
@@ -45,7 +45,7 @@ Claude Opus 5.6 at medium effort writes, on your subscription. Each author also 
 | Language | **you** | two models, each in a session that needs a yes of its own. A seat checks every mark by hand against the text |
 | What the record says | that you read it | **that no native Danish literary reader has read it** |
 | Artistic | Scene Shop, then you | the same |
-| The text alone, without the plan or the older version | the Critic's seat | the same |
+| The finished Company as a whole, once, before the Closing | the Critic's seat, without the plan or the older versions | the same |
 | Technical | Tech Table | the same |
 
 The Danish way is the one that you [extended to these texts](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382).

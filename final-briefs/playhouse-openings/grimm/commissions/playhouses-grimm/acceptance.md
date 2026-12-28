@@ -55,8 +55,10 @@ A similarity between two texts is no fault in itself, and neither is an old turn
 | Who reads | What |
 |---|---|
 | Scene Shop | the questions above |
-| The Critic's seat | the text alone, without this plan and without the older version |
+| The Critic's seat | **the finished Company as a whole,** once: the Place, every accepted text and the overview, side by side, without this plan and without the older versions. No text goes there singly or as a draft |
 | Tech Table | the programs, and that no sentence comes from a tale |
 | The Owner | the German, and whether each text is accepted |
+
+**When the Critic reads:** after the last Casting and before the Closing. The finding goes to the Owner, who decides whether anything changes. It is no gate, and it accepts or refuses no text.
 
 This acceptance is for the finished house. The Casting that brings in these briefs adds none of its texts, so nothing here applies to it.

@@ -9,6 +9,8 @@ Two commission packages, one per house, ready to be cast once they are accepted.
 
 **Taken in since 28 December, 19:45:** the core of the Andersen house, the words of both overviews, Position names without an article, and the first chairs, *Erzähler* beside the Director in the Grimm house and *Fortæller* in the Andersen house.
 
+**Since 20:20 (1604):** the Andersen brief no longer ties its Position to children and grown-ups, and in both houses the Critic reads the finished Company as a whole, once, before the Closing.
+
 Cast each folder as it is, under `playhouses/<house>/commissions/playhouses-<house>/`. This page isn't cast.
 
 **They take the place of the commission, the acceptance and the operator's brief in [`playhouses`](../playhouses).** Those were never cast, so there is nothing to amend in a Rehearsal: the smaller package is simply the first. The Persona briefs stay there and wait for a second commission, with a Rehearsal of its own.

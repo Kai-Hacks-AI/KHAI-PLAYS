@@ -37,9 +37,9 @@ The Owner of KHAI PLAYS asks of every Playhouse that it be true to its own artis
 
 **Each has a force worth keeping, and something that has to change.** The force is named here in a few words. How it becomes a text is yours to find.
 
-**The Position.** Somebody tells, and children and grown-ups hear the same words. From the low stool one sees shoes, and not who is crying. The newcomer hasn't been told where to put her bag. Whoever changes the place they look from gains something and loses something.
+**The Position.** Somebody tells, and everybody who listens hears the same words from another place. From the low stool one sees shoes, and not who is crying. The newcomer hasn't been told where to put her bag. Whoever changes the place they look from gains something and loses something.
 
-*What changes:* It must not ask every work to have children in it, or two kinds of listeners. That belongs to this one standing.
+*What changes:* The older text rests on children and grown-ups who listen together. That is one possibility, and not the core. Don't tie the standing to it, and ask no work to have children in it.
 
 **The Process.** An ordinary hook by the door comes to matter, because something is missing from it. Attention travels from a crooked screw to the other side of the earth and comes back, and the hook is where it was, in a room that has changed.
 

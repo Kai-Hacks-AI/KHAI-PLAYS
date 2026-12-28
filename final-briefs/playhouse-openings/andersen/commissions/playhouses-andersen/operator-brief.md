@@ -108,6 +108,6 @@ A work that borrows names the file, the Playhouse as its owner and the full comm
 
 ## The readings
 
-Who reads what stands in the acceptance. The older version is shown to a reader only after their own finding is written down, and to the Critic's seat not at all.
+Who reads what stands in the acceptance. The older version is shown to a reader only after their own finding is written down, and to the Critic's seat not at all. That seat reads once, when the whole Company is there, and gets no single text before.
 
 **The Danish** is read by two models, each in a session of its own that needs the Owner's yes. A seat checks every mark by hand against the text, and the marks that don't hold are named as well. The Sourcebook says that no native Danish literary reader has read these texts.

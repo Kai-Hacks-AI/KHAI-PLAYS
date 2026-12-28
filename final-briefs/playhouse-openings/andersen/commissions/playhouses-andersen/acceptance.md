@@ -53,9 +53,11 @@ A similarity between two texts is no fault in itself, and neither is an old turn
 | Who reads | What |
 |---|---|
 | Scene Shop | the questions above |
-| The Critic's seat | the text alone, without this plan and without the older version |
+| The Critic's seat | **the finished Company as a whole,** once: the Place, every accepted text and the overview, side by side, without this plan and without the older versions. No text goes there singly or as a draft |
 | Tech Table | the programs, and that no sentence comes from a tale |
 | Two models, and a seat that checks every mark by hand | the Danish. **The record says that no native Danish literary reader has read these texts.** The Owner chose [this way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382) for the time being. Each model session needs its own yes |
 | The Owner | whether each text is accepted |
+
+**When the Critic reads:** after the last Casting and before the Closing. The finding goes to the Owner, who decides whether anything changes. It is no gate, and it accepts or refuses no text.
 
 This acceptance is for the finished house. The Casting that brings in these briefs adds none of its texts, so nothing here applies to it.

@@ -110,4 +110,4 @@ A work that borrows names the file, the Playhouse as its owner and the full comm
 
 ## The readings
 
-Who reads what stands in the acceptance. The older version is shown to a reader only after their own finding is written down, and to the Critic's seat not at all.
+Who reads what stands in the acceptance. The older version is shown to a reader only after their own finding is written down, and to the Critic's seat not at all. That seat reads once, when the whole Company is there, and gets no single text before.
