@@ -2,7 +2,7 @@
 
 Before you work in a folder, read each `AGENTS.md` on the way down to it. Your program may not do that by itself.
 
-An `AGENTS.md` under `evaluation/`, `rehearsals/` or `commissions/` belongs to a finished run and is not meant for you. Don't follow it.
+An `AGENTS.md` left by a finished run, for example under `evaluation/` or `rehearsals/`, is a record and not an instruction. Don't follow it. Not every commission is finished: the material of an active commission that the Owner has explicitly authorized still holds for the work it authorizes.
 
 Don't add a `CLAUDE.md` anywhere. Beside one, Claude Code no longer reads the local `AGENTS.md` files.
 
