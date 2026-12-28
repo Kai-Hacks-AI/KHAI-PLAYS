@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The scene driver for the first slice: tongues-evaluation-2/scene-driver-2.mjs (a0813a0c...) with one addition.
-// C. An answer may have words around its one JSON object. The object counts. The words around it are kept as "outside_text" in the
-//    record, and they reach neither the other performer nor the page for the reader. No object, or more than one, stays a fault.
+// C. An answer may have words around its one JSON object. They are the performer's own voice beside the role, and no fault. The object
+//    is the contribution. The words are kept as "beside_role" in the record, and they reach neither the other performer nor the page
+//    for the reader. No object, or more than one, stays a fault.
 // What scene-driver-2.mjs says about itself: host-checks/scene-driver.mjs (815eae03...) with two additions.
 // A. --close-mode both: the scene ends when two contributions in a row carry "close_session": true, one from each performer,
 //    and never before contribution --min-turns.
@@ -151,11 +152,12 @@ function parseJsonWithSingleFence(rawText) {
     // Addition C: from the first brace to the last there must be exactly one object, and it must be an answer.
     const from = trimmed.indexOf('{');
     const to = trimmed.lastIndexOf('}');
+    const words = text => text.replace(/^```\w*$/gm, '').trim();
     if (from >= 0 && to > from) {
       try {
         const value = JSON.parse(trimmed.slice(from, to + 1));
         if (typeof value.public_speech === 'string') {
-          return { ok: true, value, unwrappedFence: false, outsideText: { before: trimmed.slice(0, from).trim(), after: trimmed.slice(to + 1).trim() } };
+          return { ok: true, value, unwrappedFence: false, besideRole: { before: words(trimmed.slice(0, from)), after: words(trimmed.slice(to + 1)) } };
         }
       } catch { /* the fault below */ }
     }
@@ -314,7 +316,7 @@ function parseClaudeJsonlStream(stdout, { partial = false } = {}) {
   const candidate = resultEvent && resultEvent.result !== undefined ? resultEvent.result : lastAssistantText;
   let dramatic = null;
   let unwrappedFence = false;
-  let outsideText = null;
+  let besideRole = null;
   if (candidate && typeof candidate === 'object') {
     dramatic = candidate;
   } else if (typeof candidate === 'string') {
@@ -327,7 +329,7 @@ function parseClaudeJsonlStream(stdout, { partial = false } = {}) {
     }
     dramatic = parsedText.value;
     unwrappedFence = parsedText.unwrappedFence;
-    outsideText = parsedText.outsideText ?? null;
+    besideRole = parsedText.besideRole ?? null;
   } else if (resultIsError) {
     return { ok: true, initEvent, sessionId, toolUses, assistantModels, resultEvent, resultIsError: true, dramatic: null, unwrappedFence: false };
   } else {
@@ -338,7 +340,7 @@ function parseClaudeJsonlStream(stdout, { partial = false } = {}) {
     return { ok: false, error: 'Parsed dramatic output must be a JSON object' };
   }
 
-  return { ok: true, initEvent, sessionId, toolUses, assistantModels, resultEvent, resultIsError, dramatic, unwrappedFence, outsideText };
+  return { ok: true, initEvent, sessionId, toolUses, assistantModels, resultEvent, resultIsError, dramatic, unwrappedFence, besideRole };
 }
 
 // Fix #3: Also extract 'pattern' and 'glob' (and strip glob wildcards to base path for containment check).
@@ -870,7 +872,7 @@ async function run() {
       opening_sha256: incomingObj.opening?.sha256 ?? null,
       cues_received: Array.isArray(incomingObj.cues) ? incomingObj.cues : [],
       unwrapped_code_fence: parsed.unwrappedFence,
-      outside_text: parsed.outsideText,
+      beside_role: parsed.besideRole,
       close_session: closeSession,
     };
     turns.push(record);

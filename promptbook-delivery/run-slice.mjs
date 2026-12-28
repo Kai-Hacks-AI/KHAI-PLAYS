@@ -14,7 +14,7 @@ import { homedir, release } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FROZEN = '586ee20c92231e0a04f06eaac41a46d59bfd18155342233f29dde86d4d20073f'; // the hash of slice-1/SHA256SUMS
+const FROZEN = '4f3b470810f82c5d1e98c1c6f829535af9ff03eef0206bcaefdbbcb192a708ab'; // the hash of slice-1/SHA256SUMS
 const MODEL = 'claude-opus-5-6';
 const VERSION = '2.1.358';
 const TOKEN = 'CLAUDE_CODE_OAUTH_TOKEN';
@@ -104,9 +104,9 @@ function scene(set, id, called) {
   // Whoever never opened a file of their folder played without it. The screen doesn't say which file, because the reader may be near.
   const unread = ['performer-a', 'performer-b'].flatMap(seat => filesIn(join(packet, seat)).map(file => slashes(relative(join(packet, seat), file))).filter(file => !run.seats[seat].files_read.some(path => slashes(path).endsWith(`/${file}`))).map(file => `${seat}/${file}`));
   saveJson(join(set.private, `not-opened-${id}.json`), unread);
-  // Words around an answer are no part of the scene. They are in the record as outside_text, and nobody in the scene got them.
-  const around = run.turns.filter(turn => turn.outside_text).length;
-  console.log(`${called}: ${run.cast_turns_completed} contributions${around ? `, ${around} with words around the answer, kept in the record and not in the scene` : ''}${run.timed_out ? ', time limit reached, it stands as it is' : ''}${unread.length ? `. ${unread.length} file(s) not opened, listed in "private". Report this after the reading. It is no fault of the machinery, and nothing is repeated` : ''}`);
+  // What a performer says beside the role is kept for after the reading. Nobody in the scene got it.
+  const beside = run.turns.filter(turn => turn.beside_role).length;
+  console.log(`${called}: ${run.cast_turns_completed} contributions${beside ? `, ${beside} with words beside the role, kept in "private" for after the reading` : ''}${run.timed_out ? ', time limit reached, it stands as it is' : ''}${unread.length ? `. ${unread.length} file(s) not opened, listed in "private". Report this after the reading. It is no fault of the machinery, and nothing is repeated` : ''}`);
 }
 // Both scenes on one page, in an order drawn now. The key stays in "private" until the answer is there.
 function forTheReader(set, step) {
@@ -119,6 +119,14 @@ function forTheReader(set, step) {
     return `=== ${'PQ'[i]} ===\n\n[${readFileSync(join(slice, id, 'opening.txt'), 'utf8').trim()}]\n\n${said.join('\n\n')}`;
   }).join('\n\n');
   writeFileSync(join(set.out, `for-the-reader-${step}.txt`), readFileSync(join(here, 'reader-page.txt'), 'utf8').replace('{{transcripts}}', () => text));
+  // What the performers said beside their roles, for the Owner and the Critic once the reading is done.
+  const beside = order.map((id, i) => {
+    const { names } = about.find(entry => entry.room === id);
+    const run = readJson(join(set.out, 'runs', id, 'scene-run.json'));
+    const words = run.turns.flatMap((turn, n) => turn.beside_role ? [`Contribution ${n + 1}, beside the role of ${names[turn.seat]}:\n${[turn.beside_role.before, turn.beside_role.after].filter(Boolean).join('\n[the contribution]\n')}`] : []);
+    return `=== ${'PQ'[i]} ===\n\n${words.join('\n\n') || '[nothing]'}`;
+  }).join('\n\n');
+  writeFileSync(join(set.private, `beside-the-role-${step}.txt`), `${beside}\n`);
   const key = join(set.private, `key-${step}.json`);
   // The random text keeps anyone from finding the key by trying both orders against its hash.
   saveJson(key, { P: order[0], Q: order[1], random: randomBytes(16).toString('hex') });
@@ -154,9 +162,9 @@ async function check(listed) {
       const { turns } = readJson(join(slice, id, 'run.json'));
       if (run.cast_turns_completed !== turns) stop(`${id} isn't complete`);
       calls += run.cast_turns_completed;
-      // The stand-in puts a line before the first answer of each performer. It has to stay out of the scene and stand in the record.
-      const around = run.turns.filter(turn => turn.outside_text?.before === 'A LINE BEFORE THE ANSWER.');
-      if (around.length !== 2 || run.turns.some(turn => turn.raw_public.includes('A LINE BEFORE'))) stop(`${id}: words around an answer aren't kept apart`);
+      // The stand-in says a line beside the role before the first answer of each performer. It has to stay out of the scene and stand in the record.
+      const beside = run.turns.filter(turn => turn.beside_role?.before === 'A LINE BEFORE THE ANSWER.');
+      if (beside.length !== 2 || run.turns.some(turn => turn.raw_public.includes('A LINE BEFORE'))) stop(`${id}: words beside the role aren't kept apart`);
       // Each performer's folder must have arrived as it lies here, with its subfolders and nothing else.
       for (const seat of ['performer-a', 'performer-b']) {
         const there = filesIn(join(slice, id, seat)).map(file => slashes(relative(join(slice, id, seat), file)));
@@ -166,6 +174,7 @@ async function check(listed) {
     }
     forTheReader(set, step);
     const page = readFileSync(join(set.out, `for-the-reader-${step}.txt`), 'utf8');
+    if (readFileSync(join(set.private, `beside-the-role-${step}.txt`), 'utf8').split('A LINE BEFORE').length !== 5) stop(`the words beside the roles of ${step} are not all there`);
     if (page.includes('{{') || /\bk[1-4]\b|performer-|undefined|borrowed|mother-tongue|patterns\/|A LINE BEFORE/.test(page)) stop(`the page for the reader of ${step} gives something away`);
   }
   // What was sent must be the frozen instruction, word for word, and no path may say what is tested.

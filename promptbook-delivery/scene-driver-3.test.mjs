@@ -33,21 +33,21 @@ const line = JSON.stringify({ public_speech: 'Guten Morgen {leise}.', shown_prop
 
 test('a bare answer is taken as before', () => {
   const run = play(line);
-  assert.deepEqual([run.harness_faults, run.turns[0].raw_public, run.turns[0].outside_text], [[], 'Guten Morgen {leise}.', null]);
+  assert.deepEqual([run.harness_faults, run.turns[0].raw_public, run.turns[0].beside_role], [[], 'Guten Morgen {leise}.', null]);
 });
 test('words around the one object are kept, and the other performer never gets them', () => {
   for (const [before, after] of [['Ich spiele jetzt.', ''], ['', 'Fertig.'], ['Davor.', 'Danach.']]) {
     const run = play(`${before}\n\n${line}\n${after}`);
     assert.deepEqual(run.harness_faults, []);
     assert.equal(run.turns[0].raw_public, 'Guten Morgen {leise}.');
-    assert.deepEqual(run.turns[0].outside_text, { before, after });
+    assert.deepEqual(run.turns[0].beside_role, { before, after });
     assert.ok(run.turns[1].raw_public.includes('Guten Morgen'));
     for (const text of [before, after].filter(Boolean)) assert.ok(!run.turns[1].raw_public.includes(text));
   }
 });
 test('words around a fenced object are kept too', () => {
   const run = play(`Ich spiele jetzt.\n\n\`\`\`json\n${line}\n\`\`\``);
-  assert.deepEqual([run.harness_faults, run.turns[0].raw_public], [[], 'Guten Morgen {leise}.']);
+  assert.deepEqual([run.harness_faults, run.turns[0].raw_public, run.turns[0].beside_role], [[], 'Guten Morgen {leise}.', { before: 'Ich spiele jetzt.', after: '' }]);
 });
 test('no object, two objects, a broken one or one that is no answer stay a fault', () => {
   for (const answer of ['Guten Morgen.', `${line}\n${line}`, `Davor.\n${line.slice(0, -1)}`, 'Davor. {"text":"Guten Morgen."}', `Mit {Klammern}. ${line}`]) {
