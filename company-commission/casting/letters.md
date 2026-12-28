@@ -1,6 +1,8 @@
-# The three casting steps, with their letters (1445)
+# The three casting steps, with their letters (1445, completed in 1491)
 
-The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8152382542) on 28 December for the time after rename step 5: one promotion at a time, and each pull request with a review of its own. What isn't known yet stands in angle brackets.
+The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8152382542) on 28 December for the time after rename step 5: one promotion at a time, and each pull request with a review of its own. What isn't known yet stands in angle brackets. **Each packing list is made on the day** by `delivery/packing-list.mjs` from the real commit: the full SHAs, the SHA-256 of each file, the sources that were only read, runtime, tool and counts.
+
+**Every pull request here is cargo,** also the registrations. So a letter may name other pull requests. The five files of `company/` name none, and Tech Table found none in them (1483).
 
 | | Pull request | Holds | Goes after |
 |---|---|---|---|
@@ -14,9 +16,23 @@ The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 
 **The Playhouses' own Companies (1370)** go after 2 with [`playhouse-company-after-casting.patch`](../playhouse-company-after-casting.patch), as Rigging, and before the first Playhouse closes. The older `playhouse-company.patch` fits only without number 2.
 
-## 1. The Dramaturg
+## 1a. The Dramaturg's commission
 
-> CAST: the Dramaturg reads who sits where (#217)
+> REGISTER: the Dramaturg learns who sits where (#581)
+>
+> Position: Impresario, the Dramaturg's casting commission registered | one record, for one Skill | for the Owner: approve
+>
+> **With your approval the Dramaturg may be changed for the casting, and nothing else may.** The record opens a Rehearsal at `rehearsal/opera/khai-dramaturg-company` for `playmaking/opera/skills/khai-dramaturg`. It holds no part of the change yet.
+>
+> You authorized the three casting steps on 28 December for the time after the rename. The rename has opened with <PR>.
+>
+> `<packing list: delivery/commissions/khai-dramaturg-company.json>`
+>
+> For the Owner, a line in the book and an empty rehearsal room. The Impresario
+
+## 1b. The Dramaturg
+
+> CAST: the Dramaturg reads who sits where (#581)
 >
 > Position: Impresario, casting in the Dramaturg proposed | seats, a revision for each borrowed Persona, and a script that writes what the reader sees | for the Owner: approve
 >
@@ -33,9 +49,33 @@ The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 >
 > For the Owner, a cast list that can't disagree with itself. The Impresario
 
+## 1c. Closing and opening the Dramaturg
+
+> CLOSE: the Dramaturg's casting is ready to open (#581)
+>
+> Position: Impresario, the Dramaturg's Rehearsal closed | the spent mark, nothing else | for the Owner: approve
+>
+> **With this approved, nothing can be added to the Dramaturg any more before it opens.** The eight files stay as you approved them in <PR of 1b>.
+>
+> `<packing list: delivery/commissions/khai-dramaturg-company.json; read: the eight files at the head of the Rehearsal>`
+>
+> For the Owner, a door that is shut before the evening. The Impresario
+
+> OPEN: the Dramaturg reads who sits where (#581)
+>
+> Position: Impresario, Opening of the Dramaturg's casting proposed | the eight files as approved | for the Owner: approve, or say what is missing
+>
+> **With your approval each session can ask the Dramaturg who sits where, and gets the same answer as the page.** Nobody is cast by it, and no page is checked against it yet. That is number 2.
+>
+> **What it breaks:** the package of the OPERA Skills, which hasn't built since 26 December, needs one more repair afterwards. Nothing on the way to the Plays uses it. The repair is prepared (1490) and can also go in before.
+>
+> `<packing list: eight files and the record; tests of the Dramaturg and type check at this head>`
+>
+> For the Owner, a Dramaturg who knows the cast. The Impresario
+
 ## 2. The template check
 
-> RIG: the page of a Company has to show its casting (#217)
+> RIG: the page of a Company has to show its casting (#581)
 >
 > Position: Impresario, casting check proposed | the template check runs the Dramaturg's script on each Company's page | for the Owner: approve
 >
@@ -47,9 +87,47 @@ The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 >
 > For the Owner, somebody who reads the programme against the stage. The Impresario
 
-## 3. The Company
+## 3a. The Company's commission
 
-> OPEN: the Company of KHAI PLAYS, three chairs and nobody in them yet (#217)
+> REGISTER: the Company of KHAI PLAYS (#581)
+>
+> Position: Impresario, the root Company registered | one record, for `company/` | for the Owner: approve
+>
+> **With your approval the Company may be built, at the root and nowhere else.** The record opens a Rehearsal at `rehearsal/company/standing`. The Companies of the Playhouses get records of their own.
+>
+> `<packing list: delivery/commissions/company-standing.json>`
+>
+> For the Owner, the plot on which three chairs will stand. The Impresario
+
+## 3b. The Company
+
+> CAST: three Positions, an overview and a chart, all seats vacant (#581)
+>
+> Position: Impresario, the root Company proposed | the Intendant, the Impresario and the Critic as you accepted them, and nobody cast | for the Owner: review the words
+>
+> **With this approved, the three Positions have their final text.** You accepted the Impresario at `9242741`, and the Intendant and the Critic at <accepted revisions>. The files here are the same, byte for byte.
+>
+> - **All three seats are vacant.** The front matter of the overview says so, and `casting.ts` compares the page with it.
+> - **The chart carries your brand.** Your logo and its use stay outside the open licence, as the licence says.
+> - **The Company names no pull request, branch or commit.** What we make never appears there, only what we are.
+>
+> `<packing list: five files; read: the accepted revisions; template check, Dramaturg's index and casting.ts at this head>`
+>
+> For the Owner, three chairs carried in, to be looked at from all sides. The Impresario
+
+## 3c. Closing and opening the Company
+
+> CLOSE: the Company is ready to open (#581)
+>
+> Position: Impresario, the Company's Rehearsal closed | the spent mark, nothing else | for the Owner: approve
+>
+> **With this approved, the five files stay as you approved them in <PR of 3b>.**
+>
+> `<packing list: delivery/commissions/company-standing.json; read: the five files at the head of the Rehearsal>`
+>
+> For the Owner, everything in its place before the doors open. The Impresario
+
+> OPEN: the Company of KHAI PLAYS, three chairs and nobody in them yet (#581)
 >
 > Position: Impresario, the root Company proposed | three Positions, the overview and the chart, all seats vacant | for the Owner: approve, or say what is missing
 >

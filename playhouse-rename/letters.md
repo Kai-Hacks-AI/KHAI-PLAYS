@@ -12,7 +12,7 @@ One for each pull request, in this order. What isn't known yet stands in angle b
 >
 > It passes before and after step 5, 23 of 23 on both sides. Without it, one of the 23 fails after step 5.
 >
-> <packing list: `delivery/check-templates.test.mjs`, +6 / −4, patch `4-template-test.patch` with SHA-256 `6525a736…`; base and head; checks at this head>
+> <packing list: `delivery/check-templates.test.mjs`, +6 / −4, patch `4-template-test.patch` with SHA-256 `6525a736ed3140ccf8e3ffc5c56af336d293a4c1e25a5e2d0624a4e368984f2d`; base and head; checks at this head>
 >
 > For the Owner, one test that keeps its eyes open. The Impresario
 
@@ -68,7 +68,11 @@ One for each pull request, in this order. What isn't known yet stands in angle b
 >
 > Position: Impresario, rename closed | the spent mark, nothing else | for the Owner: approve
 >
+> **With this approved, nothing can be added to the rename any more before it opens.** The 25 files stay as you approved them in <PR of D>.
+>
 > <packing list: `delivery/commissions/playhouse-rename.json`; base and head>
+>
+> For the Owner, the paint is dry. The Impresario
 
 ## F. The Opening
 

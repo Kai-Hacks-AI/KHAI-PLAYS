@@ -33,3 +33,21 @@ It merges without a conflict with `repertoire` `4614441` and with the held patch
 **For the comparison:** the readers should not see this page before they have answered. It names every finding.
 
 **Not tried on Windows.** One test starts `npm` there through `cmd` and is skipped elsewhere.
+
+## The letter for the pull request
+
+It goes as a comment on #580 when the patch and the answers to Codex are pushed. What isn't known yet stands in angle brackets.
+
+> Position: Impresario, #580 revised | the packing list script answers <n> findings of Tech Table, the Intendant and Codex | for the Owner: review the new head
+>
+> **The head has changed from `4388c047df7507e87b2294cd8ea1af953d543a94` to `<full SHA>`.** An approval of the old head doesn't count for this one.
+>
+> - **It works from any folder,** and with every file name that Git allows.
+> - **It adds up all test runs** instead of showing the last one only.
+> - **It looks at the working copy after the command as well,** so a check that changed its own files doesn't count.
+> - **A file can't stand under offered and read at once.**
+> - **From Codex:** <what was taken, and what wasn't and why>
+>
+> `<packing list: node delivery/packing-list.mjs --base <base> -- node --test delivery/packing-list.test.mjs>`
+>
+> Handed over: the same tool with a firmer grip. The Impresario
