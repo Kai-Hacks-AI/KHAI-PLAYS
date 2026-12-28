@@ -1,0 +1,129 @@
+diff --git a/delivery/README.md b/delivery/README.md
+index ea13393..88d3ff9 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -55,7 +55,7 @@ New and changed unit digests must be regular blobs of at most 1 MiB. Use UTF-8 S
+ 
+ Every Solution route checks added and changed paths and their directory prefixes against the proposed merge tree. For Sync, this applies to in-unit changes relative to the Rehearsal tip. The collision key is NFC → lower → upper → lower → NFC, using JavaScript case conversion. Distinct spellings that produce the same key cause a refusal naming both paths. Names that differ only by `ß` and `SS`, or `ı` and `i`, collide by design. A case-only rename leaves a single spelling and follows the ordinary preservation rules for deleting the old path.
+ 
+-**One active Opening.** Keep at most one Opening open at a time. Rigging and commission registration PRs have their own routes. The strict up-to-date rule applies to the Opening.
++**Openings wait in the queue.** Several Openings can be open at once. After approval, add each to the default branch's merge queue. GitHub checks it on the commit it will land on, and an unrelated landing ahead of it costs neither a Sync nor the approval. Rigging and registration PRs pass through the same queue. Sync a closed Rehearsal only when its Opening conflicts with the default branch, or when the queue removes it for a failed route check that the newer default branch caused. An Opening the queue removed for any other reason can go back in unchanged.
+ 
+ GitHub is configured to delete merged PR head branches. The Workshop head should be deleted after Casting and the Rehearsal after Opening. For the next commission, register a fresh Rehearsal and establish it at the current default branch tip.
+ 
+@@ -92,6 +92,6 @@ The check covers changes to Git paths and the PR route. Cross-Play runtime depen
+ 
+ **Rulesets as code.** The approved rulesets live in [`rulesets/`](rulesets/), and their policy tests run in CI. `node delivery/rulesets.mjs diff` compares them with GitHub. `node delivery/rulesets.mjs install <name>` creates a missing approved ruleset and verifies it by reading it back. The script never updates or deletes a live ruleset: changing or removing protection stays an Owner action in GitHub settings. `diff` exits 1 on drift: an approved ruleset missing or different, or any other ruleset that is active or evaluating. One live ruleset is known legacy and must stay disabled: `repertoire` (27847988, creation and deletion rules on `repertoire/*`), which PLAN v2 §5 removes.
+ 
+-1. Apply the `opening` ruleset to the default branch and the new Rehearsal ruleset to `refs/heads/rehearsal/**/*`. Retirement of the `refs/heads/repertoire/**/*` ruleset is a separate Owner action under PLAN §5. Require PRs, the **Delivery route** status check, up-to-date branches, fresh reviews on new changes, independent approval of the last push, and code-owner review where `CODEOWNERS` is present. Block force pushes and keep bypass lists empty. The Owner explicitly reviews Founding.
+-2. Enable automatic head-branch deletion. Keep Rehearsal creation and deletion open. Sync the Rehearsal if the default branch advances before Opening.
++1. Apply the `opening` ruleset to the default branch and the new Rehearsal ruleset to `refs/heads/rehearsal/**/*`. Retirement of the `refs/heads/repertoire/**/*` ruleset is a separate Owner action under PLAN §5. Require PRs, the **Delivery route** status check, a merge queue on the default branch, up-to-date branches on Rehearsals, fresh reviews on new changes, independent approval of the last push, and code-owner review where `CODEOWNERS` is present. Block force pushes and keep bypass lists empty. The Owner explicitly reviews Founding.
++2. Enable automatic head-branch deletion. Keep Rehearsal creation and deletion open.
+ 3. Run [Probe A](plan-collection-routes.md#6-demonstrating-protection-probes-with-evidence-posted-on-the-rigging-pr) after merge and verify head-branch deletion after the first successful Casting and Opening.
+diff --git a/delivery/rulesets.mjs b/delivery/rulesets.mjs
+index d94ae74..ca97197 100644
+--- a/delivery/rulesets.mjs
++++ b/delivery/rulesets.mjs
+@@ -28,6 +28,12 @@ export function canonical(value) {
+ // is created before its first PR exists, so its creation is not held to the check.
+ export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true };
+ 
++// The default branch has a merge queue, which checks every PR on the commit it will land on. That replaces the
++// up-to-date rule there. A Rehearsal has no queue (GitHub refuses one on a wildcard target) and keeps the rule.
++// Every entry must pass on its own (ALLGREEN), and MERGE keeps the PR head as the queue commit's second parent,
++// from which the checker recovers the PR. The limits of one entry at a time are the first setting, not a policy.
++export const queue = { merge_method: 'MERGE', grouping_strategy: 'ALLGREEN' };
++
+ // Every protection an approved ruleset must carry. Returns the list of violations (empty when compliant).
+ export function policyErrors(ruleset) {
+   const errors = [];
+@@ -47,7 +53,17 @@ export function policyErrors(ruleset) {
+   if (pr.require_last_push_approval !== true) errors.push('last-push approval required');
+   if (pr.require_extra_approval_for_unattributed_changes !== true) errors.push('unattributed changes need an extra approval');
+   const checks = rule('required_status_checks')?.parameters ?? {};
+-  if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
++  const merges = rule('merge_queue')?.parameters;
++  if (ruleset.name === 'opening') {
++    if (!merges) errors.push('a merge queue is required');
++    for (const [key, value] of Object.entries(queue)) {
++      if (merges?.[key] !== value) errors.push(`the merge queue must use ${key} ${value}`);
++    }
++    if (checks.strict_required_status_checks_policy !== false) errors.push('the merge queue replaces the up-to-date rule');
++  } else {
++    if (merges) errors.push('a Rehearsal has no merge queue');
++    if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
++  }
+   if (checks.do_not_enforce_on_create !== enforceOnCreate[ruleset.name]) errors.push('do_not_enforce_on_create differs from the approved value');
+   if (!same(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }])) errors.push('required check must be Delivery route from GitHub Actions');
+   if (ruleset.name === 'opening' && !rule('deletion')) errors.push('the default branch must be protected from deletion');
+diff --git a/delivery/rulesets.test.mjs b/delivery/rulesets.test.mjs
+index cd43a33..03e29ba 100644
+--- a/delivery/rulesets.test.mjs
++++ b/delivery/rulesets.test.mjs
+@@ -138,7 +138,7 @@ const mutations = {
+   'no code-owner review': r => { rule(r, 'pull_request').parameters.require_code_owner_review = false; },
+   'no last-push approval': r => { rule(r, 'pull_request').parameters.require_last_push_approval = false; },
+   'unattributed changes unapproved': r => { rule(r, 'pull_request').parameters.require_extra_approval_for_unattributed_changes = false; },
+-  'branches not up to date': r => { rule(r, 'required_status_checks').parameters.strict_required_status_checks_policy = false; },
++  'the up-to-date rule flipped': r => { const c = rule(r, 'required_status_checks').parameters; c.strict_required_status_checks_policy = !c.strict_required_status_checks_policy; },
+   'enforce-on-create flipped': r => { const c = rule(r, 'required_status_checks').parameters; c.do_not_enforce_on_create = !c.do_not_enforce_on_create; },
+   'other required check': r => { rule(r, 'required_status_checks').parameters.required_status_checks = [{ context: 'Delivery route' }]; },
+   'no pull request rule': r => { r.rules = r.rules.filter(x => x.type !== 'pull_request'); },
+@@ -156,6 +156,25 @@ for (const ruleset of files) for (const [what, mutate] of Object.entries(mutatio
+   });
+ }
+ 
++for (const [what, mutate] of Object.entries({
++  'no merge queue': r => { r.rules = r.rules.filter(x => x.type !== 'merge_queue'); },
++  'a queue that checks only the last entry of a group': r => { rule(r, 'merge_queue').parameters.grouping_strategy = 'HEADGREEN'; },
++  'a queue that squashes': r => { rule(r, 'merge_queue').parameters.merge_method = 'SQUASH'; },
++  'a queue that rebases': r => { rule(r, 'merge_queue').parameters.merge_method = 'REBASE'; },
++})) {
++  test(`policy: opening with ${what} is refused`, () => {
++    const copy = structuredClone(byName.opening); mutate(copy);
++    assert.ok(policyErrors(copy).length > 0);
++    assert.ok(!same(copy, byName.opening));
++  });
++}
++
++test('policy: a merge queue on a Rehearsal ruleset is refused', () => {
++  const copy = structuredClone(byName['rehearsal-v2']);
++  copy.rules.push(structuredClone(rule(byName.opening, 'merge_queue')));
++  assert.ok(policyErrors(copy).includes('a Rehearsal has no merge queue'));
++});
++
+ test('policy: opening without deletion protection is refused', () => {
+   const copy = structuredClone(byName.opening); copy.rules = copy.rules.filter(x => x.type !== 'deletion');
+   assert.ok(policyErrors(copy).length > 0);
+diff --git a/delivery/rulesets/opening.json b/delivery/rulesets/opening.json
+index f28b8c4..0ea70a9 100644
+--- a/delivery/rulesets/opening.json
++++ b/delivery/rulesets/opening.json
+@@ -42,7 +42,7 @@
+     {
+       "type": "required_status_checks",
+       "parameters": {
+-        "strict_required_status_checks_policy": true,
++        "strict_required_status_checks_policy": false,
+         "do_not_enforce_on_create": false,
+         "required_status_checks": [
+           {
+@@ -51,6 +51,18 @@
+           }
+         ]
+       }
++    },
++    {
++      "type": "merge_queue",
++      "parameters": {
++        "merge_method": "MERGE",
++        "grouping_strategy": "ALLGREEN",
++        "max_entries_to_build": 1,
++        "max_entries_to_merge": 1,
++        "min_entries_to_merge": 1,
++        "min_entries_to_merge_wait_minutes": 0,
++        "check_response_timeout_minutes": 15
++      }
+     }
+   ]
+ }
