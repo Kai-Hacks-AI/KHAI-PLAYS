@@ -4,11 +4,10 @@
 
 ## Is it the day?
 
-All five have to be true:
+All four have to be true. **Changed on the evening of 28 December (1573):** the authorizations of the Princess Plays no longer come first. The Plays now borrow from their Playhouses, and a Playhouse can only close after the rename. So the rename goes first, and the Plays are authorized with the renamed Skill.
 
 - [ ] The Director has opened (#587).
-- [ ] The Intendant Skill has opened.
-- [ ] **The authorizations of both Princess Plays have landed.** Each names the Playwright Skill by hash, and the rename changes that Skill. After the authorization the rename no longer disturbs the Play, as long as nobody makes a Sync of the Play before its session.
+- [ ] The Intendant Skill has opened, **or the rename goes without it:** then take `5-skills.patch` below, expect `5 units, 20 files`, say five Skills in the letters, and let the Intendant arrive with the new words.
 - [ ] Pull request A has merged. It may go long before, best right after #587, together with the registration of the Intendant.
 - [ ] No Opening is open.
 
