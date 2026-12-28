@@ -23,7 +23,7 @@ Classify from general to specific. Each category must be a specialisation of its
 
 ## Owner
 
-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
+Let the Persona’s ties be perceptible in its own voice: whom or what this Persona belongs to, answers to or refuses to answer to. File ownership and provenance belong in the front matter and records.
 
 ## Projection
 
