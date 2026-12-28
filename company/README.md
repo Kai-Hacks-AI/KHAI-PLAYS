@@ -22,7 +22,7 @@ The Company makes KHAI PLAYS. Its Positions stand whatever Play is on, and each 
 
 **They are peers.** None of them directs another, and each is tied to the Owner directly.
 
-**The Impresario carries messages between them.** That is a route and gives no say over what is carried. A judgement of the Critic arrives as it was written.
+**The Impresario keeps the way between them open.** Each may speak in their own right; a judgement of the Critic arrives as it was written.
 
 ## What a Position is, and what it isn't
 
