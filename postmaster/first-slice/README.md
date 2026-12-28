@@ -1,6 +1,6 @@
 # The first slice of the post: one Rigging pull request, held
 
-*1475, the second form of 1459. Made for `repertoire` `4614441`. **It is not opened** until the Owner has said yes to the [open questions](../README.md#open-for-the-owner-and-the-intendant) and authorized this slice.*
+*1475, the second form of 1459. Made for `repertoire` `4614441`. **It is not opened** until the Owner has said yes to the [open question](../README.md#still-open) of the branch and authorized this slice.*
 
 ## Opening it
 
@@ -30,6 +30,8 @@ Until the second step is done, `delivery/rulesets.mjs diff` says `MISSING corres
 
 **Description:**
 
+> Position: Impresario, the post of the Company raised | letters get a place in the repository, on a branch of their own | for the Owner: approve, then create the branch
+>
 > We can write each other letters in the repository. A letter is a file in `company/post/<seat>/`, and it stays as it was sent.
 >
 > - The letters live on a branch of their own, `correspondence`. So they never move `repertoire`, and no Sync or Opening goes stale by them.
@@ -42,6 +44,14 @@ Until the second step is done, `delivery/rulesets.mjs diff` says `MISSING corres
 > The first box opens afterwards, with letters between the Impresario and Preview Panel only. No issue is closed or copied. No Skill, Pattern or Playhouse changes.
 >
 > **Undoing it:** revert this pull request. The letters stay on their branch, and the checker refuses every pull request into it. Removing the ruleset and the branch is up to the Owner.
+>
+> `<packing list: node delivery/packing-list.mjs --base origin/repertoire -- node --test "delivery/**/*.test.mjs">`
+>
+> Handed over: a post office with empty mailboxes. Built by Preview Panel, checked by Tech Table, read from the stage by Scene Shop.
+>
+> The Impresario
+
+**The packing list is made on the day,** from the real commit. If its script isn't merged by then, take it from the held revision of 1460.
 
 ## What is different from the design
 
@@ -86,3 +96,9 @@ Until the second step is done, `delivery/rulesets.mjs diff` says `MISSING corres
 | 4. evidence within reach, and a review page is cargo | taken: "is it commissioned work?" replaces "will it change a file?". The way from a pull request to its evidence stays on that side |
 | 5. a trial with the real carriers | taken into the trial. We can't try the rights to write before the Owner allows it |
 | 6. measure the artist's side as well | taken into the trial |
+
+## What changed with 1488
+
+Three small gaps that Tech Table still found in 1480 are closed: a link whose percent signs are packed four times, files ending in `.js`, `.py` and `.sh`, and a commit of seven digits such as `4614441`.
+
+**One rule is new, from the Owner's fourth decision:** references point backwards only. Two new letters that name each other are refused.

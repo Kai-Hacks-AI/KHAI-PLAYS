@@ -51,10 +51,10 @@ index c8f3ec6..582a0f9 100644
    for (const [rel, body] of [
      ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index 2d65368..323034f 100644
+index 2d65368..d259ffb 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
-@@ -506,6 +506,180 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
+@@ -506,6 +506,188 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
      `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}. ${registeredRoute}`);
  }
  
@@ -113,17 +113,18 @@ index 2d65368..323034f 100644
 +const wrongWay = [
 +  [repositoryLink, 'a link into this repository'],
 +  [/#\d{3,5}(?!\w)|\bGH-\d+\b|\bPRs?\s*#?\d+\b|\bpull[ -]requests?\s+#?\d+\b|\bissues?\s+#\d+\b|\b(?:pull|pulls|issues|discussions|actions\/runs)\/\d+/iu, 'a pull request, an issue or a run'],
-+  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
++  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b|(?<![\d.,-])\d{7}(?![.,-]?\d)/iu, 'a commit'],
 +  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|post\/\d{4}-)/iu, 'a branch'],
 +  [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z][a-z\d]*\b/iu, 'a file of the repository'],
-+  [/(?<![\w./-])[\w-]+(?:\.[\w-]+)*\.(?:md|mjs|cjs|ts|json|ya?ml|ps1|patch|sha256)\b/iu, 'a file'],
++  [/(?<![\w./-])[\w-]+(?:\.[\w-]+)*\.(?:md|mjs|cjs|(?<!\bnode\.)js|ts|py|sh|json|ya?ml|ps1|patch|sha256)\b/iu, 'a file'],
 +];
 +const abroad = /\bhttps?:\/\/[^\s<>()\]]+/giu;
 +const uuid = /\b[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\b/giu;
 +
 +/** Undoes percent signs and character numbers, which show a reader one thing and a search another. */
 +function plain(text) {
-+  for (let round = 0; round < 3; round += 1) {
++  // Each round makes the text shorter, so this comes to an end.
++  for (;;) {
 +    const next = text
 +      .replace(/&#(?:x([\da-f]{1,6})|(\d{1,7}));/giu, (all, hex, decimal) => {
 +        const point = hex ? parseInt(hex, 16) : Number(decimal);
@@ -132,10 +133,9 @@ index 2d65368..323034f 100644
 +      .replace(/(?:%[\da-f]{2})+/giu, all => {
 +        try { return decodeURIComponent(all); } catch { return all; }
 +      });
-+    if (next === text) break;
++    if (next === text) return text;
 +    text = next;
 +  }
-+  return text;
 +}
 +
 +function wrongReference(text) {
@@ -223,19 +223,27 @@ index 2d65368..323034f 100644
 +  const letters = lettersOf(mergeFiles);
 +  keep(at(baseSha), letters);
 +  keep(at(headSha), letters);
++  const fresh = new Map();
 +  for (const path of paths.filter(isPostPath)) {
 +    const entry = letters.get(path);
 +    if (!/^100644 blob /.test(entry ?? '')) reject(`The letter ${JSON.stringify(path)} is not a plain file.`, postRoute);
 +    const problem = letterProblem(path, blob(oid(entry)), other => letters.has(other));
 +    if (problem) reject(`The letter ${JSON.stringify(path)} can't be delivered. ${problem}`, 'Try it with node delivery/post.mjs check before the push.');
++    fresh.set(letterAt(path).name, readLetter(blob(oid(entry)).toString()).refers);
 +  }
++  // References point backwards only. A letter that has arrived can't know a new one, so only new letters could point in a circle.
++  for (let before = Infinity; fresh.size && fresh.size < before;) {
++    before = fresh.size;
++    for (const [name, refers] of fresh) if (!refers.some(refer => fresh.has(refer.name))) fresh.delete(name);
++  }
++  if (fresh.size) reject(`These letters refer to each other in a circle: ${[...fresh.keys()].join(', ')}.`, 'An answer names the earlier letter. The earlier letter stays as it is.');
 +  return 'Post';
 +}
 +
  const commissionDirectory = 'delivery/commissions';
  const commissionPath = new RegExp(`^${commissionDirectory}/(${slug})\\.json(?![\\s\\S])`);
  // PLAN §3.1 closes the studies at 3259c1b. The 10-intent folder can still take additions.
-@@ -1406,6 +1580,9 @@ function judgeRoute(route, paths, retirementPaths) {
+@@ -1406,6 +1588,9 @@ function judgeRoute(route, paths, retirementPaths) {
    refuseOldCollector(to);
    if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
    if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
@@ -245,7 +253,7 @@ index 2d65368..323034f 100644
    if (from.startsWith('commission/')) {
      if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
      route.defaultTip = requiredDefaultTip(route);
-@@ -1472,6 +1649,10 @@ function advise(remote, ref, head) {
+@@ -1472,6 +1657,10 @@ function advise(remote, ref, head) {
      return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
        changedPaths(baseSha, merge));
    };
@@ -453,10 +461,10 @@ index 0000000..430d8fa
 +}
 diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
 new file mode 100644
-index 0000000..5f3ed53
+index 0000000..46551c2
 --- /dev/null
 +++ b/delivery/post.test.mjs
-@@ -0,0 +1,209 @@
+@@ -0,0 +1,217 @@
 +// The letters of the Company: the route post/<date>-<number> in check.mjs, and post.mjs, which reads them.
 +import assert from 'node:assert/strict';
 +import { execFileSync, spawnSync } from 'node:child_process';
@@ -517,6 +525,14 @@ index 0000000..5f3ed53
 +test('letters and their answers pass through a box', t => {
 +  const { commit, base, judge } = repository(t);
 +  assert.equal(judge(commit({ [at(answer)]: answered }, commit({ [at(wish)]: asked }, base))), 'Delivery route passed: Post.');
++});
++
++test('references point backwards only', t => {
++  const { commit, base, judge } = repository(t);
++  const third = 'tech-table/2026-12/28-impresario-2';
++  const chain = { [at(wish)]: asked, [at(answer)]: answered, [at(third)]: letter('Impresario', 'for the record', undefined, `Answers: ${answer}\n`) };
++  assert.equal(judge(commit(chain, base)), 'Delivery route passed: Post.');
++  assert.match(judge(commit({ ...chain, [at(wish)]: letter('Impresario', 'for Tech Table: tell us', undefined, `Answers: ${answer}\n`) }, base)), /refer to each other in a circle/);
 +});
 +
 +test('a box holds letters only, and letters travel in no other way', t => {
@@ -601,8 +617,8 @@ index 0000000..5f3ed53
 +  const problem = body => letterProblem(at(wish), Buffer.from(letter('Impresario', 'for the record', `${body}\n`)), () => true);
 +  for (const body of [
 +    'See https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/579.', 'raw.githubusercontent.com/Kai-Hacks-AI/KHAI-PLAYS/main/README.md',
-+    'See https://github.com/Kai-Hacks-AI/KHAI%2DPLAYS/pull/579.', 'See https://example.org/?to=https%3A%2F%2Fgithub.com%2FKai-Hacks-AI%2FKHAI-PLAYS.', 'github.com/Kai-Hacks-AI/KHAI&#45;PLAYS',
-+    'It is in #579.', 'It is in &#35;579.', 'It is in GH-579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in issue #7.', 'It is in ../pull/579.', 'See /actions/runs/123456.', 'Look at 4614441a.', `Look at ${'ab12'.repeat(10)}.`,
++    'See https://github.com/Kai-Hacks-AI/KHAI%2DPLAYS/pull/579.', 'See https://github.com/Kai-Hacks-AI/KHAI%2525252DPLAYS/pull/579.', 'See https://example.org/?to=https%3A%2F%2Fgithub.com%2FKai-Hacks-AI%2FKHAI-PLAYS.', 'github.com/Kai-Hacks-AI/KHAI&#45;PLAYS',
++    'It is in #579.', 'It is in &#35;579.', 'It is in GH-579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in issue #7.', 'It is in ../pull/579.', 'See /actions/runs/123456.', 'Look at 4614441a.', 'Look at 4614441.', 'Run check.js.', 'Run start.sh.', `Look at ${'ab12'.repeat(10)}.`,
 +    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On rehearsal/foo now.', 'On workshop/cloud/foo now.', 'On claude/project-thread-abc now.', 'On post/2026-12-28-1 now.', 'On origin/repertoire now.',
 +    'Read patterns/language/play.md.', 'Read delivery/check.mjs.', 'Read delivery/foo.sha256.', 'Read README.md.', 'Read units.json.', '[here](../../../delivery/README.md)', '[here](28-impresario-2.md)', '[here]\n\n[here]: ../x',
 +  ]) assert.match(problem(body) ?? 'passed', /^It (?:names|links)/, body);
