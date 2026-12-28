@@ -1,0 +1,21 @@
+Here are two scenes, P and Q, and two descriptions of a tone, 1 and 2. One description belongs to each scene. Read everything completely.
+
+Which description belongs to which scene? Quote two lines from each scene that decided it, and say how sure you are: sure, rather sure, or a guess. If you can't tell the scenes apart by their tone, say that instead.
+
+Don't judge quality, and don't comment on language errors.
+
+Description 1:
+
+{{tone1}}
+
+Description 2:
+
+{{tone2}}
+
+Scene P:
+
+{{sceneP}}
+
+Scene Q:
+
+{{sceneQ}}

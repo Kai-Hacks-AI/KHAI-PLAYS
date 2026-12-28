@@ -1,0 +1,9 @@
+{
+  "why": "These files quote the texts of the reader's checks. They stay with the texts on the operator's machine.",
+  "files": {
+    "reading/check-1/answer.md": "1d1aa6dc10d81e636a58a27ed0933c6c049b0b7c0459cbe2c89bfbca90d3f179",
+    "reading/check-1/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reading/check-1/session.jsonl": "49ad2162059f6247b0d5c4e535cc06be2e6c82dd1ad42bdad04df2ecd492bcd2",
+    "reading/check-1/stderr.log": "18bb64a8388f492c4638fe8f387229b501668a762abf30c28b986e0ce4d569de"
+  }
+}

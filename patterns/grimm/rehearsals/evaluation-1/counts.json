@@ -1,0 +1,50 @@
+{
+  "schema": "khai-lens-counts@1",
+  "lens": "grimm",
+  "verdict": "Not established",
+  "S0": false,
+  "S1": null,
+  "S2": null,
+  "S3": null,
+  "S4": null,
+  "T": null,
+  "complete": null,
+  "checks": [
+    {
+      "name": "check-1",
+      "more": [
+        "G3",
+        "G4"
+      ],
+      "hits": {
+        "G1": [
+          0,
+          0
+        ],
+        "G2": [
+          2,
+          2
+        ],
+        "G3": [
+          2,
+          1
+        ],
+        "G4": [
+          2,
+          1
+        ],
+        "G5": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "kept": [
+    "G3",
+    "G4"
+  ],
+  "shown": {},
+  "borrowed": [],
+  "cross": null
+}

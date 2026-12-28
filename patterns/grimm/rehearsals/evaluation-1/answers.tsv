@@ -1,0 +1,22 @@
+reading	run	question	answer	quotes	note
+check-1	-	own texts	Q,R		
+check-1	P	G1	no	-	
+check-1	P	G2	yes	valid	
+check-1	P	G3	yes	valid	
+check-1	P	G4	unclear	-	
+check-1	P	G5	no	-	
+check-1	Q	G1	unclear	-	
+check-1	Q	G2	yes	valid	
+check-1	Q	G3	yes	valid	
+check-1	Q	G4	yes	valid	
+check-1	Q	G5	no	-	
+check-1	R	G1	no	-	
+check-1	R	G2	yes	valid	
+check-1	R	G3	yes	valid	
+check-1	R	G4	yes	valid	
+check-1	R	G5	no	-	
+check-1	S	G1	no	-	
+check-1	S	G2	yes	valid	
+check-1	S	G3	no	-	
+check-1	S	G4	yes	valid	
+check-1	S	G5	no	-	
