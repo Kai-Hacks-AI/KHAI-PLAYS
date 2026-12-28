@@ -57,7 +57,7 @@ All artistic texts are written in German, each in a voice of its own. The Direct
 
 ## What comes later
 
-**A Company may hold any number of each kind of object, or none** ([the Owner, 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160879169)). So this Opening isn't the measure of the house. Pieces stay open for a later Casting, and they may stand for key works of the brothers.
+**A Company may hold any number of each kind of object, or none** ([the Owner, 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160879169)). So this Opening isn't the measure of the house. Whether the house needs a Piece at all is asked from its own core, and none is a valid answer.
 
 The Personas, further chairs of the Company, and who sits on which. **One chair is in reserve:** *Bewahrer*, the keeper of the common store. It is written only if keeping turns out to be a standpoint of its own. That is a second commission of the same house: its own record, `delivery/commissions/playhouses-grimm-personas.json`, and its own Rehearsal, `rehearsal/playhouses/grimm-personas`. The Persona briefs wait for it. A Rehearsal that is closed takes nothing more, so a text that comes too late for this Opening goes there too.
 

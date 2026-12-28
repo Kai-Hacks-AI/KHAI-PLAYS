@@ -20,7 +20,7 @@
 
 ## The key of a row
 
-1. **The established register of the author first:** `KHM-1843-24`, `HCA-16`. The number of a Grimm tale always has the year of its edition. A Piece may name two editions of the same tale, and then its row has both keys.
+1. **The established register of the author first:** `KHM-1843-182`, `HCA-8`. The number of a Grimm tale always has the year of its edition.
 2. **Otherwise a name of ours:** the house and the English name of the file, such as `grimm-teller`. The title may change and the key doesn't.
 3. **A Play of both houses has one key and stands on both pages,** in the same state.
 
@@ -51,8 +51,8 @@ It changes nothing. It reports:
 | | Grimm | Andersen |
 |---|---:|---:|
 | for the stage | 2 | 2 |
-| in the house | 11 | 7 |
+| in the house | 10 | 6 |
 
-**Five proposals wait for the Owner:** *Frau Holle*, Dortchen Wild and Marie Hassenpflug at Grimm, *Den lille Havfrue* and Henriette Wulff at Andersen. They come from Scene Shop ([1591](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225), [1592](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162018549), [1595](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162065160)). The numbers need not match, and no row is there for the sake of the other house.
+**Three proposals wait for the Owner:** Dortchen Wild and Marie Hassenpflug at Grimm, Henriette Wulff at Andersen. They come from Scene Shop ([1591](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225), [1592](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162018549)). *Frau Holle* and *Den lille Havfrue* are out: [the Owner returned both](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165254911), and no Piece is considered until a house needs one from its own core. The numbers need not match, and no row is there for the sake of the other house.
 
 **Not in it:** the two old lenses. They are evidence and no works of a house.

@@ -27,7 +27,6 @@
 | `andersen-narrator` | Fortæller, en position | i gang | teksten bliver skrevet | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 | `andersen-process` | et forløb, endnu uden navn | i gang | teksten bliver skrevet | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 | `andersen-pitch` | en tone | i gang | teksten bliver skrevet | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `HCA-16` | *Den lille Havfrue*, 1837 | forslag | ejeren bestemmer | [forslag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162065160) |
 | `andersen-hans-christian-andersen` | Hans Christian Andersen, en figur | planlagt | kommer efter husets første åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 | `andersen-henriette-wulff` | Henriette Wulff, en figur | forslag | ejeren bestemmer | [forslag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162018549) |
 <!-- END WORK INDEX -->
