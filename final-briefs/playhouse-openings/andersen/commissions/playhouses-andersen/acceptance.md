@@ -53,11 +53,15 @@ A similarity between two texts is no fault in itself, and neither is an old turn
 | Who reads | What |
 |---|---|
 | Scene Shop | the questions above |
-| The Critic's seat | **the finished Company as a whole,** once: the Place, every accepted text and the overview, side by side, without this plan and without the older versions. No text goes there singly or as a draft |
+| The Critic's seat | **the finished Company as a whole,** once: the Place, every accepted text and the overview, side by side, at one pinned commit. No text goes there singly or as a draft |
 | Tech Table | the programs, and that no sentence comes from a tale |
 | The two tested readers, `gpt-6.2-astra` and `claude-sonnet-5-6`, and a seat that checks every mark by hand | the Danish of the finished texts and the overview together. Neither reader sees the marks of the other or anything from the author's session. **The record says that no native Danish literary reader has read these texts.** The Owner chose [this way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382) for the time being. Each model session needs its own yes |
 | The Owner | whether each text is accepted |
 
-**When the Critic reads:** after the last Casting and before the Closing. The finding goes to the Owner, who decides whether anything changes. It is no gate, and it accepts or refuses no text.
+**How the Critic reads** ([decided by the Owner](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376)): once, after the last Casting and before the Closing. The seat meets the Company as it is about to open: the overview, the Place and every accepted text, at their paths and in their language. What is missing is missing. It gets one question and nothing else:
+
+> What do you make of this Company as it stands?
+
+It never gets a brief, a checklist, this acceptance, an earlier reading, the Sourcebook, an authorization or another house. Its letter goes to the Owner unedited. It is no gate, and it accepts or refuses no text. **The session needs a yes of its own, and so does every fresh reading.** A changed text doesn't start one by itself.
 
 This acceptance is for the finished house. The Casting that brings in these briefs adds none of its texts, so nothing here applies to it.

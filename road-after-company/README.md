@@ -177,7 +177,7 @@ git -C $Work ls-tree HEAD "playhouses/$House/commissions/playhouses-$House/"
 
 | File | Grimm | Andersen |
 |---|---|---|
-| `acceptance.md` | `890e03263d28c45fcadc31d968c298a208a9ff26` | `b196854eccad419e76fabe2128963e4a2e0ab590` |
+| `acceptance.md` | `dd9585591532f8183f4739a43bef8cee2f51f03a` | `0c09fdc65f77c1770e22b3503611a845a41a83e9` |
 | `author-brief-company.md` | `ca4eebb5af0f576d3268e69ed584b8b4366523aa` | `019e5cdd2fd881df3470f7f750702991fe35dd71` |
 | `author-brief-director.md` | `63ea7c3279f4eb5ba7f355de1b3d1437bec75dd9` | |
 | `author-brief-place.md` | `c14892759017cd6f632052b9f80e11a53a655f3f` | `c0404c72b8fb18abbf7bdd01eecab58e428c2da7` |

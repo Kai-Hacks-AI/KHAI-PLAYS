@@ -50,7 +50,7 @@
 | The Danish | the two tested readers, `gpt-6.2-astra` and `claude-sonnet-5-6`, together with the other finished texts of the house. **That comes later, and each reader's session needs a yes of its own.** A seat checks every mark by hand. It is the way that you [extended to these texts](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382) |
 | What the record says | that no native Danish literary reader has read it |
 | Artistic | Scene Shop, then you |
-| The finished Company as a whole, with the Place, once, before the Closing | the Critic's seat |
+| The finished Company as a whole, with the Place, once, before the Closing | the Critic's seat, asked only "What do you make of this Company as it stands?" Its letter comes to you unedited, and [the session needs a yes of its own](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376) |
 | The form | Tech Table |
 
 **What to judge it by:** What in this Place is about Hans Christian Andersen and could not belong to any traveller or any inn? Can a performer do something there at once? Does anything still happen when nobody is home?

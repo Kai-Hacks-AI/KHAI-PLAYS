@@ -51,7 +51,7 @@ Nobody sees another's result before handing in their own. A reading by a model w
 | **artistic** | **you** ([your word](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8157732426)). Scene Shop wrote the sketch and can read as well, but not as the independent one | the Position, then the sketch | Is the chair alive while it is empty? Do its pulls really pull against each other, with more than one answer? Is it about the voices in the room now, and not about a page? Would it mean something in another room? |
 | **form** | Tech Table | the Position and its commit | headings, language, owner, checks, and whether anything of another text shows through |
 
-The Critic's seat reads it later, with the finished Company as a whole and never alone.
+The Critic's seat reads it later, with the finished Company as a whole and never alone. [One open question, no brief, and a yes of its own](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376).
 
 ## The brief against your decisions of 28 December
 

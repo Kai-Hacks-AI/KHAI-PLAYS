@@ -57,7 +57,7 @@ If you prefer to say yes at the end, say it at step 3 with the commit. The words
 |---|---|
 | The German | **you** |
 | Artistic | Scene Shop, then you. Each text gets a finding of its own |
-| The finished Company as a whole, once, before the Closing | the Critic's seat, without the plan or the older versions |
+| The finished Company as a whole, once, before the Closing | the Critic's seat, asked only "What do you make of this Company as it stands?" Its letter comes to you unedited, and [the session needs a yes of its own](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376) |
 | The form | Tech Table |
 
 ---

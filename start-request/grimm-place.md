@@ -60,7 +60,7 @@ Scene Shop [suggests one more precision](https://github.com/Kai-Hacks-AI/KHAI-PL
 |---|---|
 | The German | **you** |
 | Artistic | Scene Shop, then you |
-| The finished Company as a whole, with the Place, once, before the Closing | the Critic's seat |
+| The finished Company as a whole, with the Place, once, before the Closing | the Critic's seat, asked only "What do you make of this Company as it stands?" Its letter comes to you unedited, and [the session needs a yes of its own](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376) |
 | The form | Tech Table |
 
 **What to judge it by:** What in this Place is about the Brothers Grimm and could not belong to any other house? Can a performer do something there at once? Does anything still happen when nobody is home?

@@ -58,7 +58,7 @@ If you prefer to say yes at the end, say it at step 3 with the commit. The words
 | The Danish | the two tested readers, `gpt-6.2-astra` and `claude-sonnet-5-6`, once, with the finished texts and the overview together. **That comes later, and each reader's session needs a yes of its own.** Neither sees the other's marks or anything of the author's session, and a seat checks every mark by hand |
 | What the record says | that no native Danish literary reader has read it |
 | Artistic | Scene Shop, then you. Each text gets a finding of its own |
-| The finished Company as a whole, once, before the Closing | the Critic's seat, without the plan or the older versions |
+| The finished Company as a whole, once, before the Closing | the Critic's seat, asked only "What do you make of this Company as it stands?" Its letter comes to you unedited, and [the session needs a yes of its own](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376) |
 | The form | Tech Table |
 
 The way for the Danish is the one that you [extended to these texts](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382).
