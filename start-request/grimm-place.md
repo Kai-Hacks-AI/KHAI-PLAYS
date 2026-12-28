@@ -1,46 +1,57 @@
-# For the Owner: the Place of the Grimm Playhouse, a proposal
+# For the Owner: may the Place of the Grimm Playhouse be written, in one session?
 
-*Don't show this page to an author. 28 December 2026 (1548).*
+*Don't show this page to an author. Renewed with 1626. The Andersen Playhouse has a [question of its own](andersen-place.md), and one yes doesn't include the other.*
 
-**We propose that the Place is the next text of the Grimm Playhouse after its Director, written in one session.** This page asks for no session yet. What you can say now is whether [the brief](../final-briefs/playhouses/grimm/commissions/playhouses-grimm/author-brief-place.md) asks for the right thing.
+**May one author write the Place of the Grimm Playhouse in German, in one model session, with one more only for a technical failure?** Everything the session gets is fixed, and the start has been tried out without a model.
 
-**Why it is needed:** `playhouses/grimm/playhouse.md` is the page that every other file of the house names as its owner. The Director can be written without it, but the Rehearsal can't close without it.
+**Why this text is needed:** the house can't close without it. `playhouses/grimm/playhouse.md` is the page on which the house shows itself, and every other file names it as its owner. It is the only one of the texts asked for that can't be left out.
 
-## What is new in the brief
+## What is written
 
-It existed already, and it asked for a place of its own kind that need not resemble anybody. You have said since that [in the Grimm house everything is about Grimm](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158520395), and that a house shows this [through meaningful things, as a culture does](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158566842). So the brief now says so, and it gives the author two facts to push against:
-
-- **The title page says "gathered" and not "written".** The voices belong to others.
-- **The edition of 1843 calls itself much enlarged and improved.** What was kept went on changing.
-
-**It asks for no fairy-tale scenery and retells no tale.** The brothers needn't be at home, so that another Play can borrow the Place alone. We took out Andersen's visit of Christmas 1845, because it pointed to one evening.
-
-## The commission
+**The brief begins with the weight of a shared household, and of work that has accumulated over years.** Two facts stand behind it. The title page of the tales says *gesammelt*, gathered, and not written. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing. What that does to a place is the author's to find.
 
 | | |
 |---|---|
-| The text | `playhouses/grimm/playhouse.md`, a Place in German, today's spelling |
-| The author gets | the brief and the thirteen files of the Playwright Skill, 14 in all |
-| The author never gets | the Director or any other text of the house, a Persona, a Play, a source to look things up |
+| The author gets | [the brief](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/author-brief-place.md) and the thirteen files of the Playwright Skill, 14 in all |
+| The author never gets | another text of the house, the other house, a Persona, a Play, this page, or the web |
 | Who writes | Claude Opus 5.6 at medium effort, on your subscription, at most 60 minutes |
-| Sessions | 1, and 1 in reserve for a technical failure |
-| What comes back | the Place, and a short English text for the Sourcebook that keeps attested and invented apart |
-| Who reads it | you, in the German. Tech Table checks the form |
+| Sessions | 1, and 1 in reserve |
+| What goes back | the unchanged output of the format checks, at most three times |
+| What you get | one Place, which you accept or refuse, and a short English account for the Sourcebook that keeps the attested and the invented apart |
 
-## What it waits for
+**What the brief doesn't ask for:** fairy-tale scenery, a tale, or a reconstruction of the dwelling in Lennéstraße. What is attested about it stands at the end of the brief, and the author may leave all of it out.
+
+## The words of a yes
+
+> Yes to one session that writes the Place of the Grimm Playhouse, as in the draft `auth-003` with SHA-256 `0829053df94752b55b7cff3a40eda7e49ba9fc0136f439e13a997447290cfa08`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
+
+**Why you can say it now:** the draft already names all 14 files by their hash. A script adds the commit of the Rehearsal and refuses if any file differs.
+
+## What happens after your yes
+
+1. The commission of the house is cast with all its briefs. **You review that pull request.** It is the same one as for [the first texts of the house](house-grimm.md), so it comes only once.
+2. The commit is added, and the trial without a model runs on the Windows machine.
+3. The authorization is cast. **You review it.** The authorizations of the house that you have said yes to can come in one pull request.
+4. The session starts. The order among the sessions of the house doesn't matter, and no author learns of another.
+
+## The stops
+
+1. **The author says that something is missing:** stop, and you are asked.
+2. **Wrong model, wrong tools, a file read outside the room, or the network used:** stop at once. That is what the reserve is for, and the failure is written down before anybody reads the text.
+3. **A file has another hash than the draft names:** no start. The authorization is void, and you get a new question.
+4. **A weak text is never a reason to run again.** It comes to you as it is. If you refuse it, the house waits, and a new text would be a new question.
+
+## Who reads it
 
 | | |
 |---|---|
-| Your decision on [what belongs in a Playhouse](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158459737) | open. If things move from the lens into the house, the brief may change again |
-| You accept the brief | after that |
-| The Rehearsal of the Playhouse | registered (#589), not made yet |
-| The brief is cast, then the authorization with every hash | then |
-| Your yes to the session | last, on that pull request |
-
-**The Director can go first or second.** Neither author sees the other's text.
+| The German | **you** |
+| Artistic | Scene Shop, then you |
+| The finished Company as a whole, with the Place, once, before the Closing | the Critic's seat |
+| The form | Tech Table |
 
 **What to judge it by:** What in this Place is about the Brothers Grimm and could not belong to any other house? Can a performer do something there at once? Does anything still happen when nobody is home?
 
 ---
 
-**For the operator:** the draft of the authorization is [`auth-003`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-003.md), the script is `start-playhouse.ps1 grimm-place`, the room is `room-6`. Everything else is as on [the page for the Playhouses](playhouses.md).
+**For the operator:** `<text>` is `grimm-place`, the room is `%PUBLIC%\khai-plays\room-6`, the draft is [`auth-003`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-003.md), and the brief has the SHA-256 `2ffeff3ba23a1738d07eb93d1dd0e2de73c92cc157e8fd10f9f0c82b5926d286`. The message is `write-grimm-place.txt`, `3fcd33712a20f9a44213c5d06f1958a3ded96d916f573451e5fa9957d351d7c4`. The other start files and the steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator), with `grimm-place` as `<text>` and `playhouses/grimm/playhouse.md` as the only file for `format-checks.mjs`.

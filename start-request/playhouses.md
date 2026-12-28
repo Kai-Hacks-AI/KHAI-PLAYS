@@ -1,49 +1,15 @@
-# For the Owner: may the two Playhouses be written, one session for each text?
+# The writing sessions of the two Playhouses: the operator's page
 
 *Don't show this page to an author. It names every text.*
 
-**May each of these five texts be written in one model session? We ask for one text at a time, and the first is the Place of the Grimm Playhouse.**
+**The questions for the Owner stand on pages of their own now,** one for each session:
 
-**Not yet: this page shows what the question will be.** What it still waits for stands below.
+| House | Place | First texts | Director |
+|---|---|---|---|
+| Grimm | [question](grimm-place.md) | [question](house-grimm.md) | [question](grimm-director.md) |
+| Andersen | [question](andersen-place.md) | [question](house-andersen.md) | none is asked for |
 
-## What is written
-
-| Order | Text | Language | The author gets | Time | Reserve |
-|---|---|---|---|---|---|
-| 1 | the Place of the Grimm Playhouse | German | the brief, the Playwright Skill | 60 minutes | 1 |
-| 2 | the Place of the Andersen Playhouse | Danish | the same | 60 minutes | 1 |
-| 3 | Jacob Grimm | German | the brief, the Skill, 14 files from Language and Tongues, and Cultures if it has opened | 120 minutes | 1 for both brothers together |
-| 4 | Wilhelm Grimm | German | the same | 120 minutes | see Jacob |
-| 5 | Hans Christian Andersen | Danish | the same | 120 minutes | 1 |
-
-Claude Opus 5.6 at medium effort writes, on your subscription. **Together 5 sessions, and 4 in reserve.** Each author also writes a short English text for the Sourcebook. No author sees another text, another brief or this page.
-
-**The Places come first because they use no Pattern.** They don't wait for the tests of Language and Tongues, and you would read one finished text of each Playhouse before any Persona is written. The sessions and the reserve of the two Places are new and come on top of what you have approved so far.
-
-## What changed in the briefs
-
-Your [decision on #553](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8132135104) is in all of them. An author may invent a mother tongue, a dialect or an accent and says in the Sourcebook that it is invented. Feelings and loyalties may be written or may emerge in a Performance.
-
-**One question stays open: may a Persona get a width for thinking?** The briefs say no for now.
-
-## The stops
-
-1. **The author says that something is missing:** stop, and you are asked.
-2. **Wrong model, wrong tools, a file read outside the room, or the network used:** stop at once. That is what the reserve is for, and the failure is written down before anybody reads the text.
-3. **A weak text is never a reason to run again.** It comes to you as it is.
-
-You read the texts, or a person you name. A yes to this page is a yes to writing only. The readings by a second model that the operator's briefs describe need a yes of their own.
-
-## What is still missing
-
-| | The two Places | The three Personas |
-|---|---|---|
-| Your yes to the rename plan (#550), and its steps up to the new registrations (step 6), so that no written file has to move | open | open |
-| The briefs are accepted and cast under `playhouses/` | open | open |
-| The changes to the Playwright Skill (1119) have opened | open | open |
-| Language and Tongues are tested and opened | not needed | open. Your decision that a Play needn't wait for them speaks of Plays. A Persona still gets files from both |
-| The authorization is stamped, and `check -Draft` has passed with it on Windows | then | then |
-| The authorization is cast | last | last |
+**The Personas come later,** with [briefs and a Rehearsal of their own](../final-briefs/playhouse-personas). What stands about Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen below belongs to the older briefs. It is renewed when that track comes up.
 
 ---
 
