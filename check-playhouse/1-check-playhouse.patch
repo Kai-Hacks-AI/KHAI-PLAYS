@@ -1,14 +1,14 @@
 diff --git a/delivery/check-playhouse.mjs b/delivery/check-playhouse.mjs
 new file mode 100644
-index 0000000..334357d
+index 0000000000000000000000000000000000000000..a209ef8fb6cf16a3bf26520b2741ddeac49da7c3
 --- /dev/null
 +++ b/delivery/check-playhouse.mjs
-@@ -0,0 +1,181 @@
+@@ -0,0 +1,192 @@
 +#!/usr/bin/env node
 +// Checks a finished Playhouse as a whole, before its Closing: one command instead of one for each text.
 +//   node delivery/check-playhouse.mjs playhouses/<name> [--repo <clone>] [--tools-dir <dir>]
-+// It wants a Place, the overview of the Company, a Repertoire and a Sourcebook. Of everything else a house may hold any
-+// number or none. It judges no text. Exit 0: everything passes. 1: something was found. 2: it couldn't be checked.
++// It wants a Place, the overview of the Company, a Repertoire and a Sourcebook. Of every KHAI type a house may hold any
++// number or none, a Play too. It judges no text and calls no house incomplete for what it doesn't hold. Exit 0: everything passes. 1: something was found. 2: it couldn't be checked.
 +import { spawnSync } from 'node:child_process';
 +import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 +import { tmpdir } from 'node:os';
@@ -69,15 +69,23 @@ index 0000000..334357d
 +const overview = `${unit}/company/README.md`;
 +const records = [`${unit}/repertoire.md`, `${unit}/sourcebook.md`];
 +const doors = [`${unit}/README.md`, `${unit}/AGENTS.md`];
-+const kinds = ['place', 'position', 'process', 'pitch', 'piece', 'persona', 'plot', 'plan'];
-+const texts = new Map(files.filter(path => path.endsWith('.md') && ![overview, ...records, ...doors].includes(path)).map(path => [path, read(path)]));
++const kinds = ['place', 'position', 'process', 'pitch', 'piece', 'persona', 'plot', 'plan', 'play'];
++// A README.md or AGENTS.md further inside is a way in as well. Whether one may be delivered there, delivery/check.mjs says.
++const isDoor = path => path !== overview && /\/(?:README|AGENTS)\.md$/.test(path);
++const texts = new Map(files.filter(path => path.endsWith('.md') && ![overview, ...records].includes(path) && !isDoor(path)).map(path => [path, read(path)]));
++// The folder decides whose a text is, as in the Dramaturg's index. What lies in the house is the house's, in its Company or
++// beside it. A Play with a play.md of its own is its own, with everything in its folder. What the house borrows lies elsewhere.
++const ownerOf = path => {
++  for (let folder = posix.dirname(path); folder !== unit; folder = posix.dirname(folder)) if (files.includes(`${folder}/play.md`)) return `${folder}/play.md`;
++  return house;
++};
 +const typeOf = path => field(texts.get(path), 'type');
 +const objects = [...texts.keys()].filter(path => kinds.includes(typeOf(path)));
 +const shape = [house, overview, ...records].filter(path => !files.includes(path)).map(path => `${path} is missing`);
 +if (texts.has(house) && typeOf(house) !== 'place') shape.push(`${house} is no Place`);
 +for (const path of files) if (!path.endsWith('.md')) shape.push(`${path} is no text of a house`);
-+for (const path of texts.keys()) if (!objects.includes(path)) shape.push(`${path} has ${typeOf(path) === undefined ? 'no type' : `the type "${typeOf(path)}", which no house holds`}`);
-+for (const path of objects) if (field(texts.get(path), 'owner') !== house) shape.push(`${path} doesn't name ${house} as its owner`);
++for (const path of texts.keys()) if (!objects.includes(path)) shape.push(`${path} has ${typeOf(path) === undefined ? 'no type' : `the type "${typeOf(path)}", which KHAI doesn't know`}`);
++for (const path of objects) if (field(texts.get(path), 'owner') !== ownerOf(path)) shape.push(`${path} doesn't name ${ownerOf(path)} as its owner`);
 +const counted = kinds.map(kind => [kind, objects.filter(path => typeOf(path) === kind).length]).filter(([, count]) => count).map(([kind, count]) => `${count} ${kind}`);
 +report('shape', shape, `${counted.join(', ')}${doors.every(path => files.includes(path)) ? '' : '. No front page yet, README.md and AGENTS.md'}`);
 +
@@ -92,22 +100,22 @@ index 0000000..334357d
 +  report('personas', done.status === 0 ? [] : spoken(done), `${personas.length} texts`);
 +}
 +
-+// Each text stands on its own in the one language of the house.
++// Each text says its own language, because it can be borrowed alone, and is written in the language that it says. A section in
++// another one stands under "sections". A text may speak another language than the house: that is named, and people decide it.
 +const voiced = [...objects, ...(files.includes(overview) ? [overview] : [])];
-+const language = texts.has(house) ? field(texts.get(house), 'language') : undefined;
-+const heard = [];
-+for (const path of voiced) {
-+  const own = field(read(path), 'language');
-+  if (!own || own !== language) heard.push(`${path} says ${own ? `language: ${own}` : 'no language'}, and the house speaks ${language ?? 'none'}`);
-+}
-+const judged = voiced.length ? parsed(node(languageCheck, '--json', '--gate-detection', '--root', repo, ...voiced), 'lang-check.mjs').files : [];
++const spokenIn = path => field(read(path), 'language');
++const language = texts.has(house) ? spokenIn(house) : undefined;
++const heard = voiced.filter(path => !spokenIn(path)).map(path => `${path} says no language`);
++const guests = voiced.filter(path => spokenIn(path) && language && spokenIn(path).toLowerCase() !== language.toLowerCase());
++const judged = voiced.length ? parsed(node(languageCheck, '--json', '--gate-detection', '--root', repo, ...voiced), 'lang-check.mjs').files.filter(({ path }) => voiced.includes(path)) : [];
 +for (const { path, structural, detection, findings } of judged) {
 +  const named = findings.filter(({ code }) => code);
 +  if (structural !== 'PASS' || detection === 'FAIL') heard.push(...named.map(({ code, message }) => `${path}: ${code}: ${message}`));
 +  else if (named.some(({ code }) => code === 'LANG_INHERIT_UNRESOLVED')) heard.push(`${path}: LANG_INHERIT_UNRESOLVED`);
 +}
 +const short = judged.filter(({ detection }) => detection === 'UNKNOWN').map(({ path }) => path);
-+report('language', heard, `${voiced.length} texts in ${language}${short.length ? `. Too short or too mixed to judge, so read them yourself: ${short.join(', ')}` : ''}`);
++report('language', heard, `${voiced.length} texts, each in the language that it says, and the house speaks ${language}${short.length ? `. Too short or too mixed to judge, so read them yourself: ${short.join(', ')}` : ''}`);
++if (guests.length) console.log(`NOTE another language than the house's needs the Owner's word: ${guests.map(path => `${path} (${spokenIn(path)})`).join(', ')}`);
 +
 +// The overview and the Company say the same. No text leads a reader to a commission or into a rehearsal.
 +const linksOf = path => [...read(path).matchAll(/\]\(<?([^)>\s#]+)[^)]*\)/g)].map(([, target]) => target).filter(target => !/^[a-z][a-z0-9+.-]*:/i.test(target)).map(target => posix.join(posix.dirname(path), decodeURI(target)));
@@ -116,7 +124,7 @@ index 0000000..334357d
 +  const named = linksOf(overview);
 +  for (const path of objects) if (typeOf(path) === 'position' && path.startsWith(`${unit}/company/`) && !named.includes(path)) strays.push(`${overview} doesn't name ${path}`);
 +}
-+for (const path of files.filter(name => name.endsWith('.md') && name !== doors[1])) {
++for (const path of files.filter(name => name.endsWith('.md') && !(isDoor(name) && name.endsWith('/AGENTS.md')))) {
 +  for (const target of linksOf(path)) {
 +    if (/(?:^|\/)(?:commissions|rehearsals)(?:\/|$)/.test(target)) strays.push(`${path} leads to ${target}`);
 +    else if (target.startsWith(`${unit}/`) && !existsSync(join(repo, target))) strays.push(`${path} leads to ${target}, which isn't there`);
@@ -124,6 +132,7 @@ index 0000000..334357d
 +}
 +report('links', strays, 'the overview names each Position, and every link inside the house arrives');
 +
++const known = [...voiced, ...records.filter(path => files.includes(path))];
 +// In a clone that is thrown away, one Play for each text borrows that text alone. The Dramaturg's index has to be content
 +// with the house and with every loan. Then one letter changes in each text, and the index has to notice each change.
 +const indexOf = (folder, commit, scopes) => {
@@ -131,6 +140,9 @@ index 0000000..334357d
 +  // It calls some findings diagnostics and others gaps. A finished house has neither.
 +  return { documents: index.documents, findings: [...index.diagnostics, ...index.gaps] };
 +};
++// What the house itself borrows is read along, so that each loan can be followed. The other house isn't judged here.
++const lenders = [...new Set([...known].flatMap(path => (/^---\n(.*?)\n---(?:\n|$)/s.exec(read(path))?.[1] ?? '').match(/(?<![\w.\/-])(?:patterns|plays|playhouses)\/[a-z0-9-]+(?=\/)/g) ?? []))]
++  .filter(folder => folder !== unit && existsSync(join(repo, folder)));
 +const plays = objects.map((path, number) => ({ path, play: `plays/loan-trial-${number + 1}` }));
 +const borrower = (path, play) => `---
 +title: Loan trial
@@ -160,7 +172,7 @@ index 0000000..334357d
 +  const indexAfter = message => {
 +    git(clone, 'add', '-A');
 +    git(clone, '-c', 'user.name=check', '-c', 'user.email=check@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-q', '--no-verify', '--allow-empty', '-m', message);
-+    return indexOf(clone, git(clone, 'rev-parse', 'HEAD'), [unit, ...plays.map(({ play }) => play)]);
++    return indexOf(clone, git(clone, 'rev-parse', 'HEAD'), [unit, ...lenders, ...plays.map(({ play }) => play)]);
 +  };
 +  for (const { path, play } of plays) {
 +    mkdirSync(join(clone, play), { recursive: true });
@@ -172,9 +184,8 @@ index 0000000..334357d
 +} finally {
 +  rmSync(scratch, { recursive: true, force: true });
 +}
-+const known = [...voiced, ...records.filter(path => files.includes(path))];
 +report('index', [
-+  ...quiet.findings.filter(({ location }) => !location.startsWith('plays/')).map(({ location, code, message }) => `${location}: ${code}: ${message}`),
++  ...quiet.findings.filter(({ location }) => ![...lenders, ...plays.map(({ play }) => play)].some(folder => location.startsWith(`${folder}/`))).map(({ location, code, message }) => `${location}: ${code}: ${message}`),
 +  ...known.filter(path => !quiet.documents.includes(path)).map(path => `${path} isn't in the index`),
 +], `${known.length} documents, no finding`);
 +const concerns = play => ({ location }) => location.startsWith(`${play}/`);
@@ -187,10 +198,10 @@ index 0000000..334357d
 +process.exitCode = failed ? 1 : 0;
 diff --git a/delivery/check-playhouse.test.mjs b/delivery/check-playhouse.test.mjs
 new file mode 100644
-index 0000000..355ea7d
+index 0000000000000000000000000000000000000000..c38d9326bef83c36b357acdda429d99a08e0e2d1
 --- /dev/null
 +++ b/delivery/check-playhouse.test.mjs
-@@ -0,0 +1,136 @@
+@@ -0,0 +1,224 @@
 +// Tests for delivery/check-playhouse.mjs. They need the tools of the Skills, as the tests of check-templates.mjs do.
 +import assert from 'node:assert/strict';
 +import { execFileSync, spawnSync } from 'node:child_process';
@@ -227,7 +238,7 @@ index 0000000..355ea7d
 +};
 +
 +// Runs the check on the complete house with these changes. A null takes a file away.
-+function check(t, changes = {}, { commit = true, args = [unit] } = {}) {
++function check(t, changes = {}, { commit = true, args = [unit], then } = {}) {
 +  const repo = mkdtempSync(join(tmpdir(), 'house-test-'));
 +  t.after(() => rmSync(repo, { recursive: true, force: true }));
 +  const git = (...rest) => execFileSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', ...rest], { cwd: repo });
@@ -246,6 +257,11 @@ index 0000000..355ea7d
 +  git('add', '-A');
 +  git('commit', '-q', '-m', 'house');
 +  if (!commit) write(changes);
++  if (then) {
++    write(then(git('rev-parse', 'HEAD').toString().trim()));
++    git('add', '-A');
++    git('commit', '-qm', 'then');
++  }
 +  const { status, stdout, stderr } = spawnSync(process.execPath, [script, ...args, '--repo', repo, '--tools-dir', tools], { encoding: 'utf8' });
 +  return { status, stdout, stderr };
 +}
@@ -257,6 +273,90 @@ index 0000000..355ea7d
 +  const result = check(t);
 +  passes(result);
 +  assert.match(result.stdout, /^PASS shape: 1 place, 1 position, 1 process$/m);
++});
++
++const play = owner => `---
++title: The last evening
++type: play
++description: The stove is cold and nobody wants to be the first to leave.
++language: en
++source: original
++owner: ${owner}
++---
++
++## Estate
++
++The small theatre by the harbour wrote this Play and looks after it.
++
++## Name
++
++The last evening
++
++## Arc
++
++It begins when the stove goes cold and it ends when somebody opens the door.
++
++## Company
++
++Whoever has stayed until now takes part, and nobody else is expected tonight.
++
++## Triggers
++
++The lamps burn low, and the keeper has not yet come down with the key.
++
++## Stakes
++
++Whoever leaves first gives up the chair near the stove for the whole winter.
++`;
++
++test('a house may hold a Play, as its own or as one that stands for itself', { skip }, t => {
++  const inside = `${unit}/company/evening.md`;
++  const apart = `${unit}/evening/play.md`;
++  const beside = `${unit}/evening/process/cooling.md`;
++  const cooling = complete[`${unit}/company/process/cooling.md`];
++  const good = check(t, { [inside]: play(house), [apart]: play(apart), [beside]: cooling.replace(`owner: ${house}`, `owner: ${apart}`) });
++  passes(good);
++  assert.match(good.stdout, /^PASS shape: 1 place, 1 position, 2 process, 2 play$/m);
++  const { status, stdout } = check(t, { [inside]: play(inside), [apart]: play(house), [beside]: cooling });
++  assert.equal(status, 1);
++  assert.match(stdout, /company\/evening\.md doesn't name playhouses\/demo\/playhouse\.md as its owner/);
++  assert.match(stdout, /evening\/play\.md doesn't name playhouses\/demo\/evening\/play\.md as its owner/);
++  assert.match(stdout, /evening\/process\/cooling\.md doesn't name playhouses\/demo\/evening\/play\.md as its owner/);
++});
++
++const german = 'Ich darf anfangen, bevor die anderen fertig sind, und niemand im ganzen Haus kann mir dieses Recht nehmen, solange ich auf der Bühne stehe und das Licht noch brennt. Wer nach mir kommt, muss warten, bis ich das letzte Wort gesprochen habe und die Tür wieder offen steht.';
++
++test('a text and a section may speak another language than the house, if they say so', { skip }, t => {
++  const guest = `${unit}/company/guest.md`;
++  const mixed = `${unit}/company/mixed.md`;
++  const inGerman = Object.fromEntries(Object.keys(chapters.position).map(heading => [heading, german]));
++  const result = check(t, {
++    [guest]: text('position', 'Gast', '', inGerman).replace('language: en', 'language: de'),
++    [mixed]: text('position', 'Two voices', 'sections:\n  Loses: de\n', { ...chapters.position, Loses: german }),
++    [overview]: `${complete[overview]}- [Gast](guest.md): vacant\n- [Two voices](mixed.md): vacant\n`,
++  });
++  passes(result);
++  assert.match(result.stdout, /^NOTE another language than the house's needs the Owner's word: playhouses\/demo\/company\/guest\.md \(de\)$/m);
++  const { status, stdout } = check(t, { [voice]: text('position', 'First voice', '', { ...chapters.position, Loses: german }) });
++  assert.equal(status, 1);
++  assert.match(stdout, /first-voice\.md: DETECT_MISMATCH/);
++});
++
++test('a house may borrow from another one, whatever language is spoken there', { skip }, t => {
++  const away = 'playhouses/other/playhouse.md';
++  const lent = 'playhouses/other/company/stimme.md';
++  const lend = { [away]: text('place', 'Das andere Haus').replace(`owner: ${house}`, `owner: ${away}`).replace('language: en', 'language: de'), [lent]: text('position', 'Stimme').replace(`owner: ${house}`, `owner: ${away}`).replace('language: en', 'language: de') };
++  const using = revision => text('position', 'First voice', `uses:\n  optional:\n    - ${lent}\nlenders:\n  other-playhouse: "${revision}"\n`);
++  passes(check(t, lend, { then: revision => ({ [voice]: using(revision) }) }));
++  const inside = `${unit}/evening/play.md`;
++  passes(check(t, lend, { then: revision => ({ [inside]: play(inside).replace('---\n\n', `uses:\n  required:\n    - ${lent}\nlenders:\n  other-playhouse: "${revision}"\n---\n\n`) }) }));
++  const { status, stdout } = check(t, lend, { then: () => ({ [voice]: using('0'.repeat(40)) }) });
++  assert.equal(status, 1);
++  assert.match(stdout, /^FAIL index\n {2}.*first-voice\.md: invalid-lender-revision/m);
++});
++
++test('a README and an AGENTS further inside are ways in, and no texts without a type', { skip }, t => {
++  passes(check(t, { [`${unit}/company/process/README.md`]: '# What changes\n\nBegin with [the stove](cooling.md).\n', [`${unit}/company/process/AGENTS.md`]: '# Working here\n\nThe commission lies in [commissions](../../commissions/first/commission.md).\n' }));
 +});
 +
 +test('of everything but the Place a house may hold none', { skip }, t => {
@@ -283,12 +383,11 @@ index 0000000..355ea7d
 +});
 +
 +test('every mistake is found, and each by its own check', { skip }, t => {
-+  const german = 'Ich darf anfangen, bevor die anderen fertig sind, und niemand im ganzen Haus kann mir dieses Recht nehmen, solange ich auf der Bühne stehe und das Licht noch brennt. Wer nach mir kommt, muss warten, bis ich das letzte Wort gesprochen habe und die Tür wieder offen steht.';
 +  const cooling = `${unit}/company/process/cooling.md`;
 +  const other = name => `${unit}/company/${name}.md`;
 +  const { status, stdout } = check(t, {
 +    [other('note')]: '# A note\n',
-+    [other('evening')]: text('play', 'An evening', '', { Estate: 'Ours.' }),
++    [other('evening')]: text('opera', 'An evening', '', { Estate: 'Ours.' }),
 +    [`${unit}/company/voice.png`]: 'picture',
 +    [other('borrowed')]: complete[voice].replace(`owner: ${house}`, 'owner: playhouses/other/playhouse.md'),
 +    [other('short')]: complete[voice].replace('## Loses\n', ''),
@@ -301,11 +400,11 @@ index 0000000..355ea7d
 +  assert.equal(status, 1, stdout);
 +  const said = Object.fromEntries([...stdout.matchAll(/^FAIL (\w+)\n((?: {2}.*\n)+)/gm)].map(([, name, words]) => [name, words]));
 +  assert.match(said.shape, /note\.md has no type/);
-+  assert.match(said.shape, /evening\.md has the type "play", which no house holds/);
++  assert.match(said.shape, /evening\.md has the type "opera", which KHAI doesn't know/);
 +  assert.match(said.shape, /voice\.png is no text of a house/);
 +  assert.match(said.shape, /borrowed\.md doesn't name playhouses\/demo\/playhouse\.md as its owner/);
 +  assert.match(said.format, /short\.md/);
-+  assert.match(said.language, /foreign\.md says language: de, and the house speaks en/);
++  assert.match(said.language, /foreign\.md: DETECT_MISMATCH/);
 +  assert.match(said.language, /mute\.md says no language/);
 +  assert.match(said.language, /cooling\.md: DETECT_MISMATCH/);
 +  assert.match(said.links, /company\/README\.md doesn't name playhouses\/demo\/company\/borrowed\.md/);
