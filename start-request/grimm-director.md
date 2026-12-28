@@ -72,7 +72,7 @@ Your two readings, and Tech Table's apart from them. Nobody sees another's resul
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
-| `write-session.ps1` | `974685a6a73736b5f3dd325b5dab3e10340a51987521105f56019831d147da2e` |
+| `write-session.ps1` | `39f238b7219a691dfaf85fc08b26ee2778b6790f91944db291c53c9a42cdd6e7` |
 | `start-playhouse.ps1`, knows this text now | `6a131c88b01fe29f6c28a3b9b3c199ccf31b3f4d7f99e7ad68a33673c95c43a7` |
 | `tryout-standin.mjs`, unchanged | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 | `write-grimm-director.txt` | `dab2fcdc113f7e1270defe196f18b4bbe1f6d21e2297eaced808b92ac01d26a7` |

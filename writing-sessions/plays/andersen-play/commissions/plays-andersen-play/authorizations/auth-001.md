@@ -29,13 +29,11 @@ sessions:
     inputs:
       - path: plays/andersen-play/commissions/plays-andersen-play/author-brief.md
         sha256: null
-      - path: patterns/andersen/play.md
+      - path: playhouses/andersen/company/narrator.md
         sha256: null
-      - path: patterns/andersen/position/narrator.md
+      - path: playhouses/andersen/company/process/<name>.md
         sha256: null
-      - path: patterns/andersen/process/telling.md
-        sha256: null
-      - path: patterns/andersen/pitch/andersen.md
+      - path: playhouses/andersen/company/pitch/andersen.md
         sha256: null
       - path: tale/page-1.jpg
         sha256: null

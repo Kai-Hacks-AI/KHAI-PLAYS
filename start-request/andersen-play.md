@@ -1,35 +1,35 @@
 # For the Owner: may the Andersen Play be written, in one session?
 
-*Don't show this page to an author. As of 28 December 2026, 18:35 in Copenhagen (1545, 1546).*
+*Don't show this page to an author. As of 28 December 2026, 21:00 in Copenhagen (1598).*
 
 **May one author write the Andersen Play in Danish, in one model session, with one more only for a technical failure?**
 
-**On hold since 18:25 on 28 December.** You are [looking again at what belongs in a Pattern and what in a Playhouse](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158459737). Until that is decided, the four lens files on this page, their paths and the steps that open the lens may all change. The tale and the brief can be judged now.
+**It waits for the Andersen Playhouse.** You decided that [the Companies come first](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581), so this Play is written when the first texts of its house have opened. Everything on this page is ready until then (1598).
 
-**Not yet: this page shows what the question will be.** Four or five approvals of yours lead to it, and nothing has to be written for it any more. We tried the whole way on a copy with the lens as it is today, and it holds.
+**What is new: the author may borrow single texts of the house, and no lens comes as a bundle.** The house offers up to three: somebody who tells, a Process and a Pitch. Each is offered on its own. The author finds the question of the Play first, takes what the Play would be poorer without, and leaves the rest. One is enough. If none of them helps, the author stops and says why, and you look at the commission again. This is [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
 
 ## What you can decide today
 
 | | Decision | We recommend |
 |---|---|---|
 | 1 | **Who looks at the three page images?** Tech Table found all three whole. Somebody who reads the old Danish print looks once more. It takes ten minutes and waits for nothing | you, or a person you name |
-| 2 | Scene Shop's four wordings for the brief | [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158588453), subject to your look at [how each is applied](../princess-play-briefs/andersen-source.patch) |
+| 2 | Scene Shop's four wordings for the brief | [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158588453), subject to your look at [how each is applied](../princess-play-briefs/andersen-playhouse.patch) |
 | 3 | Who reads the finished Danish | [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158724349): the two tested models, and a seat checks every finding. [How that works](../native-readers/play-reader-options.md). Each session still needs your yes |
 
 ## What is written
 
 | | |
 |---|---|
-| The author gets | the brief, three printed pages of *Prindsessen paa Ærten* (1835), four files of the Andersen lens, the thirteen files of the Playwright Skill: 21 in all |
-| The author never gets | another Play, a Sourcebook, a finding, a criterion, a Company, any other file |
+| The author gets | the brief, three printed pages of *Prindsessen paa Ærten* (1835), up to three texts of the Andersen Playhouse, the thirteen files of the Playwright Skill: 20 in all at most |
+| The author never gets | another Play, a Sourcebook, a finding, a criterion, the overview or the Place of the house, any other file |
 | Who writes | Claude Opus 5.6 at medium effort, on your subscription |
 | Sessions | 1, and 1 in reserve |
 | Time | at most 180 minutes |
 | What goes back | the unchanged output of the two format checks, at most three times |
 
-**The brief is pinned** when the authorization is made. On the Rehearsal it stands at `103279000ef1804473cc41e2f0620d52d8a1a48b`. With the four wordings its SHA-256 is `488edea0b6cad4cc9482edc264d790a609f7f915af4440121f67a8ffa66425e2`. [All 21 files with their hashes](andersen-play-authorization-preview.md) are there to read, and we compared them again today: none has changed.
+**The brief is pinned** when the authorization is made. [The change to it](../princess-play-briefs/andersen-playhouse.patch) is ready. Its hash follows when the name of the Process is known, because the brief names every file that is offered.
 
-**The Playwright Skill is the one you opened today** (#579). **The Director's Opening doesn't matter to this author,** who gets no file of the Director.
+**The Playwright Skill is the one that opens with the rename** (#601). **The Director's Opening doesn't matter to this author,** who gets no file of the Director.
 
 ## The words of a yes
 
@@ -41,19 +41,16 @@ The authorization comes to you as a pull request with every hash in it. Your app
 
 | | Step | Your approval |
 |---:|---|---|
-| 1 | The other Openings that are waiting. One at a time | their own |
-| 2 | Andersen lens: Sync, **held** | 1 |
-| 3 | Andersen lens: Opening, [its letter](../opening-letters/andersen.md), **held** | 2 |
-| 4 | Andersen Play: the four wordings, with the link to the print. Ready and held | 3, if you want them |
-| 5 | Andersen Play: Sync, so that it has the lens and the Skill as they opened | 4 |
-| 6 | Andersen Play: the authorization | 5, **the yes** |
-| 7 | `setup` and the session | |
+| 1 | The rename of the Skills, F | 1, #601 |
+| 2 | The Andersen Playhouse opens with its first texts | its own |
+| 3 | Andersen Play: the brief with what the house offers, [the source of the tale and the four wordings](../princess-play-briefs/andersen-playhouse.patch), in one change | 2 |
+| 4 | Andersen Play: a Sync, so that it has the texts and the Skill as they opened | 3 |
+| 5 | Andersen Play: the authorization | 4, **the yes** |
+| 6 | `setup` and the session | |
 
-**From step 5 until step 6 has landed, nothing else should merge into `repertoire`.** Otherwise the Sync comes again. After step 6 other work can move freely.
+**From step 4 until step 5 has landed, nothing else should merge into `repertoire`.** Otherwise the Sync comes again. After step 5 other work can move freely.
 
-**Before step 5 of the rename, or after it, and not across it.** That step changes "House" to "Playhouse" in the Playwright Skill. An authorization made before it wouldn't hold for the changed files.
-
-**Does a Company have to exist first?** Not for the writing. No file that the author gets names a Company, a chair or a casting, and neither do the commission and the acceptance. Tech Table maps this independently in 1540.
+**Does the other Playhouse have to be ready?** No. The two Plays and the two houses don't wait for each other.
 
 ## The stops
 
@@ -75,7 +72,7 @@ Apart from each other. Nobody sees another's result before handing in their own.
 
 > No reader who grew up with Danish has read this Play. Two models looked for errors, and every finding was checked by hand. Whether its historical dialogue and its literary Danish hold is not established.
 
-**A person stays welcome at any time,** also through the README of the Play. Whoever reads it should not be told how the lens works.
+**A person stays welcome at any time,** also through the README of the Play. Whoever reads it should not be told what the borrowed texts are meant to do.
 
 ## For the operator
 

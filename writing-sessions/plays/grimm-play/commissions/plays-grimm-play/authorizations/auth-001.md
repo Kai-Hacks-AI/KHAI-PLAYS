@@ -29,13 +29,11 @@ sessions:
     inputs:
       - path: plays/grimm-play/commissions/plays-grimm-play/author-brief.md
         sha256: null
-      - path: patterns/grimm/play.md
+      - path: playhouses/grimm/company/teller.md
         sha256: null
-      - path: patterns/grimm/process/telling.md
+      - path: playhouses/grimm/company/process/<name>.md
         sha256: null
-      - path: patterns/grimm/position/teller.md
-        sha256: null
-      - path: patterns/grimm/pitch/grimm.md
+      - path: playhouses/grimm/company/pitch/grimm.md
         sha256: null
       - path: tale/tale.txt
         sha256: null

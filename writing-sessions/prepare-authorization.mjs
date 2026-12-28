@@ -11,8 +11,8 @@ import { check } from '../page-images/check-pages.mjs';
 import { check as checkText } from '../page-images/tale-text.mjs';
 
 const PLAYS = {
-  'grimm-play': { title: 'Grimm Play', lens: 'grimm', source: /full text of the Grimms' tale[\s\S]*Revision 3491274/, issue: 503, look: checkText, tale: 'the text of the tale from the linked transcription' },
-  'andersen-play': { title: 'Andersen Play', lens: 'andersen', source: /42(–| to | til )44/, issue: 504, look: folder => check('andersen-play', folder), tale: 'three exact page images of the tale', cut: ' Page 42 is cut above the title, because the end of another tale stands there.' },
+  'grimm-play': { title: 'Grimm Play', playhouse: 'grimm', source: /full text of the Grimms' tale[\s\S]*Revision 3491274/, issue: 503, look: checkText, tale: 'the text of the tale from the linked transcription' },
+  'andersen-play': { title: 'Andersen Play', playhouse: 'andersen', source: /42(–| to | til )44/, issue: 504, look: folder => check('andersen-play', folder), tale: 'three exact page images of the tale', cut: ' Page 42 is cut above the title, because the end of another tale stands there.' },
 };
 const here = dirname(fileURLToPath(import.meta.url));
 const [play, clone, pages, target] = process.argv.slice(2);
@@ -33,16 +33,18 @@ const spent = name => { try { return JSON.parse(show(main, `delivery/commissions
 
 const open = [];
 const need = (good, text) => { console.log(`${good ? 'ok   ' : 'OPEN '} ${text}`); if (!good) open.push(text); };
-const lensFiles = listed.filter(path => path.startsWith('patterns/'));
+const playhouseFiles = listed.filter(path => path.startsWith(`playhouses/${own.playhouse}/`));
+const patternFiles = listed.filter(path => path.startsWith('patterns/'));
 const skillFiles = listed.filter(path => path.startsWith('playmaking/'));
-need(spent(`patterns-${own.lens}`) && lensFiles.every(path => blob(main, path)), `the ${own.lens} lens has opened`);
-need(blob(main, `patterns/${own.lens}/rehearsals/evaluation-1/findings.md`), 'with the findings of its test');
+need(playhouseFiles.length > 0 && blob(main, `playhouses/${own.playhouse}/playhouse.md`) && blob(main, `playhouses/${own.playhouse}/company/README.md`) && playhouseFiles.every(path => blob(main, path)), `the ${own.playhouse} Playhouse has opened, with every text of it that is offered here`);
 need(spent('khai-playwright-forces'), 'the changes to the Playwright Skill have opened');
 need(run('merge-base', '--is-ancestor', main, tip).status === 0, 'the Rehearsal of the Play has them all by a Sync');
-need([...lensFiles, ...skillFiles].every(path => blob(main, path) && blob(tip, path) === blob(main, path)), 'and has the lens and the Skill exactly as opened');
+need([...playhouseFiles, ...patternFiles, ...skillFiles].every(path => blob(main, path) && blob(tip, path) === blob(main, path)), 'and has the Playhouse material and the Skill exactly as opened');
 const brief = show(tip, `${commission}/author-brief.md`);
 need(/what can bring the Play to a stop/.test(brief), 'the brief with forces, costs and a stop is cast');
 need(own.source.test(brief), 'the brief names the right source of the tale');
+const offered = [...new Set(brief.match(/playhouses\/[a-z0-9-]+\/company\/[^\s`]+?\.md/g))].sort();
+need(playhouseFiles.length > 0 && offered.join() === [...playhouseFiles].sort().join(), 'and offers exactly the Playhouse texts that the author gets');
 need(!blob(tip, `${commission}/authorizations/auth-001.md`), 'no authorization is cast yet');
 const seen = own.look(pages);
 need(!seen.wrong.length, `the tale is checked${seen.wrong.length ? `: ${seen.wrong[0]}` : ''}`);
@@ -58,8 +60,8 @@ writeFileSync(join(target, 'pr.md'), `CAST: authorization of the writing session
 **May the ${own.title} be written in one model session, with one more only for a technical failure?** Your approval of this pull request is the yes, and it is the only one: the session starts with exactly these files or not at all.
 
 - **Who writes:** \`claude-opus-5-6\` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times. Feedback during writing is limited to these mechanical checks; it does not direct the author to supply a particular artistic choice, image, feeling or ending.
-- **What the author gets:** ${listed.length} files, each named with its hash: the brief, ${own.tale}, the four loaned lens files and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.${own.cut ?? ''}
-- **State of the briefs:** \`${tip}\`, with the lens and the Skill as they opened.
+- **What the author gets:** ${listed.length} files, each named with its hash: the brief, ${own.tale}, ${playhouseFiles.length} text${playhouseFiles.length === 1 ? '' : 's'} offered by the Playhouse and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.${own.cut ?? ''}
+- **State of the briefs:** \`${tip}\`, with the Playhouse material and the Skill as they opened.
 
 | File | SHA-256 |
 |---|---|

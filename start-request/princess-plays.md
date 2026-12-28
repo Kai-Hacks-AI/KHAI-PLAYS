@@ -4,9 +4,9 @@
 
 **What the Owner is asked stands on a page for each Play:** [the Grimm Play](grimm-play.md) and [the Andersen Play](andersen-play.md). Two questions, and two separate yeses.
 
-**Both are held** since the Owner [looks again at Patterns and Playhouses](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158459737). `prepare-authorization.mjs` still looks for the lens under `patterns/`; if the lens moves, its paths change first.
+**Both wait for the first Opening of their Playhouse** (1598). `prepare-authorization.mjs` and `write-session.ps1` look for single texts under `playhouses/<house>/company/` now, and no longer for a lens under `patterns/`.
 
-**On 28 December, 18:35 in Copenhagen,** four of the nine points of `prepare-authorization.mjs` are done for each Play, and five are open: the lens with its findings, the Sync, and the tale. The Grimm Play can go first, because its lens opens first.
+**On the day, before the change to the briefs is cast:** put the name of the Process in the place of `<name>`, in the author's brief, the operator's brief and the draft of the authorization. Strike a text that the house left out from the same three places. The script compares them and stops if they differ.
 
 ---
 
@@ -28,7 +28,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `974685a6a73736b5f3dd325b5dab3e10340a51987521105f56019831d147da2e` |
+| `write-session.ps1`, does the work | `39f238b7219a691dfaf85fc08b26ee2778b6790f91944db291c53c9a42cdd6e7` |
 | `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `1d8926bfbbd6d8edc226c4e88126c51c2989115bd7d10fb44e848965ea666c9e` |
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `a722cd7265bf6e04edc33f8879ddefeddb00ab7b99902f9ff76f800dd5d810af` |
 | `write-grimm-play.txt`, the first message | `7fcd4846ab4213c66a10368c84fb43aec549c54220a00fafe9421d2624d6337c` |
@@ -41,7 +41,7 @@ Compare the copied files with this table before the first step: `Get-FileHash "$
 
 The tale comes first. It is fetched onto the own machine and never put into GitHub. [`page-images`](../page-images) says where it is, what a person looks at, and which check has to pass. A hash proves that a file is the same. Only a person can say that it is the right one.
 
-Then one command looks whether everything has arrived: the lens with the findings of its test, the changes to the Playwright Skill, the Sync, the brief and the tale. If something is open, it names it and writes nothing. If not, it writes `auth-001.md` with the commit and every hash, and `pr.md`, the text for its pull request.
+Then one command looks whether everything has arrived: the texts of the Playhouse, the changes to the Playwright Skill, the Sync, the brief and the tale. If something is open, it names it and writes nothing. If not, it writes `auth-001.md` with the commit and every hash, and `pr.md`, the text for its pull request.
 
 Run it in a checkout of `claude/project-thread-rvkaru`, the branch with these pages, at the commit that the Impresario writes down. `C:\src\KHAI-PLAYS` is the clone that it reads.
 

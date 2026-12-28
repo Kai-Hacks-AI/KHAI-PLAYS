@@ -98,11 +98,13 @@ function Read-Authorization([string]$commit) {
   if (-not $want.Contains("$Commission/$BriefName")) { throw 'STOP: the authorization does not list the brief of this session' }
   $tale = $Lens -eq 'grimm' ? @('tale/tale.txt') : $Lens ? @('tale/page-1.jpg', 'tale/page-2.jpg', 'tale/page-3.jpg') : @()
   if (@($want.Keys | Where-Object { $_ -like 'tale/*' }) -join ' ' -cne ($tale -join ' ')) { throw "STOP: the authorization lists another tale than this session gets" }
-  if ($Lens -and -not $want.Contains("patterns/$Lens/play.md")) { throw "STOP: the authorization does not list the $Lens lens" }
+  if ($Lens -and -not @($want.Keys | Where-Object { $_ -clike "playhouses/$Lens/company/*" }).Count) { throw "STOP: the authorization offers no text of the $Lens Playhouse" }
   foreach ($path in $want.Keys) {
     if ($path -ceq "$Commission/$BriefName" -or $path -like 'tale/*' -or $path -clike "$SKILL_SRC/*") { continue }
+    # A Play may borrow single texts from the Company of its own Playhouse. The overview of that Company is a record and isn't lent.
+    if ($Lens -and $path -cmatch '^playhouses/([a-z-]+)/company/(?!README\.md$)([a-z0-9-]+/)*[a-z0-9-]+\.md$' -and $Matches[1] -ceq $Lens) { continue }
     $pattern = $path -cmatch '^patterns/([a-z-]+)/(?!(.*/)?(rehearsals|commissions)/)([a-z0-9-]+/)*[a-z0-9-]+\.md$' ? $Matches[1] : ''
-    if (-not $pattern -or $path -like '*/sourcebook.md' -or ($pattern -in 'grimm', 'andersen' -and $pattern -ne $Lens)) { throw "STOP: $path must never reach this author" }
+    if (-not $pattern -or $path -like '*/sourcebook.md' -or $pattern -in 'grimm', 'andersen') { throw "STOP: $path must never reach this author" }
   }
   @{ pin = $pin; want = $want }
 }

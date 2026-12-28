@@ -33,7 +33,18 @@ In the writing session the author reads only `author-brief.md`. The reading ques
 
 The language check finds nothing in the author's briefs and the acceptances, and the same as before in the other files.
 
+## Single texts of the Playhouse instead of a lens (1598)
+
+**Take these two. They contain everything below.** `grimm-playhouse.patch` goes on `f9e027c`, the tip of `rehearsal/plays/grimm-play`, and `andersen-playhouse.patch` on `1032790`, the tip of `rehearsal/plays/andersen-play`. Each is one Casting and touches only the folder of its Play, so it applies before or after the Sync.
+
+- **The author is offered single texts of the own house** and borrows what the Play would be poorer without. None is compulsory, and one is enough. If none helps, the author stops and says why ([Scene Shop, 1567](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463)).
+- **Nothing of the other house is offered,** and neither are the Director, a Persona, the Place or the overview.
+- **The source of the tale and the four wordings** are in it, as in 1545 and 1546.
+- **`<name>` stands for the name of the Process,** which its author chooses. It is filled in on the day.
+- Tech Table's three patches of 1582 are taken in. We changed them in three places: the Place of the house isn't offered, nothing is a condition, and the files have their names already.
+
 ## The source as a reference, with the four wordings (1545, 1546)
+
 
 **Use these two instead of the 1278 patches below, which they contain.** `grimm-source.patch` and `andersen-source.patch` are one Casting for each Play. They touch only the Play's own folder, so they apply before or after its Sync. Both are held.
 
