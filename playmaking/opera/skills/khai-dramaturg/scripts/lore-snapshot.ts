@@ -3,9 +3,9 @@ import { execFileSync } from 'node:child_process';
 export type Snapshot = { name: string; repo: string; revision: string; scope: string[] };
 export type Document = { scope: string; path: string; text: string };
 
-export const defaultScope = ['playmaking', 'plays', 'patterns', 'houses'];
+export const defaultScope = ['playmaking', 'plays', 'patterns', 'playhouses'];
 const historical = /^(?:playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)|patterns\/[^/]+\/rehearsals|plays\/[^/]+\/rehearsals)\//;
-const commissions = /^(?:(?:patterns|plays|houses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
+const commissions = /^(?:(?:patterns|plays|playhouses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
 const vendor = /(?:^|\/)(?:vendor|node_modules)\//;
 const optedIn = (scope: string[], file: string, pattern: RegExp) =>
   scope.some(s => pattern.test(`${s}/`) && (file === s || file.startsWith(`${s}/`)));
