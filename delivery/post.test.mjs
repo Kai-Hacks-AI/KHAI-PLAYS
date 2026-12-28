@@ -1,4 +1,4 @@
-// The letters of the Company: the box box/communication in check.mjs, and post.mjs, which reads them.
+// The letters of the Company: the queue queue/communication in check.mjs, and post.mjs, which reads them.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -13,75 +13,94 @@ const answer = 'impresario/2026-12/28-tech-table-1';
 const letter = (from, end, body = 'Some words.\n', more = '') => `Position: ${from}, wish | the songs of the cook | ${end}\n${more}\n${body}`;
 const asked = letter('Impresario', 'for Tech Table: tell us who could judge them');
 const answered = letter('Tech Table', 'for the record', undefined, `Answers: ${wish}\n`);
-const box = 'box/communication';
 const queue = 'queue/communication';
 const passed = 'Delivery route passed: Post.';
 
-test('letters and their answers pass through a box', t => {
-  const { commit, base, judge } = repository(t, box, queue);
+test('letters and their answers go straight from the queue', t => {
+  const { commit, base, judge } = repository(t, queue);
   assert.equal(judge(commit({ [at(answer)]: answered }, commit({ [at(wish)]: asked }, base))), 'Delivery route passed: Post.');
 });
 
 test('references point backwards only', t => {
-  const { commit, base, judge } = repository(t, box, queue);
+  const { commit, base, judge } = repository(t, queue);
   const third = 'tech-table/2026-12/28-impresario-2';
   const chain = { [at(wish)]: asked, [at(answer)]: answered, [at(third)]: letter('Impresario', 'for the record', undefined, `Answers: ${answer}\n`) };
   assert.equal(judge(commit(chain, base)), 'Delivery route passed: Post.');
   assert.match(judge(commit({ ...chain, [at(wish)]: letter('Impresario', 'for Tech Table: tell us', undefined, `Answers: ${answer}\n`) }, base)), /refer to each other in a circle/);
 });
 
-test('a box holds letters only, and letters travel in no other way', t => {
-  const { commit, base, ref, judge } = repository(t, box, queue);
+test('the queue brings letters only, and letters travel in no other way', t => {
+  const { commit, base, ref, judge } = repository(t, queue);
   const one = commit({ [at(wish)]: asked }, base);
   for (const path of ['README.md', 'company/critic.md', 'plays/a/play.md', 'company/post/README.md', 'company/post/list.json', 'company/post/tech-table/notes.md', 'Company/Post/tech-table/2026-12/28-impresario-2.md']) {
     const both = commit({ [path]: 'Something else.\n' }, one);
-    assert.match(judge(both, { waiting: both }), /refused/, path);
+    assert.match(judge(both), /refused/, path);
   }
-  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'box', 'queue', 'box/other', 'box/commission', 'box/communication/more', 'Box/communication', 'queue/other', 'queue/commission', 'queue/communication-2', 'post/queue', 'post/2026-12-28-1', queue]) {
-    assert.match(judge(one, { from, waiting: one }), /refused/, from);
+  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'box/communication', 'queue', 'queue/communication/more', 'Queue/communication', 'queue/other', 'queue/commission', 'queue/communication-2', 'post/queue', 'post/2026-12-28-1']) {
+    assert.match(judge(one, { from }), /refused/, from);
   }
-  // Exactly two queues, each with one box. Whatever such a branch holds, no other name gets anywhere.
+  // Exactly two queues. Whatever such a branch holds, no other name gets anywhere, and nothing goes into a queue.
   for (const content of [one, commit({ 'README.md': 'New.\n' }, base), commit({}, base)]) {
-    for (const from of ['queue/other', 'box/other', queue]) {
-      for (const to of ['repertoire', 'rehearsal/company/standing']) assert.match(judge(content, { from, to, waiting: one }), /takes part in no pull request[\s\S]*no other queues/, `${from} into ${to}`);
-    }
+    for (const to of ['repertoire', 'rehearsal/company/standing']) assert.match(judge(content, { from: 'queue/other', to }), /is no queue[\s\S]*no other queues/, to);
+    for (const to of [queue, 'queue/commission', 'queue/other']) for (const from of ['rigging/post', 'workshop/company/standing/x', 'repertoire', queue]) assert.match(judge(content, { from, to }), /Nothing goes into/, `${from} into ${to}`);
   }
-  assert.match(judge(one, { fork: true, waiting: one }), /same-repository/);
-  for (const to of [queue, 'queue/other', 'rehearsal/company/standing']) assert.match(judge(one, { to, waiting: one }), /Target repertoire/);
-  assert.match(judge(one, { from: 'rigging/post', waiting: one }), /is a letter/);
-  assert.match(judge(commit({ 'README.md': 'New.\n' }, base), { from: 'rigging/post', to: queue }), /refused/, 'nothing goes into the queue by pull request');
+  assert.match(judge(one, { fork: true }), /of this repository only/);
+  assert.match(judge(one, { to: 'rehearsal/company/standing' }), /Target repertoire/);
+  assert.match(judge(one, { from: 'rigging/post' }), /is a letter/);
   assert.match(judge(commit({}, base)), /no new letter/);
   ref('repertoire', commit({ 'README.md': 'Newer.\n' }, base));
   assert.match(judge(one), /current default tip/);
 });
 
-test('a box brings letters word for word from the queue, and may leave some there', t => {
-  const { commit, base, judge } = repository(t, box, queue);
+test('a letter that comes during a review is part of it, and the next round begins where the last one ended', t => {
+  const { git, commit, base, ref, judge } = repository(t, queue);
+  const land = (head, tip) => { const sha = git('commit-tree', `${head}^{tree}`, '-p', tip, '-p', head, '-m', 'landed'); ref('repertoire', sha); return sha; };
+  const seen = commit({ [at(wish)]: asked }, base);
+  assert.equal(judge(seen), passed);
+  // The check of the new state is a new one. The approval of `seen` doesn't cover it, which is GitHub's part.
+  const later = commit({ [at(answer)]: answered }, seen);
+  assert.equal(judge(later), passed);
+  const landed = land(later, base);
+  // Without the newest default tip nothing goes. A plain push of that tip, or of a merge with it, is enough.
+  const third = 'tech-table/2026-12/28-impresario-2';
+  const next = { [at(third)]: letter('Impresario', 'for the record', undefined, `Answers: ${answer}\n`) };
+  const behind = commit(next, later);
+  assert.match(judge(behind, { tip: base }), /current default tip[\s\S]*by a plain push/);
+  assert.equal(judge(commit(next, landed), { tip: landed }), passed);
+  git('checkout', '-q', '--detach', behind);
+  git('merge', '-q', '--no-edit', landed);
+  assert.equal(judge(git('rev-parse', 'HEAD'), { tip: landed }), passed);
+  assert.match(judge(commit({}, landed), { tip: landed }), /no new letter/);
+});
+
+test('a wrong push is put right by a plain commit, and nothing has to be rewritten', t => {
+  const { commit, base, judge } = repository(t, queue);
   const second = at('critic/2026-12/28-impresario-1');
-  const waiting = commit({ [at(wish)]: asked, [second]: 'Dear all,\n', 'notes.txt': 'The queue may hold anything. Only letters leave it.\n' }, base);
-  const one = commit({ [at(wish)]: asked }, base);
-  assert.equal(judge(one, { waiting }), passed);
-  assert.match(judge(commit({ [second]: 'Dear all,\n' }, one), { waiting }), /can't be delivered[\s\S]*first line[\s\S]*Leave it out/);
-  assert.match(judge(commit({ [at(wish)]: `${asked}More.\n` }, base), { waiting }), /doesn't wait like this/);
-  assert.match(judge(commit({ [at(answer)]: answered }, one), { waiting }), /doesn't wait like this/);
-  assert.match(judge(commit({ [at(answer)]: answered }, base), { waiting: commit({ [at(answer)]: answered }, waiting) }), /there is no letter/, 'an answer never arrives before its question');
-  assert.match(judge(one, { waiting: null }), /unavailable/);
+  const good = commit({ [at(wish)]: asked }, base);
+  const bad = commit({ [second]: 'Dear all,\n' }, good);
+  assert.match(judge(bad), /can't be delivered[\s\S]*first line[\s\S]*repairs it with a plain commit[\s\S]*anybody takes it out/);
+  assert.equal(judge(commit({ [second]: letter('Impresario', 'for Critic: read it') }, bad)), passed, 'repaired by its sender');
+  assert.equal(judge(commit({ [second]: null }, bad)), passed, 'taken out, and the others go');
+  const foreign = commit({ 'notes.txt': 'A slip.\n', 'README.md': 'Another one.\n' }, good);
+  assert.match(judge(foreign), /is no letter[\s\S]*Put the file back/);
+  assert.equal(judge(commit({ 'notes.txt': null, 'README.md': 'KHAI PLAYS\n' }, foreign)), passed);
+  assert.match(judge(commit({ [at(answer)]: answered }, base)), /there is no letter/, 'an answer never arrives before its question');
 });
 
 test('a letter that has arrived stays as it is, on every route', t => {
-  const { commit, base, ref, judge } = repository(t, box, queue);
+  const { commit, base, ref, judge } = repository(t, queue);
   const sent = commit({ [at(wish)]: asked }, base);
   ref('repertoire', sent);
   for (const text of [`${asked}More.\n`, null]) {
     const head = commit({ [at(wish)]: text, [at(answer)]: answered }, sent);
-    assert.match(judge(head, { tip: sent, waiting: head }), /was changed, moved or removed/);
+    assert.match(judge(head, { tip: sent }), /was changed, moved or removed/);
     for (const [from, to] of [['rigging/x', 'repertoire'], ['rehearsal/company/standing', 'repertoire'], ['workshop/company/standing/x', 'rehearsal/company/standing']]) {
       assert.match(judge(commit({ [at(wish)]: text }, sent), { from, to, tip: sent }), /is a letter/, `${from} into ${to}`);
     }
   }
   // A Sync that brings what has arrived is not stopped for its letters.
   assert.doesNotMatch(judge(sent, { from: 'workshop/company/standing/sync', to: 'rehearsal/company/standing' }), /is a letter/);
-  assert.equal(judge(commit({ [at(answer)]: answered }, sent), { tip: sent, waiting: commit({ [at(answer)]: answered }, sent) }), passed);
+  assert.equal(judge(commit({ [at(answer)]: answered }, sent), { tip: sent }), passed);
 });
 
 test('a letter is a plain file with one matter in the agreed form', () => {
@@ -126,7 +145,7 @@ test('no letter points at a pull request, and ordinary words pass', () => {
     'See https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/579.', 'raw.githubusercontent.com/Kai-Hacks-AI/KHAI-PLAYS/main/README.md',
     'See https://github.com/Kai-Hacks-AI/KHAI%2DPLAYS/pull/579.', 'See https://github.com/Kai-Hacks-AI/KHAI%2525252DPLAYS/pull/579.', 'See https://example.org/?to=https%3A%2F%2Fgithub.com%2FKai-Hacks-AI%2FKHAI-PLAYS.', 'github.com/Kai-Hacks-AI/KHAI&#45;PLAYS',
     'It is in #579.', 'It is in &#35;579.', 'It is in GH-579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in issue #7.', 'It is in ../pull/579.', 'See /actions/runs/123456.', 'Look at 4614441a.', 'Run check.js.', 'Run start.sh.', `Look at ${'ab12'.repeat(10)}.`,
-    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On rehearsal/foo now.', 'On workshop/cloud/foo now.', 'On claude/project-thread-abc now.', 'On queue/communication now.', 'On box/commission now.', 'On origin/repertoire now.',
+    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On rehearsal/foo now.', 'On workshop/cloud/foo now.', 'On claude/project-thread-abc now.', 'On queue/communication now.', 'On queue/commission now.', 'On origin/repertoire now.',
     'Read patterns/language/play.md.', 'Read delivery/check.mjs.', 'Read delivery/foo.sha256.', 'Read README.md.', 'Read units.json.', '[here](../../../delivery/README.md)', '[here](28-impresario-2.md)', '[here]\n\n[here]: ../x',
   ]) assert.match(problem(body) ?? 'passed', /^It (?:names|links)/, body);
   for (const body of [
@@ -136,7 +155,7 @@ test('no letter points at a pull request, and ordinary words pass', () => {
 });
 
 test('digits alone are a commit only if this repository has one', t => {
-  const { git, commit, base, judge } = repository(t, box, queue);
+  const { git, commit, base, judge } = repository(t, queue);
   let sha;
   for (let turn = 0; !/^\d{7}/.test(sha ?? ''); turn += 1) sha = git('commit-tree', `${base}^{tree}`, '-m', `turn ${turn}`);
   const named = number => judge(commit({ [at(wish)]: letter('Impresario', 'for the record', `Look at ${number}.\n`) }, base));
@@ -146,7 +165,7 @@ test('digits alone are a commit only if this repository has one', t => {
 });
 
 test('post.mjs shows a seat what waits, from what has arrived and from the queue', t => {
-  const { cwd, commit, base, ref, git } = repository(t, box, queue);
+  const { cwd, commit, base, ref, git } = repository(t, queue);
   const today = new Date().toISOString().slice(0, 10);
   const name = (seat, sender, number) => `${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${number}`;
   const asks = (number, what) => ({ [at(name('tech-table', 'impresario', number))]: letter('Impresario', `for Tech Table: ${what}`) });
@@ -166,6 +185,7 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
   const seen = run(['tech-table'], join(cwd, 'delivery')).stdout;
   assert.match(seen, /^Tech Table\n\nWaits for you: 1\n- .*count the pages/);
   assert.doesNotMatch(seen, /find a dictionary|weigh the paper|come to dinner|taken back/);
+  assert.match(run(['queue']).stdout, new RegExp(`^${queue} at ${waiting}\nNot ready: it lacks the newest repertoire`));
   assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 1\n[\s\S]*News for you since yesterday: 1/);
   assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 12)));
   assert.equal(run(['queue']).stdout.match(/^- Position: /gm).length, 4);

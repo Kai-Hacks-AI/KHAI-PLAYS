@@ -6,14 +6,10 @@
   "conditions": {
     "ref_name": {
       "exclude": [
-        "refs/heads/box/commission",
-        "refs/heads/box/communication",
         "refs/heads/queue/commission",
         "refs/heads/queue/communication"
       ],
       "include": [
-        "refs/heads/box",
-        "refs/heads/box/**/*",
         "refs/heads/queue",
         "refs/heads/queue/**/*"
       ]

@@ -50,24 +50,42 @@ Letters wait on one branch, `queue/communication`. Take its newest commit, add y
 
 - **A letter counts from the push.** Everybody can read it there, and nobody waits for the merge to answer.
 - **Two seats push at the same moment:** Git takes the first and refuses the second. Fetch, put your commit on top, and push again.
-- **Nobody pushes with force.** You see a mistake after the push? Write a new letter with `Replaces:`. Only a letter that the check refuses is repaired in its place, by its sender, with an ordinary commit.
+- **Nobody pushes with force.** You see a mistake after the push? Write a new letter with `Replaces:`. Only a letter that the check refuses is repaired in its place, with a plain commit.
 
-**A box takes the letters into the default branch.** The Impresario sees to it, and any seat may do it. Nobody has to pass a letter through anybody else:
+**That push is all.** A letter reaches its queue as a plain commit, without a pull request. The only pull request is the one that takes `queue/communication` into the default branch.
+
+## Taking the letters home
+
+**One pull request takes the queue as it is.** It keeps the letters. It doesn't make them readable, because they are that already. The Impresario sees to it, and any seat may do it:
 
 ```
 git fetch --prune
+git switch --detach origin/queue/communication
+git merge --no-edit origin/repertoire
+git push origin HEAD:queue/communication
+git fetch
 node delivery/post.mjs queue
-git switch -C box/communication origin/repertoire
-git checkout origin/queue/communication -- company/post
-git commit -m "Letters of 28 December, box 1"
-git push -u origin HEAD
 ```
 
-- **A box goes with one letter in it or with ten,** and at no fixed hour. As long as each merge makes the others stale, it lets a Sync or an Opening go first, and follows right after.
-- **What `post.mjs queue` prints is the description** of the pull request.
-- **What comes later takes the next box.** Nothing is added to a box, so its approval holds. There is one box at a time, always under this name, and GitHub removes it once it has landed.
-- **A refused letter stays behind:** `git rm -f <file>` before the commit. The others go.
+- **What the last command prints is the description** of the pull request: the state of the queue, every letter in it, and what was changed or taken back before it arrived.
 - **The approval says that these letters may be kept.** It doesn't say yes to what they ask.
+- **It is for this one state.** Whoever merges names the state that was approved, and GitHub refuses if the queue has moved: `gh api -X PUT repos/<owner>/<repository>/pulls/<number>/merge -f merge_method=merge -f sha=<approved state>`.
+- **It goes at no fixed hour,** when no Sync and no Opening is under way, and never both queues at once. As long as each merge makes the others stale, one would undo the approval of the other.
 - **Nobody writes comments there.** Write a letter.
+
+**A letter comes in while the pull request is open?** Nobody waits, and nothing is lost. The letter is part of the pull request from then on, the check runs again, and an approval that was given is gone. The Owner reads the one new letter and approves the new state. If it happens again and again, the Impresario asks for a short pause, with a letter. That is a request and no lock.
+
+**The last push must not come from the account that approves.** GitHub refuses such an approval. Then somebody with another account pushes last, with the merge above or the next letter.
+
+**Something is wrong in the queue?** Nobody rewrites it. The next plain commit puts it right:
+
+| What | Who | How |
+|---|---|---|
+| The check refuses a letter | its sender | repairs it in its place |
+| The sender isn't there | anybody | `git rm <file>`, and a letter to the sender. The others go on, and the sender writes it again |
+| A good letter was changed or taken out | anybody | puts it back as it was. `post.mjs` and the pull request name it until then |
+| Something that is no letter lies there, or another file was touched | anybody | puts the queue back to what the default branch has |
+
+**What was pushed once stays in the history,** also when it was taken out. If something private got in, tell the Owner at once. Only the Owner can lift the rule that keeps the history.
 
 **A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.

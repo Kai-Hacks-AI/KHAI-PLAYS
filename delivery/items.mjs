@@ -5,12 +5,12 @@ import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { itemDirectory, itemHouses, itemQueue, itemStanding, recordAt, seats } from './check.mjs';
-import { asStored, git, home } from './post.mjs';
+import { asStored, changedInQueue, git, home, queueState } from './post.mjs';
 
 const usage = `usage: node delivery/items.mjs <seat>           what this seat can begin, holds, or has to accept
        node delivery/items.mjs open             every open item, and what it is part of
        node delivery/items.mjs read <item>      one item with all its records
-       node delivery/items.mjs queue            what waits for the next box
+       node delivery/items.mjs queue            what the next pull request brings
        node delivery/items.mjs next <house>     the path for a new item
        node delivery/items.mjs next <item>      the path for its next record
        node delivery/items.mjs check <file>...  whether records can be delivered
@@ -24,7 +24,7 @@ function collect(remote = 'origin') {
     if (!git('for-each-ref', ref).trim()) throw new Error(`${remote}/${branch} is unknown here. Fetch first.`);
     for (const line of git('ls-tree', '-r', '-z', '--full-tree', ref, '--', `${itemDirectory}/`).split('\0').filter(Boolean)) {
       const [meta, path] = line.split('\t');
-      if (recordAt(path) && !records.has(path)) records.set(path, { ...recordAt(path), branch, bytes: Buffer.from(git('cat-file', 'blob', meta.split(' ')[2])) });
+      if (recordAt(path) && !records.has(path)) records.set(path, { ...recordAt(path), branch, id: meta.split(' ')[2], bytes: Buffer.from(git('cat-file', 'blob', meta.split(' ')[2])) });
     }
   }
   return records;
@@ -58,14 +58,16 @@ function read(item) {
   return records.map(({ path, bytes }) => `${path}\n\n${bytes.toString().trimEnd()}`).join('\n\n---\n\n');
 }
 
-/** What the next box takes along. It can serve as the description of the pull request. */
+/** What the next pull request brings. It can serve as its description. */
 function queued() {
   const records = collect();
   const all = standings(records);
-  return [...records.values()].filter(({ branch }) => branch === itemQueue).sort((a, b) => order(a, b) || a.number - b.number).map(({ path, item, number, bytes }) => {
+  const lines = [...records.values()].filter(({ branch }) => branch === itemQueue).sort((a, b) => order(a, b) || a.number - b.number).map(({ path, item, number, bytes }) => {
     const { problem } = all.get(item);
     return `- ${bytes.toString().split('\n')[0]}\n  ${path}${problem && problem.number <= number ? `\n  Can't be delivered: ${problem.number === number ? problem.text : `record ${problem.number} has to be repaired first.`}` : ''}`;
   }).join('\n') || 'Nothing waits.';
+  const gone = changedInQueue(itemQueue, itemDirectory, true).filter(({ path, id }) => records.get(path)?.id !== id).map(({ path }) => path);
+  return `${queueState(itemQueue)}\n\n${lines}${[...new Set(gone)].map(path => `\n- Changed or taken back before it arrived: ${path}`).join('')}`;
 }
 
 function next(wanted) {

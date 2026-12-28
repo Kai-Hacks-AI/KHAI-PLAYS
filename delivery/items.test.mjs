@@ -1,4 +1,4 @@
-// The records of commissions: the box box/commission in check.mjs, and items.mjs, which reads them.
+// The records of commissions: the queue queue/commission in check.mjs, and items.mjs, which reads them.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -7,7 +7,6 @@ import { test } from 'node:test';
 import { itemStanding } from './check.mjs';
 import { here, repository } from './queue-fixture.mjs';
 
-const box = 'box/commission';
 const queue = 'queue/commission';
 const passed = 'Delivery route passed: Items.';
 const at = (item, number) => `delivery/items/company/${item}/${number}.md`;
@@ -17,8 +16,8 @@ const whole = [wanted, say('Scene Shop', 'claimed'), say('Scene Shop', 'delivere
   say('Impresario', 'returned', 'for Scene Shop: the third verse is missing'), say('Scene Shop', 'delivered', 'for Impresario: read them again'), say('Impresario', 'closed')];
 const files = (item, records) => Object.fromEntries(records.map((text, index) => [at(item, index + 1), text]));
 
-test('an item goes from the commission to its end, in one box or in several', t => {
-  const { commit, base, ref, judge } = repository(t, box, queue);
+test('an item goes from the commission to its end, in one round or in several', t => {
+  const { commit, base, ref, judge } = repository(t, queue);
   assert.equal(judge(commit(files(7, whole), base)), passed);
   const begun = commit(files(7, whole.slice(0, 2)), base);
   ref('repertoire', begun);
@@ -71,25 +70,23 @@ test('a record names the commit of the work, and never a pull request', () => {
   }
 });
 
-test('a box holds records only, and they travel in no other way', t => {
-  const { commit, base, judge } = repository(t, box, queue);
+test('the queue brings records only, and they travel in no other way', t => {
+  const { commit, base, judge } = repository(t, queue);
   const one = commit(files(7, [wanted]), base);
   for (const path of ['README.md', 'delivery/check.mjs', 'delivery/commissions/a.json', 'delivery/items/README.md', 'delivery/items/company/7/notes.md', 'delivery/items/company/07/1.md', 'delivery/items/nowhere/1/1.md', 'Delivery/Items/company/8/1.md', 'company/post/critic/2026-12/28-impresario-1.md']) {
     const both = commit({ [path]: wanted }, one);
     assert.match(judge(both), /refused/, path);
   }
-  for (const from of ['rigging/x', 'commission/x', 'rehearsal/company/standing', 'box/other', 'box/communication', 'queue/other', 'item/2026-12-28-1', queue]) {
+  for (const from of ['rigging/x', 'commission/x', 'rehearsal/company/standing', 'box/commission', 'queue/communication', 'queue/other', 'item/2026-12-28-1']) {
     assert.match(judge(one, { from }), /refused/, from);
   }
   assert.match(judge(one, { from: 'rigging/x' }), /is a record of a commission/);
-  assert.match(judge(one, { to: queue }), /Target repertoire/);
-  assert.match(judge(one, { fork: true }), /same-repository/);
-  assert.match(judge(one, { waiting: commit(files(7, [`${wanted}More.\n`]), base) }), /doesn't wait like this/);
-  assert.match(judge(one, { waiting: null }), /unavailable/);
+  assert.match(judge(one, { from: 'rigging/x', to: queue }), /Nothing goes into/);
+  assert.match(judge(one, { fork: true }), /of this repository only/);
 });
 
-test('what has arrived stays, and a box that breaks the order is refused', t => {
-  const { commit, base, ref, judge } = repository(t, box, queue);
+test('what has arrived stays, and a record that breaks the order is refused until it is out', t => {
+  const { commit, base, ref, judge } = repository(t, queue);
   const arrived = commit({ ...files(7, whole.slice(0, 2)), ...files(8, [`${wanted}Part of: company/7\n`]) }, base);
   ref('repertoire', arrived);
   for (const text of [`${wanted}More.\n`, null]) {
@@ -98,13 +95,16 @@ test('what has arrived stays, and a box that breaks the order is refused', t => 
     assert.match(judge(head, { tip: arrived, from: 'rigging/x' }), /is a record of a commission/);
   }
   assert.match(judge(commit({ [at(7, 3)]: say('Tech Table', 'claimed') }, arrived), { tip: arrived }), /can't be delivered[\s\S]*can't follow "claimed"/);
+  const second = commit({ [at(7, 3)]: say('Tech Table', 'claimed'), [at(8, 2)]: whole[1] }, arrived);
+  assert.match(judge(second, { tip: arrived }), /with those after it/);
+  assert.equal(judge(commit({ [at(7, 3)]: null }, second), { tip: arrived }), passed);
   assert.match(judge(commit({ [at(7, 4)]: whole[2] }, arrived), { tip: arrived }), /Record 3 is missing/);
   assert.match(judge(commit({ ...files(9, [`${wanted}Part of: company/10\n`]), ...files(10, [`${wanted}Part of: company/9\n`]) }, arrived), { tip: arrived }), /part of itself/);
   assert.doesNotMatch(judge(arrived, { from: 'workshop/company/standing/sync', to: 'rehearsal/company/standing' }), /is a record/);
 });
 
 test('items.mjs shows a seat its work, and the first claim counts', t => {
-  const { cwd, commit, base, ref } = repository(t, box, queue);
+  const { cwd, commit, base, ref } = repository(t, queue);
   const arrived = commit({ ...files(7, whole.slice(0, 1)), ...files(8, whole.slice(0, 3)), ...files(9, whole), ...files(10, [`${wanted}Part of: company/8\n`]) }, base);
   ref('repertoire', arrived);
   mkdirSync(join(cwd, 'delivery'), { recursive: true });
@@ -119,7 +119,15 @@ test('items.mjs shows a seat its work, and the first claim counts', t => {
   assert.equal(run('read', 'company/9').stdout.match(/^Position: /gm).length, 6);
   assert.equal(run('next', 'company').stdout.trim(), at(11, 1));
   assert.equal(run('next', 'company/7').stdout.trim(), at(7, 3));
-  assert.match(run('queue').stdout, /^- Position: Scene Shop, claimed [^\n]*\n {2}delivery\/items\/company\/7\/2\.md\n$/);
+  assert.match(run('queue').stdout, /^queue\/commission at [\da-f]{40}\n\n- Position: Scene Shop, claimed [^\n]*\n {2}delivery\/items\/company\/7\/2\.md\n$/);
+  // What was put right before it arrived is named in the pull request, and forgotten once it has arrived.
+  const repaired = commit({ [at(7, 2)]: `${whole[1]}More.\n` }, waiting);
+  ref(queue, repaired);
+  assert.match(run('queue').stdout, /7\/2\.md\n- Changed or taken back before it arrived: delivery\/items\/company\/7\/2\.md\n$/);
+  ref('repertoire', repaired);
+  assert.match(run('queue').stdout, /\n\nNothing waits\.\n$/);
+  ref('repertoire', arrived);
+  ref(queue, waiting);
 
   // Somebody else has claimed meanwhile. Their record has the name that the second one wants.
   const mine = at(7, 2);

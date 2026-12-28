@@ -15,14 +15,14 @@ export const targets = {
   rehearsal: ['refs/heads/repertoire/**/*'],
   'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
   queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication'],
-  'queue-names': ['refs/heads/box', 'refs/heads/box/**/*', 'refs/heads/queue', 'refs/heads/queue/**/*'],
+  'queue-names': ['refs/heads/queue', 'refs/heads/queue/**/*'],
 };
 
 // Letters and the records of commissions are pushed to their queues without a pull request. `queues` keeps the two
-// branches from being rewritten or deleted. `queue-names` refuses to create any other branch under queue/ or box/, and
-// the four names that exist are its exclusions. What reaches the default branch is judged like everything else.
+// branches from being rewritten or deleted. `queue-names` refuses to create any other branch under queue/, and the two
+// queues are its exclusions. What reaches the default branch is judged like everything else.
 export const queueRules = { queues: ['deletion', 'non_fast_forward'], 'queue-names': ['creation'] };
-export const exclusions = { 'queue-names': ['refs/heads/box/commission', 'refs/heads/box/communication', 'refs/heads/queue/commission', 'refs/heads/queue/communication'] };
+export const exclusions = { 'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication'] };
 
 // Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
 // targets, merge methods, rules, checks, bypass actors), so order never decides MATCH or DIFFERS.

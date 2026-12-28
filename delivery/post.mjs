@@ -11,7 +11,7 @@ export const home = 'repertoire';
 
 const usage = `usage: node delivery/post.mjs <seat>                 what waits for this seat
        node delivery/post.mjs read <letter>           one letter, after those that led to it
-       node delivery/post.mjs queue                   what waits for the next box
+       node delivery/post.mjs queue                   what the next pull request brings
        node delivery/post.mjs next <sender> <seat>    the path for a new letter
        node delivery/post.mjs check <file>...         whether letters can be delivered
 Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
@@ -39,16 +39,21 @@ export function collect(remote = 'origin') {
   return { letters, clashes };
 }
 
-/** Letters that their sender, or somebody else, took out of the queue or changed there before they arrived. */
-function takenBack(letters, remote = 'origin') {
-  const range = [`refs/remotes/${remote}/${postQueue}`, '--', 'company/post/'];
+/** Files that somebody took out of a queue or changed there, each as it was before. `waiting` looks only at what hasn't arrived. */
+export function changedInQueue(queue, directory, waiting, remote = 'origin') {
+  const range = [`refs/remotes/${remote}/${queue}`, ...waiting ? [`^refs/remotes/${remote}/${home}`] : [], '--', `${directory}/`];
   const changes = git('log', '-m', '--no-renames', '--no-abbrev', '--format=', '--raw', '--diff-filter=DM', ...range).split('\n').filter(Boolean);
   const gone = new Map(changes.map(line => {
     const [meta, path] = line.split('\t');
     return [`${path} ${meta.split(' ')[2]}`, { path, id: meta.split(' ')[2] }];
   }));
-  return [...gone.values()].filter(({ path, id }) => letters.get(letterAt(path)?.name)?.id !== id
-    // Repairing a letter that no box could have taken is no loss.
+  return [...gone.values()];
+}
+
+/** Good letters that are no longer there as they were sent. */
+function takenBack(letters, waiting = false) {
+  return changedInQueue(postQueue, 'company/post', waiting).filter(({ path, id }) => letters.get(letterAt(path)?.name)?.id !== id
+    // Repairing a letter that could not have been delivered is no loss.
     && !letterProblem(path, Buffer.from(git('cat-file', 'blob', id)), () => true)).map(({ path }) => path);
 }
 
@@ -105,14 +110,23 @@ function read(wanted) {
   return pages.join('\n\n---\n\n');
 }
 
-/** What the next box takes along. It can serve as the description of the pull request. */
+/** The state of a queue that a pull request would bring, and what has to happen before it can. */
+export function queueState(queue, remote = 'origin') {
+  const [main, tip] = [home, queue].map(branch => git('rev-parse', `refs/remotes/${remote}/${branch}`).trim());
+  const behind = git('merge-base', main, tip).trim() !== main;
+  return `${queue} at ${tip}${behind ? `\nNot ready: it lacks the newest ${home}. Merge that into it first.` : ''}`;
+}
+
+/** What the next pull request brings. It can serve as its description. */
 function queued() {
   const { letters } = collect();
+  const gone = takenBack(letters, true);
   const waiting = [...letters.values()].filter(({ branch }) => branch === postQueue).sort(inOrder);
-  return waiting.map(({ path, text }) => {
+  const lines = waiting.map(({ path, text }) => {
     const problem = letterProblem(path, Buffer.from(text), other => letters.has(letterAt(other)?.name));
     return `- ${text.split('\n')[0]}\n  ${path}${problem ? `\n  Can't be delivered: ${problem}` : ''}`;
   }).join('\n') || 'Nothing waits.';
+  return `${queueState(postQueue)}\n\n${lines}${gone.map(path => `\n- Changed or taken back before it arrived: ${path}`).join('')}`;
 }
 
 function next(sender, seat, today) {

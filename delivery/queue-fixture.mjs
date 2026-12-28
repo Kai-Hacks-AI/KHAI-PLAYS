@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 export const here = dirname(fileURLToPath(import.meta.url));
 
-/** A small repository with the checker in it. `box` and `queue` are the branches that `judge` takes when none is named. */
-export function repository(t, box, queue) {
+/** A small repository with the checker in it. `queue` is the branch that `judge` takes when none is named. */
+export function repository(t, queue) {
   const cwd = mkdtempSync(join(tmpdir(), 'delivery-queue-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const env = { ...process.env, GIT_CONFIG_GLOBAL: join(cwd, 'none'), GIT_CONFIG_NOSYSTEM: '1',
@@ -34,10 +34,8 @@ export function repository(t, box, queue) {
   const ref = (branch, sha) => git('update-ref', `refs/remotes/origin/${branch}`, sha);
   const base = commit({ 'README.md': 'KHAI PLAYS\n' });
   ref('repertoire', base);
-  /** Runs the check of a pull request into `tip`. `waiting` is the tip of the queue, or null for none. */
-  const judge = (head, { from = box, to = 'repertoire', tip = base, fork = false, waiting = head } = {}) => {
-    if (waiting) ref(queue, waiting);
-    else git('update-ref', '-d', `refs/remotes/origin/${queue}`);
+  /** Runs the check of a pull request into `tip`. */
+  const judge = (head, { from = queue, to = 'repertoire', tip = base, fork = false } = {}) => {
     const merge = git('commit-tree', `${head}^{tree}`, '-p', tip, '-p', head, '-m', 'test merge');
     const event = join(cwd, '.git', 'event.json');
     writeFileSync(event, JSON.stringify({ number: 7, repository: { default_branch: 'repertoire' }, pull_request: {

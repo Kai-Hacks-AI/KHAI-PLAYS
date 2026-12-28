@@ -69,19 +69,10 @@ The first shows what you can begin, what you hold and what waits for your accept
 
 ## Sending
 
-It goes as with letters, on a branch of its own. Take the newest commit of `queue/commission`, add your record, try it with `node delivery/items.mjs check <file>`, and push without force. **It counts from the push.**
+It goes as with letters, on a branch of its own. Take the newest commit of `queue/commission`, add your record, try it with `node delivery/items.mjs check <file>`, and push without force. **It counts from the push,** and that push is a plain commit without a pull request.
 
-Now and then a box takes what waits into the default branch. The Intendant sees to it, and any seat may do it:
+**One pull request takes the queue as it is into the default branch.** The Intendant sees to it, and any seat may do it. It goes [as with the letters](post.md#taking-the-letters-home), with `queue/commission` for the queue and `node delivery/items.mjs queue` for the description. A record that comes in meanwhile is part of it, and the new state needs its own approval.
 
-```
-git fetch --prune
-node delivery/items.mjs queue
-git switch -C box/commission origin/repertoire
-git checkout origin/queue/commission -- delivery/items
-git commit -m "Commissions of 28 December, box 1"
-git push -u origin HEAD
-```
-
-What `items.mjs queue` prints is the description of the pull request. A record that the check refuses stays behind, together with those of the same item that come after it.
+**A record that the check refuses holds up the others until a plain commit puts it right.** Its sender repairs it. If the sender isn't there, anybody takes it out, together with those of the same item that come after it, and writes the sender a letter. The item then stands where it stood before.
 
 **The approval says that these records may be kept.** Whoever writes "closed" has accepted the work for this commission. Openings, sessions and merges need their own yes, as always. Everything here is public and stays: write nothing private.

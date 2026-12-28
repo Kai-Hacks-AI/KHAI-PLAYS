@@ -521,14 +521,12 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
 }
 
 // The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
-// A letter waits on the branch queue/communication, where its sender pushes it. The box box/communication takes what waits
-// there to the default branch, and lets nothing else through. These four names are the whole list. Every other name that
-// begins with queue/ or box/ is refused on every route, and the ruleset queue-names refuses to create it.
+// A letter waits on the branch queue/communication, where its sender pushes it as a plain commit. One pull request takes the
+// queue as it is to the default branch, and nothing else goes with it. There are exactly two queues. Every other name that
+// begins with queue/ is refused on every route, and the ruleset queue-names refuses to create it.
 export const postQueue = 'queue/communication';
 export const itemQueue = 'queue/commission';
-export const postBox = 'box/communication';
-export const itemBox = 'box/commission';
-const queueName = /^(?:queue|box)(?:\/|(?![\s\S]))/i;
+const queueName = /^queue(?:\/|(?![\s\S]))/i;
 const postDirectory = 'company/post';
 export const seats = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
@@ -538,7 +536,7 @@ const seatSlugs = Object.keys(seats).join('|');
 const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 const letterLimit = 16 * 1024;
-const postRoute = `Letters travel alone, from ${postQueue} through ${postBox} to the default branch, as new files under ${postDirectory}/<seat>/.`;
+const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${postDirectory}/<seat>/.`;
 
 function isPostPath(path) {
   const lower = path.toLowerCase();
@@ -583,7 +581,7 @@ const wrongWay = [
   [pullRequest, 'a pull request or an issue'],
   [/\bissues?\s+#\d+\b|\b(?:issues|discussions|actions\/runs)\/\d+/iu, 'an issue or a run'],
   [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
-  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|(?:queue|box)\/(?:communication|commission)\b)/iu, 'a branch'],
+  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|queue\/(?:communication|commission)\b)/iu, 'a branch'],
   [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z][a-z\d]*\b/iu, 'a file of the repository'],
   [/(?<![\w./-])[\w-]+(?:\.[\w-]+)*\.(?:md|mjs|cjs|(?<!\bnode\.)js|ts|py|sh|json|ya?ml|ps1|patch|sha256)\b/iu, 'a file'],
 ];
@@ -675,11 +673,11 @@ export function letterProblem(path, bytes, known) {
 
 // The Commission Queue: delivery/items/<house>/<number>/<record>.md. Record 1 says what is wanted. Each later record says
 // in its first line what has happened since. Nothing is edited, so where an item stands is worked out from its records.
-// They wait on the branch queue/commission and travel in the box box/commission, as letters do in theirs.
+// They wait on the branch queue/commission and travel from there, as letters do from theirs.
 export const itemDirectory = 'delivery/items';
 export const itemHouses = ['company'];
 const itemPath = new RegExp(`^${itemDirectory}/((?:${itemHouses.join('|')})/[1-9]\\d*)/([1-9]\\d*)\\.md(?![\\s\\S])`);
-const itemRoute = `Records of commissions travel alone, from ${itemQueue} through ${itemBox} to the default branch, as new files under ${itemDirectory}/<house>/<number>/.`;
+const itemRoute = `Records of commissions travel alone, from ${itemQueue} to the default branch, as new files under ${itemDirectory}/<house>/<number>/.`;
 // What may follow what, and who may say it: the seat that commissioned, the one that holds the item, or any seat.
 const itemSteps = {
   commissioned: { after: [undefined], by: 'any' },
@@ -740,34 +738,30 @@ export function itemStanding(item, records, known) {
   return standing;
 }
 
-/** What both queues ask of a box: it brings new files of one kind, word for word as they wait. Returns their contents. */
-function openBox(route, paths, { queue, one, own, boxRoute, correction }) {
+/** What both queues ask of their pull request: it brings new plain files of one kind and nothing else. Returns their contents. */
+function openQueue(route, paths, { queue, one, own, way, correction }) {
   const { to, baseSha, sameRepository, defaultBranch, baseFiles, mergeFiles } = route;
-  if (!sameRepository || to !== defaultBranch) reject('A box requires a same-repository branch.', `Target ${defaultBranch}.`);
-  if (baseSha !== requiredDefaultTip(route)) reject('A box requires the current default tip.', 'Update the branch and rerun the check.');
-  if (!paths.length) reject(`There is no new ${one} in this box.`, `Take what waits on ${queue}.`);
+  if (!sameRepository || to !== defaultBranch) reject(`${queue} goes to the default branch of this repository only.`, `Target ${defaultBranch}.`);
+  if (baseSha !== requiredDefaultTip(route)) reject('A queue requires the current default tip.', `Merge ${defaultBranch} into ${queue} by a plain push and rerun the check.`);
+  if (!paths.length) reject(`There is no new ${one} on ${queue}.`, 'Close the pull request. The queue stays.');
   const foreign = paths.find(path => !own(path));
-  if (foreign) reject(`${JSON.stringify(foreign)} is no ${one}.`, boxRoute);
+  if (foreign) reject(`${JSON.stringify(foreign)} is no ${one}.`, `${way} Put the file back as it is on ${defaultBranch}, with a plain commit on ${queue}.`);
   const lost = paths.find(path => baseFiles.has(path));
-  if (lost) reject(`The ${one} ${JSON.stringify(lost)} was changed, moved or removed.`, correction);
-  const tip = trackingCommit(`refs/remotes/origin/${queue}`);
-  if (!tip) reject(`The branch ${queue} is unavailable.`, 'Rerun the check when it exists.');
-  const waiting = filesAt(tip);
+  if (lost) reject(`The ${one} ${JSON.stringify(lost)} was changed, moved or removed.`, `${correction} Put this one back with a plain commit on ${queue}.`);
   return new Map(paths.map(path => {
     const entry = mergeFiles.get(path);
-    if (!/^100644 blob /.test(entry ?? '')) reject(`The ${one} ${JSON.stringify(path)} is not a plain file.`, boxRoute);
-    if (waiting.get(path) !== entry) reject(`The ${one} ${JSON.stringify(path)} doesn't wait like this on ${queue}.`, `A box brings each ${one} word for word as its sender put it there.`);
+    if (!/^100644 blob /.test(entry ?? '')) reject(`The ${one} ${JSON.stringify(path)} is not a plain file.`, way);
     return [path, blob(oid(entry))];
   }));
 }
 
 function checkPost(route, paths) {
-  const letters = openBox(route, paths, { queue: postQueue, one: 'letter', own: isPostPath, boxRoute: postRoute,
+  const letters = openQueue(route, paths, { queue: postQueue, one: 'letter', own: isPostPath, way: postRoute,
     correction: 'A letter that has arrived stays as it is. Write a new one with "Replaces:".' });
   const fresh = new Map();
   for (const [path, text] of letters) {
     const problem = letterProblem(path, text, other => route.mergeFiles.has(other));
-    if (problem) reject(`The letter ${JSON.stringify(path)} can't be delivered. ${problem}`, `Leave it out of this box. Its sender repairs it on ${postQueue}.`);
+    if (problem) reject(`The letter ${JSON.stringify(path)} can't be delivered. ${problem}`, `Its sender repairs it with a plain commit on ${postQueue}, or anybody takes it out there and tells the sender.`);
     fresh.set(letterAt(path).name, readLetter(text.toString()).refers);
   }
   // References point backwards only. A letter that has arrived can't know a new one, so only new letters could point in a circle.
@@ -780,9 +774,9 @@ function checkPost(route, paths) {
 }
 
 function checkItems(route, paths) {
-  const records = openBox(route, paths, { queue: itemQueue, one: 'record', own: isItemPath, boxRoute: itemRoute,
+  const records = openQueue(route, paths, { queue: itemQueue, one: 'record', own: isItemPath, way: itemRoute,
     correction: 'A record that has arrived stays as it is. What happens next is the next record.' });
-  const refuse = (path, problem) => reject(`The record ${JSON.stringify(path)} can't be delivered. ${problem}`, `Leave it and those after it out of this box. Its sender repairs it on ${itemQueue}.`);
+  const refuse = (path, problem) => reject(`The record ${JSON.stringify(path)} can't be delivered. ${problem}`, `Its sender repairs it with a plain commit on ${itemQueue}, or anybody takes it out there, with those after it, and tells the sender.`);
   const items = new Map();
   for (const path of records.keys()) if (!recordAt(path)) refuse(path, `Its path isn't ${itemDirectory}/<house>/<number>/<record>.md with a house that has a queue.`);
   for (const [path, entry] of route.mergeFiles) {
@@ -1728,13 +1722,10 @@ function judgeRoute(route, paths, retirementPaths) {
   refuseOldCollector(to);
   if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
   if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
-  if (from === postBox) return checkPost(route, paths);
-  if (from === itemBox) return checkItems(route, paths);
-  const unknown = [from, to].find(name => queueName.test(name));
-  if (unknown) {
-    reject(`${JSON.stringify(unknown)} takes part in no pull request.`,
-      `Only ${postBox} and ${itemBox} do, into ${defaultBranch}. They bring what waits on ${postQueue} and ${itemQueue}. There are no other queues.`);
-  }
+  if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a letter to ${postQueue} and a record to ${itemQueue}. There are no other queues.`);
+  if (from === postQueue) return checkPost(route, paths);
+  if (from === itemQueue) return checkItems(route, paths);
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}, and no other queues.`);
   const queued = paths.filter(path => isPostPath(path) || isItemPath(path));
   // A Sync carries the letters and records that have arrived. No other route brings, changes or removes one.
   const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
@@ -1807,11 +1798,11 @@ function advise(remote, ref, head) {
     return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
       changedPaths(baseSha, merge));
   };
-  if ([postQueue, postBox, itemQueue, itemBox].includes(from)) {
-    console.log(`Delivery guidance: ${from}. ${from === postQueue || from === postBox ? postRoute : itemRoute}`);
+  if (from === postQueue || from === itemQueue) {
+    console.log(`Delivery guidance: ${from}. ${from === postQueue ? postRoute : itemRoute}`);
     return;
   }
-  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue and no box.`, `There are exactly four such names: ${[postQueue, itemQueue, postBox, itemBox].join(', ')}.`);
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}.`);
   if (/^(rehearsal|commission|rigging)\//.test(from)) {
     console.log(`Delivery guidance: ${from} → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
     return;
