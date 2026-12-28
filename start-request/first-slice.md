@@ -1,4 +1,6 @@
-# For the Owner: may the first four Language sessions start?
+# For the Owner: may the first four Language sessions start again?
+
+**The start you authorized stopped at its first call, before there was a scene.** The performer had put one line before its answer in the agreed form, and our program refused that. It now accepts the answer and keeps the line in the record, apart from the scene. The scene and everything a performer reads are the same. Your first yes was for one start, so this one needs its own.
 
 **May two short scenes be played, four model sessions in all, and then read by a person?** You approved [the preparation](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8146308982) on 28 December. This is the start of the first half. The other four, for Tongues, come to you as a question of their own after the reading.
 
@@ -16,7 +18,7 @@ It is played twice. Everything is the same except one file for Jules: once Germa
 | | |
 |---|---|
 | **Sessions** | 4 now, 8 at the very most with Tongues. No reserve |
-| **Program calls** | 12 to 24 now, 24 to 48 with Tongues |
+| **Program calls** | 12 to 24 now, 24 to 48 with Tongues. One more was used in the stopped start |
 | **Who plays** | `claude-opus-5-6` at medium effort, Claude Code 2.1.358, on your subscription |
 | **Time** | each scene at most 60 minutes |
 
@@ -30,21 +32,21 @@ One person who reads German well, about fifteen minutes. **That can be you.** Th
 
 ## The stops
 
-1. **A fault of the machine or the login:** the program stops and keeps everything. It can't repeat anything, and you are asked.
+1. **A fault of the machine, the login or the form of an answer:** the program stops and keeps everything. It can't repeat anything, and you are asked.
 2. **After Language:** always. Tongues doesn't start without the link to a new yes from you.
 3. **A weak scene** stays as it is.
 
 ## What is ready
 
 - **All eight sessions went through** on Linux with the real program and a stand-in for the model: 48 calls, the most there can be.
-- **The scenes are frozen for preparation:** 36 files on a list of hashes, and the program stops if one of them changes.
+- **The scenes are frozen for preparation:** 37 files on a list of hashes, and the program stops if one of them changes.
 
 - **Scene Shop has read both scenes** and [wants no change](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146580592).
 
-- **The check on Windows [has passed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8146811202)** from the frozen files: 36 of 36 hashes, 8 of 8 sessions with the stand-in.
+- **The case that stopped us is now rehearsed:** in all eight sessions the stand-in puts a line before each performer's first answer, and the line stays out of the scene.
 - **The name of the model is right.** It is the one in the records of our earlier real sessions.
 
-**Nothing is open but your answer.**
+**Still missing before your answer counts:** Tech Table's check of the change, and a new check on Windows in `room-12`.
 
 ## What a yes doesn't cover
 
@@ -56,15 +58,15 @@ Tongues, a repeat, a reading by a model, a change to the Pattern files, a Castin
 
 | File | SHA-256 |
 |---|---|
-| `promptbook-delivery/slice-1/SHA256SUMS` | `fddf6241cbe26f89fc7557afacec2bd7e2ef2ecbc3b6f9c372e61c36e6e671da` |
-| `promptbook-delivery/run-slice.mjs` | `70ff63a5ec688ed39c83d7019298adaa3241c47106a59c9d399f52f6987e3129` |
-| `promptbook-delivery/start-slice.ps1` | `f273e0f98908969fccd47cba1927a7e390510a33d9538ca57097515733a4fed3` |
+| `promptbook-delivery/slice-1/SHA256SUMS` | `586ee20c92231e0a04f06eaac41a46d59bfd18155342233f29dde86d4d20073f` |
+| `promptbook-delivery/run-slice.mjs` | `72ec9bd57f99185c648d7facf12a998e8545d599881ae5c71dbb62c8649c109d` |
+| `promptbook-delivery/start-slice.ps1` | `9aea33d2b0d84acb5acee84b2fef3600eda9f4c5a42440dbde68ea788874e6da` |
 
-Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-11`. Take the frozen commit, `004c9f49d8b5327cf25c317f3f8e98b6b6abd4dc`.
+Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-12`. Take the frozen commit, `a25488e6a6e85bfa821c09668d4632a7d092dd62`.
 
 ```powershell
 $start = "$env:PUBLIC\khai-plays\start\start-slice.ps1"
-$room = "$env:PUBLIC\khai-plays\room-11"
+$room = "$env:PUBLIC\khai-plays\room-12"
 pwsh -File $start -Step setup
 git -c core.autocrlf=false clone --no-checkout https://github.com/Kai-Hacks-AI/KHAI-PLAYS.git "$room\source"
 git -C "$room\source" config core.autocrlf false
