@@ -1,0 +1,76 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index 48cadf7..e727422 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -8,7 +8,7 @@ node scripts/query-lore.ts --index lore-index.json --kind publication --key 'doi
+ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmaking/opera/foundations/common-pool-governance.md#self-governance'
+ ```
+ 
+-The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `playhouses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
++The default scan covers authored `playmaking/`, `plays/`, `patterns/`, `playhouses/` and `company/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
+ 
+ For **same-repository Playhouse loans**, root-snapshot documents outside `playhouses/<playhouse>/` that name any file `playhouses/<playhouse>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<playhouse>: "<full Git SHA>"` (or `<playhouse>-playhouse`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); every file of the Playhouse counts, its own page `playhouse.md` and its records included. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `playhouse.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a Playhouse Persona does not break default scans across borrowing Plays:
+ - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
+index 73efc1d..48ec2bb 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
+@@ -3,9 +3,9 @@ import { execFileSync } from 'node:child_process';
+ export type Snapshot = { name: string; repo: string; revision: string; scope: string[] };
+ export type Document = { scope: string; path: string; text: string };
+ 
+-export const defaultScope = ['playmaking', 'plays', 'patterns', 'playhouses'];
++export const defaultScope = ['playmaking', 'plays', 'patterns', 'playhouses', 'company'];
+ const historical = /^(?:playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)|patterns\/[^/]+\/rehearsals|plays\/[^/]+\/rehearsals)\//;
+-const commissions = /^(?:(?:patterns|plays|playhouses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
++const commissions = /^(?:(?:patterns|plays|playhouses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|company|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
+ const vendor = /(?:^|\/)(?:vendor|node_modules)\//;
+ const optedIn = (scope: string[], file: string, pattern: RegExp) =>
+   scope.some(s => pattern.test(`${s}/`) && (file === s || file.startsWith(`${s}/`)));
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 0455698..00bf92e 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -407,6 +407,9 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+   const sharedBrief = `${root}/shared/sourcebook/commissions/first/brief.md`;
+   const evalDoc = `${root}/evaluation/room-tone/play.md`;
+   const evalBrief = `${root}/evaluation/room-tone/commissions/first/brief.md`;
++  const standingDoc = 'company/critic.md';
++  const standingBrief = 'company/commissions/first/brief.md';
++  const standingAuth = 'company/commissions/first/authorizations/auth-1.md';
+   const nestedNonUnit = 'plays/demo/nested/commissions/note.md';
+   const allBriefs = [
+     playBrief,
+@@ -420,6 +423,8 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+     skillBrief,
+     sharedBrief,
+     evalBrief,
++    standingBrief,
++    standingAuth,
+   ];
+   const files: Record<string, string> = {
+     [playDoc]: '# Demo Play\n',
+@@ -432,6 +437,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+     [skillDoc]: '# Skill\n',
+     [sharedDoc]: '# Shared Notes\n',
+     [evalDoc]: '# Room Tone\n',
++    [standingDoc]: '# Critic\n',
+     [nestedNonUnit]: '# Nested Note\n',
+   };
+   for (const brief of allBriefs) {
+@@ -446,6 +452,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+   assert.ok(defaultIdx.nodes.includes('authored:' + patDoc));
+   assert.ok(defaultIdx.nodes.includes('authored:' + companyDoc));
+   assert.ok(defaultIdx.nodes.includes('authored:' + sharedDoc));
++  assert.ok(defaultIdx.nodes.includes('authored:' + standingDoc), 'the default scan covers the standing company/');
+   assert.ok(defaultIdx.nodes.includes('authored:' + nestedNonUnit), 'non-unit nested commissions/ stays indexed');
+   for (const brief of allBriefs) {
+     assert.ok(!defaultIdx.nodes.includes('authored:' + brief), `default should skip ${brief}`);
+@@ -463,6 +470,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+     [`${root}/shared/sourcebook`, sharedDoc, sharedBrief],
+     [`${root}/skills/khai-dramaturg`, skillDoc, skillBrief],
+     [`${root}/evaluation/room-tone`, evalDoc, evalBrief],
++    ['company', standingDoc, standingBrief],
+   ];
+   for (const [parentScope, keepDoc, skipBrief] of scopedChecks) {
+     const idx = buildIndex([{ ...base, scope: [parentScope] }]);

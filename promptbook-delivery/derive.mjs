@@ -6,8 +6,8 @@
 // opening.txt, run.json and derived.json stay outside every role's room: run.json is the schedule for the program that carries the messages, derived.json says what each role got and from which sources.
 // The opening is the Plot's Stage and then its Cue. A role gets a file when the Promptbook links it in a passage for that role.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HACKS = ['Human', 'Agent', 'Collaboration', 'Knowledge', 'System'];
@@ -50,11 +50,14 @@ function chapters(body, names, people, file) {
   });
 }
 
-export function derive(scene) {
+// `added` holds files that somebody puts into a role's folder besides, such as a Pattern: they go through the same check for secrets.
+export function derive(scene, added = {}) {
   const read = name => {
     const file = resolve(scene, name);
-    if (relative(resolve(scene), file).startsWith('..')) throw new Error(`${name} lies outside the scene`);
+    const outside = (from, to) => { const way = relative(from, to); return way === '..' || way.startsWith(`..${sep}`) || isAbsolute(way); };
+    if (outside(resolve(scene), file)) throw new Error(`${name} lies outside the scene`);
     if (!existsSync(file)) throw new Error(`${name} is missing`);
+    if (outside(realpathSync(scene), realpathSync(file))) throw new Error(`${name} is a link that leads out of the scene`);
     return readFileSync(file, 'utf8');
   };
   const source = split(read('promptbook.md'), 'promptbook.md');
@@ -93,7 +96,14 @@ export function derive(scene) {
   }
   for (const part of book) for (const [, link] of part.shared.matchAll(/\]\(([^)#]+)\)/g)) throw new Error(`promptbook.md, ${part.chapter}: ${link} is linked for everybody, name the role that gets it`);
 
-  // Nobody's folder may hold six words in a row that only somebody else gets.
+  for (const [file, text] of Object.entries(added)) {
+    if (files[file] !== undefined || !Object.keys(company).some(seat => file.startsWith(`${seat}/`))) throw new Error(`${file} can't be added`);
+    files[file] = text;
+  }
+
+  // Nobody's folder may hold six words in a row that only somebody else gets, nor a shorter inscription or line that fixed.json names. A secret in other words is for a person to find.
+  const lines = fixed(scene);
+  const short = lines.filter(entry => entry.kind !== 'event').map(entry => words(entry.words));
   const publicText = ` ${words([files['opening.txt'], ...book.map(part => part.shared)].join(' ')).join(' ')} `;
   for (const [seat, name] of Object.entries(company)) {
     const mine = ` ${words([publicText, ...privates[name]].join(' ')).join(' ')} `;
@@ -101,16 +111,19 @@ export function derive(scene) {
     for (const [other, passages] of Object.entries(privates)) {
       if (other === name) continue;
       const list = words(passages.join(' '));
-      for (let at = 0; at + 6 <= list.length; at += 1) {
-        const run = ` ${list.slice(at, at + 6).join(' ')} `;
+      const runs = list.slice(5).map((_, at) => list.slice(at, at + 6)).concat(short.filter(part => ` ${list.join(' ')} `.includes(` ${part.join(' ')} `)));
+      for (const part of runs) {
+        const run = ` ${part.join(' ')} `;
         if (folder.includes(run) && !mine.includes(run)) throw new Error(`${name} would get what only ${other} knows: "${run.trim()}"`);
       }
     }
   }
-  const events = fixed(scene).filter(entry => entry.kind === 'event').map(({ id, words: text, turn, to }) => ({ id, turn, to, text }));
+  const events = lines.filter(entry => entry.kind === 'event').map(({ id, words: text, turn, to }) => ({ id, turn, to, text }));
   for (const event of events) {
     if (!Number.isInteger(event.turn) || event.turn > turns) throw new Error(`fixed.json: the event ${event.id} needs the turn it comes before`);
-    if (event.turn >= endsFrom) throw new Error(`the scene could end before the event ${event.id} reaches both`);
+    if (event.to !== 'both' && ![company['performer-a'], company['performer-b']].includes(event.to)) throw new Error(`fixed.json: the event ${event.id} goes to "both" or to one performer`);
+    // Whoever is not on turn hears it one turn later, so both have answered it only after two turns.
+    if (event.turn + 2 > endsFrom) throw new Error(`the scene could end before both have answered the event ${event.id}`);
     if (!book.some(part => part.only['the Director']?.includes(event.text))) throw new Error(`the event ${event.id} stands in no passage for the Director`);
   }
   files['run.json'] = `${JSON.stringify({ language: source.front.language, first: company['performer-a'], turns, endsFrom, events }, null, 2)}\n`;

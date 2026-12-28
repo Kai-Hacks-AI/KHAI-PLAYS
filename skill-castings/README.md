@@ -7,3 +7,6 @@
 | `playwright.patch` | Scene Shop's 1101, 1114 and 1118, joined with the four older patches in [`voice-amendments/after-512`](../voice-amendments/after-512), which it replaces |
 | `director.patch` | Scene Shop's 1114 and 1118 for `SKILL.md`, `agent.md` and `promptbook.md` |
 | `pr-director.md` | the description of the Director's Casting, with the results of the checks to fill in |
+| `director-promptbook-authority.patch` | **waits for the Owner's answer to 1200.** The Promptbook as the one source, participants' own words, a test's criteria outside, and no more "card". Applies on #561 (`f6af35a`) |
+| `playwright-no-card.patch` | **waits for the same answer.** One word in `choosing-material.md`. Applies on `90e5354` |
+| `openings.md` | the order and the texts for the Openings of both Skills |

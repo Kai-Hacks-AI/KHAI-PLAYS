@@ -20,7 +20,9 @@ Each row is a pull request of its own. The patches build on each other and start
 | 2 | `2-registry.patch`: `units.json` alone | `rigging/company-registry` | the same 694 with it in place |
 | 3 | `3-licence.patch`: `LICENSE.md` and the root `README.md` name `company/`. Applies today as well | `rigging/company-licence` | |
 | 4 | `company-standing.json` to `delivery/commissions/` | `commission/company-standing` | |
-| 5 | the six files of `company/` | `workshop/company/standing/initial` into `rehearsal/company/standing` | object check, index and language check pass |
+| 5 | the five files of `company/` | `workshop/company/standing/initial` into `rehearsal/company/standing` | object check, index and language check pass |
 | 6 | Closing, then the Opening | | |
 
 `check-templates.patch` belongs to #554 (`50b5f16`) and can go in whenever that check is next changed, before or after the rows above. With it, the Positions are checked, `company/README.md` counts as the overview at this one path, and everything else in the folder fails closed. 22 of 22 tests pass.
+
+**The Dramaturg's part (1244).** `dramaturg-before-step-5.patch` and `dramaturg-after-step-5.patch` are the same change on either side of rename step 5. Take the one that fits. With it, the index reads `company/` by default and leaves out `company/commissions/`. Without the folder it changes nothing. 26 of 26 tests pass, and the type check.

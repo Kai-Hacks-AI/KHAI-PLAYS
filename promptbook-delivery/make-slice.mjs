@@ -19,20 +19,20 @@ export const SLICE = [
 ];
 
 export function room({ scene, from, uses }) {
-  const files = derive(join(here, 'scenes', scene));
+  const added = {};
+  if (from) for (const entry of readdirSync(join(here, from), { recursive: true, withFileTypes: true })) if (entry.isFile()) {
+    const file = join(entry.parentPath, entry.name);
+    added[`performer-a/patterns/${relative(join(here, from), file).replaceAll('\\', '/')}`] = readFileSync(file, 'utf8');
+  }
+  const files = derive(join(here, 'scenes', scene), added);
   delete files['derived.json'];
   if (!from) return files;
+  if (!files[`performer-a/${uses}`]) throw new Error(`${uses} is not in ${from}`);
   const persona = Object.keys(files).filter(file => /^performer-a\/persona\//.test(file));
   if (persona.length !== 1) throw new Error(`${scene}: performer-a needs exactly one Persona`);
-  const [head, ...rest] = files[persona[0]].split('\n---\n');
-  if (/^uses:/m.test(head)) throw new Error(`${persona[0]} links something already`);
-  files[persona[0]] = [`${head}\nuses:\n  required:\n    - ${uses}`, ...rest].join('\n---\n');
-  const folder = join(here, from);
-  for (const entry of readdirSync(folder, { recursive: true, withFileTypes: true })) if (entry.isFile()) {
-    const file = join(entry.parentPath, entry.name);
-    files[`performer-a/patterns/${relative(folder, file).replaceAll('\\', '/')}`] = readFileSync(file, 'utf8');
-  }
-  if (!files[`performer-a/${uses}`]) throw new Error(`${uses} is not in ${from}`);
+  const front = /^---\n[\s\S]*?(?=\n---\n)/.exec(files[persona[0]])?.[0];
+  if (!front || /^uses:/m.test(front)) throw new Error(`${persona[0]} has no front matter, or links something already`);
+  files[persona[0]] = `${front}\nuses:\n  required:\n    - ${uses}${files[persona[0]].slice(front.length)}`;
   return files;
 }
 

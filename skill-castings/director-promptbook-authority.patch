@@ -1,0 +1,41 @@
+diff --git a/playmaking/opera/skills/khai-director/SKILL.md b/playmaking/opera/skills/khai-director/SKILL.md
+index 686fc19..4a676ab 100644
+--- a/playmaking/opera/skills/khai-director/SKILL.md
++++ b/playmaking/opera/skills/khai-director/SKILL.md
+@@ -20,6 +20,6 @@ Prepare or select the [Performance Promptbook](references/promptbook.md#performa
+ 
+ Use the Performance Promptbook and its linked materials. For direct staging, use the authored Play and the performance instructions agreed with the Human. Open in the agreed mode and carry the Production through its [ending or change of scope](references/promptbook.md#performance). Follow the accepted Arc and Triggers and apply active Pitches to their stated scopes. Preserve the authored forces and the agency of each Persona, including feelings the material defines and feelings that emerge in play. Do not prescribe their resolution through operational instructions. Refer unresolved conflicts back to preparation while preserving established play and binding conditions. When a Trigger brings in a recorded Performance, use what it established and follow the Promptbook for who learns it. Hold the accepted audience language through enactment and resumption. A request to change language is a decision for the Human: prepare a new Production or commission a translation, never switch silently.
+ 
+-When capturing a Performance for later use, lodge its transcript unchanged in the languages actually enacted and write a [TO LOAN card](references/performance.md). Record the enacted language in Occasion or Note, not by normalizing or translating the capture.
++When capturing a Performance for later use, lodge its transcript unchanged in the languages actually enacted and write its [TO LOAN file](references/performance.md). Record the enacted language in Occasion or Note, not by normalizing or translating the capture.
+ 
+ Return the Performance. Give the short production note on choices, events and gaps separately from enactment. Preserve the captured record for the Publisher. Creative postprocessing for publication belongs to the Editor.
+diff --git a/playmaking/opera/skills/khai-director/references/performance.md b/playmaking/opera/skills/khai-director/references/performance.md
+index 1cfb3ad..cfda01b 100644
+--- a/playmaking/opera/skills/khai-director/references/performance.md
++++ b/playmaking/opera/skills/khai-director/references/performance.md
+@@ -1,6 +1,6 @@
+ # Performance — TO LOAN
+ 
+-Use these headings in order. Make one card per captured Performance. Keep `performance.md` beside the captured `transcript.md` in one Archive folder.
++Use these headings in order. Write one `performance.md` for each captured Performance and keep it beside the captured `transcript.md` in one Archive folder.
+ 
+ ## Taxonomy
+ 
+diff --git a/playmaking/opera/skills/khai-director/references/promptbook.md b/playmaking/opera/skills/khai-director/references/promptbook.md
+index 41aeefe..0478691 100644
+--- a/playmaking/opera/skills/khai-director/references/promptbook.md
++++ b/playmaking/opera/skills/khai-director/references/promptbook.md
+@@ -20,6 +20,12 @@ Give a fresh Company the accepted conditions it needs to act. Carry forward deci
+ 
+ An operative instruction must not instruct a performer against a Persona's Shadow, a Plot's Tension or a Position's Drives, or require those forces to appear on cue. A defined feeling may be a starting condition, not an instruction to keep feeling it or to overcome it. Preserve authorized facts, boundaries, expressive form and stopping events; leave the result of a participant's choice to enactment. If these conflict, return the staging question to the Human rather than quietly cancelling a force.
+ 
++**The Promptbook is the one source of who receives what, and when.** Mark in it, and in the Plots it links, what only one participant may know. When participants need separate parts, take each part from the Promptbook and its linked material, and add no words. A part is transport, neither a type of its own nor a second source. Correct the source and take the part again; never edit a part. Before handoff, check that no part reveals what only another participant may know, in the same words or in others.
++
++**Leave participants their own words.** Say what a Persona knows and wants, not the line that would show it. Fix a line only where the work or a test needs exactly these words, and record in preparation who gives it to whom, when, and why it has to stay. The authored form of a Play, an inscription and a loan keep their words and need no such reason. A line fixed for a test counts as given, never as something the Persona achieved.
++
++When a Performance serves a test, keep its criteria, its versions and what its reader looks for with the test. None of that belongs in a Performance Promptbook or in anybody's part.
++
+ **Language is an invariant.** Read the Play’s declared `language:`, any front-matter `titles`, and the selected files’ declared or resolved languages (including any per-section `sections` exceptions). Confirm the audience language with the Human in preparation (including direct staging), and make it binding in the accepted Performance Promptbook. Clarify missing, invalid or conflicting declarations with the author or Human; do not infer them from detection or directory ancestry. The invariant governs the audience surface (telling, dialogue and role packets), declared language exceptions and captures; working notes are not constrained.
+ 
+ Preserve each selected file’s own language: a loan or link is not a translation. Voice sections declared in front-matter `sections` (or separate files in another language) in their declared tongue, leave short foreign words intact, and preserve verbatim historical spelling and written dialect. Keep Persona linguistic competence and in-world comprehension distinct from audience access and from detection findings. State agreed language-specific role conditions and any access aids in the relevant HACKS chapters. Clarify a missing or conflicting language decision out of role, and carry the accepted language through opening, mode changes, handoffs, resumption and closure. Never switch language silently; a new audience language requires a new Production or a separately commissioned translation. Keep raw captures in the languages actually enacted.

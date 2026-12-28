@@ -15,10 +15,11 @@ A performer's card held three things in one file: a want, a private fact and an 
 
 `node derive.mjs <scene> <folder>` makes each role's folder from the Promptbook. `### Only Kim` marks what Kim gets alone. The folders are transport: nobody edits them, and `--check` fails if one differs. Outside the rooms lie `run.json`, the schedule for the program that carries the messages, and `derived.json`, which says what each role got and from which sources. The program stops
 
-- if somebody's folder holds six words in a row that only somebody else knows,
+- if somebody's folder holds six words in a row that only somebody else knows, or a shorter fixed inscription or line. A Pattern that is added for one version goes through the same check,
+- if a file comes from outside the scene, by a path or by a link,
 - if a chapter is missing or a passage names nobody of the company,
 - if words are fixed and `fixed.json` doesn't say who gives them to whom, when and why,
-- if the scene could end before an event has reached both.
+- if the scene could end before both have answered an event.
 
 | Scene | What it shows |
 |---|---|
@@ -26,7 +27,9 @@ A performer's card held three things in one file: a want, a private fact and an 
 | `scenes/W-S` | the speaking scene for the first slice. The fixed questions, the order to explain and the Director's seat are gone |
 | `scenes/E-EN` | a scene for Language with a Director, an event and a Piece. No line of speech is fixed any more. It may end one turn earlier than in 1115, as soon as both could answer the alarm |
 
-`node --test derive.test.mjs` runs seven tests. The Plots, the Piece and the Personas pass the checks of the Playwright Skill. The Promptbook has no check yet.
+`node --test derive.test.mjs` runs nine tests. The Plots, the Piece and the Personas pass the checks of the Playwright Skill. The Promptbook has no check yet.
+
+**What no program finds:** a secret told in other words, or in another language. A person reads each role's folder once before a freeze. And these folders only decide what a role is given: that a role can't open anything else is the task of the driver and its check of the host (1233).
 
 **Scene Shop's review (1199) is taken in** for these two scenes. The other two scenes of evaluation-2 and nine of Language follow only after the Owner has chosen a direction, and after a person has read a first slice, if that is the choice.
 

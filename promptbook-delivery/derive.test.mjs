@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -41,6 +41,23 @@ test('a private fact in the other Persona stops it', () => {
   const screen = copy('E-EN', ['persona/morgan.md', 'Squares a pile', 'Morgan knows that ticket 38 goes in tray C, not tray B. Squares a pile']);
   assert.throws(() => derive(screen), /Morgan would get what only Ellis knows/);
 });
+test('so does a short fixed word, and a secret in a file that is added', () => {
+  const persona = /\]\((persona\/[^)]+)\)/.exec(derive(join(here, 'scenes', 'W-S'))['performer-b/promptbook.md'])[1];
+  const other = JSON.parse(derive(join(here, 'scenes', 'W-S'))['derived.json']).roles['performer-b'].name;
+  const scene = copy('W-S', [persona, '\n## ', '\nAbbrechen.\n\n## ']);
+  assert.throws(() => derive(scene), new RegExp(`${other} would get what only .* knows: "abbrechen"`));
+  const de = join(here, 'scenes', 'de');
+  assert.ok(derive(de, { 'performer-a/patterns/x.md': 'Something harmless.' })['performer-a/patterns/x.md']);
+  const secret = derive(de)['performer-b/promptbook.md'].split('\n').find(line => line.includes('ein Blatt gelöst'));
+  assert.throws(() => derive(de, { 'performer-a/patterns/x.md': secret }), /Kim would get what only Robin knows/);
+  assert.throws(() => derive(de, { 'opening.txt': 'x' }), /can't be added/);
+});
+test('nothing comes from outside the scene, not by a path and not by a link', () => {
+  assert.throws(() => derive(copy('de', ['promptbook.md', 'persona/kim.md', '../kim.md'])), /outside the scene/);
+  const scene = copy('de', ['promptbook.md', 'persona/kim.md', 'persona/away.md']);
+  symlinkSync(join(here, 'scenes', 'de', 'persona', 'kim.md'), join(scene, 'persona', 'away.md'));
+  assert.throws(() => derive(scene), /leads out of the scene/);
+});
 test('an unknown name, a missing chapter and an unmarked force stop it', () => {
   assert.throws(() => derive(copy('de', ['promptbook.md', '### Only Kim', '### Only Tom'])), /names nobody of the company/);
   assert.throws(() => derive(copy('de', ['promptbook.md', '## Knowledge', '## Secrets'])), /needs the chapters/);
@@ -52,7 +69,8 @@ test('the schedule comes from the Promptbook, and no role gets it', () => {
   assert.deepEqual([run.first, run.turns, run.endsFrom, run.events.map(event => [event.id, event.turn, event.to])], ['Morgan', 12, 8, [['EN-2', 6, 'both']]]);
   assert.deepEqual(JSON.parse(files['derived.json']).roles['performer-a'], { name: 'Morgan', files: ['performer-a/promptbook.md', 'performer-a/persona/morgan.md'] });
   assert.ok(!Object.entries(files).some(([file, text]) => file.includes('/') && /EN-2|stimulus|derived|production/i.test(text)));
-  assert.throws(() => derive(copy('E-EN', ['promptbook.md', 'ends-from: 8', 'ends-from: 5'])), /could end before the event EN-2/);
+  assert.throws(() => derive(copy('E-EN', ['promptbook.md', 'ends-from: 8', 'ends-from: 7'])), /before both have answered the event EN-2/);
+  assert.throws(() => derive(copy('E-EN', ['fixed.json', '"to": "both"', '"to": "Alex"'])), /goes to "both" or to one performer/);
   assert.throws(() => derive(copy('E-EN', ['fixed.json', '"turn": 6,', ''])), /needs the turn/);
   assert.throws(() => derive(copy('de', ['promptbook.md', 'turns: 12\n', ''])), /needs "turns"/);
 });
