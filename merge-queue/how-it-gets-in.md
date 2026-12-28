@@ -75,7 +75,7 @@ git -C $Work diff --name-only $Tip HEAD
 git -C $Work ls-tree HEAD .github/workflows/ delivery/check.mjs delivery/README.md
 ```
 
-**Nine files, 480 lines added and 61 removed,** and these four blobs. Anything else: **STOP.**
+**Nine files, 480 lines added and 61 removed,** and these four blobs. **If the two queues have landed before,** `check.mjs` and `README.md` are the ones [on the road](../road-after-company/README.md#the-queues-first-1650), after 14. Anything else: **STOP.**
 
 | File | Blob |
 |---|---|

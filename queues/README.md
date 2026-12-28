@@ -2,7 +2,7 @@
 
 *Item 1608, for the Impresario and the Owner. Held. It comes after the root Positions have landed. It builds on [the post](../postmaster/README.md) (1504) and [the registrations](../registration-identity/README.md) (1599).*
 
-**One Rigging pull request gives both queues a home in the repository, and from then on we don't need issues to talk or to commission.** The patch is [`1-queues.patch`](1-queues.patch). It is tested, and nothing is raised.
+**One Rigging pull request gives both queues a home in the repository, and from then on we don't need issues to talk or to commission.** The patch is [`2-queues-early.patch`](2-queues-early.patch), for the time before the merge queue. [`1-queues.patch`](1-queues.patch) is the same for the time after it. Only one of the two is ever used. Both are tested, and nothing is raised.
 
 ## What the queues are
 
@@ -55,8 +55,8 @@
 
 | | Step | Who | Approval |
 |---:|---|---|---|
-| 1 | The root Positions have landed | under way | |
-| 2 | The doors, the check for a Company and the merge queue have landed | under way | |
+| 1 | The root Positions have landed | done | |
+| 2 | The doors have landed. **The merge queue isn't needed** ([1650](../road-after-company/README.md#the-queues-first-1650)) | under way | |
 | 3 | **`rigging/queues`**, one pull request | ChBrain | **the Owner's** |
 | 4 | Two waiting branches, and two rulesets that keep them from force pushes and from deletion | the Owner, after looking at [the exact names and rules](owner-setup.md) | |
 | 5 | Two seats begin, the Impresario and Preview Panel, with real letters and real items, and collect [the evidence](#when-the-issue-streams-retire) | both | one for each box |
@@ -70,12 +70,7 @@
 
 ### Step 3
 
-```powershell
-git -C $Work apply --check --index "$Ours/queues/1-queues.patch"
-git -C $Work apply --index "$Ours/queues/1-queues.patch"
-```
-
-It fits after [the doors](../entrances/patches/1-checks-know-doors.patch), [the check for a Company](../company-commission/playhouse-company.patch) and [the six copies](../literary-sources/step-by-step.md) and [both patches of the merge queue](../merge-queue/how-it-gets-in.md). Without the merge queue two places have to be joined by hand, in `delivery/README.md` and `delivery/rulesets.mjs`. The patch takes the place of `postmaster/first-slice/company-post.patch`, which is in it. The [view for the Owner](../postmaster/first-slice/owner-view.md) stays a later step.
+The commands and every blob stand on [the road](../road-after-company/README.md#the-queues-first-1650). `2-queues-early.patch` fits after [the doors](../entrances/patches/1-checks-know-doors.patch), and as well once the pointer or [the check for a Company](../company-commission/playhouse-company.patch) has landed. All later patches fit after it unchanged. It takes the place of `postmaster/first-slice/company-post.patch`, which is in it. The [view for the Owner](../postmaster/first-slice/owner-view.md) stays a later step.
 
 > Rigging: two queues, for letters and for commissions (#581)
 >
@@ -97,7 +92,9 @@ Two waiting branches, `post/queue` and `item/queue`, and two rulesets that nobod
 
 ## How long the Owner approves each box
 
-**At first every box needs an approval.** That is the beginning and not the plan for ever. Nobody shall have to look at each letter for good. Once the mechanism has proven itself, it becomes automatic little by little, and each such step is a change of its own that the Owner approves.
+**At first every box needs an approval.** Before the merge queue is there, each landed box also makes the other approvals stale, so a box goes when nothing else waits. Letters can be read before that.
+
+**It doesn't stay so.** That is the beginning and not the plan for ever. Nobody shall have to look at each letter for good. Once the mechanism has proven itself, it becomes automatic little by little, and each such step is a change of its own that the Owner approves.
 
 ## When the issue streams retire
 

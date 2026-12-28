@@ -100,7 +100,7 @@ gh api repos/Kai-Hacks-AI/KHAI-PLAYS/rules/branches/post/queue --jq '.[].type'
 gh api repos/Kai-Hacks-AI/KHAI-PLAYS/rules/branches/item/queue --jq '.[].type'
 ```
 
-The first says `MATCH queues` and `MATCH queues-stay`. It also says `MISSING rehearsal`, as it does today: that is an old ruleset for a kind of branch we no longer make, and it has nothing to do with this. The other two each name `non_fast_forward` and `deletion`. Until you have switched it on, `diff` reports the two rulesets as missing, and that is right.
+The first says `MATCH opening`, `MATCH queues` and `MATCH queues-stay`. It also says `MISSING rehearsal`, as it does today: that is an old ruleset for a kind of branch we no longer make, and it has nothing to do with this. The other two each name `non_fast_forward` and `deletion`. Until you have switched it on, `diff` reports the two rulesets as missing, and that is right.
 
 ## The way back
 

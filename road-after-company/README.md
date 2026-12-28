@@ -7,6 +7,7 @@
 **Two things to know before you start:**
 
 - **The houses needn't wait for this road.** Their commissions can be cast as soon as the Owner accepts them. Only their *Closing* needs the doors and the check for a Company, numbers 1 and 3.
+- **Proposed on 28 December: [the queues first](#the-queues-first-1650),** right after number 1. If the Impresario takes it, 16 falls away.
 - **The numbers aren't the order.** The Impresario has [chosen the shorter way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8164511993) to the merge queue: **1, 2, 3, 8, 14, the switch, 15, 16. Then 4 to 7 and 9 to 13.** 17 and 18 go beside it.
 
 ## The road
@@ -37,6 +38,50 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 | **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +317 | [its own page](../check-playhouse/README.md) |
 
 **Both houses are registered already** (`playhouses-grimm`, `playhouses-andersen`). So what is left is to make the two Rehearsals and cast the commissions.
+
+## The queues first (1650)
+
+**Yes, the two queues can land before the merge queue, right after number 1.** Nothing in them uses it. Only two places in the patch stood next to lines of the merge queue, and [a second version](../queues/2-queues-early.patch) puts them elsewhere. It fits after 1, after 2 or after 3.
+
+**The order then:** 1, **the queues**, the Owner sets up [the two branches](../queues/owner-setup.md), and we write there. Then 2, 3, 8, 14, the switch, 15, and the rest as before. **Number 16 falls away.**
+
+| | Before letters can go | Now |
+|---|---|---|
+| Pull requests after number 1 | 6 | **1** |
+| Acts of the Owner beside the reviews | the switch, then the two branches | **the two branches** |
+
+```powershell
+Add-Patch rigging/queues queues/2-queues-early.patch "RIG: two queues, for letters and for commissions (#581)"
+```
+
+15 files, +1228 −7. The nine new files have the blobs that stand under 16 below.
+
+**All other patches go in unchanged afterwards.** Because the queues are in the same files already, these are the values on this way. They take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) (number 8) and [the merge queue](../merge-queue/how-it-gets-in.md) (number 14). Every file that isn't named here keeps its value.
+
+| Step | File | Blob |
+|---|---|---|
+| **the queues** | `delivery/README.md` | `ce71fdfef6b325e96939a4ea6a3cc0df34658b51` |
+| **the queues** | `delivery/check.mjs` | `46fcdedf83593cbd293b3d85dbb907e150c523f1` |
+| **the queues** | `delivery/check-templates.mjs` | `5e1ef2983483c010216d4b90e00aefd94c142a14` |
+| **the queues** | `delivery/check-templates.test.mjs` | `8f8d82fa1810b271e25eaec879b9f3018bb2019e` |
+| **the queues** | `delivery/rulesets.mjs` | `4a667f63f23e9c368b706c8d3d6acc735eb1b458` |
+| **the queues** | `delivery/rulesets.test.mjs` | `a9b45f506679f141f8e5df79db9c3c3ec70e48d0` |
+| after 3 | `delivery/README.md` | `6466ccf616303ba645afdcb1fe989f834b951ec2` |
+| after 3 | `delivery/check.mjs` | `25391cb6326665b8b7d25f8416539a945ab0b0d9` |
+| after 3 | `delivery/check-templates.mjs` | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
+| after 3 | `delivery/check-templates.test.mjs` | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
+| after 3 | `delivery/commissions.test.mjs` | `0771dc5de69eb199df388d9d1b4a88908179621b` |
+| after 8 | `delivery/README.md` | `6ec194f7bcc423d64694d39f560e72f43ad6606b` |
+| after 8 | `delivery/check.mjs` | `3a42dd044b9e4905f2cb0b811e99ad61297fe83e` |
+| after 8 | `delivery/commissions.test.mjs` | `329b6b667b7b3da74b786e134336ca4498b24047` |
+| after 14 | `delivery/README.md` | `25e1612eecca6510ac00a0d943d18646145ccde8` |
+| after 14 | `delivery/check.mjs` | `012b0201e58ac1db51a562dd89900760cbb2b2be` |
+| after 15 | `delivery/README.md` | `12fa9d1706883eed3bce61214f5a1431fee3b608` |
+| after 15 | `delivery/rulesets.mjs` | `d396d5b84f924de846fde286e30b0d2e2d2bf010` |
+| after 15 | `delivery/rulesets.test.mjs` | `b52c877269a0dd274f852a92819bbc36c38a7a5e` |
+| after 15 | `delivery/rulesets/opening.json` | `0ea70a94e8f1bed3928f5fefdcf04b9ef089faf3` |
+
+**What it costs:** until the switch, each merge into `repertoire` makes the other approvals stale, and a box of letters is a merge too. So a box goes when nothing else waits for approval, for example once a day. **No letter waits for it:** it can be read and answered from the moment it is pushed.
 
 ## Syncs
 
@@ -220,3 +265,4 @@ Linux, Node 24, on a copy that began at `97bdace` with #603's head `ebb82bf`. Th
 The commands of 1 to 3, 17 and 18 ran in PowerShell 7 against a local copy and gave these blobs.
 
 **Not checked:** Windows, and what only GitHub can show, above all the merge queue itself.
+| the queues first, on `repertoire` with number 1 in it, then 2, 3, 8, 14, 15 | each passes on its route, 745 of 745 delivery tests after the queues. At the end only two passages stand in another place than in the other order |
