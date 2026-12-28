@@ -105,7 +105,7 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
 
 The last part of this brief also holds some dated facts about places and institutions. They come from Leipzig, Saxony, Prussia and above all Berlin, between 1796 and 1839. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
 
-Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
+Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background. Give the Play another subject than lamps and street lighting.
 
 ## The files
 
