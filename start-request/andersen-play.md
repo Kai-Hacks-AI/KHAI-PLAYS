@@ -14,7 +14,7 @@
 |---|---|---|
 | 1 | **Who looks at the three page images?** Tech Table found all three whole. Somebody who reads the old Danish print looks once more. It takes ten minutes and waits for nothing | you, or a person you name |
 | 2 | **Should [Scene Shop's four wordings](../princess-play-briefs/andersen-source.patch) go into the brief first?** They cost one approval. The example with the cold coffee goes out, because pictures in a brief come back in the work | yes |
-| 3 | **Who reads the finished Danish?** Wanted before you accept the Play, not before it is written | name somebody, or say that you judge it alone |
+| 3 | **Who reads the finished Danish?** Wanted before you accept the Play, not before it is written | the two tested models, with every mark checked by hand, unless you know somebody. [Four options](../native-readers/play-reader-options.md) |
 
 ## What is written
 
