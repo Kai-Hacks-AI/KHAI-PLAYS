@@ -1,0 +1,451 @@
+diff --git a/.github/workflows/delivery-policy.yml b/.github/workflows/delivery-policy.yml
+index 3d4e6fc2848ac17cff7fd1326b70270f37f461e5..17d399a85d3a827936f717b90023a93c4f53e8cf 100644
+--- a/.github/workflows/delivery-policy.yml
++++ b/.github/workflows/delivery-policy.yml
+@@ -37,4 +37,4 @@ jobs:
+           ln -s "$tools_dir/playmaking/opera/shared/lang-check" "$tools_dir/lang-check"
+           echo "TEMPLATE_TOOLS_DIR=$tools_dir" >> "$GITHUB_ENV"
+           echo "TEMPLATE_REGISTRY=$GITHUB_WORKSPACE/delivery/units.json" >> "$GITHUB_ENV"
+-      - run: node --test --test-concurrency=2 delivery/*.test.mjs
++      - run: node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts
+diff --git a/.github/workflows/technology.yml b/.github/workflows/technology.yml
+new file mode 100644
+index 0000000000000000000000000000000000000000..0edd23fed2269bffe9d73f8d6fca411e1309be1d
+--- /dev/null
++++ b/.github/workflows/technology.yml
+@@ -0,0 +1,28 @@
++# The Flyman's list of allowed technology. Report-only until a ruleset asks for it.
++# It runs the script and the list of the default branch, never those of the pull request.
++name: Allowed technology
++on:
++  pull_request:
++    types: [opened, synchronize, reopened, edited, ready_for_review]
++
++permissions:
++  contents: read
++
++jobs:
++  technology:
++    name: Allowed technology
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    env:
++      BASE_SHA: ${{ github.event.pull_request.base.sha }}
++      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
++    steps:
++      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
++        with:
++          ref: ${{ github.event.repository.default_branch }}
++          fetch-depth: 0
++          persist-credentials: false
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
++        with:
++          node-version: '24'
++      - run: node delivery/technology.ts
+diff --git a/delivery/README.md b/delivery/README.md
+index 701f9211139db86cb96f0c197ec1675196f7f8fb..e61df549039406704069a2630cac9ab7175c3884 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -4,6 +4,8 @@ This directory governs how changes reach the default branch. GitHub Actions runs
+ 
+ The [units registry](units.json) defines the Solution collections and the depth of each independently owned unit. [KAAL observations](../kaal/README.md) record what we learn from implementing these mechanics.
+ 
++**New programs are written in TypeScript.** [Allowed technology](technology.md) says what else is possible, and a check refuses the rest.
++
+ ## Routes
+ 
+ | Move or route | PR or source | Ownership |
+diff --git a/delivery/technology.json b/delivery/technology.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..57f809a2553ba9d93cd336a5a44d6115c38d66fd
+--- /dev/null
++++ b/delivery/technology.json
+@@ -0,0 +1,48 @@
++{
++  "decisions": [],
++  "stock": {
++    "delivery/check-playhouse.mjs": "to TypeScript when it is next worked on",
++    "delivery/check-playhouse.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/check-templates.mjs": "to TypeScript when it is next worked on",
++    "delivery/check-templates.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/check.mjs": "to TypeScript when it is next worked on",
++    "delivery/check.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/commissions.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/hooks/pre-push": "goes when the hook calls TypeScript through one line, or stays as that one line: Git starts it itself",
++    "delivery/items.mjs": "to TypeScript when it is next worked on",
++    "delivery/items.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/post.mjs": "to TypeScript when it is next worked on",
++    "delivery/post.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/queue-fixture.mjs": "to TypeScript when it is next worked on",
++    "delivery/rulesets.mjs": "to TypeScript when it is next worked on",
++    "delivery/rulesets.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/scripts/manifest.mjs": "to TypeScript when it is next worked on",
++    "delivery/shared-copies.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/verify-verdict.mjs": "to TypeScript when it is next worked on",
++    "delivery/verify-verdict.test.mjs": "to TypeScript when it is next worked on",
++    "delivery/workflow.test.mjs": "to TypeScript when it is next worked on",
++    "playmaking/opera/company/build.mjs": "to TypeScript when it is next worked on",
++    "playmaking/opera/company/build.test.mjs": "to TypeScript when it is next worked on",
++    "playmaking/opera/shared/lang-check/lang-check.mjs": "to TypeScript when it is next worked on",
++    "playmaking/opera/shared/lang-check/test/lang-check.test.mjs": "to TypeScript when it is next worked on"
++  },
++  "texts": [
++    ".md",
++    ".json",
++    ".txt",
++    ".yml",
++    ".gitignore",
++    "CODEOWNERS"
++  ],
++  "tools": [
++    "delivery",
++    ".github",
++    ".kaal",
++    "kaal",
++    "playmaking"
++  ],
++  "records": [
++    "playmaking/opera/evaluation",
++    "*/*/rehearsals"
++  ]
++}
+diff --git a/delivery/technology.md b/delivery/technology.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cf99c17fd17b3600cf53004c179764ad54b8b01e
+--- /dev/null
++++ b/delivery/technology.md
+@@ -0,0 +1,36 @@
++# Allowed technology
++
++**New programs are written in TypeScript, and the test comes first.** The Flyman keeps the list, [`technology.json`](technology.json). A check enforces it in every pull request.
++
++```
++node delivery/technology.ts origin/repertoire
++```
++
++| You bring | What happens |
++|---|---|
++| TypeScript, or a text | it passes |
++| PowerShell, Python, Bash, JavaScript or any other program | **refused,** wherever it lies. A program without an ending is found by its first line or by its right to run |
++| among our tools, a kind of file that nobody has listed | refused, until the Flyman lists it as a text or decides on it |
++| a new workflow with a script inside | refused. A step starts one program, such as `node delivery/technology.ts` |
++| a change to a program that is here already | it passes. A new name counts as a new program |
++| a program in the record of a finished run | it passes and is named. A record is kept and not used |
++
++**Among our tools** means `delivery/`, `.github/`, `.kaal/`, `kaal/` and `playmaking/`.
++
++## Another language
++
++It is possible, and it brings work with it: somebody has to install it on every machine, test it and keep it safe. So the Flyman decides on it, one file at a time, and the list says all of this:
++
++`path` · `language` · `decision`, the address where it was decided · `why` TypeScript doesn't do · `tooling` that comes with it · `until` when it stays
++
++**The list lands first, in a pull request of its own.** The check reads the list of the default branch, so no pull request can allow something for itself.
++
++## The stock
++
++**What was here before the list stands in it by name, with its way out.** It may be changed and removed. A test compares the list with the repository: a program that isn't named fails, and so does a name whose program is gone. So the stock only gets shorter.
++
++**From JavaScript to TypeScript:** the tests stay as they are and pass before and after. `delivery/check.mjs` goes last, because every pull request depends on it.
++
++## What it can't see
++
++Commands inside a text, and shell lines in a workflow that is here already. People read those.
+diff --git a/delivery/technology.test.ts b/delivery/technology.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b2f08748eb500a2e4e05ca4c9e47d9674d04f84e
+--- /dev/null
++++ b/delivery/technology.test.ts
+@@ -0,0 +1,126 @@
++import assert from 'node:assert/strict';
++import { execFileSync } from 'node:child_process';
++import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { dirname, join } from 'node:path';
++import { test, type TestContext } from 'node:test';
++import { fileURLToPath } from 'node:url';
++import { judge, programsAt, readList } from './technology.ts';
++
++const here = fileURLToPath(new URL('..', import.meta.url));
++const list = readList(readFileSync(new URL('./technology.json', import.meta.url), 'utf8'));
++
++// A repository with one commit. commit() adds a change and returns the new commit.
++function repository(t: TestContext, first: Record<string, string>) {
++  const repo = mkdtempSync(join(tmpdir(), 'technology-'));
++  t.after(() => rmSync(repo, { recursive: true, force: true }));
++  const git = (...args: string[]) => execFileSync('git', ['-C', repo, '-c', 'user.name=test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', ...args], { encoding: 'utf8' }).trim();
++  const commit = (files: Record<string, string | null>, executable: string[] = []) => {
++    for (const [path, text] of Object.entries(files)) {
++      if (text === null) rmSync(join(repo, path));
++      else { mkdirSync(dirname(join(repo, path)), { recursive: true }); writeFileSync(join(repo, path), text); }
++    }
++    for (const path of executable) chmodSync(join(repo, path), 0o755);
++    git('add', '-A');
++    for (const path of executable) git('update-index', '--chmod=+x', path);
++    git('commit', '-qm', 'x');
++    return git('rev-parse', 'HEAD');
++  };
++  git('init', '-q');
++  return { repo, git, commit, base: commit(first) };
++}
++const start = { 'README.md': '# Hello\n', 'delivery/check.mjs': 'export const a = 1;\n', 'playhouses/a/playhouse.md': '# House\n' };
++const asked = (t: TestContext, files: Record<string, string | null>, executable: string[] = []) => {
++  const { repo, commit, base } = repository(t, start);
++  return judge(repo, { base, result: commit(files, executable), tip: base }, list);
++};
++
++test('TypeScript and texts pass everywhere', t => {
++  assert.deepEqual(asked(t, { 'delivery/new.ts': 'export {};\n', 'delivery/new.test.ts': 'export {};\n', 'delivery/new.md': '# New\n', 'delivery/new.json': '{}\n', 'plays/a/play.md': '# Play\n' }), { refused: [], notes: [] });
++});
++
++for (const [path, language] of Object.entries({
++  'delivery/run.ps1': 'PowerShell', 'delivery/module.psm1': 'PowerShell', 'delivery/run.py': 'Python', 'delivery/run.sh': 'Bash', 'delivery/run.bash': 'Bash',
++  'delivery/run.cmd': 'Windows batch', 'delivery/run.mjs': 'JavaScript', 'delivery/run.js': 'JavaScript', 'delivery/RUN.PS1': 'PowerShell',
++  'tools/run.ps1': 'PowerShell', 'plays/a/run.py': 'Python', 'playmaking/opera/skills/khai-flyman/scripts/run.sh': 'Bash',
++})) {
++  test(`${path} is refused as ${language}`, t => {
++    const { refused } = asked(t, { [path]: 'x\n' });
++    assert.equal(refused.length, 1);
++    assert.match(refused[0], new RegExp(`^${path.replaceAll('.', '\\.')} is ${language}\\b`));
++  });
++}
++
++test('a program without an ending is found by its first line or by its right to run', t => {
++  assert.match(asked(t, { 'delivery/hooks/new': '#!/bin/sh\necho x\n' }).refused.join(), /^delivery\/hooks\/new is a program \(its first line is #!\/bin\/sh\)/);
++  assert.match(asked(t, { 'playhouses/a/tool.md': '#!/usr/bin/env python3\n' }).refused.join(), /tool\.md is a program/);
++  assert.match(asked(t, { 'delivery/new.json': '{}\n' }, ['delivery/new.json']).refused.join(), /new\.json is a program \(it may be run\)/);
++  assert.match(asked(t, { 'README.md': '#!/bin/bash\n' }).refused.join(), /^README\.md is a program/);
++});
++
++test('another repository inside this one is refused', t => {
++  const { repo, git, base } = repository(t, start);
++  git('update-index', '--add', '--cacheinfo', `160000,${base},plays/other`);
++  git('commit', '-qm', 'x');
++  assert.match(judge(repo, { base, result: git('rev-parse', 'HEAD'), tip: base }, list).refused.join(), /^plays\/other is another repository inside this one/);
++});
++
++test('among our tools an ending that nobody has listed is refused, and elsewhere it is not our business', t => {
++  const { refused } = asked(t, { 'delivery/new.xyz': 'x\n', 'delivery/Makefile': 'x\n', 'plays/a/song.ly': 'x\n' });
++  assert.equal(refused.length, 2);
++  assert.match(refused.join('\n'), /delivery\/Makefile .*list[\s\S]*delivery\/new\.xyz .*list/);
++});
++
++test('what is there already may be changed and removed, and a new name counts as new', t => {
++  assert.deepEqual(asked(t, { 'delivery/check.mjs': 'export const a = 2;\n' }).refused, []);
++  assert.deepEqual(asked(t, { 'delivery/check.mjs': null, 'delivery/check.ts': 'export const a = 1;\n' }).refused, []);
++  assert.match(asked(t, { 'delivery/check.mjs': null, 'delivery/other.mjs': 'export const a = 1;\n' }).refused.join(), /^delivery\/other\.mjs is JavaScript/);
++});
++
++test('a Sync brings what the default branch has, and nothing else', t => {
++  const { repo, git, commit, base } = repository(t, start);
++  const tip = commit({ 'delivery/landed.mjs': 'export const b = 1;\n' });
++  assert.deepEqual(judge(repo, { base, result: tip, tip }, list).refused, []);
++  git('checkout', '-q', '--detach', base);
++  const other = commit({ 'delivery/landed.mjs': 'export const b = 2;\n' });
++  assert.match(judge(repo, { base, result: other, tip }, list).refused.join(), /^delivery\/landed\.mjs is JavaScript/);
++});
++
++test('a program in the record of a finished run is named and not refused', t => {
++  const { refused, notes } = asked(t, { 'patterns/a/rehearsals/evaluation-1/inputs/run.mjs': 'x\n', 'playmaking/opera/evaluation/study/run.py': 'x\n' });
++  assert.deepEqual(refused, []);
++  assert.equal(notes.length, 2);
++  assert.match(notes.join('\n'), /run\.mjs is JavaScript[\s\S]*run\.py is Python/);
++});
++
++const workflow = (steps: string) => `name: New\non: pull_request\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n${steps}`;
++test('a new workflow starts one program in each step and holds no script of its own', t => {
++  const path = '.github/workflows/new.yml';
++  assert.deepEqual(asked(t, { [path]: workflow('      - uses: actions/checkout@v6\n      - run: npm ci --ignore-scripts\n      - name: x\n        run: node delivery/technology.ts\n') }).refused, []);
++  for (const steps of ['      - run: |\n          echo x\n', '      - run: >-\n          echo x\n', '      - run: echo x\n', '      - run: node a.ts && rm b\n', '      - run: node a.ts; echo x\n', '      - run: node a.ts $(cat b)\n', '      - run: node a.ts\n        shell: pwsh\n', '      - { run: echo x }\n', '      - "run": echo x\n']) {
++    assert.match(asked(t, { [path]: workflow(steps) }).refused.join(), /new\.yml/, steps);
++  }
++});
++
++test('a decision lets in what it names, once it has landed', t => {
++  const decision = { path: 'delivery/run.py', language: 'Python', decision: 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/613', why: 'a try', tooling: 'Python 3.13 and pytest', until: 'the try is over' };
++  const { repo, commit, base } = repository(t, start);
++  const result = commit({ 'delivery/run.py': 'x\n', 'delivery/other.py': 'x\n' });
++  const { refused, notes } = judge(repo, { base, result, tip: base }, { ...list, decisions: [decision] });
++  assert.equal(refused.length, 1);
++  assert.match(refused[0], /^delivery\/other\.py/);
++  assert.match(notes.join(), /delivery\/run\.py is Python, by decision/);
++});
++
++test('the list says who, why and with which tooling, and a gap is refused', () => {
++  const good = { decisions: [], stock: {}, texts: ['.md'], tools: ['delivery'], records: [] };
++  assert.doesNotThrow(() => readList(JSON.stringify(good)));
++  for (const bad of [{ ...good, stock: undefined }, { ...good, more: 1 }, { ...good, decisions: [{ path: 'a.py', language: 'Python' }] }, { ...good, decisions: [{ path: 'a/*.py', language: 'Python', decision: 'x', why: 'x', tooling: 'x', until: 'x' }] }, { ...good, stock: { 'a.mjs': '' } }]) {
++    assert.throws(() => readList(JSON.stringify(bad)), /technology\.json/);
++  }
++});
++
++test('the stock names every other program that is here, and nothing that is gone', () => {
++  const found = programsAt(here, 'HEAD', list).filter(({ path }) => !list.decisions.some(one => one.path === path)).map(({ path }) => path);
++  assert.deepEqual(found, Object.keys(list.stock).sort());
++});
+diff --git a/delivery/technology.ts b/delivery/technology.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..21ca51fcabaaf14da3ba8b421833eeee04e8f7d6
+--- /dev/null
++++ b/delivery/technology.ts
+@@ -0,0 +1,149 @@
++// The Flyman's list of allowed technology, enforced. The list is delivery/technology.json, and technology.md explains it.
++//   node delivery/technology.ts                      in GitHub Actions: judges the test merge of the pull request
++//   node delivery/technology.ts <base> [<result>]    here: judges what <result> (HEAD) adds to <base>
++// A new program is written in TypeScript. Any other one is refused, unless a decision on the list names it. The list that counts
++// is the one of the default branch, so no pull request can allow something for itself. Exit 0: nothing refused. 1: refused. 2: not judged.
++import { execFileSync } from 'node:child_process';
++import { readFileSync } from 'node:fs';
++import { pathToFileURL } from 'node:url';
++
++type Decision = { path: string; language: string; decision: string; why: string; tooling: string; until: string };
++export type List = { decisions: Decision[]; stock: Record<string, string>; texts: string[]; tools: string[]; records: string[] };
++type Entry = { path: string; mode: string; blob: string };
++type Program = { path: string; what: string };
++type Verdict = { refused: string[]; notes: string[] };
++
++const languages: Record<string, string> = {
++  ps1: 'PowerShell', psm1: 'PowerShell', psd1: 'PowerShell', py: 'Python', pyw: 'Python', ipynb: 'Python',
++  sh: 'Bash', bash: 'Bash', zsh: 'Bash', bat: 'Windows batch', cmd: 'Windows batch', vbs: 'VBScript',
++  js: 'JavaScript', mjs: 'JavaScript', cjs: 'JavaScript', jsx: 'JavaScript', rb: 'Ruby', pl: 'Perl', php: 'PHP', lua: 'Lua', go: 'Go', rs: 'Rust', java: 'Java', cs: 'C#',
++};
++const submodule = '160000';
++const typescript = /\.[cm]?tsx?$/i;
++const decisionKeys = ['decision', 'language', 'path', 'tooling', 'until', 'why'];
++
++export function readList(text: string): List {
++  const fail = (message: string): never => { throw new Error(`delivery/technology.json: ${message}`); };
++  const list = JSON.parse(text) as List;
++  if (Object.keys(list).sort().join() !== 'decisions,records,stock,texts,tools') fail('it holds decisions, stock, texts, tools and records, and nothing else');
++  for (const one of list.decisions) {
++    if (Object.keys(one).sort().join() !== decisionKeys.join() || Object.values(one).some(value => typeof value !== 'string' || !value.trim())) fail(`a decision names ${decisionKeys.join(', ')}`);
++    if (/[*?]/.test(one.path)) fail(`a decision names one file, and not "${one.path}"`);
++  }
++  for (const [path, way] of Object.entries(list.stock)) if (!way.trim()) fail(`${path} has no way out`);
++  return list;
++}
++
++const git = (repo: string, ...args: string[]) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
++const within = (path: string, folders: string[]) => folders.some(folder => new RegExp(`^${folder.replaceAll('.', '\\.').replaceAll('*', '[^/]+')}/`).test(path));
++
++function entries(repo: string, revision: string): Map<string, Entry> {
++  const lines = git(repo, 'ls-tree', '-r', '-z', '--full-tree', revision).split('\0').filter(Boolean);
++  return new Map(lines.map(line => {
++    const [head, path] = [line.slice(0, line.indexOf('\t')), line.slice(line.indexOf('\t') + 1)];
++    const [mode, , blob] = head.split(' ');
++    return [path, { path, mode, blob }];
++  }));
++}
++
++/** The first line of each blob that begins with #!. One call for all of them. */
++function firstLines(repo: string, all: Entry[]): Map<string, string> {
++  const found = new Map<string, string>();
++  const blobs = all.filter(({ mode }) => mode !== submodule).map(({ blob }) => blob);
++  if (!blobs.length) return found;
++  const out = execFileSync('git', ['-C', repo, 'cat-file', '--batch'], { input: `${[...new Set(blobs)].join('\n')}\n`, maxBuffer: 1024 * 1024 * 1024 });
++  for (let at = 0; at < out.length;) {
++    const end = out.indexOf(10, at);
++    const [blob, , size] = out.toString('utf8', at, end).split(' ');
++    const start = end + 1;
++    if (out[start] === 0x23 && out[start + 1] === 0x21) found.set(blob, out.toString('utf8', start, start + Math.min(Number(size), 200)).split(/\r?\n/)[0]);
++    at = start + Number(size) + 1;
++  }
++  return found;
++}
++
++/** What makes this file a program that isn't TypeScript, or among our tools a file that nobody knows. Undefined for all others. */
++function program({ path, mode }: Entry, firstLine: string | undefined, list: List): string | undefined {
++  const name = path.slice(path.lastIndexOf('/') + 1);
++  const ending = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1).toLowerCase() : '';
++  if (mode === submodule) return 'another repository inside this one';
++  if (typescript.test(name)) return undefined;
++  if (languages[ending]) return languages[ending];
++  if (firstLine) return `a program (its first line is ${firstLine})`;
++  if (mode === '100755') return 'a program (it may be run)';
++  if (within(path, list.tools) && !list.texts.includes(name) && !list.texts.includes(`.${ending}`)) return 'something that the list of allowed technology doesn\'t know';
++  return undefined;
++}
++
++/** Everything in one commit that isn't TypeScript and no text, without the records of finished runs. */
++export function programsAt(repo: string, revision: string, list: List): Program[] {
++  const all = [...entries(repo, revision).values()].filter(({ path }) => !within(path, list.records));
++  const lines = firstLines(repo, all);
++  return all.map(entry => ({ path: entry.path, what: program(entry, lines.get(entry.blob), list) })).filter((one): one is Program => one.what !== undefined)
++    .sort((a, b) => a.path < b.path ? -1 : 1);
++}
++
++// A step of a new workflow starts one program. Anything longer is a script, in a language that nobody tests.
++const step = /^(?:node|npm) [\w@./:=" -]+$/;
++function workflowFault(text: string): string | undefined {
++  for (const line of text.replaceAll('\r\n', '\n').split('\n')) {
++    const code = line.replace(/^[\s-]+/, '');
++    const [, value] = /^run: *(.*)$/.exec(code) ?? [];
++    if (value !== undefined ? !step.test(value) : /\b(?:run|shell)["']? *:/.test(code)) return code;
++  }
++  return undefined;
++}
++
++export function judge(repo: string, { base, result, tip }: { base: string; result: string; tip: string }, list: List): Verdict {
++  const [before, after, landed] = [entries(repo, base), entries(repo, result), entries(repo, tip)];
++  // What the default branch has already was judged there. A Sync brings it along.
++  const changed = [...after.values()].filter(one => {
++    const [old, there] = [before.get(one.path), landed.get(one.path)];
++    return !(old?.blob === one.blob && old.mode === one.mode) && !(there?.blob === one.blob && there.mode === one.mode);
++  });
++  const old = changed.flatMap(({ path }) => before.get(path) ?? []);
++  const lines = firstLines(repo, [...changed, ...old]);
++  const verdict: Verdict = { refused: [], notes: [] };
++  for (const entry of changed) {
++    const { path } = entry;
++    const was = before.get(path);
++    const what = program(entry, lines.get(entry.blob), list);
++    if (what && !(was && program(was, lines.get(was.blob), list))) {
++      const decision = list.decisions.find(one => one.path === path);
++      if (decision) verdict.notes.push(`${path} is ${what}, by decision: ${decision.decision}`);
++      else if (within(path, list.records)) verdict.notes.push(`${path} is ${what}, in the record of a finished run. It is kept and not used.`);
++      else verdict.refused.push(`${path} is ${what}. New programs are written in TypeScript, with a test first. Another language needs a decision of the Flyman in delivery/technology.json that has landed before.`);
++    }
++    if (!was && /^\.github\/workflows\/[^/]+\.ya?ml$/.test(path)) {
++      const fault = workflowFault(git(repo, 'cat-file', 'blob', entry.blob));
++      if (fault) verdict.refused.push(`${path} holds a script of its own: ${fault}. A step of a new workflow starts one program, such as "node delivery/technology.ts".`);
++    }
++  }
++  verdict.refused.sort();
++  return verdict;
++}
++
++/** The two parents of GitHub's test merge are the base and the head of the pull request. */
++function fromActions(repo: string) {
++  const { GITHUB_SHA: result, BASE_SHA: base, HEAD_SHA: head } = process.env;
++  for (const sha of [result, base, head]) if (!/^[0-9a-f]{40}$/.test(sha ?? '')) throw new Error('The event names no full commits.');
++  git(repo, 'fetch', '--quiet', '--no-tags', 'origin', base!, head!, result!);
++  if (git(repo, 'show', '-s', '--format=%P', result!).trim() !== `${base} ${head}`) throw new Error('The test merge doesn\'t belong to this base and head. Update the branch.');
++  return { base: base!, result: result!, tip: git(repo, 'rev-parse', 'HEAD').trim() };
++}
++
++if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
++  try {
++    const repo = git('.', 'rev-parse', '--show-toplevel').trim();
++    const [base, result = 'HEAD'] = process.argv.slice(2);
++    if (!base && !process.env.GITHUB_ACTIONS) throw new Error('usage: node delivery/technology.ts <base> [<result>]');
++    const { refused, notes } = judge(repo, base ? { base, result, tip: base } : fromActions(repo), readList(readFileSync(new URL('./technology.json', import.meta.url), 'utf8')));
++    for (const note of notes) console.log(`NOTE ${note}`);
++    for (const one of refused) console.log(`REFUSED ${one}`);
++    console.log(refused.length ? `Allowed technology: ${refused.length} refused.` : 'Allowed technology: passed.');
++    process.exitCode = refused.length ? 1 : 0;
++  } catch (error) {
++    console.error(`Allowed technology: not judged. ${(error as Error).message}`);
++    process.exitCode = 2;
++  }
++}
+diff --git a/delivery/workflow.test.mjs b/delivery/workflow.test.mjs
+index 9f9b8e3cc690160e06b0d874231aff8033245ea0..bc6db089ab99db9be9c21523788192485e5f71fe 100644
+--- a/delivery/workflow.test.mjs
++++ b/delivery/workflow.test.mjs
+@@ -72,5 +72,5 @@ test('the separate policy job runs the same-repository Rigging PR head tests', (
+   assert.match(policy, /^jobs:\n  policy:\n    name: Delivery policy tests$/m);
+   assert.match(policy, /github\.base_ref == github\.event\.repository\.default_branch &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
+   assert.match(policy, /with:\n          ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
+-  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs$/m);
++  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs delivery\/\*\.test\.ts$/m);
+ });

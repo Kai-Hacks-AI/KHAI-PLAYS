@@ -72,7 +72,7 @@ ${table(['File', 'SHA-256'], [...inputs].map(([path, hash]) => row(code(path), c
 
 ## What stays on the machine
 
-The words of the session itself. This is how they can be recognized later:
+The words of the session itself. They stay outside the repository and may be deleted. While they exist, they can be recognized by this:
 
 ${table(['Message', 'SHA-256 of what was said'], turns.map(turn => row(turn, code(sha(join(room, `turn-${turn}-session.jsonl`))))))}
 `);
