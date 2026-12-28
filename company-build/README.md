@@ -20,18 +20,18 @@
 
 Linux, Node 24.24.0. So the patch can go in before the casting or after it.
 
-## The way in: chosen and half gone (1521)
+## The way in: chosen, and two steps from the end (1521, 1557p)
 
 The Owner chose the repair through [#442](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/442). The patch landed in its Rehearsal with [#586](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/586). What is left:
 
 | | Step | |
 |---:|---|---|
-| 1 | The installed package is tested on Windows | [`acceptance.md`](acceptance.md) |
-| 2 | Closing Casting: `workshop/opera/opera-company-front-matter/close` into the Rehearsal | [`close.patch`](close.patch), [`closing.md`](closing.md) |
-| 3 | A Sync, if `repertoire` has moved, in `workshop/opera/opera-company-front-matter/sync-<first seven of repertoire>` | with a merge commit |
+| 1 | The installed package is tested on Windows | done, 35 of 35, [#441](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/441#issuecomment-8158892415) |
+| 2 | Closing Casting | done, #592, `f8bfee6` |
+| 3 | **Next: the Sync** with `repertoire` `f068512`, on `workshop/opera/opera-company-front-matter/sync-f068512` | [`sync.md`](sync.md), with a merge commit |
 | 4 | Opening of the Rehearsal into `repertoire` | [`opening.md`](opening.md) |
 
-Whoever approves the Opening doesn't merge into the Rehearsal. One Opening is open at a time, and **the Director goes first:** its letter is complete, and every Opening before it would cost it a new Sync. Step 1 and 2 don't have to wait for it.
+Whoever approves the Opening doesn't merge into the Rehearsal. One Opening is open at a time. If `repertoire` moves before the Opening is merged, the Sync comes again.
 
 ## What a CI job would need
 

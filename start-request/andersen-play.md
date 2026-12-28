@@ -13,8 +13,8 @@
 | | Decision | We recommend |
 |---|---|---|
 | 1 | **Who looks at the three page images?** Tech Table found all three whole. Somebody who reads the old Danish print looks once more. It takes ten minutes and waits for nothing | you, or a person you name |
-| 2 | **Should [Scene Shop's four wordings](../princess-play-briefs/andersen-source.patch) go into the brief first?** They cost one approval. The example with the cold coffee goes out, because pictures in a brief come back in the work | yes |
-| 3 | **Who reads the finished Danish?** Wanted before you accept the Play, not before it is written | the two tested models, with every mark checked by hand, unless you know somebody. [Four options](../native-readers/play-reader-options.md) |
+| 2 | Scene Shop's four wordings for the brief | [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158588453), subject to your look at [how each is applied](../princess-play-briefs/andersen-source.patch) |
+| 3 | Who reads the finished Danish | [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158724349): the two tested models, and a seat checks every finding. [How that works](../native-readers/play-reader-options.md). Each session still needs your yes |
 
 ## What is written
 
@@ -63,15 +63,19 @@ The authorization comes to you as a pull request with every hash in it. Your app
 
 ## Who reads it
 
-Apart from each other. Nobody sees another's result before handing in their own. A person reads. A reading by a model would need a yes of its own.
+Apart from each other. Nobody sees another's result before handing in their own. The artistic reading is done by a person.
 
 | Reading | Who | Gets | Asks |
 |---|---|---|---|
 | **artistic** | you, and Scene Shop if you want a second voice | the Play, then its Sourcebook | Is there a choice that the tale doesn't pose? What does it cost, and what could bring the Play to a stop? Which lines carry it? |
-| **language** | a person who grew up with Danish. **Nobody is named yet** | the finished Play, without its Sourcebook | What sounds false, translated or old for the sake of being old? |
+| **language** | `gpt-6.2-astra` and `claude-sonnet-5-6`, once each. A seat checks every finding | the finished Play, without its Sourcebook | What is wrong in the Danish? |
 | **technical** | Tech Table | the files and their commit | the commands of `acceptance.md`, and the comparison with the tale at nine words |
 
-**The Danish reader is the larger gap of the two.** No reader is established for errors in Danish, neither a person nor a model, and your permission for a second reading by a model covers only the Andersen Playhouse. [A page to send to somebody](../native-readers/danish.md) exists. It is about the Tongue and the lens, and whoever reads the Play should not be told how the lens works.
+**What the record of the Play has to say,** in these or like words:
+
+> No reader who grew up with Danish has read this Play. Two models looked for errors, and every finding was checked by hand. Whether its historical dialogue and its literary Danish hold is not established.
+
+**A person stays welcome at any time,** also through the README of the Play. Whoever reads it should not be told how the lens works.
 
 ## For the operator
 

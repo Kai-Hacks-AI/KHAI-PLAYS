@@ -1,5 +1,5 @@
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
-index 7fb9df1..c16f4b7 100644
+index 7fb9df1..ca11a94 100644
 --- a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
 +++ b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
 @@ -5,10 +5,10 @@ unit: plays/andersen-play
@@ -15,7 +15,16 @@ index 7fb9df1..c16f4b7 100644
    O6: "no run of more than 8 words shared with Prindsessen paa Ærten, marked quotations excepted"
    O7: "Encoding accounts for the material borrowed or changed and for the inventions that shape the work, apart from historical claims"
    O8: Restrictions leave the way of the tale open
-@@ -52,6 +52,6 @@ The commands and the requirements stand in the front matter. The Casting records
+@@ -40,6 +40,8 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **Language.** The Play and its objects pass the language check. The output must not say `LANG_INHERIT_UNRESOLVED`, because the check still ends without an error when a file does not name its language. The Sourcebook runs separately and must show no language that differs from the one it declares. A passage that stays unclear gets one line in the Casting.
+ 
++**The Danish itself.** The language check shows that the text is Danish and not that it is good Danish. The two readers of the reader test (#370), `gpt-6.2-astra` and `claude-sonnet-5-6`, read the finished Play once each, in sessions that the Owner authorizes separately. A seat checks every finding against a dictionary or a grammar, and against what the Encoding says about the spelling. The Casting records each finding and what became of it. It also says that no reader who grew up with Danish has read the Play, and that judgement of its historical dialogue and literary Danish is not established. A person may still read it at any time.
++
+ **Index.** The index runs without an error and lists every file of the Play. A mistyped scope also ends without an error, so the list must be read.
+ 
+ **The unit.** The acceptance script passes with this folder in place. It also looks for links to the other literary Play, to a rehearsal and to this folder, and for the people and places of *The Meeting*. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed.
+@@ -52,6 +54,6 @@ The commands and the requirements stand in the front matter. The Casting records
  
  **Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
  

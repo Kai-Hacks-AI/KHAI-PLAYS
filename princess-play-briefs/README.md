@@ -44,6 +44,8 @@ The language check finds nothing in the author's briefs and the acceptances, and
 | What the operator's brief gains | the link, and the Berlin scan as a witness | the link and the hash of the library's PDF |
 | `author-brief.md` | `d89d4c0b30b1f93cac21314faa44b853c9460b101f4e88c18ec0f71cd0655272` | `488edea0b6cad4cc9482edc264d790a609f7f915af4440121f67a8ffa66425e2` |
 
+**Andersen's acceptance** also says who reads the finished Danish and what the record has to admit, as the Owner decided on 28 December. The author never sees that file.
+
 The tale itself is in neither patch. It stays on the operator's machine, and its hash goes into the authorization.
 
 ## Small corrections before the final pin (1278)

@@ -1,6 +1,6 @@
 OPEN: the OPERA package builds again (#442)
 
-Position: Impresario, OPERA package build Opening proposed | two files as you approved them in #586, unchanged since | for the Owner: approve, or say what is missing
+Position: Impresario, OPERA package build Opening proposed | two files as you approved them in #586, closed in #592, tested on Windows and Linux | for the Owner: approve, or say what is missing
 
 **With your approval the OPERA package can be built again.** It has failed since 26 December, because the builder rewrites whole paragraphs and three of them had changed in the Skills.
 
@@ -16,14 +16,14 @@ Position: Impresario, OPERA package build Opening proposed | two files as you ap
 
 <details><summary>Packing list</summary>
 
-- **Head:** `<full SHA>`, on `repertoire` at `<full SHA>`
-- **Approved:** the content in [#586](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/586) at `d77c8ce3dd785eb5b3a94f59cc1b361b4164369d`, compared with this head: <no difference>. The Closing in <#…>
-- **Checks:** 40 files built, 4 of 4 tests of the builder, 35 of 35 tests of the installed package: Linux, Node 24.24.0, and <Windows>. The delivery route: <…>
+- **Head:** `<the merge commit of the Sync>`, on `repertoire` at `f06851215b5877f69653f322c3ded6f3034af0bf`
+- **Approved:** the content in [#586](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/586) at `d77c8ce3dd785eb5b3a94f59cc1b361b4164369d`, compared with this head: no difference. The Closing in [#592](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/592), the Sync in <#…>
+- **Checks:** 40 files built, 4 of 4 tests of the builder, 35 of 35 tests of the installed package: Windows 11 with Node 24.20.0 before the Closing, and Linux with Node 24.24.0 on the state after the Sync, with the new Director Skill in the package. The delivery route passes for the Sync and for this Opening, tried on a copy
 
 | File | SHA-256 |
 |---|---|
-| `build.mjs` | `763a17fb78d8dd8519bf28c69403f0a1719eefd92e59dae67684185cfa6a4f25` |
-| `build.test.mjs` | `bdedd08e8bbf54d8a2b4760f04edc9ed669b78c2502f68023b62db16e91f5203` |
+| `playmaking/opera/company/build.mjs` | `763a17fb78d8dd8519bf28c69403f0a1719eefd92e59dae67684185cfa6a4f25` |
+| `playmaking/opera/company/build.test.mjs` | `bdedd08e8bbf54d8a2b4760f04edc9ed669b78c2502f68023b62db16e91f5203` |
 
 </details>
 
