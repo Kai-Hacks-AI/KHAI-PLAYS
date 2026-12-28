@@ -1,0 +1,28 @@
+$ node check-unit.mjs plays/grimm-play --repo . --revision 93e16677ad9925937f8a49af57b3f86182a525a0 --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/andersen-play
+PASS repo-clean: HEAD=93e1667 clean=true
+PASS play-structure: type=play title=true description=true language=de wrong_personas_dir=false
+PASS check-object: exit=0 files=4
+PASS check-persona: exit=0 files=1
+PASS lang-play: adv=0 gated=0 inherit_unresolved=0 mismatch=0 ambiguous=0
+PASS lang-sourcebook: adv=0 gated=0 mismatch=0 ambiguous=0
+PASS lang-coverage: all 5 unit files checked
+PASS lore-scoped: exit=0 docs=15 missing=0 diags=0
+PASS lore-unscoped: exit=1 known_diags=2 unknown_diags=0 legacy_gaps=1 (expected 1) other_gaps=0
+PASS link-isolation: 0 forbidden links
+PASS o10-check: 0 O10 hits in unit files
+PASS frontmatter-relations: allowed #435 new-form key(s): plays/grimm-play/persona/martha-lenz.md: owner; plays/grimm-play/place/der-hof.md: owner; plays/grimm-play/play.md: source,owner,uses; plays/grimm-play/plot/wer-schliesst-ab.md: owner; plays/grimm-play/sourcebook.md: sources
+exit code 0
+$ node check-unit.mjs plays/andersen-play --repo . --revision 93e16677ad9925937f8a49af57b3f86182a525a0 --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/grimm-play
+PASS repo-clean: HEAD=93e1667 clean=true
+PASS play-structure: type=play title=true description=true language=da wrong_personas_dir=false
+PASS check-object: exit=0 files=4
+PASS check-persona: exit=0 files=1
+PASS lang-play: adv=0 gated=0 inherit_unresolved=0 mismatch=0 ambiguous=0
+PASS lang-sourcebook: adv=0 gated=0 mismatch=0 ambiguous=0
+PASS lang-coverage: all 5 unit files checked
+PASS lore-scoped: exit=0 docs=15 missing=0 diags=0
+PASS lore-unscoped: exit=1 known_diags=2 unknown_diags=0 legacy_gaps=1 (expected 1) other_gaps=0
+PASS link-isolation: 0 forbidden links
+PASS o10-check: 0 O10 hits in unit files
+PASS frontmatter-relations: allowed #435 new-form key(s): plays/andersen-play/persona/maren-holm.md: owner; plays/andersen-play/place/gaarden.md: owner; plays/andersen-play/play.md: source,owner,uses; plays/andersen-play/plot/hvem-laaser-af.md: owner; plays/andersen-play/sourcebook.md: sources
+exit code 0
