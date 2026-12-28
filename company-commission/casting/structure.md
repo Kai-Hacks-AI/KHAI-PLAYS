@@ -42,3 +42,9 @@ Number 1 is a commission for the Skill with its own Rehearsal. Number 2 is Riggi
 - **Permissions.** Nothing that reads a permission reads this file.
 - **The prospect.** The Grimm brothers and Andersen stand in a sentence of their own, not in the front matter.
 - **The Playhouses.** The script knows their form: a house's own Persona needs no revision and reads "of this house". Whether every Playhouse has a Company is the [design of 1370](../playhouses.md), which waits for the Owner.
+
+## The chart
+
+`company-with-casting.svg` shows the same casting in the Company's chart (1361, after Scene Shop's 1334). It is a held draft. `make-chart.py` reads the names from the seats on the page when it is given the overview, and draws today's `company.svg` to the byte when it isn't.
+
+**The first Casting keeps the chart without names.** With three vacant seats the extra line says nothing the page doesn't say, and nothing checks yet that a drawn name is still current. The other chart comes with the first real casting, in the same pull request.
