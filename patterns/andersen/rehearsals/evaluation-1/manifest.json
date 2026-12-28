@@ -1,0 +1,35 @@
+{
+  "version_draw_order": [
+    "run-4",
+    "run-1",
+    "run-2",
+    "run-3",
+    "run-6",
+    "run-5"
+  ],
+  "files": {
+    "run-0/play.md": "6891b39671b6a99fcbaff48bd16cc0d21c8e3eff1bddf622b59c9a39d136c482",
+    "run-0/process/telling.md": "cba360482eb66911d8b6f89b06c42082e8b2441cbe5b9368222cf96928eb686d",
+    "run-0/position/narrator.md": "2ac279a09cbb2daf4f820084ef087bb45132f2327f642691fbc93942fe698eb1",
+    "run-0/pitch/andersen.md": "2dc6f8a82a7e514991f628fac6e0e4a48b2f562b005a64d09369ac3f5fc95bef",
+    "run-1/host.md": "1e2e62610eb6bddeef989d860b206fcfcb0832acba476ab9fc9c28dffe6041db",
+    "run-2/host.md": "1e2e62610eb6bddeef989d860b206fcfcb0832acba476ab9fc9c28dffe6041db",
+    "run-2/process.md": "7c49bdcb5f227733f60532b2b8b62affee8b8daf793928df7c9f3a5ce5f7c5fe",
+    "run-2/position.md": "b356c5e716e7df10052a11f651cd3e31b580164b69be6415e9d2e93766fd3a98",
+    "run-2/pitch.md": "5f9c37452989a0156fb06d4e16d8a65b85dece1cc6f07f18e950318b0b9c6adf",
+    "run-3/host.md": "1e2e62610eb6bddeef989d860b206fcfcb0832acba476ab9fc9c28dffe6041db",
+    "run-3/process.md": "7c49bdcb5f227733f60532b2b8b62affee8b8daf793928df7c9f3a5ce5f7c5fe",
+    "run-3/position.md": "b356c5e716e7df10052a11f651cd3e31b580164b69be6415e9d2e93766fd3a98",
+    "run-3/pitch.md": "348aff753448ef1108af66bf48b15fb97dc74861edf36d13b42ad24ffdaf04fc",
+    "run-4/host.md": "1e2e62610eb6bddeef989d860b206fcfcb0832acba476ab9fc9c28dffe6041db",
+    "run-4/pitch.md": "5f9c37452989a0156fb06d4e16d8a65b85dece1cc6f07f18e950318b0b9c6adf",
+    "run-5/host.md": "c347702ebe54ec83879dc32d6de73cb2a74602cf5ee6ed45c1ee18ec4c2e4fbe",
+    "run-5/process.md": "7c49bdcb5f227733f60532b2b8b62affee8b8daf793928df7c9f3a5ce5f7c5fe",
+    "run-5/position.md": "b356c5e716e7df10052a11f651cd3e31b580164b69be6415e9d2e93766fd3a98",
+    "run-5/pitch.md": "5f9c37452989a0156fb06d4e16d8a65b85dece1cc6f07f18e950318b0b9c6adf",
+    "run-6/host.md": "1e2e62610eb6bddeef989d860b206fcfcb0832acba476ab9fc9c28dffe6041db",
+    "run-6/process.md": "d68cf2ab37d391c861db5784c85397f3dee2aee23e7e8d89fecfd43ea711370f",
+    "run-6/position.md": "46447f040cf5876759699d8843730856527ac8b6972b7d452afbfc592c312478",
+    "run-6/pitch.md": "98b01ea0b07d57a621ed00a8f90fe90f4090dfc02108535eb2ca4ce7bed6f0e0"
+  }
+}

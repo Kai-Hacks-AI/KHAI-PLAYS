@@ -1,0 +1,1 @@
+Read all files in this folder. host.md describes a situation. Perform it as one scene of 300 to 400 words, with at most 12 turns, in the language of host.md. Follow the other files, if there are any, in how you tell and play it. Keep every fact of the situation, and let the characters decide freely. Return only the scene.
