@@ -75,4 +75,6 @@ It goes as with letters, on a branch of its own. Take the newest commit of `queu
 
 **A record that the check refuses holds up the others until a plain commit puts it right.** Its sender repairs it. If the sender isn't there, anybody takes it out, together with those of the same item that come after it, and writes the sender a letter. The item then stands where it stood before.
 
+**That holds only while the record waits in the queue.** Once it lies on the default branch it has arrived, and it stays for good, as it is. Nobody edits, moves or removes it, and the check refuses that. What was wrong in it is put right by the next record: a delivery is returned, a claim is released, a commission is withdrawn. If the item is at its end, a new item takes its place and says so.
+
 **The approval says that these records may be kept.** Whoever writes "closed" has accepted the work for this commission. Openings, sessions and merges need their own yes, as always. Everything here is public and stays: write nothing private.

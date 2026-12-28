@@ -77,13 +77,18 @@ node delivery/post.mjs queue
 
 **The last push must not come from the account that approves.** GitHub refuses such an approval. Then somebody with another account pushes last, with the merge above or the next letter.
 
-**Something is wrong in the queue?** Nobody rewrites it. The next plain commit puts it right:
+**A letter has arrived once it lies on the default branch.** That makes the difference:
+
+- **It still waits in the queue:** a later plain commit may repair it or take it out.
+- **It has arrived:** it stays for good, as it is. Nobody edits, moves or removes it, on any way, and the check refuses it. Only a new letter with `Replaces:` takes its place, and both can be read.
+
+**Something is wrong in the queue, and hasn't arrived yet?** Nobody rewrites it. The next plain commit puts it right:
 
 | What | Who | How |
 |---|---|---|
 | The check refuses a letter | its sender | repairs it in its place |
 | The sender isn't there | anybody | `git rm <file>`, and a letter to the sender. The others go on, and the sender writes it again |
-| A good letter was changed or taken out | anybody | puts it back as it was. `post.mjs` and the pull request name it until then |
+| A good letter was changed or taken out, waiting or arrived | anybody | puts it back as it was. `post.mjs` and the pull request name it until then |
 | Something that is no letter lies there, or another file was touched | anybody | puts the queue back to what the default branch has |
 
 **What was pushed once stays in the history,** also when it was taken out. If something private got in, tell the Owner at once. Only the Owner can lift the rule that keeps the history.
