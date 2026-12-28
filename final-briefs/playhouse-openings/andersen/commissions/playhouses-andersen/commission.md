@@ -25,6 +25,7 @@ waits_for:
   - "the rename of the Skills, #550 steps 4 and 5"
   - "a Company in every Playhouse, a Rigging change to the delivery check"
 later:
+  - "Pieces, as candidates of a later Casting"
   - "the Personas, in a commission and a Rehearsal of their own"
 ---
 
@@ -51,6 +52,8 @@ All artistic texts are written in Danish, each in a voice of its own.
 **If no candidate were accepted,** the house would open with its Place and an overview that names no chair. Then the Owner is asked first whether that is worth opening.
 
 ## What comes later
+
+**A Company may hold any number of each kind of object, or none** ([the Owner, 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160879169)). So this Opening isn't the measure of the house. Pieces stay open for a later Casting, and they may stand for key works of the author.
 
 The Personas, further chairs of the Company, and who sits on which. That is a second commission of the same house: its own record, `delivery/commissions/playhouses-andersen-personas.json`, and its own Rehearsal, `rehearsal/playhouses/andersen-personas`. The Persona briefs written so far wait for it unchanged. A Rehearsal that is closed takes nothing more, so a text that comes too late for this Opening goes there too.
 
