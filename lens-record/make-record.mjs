@@ -134,7 +134,7 @@ function gather(lens, room, posted, record) {
   // The reader's eight texts stay on the operator's machine. No file of the record may hold one, and none may name one beside its hash.
   const secret = [1, 2].flatMap(n => { const folder = join(room, `texts-${lens}-${n}`); return filesIn(folder).filter(name => name.endsWith('.txt')).map(name => readText(join(folder, name))); });
   if (secret.length !== 8) stop(`${secret.length} of the reader's eight texts were found, so nobody can say that none of them is in the record`);
-  const words = text => text.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const words = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   const passages = secret.flatMap(text => { const all = words(text); return Array.from({ length: Math.max(0, Math.floor(all.length / 20) - 2) }, (_, i) => all.slice(20 * i, 20 * i + 50).join(' ')); });
   for (const name of filesIn(record)) {
     const text = words(readFileSync(join(record, name), 'utf8').replace(/\\[nrt]/g, ' ').replace(/\\"/g, '"')).join(' ');
@@ -176,6 +176,18 @@ function facts(record) {
   return { state, table, line, count: receipts.length };
 }
 
+/** True if two of the quotes stand at two separate places of the scene. A refrain may be the same quote twice, if the scene has it twice. */
+export function twoPlaces(said, scene) {
+  const flat = value => value.replace(/[„“”"«»‚‘’']/g, "'").replace(/\s+/g, ' ').trim();
+  const whole = flat(scene);
+  const spans = said.map(flat).map(quote => {
+    const found = [];
+    for (let at = quote ? whole.indexOf(quote) : -1; at >= 0; at = whole.indexOf(quote, at + 1)) found.push([at, at + quote.length]);
+    return found;
+  });
+  return spans.some((some, i) => spans.slice(i + 1).some(others => some.some(([from, to]) => others.some(([start, end]) => to <= start || end <= from))));
+}
+
 const YES = ['yes', 'no', 'unclear'];
 /** Reads answers.tsv and refuses what doesn't fit. Every quote is looked up in the text that the reader had. */
 function answers(record, lens, state, key, others) {
@@ -213,8 +225,10 @@ function answers(record, lens, state, key, others) {
       const lensOf = run === '6' ? others : own;
       const looked = said === '-' ? [] : said.split(' | ').map(quote => quotes(`"${quote.replace(/["“”„«»]/g, "'")}"`, scene, lensOf)[0]);
       const enough = looked.length >= (PAIRS.has(question) ? 2 : 1);
-      const counts = answer === 'yes' && enough && looked.every(quote => quote?.valid);
-      if (answer === 'yes' && !counts) moveRows.push(`${place}: ${!enough ? 'too few quotes' : looked.map(quote => (!quote?.verbatim ? 'not word for word' : !quote.short ? 'longer than 40 words' : quote.recited ? 'recited from the lens' : 'fine')).join(', ')}`);
+      const valid = looked.every(quote => quote?.valid);
+      const apart = !PAIRS.has(question) || !valid || twoPlaces(looked.map(({ quote }) => quote), scene);
+      const counts = answer === 'yes' && enough && valid && apart;
+      if (answer === 'yes' && !counts) moveRows.push(`${place}: ${!enough ? 'too few quotes' : !apart ? 'the quotes name only one place of the scene' : looked.map(quote => (!quote?.verbatim ? 'not word for word' : !quote.short ? 'longer than 40 words' : quote.recited ? 'recited from the lens' : 'fine')).join(', ')}`);
       ((found.moves[run] ??= {})[question] ??= []).push({ ...entry, letter, counts });
     } else (run === '0' ? found.alone : (found.facts[run] ??= {}))[question] = { ...entry, letter };
   }

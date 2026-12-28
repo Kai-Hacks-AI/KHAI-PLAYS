@@ -30,8 +30,8 @@ The posted hash is that of `results/SHA256SUMS` after the last step. Then `recor
 We fix them here, before the first session:
 
 1. **A move stays only if it did better in both checks of the reader,** and at least three have to stay. A move that wins once and ties once is dropped.
-2. **The moves with two ends, G2 and A3, need two quotes.** If the reader put both into one, the person may split it.
+2. **The moves with two ends, G2 and A3, need two quotes.** If the reader put both into one, the person may split it. The two have to stand at two separate places of the scene. The same words count twice only if the scene has them twice, as a refrain does.
 3. **"Revise" goes before "Not established".** Something borrowed or a broken fact is a fault of the lens, whatever the tones say.
 4. **The two lenses can be told apart** if on both scenes each shows more of its own moves than the other does, in all four comparisons. The German scene with the Grimm lens comes from Grimm's own record.
 
-Tried on Linux: seven tests with invented results, and the whole Grimm rehearsal with real programs and stand-ins for the models. Windows and real results are untried. `node --test lens-record/make-record.test.mjs`
+Tried on Linux: eight tests with invented results, and the whole Grimm rehearsal with real programs and stand-ins for the models. Windows and real results are untried. `node --test lens-record/make-record.test.mjs`

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { count, readMoves } from './make-record.mjs';
+import { count, readMoves, twoPlaces } from './make-record.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const program = join(here, 'make-record.mjs');
@@ -20,7 +20,7 @@ const EVERY = Object.keys(QUOTE);
 const said = shown => Object.keys(MOVE_OF).map(letter => { const move = MOVE_OF[letter]; return shown.includes(move) ? `**${letter}** yes: „${QUOTE[move]}“${SECOND[move] ? ` and „${SECOND[move]}“` : ''}` : `**${letter}** no`; }).join('\n\n');
 
 /** A room as the test leaves it, without any model. `shown` says which moves each run shows. */
-function room(lens, shown, { steps = ['reader-1', 'reader-2', 'alone', 'scenes', 'facts', 'moves'], leak = false } = {}) {
+function room(lens, shown, { steps = ['reader-1', 'reader-2', 'alone', 'scenes', 'facts', 'moves'], leak = '' } = {}) {
   const top = mkdtempSync(join(tmpdir(), 'lens-record-'));
   const base = join(top, 'room', lens === 'grimm' ? '1' : '2');
   const put = (name, text) => { mkdirSync(dirname(join(base, name)), { recursive: true }); writeFileSync(join(base, name), typeof text === 'string' ? text : JSON.stringify(text)); };
@@ -32,7 +32,7 @@ function room(lens, shown, { steps = ['reader-1', 'reader-2', 'alone', 'scenes',
   const session = (name, answer) => { put(`results/${name}/host-isolation-check.json`, { verdict: 'PASS', standin_loopback: false, executed: {} }); put(`results/${name}/answer.md`, answer); };
   const text = n => Array.from({ length: 200 }, (_, i) => `Wort${n}x${i}`).join(' ');
   for (const n of [1, 2]) for (const i of [1, 2, 3, 4]) { const file = join(top, 'room', `texts-${lens}-${n}`, `${i}.txt`); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text(4 * n + i)); }
-  for (const n of [1, 2]) if (steps.includes(`reader-${n}`)) session(`reading/check-${n}`, leak ? text(5) : 'P: yes');
+  for (const n of [1, 2]) if (steps.includes(`reader-${n}`)) session(`reading/check-${n}`, leak || 'P: yes');
   if (steps.includes('alone')) { session('runs/run-0', 'x'); session('reading/reading-0', 'x'); }
   if (steps.includes('scenes')) for (const run of runs) session(`runs/run-${run}`, 'x');
   if (steps.includes('facts')) {
@@ -119,6 +119,22 @@ test('a quote that is invented or incomplete makes a yes worthless', () => {
   rmSync(made.top, { recursive: true });
 });
 
+test('a move with two ends needs two places of the scene, not one place quoted twice', () => {
+  const cases = [`${QUOTE.G2} | ${QUOTE.G2}`, `${QUOTE.G2} | klopfte an die Tür`, `${QUOTE.G2} | Sie  klopfte an die Tür`];
+  for (const lines of cases) {
+    const made = room('grimm', GOOD);
+    assert.equal(run('gather', 'grimm', made.room, made.posted, made.record).status, 0);
+    fill(made.record, (reading, text, question) => (text === '2' && question === 'G2' ? ['yes', lines] : undefined));
+    assert.match(run('finish', made.record).stdout, /G2: the quotes name only one place/, lines);
+    assert.deepEqual(JSON.parse(readFileSync(join(made.record, 'counts.json'), 'utf8')).shown[2], ['G1', 'G3', 'G4', 'G5']);
+    rmSync(made.top, { recursive: true });
+  }
+  const refrain = '„Noch nicht“, sagte sie. Er ging und kam mit Brot wieder. „Noch nicht“, sagte sie.';
+  assert.equal(twoPlaces(['Noch nicht', 'Noch nicht'], refrain), true);
+  assert.equal(twoPlaces(['kam mit Brot', 'kam mit Brot'], refrain), false);
+  assert.equal(twoPlaces(['Er ging und kam', 'kam mit Brot'], refrain), false);
+});
+
 test('something borrowed, a broken fact, a lost tone and a failed reader each decide the result', () => {
   const cases = [
     [(reading, text, question) => (text === '1' && question === 'own' ? ['no', '-'] : undefined), /plan of #473: Revise/],
@@ -150,8 +166,9 @@ test('a changed result, a missing row, an empty row and a leaked text are refuse
   const changed = room('grimm', GOOD);
   writeFileSync(join(changed.results, 'state.json'), '{}');
   assert.match(run('gather', 'grimm', changed.room, changed.posted, changed.record).stderr, /not the listed file|results of/);
-  const leaked = room('grimm', GOOD, { leak: true });
-  assert.match(run('gather', 'grimm', leaked.room, leaked.posted, leaked.record).stderr, /holds a passage/);
+  const secret = Array.from({ length: 200 }, (_, i) => `Wort5x${i}`).join(' ');
+  const leaks = [secret, secret.toUpperCase(), secret.replace(/Wort5x(\d*[05])\b/g, 'wORT5x$1')].map(leak => room('grimm', GOOD, { leak }));
+  for (const leaked of leaks) assert.match(run('gather', 'grimm', leaked.room, leaked.posted, leaked.record).stderr, /holds a passage/);
   const made = room('grimm', GOOD);
   assert.equal(run('gather', 'grimm', made.room, made.posted, made.record).status, 0);
   assert.match(run('finish', made.record).stderr, /the answer must be/);
@@ -159,7 +176,7 @@ test('a changed result, a missing row, an empty row and a leaked text are refuse
   cpSync(file, `${made.top}/kept.tsv`);
   writeFileSync(file, readFileSync(file, 'utf8').split('\n').toSpliced(5, 1).join('\n'));
   assert.match(run('finish', made.record).stderr, /other rows/);
-  for (const { top } of [changed, leaked, made]) rmSync(top, { recursive: true });
+  for (const { top } of [changed, ...leaks, made]) rmSync(top, { recursive: true });
 });
 
 test('an answer in another form is left to the person', () => {
