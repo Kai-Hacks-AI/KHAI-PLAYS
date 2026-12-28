@@ -22,6 +22,8 @@ Step 3 is refused before step 2 has landed. After step 3 a registry with `houses
 
 ## Steps 4 and 5 on today's `repertoire` (1444)
 
+**Replaced on the evening of 28 December (1577):** the rename goes now, without the Intendant Skill, with `5-skills.patch`: 5 Skills, 20 files. The order, the commands and the values to expect are in [`manifest-day.md`](manifest-day.md). What follows here is the earlier plan.
+
 Steps 1 to 3 are merged. Made and tried on `4614441706b387e810eb87d3fe9679e4a11e9247`, where the Playwright Skill has opened.
 
 | | Pull request | What | Goes when |

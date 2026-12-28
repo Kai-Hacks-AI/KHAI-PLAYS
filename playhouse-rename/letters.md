@@ -1,6 +1,6 @@
 # The letters of steps 4 and 5 (1444)
 
-One for each pull request, in this order. What isn't known yet stands in angle brackets and is filled in on the day. The packing list comes from `delivery/packing-list.mjs`, or by hand until #580 has merged. The table of when each one goes is in the [README](README.md#steps-4-and-5-on-todays-repertoire-1444).
+One for each pull request, in this order. What isn't known yet stands in angle brackets and is filled in on the day. The packing list comes from `delivery/packing-list.mjs`, or by hand until #580 has merged. The order and the commands are in [`manifest-day.md`](manifest-day.md).
 
 ## A. `rigging/playhouse-template-test`
 
@@ -18,23 +18,23 @@ One for each pull request, in this order. What isn't known yet stands in angle b
 
 ## B. `rigging/playhouse-rename-manifest`
 
-> RIG: the list of files for the rename of six Skills (#550)
+> RIG: the list of files for the rename of five Skills (#550)
 >
-> Position: Impresario, manifest for rename step 5 proposed | 6 Skills, 25 files, each with its content before and after | for the Owner: approve the list
+> Position: Impresario, manifest for rename step 5 proposed | 5 Skills, 20 files, each with its content before and after | for the Owner: approve the list
 >
 > **With your approval it is fixed which files the rename may touch, and what each will hold afterwards.** Nothing changes yet. The checker refuses a Casting that differs from this list in one byte.
 >
-> - **The six:** Playwright, Director, Dramaturg, Impresario, Propsmaster and Intendant.
-> - **The words:** Scene Shop's of 1105, which you approved with the order of #550, and for the Intendant those of 1417.
-> - **It goes stale** if one of these 25 files changes on `repertoire` before the Casting. Then a new list is made.
+> - **The five:** Playwright, Director, Dramaturg, Impresario and Propsmaster. The Intendant Skill follows later and brings the new words with it.
+> - **The words:** Scene Shop's of 1105, which you approved with the order of #550.
+> - **It goes stale** if one of these 20 files changes on `repertoire` before the Casting. Then a new list is made.
 >
-> <packing list: `delivery/transitions/playhouse-rename.json`, made by `make-transition.mjs` from `5-skills-with-intendant.patch`; base and head; `manifest.mjs verify` at this head>
+> <packing list: `delivery/transitions/playhouse-rename.json`, copied from `ready/playhouse-rename.transition.json`, which `make-transition.mjs` made from `5-skills.patch` on `f068512`; blob `c5e7524d425c1a4880473b2724afaeff27865d18`; base and head; `manifest.mjs verify` at this head>
 >
 > For the Owner, the list before the paint. The Impresario
 
 ## C. `commission/playhouse-rename`
 
-> REGISTER: House becomes Playhouse in six Skills (#550, step 4)
+> REGISTER: House becomes Playhouse in five Skills (#550, step 4)
 >
 > Position: Impresario, rename registered | one record that names the list | for the Owner: approve
 >
@@ -46,11 +46,11 @@ One for each pull request, in this order. What isn't known yet stands in angle b
 
 ## D. `workshop/opera/playhouse-rename/cast`
 
-> CAST: House becomes Playhouse in six Skills (#550, step 5)
+> CAST: House becomes Playhouse in five Skills (#550, step 5)
 >
-> Position: Impresario, rename of six Skills proposed | 25 files, exactly as listed | for the Owner: review the words
+> Position: Impresario, rename of five Skills proposed | 20 files, exactly as listed | for the Owner: review the words
 >
-> **With this approved, all six Skills say Playhouse, look for `playhouses/` and know `playhouse.md`.** An author who asks the Playwright for a place in a Playhouse gets the right folder, and the Dramaturg finds it.
+> **With this approved, all five Skills say Playhouse, look for `playhouses/` and know `playhouse.md`.** An author who asks the Playwright for a place in a Playhouse gets the right folder, and the Dramaturg finds it.
 >
 > **What keeps the word "house":** an audience, a theatre building, a family home, and a historical title such as *Haus Savigny*. Frozen evidence and old commissions keep their names.
 >
@@ -58,7 +58,7 @@ One for each pull request, in this order. What isn't known yet stands in angle b
 >
 > Dramaturg 26 of 26 tests and Playwright 124 of 124, typechecks clean.
 >
-> <packing list: 25 files; base and head; checks at this head>
+> <packing list: 20 files; base and head; checks at this head>
 >
 > For the Owner, a P on every door. The Impresario
 
@@ -68,7 +68,7 @@ One for each pull request, in this order. What isn't known yet stands in angle b
 >
 > Position: Impresario, rename closed | the spent mark, nothing else | for the Owner: approve
 >
-> **With this approved, nothing can be added to the rename any more before it opens.** The 25 files stay as you approved them in <PR of D>.
+> **With this approved, nothing can be added to the rename any more before it opens.** The 20 files stay as you approved them in <PR of D>.
 >
 > <packing list: `delivery/commissions/playhouse-rename.json`; base and head>
 >
@@ -76,14 +76,14 @@ One for each pull request, in this order. What isn't known yet stands in angle b
 
 ## F. The Opening
 
-> OPEN: House becomes Playhouse in six Skills (#550)
+> OPEN: House becomes Playhouse in five Skills (#550)
 >
-> Position: Impresario, Opening of the rename proposed | the 25 files as you approved them in <PR of D> | for the Owner: approve, or say what is missing
+> Position: Impresario, Opening of the rename proposed | the 20 files as you approved them in <PR of D> | for the Owner: approve, or say what is missing
 >
-> **With your approval the name is in the repertoire, and every new session works with it.** Nothing has changed since the Casting. The checker compared all 25 files with the list.
+> **With your approval the name is in the repertoire, and every new session works with it.** Nothing has changed since the Casting. The checker compared all 20 files with the list.
 >
-> **Behind it stand** the registrations of the Grimm Playhouse and the Andersen Playhouse, the new names in *The Meeting*, and the Company's casting. Each comes to you on its own.
+> **Behind it stand** the first Openings of both Playhouse Companies, the Princess Plays and the new names in *The Meeting*. Each comes to you on its own.
 >
-> <packing list: 25 files and the record; base and head; checks at this head>
+> <packing list: 20 files and the record; base and head; checks at this head>
 >
 > For the Owner, a house with your letter on it. The Impresario
