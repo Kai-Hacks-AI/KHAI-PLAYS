@@ -23,6 +23,8 @@ Each `<…>` is filled in on the day. The files and counts are from a dry run on
 - **Rename step 5 waits for both Openings.** The Rehearsal branches are deleted after their Opening.
 - `playwright-558-other-owners.patch` and `playwright-no-card.patch` come too late for this commission once #564 is merged. They fit into the next change of the Playwright Skill.
 
+**The two Openings have their final letters in [`opening-letters/`](../opening-letters). They replace texts 4 and 9 below.**
+
 ## The texts
 
 ### 3. Playwright, Sync

@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { firstLetter } from '../opening-letters/first-letter.mjs';
 
 const LENSES = { grimm: { title: 'Grimm', brief: 411, play: 'grimm-play' }, andersen: { title: 'Andersen', brief: 412, play: 'andersen-play' } };
 const args = process.argv.slice(2);
@@ -75,20 +76,7 @@ if (JSON.parse(before).spent !== true) {
   branch(head, room => git(['merge', '-q', '--no-ff', '-m', `SYNC: patterns/${name} with repertoire ${main.slice(0, 7)}`, main], room));
   say('sync', head, rehearsal, `SYNC: patterns/${name} with repertoire ${main.slice(0, 7)}`, `**Sync** of the closed Rehearsal with \`repertoire\` at \`${main.slice(0, 7)}\`. It changes no file of the lens. **Land it with a merge commit,** and let someone merge it who doesn't approve the Opening.`);
 } else {
-  const files = git(['diff', '--name-only', main, tip]).split('\n');
-  say('open', rehearsal, 'repertoire', `OPEN: the ${lens.title} lens (#${lens.brief})`, `**The ${lens.title} lens opens in \`repertoire\`.** Any Play may then use it, and the ${lens.title} Play is the first to wait for it.
-
-${verdict}
-The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). ${/: Not established\./.test(verdict) ? 'The test ended at the check of its reader, before any scene was made. It therefore establishes no effect of the lens in a scene; the test record stands as it is.' : 'Every condition was played once.'}${decision ? `\n\n**Why the lens opens:** the Owner's [artistic decision](${decision}) makes this way of telling available to the repertoire. Its artistic use remains open to the work that follows; this is not a finding of the test.` : ''}
-
-**What lands,** ${files.length} files:
-- the five files of the lens,
-- the briefs and the authorization under \`commissions/\`,
-- the record of the test under \`rehearsals/evaluation-1/\`,
-- the mark that the registration is used up.
-
-**Changed since the test:** what [\`${name}.patch\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/claude/project-thread-rvkaru/lens-opening) holds, and nothing that tells a performer how to tell.
-
-**Your approval opens the lens.** It authorizes no session, no Performance and no Publication.`);
+  const { title, body } = firstLetter(clone, name);
+  say('open', rehearsal, 'repertoire', title, body);
   console.log('Before you raise it: no other Opening may be open, and the last Sync was merged by someone who will not approve this.');
 }
