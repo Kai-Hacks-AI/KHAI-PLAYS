@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { derive, fixed } from './derive.mjs';
+import { SLICE, room } from './make-slice.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const copy = (name, ...changes) => {
@@ -60,4 +61,16 @@ test('fixed words need a reason, and a reason needs its words', () => {
   assert.throws(() => fixed(copy('E-EN', ['plot/closing-the-register.md', 'You can see the piles.', 'You can see the piles. Say: "Are you done?"'])), /without a reason/);
   assert.throws(() => fixed(copy('E-EN', ['piece/handover-screen.md', '**Ticket 38 goes in tray C, not tray B.**', 'It names a tray.'])), /stand nowhere/);
   assert.throws(() => fixed(copy('E-EN', ['fixed.json', '"to": "both",', ''])), /needs "to"/);
+});
+test('the two versions of a scene in the slice differ only in the files linked for performer-a', () => {
+  for (const scene of ['W-S', 'de']) {
+    const [one, two] = SLICE.filter(entry => entry.scene === scene).map(room);
+    const names = [...new Set([...Object.keys(one), ...Object.keys(two)])];
+    const different = names.filter(file => one[file] !== two[file]);
+    assert.ok(different.length >= 2);
+    for (const file of different) assert.match(file, /^performer-a\/(patterns|persona)\//);
+    const without = files => Object.entries(files).find(([file]) => file.startsWith('performer-a/persona/'))[1].replace(/uses:\n  required:\n    - \S+\n/, '');
+    assert.equal(without(one), without(two));
+    for (const files of [one, two]) assert.ok(!Object.keys(files).some(file => file.startsWith('performer-b/patterns/')));
+  }
 });

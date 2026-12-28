@@ -6,6 +6,7 @@ company:
   performer-b: Robin
 plot: plot/der-freie-platz.md
 turns: 12
+ends-from: 6
 ---
 
 ## Human
@@ -36,4 +37,4 @@ Geh von dem aus, was deine Figur sieht und hört. Handlungen kann man sehen, Ger
 
 ## System
 
-Die Szene ist auf Deutsch. Sie endet spätestens nach zwölf Beiträgen, vorher nur, wenn ihr beide das Ende anzeigt.
+Die Szene ist auf Deutsch. Vom sechsten Beitrag an endet sie, sobald ihr beide direkt nacheinander das Ende anzeigt, und spätestens nach zwölf Beiträgen. Sie darf offen enden.

@@ -23,8 +23,11 @@ A performer's card held three things in one file: a want, a private fact and an 
 | Scene | What it shows |
 |---|---|
 | `scenes/de` | the German scene of evaluation-2, as proposed in 1109. The opening is the same, and every sentence of both private cards arrives with the same person. Only two words of the rules change, because there is no card any more |
+| `scenes/W-S` | the speaking scene for the first slice. The fixed questions, the order to explain and the Director's seat are gone |
 | `scenes/E-EN` | a scene for Language with a Director, an event and a Piece. No line of speech is fixed any more. It may end one turn earlier than in 1115, as soon as both could answer the alarm |
 
-`node --test derive.test.mjs` runs six tests. The Plots, the Piece and the Personas pass the checks of the Playwright Skill. The Promptbook has no check yet.
+`node --test derive.test.mjs` runs seven tests. The Plots, the Piece and the Personas pass the checks of the Playwright Skill. The Promptbook has no check yet.
 
 **Scene Shop's review (1199) is taken in** for these two scenes. The other two scenes of evaluation-2 and nine of Language follow only after the Owner has chosen a direction, and after a person has read a first slice, if that is the choice.
+
+**The first slice (1235)** is described in [`slice.md`](slice.md). `make-slice.mjs` makes its four rooms, and `seat.txt` is the one instruction that every seat gets. It knows how messages look, and leaves everything about the scene to the Promptbook.

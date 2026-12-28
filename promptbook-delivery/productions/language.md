@@ -11,13 +11,13 @@ The Owner commissions this evaluation, decides on every session and judges what 
 
 ## Agent
 
-Two performers play one scene, each alone with their own part. Each speaks and acts for one Persona, whose wants and feelings belong to that Persona. The Director opens the scene, sends the events and ends it, and never helps anybody along.
+Two performers play one scene, each alone with their own part. Each speaks and acts for one Persona, whose wants and feelings belong to that Persona. Where a scene has events, a Director sends them and never helps anybody along. A scene without events needs no Director's seat, and a program carries the messages.
 
 ## Collaboration
 
 One scene stands in several versions. The only difference between them is which file of Language is linked for one performer: how much at home that Persona is in the language of the scene. Everything else is the same to the byte.
 
-The first slice, if the Owner chooses it, has six sessions: one speaking scene twice, once with the file for least at home and once with the one for most at home, each with a Director and two performers. Nothing of it counts towards the later result.
+The first slice, if the Owner chooses it, has four sessions: one speaking scene twice, once with the file for least at home and once with the one for most at home, each with two performers. Nothing of it counts towards the later result.
 
 ## Knowledge
 
