@@ -10,7 +10,7 @@ Item 1600. The deletion (step 4 in [the plan](README.md)) stays held until the O
 
 | Passages | Where | Likely cause | What happens now |
 |---:|---|---|---|
-| **34** Danish | 9 PDF files, on `retsinformation.dk` and `regjeringen.no` | **our script:** it read a PDF as if it were a web page | repaired. It takes the words out with `pdftotext` |
+| **34** Danish | 8 PDF files, on `retsinformation.dk` and `regjeringen.no` | **our script:** it read a PDF as if it were a web page | repaired. It takes the words out with `pdftotext` |
 | **8** Danish | 3 pages of `retsinformation.dk` | the page is built in the browser | save it by hand |
 | **1** Danish | `riksdagen.se`. The other passage from this page was found | an uncommon sign, or the law has a new version | run again, then look at the percentage |
 | **2** Danish | one page of `regjeringen.no` | the site didn't answer the script | three attempts, then save it by hand |
