@@ -66,7 +66,7 @@ Compare the finished Play with the tale by the script named in the front matter,
 
 ## What readers judge
 
-A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. When both literary Plays are finished and their names and titles are removed, a reader should tell which manner belongs to which, with at least two quoted lines each. The two Plays must ask different questions and turn on different decisions, and neither may link to the other.
+A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. Each literary Play stands on its own. Its question, its forces and its choices come from its own author, who has seen nothing of the other Play. Neither Play takes wording, people, places or things from the other, and neither links to it. The two needn't differ. If both arrive at a similar question or choice independently, that is no failure. When both are finished and their names and titles are removed, a reader may say which manner seems to belong to which, and quote the lines. The answer is recorded and decides nothing.
 
 In the test of the readers, Reader 2 was found suitable for errors in present-day German, and only for those. Reader 1 is suitable with limits. The quoted lines count, not the verdict. The Owner decides.
 
