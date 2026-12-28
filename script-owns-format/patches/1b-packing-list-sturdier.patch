@@ -1,5 +1,5 @@
 diff --git a/delivery/README.md b/delivery/README.md
-index 2bfdfba..0b79967 100644
+index 2bfdfba..72d4a38 100644
 --- a/delivery/README.md
 +++ b/delivery/README.md
 @@ -77,7 +77,7 @@ A letter or a pull request that offers files closes with a packing list. `packin
@@ -7,15 +7,26 @@ index 2bfdfba..0b79967 100644
  ```
  
 -It names every file that differs from the base with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. The script refuses when the working copy differs from the head, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
-+It names every file that differs from the base with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. Several test runs are added up. On Windows, a script such as npm is started with `-- cmd /c npm test`. The script refuses when the working copy differs from the head before or after the command, or when a file would stand under both offered and read. Paths start at the root of the repository, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
++It names every file that the head has changed since it left the base, with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. Several test runs are added up. On Windows, a script such as npm is started with `-- cmd /c npm test`. The script refuses when the working copy differs from the head before or after the command, or when a file would stand under both offered and read. Paths start at the root of the repository, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
  
  ## Controls
  
 diff --git a/delivery/packing-list.mjs b/delivery/packing-list.mjs
-index fa6c84a..65e904e 100644
+index fa6c84a..6022c9b 100644
 --- a/delivery/packing-list.mjs
 +++ b/delivery/packing-list.mjs
-@@ -13,28 +13,35 @@ const usage = `usage: node delivery/packing-list.mjs [--base <revision>] [--head
+@@ -4,37 +4,44 @@
+ import { execFileSync, spawnSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+ import { realpathSync } from 'node:fs';
+-import { pathToFileURL } from 'node:url';
++import { fileURLToPath } from 'node:url';
+ import { parseArgs, stripVTControlCharacters } from 'node:util';
+ 
+ const usage = `usage: node delivery/packing-list.mjs [--base <revision>] [--head <revision>] [--only <path>]... [--read [<revision>:]<path>]... [-- <command>...]
+ 
+-  --base   offer every file that differs between this revision and the head
++  --base   offer every file that the head has changed since it left this revision
    --head   the revision that is offered (default: HEAD)
    --only   offer only what lies at or under this path
    --read   name a file that was read and is not offered (default revision: the head)
@@ -61,7 +72,7 @@ index fa6c84a..65e904e 100644
    const match = /^(\d+) (\w+) ([0-9a-f]+)\t([^\0]+)\0$/s.exec(tree);
    if (!match || match[4] !== path) throw new Error(`${path} is not in ${commit}`);
    const [, mode, type, object] = match;
-@@ -44,14 +51,30 @@ function entry(commit, path) {
+@@ -44,14 +51,39 @@ function entry(commit, path) {
    return { path, commit, hash, note: mode === '120000' ? 'a link, hashed as its target path' : '' };
  }
  
@@ -71,6 +82,15 @@ index fa6c84a..65e904e 100644
 -  for (let at = 0; at + 1 < fields.length; at += 2) {
 -    const [status, path] = [fields[at], fields[at + 1]];
 -    files.push({ ...entry(status === 'D' ? base : head, path), kind: kinds[status] ?? status });
++/** Where the head left the base. What the base has gained since then is not the head's doing, and must not look like a removal. */
++function origin(base, head) {
++  try {
++    return git(['merge-base', base, head]).toString().trim();
++  } catch {
++    throw new Error(`${base} and ${head} have no history in common`);
++  }
++}
++
 +/** What differs between base and head, as pairs of status and path. */
 +function changes(base, head, only = []) {
 +  const paths = only.map(path => `:(top,literal)${path}`);
@@ -99,7 +119,7 @@ index fa6c84a..65e904e 100644
  }
  
  function row({ path, commit, hash, note, kind }) {
-@@ -60,21 +83,44 @@ function row({ path, commit, hash, note, kind }) {
+@@ -60,21 +92,44 @@ function row({ path, commit, hash, note, kind }) {
    return `| ${name} | ${kind ? `${kind} | ` : ''}${value} |`;
  }
  
@@ -154,7 +174,7 @@ index fa6c84a..65e904e 100644
  }
  
  export function main(argv) {
-@@ -84,28 +130,32 @@ export function main(argv) {
+@@ -84,28 +139,33 @@ export function main(argv) {
    } });
    const split = argv.indexOf('--');
    const command = split < 0 ? [] : argv.slice(split + 1);
@@ -168,13 +188,16 @@ index fa6c84a..65e904e 100644
 +  const named = new Set([head]);
 +  let files = [];
    if (values.base) {
-     const base = commitOf(values.base);
+-    const base = commitOf(values.base);
 -    const files = offered(base, head, values.only);
-+    named.add(base);
++    const asked = commitOf(values.base);
++    const base = origin(asked, head);
++    named.add(asked).add(base);
 +    files = changes(base, head, values.only).map(([status, path]) => ({ ...entry(status === 'D' ? base : head, path), kind: kinds[status] ?? status }));
      if (!files.length) throw new Error(`nothing differs between ${base} and ${head}${values.only.length ? ' at these paths' : ''}`);
-     parts[0] += `, compared with ${code(base)}`;
+-    parts[0] += `, compared with ${code(base)}`;
 -    const total = values.only.length ? offered(base, head, []).length - files.length : 0;
++    parts[0] += `, compared with ${code(base)}${asked === base ? '' : `, where it left the history of ${code(asked)}`}`;
 +    const total = values.only.length ? changes(base, head).length - files.length : 0;
      parts.push(`**Offered** (${files.length}${total ? `; ${total} more changed outside ${values.only.map(code).join(', ')}` : ''})\n\n`
        + `| File | | SHA-256 |\n|---|---|---|\n${files.map(row).join('\n')}`);
@@ -196,7 +219,7 @@ index fa6c84a..65e904e 100644
    }
    let failed = false;
    if (command.length) {
-@@ -113,8 +163,9 @@ export function main(argv) {
+@@ -113,14 +173,16 @@ export function main(argv) {
      failed = result.failed;
      parts.push(`**Checked:** ${result.text}`);
    }
@@ -208,11 +231,25 @@ index fa6c84a..65e904e 100644
    }
    process.stdout.write(`<details><summary>Packing list</summary>\n\n${parts.join('\n\n')}\n\n</details>\n`);
    return failed ? 1 : 0;
+ }
+ 
+-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
++// The native real paths agree on the case of a Windows drive letter, however the caller wrote it.
++if (process.argv[1] && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
+   try {
+     process.exitCode = main(process.argv.slice(2));
+   } catch (error) {
 diff --git a/delivery/packing-list.test.mjs b/delivery/packing-list.test.mjs
-index e174906..f04e78b 100644
+index e174906..b89e444 100644
 --- a/delivery/packing-list.test.mjs
 +++ b/delivery/packing-list.test.mjs
-@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
+@@ -1,11 +1,12 @@
+ import assert from 'node:assert/strict';
+ import { execFileSync, spawnSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
++import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
  import { dirname, join } from 'node:path';
  import test from 'node:test';
  import { fileURLToPath } from 'node:url';
@@ -256,7 +293,7 @@ index e174906..f04e78b 100644
      [['--base', base, '--', 'no-such-program'], /cannot run no-such-program/],
    ]) {
      const { status, stdout, stderr } = f.run(...args);
-@@ -113,7 +119,105 @@ test('warns while the commit is not on a remote branch known here', t => {
+@@ -113,7 +119,138 @@ test('warns while the commit is not on a remote branch known here', t => {
    const f = fixture(t);
    const base = f.commit({ 'a.md': '1' });
    const head = f.commit({ 'a.md': '2' });
@@ -272,6 +309,39 @@ index e174906..f04e78b 100644
 +  for (const args of [['--base', aside, '--head', head], ['--read', `${aside}:b.md`, '--head', head]]) {
 +    assert.match(f.run(...args).stderr, new RegExp(`holds ${aside}`));
 +  }
++});
++
++test('offers only what the head itself changed, also when the base has moved on', t => {
++  const f = fixture(t);
++  const start = f.commit({ 'a.md': 'old\n', 'b.md': 'old\n' });
++  const base = f.commit({ 'letter.md': 'landed later\n', 'b.md': 'newer\n' });
++  f.git('checkout', '-q', start);
++  const head = f.commit({ 'a.md': 'new\n' });
++  const { status, stdout } = f.run('--base', base);
++  assert.equal(status, 0);
++  assert.ok(stdout.includes(`**Commit** \`${head}\`, compared with \`${start}\`, where it left the history of \`${base}\``));
++  assert.match(stdout, /\*\*Offered\*\* \(1\)/);
++  assert.ok(!stdout.includes('letter.md') && !stdout.includes('b.md'));
++
++  f.git('merge', '-q', '--no-edit', base);
++  const synced = f.run('--base', base).stdout;
++  assert.ok(synced.includes(`compared with \`${base}\`\n`));
++  assert.match(synced, /\*\*Offered\*\* \(1\)/);
++
++  f.git('checkout', '-q', '--orphan', 'alone');
++  f.commit({ 'c.md': 'alone\n' });
++  const alone = f.run('--base', base);
++  assert.equal(alone.status, 2);
++  assert.match(alone.stderr, /no history in common/);
++});
++
++test('answers when its own path is spelled in another way', t => {
++  const f = fixture(t);
++  const other = process.platform === 'win32'
++    ? script.replace(/^[a-z]/i, drive => (drive === drive.toLowerCase() ? drive.toUpperCase() : drive.toLowerCase()))
++    : join(f.cwd, 'linked.mjs');
++  if (process.platform !== 'win32') symlinkSync(script, other);
++  assert.match(spawnSync(process.execPath, [other], { encoding: 'utf8' }).stderr, /^usage: /);
 +});
 +
 +test('takes paths from the root, wherever it is called', t => {
