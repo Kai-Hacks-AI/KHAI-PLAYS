@@ -1,6 +1,6 @@
 # Version 4 of the Princess briefs (1188)
 
-These patches follow the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102). The plain patches are in #555 (`8830504`) and #556 (`d58e196`) since 28 December. Any of the other four applies on these heads, in any order.
+These patches follow the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102). The plain patches are in #555 (`8830504`) and #556 (`d58e196`) since 28 December. Any of the other five applies on these heads, in any order.
 
 | Patch, for `grimm-play` and `andersen-play` | What it does |
 |---|---|
@@ -9,6 +9,7 @@ These patches follow the Critic's [findings](https://github.com/Kai-Hacks-AI/KHA
 | `…-owner-2-sourcebook.patch` | the Sourcebook accounts for the inventions that shape the work, not for every single one. Changes O7 |
 | `…-owner-3-lamp.patch` | one sentence instead of two against the story of a lamp. The subject stays excluded, because Andersen wrote a tale about an old street lamp in 1847. The author isn't told why |
 | `…-owner-4-independence.patch` | 1197: the two Plays are written independently and copy nothing from each other, but they needn't differ. Changes one passage in the operator's brief |
+| `…-5-lens-result.patch` | the operator's brief no longer says that the lens test met its conditions. It ended as *Not established* (#473), and the Owner opens the Pattern on an artistic reading |
 
 `check` in the start script and `prepare-authorization.mjs` need no change. Whoever stamps an authorization takes the hash from the cast brief.
 

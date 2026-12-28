@@ -1,0 +1,78 @@
+diff --git a/playmaking/opera/skills/khai-playwright/references/piece.md b/playmaking/opera/skills/khai-playwright/references/piece.md
+index 81c6074..eb7d926 100644
+--- a/playmaking/opera/skills/khai-playwright/references/piece.md
++++ b/playmaking/opera/skills/khai-playwright/references/piece.md
+@@ -20,7 +20,7 @@ Classify from general to specific. Each category must be a specialisation of its
+ 
+ ## Owner
+ 
+-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
++Let it be perceptible in the Piece’s own voice whose it is, who claims it and who may hand it on. File ownership and provenance belong in the front matter and records.
+ 
+ ## Place
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/pitch.md b/playmaking/opera/skills/khai-playwright/references/pitch.md
+index aa16315..b7d74ce 100644
+--- a/playmaking/opera/skills/khai-playwright/references/pitch.md
++++ b/playmaking/opera/skills/khai-playwright/references/pitch.md
+@@ -24,7 +24,7 @@ Classify the expressive register from general to specific. Each category must be
+ 
+ ## Owner
+ 
+-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
++Let it be perceptible in the Pitch’s own voice to whom or what this register belongs. File ownership and provenance belong in the front matter and records.
+ 
+ ## Tenor
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/plan.md b/playmaking/opera/skills/khai-playwright/references/plan.md
+index 09de744..f0b17b2 100644
+--- a/playmaking/opera/skills/khai-playwright/references/plan.md
++++ b/playmaking/opera/skills/khai-playwright/references/plan.md
+@@ -20,7 +20,7 @@ Classify the undertaking from general to specific by what it seeks to accomplish
+ 
+ ## Owner
+ 
+-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
++Let it be perceptible in the Plan’s own voice whose undertaking this is, who can call it off and who has to answer for it. File ownership and provenance belong in the front matter and records.
+ 
+ ## Direction
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/plot.md b/playmaking/opera/skills/khai-playwright/references/plot.md
+index 0154d0f..5f39b63 100644
+--- a/playmaking/opera/skills/khai-playwright/references/plot.md
++++ b/playmaking/opera/skills/khai-playwright/references/plot.md
+@@ -20,7 +20,7 @@ Classify the dramatic situation from general to specific by the forces that shap
+ 
+ ## Owner
+ 
+-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
++Let it be perceptible in the Plot’s own voice whose struggle this is: who carries its forces, who claims a say in it and who has to answer for it. File ownership and provenance belong in the front matter and records.
+ 
+ ## Cue
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/position.md b/playmaking/opera/skills/khai-playwright/references/position.md
+index 0080d36..1f31b27 100644
+--- a/playmaking/opera/skills/khai-playwright/references/position.md
++++ b/playmaking/opera/skills/khai-playwright/references/position.md
+@@ -22,7 +22,7 @@ Classify the standing from general to specific. Each category must be a speciali
+ 
+ ## Owner
+ 
+-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
++Let it be perceptible in the Position’s own voice who grants it, who holds it and who contests it. File ownership and provenance belong in the front matter and records.
+ 
+ ## Has
+ 
+diff --git a/playmaking/opera/skills/khai-playwright/references/process.md b/playmaking/opera/skills/khai-playwright/references/process.md
+index 83c34f4..689ab3a 100644
+--- a/playmaking/opera/skills/khai-playwright/references/process.md
++++ b/playmaking/opera/skills/khai-playwright/references/process.md
+@@ -22,7 +22,7 @@ Classify the change from general to specific. Each category must be a specialisa
+ 
+ ## Owner
+ 
+-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
++Let it be perceptible in the Process’s own voice who keeps it, who hands it on and who can put it aside. File ownership and provenance belong in the front matter and records.
+ 
+ ## Initiated by
+ 
