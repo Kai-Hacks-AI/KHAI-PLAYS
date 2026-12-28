@@ -104,4 +104,4 @@ Each is a PR of its own, for review. The first two are built on `f068512`. The t
 - **the link to the conversation.** It exists once the Owner has switched Discussions on and opened one for the house. If that comes later, the README goes out without its first paragraph and gets it through Rigging
 - **the row of each work,** if anything has moved
 
-**The work index** uses the numbers that Tech Table proposed (1558): the established register of the author first, a number of our own only where there is none. The page is for visitors, so it says in words where a work stands, and leaves branches, hashes and open decisions to the commission it links to. **Whoever raises the PR that changes a work's state changes its row.** A script can take that over once there are more than a handful.
+**The work index** shows every work of the house with its state and its next step. [How it is kept](../work-index/README.md) stands on a page of its own (1609). The page is for visitors, so it leaves branches, hashes and open questions to the commission it links to.
