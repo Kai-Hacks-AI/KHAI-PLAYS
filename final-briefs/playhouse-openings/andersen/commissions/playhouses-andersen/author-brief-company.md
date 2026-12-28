@@ -1,5 +1,5 @@
 ---
-title: "Brief for the author of three texts of the Andersen Playhouse"
+title: "Brief for the author of up to three texts of the Andersen Playhouse"
 language: en
 unit: playhouses/andersen
 commission: playhouses-andersen
@@ -17,7 +17,7 @@ front_matter:
 may_use: []
 ---
 
-# Brief for the author of three texts of the Andersen Playhouse
+# Brief for the author of up to three texts of the Andersen Playhouse
 
 Write up to three texts in Danish: a Position, a Process and a Pitch. Older versions of all three stand at the end of this brief. They were made as one bundle, for any work that wanted to tell in this way. That bundle is gone. Now each of them has to earn a place of its own in the Andersen Playhouse.
 
@@ -29,33 +29,35 @@ You have this brief and the Playwright Skill in a separate session. Don't look f
 
 Three facts can stand behind it. The first booklets say on their title page that they are told for children. In a preface Andersen turns to the older readers as well and says that he tried to write as one speaks. And in the winter of 1845 he read tales aloud in the houses where he was a guest.
 
+A sentence to begin from, and not one that has to appear: **the house has the unrest of a guest whose voice is at home in rooms that are never quite his own.** A voice can belong where the one who speaks may not. This is an artistic choice of KHAI PLAYS and no finding about Andersen.
+
 **Being Andersen doesn't mean sounding like a fairy tale.** Retell no tale and quote none, and take no person, thing or sentence from one. Andersen doesn't appear and doesn't speak here.
 
 The Owner of KHAI PLAYS asks of every Playhouse that it be true to its own artistic core, and that every text in it contribute a meaning of its own. The texts needn't sound alike, and they needn't match what any other house has.
 
 ## The three texts
 
-**Each has a force worth keeping, and something that has to change.** The force is named here in a few words. How it becomes a text is yours to find.
+**Each older text has a force, and something that has to change.** The forces named here are offers and no inheritance that you have to take on. Find another one if it says more about this house, or let one go. How a force becomes a text is yours to find.
 
-**The Position.** Somebody tells, and everybody who listens hears the same words from another place. From the low stool one sees shoes, and not who is crying. The newcomer hasn't been told where to put her bag. Whoever changes the place they look from gains something and loses something.
+**The Position.** Somebody tells, and the same words don't reach everybody alike, because each listens from another place. Whoever tells may change the place they look from, and gains something and loses something by it. They may come close to somebody, and being close gives them no right to that person.
 
-*What changes:* The older text rests on children and grown-ups who listen together. That is one possibility, and not the core. Don't tie the standing to it, and ask no work to have children in it.
+*What changes:* The older text divides its listeners into children and grown-ups. That isn't asked for here.
 
-**The Process.** An ordinary hook by the door comes to matter, because something is missing from it. Attention travels from a crooked screw to the other side of the earth and comes back, and the hook is where it was, in a room that has changed.
+**The Process.** An ordinary thing comes to matter, because something is missing from it. Attention goes there, and somebody who is away can be present without having been given a place.
 
-*What changes:* No object has to come alive, and no journey is owed. To look from another place is a power of the Position. The word said to one side is a matter between the two as well: decide where it belongs, and grant it once.
+*What changes:* The hook, the journey to the other side of the earth and the word said to one side belong to the older text. None of them is needed, and no thing has to come alive. To look from another place is a power of the Position. Don't grant it here again.
 
-**The Pitch.** It comes quite close and smiles, and the smile is still there after the sting. There were strawberries, and one place was not laid.
+**The Pitch.** It comes quite close and smiles, and the smile is still there after the sting. One can be near and left out at the same time.
 
-*What changes:* It is no longer the tone that holds unless somebody chooses another. It is no advice on style, and it speaks for no nation.
+*What changes:* The strawberries and the place that wasn't laid are material, and no image that has to return. This is no longer the tone that holds unless somebody chooses another. It is no advice on style, and it speaks for no nation.
 
 **You decide what becomes of the older sentences.** Keep one because it is right, rewrite it, or begin anew. Don't smooth the old text over. Whatever you hand in has one voice from its first line to its last.
 
-**You may leave a text out.** If one of the three says nothing that belongs to this house, or only repeats another, don't write it, and say why. Two texts that are needed are better than three. If a force would live better in another kind of object, such as a Piece or a Place, say so in your account and don't write it now.
+**You may leave a text out.** If one of the three says nothing that belongs to this house, or only repeats another, don't write it, and say why. Two texts that are needed are better than three, and one is better than two. Nothing that you leave out counts against you. If a force would live better in another kind of object, such as a Piece or a Place, say so in your account and don't write it now.
 
-**Lay the three side by side before you finish.** What the Position may do, the Process doesn't grant again. How it sounds belongs to the Pitch alone. A work may borrow one of the three without the others, so none of them mentions another, and each has to work by itself.
+**Lay the texts you wrote side by side before you finish.** What the Position may do, the Process doesn't grant again. How it sounds belongs to the Pitch alone. A work may borrow one of them without the others, so none of them mentions another, and each has to work by itself.
 
-**A Position is named without an article:** *Fortæller* and not *Fortælleren*. It is a standpoint, and whoever takes it is somebody else. In a sentence the article is natural. *Fortæller* is a working name. If you find a more exact one, use it.
+**A Position is named without an article:** *Fortæller* and not *Fortælleren*. It is a standpoint, and whoever takes it is somebody else. In a sentence the article is natural. *Fortæller* is a working name. If you find a more exact one, use it. If this standpoint isn't needed here, leave it out.
 
 **Give the Process its own name,** the one that says what moves here. It needn't be the old one, and it needn't be about telling if you find a word that is more exact. Its file is named after it, in small letters without accents or spaces. The other two paths stand above.
 

@@ -1,8 +1,8 @@
-# For the Owner: may the first three texts of a Playhouse be written, in one session per house?
+# For the Owner: may the first texts of a Playhouse be written, in one session per house?
 
 *Don't show this page to an author. It names both houses.*
 
-**May one author write a Position, a Process and a Pitch for the Grimm Playhouse, in German? And may another write the three for the Andersen Playhouse, in Danish? Each house is a question of its own, and one yes doesn't include the other.**
+**May one author write up to three texts for the Grimm Playhouse, in German: a Position, a Process and a Pitch? And may another write up to three for the Andersen Playhouse, in Danish? Each house is a question of its own, and one yes doesn't include the other.**
 
 **Not yet: this page shows what the questions will be.** What they still wait for stands below.
 
@@ -10,17 +10,17 @@
 
 | House | Up to three texts | Language | The author gets | Time | Reserve |
 |---|---|---|---|---|---|
-| Grimm | somebody who passes stories on, a Process that the author names, a Pitch | German, today's spelling | [the brief](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/author-brief-company.md) and the Playwright Skill, 14 files in all | 120 minutes | 1 |
-| Andersen | somebody who tells, and is heard differently from every seat, a Process that the author names, a Pitch | Danish, today's spelling | [the brief](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/author-brief-company.md) and the same Skill | 120 minutes | 1 |
+| Grimm | *Erzähler*, somebody who passes stories on, a Process that the author names, a Pitch | German, today's spelling | [the brief](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/author-brief-company.md) and the Playwright Skill, 14 files in all | 120 minutes | 1 |
+| Andersen | *Fortæller*, whose words reach every listener differently, a Process that the author names, a Pitch | Danish, today's spelling | [the brief](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/author-brief-company.md) and the same Skill | 120 minutes | 1 |
 
 Claude Opus 5.6 at medium effort writes, on your subscription. Each author also writes a short English account for the Sourcebook.
 
 **What you decided stands in both briefs:**
 
 - *["Each Playhouse must be true to its own artistic core concept"](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159702146)*: each brief begins with what its house is about. Neither names the other house or what it has.
-- **Each text needs a meaning of its own.** An author may leave one out and say why. That is no failure, and nobody asks for it afterwards.
+- **Each text needs a meaning of its own.** An author may leave out any of them and say why. No session has failed because of that, and nobody asks for it afterwards.
 - **Telling or narrating:** no word is prescribed and no difference is laid down. Each author names the Process by what moves in it.
-- **The older texts are material.** They stand at the end of the brief. The author keeps a sentence, rewrites it or begins anew.
+- **The older texts are material,** and so are the forces that the brief finds in them. They stand at the end of the brief. The author keeps a sentence, rewrites it or begins anew.
 
 **What you would get:** up to three texts per house, and you accept or refuse each on its own.
 
@@ -28,9 +28,9 @@ Claude Opus 5.6 at medium effort writes, on your subscription. Each author also 
 
 ## The words of a yes
 
-> Yes to one session that writes three texts of the Grimm Playhouse, as in `auth-005` at commit `<full SHA>`, with one in reserve. Writing only.
+> Yes to one session that writes up to three texts of the Grimm Playhouse, as in `auth-005` at commit `<full SHA>`, with one in reserve. Writing only.
 
-> Yes to one session that writes three texts of the Andersen Playhouse, as in `auth-003` at commit `<full SHA>`, with one in reserve. Writing only.
+> Yes to one session that writes up to three texts of the Andersen Playhouse, as in `auth-003` at commit `<full SHA>`, with one in reserve. Writing only.
 
 ## The stops
 

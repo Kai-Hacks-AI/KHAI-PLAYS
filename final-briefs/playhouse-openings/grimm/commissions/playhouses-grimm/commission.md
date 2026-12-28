@@ -43,7 +43,7 @@ later:
 | | Written by | |
 |---|---|---|
 | The Place, `playhouse.md` | one author, in a session of its own | always. Every other file names it as its owner |
-| The objects of the Company: a Position, a Process, a Pitch | one other author, all three in one session | **candidates.** Each is accepted or refused on its own, and the author may leave one out |
+| The objects of the Company: a Position, a Process, a Pitch | one other author, all three in one session | **candidates.** Each is accepted or refused on its own, and the author may leave out any of them |
 | The Director of the house, a Position | a third author, in a session of its own | **a candidate.** It joins this Opening if it is ready, and holds nothing up |
 | The overview of the Company, `company/README.md` | Scene Shop. [The Owner has accepted the words](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160667455) | always. A chair may stand vacant |
 | The Repertoire and the Sourcebook | put together by the operator, without a session | always |

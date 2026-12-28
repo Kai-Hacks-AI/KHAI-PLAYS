@@ -1,5 +1,5 @@
 ---
-title: Authorization of the session that writes three texts of the Grimm Playhouse
+title: Authorization of the session that writes up to three texts of the Grimm Playhouse
 language: en
 type: run-authorization
 id: auth-005
@@ -65,7 +65,7 @@ stop_rules:
 cost_ceiling: null
 ---
 
-# Authorization of the session that writes three texts of the Grimm Playhouse
+# Authorization of the session that writes up to three texts of the Grimm Playhouse
 
 This authorization covers one session, which writes up to three texts, a Position, a Process and a Pitch, and a short text for the Sourcebook. A text that the author leaves out and explains is no failure. One more is held back for a technical failure. A failure must be written down before anyone reads the output, and the failed session is kept.
 

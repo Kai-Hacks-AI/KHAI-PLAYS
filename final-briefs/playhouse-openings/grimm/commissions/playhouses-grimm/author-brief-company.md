@@ -1,5 +1,5 @@
 ---
-title: "Brief for the author of three texts of the Grimm Playhouse"
+title: "Brief for the author of up to three texts of the Grimm Playhouse"
 language: en
 unit: playhouses/grimm
 commission: playhouses-grimm
@@ -17,7 +17,7 @@ front_matter:
 may_use: []
 ---
 
-# Brief for the author of three texts of the Grimm Playhouse
+# Brief for the author of up to three texts of the Grimm Playhouse
 
 Write up to three texts in German: a Position, a Process and a Pitch. Older versions of all three stand at the end of this brief. They were made as one bundle, for any work that wanted to tell in this way. That bundle is gone. Now each of them has to earn a place of its own in the Grimm Playhouse.
 
@@ -35,27 +35,27 @@ The Owner of KHAI PLAYS asks of every Playhouse that it be true to its own artis
 
 ## The three texts
 
-**Each has a force worth keeping, and something that has to change.** The force is named here in a few words. How it becomes a text is yours to find.
+**Each older text has a force, and something that has to change.** The forces named here are offers and no inheritance that you have to take on. Find another one if it says more about this house, or let one go. How a force becomes a text is yours to find.
 
 **The Position.** Somebody has been given stories, has chosen among them and worked on them, and passes them on. They answer for both, for having received and for having changed, and when the listeners carry the story away they lose it. How an evening in a room is made is somebody else's affair.
 
 *What changes:* That this teller stays outside other people's heads is **their own loss.** It must not sound like a rule for whoever else speaks in this house.
 
-**The Process.** A step comes back and meets a changed situation. One deed draws the next one after it, and what was done still lies there when the next scene begins.
+**The Process.** One deed draws the next one after it, and what was done still lies there when the next scene begins. In this house something else may be moving underneath: what somebody receives and hands on doesn't stay as it was. Whether that gives the movement its meaning, and how, is yours to find.
 
-*What changes:* No number of returns is owed, and no threshold. That the one who speaks may interrupt is a power of the Position. Don't give it to the Process again.
+*What changes:* The older text lets a step come back and meet a changed situation. That could move any play, so it isn't enough by itself, and nothing has to return. No threshold is owed either. If the one who speaks may interrupt, that belongs to the Position and not here.
 
 **The Pitch.** The knife and the spoon are named equally quietly, and a wonder gets no bigger word. Somebody hears a small sentence again on the way home.
 
-*What changes:* It is no longer the tone that holds unless somebody chooses another. Nobody has to use it.
+*What changes:* The knife, the spoon and the quiet contrast are material. No image has to come back, and this isn't how the house always sounds. Nobody has to use it.
 
 **You decide what becomes of the older sentences.** Keep one because it is right, rewrite it, or begin anew. Don't smooth the old text over. Whatever you hand in has one voice from its first line to its last.
 
-**You may leave a text out.** If one of the three says nothing that belongs to this house, or only repeats another, don't write it, and say why. Two texts that are needed are better than three. If a force would live better in another kind of object, such as a Piece or a Place, say so in your account and don't write it now.
+**You may leave a text out.** If one of the three says nothing that belongs to this house, or only repeats another, don't write it, and say why. Two texts that are needed are better than three, and one is better than two. Nothing that you leave out counts against you. If a force would live better in another kind of object, such as a Piece or a Place, say so in your account and don't write it now.
 
-**Lay the three side by side before you finish.** What the Position may do, the Process doesn't grant again. How it sounds belongs to the Pitch alone. A work may borrow one of the three without the others, so none of them mentions another, and each has to work by itself.
+**Lay the texts you wrote side by side before you finish.** What the Position may do, the Process doesn't grant again. How it sounds belongs to the Pitch alone. A work may borrow one of them without the others, so none of them mentions another, and each has to work by itself.
 
-**A Position is named without an article:** *Erzähler* and not *Der Erzähler*. It is a standpoint, and whoever takes it is somebody else. In a sentence the article is natural. *Erzähler* is a working name. If you find a more exact one, use it.
+**A Position is named without an article:** *Erzähler* and not *Der Erzähler*. It is a standpoint, and whoever takes it is somebody else. In a sentence the article is natural. *Erzähler* is a working name. If you find a more exact one, use it. If this standpoint isn't needed here, leave it out.
 
 **Give the Process its own name,** the one that says what moves here. It needn't be the old one, and it needn't be about telling if you find a word that is more exact. Its file is named after it, in small letters without accents or spaces. The other two paths stand above.
 

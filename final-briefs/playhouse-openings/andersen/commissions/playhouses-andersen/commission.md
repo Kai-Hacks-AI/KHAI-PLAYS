@@ -40,7 +40,7 @@ later:
 | | Written by | |
 |---|---|---|
 | The Place, `playhouse.md` | one author, in a session of its own | always. Every other file names it as its owner |
-| The objects of the Company: a Position, a Process, a Pitch | one other author, all three in one session | **candidates.** Each is accepted or refused on its own, and the author may leave one out |
+| The objects of the Company: a Position, a Process, a Pitch | one other author, all three in one session | **candidates.** Each is accepted or refused on its own, and the author may leave out any of them |
 | The overview of the Company, `company/README.md` | Scene Shop. [The Owner has accepted the words](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160667455) | always. A chair may stand vacant |
 | The Repertoire and the Sourcebook | put together by the operator, without a session | always |
 | The two doors, `README.md` and `AGENTS.md` | [prepared](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/fe1b1533ba3fd24510b2a967d77f9ad739620736/entrances/README.md), for people and for agents | always. The invitation goes in once there is a conversation to link to |
