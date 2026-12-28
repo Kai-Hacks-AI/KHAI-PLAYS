@@ -1,6 +1,6 @@
 # Allowed technology: the Flyman's list and its check
 
-*Item 1667, for the Owner's decision. Held. It lands as one Rigging pull request, after [the queues](../queues/README.md) and [the check for a finished house](../check-playhouse/README.md).*
+*Item 1667. [Approved in principle by the Owner](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167642942) on 28 December, with programs, configuration and artistic material told apart. Held: the check by Tech Table, the pull request and making it required are steps of their own. It lands as one Rigging pull request, after [the queues](../queues/README.md) and [the check for a finished house](../check-playhouse/README.md).*
 
 **From the day this lands, a new program that isn't TypeScript doesn't get in unnoticed.** Today nothing would stop one. The patch is [`1-allowed-technology.patch`](1-allowed-technology.patch), and it is itself TypeScript with its tests written first.
 
@@ -22,15 +22,27 @@
 - **Another language needs a decision of the Flyman,** one file at a time. It names the file, the language, where it was decided, why TypeScript doesn't do, which tools come with it, and until when it stays.
 - **No decision stands on it yet.**
 
-## 2. What the check refuses
+## 2. What it judges, and what it refuses
+
+**It tells four kinds of file apart, and only programs have to be TypeScript.** The list names what belongs to each, and every run says how many of each it saw.
+
+| Kind | What it is | What the check wants |
+|---|---|---|
+| **Program** | it runs, wherever it lies | TypeScript |
+| **Configuration** | it says what is set, and when something runs: workflows, `.json`, `CODEOWNERS` | that no program hides in it |
+| **Artistic material** | whatever lies in the Company, the Playhouses, Patterns, Plays and their Productions, and doesn't run | nothing. It never judges a text, its language or its form |
+| **Text** | all other words, the Skills too | nothing. It may show a command |
+
+**What runs is a program even in the folder of a Play,** and a Play that only speaks of a script stays a Play. Both are tested.
+
 
 | Somebody brings | What happens |
 |---|---|
 | a new `.ps1`, `.py` or `.sh`, in any folder | refused |
 | the same without an ending, or with another one | refused, by its first line or its right to run |
 | new JavaScript | refused |
-| a new workflow with a script inside | refused. A step may start one program |
-| an unknown kind of file among our tools | refused, until the Flyman lists it as a text or decides on it |
+| a new workflow with a script inside | refused. The workflow is configuration, and its step may start one program |
+| a file of an unknown kind outside the artistic folders | refused, until the Flyman adds its ending to the list |
 | a change to a program that is here already | passes |
 | a program in the record of a finished run, under `playmaking/opera/evaluation/` or in a unit's `rehearsals/` | passes and is named. We keep such records and don't use them |
 
@@ -58,7 +70,7 @@
 
 ## What it can't do
 
-**It doesn't see commands inside a text,** such as a line of PowerShell in a guide, nor shell lines in a workflow that is here already. Three of today's workflows have some. People read those. And it can't tell whether a test was really written first.
+**It doesn't see commands inside a text,** such as a line of PowerShell in a guide, nor a command under `scripts` in a `package.json`, nor shell lines in a workflow that is here already. Three of today's workflows have some. People read those. And it can't tell whether a test was really written first.
 
 ## How it lands
 
@@ -79,12 +91,12 @@
 | `.github/workflows/delivery-policy.yml` | `17d399a85d3a827936f717b90023a93c4f53e8cf` |
 | `.github/workflows/technology.yml` | `0edd23fed2269bffe9d73f8d6fca411e1309be1d` |
 | `delivery/README.md` | `e61df549039406704069a2630cac9ab7175c3884` |
-| `delivery/technology.json` | `57f809a2553ba9d93cd336a5a44d6115c38d66fd` |
-| `delivery/technology.md` | `cf99c17fd17b3600cf53004c179764ad54b8b01e` |
-| `delivery/technology.test.ts` | `b2f08748eb500a2e4e05ca4c9e47d9674d04f84e` |
-| `delivery/technology.ts` | `21ca51fcabaaf14da3ba8b421833eeee04e8f7d6` |
+| `delivery/technology.json` | `b7bc9db3850245336264e11cb93c147cf171e3d4` |
+| `delivery/technology.md` | `2c3e89b7ee505984fac9db84f2ef3ebcb2a308d5` |
+| `delivery/technology.test.ts` | `099b740b1600f8e8ffa581d3eb6d069f59e525cf` |
+| `delivery/technology.ts` | `fc3cfb08dd080ad7913e34ac6bc8d83a68fb05ea` |
 | `delivery/workflow.test.mjs` | `bc6db089ab99db9be9c21523788192485e5f71fe` |
 
-## What we ask
+## What is still open
 
-**May new programs be TypeScript only, with the list as a delivery rule that the Flyman keeps, reporting first and blocking later?**
+**Making it required,** once it has judged a few real pull requests. That is a change in the ruleset and the Owner's act.
