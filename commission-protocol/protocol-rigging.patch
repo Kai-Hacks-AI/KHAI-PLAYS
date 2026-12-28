@@ -23,13 +23,13 @@ index 523dc82fca16119da2f6633e09918f8116025446..50aaeba946af4eff71170d3f5939d68d
  | Move or route | PR or source | Ownership |
 diff --git a/delivery/protocol.md b/delivery/protocol.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..50c4d1bb157c5981c7c7db563d0dbbf355e48b3f
+index 0000000000000000000000000000000000000000..fb7c673b88f2610604be4bd191807222ae815299
 --- /dev/null
 +++ b/delivery/protocol.md
 @@ -0,0 +1,100 @@
 +# The commission protocol
 +
-+*Adopted by the Owner for the pilot on 28 December 2026: [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572), [revision 2](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153480903) as amended by [revision 3](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153658272). If this page and those letters disagree, the letters hold.*
++*[Adopted by the Owner for the pilot](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8154005888) on 28 December 2026: [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572), [revision 2](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153480903) as amended by [revision 3](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153658272). One sentence of revision 2 is [struck by the Owner](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8156644841): an old letter gets no pointer to its successor. If this page and those letters disagree elsewhere, the letters hold.*
 +
 +This is how we take work, deliver it and hand it over. **The envelope is the same for everybody. The voice belongs to whoever writes.**
 +
@@ -71,7 +71,7 @@ index 0000000000000000000000000000000000000000..50c4d1bb157c5981c7c7db563d0dbbf3
 +- **It closes by handing something over** and says what that is. It doesn't have to be cheerful: a FAIL or an objection closes plainly. A signature follows.
 +- **Judgment, doubt, disagreement and praise are welcome.** Artistic content stays free of the conventions of letters.
 +- **The authors stay recognizable,** also when several Personas took part. That is something else than who holds the Position. Nobody is named as an author who wasn't one.
-+- **A letter stays as it was sent.** A correction is a new letter that names the old one. One dated pointer from the old to the new is allowed. An approval never moves along in silence, and a commission that has changed in substance is a new one.
++- **A letter stays as it was sent.** A correction is a new letter that names the old one. The old one isn't touched, not even to point at its successor. An approval never moves along in silence, and a commission that has changed in substance is a new one.
 +- **Whoever carries somebody else's letter** keeps it as it is, apart from their own note.
 +
 +## The cargo
@@ -80,7 +80,7 @@ index 0000000000000000000000000000000000000000..50c4d1bb157c5981c7c7db563d0dbbf3
 +
 +## Items, claims and states
 +
-+**They belong to the Commission Queue.** Only a commission creates an item. A letter may ask for work, report on it or announce it. It creates no item and moves no state. "For Scene Shop: read this" is a letter, and becomes an item only when its commissioner confirms it.
++**They belong to the Commission Queue.** Only a commission creates an item. A letter may ask for work, report on it or announce it. It creates no item and moves no state. The change of state that counts happens in the Commission Queue. "For Scene Shop: read this" is a letter, and becomes an item only when its commissioner confirms it.
 +
 +**One commission may address several seats** and have one shared result, contradictions included. Or two commissions have two results. Both are right. What makes a commission one is the cargo it wants, not the number of people. Nobody has to agree with the others, and each author stays recognizable.
 +
@@ -101,7 +101,7 @@ index 0000000000000000000000000000000000000000..50c4d1bb157c5981c7c7db563d0dbbf3
 +
 +## The Owner
 +
-+**The Owner may work directly through any agent or Position, at any level.** The Intendant, the Impresario and the Critic are the likely ones, and there is no gateway and no form for the Owner. Whoever receives a decision passes it on and keeps it, with the line of a letter and in the Owner's exact words. An outstanding decision stays with the Position it concerns. The Owner's access has no limit. The authority of each Position has one.
++**The Owner may work directly through any agent or Position, at any level.** The Intendant, the Impresario and the Critic are the likely ones, and there is no gateway and no form for the Owner. Whoever receives a decision passes it on and keeps it, with the line of a letter, in the Owner's exact words, and with the meaning and the weight they had. An outstanding decision stays with the Position it concerns. The Owner's access has no limit. The authority of each Position has one.
 +
 +## Where a script reads
 +
