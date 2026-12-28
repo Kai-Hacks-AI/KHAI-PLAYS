@@ -55,7 +55,7 @@ A similarity between two texts is no fault in itself, and neither is an old turn
 | Scene Shop | the questions above |
 | The Critic's seat | **the finished Company as a whole,** once: the Place, every accepted text and the overview, side by side, without this plan and without the older versions. No text goes there singly or as a draft |
 | Tech Table | the programs, and that no sentence comes from a tale |
-| Two models, and a seat that checks every mark by hand | the Danish. **The record says that no native Danish literary reader has read these texts.** The Owner chose [this way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382) for the time being. Each model session needs its own yes |
+| The two tested readers, `gpt-6.2-astra` and `claude-sonnet-5-6`, and a seat that checks every mark by hand | the Danish of the finished texts and the overview together. Neither reader sees the marks of the other or anything from the author's session. **The record says that no native Danish literary reader has read these texts.** The Owner chose [this way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382) for the time being. Each model session needs its own yes |
 | The Owner | whether each text is accepted |
 
 **When the Critic reads:** after the last Casting and before the Closing. The finding goes to the Owner, who decides whether anything changes. It is no gate, and it accepts or refuses no text.

@@ -1,6 +1,6 @@
 # Andersen
 
-**Kom indenfor.** Her er et teater ved at finde sin form. Hvad lægger du mærke til, og hvad savner du? [Skriv til ejeren her](LINK-TO-THE-CONVERSATION), på det sprog du helst vil bruge.
+**Kom indenfor.** Her er et teater ved at finde sin form. Hvad lægger du mærke til, og hvad savner du? [Skriv til ejeren af KHAI PLAYS her](LINK-TO-THE-CONVERSATION), på det sprog, du helst vil bruge.
 
 **Treten Sie ein.** Hier nimmt ein Schauspielhaus Gestalt an. Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? [Schreiben Sie dem Owner hier](LINK-TO-THE-CONVERSATION) – gern in Ihrer eigenen Sprache.
 

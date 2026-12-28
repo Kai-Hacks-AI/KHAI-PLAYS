@@ -62,10 +62,10 @@ Her er et selskab, hvor en stemme kan høre hjemme, uden at den, der taler, har 
 
 - [<name of the Position>](narrator.md): ubesat
 
-Hvad lægger du mærke til, og hvad savner du? [Skriv til ejeren her](LINK-TO-THE-CONVERSATION), på det sprog du helst vil bruge.
+Hvad lægger du mærke til, og hvad savner du? [Skriv til ejeren af KHAI PLAYS her](LINK-TO-THE-CONVERSATION), på det sprog, du helst vil bruge.
 `````
 
-- **The first paragraph is accepted** and stays word for word. Before the Closing, two models read the Danish and a seat checks every mark, as for the artistic texts.
+- **The first paragraph and the invitation are accepted** ([28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161636051)) and stay word for word.
 - **The invitation is the one from the front page of the house.** Leave the line out until there is a conversation to link to.
 - **The heading is ours** and only a label.
 - Leave out the line of a Position that wasn't accepted. If the author gave it another name, that name stands here.
@@ -110,4 +110,4 @@ A work that borrows names the file, the Playhouse as its owner and the full comm
 
 Who reads what stands in the acceptance. The older version is shown to a reader only after their own finding is written down, and to the Critic's seat not at all. That seat reads once, when the whole Company is there, and gets no single text before.
 
-**The Danish** is read by two models, each in a session of its own that needs the Owner's yes. A seat checks every mark by hand against the text, and the marks that don't hold are named as well. The Sourcebook says that no native Danish literary reader has read these texts.
+**The Danish** is read once, when the finished texts are there and before the Closing: every accepted Danish text and the overview together. The two tested readers do it, `gpt-6.2-astra` and `claude-sonnet-5-6`, each in a session of its own that needs the Owner's yes. Neither sees the marks of the other or anything from the author's session ([the Owner, 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161636051)). A seat checks every mark by hand against the text, and the marks that don't hold are named as well. The Sourcebook says that no native Danish literary reader has read these texts.

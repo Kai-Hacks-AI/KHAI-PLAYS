@@ -42,7 +42,7 @@ Claude Opus 5.6 at medium effort writes, on your subscription. Each author also 
 
 | | The German | The Danish |
 |---|---|---|
-| Language | **you** | two models, each in a session that needs a yes of its own. A seat checks every mark by hand against the text |
+| Language | **you** | the two tested readers, once, with the finished texts and the overview together. Neither sees the other's marks, and each session needs a yes of its own. A seat checks every mark by hand |
 | What the record says | that you read it | **that no native Danish literary reader has read it** |
 | Artistic | Scene Shop, then you | the same |
 | The finished Company as a whole, once, before the Closing | the Critic's seat, without the plan or the older versions | the same |
