@@ -1,0 +1,132 @@
+diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
+index 4588ca3..3f7886f 100644
+--- a/delivery/check-templates.mjs
++++ b/delivery/check-templates.mjs
+@@ -3,6 +3,7 @@
+ // Wraps existing OPERA checkers verbatim (zero duplicate validation parsers, zero artistic judgement):
+ //   - playmaking/opera/skills/khai-playwright/scripts/check-object.ts (headings, metadata, templates)
+ //   - playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts (owner, links, loans, sourcebook)
++//   - playmaking/opera/skills/khai-dramaturg/scripts/casting.ts (the seats a reader sees in the overview of a Company)
+ //   - optional: playmaking/opera/shared/lang-check/lang-check.mjs (structural mode only; never --gate-detection)
+ // Coverage limits (tracked separately; not yet checked here):
+ //   - Director Promptbook chapter contents (HACKS-structured docs are recognized as authoritative non-P docs)
+@@ -22,6 +23,7 @@ const P_ENTRY_FILES = new Set(['play.md', 'house.md', 'playhouse.md']);
+ const P_COLLECTIONS = new Set(['patterns', 'plays', 'houses', 'playhouses', 'company']);
+ const NON_P_COLLECTIONS = new Set(['productions', 'performances', 'publications']);
+ const ACTIVE_COLLECTIONS = new Set([...P_COLLECTIONS, ...NON_P_COLLECTIONS]);
++const COMPANY_OVERVIEW = /^(?:playhouses\/[^/]+\/)?company\/README\.md$/;
+ const SKIP_PREFIXES = ['delivery/', '.github/', '.kaal/', 'kaal/', 'playmaking/'];
+ const LORE_HEADINGS = ['line-of-work', 'origin', 'restrictions', 'encoding'];
+ const HACKS_HEADINGS = ['human', 'agent', 'collaboration', 'knowledge', 'system'];
+@@ -360,7 +362,7 @@ export function runTemplateCheck(opts) {
+         newClass = classifyPath(entry.newPath, newText, patterns, { depths, wasPFile });
+         if (newClass.reason === 'historical-evidence') {
+           skippedHistorical.push(entry.newPath);
+-        } else if (newClass.check || newClass.isSourcebook || newClass.hasRelations) {
++        } else if (newClass.check || newClass.isSourcebook || newClass.hasRelations || COMPANY_OVERVIEW.test(entry.newPath)) {
+           const newUnit = unitRootOf(entry.newPath, depths);
+           if (newUnit) touchedUnits.add(newUnit);
+           affectedPaths.add(entry.newPath);
+@@ -470,6 +472,7 @@ export function runTemplateCheck(opts) {
+     skippedHistoricalCount: skippedHistorical.length,
+     objectCheck: { ran: false, exitCode: 0 },
+     loreCheck: { ran: false, exitCode: 0 },
++    castingCheck: { ran: false, exitCode: 0 },
+     langCheck: { ran: false, exitCode: 0 },
+     ok: true,
+   };
+@@ -520,7 +523,18 @@ export function runTemplateCheck(opts) {
+     if (res.status !== 0) summary.ok = false;
+   }
+ 
+-  // 3. Optional structural-only language check (never --gate-detection)
++  // 3. The seats shown in the overview of a Company agree with its front matter (khai-dramaturg casting.ts)
++  const overviews = allActiveMd.filter(rel => COMPANY_OVERVIEW.test(rel) && loreSeedUnits.has(unitRootOf(rel, depths)));
++  if (overviews.length > 0) {
++    const casting = join(toolsDir, 'khai-dramaturg', 'scripts', 'casting.ts');
++    const res = spawnSync(process.execPath, [...NODE_TS_ARGS, casting, '--repo', repo, '--', ...overviews], {
++      cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
++    });
++    summary.castingCheck = { ran: true, exitCode: res.status ?? 2, stdout: res.stdout, stderr: res.stderr };
++    if (res.status !== 0) summary.ok = false;
++  }
++
++  // 4. Optional structural-only language check (never --gate-detection)
+   if (opts.langCheck && pFiles.length > 0) {
+     const langBin = join(toolsDir, 'lang-check', 'lang-check.mjs');
+     const absFiles = pFiles.map(rel => join(repo, ...rel.split('/')));
+@@ -576,6 +590,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
+       for (const d of res.loreCheck.diagnostics) console.error(`${d.location ?? ''}: ${d.code}: ${d.message}`);
+       if (res.loreCheck.stderr) console.error(res.loreCheck.stderr);
+     }
++    if (res.castingCheck.ran && res.castingCheck.exitCode !== 0) {
++      console.error('--- casting.ts ---\n' + (res.castingCheck.stderr || res.castingCheck.stdout));
++    }
+     if (res.langCheck.ran && res.langCheck.exitCode !== 0) {
+       console.error('--- lang-check.mjs ---\n' + (res.langCheck.stderr || res.langCheck.stdout));
+     }
+diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
+index 77c2860..03bb0f3 100644
+--- a/delivery/check-templates.test.mjs
++++ b/delivery/check-templates.test.mjs
+@@ -573,10 +573,28 @@ The shelter of agreement.
+ The wish to be moved meets the wish not to be carried away.
+ `;
+ 
++const COMPANY_OVERVIEW = (position = 'company/critic.md') => `---
++language: en
++uses:
++  sections:
++    critic:
++      required:
++        - ${position}
++---
++
++# The Company
++
++## Critic
++
++- Position: [Critic](critic.md)
++- Persona: Vacant
++- Source revision: —
++`;
++
+ test('21. company/: Positions are checked, the overview and the chart pass', { skip: SKIP_REASON }, t => {
+   const r = makeRepo(t, {}, {
+     'company/critic.md': STANDING_POSITION(),
+-    'company/README.md': '# The Company\n\n[Critic](critic.md)\n',
++    'company/README.md': COMPANY_OVERVIEW(),
+     'company/company.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>\n',
+     'company/commissions/c1/brief.md': '# Brief\n',
+   });
+@@ -610,15 +628,24 @@ test('22. company/: everything else fails closed, the overview exception include
+   assert.equal(res.ok, false);
+ });
+ 
+-test('23. company/README.md may name its casting, and the lore check reads it', { skip: SKIP_REASON }, t => {
+-  const overview = target => `---\nlanguage: en\nuses:\n  sections:\n    critic:\n      required:\n        - ${target}\n---\n\n# The Company\n\n## Critic\n\nSomebody sits here.\n`;
+-  const run = target => {
+-    const r = makeRepo(t, { 'company/critic.md': STANDING_POSITION() }, { 'company/README.md': overview(target) });
++test('23. company/README.md names its casting, and what it shows has to agree', { skip: SKIP_REASON }, t => {
++  const run = overview => {
++    const r = makeRepo(t, { 'company/critic.md': STANDING_POSITION() }, { 'company/README.md': overview });
+     return runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+   };
+-  const good = run('company/critic.md');
++  const good = run(COMPANY_OVERVIEW());
+   assert.equal(good.ok, true, JSON.stringify(good, null, 2));
+   assert.deepEqual(good.pFiles, []);
+   assert.equal(good.loreCheck.ran, true);
+-  assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
++  assert.equal(good.castingCheck.ran, true);
++  assert.equal(run(COMPANY_OVERVIEW('company/nobody.md')).loreCheck.exitCode, 1, 'a casting that names a missing file is refused');
++  for (const [overview, why] of [
++    [COMPANY_OVERVIEW().replace('Vacant', '[Somebody](critic.md)'), 'a Persona that only the page names'],
++    [COMPANY_OVERVIEW().replace('- Persona: Vacant\n', ''), 'a seat with a line missing'],
++    ['# The Company\n\n[Critic](critic.md)\n', 'an overview without a casting'],
++  ]) {
++    const res = run(overview);
++    assert.equal(res.ok, false, why);
++    assert.equal(res.castingCheck.exitCode, 1, why);
++  }
+ });

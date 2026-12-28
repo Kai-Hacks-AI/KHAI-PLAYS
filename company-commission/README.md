@@ -4,7 +4,7 @@ The Owner's commission is on [#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 
 | File | State |
 |---|---|
-| `company/README.md` | draft |
+| `company/README.md` | draft, with the casting written by `casting.ts` (1380), all seats vacant |
 | `company/company.svg` | draft, drawn by `make-chart.py` |
 | `company/intendant.md`, `impresario.md`, `critic.md` | Scene Shop's second version [1255](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146071025), after the Owner's [review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8145567215), word for word, with `language: en` added. It waits for the Owner's reading |
 
@@ -18,9 +18,9 @@ Each row is a pull request of its own. The patches build on each other and start
 |---|---|---|---|
 | 1 | `1-checker.patch` and `check-templates.patch` together: both checkers accept `company` as one unit | `rigging/company-checker` | 717 of 717 delivery tests |
 | 2 | `2-registry.patch`: `units.json` alone, after row 1 has landed | `rigging/company-registry` | the same 717 with it in place |
-| 3 | `3-licence.patch`: `LICENSE.md` and the root `README.md` name `company/`. Applies today as well | `rigging/company-licence` | |
+| 3 | `3-licence.patch`: `LICENSE.md` and the root `README.md` name `company/` and reserve the KHAI brand, as the [Owner decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8149383617) (1384). Applies today, before or after rows 1 and 2 | `rigging/company-licence` | delivery route passes as Rigging |
 | 4 | `company-standing.json` to `delivery/commissions/` | `commission/company-standing` | |
-| 5 | the five files of `company/` | `workshop/company/standing/initial` into `rehearsal/company/standing` | object check, index and language check pass |
+| 5 | the five files of `company/` | `workshop/company/standing/initial` into `rehearsal/company/standing` | object check, index, casting and language check pass. Goes after the casting script |
 | 6 | Closing, then the Opening | | |
 
 `check-templates.patch` belongs to the template check, which #554 has brought to `repertoire` as report-only (`0101d02`). With it, the Positions are checked, `company/README.md` counts as the overview at this one path, and everything else in the folder fails closed. The overview may also name the current casting under `uses:` and `lenders:`, and the lore check then reads it (1336). 23 of 23 tests pass, before and after rename step 5.
@@ -53,6 +53,6 @@ A vacant seat names its Position only. Each seat needs a heading of its own, `##
 
 **What the seat check leaves alone:** a Play, which composes its cast in its own way, and a Repertoire that only offers Personas. One Persona may hold two seats. A casting needs no new type and no list of allowed files, because it is known by its shape: a file without `type` that names a Position in a section.
 
-**Where the casting is written, and how the table on the page stays true to it (1349):** [`casting/structure.md`](casting/structure.md), a design for the Owner.
+**The casting script, and its three pull requests (1380):** [`casting/structure.md`](casting/structure.md), as the Owner accepted it.
 
 **A Company in every Playhouse (1370):** [`playhouses.md`](playhouses.md), a design for the Owner, with `playhouse-company.patch`.

@@ -1,33 +1,40 @@
 diff --git a/LICENSE.md b/LICENSE.md
-index a4baa90..6383f60 100644
+index a4baa90..be514bc 100644
 --- a/LICENSE.md
 +++ b/LICENSE.md
-@@ -4,7 +4,7 @@ Copyright (c) 2026 Kai Hacks AI.
+@@ -6,6 +6,16 @@ Copyright (c) 2026 Kai Hacks AI.
  
- ## Solution
+ KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. All seven collections follow this policy. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it. Earlier grants remain in force.
  
--KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. All seven collections follow this policy. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it. Earlier grants remain in force.
-+KHAI-owned material in `company/` and in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. `company/` and all seven collections follow this policy. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it. Earlier grants remain in force.
- 
++## The Company
++
++KHAI-owned artistic content in `company/` is available under the same licence, [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights.
++
++**The KHAI brand is not part of that grant.** All rights are reserved in KHAI brand assets, including KHAI names, logos, trademarks and visual identity, wherever they appear in `company/`. No permission to use them is given or implied, apart from the attribution that the licence requires, and nothing here suggests that Kai Hacks AI endorses a person, a work or an adaptation.
++
++The chart `company/company.svg` holds both. Its drawing, its composition and its words are licensed content. The name KHAI PLAYS in it, and the KHAI visual identity in which it is drawn, are brand and stay reserved. The chart may be shared and adapted under the licence, but its KHAI appearance may not be used to present other work as KHAI's. The chart contains no KHAI logo.
++
++The `@kaihacksai/khai-cvi` package, from which the chart takes its colours and typefaces, keeps its own terms for each component, and so do the typefaces. This notice extends none of them. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it.
++
  Each published Solution package states its terms in its npm manifest and includes a package licence notice and the applicable licence texts. The package notice identifies which terms apply to its contents.
  
+ ## Delivery and KAAL observations
 diff --git a/README.md b/README.md
-index 1b4ec05..ac7b5ae 100644
+index 1b4ec05..133a4c9 100644
 --- a/README.md
 +++ b/README.md
 @@ -10,6 +10,7 @@ KHAI PLAYS brings together Plays and the shared theatrical packages used to make
  | `productions/` | Directors' realizations of Plays |
  | `performances/` | Captured Performances and their records |
  | `publications/` | Editions and their records |
-+| `company/` | The Company of KHAI PLAYS as a whole: its standing Positions, an overview and a chart |
++| `company/` | The standing Company of KHAI PLAYS: its Positions, an overview and a chart |
  | `playmaking/` | Shared theatrical packages. OPERA (`playmaking/opera/`, `@kaihacksai/khai-plays-opera`) is the core package for authoring, staging, and preserving Plays. |
  | [`delivery/`](delivery/README.md) | Delivery routes and the checks that govern how changes reach `main` |
  | [`kaal/`](kaal/README.md) | Observations from applying KAAL to KHAI PLAYS delivery |
-@@ -22,6 +23,6 @@ Copyright (c) 2026 Kai Hacks AI.
+@@ -24,4 +25,6 @@ This README and KHAI-owned material in `.github/`, `delivery/`, and `kaal/` are
  
- This README and KHAI-owned material in `.github/`, `delivery/`, and `kaal/` are available under the [MIT License](https://opensource.org/license/mit).
+ KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. All seven use the same policy. Third-party material retains its own terms, attribution, and notices, and no rights in it are implied. Each publishable Solution folder states its package terms in its npm manifest and includes its own licence notice and the applicable licence texts in the tarball.
  
--KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. All seven use the same policy. Third-party material retains its own terms, attribution, and notices, and no rights in it are implied. Each publishable Solution folder states its package terms in its npm manifest and includes its own licence notice and the applicable licence texts in the tarball.
-+KHAI-owned material in `company/` and in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. `company/` and all seven use the same policy. Third-party material retains its own terms, attribution, and notices, and no rights in it are implied. Each publishable Solution folder states its package terms in its npm manifest and includes its own licence notice and the applicable licence texts in the tarball.
- 
++KHAI-owned artistic content in `company/` is available under the same CC BY-NC-SA 4.0 licence, to the extent Kai Hacks AI holds the relevant rights. The KHAI brand is not part of that grant: all rights are reserved in KHAI names, logos, trademarks and visual identity.
++
  See the [full repository licence notice](LICENSE.md).

@@ -1,3 +1,18 @@
+---
+language: en
+uses:
+  sections:
+    intendant:
+      required:
+        - company/intendant.md
+    impresario:
+      required:
+        - company/impresario.md
+    critic:
+      required:
+        - company/critic.md
+---
+
 # The Company
 
 The Company makes KHAI PLAYS. Three Positions stand in it whatever Play is on, and each looks at the work from a place of its own.
@@ -9,6 +24,32 @@ The Company makes KHAI PLAYS. Three Positions stand in it whatever Play is on, a
 | **[Intendant](intendant.md)** | **Oversight.** Keeps the whole house in view, across its undertakings and seasons, and considers what its continuity makes possible |
 | **[Impresario](impresario.md)** | **Coordination.** Brings people, undertakings and time together, without speaking for those who undertake the work |
 | **[Critic](critic.md)** | **Independent challenge.** Encounters the work without a part in its making, questions what is there and what the encounter brings to it, and answers to no one else in the Company for that judgement |
+
+## The current casting
+
+A Position stands even when nobody is cast in it. The Company takes shape through the Personas cast in its three Positions. Each comes from a work of its own; its casting here does not change that work or give it another owner.
+
+The Owner has offered a possible later casting: one of the Grimm brothers as Intendant, the other as Impresario, and Andersen as Critic. The Personas have yet to be written, and the allocation of the brothers is still open. This is a possibility, not the current cast.
+
+When a Persona is cast here, the record names its file in the owning work and the full revision borrowed. A later casting changes this record, not the Persona or the standing. A Playhouse has its own casting, and a Play its own dramatic cast. None of these castings grants operational authority.
+
+### Intendant
+
+- Position: [Intendant](intendant.md)
+- Persona: Vacant
+- Source revision: —
+
+### Impresario
+
+- Position: [Impresario](impresario.md)
+- Persona: Vacant
+- Source revision: —
+
+### Critic
+
+- Position: [Critic](critic.md)
+- Persona: Vacant
+- Source revision: —
 
 ## The Owner
 

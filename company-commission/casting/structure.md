@@ -1,50 +1,44 @@
-# The Company's casting: where it is written, and how the table stays true
+# The Company's casting: written once, shown by a script
 
-A design for the Owner (1349), after the [acceptance of Scene Shop's wording](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8147986708). Nothing here is implemented.
+The Owner [said "Ok"](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8149102917) to the design (1349), and this is its implementation (1380). Nothing here is in `repertoire` yet, and every seat is vacant.
 
-## The proposal
+## How it works
 
-**A casting is written once, in the front matter of `company/README.md`. The table in the text shows it, and a check refuses a table that says anything else.**
+**The casting stands once, in the front matter of `company/README.md`.** It holds one Position and at most one Persona for each seat, and the full revision of each borrowed Persona.
 
-| | What it holds | Who changes it |
-|---|---|---|
-| **Front matter** | for each seat, one Position and at most one Persona, and for each lender the full revision | the Casting that the Owner approves |
-| **Table** | the same, in words a reader can use: names, links, revision, "Vacant" | nobody by hand: a command writes it from the front matter |
+**`casting.ts` writes what a reader sees.** Under each seat's heading it puts the Position, the Persona and the revision. Nobody types these lines.
 
-**Why the front matter leads and the table doesn't:** the index already reads and checks the front matter. It finds the file at the revision, says when it has changed since, and refuses two Personas in one seat. In KHAI PLAYS a link only navigates, so a table of links can't lend anything.
+```
+node casting.ts company/README.md            compares, exit 1 if the page says anything else
+node casting.ts --write company/README.md    writes the seats from the front matter
+```
 
-**Why the table stays at all:** someone who opens the page sees who is cast without reading front matter.
+**The table of standings above it stays as Scene Shop wrote it.** It says what each Position is for, and the script doesn't touch it.
 
-## The headings
+## Who does what
 
-Each seat needs a heading of its own, or the index refuses the file. Three empty headings below the table would say everything a third time.
-
-**So the overview's first table becomes three short sections.** "Intendant", "Impresario" and "Critic" are the headings, and under each stands the sentence it already has, word for word. The headings then carry something, and no new text is needed. This is the one change to a passage that Scene Shop wanted to leave as it is.
-
-`overview.patch` shows the whole page with all three seats vacant, and with the accepted wording.
-
-## What can go wrong, and what catches it
-
-| Case | Caught by |
+| | |
 |---|---|
-| The table names another Persona, another revision or a wrong vacancy, or is missing | the comparison of table and front matter, **new** |
-| Two Personas on one seat, two Positions, one Position on two seats | `dramaturg-seats.patch` (1338), held |
-| The revision doesn't exist, or the file wasn't there | the index, today |
-| The Persona has changed since | the index reports it, and the casting stays valid |
-| One brother needs an older revision than the other | `dramaturg-pin-per-file.patch` (1337), held. The table shows the revision that counts for each |
-| The checkers don't know `company/` | the patches of 1336, held |
+| **The Owner** | decides who is cast |
+| **The author of the page** | writes prose |
+| **The script** | writes the seats and refuses a page that disagrees |
+| **The index** | finds each file at its revision and refuses two Personas on one seat |
+
+## Three pull requests
+
+| | What | Files here | Goes after |
+|---|---|---|---|
+| 1 | **The Dramaturg:** seats, a revision for one file, `casting.ts` | `../dramaturg-after-step-5.patch`, `../dramaturg-seats.patch`, `../dramaturg-pin-per-file.patch`, `dramaturg-casting.patch`, in this order | rename step 5 |
+| 2 | **The template check** runs `casting.ts` for the overview of a Company | `check-templates-casting.patch` | the Opening of 1, the checkers of 1368 and `../../playhouse-rename/4-template-test.patch` |
+| 3 | **The Company's first Casting**, all seats vacant | `../company/` | 2, and the licence |
+
+Number 1 is a commission for the Skill with its own Rehearsal. Number 2 is Rigging. Number 3 is the Company's own Casting.
+
+**The check fails closed.** If the overview has no casting, or the script isn't there, the check refuses.
 
 ## What it leaves alone
 
-- **The Persona and the Position:** a new casting changes one file, and neither of them.
-- **Permissions:** nothing that reads a permission reads this file.
-- **The prospect:** the Grimm brothers and Andersen stand in a sentence of their own, not in the front matter and not in the table.
-- **Playhouses and Plays:** each composes its cast in its own way. A Playhouse can take over this form later.
-
-## If the Owner accepts it
-
-1. The comparison goes into the template check for `company/README.md`, with tests, together with the held patches.
-2. `overview.patch` goes into the Company's first Casting, with all seats vacant.
-3. A first real casting needs the three Personas on `repertoire` and a decision of its own.
-
-`casting-table.mjs` is the trial of the command and the comparison. Nothing calls it.
+- **The Persona and the Position.** A new casting changes the overview and neither of them.
+- **Permissions.** Nothing that reads a permission reads this file.
+- **The prospect.** The Grimm brothers and Andersen stand in a sentence of their own, not in the front matter.
+- **The Playhouses.** The script knows their form: a house's own Persona needs no revision and reads "of this house". Whether every Playhouse has a Company is the [design of 1370](../playhouses.md), which waits for the Owner.
