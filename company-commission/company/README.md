@@ -6,9 +6,9 @@ The Company makes KHAI PLAYS. Three Positions stand in it whatever Play is on, a
 
 | Position | Relation to the work |
 |---|---|
-| **[Intendant](intendant.md)** | **Oversight.** Keeps the whole house in view and asks whether the work is what the Owner set out to make |
-| **[Impresario](impresario.md)** | **Coordination.** Brings people, work and time together, and keeps things moving |
-| **[Critic](critic.md)** | **Independent challenge.** Says what is weak, false or borrowed, and answers to no one else in the Company for saying it |
+| **[Intendant](intendant.md)** | **Oversight.** Keeps the whole house in view, across its undertakings and seasons, and considers what its continuity makes possible |
+| **[Impresario](impresario.md)** | **Coordination.** Brings people, undertakings and time together, without speaking for those who undertake the work |
+| **[Critic](critic.md)** | **Independent challenge.** Encounters the work without a part in its making, questions what is there and what the encounter brings to it, and answers to no one else in the Company for that judgement |
 
 ## The Owner
 

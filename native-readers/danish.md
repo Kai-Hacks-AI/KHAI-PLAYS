@@ -1,6 +1,6 @@
 # Would you read some Danish for us?
 
-KHAI PLAYS makes small plays and the building blocks for them. The texts below are written in Danish by an AI, and none of us can say for certain whether they sound like Danish. You can.
+KHAI PLAYS makes small plays and the building blocks for them. The texts below are written in Danish by an AI. We would value your ear for the Danish: what feels natural to you, what does not, and what you would leave as it is.
 
 **Please read them as somebody who grew up with the language.** You need to know nothing about the project. Write your notes in Danish or English, whichever is easier.
 
@@ -16,7 +16,7 @@ KHAI PLAYS makes small plays and the building blocks for them. The texts below a
 
 Skip the lines between the two `---` at the top. The English headings and words such as *Play* and *Pattern* are fixed names and can stay.
 
-**After each text, one or two sentences:** did it sound as if a Dane had written it? Would you have gone on reading?
+**After each text, one or two sentences:** did the Danish sound natural in the voice and register of this particular text? Would you have gone on reading?
 
 **All five take about an hour with notes.** A alone takes ten minutes, and that helps too.
 
@@ -37,7 +37,8 @@ Please answer after your own notes, so that we don't steer you. "Fine" is a good
 | Text | Is this how one says it? |
 |---|---|
 | **A** | "Et lille ord kan jo få det, der står eller bliver sagt, til at veje lidt anderledes." |
-| **A** | Do *jo* and *vel* do what the text says they do? And is what it says about *stød* and about spelling before 1948 right, as far as you know? |
+| **A** | How do the examples of *jo* and *vel* sound to you in context? |
+| **A** | If you happen to know about *stød* or historical spelling, is there anything you would question in those passages? It is fine to leave this unanswered. |
 | **B** | "så er der blevet spurgt, og det skal man ikke lade som ingenting" |
 | **C** | "Bemærkningen ved siden af holder sig bedst, når den er kort." |
 | **C** | "ingen kan sige det for første gang en gang til" |
@@ -47,6 +48,6 @@ Please answer after your own notes, so that we don't steer you. "Fine" is a good
 
 ## What happens with your notes
 
-They go to the person who runs the project, who decides what changes. Your name is written down only if you want it to be. **Notes are published without your name if you agree, and otherwise stay with that person.**
+They go to the person who runs the project, who decides what changes. **Before you send your notes, please say whether we may share them with the project team or publish them in the project record, and whether you want to be named.** If you prefer a private reply, the person who invited you can arrange that with you.
 
 Thank you. This is something none of us can do.

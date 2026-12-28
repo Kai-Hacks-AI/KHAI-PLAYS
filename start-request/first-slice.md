@@ -1,7 +1,5 @@
 # For the Owner: may the first four Language sessions start?
 
-*A draft. It comes to you as a question when the check on Windows has passed.*
-
 **May two short scenes be played, four model sessions in all, and then read by a person?** You approved [the preparation](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8146308982) on 28 December. This is the start of the first half. The other four, for Tongues, come to you as a question of their own after the reading.
 
 | Your answer | What happens |
@@ -26,7 +24,7 @@ It is played twice. Everything is the same except one file for Jules: once Germa
 
 ## Who reads
 
-One person who reads German well, about fifteen minutes. **That can be you.** The page shows the two scenes as P and Q, in an order drawn by lot, and [asks](../promptbook-delivery/reader-page.txt) about tension, voice, agency and what you would go on watching, always with a quote. Which is which comes only after the answer. Whoever wants to say more can fill in [the review page](../artistic-profile/form.md) for each scene.
+One person who reads German well, about fifteen minutes. **That can be you.** The page shows the two scenes as P and Q, in an order drawn by lot, and [asks](../promptbook-delivery/reader-page.txt) about tension, voice, agency and what you would go on watching, always with a quote. Which is which comes only after the answer. [This sheet](../promptbook-delivery/reader-sheet.md) helps with it.
 
 **If there is no difference, that says nothing against the artistic value of the files.** It is one pair of scenes. A difference may be chance too.
 
@@ -43,7 +41,10 @@ One person who reads German well, about fifteen minutes. **That can be you.** Th
 
 - **Scene Shop has read both scenes** and [wants no change](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146580592).
 
-**Still open, without a model:** the Impresario runs `check` on Windows.
+- **The check on Windows [has passed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8146811202)** from the frozen files: 36 of 36 hashes, 8 of 8 sessions with the stand-in.
+- **The name of the model is right.** It is the one in the records of our earlier real sessions.
+
+**Nothing is open but your answer.**
 
 ## What a yes doesn't cover
 
@@ -59,7 +60,7 @@ Tongues, a repeat, a reading by a model, a change to the Pattern files, a Castin
 | `promptbook-delivery/run-slice.mjs` | `70ff63a5ec688ed39c83d7019298adaa3241c47106a59c9d399f52f6987e3129` |
 | `promptbook-delivery/start-slice.ps1` | `f273e0f98908969fccd47cba1927a7e390510a33d9538ca57097515733a4fed3` |
 
-Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-11`. Take the commit that the pull request or comment names.
+Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-11`. Take the frozen commit, `004c9f49d8b5327cf25c317f3f8e98b6b6abd4dc`.
 
 ```powershell
 $start = "$env:PUBLIC\khai-plays\start\start-slice.ps1"
@@ -69,6 +70,7 @@ git -c core.autocrlf=false clone --no-checkout https://github.com/Kai-Hacks-AI/K
 git -C "$room\source" config core.autocrlf false
 git -C "$room\source" checkout --detach <commit>
 npm install --prefix "$room\programs" @anthropic-ai/claude-code@2.1.358
+node "$room\programs\node_modules\@anthropic-ai\claude-code\install.cjs"   # places the real program if npm left only a placeholder
 pwsh -File $start -Step setup      # now it finds the program and compares its hash
 pwsh -File $start -Step check      # no model
 ```
@@ -79,6 +81,6 @@ pwsh -File $start -Step check      # no model
 pwsh -File $start -Step language -Yes <link to the Owner's comment>
 ```
 
-- Give the reader `results\for-the-reader-language.txt` and nothing else. Post the hash in `results\key-language.sha256` before the reading, and open `private\key-language.json` only after it.
+- Give the reader `results\for-the-reader-language.txt` and `reader-sheet.md`, and nothing else. Post the hash in `results\key-language.sha256` before the reading, and open `private\key-language.json` only after it.
 - If the screen says that files weren't opened, report it after the reading. It stands as it is.
 - Only `results` enters the record, and `private\key-language.json` after the reading. The login never does: the program looks for it in every file.

@@ -79,7 +79,7 @@ if (JSON.parse(before).spent !== true) {
   say('open', rehearsal, 'repertoire', `OPEN: the ${lens.title} lens (#${lens.brief})`, `**The ${lens.title} lens opens in \`repertoire\`.** Any Play may then use it, and the ${lens.title} Play is the first to wait for it.
 
 ${verdict}
-The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). ${/: Not established\./.test(verdict) ? 'The test ended at the check of its reader, before any scene was made, so it says nothing for or against the lens. It stays on record as it is.' : 'Every condition was played once.'}${decision ? `\n\n**Why the lens opens:** by the Owner's [artistic decision](${decision}), which stands apart from the test.` : ''}
+The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). ${/: Not established\./.test(verdict) ? 'The test ended at the check of its reader, before any scene was made. It therefore establishes no effect of the lens in a scene; the test record stands as it is.' : 'Every condition was played once.'}${decision ? `\n\n**Why the lens opens:** the Owner's [artistic decision](${decision}) makes this way of telling available to the repertoire. Its artistic use remains open to the work that follows; this is not a finding of the test.` : ''}
 
 **What lands,** ${files.length} files:
 - the five files of the lens,

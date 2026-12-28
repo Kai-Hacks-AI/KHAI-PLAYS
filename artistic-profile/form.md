@@ -24,10 +24,12 @@
 - **Composability:** does it stay itself beside what it is joined with?
 - **Portability:** does it still work on matter far from its sources?
 
-**Strength is how strongly it reached you.** 0 I looked for it and it isn't there · 1 faint · 2 some · 3 clear · 4 strong · 5 it got hold of me. **One quiet moment can be a 5.** A repeated form or a silence can be strong too. Don't look for signals and don't count them.
+**Strength is your reasoned judgement of how strongly this quality is present or works in your encounter with the work.** 0 I looked for it and it isn't there · 1 faint · 2 some · 3 clear · 4 strong · 5 it carries what I saw. **One quiet moment can be a 5.** A repeated form or a silence can be strong too. Don't look for signals and don't count them.
 
-**How sure you are is another matter.** Say *sure*, *leaning* or *guessing*, and what it rests on: one moment, several, another Performance, or notes by somebody else. A strong impression may be a guess, and a weak one may be certain.
+A written file may afford agency without showing it in action; portability needs genuinely different material. Where a question cannot be judged from this record, leave it unobserved.
 
-***Not observed*** means that I couldn't see it here. ***Not applicable*** means that the question doesn't fit. Neither is a 0.
+**How sure you are is another matter.** Say *sure*, *leaning* or *guessing*, and what it rests on: one moment, several, another Performance, or notes by somebody else. A strong impression may be a guess, and a weak one may be certain. State the scope of the inference: a direct reading, a comparison, or someone else's account. Confidence in an impression does not establish a cause, a general quality or an author's identity.
+
+***Not observed*** means that I did not examine it, or this material does not let me judge it. ***Not applicable*** means that the question doesn't fit. Neither is a 0.
 
 **Nothing is added up, averaged, ranked or compared with a minimum.** Two reviewers may differ, and both pages stand. The page is about the work as it reached you, and doesn't say what an author should have made. It is filled in after the work is handed in, and no author gets a number as a target. If something is artistically wrong, bring the passage and the question to the Owner. No program reads this page.
