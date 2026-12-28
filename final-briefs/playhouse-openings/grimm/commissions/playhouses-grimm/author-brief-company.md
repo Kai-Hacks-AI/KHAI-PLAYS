@@ -37,7 +37,7 @@ The Owner of KHAI PLAYS asks of every Playhouse that it be true to its own artis
 
 **Each has a force worth keeping, and something that has to change.** The force is named here in a few words. How it becomes a text is yours to find.
 
-**The Position.** Somebody has been given stories, has chosen among them and worked on them, and passes them on. They answer for both, for having received and for having changed, and when the listeners carry the story away they lose it.
+**The Position.** Somebody has been given stories, has chosen among them and worked on them, and passes them on. They answer for both, for having received and for having changed, and when the listeners carry the story away they lose it. How an evening in a room is made is somebody else's affair.
 
 *What changes:* That this teller stays outside other people's heads is **their own loss.** It must not sound like a rule for whoever else speaks in this house.
 
@@ -51,9 +51,11 @@ The Owner of KHAI PLAYS asks of every Playhouse that it be true to its own artis
 
 **You decide what becomes of the older sentences.** Keep one because it is right, rewrite it, or begin anew. Don't smooth the old text over. Whatever you hand in has one voice from its first line to its last.
 
-**You may leave a text out.** If one of the three says nothing that belongs to this house, or only repeats another, don't write it, and say why. Two texts that are needed are better than three.
+**You may leave a text out.** If one of the three says nothing that belongs to this house, or only repeats another, don't write it, and say why. Two texts that are needed are better than three. If a force would live better in another kind of object, such as a Piece or a Place, say so in your account and don't write it now.
 
 **Lay the three side by side before you finish.** What the Position may do, the Process doesn't grant again. How it sounds belongs to the Pitch alone. A work may borrow one of the three without the others, so none of them mentions another, and each has to work by itself.
+
+**A Position is named without an article:** *Erzähler* and not *Der Erzähler*. It is a standpoint, and whoever takes it is somebody else. In a sentence the article is natural. *Erzähler* is a working name. If you find a more exact one, use it.
 
 **Give the Process its own name,** the one that says what moves here. It needn't be the old one, and it needn't be about telling if you find a word that is more exact. Its file is named after it, in small letters without accents or spaces. The other two paths stand above.
 

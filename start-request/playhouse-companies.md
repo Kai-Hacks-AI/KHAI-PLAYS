@@ -54,7 +54,7 @@ The Danish way is the one that you [extended to these texts](https://github.com/
 
 | | Grimm | Andersen |
 |---|---|---|
-| The house is registered | done | approved, being merged |
+| The house is registered | done | done |
 | [The smaller commission](../final-briefs/playhouse-openings) is accepted and cast | open | open |
 | The Skills are renamed, [#550](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550) steps 4 and 5 | open | open |
 | The authorization is stamped, and `check -Draft` has passed with it on Windows | then | then |

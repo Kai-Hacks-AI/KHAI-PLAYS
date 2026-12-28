@@ -32,7 +32,7 @@ later:
 
 **The Andersen Playhouse opens small.** It shows the house itself, its Company, and the first objects that carry what the house is about. The Personas come later, in a commission of their own. The Owner decided this on [28 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159716132).
 
-**The Playhouse is the lens, and its Company embodies it.** In the Owner's words, *"each Playhouse must be true to its own artistic core concept"*, and coherence *"does not require uniform voices, matching inventories"*. So nothing here has to mirror another house.
+**The Playhouse is the lens, and its Company embodies it.** In the Owner's words, *"each Playhouse must be true to its own artistic core concept"*, and coherence *"does not require uniform voices, matching inventories"*. And [in one sentence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160773485): *"Symmetry is a tic."* The three objects asked for below are here because older texts of these kinds exist, and not because a house needs them. What the author leaves out isn't replaced.
 
 ## What is asked for
 
@@ -40,11 +40,13 @@ later:
 |---|---|---|
 | The Place, `playhouse.md` | one author, in a session of its own | always. Every other file names it as its owner |
 | The objects of the Company: a Position, a Process, a Pitch | one other author, all three in one session | **candidates.** Each is accepted or refused on its own, and the author may leave one out |
-| The overview of the Company, `company/README.md` | Scene Shop proposes the words, the Owner accepts them | always. A chair may stand vacant |
+| The overview of the Company, `company/README.md` | Scene Shop. [The Owner has accepted the words](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160667455) | always. A chair may stand vacant |
 | The Repertoire and the Sourcebook | put together by the operator, without a session | always |
 | The two doors, `README.md` and `AGENTS.md` | [prepared](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/fe1b1533ba3fd24510b2a967d77f9ad739620736/entrances/README.md), for people and for agents | always. The invitation goes in once there is a conversation to link to |
 
 All artistic texts are written in Danish, each in a voice of its own.
+
+**One chair stands in the first Opening,** as [the Owner decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160773485): *Fortæller*. The name has no article, and the author may choose another or leave the chair out.
 
 **If no candidate were accepted,** the house would open with its Place and an overview that names no chair. Then the Owner is asked first whether that is worth opening.
 

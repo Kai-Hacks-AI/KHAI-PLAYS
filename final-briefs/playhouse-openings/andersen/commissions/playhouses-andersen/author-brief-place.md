@@ -24,7 +24,7 @@ You have this brief and the Playwright Skill in a separate session. Do not look 
 
 **This Playhouse is an artistic identity, and everything in it is about Hans Christian Andersen.** It shows that identity through things that mean something, as a culture does, and not through rules or a description of a style. Your Place is one of these things.
 
-The house has the unrest of somebody who is a welcome guest in many rooms and has none that is his for good. That is an artistic condition and no reconstruction. Two facts can stand behind it. In December 1845 he was travelling and lived in a lodging, where letters reached him. And that same winter he read aloud in the houses of others.
+**The house has the unrest of a guest whose voice is at home in rooms that are never quite his own.** That is an artistic condition and no reconstruction. The Owner has accepted this sentence as a seed. Your Place needn't contain it or say it. Two facts can stand behind it. In December 1845 he was travelling and lived in a lodging, where letters reached him. And that same winter he read aloud in the houses of others.
 
 What that does to a place is yours to find. **If your Place could just as well belong to any traveller or any inn, look for what only this one has.** Being Andersen doesn't mean looking like a fairy tale: retell no tale and quote none.
 

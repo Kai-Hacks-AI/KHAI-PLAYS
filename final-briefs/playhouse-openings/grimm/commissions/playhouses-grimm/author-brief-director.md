@@ -6,7 +6,7 @@ commission: playhouses-grimm
 session: director
 deliverable: playhouses/grimm/company/director.md
 position_front_matter:
-  title: <the name of this standing in German>
+  title: <the name of this standing in German, without an article>
   type: position
   language: de
   owner: playhouses/grimm/playhouse.md

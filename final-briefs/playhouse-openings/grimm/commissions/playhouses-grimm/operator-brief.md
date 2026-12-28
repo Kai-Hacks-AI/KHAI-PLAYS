@@ -30,7 +30,7 @@ This text is for the operator and the readers. No author sees it.
 
 **The Position** stands directly in `company/`. The Process and the Pitch lie in `company/process/` and `company/pitch/`, because they are nobody's chair.
 
-**The overview,** `company/README.md`, names each Position that was accepted and says who sits there. Today that is nobody: *Unbesetzt*. Its few sentences are proposed by Scene Shop in German and accepted by the Owner. It contains no order of rank and no permission.
+**The overview,** `company/README.md`, names each Position that was accepted and says who sits there. Today that is nobody. Its words are in the record below: Scene Shop wrote them and [the Owner accepted them](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160667455). It contains no order of rank and no permission.
 
 **The Repertoire** starts from the record below. Leave out the line of a text that wasn't accepted.
 
@@ -48,6 +48,29 @@ This text is for the operator and the readers. No author sees it.
 - **Sections are carried over with what was read and what stays open,** said again in English and with nothing added. No text by others is copied. Sources are named and linked.
 - **One sentence points to the older material** by its full commit, and says that its test was *not established*. Nothing there is changed or removed.
 - **What the author invented is called invented.** A choice needs no witness.
+
+## The overview record
+
+`````markdown
+---
+title: "Die Gesellschaft"
+language: de
+---
+
+# Die Gesellschaft
+
+Hier hat eine Gesellschaft ihren Platz, die Worte und Geschichten von anderen empfängt und sie nicht unverändert aus der Hand gibt. Was zusammengetragen wird, kann lange bei ihr bleiben und doch nie ganz abgeschlossen sein. In dieser Gesellschaft nimmt das Schauspielhaus Grimm Gestalt an.
+
+- [<name of the Position>](teller.md): unbesetzt
+- [<name of the Director's standing>](director.md): unbesetzt
+
+Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? [Schreiben Sie dem Owner hier](LINK-TO-THE-CONVERSATION) – gern in Ihrer eigenen Sprache.
+`````
+
+- **The first paragraph is accepted** and stays word for word.
+- **The invitation is the one from the front page of the house.** Leave the line out until there is a conversation to link to.
+- **The heading is ours** and only a label.
+- Leave out the line of a Position that wasn't accepted. If the author gave it another name, that name stands here.
 
 ## The Repertoire record
 

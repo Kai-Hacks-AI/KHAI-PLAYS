@@ -29,7 +29,7 @@ This text is for the operator and the readers. No author sees it.
 
 **The Position** stands directly in `company/`. The Process and the Pitch lie in `company/process/` and `company/pitch/`, because they are nobody's chair.
 
-**The overview,** `company/README.md`, names each Position that was accepted and says who sits there. Today that is nobody: *Ubesat*. Its few sentences are proposed by Scene Shop in Danish and accepted by the Owner. It contains no order of rank and no permission.
+**The overview,** `company/README.md`, names each Position that was accepted and says who sits there. Today that is nobody. Its words are in the record below: Scene Shop wrote them and [the Owner accepted them](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160667455). It contains no order of rank and no permission.
 
 **The Repertoire** starts from the record below. Leave out the line of a text that wasn't accepted.
 
@@ -47,6 +47,28 @@ This text is for the operator and the readers. No author sees it.
 - **Sections are carried over with what was read and what stays open,** said again in English and with nothing added. No text by others is copied. Sources are named and linked.
 - **One sentence points to the older material** by its full commit, and says that its test was *not established*. Nothing there is changed or removed.
 - **What the author invented is called invented.** A choice needs no witness.
+
+## The overview record
+
+`````markdown
+---
+title: "Selskabet"
+language: da
+---
+
+# Selskabet
+
+Her er et selskab, hvor en stemme kan høre hjemme, uden at den, der taler, har fået sin egen plads. Det, der bliver sagt, kan nå helt hen til den, der ikke var ventet, og lyde anderledes dér. Sådan tager Andersens teater form i sit selskab.
+
+- [<name of the Position>](narrator.md): ubesat
+
+Hvad lægger du mærke til, og hvad savner du? [Skriv til ejeren her](LINK-TO-THE-CONVERSATION), på det sprog du helst vil bruge.
+`````
+
+- **The first paragraph is accepted** and stays word for word. Before the Closing, two models read the Danish and a seat checks every mark, as for the artistic texts.
+- **The invitation is the one from the front page of the house.** Leave the line out until there is a conversation to link to.
+- **The heading is ours** and only a label.
+- Leave out the line of a Position that wasn't accepted. If the author gave it another name, that name stands here.
 
 ## The Repertoire record
 
