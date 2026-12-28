@@ -90,6 +90,8 @@ The culture can be written before the two pages exist. Its [sources](../cultures
 4. **The new names** *at-home*, *Reach* and *Language*, as one revision of the Language Pattern once its test is decided. Changing them earlier would change the text under test.
 5. **The two pages for 1845,** as an addition to Tongues once its test is decided. One session each, with its own yes.
 
+**Two more places carry the old names,** as Tech Table [found](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8150419512): *mother-tongue* in two test files of the Playwright, `check-object.test.ts` and `check-persona.test.ts`, and the command `khai-lang-check` in the Company package under `playmaking/opera/company/`. The heading `### Language` inside a Persona's Projection, described in the Playwright's Persona reference, is a third thing: it says how somebody comes across and isn't the Pattern's page.
+
 **Frozen evidence keeps its names.** Whoever reads an old record finds *mother-tongue* and *lang-check*. One line in the Language Sourcebook says what they are called now.
 
 ## Open for the Owner

@@ -1,0 +1,69 @@
+diff --git a/delivery/README.md b/delivery/README.md
+index 45fb378..97ce904 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -32,7 +32,7 @@ The collection `playhouses/` was formerly called `houses/`. Older records and pr
+ 
+ `company/` holds the standing Positions of the Company, its overview with the current casting, and its chart. The whole folder is one unit, once the registry names it. `company` stays reserved as well.
+ 
+-Every Playhouse has a Company of its own at `playhouses/<playhouse>/company/`, in the unit of that Playhouse. A Closing and an Opening are refused while `playhouse.md` stands without `company/README.md`. The Playhouse chooses the Positions and the casting, and a seat may stand vacant.
++Every Playhouse has a Company of its own at `playhouses/<playhouse>/company/`, in the unit of that Playhouse. A Closing and an Opening are refused while `playhouse.md` stands without `company/README.md`. Its core standings are `director.md`, `dramaturg.md`, `impresario.md`, `intendant.md` and `playwright.md` in that folder, and both checks require them. The Playhouse may add Positions, it chooses the casting, and a seat may stand vacant.
+ 
+ A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+ 
+diff --git a/delivery/check.mjs b/delivery/check.mjs
+index f8b2e00..62f9100 100644
+--- a/delivery/check.mjs
++++ b/delivery/check.mjs
+@@ -1248,7 +1248,8 @@ function checkPureSync({ baseFiles, mergeFiles }, record, basis, incoming) {
+   }
+ }
+ 
+-// Every Playhouse has a Company of its own. Which Positions stand in it, and who is cast, the Playhouse decides.
++// Every Playhouse has a Company of its own with these standings. Further Positions, and who is cast, the Playhouse decides.
++const CORE_STANDINGS = ['director', 'dramaturg', 'impresario', 'intendant', 'playwright'];
+ function requireCompany(unit, files) {
+   if (!unit?.startsWith('playhouses/') || !files.has(`${unit}/playhouse.md`)) return;
+   const overview = `${unit}/company/README.md`;
+@@ -1256,6 +1257,11 @@ function requireCompany(unit, files) {
+     reject(`The Playhouse ${unit}/ has no Company.`,
+       `Cast ${overview} with its Positions into the Rehearsal before the Closing. Their seats may stand vacant.`);
+   }
++  const missing = CORE_STANDINGS.filter(name => !isRegularFile(files.get(`${unit}/company/${name}.md`)));
++  if (missing.length) {
++    reject(`The Company of ${unit}/ lacks core standings: ${missing.join(', ')}.`,
++      `Cast each one as ${unit}/company/<standing>.md before the Closing. Its seat may stand vacant.`);
++  }
+ }
+ 
+ function checkNewRoute(route, paths) {
+diff --git a/delivery/commissions.test.mjs b/delivery/commissions.test.mjs
+index 5adb245..b892a16 100644
+--- a/delivery/commissions.test.mjs
++++ b/delivery/commissions.test.mjs
+@@ -1166,18 +1166,23 @@ test('a Playhouse closes and opens only with a Company of its own', t => {
+   f.ref('main', base);
+   const files = (extra, mark) => ({ [b]: 'original', [c1]: json({ ...record, ...mark }), ...extra });
+   const place = { [`${house}/playhouse.md`]: 'place' };
+-  const company = { [`${house}/company/README.md`]: 'overview' };
++  const standings = Object.fromEntries(['director', 'dramaturg', 'impresario', 'intendant', 'playwright']
++    .map(name => [`${house}/company/${name}.md`, 'position']));
++  const { [`${house}/company/intendant.md`]: _, ...four } = standings;
++  const company = { [`${house}/company/README.md`]: 'overview', ...standings };
+   for (const [id, work, passes] of [
+     ['without a Company', place, false],
+     ['with Positions and no overview', { ...place, [`${house}/company/host.md`]: 'position' }, false],
+     ['with the Company of the root', { ...place, [`${house}/README.md`]: 'company/README.md' }, false],
+     ['with a linked overview', { ...place, [`${house}/company/README.md`]: { mode: '120000', text: '../README.md' } }, false],
++    ['with four of the five standings', { ...place, [`${house}/company/README.md`]: 'overview', ...four }, false],
+     ['with its Company', { ...place, ...company }, true],
++    ['with one standing more', { ...place, ...company, [`${house}/company/host.md`]: 'position' }, true],
+     ['before its Place is written', { [`${house}/commissions/c1/commission.md`]: 'brief' }, true],
+   ]) {
+     const cast = f.verdict(`Casting ${id}`, 'Casting', { base, files: files(work) });
+     const closing = f.verdict(`Closing ${id}`, passes && 'Closing Casting', { base: cast.merge, from: close, files: files(work, { spent: true }) });
+     const opening = f.verdict(`Opening ${id}`, passes && 'Opening', { base, head: closing.head, from: r1, to: 'main' });
+-    if (!passes) for (const { stderr } of [closing, opening]) assert.match(stderr, /has no Company/);
++    if (!passes) for (const { stderr } of [closing, opening]) assert.match(stderr, /has no Company|lacks core standings: intendant\./);
+   }
+ });

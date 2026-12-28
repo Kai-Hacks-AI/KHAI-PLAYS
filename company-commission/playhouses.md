@@ -1,6 +1,13 @@
 # A Company in every Playhouse (1370)
 
-A design for the Owner. Nothing here is adopted. The Owner decided on 28 December: *"Its root based. There might be companies inside at lower levels. Each is a decision. Playhouse will have mandatory ones."* ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8148575983))
+**Approved by the Owner on 28 December** ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150203125)). It follows two sentences of the Owner:
+
+- *"Its root based. There might be companies inside at lower levels. Each is a decision. Playhouse will have mandatory ones."* ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8148575983))
+- *"A Playhouse should have a Director, an Intendant, an Impresario. Maybe more."* Dramaturg and Playwright were [added](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150218708), so there are **five core standings**. A Stage Manager is possible. A Critic and a Patron don't belong here for now ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150271436)).
+
+**Each Playhouse has its own Personas, and the root Company casts from them** ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150353093)). A Playhouse casts from its own folder without naming a revision. The root names the Playhouse as lender and pins the revision, as in 1380.
+
+**One thing is still open:** does the check ask for a Company, or for these five by name? `playhouse-company.patch` asks for a Company. `playhouse-standings.patch` goes on top of it and asks for the five as well. We recommend the first alone, with the five in the acceptance of each commission.
 
 ## Where it lives
 
@@ -19,7 +26,7 @@ It looks like the Company at the root and belongs to the unit of its Playhouse. 
 
 | Required | Left to the Playhouse |
 |---|---|
-| `company/README.md` stands beside `playhouse.md` | which Positions there are, how many, and what they are called |
+| `company/README.md` stands beside `playhouse.md` | which Positions there are beside the five core standings, and the voice of every one |
 | each Position follows the template | who is cast. A vacant seat is complete |
 | a seat has one Position and at most one Persona (1338) | whether one Persona holds two seats |
 
@@ -47,4 +54,4 @@ It looks like the Company at the root and belongs to the unit of its Playhouse. 
 
 ## What it costs
 
-For each Playhouse: a choice of standings, one brief, and one writing session for its Position files. Scene Shop has [three sketches](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8147845879) to choose from, two for Grimm and one for Andersen. The overview needs no session. Neither Princess Play waits for this, because neither uses a Playhouse. The Meeting does.
+For each Playhouse: one brief and one writing session for its Position files, each with a yes of its own. Scene Shop designs the five standings (1379). The overview needs no session. Neither Princess Play waits for this, because neither uses a Playhouse. The Meeting does.

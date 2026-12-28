@@ -41,7 +41,7 @@ Number 1 is a commission for the Skill with its own Rehearsal. Number 2 is Riggi
 - **The Persona and the Position.** A new casting changes the overview and neither of them.
 - **Permissions.** Nothing that reads a permission reads this file.
 - **The prospect.** The Grimm brothers and Andersen stand in a sentence of their own, not in the front matter.
-- **The Playhouses.** The script knows their form: a house's own Persona needs no revision and reads "of this house". Whether every Playhouse has a Company is the [design of 1370](../playhouses.md), which waits for the Owner.
+- **The Playhouses.** The script knows their form: a house's own Persona needs no revision and reads "of this house". Every Playhouse has a Company of its own ([1370](../playhouses.md), approved). Each house has its own Personas, and the root casts from them, so every Persona on this page comes from a named Playhouse at a pinned revision.
 
 ## The chart
 

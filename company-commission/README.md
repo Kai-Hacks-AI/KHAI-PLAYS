@@ -55,4 +55,4 @@ A vacant seat names its Position only. Each seat needs a heading of its own, `##
 
 **The casting script, and its three pull requests (1380):** [`casting/structure.md`](casting/structure.md), as the Owner accepted it.
 
-**A Company in every Playhouse (1370):** [`playhouses.md`](playhouses.md), a design for the Owner, with `playhouse-company.patch`.
+**A Company in every Playhouse (1370):** [`playhouses.md`](playhouses.md), approved by the Owner, with `playhouse-company.patch`. It goes in between rename steps 5 and 6. `playhouse-standings.patch` is an optional addition that asks for the five core standings by name.

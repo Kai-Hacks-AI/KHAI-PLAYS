@@ -34,9 +34,11 @@ Today it says UNKNOWN where it can't tell, which reads like a fault. ESCALATE sa
 
 **The declared tongue leads.** For a historical or regional tongue the script never says that the text is wrong. Tech Table found that even good Danish of the 1840s [falls to Norwegian](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8149415753) once Norwegian is among the choices.
 
+**Any tag beyond the plain `en`, `de` or `da` goes up without being measured,** unless somebody has calibrated the script for it. Tech Table [tried South Jutish](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8150419512): today's script takes `da-synnejyl` for Danish, measures it and rejects good text. The same rule covers `de-1901` and every private tag such as `da-x-1845`.
+
 **A tongue is known when it has a page in Tongues.** The script accepts the tag `da-x-1845` because `patterns/tongues/position/da-x-1845.md` exists. The Coach reads what it needs in the Sourcebook of Tongues: how people wrote, which witnesses show it, what is easily got wrong, and who can judge it. The Skill itself keeps no list of tongues, so there is one place for each.
 
-**A reviewed exception is a sentence.** Somebody writes "The line on the shop sign is Low German and stays". The script finds the place and records it. Today that takes byte positions and a hash.
+**A reviewed exception is a sentence.** Somebody writes "The line on the shop sign is Low German and stays". The script finds the place and records it. The sentence has to quote the words. If they occur never or more than once, the check fails. Today that takes byte positions and a hash.
 
 ## Who sits on it
 
