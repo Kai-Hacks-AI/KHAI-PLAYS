@@ -20,7 +20,7 @@ Classify from general to specific. Each category must be a specialisation of its
 
 ## Owner
 
-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
+Let the relation of custody, claim, belonging or control in the Place be perceptible in its own voice; file ownership and provenance belong in the front matter and records.
 
 ## Shown
 
@@ -28,7 +28,7 @@ Show what someone senses on arrival. Give the spatial relations that matter to a
 
 ## Holds
 
-Name what belongs here and what the Place normally accommodates. Link Pieces whose default Place is here.
+Name what belongs here and what the Place normally accommodates. Link a Piece only where the words naturally lead there.
 
 ## Offers
 
