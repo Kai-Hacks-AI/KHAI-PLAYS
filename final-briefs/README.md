@@ -22,6 +22,8 @@ The folders `play-briefs/` and `house-briefs/` hold older texts and are replaced
 
 The Critic's third part ([findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444), Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102)) is worked in (1188): an accent belongs to how a Persona can be played, a Place chooses its own literary form, and its welcome or resistance shows in what it offers and withholds. The operator of the Grimm Playhouse reads the two brothers' voices together. The ban on a width for thinking stays until the Owner decides.
 
+**The three Personas can travel (1356).** Scene Shop's four changes ([1323](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8147650614)), which the Owner [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8148162451), are in the three authors' briefs, and both acceptances agree with them. No file of the Playhouses is written yet, and no session is authorized.
+
 ## State of 27 December 2026
 
 The two Houses and *The Meeting* carry the reviewed lines of Scene Shop's items 975, 976 and 996, with Preview Panel's corrections from 997, 1013 and 1014. Nothing here is approved or cast. The earlier texts are at `9ba2375`. *The Meeting* is the same as #519 at `9482b79`, with the Owner's decision on the loan (#505). The two Princess Plays in this folder are unchanged; their current texts are in #513 and #514.

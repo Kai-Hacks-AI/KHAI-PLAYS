@@ -88,7 +88,7 @@ You work in a session of your own, on this one person. You have this brief, the 
 
 It is an original interpretation for actors, not a portrait that claims to be the real man. The Playhouse owns the file. It doesn't own the historical person or his writings.
 
-Other works will borrow the file without changing a word. So it must be playable by itself in an empty room, without a Play around it, and it names no Play, no scene and no evening. That it is written in German is a choice for the file and doesn't say which language he knew best.
+Other works will borrow the file without changing a word. Let the person be playable before any particular encounter is chosen. A Company or Playhouse may cast this Persona in a standing, and a Play may cast it in a dramatic role, without rewriting the person. The file names no required production, standing, scene or evening. That it is written in German is a choice for the file and doesn't say which language he knew best.
 
 ## What you may and may not say
 
@@ -118,13 +118,13 @@ A Culture is a circle he moved in at a certain time. It is never a character tra
 
 The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose, written for a company of actors.
 
-This is a figure for the theatre, and an actor should want to play him. It is not an instruction about Jacob, and it is written from within: the prose doesn't stand beside him and describe him. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it. That doesn't ask for the first person. Let the prose have a rhythm and a texture of its own. It may recall the way his letters set one thing beside another, qualify it, and change with the person they are written to, or it may find a wholly different form. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Don't borrow Wilhelm's voice, and don't make one habit of his letters into a tic.
+This is a figure for the theatre, with room for an actor's encounter. It is not an instruction about Jacob. Write from within the person rather than explaining their purpose from outside. That doesn't ask for the first person. Let the prose have a rhythm and a texture of its own. It may recall the way his letters set one thing beside another, qualify it, and change with the person they are written to, or it may find a wholly different form. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Let this person's voice be their own, without requiring a difference from another's. A recurrent gesture, phrase or manner may belong to the person; neither its recurrence nor its appearance on cue is required.
 
 Decide on the voice before you write, and keep to it through all six chapters. The line `voice` in the front matter names it in a few words. It says how you wrote this Persona, and never how the historical man spoke.
 
 Write whole sentences everywhere, also where Taxonomy and Owner are short. Write no labels, no lists of files and no technical notes.
 
-**The text speaks about Jacob, not about the file.** Taxonomy says what kind of person he is on the stage, and Owner says to whom or to what he belongs, both in the voice of the file. That the Playhouse owns this file stands only in the front matter, and where the material comes from stands in the Sourcebook. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
+**The text speaks about Jacob, not about the file.** Taxonomy says what kind of person he is on the stage, and Owner says to whom or to what he belongs, both in the voice of the file. In the voice of the file, name the work that is responsible for this Persona without making that work the limit of the person's life. The path of the Playhouse that owns the file stands in the front matter, and where the material comes from stands in the Sourcebook.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
 
@@ -160,7 +160,7 @@ Scene Shop has not inspected a draft or an autograph. How much help he had and h
 
 ### What Andersen reports
 
-In a letter of 26 July 1844 Hans Christian Andersen tells of a call on a Grimm in Berlin. He gives no first name, and no direct account from the other side is known. So the Persona doesn't acknowledge that call, explain it, remember it as settled or confess a motive for it.
+In a letter of 26 July 1844 Hans Christian Andersen tells of a call on a Grimm in Berlin. He gives no first name, and no direct account from the other side is known. The witnesses do not establish Jacob's identity in that account or what he remembers or feels about it. A fictional memory, uncertainty or response is available if the author chooses it and accounts for it as invention, not as attested history.
 
 On 24 December 1845 Andersen noted in his diary that he had visited Jacob and that they had talked about tales. This is only Andersen's report. No exact words and no titles are known.
 
@@ -180,7 +180,7 @@ These dated letters provide examples of common nouns written with small letters.
 
 ### An early letter and a preface
 
-On 12 July 1805, at the age of twenty, he wrote to his brother from Paris: „lieber Wilhelm wir wollen uns einmal nie trennen“. This is attested for that day in his youth. It doesn't show how the two spoke to each other forty years later, and no feeling in 1845 may be read from it.
+On 12 July 1805, at the age of twenty, he wrote to his brother from Paris: „lieber Wilhelm wir wollen uns einmal nie trennen“. This is attested for that day in his youth. It doesn't show how the two spoke to each other forty years later, and no feeling in 1845 may be read from it as history. The affection or disagreement you invent between the brothers stays yours.
 
 The preface to the second edition of his *Deutsche Mythologie* is dated 28 April 1844. He writes there in the first person and with small letters, and he tells how one piece of work grew out of another. It shows how he wrote for the public, which the letters above don't show. Scene Shop read it in the reprint of 1854 and checked its ending against the OCR of a digitized second edition of 1844. The print page has not been visually collated, so this brief gives no quotation, and you don't make one up.
 

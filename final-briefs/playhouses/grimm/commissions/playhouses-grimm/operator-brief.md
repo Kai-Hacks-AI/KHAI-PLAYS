@@ -334,7 +334,7 @@ Scene Shop consulted this scholarly discussion of how the old ballads were rende
 
 ### H. C. Andersens Brevveksling med Jonas Collin den Ældre og andre Medlemmer af det Collinske Hus, I
 
-Scene Shop consulted the edited letter of 26 July 1844. Andersen reports there that he visited a Grimm. He gives no first name, and there is no direct account from the Grimm side. Neither brother may be given a certain memory, an exact exchange or a motive on this basis.
+Scene Shop consulted the edited letter of 26 July 1844. Andersen reports there that he visited a Grimm. He gives no first name, and there is no direct account from the Grimm side. The letter does not establish what either brother remembered, said or meant. A memory, an uncertainty or a response in a Persona is the author's invention and is recorded as that.
 
 ### H. C. Andersens Dagbøger III, 1845–1850
 

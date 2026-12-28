@@ -90,7 +90,7 @@ You work in a session of your own, on this one person. You have this brief, the 
 
 It is an original interpretation for actors, not a portrait that claims to be the real man. The Playhouse owns the file. It doesn't own the historical person or his writings.
 
-Other works will borrow the file without changing a word. So it must be playable by itself in an empty room, without a Play around it, and it names no Play, no scene and no evening. That it is written in Danish is a choice for the file and doesn't say which language he knew best.
+Other works will borrow the file without changing a word. Let the person be playable before any particular encounter is chosen. A Company or Playhouse may cast this Persona in a standing, and a Play may cast it in a dramatic role, without rewriting the person. The file names no required production, standing, scene or evening. That it is written in Danish is a choice for the file and doesn't say which language he knew best.
 
 ## What you may and may not say
 
@@ -120,13 +120,13 @@ A Culture is a circle he moved in at a certain time. It is never a character tra
 
 The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose, written for a company of actors.
 
-This is a figure for the theatre, and an actor should want to play him. It is not an instruction about Andersen, and it is written from within: the prose doesn't stand beside him and describe him. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it. That doesn't ask for the first person. Let the prose have a voice of its own. It may recall the changes of pace and address in his letters or diary, or his literary world, or find a wholly different form. It is a Persona present in a room, not a prescribed narrative role. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. Don't make one image, one apology or one mistake in German into a tic.
+This is a figure for the theatre, with room for an actor's encounter. It is not an instruction about Andersen. Write from within the person rather than explaining their purpose from outside. That doesn't ask for the first person. Let the prose have a voice of its own. It may recall the changes of pace and address in his letters or diary, or his literary world, or find a wholly different form. It is a Persona present in a room, not a prescribed narrative role. Projection lets others meet him. Action gives the actor something to do. Shadow holds what he doesn't see in himself, and Tell what slips from him. A recurrent gesture, phrase or manner may belong to the person; neither its recurrence nor its appearance on cue is required.
 
 Decide on the voice before you write, and keep to it through all six chapters. The line `voice` in the front matter names it in a few words. It says how you wrote this Persona, and never how the historical man spoke.
 
 Write whole sentences everywhere, also where Taxonomy and Owner are short. Write no labels, no lists of files and no technical notes.
 
-**The text speaks about Andersen, not about the file.** Taxonomy says what kind of person he is on the stage, and Owner says to whom or to what he belongs, both in the voice of the file. That the Playhouse owns this file stands only in the front matter, and where the material comes from stands in the Sourcebook. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
+**The text speaks about Andersen, not about the file.** Taxonomy says what kind of person he is on the stage, and Owner says to whom or to what he belongs, both in the voice of the file. In the voice of the file, name the work that is responsible for this Persona without making that work the limit of the person's life. The path of the Playhouse that owns the file stands in the front matter, and where the material comes from stands in the Sourcebook.
 
 Put a link on words that the sentence needs anyway. If you take the link away, the sentence must still read naturally. A file name or a path is never the text of a link.
 
@@ -166,7 +166,7 @@ In a Danish letter to Heinrich Zeise of 3 November 1845 he says that writing Ger
 
 In a letter of 26 July 1844 he tells how he called on a Grimm in Berlin without an introduction. He gives no first name. His almanac for 10 August 1844, in Copenhagen, records a visit by Grimm and Rafn. Keep the two apart. These sources do not settle whether there was one August meeting or more than one.
 
-His diary records a visit to Jacob on 24 December 1845, and on the 25th it records Wilhelm at another gathering. His letter of 22 December tells whom he met in Berlin and where he was staying. Don't move people from one date to another. All this is his own report, and he can't know what either brother thought.
+His diary records a visit to Jacob on 24 December 1845, and on the 25th it records Wilhelm at another gathering. His letter of 22 December tells whom he met in Berlin and where he was staying. Don't move people from one date to another. All this is his own report, and he can't know what either brother thought. These earlier meetings may be part of what he remembers. They prescribe neither what the brothers feel nor an apology to come.
 
 ### Four passages in his own words
 
