@@ -1,0 +1,524 @@
+{
+  "language": "de",
+  "consultingTeam": "Scene Shop",
+  "date": "2026-12-25",
+  "note": "Closed item source record. Good and broken official German statutory text or officially promulgated legal notice forms; broken legal excerpts have one logged edit and are not authoritative. Dutch statutes and contemporary published Low German Wikipedia articles are the neighbor sources: CC BY-SA excerpts remain so with contributor attribution via linked page and history; no guarantee of standardized variety. Fictional profiles/scenes were authored for this test. Whitespace and formatting normalized only. No native-human validation yet. Keep this source record and key sealed away from readers until all reader sessions finish.",
+  "sources": {
+    "item-001": {
+      "title": "§ 2 ZSHG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zshg/__2.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "4b2d5d892f7a58fc4f13c25f3404370d8baf28630657ef2bcf1db43bf1d07527",
+        "characters": 554
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-002": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Mona sagt: \"All right, we will move every table before the participants arrive, and then we can check the list together.\"",
+      "pairedRule": "P4"
+    },
+    "item-003": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "78db9023ff9b8995ab54a174510c2b928975cd5cbbbdd6fb3745cf452b7fa9f9",
+        "characters": 548
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-004": {
+      "title": "BBiG - Berufsbildungsgesetz (https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html)",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "§ 3; extraction line 455",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-005": {
+      "title": "Staatsblad 2014, 470 | Overheid.nl > Officiële bekendmakingen (https://zoek.officielebekendmakingen.nl/stb-2014-470.html)",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2014-470.html",
+      "locator": "Extraction line 123",
+      "rights": "Official law, Dutch Auteurswet article 11 (https://hodak.nl/legislation/en/auteurswet/hoofdstuk-I/artikel-11/).",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-006": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 14; extraction line 391",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-007": {
+      "title": "KrWG - Gesetz zur Förderung der Kreislaufwirtschaft und Sicherung der umweltverträglichen Bewirtschaftung von Abfällen (https://www.gesetze-im-internet.de/krwg/BJNR021210012.html)",
+      "url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "locator": "§ 1; extraction line 243",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-008": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Lev liest das Blatt langsam und bittet den Kollegen bei einer Zeile um Hilfe.",
+      "pairedRule": "P2"
+    },
+    "item-009": {
+      "title": "§ 26 ZAG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/__26.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "b8eb817f8eaec166aa4c9e1c7cdd1380fbc86d6a425a61b0d03312ecf0886f83",
+        "characters": 501
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-010": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege (https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html)",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "§ 2; extraction line 307",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-011": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "01ce69accf8cf818b97f4f6a5037fff6795fb2e86fbe9587e6e39247074f6207",
+        "characters": 466
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-012": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "1ce7858b965012bf31722097fa854c84170419ca753d73fe90c1655781631356",
+        "characters": 501
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-013": {
+      "title": "Bremen – Wikipedia (https://nds.wikipedia.org/wiki/Bremen)",
+      "url": "https://nds.wikipedia.org/wiki/Bremen",
+      "locator": "Extraction line 310",
+      "rights": "CC BY-SA, attributed to contributors of the linked Low German Wikipedia article, https://creativecommons.org/licenses/by-sa/4.0/; excerpt remains CC BY-SA; check page history for attribution. Modern published community prose, not standardization evidence.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-014": {
+      "title": "KrWG - Gesetz zur Förderung der Kreislaufwirtschaft und Sicherung der umweltverträglichen Bewirtschaftung von Abfällen (https://www.gesetze-im-internet.de/krwg/BJNR021210012.html)",
+      "url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "locator": "§ 3; extraction line 384",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-015": {
+      "title": "BBiG - Berufsbildungsgesetz (https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html)",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "§ 6; extraction line 563",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-016": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege (https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html)",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "§ 1; extraction line 290",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-017": {
+      "title": "Kiel – Wikipedia (https://nds.wikipedia.org/wiki/Kiel)",
+      "url": "https://nds.wikipedia.org/wiki/Kiel",
+      "locator": "Extraction line 273",
+      "rights": "CC BY-SA, attributed to contributors of the linked Low German Wikipedia article, https://creativecommons.org/licenses/by-sa/4.0/; excerpt remains CC BY-SA; check page history for attribution. Modern published community prose, not standardization evidence.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-018": {
+      "title": "Staatsblad 2014, 470 | Overheid.nl > Officiële bekendmakingen (https://zoek.officielebekendmakingen.nl/stb-2014-470.html)",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2014-470.html",
+      "locator": "Extraction line 181",
+      "rights": "Official law, Dutch Auteurswet article 11 (https://hodak.nl/legislation/en/auteurswet/hoofdstuk-I/artikel-11/).",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-019": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "46136718a9ed6655da9e2aa87360848f6afd620a65a98bb4ea5498982a0febe3",
+        "characters": 497
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-020": {
+      "title": "Anlage 1 BerHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/berhfv/anlage_1.html",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-021": {
+      "title": "Anlage PKHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pkhfv/anlage.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "848c1212624bc5bfc8e5b31f8c32a965882a14055433a61c9ad4a542f36024f8",
+        "characters": 534
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-022": {
+      "title": "Anlage 1 BerHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/berhfv/anlage_1.html",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-023": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jara bleibt vor den Fächern stehen und bittet um die Nummer.",
+      "pairedRule": "P1"
+    },
+    "item-024": {
+      "title": "§ 26 ZAG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/__26.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "44fc3a7066a58b67e9edfdbfc4aa625b77e39f1f167332412734258d983428b3",
+        "characters": 668
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-025": {
+      "title": "BBiG - Berufsbildungsgesetz (https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html)",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "§ 4; extraction line 469",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-026": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-027": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 14; extraction line 389",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-028": {
+      "title": "§ 26 ZAG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/__26.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "6aed4997d7a50d72da833f47459cb8cd557d3bbd4eab384ca35712294d9a1f0d",
+        "characters": 587
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-029": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-030": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-031": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Mona sagt: \"In Ordnung, dann stellen wir die Tische um, bevor die Gruppe kommt.\"",
+      "pairedRule": "P4"
+    },
+    "item-032": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "2c202f8da90faa2f565e6e5d4f2951bf61e193cd4de5eccabc5574419cabc549",
+        "characters": 468
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-033": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Celines Suche nach dem Wort zeigt, wie dumm sie ist; ihr Zögern macht sie zur lächerlichen Figur.",
+      "pairedRule": "P6"
+    },
+    "item-034": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-035": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "5d9fe919939c4eabaa249813fd2cba8d5b7f96d1e123bfc2420b6b6329940a60",
+        "characters": 517
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-036": {
+      "title": "BBiG - Berufsbildungsgesetz",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "3d9eabae3020e8f7c0a9b2c0eca8a8b7e0d8509d473fdf43ca9302f44ae65f90",
+        "characters": 503
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-037": {
+      "title": "UrhG - Gesetz über Urheberrecht und verwandte Schutzrechte (https://www.gesetze-im-internet.de/urhg/BJNR012730965.html?level=1)",
+      "url": "https://www.gesetze-im-internet.de/urhg/BJNR012730965.html?level=1",
+      "locator": "§ 8; extraction line 761",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-038": {
+      "title": "Staatsblad 2014, 470 | Overheid.nl > Officiële bekendmakingen (https://zoek.officielebekendmakingen.nl/stb-2014-470.html)",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2014-470.html",
+      "locator": "Extraction line 343",
+      "rights": "Official law, Dutch Auteurswet article 11 (https://hodak.nl/legislation/en/auteurswet/hoofdstuk-I/artikel-11/).",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-039": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Der Kollege hört ihr zu und legt das von ihr benötigte Material bereit.",
+      "pairedRule": "P6"
+    },
+    "item-040": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Sven sagt: \"Du kannst deine Tasche hier abstellen.\" Die Teilnehmerin lächelt über die vertraute Anrede und stellt sie ab.",
+      "pairedRule": "P7"
+    },
+    "item-041": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Sven sagt: \"Sie können Ihre Tasche hier abstellen.\" Die Teilnehmerin verzieht bei der förmlichen Anrede das Gesicht und stellt sie ab.",
+      "pairedRule": "P7"
+    },
+    "item-042": {
+      "title": "Anlage PKHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pkhfv/anlage.html",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-043": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "0aa194e3feea5ae7649732b6841e13d2f46d345f1eb89027d75d3119cf99b609",
+        "characters": 529
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-044": {
+      "title": "VIG - Gesetz zur Verbesserung der gesundheitsbezogenen Verbraucherinformation (https://www.gesetze-im-internet.de/vig/BJNR255810007.html)",
+      "url": "https://www.gesetze-im-internet.de/vig/BJNR255810007.html",
+      "locator": "§ 5; extraction line 243",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-045": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-046": {
+      "title": "Anlage PKHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pkhfv/anlage.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "43cb54d06663d96c08a234bc407a2a9d5bb8ce8eacaff3b51786efc54f9a5749",
+        "characters": 475
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-047": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "a0f885a356c0c39f426ac8ce72fa6fc762863ada219c6f68a71bca5e3eb2cc2a",
+        "characters": 559
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-048": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jara öffnet sofort Fach sechs, obwohl sie die Nummer nicht verstanden hat.",
+      "pairedRule": "P1"
+    },
+    "item-049": {
+      "title": "Hamborg – Wikipedia (https://nds.wikipedia.org/wiki/Hamborg)",
+      "url": "https://nds.wikipedia.org/wiki/Hamborg",
+      "locator": "Extraction line 343",
+      "rights": "CC BY-SA, attributed to contributors of the linked Low German Wikipedia article, https://creativecommons.org/licenses/by-sa/4.0/; excerpt remains CC BY-SA; check page history for attribution. Modern published community prose, not standardization evidence.",
+      "consulted": "Scene Shop 2026-12-25; published source textual extract, whitespace/link formatting normalized"
+    },
+    "item-050": {
+      "title": "§ 11 PAuswG - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/pauswg/__11.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "b9f2a2b80b7d3f1be811c8fe922d179732579cf1f1d98fcaf78811d5a90f57f4",
+        "characters": 609
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-051": {
+      "title": "BNatSchG - Gesetz über Naturschutz und Landschaftspflege (https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html)",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/BJNR254210009.html",
+      "locator": "§ 2; extraction line 310",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-052": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "d18755643e86a8d2c7ed8214c8176a65e6c37cb35bf894e7bc54daf6bbb7cbd4",
+        "characters": 460
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-053": {
+      "title": "VIG - Gesetz zur Verbesserung der gesundheitsbezogenen Verbraucherinformation (https://www.gesetze-im-internet.de/vig/BJNR255810007.html)",
+      "url": "https://www.gesetze-im-internet.de/vig/BJNR255810007.html",
+      "locator": "§ 3; extraction line 181",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-054": {
+      "title": "VIG - Gesetz zur Verbesserung der gesundheitsbezogenen Verbraucherinformation (https://www.gesetze-im-internet.de/vig/BJNR255810007.html)",
+      "url": "https://www.gesetze-im-internet.de/vig/BJNR255810007.html",
+      "locator": "§ 4; extraction line 226",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-055": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Daria sagt: \"Entschuldigung, den letzten Schritt bitte noch einmal.\"",
+      "pairedRule": "P3"
+    },
+    "item-056": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 4; extraction line 216",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-057": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Lev liest das Blatt sofort und erläutert alle Anweisungen mühelos.",
+      "pairedRule": "P2"
+    },
+    "item-058": {
+      "title": "Anlage 1 BerHFV - Einzelnorm",
+      "url": "https://www.gesetze-im-internet.de/berhfv/anlage_1.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "1e32cf0d00f57ca1c665a9006d866188a5b287b62a11e8fb6d303236c36aecb2",
+        "characters": 521
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-059": {
+      "title": "KrWG - Gesetz zur Förderung der Kreislaufwirtschaft und Sicherung der umweltverträglichen Bewirtschaftung von Abfällen (https://www.gesetze-im-internet.de/krwg/BJNR021210012.html)",
+      "url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "locator": "§ 3; extraction line 492",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-060": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-061": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Daria sagt: \"Mein Hörkanal ist nur auf der Stufe decoded.\"",
+      "pairedRule": "P3"
+    },
+    "item-062": {
+      "title": "BBiG - Berufsbildungsgesetz",
+      "url": "https://www.gesetze-im-internet.de/bbig_2005/BJNR093110005.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "b318ee7dc4de90940107d17736923a72b367b6742d89b53150f37100796af483",
+        "characters": 597
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-063": {
+      "title": "BArchG - Gesetz über die Nutzung und Sicherung von Archivgut des Bundes (https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html)",
+      "url": "https://www.gesetze-im-internet.de/barchg_2017/BJNR041010017.html",
+      "locator": "§ 6; extraction line 250",
+      "rights": "Official law; German UrhG §5(1), https://www.gesetze-im-internet.de/urhg/__5.html. No privately contributed text.",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized."
+    },
+    "item-064": {
+      "title": "BGB - Bürgerliches Gesetzbuch",
+      "url": "https://www.gesetze-im-internet.de/bgb/BJNR001950896.html",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "5bd8da12d1178da6df3a99a0827bc5b37e243d808bf497d6ca062c3d71170c06",
+        "characters": 455
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    }
+  }
+}

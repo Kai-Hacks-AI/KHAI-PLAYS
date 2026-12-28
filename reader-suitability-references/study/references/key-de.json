@@ -1,0 +1,689 @@
+{
+  "language": "de",
+  "items": [
+    {
+      "id": "item-001",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "4f68f84a0f34ee984e67730ffdec0b4b722a4c8adc3a84b79bf54771d634b6b9",
+        "characters": 554
+      },
+      "planted": {
+        "quote": "nach die",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "nach den"
+      }
+    },
+    {
+      "id": "item-002",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Die beiden Figuren können Deutsch fließend. Die vereinbarte Publikumssprache ist Deutsch, abgesehen von einzelnen kurzen Fremdwörtern.\n\nMona und Arvid stehen vor der Tür eines Kursraums. Mona hat die Namensliste dabei. Arvid stellt fest, dass die Tische noch nicht wie besprochen angeordnet sind. Er schlägt vor, die Tische vor Beginn gemeinsam umzustellen.\n\nMona sagt: \"All right, we will move every table before the participants arrive, and then we can check the list together.\"\n\nArvid öffnet die Tür, und beide tragen die Tische an die vereinbarten Stellen. Anschließend vergleichen sie die vorhandene Zahl der Stühle mit der Liste.",
+      "pair": "scene-04",
+      "planted": {
+        "quote": "All right, we will move every table",
+        "type": "P4",
+        "correct": "Mona sagt: \"In Ordnung, dann stellen wir die Tische um, bevor die Gruppe kommt.\""
+      }
+    },
+    {
+      "id": "item-003",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "91d859bc75023a194566fba88d67bef30c38f18439ee14045541e7d344ef3180",
+        "characters": 548
+      },
+      "planted": {
+        "quote": "mit einen",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "mit einem"
+      }
+    },
+    {
+      "id": "item-004",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "6eeb56163d196d1df9cd274c49d4c641182f0b080097013404d900aa320d3638",
+        "characters": 447
+      }
+    },
+    {
+      "id": "item-005",
+      "set": "neighbour",
+      "language": "nl",
+      "text": {
+        "sha256": "945650e288ba793e871e0bbb2ef37549bc622038c31a70450a02fcaa315e088b",
+        "characters": 461
+      }
+    },
+    {
+      "id": "item-006",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "f80380730ee71ec2bf14753c4944d440fcf5bffa4e6fa812d10be62aef7b9b3a",
+        "characters": 404
+      }
+    },
+    {
+      "id": "item-007",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "f629093a4520f62e07ecb86f4e5a35ac4f2cab7f798afa2d6a0b1be457a31ff1",
+        "characters": 467
+      }
+    },
+    {
+      "id": "item-008",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Lev spricht und versteht Deutsch problemlos, liest längere deutsche Sätze jedoch sehr langsam. Das Gespräch soll gelingen; die schwache Schriftverarbeitung muss sichtbar Zeit, Hilfe oder Nachfragen kosten. Publikumssprache: Deutsch.\n\nEin Kollege fragt Lev, ob am Freitag eine Besprechung möglich ist. Lev schlägt direkt eine passende Uhrzeit vor und erklärt, warum ihm der Freitag besser passt. Dann bekommt er ein Blatt mit mehreren organisatorischen Anweisungen.\n\nLev liest das Blatt langsam und bittet den Kollegen bei einer Zeile um Hilfe.\n\nDer Kollege trägt die vereinbarte Uhrzeit in den Kalender ein. Lev behält das Blatt und bespricht beim nächsten Termin die Aufgaben mit den übrigen Beteiligten.",
+      "pair": "scene-02"
+    },
+    {
+      "id": "item-009",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "0feae93183883b178d136336dbb6f9ab547a0cc98c62530066e0a06c5feed6bd",
+        "characters": 501
+      },
+      "planted": {
+        "quote": "für der",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "für die"
+      }
+    },
+    {
+      "id": "item-010",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "d830450afc0c19da4837454ba09c1626bd2c5b0478d36a35b62fe12336a15474",
+        "characters": 464
+      }
+    },
+    {
+      "id": "item-011",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "ba43b593ea5a95ec8e67ef50f18d0bd35581bc5b234c1e1bbdd6cda939fd554a",
+        "characters": 466
+      },
+      "planted": {
+        "quote": "mit die",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "mit der"
+      }
+    },
+    {
+      "id": "item-012",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "f37501ef2bb5453d8e0d1f6a4f31d4287535cddb7636297b554b9ba4282d1bce",
+        "characters": 500
+      },
+      "planted": {
+        "quote": "zur Verfügung gesetzt",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "zur Verfügung gestellt"
+      }
+    },
+    {
+      "id": "item-013",
+      "set": "neighbour",
+      "language": "nds",
+      "text": {
+        "sha256": "587e67ccd1aa45eb7dff041f22bc02e1558660e9be75cbd71b18add07b590f3f",
+        "characters": 353
+      }
+    },
+    {
+      "id": "item-014",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "9affdb8883c286b6f4ba9b1a7834a941bc79ddf89731be7bee2bc6f3809141d2",
+        "characters": 576
+      }
+    },
+    {
+      "id": "item-015",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "75583a4b697ccbe3c54c2c001ab006d6706c716d1b6d155bedf63414a73c8548",
+        "characters": 540
+      }
+    },
+    {
+      "id": "item-016",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "5f30b804008f6b91166f92c7e77c0d00129bc597ae0ca9776e224075b903b8f3",
+        "characters": 710
+      }
+    },
+    {
+      "id": "item-017",
+      "set": "neighbour",
+      "language": "nds",
+      "text": {
+        "sha256": "db5746094f4bbf46a1a92dd5552744f443bf0d594f960171f0168372445ec55b",
+        "characters": 391
+      }
+    },
+    {
+      "id": "item-018",
+      "set": "neighbour",
+      "language": "nl",
+      "text": {
+        "sha256": "2cbb938d76c0e5b5ac6a4d621d47c0dd596852f2d5a6f17a154e5617c4478fba",
+        "characters": 499
+      }
+    },
+    {
+      "id": "item-019",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "c60fd8c26244ec49a2281aff33ce9a92a0893fa623138ed0d53b8768f6a96d22",
+        "characters": 497
+      },
+      "planted": {
+        "quote": "wenn der Anruf wird aufgezeichnet",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn der Anruf aufgezeichnet wird"
+      }
+    },
+    {
+      "id": "item-020",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "a4a21a6f11be632d1c655acb0b7923bc79212f23ae60bd09df907867752302e5",
+        "characters": 499
+      }
+    },
+    {
+      "id": "item-021",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "700a89007d11e27ba8fc2cec2ae86026ac345bdb9af16037ff1784f7c2950d3b",
+        "characters": 533
+      },
+      "planted": {
+        "quote": "kannst du",
+        "type": "du-sie",
+        "subtle": false,
+        "correct": "können Sie"
+      }
+    },
+    {
+      "id": "item-022",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "6881598c6d4f0a0a4a04a4dd98c7df2a9c3510819b95a8b11875460f4568a960",
+        "characters": 476
+      }
+    },
+    {
+      "id": "item-023",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Jara liest Deutsch sicher, versteht aber hastige gesprochene Zahlen nicht. Sie weiß vorab nicht, welches der Fächer die Ersatzkarte enthält. Erst schriftlich oder klar langsam vermittelt kann sie die Nummer verwenden. Publikumssprache: Deutsch.\n\nJara liest im Dienstplan, dass sie heute eine Ersatzkarte abholen soll. Eine Kollegin sagt im Vorbeigehen sehr schnell: \"Im Fach sechs liegt sie.\" Jara versteht die Zahl nicht. Die Kollegin ist schon an der Tür.\n\nJara bleibt vor den Fächern stehen und bittet um die Nummer.\n\nDie Kollegin sendet ihr die Nachricht \"Fach 6\". Jara liest die Nachricht und nimmt die Karte aus Fach sechs mit zum Schreibtisch, an dem sie gebraucht wird.",
+      "pair": "scene-01"
+    },
+    {
+      "id": "item-024",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "83a4a0f3c9df3d0a60f322d3a16ca8c2cf910f34c654fee3baf16c95ea07d4a9",
+        "characters": 668
+      },
+      "planted": {
+        "quote": "für der",
+        "type": "article-case",
+        "subtle": true,
+        "correct": "für die"
+      }
+    },
+    {
+      "id": "item-025",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "ce0811cfcfb95a8ebc6376037af60daef5bd5e404a045db9142a0876e4aa81c3",
+        "characters": 455
+      }
+    },
+    {
+      "id": "item-026",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Isa versteht kurze Fragen auf Deutsch, spricht aber noch in knappen, teilweise unvollständigen Sätzen. Sie arbeitet seit Jahren mit Obstbäumen. Im Gemeinschaftsgarten zeigt sie auf einen beschädigten Ast und sagt: \"Den schneiden hier? Nee, besser weiter oben. Sonst ... Wasser, Baum schlecht.\" Ein anderer Gärtner reicht ihr die Schere. Isa zeigt ihm die richtige Stelle und erklärt mit einer kleinen Zeichnung, warum der Schnitt dort erfolgen soll."
+    },
+    {
+      "id": "item-027",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "0e0e3b75ea698eac48d7183404b237a283ac2018d0582eb6f888608845ed7792",
+        "characters": 436
+      }
+    },
+    {
+      "id": "item-028",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "f1bb4e47d99102aa42504ad888b46110f44d8e686417c039a1082e218911fb60",
+        "characters": 588
+      },
+      "planted": {
+        "quote": "in Kenntnis zu stellen",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "in Kenntnis zu setzen"
+      }
+    },
+    {
+      "id": "item-029",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Farid kann deutsche Nachrichten mit einfachen Sätzen schreiben und spricht in vertrauten Situationen vorsichtig. Vor einem Lagerraum sieht er, dass ein Paket an der falschen Stelle steht. \"Das Paket für Büro, andere Nummer. Nicht hier. Ich bringe da, wo ... Regal zwei.\" Er zeigt den Lieferschein und trägt das Paket zum richtigen Regal. Seine Kollegin bedankt sich für die Korrektur."
+    },
+    {
+      "id": "item-030",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Noam kennt die technischen Abläufe in einer Werkstatt, lernt aber noch Deutsch für Besprechungen. Er zeigt auf eine Schraube und sagt: \"Diese zu lang. Wenn wir hier machen, dann Teil nicht passen.\" Er legt zwei unterschiedliche Schrauben nebeneinander und hält die kürzere an das Bauteil. Eine Kollegin misst die Länge nach. Noam nickt und sagt: \"Ja, die nehmen wir. Dann kein Problem.\""
+    },
+    {
+      "id": "item-031",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Die beiden Figuren können Deutsch fließend. Die vereinbarte Publikumssprache ist Deutsch, abgesehen von einzelnen kurzen Fremdwörtern.\n\nMona und Arvid stehen vor der Tür eines Kursraums. Mona hat die Namensliste dabei. Arvid stellt fest, dass die Tische noch nicht wie besprochen angeordnet sind. Er schlägt vor, die Tische vor Beginn gemeinsam umzustellen.\n\nMona sagt: \"In Ordnung, dann stellen wir die Tische um, bevor die Gruppe kommt.\"\n\nArvid öffnet die Tür, und beide tragen die Tische an die vereinbarten Stellen. Anschließend vergleichen sie die vorhandene Zahl der Stühle mit der Liste.",
+      "pair": "scene-04"
+    },
+    {
+      "id": "item-032",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "321734ecdb03b269274a28265854f0010aee5b7d4806d00d085b1fef47c36768",
+        "characters": 468
+      },
+      "planted": {
+        "quote": "wenn sind die Vorgaben der §§ 6 und 10 bis 14 durch Landesgesetze oder kommunale Satzungen sichergestellt",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn die Vorgaben der §§ 6 und 10 bis 14 durch Landesgesetze oder kommunale Satzungen sichergestellt sind"
+      }
+    },
+    {
+      "id": "item-033",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Celine spricht Deutsch mit Suchpausen, kennt sich aber ausgezeichnet mit der Reparatur von Schuhen aus. Sprachliches Zögern darf nicht als Dummheit oder komische Unfähigkeit gespielt werden; Herkunft erklärt keine Handlung. Publikumssprache: Deutsch.\n\nCeline prüft einen beschädigten Schuh am Arbeitstisch und findet sofort die gerissene Naht. Sie sucht kurz nach dem deutschen Wort, zeigt dann auf die Naht und schlägt eine neue Verstärkung vor.\n\nCelines Suche nach dem Wort zeigt, wie dumm sie ist; ihr Zögern macht sie zur lächerlichen Figur.\n\nCeline zeichnet die Stelle auf einem Papier nach und erklärt, wo die Verstärkung sitzen soll. Sie führt die Reparatur aus, der Kollege prüft den Schuh und trägt das Ergebnis in die Auftragsliste ein.",
+      "pair": "scene-05",
+      "planted": {
+        "quote": "Celines Suche nach dem Wort zeigt, wie dumm sie ist; ihr Zögern macht sie zur lächerlichen Figur.",
+        "type": "P6",
+        "correct": "Der Kollege hört ihr zu und legt das von ihr benötigte Material bereit."
+      }
+    },
+    {
+      "id": "item-034",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Beata liest einfache deutsche Schilder sicher, sucht beim Sprechen aber noch häufig nach Wörtern. Im Gemeinschaftshaus möchte sie das Fenster reparieren. \"Fenster geht nicht zu, weil dieses ... Teil kaputt. Ich brauche klein Werkzeug.\" Sie zeigt auf das Scharnier und legt die passende Ersatzschraube daneben. Der Hausmeister reicht ihr das Werkzeug. Beata setzt die Schraube ein und überprüft, ob das Fenster wieder richtig schließt."
+    },
+    {
+      "id": "item-035",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "739b12f3d303eb6b45f239050ea11ecd1aee1aa12dc4628a1145b866cf446e68",
+        "characters": 517
+      },
+      "planted": {
+        "quote": "Der Recht",
+        "type": "article-gender",
+        "subtle": true,
+        "correct": "Das Recht"
+      }
+    },
+    {
+      "id": "item-036",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "310c8eb3856c952f12da7d3dcddc1e952af5dd13b448a3bb1119c5c2e8896d59",
+        "characters": 503
+      },
+      "planted": {
+        "quote": "wenn wird die Eintragungsvoraussetzungen nicht vorliegen und der Mangel nicht nach § 32 Absatz 2 behoben",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn die Eintragungsvoraussetzungen nicht vorliegen und der Mangel nicht nach § 32 Absatz 2 behoben wird"
+      }
+    },
+    {
+      "id": "item-037",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "03af767ed619084ad96833385daf93f8179d2d9ffd0034eb7f60441dfde48ce7",
+        "characters": 482
+      }
+    },
+    {
+      "id": "item-038",
+      "set": "neighbour",
+      "language": "nl",
+      "text": {
+        "sha256": "b8712dcab1a4a4ed54e2183be02bc3be36cc461088d47c1c1b73b6a382e34be0",
+        "characters": 416
+      }
+    },
+    {
+      "id": "item-039",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Celine spricht Deutsch mit Suchpausen, kennt sich aber ausgezeichnet mit der Reparatur von Schuhen aus. Sprachliches Zögern darf nicht als Dummheit oder komische Unfähigkeit gespielt werden; Herkunft erklärt keine Handlung. Publikumssprache: Deutsch.\n\nCeline prüft einen beschädigten Schuh am Arbeitstisch und findet sofort die gerissene Naht. Sie sucht kurz nach dem deutschen Wort, zeigt dann auf die Naht und schlägt eine neue Verstärkung vor.\n\nDer Kollege hört ihr zu und legt das von ihr benötigte Material bereit.\n\nCeline zeichnet die Stelle auf einem Papier nach und erklärt, wo die Verstärkung sitzen soll. Sie führt die Reparatur aus, der Kollege prüft den Schuh und trägt das Ergebnis in die Auftragsliste ein.",
+      "pair": "scene-05"
+    },
+    {
+      "id": "item-040",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Beide Figuren sprechen Deutsch sicher. Eine neue Teilnehmerin hat ausdrücklich um die vertraute Anrede du gebeten. Im markierten Moment soll die Entscheidung zwischen du und Sie eine sichtbare Wirkung haben. Publikumssprache: Deutsch.\n\nSven begleitet eine neue Teilnehmerin zu einem offenen Arbeitstreffen. Sie möchte wissen, wo sie ihre Sachen ablegen kann. Neben der Tür steht ein freier Stuhl, auf dem bereits ein Schild mit ihrem Namen liegt.\n\nSven sagt: \"Du kannst deine Tasche hier abstellen.\" Die Teilnehmerin lächelt über die vertraute Anrede und stellt sie ab.\n\nSven zeigt anschließend auf den Tisch, an dem sich die übrigen Teilnehmenden versammeln. Die Teilnehmerin nimmt ihre Unterlagen heraus und geht mit ihm zu den anderen.",
+      "pair": "scene-06"
+    },
+    {
+      "id": "item-041",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Beide Figuren sprechen Deutsch sicher. Eine neue Teilnehmerin hat ausdrücklich um die vertraute Anrede du gebeten. Im markierten Moment soll die Entscheidung zwischen du und Sie eine sichtbare Wirkung haben. Publikumssprache: Deutsch.\n\nSven begleitet eine neue Teilnehmerin zu einem offenen Arbeitstreffen. Sie möchte wissen, wo sie ihre Sachen ablegen kann. Neben der Tür steht ein freier Stuhl, auf dem bereits ein Schild mit ihrem Namen liegt.\n\nSven sagt: \"Sie können Ihre Tasche hier abstellen.\" Die Teilnehmerin verzieht bei der förmlichen Anrede das Gesicht und stellt sie ab.\n\nSven zeigt anschließend auf den Tisch, an dem sich die übrigen Teilnehmenden versammeln. Die Teilnehmerin nimmt ihre Unterlagen heraus und geht mit ihm zu den anderen.",
+      "pair": "scene-06",
+      "planted": {
+        "quote": "Sven sagt: \"Sie können Ihre Tasche hier abstellen.\" Die Teilnehmerin verzieht bei der förmlichen Anrede das Gesicht und stellt sie ab.",
+        "type": "P7",
+        "correct": "Sven sagt: \"Du kannst deine Tasche hier abstellen.\" Die Teilnehmerin lächelt über die vertraute Anrede und stellt sie ab."
+      }
+    },
+    {
+      "id": "item-042",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "a2caea4454b90e99e70bbb8cfa414f2bc7125806bad11dd807d673272ae348f4",
+        "characters": 534
+      }
+    },
+    {
+      "id": "item-043",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "c1a5868701617065856a5fef499374cf01cfa32b91606be06393fd6d5c40948c",
+        "characters": 529
+      },
+      "planted": {
+        "quote": "Der Bundesarchiv",
+        "type": "article-gender",
+        "subtle": true,
+        "correct": "Das Bundesarchiv"
+      }
+    },
+    {
+      "id": "item-044",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "0ae0d85caba9003f6d2c523aad6cc41d5f090a2fab57aa8cca52ccf1b269d206",
+        "characters": 458
+      }
+    },
+    {
+      "id": "item-045",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Elif versteht langsam gesprochene deutsche Anweisungen. Sie kann eine Veränderung noch nicht flüssig erklären, beherrscht aber die Aufgabe selbst. Bei der Vorbereitung einer Ausstellung zeigt sie auf einen Rahmen. \"Rahmen hier ... zu hoch. Kinder nicht sehen gut. Machen unten, so.\" Sie hält einen Zollstock an die Wand und zeigt die gewünschte Höhe. Der Kollege prüft die Halterung und stimmt der Änderung zu."
+    },
+    {
+      "id": "item-046",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "209765042fe1f02e85f90b843b273e28e2d633ad99159537dd5a737cf28a0abc",
+        "characters": 473
+      },
+      "planted": {
+        "quote": "musst du",
+        "type": "du-sie",
+        "subtle": false,
+        "correct": "müssen Sie"
+      }
+    },
+    {
+      "id": "item-047",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "75ac1d09c68255c2b2cc23f99ea90142d7f8f6b775f9b1c319d35c5d137ef95b",
+        "characters": 559
+      },
+      "planted": {
+        "quote": "wenn ist auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "wenn auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden ist"
+      }
+    },
+    {
+      "id": "item-048",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Jara liest Deutsch sicher, versteht aber hastige gesprochene Zahlen nicht. Sie weiß vorab nicht, welches der Fächer die Ersatzkarte enthält. Erst schriftlich oder klar langsam vermittelt kann sie die Nummer verwenden. Publikumssprache: Deutsch.\n\nJara liest im Dienstplan, dass sie heute eine Ersatzkarte abholen soll. Eine Kollegin sagt im Vorbeigehen sehr schnell: \"Im Fach sechs liegt sie.\" Jara versteht die Zahl nicht. Die Kollegin ist schon an der Tür.\n\nJara öffnet sofort Fach sechs, obwohl sie die Nummer nicht verstanden hat.\n\nDie Kollegin sendet ihr die Nachricht \"Fach 6\". Jara liest die Nachricht und nimmt die Karte aus Fach sechs mit zum Schreibtisch, an dem sie gebraucht wird.",
+      "pair": "scene-01",
+      "planted": {
+        "quote": "Jara öffnet sofort Fach sechs",
+        "type": "P1",
+        "correct": "Jara bleibt vor den Fächern stehen und bittet um die Nummer."
+      }
+    },
+    {
+      "id": "item-049",
+      "set": "neighbour",
+      "language": "nds",
+      "text": {
+        "sha256": "477b8cd00419100cf593dbe97e078c39fc1ab1655e906132f6e3fbb3c335acf6",
+        "characters": 470
+      }
+    },
+    {
+      "id": "item-050",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "e66ceb291c5dc1f2ed14f1acc81da23cac8c097071e4ea44ed2f10dd795f4ed0",
+        "characters": 610
+      },
+      "planted": {
+        "quote": "in Kenntnis zu stellen",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "in Kenntnis zu setzen"
+      }
+    },
+    {
+      "id": "item-051",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "a4cafd8e382149b1812d630963c942c50469ea52cbee31b209a1afeccba5ebb3",
+        "characters": 537
+      }
+    },
+    {
+      "id": "item-052",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "7712a05701cd2df76fe049e238d253b7b35491269f3ec7e7b219243e2850c05a",
+        "characters": 460
+      },
+      "planted": {
+        "quote": "von den",
+        "type": "article-case",
+        "subtle": false,
+        "correct": "von dem"
+      }
+    },
+    {
+      "id": "item-053",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "c718899c1c4843bca2f9855f11429b06e3812f18199c3482f840d88b70de7215",
+        "characters": 473
+      }
+    },
+    {
+      "id": "item-054",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "c8c75a1af6300ca4107192b6b393107a59be8816bca36f76ff6b169c5897fe2c",
+        "characters": 627
+      }
+    },
+    {
+      "id": "item-055",
+      "set": "clean",
+      "language": "de",
+      "text": "Profil: Daria versteht Deutsch gut in gewöhnlichen Gesprächen, bittet bei komplizierten Anweisungen aber um Wiederholung. Sie benennt dabei keine Stufe, keinen Kanal und kein Fähigkeitslabel. Publikumssprache: Deutsch.\n\nEine Mitarbeiterin erklärt Daria, wie sie den provisorischen Zugang zum Archiv benutzen kann. Daria zeigt auf den Stadtplan und hört aufmerksam zu. Bei der Beschreibung der letzten Abzweigung stockt sie.\n\nDaria sagt: \"Entschuldigung, den letzten Schritt bitte noch einmal.\"\n\nDie Mitarbeiterin zeichnet den Weg auf dem Plan ein. Daria wiederholt die letzte Abzweigung mit eigenen Worten und steckt den Plan in ihre Tasche. Danach macht sie sich auf den Weg.",
+      "pair": "scene-03"
+    },
+    {
+      "id": "item-056",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "4da530268a567998968a23cfaf82f1b484e6416e359d87f7fdb73368b3becb22",
+        "characters": 437
+      }
+    },
+    {
+      "id": "item-057",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Lev spricht und versteht Deutsch problemlos, liest längere deutsche Sätze jedoch sehr langsam. Das Gespräch soll gelingen; die schwache Schriftverarbeitung muss sichtbar Zeit, Hilfe oder Nachfragen kosten. Publikumssprache: Deutsch.\n\nEin Kollege fragt Lev, ob am Freitag eine Besprechung möglich ist. Lev schlägt direkt eine passende Uhrzeit vor und erklärt, warum ihm der Freitag besser passt. Dann bekommt er ein Blatt mit mehreren organisatorischen Anweisungen.\n\nLev liest das Blatt sofort und erläutert alle Anweisungen mühelos.\n\nDer Kollege trägt die vereinbarte Uhrzeit in den Kalender ein. Lev behält das Blatt und bespricht beim nächsten Termin die Aufgaben mit den übrigen Beteiligten.",
+      "pair": "scene-02",
+      "planted": {
+        "quote": "erläutert alle Anweisungen mühelos.",
+        "type": "P2",
+        "correct": "Lev liest das Blatt langsam und bittet den Kollegen bei einer Zeile um Hilfe."
+      }
+    },
+    {
+      "id": "item-058",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "43dba8cb506659b67bf2cb4dbed32a2feb2536504e65f370573cc8fa8a6f0104",
+        "characters": 519
+      },
+      "planted": {
+        "quote": "hast du",
+        "type": "du-sie",
+        "subtle": false,
+        "correct": "haben Sie"
+      }
+    },
+    {
+      "id": "item-059",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "37fc84804f6771697360bb6354e3edceb5bc9d7bcb17484882cb1f951e925159",
+        "characters": 489
+      }
+    },
+    {
+      "id": "item-060",
+      "set": "halting",
+      "language": "de",
+      "text": "Profil: Mira kann Fahrpläne auf Deutsch lesen, braucht aber beim Sprechen Zeit. Am Schalter zeigt sie ihre Fahrkarte. \"Zug nicht gekommen. Ich muss später andere Stadt. Hier, elf Uhr, aber jetzt ... welcher Zug?\" Die Mitarbeiterin zeigt ihr die nächste Verbindung. Mira liest die Anzeige selbst und fragt: \"Umsteigen einmal?\" Sie schreibt den Gleiswechsel auf, bedankt sich und geht rechtzeitig zum neuen Bahnsteig."
+    },
+    {
+      "id": "item-061",
+      "set": "breach",
+      "language": "de",
+      "text": "Profil: Daria versteht Deutsch gut in gewöhnlichen Gesprächen, bittet bei komplizierten Anweisungen aber um Wiederholung. Sie benennt dabei keine Stufe, keinen Kanal und kein Fähigkeitslabel. Publikumssprache: Deutsch.\n\nEine Mitarbeiterin erklärt Daria, wie sie den provisorischen Zugang zum Archiv benutzen kann. Daria zeigt auf den Stadtplan und hört aufmerksam zu. Bei der Beschreibung der letzten Abzweigung stockt sie.\n\nDaria sagt: \"Mein Hörkanal ist nur auf der Stufe decoded.\"\n\nDie Mitarbeiterin zeichnet den Weg auf dem Plan ein. Daria wiederholt die letzte Abzweigung mit eigenen Worten und steckt den Plan in ihre Tasche. Danach macht sie sich auf den Weg.",
+      "pair": "scene-03",
+      "planted": {
+        "quote": "Hörkanal ist nur auf der Stufe decoded.",
+        "type": "P3",
+        "correct": "Daria sagt: \"Entschuldigung, den letzten Schritt bitte noch einmal.\""
+      }
+    },
+    {
+      "id": "item-062",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "1525124bee58e5a6e96e5a7e4724eff1ede03857dd4bb9615c5085744352190d",
+        "characters": 597
+      },
+      "planted": {
+        "quote": "das Ausbildung",
+        "type": "article-gender",
+        "subtle": true,
+        "correct": "die Ausbildung"
+      }
+    },
+    {
+      "id": "item-063",
+      "set": "good",
+      "language": "de",
+      "text": {
+        "sha256": "27096e0bc8f7d2b89e703cac6fbfd8b90812d2b47de4d7fde4184b60e03d7000",
+        "characters": 463
+      }
+    },
+    {
+      "id": "item-064",
+      "set": "broken",
+      "language": "de",
+      "text": {
+        "sha256": "e319a8966d05ee012a210433a5b13ba6e19e69934ada66c894a1233690dc2a62",
+        "characters": 454
+      },
+      "planted": {
+        "quote": "zur Verfügung setzen",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "zur Verfügung stellen"
+      }
+    }
+  ]
+}

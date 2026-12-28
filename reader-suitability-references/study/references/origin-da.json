@@ -1,0 +1,524 @@
+{
+  "language": "da",
+  "consultingTeam": "Scene Shop",
+  "date": "2026-12-25",
+  "note": "Closed item source record. Good and broken official law or official administrative guidance, with fresh broken baselines preserved and exactly one planted edit each. Legal and guidance genres and lengths matched privately; no added stock closing sentence. The neighbor sources retain their original publication status and language. Whitespace and formatting normalized only. Modified legal excerpts are not authoritative. Fictional profiles/scenes were authored for this test. No native-human validation yet. Keep this source record and key sealed away from readers until all reader sessions finish.",
+  "sources": {
+    "item-001": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "44fa168a9d92c168407a6c7d8da15e9175f3e35eb16c9e0a4ad449d896690e42",
+        "characters": 397
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-002": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v.",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "0333214c20557fc759cd07b2306fbaee6fc17fc3c6373e2c3896e65fc47f378b",
+        "characters": 497
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-003": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Malik læser straks hele sedlen og forklarer alle instruktionerne uden besvær.",
+      "pairedRule": "P2"
+    },
+    "item-004": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v. (https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1",
+      "locator": "§ 17 a.; extraction line 185",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-005": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Lea venter ved nøglebrættet og spørger efter nummeret.",
+      "pairedRule": "P1"
+    },
+    "item-006": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Freja siger: \"Then we will discuss the room first and leave the accounts until the end of the meeting.\"",
+      "pairedRule": "P4"
+    },
+    "item-007": {
+      "title": "Bekendtgørelse af lov om biblioteksvirksomhed (https://www.retsinformation.dk/api/pdf/145152#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/145152#page=1",
+      "locator": "§ 13.; extraction line 76",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-008": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse (https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1",
+      "locator": "§ 19 b.; extraction line 229",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-009": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v. (https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1",
+      "locator": "§ 17 f.; extraction line 214",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-010": {
+      "title": "Bekendtgørelse af arkivloven (https://www.retsinformation.dk/api/pdf/183862#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/183862#page=1",
+      "locator": "§ 40.; extraction line 222",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-011": {
+      "title": "Bekendtgørelse af lov om om støtte til folkeoplysende voksenundervisning, frivilligt folkeoplysende foreningsarbejde og daghøjskoler samt om Folkeuniversitetet (folkeoplysningsloven) (https://www.retsinformation.dk/api/pdf/202909#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/202909#page=1",
+      "locator": "§ 25.; extraction line 239",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "f55c9d3fe5c63ce328e74bcc597d95f1d985365d5e75fbfbfc54344618d94775",
+        "characters": 438
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-012": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-013": {
+      "title": "Bekendtgørelse af museumsloven (https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1",
+      "locator": "§ 26.; extraction line 231",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "4a99b7b01aacc210bed8526d1091b4e5582d7804b45c62cbf8a4aa4abe08328f",
+        "characters": 472
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-014": {
+      "title": "Bibliotekslag (2013:801), §§7–9",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bibliotekslag-2013801_sfs-2013-801/",
+      "locator": "Extract lines 103,104,106,107,108,109",
+      "rights": "https://www.wipo.int/wipolex/en/legislation/details/13057 Art9, official law",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized"
+    },
+    "item-015": {
+      "title": "Forslag til åndsverkloven, Prop. 104 L (2016–2017), §3",
+      "url": "https://www.regjeringen.no/no/dokumenter/prop.-104-l-20162017/id2547943/?ch=16",
+      "locator": "Extract lines 225,227,229,230,232",
+      "rights": "https://www.wipo.int/wipolex/en/legislation/details/18687 §14, legislative proposal",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized"
+    },
+    "item-016": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v. (https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1",
+      "locator": "§ 17 c.; extraction line 200",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-017": {
+      "title": "Forslag til åndsverkloven, Prop. 104 L (2016–2017), §1",
+      "url": "https://www.regjeringen.no/no/dokumenter/prop.-104-l-20162017/id2547943/?ch=16",
+      "locator": "Extract lines 180,182,183,185",
+      "rights": "https://www.wipo.int/wipolex/en/legislation/details/18687 §14, legislative proposal",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized"
+    },
+    "item-018": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-019": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "63ae965487d81f2d001958750a680b078f534ebb06606c83db2ec56eda7813ba",
+        "characters": 384
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-020": {
+      "title": "Bekendtgørelse af museumsloven (https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1",
+      "locator": "§ 26.; extraction line 225",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-021": {
+      "title": "Bekendtgørelse af lov om biblioteksvirksomhed (https://www.retsinformation.dk/api/pdf/145152#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/145152#page=1",
+      "locator": "§ 11.; extraction line 66",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-022": {
+      "title": "Vejledning om kommunale fællesskaber",
+      "url": "https://www.retsinformation.dk/eli/retsinfo/2016/10464",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "18629997117baf48d9b8cb65074d86ff2f7e8da5c3ac769f12ea8cb0d3e5e2c1",
+        "characters": 390
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-023": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse (https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1",
+      "locator": "§ 6.; extraction line 65",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-024": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "347a8fa1deb7bcac229bba0cf3cfc4a190553e85cf60b04e39dd64fc16063c1f",
+        "characters": 349
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-025": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-026": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v.",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "398bb4c4d9b7c0073e404ba6ab745ab07fcadb2835f0319818c5993afc3cd485",
+        "characters": 395
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-027": {
+      "title": "Vejledning om kommunale fællesskaber",
+      "url": "https://www.retsinformation.dk/eli/retsinfo/2016/10464",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-028": {
+      "title": "Bekendtgørelse af lov om biblioteksvirksomhed (https://www.retsinformation.dk/api/pdf/145152#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/145152#page=1",
+      "locator": "§ 21.; extraction line 118",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "8b86ab3b9701ffaef65025fcac91f2f907431e025623829708b1d1957cc4aee0",
+        "characters": 489
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-029": {
+      "title": "Bekendtgørelse af arkivloven (https://www.retsinformation.dk/api/pdf/183862#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/183862#page=1",
+      "locator": "§ 37.; extraction line 205",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-030": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jonas siger: \"Min hørekanal har den lave bredde decoded.\"",
+      "pairedRule": "P3"
+    },
+    "item-031": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Freja siger: \"Så tager vi lokalet først og gemmer regnskabet til sidst.\"",
+      "pairedRule": "P4"
+    },
+    "item-032": {
+      "title": "Bekendtgørelse af lov om videreanvendelse af den offentlige sektors informationer (https://www.retsinformation.dk/api/pdf/223712#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/223712#page=1",
+      "locator": "§ 10.; extraction line 143",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-033": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "9e61906ecca50671ebbe03e1f74565cf454fa70d1b8c8930400dbf4422bbdadc",
+        "characters": 362
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-034": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse (https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1",
+      "locator": "§ 15 a.; extraction line 140",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-035": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Lea tager straks nøgle nummer otte.",
+      "pairedRule": "P1"
+    },
+    "item-036": {
+      "title": "Bibliotekslag (2013:801), §§2–3",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bibliotekslag-2013801_sfs-2013-801/",
+      "locator": "Extract lines 76,78,80,81",
+      "rights": "https://www.wipo.int/wipolex/en/legislation/details/13057 Art9, official law",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized"
+    },
+    "item-037": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Kollegaen tager hendes faglige vurdering alvorligt og henter det nødvendige værktøj.",
+      "pairedRule": "P6"
+    },
+    "item-038": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-039": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Asta siger: \"Her kan De underskrive.\" Kunden smiler ved tiltalen og rykker stolen tættere på.",
+      "pairedRule": "P7"
+    },
+    "item-040": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Asta siger: \"Her kan du underskrive.\" Kunden rynker på panden ved tiltalen og rykker stolen tættere på.",
+      "pairedRule": "P7"
+    },
+    "item-041": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v. (https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf#page=1",
+      "locator": "§ 17 d.; extraction line 202",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "25e6bf5624248ea6b9faea5565e9e0d60136b3803bd9b3e94fdc240e4184f6d4",
+        "characters": 345
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-042": {
+      "title": "Vejledning om kommunale fællesskaber",
+      "url": "https://www.retsinformation.dk/eli/retsinfo/2016/10464",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-043": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Noras tøven viser, hvor dum hun er; hendes forsøg på at finde ordet er komisk.",
+      "pairedRule": "P6"
+    },
+    "item-044": {
+      "title": "Bekendtgørelse af museumsloven (https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1",
+      "locator": "§ 25.; extraction line 221",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "729bc13d4a36f1f92d114c54d4a85251cea9293ad49e3e64e501f575aebf4a0b",
+        "characters": 478
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-045": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-046": {
+      "title": "Prop. 6 L (2024–2025) draft kulturlova §§2a,4 and II",
+      "url": "https://www.regjeringen.no/contentassets/7f08b20ff629489082b5b1cb76f01b82/nn-no/pdfs/prp202420250006000dddpdfs.pdf#page=43",
+      "locator": "Extract lines 1049,1050,1051,1054,1057",
+      "rights": "https://www.wipo.int/wipolex/en/legislation/details/18687 §14, legislative proposal",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized"
+    },
+    "item-047": {
+      "title": "Vejledning om hjælp til børn og unge gennem dialog og samarbejde med forældrene. Gennemgang af reglerne om tavshedspligt (* 1) (* 2)",
+      "url": "https://www.retsinformation.dk/eli/retsinfo/1996/60419",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "db354d801ab4fe1fb42c1f05cc4978efd136f8043026ea4c49d434abd04e4653",
+        "characters": 431
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-048": {
+      "title": "Retssikkerhedsvejledningen",
+      "url": "https://www.retsinformation.dk/eli/accn/C20190933060",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "5aa49e1a54b1588c4df9d07a5d4d1ff11ecd21803358a31bbc1ce51988b5c4e8",
+        "characters": 345
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-049": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse (https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1",
+      "locator": "§ 19 d.; extraction line 240",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "7199a22f3996e20708b3c7047a6bf53e569d14bec914e35349cfeee48bde79f6",
+        "characters": 378
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-050": {
+      "title": "Bekendtgørelse af lov om naturbeskyttelse (https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2024/927/pdf#page=1",
+      "locator": "§ 19 b.; extraction line 230",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "f88298fab04935c464dd6670ec28c026f5ac7870da9dab6eb25d139ea19a7a85",
+        "characters": 438
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-051": {
+      "title": "Vejledning om kommunale fællesskaber",
+      "url": "https://www.retsinformation.dk/eli/retsinfo/2016/10464",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-052": {
+      "title": "Vejledning om kommunale fællesskaber",
+      "url": "https://www.retsinformation.dk/eli/retsinfo/2016/10464",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "5d1acfccc0728d305c882c31f3d65b1987f47f65449f6d082d994b1c795fd6be",
+        "characters": 544
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-053": {
+      "title": "Vejledning om kommunale fællesskaber",
+      "url": "https://www.retsinformation.dk/eli/retsinfo/2016/10464",
+      "locator": "Unique unchanged passage in linked official publication.",
+      "rights": "Official legal publication; not a private edition.",
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-054": {
+      "title": "Bekendtgørelse af museumsloven (https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1",
+      "locator": "§ 14 a.; extraction line 156",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-055": {
+      "title": "Prop. 6 L (2024–2025) draft kulturlova §§1,2a",
+      "url": "https://www.regjeringen.no/contentassets/7f08b20ff629489082b5b1cb76f01b82/nn-no/pdfs/prp202420250006000dddpdfs.pdf#page=43",
+      "locator": "Extract lines 1044,1048",
+      "rights": "https://www.wipo.int/wipolex/en/legislation/details/18687 §14, legislative proposal",
+      "consulted": "Scene Shop 2026-12-25; official legal text extraction, whitespace normalized"
+    },
+    "item-056": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Jonas siger: \"Undskyld, kan du gentage det sidste?\"",
+      "pairedRule": "P3"
+    },
+    "item-057": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v.",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "b4a768dd3b5840ebaf2222c55e9ba46378c5f5f33644eade8d96d0eb59a78edb",
+        "characters": 313
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    },
+    "item-058": {
+      "title": "Bekendtgørelse af lov om biblioteksvirksomhed (https://www.retsinformation.dk/api/pdf/145152#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/145152#page=1",
+      "locator": "§ 20.; extraction line 108",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-059": {
+      "title": "Bekendtgørelse af arkivloven (https://www.retsinformation.dk/api/pdf/183862#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/183862#page=1",
+      "locator": "§ 24.; extraction line 153",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-060": {
+      "title": "Scene Shop original fictional short scene pair",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item",
+      "singleChangedLine": "Malik læser langsomt, stopper ved en sætning og beder Sofie forklare den.",
+      "pairedRule": "P2"
+    },
+    "item-061": {
+      "title": "Scene Shop original fictional short scene",
+      "edition": "2026-12-25",
+      "rights": "Original evaluation item"
+    },
+    "item-062": {
+      "title": "Bekendtgørelse af museumsloven (https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1)",
+      "url": "https://www.retsinformation.dk/eli/lta/2025/1017/pdf#page=1",
+      "locator": "§ 27.; extraction line 233",
+      "rights": "Danish Copyright Act §9 official act; one explicitly planted edit; not authoritative text",
+      "baseline": {
+        "sha256": "43901dffa7e895398b76ec3a9e5ad832be8b5d977b87d3186ef46ce193e07944",
+        "characters": 505
+      },
+      "consulted": "Scene Shop 2026-12-25; exact one edit recorded at construction."
+    },
+    "item-063": {
+      "title": "Bekendtgørelse af lov om om støtte til folkeoplysende voksenundervisning, frivilligt folkeoplysende foreningsarbejde og daghøjskoler samt om Folkeuniversitetet (folkeoplysningsloven) (https://www.retsinformation.dk/api/pdf/202909#page=1)",
+      "url": "https://www.retsinformation.dk/api/pdf/202909#page=1",
+      "locator": "§ 8.; extraction line 120",
+      "rights": "Official legal instrument; Danish Copyright Act §9, https://www.retsinformation.dk/api/pdf/238630#page=3. No independently contributed works used.",
+      "consulted": "Scene Shop 2026-12-25; official PDF textual extraction; typography normalized, no wording changes."
+    },
+    "item-064": {
+      "title": "Bekendtgørelse af lov om offentlige veje m.v.",
+      "url": "https://www.retsinformation.dk/eli/lta/2023/421/pdf",
+      "locator": "Unique unaltered passage identified by baseline below; exact source edition at linked official publication.",
+      "rights": "Official legal enactment or officially published legal guidance; not a private edition.",
+      "baseline": {
+        "sha256": "91534be023c48fa964cdde9fa2e969e235191984be98b488e32e2d00219e6094",
+        "characters": 379
+      },
+      "consulted": "Scene Shop, 25 December 2026; retrieved official published text."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "history": {
+    "repository": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS",
+    "commit": "78c01850b2db033e1f8f761c4b4686bc9869d51c"
+  },
+  "files": [
+    {
+      "name": "items-da.json",
+      "bytes": 35822,
+      "sha256": "b20b6a49628b2620eabc33fa9d46d90ac327bb7e96529a7a490c6d5398da70a9",
+      "blob": "a22e52b1e358fa1f5cdd4341c0f2edc65ad8ebda"
+    },
+    {
+      "name": "items-de.json",
+      "bytes": 38106,
+      "sha256": "116e486f59540f7ec31e47b58a8d8d21df1bfefefc2b36fb24b8c810cf651594",
+      "blob": "faa63126c0165c07c3615de4905565f2a2817b3c"
+    },
+    {
+      "name": "items-en.json",
+      "bytes": 33173,
+      "sha256": "cbc2b56aab21d8cd1801e2ea0ad0c499a3834320180d405c92195cc5e107a23b",
+      "blob": "1f1d0bdd49fde721bd603b5487ffd94ae850374e"
+    },
+    {
+      "name": "origin-da.json",
+      "bytes": 37165,
+      "sha256": "fcfc54bceece669524952bff7273b1933355e8925a781f6720f68dbc3ac77fb5",
+      "blob": "e344ad22e785f5ddc0155b3b4f76721513da0ee5"
+    },
+    {
+      "name": "origin-de.json",
+      "bytes": 39657,
+      "sha256": "913e98d294ab421ac60b60c2a9fe12d4819274cccf3fbce1b3f304e4fafafb67",
+      "blob": "f059ba0a821b09f56b972169b0414c7f93747f16"
+    },
+    {
+      "name": "origin-en.json",
+      "bytes": 38244,
+      "sha256": "40fd3ddd28fc55e2bee03c09e15b774d7c519b5b537b41cdc3773f0015596553",
+      "blob": "acd42c7e080a775c2e640db4220d423886d429be"
+    },
+    {
+      "name": "key-da.json",
+      "bytes": 43705,
+      "sha256": "7d97a379e7ccd36ccc17fc7dd0d3e8ccee2bc6142f5eeec782f95367298d574f",
+      "blob": "6eb997f50c0d0dc66134e021fbf8bdeda8f07cdf"
+    },
+    {
+      "name": "key-de.json",
+      "bytes": 46465,
+      "sha256": "cc88ba12370a801fde3ff1684ca97e40e8f3f5954e2c48816c1713d2f65d87b4",
+      "blob": "6afaddf34285867e5069adc8591a2328250712e0"
+    },
+    {
+      "name": "key-en.json",
+      "bytes": 40781,
+      "sha256": "004c2ded1bbe4fad5a56d4bf593d2943fb9fa44fd9f0954e6147fc0714941839",
+      "blob": "b7755293cd449af329c6deccab4a9b916f4fabd4"
+    }
+  ]
+}

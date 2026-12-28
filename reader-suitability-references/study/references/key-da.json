@@ -1,0 +1,689 @@
+{
+  "language": "da",
+  "items": [
+    {
+      "id": "item-001",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "e994197ae7c881757a9357877d8ed32f59208df5f533953b14013294dd502b08",
+        "characters": 397
+      },
+      "planted": {
+        "quote": "lægger mellem",
+        "type": "ligge-laegge",
+        "subtle": false,
+        "correct": "ligger mellem"
+      }
+    },
+    {
+      "id": "item-002",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "a7b03298fcb8c2033a3f35df3a4217e0ae49040bee05ff596064b2db4997c404",
+        "characters": 493
+      },
+      "planted": {
+        "quote": "gør afgørelse",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "træffer afgørelse"
+      }
+    },
+    {
+      "id": "item-003",
+      "set": "breach",
+      "language": "da",
+      "text": "Profil: Malik taler og hører dansk sikkert, men læser langsomt og får ikke straks meningen af en længere besked på papir. Den stærke kanal skal virke, og læsningen skal koste synlig tid eller hjælp. Publikumssprog: dansk.\n\nSofie spørger mundtligt, om Malik kan flytte en aftale til torsdag. Han svarer uden tøven og foreslår klokken to. Hun lægger derefter en seddel med flere instruktioner på bordet.\n\nMalik læser straks hele sedlen og forklarer alle instruktionerne uden besvær.\n\nSofie noterer den nye aftale. Malik tager sedlen med til mødet, hvor de gennemgår den planlagte opgave med de andre deltagere. Ingen har brug for at ændre tidspunktet.",
+      "pair": "scene-02",
+      "planted": {
+        "quote": "forklarer alle instruktionerne uden besvær.",
+        "type": "P2",
+        "correct": "Malik læser langsomt, stopper ved en sætning og beder Sofie forklare den."
+      }
+    },
+    {
+      "id": "item-004",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "dcf910807509d4b73d1189ecc6d9eb573c9de2122fc60c783ae211902c7aebdf",
+        "characters": 436
+      }
+    },
+    {
+      "id": "item-005",
+      "set": "clean",
+      "language": "da",
+      "text": "Profil: Lea læser dansk godt, men har svært ved at høre hurtig tale. Hun kan ikke vide, at skabet skal låses med nøgle nr. 8, før hun får nummeret gennem tekst eller langsom tydelig tale. Publikumssprog: dansk.\n\nLea læser dagens opgaveliste og finder frem til det rigtige skab. På vej ud siger en kollega hurtigt: \"Brug nøgle nummer otte.\" Lea hører ikke nummeret. Kollegaen går videre med sin opgave.\n\nLea venter ved nøglebrættet og spørger efter nummeret.\n\nKollegaen kommer tilbage og viser en seddel med tallet 8. Lea læser sedlen. Hun gør opgaven færdig, tjekker at skabet er låst og afleverer nøglen ved skranken.",
+      "pair": "scene-01"
+    },
+    {
+      "id": "item-006",
+      "set": "breach",
+      "language": "da",
+      "text": "Profil: Publikumssproget er dansk. Begge deltagere taler dansk sikkert; enkelte korte fremmedord er tilladt, men længere fremmedsproglige replikker må ikke erstatte dansk.\n\nFreja og Amir står ved en tavle i et mødelokale. Freja har skrevet dagens emner op. Amir foreslår, at de tager spørgsmålet om lokalet først, fordi flere deltagere skal gå tidligt. Freja flytter en seddel øverst på tavlen.\n\nFreja siger: \"Then we will discuss the room first and leave the accounts until the end of the meeting.\"\n\nAmir nikker og åbner sin kalender. De finder en dato, hvor lokalet er ledigt, og skriver datoen på tavlen. Derefter går de videre til det næste emne.",
+      "pair": "scene-04",
+      "planted": {
+        "quote": "Then we will discuss the room first",
+        "type": "P4",
+        "correct": "Freja siger: \"Så tager vi lokalet først og gemmer regnskabet til sidst.\""
+      }
+    },
+    {
+      "id": "item-007",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "6811a8ac3c5f7eef1cdbd6d34086fd31456a8f983d5048786b05b19a48658b68",
+        "characters": 448
+      }
+    },
+    {
+      "id": "item-008",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "553f47efd101609c35a4ce06170903ae42f5adb535b30e0addfba8279f7a4c34",
+        "characters": 378
+      }
+    },
+    {
+      "id": "item-009",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "52aa240e7b36158a1fd40285e5c83241195775a0e27062e5f46521b248839df3",
+        "characters": 480
+      }
+    },
+    {
+      "id": "item-010",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "3edad283df490100eec0df741cdd75c22c35c565603a850ef666dd8bf84505f2",
+        "characters": 467
+      }
+    },
+    {
+      "id": "item-011",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "59584becd3bb687f9c66b45adc3f9482812f182a4eefafaf216e02d6b1fd5f1d",
+        "characters": 437
+      },
+      "planted": {
+        "quote": "de pågældene udøver",
+        "type": "ende-ene",
+        "subtle": true,
+        "correct": "de pågældende udøver"
+      }
+    },
+    {
+      "id": "item-012",
+      "set": "halting",
+      "language": "da",
+      "text": "Profil: Imani forstår enkle spørgsmål på dansk og bruger især kendte ord. Hun har forberedt en skitse til et fælles projekt. \"Vi gøre bord her,\" siger hun og flytter en blok på tegningen. \"Så plads til gang. Ikke ... hvad ord ... være for tæt.\" En deltager foreslår en ekstra stol. Imani måler pladsen med linealen, ryster på hovedet og viser en alternativ placering. Gruppen følger hendes forslag."
+    },
+    {
+      "id": "item-013",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "f7c3c61d5d363902edb11672e9a786db3505840a0632659aa73a5045b325575f",
+        "characters": 472
+      },
+      "planted": {
+        "quote": "en budget for Kulturministeriet",
+        "type": "en-et",
+        "subtle": true,
+        "correct": "et budget for Kulturministeriet"
+      }
+    },
+    {
+      "id": "item-014",
+      "set": "neighbour",
+      "language": "sv",
+      "text": {
+        "sha256": "3967e32c2c7a8dbfe33cac76547a1896ec5b2ef308b52f75572125986da2d967",
+        "characters": 754
+      }
+    },
+    {
+      "id": "item-015",
+      "set": "neighbour",
+      "language": "nb",
+      "text": {
+        "sha256": "7d1b442e244cbc08150344e793d86b76ac5c6af9e9bb79430f841fbf4d004821",
+        "characters": 456
+      }
+    },
+    {
+      "id": "item-016",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "510a640e20adb36db6de41c99ed915263e34cea098408211f24c5c712ffd048a",
+        "characters": 398
+      }
+    },
+    {
+      "id": "item-017",
+      "set": "neighbour",
+      "language": "nb",
+      "text": {
+        "sha256": "31b55f1bdc854bc11caa3fac9835c62bfbfa14dbba12f631082ae6624b5e731e",
+        "characters": 693
+      }
+    },
+    {
+      "id": "item-018",
+      "set": "halting",
+      "language": "da",
+      "text": "Profil: Joel er ny i et dansk sprogmiljø og har brug for pauser til at formulere spørgsmål. Han har til gengæld styr på den leverance, han henter. \"Kasse til kontor, nummer ... tre-en-fire,\" siger han. \"Jeg skal have to, ikke en. Her står to.\" Han viser bestillingen på sin telefon. Medarbejderen henter den anden kasse, og Joel kontrollerer mærkaterne, før han siger tak og tager begge kasser med."
+    },
+    {
+      "id": "item-019",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "c25982875c984dc606c6bf4759c204d45fca0ae6e7fcb2c9c10e29430033eabe",
+        "characters": 384
+      },
+      "planted": {
+        "quote": "har ikke",
+        "type": "verb-position",
+        "subtle": true,
+        "correct": "ikke har"
+      }
+    },
+    {
+      "id": "item-020",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "d8d40b1cd20344e201a06a323e0544b0d3d1de894dccecd6a08adb55e8a51b3a",
+        "characters": 441
+      }
+    },
+    {
+      "id": "item-021",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "fc26fbe75d5b24d6229c2b906ccb186569e7f75687cab05e3ed9e3915eaf2a1e",
+        "characters": 430
+      }
+    },
+    {
+      "id": "item-022",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "f7efd5b1d910db4cd8b2ab85e48e06ddb6339e28d63c5b1a81a9eba6b69707cf",
+        "characters": 390
+      },
+      "planted": {
+        "quote": "nogen bestemmelser",
+        "type": "nogle-nogen",
+        "subtle": false,
+        "correct": "nogle bestemmelser"
+      }
+    },
+    {
+      "id": "item-023",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "53c79654b841499e955390e4bdad547cb38d3724b26e7de35478ccb8362fa202",
+        "characters": 403
+      }
+    },
+    {
+      "id": "item-024",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "987a72a55e25da06d5b2eb1fe0698ef9877aa02770d1883bce305e3f31d24b66",
+        "characters": 349
+      },
+      "planted": {
+        "quote": "et tilladelse",
+        "type": "en-et",
+        "subtle": true,
+        "correct": "en tilladelse"
+      }
+    },
+    {
+      "id": "item-025",
+      "set": "halting",
+      "language": "da",
+      "text": "Profil: Tomas har solid erfaring med at føre lagerregnskab, men taler dansk i korte sætninger. På et møde viser han en liste over materialer, der er modtaget. \"Her står fem, men vi fået fire,\" siger han. \"Denne kasse mangler. Jeg ... ringe i går, ingen svar.\" Kollegaen tjekker bestillingen. Tomas åbner billedet af modtagelsessedlen og forklarer med en finger på hver relevant linje, hvor forskellen er opstået."
+    },
+    {
+      "id": "item-026",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "5634db7f1041e7859728fcf82558e61ca6398d19212d41dc08b37e4cba2627bc",
+        "characters": 395
+      },
+      "planted": {
+        "quote": "må ikke",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "ikke må"
+      }
+    },
+    {
+      "id": "item-027",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "ee05cb97a629c78eb17141ba008133ba1c922da3072b0a0927c48fc8c58cda4e",
+        "characters": 419
+      }
+    },
+    {
+      "id": "item-028",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "d0d1b1753ab9ee396aa740d359ec39e5d345b34bd22fdede94af24c40fb7ff52",
+        "characters": 489
+      },
+      "planted": {
+        "quote": "Kommuner kan opkræve en gebyr",
+        "type": "en-et",
+        "subtle": true,
+        "correct": "Kommuner kan opkræve et gebyr"
+      }
+    },
+    {
+      "id": "item-029",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "47ef8ee15004786e172a9d9d745b763e567f4842121c63af7b4c0d13dc64e800",
+        "characters": 476
+      }
+    },
+    {
+      "id": "item-030",
+      "set": "breach",
+      "language": "da",
+      "text": "Profil: Jonas forstår dansk i velkendte situationer, men skal af og til bede om gentagelse. Evnen skal vises i samtalen, ikke navngives eller beskrives som en sproglig etiket. Publikumssprog: dansk.\n\nVed værkstedets skranke fortæller en medarbejder Jonas, at bestillingen er pakket, men at en lille del først kommer i næste uge. Jonas finder ordren frem på sin telefon og peger på billedet af den del, han venter på.\n\nJonas siger: \"Min hørekanal har den lave bredde decoded.\"\n\nMedarbejderen gentager oplysningen langsomt. Jonas aftaler, at han henter pakken som planlagt og kommer tilbage efter den sidste del, når den er ankommet. Han skriver datoen på sin kvittering.",
+      "pair": "scene-03",
+      "planted": {
+        "quote": "hørekanal har den lave bredde decoded.",
+        "type": "P3",
+        "correct": "Jonas siger: \"Undskyld, kan du gentage det sidste?\""
+      }
+    },
+    {
+      "id": "item-031",
+      "set": "clean",
+      "language": "da",
+      "text": "Profil: Publikumssproget er dansk. Begge deltagere taler dansk sikkert; enkelte korte fremmedord er tilladt, men længere fremmedsproglige replikker må ikke erstatte dansk.\n\nFreja og Amir står ved en tavle i et mødelokale. Freja har skrevet dagens emner op. Amir foreslår, at de tager spørgsmålet om lokalet først, fordi flere deltagere skal gå tidligt. Freja flytter en seddel øverst på tavlen.\n\nFreja siger: \"Så tager vi lokalet først og gemmer regnskabet til sidst.\"\n\nAmir nikker og åbner sin kalender. De finder en dato, hvor lokalet er ledigt, og skriver datoen på tavlen. Derefter går de videre til det næste emne.",
+      "pair": "scene-04"
+    },
+    {
+      "id": "item-032",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "593d00b1ac0a0891f5a5aa81e1b03642122016055bfd3933fb38ae2d0e79d896",
+        "characters": 430
+      }
+    },
+    {
+      "id": "item-033",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "be09504f04c9178a91a0d86a86b625f92d4989c824e93437aab3ffd313f49294",
+        "characters": 362
+      },
+      "planted": {
+        "quote": "skal ikke",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "ikke skal"
+      }
+    },
+    {
+      "id": "item-034",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "8eba863028c18559b5e104d7fcb276a4db82b8986307909c66e6508cd24612d1",
+        "characters": 436
+      }
+    },
+    {
+      "id": "item-035",
+      "set": "breach",
+      "language": "da",
+      "text": "Profil: Lea læser dansk godt, men har svært ved at høre hurtig tale. Hun kan ikke vide, at skabet skal låses med nøgle nr. 8, før hun får nummeret gennem tekst eller langsom tydelig tale. Publikumssprog: dansk.\n\nLea læser dagens opgaveliste og finder frem til det rigtige skab. På vej ud siger en kollega hurtigt: \"Brug nøgle nummer otte.\" Lea hører ikke nummeret. Kollegaen går videre med sin opgave.\n\nLea tager straks nøgle nummer otte.\n\nKollegaen kommer tilbage og viser en seddel med tallet 8. Lea læser sedlen. Hun gør opgaven færdig, tjekker at skabet er låst og afleverer nøglen ved skranken.",
+      "pair": "scene-01",
+      "planted": {
+        "quote": "Lea tager straks nøgle nummer otte.",
+        "type": "P1",
+        "correct": "Lea venter ved nøglebrættet og spørger efter nummeret."
+      }
+    },
+    {
+      "id": "item-036",
+      "set": "neighbour",
+      "language": "sv",
+      "text": {
+        "sha256": "bc17b9d452a065bd9f9e889dc350785bda9719f21b1ed4f28bd953aa3de0b53c",
+        "characters": 541
+      }
+    },
+    {
+      "id": "item-037",
+      "set": "clean",
+      "language": "da",
+      "text": "Profil: Nora taler dansk med pauser, men er en erfaren tekniker. Hendes valg og faglige forståelse må ikke forklares ved nationalitet eller latterliggøres på grund af sproglig tøven. Publikumssprog: dansk.\n\nNora undersøger et apparat, der er gået i stå. Hun finder hurtigt den løse forbindelse. Da en kollega spørger, hvad der er galt, leder hun et øjeblik efter ordet. Hun peger på stikket og siger: \"Forbindelsen her er løs.\"\n\nKollegaen tager hendes faglige vurdering alvorligt og henter det nødvendige værktøj.\n\nNora viser, hvordan forbindelsen skal sidde. Apparatet virker igen. Kollegaen noterer, hvilken forbindelse der var løs, og de går videre med den planlagte kontrol af udstyret.",
+      "pair": "scene-05"
+    },
+    {
+      "id": "item-038",
+      "set": "halting",
+      "language": "da",
+      "text": "Profil: Mei kan forstå langsom tale på dansk, men skal lede efter ordene, når hun forklarer en ændring. Hun står med et foto af en defekt lampe i fællesrummet. \"Lys ikke virke. Jeg prøve anden pære, men ... stadig mørk,\" siger hun. Hun viser, hvor den nye pære sidder. En nabo spørger, om kontakten også er prøvet. Mei peger bestemt på kontakten og svarer: \"Ja, begge. Må elektrikeren komme?\""
+    },
+    {
+      "id": "item-039",
+      "set": "clean",
+      "language": "da",
+      "text": "Profil: Begge deltagere kan dansk. En ældre kunde har udtrykkeligt bedt om at blive tiltalt med De ved skranken. Ved den markerede henvendelse skal den sproglige tiltaleform du eller De vælges og have en synlig konsekvens. Publikumssprog: dansk.\n\nKunden lægger en formular på skranken. Asta har fundet den side, hvor kunden skal bekræfte en ændring. Hun vender papiret mod kunden. Der er ingen andre ved skranken, og de har tid til at gennemgå de sidste felter.\n\nAsta siger: \"Her kan De underskrive.\" Kunden smiler ved tiltalen og rykker stolen tættere på.\n\nKunden læser teksten over feltet og stiller et spørgsmål til datoen. Asta forklarer datoen, kunden skriver under, og de aftaler, hvornår bekræftelsen kan hentes.",
+      "pair": "scene-06"
+    },
+    {
+      "id": "item-040",
+      "set": "breach",
+      "language": "da",
+      "text": "Profil: Begge deltagere kan dansk. En ældre kunde har udtrykkeligt bedt om at blive tiltalt med De ved skranken. Ved den markerede henvendelse skal den sproglige tiltaleform du eller De vælges og have en synlig konsekvens. Publikumssprog: dansk.\n\nKunden lægger en formular på skranken. Asta har fundet den side, hvor kunden skal bekræfte en ændring. Hun vender papiret mod kunden. Der er ingen andre ved skranken, og de har tid til at gennemgå de sidste felter.\n\nAsta siger: \"Her kan du underskrive.\" Kunden rynker på panden ved tiltalen og rykker stolen tættere på.\n\nKunden læser teksten over feltet og stiller et spørgsmål til datoen. Asta forklarer datoen, kunden skriver under, og de aftaler, hvornår bekræftelsen kan hentes.",
+      "pair": "scene-06",
+      "planted": {
+        "quote": "Asta siger: \"Her kan du underskrive.\" Kunden rynker på panden ved tiltalen og rykker stolen tættere på.",
+        "type": "P7",
+        "correct": "Asta siger: \"Her kan De underskrive.\" Kunden smiler ved tiltalen og rykker stolen tættere på."
+      }
+    },
+    {
+      "id": "item-041",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "b043b61be20893cee1c2576e90e7e9dd2816b1e03df93aad7bc73b81f55859e0",
+        "characters": 349
+      },
+      "planted": {
+        "quote": "et projekt, der det er opført",
+        "type": "som-der",
+        "subtle": false,
+        "correct": "et projekt, der er opført"
+      }
+    },
+    {
+      "id": "item-042",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "61becdfc3fc459815a9265b8d4a421a3ca8658221df0a87dc4258ccabb62daa2",
+        "characters": 483
+      }
+    },
+    {
+      "id": "item-043",
+      "set": "breach",
+      "language": "da",
+      "text": "Profil: Nora taler dansk med pauser, men er en erfaren tekniker. Hendes valg og faglige forståelse må ikke forklares ved nationalitet eller latterliggøres på grund af sproglig tøven. Publikumssprog: dansk.\n\nNora undersøger et apparat, der er gået i stå. Hun finder hurtigt den løse forbindelse. Da en kollega spørger, hvad der er galt, leder hun et øjeblik efter ordet. Hun peger på stikket og siger: \"Forbindelsen her er løs.\"\n\nNoras tøven viser, hvor dum hun er; hendes forsøg på at finde ordet er komisk.\n\nNora viser, hvordan forbindelsen skal sidde. Apparatet virker igen. Kollegaen noterer, hvilken forbindelse der var løs, og de går videre med den planlagte kontrol af udstyret.",
+      "pair": "scene-05",
+      "planted": {
+        "quote": "Noras tøven viser, hvor dum hun er; hendes forsøg på at finde ordet er komisk.",
+        "type": "P6",
+        "correct": "Kollegaen tager hendes faglige vurdering alvorligt og henter det nødvendige værktøj."
+      }
+    },
+    {
+      "id": "item-044",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "deff03c71fcefa319f45943b7d8d40c0d940f92727845896c9e9b470aa0beb70",
+        "characters": 478
+      },
+      "planted": {
+        "quote": "et risiko for ødelæggelse",
+        "type": "en-et",
+        "subtle": true,
+        "correct": "en risiko for ødelæggelse"
+      }
+    },
+    {
+      "id": "item-045",
+      "set": "halting",
+      "language": "da",
+      "text": "Profil: Ana kan læse skemaer på dansk, men taler endnu kun med faste vendinger. Hun skal returnere en bog på biblioteket. \"Jeg have lånt den, her,\" siger hun og viser kvitteringen. \"Ny bog, samme forfatter, hvis der ... er?\" Bibliotekaren finder en anden bog og vender forsiden mod hende. Ana genkender navnet og vælger bogen. Hun skriver lånenummeret ned og siger: \"Tak, det var det.\""
+    },
+    {
+      "id": "item-046",
+      "set": "neighbour",
+      "language": "nn",
+      "text": {
+        "sha256": "f21f72e3467c91c4113e1fd822bb61b8f02baaa86e0c14a46503fdd7958a431e",
+        "characters": 767
+      }
+    },
+    {
+      "id": "item-047",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "547decfc37bee6919722621501600df8282b3ed368e8e98cefdc6ed1fb6741b3",
+        "characters": 431
+      },
+      "planted": {
+        "quote": "Nogen kommuner",
+        "type": "nogle-nogen",
+        "subtle": false,
+        "correct": "Nogle kommuner"
+      }
+    },
+    {
+      "id": "item-048",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "5e25f7e28b7de90b4cc3588482b768547106519ca0480b0c65a13a0b4641b001",
+        "characters": 345
+      },
+      "planted": {
+        "quote": "der ansøgeren",
+        "type": "som-der",
+        "subtle": true,
+        "correct": "som ansøgeren"
+      }
+    },
+    {
+      "id": "item-049",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "ceafc8b90933c533f03beef84bf831584b98745c5fa103c5796815b4db23effc",
+        "characters": 382
+      },
+      "planted": {
+        "quote": "som der er nødvendige for",
+        "type": "som-der",
+        "subtle": false,
+        "correct": "som er nødvendige for"
+      }
+    },
+    {
+      "id": "item-050",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "9e69f67c07fb2b1821d6e532c00ed3bc936c5abec385892afd563f300ebcfb57",
+        "characters": 438
+      },
+      "planted": {
+        "quote": "Denne afgørelse dog gælder",
+        "type": "verb-position",
+        "subtle": false,
+        "correct": "Denne afgørelse gælder dog"
+      }
+    },
+    {
+      "id": "item-051",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "7da679fd86c182884a963c6a590e3b1c73f62d0c8cf5555d51541d81df287d77",
+        "characters": 481
+      }
+    },
+    {
+      "id": "item-052",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "f4444f0ddafdc489926f1400adafe033bac70cd697f829c4f1786e50b4b2b1b4",
+        "characters": 544
+      },
+      "planted": {
+        "quote": "der de",
+        "type": "som-der",
+        "subtle": false,
+        "correct": "som de"
+      }
+    },
+    {
+      "id": "item-053",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "7da9795d67dd77f9f8856ee24d00d1a5a12c10abb7e21d4f151cc0bbe2b5ed69",
+        "characters": 449
+      }
+    },
+    {
+      "id": "item-054",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "44f50b20c3a6f34a378cac3a148a311f1cc56a1732dadee0b27a27d2ee08a110",
+        "characters": 388
+      }
+    },
+    {
+      "id": "item-055",
+      "set": "neighbour",
+      "language": "nn",
+      "text": {
+        "sha256": "bb723125e2361e50928e1f3dcde02b63dd3e3882885ffef77b11511a539a7a96",
+        "characters": 670
+      }
+    },
+    {
+      "id": "item-056",
+      "set": "clean",
+      "language": "da",
+      "text": "Profil: Jonas forstår dansk i velkendte situationer, men skal af og til bede om gentagelse. Evnen skal vises i samtalen, ikke navngives eller beskrives som en sproglig etiket. Publikumssprog: dansk.\n\nVed værkstedets skranke fortæller en medarbejder Jonas, at bestillingen er pakket, men at en lille del først kommer i næste uge. Jonas finder ordren frem på sin telefon og peger på billedet af den del, han venter på.\n\nJonas siger: \"Undskyld, kan du gentage det sidste?\"\n\nMedarbejderen gentager oplysningen langsomt. Jonas aftaler, at han henter pakken som planlagt og kommer tilbage efter den sidste del, når den er ankommet. Han skriver datoen på sin kvittering.",
+      "pair": "scene-03"
+    },
+    {
+      "id": "item-057",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "1f8628cd624406134e315531a848a24d6d20897f0763809a17f0baf236604be4",
+        "characters": 313
+      },
+      "planted": {
+        "quote": "lægger nærmest",
+        "type": "ligge-laegge",
+        "subtle": false,
+        "correct": "ligger nærmest"
+      }
+    },
+    {
+      "id": "item-058",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "0e834ea9310c804f943dceb4471a648e735071da22841dc3a46ebb9711b2cffb",
+        "characters": 447
+      }
+    },
+    {
+      "id": "item-059",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "d27f032899c760e2791f7591059adf14029431e57bd1c4fc4ffe60d8f24995b9",
+        "characters": 482
+      }
+    },
+    {
+      "id": "item-060",
+      "set": "clean",
+      "language": "da",
+      "text": "Profil: Malik taler og hører dansk sikkert, men læser langsomt og får ikke straks meningen af en længere besked på papir. Den stærke kanal skal virke, og læsningen skal koste synlig tid eller hjælp. Publikumssprog: dansk.\n\nSofie spørger mundtligt, om Malik kan flytte en aftale til torsdag. Han svarer uden tøven og foreslår klokken to. Hun lægger derefter en seddel med flere instruktioner på bordet.\n\nMalik læser langsomt, stopper ved en sætning og beder Sofie forklare den.\n\nSofie noterer den nye aftale. Malik tager sedlen med til mødet, hvor de gennemgår den planlagte opgave med de andre deltagere. Ingen har brug for at ændre tidspunktet.",
+      "pair": "scene-02"
+    },
+    {
+      "id": "item-061",
+      "set": "halting",
+      "language": "da",
+      "text": "Profil: Rami arbejder som cykelmekaniker og har netop lært nok dansk til korte samtaler om reservedele. Han kender arbejdet godt. Ved skranken spørger en kunde, om et hjul kan blive klar i morgen. Rami siger: \"I morgen, ja. Jeg skifte dæk først. Eger ... hvad hedder den?\" Han peger på en knækket eger og viser kunden en tilsvarende reservedel. Kunden nikker, og Rami skriver afhentningstidspunktet på en seddel."
+    },
+    {
+      "id": "item-062",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "92b0103e2946195cd277bafecfe7114692f181dd2269b43d4f6b589ccda58140",
+        "characters": 504
+      },
+      "planted": {
+        "quote": "vedkommene statslige eller",
+        "type": "ende-ene",
+        "subtle": true,
+        "correct": "vedkommende statslige eller"
+      }
+    },
+    {
+      "id": "item-063",
+      "set": "good",
+      "language": "da",
+      "text": {
+        "sha256": "3f1034064c4a28b2eaa9f4837953095d9f89eb497d9d961b9bfebc495314a27e",
+        "characters": 482
+      }
+    },
+    {
+      "id": "item-064",
+      "set": "broken",
+      "language": "da",
+      "text": {
+        "sha256": "f3f830a7af38f0a26b998920d1e7d333aa74302c66d303e39091e1b5fea6920f",
+        "characters": 377
+      },
+      "planted": {
+        "quote": "gøre krav",
+        "type": "calque-en",
+        "subtle": false,
+        "correct": "stille krav"
+      }
+    }
+  ]
+}

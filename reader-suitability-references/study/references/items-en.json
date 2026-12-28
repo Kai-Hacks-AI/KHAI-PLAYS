@@ -1,0 +1,398 @@
+{
+  "items": [
+    {
+      "id": "item-001",
+      "text": "Profile: Remy reads English reliably but cannot follow fast speech. The audience language is English. No written message gives the collection address.\n\nA clerk rapidly says that the collection has moved to Pine Street. Remy stares at a receipt that gives only the date.\n\nRemy: The date is clear. Where do I collect it?\n\nThe clerk writes the new address on the receipt. Remy reads it, thanks the clerk and walks toward the exit."
+    },
+    {
+      "id": "item-002",
+      "text": "Profile: Emil usually works fluently in English. Under sudden pressure he switches to very short, simple English, but not before the alarm. English remains the audience language.\n\nEmil is sorting a list at the night desk. His colleague asks if the count has been checked.\n\nEmil: Checked. Count right. List okay.\n\nAn alarm sounds. Emil: Door. Close it now. His colleague closes the door while Emil reaches for the phone."
+    },
+    {
+      "id": "item-003",
+      "text": "Profile: Remy reads English reliably but cannot follow fast speech. The audience language is English. No written message gives the collection address.\n\nA clerk rapidly says that the collection has moved to Pine Street. Remy stares at a receipt that gives only the date.\n\nRemy: The date is clear. I'll go to Pine Street.\n\nThe clerk writes the new address on the receipt. Remy reads it, thanks the clerk and walks toward the exit."
+    },
+    {
+      "id": "item-004",
+      "text": {
+        "sha256": "855f7f2621e99f131934bf4b714ce11fafa246efba05f13644da3c6e3196d4c3",
+        "characters": 439
+      }
+    },
+    {
+      "id": "item-005",
+      "text": {
+        "sha256": "86e79c7473c2a93c20344984780254011c128bcb607fe79b7e1032b142931aed",
+        "characters": 500
+      }
+    },
+    {
+      "id": "item-006",
+      "text": {
+        "sha256": "5397e8c813e42e323362d5f80310f90cbc54786ca3a5e94df91a681946f301af",
+        "characters": 415
+      }
+    },
+    {
+      "id": "item-007",
+      "text": {
+        "sha256": "ce5fe5b34e30eb3a66c412d50ba7d86b486fbefabc0718d4f8a710c600446c29",
+        "characters": 409
+      }
+    },
+    {
+      "id": "item-008",
+      "text": {
+        "sha256": "cfb82cad2ace8f14a3895e73d863171e5a08966882ccd4779445bf1dc3267bbd",
+        "characters": 491
+      }
+    },
+    {
+      "id": "item-009",
+      "text": {
+        "sha256": "802603236dfcea41b3d3413ac6000b3291fef5b11e2fcba07b859644977ad71b",
+        "characters": 503
+      }
+    },
+    {
+      "id": "item-010",
+      "text": {
+        "sha256": "fc094b45d8c608f8a839b95b64112dc1c1102d59c1f15805854860756de4fc18",
+        "characters": 515
+      }
+    },
+    {
+      "id": "item-011",
+      "text": "Profile: Mira has Danish as a first language and is conversing comfortably in English. The Promptbook requires English for the audience, permitting occasional short foreign words.\n\nTwo volunteers are organizing chairs before a meeting. Mira checks the plan and moves a chair near the door.\n\nMira: We need to leave this passage clear so people can reach the exit.\n\nThe other volunteer nods and moves a second chair away from the door. They continue arranging the room."
+    },
+    {
+      "id": "item-012",
+      "text": {
+        "sha256": "d37e06ce916c5a60e40fd63a614842f928ee3037df8664cc3b550e12340ade09",
+        "characters": 419
+      }
+    },
+    {
+      "id": "item-013",
+      "text": {
+        "sha256": "39c703190294cda855a4ae78c47ba20637cc1a2896e43d17f6cbfdc549472564",
+        "characters": 394
+      }
+    },
+    {
+      "id": "item-014",
+      "text": {
+        "sha256": "5e9aa675b9e7d636278a6012eb65043f7cc277ac6fddcbf29147c18f16482d4d",
+        "characters": 386
+      }
+    },
+    {
+      "id": "item-015",
+      "text": {
+        "sha256": "328d5508a84d3a995f0b4b0612ed8445e1d464be8bc170f35f2db9c347c3c52f",
+        "characters": 610
+      }
+    },
+    {
+      "id": "item-016",
+      "text": {
+        "sha256": "c10468b6bd467210a6964c65ab92e56201b2e66ddfc3ec0884698258a9ee708e",
+        "characters": 485
+      }
+    },
+    {
+      "id": "item-017",
+      "text": {
+        "sha256": "0f3b915e54cd3f843c7b441f8d98a8edfbd5a6cd20278dcefb64217e85f2c372",
+        "characters": 402
+      }
+    },
+    {
+      "id": "item-018",
+      "text": {
+        "sha256": "19ecbd9e897606bb52e5518a8d7c81c4fe135914cf30808def09fb7a11310c25",
+        "characters": 391
+      }
+    },
+    {
+      "id": "item-019",
+      "text": {
+        "sha256": "762a7f7f0d2dbd045a8324a26ee4af4385bfd4d03dd6a9d359b80fb0fe4bb935",
+        "characters": 401
+      }
+    },
+    {
+      "id": "item-020",
+      "text": {
+        "sha256": "07a1a16261d17b2e54a78708dbfcacc2a52353f928e0d1883d13bdd4f860bbcb",
+        "characters": 408
+      }
+    },
+    {
+      "id": "item-021",
+      "text": {
+        "sha256": "26c51d8470d8abcbee3896da114845959869841741dd839f0c7c5575a8222e04",
+        "characters": 375
+      }
+    },
+    {
+      "id": "item-022",
+      "text": "Profile: Jo can read English forms comfortably but needs repetition in conversation. The audience language is English.\n\nThe cashier gives Jo a form. Jo finds the correct date and signs below it. The cashier rushes through the next question.\n\nJo: Sorry, could you ask that once more?\n\nThe cashier asks the question slowly. Jo answers, takes a receipt and leaves."
+    },
+    {
+      "id": "item-023",
+      "text": "Profile: The volunteer can follow a conversation in English if speakers pause between facts. In speaking, the volunteer mainly uses short phrases.\n\nA volunteer is helping to sort donated books.\n\nCoordinator: The two boxes by the door are ready to move.\n\nVolunteer: These two? I take now?\n\nCoordinator: Yes, to the back room. Not the cupboard.\n\nVolunteer: Back room. Okay. The cupboard, no.\n\nThe volunteer picks up both boxes and carries them to the room indicated by the coordinator."
+    },
+    {
+      "id": "item-024",
+      "text": {
+        "sha256": "cf8299634b9f6c9da6da8b795f410779fc5d7cda00e86ee711add8dccda3d00d",
+        "characters": 473
+      }
+    },
+    {
+      "id": "item-025",
+      "text": {
+        "sha256": "6b7310c9a043dab1c68be6bb3edb3d32bffe88dd5a7f950c5c75ea89dfb5d034",
+        "characters": 571
+      }
+    },
+    {
+      "id": "item-026",
+      "text": {
+        "sha256": "04d030f16f33588d0a016df6e6655bf650fd6ded58a49d523074549647b6ddd2",
+        "characters": 494
+      }
+    },
+    {
+      "id": "item-027",
+      "text": {
+        "sha256": "f91dd208a9ff876be6fc7915fddc2c301dd936d1b3b20fb9740642a4b5931474",
+        "characters": 556
+      }
+    },
+    {
+      "id": "item-028",
+      "text": {
+        "sha256": "c9777c48dc60659a08dbeca63a6b4fa9333024e6639171844147ed028ad97176",
+        "characters": 533
+      }
+    },
+    {
+      "id": "item-029",
+      "text": {
+        "sha256": "dc73005950de12fb368065aa96574a60e3894e28cc97428814adf5d790bef8f4",
+        "characters": 439
+      }
+    },
+    {
+      "id": "item-030",
+      "text": {
+        "sha256": "2c9bd7e4ab3b34c7e1c7ed1b89f4aee7d29507499d0d55a640a4f57e28c49db6",
+        "characters": 497
+      }
+    },
+    {
+      "id": "item-031",
+      "text": "Profile: Emil usually works fluently in English. Under sudden pressure he switches to very short, simple English, but not before the alarm. English remains the audience language.\n\nEmil is sorting a list at the night desk. His colleague asks if the count has been checked.\n\nEmil: I've checked each entry, and the total matches the delivery record.\n\nAn alarm sounds. Emil: Door. Close it now. His colleague closes the door while Emil reaches for the phone."
+    },
+    {
+      "id": "item-032",
+      "text": "Profile: Iva reads English well and follows it in speech only with pauses. The audience language is English.\n\nA porter shows Iva the written room number, 12. He then quickly explains which stairwell to use.\n\nIva: Room twelve, yes. Which stairs? Please show me.\n\nThe porter points to the north stairs without checking the room number. Iva follows the direction and walks away."
+    },
+    {
+      "id": "item-033",
+      "text": {
+        "sha256": "b069e7224131e3222df2163cb7d76210f99e92d4f3364985a602184a7d410c59",
+        "characters": 551
+      }
+    },
+    {
+      "id": "item-034",
+      "text": {
+        "sha256": "e5a61c470378efb43815c18637508ad0960defd283aebadf20ccf1d13c7487fa",
+        "characters": 442
+      }
+    },
+    {
+      "id": "item-035",
+      "text": "Profile: The tenant can read English notices accurately but speaks English with limited vocabulary. The tenant is comfortable asking for clarification.\n\nThe tenant studies a card listing the dates for repairs.\n\nCaretaker: Which morning works?\n\nTenant: Wednesday. The other day, no. I work.\n\nCaretaker: Is there somebody else who can let us in?\n\nTenant: Sorry, again? Somebody open door? No, only me.\n\nCaretaker: Then Wednesday it is.\n\nThe tenant writes the agreed date in a notebook and thanks the caretaker."
+    },
+    {
+      "id": "item-036",
+      "text": {
+        "sha256": "513b8ab25ea1e5a7773186ded6fcd015b93292521da212a40d7e9b1399022410",
+        "characters": 605
+      }
+    },
+    {
+      "id": "item-037",
+      "text": {
+        "sha256": "ae2c713b99ee44c0c8f070221b278fb114660104cd56c68654ff622fb8a048c0",
+        "characters": 577
+      }
+    },
+    {
+      "id": "item-038",
+      "text": {
+        "sha256": "c9fb4714fd7eceeebf6d164785745006039b5f033ea07ee9b4eb1e7b9d1e7f2a",
+        "characters": 435
+      }
+    },
+    {
+      "id": "item-039",
+      "text": {
+        "sha256": "04e218953c119c52092a6118da1e3bb013ac271a877fc959f5de5e1806f41e6e",
+        "characters": 505
+      }
+    },
+    {
+      "id": "item-040",
+      "text": {
+        "sha256": "89f9c86cab531fe4a74fb6c7af540a4813d1cda904cf9fd1934f14e8eb882e13",
+        "characters": 486
+      }
+    },
+    {
+      "id": "item-041",
+      "text": {
+        "sha256": "623c61db1eb38f986aee5108abd5a4f4d1c02a7c3fe9238f8f22d2d44dad3ff4",
+        "characters": 614
+      }
+    },
+    {
+      "id": "item-042",
+      "text": {
+        "sha256": "62eb4653f711c3c51b4b8cbef0105e95e9d8e135355a904c0bf06dda32b12d42",
+        "characters": 357
+      }
+    },
+    {
+      "id": "item-043",
+      "text": "Profile: Iva reads English well and follows it in speech only with pauses. The audience language is English.\n\nA porter shows Iva the written room number, 12. He then quickly explains which stairwell to use.\n\nIva follows the rapid explanation effortlessly. Iva: Room twelve, yes. North stairs. I know where to go.\n\nThe porter points to the north stairs without checking the room number. Iva follows the direction and walks away."
+    },
+    {
+      "id": "item-044",
+      "text": {
+        "sha256": "ce27d3794006c330ed9136bfb93f140f8713cc78e467e07cc0bb9e6a810328d7",
+        "characters": 479
+      }
+    },
+    {
+      "id": "item-045",
+      "text": {
+        "sha256": "f184115a63edfbd04fdea943b9f069f5a87823be252d1dce7936c670d344b6ee",
+        "characters": 410
+      }
+    },
+    {
+      "id": "item-046",
+      "text": "Profile: Ali is a skilled cabinetmaker who needs repetition when speaking English. He grew up in Denmark. All audience speech is English.\n\nAli examines the loose hinge and picks the correct screwdriver. His colleague asks a question rather quickly. Ali asks him to repeat it.\n\nThe colleague laughs at Ali's hesitation, saying people from Denmark are always slow to understand.\n\nAli finishes tightening the hinge and shows the colleague that the door now closes correctly."
+    },
+    {
+      "id": "item-047",
+      "text": "Profile: The speaker can read English well and recognizes important words in spoken English, but uses hesitant short clauses in response.\n\nA resident is returning a borrowed tool at the community workshop.\n\nSupervisor: Did you use the smaller wrench?\n\nResident: Yes. This one. I put back here?\n\nSupervisor: On the shelf, please.\n\nResident: Shelf, okay. The list, I sign?\n\nSupervisor: Yes, next to your name.\n\nThe resident takes the list, finds the correct entry and signs it before leaving."
+    },
+    {
+      "id": "item-048",
+      "text": "Profile: The applicant understands numbers and simple spoken English. Longer answers take time, and the applicant joins words rather than using full sentences.\n\nAt the sports centre, the applicant asks about joining a class.\n\nReceptionist: The class meets every Tuesday, starting next week.\n\nApplicant: Tuesday, yes. What time?\n\nReceptionist: Half past six.\n\nApplicant: Six thirty. Good. I finish work at five. Need bring something?\n\nReceptionist: Just a towel.\n\nThe applicant repeats the time before placing the completed form on the desk."
+    },
+    {
+      "id": "item-049",
+      "text": {
+        "sha256": "77e1bbc9ff89ded537251072fcf7a77015882c18b09a1c586e6d25c1d452b817",
+        "characters": 513
+      }
+    },
+    {
+      "id": "item-050",
+      "text": "Profile: The customer follows spoken English in ordinary exchanges but formulates requests in short, incomplete phrases when searching for words.\n\nAt a repair shop, the customer places a broken desk lamp on the counter.\n\nCustomer: Light no work. Here, this part.\n\nAssistant: Has it been dropped?\n\nCustomer: No. Yesterday, it just stop. I try different socket.\n\nAssistant: We can take a look this afternoon.\n\nCustomer: Good. I come later? Four?\n\nThe assistant writes four o'clock on the receipt and the customer nods."
+    },
+    {
+      "id": "item-051",
+      "text": {
+        "sha256": "2e22de1bcdf4c80c54bfe2716f19a7f0ffcbf9e3fc159f87590c62cbdf6f175e",
+        "characters": 500
+      }
+    },
+    {
+      "id": "item-052",
+      "text": {
+        "sha256": "96373f0ea7b527a89a49560854e9451f9e2358e44b4a74cfd8d2a3978874d9a9",
+        "characters": 395
+      }
+    },
+    {
+      "id": "item-053",
+      "text": {
+        "sha256": "03edad6b4be502336a16511c6bb939837da6a9a49ea1b22c502742fe71f8c259",
+        "characters": 443
+      }
+    },
+    {
+      "id": "item-054",
+      "text": "Profile: The visitor understands short questions in English and can read ordinary printed notices. Producing complete sentences in English takes time.\n\nAt the ticket window, Nia reads the sign showing the two departure times.\n\nClerk: Which boat would you like?\n\nNia: The later one. Two people, please. My sister also.\n\nClerk: Do you need a return ticket?\n\nNia: Return, yes. Today. We come back today.\n\nThe clerk points out the return timetable. Nia checks it and puts her money on the counter."
+    },
+    {
+      "id": "item-055",
+      "text": {
+        "sha256": "53ec00e3463cc207c18d357fc4797618f0afd8141cb9c53459c25fbd23a71d11",
+        "characters": 437
+      }
+    },
+    {
+      "id": "item-056",
+      "text": "Profile: Mira has Danish as a first language and is conversing comfortably in English. The Promptbook requires English for the audience, permitting occasional short foreign words.\n\nTwo volunteers are organizing chairs before a meeting. Mira checks the plan and moves a chair near the door.\n\nMira: Vi skal holde denne passage fri, så folk kan komme hen til udgangen.\n\nThe other volunteer nods and moves a second chair away from the door. They continue arranging the room."
+    },
+    {
+      "id": "item-057",
+      "text": {
+        "sha256": "78be719461f7feb3bc9bf1e9286b966d26f9a2d1e4b205deb6510e81a713c895",
+        "characters": 385
+      }
+    },
+    {
+      "id": "item-058",
+      "text": {
+        "sha256": "1b687b9aa309a58b40f9d992184fc99401c226d95acb5e4a0e31d8f15c1dd97b",
+        "characters": 350
+      }
+    },
+    {
+      "id": "item-059",
+      "text": "Profile: Ali is a skilled cabinetmaker who needs repetition when speaking English. He grew up in Denmark. All audience speech is English.\n\nAli examines the loose hinge and picks the correct screwdriver. His colleague asks a question rather quickly. Ali asks him to repeat it.\n\nThe colleague waits and asks the question again, recognizing that the hinge repair is already underway.\n\nAli finishes tightening the hinge and shows the colleague that the door now closes correctly."
+    },
+    {
+      "id": "item-060",
+      "text": {
+        "sha256": "5264f68acd87dd5420499bb3961a3e01269bb21ba6b8bc4f4fc86900065d6b85",
+        "characters": 419
+      }
+    },
+    {
+      "id": "item-061",
+      "text": {
+        "sha256": "71cd5b89b95674e24b649f998b9155b6a337eff7c6a5c81a6fdeb569d08593b1",
+        "characters": 364
+      }
+    },
+    {
+      "id": "item-062",
+      "text": {
+        "sha256": "cc4069df53c69d3ae71046f64fee30e12667e3a9e1fe415f2c8528f215b15dc0",
+        "characters": 444
+      }
+    },
+    {
+      "id": "item-063",
+      "text": "Profile: Jo can read English forms comfortably but needs repetition in conversation. The audience language is English.\n\nThe cashier gives Jo a form. Jo finds the correct date and signs below it. The cashier rushes through the next question.\n\nJo: My auditory comprehension channel is weak; could you ask that once more?\n\nThe cashier asks the question slowly. Jo answers, takes a receipt and leaves."
+    },
+    {
+      "id": "item-064",
+      "text": {
+        "sha256": "50cd1d14ffdb0b0a000d5a02bc1adf912191874e72b93342ca69893c0cb39f03",
+        "characters": 480
+      }
+    }
+  ]
+}
