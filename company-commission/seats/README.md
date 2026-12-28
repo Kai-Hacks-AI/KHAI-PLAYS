@@ -1,21 +1,21 @@
 # The Impresario and the Intendant, a pair of seats
 
-*Item 1654, for the Owner. A proposal in prose: it changes no file of the Company, casts nobody, builds nothing and ends no stream.*
+*Item 1654, for the Owner, amended after [Scene Shop's reading](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8166788364) and the Owner's decision for queues without boxes. A proposal in prose: it changes no file of the Company, casts nobody, builds nothing and ends no stream.*
 
 **The two seats meet over the same work and look at it from different sides.** The Impresario asks who should hear of it and who should come together. The Intendant asks what the house takes on with it, and what it will still have to carry when the evening is over. Neither passes the other's words through a filter, and neither waits for the other's leave.
 
-**The first thing to review is one real matter that goes from one to the other and comes back,** in the first box of letters. It needs the queue patch and your setup of the two queues, and nothing else.
+**The first thing to review is one real matter that goes from one to the other and comes back,** in the first letters that come to `repertoire`. It needs the queue patch and your setup of the two queues, and nothing else.
 
 ## What each seat receives and sends
 
 | | **Impresario** | **Intendant** |
 |---|---|---|
 | **Receives** | letters to the Impresario, and what others deliver on its commissions | letters to the Intendant, among them the questions that a seat has for you. It also looks at everything that is open |
-| **Sends** | invitations, questions and news to every seat, and most of the root's commissions | your answers in your own words, its own view of what the house can bear, and commissions of its own |
-| **Looks after** | `queue/communication`: that a letter reaches its reader and gets into a box | `queue/commission`: that nothing lies forgotten, and that records get into a box |
+| **Sends** | invitations, questions and news to every seat, and most of the root's commissions | its own view of what the house can bear and of what is worth more than was asked, the answers that you gave to it, in your words, and commissions of its own |
+| **Looks after** | `queue/communication`: that a letter reaches its reader and comes home to `repertoire` | `queue/commission`: that nothing lies forgotten, and that records come home too |
 | **Leaves alone** | what the letter says. It adds no ending of its own | whether an item is finished. Only the seat that commissioned it closes it |
 
-**All seats write to each other directly.** "Looks after" means sweeping the floor and not guarding the door. If one of the two is away, any other seat may pack the box.
+**All seats write to each other directly.** "Looks after" means sweeping the floor and not guarding the door. It gives nobody a right that the others lack, in GitHub either. If one of the two is away, any other seat may open the pull request of the queue.
 
 ## Where the two meet
 
@@ -23,7 +23,7 @@
 |---|---|---|
 | **Something new is wanted** | brings the people and the wish together, and may commission it at once | says what else the house is carrying, unasked if need be |
 | **They disagree** | says so in its own letter | says so in its own letter. **You get both, side by side,** and no summary by one of them |
-| **You have spoken** | passes nothing on in its own words | writes down what you said, once, as you said it. If you told another seat directly, that seat writes it down |
+| **You have spoken** | adds nothing to it | the same. **Whoever heard you writes it down,** once and as you said it. Neither of the two owns the way to you |
 | **Something is delivered** | takes it or returns it, if it was its commission | sees that it was taken, and what follows from it for the seasons after |
 
 **You need no mailbox and no form.** You speak where you like, to whom you like.
@@ -40,7 +40,6 @@
 |---:|---|---|
 | 1 | [The patch with both queues](../../queues/README.md#step-3), one pull request | your review |
 | 2 | [The two queues and their rules](../../queues/owner-setup.md) | your own act |
-| 3 | Your word on the two boxes. Without it both seats can write and read, but there is no first box to review | your word |
 
 **It doesn't wait for** the merge queue, a casting, a Skill for these seats or the two houses. And the houses don't wait for it.
 
@@ -48,14 +47,14 @@
 
 ## The first increment
 
-**One matter that is really open on the day,** and that both seats see differently. For example: shall the first texts of both houses be asked for at once, or one house after the other?
+**One matter that is really open on the day,** and that both seats can see differently. Whether the houses run side by side is no longer one, because you have decided it. It could be this: a first Company stands, and somebody hears a voice that is still missing in it. **Has that voice earned a commission?** The Impresario says which encounter it would make possible. The Intendant says what the house would keep from it. If that is decided by then or can't start yet, they take another open matter. No house waits for this.
 
 1. The Impresario writes to the Intendant what it wants to bring together, and asks.
-2. The Intendant answers with what it sees, and may disagree.
-3. If something is to be made, one of them commissions it. That is the first item in the other queue.
-4. The two letters go into the first box, and the record into the second.
+2. The Intendant answers with what it sees. It may agree, disagree, or ask for more than was proposed.
+3. If it needs your decision, both letters go to you unedited. If something may be made, one of them commissions it, and that is the first real item. **"Not now" shows as much of the two as a yes.** Nobody makes up an item for the sake of the trial.
+4. The letters come to you in the first pull request of `queue/communication`, and a record, if there is one, in the first one of `queue/commission`. You can read them before that, from the push.
 
-**You review those two boxes.** In them you see whether two seats speak there or one voice with two names. That is a question for a reader, and no check can answer it.
+**You review those two.** There you see whether two seats speak there or one voice with two names. That is a question for a reader, and no check can answer it.
 
 ## When does a seat demonstrably work?
 
@@ -73,7 +72,7 @@
 **One seat at a time, and from one moment on in one place only.**
 
 1. **The evidence goes to you** in one letter, with the places where each thing can be read.
-2. **What is still open is handed over by name.** Each open commission gets one first record under its old number, and each open question one letter. The number of open things must be the same on both sides, and both lists stand in the letter.
+2. **What is still open is handed over by name.** Each open commission gets one first record under its old number, and each open question one letter. Both lists stand in the letter, and they are compared item by item: the same thing, in the same state. That includes what is held, and what was delivered and waits for a decision.
 3. **The stream gets one last comment:** from here on in the queue, with the address. After that nobody works from the stream.
 4. **The seat now looks elsewhere.** Its regular look goes to its mailbox and to the commissions instead of the stream, with the same rhythm as before. If a comment still lands in the old stream, the seat answers it once, in the queue, and leaves the address there.
 5. **You decide that the stream closes.** It stays readable, and nothing in it is moved or deleted.

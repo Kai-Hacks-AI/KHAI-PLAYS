@@ -32,7 +32,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 | **14** | `rigging/merge-queue-checks` | `repertoire` | Rigging, route B | 9 files, +480 −61 | [its own page](../merge-queue/how-it-gets-in.md) |
 | | **the switch** | | the Owner's setting | | the same page |
 | **15** | `rigging/merge-queue-rules` | `repertoire` | Rigging, first through the queue | 4 files, +53 −6 | below |
-| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1259 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
+| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1297 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
 | **17** | `workshop/playhouses/grimm/commission` | `rehearsal/playhouses/grimm` | Casting | 6 files, +568 | [below](#17-and-18-the-houses) |
 | **18** | `workshop/playhouses/andersen/commission` | `rehearsal/playhouses/andersen` | Casting | 5 files, +506 | below |
 | **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +416 | [its own page](../check-playhouse/README.md) |
@@ -54,43 +54,43 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and for commissions (#581)"
 ```
 
-15 files, +1259 −10.
+15 files, +1297 −10.
 
 **All other patches go in unchanged afterwards.** Because the queues are in the same files already, these are the values on this way. They take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) (number 8) and [the merge queue](../merge-queue/how-it-gets-in.md) (number 14). Every file that isn't named here keeps its value. **`AGENTS.md`** isn't touched by any of them. It stays as the Owner amended it in #607 (`5298e30d0eae07f90d236536fa134f6ecdbd1f0b`), and not as number 2 says further down.
 
 | Step | File | Blob |
 |---|---|---|
-| **the queues,** on `21c5208` | `delivery/README.md` | `31592bacb3ea0707c6e62e3cb932a32d33a9e0d0` |
+| **the queues,** on `21c5208` | `delivery/README.md` | `701f9211139db86cb96f0c197ec1675196f7f8fb` |
 | **the queues,** on `21c5208` | `delivery/check-templates.mjs` | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
 | **the queues,** on `21c5208` | `delivery/check-templates.test.mjs` | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
-| **the queues,** on `21c5208` | `delivery/check.mjs` | `3c5e13b3029bea55fc3df5d4793914adc1f5550a` |
-| **the queues,** on `21c5208` | `delivery/items.md` | `575a542aa7c5a58fd55783b085a4086f37648946` |
-| **the queues,** on `21c5208` | `delivery/items.mjs` | `ccbcbd888fbced0b4fd5ae3e7cb56b9c396a6ae2` |
-| **the queues,** on `21c5208` | `delivery/items.test.mjs` | `0ddccbf93d01af811b1513d8230e36473e506981` |
-| **the queues,** on `21c5208` | `delivery/post.md` | `7ca917646d2c8943528c2960ea20e684973c5730` |
-| **the queues,** on `21c5208` | `delivery/post.mjs` | `68ea6406ea0821a1db73cbd739367ef6cdc8211a` |
-| **the queues,** on `21c5208` | `delivery/post.test.mjs` | `44c1f7144cf4208db24b60619ac64180e7c73289` |
-| **the queues,** on `21c5208` | `delivery/queue-fixture.mjs` | `459f73d1ab61305f04c19d0538d831f9b150cb65` |
-| **the queues,** on `21c5208` | `delivery/rulesets.mjs` | `e7844d4bae3c6d7baee76ed947d1f45bea1c4b32` |
-| **the queues,** on `21c5208` | `delivery/rulesets.test.mjs` | `9ec38d3555f7d6b021e5f6d9ed14e97307890cd3` |
-| **the queues,** on `21c5208` | `delivery/rulesets/queue-names.json` | `801b104d8a9da6a3925fe50d676059db94c853ed` |
+| **the queues,** on `21c5208` | `delivery/check.mjs` | `07c6015bc5e228bdd5e9e95ba71ae6ee96b55deb` |
+| **the queues,** on `21c5208` | `delivery/items.md` | `7a8d57a00a1dcd2934ba4acc2787cb7a2a8b5c30` |
+| **the queues,** on `21c5208` | `delivery/items.mjs` | `5abbf7791799a92e82bf55f6559977760948bc40` |
+| **the queues,** on `21c5208` | `delivery/items.test.mjs` | `291ae18aba676f2540585113cf57b70d3272350f` |
+| **the queues,** on `21c5208` | `delivery/post.md` | `07387c0a7fa4b920d1733e2b8e0261d27db55a22` |
+| **the queues,** on `21c5208` | `delivery/post.mjs` | `5d6522a64daea6fe4046ebf5b98da9b70aeb43c8` |
+| **the queues,** on `21c5208` | `delivery/post.test.mjs` | `b375d3ac8ae03cbbb63719c849df65d10db86cce` |
+| **the queues,** on `21c5208` | `delivery/queue-fixture.mjs` | `69c873dff8fd9f310d6fb98e492289cb2b6acf06` |
+| **the queues,** on `21c5208` | `delivery/rulesets.mjs` | `09adef4d0e7c3f9c33349b26df5959c8f02a5b8a` |
+| **the queues,** on `21c5208` | `delivery/rulesets.test.mjs` | `8fa5f94c441df48f19b7cd2749bbf3f59c40a64f` |
+| **the queues,** on `21c5208` | `delivery/rulesets/queue-names.json` | `b803046c2e6579b1a204c602febc4684998a8949` |
 | **the queues,** on `21c5208` | `delivery/rulesets/queues.json` | `164666aec8932b2dd8671a80a61b9d66bdf54f31` |
-| after 8 | `delivery/README.md` | `006cfb796677af377633d9dd65f2e8985c63ee61` |
-| after 8 | `delivery/check.mjs` | `0d35848f00d889d07a6723629757556ab85f1937` |
+| after 8 | `delivery/README.md` | `070287db0530dd8ade32d37286e3123a3a5e6da5` |
+| after 8 | `delivery/check.mjs` | `b7378688e2761a297cc777b903864c27c3cdc4b6` |
 | after 8 | `delivery/commissions.test.mjs` | `329b6b667b7b3da74b786e134336ca4498b24047` |
 | after 14 | `delivery/R0-boundary.md` | `7b2a6b669d534ff06cc22add88ac181843e79fc3` |
-| after 14 | `delivery/README.md` | `0b399c58aecac949cbf85160c3e292f16f550769` |
-| after 14 | `delivery/check.mjs` | `0281ec9d67aa10a212849dd5650c6ae7740f7ace` |
+| after 14 | `delivery/README.md` | `3e631798a65c6082fd2572ca5dab8eafb905b29d` |
+| after 14 | `delivery/check.mjs` | `a06136fe2b9452a289ada869bafdd43cfa3ab1fb` |
 | after 14 | `delivery/merge-queue.test.mjs` | `ec5c38276f009a93606307274409c8528f662844` |
 | after 14 | `delivery/verify-verdict.mjs` | `b2722230b59842902ed38ed1fe68101ff149f847` |
 | after 14 | `delivery/verify-verdict.test.mjs` | `63d5a704e5090f34eb2fe1cd747ac2b3554302f3` |
 | after 14 | `delivery/workflow.test.mjs` | `0c5f97d94b331dbcd84004532b5157fef4d059bc` |
-| after 15 | `delivery/README.md` | `2264cf5434c31b213d500068e0556caad5524756` |
-| after 15 | `delivery/rulesets.mjs` | `eda7077da3ffdacd88e5dc798c5e53d3863d0689` |
-| after 15 | `delivery/rulesets.test.mjs` | `0c07e02d5a1bf56499ed05fba9e0f431b079c697` |
+| after 15 | `delivery/README.md` | `59255d82dd39fa28be55847920f3e6a8ea3cec87` |
+| after 15 | `delivery/rulesets.mjs` | `3ae5041c44836ccab51ef04d66c8bb1d771c0db0` |
+| after 15 | `delivery/rulesets.test.mjs` | `ed08855c0f0f46ec89075bd3b1bdc1388f2aee84` |
 | after 15 | `delivery/rulesets/opening.json` | `0ea70a94e8f1bed3928f5fefdcf04b9ef089faf3` |
 
-**What it costs:** until the switch, each merge into `repertoire` makes the other approvals stale, and a box of letters is a merge too. So a box goes when nothing else waits for approval, for example once a day. **No letter waits for it:** it can be read and answered from the moment it is pushed.
+**What it costs:** until the switch, each merge into `repertoire` makes the other approvals stale, and a round of letters is a merge too. So it goes when nothing else waits for approval, for example once a day. **No letter waits for it:** it can be read and answered from the moment it is pushed.
 
 ## Syncs
 
@@ -249,7 +249,7 @@ Linux, Node 24, on a copy that began at `97bdace` with #603's head `ebb82bf`. Th
 | 17 and 18, before 1, after 3 and after 16 | pass each time |
 | delivery tests after 3, with the template tools | 721 of 721 |
 | delivery tests after 16, with the template tools | 785 of 785 |
-| the queues first, after #609, then 8, 14, 15 | each passes on its route, and 747 of 747 delivery tests pass after the queues |
+| the queues first, after #609, then 8, 14, 15 | each passes on its route, and 748 of 748 delivery tests pass after the queues |
 
 The commands of 1 to 3, 17 and 18 ran in PowerShell 7 against a local copy and gave these blobs.
 
