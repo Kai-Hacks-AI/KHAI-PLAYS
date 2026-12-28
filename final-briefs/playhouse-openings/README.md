@@ -17,4 +17,4 @@ Cast each folder as it is, under `playhouses/<house>/commissions/playhouses-<hou
 
 **They take the place of the commission, the acceptance and the operator's brief in [`playhouses`](../playhouses).** Those were never cast, so there is nothing to amend in a Rehearsal: the smaller package is simply the first. The Persona briefs have moved into a second commission, [`playhouse-personas`](../playhouse-personas), with a Rehearsal of its own.
 
-The request for the session is [here](../../start-request/playhouse-companies.md). **Nothing here authorizes a session.**
+The questions for the sessions are ready, one for [Grimm](../../start-request/house-grimm.md) and one for [Andersen](../../start-request/house-andersen.md). **Nothing here authorizes a session.**

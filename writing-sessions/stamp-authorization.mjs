@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Fills the commit and every hash into the draft authorization of a writing session.
 // node stamp-authorization.mjs <draft> <clone> <full commit> <new file> [folder with the tale, for the Princess Plays]
+// A hash that the draft already names must be the one of the commit, or nothing is written. So a draft that the Owner has seen only gains its commit.
 // The commit is the tip of the unit's Rehearsal once the brief is cast and everything it waits for has arrived by a Sync.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -30,10 +31,12 @@ const listed = [...text.matchAll(/^ {6}- path: (\S+)$/gm)].map(match => match[1]
 const skill = git('ls-tree', '-r', '--name-only', commit, `${SKILL}/SKILL.md`, `${SKILL}/references/`).toString().trim().split('\n').sort();
 if (listed.filter(path => path.startsWith(SKILL)).sort().join() !== skill.join()) throw new Error('the Skill has other files now than the draft lists');
 text = text.replace(/^( {2}commit:).*$/m, `$1 "${commit}"`);
-text = text.replace(/^( {6}- path: (\S+)\n {8}sha256:).*$/gm, (whole, head, path) => {
+text = text.replace(/^( {6}- path: (\S+)\n {8}sha256:) *(.*)$/gm, (whole, head, path, named) => {
   if (path.startsWith('tale/') && !pages) throw new Error('the folder with the tale is needed');
   const bytes = path.startsWith('tale/') ? readFileSync(join(pages, basename(path))) : git('cat-file', 'blob', `${commit}:${path}`);
-  return `${head} "${sha256(bytes)}"`;
+  const hash = sha256(bytes);
+  if (named !== 'null' && named !== `"${hash}"`) throw new Error(`the draft names another version of ${path} than this commit has`);
+  return `${head} "${hash}"`;
 });
 writeFileSync(target, text, { flag: 'wx' });
 console.log(`${listed.length} files, commit ${commit}, authorization ${sha256(text)}`);
