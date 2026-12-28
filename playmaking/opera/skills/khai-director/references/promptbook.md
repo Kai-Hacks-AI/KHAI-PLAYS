@@ -12,7 +12,7 @@ HACKS gives the minimum architecture for establishing and sustaining a multi-tur
 
 ## Production
 
-The Production Promptbook gives the Director the Human’s authority to prepare the Production. The Director owns it as part of the Production. Work with the Human and, for a House commission, the Impresario to record what the Production must achieve, what the Director may change and what requires another decision. State applicable House and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief. Express the permissions and constraints in words. Agree the language and any authorized language-specific conditions with the Human under the invariant in [Performance](#performance).
+The Production Promptbook gives the Director the Human’s authority to prepare the Production. The Director owns it as part of the Production. Work with the Human and, for a Playhouse commission, the Impresario to record what the Production must achieve, what the Director may change and what requires another decision. State applicable Playhouse and lender boundaries. Link the Play and Repertoire, or describe which Plays share the brief. Express the permissions and constraints in words. Agree the language and any authorized language-specific conditions with the Human under the invariant in [Performance](#performance).
 
 ## Performance
 

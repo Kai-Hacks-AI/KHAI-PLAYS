@@ -295,11 +295,11 @@ test('allow only valid optional top-level language in LORE metadata and flag wra
   assert.equal(byLocation(play('wrapped-use'))[0].code, 'invalid-declaration');
 });
 
-test('default scan covers patterns and houses while treating plain Repertoire links as non-Uses', t => {
+test('default scan covers patterns and playhouses while treating plain Repertoire links as non-Uses', t => {
   const patternProc = 'patterns/language/process/speaking.md';
-  const houseBook = 'houses/grimm/sourcebook.md';
-  const housePersona = 'houses/grimm/personas/jacob.md';
-  const houseIndex = 'houses/grimm/house.md';
+  const houseBook = 'playhouses/grimm/sourcebook.md';
+  const housePersona = 'playhouses/grimm/personas/jacob.md';
+  const houseIndex = 'playhouses/grimm/playhouse.md';
   const hostPlay = play('meeting');
   const base = fixture(t, {
     [patternProc]: '# Speaking\n\n## Lever\n\nBorrowed speech.\n',
@@ -309,13 +309,13 @@ test('default scan covers patterns and houses while treating plain Repertoire li
       encodings: [{ id: 'jacob-voice', target: housePersona + '#projection', basis: [houseBook + '#voice-basis'] }],
     }, ['voice-basis'], ['jacob-voice']),
     [housePersona]: '# Jacob\n\n## Projection\n\n' + uses('../../../' + patternProc + '#lever'),
-    [houseIndex]: '# Grimm House\n\n[Jacob](personas/jacob.md)\n[Meeting](../../' + hostPlay + ')\n',
+    [houseIndex]: '# Grimm Playhouse\n\n[Jacob](personas/jacob.md)\n[Meeting](../../' + hostPlay + ')\n',
   });
   const target = join(base.repo, hostPlay);
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(
     target,
-    `# Meeting\n\n## Estate\n\n- Lender: grimm-house at ${base.revision}\n\n${uses('../../' + housePersona + '#projection')}`,
+    `# Meeting\n\n## Estate\n\n- Lender: grimm-playhouse at ${base.revision}\n\n${uses('../../' + housePersona + '#projection')}`,
   );
   base.git('add', hostPlay);
   base.git('commit', '-qm', 'Add meeting play with lender revision');
@@ -389,8 +389,8 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless 
   const playDoc = 'plays/demo/play.md';
   const playBrief = 'plays/demo/commissions/first/brief.md';
   const playAuth = 'plays/demo/commissions/first/authorizations/auth-1.md';
-  const houseDoc = 'houses/demo/house.md';
-  const houseBrief = 'houses/demo/commissions/first/author-brief-jacob.md';
+  const houseDoc = 'playhouses/demo/playhouse.md';
+  const houseBrief = 'playhouses/demo/commissions/first/author-brief-jacob.md';
   const patDoc = 'patterns/demo/play.md';
   const patBrief = 'patterns/demo/commissions/first/brief.md';
   const prodDoc = 'productions/demo/plan.md';
@@ -423,7 +423,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless 
   ];
   const files: Record<string, string> = {
     [playDoc]: '# Demo Play\n',
-    [houseDoc]: '# Demo House\n',
+    [houseDoc]: '# Demo Playhouse\n',
     [patDoc]: '# Demo Pattern\n',
     [prodDoc]: '# Demo Production\n',
     [perfDoc]: '# Demo Performance\n',
@@ -454,7 +454,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless 
   const scopedChecks: Array<[string, string, string]> = [
     ['plays', playDoc, playBrief],
     ['plays/demo', playDoc, playBrief],
-    ['houses/demo', houseDoc, houseBrief],
+    ['playhouses/demo', houseDoc, houseBrief],
     ['patterns/demo', patDoc, patBrief],
     ['productions/demo', prodDoc, prodBrief],
     ['performances/house-a/demo', perfDoc, perfBrief],
@@ -554,16 +554,16 @@ function buildCli(repo: string, revision: string, extraArgs: string[] = []) {
   return { status: result.status, stderr: result.stderr, index: JSON.parse(result.stdout) };
 }
 
-test('#387 T1–T5: same-repository Uses House loans enforce missing/invalid revisions strictly and report upstream edits as gaps', t => {
-  const jacob = 'houses/grimm/personas/jacob.md';
-  const wilhelm = 'houses/grimm/personas/wilhelm.md';
-  const houseIndex = 'houses/grimm/house.md';
-  const houseRep = 'houses/grimm/repertoire.md';
+test('#387 T1–T5: same-repository Uses Playhouse loans enforce missing/invalid revisions strictly and report upstream edits as gaps', t => {
+  const jacob = 'playhouses/grimm/personas/jacob.md';
+  const wilhelm = 'playhouses/grimm/personas/wilhelm.md';
+  const houseIndex = 'playhouses/grimm/playhouse.md';
+  const houseRep = 'playhouses/grimm/repertoire.md';
   const hostPlay = play('meeting');
 
-  // Initial commit containing only the House index (for missing-path check later)
+  // Initial commit containing only the Playhouse index (for missing-path check later)
   const base = fixture(t, {
-    [houseIndex]: '# Grimm House\n',
+    [houseIndex]: '# Grimm Playhouse\n',
     [houseRep]: '# Grimm Repertoire\n',
   });
   const prePersonaSha = base.revision;
@@ -575,15 +575,15 @@ test('#387 T1–T5: same-repository Uses House loans enforce missing/invalid rev
   }, 'Add Grimm personas');
   const jacobBlobBefore = base.git('rev-parse', `${lentSha}:${jacob}`);
 
-  // T1: valid SHA, unchanged blob, plus links to top-level house.md / repertoire.md (excluded)
+  // T1: valid SHA, unchanged blob, plus links to top-level playhouse.md / repertoire.md (excluded)
   const t1Rev = writeCommit(base, {
-    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm at ${lentSha}\n\n${uses('../../' + jacob + '#projection')}\n[House](../../${houseIndex})\n[Rep](../../${houseRep})\n`,
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm at ${lentSha}\n\n${uses('../../' + jacob + '#projection')}\n[Playhouse](../../${houseIndex})\n[Rep](../../${houseRep})\n`,
   }, 'T1 borrow');
   const t1 = buildIndex([{ ...base, revision: t1Rev }]);
   assert.deepEqual(t1.diagnostics, []);
   assert.deepEqual(t1.gaps, []);
 
-  // T5: unrelated file in the same House edited after <sha> -> still clean (exit 0)
+  // T5: unrelated file in the same Playhouse edited after <sha> -> still clean (exit 0)
   const t5Rev = writeCommit(base, {
     [wilhelm]: '# Wilhelm Grimm\n\n## Projection\n\nUpdated Wilhelm only.\n',
   }, 'T5 edit unrelated file');
@@ -610,7 +610,7 @@ test('#387 T1–T5: same-repository Uses House loans enforce missing/invalid rev
   // T2: nonexistent commit SHA -> invalid-lender-revision (not-commit), exit 1
   const badSha = '0'.repeat(40);
   const t2Rev = writeCommit(base, {
-    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm-house at ${badSha}\n\n${uses('../../' + jacob + '#projection')}`,
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm-playhouse at ${badSha}\n\n${uses('../../' + jacob + '#projection')}`,
   }, 'T2 nonexistent SHA');
   const t2 = buildCli(base.repo, t2Rev);
   assert.equal(t2.status, 1);
@@ -620,7 +620,7 @@ test('#387 T1–T5: same-repository Uses House loans enforce missing/invalid rev
 
   // missing-path: valid ancestor commit before borrowed file existed -> invalid-lender-revision (missing-path), exit 1
   const missingPathRev = writeCommit(base, {
-    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm-house at ${prePersonaSha}\n\n${uses('../../' + jacob + '#projection')}`,
+    [hostPlay]: `# Meeting\n\n## Estate\n\n- Lender: grimm-playhouse at ${prePersonaSha}\n\n${uses('../../' + jacob + '#projection')}`,
   }, 'missing-path SHA');
   const mp = buildCli(base.repo, missingPathRev);
   assert.equal(mp.status, 1);
@@ -639,14 +639,14 @@ test('#387 T1–T5: same-repository Uses House loans enforce missing/invalid rev
   assert.equal(t3.index.diagnostics[0].target, jacob);
 });
 
-test('#387 T6: external --lender snapshot behavior remains unchanged alongside same-repo House loans', t => {
-  const jacob = 'houses/grimm/personas/jacob.md';
+test('#387 T6: external --lender snapshot behavior remains unchanged alongside same-repo Playhouse loans', t => {
+  const jacob = 'playhouses/grimm/personas/jacob.md';
   const extPlace = 'playmaking/opera/material/commons/place.md';
   const lender = fixture(t, { [extPlace]: '# Place\n\n## Threshold\n\nStone.\n' });
   const otherRevision = '2'.repeat(40);
   const host = fixture(t, { [jacob]: '# Jacob\n\n## Projection\n\nReady.\n' });
   const rev = writeCommit(host, {
-    [play('mixed')]: `# Mixed\n\n## Estate\n\n- Lender: grimm-house at ${host.revision}\n- Lender: ext at ${lender.revision}\n\n${uses('../../' + jacob + '#projection')}${uses('lender:ext/' + extPlace + '#threshold')}`,
+    [play('mixed')]: `# Mixed\n\n## Estate\n\n- Lender: grimm-playhouse at ${host.revision}\n- Lender: ext at ${lender.revision}\n\n${uses('../../' + jacob + '#projection')}${uses('lender:ext/' + extPlace + '#threshold')}`,
   }, 'Add mixed play');
 
   const ok = buildIndex([{ ...host, revision: rev }, { ...lender, name: 'ext' }]);
@@ -664,8 +664,8 @@ const borrower = (path: string, files: string[], lenders: string, body = '') =>
   `---\ntitle: Meeting\ntype: play\ndescription: Somebody waits.\nlanguage: en\nowner: ${path}\n${lenders ? `lenders:\n  ${lenders}\n` : ''}`
   + `${files.length ? `uses:\n  required:\n${files.map(file => `    - "${file}"\n`).join('')}` : ''}---\n\n## Estate\n\nThe voices are on loan.\n\n${body}`;
 
-test('#387 T7–T9, 512: a link in Company borrows nothing, and a declared House loan is checked', t => {
-  const jacob = 'houses/grimm/personas/jacob.md';
+test('#387 T7–T9, 512: a link in Company borrows nothing, and a declared Playhouse loan is checked', t => {
+  const jacob = 'playhouses/grimm/personas/jacob.md';
   const hostPlay = play('company-meeting');
   const base = fixture(t, { [jacob]: '# Jacob\n\n## Projection\n\nInitial.\n' });
   const lentSha = base.revision;
@@ -679,7 +679,7 @@ test('#387 T7–T9, 512: a link in Company borrows nothing, and a declared House
     assert.deepEqual([linked.index.diagnostics, linked.index.gaps], [[], []]);
   }
   // A lender without a loan stays an error, however many links lead there.
-  const idle = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [], `grimm-house: "${lentSha}"`, table) }, 'lender without a loan'));
+  const idle = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [], `grimm-playhouse: "${lentSha}"`, table) }, 'lender without a loan'));
   assert.deepEqual(idle.index.diagnostics.map((item: { code: string }) => item.code), ['unused-lender']);
 
   // T7: declared without a revision
@@ -690,14 +690,14 @@ test('#387 T7–T9, 512: a link in Company borrows nothing, and a declared House
   assert.equal(t7.index.diagnostics[0].target, jacob);
 
   // T8: declared with a revision that doesn't exist
-  const t8 = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [jacob], `grimm-house: "${'0'.repeat(40)}"`, table) }, 'T8 nonexistent sha'));
+  const t8 = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [jacob], `grimm-playhouse: "${'0'.repeat(40)}"`, table) }, 'T8 nonexistent sha'));
   assert.equal(t8.status, 1);
   assert.equal(t8.index.diagnostics.length, 1);
   assert.equal(t8.index.diagnostics[0].code, 'invalid-lender-revision');
   assert.match(t8.index.diagnostics[0].message, /not-commit/);
 
   // T9: valid revision, then the Persona is edited -> lender-target-changed in gaps, exit 0
-  writeCommit(base, { [hostPlay]: borrower(hostPlay, [jacob], `grimm-house: "${lentSha}"`, table) }, 'T9 pin valid sha');
+  writeCommit(base, { [hostPlay]: borrower(hostPlay, [jacob], `grimm-playhouse: "${lentSha}"`, table) }, 'T9 pin valid sha');
   const t9Rev = writeCommit(base, { [jacob]: '# Jacob\n\n## Projection\n\nUpdated.\n' }, 'T9 edit Jacob');
   const blobAfter = base.git('rev-parse', `${t9Rev}:${jacob}`);
   const t9 = buildCli(base.repo, t9Rev);
@@ -711,7 +711,7 @@ test('#387 T7–T9, 512: a link in Company borrows nothing, and a declared House
 });
 
 test('#387 T10: commit on an unmerged branch is rejected as not-in-history', t => {
-  const jacob = 'houses/grimm/personas/jacob.md';
+  const jacob = 'playhouses/grimm/personas/jacob.md';
   const hostPlay = play('branch-meeting');
   const base = fixture(t, { [jacob]: '# Jacob\n\n## Projection\n\nMain.\n' });
   const mainBranch = base.git('rev-parse', '--abbrev-ref', 'HEAD');
@@ -731,7 +731,7 @@ test('#387 T10: commit on an unmerged branch is rejected as not-in-history', t =
 });
 
 test('#387 T11, 512: a reference-style link borrows nothing either, and changes nothing about a declared loan', t => {
-  const andersen = 'houses/andersen/personas/hans-christian-andersen.md';
+  const andersen = 'playhouses/andersen/personas/hans-christian-andersen.md';
   const hostPlay = play('ref-meeting');
   const base = fixture(t, { [andersen]: '# Andersen\n\n## Projection\n\nInitial.\n' });
   const lentSha = base.revision;
@@ -742,13 +742,13 @@ test('#387 T11, 512: a reference-style link borrows nothing either, and changes 
   assert.equal(linked.status, 0, linked.stderr);
   assert.deepEqual([linked.index.diagnostics, linked.index.gaps], [[], []]);
 
-  for (const [lenders, code] of [['', 'missing-lender-revision'], [`andersen-house: "${'0'.repeat(40)}"`, 'invalid-lender-revision']]) {
+  for (const [lenders, code] of [['', 'missing-lender-revision'], [`andersen-playhouse: "${'0'.repeat(40)}"`, 'invalid-lender-revision']]) {
     const res = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], lenders, refBlock) }, code));
     assert.equal(res.status, 1);
     assert.deepEqual(res.index.diagnostics.map((item: { code: string; target?: string }) => [item.code, item.target]), [[code, andersen]]);
   }
 
-  writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], `andersen-house: "${lentSha}"`, refBlock) }, 'T11 valid sha');
+  writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], `andersen-playhouse: "${lentSha}"`, refBlock) }, 'T11 valid sha');
   const changedRev = writeCommit(base, { [andersen]: '# Andersen\n\n## Projection\n\nUpdated.\n' }, 'T11 edit Andersen');
   const blobAfter = base.git('rev-parse', `${changedRev}:${andersen}`);
   const changed = buildCli(base.repo, changedRev);
@@ -759,13 +759,13 @@ test('#387 T11, 512: a reference-style link borrows nothing either, and changes 
 });
 
 test('#387 X12: a borrowed Persona that was deleted reports missing-target', t => {
-  const andersen = 'houses/andersen/personas/hc.md';
+  const andersen = 'playhouses/andersen/personas/hc.md';
   const hostPlay = play('deleted-persona');
   const base = fixture(t, { [andersen]: '# Andersen\n\n## Projection\n\nInitial.\n' });
   const lentSha = base.revision;
   base.git('rm', '-q', andersen);
   base.git('commit', '-qm', 'Remove borrowed persona');
-  const rev = writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], `andersen-house: "${lentSha}"`) }, 'X12 borrow deleted persona');
+  const rev = writeCommit(base, { [hostPlay]: borrower(hostPlay, [andersen], `andersen-playhouse: "${lentSha}"`) }, 'X12 borrow deleted persona');
   const res = buildCli(base.repo, rev);
   assert.equal(res.status, 1, `expected exit 1 for deleted persona, got ${res.status}`);
   const hit = res.index.diagnostics.find((item: { code: string; field?: string }) => item.code === 'missing-target' && item.field === 'Lender');
@@ -776,7 +776,7 @@ test('#387 X12: a borrowed Persona that was deleted reports missing-target', t =
 test('#387 X15: borrowed files with uppercase, underscore, or brackets are checked, and links to such names borrow nothing', t => {
   const hostPlay = play('filename-chars');
   for (const name of ['Jacob.md', 'hans_christian.md', 'h-c-[1].md']) {
-    const target = `houses/andersen/personas/${name}`;
+    const target = `playhouses/andersen/personas/${name}`;
     const base = fixture(t, { [target]: '# Persona\n' });
     const res = buildCli(base.repo, writeCommit(base, { [hostPlay]: borrower(hostPlay, [target], '') }, `X15 borrow ${name}`));
     assert.equal(res.status, 1, `expected exit 1 for ${name}`);
@@ -785,9 +785,9 @@ test('#387 X15: borrowed files with uppercase, underscore, or brackets are check
     const linked = buildCli(base.repo, writeCommit(base, { [hostPlay]: `# Meeting\n\n[P](<../../${target}>)\n` }, `X15 link ${name}`));
     assert.deepEqual(linked.index.diagnostics, []);
   }
-  const controlBase = fixture(t, { 'houses/andersen/personas/clean.md': '# Clean\n' });
+  const controlBase = fixture(t, { 'playhouses/andersen/personas/clean.md': '# Clean\n' });
   const controlRev = writeCommit(controlBase, {
-    [hostPlay]: '# Meeting\n\n[Bad](<../../houses/andersen/personas/bad%00name.md>)\n',
+    [hostPlay]: '# Meeting\n\n[Bad](<../../playhouses/andersen/personas/bad%00name.md>)\n',
   }, 'X15 control char link');
   const controlRes = buildCli(controlBase.repo, controlRev);
   assert.equal(controlRes.status, 0, controlRes.stderr);
@@ -804,8 +804,8 @@ test('step 1 v2: sources validation matches lang-check, kind enforces same type,
     'plays/cross-kind/play.md': '---\ntitle: P\ntype: play\nlanguage: en\nsource: original\n---\n\n# P\n',
     'plays/cross-kind/place.md': '---\ntitle: Room\ntype: place\nowner: plays/cross-kind/play.md\n---\n\n# Room\n',
     'plays/cross-kind/anna.md': '---\ntitle: Anna\ntype: persona\nowner: plays/cross-kind/play.md\nkind: plays/cross-kind/place.md\n---\n\n# Anna\n',
-    'houses/grimm/house.md': '# Grimm\n',
-    'houses/grimm/personas/self-loan.md': `---\ntitle: SelfLoan\ntype: persona\nowner: houses/grimm/house.md\nuses:\n  required:\n    - houses/grimm/house.md\nlenders:\n  grimm-house: ${'a'.repeat(40)}\n---\n\n# SelfLoan\n`,
+    'playhouses/grimm/playhouse.md': '# Grimm\n',
+    'playhouses/grimm/personas/self-loan.md': `---\ntitle: SelfLoan\ntype: persona\nowner: playhouses/grimm/playhouse.md\nuses:\n  required:\n    - playhouses/grimm/playhouse.md\nlenders:\n  grimm-playhouse: ${'a'.repeat(40)}\n---\n\n# SelfLoan\n`,
     'plays/owner-cycle/play.md': '# OwnerCycle\n',
     'plays/owner-cycle/a.md': '---\ntitle: A\ntype: persona\nowner: plays/owner-cycle/b.md\n---\n\n# A\n',
     'plays/owner-cycle/b.md': '---\ntitle: B\ntype: persona\nowner: plays/owner-cycle/a.md\n---\n\n# B\n',
@@ -817,7 +817,7 @@ test('step 1 v2: sources validation matches lang-check, kind enforces same type,
   assert.ok(diags.some(d => d.location === 'plays/bad-sb-und/sourcebook.md' && d.code === 'invalid-declaration'));
   assert.ok(diags.some(d => d.location === 'plays/bad-sb-groundated/sourcebook.md' && d.code === 'invalid-declaration'));
   assert.ok(diags.some(d => d.location === 'plays/cross-kind/anna.md' && d.code === 'invalid-declaration' && /does not match/.test(d.message)));
-  assert.ok(diags.some(d => d.location === 'houses/grimm/personas/self-loan.md' && d.code === 'unused-lender'));
+  assert.ok(diags.some(d => d.location === 'playhouses/grimm/personas/self-loan.md' && d.code === 'unused-lender'));
   assert.ok(diags.some(d => d.code === 'owner-cycle'));
 });
 
@@ -856,19 +856,19 @@ test('304 (2): unused-lender cannot be satisfied by raw YAML text/comment mentio
   const sha = 'a'.repeat(40);
   const base = fixture(t, {
     'plays/ul/play.md': '---\ntitle: P\ntype: play\nlanguage: en\nsource: original\n---\n\n# P\n',
-    'plays/ul/comment-mention.md': `---\ntitle: "Mentions lender:grimm-house/personas/jacob.md"\ndescription: "Text mentions lender:grimm-house/personas/jacob.md"\n# lender:grimm-house/personas/jacob.md\ntype: persona\nowner: plays/ul/play.md\nlenders:\n  grimm-house: ${sha}\n---\n\n# CommentMention\n`,
-    'houses/ext/sourcebook.md': '---\nlore: 1\nlanguage: en\nsources:\n  - section: work\n    language: en\n    edition: "1843"\nclaims:\n  - id: c1\n    evidence: ["doi:10.1000/ext"]\nresearchers:\n  - name: R\n    orcid: 0000-0001-2345-6789\npublications:\n  - id: "doi:10.1000/ext"\n    title: Ext\n    year: 1843\n    authors:\n      - name: A\n---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\n### c1\n\nClaim.\n\n## Encoding\n\nNote.\n',
-    'plays/ul/sourcebook.md': `---\nlore: 1\nlanguage: en\nlenders:\n  ext-house: ${sha}\nsources:\n  - section: work\n    language: en\n    edition: "1844"\nclaims:\n  - id: c2\n    evidence: []\n    depends_on:\n      - "lender:ext-house/sourcebook.md#c1"\n---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\n### c2\n\nClaim.\n\n## Encoding\n\nNote.\n`,
+    'plays/ul/comment-mention.md': `---\ntitle: "Mentions lender:grimm-playhouse/personas/jacob.md"\ndescription: "Text mentions lender:grimm-playhouse/personas/jacob.md"\n# lender:grimm-playhouse/personas/jacob.md\ntype: persona\nowner: plays/ul/play.md\nlenders:\n  grimm-playhouse: ${sha}\n---\n\n# CommentMention\n`,
+    'playhouses/ext/sourcebook.md': '---\nlore: 1\nlanguage: en\nsources:\n  - section: work\n    language: en\n    edition: "1843"\nclaims:\n  - id: c1\n    evidence: ["doi:10.1000/ext"]\nresearchers:\n  - name: R\n    orcid: 0000-0001-2345-6789\npublications:\n  - id: "doi:10.1000/ext"\n    title: Ext\n    year: 1843\n    authors:\n      - name: A\n---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\n### c1\n\nClaim.\n\n## Encoding\n\nNote.\n',
+    'plays/ul/sourcebook.md': `---\nlore: 1\nlanguage: en\nlenders:\n  ext-playhouse: ${sha}\nsources:\n  - section: work\n    language: en\n    edition: "1844"\nclaims:\n  - id: c2\n    evidence: []\n    depends_on:\n      - "lender:ext-playhouse/sourcebook.md#c1"\n---\n\n## Line of Work\n\nRecord.\n\n## Origin\n\n### Work\n\nCopy.\n\n## Restrictions\n\n### c2\n\nClaim.\n\n## Encoding\n\nNote.\n`,
   });
   const res = buildCli(base.repo, base.revision);
   assert.equal(res.status, 1);
   const diags: Array<{ code: string; location: string; target?: string }> = res.index.diagnostics;
   assert.ok(
-    diags.some(d => d.location === 'plays/ul/comment-mention.md' && d.code === 'unused-lender' && d.target === 'grimm-house'),
+    diags.some(d => d.location === 'plays/ul/comment-mention.md' && d.code === 'unused-lender' && d.target === 'grimm-playhouse'),
     `expected unused-lender for text-only mention, got ${JSON.stringify(diags)}`,
   );
   assert.ok(
-    !diags.some(d => d.location === 'plays/ul/sourcebook.md' && d.code === 'unused-lender' && d.target === 'ext-house'),
+    !diags.some(d => d.location === 'plays/ul/sourcebook.md' && d.code === 'unused-lender' && d.target === 'ext-playhouse'),
     `did not expect unused-lender for real claims[].depends_on, got ${JSON.stringify(diags)}`,
   );
 });
@@ -960,11 +960,11 @@ test('592/614: Sourcebook allows top-level sections mapping and rejects non-mapp
   );
 });
 
-test('512: a House or a Play owns itself, and every file of it can be borrowed with a pinned revision', t => {
-  const place = 'houses/grimm/house.md';
-  const persona = 'houses/grimm/personas/jacob.md';
+test('512: a Playhouse or a Play owns itself, and every file of it can be borrowed with a pinned revision', t => {
+  const place = 'playhouses/grimm/playhouse.md';
+  const persona = 'playhouses/grimm/personas/jacob.md';
   const play = 'plays/visit/play.md';
-  const room = (owner: string, light: string) => `---\ntitle: Grimm House\ntype: place\nlanguage: en\nowner: ${owner}\n---\n\n## Shown\n\n${light}\n`;
+  const room = (owner: string, light: string) => `---\ntitle: Grimm Playhouse\ntype: place\nlanguage: en\nowner: ${owner}\n---\n\n## Shown\n\n${light}\n`;
   const visit = (lenders: string) => `---\ntitle: Visit\ntype: play\ndescription: Somebody waits.\nlanguage: en\nowner: ${play}\n${lenders}uses:\n  required:\n    - ${place}\n---\n\n## Estate\n\nThe room is on loan.\n`;
   const codes = (index: { diagnostics: { code: string }[]; gaps: { code: string }[] }) =>
     [index.diagnostics.map(d => d.code).sort(), index.gaps.map(g => g.code)];
@@ -977,25 +977,25 @@ test('512: a House or a Play owns itself, and every file of it can be borrowed w
 
   const unpinned = writeCommit(base, { [play]: visit('') }, 'borrow without a revision');
   assert.deepEqual(codes(buildCli(base.repo, unpinned).index), [['missing-lender-revision'], []]);
-  const pinned = writeCommit(base, { [play]: visit(`lenders:\n  grimm-house: "${base.revision}"\n`) }, 'borrow the Place');
+  const pinned = writeCommit(base, { [play]: visit(`lenders:\n  grimm-playhouse: "${base.revision}"\n`) }, 'borrow the Place');
   assert.deepEqual(codes(buildCli(base.repo, pinned).index), [[], []]);
   const changed = writeCommit(base, { [place]: room(place, 'Two lamps.') }, 'change the Place');
   assert.deepEqual(codes(buildCli(base.repo, changed).index), [[], ['lender-target-changed']]);
 
-  // The records of the House follow the same rule: a link borrows nothing, and what the front matter names needs its revision.
+  // The records of the Playhouse follow the same rule: a link borrows nothing, and what the front matter names needs its revision.
   for (const name of ['sourcebook', 'repertoire']) {
-    const record = `houses/grimm/${name}.md`;
+    const record = `playhouses/grimm/${name}.md`;
     const reader = 'plays/reader/play.md';
     const held = writeCommit(base, { [record]: name === 'sourcebook' ? lore({ language: 'en' }) : '# Repertoire\n' }, name);
     const read = (files: string[], lenders: string, body = '') => codes(buildCli(base.repo, writeCommit(base, { [reader]: borrower(reader, files, lenders, body) }, `read ${name}`)).index);
     assert.deepEqual(read([], '', `[The record](../../${record}) says more.\n`), [[], ['lender-target-changed']]);
     assert.deepEqual(read([record], ''), [['missing-lender-revision'], ['lender-target-changed']]);
-    assert.deepEqual(read([record], `grimm-house: "${held}"`), [[], ['lender-target-changed']]);
+    assert.deepEqual(read([record], `grimm-playhouse: "${held}"`), [[], ['lender-target-changed']]);
     base.git('rm', '-q', reader);
     base.git('commit', '-qm', 'without the reader');
   }
 
-  // Another Play borrows the first one. Its House is not borrowed with it, and a plain link borrows nothing.
+  // Another Play borrows the first one. Its Playhouse is not borrowed with it, and a plain link borrows nothing.
   const after = 'plays/after/play.md';
   const next = (front: string, prose = 'It follows a visit.') => `---\ntitle: After\ntype: play\ndescription: The next day.\nlanguage: en\n${front}---\n\n## Estate\n\n${prose}\n`;
   const own = `owner: ${after}\n`;
@@ -1006,6 +1006,6 @@ test('512: a House or a Play owns itself, and every file of it can be borrowed w
   assert.deepEqual(codes(buildCli(base.repo, writeCommit(base, { [after]: next(own + uses) }, 'no revision')).index), [['missing-lender-revision'], []]);
   assert.deepEqual(codes(buildCli(base.repo, writeCommit(base, { [after]: next(`${own}lenders:\n  visit-play: "${lent}"\n${uses}`) }, 'borrow a Play')).index), [[], []]);
 
-  const foreign = writeCommit(base, { [place]: room(persona, 'A lamp.') }, 'a House cannot belong to its Persona');
+  const foreign = writeCommit(base, { [place]: room(persona, 'A lamp.') }, 'a Playhouse cannot belong to its Persona');
   assert.deepEqual(codes(buildCli(base.repo, foreign).index)[0], ['owner-cycle', 'owner-mismatch']);
 });
