@@ -1262,6 +1262,16 @@ function checkPureSync({ baseFiles, mergeFiles }, record, basis, incoming) {
   }
 }
 
+// Every Playhouse has a Company of its own. Which Positions stand in it, and who is cast, the Playhouse decides.
+function requireCompany(unit, files) {
+  if (!unit?.startsWith('playhouses/') || !files.has(`${unit}/playhouse.md`)) return;
+  const overview = `${unit}/company/README.md`;
+  if (!isRegularFile(files.get(overview))) {
+    reject(`The Playhouse ${unit}/ has no Company.`,
+      `Cast ${overview} with its Positions into the Rehearsal before the Closing. Their seats may stand vacant.`);
+  }
+}
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1301,6 +1311,7 @@ function checkNewRoute(route, paths) {
       reject('Opening requires unit work and its own Closing Casting mark.', 'Complete the Closing Casting before Opening.');
     }
     if (!manifest) checkPreservation(work, route, unit, true);
+    requireCompany(unit, mergeFiles);
     return 'Opening';
   }
 
@@ -1351,6 +1362,7 @@ function checkNewRoute(route, paths) {
         'Cast the work first, then add only the spent mark from a same-repository Workshop.');
     }
     if (!manifest) checkUnitPaths(total.filter(path => path !== record.path), unit);
+    requireCompany(unit, mergeFiles);
     return 'Closing Casting';
   }
   if (!paths.length) reject('The proposed merge changes no files.', 'Close the empty PR or add an in-unit change.');
