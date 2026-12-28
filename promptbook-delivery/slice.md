@@ -67,3 +67,5 @@ The second start stopped at its fourth call. Three contributions were played, an
 **What the program can't do:** if a performer says something beside the role without the `//`, it stands in the scene as said, and the other performer hears it. Nothing is cleaned up by hand.
 
 The room is `room-13`.
+
+**The login no longer has to be pasted each time (1372).** `start-slice.ps1` asks for it once and can keep it for this Windows account, encrypted by Windows, in `%LOCALAPPDATA%\khai-plays\login.clixml`. `-Step save-login` stores or replaces it, and `-Step forget-login` deletes it. It is never a lasting environment variable, and an API key is refused. Every program that runs under the same Windows account could still open the file. So the link to the Owner's yes is what stands before a start, and a person should check that it says yes to exactly this one.
