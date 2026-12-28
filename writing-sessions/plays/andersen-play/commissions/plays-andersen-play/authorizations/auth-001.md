@@ -85,7 +85,7 @@ This authorization covers one session, which writes the Play. One more is held b
 
 The Impresario operates the session on one machine. It is new and starts in an empty folder outside any repository, without web, connectors, memory or sub-agents. It may get the output of the format checks back up to three times in the same conversation.
 
-The three page images show only the tale. Page 42 is cut above the title, because the last two lines of another tale stand there. The hash above is that of the cut image.
+The three page images show only the tale. Page 42 is cut above the title, because the end of another tale stands there. The hash above is that of the cut image.
 
 If the program or the model can't be had, the session waits and the Owner is asked. No other model steps in. If the brief or any other fixed input changes, this authorization no longer holds and a new one is needed.
 

@@ -18,7 +18,7 @@ We found it in the copy of the Bavarian State Library, `bsb10109707`, by its sea
 | scan 459 | the end of the tale, "noch heute die Hochzeit feiern" |
 | scan 460 | the beginning of no. 183 |
 
-We couldn't open the images themselves from here, so a person confirms this with the first look at scan 457.
+Tech Table has [checked the pages of both books](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8135156698) since, and the numbers are right. A person still looks at each image.
 
 `grimm-play-pages.patch` corrects the three places in the author's brief, on `fda1dbc`, the head of #555. `meeting-pages.patch` corrects the one place in the operator's brief of *The Meeting*, on top of `playhouse-rename/7-meeting.patch`. The Sourcebooks of both cast lenses name the same wrong pages (`patterns/grimm/sourcebook.md` line 76, `patterns/andersen/sourcebook.md` line 44). No test run gets a Sourcebook, so that waits for the next Casting of each lens.
 
@@ -32,11 +32,11 @@ We couldn't open the images themselves from here, so a person confirms this with
 | `page-1.jpg` | page 441, scan 457 | page 42, page 59 of the PDF |
 | `page-2.jpg` | page 442, scan 458 | page 43, page 60 of the PDF |
 | `page-3.jpg` | page 443, scan 459 | page 44, page 61 of the PDF |
-| What else is on them | nothing, as far as the searchable text shows | **above the title on page 42 stand the last two lines of *Lille Claus og store Claus*** |
+| What else is on them | nothing, as far as the searchable text shows | **above the title on page 42 stands the end of *Lille Claus og store Claus*, four lines in two paragraphs, with a rule below** |
 
 Both are scans by the library that owns the book. The Bavarian library allows non-commercial use. The images are used in one session and never published.
 
-**Cut the two lines above the Danish title off.** That tale is on the list from which nothing may be borrowed, and the author shouldn't see its end. The printed page number may go with them, because it is written down in `pages.json`.
+**Cut off everything above the Danish title, down to the rule and with it.** That tale is on the list from which nothing may be borrowed, and the author shouldn't see its end. The printed page number may go with them, because it is written down in `pages.json`.
 
 ## How to get them
 

@@ -11,7 +11,7 @@ import { check } from '../page-images/check-pages.mjs';
 
 const PLAYS = {
   'grimm-play': { title: 'Grimm Play', lens: 'grimm', pages: /441(–| bis )443/, issue: 503 },
-  'andersen-play': { title: 'Andersen Play', lens: 'andersen', pages: /42(–| to | til )44/, issue: 504, cut: ' Page 42 is cut above the title, because the last two lines of another tale stand there.' },
+  'andersen-play': { title: 'Andersen Play', lens: 'andersen', pages: /42(–| to | til )44/, issue: 504, cut: ' Page 42 is cut above the title, because the end of another tale stands there.' },
 };
 const here = dirname(fileURLToPath(import.meta.url));
 const [play, clone, pages, target] = process.argv.slice(2);
