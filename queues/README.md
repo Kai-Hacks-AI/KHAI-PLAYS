@@ -58,7 +58,7 @@
 | 1 | The root Positions have landed | under way | |
 | 2 | The doors, the check for a Company and the merge queue have landed | under way | |
 | 3 | **`rigging/queues`**, one pull request | ChBrain | **the Owner's** |
-| 4 | Two waiting branches, and two rulesets that keep them from force pushes and from deletion | the Owner, after looking at [the exact names and rules](#step-4-the-owners-own-act) | |
+| 4 | Two waiting branches, and two rulesets that keep them from force pushes and from deletion | the Owner, after looking at [the exact names and rules](owner-setup.md) | |
 | 5 | Two seats begin, the Impresario and Preview Panel, with real letters and real items, and collect [the evidence](#when-the-issue-streams-retire) | both | one for each box |
 | 6 | The other seats follow. The streams end after a decision of its own | all | the Owner's |
 | 7 | Registrations name an item, as in [1599](../registration-identity/README.md) | Rigging | the Owner's |
@@ -93,40 +93,7 @@ It fits after [the doors](../entrances/patches/1-checks-know-doors.patch), [the 
 
 ### Step 4, the Owner's own act
 
-**This is what would be set up. Nothing of it is active before the Owner has looked at it and done it.**
-
-| Branch | Who writes there | What lies there |
-|---|---|---|
-| `post/queue` | every seat, without a pull request | letters that wait |
-| `item/queue` | every seat, without a pull request | records of commissions that wait |
-
-| Ruleset | Branches | What it forbids | Exceptions |
-|---|---|---|---|
-| `queues` | `post/*` and `item/*`, so the two queues and every box | rewriting what was pushed (`non_fast_forward`) | nobody |
-| `queues-stay` | `post/queue` and `item/queue` | deleting the branch (`deletion`) | nobody |
-
-**Their exact text** is in the pull request of step 3: `delivery/rulesets/queues.json` (blob `c4565b9433c2f2d6ad457ce06294612cc6f8bc6a`) and `delivery/rulesets/queues-stay.json` (blob `c9f45063d0064d028b46a2a132af0611e1da4420`).
-
-| What the Owner asked for | How it is kept |
-|---|---|
-| no force pushes | the ruleset `queues` |
-| governed integration | from a queue, texts reach `repertoire` only in a box: a pull request with the same check and the same approval as any other |
-| records are preserved | the check refuses a box that changes or removes a letter or a record that has arrived |
-
-**A box may be deleted after its merge,** like any other branch, because by then its texts lie on `repertoire`.
-
-**What these rules don't do:** they don't look at a text when it is pushed. Whoever may write to the repository may push to a queue. The check reads it when a box takes it along.
-
-The rules come first and the branches second, so that no queue is ever without them. On a fresh clone of `repertoire`, after step 3:
-
-```
-node delivery/rulesets.mjs install queues
-node delivery/rulesets.mjs install queues-stay
-git push origin origin/repertoire:refs/heads/post/queue origin/repertoire:refs/heads/item/queue
-node delivery/rulesets.mjs diff
-```
-
-The last line compares what GitHub has with the approved files. Between step 3 and step 4 it reports the two rulesets as missing, and that is right.
+Two waiting branches, `post/queue` and `item/queue`, and two rulesets that nobody is excepted from: one forbids rewriting them, the other forbids deleting them. **[The exact names, rules and commands stand on a page for the Owner.](owner-setup.md)** Nothing of it is active before the Owner has done it.
 
 ## How long the Owner approves each box
 
@@ -158,7 +125,7 @@ The last line compares what GitHub has with the approved files. Between step 3 a
 | 2 | **Who drives which?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163251109):** the Impresario the letters, the Intendant the commissions, neither above the other and neither a gate |
 | 3 | **May a delivery name a commit or a pull request?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163264340):** a commit, yes. A pull request, never, in either queue. It names the item instead |
 | 4 | **Does a box of commission records need your approval each time?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164488890):** yes at first, for both queues. It becomes automatic step by step once the mechanism is proven |
-| 5 | **The two branches and the two rulesets,** step 4 | **[Approved in principle](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164509811).** The Owner looks at [names and rules](#step-4-the-owners-own-act) and sets them up |
+| 5 | **The two branches and the two rulesets,** step 4 | **[Approved in principle](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164509811).** The Owner looks at [names and rules](owner-setup.md) and sets them up |
 | 6 | **When do the streams end?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164531375):** "event & evidence driven. Not time driven." [Five things](#when-the-issue-streams-retire) have to be shown, and then the Owner decides |
 
 **Decided before, and kept:** mailboxes for the units, no fixed hours, approval by hand at first, letters live on `repertoire`, records are only added to, references point backwards, and no force pushes.
