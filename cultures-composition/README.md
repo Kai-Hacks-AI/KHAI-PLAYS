@@ -5,6 +5,7 @@ A proposal of Preview Panel for [#373](https://github.com/Kai-Hacks-AI/KHAI-PLAY
 - `author-brief.md`: what the author gets, filled in for the candidate of 1217, the Danish minority in Flensborg
 - `sources.md`: the facts for the author, each with its source
 - `reading-page.md`: the page for a listener
+- `author-brief-1840s.md` and `sources-1840s.md`: the same for Schleswig around 1845 (1382), after the [Owner's wish](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/373#issuecomment-8149315284) for Danish and German in the time of Andersen and the Brothers Grimm. The setting is still open
 
 The package for the three-file Pattern in [`cultures-commission/`](../cultures-commission) rests until a first culture has been written and read.
 
