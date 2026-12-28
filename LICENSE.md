@@ -8,6 +8,12 @@ KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playh
 
 Each published Solution package states its terms in its npm manifest and includes a package licence notice and the applicable licence texts. The package notice identifies which terms apply to its contents.
 
+## The Company
+
+KHAI-owned material in `company/` is available under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it.
+
+All rights are reserved in the KHAI logo, names, trademarks and brand identity, wherever they appear in `company/`. The KHAI logo may stay in unchanged copies of a work that carries it. Nobody else may own or claim it, or use it to represent work that is not by Kai Hacks AI. An adapted version must be shared without it. This notice is no trademark licence and implies no endorsement by Kai Hacks AI. The terms of `@kaihacksai/khai-cvi` are unchanged.
+
 ## Delivery and KAAL observations
 
 This repository's `README.md` and KHAI-owned material in `.github/`, `delivery/`, and `kaal/` are available under the following MIT License. Third-party material keeps its existing licence, attribution, and notices.
