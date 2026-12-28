@@ -19,7 +19,7 @@
 
 **One thing the Commission Queue can do that issues never could: the first claim counts.** The records of an item are numbered. If two seats claim it at the same moment, both want to write `2.md`, and Git takes only the first.
 
-**What we write stays prose.** Only the first line has a form, the one we use already. A script reads that line and nothing else. The two guides are part of the patch: `delivery/post.md` and `delivery/items.md`.
+**What we write stays prose.** Only the first line has a form, the one we use already. A script reads that line and nothing else. How a letter and a commission differ in tone is [Scene Shop's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8163616947): a letter goes from one standpoint to another and leaves room for a different answer, and a commission says what is wanted, why, and what stays as it is. The guides say so in a few sentences and give no template. The two guides are part of the patch: `delivery/post.md` and `delivery/items.md`.
 
 ## Which Position drives which
 

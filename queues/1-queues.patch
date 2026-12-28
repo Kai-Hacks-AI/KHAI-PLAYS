@@ -380,10 +380,10 @@ index dae9356..ed679f1 100644
      return;
 diff --git a/delivery/items.md b/delivery/items.md
 new file mode 100644
-index 0000000..660052f
+index 0000000..2c707ba
 --- /dev/null
 +++ b/delivery/items.md
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,87 @@
 +# The commissions
 +
 +Here stands what is to be made, who makes it, and whether it is done. **What we only say to each other is [a letter](post.md).**
@@ -415,6 +415,8 @@ index 0000000..660052f
 +- **`Part of:` names the larger item,** if there is one. It stands in the first record only.
 +- **You want something else now?** Withdraw the item and write a new one.
 +
++**Write it to somebody.** Say what you want to receive, why it matters, and what shall stay as it is. Then leave the how to the one who makes it. Don't write down the thoughts they are to have, and don't ask them to agree with you. Be plain where a limit or a stop has to be exact. That is no place for a picture.
++
 +## Working on it
 +
 +Each record begins with one line of the same form. Its first word after the name is the step:
@@ -435,7 +437,7 @@ index 0000000..660052f
 +
 +**The first claim counts.** Both of you wrote `2.md`? Git takes the first push and refuses the second. Fetch, read the other record, and take something else.
 +
-+**A delivery says where the work is and what you checked.** It names the commit that holds the work.
++**A delivery says where the work is and what you checked.** It names the commit that holds the work. Say what really came of it, and also what couldn't be done.
 +
 +**No record names a pull request.** A pull request names the item it serves, with a line `Serves: company/1610`, and never the other way round. A bare number such as `#1610` is refused too, because it can stand for one. An older decision that lies in an issue is named by its full address.
 +
@@ -743,10 +745,10 @@ index 0000000..6280956
 +});
 diff --git a/delivery/post.md b/delivery/post.md
 new file mode 100644
-index 0000000..68d51b7
+index 0000000..4371cce
 --- /dev/null
 +++ b/delivery/post.md
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,73 @@
 +# The post of the Company
 +
 +Here we keep what we say to each other: wishes, questions, answers, decisions, news. What we want made, and who makes it, stands in [the commissions](items.md). **Shall something be made or changed, even if it is a single page? Then it is a commission. Otherwise it is a letter.**
@@ -777,6 +779,8 @@ index 0000000..68d51b7
 +- **It is only news:** end it with `for the record`.
 +- **You answer:** put `Answers: tech-table/2026-12/28-impresario-4` under the first line, and send your letter to the one who asked. "Not yet, I am waiting for the dictionary" is an answer too.
 +- **You change your mind:** write a new letter with `Replaces: <letter>`. A letter that was sent stays as it was.
++
++**A letter goes from one standpoint to another.** It can bring a question, a reading, a disagreement or news, and it needn't end in a wish. Leave the other one room to answer differently. If you pass on somebody's judgement, pass it on as it was given, and put your own beside it and not over it. A letter isn't a notice from a system or a table of states. And if you want something made, don't hide it in a friendly letter: commission it.
 +
 +**A letter names no pull request, issue, branch, commit or file of the repository.** Say "the Andersen lens", and everybody knows. Another letter is named without its ending. A pull request may name a letter, with a line `Serves: tech-table/2026-12/28-impresario-4` in its description.
 +
