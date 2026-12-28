@@ -4,7 +4,7 @@
 
 **May the Grimm Play be written in one model session, and after it the Andersen Play in another? One more session for each is only for a technical failure.**
 
-**Not yet: this page shows what the question will be.** Each Play waits for the test and the Opening of its own lens. Then the authorization names every file with its hash, and we ask for each Play separately.
+**Not yet: this page shows what the question will be.** Each Play waits for the Opening of its own lens. Then the authorization names every file with its hash, and we ask for each Play separately.
 
 **Language and Tongues no longer hold the Plays up.** That is your [decision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8132647908): a Play takes one of them in only where it adds meaningful dramatic tension.
 
@@ -29,53 +29,34 @@ Claude Opus 5.6 at medium effort writes, on your subscription. **Together 2 sess
 
 ## The acceptance
 
-It stands in the cast `acceptance.md` of each Play, with one change that waits for your review (1122 and 1145, [`princess-play-briefs`](../princess-play-briefs)): the brief asks for a choice that the tale doesn't pose, the forces that meet, the costs and what can bring the Play to a stop, and it asks for no list of endings. You judge the requirements on quoted lines. The reading question of #543 asks and doesn't gate. A reading by a second model isn't part of this and would need its own yes.
+It stands in the cast `acceptance.md` of each Play, as you approved it in #555 and #556: the brief asks for a choice that the tale doesn't pose, the forces that meet, the costs and what can bring the Play to a stop, and it asks for no list of endings. You judge the requirements on quoted lines. The reading question of #543 asks and doesn't gate. A reading by a second model isn't part of this and would need its own yes.
 
-**Version 4 is ready (1188), and it answers the Critic.** It comes in two parts. The plain corrections change nothing that you judge. Three small changes need your word, and each can be taken or left alone: [`princess-play-briefs/v4`](../princess-play-briefs/v4).
+**Version 4 is in both briefs (1188, 1210).** It answers the Critic, with the changes you authorized on 28 December.
 
-## What is still missing
+## What is still missing for the Grimm Play
 
-*As of 28 December 2026. This table is no green light. Only `prepare-authorization.mjs` says what is open on the day.*
+*As of 28 December 2026, 11:15 in Copenhagen. Only `prepare-authorization.mjs` says what is open on the day: three of its nine points are done, and six are open.*
 
-| | Grimm Play | Andersen Play |
-|---|---|---|
-| You open the lens on your own artistic reading. Its test is on record as *Not established* | your decision | your decision |
-| The brief and the commission change once more (1122, 1135, 1145), best with [version 4](../princess-play-briefs/v4) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
-| The changes to the Playwright Skill (1119) have opened and arrived by a Sync | open | open |
-| Three page images, checked against the print. [Which ones, and how](../page-images) | the Impresario fetches them | the same, with page 42 cut above the title |
-| The authorization is stamped with `prepare-authorization.mjs` | as soon as everything above is there | the same |
-| `check` has passed on Windows with this stamped draft | before it is cast | the same |
-| The authorization is cast | last | last |
-
-## The whole way to the first writing session
-
-The Grimm Play comes first. **You decide 12 times,** and most of these are short: one comment and eleven pull requests. The two rows with letters can run side by side.
+**You approve seven more times. The last one starts the writing.**
 
 | | Step | Who does it | Your yes | Closes |
 |---|---|---|---|---|
-| 1 | Merge the registration [#557](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/557) | you | 1 | |
-| 2 | Merge the brief [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | you | 2 | the brief is cast, with the right pages |
-| **a** | **The Playwright Skill** | | | |
-| a1 | Casting of the new wording | Impresario | 3 | |
-| a2 | Closing | Impresario | 4 | |
-| a3 | Opening | Impresario raises it | 5 | **point 3:** the Skill has opened |
-| **b** | **The Grimm lens** | | | |
-| b1 | "Yes" to the lens tests on [#473](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473) | you | 6, given on 28 December | done |
-| b2 | The first check of the reader. It stopped the test, which ended as *Not established* | Impresario | | done, no more sessions |
-| b3 | Make the record | Impresario | | done |
-| b4 | Casting of the record, with three small changes to the lens | Impresario | 7 | |
-| b5 | Closing. You first decide, on your own artistic reading, whether the lens opens | Impresario | 8 | |
-| b6 | Sync with `repertoire` | Impresario | 9 | |
-| b7 | Opening, after a3 | Impresario raises it | 10 | **points 1 and 2:** the lens has opened, with the record of its test |
-| 3 | Sync of the Grimm Play, after a3 and b7 | Impresario | 11 | **points 4 and 5:** the Play has the lens and the Skill as they opened |
-| 4 | Fetch three page images. Somebody who reads Fraktur looks at them | Impresario, a person | | the images are checked. Possible at any time |
-| 5 | `prepare-authorization.mjs`, then `check` with the stamped draft on Windows, then the Casting of the authorization | Impresario | 12 | **the stamp** |
-| 6 | `setup`, then one session of at most 180 minutes | Impresario | | |
+| 1 | Playwright Skill: Sync | Impresario | 1 | |
+| 2 | Playwright Skill: Opening | Impresario | 2 | **point 3:** the Skill has opened |
+| 3 | Grimm lens: Closing, [#568](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/568) | Impresario | 3 | |
+| 4 | Grimm lens: Sync, after 2 | Impresario | 4 | |
+| 5 | Grimm lens: Opening | Impresario | 5 | **points 1 and 2:** the lens has opened, with the record of its test |
+| 6 | Grimm Play: Sync | Impresario | 6 | **points 4 and 5:** the Play has the lens and the Skill as they opened |
+| 7 | Three page images. Somebody who reads Fraktur looks at each | Impresario, a person | | **point 9.** Possible today, it waits for nothing |
+| 8 | `prepare-authorization.mjs`, then `check` with the stamped draft on Windows, then the Casting | Impresario | 7 | **the authorization** |
+| 9 | `setup`, then one session of at most 180 minutes | Impresario | | |
 
-- **The two Openings never stand open together.** Whichever is ready first goes first, and the other gets a Sync.
-- **No step before the writing session needs a model any more.**
-- **An extra Sync** is needed whenever something else merges into `repertoire` in between. Each one is another yes.
-- **The Andersen Play** goes the same way with [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) and its own lens, whose test also ended as *Not established*. The Skill has opened by then, so that part falls away.
+- **Done:** the registration, the brief with its forces and the right pages, the Skill's Casting and Closing, the record of the lens test, and your artistic decision to open the lens.
+- **Other merges into `repertoire`** (#566, #567, the Director Skill, the Andersen lens) make a Sync stale. Merge them before step 1 or after step 6. Otherwise a Sync comes again, and with it a yes.
+- **One Opening at a time.** Steps 2 and 5 never stand open together.
+- **The whole way was rehearsed** in a throwaway clone, with stand-in pictures instead of the pages. All nine points turned green, and the authorization names 21 files. [Its text](grimm-play-authorization-preview.md) is there to read now.
+
+**The Andersen Play** goes the same way afterwards. The Skill has opened by then, so five approvals are left: Closing [#569](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/569), Sync and Opening of its lens, Sync of the Play, authorization.
 
 ---
 

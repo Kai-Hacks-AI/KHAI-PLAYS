@@ -10,3 +10,4 @@
 | `director-promptbook-authority.patch` | **waits for the Owner's answer to 1200.** The Promptbook as the one source, participants' own words, a test's criteria outside, and no more "card". Applies on #561 (`f6af35a`) |
 | `playwright-no-card.patch` | **waits for the same answer.** One word in `choosing-material.md`. Applies on `90e5354` |
 | `openings.md` | the order and the texts for the Openings of both Skills |
+| `playwright-558-other-owners.patch` | six sentences on the Owner chapter, with Scene Shop's 1214 taken in (1237). For the next Playwright commission. Applies on `90e5354`, together with `playwright-no-card.patch` and before rename step 5. 124 of 124 tests pass with both |

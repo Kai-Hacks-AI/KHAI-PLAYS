@@ -1,0 +1,51 @@
+# Preview: the authorization of the Grimm Play (1243)
+
+*Not an authorization, and nothing starts from it. It comes from a rehearsal with stand-in pictures. The hashes below hold only if none of the files changes before the day.*
+
+## The text of the pull request
+
+> CAST: authorization of the writing session for the Grimm Play (#503)
+>
+> **May the Grimm Play be written in one model session, with one more only for a technical failure?** Your approval of this pull request is the yes, and it is the only one: the session starts with exactly these files or not at all.
+>
+> - **Who writes:** `claude-opus-5-6` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times.
+> - **What the author gets:** 21 files, each named with its hash: the brief, three printed pages of the tale, four files of the lens, the Playwright Skill. Nothing else, no web, no other Play.
+> - **State of the briefs:** `<commit on the day>`, with the lens and the Skill as they opened.
+>
+> | File | SHA-256 |
+> |---|---|
+> | `auth-001.md` | `<on the day>` |
+> | `author-brief.md` | `de8387f7c5c96a993f38223145ca2194669bb0ef190eac9f4c60f9fd1e85de76` |
+> | `tale/page-1.jpg`, stays on the operator's machine | `<on the day>` |
+> | `tale/page-2.jpg`, stays on the operator's machine | `<on the day>` |
+> | `tale/page-3.jpg`, stays on the operator's machine | `<on the day>` |
+>
+> **It covers no reading or judgement of the Play, no second version, no Performance, no Opening and no Publication.** A weak text is never a reason to run again.
+>
+> **One file enters:** `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md`. It is frozen from then on. If a file on its list changes, it no longer holds and a new one is needed.
+
+## The files the author gets
+
+| File | SHA-256 today |
+|---|---|
+| `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `de8387f7c5c96a993f38223145ca2194669bb0ef190eac9f4c60f9fd1e85de76` |
+| `patterns/grimm/play.md` | `8e47f0d72e1229ca44e121f7b9ec0f98e885b9ac87545887f996e39b5d46135e` |
+| `patterns/grimm/process/telling.md` | `09cc23fc6327197db57e9371c3b628cdfdfc6d5a0c611f84ce799bb0b44573a4` |
+| `patterns/grimm/position/teller.md` | `d94859eaf35d27f759e1c13553d3d77f3046c35aa973ff5b2b4b7207287d276a` |
+| `patterns/grimm/pitch/grimm.md` | `ce99842578d4cad34591349eecdb37ede005f4b961ce8ce6b4e75be295d1d78c` |
+| `tale/page-1.jpg` | the real page, on the day |
+| `tale/page-2.jpg` | the real page, on the day |
+| `tale/page-3.jpg` | the real page, on the day |
+| `playmaking/opera/skills/khai-playwright/SKILL.md` | `b9a81ca18da07530362a1aa042887a47085e7d652bbb7d4dd65d18c3eea67827` |
+| `playmaking/opera/skills/khai-playwright/references/choosing-material.md` | `cc2245008e41239f1dc3645551e155bda62732355fdf13232db343644b4df22c` |
+| `playmaking/opera/skills/khai-playwright/references/persona.md` | `a1873cfb0fa5973adf6a6e7262ed5f7eb880a6474a574e17748063e4996b4ccd` |
+| `playmaking/opera/skills/khai-playwright/references/piece.md` | `0df7fc69efc844078d072d5e958ee4f76708507744b9865d9c2d44632b74e82c` |
+| `playmaking/opera/skills/khai-playwright/references/pitch-defaults.md` | `51da0b465d101573bb13646b93fb95dc02e89f3d4b967a8a409a2391980d1a84` |
+| `playmaking/opera/skills/khai-playwright/references/pitch.md` | `d1bbb537c07a106c4103fb8075434af47310f856810b93940f74f150da521243` |
+| `playmaking/opera/skills/khai-playwright/references/place.md` | `17119ea168aa3f3582367484f68eb3a9bca620060b8434c17cf803990b04eab9` |
+| `playmaking/opera/skills/khai-playwright/references/plan.md` | `a81cee4bab2634effdb2a890c64a0cc65a7c25f577cd0319853edba4985feefc` |
+| `playmaking/opera/skills/khai-playwright/references/play.md` | `dbc980866e9becdf4ac01d37310c8a7b019c939d47fc983c8121f12ecc896c62` |
+| `playmaking/opera/skills/khai-playwright/references/plot.md` | `087b9c6e8dbd60029c9eba3f11e3e21806a7ebb582cf93e84ad99238857ac9ec` |
+| `playmaking/opera/skills/khai-playwright/references/position.md` | `5c0ad4470abf79d6dc95419aef1f0145683b20fed4a2f8e8ad37a97aca9db58b` |
+| `playmaking/opera/skills/khai-playwright/references/process.md` | `4686c21b496f34315bd060751a54fde56293e5c1988cf72a9b185fe51e5c3e25` |
+| `playmaking/opera/skills/khai-playwright/references/sourcebook.md` | `6de765109ce9d0bf215c4ba3e7524e4d82653699579ca3d4709938198ac1f91c` |
