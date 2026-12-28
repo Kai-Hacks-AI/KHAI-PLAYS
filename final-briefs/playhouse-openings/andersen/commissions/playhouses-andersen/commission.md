@@ -55,7 +55,7 @@ All artistic texts are written in Danish, each in a voice of its own.
 
 **A Company may hold any number of each kind of object, or none** ([the Owner, 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160879169)). So this Opening isn't the measure of the house. Pieces stay open for a later Casting, and they may stand for key works of the author.
 
-The Personas, further chairs of the Company, and who sits on which. That is a second commission of the same house: its own record, `delivery/commissions/playhouses-andersen-personas.json`, and its own Rehearsal, `rehearsal/playhouses/andersen-personas`. The Persona briefs written so far wait for it unchanged. A Rehearsal that is closed takes nothing more, so a text that comes too late for this Opening goes there too.
+The Personas, further chairs of the Company, and who sits on which. That is a second commission of the same house: its own record, `delivery/commissions/playhouses-andersen-personas.json`, and its own Rehearsal, `rehearsal/playhouses/andersen-personas`. The Persona briefs wait for it. A Rehearsal that is closed takes nothing more, so a text that comes too late for this Opening goes there too.
 
 ## Whose yes it takes
 

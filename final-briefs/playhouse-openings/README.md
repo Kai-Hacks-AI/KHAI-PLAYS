@@ -15,6 +15,6 @@ Two commission packages, one per house, ready to be cast once they are accepted.
 
 Cast each folder as it is, under `playhouses/<house>/commissions/playhouses-<house>/`. This page isn't cast.
 
-**They take the place of the commission, the acceptance and the operator's brief in [`playhouses`](../playhouses).** Those were never cast, so there is nothing to amend in a Rehearsal: the smaller package is simply the first. The Persona briefs stay there and wait for a second commission, with a Rehearsal of its own.
+**They take the place of the commission, the acceptance and the operator's brief in [`playhouses`](../playhouses).** Those were never cast, so there is nothing to amend in a Rehearsal: the smaller package is simply the first. The Persona briefs have moved into a second commission, [`playhouse-personas`](../playhouse-personas), with a Rehearsal of its own.
 
 The request for the session is [here](../../start-request/playhouse-companies.md). **Nothing here authorizes a session.**
