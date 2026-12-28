@@ -1,5 +1,5 @@
 diff --git a/LICENSE.md b/LICENSE.md
-index a4baa90..6262e0a 100644
+index a4baa90..e858cb2 100644
 --- a/LICENSE.md
 +++ b/LICENSE.md
 @@ -8,6 +8,12 @@ KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playh
@@ -10,7 +10,7 @@ index a4baa90..6262e0a 100644
 +
 +KHAI-owned material in `company/` is available under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it.
 +
-+All rights are reserved in the KHAI logo, names, trademarks and brand identity, wherever they appear in `company/`. This notice grants no licence to use them and implies no endorsement by Kai Hacks AI. The terms of `@kaihacksai/khai-cvi` are unchanged.
++All rights are reserved in the KHAI logo, names, trademarks and brand identity, wherever they appear in `company/`. The KHAI logo may stay in unchanged copies of a work that carries it. Nobody else may own or claim it, or use it to represent work that is not by Kai Hacks AI. An adapted version must be shared without it. This notice is no trademark licence and implies no endorsement by Kai Hacks AI. The terms of `@kaihacksai/khai-cvi` are unchanged.
 +
  ## Delivery and KAAL observations
  
