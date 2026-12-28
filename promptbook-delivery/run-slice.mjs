@@ -14,7 +14,7 @@ import { homedir, release } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FROZEN = '4f3b470810f82c5d1e98c1c6f829535af9ff03eef0206bcaefdbbcb192a708ab'; // the hash of slice-1/SHA256SUMS
+const FROZEN = '3b8d4ff5b07349296d9913e4017373e1eaf29da599a7fc546986b4feb6861320'; // the hash of slice-1/SHA256SUMS
 const MODEL = 'claude-opus-5-6';
 const VERSION = '2.1.358';
 const TOKEN = 'CLAUDE_CODE_OAUTH_TOKEN';
@@ -95,7 +95,7 @@ function scene(set, id, called) {
     ...args('first', [...common, ...rest]), ...args('next', [...common, '--resume', '{session_id}', ...rest]),
     '--model', MODEL, '--program-version', VERSION, '--performer-a-tools', 'Read', '--performer-b-tools', 'Read',
     '--performer-a-dir', join(packet, 'performer-a'), '--performer-b-dir', join(packet, 'performer-b'),
-    '--cue-file', opening, '--close-mode', 'both', '--min-turns', String(plan.endsFrom), '--max-turns', String(plan.turns),
+    '--cue-file', opening, '--plain-text', '--close-mode', 'both', '--min-turns', String(plan.endsFrom), '--max-turns', String(plan.turns),
     '--seat-timeout-minutes', '60', '--scene-timeout-minutes', '60']);
   const log = join(out, 'scene-run.json');
   if (!existsSync(log)) stop(`${called} left no record: ${done.stderr}`);
@@ -162,9 +162,8 @@ async function check(listed) {
       const { turns } = readJson(join(slice, id, 'run.json'));
       if (run.cast_turns_completed !== turns) stop(`${id} isn't complete`);
       calls += run.cast_turns_completed;
-      // The stand-in says a line beside the role before the first answer of each performer. It has to stay out of the scene and stand in the record.
-      const beside = run.turns.filter(turn => turn.beside_role?.before === 'A LINE BEFORE THE ANSWER.');
-      if (beside.length !== 2 || run.turns.some(turn => turn.raw_public.includes('A LINE BEFORE'))) stop(`${id}: words beside the role aren't kept apart`);
+      // The stand-in answers in every form that the driver reads. The scene must be the same words each time, and all else must stay out of it.
+      if (run.turns.some((turn, n) => turn.raw_public !== `[nods] Line ${n + 1}` || turn.close_session !== (n === 7) || (turn.beside_role?.before === 'A LINE BESIDE THE ROLE.') !== (n < 3))) stop(`${id}: a contribution was not read as it was given`);
       // Each performer's folder must have arrived as it lies here, with its subfolders and nothing else.
       for (const seat of ['performer-a', 'performer-b']) {
         const there = filesIn(join(slice, id, seat)).map(file => slashes(relative(join(slice, id, seat), file)));
@@ -174,12 +173,15 @@ async function check(listed) {
     }
     forTheReader(set, step);
     const page = readFileSync(join(set.out, `for-the-reader-${step}.txt`), 'utf8');
-    if (readFileSync(join(set.private, `beside-the-role-${step}.txt`), 'utf8').split('A LINE BEFORE').length !== 5) stop(`the words beside the roles of ${step} are not all there`);
-    if (page.includes('{{') || /\bk[1-4]\b|performer-|undefined|borrowed|mother-tongue|patterns\/|A LINE BEFORE/.test(page)) stop(`the page for the reader of ${step} gives something away`);
+    if (readFileSync(join(set.private, `beside-the-role-${step}.txt`), 'utf8').split('A LINE BESIDE').length !== 7) stop(`the words beside the roles of ${step} are not all there`);
+    if (page.includes('{{') || /\bk[1-4]\b|performer-|undefined|borrowed|mother-tongue|patterns\/|A LINE BESIDE|\[END\]|public_speech/.test(page)) stop(`the page for the reader of ${step} gives something away`);
   }
   // What was sent must be the frozen instruction, word for word, and no path may say what is tested.
   const sent = readFileSync(log, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line).b);
   if (!sent.some(body => body.includes(JSON.stringify(readFileSync(join(here, 'seat.txt'), 'utf8').trim()).slice(1, -1)))) stop('seat.txt did not arrive as written');
+  // The other performer never gets words beside a role, but learns that the scene may end.
+  const messages = sent.flatMap(body => { try { return (JSON.parse(body).messages ?? []).filter(m => m.role === 'user').flatMap(m => typeof m.content === 'string' ? [m.content] : m.content.map(part => part.text ?? '')).filter(text => /^Contribution \d+ is yours\./.test(text)); } catch { return []; } });
+  if (!messages.length || messages.some(text => /A LINE BESIDE|\[END\]|public_speech/.test(text)) || !messages.some(text => /^Contribution 9 .*\n\nThe other performer:\n\n\[nods\] Line 8\n\nThe other performer is ready to end the scene here\.\s*$/s.test(text))) stop('a message to a performer is not as it should be');
   const paths = sent.flatMap(text => [...text.matchAll(/Primary working directory: (.*?)\\+n/g)].map(found => found[1]));
   const telling = paths.find(path => /tongues|language|evaluation|test|slice|promptbook|[\\/]k[1-4]\b/i.test(path));
   if (!paths.length || telling) stop(`a session is told a folder that says what is tested: ${telling ?? 'no path was found'}`);

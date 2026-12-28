@@ -54,4 +54,16 @@ On 28 December the first call of the first Language session answered in role, bu
 
 **That line was no fault of the art. It was the performer's own voice beside the role,** and the Owner reads it as such ([#553](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8148269583)). `scene-driver-3.mjs` takes the one JSON object with a `public_speech` as the contribution and keeps the words around it in the record as `beside_role`. They reach neither the other performer nor the reader's page. After the reading, `private/beside-the-role-language.txt` shows them to the Owner and the Critic, next to P and Q. No object, two objects or a broken one still stop the program. Both conditions are treated alike, and no text that a performer reads has changed.
 
-`standin-server.mjs` now puts a line before the first answer of each performer, so that `check` rehearses the case. The room is `room-12`; `room-11` stays as it is.
+`standin-server.mjs` now puts a line before the first answer of each performer, so that `check` rehearses the case. The room was `room-12`; `room-11` stays as it is.
+
+## Why there is a third start (1371)
+
+The second start stopped at its fourth call. Three contributions were played, and then Toni's performer answered with the scene itself, in plain text and without the JSON form ([#553](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8148687572)). Nobody has read those three contributions for this slice, and they aren't used.
+
+**The performers now get and give plain text, and the program carries the structure.** The whole answer is the contribution. Actions, sounds and words that can be read on something stand in square brackets. A line that begins with `//` stays beside the role, and a line `[END]` says that the scene may end. An answer in the JSON form is still read. What still stops the program is an empty answer, or one that begins the JSON form and breaks it.
+
+`seat.txt` had to change for this, because it asked for the form. It is shorter now and the same for both conditions. The scenes, the Promptbooks, the roles, the Pattern files and the reader's page are the same to the byte. A field for a hidden thought is gone; it always had to stay empty.
+
+**What the program can't do:** if a performer says something beside the role without the `//`, it stands in the scene as said, and the other performer hears it. Nothing is cleaned up by hand.
+
+The room is `room-13`.

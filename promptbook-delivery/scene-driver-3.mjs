@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-// The scene driver for the first slice: tongues-evaluation-2/scene-driver-2.mjs (a0813a0c...) with one addition.
+// The scene driver for the first slice: tongues-evaluation-2/scene-driver-2.mjs (a0813a0c...) with two additions.
 // C. An answer may have words around its one JSON object. They are the performer's own voice beside the role, and no fault. The object
 //    is the contribution. The words are kept as "beside_role" in the record, and they reach neither the other performer nor the page
-//    for the reader. No object, or more than one, stays a fault.
+//    for the reader.
+// D. --plain-text: the performers get and give plain text, and this program carries the structure. The whole answer is the contribution.
+//    A line that begins with // is kept as "beside_role", and a line [END] says that the scene may end. An answer in the JSON form is
+//    still read as before. An empty answer, or one that began the JSON form and broke it, stays a fault.
 // What scene-driver-2.mjs says about itself: host-checks/scene-driver.mjs (815eae03...) with two additions.
 // A. --close-mode both: the scene ends when two contributions in a row carry "close_session": true, one from each performer,
 //    and never before contribution --min-turns.
@@ -165,6 +168,25 @@ function parseJsonWithSingleFence(rawText) {
   }
 }
 
+// Addition D: what a performer reads, and what the program makes of the answer.
+function plainMessage({ turn, opening, relay, other_would_end: wouldEnd }) {
+  const heard = ({ public_speech: speech, shown_props: props }) => [speech.trim() || '[says nothing]', ...props.map(prop => `[shows ${prop.label}: ${prop.content}]`)].join('\n');
+  return [`Contribution ${turn} is yours.`, opening && `The scene opens:\n\n${heard(opening)}`, relay && `The other performer:\n\n${heard(relay)}`,
+    wouldEnd && 'The other performer is ready to end the scene here.'].filter(Boolean).join('\n\n') + '\n';
+}
+function parsePlainText(rawText) {
+  const parsed = parseJsonWithSingleFence(rawText);
+  if (parsed.ok && typeof parsed.value?.public_speech === 'string') return parsed;
+  if (!rawText.trim()) return { ok: false, error: 'The answer is empty' };
+  if (/"public_speech"\s*:/.test(rawText)) return { ok: false, error: `The answer began the JSON form and broke it: ${rawText.trim().slice(0, 160)}` };
+  const lines = rawText.trim().split(/\r?\n/);
+  const beside = lines.filter(line => /^\s*\/\//.test(line));
+  const ends = lines.filter(line => /^\s*\[END\]\s*$/i.test(line));
+  const speech = lines.filter(line => !beside.includes(line) && !ends.includes(line)).join('\n').trim();
+  return { ok: true, value: { public_speech: speech, shown_props: [], private_beat: null, close_session: ends.length > 0 }, unwrappedFence: false,
+    besideRole: beside.length ? { before: beside.map(line => line.replace(/^\s*\/\/\s?/, '')).join('\n'), after: '' } : null };
+}
+
 function runLimited(cmd, args, { timeout, stdinText = '', stdoutPath, stderrPath, ...options }) {
   return new Promise(done => {
     const startMs = Date.now();
@@ -254,7 +276,7 @@ function runLimited(cmd, args, { timeout, stdinText = '', stdoutPath, stderrPath
 
 // Parse NDJSON runtime stream. When partial=true (timeout inspection), tolerate truncated trailing line
 // and missing result event so init/tool_use events emitted before a hang are still checked.
-function parseClaudeJsonlStream(stdout, { partial = false } = {}) {
+function parseClaudeJsonlStream(stdout, { partial = false, plainText = false } = {}) {
   const lines = stdout.split(/\r?\n/).filter(l => l.trim().length > 0);
   let initEvent = null;
   const toolUses = [];
@@ -320,7 +342,7 @@ function parseClaudeJsonlStream(stdout, { partial = false } = {}) {
   if (candidate && typeof candidate === 'object') {
     dramatic = candidate;
   } else if (typeof candidate === 'string') {
-    const parsedText = parseJsonWithSingleFence(candidate);
+    const parsedText = plainText && !resultIsError ? parsePlainText(candidate) : parseJsonWithSingleFence(candidate);
     if (!parsedText.ok) {
       if (resultIsError) {
         return { ok: true, initEvent, sessionId, toolUses, assistantModels, resultEvent, resultIsError: true, dramatic: null, unwrappedFence: false };
@@ -416,6 +438,7 @@ function parseSceneArgs(argv) {
       'performer-b-file': { type: 'string', multiple: true, default: [] },
       'director-mode': { type: 'string', default: 'per-turn' },
       'cue-file': { type: 'string' },
+      'plain-text': { type: 'boolean', default: false },
       'close-mode': { type: 'string', default: 'one' },
       'min-turns': { type: 'string', default: '1' },
       'last-question': { type: 'string' },
@@ -479,6 +502,7 @@ function parseSceneArgs(argv) {
     minTurns,
     lastQuestion: values['last-question'] ? readFileSync(resolve(values['last-question']), 'utf8').trim() : null,
     openingPrompt: values['opening-prompt'],
+    plainText: values['plain-text'],
     maxTurns,
     seatTimeoutMs,
     sceneTimeoutMinutes,
@@ -717,10 +741,10 @@ async function run() {
     const meta = seatMeta[seat];
     callSeq += 1;
     const prefix = `${String(callSeq).padStart(3, '0')}-${seat}-t${turnNum}`;
-    const stdinPath = join(rawDir, `${prefix}.stdin.json`);
+    const stdinPath = join(rawDir, `${prefix}.stdin.${opts.plainText ? 'txt' : 'json'}`);
     const stdoutPath = join(rawDir, `${prefix}.stdout.log`);
     const stderrPath = join(rawDir, `${prefix}.stderr.log`);
-    const stdinText = JSON.stringify(incomingObj);
+    const stdinText = opts.plainText ? plainMessage(incomingObj) : JSON.stringify(incomingObj);
     const sentSha256 = sha256Hex(stdinText);
     writeFileSync(stdinPath, stdinText, 'utf8');
 
@@ -812,7 +836,7 @@ async function run() {
       return { aborted: true };
     }
 
-    const parsed = parseClaudeJsonlStream(res.stdout);
+    const parsed = parseClaudeJsonlStream(res.stdout, { plainText: opts.plainText });
     if (!parsed.ok) {
       recordFault('invalid_seat_envelope', seat, turnNum, { error: parsed.error, stdout: res.stdout.slice(0, 500) });
       turns.push({

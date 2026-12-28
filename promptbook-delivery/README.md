@@ -33,4 +33,4 @@ A performer's card held three things in one file: a want, a private fact and an 
 
 **Scene Shop's review (1199) is taken in** for these two scenes. The other two scenes of evaluation-2 and nine of Language follow only after the Owner has chosen a direction, and after a person has read a first slice, if that is the choice.
 
-**The first slice (1235)** is described in [`slice.md`](slice.md), and its start request is [`first-slice.md`](../start-request/first-slice.md). `slice-1/` holds its four frozen rooms. `seat.txt` is the one instruction that every seat gets. It knows how messages look, and leaves everything about the scene to the Promptbook.
+**The first slice (1235)** is described in [`slice.md`](slice.md), and its start request is [`first-slice.md`](../start-request/first-slice.md). `slice-1/` holds its four frozen rooms. `seat.txt` is the one instruction that every seat gets. It says how to answer, in plain text, and leaves everything about the scene to the Promptbook.
