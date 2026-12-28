@@ -57,10 +57,10 @@ index 701f9211139db86cb96f0c197ec1675196f7f8fb..e61df549039406704069a2630cac9ab7
  | Move or route | PR or source | Ownership |
 diff --git a/delivery/technology.json b/delivery/technology.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..b7bc9db3850245336264e11cb93c147cf171e3d4
+index 0000000000000000000000000000000000000000..149097b2b0a2cb2a556ff81e0769b43c5e63cc32
 --- /dev/null
 +++ b/delivery/technology.json
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,54 @@
 +{
 +  "decisions": [],
 +  "stock": {
@@ -92,6 +92,7 @@ index 0000000000000000000000000000000000000000..b7bc9db3850245336264e11cb93c147c
 +  "configuration": [
 +    ".json",
 +    ".yml",
++    ".yaml",
 +    ".gitignore",
 +    ".gitattributes",
 +    "CODEOWNERS"
@@ -116,7 +117,7 @@ index 0000000000000000000000000000000000000000..b7bc9db3850245336264e11cb93c147c
 +}
 diff --git a/delivery/technology.md b/delivery/technology.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..2c3e89b7ee505984fac9db84f2ef3ebcb2a308d5
+index 0000000000000000000000000000000000000000..29c791f77819c87ae072cd98703246722aae6236
 --- /dev/null
 +++ b/delivery/technology.md
 @@ -0,0 +1,42 @@
@@ -135,7 +136,7 @@ index 0000000000000000000000000000000000000000..2c3e89b7ee505984fac9db84f2ef3ebc
 +| Kind | What it is | What the check wants |
 +|---|---|---|
 +| **Program** | it runs, wherever it lies | **TypeScript.** Anything else is refused |
-+| **Configuration** | it says what is set, and when something runs: `.json`, `.yml`, `.gitignore`, `.gitattributes`, `CODEOWNERS` | nothing, as long as no program hides in it. A step of a new workflow starts one program, such as `node delivery/technology.ts` |
++| **Configuration** | it says what is set, and when something runs: `.json`, `.yml`, `.yaml`, `.gitignore`, `.gitattributes`, `CODEOWNERS` | nothing, as long as no program hides in it. A step of a new workflow starts one program, such as `node delivery/technology.ts` |
 +| **Artistic material** | whatever lies in `company/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` or `publications/` and doesn't run | nothing. This check never judges a text, its language or its form |
 +| **Text** | all other words: `.md`, `.txt`. A Skill is one too | nothing. It may show a command |
 +
@@ -164,7 +165,7 @@ index 0000000000000000000000000000000000000000..2c3e89b7ee505984fac9db84f2ef3ebc
 +Commands inside a text, commands under `scripts` in a `package.json`, and shell lines in a workflow that is here already. People read those.
 diff --git a/delivery/technology.test.ts b/delivery/technology.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..099b740b1600f8e8ffa581d3eb6d069f59e525cf
+index 0000000000000000000000000000000000000000..d920641324a7cd28fa5084b04b7cd4a801e6d527
 --- /dev/null
 +++ b/delivery/technology.test.ts
 @@ -0,0 +1,148 @@
@@ -289,7 +290,7 @@ index 0000000000000000000000000000000000000000..099b740b1600f8e8ffa581d3eb6d069f
 +test('a workflow is configuration, so a new one starts one program in each step and holds no script of its own', t => {
 +  const path = '.github/workflows/new.yml';
 +  assert.deepEqual(asked(t, { [path]: workflow('      - uses: actions/checkout@v6\n      - run: npm ci --ignore-scripts\n      - name: x\n        run: node delivery/technology.ts\n') }).refused, []);
-+  for (const steps of ['      - run: |\n          echo x\n', '      - run: >-\n          echo x\n', '      - run: echo x\n', '      - run: node a.ts && rm b\n', '      - run: node a.ts; echo x\n', '      - run: node a.ts $(cat b)\n', '      - run: node a.ts\n        shell: pwsh\n', '      - { run: echo x }\n', '      - "run": echo x\n']) {
++  for (const steps of ['      - run: |\n          echo x\n', '      - run: >-\n          echo x\n', '      - run: echo x\n', '      - run: node a.ts && rm b\n', '      - run: node -e "b"\n', '      - run: node --eval=b\n', '      - run: node --no-warnings -p b\n', '      - run: node a.ts; echo x\n', '      - run: node a.ts $(cat b)\n', '      - run: node a.ts\n        shell: pwsh\n', '      - { run: echo x }\n', '      - "run": echo x\n']) {
 +    assert.match(asked(t, { [path]: workflow(steps) }).refused.join(), /new\.yml/, steps);
 +  }
 +});
@@ -318,7 +319,7 @@ index 0000000000000000000000000000000000000000..099b740b1600f8e8ffa581d3eb6d069f
 +});
 diff --git a/delivery/technology.ts b/delivery/technology.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..fc3cfb08dd080ad7913e34ac6bc8d83a68fb05ea
+index 0000000000000000000000000000000000000000..918e93808e9bd0ddf12ad0bfd96ed4b77b734cc0
 --- /dev/null
 +++ b/delivery/technology.ts
 @@ -0,0 +1,163 @@
@@ -419,7 +420,7 @@ index 0000000000000000000000000000000000000000..fc3cfb08dd080ad7913e34ac6bc8d83a
 +
 +// A workflow is configuration: it says when something runs, and where. So a step of a new one starts one program. Anything longer
 +// is a program itself, in a language that nobody tests.
-+const step = /^(?:node|npm) [\w@./:=" -]+$/;
++const step = /^(?:node|npm)(?! (?:.* )?-(?:e|p|pe|-eval|-print)\b) [\w@./:=" -]+$/;
 +function workflowFault(text: string): string | undefined {
 +  for (const line of text.replaceAll('\r\n', '\n').split('\n')) {
 +    const code = line.replace(/^[\s-]+/, '');

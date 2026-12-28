@@ -91,10 +91,10 @@
 | `.github/workflows/delivery-policy.yml` | `17d399a85d3a827936f717b90023a93c4f53e8cf` |
 | `.github/workflows/technology.yml` | `0edd23fed2269bffe9d73f8d6fca411e1309be1d` |
 | `delivery/README.md` | `e61df549039406704069a2630cac9ab7175c3884` |
-| `delivery/technology.json` | `b7bc9db3850245336264e11cb93c147cf171e3d4` |
-| `delivery/technology.md` | `2c3e89b7ee505984fac9db84f2ef3ebcb2a308d5` |
-| `delivery/technology.test.ts` | `099b740b1600f8e8ffa581d3eb6d069f59e525cf` |
-| `delivery/technology.ts` | `fc3cfb08dd080ad7913e34ac6bc8d83a68fb05ea` |
+| `delivery/technology.json` | `149097b2b0a2cb2a556ff81e0769b43c5e63cc32` |
+| `delivery/technology.md` | `29c791f77819c87ae072cd98703246722aae6236` |
+| `delivery/technology.test.ts` | `d920641324a7cd28fa5084b04b7cd4a801e6d527` |
+| `delivery/technology.ts` | `918e93808e9bd0ddf12ad0bfd96ed4b77b734cc0` |
 | `delivery/workflow.test.mjs` | `bc6db089ab99db9be9c21523788192485e5f71fe` |
 
 ## What is still open

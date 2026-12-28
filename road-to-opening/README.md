@@ -4,7 +4,7 @@
 
 **Andersen is seven steps from its Opening and Grimm seven too, with one more text on the way.** Both Places are accepted and stand in their Rehearsals. The sessions for the first texts have the Owner's yes. Nothing in one house waits for the other, except the last step: only one Opening goes at a time.
 
-**One thing on this road doesn't exist yet: a way to run the readings.** The Critic's encounter and the two Danish readings are sessions with a model. Today's scripts only know authors, and there shall be [no new PowerShell](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8167008660). So [the new runner](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/613) has to be able to read before the first house can close. That is why its design comes next.
+**One thing on this road doesn't exist yet: a way to run the readings.** The Critic's encounter and the two Danish readings are sessions with a model. Today's scripts only know authors, and there shall be [no new PowerShell](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8167008660). So [the new runner](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/613) has to be able to read before the first house can close. Its [design](../session-runner/README.md) begins with exactly these readings, on this computer.
 
 ## The road
 
