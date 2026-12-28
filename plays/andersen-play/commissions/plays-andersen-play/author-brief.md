@@ -128,7 +128,7 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
 
 The last part of this brief also holds some dated facts about places and institutions. They come from Copenhagen, the Danish countryside, the towns of the four assemblies, and Holstein, between 1748 and 1845. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
 
-Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. Denmark had no parliament in 1845, only advisory assemblies. No railway ran on Zealand yet, and the line from Altona to Kiel lay in Holstein, where not everyone spoke Danish. The census is a source about households, not a list of roles. Copenhagen had no municipal gaslight yet, and that is an inference. Street lighting may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
+Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. Denmark had no parliament in 1845, only advisory assemblies. No railway ran on Zealand yet, and the line from Altona to Kiel lay in Holstein, where not everyone spoke Danish. The census is a source about households, not a list of roles. Copenhagen had no municipal gaslight yet, and that is an inference. Street lighting may be background. Give the Play another subject than lamps and street lighting.
 
 ## The files
 
