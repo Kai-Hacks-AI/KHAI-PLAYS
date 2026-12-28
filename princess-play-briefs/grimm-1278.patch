@@ -1,5 +1,5 @@
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
-index 642b83e..1b473b6 100644
+index 642b83e..7195c20 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 @@ -5,10 +5,10 @@ unit: plays/grimm-play
@@ -15,8 +15,16 @@ index 642b83e..1b473b6 100644
    O6: "no run of more than 8 words shared with Die Erbsenprobe, marked quotations excepted"
    O7: "Encoding accounts for the material borrowed or changed and for the inventions that shape the work, apart from historical claims"
    O8: Restrictions leave the way of the tale open
+@@ -52,6 +52,6 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+ 
+-**A further reading question.** It asks and does not gate. Quote the wants, the obstacles, the choices that the Play makes possible and what may be at stake, and say whether the tale would still run without those choices. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
++**A further reading question.** It asks and does not gate. Quote the wants, the pressures, the choices that the Play makes possible and what may be at stake, and say whether the tale would still run without those choices. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
+ 
+ This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
-index 84e6b39..581397f 100644
+index 84e6b39..0ae5327 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 @@ -87,11 +87,11 @@ You work in a session of your own, on this one Play. You have this brief, three
@@ -29,7 +37,7 @@ index 84e6b39..581397f 100644
  Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
  
 -Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
-+Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
++Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. What presses on a role may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
  
  Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
  

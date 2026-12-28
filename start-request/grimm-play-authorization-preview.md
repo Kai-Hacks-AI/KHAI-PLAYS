@@ -1,6 +1,6 @@
 # Preview: the authorization of the Grimm Play (1243)
 
-*Not an authorization, and nothing starts from it. It comes from a rehearsal with stand-in pictures. The hashes below hold only if none of the files changes before the day.*
+*Not an authorization, and nothing starts from it. It comes from a rehearsal with stand-in pictures. The hashes below hold only if none of the files changes before the day. The brief is counted with `princess-play-briefs/grimm-1278.patch`.*
 
 ## The text of the pull request
 
@@ -15,7 +15,7 @@
 > | File | SHA-256 |
 > |---|---|
 > | `auth-001.md` | `<on the day>` |
-> | `author-brief.md` | `de8387f7c5c96a993f38223145ca2194669bb0ef190eac9f4c60f9fd1e85de76` |
+> | `author-brief.md` | `d01b1900f7f988bad7b4b3a8c45e75d6480ab20a7faca375415bbbc0b368d3dc` |
 > | `tale/page-1.jpg`, stays on the operator's machine | `<on the day>` |
 > | `tale/page-2.jpg`, stays on the operator's machine | `<on the day>` |
 > | `tale/page-3.jpg`, stays on the operator's machine | `<on the day>` |
@@ -28,7 +28,7 @@
 
 | File | SHA-256 today |
 |---|---|
-| `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `de8387f7c5c96a993f38223145ca2194669bb0ef190eac9f4c60f9fd1e85de76` |
+| `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `d01b1900f7f988bad7b4b3a8c45e75d6480ab20a7faca375415bbbc0b368d3dc` |
 | `patterns/grimm/play.md` | `8e47f0d72e1229ca44e121f7b9ec0f98e885b9ac87545887f996e39b5d46135e` |
 | `patterns/grimm/process/telling.md` | `09cc23fc6327197db57e9371c3b628cdfdfc6d5a0c611f84ce799bb0b44573a4` |
 | `patterns/grimm/position/teller.md` | `d94859eaf35d27f759e1c13553d3d77f3046c35aa973ff5b2b4b7207287d276a` |

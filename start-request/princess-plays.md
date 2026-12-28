@@ -35,28 +35,42 @@ It stands in the cast `acceptance.md` of each Play, as you approved it in #555 a
 
 ## What is still missing for the Grimm Play
 
-*As of 28 December 2026, 11:15 in Copenhagen. Only `prepare-authorization.mjs` says what is open on the day: three of its nine points are done, and six are open.*
+*As of 28 December 2026, 11:30 in Copenhagen. Only `prepare-authorization.mjs` says what is open on the day: three of its nine points are done, and six are open.*
 
 **You approve seven more times. The last one starts the writing.**
 
 | | Step | Who does it | Your yes | Closes |
 |---|---|---|---|---|
-| 1 | Playwright Skill: Sync | Impresario | 1 | |
+| 1 | Playwright Skill: Sync, [#570](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/570) | Impresario | 1 | |
 | 2 | Playwright Skill: Opening | Impresario | 2 | **point 3:** the Skill has opened |
-| 3 | Grimm lens: Closing, [#568](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/568) | Impresario | 3 | |
-| 4 | Grimm lens: Sync, after 2 | Impresario | 4 | |
-| 5 | Grimm lens: Opening | Impresario | 5 | **points 1 and 2:** the lens has opened, with the record of its test |
+| 3 | Grimm lens: Sync, after 2 | Impresario | 3 | |
+| 4 | Grimm lens: Opening | Impresario | 4 | **points 1 and 2:** the lens has opened, with the record of its test |
+| 5 | Grimm Play: small Casting of [Scene Shop's wording](../princess-play-briefs/grimm-1278.patch). Possible today | Impresario | 5 | |
 | 6 | Grimm Play: Sync | Impresario | 6 | **points 4 and 5:** the Play has the lens and the Skill as they opened |
 | 7 | Three page images. Somebody who reads Fraktur looks at each | Impresario, a person | | **point 9.** Possible today, it waits for nothing |
 | 8 | `prepare-authorization.mjs`, then `check` with the stamped draft on Windows, then the Casting | Impresario | 7 | **the authorization** |
 | 9 | `setup`, then one session of at most 180 minutes | Impresario | | |
 
-- **Done:** the registration, the brief with its forces and the right pages, the Skill's Casting and Closing, the record of the lens test, and your artistic decision to open the lens.
-- **Other merges into `repertoire`** (#566, #567, the Director Skill, the Andersen lens) make a Sync stale. Merge them before step 1 or after step 6. Otherwise a Sync comes again, and with it a yes.
-- **One Opening at a time.** Steps 2 and 5 never stand open together.
+- **Done:** the registration, the brief with its forces and the right pages, the Skill's Casting and Closing, the lens's Closing, the record of its test, and your artistic decision to open it.
+- **Step 5 is optional.** Without it there is one approval less, and the brief stays as you approved it.
+- **Other merges into `repertoire`** (#566, #567, the Director Skill, the Andersen lens) make a Sync stale. Merge them before step 1 or after step 6. Otherwise a Sync comes again, and with it a yes. The shared Sourcebook wording (1236) changes a file that the author gets, so it belongs before step 6 or after the writing.
+- **One Opening at a time.** Steps 2 and 4 never stand open together.
 - **The whole way was rehearsed** in a throwaway clone, with stand-in pictures instead of the pages. All nine points turned green, and the authorization names 21 files. [Its text](grimm-play-authorization-preview.md) is there to read now.
 
-**The Andersen Play** goes the same way afterwards. The Skill has opened by then, so five approvals are left: Closing [#569](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/569), Sync and Opening of its lens, Sync of the Play, authorization.
+## And for the Andersen Play
+
+**Five more approvals, once the Skill has opened.** The lens is closed, and three of the nine points are done here too.
+
+| | Step | Your yes |
+|---|---|---|
+| 1 | Andersen lens: Sync | 1 |
+| 2 | Andersen lens: Opening | 2 |
+| 3 | Andersen Play: small Casting of [Scene Shop's wording](../princess-play-briefs/andersen-1278.patch), optional | 3 |
+| 4 | Andersen Play: Sync | 4 |
+| 5 | Three page images, looked at by somebody who reads the old Danish print. Possible today | |
+| 6 | The authorization | 5 |
+
+This way was rehearsed as well, with all nine points green and 21 files. [Its text](andersen-play-authorization-preview.md).
 
 ---
 
