@@ -23,6 +23,8 @@ It looks like the Company at the root and belongs to the unit of its Playhouse. 
 | each Position follows the template | who is cast. A vacant seat is complete |
 | a seat has one Position and at most one Persona (1338) | whether one Persona holds two seats |
 
+**The casting is written as at the root.** The Owner accepted that form on 28 December and wants the same principle here, with standings of the house's own and an empty first cast ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8149102917)). So the overview names its seats once, in the front matter, and the script of 1380 writes the visible table from it.
+
 **The requirement holds from the Closing on.** While a Playhouse is being written, the Place may arrive first and the Company later. Without a Company the Rehearsal can't close, and so it can't open. The check at the Closing matters most: a closed Rehearsal takes no more work, so a gap found only at the Opening would mean starting anew.
 
 **Three checks share the work,** so that none of them has to know too much:

@@ -16,14 +16,14 @@ Each row is a pull request of its own. The patches build on each other and start
 
 | | What | Branch | Checked |
 |---|---|---|---|
-| 1 | `1-checker.patch`: the checker accepts `company` as one unit | `rigging/company-checker` | 694 of 694 delivery tests |
-| 2 | `2-registry.patch`: `units.json` alone | `rigging/company-registry` | the same 694 with it in place |
+| 1 | `1-checker.patch` and `check-templates.patch` together: both checkers accept `company` as one unit | `rigging/company-checker` | 717 of 717 delivery tests |
+| 2 | `2-registry.patch`: `units.json` alone, after row 1 has landed | `rigging/company-registry` | the same 717 with it in place |
 | 3 | `3-licence.patch`: `LICENSE.md` and the root `README.md` name `company/`. Applies today as well | `rigging/company-licence` | |
 | 4 | `company-standing.json` to `delivery/commissions/` | `commission/company-standing` | |
 | 5 | the five files of `company/` | `workshop/company/standing/initial` into `rehearsal/company/standing` | object check, index and language check pass |
 | 6 | Closing, then the Opening | | |
 
-`check-templates.patch` belongs to the template check, which #554 has brought to `repertoire` as report-only (`0101d02`). It applies there and is a Rigging change of its own, before row 5. With it, the Positions are checked, `company/README.md` counts as the overview at this one path, and everything else in the folder fails closed. The overview may also name the current casting under `uses:` and `lenders:`, and the lore check then reads it (1336). 23 of 23 tests pass, before and after rename step 5.
+`check-templates.patch` belongs to the template check, which #554 has brought to `repertoire` as report-only (`0101d02`). With it, the Positions are checked, `company/README.md` counts as the overview at this one path, and everything else in the folder fails closed. The overview may also name the current casting under `uses:` and `lenders:`, and the lore check then reads it (1336). 23 of 23 tests pass, before and after rename step 5.
 
 **The Dramaturg's part (1244).** `dramaturg-before-step-5.patch` and `dramaturg-after-step-5.patch` are the same change on either side of rename step 5. Take the one that fits. With it, the index reads `company/` by default and leaves out `company/commissions/`. Without the folder it changes nothing. 26 of 26 tests pass, and the type check.
 
@@ -54,3 +54,5 @@ A vacant seat names its Position only. Each seat needs a heading of its own, `##
 **What the seat check leaves alone:** a Play, which composes its cast in its own way, and a Repertoire that only offers Personas. One Persona may hold two seats. A casting needs no new type and no list of allowed files, because it is known by its shape: a file without `type` that names a Position in a section.
 
 **Where the casting is written, and how the table on the page stays true to it (1349):** [`casting/structure.md`](casting/structure.md), a design for the Owner.
+
+**A Company in every Playhouse (1370):** [`playhouses.md`](playhouses.md), a design for the Owner, with `playhouse-company.patch`.
