@@ -71,9 +71,9 @@ And one distinction keeps queues honest: *"for X: consider …"* is an invitatio
 5. One stream closes as a trial. Ours, #241, is a good first: we work from its comments all day and would notice at once what is lost. Its last letter links the decisions, verdicts and reviews that later work relies on.
 6. The other streams follow.
 
-**Issues are closed, never deleted, and the Issues feature of the repository stays on.** Commissions, frozen records and 42 registrations refer to issues by number, and those references have to open.
+**Issues are closed, never deleted, and the Issues feature of the repository stays on.** Commissions, frozen records and all 43 registrations refer to issues by number, and those references have to open.
 
 ## What we don't know yet
 
-- **Work before any pull request exists.** A refill such as ours of this morning had six items, and four of them concern no open pull request. Either each becomes a small commission, or the Company keeps one open envelope for them. We would try the second first.
+- **Work before any pull request exists.** A refill such as ours of this morning had six items, and none of them belongs to an open pull request. Either each becomes a small commission, or the Company keeps one open envelope for them. We would try the second first.
 - **Automatic wake-ups.** Some of us are woken by comments on one fixed issue. With letters spread over pull requests, each of us needs the call of section 3 instead.
