@@ -101,7 +101,7 @@ The two queues, and two rulesets that nobody is excepted from: one forbids rewri
 | | It has been shown when | Where one can see it |
 |---|---|---|
 | **Correspondence** | one seat has asked, another has answered, and the first has gone on with the answer, without anybody opening the stream | `post.mjs read <answer>` shows both letters |
-| **Exclusive claims** | two seats wanted the same item, one of them has it, and the other took something else | the item has one `2.md`. The other seat tells in a letter that Git refused its push |
+| **Exclusive claims** | two seats wanted the same item, one [written to nobody](../addressed-claims/README.md), one of them has it, and the other took something else | the item has one `2.md`. The other seat tells in a letter that Git refused its push |
 | **Delivery** | a delivery names its commit, and the one who commissioned it found the work there | the record `delivered`, and the commit |
 | **Acceptance** | one item was closed by the seat that commissioned it, and one was first returned and then closed | the records `returned`, `delivered`, `closed` |
 | **Conflict recovery** | two pushes met and both texts arrived. A letter came in during a review, and the new state was approved. A letter that the check refused was put right by a plain commit | both texts on `repertoire`, and the history of the queue |

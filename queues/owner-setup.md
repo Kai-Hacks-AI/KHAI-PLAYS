@@ -125,7 +125,7 @@
 
 ## How you switch it on
 
-You need a `gh` that is signed in as you, because only an administrator may add a ruleset. In a fresh clone of `repertoire`, after the pull request has landed:
+You need a `gh` that is signed in as you, because only an administrator may add a ruleset. In a fresh clone of `repertoire`, after #615 and the small patch on [who may claim](../addressed-claims/README.md) have landed:
 
 ```
 node delivery/rulesets.mjs install queues

@@ -1,0 +1,95 @@
+diff --git a/delivery/check.mjs b/delivery/check.mjs
+index 2caf3829fb165b5262d96df950c541253d72fcab..df91454622bb29267d21b0567906c090374aebcd 100644
+--- a/delivery/check.mjs
++++ b/delivery/check.mjs
+@@ -680,6 +680,7 @@ export const itemHouses = ['company'];
+ const itemPath = new RegExp(`^${itemDirectory}/((?:${itemHouses.join('|')})/[1-9]\\d*)/([1-9]\\d*)\\.md(?![\\s\\S])`);
+ const itemRoute = `Records of commissions travel alone, from ${itemQueue} to the default branch, as new files under ${itemDirectory}/<house>/<number>/.`;
+ // What may follow what, and who may say it: the seat that commissioned, the one that holds the item, or any seat.
++// A commission written to a seat is that seat's to claim, until it gives it back.
+ const itemSteps = {
+   commissioned: { after: [undefined], by: 'any' },
+   claimed: { after: ['commissioned', 'released'], by: 'any' },
+@@ -726,13 +727,14 @@ export function itemStanding(item, records, known) {
+     const { after, by } = itemSteps[step];
+     if (!after.includes(standing.state)) return wrong(number, `${JSON.stringify(step)} can't follow ${standing.state ? JSON.stringify(standing.state) : 'nothing. An item begins with "commissioned"'}.`);
+     if (by !== 'any' && sender !== standing[by]) return wrong(number, `Only ${standing[by]} can say ${JSON.stringify(step)} here.`);
++    if (step === 'claimed' && standing.asked && sender !== standing.asked) return wrong(number, `This commission is written to ${standing.asked}. Others can claim it once ${standing.asked} has released it.`);
+     const partOf = [...text.matchAll(/^Part of: (.*)$/gm)].map(match => match[1]);
+     if (partOf.length && (number > 1 || partOf.length > 1 || partOf[0] === item || !known(partOf[0]))) {
+       return wrong(number, '"Part of: <item>" names one other item that exists, and stands in the first record only.');
+     }
+     if (step === 'commissioned') Object.assign(standing, { commissioner: sender, asked: asks, partOf: partOf[0] });
+     if (step === 'claimed') standing.holder = sender;
+-    if (step === 'released') standing.holder = undefined;
++    if (step === 'released') Object.assign(standing, { asked: undefined, holder: undefined });
+     standing.state = step;
+     standing.lines.push(first);
+   }
+diff --git a/delivery/items.md b/delivery/items.md
+index 597e116a0c122f8ca9d7830d9092b375312fcd90..397b1e602d66e3642b9f4d533f67f89301227980 100644
+--- a/delivery/items.md
++++ b/delivery/items.md
+@@ -29,7 +29,7 @@ The Impresario
+ - **`Part of:` names the larger item,** if there is one. It stands in the first record only.
+ - **You want something else now?** Withdraw the item and write a new one.
+ 
+-**Write it to somebody.** Say what you want to receive, why it matters, and what shall stay as it is. Then leave the how to the one who makes it. Don't write down the thoughts they are to have, and don't ask them to agree with you. Be plain where a limit or a stop has to be exact. That is no place for a picture.
++**Write it to somebody.** Say what you want to receive, why it matters, and what shall stay as it is. Then leave the how to the one who makes it. Any seat may do it? End the first line with `for the record`. Don't write down the thoughts they are to have, and don't ask them to agree with you. Be plain where a limit or a stop has to be exact. That is no place for a picture.
+ 
+ ## Working on it
+ 
+@@ -38,7 +38,7 @@ Each record begins with one line of the same form. Its first word after the name
+ | Step | Who | After |
+ |---|---|---|
+ | `commissioned` | any seat | nothing. It is always the first |
+-| `claimed` | any seat | `commissioned`, `released` |
++| `claimed` | the seat it is written to, or any seat if it is written to none | `commissioned`, `released` |
+ | `delivered` | the seat that holds it | `claimed`, `returned` |
+ | `released` | the seat that holds it, with the reason | `claimed`, `returned` |
+ | `returned` | the seat that commissioned it, with what is missing | `delivered` |
+@@ -49,7 +49,9 @@ Each record begins with one line of the same form. Its first word after the name
+ Position: Scene Shop, claimed | the songs of the cook | for the record
+ ```
+ 
+-**The first claim counts.** Both of you wrote `2.md`? Git takes the first push and refuses the second. Fetch, read the other record, and take something else.
++**A commission written to you waits for you.** Nobody else can claim it. You can't do it? Claim it and release it, with the reason. From then on any seat can take it, and whoever commissioned it can withdraw it and ask somebody else.
++
++**For everybody else, the first claim counts.** Both of you wrote `2.md`? Git takes the first push and refuses the second. Fetch, read the other record, and take something else.
+ 
+ **A delivery says where the work is and what you checked.** It names the commit that holds the work. Say what really came of it, and also what couldn't be done.
+ 
+diff --git a/delivery/items.test.mjs b/delivery/items.test.mjs
+index 291ae18aba676f2540585113cf57b70d3272350f..dc4c0395288d6837b6e2a4335c6624d09af20cf9 100644
+--- a/delivery/items.test.mjs
++++ b/delivery/items.test.mjs
+@@ -29,12 +29,17 @@ test('each step follows the one before it, from the seat that may take it', () =
+   const { state, commissioner, holder } = stand(...whole.slice(0, 4));
+   assert.deepEqual([state, commissioner, holder], ['returned', 'Impresario', 'Scene Shop']);
+   assert.equal(stand(wanted, whole[1], say('Scene Shop', 'released'), say('Tech Table', 'claimed')).holder, 'Tech Table');
++  // Written to nobody, or given back by the seat it was written to: any seat may take it.
++  assert.equal(stand(say('Impresario', 'commissioned'), say('Tech Table', 'claimed')).holder, 'Tech Table');
++  assert.equal(stand(wanted, whole[1], say('Scene Shop', 'released')).asked, undefined);
+   assert.equal(stand(wanted, say('Impresario', 'withdrawn')).state, 'withdrawn');
+   assert.equal(stand(say('Impresario', 'commissioned', 'for Scene Shop: write them', 'Part of: company/3\n')).partOf, 'company/3');
+   for (const [records, number, why] of [
+     [[whole[1]], 1, /can't follow nothing/],
+     [[wanted, wanted], 2, /can't follow "commissioned"/],
+     [[wanted, whole[1], say('Tech Table', 'claimed')], 3, /can't follow "claimed"/],
++    [[wanted, say('Tech Table', 'claimed')], 2, /written to Scene Shop/],
++    [[wanted, say('Impresario', 'claimed')], 2, /written to Scene Shop/],
+     [[wanted, whole[2]], 2, /can't follow "commissioned"/],
+     [[wanted, whole[1], say('Tech Table', 'delivered')], 3, /Only Scene Shop/],
+     [[...whole.slice(0, 3), say('Scene Shop', 'closed')], 4, /Only Impresario/],
+@@ -129,6 +134,11 @@ test('items.mjs shows a seat its work, and the first claim counts', t => {
+   ref('repertoire', arrived);
+   ref(queue, waiting);
+ 
++  // Once the seat it was written to has given it back, the item is shown to every seat.
++  ref('repertoire', commit(files(12, [...whole.slice(0, 2), say('Scene Shop', 'released')]), arrived));
++  for (const seat of ['scene-shop', 'tech-table']) assert.match(run(seat).stdout, /For any seat: 1\n- company\/12, released/);
++  ref('repertoire', arrived);
++
+   // Somebody else has claimed meanwhile. Their record has the name that the second one wants.
+   const mine = at(7, 2);
+   writeFileSync(join(cwd, mine), say('Tech Table', 'claimed'));
