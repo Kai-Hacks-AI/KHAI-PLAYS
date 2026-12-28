@@ -14,7 +14,7 @@ if (!target || !/^[0-9a-f]{40}$/.test(baseline)) throw new Error('usage: make-tr
 const patch = resolve(given);
 const work = mkdtempSync(join(tmpdir(), 'transition-'));
 const git = (...args) => {
-  const run = spawnSync('git', ['-c', 'core.autocrlf=false', '-C', clone, ...args], { encoding: 'utf8', env: { ...process.env, GIT_INDEX_FILE: join(work, 'index') } });
+  const run = spawnSync('git', ['-c', 'core.autocrlf=false', '-C', clone, ...args], { encoding: 'utf8', windowsHide: true, env: { ...process.env, GIT_INDEX_FILE: join(work, 'index') } });
   if (run.status) throw new Error(run.stderr);
   return run.stdout;
 };

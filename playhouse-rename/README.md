@@ -42,7 +42,7 @@ Steps 1 to 3 are merged. Made and tried on `4614441706b387e810eb87d3fe9679e4a11e
 | Grimm lens, Andersen lens | no | not by content. They come first in the Owner's order. If one opens after C, a Sync takes it in |
 | Intendant | no | **before B,** since the Owner [chose that slot](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8152463844) |
 
-**On the day of B:**
+**On the day of B,** every step stands in [`manifest-day.md`](manifest-day.md). In short:
 
 ```sh
 node make-transition.mjs <clean clone on the tip> <full commit> delivery/transitions/playhouse-rename.json 5-skills-with-intendant.patch
