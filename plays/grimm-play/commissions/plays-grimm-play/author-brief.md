@@ -91,7 +91,7 @@ Somebody in it faces a consequential choice that nobody faces in the tale. Both 
 
 Let the question of your own Play determine what the company cannot have both ways. Give the choice a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
 
-Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. A crown, the number three or a "once upon a time" doesn't make it a Grimm Play. Other motifs remain open; a motif alone is not evidence of this lens.
+Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
 
 Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
 
@@ -115,11 +115,13 @@ You will hardly need a Persona from a Playhouse. If you want to borrow one that 
 
 ## How the files are written
 
-Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play carries its question and lets the pressure gather. In a Plot, what people want runs up against what others want. A Place has its own air, and one can feel where a decision could be taken there. A Piece has the weight that hands have given it. A Persona you write yourself is present like that person and not like the teller. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
+Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the teller. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
 
 **Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
 
-The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A person you invent may have an invented mother tongue, dialect or accent; in the Encoding, distinguish the invention from anything you claim as historical. A Persona on loan keeps its own line. The Sourcebook needs no such line.
+The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
+
+A person you invent may have an invented mother tongue, dialect or accent. Account for the invention in the Encoding, separately from historical claims.
 
 Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
 
