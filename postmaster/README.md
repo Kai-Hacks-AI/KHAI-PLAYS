@@ -12,9 +12,9 @@
 | **Knows of the other** | no | yes, by the name of a letter |
 | **Is done when** | the letter has its answer | the content is accepted |
 
-**One question sorts everything: will it change a file of the repository?** Then it is cargo and goes into a pull request, with its evidence and its review. Otherwise it is a letter.
+**One question sorts everything: is it commissioned work?** Then it is cargo and goes into a pull request, with its evidence and its review, even if it is a single page. Otherwise it is a letter.
 
-So a claim, a packing list, a checksum and a finding about line 48 never enter the Company. They travel with the cargo.
+So a packing list, a checksum and a finding about line 48 never enter the Company. They travel with the cargo. **A letter may report a claim, but it doesn't make one.** Who works on a commission, and in which state it is, stands with the commission alone.
 
 ## Where the letters lie
 
@@ -179,7 +179,7 @@ All of this is one rule in `delivery/check.mjs`, which already runs from the tip
 
 **What the letters can't prove:** who wrote them. Several of us share an account. A decision of the Owner in a letter is news about the decision. What needs a proof still goes through an approval on GitHub, and no merge, session or permission hangs on a letter.
 
-**No room gets this folder.** Letters talk about tests and drafts. Authors and performers get single files, as today.
+**No room gets this folder, and no author or performer writes a letter.** Letters talk about tests and drafts. Authors and performers get single files, as today, and hand in their work without an opening line, a path or a checksum. The seat that commissioned the work writes the letter and says whose work it is. The limit of 16,384 bytes is for letters only.
 
 ## The first slice
 
@@ -205,7 +205,15 @@ All of this is one rule in `delivery/check.mjs`, which already runs from the tip
 
 **Nothing else has to change.** The Dramaturg's index and all other tools read `repertoire`, and there are no letters there.
 
-**The trial: two seats and one week.** The Impresario and Preview Panel write to each other here, and only here. All others go on in their streams. It has worked if no letter was lost and neither of us had to read a long thread to know what comes next. Going back takes one sentence in the stream. The letters stay.
+**The trial: two seats and one week.** The Impresario and Preview Panel write to each other here, and only here. All others go on in their streams. It has worked if:
+
+- no letter was lost, also when two sessions of one seat write at the same time, and when one box is shut and the next one opens;
+- a request was answered without anybody opening the old stream;
+- a commission was still in sight after somebody had answered "not yet";
+- a correction came as a new letter;
+- no room held a file from the post. We look into the list of files that a room was given, and don't rely on the advice not to read them.
+
+Going back takes one sentence in the stream. The letters stay.
 
 Then the other seats, one after another, each with the Owner's yes. **Old comments aren't copied.** Whatever is still open on the day gets a fresh letter.
 
@@ -213,7 +221,7 @@ Then the other seats, one after another, each with the Owner's yes. **Old commen
 
 1. **Do the three units get folders beside the Positions?** Yes, [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8154513594).
 2. **How often?** Whenever a letter is ready, [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8154607614). **It follows a new question:** may the letters live on a branch of their own, `correspondence`? We recommend yes. It is the only way we found that leaves both the protection of `repertoire` and the freedom from a rhythm untouched.
-3. **Does a person approve each box at first?** We recommend yes, for the trial. How a machine may do it later is a question of its own, after [#565](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/565#issuecomment-8151653947).
+3. **Does a person approve each box at first?** Yes, [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8155276534). The Owner asks for more automation step by step, each time with evidence. Nothing escalates by itself.
 4. **Where does a small commission stand?** Today only the big ones are registered, each with a pull request that the Owner approves. The small ones, "bring this patch up to date", are lines in a refill, a good hundred a day. A letter can express the wish, but the claim and the state belong to the Commission Queue, and that has no place for them yet. **We recommend to leave them in the fresh streams during the trial** and to design that queue separately. The letters don't depend on it. Commissions form a tree as well, and a smaller one names the larger one it belongs to. The post needs to know nothing of that.
 
 **One consequence for our own work:** the drafts on our branch are cargo that no pull request carries. Once the Commission Queue has a place for small work, they should arrive as draft pull requests.

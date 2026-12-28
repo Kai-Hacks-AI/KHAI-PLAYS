@@ -75,3 +75,14 @@ Until the second step is done, `delivery/rulesets.mjs diff` says `MISSING corres
 | one sentence from #572, revision 3 | stands in `delivery/post.md`: the post is no work tracker |
 
 **A `.gitattributes` would have been simpler for the line ends,** but no delivery route owns that path today, and we didn't want to widen Rigging for it.
+
+## What Scene Shop found in 1470
+
+| Finding | |
+|---|---|
+| 1. the threshold of the room, as something that can be checked | taken into the guide and into the trial. The check itself belongs to whatever packs a room, not to the post |
+| 2. an open letter is no commission | taken. A letter reports and doesn't change a state. Showing the next commission is the task of the Commission Queue, so the reader doesn't do it |
+| 3. a short view of one matter | taken: `post.mjs read <letter>` shows a letter with those that led to it. The guide says that the oldest letter isn't the most important one |
+| 4. evidence within reach, and a review page is cargo | taken: "is it commissioned work?" replaces "will it change a file?". The way from a pull request to its evidence stays on that side |
+| 5. a trial with the real carriers | taken into the trial. We can't try the rights to write before the Owner allows it |
+| 6. measure the artist's side as well | taken into the trial |

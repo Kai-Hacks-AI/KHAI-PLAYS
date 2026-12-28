@@ -258,13 +258,15 @@ index 2d65368..323034f 100644
      return;
 diff --git a/delivery/post.md b/delivery/post.md
 new file mode 100644
-index 0000000..5aaca6e
+index 0000000..3adbc29
 --- /dev/null
 +++ b/delivery/post.md
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,55 @@
 +# The post of the Company
 +
-+Here we keep what we say to each other: wishes, questions, answers, decisions, news. What we make travels in pull requests. **Will it change a file of the repository? Then it belongs there. Otherwise it is a letter.**
++Here we keep what we say to each other: wishes, questions, answers, decisions, news. What we make travels in pull requests. **Is it commissioned work, even if it is a single page? Then it belongs there. Otherwise it is a letter.**
++
++**Authors and performers never see the post,** and nobody asks them for an opening line. They get their material and hand in their work. The seat that commissioned it writes the letter, in its own name, and says whose work it is.
 +
 +## Writing a letter
 +
@@ -300,9 +302,9 @@ index 0000000..5aaca6e
 +node delivery/post.mjs tech-table
 +```
 +
-+It shows what waits for you, whose answer you wait for, and the news since yesterday. On GitHub you find the letters on the branch [`correspondence`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/correspondence/company/post).
++It shows what waits for you, whose answer you wait for, and the news since yesterday. The oldest comes first. That isn't the order of importance. `node delivery/post.mjs read <letter>` shows one letter with those that led to it, so you don't have to read the rest. On GitHub you find the letters on the branch [`correspondence`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/correspondence/company/post).
 +
-+**Here we see whether a letter has its answer, and nothing more.** The post is no work tracker. A letter may tell that somebody has begun, waits or has delivered. It never creates a commission and never changes the state of one.
++**Here we see whether a letter has its answer, and nothing more.** The post is no work tracker. A letter may tell that somebody has begun, waits or has delivered. It never creates a commission and never changes the state of one. If you answer a wish with "not yet", the letter is answered. What is still to be done stands with the commission.
 +
 +## Sending
 +
@@ -317,10 +319,10 @@ index 0000000..5aaca6e
 +**A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.
 diff --git a/delivery/post.mjs b/delivery/post.mjs
 new file mode 100644
-index 0000000..f84637b
+index 0000000..430d8fa
 --- /dev/null
 +++ b/delivery/post.mjs
-@@ -0,0 +1,113 @@
+@@ -0,0 +1,128 @@
 +#!/usr/bin/env node
 +// Shows a seat of the Company what waits for it, and tries a letter before the push. It writes nothing.
 +import { execFileSync } from 'node:child_process';
@@ -331,6 +333,7 @@ index 0000000..f84637b
 +import { letterAt, letterProblem, postHome, readLetter, seats } from './check.mjs';
 +
 +const usage = `usage: node delivery/post.mjs <seat>                 what waits for this seat
++       node delivery/post.mjs read <letter>           one letter, after those it answers or replaces
 +       node delivery/post.mjs next <sender> <seat>    the path for a new letter
 +       node delivery/post.mjs check <file>...         whether letters can be delivered
 +Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
@@ -385,6 +388,19 @@ index 0000000..f84637b
 +  return [seats[seat], ...parts].join('\n\n');
 +}
 +
++/** One letter with what led to it, the oldest first, so that nobody has to look through the whole post. */
++function read(wanted) {
++  const { letters } = collect();
++  const name = wanted.replace(/^company\/post\//, '').replace(/\.md$/, '');
++  if (!letters.has(name)) throw new Error(`There is no letter ${JSON.stringify(name)}. Fetch first.`);
++  const thread = new Set([name]);
++  for (const one of thread) for (const { name: earlier } of letters.get(one).refers) if (letters.has(earlier)) thread.add(earlier);
++  const later = [...letters.values()].filter(letter => letter.refers.some(refer => refer.name === name)).sort(inOrder);
++  const pages = [...thread].reverse().map(one => `${letters.get(one).path}\n\n${letters.get(one).text.trimEnd()}`);
++  if (later.length) pages.push(`Answered or replaced by:${later.map(({ path }) => `\n- ${path}`).join('')}`);
++  return pages.join('\n\n---\n\n');
++}
++
 +function next(sender, seat, today) {
 +  const taken = [...collect().letters.values()].filter(letter => letter.sender === sender && letter.seat === seat && letter.day === today).map(({ number }) => number);
 +  return `company/post/${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${Math.max(0, ...taken) + 1}.md`;
@@ -420,6 +436,7 @@ index 0000000..f84637b
 +  const isSeat = name => Object.hasOwn(seats, name);
 +  const today = new Date().toISOString().slice(0, 10);
 +  if (action && isSeat(action) && !rest.length) return show(action, today);
++  if (action === 'read' && rest.length === 1) return read(rest[0]);
 +  if (action === 'next' && rest.length === 2 && rest.every(isSeat)) return next(...rest, today);
 +  if (action === 'check' && rest.length) return check(rest);
 +  throw new Error(usage);
@@ -436,10 +453,10 @@ index 0000000..f84637b
 +}
 diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
 new file mode 100644
-index 0000000..8caa845
+index 0000000..5f3ed53
 --- /dev/null
 +++ b/delivery/post.test.mjs
-@@ -0,0 +1,202 @@
+@@ -0,0 +1,209 @@
 +// The letters of the Company: the route post/<date>-<number> in check.mjs, and post.mjs, which reads them.
 +import assert from 'node:assert/strict';
 +import { execFileSync, spawnSync } from 'node:child_process';
@@ -616,6 +633,13 @@ index 0000000..8caa845
 +  assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 2\n[\s\S]*News for you since yesterday: 1/);
 +  assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 11)));
 +  git('checkout', '-q', '--detach', open);
++  // One letter comes with what led to it and nothing else.
++  const reply = run(['read', name('impresario', 'tech-table', 1)]).stdout;
++  assert.match(reply, /^company\/post\/tech-table\/[^\n]*-1\.md\n\n[^\n]*find a dictionary[\s\S]*\n---\n\ncompany\/post\/impresario\//);
++  assert.doesNotMatch(reply, /count the pages/);
++  assert.match(run(['read', at(name('tech-table', 'impresario', 1))]).stdout, /Answered or replaced by:\n- company\/post\/impresario\//);
++  assert.equal(run(['read', name('critic', 'impresario', 9)]).status, 2);
++
 +  const mine = at(name('tech-table', 'impresario', 11));
 +  mkdirSync(dirname(join(cwd, mine)), { recursive: true });
 +  writeFileSync(join(cwd, mine), letter('Impresario', 'for Tech Table: read this'));
