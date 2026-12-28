@@ -63,7 +63,7 @@ Everything else in the ruleset stays: the approval, its dismissal on a push, the
 
 ## Who can push patch 1
 
-It changes `.github/workflows/`, so the pushing account needs GitHub's permission for workflows. ChBrain's seat token has no `workflow` scope, and nobody should ask for it. The earlier workflow changes (`50b5f16`, `070b46c`) carry ChBrain's name, so a way exists that worked. Otherwise the Owner pushes this branch.
+The Owner pushes the two workflow files and ChBrain the rest: [how the merge queue gets in](how-it-gets-in.md) (1597), with the commands and the letter.
 
 `delivery-policy.yml` stays as it is. It runs the tests of a Rigging PR on that PR and is not a required check.
 
