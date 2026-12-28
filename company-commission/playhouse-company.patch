@@ -1,0 +1,129 @@
+diff --git a/delivery/README.md b/delivery/README.md
+index 523dc82..45fb378 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -32,6 +32,8 @@ The collection `playhouses/` was formerly called `houses/`. Older records and pr
+ 
+ `company/` holds the standing Positions of the Company, its overview with the current casting, and its chart. The whole folder is one unit, once the registry names it. `company` stays reserved as well.
+ 
++Every Playhouse has a Company of its own at `playhouses/<playhouse>/company/`, in the unit of that Playhouse. A Closing and an Opening are refused while `playhouse.md` stands without `company/README.md`. The Playhouse chooses the Positions and the casting, and a seat may stand vacant.
++
+ A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+ 
+ **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
+index 4588ca3..5f7b78e 100644
+--- a/delivery/check-templates.mjs
++++ b/delivery/check-templates.mjs
+@@ -214,8 +214,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
+     return { check: false, isRepertoire: true, reason: 'authoritative-repertoire', hasRelations: meta.hasRelations };
+   }
+ 
+-  // The overview of the standing Company, at this one path only. It may name its casting under uses and lenders, which the lore check reads.
+-  if (rel === 'company/README.md' && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
++  // The overview of a Company: company/README.md at the root, and the same in each Playhouse. It may name its casting under uses and lenders, which the lore check reads.
++  if (/^(?:playhouses\/[^/]+\/)?company\/README\.md$/.test(rel) && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
+     return { check: false, reason: 'authoritative-company-overview', hasRelations: meta.hasRelations };
+   }
+ 
+diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
+index c8f3ec6..ee1790b 100644
+--- a/delivery/check-templates.test.mjs
++++ b/delivery/check-templates.test.mjs
+@@ -595,6 +595,8 @@ test('22. company/: everything else fails closed, the overview exception include
+     ['company/README.md', '---\ntitle: Overview\ntype: position\n---\n\n# The Company\n'],
+     ['company/README.md', '---\nbroken\n---\n\n# The Company\n'],
+     ['company/deeper/README.md', '# The Company\n'],
++    ['playhouses/demo/company/deeper/README.md', '# The Company\n'],
++    ['plays/demo/company/README.md', '# The Company\n'],
+   ]) {
+     const r = makeRepo(t, {}, { [rel]: body });
+     const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+@@ -620,3 +622,15 @@ test('23. company/README.md may name its casting, and the lore check reads it',
+   assert.equal(good.loreCheck.ran, true);
+   assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
+ });
++
++test('24. a Playhouse has a Company of its own, checked like the one at the root', { skip: SKIP_REASON }, t => {
++  const at = 'playhouses/demo/company';
++  const run = position => {
++    const r = makeRepo(t, {}, { [`${at}/README.md`]: '# Das Ensemble\n\n[Gastgeber](gastgeber.md)\n', [`${at}/gastgeber.md`]: position });
++    return runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
++  };
++  const good = run(STANDING_POSITION('Host'));
++  assert.equal(good.ok, true, JSON.stringify(good, null, 2));
++  assert.deepEqual(good.pFiles, [`${at}/gastgeber.md`]);
++  assert.equal(run(STANDING_POSITION('Host').replace('## Loses', '## Costs')).ok, false);
++});
+diff --git a/delivery/check.mjs b/delivery/check.mjs
+index 2d65368..f8b2e00 100644
+--- a/delivery/check.mjs
++++ b/delivery/check.mjs
+@@ -1248,6 +1248,16 @@ function checkPureSync({ baseFiles, mergeFiles }, record, basis, incoming) {
+   }
+ }
+ 
++// Every Playhouse has a Company of its own. Which Positions stand in it, and who is cast, the Playhouse decides.
++function requireCompany(unit, files) {
++  if (!unit?.startsWith('playhouses/') || !files.has(`${unit}/playhouse.md`)) return;
++  const overview = `${unit}/company/README.md`;
++  if (!isRegularFile(files.get(overview))) {
++    reject(`The Playhouse ${unit}/ has no Company.`,
++      `Cast ${overview} with its Positions into the Rehearsal before the Closing. Their seats may stand vacant.`);
++  }
++}
++
+ function checkNewRoute(route, paths) {
+   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
+   const opening = to === defaultBranch && from.startsWith('rehearsal/');
+@@ -1287,6 +1297,7 @@ function checkNewRoute(route, paths) {
+       reject('Opening requires unit work and its own Closing Casting mark.', 'Complete the Closing Casting before Opening.');
+     }
+     if (!manifest) checkPreservation(work, route, unit, true);
++    requireCompany(unit, mergeFiles);
+     return 'Opening';
+   }
+ 
+@@ -1337,6 +1348,7 @@ function checkNewRoute(route, paths) {
+         'Cast the work first, then add only the spent mark from a same-repository Workshop.');
+     }
+     if (!manifest) checkUnitPaths(total.filter(path => path !== record.path), unit);
++    requireCompany(unit, mergeFiles);
+     return 'Closing Casting';
+   }
+   if (!paths.length) reject('The proposed merge changes no files.', 'Close the empty PR or add an in-unit change.');
+diff --git a/delivery/commissions.test.mjs b/delivery/commissions.test.mjs
+index 53b7126..5adb245 100644
+--- a/delivery/commissions.test.mjs
++++ b/delivery/commissions.test.mjs
+@@ -1154,3 +1154,30 @@ test('R2 manifest helper generates, reverses and verifies', t => {
+   assert.match(run(1, 'verify', f.path, f.registeredTip, withExtra).stderr,
+     /Files remaining under source folders:\s+plays\/a\/left\.md/);
+ });
++
++test('a Playhouse closes and opens only with a Company of its own', t => {
++  const units = { collections: Object.fromEntries(Object.entries(stepB.collections)
++    .map(([name, depth]) => [name === 'houses' ? 'playhouses' : name, depth])),
++  historicalEvidence: [...stepB.historicalEvidence, 'playhouses/*/commissions/*/authorizations/**'] };
++  const f = fixture(t, units);
++  const house = 'playhouses/grimm';
++  const record = { rehearsal: r1, unit: house, issue: 1 };
++  const base = f.tree({ [b]: 'original', [c1]: json(record) }, f.start);
++  f.ref('main', base);
++  const files = (extra, mark) => ({ [b]: 'original', [c1]: json({ ...record, ...mark }), ...extra });
++  const place = { [`${house}/playhouse.md`]: 'place' };
++  const company = { [`${house}/company/README.md`]: 'overview' };
++  for (const [id, work, passes] of [
++    ['without a Company', place, false],
++    ['with Positions and no overview', { ...place, [`${house}/company/host.md`]: 'position' }, false],
++    ['with the Company of the root', { ...place, [`${house}/README.md`]: 'company/README.md' }, false],
++    ['with a linked overview', { ...place, [`${house}/company/README.md`]: { mode: '120000', text: '../README.md' } }, false],
++    ['with its Company', { ...place, ...company }, true],
++    ['before its Place is written', { [`${house}/commissions/c1/commission.md`]: 'brief' }, true],
++  ]) {
++    const cast = f.verdict(`Casting ${id}`, 'Casting', { base, files: files(work) });
++    const closing = f.verdict(`Closing ${id}`, passes && 'Closing Casting', { base: cast.merge, from: close, files: files(work, { spent: true }) });
++    const opening = f.verdict(`Opening ${id}`, passes && 'Opening', { base, head: closing.head, from: r1, to: 'main' });
++    if (!passes) for (const { stderr } of [closing, opening]) assert.match(stderr, /has no Company/);
++  }
++});

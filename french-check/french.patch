@@ -1,0 +1,171 @@
+diff --git a/playmaking/opera/shared/lang-check/README.md b/playmaking/opera/shared/lang-check/README.md
+index bbbff1b..7c26c9d 100644
+--- a/playmaking/opera/shared/lang-check/README.md
++++ b/playmaking/opera/shared/lang-check/README.md
+@@ -1,6 +1,6 @@
+ # OPERA language checker
+ 
+-The shared checker lives in `playmaking/opera/shared/lang-check/` and implements the #215 language check for Plays and Patterns. Structural lint always gates. Detection uses franc 6.2.0 with three candidates, English, German and Danish. A dialect matching `de` does not prove that the passage is standard German.
++The shared checker lives in `playmaking/opera/shared/lang-check/` and implements the #215 language check for Plays and Patterns. Structural lint always gates. Detection uses franc 6.2.0 for English, German, Danish and French. French narrows the margins of the other three, so a passage declared in one of them is judged among the three, and French is reported there only when it clearly leads. A match with `fr` says nothing about the French of a region such as Québec. A dialect matching `de` does not prove that the passage is standard German.
+ 
+ ## Run
+ 
+diff --git a/playmaking/opera/shared/lang-check/lang-check.mjs b/playmaking/opera/shared/lang-check/lang-check.mjs
+index f548048..ce8b2f2 100644
+--- a/playmaking/opera/shared/lang-check/lang-check.mjs
++++ b/playmaking/opera/shared/lang-check/lang-check.mjs
+@@ -23,9 +23,9 @@ export const MIN_WORDS = 15;
+ // Calibration parameters for language detection.
+ export const WINDOW_WORDS = 20;
+ export const WINDOW_STEP_WORDS = 5;
+-export const SUPPORTED = { en: 'eng', de: 'deu', da: 'dan' };
++export const SUPPORTED = { en: 'eng', de: 'deu', da: 'dan', fr: 'fra' };
+ const INLINE_LANGUAGE_TAG = `(?:${Object.keys(SUPPORTED).join('|')})(?:-[A-Za-z0-9]{1,8})*`;
+-const FROM_FRANC = { eng: 'en', deu: 'de', dan: 'da' };
++const FROM_FRANC = { eng: 'en', deu: 'de', dan: 'da', fra: 'fr' };
+ 
+ // ---------------------------------------------------------------------------
+ // BCP 47 (RFC 5646) syntax and pinned IANA registration, with the OPERA
+@@ -974,7 +974,7 @@ export function checkText(raw, {
+         const fields = base(firstWord, span);
+         if (!expected || !Object.hasOwn(SUPPORTED, expected)) {
+           flagged.push({ ...fields, verdict: 'undetermined', code: 'DETECT_UNSUPPORTED', declared_top: false,
+-            message: 'language "' + declared + '" is outside en, de and da; not judged' });
++            message: 'language "' + declared + '" is outside en, de, da and fr; not judged' });
+           break;
+         }
+         if (window.length < MIN_WORDS) {
+@@ -983,7 +983,7 @@ export function checkText(raw, {
+           continue;
+         }
+         engineRan = true;
+-        const result = detect(window.map((word) => word.text).join(' '));
++        const result = detect(window.map((word) => word.text).join(' '), expected);
+         const score = { ...fields, detected: result.language ?? null, margin: result.margin ?? null };
+         if (trace) trace.push({ line: firstWord.line, where: 'window', expected, words: window.length, summary: result.summary });
+         if (result.language === expected) {
+@@ -1077,9 +1077,19 @@ function mergeWindows(flagged) {
+   return merged;
+ }
+ 
+-/** Run the single engine (franc), restricted to en, de and da. */
+-export function detect(text) {
+-  const all = francAll(text, { only: Object.values(SUPPORTED), minLength: 1 });
++/**
++ * Run the single engine (franc), restricted to the supported languages.
++ * French shares many short words with the others and narrows their margins. So it stands among the candidates only where
++ * French is expected. Elsewhere the first judgement is made without it, and French is reported only when it clearly leads.
++ */
++export function detect(text, expected) {
++  const all = judge(text, Object.values(SUPPORTED));
++  if (expected === 'fr' || (all.reliable && all.language === 'fr')) return all;
++  return judge(text, Object.values(SUPPORTED).filter((code) => code !== SUPPORTED.fr));
++}
++
++function judge(text, only) {
++  const all = francAll(text, { only, minLength: 1 });
+   const fmt = all.map(([l, s]) => `${FROM_FRANC[l] ?? l} ${s.toFixed(3)}`).join(', ');
+   if (!all.length || !FROM_FRANC[all[0][0]]) return { reliable: false, summary: 'the engine returned no candidate' };
+   const top = all[0], second = all[1];
+diff --git a/playmaking/opera/shared/lang-check/test/lang-check.test.mjs b/playmaking/opera/shared/lang-check/test/lang-check.test.mjs
+index 51f14c8..43af724 100644
+--- a/playmaking/opera/shared/lang-check/test/lang-check.test.mjs
++++ b/playmaking/opera/shared/lang-check/test/lang-check.test.mjs
+@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
+ import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+ import { basename, join, dirname } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+-import { checkText, parseTag, loadRegistry, main } from '../lang-check.mjs';
++import { checkText, detect, parseTag, loadRegistry, main } from '../lang-check.mjs';
+ 
+ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+ const CLI = join(ROOT, 'lang-check.mjs');
+@@ -47,7 +47,7 @@ test('body paragraphs and list items reject leading supported language markers o
+   ].join('\n')));
+   assert.equal(file.structural, 'FAIL');
+   assert.deepEqual(file.findings.filter(({ code }) => code === 'BODY_INLINE_TAG').map(({ line }) => line),
+-    [11, 15]);
++    [11, 15, 20]);
+   for (const tag of inlineTags) {
+     const body = `(${tag}) Der Topf`;
+     for (const text of [body, `- ${body}`]) {
+@@ -268,7 +268,7 @@ test('front matter titles are excluded from detection', (t) => {
+ 
+ test('Name permits one billed-title paragraph on one line and refuses additional content', () => {
+   for (const body of ['Hans, der Igel', 'Der Topf (1857)', '(Das) Ende', '(Not) Home', '(ein) Versuch',
+-    '(fr) Le Pot', '[fr] Le Pot', 'Der Topf (fr: Le Pot)', ...ordinaryParentheticals]) {
++    '(sv) Grytan', '[sv] Grytan', 'Der Topf (sv: Grytan)', ...ordinaryParentheticals]) {
+     assert.equal(name(body).structural, 'PASS', body);
+   }
+   for (const body of [
+@@ -279,6 +279,7 @@ test('Name permits one billed-title paragraph on one line and refuses additional
+   }
+   for (const body of [
+     ...inlineTags.map((tag) => `(${tag}) Der Topf`),
++    '(fr) Le Pot', '[fr] Le Pot', 'Der Topf (fr: Le Pot)',
+     '**(en) The Pot**', '(en-US) The Pot',
+     'Der Topf (en: The Pot)', '[en] The Pot', '[en-GB] The Pot', 'Der Topf (en-GB: The Pot)',
+   ]) {
+@@ -517,7 +518,7 @@ const GOLDEN = [
+   ['sections-invalid.md', 'en', 'FAIL', 'PASS', ['SECTIONS_INVALID'], {}],
+   ['short-only.md', 'en', 'PASS', 'PASS', [], {}],
+   ['no-prose.md', 'da', 'PASS', 'PASS', [], {}],
+-  ['unsupported-fr.md', 'fr', 'PASS', 'UNKNOWN', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 6 }],
++  ['unsupported-fr.md', 'fr', 'PASS', 'PASS', [], {}],
+   ['unsupported-section.md', 'en', 'PASS', 'PASS', ['DETECT_UNSUPPORTED'], { DETECT_UNSUPPORTED: 12 }],
+   ['ambiguous.md', 'da', 'PASS', 'PASS', [], {}],
+   ['ambiguous-old.md', 'da', 'PASS', 'FAIL', ['DETECT_AMBIGUOUS', 'DETECT_MISMATCH'], { DETECT_AMBIGUOUS: 6, DETECT_MISMATCH: 6 }],
+@@ -528,6 +529,53 @@ const GOLDEN = [
+   ['historical-section.md', 'en', 'PASS', null, [], {}],
+ ];
+ 
++test('French detection covers fr-CA, cross-tongue leaks, H2 overrides, and 15-word floor', () => {
++  const FR_CA = 'Elle reposa la bouilloire en laiton sur la table de travail et vérifia le fil desserré avec le multimètre pendant que la prochaine personne attendait près de la porte avec un sac de toile.';
++  const EN_CA = 'She set the brass kettle back on the workbench and checked the loose cord with the multimeter while the next visitor waited by the door with a torn canvas bag.';
++  const FR_15 = 'Elle reposa la bouilloire sur la table et vérifia le fil avant que quelqu’un arrive.';
++
++  const frPure = checkText(work('piece', 'fr-CA', '## Apparent\n\n' + FR_CA));
++  assert.equal(frPure.structural, 'PASS');
++  assert.equal(frPure.detection, 'PASS');
++
++  const enLeakInFr = checkText(work('piece', 'fr-CA', '## Apparent\n\n' + FR_CA + ' ' + EN_CA));
++  assert.equal(enLeakInFr.structural, 'PASS');
++  assert.equal(enLeakInFr.detection, 'FAIL');
++  assert.ok(finding(enLeakInFr, 'DETECT_MISMATCH'));
++
++  const frLeakInEn = checkText(work('piece', 'en-CA', '## Apparent\n\n' + EN_CA + ' ' + FR_CA));
++  assert.equal(frLeakInEn.structural, 'PASS');
++  assert.equal(frLeakInEn.detection, 'FAIL');
++  assert.ok(finding(frLeakInEn, 'DETECT_MISMATCH'));
++
++  const enWithFrH2 = checkText(work('piece', 'en-CA', '## Apparent\n\n' + EN_CA + '\n\n## Yearbook\n\n' + FR_CA)
++    .replace('language: en-CA\n', 'language: en-CA\nsections:\n  Yearbook: fr-CA\n'));
++  assert.equal(enWithFrH2.structural, 'PASS');
++  assert.equal(enWithFrH2.detection, 'PASS');
++
++  const frWithEnH2 = checkText(work('piece', 'fr-CA', '## Apparent\n\n' + FR_CA + '\n\n## Yearbook\n\n' + EN_CA)
++    .replace('language: fr-CA\n', 'language: fr-CA\nsections:\n  Yearbook: en-CA\n'));
++  assert.equal(frWithEnH2.structural, 'PASS');
++  assert.equal(frWithEnH2.detection, 'PASS');
++
++  const frFloor = checkText(work('piece', 'fr-CA', '## Apparent\n\n' + FR_15));
++  assert.equal(frFloor.structural, 'PASS');
++  assert.equal(frFloor.detection, 'PASS');
++});
++
++test('French among the candidates leaves passages in the other three languages as they were judged', () => {
++  // With all four candidates, French leads each of these passages by a hair.
++  for (const [language, body] of [
++    ['en', 'A different sentence can enter the same letter. A courtesy can console, a question can cause a silence, a visitor can continue it.'],
++    ['en', 'This page documents a self-made language questionnaire without equivalence claims concerning scene titles, voice qualities or resource lists.'],
++    ['de', 'Die Szene kennt eine Pause, eine Lampe, eine Laterne. Eine Dame passiert die Fontaine, eine Uhr tickt, eine Tante tuschelt leise.'],
++  ]) {
++    assert.equal(detect(body, 'fr').language, 'fr', body);
++    assert.equal(detect(body, 'fr').reliable, false, body);
++    assert.equal(checkText(work('piece', language, '## Apparent\n\n' + body)).detection, 'PASS', body);
++  }
++});
++
+ describe('golden fixtures (with registry)', () => {
+   for (const [name, language, structural, detection, required, lines] of GOLDEN) {
+     test(name, () => {

@@ -19,7 +19,7 @@ index 1b4ec05..ac7b5ae 100644
  | `productions/` | Directors' realizations of Plays |
  | `performances/` | Captured Performances and their records |
  | `publications/` | Editions and their records |
-+| `company/` | The standing Positions of the Company, with an overview and a chart |
++| `company/` | The Company of KHAI PLAYS as a whole: its standing Positions, an overview and a chart |
  | `playmaking/` | Shared theatrical packages. OPERA (`playmaking/opera/`, `@kaihacksai/khai-plays-opera`) is the core package for authoring, staging, and preserving Plays. |
  | [`delivery/`](delivery/README.md) | Delivery routes and the checks that govern how changes reach `main` |
  | [`kaal/`](kaal/README.md) | Observations from applying KAAL to KHAI PLAYS delivery |
