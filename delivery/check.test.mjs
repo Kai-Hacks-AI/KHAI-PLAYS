@@ -1342,6 +1342,57 @@ for (const [label, proposed] of [
   }, /Invalid proposed delivery\/units\.json/));
 }
 
+const companyRegistry = editRenamed(next => {
+  next.collections.company = 0;
+  next.historicalEvidence.push('company/commissions/*/authorizations/**');
+});
+const editCompany = edit => {
+  const next = JSON.parse(companyRegistry);
+  edit(next);
+  return JSON.stringify(next);
+};
+
+test('RC-5 accepts the standing Company as one unit, once the rename has landed', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-company-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const installed = join(cwd, 'check.mjs');
+  copyFileSync(installedChecker, installed);
+  writeFileSync(join(cwd, 'units.json'), renamedRegistry);
+  const cast = {
+    from: 'workshop/company/standing/initial', to: 'rehearsal/company/standing',
+    changes: ['company/critic.md', 'company/company.svg'],
+    registrations: {
+      'delivery/commissions/company-standing.json': '{"rehearsal":"rehearsal/company/standing","unit":"company","issue":217}',
+    },
+  };
+  expectRefusal(t, { ...cast, checker: installed, baseFiles: { [registryPath]: renamedRegistry } }, /eligible unit|No delivery route owns/);
+  expectRoute(t, {
+    ...riggingRegistry, checker: installed, baseFiles: { [registryPath]: renamedRegistry },
+    headFiles: { [registryPath]: companyRegistry },
+    onPassedMerge: read => writeFileSync(join(cwd, 'units.json'), read(registryPath)),
+  }, 'Rigging');
+  const landed = { checker: installed, baseFiles: { [registryPath]: companyRegistry } };
+  expectRoute(t, { ...landed, ...cast }, 'Casting');
+  expectRefusal(t, { ...landed, ...cast, changes: ['company/critic.md', 'plays/probe/play.md'] }, /outside the registered unit company/);
+  expectRefusal(t, { ...landed, ...cast, changes: ['plays/company/play.md'] }, /outside the registered unit|No delivery route owns/);
+  expectRefusal(t, { ...landed, ...riggingRegistry, baseFiles: landed.baseFiles, headFiles: { [registryPath]: renamedRegistry } },
+    /drops historical evidence pattern/);
+});
+
+for (const [label, proposed] of [
+  ['a deeper Company', editCompany(next => { next.collections.company = 1; })],
+  ['the Company without the pattern of its authorizations', editCompany(next => { next.historicalEvidence.pop(); })],
+  ['the pattern of the Company without the Company', editCompany(next => { delete next.collections.company; })],
+  ['the Company before the rename', withRegistry(next => {
+    next.collections.company = 0;
+    next.historicalEvidence.push('company/commissions/*/authorizations/**');
+  })],
+]) {
+  test(`RC-5 refuses a registry with ${label}`, t => expectRefusal(t, {
+    ...riggingRegistry, headFiles: { [registryPath]: proposed },
+  }, /Invalid proposed delivery\/units\.json/));
+}
+
 const studyFile = 'playmaking/evidence/study/x';
 const studyEdit = {
   from: 'workshop/playmaking/evidence/study/scene/topic', to: 'rehearsal/playmaking/evidence/study/scene',
