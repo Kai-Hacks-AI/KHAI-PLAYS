@@ -79,7 +79,7 @@ if (JSON.parse(before).spent !== true) {
   say('open', rehearsal, 'repertoire', `OPEN: the ${lens.title} lens (#${lens.brief})`, `**The ${lens.title} lens opens in \`repertoire\`.** Any Play may then use it, and the ${lens.title} Play is the first to wait for it.
 
 ${verdict}
-The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). Every condition was played once.${decision ? `\n\n**The Owner's decision on this result:** ${decision}` : ''}
+The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). ${/: Not established\./.test(verdict) ? 'It says nothing for or against the lens. The Opening rests on the Owner\'s artistic reading.' : 'Every condition was played once.'}${decision ? `\n\n**The Owner's decision on this result:** ${decision}` : ''}
 
 **What lands,** ${files.length} files:
 - the five files of the lens,

@@ -1,3 +1,25 @@
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/commission.md b/plays/grimm-play/commissions/plays-grimm-play/commission.md
+index f6c9f1d..8b58d62 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/commission.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/commission.md
+@@ -22,7 +22,7 @@ waits_for:
+   - "#435 step 2: Sourcebook convention"
+   - "#432 part A: tools skip commissions, authorizations are frozen"
+   - "#433 and #434: Skill guidance"
+-  - patterns/grimm opened with rehearsals/evaluation-1/findings.md
++  - "patterns/grimm opened by the Owner's artistic decision, with the record of evaluation-1 (Not established)"
+ decisions:
+   - D17
+   - D19
+@@ -40,7 +40,7 @@ The Registration has fixed the name of this folder. The author gives the Play it
+ 
+ ## What must be ready first
+ 
+-The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The Grimm Pattern has opened together with the findings of its evaluation.
++The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The writing starts only after the Owner has opened the Grimm Pattern on an artistic reading of the lens. The test of the lens is on record as *Not established*, and nothing here relies on it.
+ 
+ The Play doesn't wait for the Patterns of Language and Tongues. It takes one of them in only where it adds meaningful dramatic tension. The Owner judges that for this Play, because a test of the Pattern can't answer it. Otherwise the Play goes ahead with its own lens. If one is taken in, the author's brief names its files first, and the Owner reviews that change.
+ 
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
 index a62d267..3646b2c 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
