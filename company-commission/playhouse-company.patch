@@ -1,5 +1,5 @@
 diff --git a/delivery/README.md b/delivery/README.md
-index 523dc82..45fb378 100644
+index b8d95b2..ab15b81 100644
 --- a/delivery/README.md
 +++ b/delivery/README.md
 @@ -32,6 +32,8 @@ The collection `playhouses/` was formerly called `houses/`. Older records and pr
@@ -10,12 +10,12 @@ index 523dc82..45fb378 100644
 +
  A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
  
- **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+ A `README.md` or `AGENTS.md` at the root of a collection or of one of its units is a door: the first for people, the second for agents. It carries a heading and no front matter, and it is no authored text. A unit may bring its doors through its own route. Rigging may add or change doors alone, once something stands behind them, and never together with a unit's texts. `company/README.md` is the Company's overview and moves with `company/`.
 diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
-index 4588ca3..5f7b78e 100644
+index 621bfc7..15454ce 100644
 --- a/delivery/check-templates.mjs
 +++ b/delivery/check-templates.mjs
-@@ -214,8 +214,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
+@@ -221,8 +221,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
      return { check: false, isRepertoire: true, reason: 'authoritative-repertoire', hasRelations: meta.hasRelations };
    }
  
@@ -27,10 +27,10 @@ index 4588ca3..5f7b78e 100644
    }
  
 diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
-index c8f3ec6..ee1790b 100644
+index ddbf79f..04fea6e 100644
 --- a/delivery/check-templates.test.mjs
 +++ b/delivery/check-templates.test.mjs
-@@ -595,6 +595,8 @@ test('22. company/: everything else fails closed, the overview exception include
+@@ -601,6 +601,8 @@ test('22. company/: everything else fails closed, the overview exception include
      ['company/README.md', '---\ntitle: Overview\ntype: position\n---\n\n# The Company\n'],
      ['company/README.md', '---\nbroken\n---\n\n# The Company\n'],
      ['company/deeper/README.md', '# The Company\n'],
@@ -39,12 +39,12 @@ index c8f3ec6..ee1790b 100644
    ]) {
      const r = makeRepo(t, {}, { [rel]: body });
      const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
-@@ -620,3 +622,15 @@ test('23. company/README.md may name its casting, and the lore check reads it',
-   assert.equal(good.loreCheck.ran, true);
-   assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
+@@ -635,3 +637,15 @@ test('24. the doors of a unit, README.md and AGENTS.md at its root, need no type
+     assert.deepEqual(res.pFiles, []);
+   }
  });
 +
-+test('24. a Playhouse has a Company of its own, checked like the one at the root', { skip: SKIP_REASON }, t => {
++test('25. a Playhouse has a Company of its own, checked like the one at the root', { skip: SKIP_REASON }, t => {
 +  const at = 'playhouses/demo/company';
 +  const run = position => {
 +    const r = makeRepo(t, {}, { [`${at}/README.md`]: '# Das Ensemble\n\n[Gastgeber](gastgeber.md)\n', [`${at}/gastgeber.md`]: position });
@@ -56,10 +56,10 @@ index c8f3ec6..ee1790b 100644
 +  assert.equal(run(STANDING_POSITION('Host').replace('## Loses', '## Costs')).ok, false);
 +});
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index 2d65368..f8b2e00 100644
+index 33e64bc..692466e 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
-@@ -1248,6 +1248,16 @@ function checkPureSync({ baseFiles, mergeFiles }, record, basis, incoming) {
+@@ -1262,6 +1262,16 @@ function checkPureSync({ baseFiles, mergeFiles }, record, basis, incoming) {
    }
  }
  
@@ -76,7 +76,7 @@ index 2d65368..f8b2e00 100644
  function checkNewRoute(route, paths) {
    const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
    const opening = to === defaultBranch && from.startsWith('rehearsal/');
-@@ -1287,6 +1297,7 @@ function checkNewRoute(route, paths) {
+@@ -1301,6 +1311,7 @@ function checkNewRoute(route, paths) {
        reject('Opening requires unit work and its own Closing Casting mark.', 'Complete the Closing Casting before Opening.');
      }
      if (!manifest) checkPreservation(work, route, unit, true);
@@ -84,7 +84,7 @@ index 2d65368..f8b2e00 100644
      return 'Opening';
    }
  
-@@ -1337,6 +1348,7 @@ function checkNewRoute(route, paths) {
+@@ -1351,6 +1362,7 @@ function checkNewRoute(route, paths) {
          'Cast the work first, then add only the spent mark from a same-repository Workshop.');
      }
      if (!manifest) checkUnitPaths(total.filter(path => path !== record.path), unit);
@@ -93,10 +93,10 @@ index 2d65368..f8b2e00 100644
    }
    if (!paths.length) reject('The proposed merge changes no files.', 'Close the empty PR or add an in-unit change.');
 diff --git a/delivery/commissions.test.mjs b/delivery/commissions.test.mjs
-index 53b7126..5adb245 100644
+index a9e6970..0771dc5 100644
 --- a/delivery/commissions.test.mjs
 +++ b/delivery/commissions.test.mjs
-@@ -1154,3 +1154,30 @@ test('R2 manifest helper generates, reverses and verifies', t => {
+@@ -1174,3 +1174,30 @@ test('R2 manifest helper generates, reverses and verifies', t => {
    assert.match(run(1, 'verify', f.path, f.registeredTip, withExtra).stderr,
      /Files remaining under source folders:\s+plays\/a\/left\.md/);
  });

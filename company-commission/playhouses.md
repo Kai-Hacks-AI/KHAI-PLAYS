@@ -47,7 +47,7 @@ It looks like the Company at the root and belongs to the unit of its Playhouse. 
 ## How it fits the rename
 
 - **Step 5, the Skills:** unchanged. It only renames. The Skills need no new sentence, because the brief asks for the Company and the check holds it.
-- **Between 5 and 6:** `playhouse-company.patch` as a Rigging change of its own. It follows the root Company's checker (1368) and has to land before the first Playhouse closes.
+- **Between 5 and 6:** `playhouse-company.patch` as a Rigging change of its own. It follows the root Company's checker (1368) and has to land before the first Playhouse closes. **Renewed on 28 December** on top of [the checks patch for the doors](../entrances/patches/1-checks-know-doors.patch), so that one goes in first.
 - **Step 6, the Playhouses:** each commission gains a brief for its Positions and a line in the acceptance. Both Rehearsals are still to be registered anew, so nothing has to be undone.
 - **Older records:** nothing under `houses/` is touched. The rule reads `playhouses/` only.
 - **Any other Company further down,** in a Play or a Pattern, stays a decision of its own. The rule doesn't reach it, and the overview there isn't recognized until somebody decides it.
