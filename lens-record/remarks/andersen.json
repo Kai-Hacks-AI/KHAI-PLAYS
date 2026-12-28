@@ -1,0 +1,14 @@
+{
+  "start": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143826393",
+  "stops": [
+    "After `reader-1`, 28 December 2026: 0 of 5 moves were found more often in the lens's own texts, and the plan asks for 3 ([stop](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143871479)). The Owner's start said to stop if the first check fails."
+  ],
+  "findings": [
+    "The test ended after the reader's first check, 1 of 29 planned sessions. The Owner had authorized only the two checks. The criteria were not changed, nothing was scored again, and no session was repeated.",
+    "**All five moves were found in all four texts.** The questions ask whether something happens once anywhere in a whole tale. That can't tell apart who does it often and in a manner of their own.",
+    "**Part of it is overlap between neighbours.** Blicher and Winther wrote Danish prose in Andersen's time, and a narrator who turns to the listener (A1) is at home there too. A4 and A5 also leave room for a willing reader, who may find a second meaning or another viewpoint in much literary prose.",
+    "**The result says nothing for or against the lens.** It says that these questions can't separate these texts.",
+    "**Together with the Grimm check:** there, two moves were found in no text; here, five were found in every text. The same way of asking failed in opposite directions.",
+    "These are readings of the definitions and the counts by the Critic ([answer](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143902246)) and Preview Panel. Neither of them saw the reader's texts or answers."
+  ]
+}

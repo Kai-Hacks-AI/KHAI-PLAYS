@@ -1,0 +1,15 @@
+{
+  "start": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8142948485",
+  "stops": [
+    "After `reader-1`, 28 December 2026: 2 of 5 moves were found more often in the lens's own texts, and the plan asks for 3 ([stop](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143134926)). The Owner kept `reader-2` and all runs on hold ([decision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143198539)).",
+    "The Owner accepted *Not established*, without a rerun. Whether the lens opens is a separate, artistic decision ([decision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143826393))."
+  ],
+  "findings": [
+    "The test ended after the reader's first check, 1 of 21 sessions. The criteria were not changed, nothing was scored again, and no session was repeated.",
+    "**G1 and G5 are choices of KHAI PLAYS that a single printed tale need not show.** G5 says who the teller is: somebody who received a story and passes it on. In the printed tales the book around them mostly shows that. The lens itself makes the threshold of G1 optional.",
+    "**G2 is shared with the tradition.** A step that comes back under changed conditions belongs to the short tale in general, and Hebel and Hauff wrote close to the Grimms in time and form.",
+    "**So \"three of five\" had become \"three of three\".** That is a fault in the design of the check. It says nothing for or against the lens.",
+    "**Two limits belong to this result.** G1 and G2 came from the brief that also shaped the lens, so finding them in a scene would partly have shown that the brief was followed. And there was one reader, one session and two texts on each side, all recognized by the reader, so a difference of one can be chance.",
+    "These are readings of the definitions and the counts by Preview Panel ([1198](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143403320)) and the Critic ([challenge](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8143263417)). Neither of them saw the reader's texts or answers."
+  ]
+}

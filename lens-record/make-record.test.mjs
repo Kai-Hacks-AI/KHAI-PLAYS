@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,8 +32,8 @@ function room(lens, shown, { steps = ['reader-1', 'reader-2', 'alone', 'scenes',
   const session = (name, answer) => { put(`results/${name}/host-isolation-check.json`, { verdict: 'PASS', standin_loopback: false, executed: {} }); put(`results/${name}/answer.md`, answer); };
   const text = n => Array.from({ length: 200 }, (_, i) => `Wort${n}x${i}`).join(' ');
   for (const n of [1, 2]) for (const i of [1, 2, 3, 4]) { const file = join(top, 'room', `texts-${lens}-${n}`, `${i}.txt`); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text(4 * n + i)); }
-  for (const n of [1, 2]) if (steps.includes(`reader-${n}`)) session(`reading/check-${n}`, leak || 'P: yes');
-  if (steps.includes('alone')) { session('runs/run-0', 'x'); session('reading/reading-0', 'x'); }
+  for (const n of [1, 2]) if (steps.includes(`reader-${n}`)) session(`reading/check-${n}`, 'P: yes');
+  if (steps.includes('alone')) { session('runs/run-0', 'x'); session('reading/reading-0', leak || 'x'); }
   if (steps.includes('scenes')) for (const run of runs) session(`runs/run-${run}`, 'x');
   if (steps.includes('facts')) {
     const letters = [...'ABCDEFGHIJKLMNOPQRS'];
@@ -155,11 +155,20 @@ test('something borrowed, a broken fact, a lost tone and a failed reader each de
 test('a test that stopped early has a record too', () => {
   const early = whole('grimm', GOOD, { steps: ['reader-1'] }, (reading, text) => (text !== '-' ? ['no', '-'] : undefined));
   assert.match(early.findings, /Not established/);
+  assert.match(early.findings, /G1 and G5 are choices of KHAI PLAYS/);
+  assert.match(early.findings, /The teller closes with a sentence of their own \(G4\) \| 0 : 0 \|/);
+  const protocol = readFileSync(join(early.record, 'protocol.md'), 'utf8');
+  assert.doesNotMatch(protocol, /<[a-z]/);
+  assert.ok(!existsSync(join(early.record, 'reading', 'check-1', 'answer.md')) && existsSync(join(early.record, 'reading', 'check-1', 'host-isolation-check.json')));
+  const ties = whole('andersen', { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, { steps: ['reader-1'] }, (reading, text) => (text !== '-' ? ['yes', 'valid'] : undefined));
+  assert.match(ties.findings, /Not established/);
+  assert.equal(ties.findings.match(/\| 2 : 2 \|/g).length, 5);
+  assert.match(ties.findings, /found in all four texts/);
   const missing = whole('grimm', GOOD, { steps: ['reader-1', 'reader-2', 'alone'] }, (reading, text, question) => (question === 'complete' ? ['no', '-'] : undefined));
   assert.match(missing.findings, /plan of #473: Revise/);
   const open = whole('grimm', GOOD, { steps: ['reader-1', 'reader-2', 'alone'] });
   assert.match(open.findings, /Stopped before a result/);
-  for (const { top } of [early, missing, open]) rmSync(top, { recursive: true });
+  for (const { top } of [early, ties, missing, open]) rmSync(top, { recursive: true });
 });
 
 test('a changed result, a missing row, an empty row and a leaked text are refused', () => {

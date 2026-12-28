@@ -12,6 +12,10 @@ The posted hash is that of `results/SHA256SUMS` after the last step. Then `recor
 
 **A test that stopped has a record too.** What it didn't reach stands there as *not reached*.
 
+**The reader's answers in the two checks stay on the operator's machine,** like the texts they quote. The record has the receipts, the counts and, in `left-out.json`, the hashes. So the results folder has to be kept.
+
+**Both tests of 28 December stopped after `reader-1`.** `remarks/grimm.json` and `remarks/andersen.json` hold what goes into `findings.md` and `protocol.md` then. For each lens a person fills 21 rows: the two letters of the own texts, and twenty answers. Nothing is left to fill in afterwards. Andersen needs no Grimm record.
+
 ## The rows
 
 | Rows | Where the answer comes from | What to write |

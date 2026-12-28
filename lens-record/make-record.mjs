@@ -7,7 +7,7 @@
 // A test that stopped early has a record too. What wasn't reached stands there as "not reached".
 // It calls no model and changes nothing in the room. What it prints may be posted: numbers, names and hashes, never a line of a text.
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -117,9 +117,13 @@ function gather(lens, room, posted, record) {
 
   mkdirSync(record, { recursive: true });
   const listed = copyListed(join(results, 'SHA256SUMS'), results, record);
+  // The answers of the two checks quote the reader's texts. They stay on the operator's machine like the texts; the record keeps the receipt and the hashes.
+  const kept = listed.filter(name => /^reading\/check-\d\//.test(name) && !name.endsWith('/host-isolation-check.json'));
+  for (const name of kept) rmSync(join(record, name));
+  saveJson(join(record, 'left-out.json'), { why: 'These files quote the texts of the reader\'s checks. They stay with the texts on the operator\'s machine.', files: Object.fromEntries(kept.map(name => [name, sha256(join(results, name))])) });
   const extra = filesIn(results).filter(name => name !== 'SHA256SUMS' && !listed.includes(name));
   if (extra.length) stop(`${extra.length} files in the results stand in no list, the first is ${extra[0]}`);
-  console.log(`results: ${listed.length} files, all as listed`);
+  console.log(`results: ${listed.length} files, all as listed. ${kept.length} files of the reader's checks stay here`);
   console.log(`frozen inputs: ${copyListed(frozen, source, join(record, 'inputs')).length} files, all as frozen`);
   cpSync(join(results, 'SHA256SUMS'), join(record, 'SHA256SUMS-room'));
   cpSync(frozen, join(record, 'SHA256SUMS-inputs'));
@@ -243,7 +247,7 @@ export function count(lens, found, grimm) {
   const checks = Object.entries(found.checks).map(([name, { own: mine, texts }]) => ({ name, more: own.filter(move => {
     const hits = letters => letters.filter(text => texts[text]?.[move]).length;
     return hits(mine) > hits([...'PQRS'].filter(text => !mine.includes(text)));
-  }) }));
+  }), hits: Object.fromEntries(own.map(move => { const inside = letters => letters.filter(text => texts[text]?.[move]).length; return [move, [inside(mine), inside([...'PQRS'].filter(text => !mine.includes(text)))]]; })) }));
   // A move stays only if it did better in both checks.
   const kept = own.filter(move => checks.every(({ more }) => more.includes(move)));
   const S0 = checks.some(({ more }) => more.length < 3) ? false : checks.length === 2 ? kept.length >= 3 : null;
@@ -279,6 +283,10 @@ const word = value => (value === null ? 'not reached' : value ? 'yes' : '**no**'
 const cell = text => text.replaceAll('|', '/');
 function tables(lens, found, result) {
   const parts = [];
+  if (result.checks.length) {
+    const own = Object.keys(MOVES).filter(move => move[0] === TESTS[lens].letter);
+    parts.push(`## The reader's checks\n\nIn how many of the lens's own two texts and of the two others the reader found a move, with a valid quote. At least three moves had to be found more often in the own texts.\n\n| Move | ${result.checks.map(({ name }) => `${name.replace('-', ' ')}, own : others`).join(' | ')} |\n|---|${result.checks.map(() => '---:').join('|')}|\n${own.map(move => `| ${MOVES[move]} (${move}) | ${result.checks.map(({ hits }) => hits[move].join(' : ')).join(' | ')} |`).join('\n')}`);
+  }
   if (Object.keys(result.shown).length) {
     const own = Object.keys(MOVES).filter(move => move[0] === TESTS[lens].letter);
     const runs = Object.keys(result.shown);
@@ -309,6 +317,10 @@ function finish(record, other) {
   const result = count(lens, found, grimm);
   saveJson(join(record, 'counts.json'), { schema: 'khai-lens-counts@1', lens, ...result });
   const redacted = readJson(join(record, 'redactions.json')).files;
+  // What the teams and the Owner said about a test that ended at the reader's first check, written before this record was made.
+  const file = join(source, 'lens-record', 'remarks', `${lens}.json`);
+  const early = !done(state, 'reader-2') && result.S0 === false && existsSync(file) ? readJson(file) : null;
+  const remarks = early ? `## Why it stopped, and what that means\n\n${early.findings.join('\n\n')}\n\n` : '';
   const crossText = result.cross ? `## The two lenses side by side\n\n**${result.cross.distinct ? 'The two lenses can be told apart' : 'Lenses not distinguishable'} in this test.**\n\n| On | The lens it belongs to | The other lens |\n|---|---:|---:|\n${result.cross.pairs.map(({ what, its, other: theirs }) => `| ${what} | ${its} | ${theirs} |`).join('\n')}\n\nGrimm's teller may turn to the listener too, so A1 separates the two lenses less than the other moves do.\n\n` : '';
 
   writeFileSync(join(record, 'findings.md'), `# ${test.name} lens evaluation-1, findings
@@ -327,9 +339,9 @@ function finish(record, other) {
 
 ## What this can't show
 
-**Every condition was played once.** A difference of one move can be chance. So this says "in this test", and never "the lens works". Every current model has read these tales. Only the new everyday scene is unknown to it. The reader, \`gpt-6.2-astra\`, is *suitable with limits* (#370), and that check didn't cover judgement of style. In the two checks it may have recognized a famous text, so they show that it can point to a move and not that it knows an author.
+${Object.keys(result.shown).length ? '**Every condition was played once.** A difference of one move can be chance. So this says "in this test", and never "the lens works". Every current model has read these tales. Only the new everyday scene is unknown to it.' : '**No scene was read for its moves.** So this says nothing for or against the lens.'} The reader, \`gpt-6.2-astra\`, is *suitable with limits* (#370), and that check didn't cover judgement of style. In the two checks it may have recognized a famous text, so they show that it can point to a move and not that it knows an author.
 
-${tables(lens, found, result)}
+${remarks}${tables(lens, found, result)}
 
 ${crossText}## What was tested
 
@@ -344,11 +356,11 @@ The lens as it was cast at \`${test.cast}\`, without its Sourcebook. What each r
   writeFileSync(join(record, 'protocol.md'), `# ${test.name} lens evaluation-1, protocol
 
 - **Plan and commission:** #473
-- **The Owner's start:** <link>
+- **The Owner's start:** ${early?.start ?? '<link>'}
 - **Lens under test:** \`patterns/${lens}\` at \`${test.cast}\`
 - **Runs:** \`claude-opus-5-6\`, effort medium, Claude Code 2.1.358. **Readings:** \`gpt-6.2-astra\`, effort medium, Codex 0.179.0. Both with a subscription login, without an API key
 - ${line}
-- **Reserve used:** <number, and for each the failure as it was noted before anybody read the output>
+- **Reserve used:** ${early ? 'none' : '<number, and for each the failure as it was noted before anybody read the output>'}
 
 ## Order and times
 
@@ -356,11 +368,11 @@ ${table}
 
 ## Stops
 
-<each stop, who decided, and the link>
+${early ? early.stops.map(stop => `- ${stop}`).join('\n') : '<each stop, who decided, and the link>'}
 
 ## The reader's own texts
 
-The eight texts of the two checks and their key stay on the operator's machine. Their hashes were posted on #473 before the first session.
+The eight texts of the two checks, their key and the reader's answers about them stay on the operator's machine. \`left-out.json\` has the hashes of the answers. The hashes of the eight texts were posted on #473 before the first session.
 
 ## Redactions
 
@@ -368,7 +380,7 @@ ${redacted.length ? `The account name in paths and mail addresses were replaced 
 
 ## Checking this record
 
-- The results as the test left them: \`SHA256SUMS-room\`, SHA-256 \`${sha256(join(record, 'SHA256SUMS-room'))}\`. ${redacted.length ? 'Redacted files differ from it.' : 'Every file agrees with it.'}
+- The results as the test left them: \`SHA256SUMS-room\`, SHA-256 \`${sha256(join(record, 'SHA256SUMS-room'))}\`. The files in \`left-out.json\` are not here.${redacted.length ? ' Redacted files differ from it.' : ' Every other file agrees with it.'}
 - Frozen inputs: \`SHA256SUMS-inputs\`, SHA-256 \`${test.list}\`.
 - Everything else: \`SHA256SUMS-results\`, SHA-256 \`${sha256(join(record, 'SHA256SUMS-results'))}\`.
 
@@ -381,7 +393,7 @@ cd inputs && sha256sum -c --quiet ../SHA256SUMS-inputs
   console.log(`S0 ${word(result.S0)}, S1 ${word(result.S1)}, S2 ${word(result.S2)}, S3 ${word(result.S3)}, S4 ${word(result.S4)}, T ${word(result.T)}. Moves that count: ${result.kept.join(', ') || 'none'}`.replaceAll('**', ''));
   if (result.cross) console.log(result.cross.distinct ? 'the two lenses can be told apart in this test' : 'lenses not distinguishable');
   for (const name of ['findings.md', 'SHA256SUMS-results']) console.log(`${sha256(join(record, name))}  ${name}`);
-  console.log(`${filesIn(record).length} files in ${basename(resolve(record))}. Fill the three places in <…> in protocol.md. Then RECORD COMPLETE`);
+  console.log(`${filesIn(record).length} files in ${basename(resolve(record))}. ${early ? '' : 'Fill the three places in <…> in protocol.md. Then '}RECORD COMPLETE`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
