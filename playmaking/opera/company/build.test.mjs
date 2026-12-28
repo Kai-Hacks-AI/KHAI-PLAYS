@@ -85,6 +85,7 @@ function assertInstalledBins(tmp, binDir, appDir, label) {
   const langUsage = runBin(binDir, 'khai-lang-check', []);
   assert.match(langUsage.stderr, /usage: khai-lang-check /);
   assert.doesNotMatch(langUsage.stderr, /lang-check\.mjs/);
+  assert.match(langUsage.stderr, /\[--root <folder>\]/);
 
   const playRepo = join(tmp, `play-repo-${label}`);
   const specs = makeFixtures(playRepo);
@@ -138,6 +139,17 @@ function assertInstalledBins(tmp, binDir, appDir, label) {
   );
   const brokenRes = runBin(binDir, 'khai-check-persona', [brokenPersona]);
   assert.equal(brokenRes.status, 1, `${label} broken Persona should exit 1`);
+
+  // The casting script has no short name. It is called by its path, as the shipped guide says, once the Dramaturg brings it.
+  const casting = join(binDir, '..', '@kaihacksai', 'khai-plays-opera', 'skills', 'khai-dramaturg', 'scripts', 'casting.js');
+  if (existsSync(join(operaDir, 'skills', 'khai-dramaturg', 'scripts', 'casting.ts'))) {
+    const runCasting = (...args) => spawnSync(process.execPath, [casting, ...args], { cwd: playRepo, encoding: 'utf8', windowsHide: true });
+    const usage = runCasting();
+    assert.equal(usage.status, 2, `${label} casting: ${usage.stderr}`);
+    assert.match(usage.stderr, /usage: node casting\.js /);
+    const across = runCasting('--repo', playRepo, '--across');
+    assert.equal(across.status, 0, `${label} casting --across: ${across.stderr}${across.stdout}`);
+  }
 
   // LORE index & query via short bins over all 3 Plays
   const loreRes = runBin(binDir, 'khai-build-lore-index', ['--repo', playRepo, '--revision', rev], { cwd: appDir });
@@ -390,6 +402,17 @@ test('build is deterministic, places identical shared sourcebook, rewrites shipp
   for (const skill of ['khai-director', 'khai-dramaturg', 'khai-playwright']) {
     const placed = readFileSync(join(distDir, 'skills', skill, 'references', 'sourcebook.md'));
     assert.ok(placed.equals(canonicalSourcebook), `sourcebook mismatch in ${skill}`);
+  }
+
+  // No shipped page or script of the Dramaturg names a source file, and each command names a script that is there
+  const dramaturg = first.filter(rel => rel.startsWith('skills/khai-dramaturg/'));
+  const scripts = readdirSync(join(operaDir, 'skills', 'khai-dramaturg', 'scripts')).filter(name => name.endsWith('.ts') && !name.endsWith('.test.ts'));
+  for (const rel of dramaturg) {
+    const text = readFileSync(join(distDir, rel), 'utf8');
+    for (const name of scripts) assert.ok(!new RegExp(`(?<![\\w-])${name.replace('.', '\\.')}\\b`).test(text), `${rel} names ${name}`);
+    for (const [, path] of text.matchAll(/node node_modules\/@kaihacksai\/khai-plays-opera\/(\S+?\.m?js)\b/g)) {
+      assert.ok(first.includes(path), `${rel} calls ${path}, which isn't in the package`);
+    }
   }
 
   // Verify AGENTS.md opens with role framing suitable for #363 agents arm
