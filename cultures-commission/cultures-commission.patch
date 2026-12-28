@@ -49,7 +49,7 @@ index 0000000..d13cdf4
 +This acceptance covers the finished Pattern. The Casting that brings in these briefs adds no file of the Pattern itself, so the acceptance script does not apply to it.
 diff --git a/patterns/cultures/commissions/patterns-cultures/author-brief.md b/patterns/cultures/commissions/patterns-cultures/author-brief.md
 new file mode 100644
-index 0000000..66e796d
+index 0000000..860e62c
 --- /dev/null
 +++ b/patterns/cultures/commissions/patterns-cultures/author-brief.md
 @@ -0,0 +1,463 @@
@@ -385,7 +385,7 @@ index 0000000..66e796d
 +
 +Invent a motif, a circumstance or a practice where it serves your work. A person may have authored feelings, an invented mother tongue, dialect or accent, and may acquire feelings through what happens. Your prose doesn't resolve those feelings on the person's behalf.
 +
-+A Position can describe a local expectation. It cannot make a person's identity an explanation for their act. Keep claims about the real world apart from invention. If you give an invented practice a name, don't call it evidence about a real community, and don't build a file around a real country.
++A Position can describe a local expectation. It cannot make a person's identity an explanation for their act. No belonging is declared the person's true one by decree. Keep claims about the real world apart from invention. If you give an invented practice a name, don't call it evidence about a real community, and don't build a file around a real country.
 +
 +A tongue is not a person's culture. What somebody can do in a language, the language of a document and the voice of a file are separate things again. This Pattern stands alone: it uses no other Pattern, and it asks for no Persona.
 +

@@ -1,11 +1,11 @@
 # Version 4 of the Princess briefs (1188)
 
-These patches follow the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102). They apply on the heads of #555 (`090ee85`) and #556 (`0aeca1d`). First comes the plain patch, then any of the other three, in any order.
+These patches follow the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102). The plain patches are in #555 (`8830504`) and #556 (`d58e196`) since 28 December. Any of the other three applies on these heads, in any order.
 
 | Patch, for `grimm-play` and `andersen-play` | What it does |
 |---|---|
 | `….patch` | the plain corrections 1.3, 1.5, 1.6 and 1.7. In the acceptance, the unit command loses `--package-dir`, because the script starts the tools from the source |
-| `…-owner-1-choices.patch` | 1.1 and 1.2: no longer one choice with two answers, and no line that states the theme. Changes O1, O2, V7 and the reading question |
+| `…-owner-1-choices.patch` | 1.1 and 1.2: no longer one choice with two answers, and no line that states the theme. Changes O1, O2, V7 and the reading question, and one clause in the operator's brief |
 | `…-owner-2-sourcebook.patch` | the Sourcebook accounts for the inventions that shape the work, not for every single one. Changes O7 |
 | `…-owner-3-lamp.patch` | one sentence instead of two against the story of a lamp. The subject stays excluded, because Andersen wrote a tale about an old street lamp in 1847. The author isn't told why |
 

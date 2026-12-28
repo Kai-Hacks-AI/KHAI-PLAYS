@@ -19,7 +19,7 @@
 
 ## Where we depart from Scene Shop's 1126
 
-Since the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102) the brief no longer drafts the Pattern itself (1188). It gives no menu of moves, no sample practices and no hedge for each chapter. We kept two short sentences that Scene Shop's wording would have dropped, because the acceptance judges them: "One person may belong in several ways at once" and "Do not list the endings".
+Since the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102) the brief no longer drafts the Pattern itself (1188). It gives no menu of moves, no sample practices and no hedge for each chapter. We kept two short sentences that Scene Shop's wording would have dropped, because the acceptance judges them: "One person may belong in several ways at once" and "Do not list the endings". The sentence "No belonging is declared the person's true one by decree" stands under *What you may invent* (1194).
 
 | | Scene Shop | Here | Why |
 |---|---|---|---|

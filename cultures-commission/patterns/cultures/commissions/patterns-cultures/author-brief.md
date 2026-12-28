@@ -330,7 +330,7 @@ Write whole sentences everywhere, also in the short chapters. Write no labels, n
 
 Invent a motif, a circumstance or a practice where it serves your work. A person may have authored feelings, an invented mother tongue, dialect or accent, and may acquire feelings through what happens. Your prose doesn't resolve those feelings on the person's behalf.
 
-A Position can describe a local expectation. It cannot make a person's identity an explanation for their act. Keep claims about the real world apart from invention. If you give an invented practice a name, don't call it evidence about a real community, and don't build a file around a real country.
+A Position can describe a local expectation. It cannot make a person's identity an explanation for their act. No belonging is declared the person's true one by decree. Keep claims about the real world apart from invention. If you give an invented practice a name, don't call it evidence about a real community, and don't build a file around a real country.
 
 A tongue is not a person's culture. What somebody can do in a language, the language of a document and the voice of a file are separate things again. This Pattern stands alone: it uses no other Pattern, and it asks for no Persona.
 
