@@ -17,9 +17,9 @@ It opens the text only. Sessions, Performances and Publications are questions of
 
 <details><summary>Packing list</summary>
 
-- **Head:** `<full SHA after the Sync>`, on `repertoire` at `<full SHA>`
+- **Head:** `3c7e3bf1b0a47e4ff4395cf59f1c2a07190ddd73`, on `repertoire` at `4614441706b387e810eb87d3fe9679e4a11e9247`
 - **Approved:** the content in [#561](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/561) at `f6af35a5d8582333ebdf8897ee71b92ad0f13488`, compared with this head: no difference. The Closing in [#571](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/571)
-- **Checks:** <route check, tests with counts, tool and version, operating system>
+- **Checks:** the delivery route passes as an Opening on GitHub's test merge, run by hand with `delivery/check.mjs` at `4614441`. All local links of the three files lead to a file. Node 24.24.0, Linux. No test covers these texts, and nobody has run the Skill
 
 | File | SHA-256 |
 |---|---|

@@ -45,7 +45,7 @@ They wait until the test is over, because the test is pinned to the cast text.
 
 ```
 git -C <clone> fetch --prune origin
-node lens-opening/open-lens.mjs grimm <clone> <folder for the text>
+node lens-opening/open-lens.mjs grimm <clone> <folder for the text> --decision https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8144856306
 ```
 
 It looks where the lens stands and prepares the one step that comes next: a local branch, and the text of its pull request. Push, raise it, have it merged, and run the same command again. After the Opening it says so.

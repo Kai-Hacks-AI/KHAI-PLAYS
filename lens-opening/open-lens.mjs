@@ -17,7 +17,7 @@ const [name, clone, out = '.'] = args;
 if (!Object.hasOwn(LENSES, name ?? '') || !clone) { console.error('usage: open-lens.mjs <grimm|andersen> <clone> [<folder>] [--decision <link>]'); process.exit(2); }
 const lens = LENSES[name];
 const stop = text => { console.error(`STOP: ${text}`); process.exit(1); };
-const run = (args, cwd = clone) => spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const run = (args, cwd = clone) => spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 1 << 26, windowsHide: true });
 const git = (args, cwd) => { const done = run(args, cwd); if (done.status) stop(`git ${args.join(' ')}: ${(done.stderr || done.stdout).trim()}`); return done.stdout.trim(); };
 
 const unit = `patterns/${name}`;
@@ -26,23 +26,25 @@ const registration = `delivery/commissions/patterns-${name}.json`;
 const evaluation = `${unit}/rehearsals/evaluation-1`;
 const main = git(['rev-parse', 'refs/remotes/origin/repertoire']);
 const show = (commit, path) => { const done = run(['show', `${commit}:${path}`]); return done.status ? null : done.stdout; };
+const lines = text => text.replaceAll('\r\n', '\n');
+if (!show(main, registration)) stop(`${registration} isn't on repertoire. Fetch first`);
 if (JSON.parse(show(main, registration)).spent === true) { console.log(`The ${lens.title} lens has opened. Next: a Sync of rehearsal/plays/${lens.play}, then writing-sessions/prepare-authorization.mjs.`); process.exit(0); }
 const tip = git(['rev-parse', `refs/remotes/origin/${rehearsal}`]);
 
 for (const file of ['findings.md', 'protocol.md', 'SHA256SUMS-results']) if (!show(tip, `${evaluation}/${file}`)) stop(`the test comes first: ${evaluation}/${file} isn't on ${rehearsal}`);
-const playText = show(tip, `${unit}/play.md`);
-const bookText = show(tip, `${unit}/sourcebook.md`);
+const playText = lines(show(tip, `${unit}/play.md`) ?? '');
+const bookText = lines(show(tip, `${unit}/sourcebook.md`) ?? '');
 const missing = [
   [playText.includes(`\nowner: ${unit}/play.md\n`), 'the owner line in play.md'],
-  [bookText.includes('S. 441–443') && !bookText.includes('433–435'), 'the right pages of Die Erbsenprobe in the Sourcebook'],
+  [name !== 'grimm' || (bookText.includes('S. 441–443') && !bookText.includes('433–435')), 'the right pages of Die Erbsenprobe in the Sourcebook'],
   [bookText.includes('(rehearsals/evaluation-1/findings.md)'), 'the link to the findings in the Sourcebook'],
-  [!playText.includes('Andersen House'), '"Andersen Playhouse" in play.md'],
+  [name !== 'andersen' || !playText.includes('Andersen House'), '"Andersen Playhouse" in play.md'],
 ].filter(([good]) => !good).map(([, text]) => text);
 if (missing.length) stop(`lens-opening/${name}.patch isn't cast as a whole. Missing: ${missing.join('; ')}`);
-const verdict = show(tip, `${evaluation}/findings.md`).split('\n').find(line => line.startsWith('**Result under the plan'));
+const verdict = lines(show(tip, `${evaluation}/findings.md`)).split('\n').find(line => line.startsWith('**Result under the plan'));
 if (!verdict) stop('findings.md names no result');
 if (!/^\*\*Result under the plan of #473: Value shown in this test\.\*\*/.test(verdict) && !/^https:\/\/github\.com\/Kai-Hacks-AI\/KHAI-PLAYS\/(issues|pull)\/\d+#\S+$/i.test(decision ?? '')) stop(`the test didn't show a value, so the Owner decides before the Closing whether this lens opens. Then add --decision <link to that comment>.\n${verdict}`);
-const outside = git(['diff', '--name-only', `${git(['merge-base', main, tip])}`, tip]).split('\n').filter(path => !path.startsWith(`${unit}/`) && path !== registration);
+const outside = git(['diff', '--name-only', `${git(['merge-base', main, tip])}`, tip]).split('\n').filter(path => path && !path.startsWith(`${unit}/`) && path !== registration);
 if (outside.length) stop(`the Rehearsal changes files outside the lens: ${outside.join(', ')}`);
 
 const say = (step, head, base, title, body) => {
@@ -54,7 +56,7 @@ const branch = (ref, make) => {
   const room = mkdtempSync(join(tmpdir(), 'lens-'));
   git(['worktree', 'add', '-q', '--detach', room, tip]);
   let made;
-  try { make(room); made = git(['rev-parse', 'HEAD'], room); } finally { run(['worktree', 'remove', '--force', room]); rmSync(room, { recursive: true, force: true }); }
+  try { make(room); made = git(['rev-parse', 'HEAD'], room); } finally { run(['worktree', 'remove', '--force', room]); rmSync(room, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
   git(['branch', ref, made]);
   console.log(`made ${ref} at ${made}. Push it yourself.`);
 };

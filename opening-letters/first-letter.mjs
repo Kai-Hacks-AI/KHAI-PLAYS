@@ -4,9 +4,9 @@
 // Fetch in the clone first. Before the Sync the head, the base and the checks stay open as <…>. After it, run it again: only the checks are left to fill in.
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const repo = 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS';
 const lens = (name, title, issue, record, closing, teller, use) => ({
@@ -65,21 +65,21 @@ const letters = {
 };
 
 export function firstLetter(clone, name) {
-  const run = args => spawnSync('git', args, { cwd: clone, encoding: 'utf8' });
-  const git = args => execFileSync('git', args, { cwd: clone, encoding: 'utf8', maxBuffer: 1 << 28 }).trim();
+  const run = args => spawnSync('git', args, { cwd: clone, encoding: 'utf8', windowsHide: true });
+  const git = args => execFileSync('git', args, { cwd: clone, encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true }).trim();
   const it = letters[name];
   const stop = text => { throw new Error(`${name}: ${text}`); };
   const main = git(['rev-parse', 'origin/repertoire']);
   const tip = git(['rev-parse', `origin/rehearsal/${it.rehearsal}`]);
   if (JSON.parse(git(['show', `${tip}:${it.registration}`])).spent !== true) stop('the Closing comes first');
   const synced = run(['merge-base', '--is-ancestor', main, tip]).status === 0;
-  const files = git(['diff', '--name-only', git(['merge-base', main, tip]), tip]).split('\n');
+  const files = git(['diff', '--name-only', git(['merge-base', main, tip]), tip]).split('\n').filter(Boolean);
   const strange = files.filter(path => !path.startsWith(`${it.unit}/`) && path !== it.registration);
   if (strange.length) stop(`files outside the unit: ${strange.join(', ')}`);
   if (run(['cat-file', '-e', `${it.approved.head}^{commit}`]).status) stop(`fetch the approved commit first: git fetch origin ${it.approved.head}`);
   if (run(['diff', '--quiet', it.approved.head, tip, '--', it.unit]).status) stop(`the unit isn't as it was approved at ${it.approved.head}`);
   const shown = it.main ? it.main.map(path => `${it.unit}/${path}`) : files.filter(path => path !== it.registration);
-  const hash = path => createHash('sha256').update(execFileSync('git', ['cat-file', 'blob', `${tip}:${path}`], { cwd: clone, maxBuffer: 1 << 28 })).digest('hex');
+  const hash = path => createHash('sha256').update(execFileSync('git', ['cat-file', 'blob', `${tip}:${path}`], { cwd: clone, maxBuffer: 1 << 28, windowsHide: true })).digest('hex');
   const body = `Position: Impresario, ${it.item} proposed | ${it.line} | for the Owner: approve, or say what is missing
 
 ${it.text(files)}
@@ -104,8 +104,13 @@ The Impresario`;
   return { title: it.title, body, synced, files };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// The real paths are compared, because Windows may write the same drive as c: and as C:.
+if (process.argv[1] && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
   const [, , clone, which, out] = process.argv;
+  if (!out || !(which === 'all' || Object.hasOwn(letters, which))) {
+    console.error(`usage: first-letter.mjs <clone> <${Object.keys(letters).join('|')}|all> <folder for the letters>`);
+    process.exit(2);
+  }
   mkdirSync(out, { recursive: true });
   for (const name of which === 'all' ? Object.keys(letters) : [which]) {
     const letter = firstLetter(clone, name);
