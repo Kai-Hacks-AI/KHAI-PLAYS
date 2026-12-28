@@ -108,11 +108,11 @@ You work in a session of your own, on this one Play. You have this brief, three 
 
 ## A Play of its own
 
-The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. You can say it in one sentence, and one line in the Play carries it.
+The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. That question can be discerned in what happens or is at stake. In the Sourcebook, the Line of Work says it in one sentence.
 
-Somebody in it faces a consequential choice that nobody faces in the tale. Both answers can be played, and neither is prescribed by the Play. Name the forces that meet and the costs of their choices, and what can bring the Play to a stop. Do not list the endings. Let the choice arise from what matters to the person, not from the habit of tales to end in a certain way. Without the possibility of that choice there would be no Play, and the end can't be guessed from the tale.
+Give the people consequential choices that the tale does not pose. Name the forces that meet, the costs people may bear and what can bring the Play to a stop. Do not list the endings. Let choices arise from what matters to the people. The end cannot be guessed from the tale.
 
-Let the question of your own Play determine what the company cannot have both ways. Give the choice a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
+Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
 
 Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
 
