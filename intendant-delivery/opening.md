@@ -12,7 +12,7 @@ Position: Impresario, Intendant Skill Opening proposed | the Skill and its evide
 
 **What the evidence says:** one case, one run each for Bare, Agent and Skill, all 5 of 5. It shows no gain, and you accepted the Skill knowing that.
 
-**What it doesn't bring:** no Position, no Persona and no right to act. The text of the Position at the root is separate and still waits for you.
+**What it doesn't bring:** no Position, no Persona and no right to act. The Position at the root is something else. You accepted its text on 28 December, and it comes with the casting.
 
 It opens the text only. Sessions, Performances and Publications are questions of their own.
 

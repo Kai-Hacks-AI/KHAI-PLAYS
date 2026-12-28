@@ -11,7 +11,7 @@ const to = 'playmaking/opera/skills/khai-intendant/';
 const skill = 'skill/khai-intendant/';
 const [clone, flag, commit] = process.argv.slice(2);
 if (!clone || (flag && (flag !== '--verify' || !commit))) throw new Error('usage: place.mjs <clone> [--verify <commit>]');
-const git = (args, input) => execFileSync('git', ['-C', clone, ...args], { input, maxBuffer: 1 << 28 });
+const git = (args, input) => execFileSync('git', ['-C', clone, ...args], { input, maxBuffer: 1 << 28, windowsHide: true });
 const read = (revision, folder) => git(['ls-tree', '-r', '-z', revision, folder]).toString().split('\0').filter(Boolean).map(line => {
   const [, mode, blob, path] = /^(\d+) blob ([0-9a-f]{40})\t(.+)$/s.exec(line);
   return { mode, blob, path };
