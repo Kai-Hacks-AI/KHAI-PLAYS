@@ -29,12 +29,17 @@ test('each step follows the one before it, from the seat that may take it', () =
   const { state, commissioner, holder } = stand(...whole.slice(0, 4));
   assert.deepEqual([state, commissioner, holder], ['returned', 'Impresario', 'Scene Shop']);
   assert.equal(stand(wanted, whole[1], say('Scene Shop', 'released'), say('Tech Table', 'claimed')).holder, 'Tech Table');
+  // Written to nobody, or given back by the seat it was written to: any seat may take it.
+  assert.equal(stand(say('Impresario', 'commissioned'), say('Tech Table', 'claimed')).holder, 'Tech Table');
+  assert.equal(stand(wanted, whole[1], say('Scene Shop', 'released')).asked, undefined);
   assert.equal(stand(wanted, say('Impresario', 'withdrawn')).state, 'withdrawn');
   assert.equal(stand(say('Impresario', 'commissioned', 'for Scene Shop: write them', 'Part of: company/3\n')).partOf, 'company/3');
   for (const [records, number, why] of [
     [[whole[1]], 1, /can't follow nothing/],
     [[wanted, wanted], 2, /can't follow "commissioned"/],
     [[wanted, whole[1], say('Tech Table', 'claimed')], 3, /can't follow "claimed"/],
+    [[wanted, say('Tech Table', 'claimed')], 2, /written to Scene Shop/],
+    [[wanted, say('Impresario', 'claimed')], 2, /written to Scene Shop/],
     [[wanted, whole[2]], 2, /can't follow "commissioned"/],
     [[wanted, whole[1], say('Tech Table', 'delivered')], 3, /Only Scene Shop/],
     [[...whole.slice(0, 3), say('Scene Shop', 'closed')], 4, /Only Impresario/],
@@ -128,6 +133,11 @@ test('items.mjs shows a seat its work, and the first claim counts', t => {
   assert.match(run('queue').stdout, /\n\nNothing waits\.\n$/);
   ref('repertoire', arrived);
   ref(queue, waiting);
+
+  // Once the seat it was written to has given it back, the item is shown to every seat.
+  ref('repertoire', commit(files(12, [...whole.slice(0, 2), say('Scene Shop', 'released')]), arrived));
+  for (const seat of ['scene-shop', 'tech-table']) assert.match(run(seat).stdout, /For any seat: 1\n- company\/12, released/);
+  ref('repertoire', arrived);
 
   // Somebody else has claimed meanwhile. Their record has the name that the second one wants.
   const mine = at(7, 2);
