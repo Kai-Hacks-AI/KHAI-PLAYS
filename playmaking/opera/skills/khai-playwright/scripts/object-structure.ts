@@ -138,7 +138,7 @@ export function readContract(reference: string, expectedType: ObjectType): Contr
     });
   const required = expectedType === 'play' ? [...requiredMetadata, 'description', 'language'] : [...requiredMetadata];
   const allowed = expectedType === 'play'
-    ? [...required, 'titles', 'sections', 'source', 'uses', 'lenders']
+    ? [...required, 'titles', 'sections', 'source', 'owner', 'uses', 'lenders']
     : [...requiredMetadata, 'language', 'sections', 'owner', 'kind', 'uses', 'lenders'];
   if (required.some(key => !metadata.includes(key)) || metadata.some(key => !allowed.includes(key))) {
     const fields = expectedType === 'play' ? 'title, type, description and language' : 'title and type';
@@ -279,7 +279,7 @@ function checkMetadata(source: string, expectedType?: ObjectType): {
     readField('description');
     readField('language');
     readField('source', false);
-    forbidField('owner', 'Do not use YAML metadata "owner" on a Play.');
+    readField('owner', false);
     forbidField('kind', 'Do not use YAML metadata "kind" on a Play.');
     readTextMap('titles');
   } else {
