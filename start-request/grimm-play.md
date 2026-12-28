@@ -6,7 +6,7 @@
 
 **It is complete but for the values that only the opened house can give:** the names of its texts, their hashes and the commit of its Opening. One command fills them in on the day and prints the finished question. Then it can be asked at once.
 
-**The author may borrow single texts of the house.** The house offers up to three: somebody who passes stories on, a Process and a Pitch. Each is offered on its own. The author finds the question of the Play first, takes what the Play would be poorer without, and leaves the rest. One is enough. If none of them helps, the author stops and says why, and you look at the commission again. This is [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
+**The author may borrow texts of the house: one, several or none.** The house offers up to three: somebody who passes stories on, a Process and a Pitch. The author finds the question of the Play first, borrows only what the Play would be poorer without, and leaves the rest. A Play that borrows nothing goes on like any other and owes no reason. So it stands in the brief, in the acceptance and in the commission, as [you asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165843962). The offer itself began as [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
 
 ## What is decided
 
@@ -32,11 +32,11 @@
 |---|---|
 | The thirteen files of the Playwright Skill | fixed by hash in [the draft](../writing-sessions/plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md), as they opened with the rename |
 | Model, program, tools, minutes, reserve, stops | fixed in the draft |
-| The words of the brief | fixed. [The change to it](../princess-play-briefs/grimm-playhouse.patch) gives a brief with SHA-256 `770ff2958d42c384336d35cea48e8075118124be2a9dc9b07036716568c851d2`, in which only the list of the offered texts and the commit of the Opening are open |
+| The words of the brief | fixed. [The change to it](../princess-play-briefs/grimm-playhouse.patch) gives a brief with SHA-256 `6a62ca4fc52ed6d4d56e924a7cbab5d8e12aa7ec4157cd508e394c9278577519`, in which only the list of the offered texts and the commit of the Opening are open |
 | The tale | its hash comes from the operator's machine, where the text stays |
 | The texts of the house | **open until it has opened.** Their author names the Process and may leave a text out |
 
-If the house opens none of its three texts, there is nothing to ask. If one of the fixed files has changed by then, the command refuses, and this page is renewed first.
+If the house opens more than one text of a kind, a person names the ones that mean something to this Play, and the question shows what is offered and what isn't. If it opens nothing that can be lent, the Play can still be written, and we change its brief and its start script first. If one of the fixed files has changed by then, the command refuses, and this page is renewed first.
 
 ## The words of a yes
 
@@ -63,7 +63,7 @@ If you prefer to say yes at the end, say it at step 5. The words are the same.
 
 ## The stops
 
-1. **The author says that something is missing, or asks for a loan:** stop, and you are asked.
+1. **The author says that something is missing, or asks for a text that isn't offered:** stop, and you are asked.
 2. **Wrong model, wrong tools, a file read outside the room, or the network used:** stop at once. That is what the reserve is for, and the failure is written down before anybody reads the text.
 3. **A file has another hash than the draft names:** no start. The authorization is void, and you get a new question.
 4. **A weak text is never a reason to run again.** It comes to you as it is.

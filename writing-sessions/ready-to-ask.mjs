@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Finishes the start question of one Princess Play, once its Playhouse has opened. No model, no commit, no push.
-//   node writing-sessions/ready-to-ask.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder>
-// Fetch in the clone first. It looks which texts the house has opened, fills them into the brief and the draft, and names every file by its hash.
+//   node writing-sessions/ready-to-ask.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder> [the texts to offer, with commas]
+// Fetch in the clone first. It looks which texts the house has opened and which of them a person wants to offer, fills them into the brief and the draft, and names every file by its hash.
 // The new folder gets brief.patch, auth-001.md without a commit, and question.md with the words of a yes.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -14,14 +14,14 @@ import { check as checkText } from '../page-images/tale-text.mjs';
 
 // The brief as reviewed, with its open places. If the patch or the Rehearsal changes, this value has to be looked at again.
 const PLAYS = {
-  'grimm-play': { title: 'Grimm Play', house: 'grimm', name: 'Grimm', brief: '770ff2958d42c384336d35cea48e8075118124be2a9dc9b07036716568c851d2', look: checkText },
-  'andersen-play': { title: 'Andersen Play', house: 'andersen', name: 'Andersen', brief: '707e598ad3673769cc2a3a43622c32652255ada8d4b63d416d4439e00e78f853', look: folder => check('andersen-play', folder) },
+  'grimm-play': { title: 'Grimm Play', house: 'grimm', name: 'Grimm', brief: '6a62ca4fc52ed6d4d56e924a7cbab5d8e12aa7ec4157cd508e394c9278577519', look: checkText },
+  'andersen-play': { title: 'Andersen Play', house: 'andersen', name: 'Andersen', brief: 'a98c483be116851d356631e75908cacfeb410a5060d42e63fbbfd6fcc5f88be0', look: folder => check('andersen-play', folder) },
 };
 const here = dirname(fileURLToPath(import.meta.url));
-const [play, clone, tale, target] = process.argv.slice(2);
+const [play, clone, tale, target, chosen] = process.argv.slice(2);
 const own = Object.hasOwn(PLAYS, play ?? '') ? PLAYS[play] : null;
 const stop = (text, code = 1) => { console.error(`STOP: ${text}`); process.exit(code); };
-if (!own || !target) stop('usage: ready-to-ask.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder>', 2);
+if (!own || !target) stop('usage: ready-to-ask.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder> [the texts to offer, with commas]', 2);
 if (existsSync(target)) stop(`${target} exists already`, 2);
 
 const run = (cwd, ...args) => spawnSync('git', ['-C', cwd, ...args], { maxBuffer: 1 << 26 });
@@ -35,11 +35,16 @@ const folder = `playhouses/${own.house}`;
 const all = line('ls-tree', '-r', '--name-only', main, `${folder}/`).split('\n').filter(Boolean);
 if (!all.includes(`${folder}/playhouse.md`) || !all.includes(`${folder}/company/README.md`)) stop(`the ${own.name} Playhouse hasn't opened yet`);
 
-// Offered are the storyteller, the Process and the Pitch, under whatever name their author gave them. Never the Director, a Persona or the overview.
+// Offered are the storyteller, the Process and the Pitch, under whatever name their author gave them, or the texts that a person names.
+// Never the Director, a Persona or the overview. To be offered is no duty: the author may borrow none of them.
 const typeOf = path => git('show', `${main}:${path}`).toString().match(/^type: *"?([a-z]+)"?\r?$/m)?.[1];
-const offered = ['position', 'process', 'pitch'].flatMap(type => all.filter(path => path.startsWith(`${folder}/company/`) && !/\/(README|director)\.md$/.test(path) && typeOf(path) === type));
-if (!offered.length) stop('the house has opened none of the texts that an author may borrow, so there is nothing to ask');
-for (const type of ['position', 'process', 'pitch']) if (offered.filter(path => typeOf(path) === type).length > 1) stop(`the house has more than one ${type} now. Which of them the author is offered is a decision for people`);
+const lendable = all.filter(path => path.startsWith(`${folder}/company/`) && path.endsWith('.md') && !/\/(README|director)\.md$/.test(path) && ![undefined, 'persona', 'place'].includes(typeOf(path)));
+const usual = ['position', 'process', 'pitch'].flatMap(type => lendable.filter(path => typeOf(path) === type));
+const offered = chosen ? [...new Set(chosen.split(',').map(each => each.trim()).filter(Boolean))] : usual;
+for (const path of offered) if (!lendable.includes(path)) stop(`${path} can't be offered. The house can lend: ${lendable.join(' ') || 'nothing'}`);
+if (!chosen) for (const type of ['position', 'process', 'pitch']) if (usual.filter(path => typeOf(path) === type).length > 1) stop(`the house has more than one ${type}. Which texts mean something to this Play is a decision for people. Name them at the end, with commas: ${lendable.join(',')}`);
+if (!offered.length) stop('the house has nothing to lend. The Play may go without, but its brief and its start script speak of an offer. Say so on the stream, and both change first');
+const left = lendable.filter(path => !offered.includes(path));
 const opening = line('log', '-1', '--first-parent', '--format=%H', main, '--', folder);
 
 const seen = own.look(tale);
@@ -92,7 +97,8 @@ writeFileSync(join(target, 'question.md'), `**May one author write the ${own.tit
 | | |
 |---|---|
 | The author gets | ${count} files, each named in the draft with its hash |
-| Offered by the house | ${offered.map(path => `\`${path}\``).join(', ')} |
+| Offered by the house. **The author may borrow one, several or none** | ${offered.map(path => `\`${path}\``).join(', ')} |
+| Also open in the house, and not offered | ${left.length ? left.map(path => `\`${path}\``).join(', ') : 'nothing else that could be lent'} |
 | The house as it opened | \`${opening}\` |
 | The brief, SHA-256 | \`${sha256(brief)}\` |
 | The tale, on the operator's machine | ${seen.hashes.map(each => `\`${each.slice(66)}\` \`${each.slice(0, 64)}\``).join('<br>')} |

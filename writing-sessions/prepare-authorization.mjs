@@ -61,7 +61,7 @@ writeFileSync(join(target, 'pr.md'), `CAST: authorization of the writing session
 **May the ${own.title} be written in one model session, with one more only for a technical failure?** This is the draft with SHA-256 \`${createHash('sha256').update(readFileSync(draft)).digest('hex')}\`, and its only new line is the commit. If you have said yes to that draft, please check only this. If you haven't, your approval here is the yes. The session starts with exactly these files or not at all.
 
 - **Who writes:** \`claude-opus-5-6\` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times. Feedback during writing is limited to these mechanical checks; it does not direct the author to supply a particular artistic choice, image, feeling or ending.
-- **What the author gets:** ${listed.length} files, each named with its hash: the brief, ${own.tale}, ${playhouseFiles.length} text${playhouseFiles.length === 1 ? '' : 's'} offered by the Playhouse and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.${own.cut ?? ''}
+- **What the author gets:** ${listed.length} files, each named with its hash: the brief, ${own.tale}, ${playhouseFiles.length} text${playhouseFiles.length === 1 ? '' : 's'} offered by the Playhouse, of which it may borrow one, several or none, and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.${own.cut ?? ''}
 - **State of the briefs:** \`${tip}\`, with the Playhouse material and the Skill as they opened.
 
 | File | SHA-256 |

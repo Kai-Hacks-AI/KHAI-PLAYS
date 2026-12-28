@@ -25,7 +25,7 @@ For Andersen: `andersen-play`, `C:\khai-pages\andersen` and `C:\khai-ask\anderse
 | `brief.patch` | the Casting of the brief on the Rehearsal of the Play, with `git apply`. **It takes the place of the patch in `princess-play-briefs`** |
 | `auth-001.md` | the draft that the yes names. Only the commit is still open |
 
-It stops if the house offers nothing, if the house has two storytellers or two Processes, if the tale is not the right one, or if the brief or the Skill has changed since they were reviewed. **Cast nothing from its folder before the yes, except the brief if the Owner wants to review it first.**
+If the house has two texts of a kind, it stops and asks for a choice by people: put the paths to be offered at the end of the command, with commas between them. It also stops if the house has nothing to lend, if the tale is not the right one, or if the brief or the Skill has changed since they were reviewed. **Cast nothing from its folder before the yes, except the brief if the Owner wants to review it first.**
 
 ---
 
@@ -130,7 +130,7 @@ After each message the script checks model, version, tools, Skill and connectors
 
 **Only a technical failure of a session that has started uses the reserve.** These are none:
 
-- The author misses a source or asks for a loan: stop, and the Owner is asked.
+- The author misses a source or asks for a loan that isn't offered: stop, and the Owner is asked.
 - The model or the program can't be had, or `setup` stops: nothing has started, so the session waits.
 - The text is weak: it comes to the Owner as it is.
 - A file on the list has changed: a new authorization is needed, not a second try.

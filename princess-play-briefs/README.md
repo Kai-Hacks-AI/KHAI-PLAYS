@@ -37,7 +37,7 @@ The language check finds nothing in the author's briefs and the acceptances, and
 
 **Take these two. They contain everything below.** `grimm-playhouse.patch` goes on `f9e027c`, the tip of `rehearsal/plays/grimm-play`, and `andersen-playhouse.patch` on `1032790`, the tip of `rehearsal/plays/andersen-play`. Each is one Casting and touches only the folder of its Play, so it applies before or after the Sync.
 
-- **The author is offered single texts of the own house** and borrows what the Play would be poorer without. None is compulsory, and one is enough. If none helps, the author stops and says why ([Scene Shop, 1567](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463)).
+- **The author is offered single texts of the own house** and borrows what the Play would be poorer without. One, several or none: a Play without a loan goes on like any other, as the Owner [asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165843962) on 28 December ([Scene Shop, 1567](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463)).
 - **Nothing of the other house is offered,** and neither are the Director, a Persona, the Place or the overview.
 - **The source of the tale and the four wordings** are in it, as in 1545 and 1546.
 - **`<name>` stands for the name of the Process,** which its author chooses. [One command](../start-request/princess-plays.md#on-the-day-the-house-has-opened) fills it in on the day, with the commit of the house's Opening, and writes the patch that is really cast (1642).
