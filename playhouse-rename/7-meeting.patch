@@ -1,13 +1,15 @@
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
-index e58d648..5a22706 100644
+index e58d648..565e5e3 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
-@@ -5,8 +5,8 @@ unit: plays/meeting-1845
+@@ -4,9 +4,9 @@ language: en
+ unit: plays/meeting-1845
  commission: plays-meeting-1845
  requirements:
-   M1: "one question of its own, one sentence, one quoted line"
+-  M1: "one question of its own, one sentence, one quoted line"
 -  M2: "someone in the room decides something, two playable outcomes"
 -  M3: each of the three has something to want and something to lose; Jacob and Wilhelm do not want the same
++  M1: "a question of its own, described by the reader with a quoted passage"
 +  M2: "forces that may pull against one another; different possibilities playable, no prescribed decision, no list of endings"
 +  M3: each of the three has something to want and something to lose; Jacob and Wilhelm need not want the same
    M4: understandable without the sources
@@ -39,7 +41,7 @@ index e58d648..5a22706 100644
  **The unit.** The acceptance script passes with this folder in place. It also looks for links to a rehearsal and to this folder. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed. The links to the two literary Plays are searched by hand as soon as their names are final.
  
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
-index 41b22e9..413d2f0 100644
+index 41b22e9..7ae01ee 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 @@ -21,13 +21,13 @@ play_front_matter:
@@ -79,12 +81,12 @@ index 41b22e9..413d2f0 100644
  Three things are fixed: the evening at Savigny's on 27 December 1845, that both brothers are there, and that Andersen reads. Everything else is open or yours to invent. These are choices of this commission. The historical witnesses inform your invention without limiting it or asking for a certain outcome.
  
 -The Play asks one question of its own. You can say it in one sentence, and one line in the Play carries it. Somebody in the room decides something, and two outcomes can be played. Each of the three has something to want and something to lose that evening, and Jacob and Wilhelm don't want the same. Somebody who knows none of the sources can follow who wants what from whom.
-+The Play asks one question of its own. You can say it in one sentence, and one line in the Play carries it. Give the people in the room forces that may pull against one another, and give each of the three things they have reason to want and costs they may bear. Jacob and Wilhelm need not want the same thing. Let the people feel, hesitate, act or refrain from acting; neither what they feel nor what they finally do is owed to the Play. Make their different possibilities playable without listing endings or prescribing a decision. Somebody who knows none of the sources can follow who wants what from whom.
++The Play asks a question of its own. Let it be perceptible in the work; it need not be spoken aloud. Give the people in the room forces that may pull against one another, and give each of the three things they have reason to want and costs they may bear. Jacob and Wilhelm need not want the same thing. Let the people feel, hesitate, act or refrain from acting; neither what they feel nor what they finally do is owed to the Play. Make their different possibilities playable without listing endings or prescribing a decision. Somebody who knows none of the sources can follow who wants what from whom.
  
  It is a Play that a company can perform. It is not a transcript of history, not a script for one Production and not a Publication. Don't write a part that a person from outside must take, so that a Production in which people only watch fits without changes. Prescribe neither the dialogue nor the end.
  
 -A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language may all be your invention. Account for these artistic choices in the Sourcebook; if you present something as historically attested, distinguish that claim from invention and ground it in the witnesses. A gap in the sources proves nothing. This also goes for any scene about the tale with the pea.
-+A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language may all be your invention. Account for these artistic choices in the Sourcebook; if you present something as historically attested, distinguish that claim from invention and ground it in the witnesses. You may invent speech, silence, linguistic habits, a tongue or a manner of speaking where the Play calls for them, and you record the invention in the Sourcebook. This is a choice for the work, not an assertion about a historical person's speech or competence. A gap in the sources proves nothing. This also goes for any scene about the tale with the pea.
++A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language may all be your invention. Account for the significant artistic choices and inventions that shape the work in the Sourcebook; if you present something as historically attested, distinguish that claim from invention and ground it in the witnesses. You may invent speech, silence, linguistic habits, a tongue or a manner of speaking where the Play calls for them, and you record the invention in the Sourcebook. This is a choice for the work, not an assertion about a historical person's speech or competence. A gap in the sources proves nothing. This also goes for any scene about the tale with the pea.
  
  ## The three borrowed Personas
  
@@ -104,7 +106,7 @@ index 41b22e9..413d2f0 100644
 +Everything here is written for the theatre. It is neither a report of the evening nor a specification. Each file has a voice of its own and resembles what it speaks of. The question of the evening lives in the Play. In each Plot, forces pull against one another and make a difference to what the people may do, feel or lose. A Place has its own air, and a Piece the weight it could have for a decision. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The three Personas on loan keep the voice their Playhouse gave them, unchanged. A Persona you add is present as a person in the room, with a voice of its own. **However vividly you write, no room, object, sentence or outcome becomes a fact by it.**
  
 -**Write from within.** Don't stand beside the thing and describe it. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
-+**Write from within the thing, person or situation,** rather than explaining its purpose from outside. Let the reader meet the work through what is present. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
++**Write from within the thing, person or situation,** rather than explaining its purpose from outside. Let the reader meet the work through what is present.
  
  The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
  
@@ -149,7 +151,7 @@ index 77d72f6..cbe92af 100644
  The Owner's order puts one Grimm Play and one Andersen Play before this one. The Owner reads both, and one Performance of each is staged for people who only watch (#489). This Play waits for that step and not for how it turns out. The Play doesn't use them, nor the two Patterns they are told with.
  
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
-index dc55846..941af71 100644
+index dc55846..06cb457 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 @@ -5,14 +5,14 @@ unit: plays/meeting-1845
@@ -172,7 +174,7 @@ index dc55846..941af71 100644
    - plays/grimm-play/
    - plays/andersen-play/
    - any other file of this folder
-@@ -268,17 +268,17 @@ This text is for the operator and the graders. No author and no reader sees it.
+@@ -268,19 +268,19 @@ This text is for the operator and the graders. No author and no reader sees it.
  
  ## Running the writing
  
@@ -192,7 +194,10 @@ index dc55846..941af71 100644
 -Replace the two placeholder lines with the sections below, word for word, and take `sources` and `publications` from the front matter of this brief. Keep only publications that the finished Sourcebook cites. If an opened House or Pattern already declares one of them, copy its title, year and authors exactly, or the index reports a conflict. Undated sources stand in the text and under `sources` only.
 +Replace the two placeholder lines with the sections below, word for word, and take `sources` and `publications` from the front matter of this brief. Keep only publications that the finished Sourcebook cites. If an opened Playhouse or Pattern already declares one of them, copy its title, year and authors exactly, or the index reports a conflict. Undated sources stand in the text and under `sources` only.
  
- Then check that every source and every place that the author names in the Encoding really exists.
+-Then check that every source and every place that the author names in the Encoding really exists.
++Then check that every source and every target that the author declares really exists.
+ 
+ ## What must hold in the end
  
 @@ -495,7 +495,7 @@ Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die
  

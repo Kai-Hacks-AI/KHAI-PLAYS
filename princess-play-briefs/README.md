@@ -32,3 +32,7 @@ In the writing session the author reads only `author-brief.md`. The reading ques
 | Andersen Play, `commission.md` | 2732 | `c09ad1e0a229052fa0cb3b02335d075d9282ad5e8036e73b368dcb5dbb6781c4` |
 
 The language check finds nothing in the author's briefs and the acceptances, and the same as before in the other files.
+
+## Small corrections before the final pin (1278)
+
+`grimm-1278.patch` and `andersen-1278.patch` go on the tips of `rehearsal/plays/grimm-play` and `rehearsal/plays/andersen-play`. The author's brief gets Scene Shop's four wordings of 1278, and `acceptance.md` follows it in O2 and O5. The example with the cold coffee is out, because pictures in a brief come back in the work. One small Casting for each Play, before the authorization is prepared. The hash of the Grimm brief in the preview changes with it.
