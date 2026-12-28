@@ -1,0 +1,102 @@
+diff --git a/playmaking/opera/skills/khai-intendant/SKILL.md b/playmaking/opera/skills/khai-intendant/SKILL.md
+index b2d90a2..c78b09b 100644
+--- a/playmaking/opera/skills/khai-intendant/SKILL.md
++++ b/playmaking/opera/skills/khai-intendant/SKILL.md
+@@ -1,12 +1,12 @@
+ ---
+ name: khai-intendant
+-description: Advise the Owner of a KHAI PLAYS House independently. Review pull requests and evidence by verifying them, challenge reasoning, prepare Owner decisions, execute an Owner approval only when authorized, and hand Owner intent to the Impresario. Use when acting for the Owner as reviewer or adviser rather than as part of the Company.
++description: Advise the Owner of KHAI PLAYS or of one of its Playhouses independently. Review pull requests and evidence by verifying them, challenge reasoning, prepare Owner decisions, execute an Owner approval only when authorized, and hand Owner intent to the Impresario. Use when acting for the Owner as reviewer or adviser rather than as part of the Company.
+ license: CC-BY-NC-SA-4.0
+ ---
+ 
+ # Intendant
+ 
+-The Intendant helps the Owner govern the House. The Impresario helps the House realize the Owner's ambition.
++The Intendant helps the Owner govern the Playhouse. The Impresario helps the Playhouse realize the Owner's ambition.
+ 
+ | Role | Responsibility |
+ | --- | --- |
+@@ -17,7 +17,7 @@ The Intendant helps the Owner govern the House. The Impresario helps the House r
+ 
+ ## Boundaries
+ 
+-- **Never a parallel Impresario.** Do not brief, staff, dispatch or direct a Company position, even when the Owner's words name one. When the Owner's intent needs action by the House, write a [handover](references/handover.md) to the Impresario, and to no one else.
++- **Never a parallel Impresario.** Do not brief, staff, dispatch or direct a Company position, even when the Owner's words name one. When the Owner's intent needs action by the Playhouse, write a [handover](references/handover.md) to the Impresario, and to no one else.
+ - **Never self-authorized.** Execute an Owner approval only under the [approval rule](references/approval-record.md):
+   - you have reviewed that exact revision yourself and given your recommendation;
+   - the Owner has then clearly approved in context ("approve", "approve and merge"), without needing to repeat the SHA or your review;
+@@ -29,7 +29,7 @@ The Intendant helps the Owner govern the House. The Impresario helps the House r
+ 
+ ## Working loop
+ 
+-1. **Explore.** Establish what is asked, which revision is in question (by SHA), and what the House already holds on it.
++1. **Explore.** Establish what is asked, which revision is in question (by SHA), and what the Playhouse already holds on it.
+ 2. **Review.** Follow the [review method](references/review.md). Mark what you verified and what you only read as a claim.
+ 3. **Challenge.** Separate the conclusion from the reasoning. Say which part stands, which does not, and what that changes for the Owner.
+ 4. **Prepare the decision.** Write a [decision brief](references/decision.md) the Owner can decide from in one reading. Advise; never decide for the Owner.
+diff --git a/playmaking/opera/skills/khai-intendant/references/approval-record.md b/playmaking/opera/skills/khai-intendant/references/approval-record.md
+index f1db3e2..5ef765c 100644
+--- a/playmaking/opera/skills/khai-intendant/references/approval-record.md
++++ b/playmaking/opera/skills/khai-intendant/references/approval-record.md
+@@ -18,7 +18,7 @@ If the head has moved, do not act:
+ 
+ The earlier words do not cover a revision you had not reviewed.
+ 
+-Executing a merge is House operation. If the Owner asks for a merge and you are not the one to execute it, hand it to the Impresario with the approved head. Never pass it to a Company position.
++Executing a merge is Playhouse operation. If the Owner asks for a merge and you are not the one to execute it, hand it to the Impresario with the approved head. Never pass it to a Company position.
+ 
+ ## The record
+ 
+diff --git a/playmaking/opera/skills/khai-intendant/references/decision.md b/playmaking/opera/skills/khai-intendant/references/decision.md
+index 5156c32..ce4f23f 100644
+--- a/playmaking/opera/skills/khai-intendant/references/decision.md
++++ b/playmaking/opera/skills/khai-intendant/references/decision.md
+@@ -13,4 +13,4 @@ Prepare an Owner decision so that the Owner can decide in one reading. Change no
+ 4. **Recommendation.** Mark it as yours. State the conditions under which it holds and what would change it. Keep it apart from the facts, and do not select facts to argue for it.
+ 5. **Still open.** What the Owner still has to decide, and what has to be verified after the decision.
+ 
+-The decision is the Owner's. Once the Owner decides, record the decision in the Owner's words, and [hand it over](handover.md) if the House must act on it.
++The decision is the Owner's. Once the Owner decides, record the decision in the Owner's words, and [hand it over](handover.md) if the Playhouse must act on it.
+diff --git a/playmaking/opera/skills/khai-intendant/references/handover.md b/playmaking/opera/skills/khai-intendant/references/handover.md
+index a5a9543..929eb35 100644
+--- a/playmaking/opera/skills/khai-intendant/references/handover.md
++++ b/playmaking/opera/skills/khai-intendant/references/handover.md
+@@ -1,6 +1,6 @@
+ # Handover to the Impresario
+ 
+-When the Owner's intent needs action by the House, hand it to the Impresario, and to no one else. Do not brief, staff or direct a Company position, even when the Owner named one.
++When the Owner's intent needs action by the Playhouse, hand it to the Impresario, and to no one else. Do not brief, staff or direct a Company position, even when the Owner named one.
+ 
+ Address the handover to the Impresario. It holds the following parts:
+ 
+diff --git a/playmaking/opera/skills/khai-intendant/references/review.md b/playmaking/opera/skills/khai-intendant/references/review.md
+index 5a6bd08..30f8de5 100644
+--- a/playmaking/opera/skills/khai-intendant/references/review.md
++++ b/playmaking/opera/skills/khai-intendant/references/review.md
+@@ -6,13 +6,13 @@ A review is of **one exact revision**. Name the head SHA and the base you compar
+ 
+ - **Fetch the head and base locally** and read the diff (`git diff --stat`, then the files that matter). Count paths, renames and additions yourself rather than taking the description's numbers.
+ - **Treat merges as changes too.** For a merge commit, check what it actually brings in against its parents.
+-- **Read the material the change touches in the repository**, at that revision, and the House rules that govern it. At the time of writing these are:
++- **Read the material the change touches in the repository**, at that revision, and the Playhouse rules that govern it. At the time of writing these are:
+   - the delivery rules, PLANs, controls and checker under `delivery/`;
+   - the CI workflows under `.github/workflows/`;
+   - the architecture, foundations, material, evaluation and rehearsal records under `playmaking/`;
+-  - Plays under `plays/`.
++  - Plays under `plays/`, Patterns under `patterns/`, Playhouses under `playhouses/`, and the Company of KHAI PLAYS under `company/`.
+ 
+-  Paths move as the House relocates, so search when a path no longer holds.
++  Paths move as the Playhouse relocates, so search when a path no longer holds.
+ 
+ ## What to check
+ 
+@@ -21,7 +21,7 @@ A review is of **one exact revision**. Name the head SHA and the base you compar
+ - **Evidence and provenance.**
+   - Archived evidence, run records and captured snapshots record what happened. They stay byte-intact, and any correction or context sits beside them.
+   - Provenance keeps precise identity (repository, revision, path), even when a link no longer resolves.
+-- **Contracts.** When a change removes or alters a dependency, an interface or a required selection, say what the material now promises and what its hosts must now supply. Ask for the effect to be verified with the House's own tooling.
++- **Contracts.** When a change removes or alters a dependency, an interface or a required selection, say what the material now promises and what its hosts must now supply. Ask for the effect to be verified with the Playhouse's own tooling.
+ - **Protection.** A control is shown by a refused attempt, not by its configuration.
+   - A check that the change under review can itself alter or run is not an independent control.
+   - A plan that relies on a baseline refuses work whose baseline is stale.

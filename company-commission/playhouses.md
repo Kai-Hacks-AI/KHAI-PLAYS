@@ -7,7 +7,7 @@
 
 **Each Playhouse has its own Personas, and the root Company casts from them** ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150353093)). A Playhouse casts from its own folder without naming a revision. The root names the Playhouse as lender and pins the revision, as in 1380.
 
-**One thing is still open:** does the check ask for a Company, or for these five by name? `playhouse-company.patch` asks for a Company. `playhouse-standings.patch` goes on top of it and asks for the five as well. We recommend the first alone, with the five in the acceptance of each commission.
+**The check asks for a Company, not for five names.** The Owner chose option A ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8151172572)): `playhouse-company.patch` alone. The five stand in the acceptance of the current commissions, and later houses may have others. `playhouse-standings.patch`, which asks for the five as well, is not applied.
 
 ## Where it lives
 
