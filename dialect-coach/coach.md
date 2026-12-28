@@ -1,6 +1,6 @@
-# The Language Coach
+# The Dialect Coach
 
-A design of Preview Panel (1392) for a language Skill, `khai-language-coach`. The Owner asked for it: *"I prefer that playwright / director, etc sit on a skill than a shared script."* Nothing is built.
+The Skill `khai-dialect-coach`, a design of Preview Panel (1392), renewed after the [Owner's decision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8149863442) on its name (1393). It belongs to [one map with Language and Tongues](README.md). The Owner asked for it: *"I prefer that playwright / director, etc sit on a skill than a shared script."* Nothing is built.
 
 ## What it is for
 
@@ -34,7 +34,7 @@ Today it says UNKNOWN where it can't tell, which reads like a fault. ESCALATE sa
 
 **The declared tongue leads.** For a historical or regional tongue the script never says that the text is wrong. Tech Table found that even good Danish of the 1840s [falls to Norwegian](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8149415753) once Norwegian is among the choices.
 
-**A tongue is known when it has a page.** The Skill holds one page in prose for each historical or regional tongue in use, such as Danish around 1845: how people wrote, which witnesses show it, what is easily got wrong, and who can judge it. The script accepts the tag `da-x-1845` because that page exists. No registry has to be kept by hand.
+**A tongue is known when it has a page in Tongues.** The script accepts the tag `da-x-1845` because `patterns/tongues/position/da-x-1845.md` exists. The Coach reads what it needs in the Sourcebook of Tongues: how people wrote, which witnesses show it, what is easily got wrong, and who can judge it. The Skill itself keeps no list of tongues, so there is one place for each.
 
 **A reviewed exception is a sentence.** Somebody writes "The line on the shop sign is Low German and stays". The script finds the place and records it. Today that takes byte positions and a hash.
 
@@ -54,7 +54,7 @@ They call the Coach by name. A Skill can't link into another Skill's folder, bec
 | Question | Who answers |
 |---|---|
 | What a tongue does between people in a scene | the Pattern **Tongues** |
-| How well a Persona speaks, reads or understands | the Pattern **Language** |
+| How well a Persona speaks, writes, hears, reads or thinks in a tongue | the Pattern **Language** |
 | Which tongue a Play or a Persona has | the commission and the Playwright |
 | How the prose should sound | `voice` and the Pitch |
 | What a people takes for granted | **Cultures** |
@@ -64,24 +64,16 @@ They call the Coach by name. A Skill can't link into another Skill's folder, bec
 
 ## The name
 
-**We recommend *Language Coach*.** Opera houses employ one for exactly this. Glyndebourne's coach for Czech [describes her work](https://glyndebourne.com/festival/czech-mate-language-coach-qa) as taking away the fear of singing in a foreign tongue. It serves the others, and it doesn't direct.
-
-| Name | For | Against |
-|---|---|---|
-| **Language Coach** | known in opera, covers period, region and quotation | stands close to the Pattern *Language* |
-| Dialect Coach | known in theatre and film | sounds as if standard German were none of its business |
-| Diction Coach | known in opera | about pronunciation, and we write |
-| Prompter | the loveliest word | gives a forgotten line, and we already have Promptbooks |
-| Répétiteur | OPERA through and through | rehearses the music |
+**Dialect Coach,** decided by the Owner on 28 December. *Language Coach* would lean towards the general Pattern. The dialect coach belongs to the concrete tongues.
 
 ## The way in
 
 | | Step | Kind |
 |---|---|---|
 | 1 | The checks learn to find the script in its old or its new place | Rigging. Two workflow files change, so somebody with that right has to merge it |
-| 2 | The new Skill: `SKILL.md`, pages for today's three tongues and for Danish and German around 1845. It opens without the script | its own commission. `units.json` needs no change, because every folder under `skills/` is a unit |
+| 2 | The new Skill: `SKILL.md` with the method. The tongues stay in Tongues. It opens without the script | its own commission. `units.json` needs no change, because every folder under `skills/` is a unit |
 | 3 | One transition moves `shared/lang-check` into the Skill unchanged, and Playwright, Director and the Company's package point to it | a transition, so that nobody stands without a check in between |
-| 4 | ESCALATE instead of UNKNOWN, pages instead of a registry, sentences instead of hashes | a second commission of the Skill |
+| 4 | ESCALATE instead of UNKNOWN, the pages of Tongues instead of a registry, sentences instead of hashes | a second commission of the Skill |
 
 **When:** after the Skill Openings of phase B and rename steps 4 and 5, so that no Skill is rewritten twice. The headers by script (move 3 of 1374) come after it.
 
@@ -89,7 +81,7 @@ They call the Coach by name. A Skill can't link into another Skill's folder, bec
 
 **Frozen evidence stays.** The BASS test of the Playwright and earlier evaluations name `lang-check` in the version they used. They are never rewritten, and the old version remains in the history.
 
-**Packaging:** it joins the OPERA package as a fourth Skill beside Playwright, Director and Dramaturg. The command stays `khai-lang-check`. KAAL's `verify skill` has to pass.
+**Packaging:** it joins the OPERA package as a fourth Skill beside Playwright, Director and Dramaturg. The command becomes `khai-tongue-check` with the move, and the old name keeps working for one version. KAAL's `verify skill` has to pass.
 
 ## How we would test it
 
@@ -104,8 +96,3 @@ Following [#218](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/218), with th
 **The third matters most.** A coach who always finds something is no help.
 
 **A first slice is 12 sessions:** three tasks in four arms, once each. A native reader has to confirm the right answers before the first session. All of this needs a yes of its own.
-
-## Open for the Owner
-
-1. The name.
-2. Whether the direction is right. Then step 2 becomes a commission after the Openings.

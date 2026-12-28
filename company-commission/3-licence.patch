@@ -1,5 +1,5 @@
 diff --git a/LICENSE.md b/LICENSE.md
-index a4baa90..be514bc 100644
+index a4baa90..087b233 100644
 --- a/LICENSE.md
 +++ b/LICENSE.md
 @@ -6,6 +6,16 @@ Copyright (c) 2026 Kai Hacks AI.
@@ -12,15 +12,15 @@ index a4baa90..be514bc 100644
 +
 +**The KHAI brand is not part of that grant.** All rights are reserved in KHAI brand assets, including KHAI names, logos, trademarks and visual identity, wherever they appear in `company/`. No permission to use them is given or implied, apart from the attribution that the licence requires, and nothing here suggests that Kai Hacks AI endorses a person, a work or an adaptation.
 +
-+The chart `company/company.svg` holds both. Its drawing, its composition and its words are licensed content. The name KHAI PLAYS in it, and the KHAI visual identity in which it is drawn, are brand and stay reserved. The chart may be shared and adapted under the licence, but its KHAI appearance may not be used to present other work as KHAI's. The chart contains no KHAI logo.
++The chart `company/company.svg` holds both. Its drawing, its composition and its words are licensed content. **The KHAI logo in the chart is not.** All rights in the logo are reserved, as they are in the name KHAI PLAYS and in the KHAI visual identity in which the chart is drawn. The licence allows sharing and adapting the chart without the logo. Its KHAI appearance may not be used to present other work as KHAI's.
 +
-+The `@kaihacksai/khai-cvi` package, from which the chart takes its colours and typefaces, keeps its own terms for each component, and so do the typefaces. This notice extends none of them. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it.
++The `@kaihacksai/khai-cvi` package, from which the chart takes its logo, colours and typefaces, keeps its own terms for each component, and so do the typefaces. This notice extends none of them. Third-party material keeps its existing licence, attribution, and notices, and this notice grants no rights in it.
 +
  Each published Solution package states its terms in its npm manifest and includes a package licence notice and the applicable licence texts. The package notice identifies which terms apply to its contents.
  
  ## Delivery and KAAL observations
 diff --git a/README.md b/README.md
-index 1b4ec05..133a4c9 100644
+index 1b4ec05..ccd3638 100644
 --- a/README.md
 +++ b/README.md
 @@ -10,6 +10,7 @@ KHAI PLAYS brings together Plays and the shared theatrical packages used to make
@@ -35,6 +35,6 @@ index 1b4ec05..133a4c9 100644
  
  KHAI-owned material in the seven collections, `playmaking/`, `patterns/`, `playhouses/`, `plays/`, `productions/`, `performances/` and `publications/`, is available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), to the extent Kai Hacks AI holds the relevant rights. All seven use the same policy. Third-party material retains its own terms, attribution, and notices, and no rights in it are implied. Each publishable Solution folder states its package terms in its npm manifest and includes its own licence notice and the applicable licence texts in the tarball.
  
-+KHAI-owned artistic content in `company/` is available under the same CC BY-NC-SA 4.0 licence, to the extent Kai Hacks AI holds the relevant rights. The KHAI brand is not part of that grant: all rights are reserved in KHAI names, logos, trademarks and visual identity.
++KHAI-owned artistic content in `company/` is available under the same CC BY-NC-SA 4.0 licence, to the extent Kai Hacks AI holds the relevant rights. The KHAI brand is not part of that grant: all rights are reserved in KHAI names, logos, trademarks and visual identity, including the logo in the chart.
 +
  See the [full repository licence notice](LICENSE.md).

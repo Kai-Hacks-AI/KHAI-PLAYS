@@ -8,7 +8,7 @@ The Owner's commission is on [#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 | `company/company.svg` | draft, drawn by `make-chart.py` |
 | `company/intendant.md`, `impresario.md`, `critic.md` | Scene Shop's second version [1255](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146071025), after the Owner's [review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8145567215), word for word, with `language: en` added. It waits for the Owner's reading |
 
-**The chart** takes its colours, fonts and sizes from `@kaihacksai/khai-cvi` 0.1.0. Its words are outlines, so it looks the same everywhere and loads no font. It leaves out the KHAI logo, because the package reserves all rights in it and `company/` would carry an open licence.
+**The chart** takes its colours, fonts and sizes from `@kaihacksai/khai-cvi` 0.1.0. Its words are outlines, so it looks the same everywhere and loads no font. It carries the KHAI logo at the top right, as the [Owner wished](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150001600) (1394). The logo is the package's own artwork, unchanged and only scaled, with more than its clear space on every side. All rights in it are reserved, and `3-licence.patch` says so. `chart.png` is a picture of it for review.
 
 ## The way into the repository
 
