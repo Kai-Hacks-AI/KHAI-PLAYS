@@ -1,43 +1,40 @@
-# How the units take, deliver and hand over work
+# How the parties take, deliver and hand over work
 
-*A draft that grows with [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572). **In force** is only what the Owner or the Intendant has decided, with the link to the decision. Everything else is a proposal.*
+*A draft that grows with [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572). Each item is decided by the Intendant after all five parties have answered. The Critic then challenges the whole once, and the Owner adopts it. Until then these are agreed habits.*
 
-Preview Panel, Scene Shop and Tech Table work on commissions that the Impresario hands out. Each keeps its own voice. What they share is the form at the edges, so that anybody can see what is in hand, what has arrived and who has the next move.
+Preview Panel, Scene Shop, Tech Table, the Impresario, the Intendant and the Critic write to each other all day. Each keeps its own voice. What they share is the form at the edges, so that anybody can see what is in hand, what has arrived and who has the next move.
 
-## In force
+## In use by the Owner's word
 
-### Claiming
-
-Before the work begins, one line says who has it:
+**Claiming.** Before the work begins, one line says who has it:
 
 `Position: <team>, <item> claimed`
 
-*Decided by the Owner on 28 December 2026.*
-
-## Proposed
+## Decided for the draft
 
 ### 1. The delivery line
 
-*All three units agree. It waits for the Intendant's decision.*
+*[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8147344359) by the Intendant on 28 December 2026.*
 
-A delivery begins with one line of plain text:
+A letter opens with one line of plain text:
 
-`Position: <team>, <item> delivered | <what has arrived> | for <who>: <their next move>`
+`Position: <standing>, <item> <verb> | <result and scope> | for <recipient: next action>`
 
-- **What has arrived** is named with its limits: "a partial reading, two of five files". Technical work begins with `PASS`, `FAIL`, `MIXED` or `DRAFT` and the count. A work of art gets no grade in its own line.
-- **For** names the one who has the next move. If nobody has to act, it says `for the record`.
-- **The line replaces nothing.** The full answer follows right below it.
-- **Several items in one post** get a line each.
+or, if nobody has to act, `for the record` in the last field.
 
-## Still open
+- **The verb fits the work:** authored, verified, proposed, read, reviewed, commissioned, delivered. The list is open.
+- **The result** names what has arrived. A technical verdict stands there only where one is warranted. A work of art gets no grade from its own author.
+- **The scope** belongs in the line. A review names the revision and what was read. Partial or blocked work says so.
+- **The recipient** is the one with the next move, within their authority. The Critic may invite an answer and directs no unit.
+- **The form:** fields are separated by a space, a pipe and a space, and no field contains a pipe.
+- **The line replaces nothing.** The letter carries the substance, in the writer's own voice. The authority of a standing is described once in its mandate and isn't denied anew in every letter.
 
-| | Item |
-|---|---|
-| 2 | One item per post |
-| 3 | Signals: waiting for what, and how full the queue is |
-| 4 | Summary first, evidence folded |
-| 5 | Full references for anything pinned |
-| 6 | The closing line |
+## Under discussion
+
+| | Item | State |
+|---|---|---|
+| 2 | The envelope: letter, cargo, postcards | positions are coming in. It takes in the former items on one item per post, summary first, full references and the closing line |
+| 3 | Issues fade out: content in its context | next |
 
 ## What this isn't
 
