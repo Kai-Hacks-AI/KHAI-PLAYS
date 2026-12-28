@@ -37,11 +37,7 @@ sessions:
         sha256: null
       - path: patterns/grimm/pitch/grimm.md
         sha256: null
-      - path: tale/page-1.jpg
-        sha256: null
-      - path: tale/page-2.jpg
-        sha256: null
-      - path: tale/page-3.jpg
+      - path: tale/tale.txt
         sha256: null
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: null

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Makes the authorization of one Princess Play ready to cast, once everything it waits for has arrived. No model, no commit, no push.
-//   node writing-sessions/prepare-authorization.mjs <grimm-play|andersen-play> <clone> <folder with the page images and pages.json> <new folder>
+//   node writing-sessions/prepare-authorization.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder>
 // Fetch in the clone first. The new folder gets auth-001.md and pr.md. Exit 0: cast it. Anything else: it isn't time yet, and the lines say why.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -8,15 +8,16 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check } from '../page-images/check-pages.mjs';
+import { check as checkText } from '../page-images/tale-text.mjs';
 
 const PLAYS = {
-  'grimm-play': { title: 'Grimm Play', lens: 'grimm', pages: /441(–| bis )443/, issue: 503 },
-  'andersen-play': { title: 'Andersen Play', lens: 'andersen', pages: /42(–| to | til )44/, issue: 504, cut: ' Page 42 is cut above the title, because the end of another tale stands there.' },
+  'grimm-play': { title: 'Grimm Play', lens: 'grimm', source: /full text of the Grimms' tale[\s\S]*Revision 3491274/, issue: 503, look: checkText, tale: 'the text of the tale from the linked transcription' },
+  'andersen-play': { title: 'Andersen Play', lens: 'andersen', source: /42(–| to | til )44/, issue: 504, look: folder => check('andersen-play', folder), tale: 'three exact page images of the tale', cut: ' Page 42 is cut above the title, because the end of another tale stands there.' },
 };
 const here = dirname(fileURLToPath(import.meta.url));
 const [play, clone, pages, target] = process.argv.slice(2);
 const own = Object.hasOwn(PLAYS, play ?? '') ? PLAYS[play] : null;
-if (!own || !target) { console.error('usage: prepare-authorization.mjs <grimm-play|andersen-play> <clone> <page images> <new folder>'); process.exit(2); }
+if (!own || !target) { console.error('usage: prepare-authorization.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder>'); process.exit(2); }
 if (existsSync(target)) { console.error(`${target} exists already`); process.exit(2); }
 
 const run = (...args) => spawnSync('git', ['-C', clone, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
@@ -41,10 +42,10 @@ need(run('merge-base', '--is-ancestor', main, tip).status === 0, 'the Rehearsal 
 need([...lensFiles, ...skillFiles].every(path => blob(main, path) && blob(tip, path) === blob(main, path)), 'and has the lens and the Skill exactly as opened');
 const brief = show(tip, `${commission}/author-brief.md`);
 need(/what can bring the Play to a stop/.test(brief), 'the brief with forces, costs and a stop is cast');
-need(own.pages.test(brief) && !/433(–| bis )435/.test(brief), 'the brief names the right pages of the tale');
+need(own.source.test(brief), 'the brief names the right source of the tale');
 need(!blob(tip, `${commission}/authorizations/auth-001.md`), 'no authorization is cast yet');
-const seen = check(play, pages);
-need(!seen.wrong.length, `the page images are checked${seen.wrong.length ? `: ${seen.wrong[0]}` : ''}`);
+const seen = own.look(pages);
+need(!seen.wrong.length, `the tale is checked${seen.wrong.length ? `: ${seen.wrong[0]}` : ''}`);
 if (open.length) { console.error(`\nNOT YET: ${open.length} of 9 points are open. Nothing was written.`); process.exit(1); }
 
 mkdirSync(target, { recursive: true });
@@ -57,7 +58,7 @@ writeFileSync(join(target, 'pr.md'), `CAST: authorization of the writing session
 **May the ${own.title} be written in one model session, with one more only for a technical failure?** Your approval of this pull request is the yes, and it is the only one: the session starts with exactly these files or not at all.
 
 - **Who writes:** \`claude-opus-5-6\` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times. Feedback during writing is limited to these mechanical checks; it does not direct the author to supply a particular artistic choice, image, feeling or ending.
-- **What the author gets:** ${listed.length} files, each named with its hash: the brief, three exact page images of the tale, the four loaned lens files and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.${own.cut ?? ''}
+- **What the author gets:** ${listed.length} files, each named with its hash: the brief, ${own.tale}, the four loaned lens files and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.${own.cut ?? ''}
 - **State of the briefs:** \`${tip}\`, with the lens and the Skill as they opened.
 
 | File | SHA-256 |

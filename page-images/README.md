@@ -1,8 +1,32 @@
-# The page images for the two Princess Plays
+# The tales for the two Princess Plays
 
-*For the operator. An author sees only the three images of the own Play, and never this page.*
+*For the operator. An author sees only the tale of the own Play, and never this page.*
 
-Each author gets three images, `page-1.jpg` to `page-3.jpg`. They stay on the operator's machine, and only their hashes go into the authorization.
+**No tale enters GitHub.** It is fetched from its link onto the operator's machine, and only its hash goes into the authorization.
+
+## Die Erbsenprobe, as text (1545)
+
+1. Open [the transcription, revision 3491274](https://de.wikisource.org/w/index.php?oldid=3491274). The link holds this revision, whatever is changed later.
+2. Copy the tale into a file, for example `C:\khai-pages\raw.txt`, saved as UTF-8. What stands around it may come along.
+3. Then:
+
+```powershell
+node page-images/tale-text.mjs make C:\khai-pages\raw.txt C:\khai-pages\grimm
+```
+
+It keeps the tale alone, takes out the page marks, writes `tale.txt` and prints its hash. It refuses a later edition, a cut text and signs that the tale doesn't have.
+
+**A second seat does the same for itself, and the hashes must be equal.** Tech Table can do that, because it has read the page before. That is the proof that nothing was lost in copying. If they differ, stop and compare.
+
+The print has one error, *eine* for *keine*. It stays in the text, and the brief tells the author.
+
+## Prindsessen paa Ærten, as three page images
+
+The library's copy is whole (1543). What is written below about the Andersen pages holds.
+
+---
+
+*The parts about the Grimm pages below are kept as the record of how the pages were found. That copy is torn on two pages and isn't used any more.*
 
 ## The Grimm brief names the wrong pages
 

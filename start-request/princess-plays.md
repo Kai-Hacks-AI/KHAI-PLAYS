@@ -4,7 +4,9 @@
 
 **What the Owner is asked stands on a page for each Play:** [the Grimm Play](grimm-play.md) and [the Andersen Play](andersen-play.md). Two questions, and two separate yeses.
 
-**On 28 December, 17:55 in Copenhagen,** four of the nine points of `prepare-authorization.mjs` are done for each Play, and five are open: the lens with its findings, the Sync, and the page images. The Grimm Play can go first, because its lens opens first.
+**Both are held** since the Owner [looks again at Patterns and Playhouses](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158459737). `prepare-authorization.mjs` still looks for the lens under `patterns/`; if the lens moves, its paths change first.
+
+**On 28 December, 18:35 in Copenhagen,** four of the nine points of `prepare-authorization.mjs` are done for each Play, and five are open: the lens with its findings, the Sync, and the tale. The Grimm Play can go first, because its lens opens first.
 
 ---
 
@@ -14,10 +16,10 @@
 
 | | Grimm Play | Andersen Play |
 |---|---|---|
-| Tale | *Die Erbsenprobe*, pages **441 to 443** | *Prindsessen paa Ærten*, pages **42 to 44**, page 42 cut above the title |
+| Tale | *Die Erbsenprobe*, **as text**, one file `tale.txt` | *Prindsessen paa Ærten*, **as images**, pages **42 to 44**, page 42 cut above the title |
 | Branch | `rehearsal/plays/grimm-play` | `rehearsal/plays/andersen-play` |
 | The authorization is cast as | `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md` | `plays/andersen-play/commissions/plays-andersen-play/authorizations/auth-001.md` |
-| Folder with the page images | `C:\khai-pages\grimm` | `C:\khai-pages\andersen` |
+| Folder with the tale | `C:\khai-pages\grimm` | `C:\khai-pages\andersen` |
 | Folder for the stamped draft | `C:\khai-auth\grimm` | `C:\khai-auth\andersen` |
 | Script | `start-grimm-play.ps1` | `start-andersen-play.ps1` |
 | Room | `room-4` | `room-5` |
@@ -26,10 +28,10 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `0b3e45f7a431a189fb5e3c2d14de16e06fd916d4ca37dbf865dc2a3c1ea68052` |
-| `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `e60e791f13956fcdfa550eb003cec761ddb8719a7f95a384a0ba5aa68ddaeb16` |
+| `write-session.ps1`, does the work | `974685a6a73736b5f3dd325b5dab3e10340a51987521105f56019831d147da2e` |
+| `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `1d8926bfbbd6d8edc226c4e88126c51c2989115bd7d10fb44e848965ea666c9e` |
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `a722cd7265bf6e04edc33f8879ddefeddb00ab7b99902f9ff76f800dd5d810af` |
-| `write-grimm-play.txt`, the first message | `91cbf80b40d77e3dfcef75c0fade65fb3e86c0779411ef94f2d7d183b8910ba7` |
+| `write-grimm-play.txt`, the first message | `7fcd4846ab4213c66a10368c84fb43aec549c54220a00fafe9421d2624d6337c` |
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 
@@ -37,9 +39,9 @@ Compare the copied files with this table before the first step: `Get-FileHash "$
 
 ## Before the authorization
 
-The three page images come first. [`page-images`](../page-images) says where they are, what a person looks at, and which check has to pass. A hash proves that a file is the same. Only the person who looked can say that it is the right page.
+The tale comes first. It is fetched onto the own machine and never put into GitHub. [`page-images`](../page-images) says where it is, what a person looks at, and which check has to pass. A hash proves that a file is the same. Only a person can say that it is the right one.
 
-Then one command looks whether everything has arrived: the lens with the findings of its test, the changes to the Playwright Skill, the Sync, the brief and the page images. If something is open, it names it and writes nothing. If not, it writes `auth-001.md` with the commit and every hash, and `pr.md`, the text for its pull request.
+Then one command looks whether everything has arrived: the lens with the findings of its test, the changes to the Playwright Skill, the Sync, the brief and the tale. If something is open, it names it and writes nothing. If not, it writes `auth-001.md` with the commit and every hash, and `pr.md`, the text for its pull request.
 
 Run it in a checkout of `claude/project-thread-rvkaru`, the branch with these pages, at the commit that the Impresario writes down. `C:\src\KHAI-PLAYS` is the clone that it reads.
 
@@ -59,7 +61,7 @@ node writing-sessions/prepare-authorization.mjs andersen-play C:\src\KHAI-PLAYS 
 pwsh -ExecutionPolicy Bypass -File "$env:PUBLIC\khai-plays\start\start-andersen-play.ps1" check -Draft C:\khai-auth\andersen\auth-001.md -PagesDir C:\khai-pages\andersen
 ```
 
-`check` with a draft is a try-out on Windows and no authorization. When it has passed, cast `auth-001.md` at the path in the table above, with `pr.md` as the description. The page images stay on the machine, and only their hashes are published. **If any file on the list changes afterwards, the authorization no longer holds.** If the Owner takes in Language or Tongues, the list gets longer, and it is reviewed again.
+`check` with a draft is a try-out on Windows and no authorization. When it has passed, cast `auth-001.md` at the path in the table above, with `pr.md` as the description. The tale stays on the machine, and only its hashes are published. **If any file on the list changes afterwards, the authorization no longer holds.** If the Owner takes in Language or Tongues, the list gets longer, and it is reviewed again.
 
 ## The steps
 

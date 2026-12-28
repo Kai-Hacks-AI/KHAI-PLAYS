@@ -1,31 +1,33 @@
 # For the Owner: may the Grimm Play be written, in one session?
 
-*Don't show this page to an author. As of 28 December 2026, 17:55 in Copenhagen (1541).*
+*Don't show this page to an author. As of 28 December 2026, 18:35 in Copenhagen (1545, 1546).*
 
 **May one author write the Grimm Play in German, in one model session, with one more only for a technical failure?**
 
-**Not yet: this page shows what the question will be.** Four or five approvals of yours lead to it, and nothing has to be written for it any more. We tried the whole way on a copy, and it holds.
+**On hold since 18:25 on 28 December.** You are [looking again at what belongs in a Pattern and what in a Playhouse](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158459737). Until that is decided, the four lens files on this page, their paths and the steps that open the lens may all change. The tale and the brief can be judged now.
+
+**Not yet: this page shows what the question will be.** Four approvals of yours lead to it, and nothing has to be written for it any more. We tried the whole way on a copy with the lens as it is today, and it holds.
 
 ## What you can decide today
 
 | | Decision | We recommend |
 |---|---|---|
-| 1 | **Who looks at the three page images?** | **you,** [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8157780081). Ten minutes, and it waits for nothing |
-| 2 | **Should [Scene Shop's four wordings](../princess-play-briefs/grimm-1278.patch) go into the brief first?** They cost one approval. The example with the cold coffee goes out, because pictures in a brief come back in the work | yes |
+| 1 | **May the author read the tale as text instead of page images?** You found two of the three pages torn. The text is a [transcription of the same edition](https://de.wikisource.org/w/index.php?oldid=3491274), proofread twice, and Tech Table [recommends it](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/585#issuecomment-8158278528). An [intact scan](https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN1765905230) in Berlin stands behind it | yes. Nobody has to read Fraktur any more, and neither does the model |
+| 2 | Scene Shop's four wordings for the brief | [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158520395). They travel [in the same change](../princess-play-briefs/grimm-source.patch) as the text, so both cost one approval |
 | 3 | **Who reads the finished German?** Wanted before you accept the Play, not before it is written | name somebody, or say that you judge it alone |
 
 ## What is written
 
 | | |
 |---|---|
-| The author gets | the brief, three printed pages of *Die Erbsenprobe* (1843), four files of the Grimm lens, the thirteen files of the Playwright Skill: 21 in all |
+| The author gets | the brief, the text of *Die Erbsenprobe* (1843), four files of the Grimm lens, the thirteen files of the Playwright Skill: 19 in all |
 | The author never gets | another Play, a Sourcebook, a finding, a criterion, a Company, any other file |
 | Who writes | Claude Opus 5.6 at medium effort, on your subscription |
 | Sessions | 1, and 1 in reserve |
 | Time | at most 180 minutes |
 | What goes back | the unchanged output of the two format checks, at most three times |
 
-**The brief is pinned** when the authorization is made. On the Rehearsal it stands at `f9e027cacf4ff86f09802d45afec45175fe59516`. With the four wordings its SHA-256 is `d01b1900f7f988bad7b4b3a8c45e75d6480ab20a7faca375415bbbc0b368d3dc`. [All 21 files with their hashes](grimm-play-authorization-preview.md) are there to read, and we compared them again today: none has changed.
+**The brief is pinned** when the authorization is made. On the Rehearsal it stands at `f9e027cacf4ff86f09802d45afec45175fe59516`. With the text and the four wordings its SHA-256 is `d89d4c0b30b1f93cac21314faa44b853c9460b101f4e88c18ec0f71cd0655272`. [All 19 files with their hashes](grimm-play-authorization-preview.md) are there to read, and we compared them again today: none has changed.
 
 **The Playwright Skill is the one you opened today** (#579). **The Director's Opening doesn't matter to this author,** who gets no file of the Director.
 
@@ -40,11 +42,11 @@ The authorization comes to you as a pull request with every hash in it. Your app
 | | Step | Your approval |
 |---:|---|---|
 | 1 | The Director's Opening, #587 | done, `6a652d2` |
-| 2 | Grimm lens: Sync | 1 |
-| 3 | Grimm lens: Opening, [its letter](../opening-letters/grimm.md) | 2 |
-| 4 | Grimm Play: the four wordings. Possible today | 3, if you want them |
-| 5 | Grimm Play: Sync, so that it has the lens and the Skill as they opened | 4 |
-| 6 | Grimm Play: the authorization | 5, **the yes** |
+| 2 | Grimm lens: Sync | done, #590 |
+| 3 | Grimm lens: Opening | 1, [#591](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/591), **held** |
+| 4 | Grimm Play: the text of the tale, with the four wordings. Ready and held | 2 |
+| 5 | Grimm Play: Sync, so that it has the lens and the Skill as they opened | 3 |
+| 6 | Grimm Play: the authorization | 4, **the yes** |
 | 7 | `setup` and the session | |
 
 **From step 5 until step 6 has landed, nothing else should merge into `repertoire`.** Otherwise the Sync comes again. After step 6 other work can move freely.
@@ -71,4 +73,4 @@ Apart from each other. Nobody sees another's result before handing in their own.
 
 ## For the operator
 
-Everything is on [the page for both Plays](princess-plays.md), with the commands, the files and their hashes. **Here:** `rehearsal/plays/grimm-play`, pages 441 to 443, `start-grimm-play.ps1`, `room-4`. The room is unused so far.
+Everything is on [the page for both Plays](princess-plays.md), with the commands, the files and their hashes. **Here:** `rehearsal/plays/grimm-play`, `tale.txt`, `start-grimm-play.ps1`, `room-4`. The room is unused so far.

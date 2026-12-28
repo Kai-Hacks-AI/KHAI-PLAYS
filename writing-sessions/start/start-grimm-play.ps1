@@ -12,5 +12,5 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $global:LASTEXITCODE = 0
-& (Join-Path $PSScriptRoot 'write-session.ps1') -Name 'grimm-play' -Lens 'grimm' -RoomName 'room-4' -MessageSha '91cbf80b40d77e3dfcef75c0fade65fb3e86c0779411ef94f2d7d183b8910ba7' @PSBoundParameters
+& (Join-Path $PSScriptRoot 'write-session.ps1') -Name 'grimm-play' -Lens 'grimm' -RoomName 'room-4' -MessageSha '7fcd4846ab4213c66a10368c84fb43aec549c54220a00fafe9421d2624d6337c' @PSBoundParameters
 exit $LASTEXITCODE

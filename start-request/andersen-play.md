@@ -1,17 +1,19 @@
 # For the Owner: may the Andersen Play be written, in one session?
 
-*Don't show this page to an author. As of 28 December 2026, 17:55 in Copenhagen (1541).*
+*Don't show this page to an author. As of 28 December 2026, 18:35 in Copenhagen (1545, 1546).*
 
 **May one author write the Andersen Play in Danish, in one model session, with one more only for a technical failure?**
 
-**Not yet: this page shows what the question will be.** Four or five approvals of yours lead to it, and nothing has to be written for it any more. We tried the whole way on a copy, and it holds.
+**On hold since 18:25 on 28 December.** You are [looking again at what belongs in a Pattern and what in a Playhouse](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158459737). Until that is decided, the four lens files on this page, their paths and the steps that open the lens may all change. The tale and the brief can be judged now.
+
+**Not yet: this page shows what the question will be.** Four or five approvals of yours lead to it, and nothing has to be written for it any more. We tried the whole way on a copy with the lens as it is today, and it holds.
 
 ## What you can decide today
 
 | | Decision | We recommend |
 |---|---|---|
-| 1 | **Who looks at the three page images?** Somebody who reads the old Danish print. It takes ten minutes and waits for nothing | you, or a person you name |
-| 2 | **Should [Scene Shop's four wordings](../princess-play-briefs/andersen-1278.patch) go into the brief first?** They cost one approval. The example with the cold coffee goes out, because pictures in a brief come back in the work | yes |
+| 1 | **Who looks at the three page images?** Tech Table found all three whole. Somebody who reads the old Danish print looks once more. It takes ten minutes and waits for nothing | you, or a person you name |
+| 2 | **Should [Scene Shop's four wordings](../princess-play-briefs/andersen-source.patch) go into the brief first?** They cost one approval. The example with the cold coffee goes out, because pictures in a brief come back in the work | yes |
 | 3 | **Who reads the finished Danish?** Wanted before you accept the Play, not before it is written | name somebody, or say that you judge it alone |
 
 ## What is written
@@ -40,9 +42,9 @@ The authorization comes to you as a pull request with every hash in it. Your app
 | | Step | Your approval |
 |---:|---|---|
 | 1 | The other Openings that are waiting. One at a time | their own |
-| 2 | Andersen lens: Sync | 1 |
-| 3 | Andersen lens: Opening, [its letter](../opening-letters/andersen.md) | 2 |
-| 4 | Andersen Play: the four wordings. Possible today | 3, if you want them |
+| 2 | Andersen lens: Sync, **held** | 1 |
+| 3 | Andersen lens: Opening, [its letter](../opening-letters/andersen.md), **held** | 2 |
+| 4 | Andersen Play: the four wordings, with the link to the print. Ready and held | 3, if you want them |
 | 5 | Andersen Play: Sync, so that it has the lens and the Skill as they opened | 4 |
 | 6 | Andersen Play: the authorization | 5, **the yes** |
 | 7 | `setup` and the session | |

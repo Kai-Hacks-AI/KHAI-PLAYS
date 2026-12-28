@@ -96,8 +96,8 @@ function Read-Authorization([string]$commit) {
     $want[$path] = $one.Groups[2].Value
   }
   if (-not $want.Contains("$Commission/$BriefName")) { throw 'STOP: the authorization does not list the brief of this session' }
-  $tale = $Lens ? @('tale/page-1.jpg', 'tale/page-2.jpg', 'tale/page-3.jpg') : @()
-  if (@($want.Keys | Where-Object { $_ -like 'tale/*' }) -join ' ' -cne ($tale -join ' ')) { throw "STOP: the authorization lists other pages of a tale than this session gets" }
+  $tale = $Lens -eq 'grimm' ? @('tale/tale.txt') : $Lens ? @('tale/page-1.jpg', 'tale/page-2.jpg', 'tale/page-3.jpg') : @()
+  if (@($want.Keys | Where-Object { $_ -like 'tale/*' }) -join ' ' -cne ($tale -join ' ')) { throw "STOP: the authorization lists another tale than this session gets" }
   if ($Lens -and -not $want.Contains("patterns/$Lens/play.md")) { throw "STOP: the authorization does not list the $Lens lens" }
   foreach ($path in $want.Keys) {
     if ($path -ceq "$Commission/$BriefName" -or $path -like 'tale/*' -or $path -clike "$SKILL_SRC/*") { continue }
@@ -131,7 +131,7 @@ function New-Room {
   $pin = $allowed.pin; $want = $allowed.want
   $pages = @($want.Keys | Where-Object { $_ -like 'tale/*' })
   $files = @($want.Keys | Where-Object { $_ -notlike 'tale/*' })
-  if ($pages.Count -and (-not $PagesDir -or -not (Test-Path -LiteralPath $PagesDir -PathType Container))) { throw 'STOP: -PagesDir needs the folder with page-1.jpg to page-3.jpg' }
+  if ($pages.Count -and (-not $PagesDir -or -not (Test-Path -LiteralPath $PagesDir -PathType Container))) { throw 'STOP: -PagesDir needs the folder with the tale' }
   # The whole Skill, as the commit has it.
   $skillFiles = @(Invoke-Git ls-tree -r --name-only $pin "$SKILL_SRC/SKILL.md" "$SKILL_SRC/references/")
   if (Compare-Object -CaseSensitive $skillFiles @($files | Where-Object { $_ -like "$SKILL_SRC/*" })) { throw 'STOP: the authorization lists other files of the Skill than the commit has' }

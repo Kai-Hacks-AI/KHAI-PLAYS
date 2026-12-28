@@ -33,6 +33,19 @@ In the writing session the author reads only `author-brief.md`. The reading ques
 
 The language check finds nothing in the author's briefs and the acceptances, and the same as before in the other files.
 
+## The source as a reference, with the four wordings (1545, 1546)
+
+**Use these two instead of the 1278 patches below, which they contain.** `grimm-source.patch` and `andersen-source.patch` are one Casting for each Play. They touch only the Play's own folder, so they apply before or after its Sync. Both are held.
+
+| | Grimm Play | Andersen Play |
+|---|---|---|
+| What the author gets | the full text, copied from the [linked transcription](https://de.wikisource.org/w/index.php?oldid=3491274) of the 1843 edition | three page images, as before |
+| What changes in the author's brief | the source, the print error *eine* for *keine*, the two ways of counting the pages, the four wordings | the four wordings only |
+| What the operator's brief gains | the link, and the Berlin scan as a witness | the link and the hash of the library's PDF |
+| `author-brief.md` | `d89d4c0b30b1f93cac21314faa44b853c9460b101f4e88c18ec0f71cd0655272` | `488edea0b6cad4cc9482edc264d790a609f7f915af4440121f67a8ffa66425e2` |
+
+The tale itself is in neither patch. It stays on the operator's machine, and its hash goes into the authorization.
+
 ## Small corrections before the final pin (1278)
 
 `grimm-1278.patch` and `andersen-1278.patch` go on the tips of `rehearsal/plays/grimm-play` and `rehearsal/plays/andersen-play`. The author's brief gets Scene Shop's four wordings of 1278, and `acceptance.md` follows it in O2 and O5. The example with the cold coffee is out, because pictures in a brief come back in the work. One small Casting for each Play, before the authorization is prepared. The hash of the Grimm brief in the preview changes with it.

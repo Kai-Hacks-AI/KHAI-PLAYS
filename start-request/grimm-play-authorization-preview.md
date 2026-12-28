@@ -1,6 +1,6 @@
 # Preview: the authorization of the Grimm Play (1243)
 
-*Not an authorization, and nothing starts from it. It comes from a rehearsal with stand-in pictures, repeated on 28 December in the evening from the state after #582 and #586 (1541): every hash came out the same. The hashes below hold only if none of the files changes before the day. The brief is counted with `princess-play-briefs/grimm-1278.patch`.*
+*Not an authorization, and nothing starts from it. It comes from a rehearsal with a stand-in for the tale, repeated on 28 December in the evening from the state after #590 (1545). The hashes below hold only if none of the files changes before the day. The brief is counted with `princess-play-briefs/grimm-source.patch`.*
 
 ## The text of the pull request
 
@@ -9,16 +9,14 @@
 > **May the Grimm Play be written in one model session, with one more only for a technical failure?** Your approval of this pull request is the yes, and it is the only one: the session starts with exactly these files or not at all.
 >
 > - **Who writes:** `claude-opus-5-6` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times. Feedback during writing is limited to these mechanical checks; it does not direct the author to supply a particular artistic choice, image, feeling or ending.
-> - **What the author gets:** 21 files, each named with its hash: the brief, three exact page images of the tale, the four loaned lens files and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.
+> - **What the author gets:** 19 files, each named with its hash: the brief, the text of the tale from the linked transcription, the four loaned lens files and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.
 > - **State of the briefs:** `<commit on the day>`, with the lens and the Skill as they opened.
 >
 > | File | SHA-256 |
 > |---|---|
 > | `auth-001.md` | `<on the day>` |
-> | `author-brief.md` | `d01b1900f7f988bad7b4b3a8c45e75d6480ab20a7faca375415bbbc0b368d3dc` |
-> | `tale/page-1.jpg`, stays on the operator's machine | `<on the day>` |
-> | `tale/page-2.jpg`, stays on the operator's machine | `<on the day>` |
-> | `tale/page-3.jpg`, stays on the operator's machine | `<on the day>` |
+> | `author-brief.md` | `d89d4c0b30b1f93cac21314faa44b853c9460b101f4e88c18ec0f71cd0655272` |
+> | `tale/tale.txt`, stays on the operator's machine | `<on the day>` |
 >
 > **It covers no reading or judgement of the Play, no second version, no Performance, no Opening and no Publication.** The work that arrives is the work to be read. The reserve is for a recorded technical failure only, not for dissatisfaction with the art.
 >
@@ -28,14 +26,12 @@
 
 | File | SHA-256 today |
 |---|---|
-| `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `d01b1900f7f988bad7b4b3a8c45e75d6480ab20a7faca375415bbbc0b368d3dc` |
+| `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `d89d4c0b30b1f93cac21314faa44b853c9460b101f4e88c18ec0f71cd0655272` |
 | `patterns/grimm/play.md` | `8e47f0d72e1229ca44e121f7b9ec0f98e885b9ac87545887f996e39b5d46135e` |
 | `patterns/grimm/process/telling.md` | `09cc23fc6327197db57e9371c3b628cdfdfc6d5a0c611f84ce799bb0b44573a4` |
 | `patterns/grimm/position/teller.md` | `d94859eaf35d27f759e1c13553d3d77f3046c35aa973ff5b2b4b7207287d276a` |
 | `patterns/grimm/pitch/grimm.md` | `ce99842578d4cad34591349eecdb37ede005f4b961ce8ce6b4e75be295d1d78c` |
-| `tale/page-1.jpg` | the real page, on the day |
-| `tale/page-2.jpg` | the real page, on the day |
-| `tale/page-3.jpg` | the real page, on the day |
+| `tale/tale.txt` | the real text, on the day |
 | `playmaking/opera/skills/khai-playwright/SKILL.md` | `b9a81ca18da07530362a1aa042887a47085e7d652bbb7d4dd65d18c3eea67827` |
 | `playmaking/opera/skills/khai-playwright/references/choosing-material.md` | `cc2245008e41239f1dc3645551e155bda62732355fdf13232db343644b4df22c` |
 | `playmaking/opera/skills/khai-playwright/references/persona.md` | `a1873cfb0fa5973adf6a6e7262ed5f7eb880a6474a574e17748063e4996b4ccd` |
