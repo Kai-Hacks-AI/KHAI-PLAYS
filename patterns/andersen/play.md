@@ -4,6 +4,7 @@ type: play
 description: A reusable way of telling, drawn from the published tales of Hans Christian Andersen, for any Play that brings a story of its own to children while grown-ups listen too.
 language: da
 voice: Denne fil er skrevet som en indbydelse til et kompagni, der har sin egen historie med.
+owner: patterns/andersen/play.md
 source: patterns/andersen/sourcebook.md#origin
 uses:
   required:
@@ -14,7 +15,7 @@ uses:
 
 ## Estate
 
-Kom indenfor, her er plads til flere, end der er stole. Det er KHAI PLAYS, der har skrevet dette Pattern og tager vare på det. Måderne at fortælle på er hentet i de eventyr, H. C. Andersen lod trykke, og eventyrene er og bliver hans. Digteren selv træffer I ikke her, for hans Persona hører hjemme i Andersen House.
+Kom indenfor, her er plads til flere, end der er stole. Det er KHAI PLAYS, der har skrevet dette Pattern og tager vare på det. Måderne at fortælle på er hentet i de eventyr, H. C. Andersen lod trykke, og eventyrene er og bliver hans. Digteren selv træffer I ikke her, for hans Persona hører hjemme i Andersen Playhouse.
 
 Nogle steder i eventyrene er blevet læst, og det, de viser, er belagt netop dér. Det er ingen lov for dem alle. At tage nogle få måder at fortælle på med derfra og byde dem til et nyt Play er et frit valg, som KHAI PLAYS har truffet. Vil I vide, [hvor det hele kommer fra](sourcebook.md#origin), så gå om bagved og se efter; der er lys i værkstedet. Kommer I med et andet sprog end dansk, er I lige så velkomne.
 

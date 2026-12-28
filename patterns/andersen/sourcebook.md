@@ -41,7 +41,7 @@ sources:
 - section: die-erbsenprobe
   id: url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg
   language: de
-  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 433–435'
+  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 441–443'
 - section: brevet-til-jonas-collin
   id: url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=2748
   language: da
@@ -162,6 +162,8 @@ encodings:
 Kan et Play med sin egen historie låne en måde at fortælle på af H. C. Andersens trykte eventyr og lade eventyrene selv ligge? Det er spørgsmålet på arbejdsbordet. Det er let at komme til at låne for meget, en figur eller en vending, som alle kender, og så er det pludselig det gamle eventyr, der er på scenen. Det er også let at låne for lidt og stå tilbage med en tone og ingen, der gør noget.
 
 Derfor spørger vi først, hvad fortælleren gør i de steder, der er læst, og dernæst, hvad et nyt kompagni kunne have lyst til at gøre efter. Svaret er blevet til en plads at fortælle fra, en bevægelse i fortællingen og en klang, der kan skiftes ud. Undersøgelsen gælder de kunstneriske valg i dette Pattern og afgør intet om, hvordan Andersen skal læses eller opføres andre steder.
+
+Før åbningen blev en prøve begyndt. Den standsede allerede ved kontrollen af læseren, før nogen scene blev til, og den siger intet for eller imod dette Pattern. Hvad der skete, står i [prøvens resultat](rehearsals/evaluation-1/findings.md).
 
 ## Origin
 
