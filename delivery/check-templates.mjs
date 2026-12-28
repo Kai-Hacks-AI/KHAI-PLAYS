@@ -19,7 +19,7 @@ const P_FOLDERS = new Set([
   'plan', 'plans', 'position', 'positions', 'process', 'processes', 'pitch', 'pitches',
 ]);
 const P_ENTRY_FILES = new Set(['play.md', 'house.md', 'playhouse.md']);
-const P_COLLECTIONS = new Set(['patterns', 'plays', 'houses', 'playhouses']);
+const P_COLLECTIONS = new Set(['patterns', 'plays', 'houses', 'playhouses', 'company']);
 const NON_P_COLLECTIONS = new Set(['productions', 'performances', 'publications']);
 const ACTIVE_COLLECTIONS = new Set([...P_COLLECTIONS, ...NON_P_COLLECTIONS]);
 const SKIP_PREFIXES = ['delivery/', '.github/', '.kaal/', 'kaal/', 'playmaking/'];
@@ -52,7 +52,8 @@ function isHistorical(rel, patterns) {
 function unitRootOf(rel, depths = {}) {
   const parts = rel.split('/');
   const col = parts[0];
-  const d = depths[col] ?? (col === 'performances' || col === 'publications' ? 2 : 1);
+  // company/ is one unit by itself, also before the registry names it.
+  const d = depths[col] ?? (col === 'company' ? 0 : col === 'performances' || col === 'publications' ? 2 : 1);
   return parts.length > d + 1 ? parts.slice(0, d + 1).join('/') : null;
 }
 
@@ -213,6 +214,11 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
     return { check: false, isRepertoire: true, reason: 'authoritative-repertoire', hasRelations: meta.hasRelations };
   }
 
+  // The overview of the standing Company, at this one path only. It may name its casting under uses and lenders, which the lore check reads.
+  if (rel === 'company/README.md' && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
+    return { check: false, reason: 'authoritative-company-overview', hasRelations: meta.hasRelations };
+  }
+
   // Non-Playwright collections (productions/, performances/, publications/).
   if (NON_P_COLLECTIONS.has(col)) {
     if (P_ENTRY_FILES.has(base) || parts.slice(1, -1).some(seg => P_FOLDERS.has(seg.toLowerCase()))) {
@@ -221,7 +227,7 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
     return { check: false, reason: 'non-p-collection-doc', hasRelations: meta.hasRelations };
   }
 
-  // Default inside Playwright-authored units (patterns/, plays/, houses/, playhouses/): fail closed.
+  // Default inside Playwright-authored units (patterns/, plays/, houses/, playhouses/, company/): fail closed.
   return { check: true, reason: 'authored-unit-p-file-default', type: undefined, hasRelations: meta.hasRelations };
 }
 
@@ -286,7 +292,7 @@ function collectOutgoingUnits(text, fromRel, existingUnits, depths) {
     const u = unitRootOf(normalized, depths);
     if (u && existingUnits.has(u)) out.add(u);
   };
-  const activeRe = /(?:^|[\s"'`(:])((?:patterns|plays|houses|playhouses|productions|performances|publications)\/[^\s"'`):#]+)/g;
+  const activeRe = /(?:^|[\s"'`(:])((?:company|patterns|plays|houses|playhouses|productions|performances|publications)\/[^\s"'`):#]+)/g;
   for (const m of text.matchAll(activeRe)) {
     let target = m[1];
     try { target = decodeURIComponent(target); } catch { /* leave raw */ }

@@ -539,3 +539,84 @@ test('20. legitimate authoritative non-P documents preserved; invalid lore: 2 fa
   assert.equal(badRes.loreCheck.ran, true);
   assert.equal(badRes.loreCheck.exitCode, 1);
 });
+
+const STANDING_POSITION = (title = 'Critic') => `---
+title: ${title}
+type: position
+language: en
+---
+
+## Taxonomy
+
+Theatrical standing → ${title}.
+
+## Owner
+
+The demo Company.
+
+## Has
+
+A standing apart from the applause.
+
+## Obligations
+
+Hold the impression beside the thing that gave rise to it.
+
+## Loses
+
+The shelter of agreement.
+
+## Drives
+
+The wish to be moved meets the wish not to be carried away.
+`;
+
+test('21. company/: Positions are checked, the overview and the chart pass', { skip: SKIP_REASON }, t => {
+  const r = makeRepo(t, {}, {
+    'company/critic.md': STANDING_POSITION(),
+    'company/README.md': '# The Company\n\n[Critic](critic.md)\n',
+    'company/company.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>\n',
+    'company/commissions/c1/brief.md': '# Brief\n',
+  });
+  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  assert.equal(res.ok, true, JSON.stringify(res, null, 2));
+  assert.deepEqual(res.pFiles, ['company/critic.md']);
+  assert.deepEqual(res.touchedUnits, ['company']);
+  assert.equal(res.loreCheck.ran, true);
+});
+
+test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, t => {
+  for (const [rel, body] of [
+    ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
+    ['company/critic.md', STANDING_POSITION().replace('type: position\n', '')],
+    ['company/notes.md', '# Notes\n'],
+    ['company/README.md', 'No heading.\n'],
+    ['company/README.md', '---\ntitle: Overview\nowner: company/critic.md\n---\n\n# The Company\n'],
+    ['company/README.md', '---\ntitle: Overview\ntype: position\n---\n\n# The Company\n'],
+    ['company/README.md', '---\nbroken\n---\n\n# The Company\n'],
+    ['company/deeper/README.md', '# The Company\n'],
+  ]) {
+    const r = makeRepo(t, {}, { [rel]: body });
+    const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    assert.equal(res.ok, false, `expected ${rel} to fail closed: ${JSON.stringify(body)}`);
+    assert.deepEqual(res.pFiles, [rel]);
+  }
+
+  // A Position can't turn into the overview.
+  const r = makeRepo(t, { 'company/critic.md': STANDING_POSITION() }, { 'company/critic.md': null, 'company/README.md': `# Critic\n${STANDING_POSITION().split('---\n')[2]}` });
+  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  assert.equal(res.ok, false);
+});
+
+test('23. company/README.md may name its casting, and the lore check reads it', { skip: SKIP_REASON }, t => {
+  const overview = target => `---\nlanguage: en\nuses:\n  sections:\n    critic:\n      required:\n        - ${target}\n---\n\n# The Company\n\n## Critic\n\nSomebody sits here.\n`;
+  const run = target => {
+    const r = makeRepo(t, { 'company/critic.md': STANDING_POSITION() }, { 'company/README.md': overview(target) });
+    return runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  };
+  const good = run('company/critic.md');
+  assert.equal(good.ok, true, JSON.stringify(good, null, 2));
+  assert.deepEqual(good.pFiles, []);
+  assert.equal(good.loreCheck.ran, true);
+  assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
+});

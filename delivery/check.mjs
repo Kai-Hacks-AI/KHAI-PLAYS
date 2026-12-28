@@ -9,8 +9,10 @@ const slugName = new RegExp(`^${slug}(?![\\s\\S])`);
 const collections = ['patterns', 'plays', 'playhouses', 'productions', 'performances', 'publications', 'playmaking'];
 // Playhouses were called houses. A registry names the collection one way or the other, never both.
 const formerCollections = collections.map(name => name === 'playhouses' ? 'houses' : name);
+// The standing Company is one unit of its own. A registry can hold it beside the seven collections.
+const standingCompany = 'company';
 const playmakingGroups = ['skills', 'foundations', 'evidence', 'architecture'];
-const reserved = new Set([...collections, ...formerCollections, ...playmakingGroups]);
+const reserved = new Set([...collections, ...formerCollections, standingCompany, ...playmakingGroups]);
 const commit = /^[a-f0-9]{40}$/;
 const foundingBase = 'ef6e9fe384565961315c57052707cad3cad6e6ee';
 const deliveryPath = /^(?:\.github|\.kaal|delivery)\/.+/s;
@@ -44,7 +46,8 @@ function parseRegistry(contents) {
   const registry = JSON.parse(contents);
   const hasKeys = (tree, keys) => tree && typeof tree === 'object' && !Array.isArray(tree) &&
     Object.keys(tree).length === keys.length && keys.every(key => Object.hasOwn(tree, key));
-  const tree = registry?.collections;
+  const { [standingCompany]: companyDepth, ...tree } = registry?.collections ?? {};
+  const hasCompany = companyDepth !== undefined;
   const names = [collections, formerCollections].find(list => hasKeys(tree, list));
   const groups = tree?.playmaking;
   const opera = groups?.opera;
@@ -53,13 +56,14 @@ function parseRegistry(contents) {
   const stepB = hasKeys(groups, ['opera']) && hasKeys(opera, ['skills', 'shared', 'company', 'evaluation']) &&
     ['skills', 'shared', 'evaluation'].every(name => opera[name] === 1) && opera.company === 0;
   if (!hasKeys(registry, ['collections', 'historicalEvidence']) || !names ||
-      (!legacy && !stepB) ||
+      (!legacy && !stepB) || (hasCompany && (names !== collections || companyDepth !== 0)) ||
       names.slice(0, -1).some(name => tree[name] !== (['performances', 'publications'].includes(name) ? 2 : 1))) {
     throw new Error('Invalid units registry collection tree.');
   }
   const evidence = registry.historicalEvidence;
   // No pattern may be dropped, so a renamed collection keeps the patterns of its former name.
   const evidenceRoots = new Set(names === collections ? [...names, ...formerCollections] : names);
+  if (hasCompany) evidenceRoots.add(standingCompany);
   if (!Array.isArray(evidence) || !evidence.length || new Set(evidence).size !== evidence.length ||
       evidence.some(pattern => typeof pattern !== 'string' ||
         !/^(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)(?:(?:[a-z0-9]+(?:-[a-z0-9]+)*|\*)\/)*\*\*(?![\s\S])/.test(pattern) ||
@@ -69,12 +73,15 @@ function parseRegistry(contents) {
   if (names === collections && !evidence.includes('playhouses/*/commissions/*/authorizations/**')) {
     throw new Error('Invalid units registry: playhouses needs the evidence pattern of its authorizations.');
   }
+  if (hasCompany && !evidence.includes('company/commissions/*/authorizations/**')) {
+    throw new Error('Invalid units registry: company needs the evidence pattern of its authorizations.');
+  }
   if (stepB && ['material', 'foundations', 'architecture'].some(folder =>
     !evidence.includes(`playmaking/opera/${folder}/**`))) {
     throw new Error('The OPERA registry requires the three additional historical evidence patterns.');
   }
   return {
-    tree,
+    tree: registry.collections,
     evidencePatterns: evidence,
     evidence: evidence.map(pattern => {
       const prefix = pattern.split('/').slice(0, -1).map(part => part === '*' ? '[^/]+' : part).join('/');
