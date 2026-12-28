@@ -1,0 +1,208 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index dc03a09..cae0830 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -23,6 +23,8 @@ Query with `--kind researcher|publication|claim|authored` and `--key <identity-o
+ 
+ Read each trace's `definite` and `optional` address lists together with its edges. The same address can be reached through both. The reverse trace from a claim reveals direct encodings and transitive consumers. Shared ancestry retains the routes through the claims and publications that connect related work. An affected section also reaches any consumer that selected its whole file. Review `unresolvedAddresses`, diagnostics and coverage gaps before reporting completeness.
+ 
++Add `--prose` to `query-lore` for the same answer in sentences. With an index alone it says what the index holds, what has to be put right and what it doesn't cover. With a query it says what an entry rests on, what rests on it, and what may be the same. It names every entry once, under the firmest route that reaches it, so read the JSON when the single routes matter. Verdicts and exit codes are the same in both.
++
+ Preserve `lore: 1`, YAML collection and field names, exact claim and encoding IDs, English architectural headings, and complete paths and fragments. Structured `lore: 1` frontmatter accepts an optional top-level `language:` field, but the index does not validate tags or resolve matrix languages. Keep `owner`, `kind`, `uses` (including nested `sections:` under `uses:` — referred to as `uses.sections`, not a literal dotted key), `lenders`, `source` (on Plays and Patterns), and `sources` (on Sourcebooks) in YAML front matter with repository-relative paths and quoted full Git SHAs. Setting any one of `owner`, `kind`, `uses`, `lenders`, or `source` marks an authored file as new form; declaring `sources` marks a Sourcebook's witness metadata as new form. In new-form files, only front matter builds the graph and disagreeing legacy body lines (`- Uses`, `- Lender:`, Estate `Source:`, or Origin `Language:`/`Edition:`) fail in `build-lore-index` with `conflicting-declaration` (alongside the other Step 1 diagnostics: `conflicting-use`, `invalid-declaration`, `owner-mismatch`, `owner-cycle`, `kind-cycle`, `unused-lender`, `missing-lender-revision`, `invalid-lender-revision`, `missing-target`, and `required-use-cycle`). Write the body as clean natural prose in the declared or resolved language, with no keyword lines, no HTML elements, and no inline language tags; write any prose link around words the sentence already needs. Keep alternative titles in Play or Pattern front-matter `titles` and per-section language exceptions in top-level `sections` (distinct from dependency bindings under `uses.sections`). Existing legacy files retain their older body declarations until revised.
+ 
+ Exit code 0 means the invocation completed without validation findings. Code 1 keeps the JSON output and flags findings to review. Code 2 means the invocation or root snapshot could not be read. An older Sourcebook without metadata, or an inaccessible lender, limits coverage even when reachable branches resolve. Rebuild the index at a new revision after editing the owning files. Keep the index as derived output.
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 779c514..3f9b668 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -1009,3 +1009,40 @@ test('512: a House or a Play owns itself, and every file of it can be borrowed w
+   const foreign = writeCommit(base, { [place]: room(persona, 'A lamp.') }, 'a House cannot belong to its Persona');
+   assert.deepEqual(codes(buildCli(base.repo, foreign).index)[0], ['owner-cycle', 'owner-mismatch']);
+ });
++
++test('query-lore answers in sentences with the same exit code as its JSON', t => {
++  const dir = mkdtempSync(join(tmpdir(), 'query-lore-prose-'));
++  t.after(() => rmSync(dir, { recursive: true, force: true }));
++  const { repo, revision } = fixture(t, {
++    [commons]: lore({
++      publications: [{ id: hardin, title: 'The Tragedy of the Commons', year: 1968, authors: [{ name: 'Hardin, Garrett' }] }],
++      claims: [{ id: 'shared-use', evidence: [hardin] }],
++    }, ['shared-use']),
++  });
++  const clean = buildIndex([{ name: '', repo, revision, scope: [] }]);
++  const run = (index: unknown, ...args: string[]) => {
++    const path = join(dir, 'index.json');
++    writeFileSync(path, JSON.stringify(index));
++    const result = spawnSync(process.execPath,
++      [fileURLToPath(new URL('./query-lore.ts', import.meta.url)), '--index', path, ...args], { encoding: 'utf8', windowsHide: true });
++    return { code: result.status, text: result.stdout, error: result.stderr };
++  };
++  const claim = ['--kind', 'claim', '--key', `${commons}#shared-use`];
++
++  const answer = run(clean, ...claim, '--prose');
++  assert.equal(answer.code, 0, answer.error);
++  assert.match(answer.text, /^The claim .*#shared-use is in this index\.\n/);
++  assert.match(answer.text, /It rests on, .*\n- the publication “The Tragedy of the Commons” by Hardin, Garrett \(1968, doi:10\.1126\/science\.162\.3859\.1243\)/);
++  assert.match(answer.text, /a credit to Hardin, Garrett, not tied to one known person/);
++  assert.ok(answer.text.includes(revision));
++  assert.ok(answer.text.endsWith('(exit code 0)\n'));
++  assert.doesNotMatch(answer.text, /undefined|null|bib:|credit:|[{}]/);
++  assert.match(run(clean, '--kind', 'claim', '--key', 'nothing.md#here', '--prose').text, /^The claim nothing\.md#here is not in this index\./);
++  assert.match(run(clean, '--prose').text, /^The index holds 1 document, 1 claim, 1 publication and 1 researcher or credit\./);
++
++  const faulty = { ...clean, diagnostics: [{ code: 'missing-target', location: 'a.md', field: 'uses', target: 'b.md', message: 'Target is absent from the indexed scope.' }] };
++  for (const args of [claim, [...claim, '--prose'], ['--prose']]) assert.equal(run(faulty, ...args).code, 1);
++  assert.match(run(faulty, '--prose').text, /1 finding to put right:\n- a\.md, uses: Target is absent from the indexed scope\. It concerns b\.md\./);
++  assert.deepEqual(JSON.parse(run(clean, ...claim).text), JSON.parse(JSON.stringify(queryIndex(clean, { kind: 'claim', key: `${commons}#shared-use` }))));
++  assert.equal(run(clean).code, 2);
++});
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/prose.ts b/playmaking/opera/skills/khai-dramaturg/scripts/prose.ts
+new file mode 100644
+index 0000000..480d12f
+--- /dev/null
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/prose.ts
+@@ -0,0 +1,102 @@
++// The same answer as the JSON, in sentences for a person or a model. It decides nothing.
++import type { Index } from './lore-index.ts';
++import type { queryIndex } from './query-lore.ts';
++
++type Finding = Index['diagnostics'][number];
++
++const list = (items: string[]) => items.map(item => `- ${item}`).join('\n');
++const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
++const series = (items: string[]) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
++const sentence = (text: string) => /[.!?]$/.test(text) ? text : `${text}.`;
++
++/** A citation is known by its title, everything else by the address it has in the index. */
++function describe(index: Index, node: string) {
++  const at = node.indexOf(':');
++  const [kind, key] = [node.slice(0, at), node.slice(at + 1)];
++  if (kind === 'publication') {
++    const entry = index.publications.find(item => item.key === key);
++    if (entry) return publication(entry);
++  }
++  if (kind === 'researcher') {
++    const entry = index.researchers.find(item => item.key === key);
++    if (entry) return key.startsWith('credit:')
++      ? `a credit to ${entry.name}, not tied to one known person` : `the researcher ${entry.name} (${key})`;
++  }
++  return `the ${kind === 'authored' ? 'text' : kind} ${key}`;
++}
++
++function publication(entry: Index['publications'][number]) {
++  const key = entry.key.startsWith('bib:') ? '' : `, ${entry.key}`;
++  return `the publication “${entry.title}” by ${series(entry.authors.map(author => author.name))} (${entry.year}${key})`;
++}
++
++function finding({ location, field, message, target, ...rest }: Finding) {
++  const { code: _, ...details } = rest as Record<string, unknown>;
++  const more = Object.entries(details).map(([name, value]) => `${name}: ${String(value)}`);
++  return `${location}, ${field}: ${sentence(message)}${target ? ` It concerns ${target}.` : ''}${more.length ? ` (${more.join(', ')})` : ''}`;
++}
++
++function coverage(index: Index) {
++  return index.snapshots.map(({ name, revision, scope, defaultScope }) =>
++    `${name ? `The lender ${name}` : 'This repository'} was read at ${revision}, in ${series(scope)}${defaultScope ? ', the usual scope' : ''}.`).join('\n');
++}
++
++function findings(index: Index) {
++  const parts = [];
++  if (index.diagnostics.length) {
++    parts.push(`The whole index has ${count(index.diagnostics.length, 'finding', 'findings')} to put right:\n${list(index.diagnostics.map(finding))}`);
++  }
++  if (index.gaps.length) {
++    parts.push(`Its coverage has ${count(index.gaps.length, 'gap', 'gaps')}:\n${list(index.gaps.map(finding))}`);
++  }
++  return parts;
++}
++
++function ending(index: Index) {
++  const code = index.diagnostics.length ? 1 : 0;
++  return `${code ? 'The index has findings to review.' : 'The index has no findings to review.'} (exit code ${code})`;
++}
++
++export function indexInProse(index: Index) {
++  const total = (kind: string) => index.nodes.filter(node => node.startsWith(`${kind}:`)).length;
++  return [
++    `The index holds ${count(index.documents.length, 'document', 'documents')}, ${count(total('claim'), 'claim', 'claims')}, `
++      + `${count(total('publication'), 'publication', 'publications')} and ${count(total('researcher'), 'researcher or credit', 'researchers and credits')}.`,
++    coverage(index), ...findings(index), ending(index),
++  ].join('\n\n');
++}
++
++export function answerInProse(index: Index, result: ReturnType<typeof queryIndex>) {
++  const { query, forward, reverse, sharedAncestry } = result;
++  const self = `${query.kind}:${query.key}`;
++  const known = query.exact ? 'is in this index' : forward.definite.length || reverse.definite.length
++    ? 'is named by other files, but this index holds no such entry' : 'is not in this index';
++  const subject = describe(index, self);
++  const parts = [`${subject[0].toUpperCase()}${subject.slice(1)} ${known}.`];
++  const told = new Set([self]);
++  const say = (title: string, nodes: string[]) => {
++    const fresh = nodes.filter(node => !told.has(node));
++    for (const node of fresh) told.add(node);
++    if (fresh.length) parts.push(`${title}\n${list(fresh.map(node => describe(index, node)))}`);
++  };
++  say('Its parts:', forward.definite.filter(node => node.startsWith(`${self}#`)));
++  say('It rests on, directly or through another entry:', forward.definite);
++  say('It rests on these only where an optional use is taken up:', forward.optional);
++  const above = new Set(told);
++  told.clear();
++  told.add(self);
++  say('These rest on it, directly or through another entry:', reverse.definite);
++  say('These rest on it only where an optional use is taken up:', reverse.optional);
++  for (const node of above) told.add(node);
++  say('These share a claim or a publication with it:', [...sharedAncestry.definite, ...sharedAncestry.optional]);
++
++  const leads = [
++    ...result.bibliographyLeads.map(publication),
++    ...result.researcherLeads.map(({ name, location }) => `${name}, credited in ${location}`),
++  ];
++  if (leads.length) parts.push(`Perhaps the same, and somebody has to decide:\n${list(leads)}`);
++  if (result.unresolvedAddresses.length) {
++    parts.push(`Named on the way, but not in this index:\n${list(result.unresolvedAddresses.map(node => describe(index, node)))}`);
++  }
++  return [...parts, coverage(index), ...findings(index), ending(index)].join('\n\n');
++}
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts b/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts
+index e043a4c..e5c1345 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts
+@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
+ import { parseArgs } from 'node:util';
+ import { bibliography, fields, list, normalizeText, orcid, publicationKey, record, requiredText } from './lore-identity.ts';
+ import { groupEdges, type Index } from './lore-index.ts';
++import { answerInProse, indexInProse } from './prose.ts';
+ 
+ type Edge = Index['edges'][number];
+ type Kind = 'researcher' | 'publication' | 'claim' | 'authored';
+@@ -90,12 +91,18 @@ function main() {
+     kind: { type: 'string' },
+     key: { type: 'string' },
+     record: { type: 'string' },
++    prose: { type: 'boolean', default: false },
+   } });
+-  if (!values.index) throw new Error('supply --index <index.json> plus --kind <kind> --key <address>, or --record <bibliography.json>');
++  if (!values.index) throw new Error('supply --index <index.json> plus --kind <kind> --key <address>, or --record <bibliography.json>; add --prose for sentences');
+   const index = JSON.parse(readFileSync(values.index, 'utf8')) as Index;
+   if (index.version !== 1 || !Array.isArray(index.edges) || !Array.isArray(index.nodes)) {
+     throw new Error('expected a version 1 LORE index');
+   }
++  if (index.diagnostics.length) process.exitCode = 1;
++  if (values.prose && !values.record && !values.kind && !values.key) {
++    console.log(indexInProse(index));
++    return;
++  }
+   let result: ReturnType<typeof queryIndex>;
+   if (values.record && !values.kind && !values.key) {
+     result = queryIndex(index, { bibliography: JSON.parse(readFileSync(values.record, 'utf8')) });
+@@ -105,8 +112,7 @@ function main() {
+   } else {
+     throw new Error('choose --record or one of researcher, publication, claim, authored with --kind and --key');
+   }
+-  console.log(JSON.stringify(result, null, 2));
+-  if (index.diagnostics.length) process.exitCode = 1;
++  console.log(values.prose ? answerInProse(index, result) : JSON.stringify(result, null, 2));
+ }
+ 
+ function isMainModule() {

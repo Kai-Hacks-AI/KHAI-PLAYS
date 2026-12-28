@@ -1,0 +1,229 @@
+diff --git a/playmaking/opera/shared/lang-check/README.md b/playmaking/opera/shared/lang-check/README.md
+index bbbff1b..9ac0ecb 100644
+--- a/playmaking/opera/shared/lang-check/README.md
++++ b/playmaking/opera/shared/lang-check/README.md
+@@ -8,7 +8,7 @@ From the shared unit, install the locked dependencies with `npm ci --offline` if
+ 
+ ```sh
+ npm ci --offline
+-node lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...
++node lang-check.mjs [--json | --prose] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...
+ npm test
+ ```
+ 
+@@ -87,7 +87,9 @@ A window is accepted whenever the declared base language ranks first, at any mar
+ 
+ Every flagged window reports the declared and detected language, margin and source span. Overlapping windows of the same verdict in the same stream merge into a single finding. The merged finding carries the strongest member's score, and its `windows` list retains the span, detected language and margin of each member. `--json` emits the `result@1` envelope with files sorted by path and findings by byte span, including accepted windows and exemptions.
+ 
+-Stdout is JSON in both modes. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `BODY_HTML`, `BODY_INLINE_TAG`, `TITLES_INVALID`, `SECTIONS_INVALID`, `NAME_TITLE_MISSING`, `NAME_TITLE_EXTRA`, `NAME_TITLE_TAGGED`, `ESTATE_SOURCE_UNDECLARED`, `USES_UNRESOLVED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
++`--prose` prints the same findings as sentences, for a person or a model that works in prose. It quotes the first words of each flagged passage and names the exit code. It changes no verdict and no exit code, and it can't be combined with `--json`. Scripts and CI read the JSON.
++
++Without `--prose`, stdout is JSON in both modes. Structural failure codes are `LANG_MISSING`, `LANG_INVALID`, `PRIVATE_USE_UNREGISTERED`, `LANG_INHERIT_CONFLICT`, `BODY_HTML`, `BODY_INLINE_TAG`, `TITLES_INVALID`, `SECTIONS_INVALID`, `NAME_TITLE_MISSING`, `NAME_TITLE_EXTRA`, `NAME_TITLE_TAGGED`, `ESTATE_SOURCE_UNDECLARED`, `USES_UNRESOLVED` and `EXEMPTION_UNMATCHED`. File read errors use `FILE_UNREADABLE` and unexpected checker errors use `INTERNAL_ERROR`. If file collection fails unexpectedly, the report includes an `INTERNAL_ERROR` record for each supplied file.
+ 
+ Spans are zero-based, half-open UTF-8 byte ranges `{start, end}` in the original file, including any BOM and CRLF line endings. Each window begins at its first word and ends immediately after its last word. Spans may include Markdown markup and other skipped text within a stream. The start or end of a declared section splits spans. Unavailable fields are null. Set `LANG_CHECK_TRACE=1` for per-window scores on stderr.
+ 
+diff --git a/playmaking/opera/shared/lang-check/lang-check.mjs b/playmaking/opera/shared/lang-check/lang-check.mjs
+index f548048..716254b 100644
+--- a/playmaking/opera/shared/lang-check/lang-check.mjs
++++ b/playmaking/opera/shared/lang-check/lang-check.mjs
+@@ -13,6 +13,7 @@ import { gfm } from 'micromark-extension-gfm';
+ import { gfmFromMarkdown } from 'mdast-util-gfm';
+ import { SAXParser } from 'parse5-sax-parser';
+ import { TokenizerMode } from 'parse5';
++import { proseReport } from './prose.mjs';
+ 
+ const require = createRequire(import.meta.url);
+ const { HtmlEntityDecoder, DecodingMode } = createRequire(require.resolve('parse5'))('entities');
+@@ -1092,7 +1093,7 @@ export function detect(text) {
+ // ---------------------------------------------------------------------------
+ // CLI
+ // ---------------------------------------------------------------------------
+-const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...';
++const USAGE = 'usage: node lang-check.mjs [--json | --prose] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...';
+ const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+ const canonicalPath = (path) => {
+   try { return realpathSync.native(path); } catch { return resolve(path); }
+@@ -1317,6 +1318,7 @@ function internalErrorResult(error, action) {
+ export function main(argv, { stdout = process.stdout, stderr = process.stderr, check = checkText } = {}) {
+   let gate = false;
+   let details = false;
++  let prose = false;
+   let exemptionPath = null;
+   let registryPath = null;
+   let rootPath = null;
+@@ -1329,6 +1331,7 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
+     if (a === '--') rest = true;
+     else if (a === '--gate-detection') gate = true;
+     else if (a === '--json') details = true;
++    else if (a === '--prose') prose = true;
+     else if (a === '--exemptions' || a.startsWith('--exemptions=')) {
+       if (exemptionPath !== null) return usage('--exemptions given more than once');
+       exemptionPath = a === '--exemptions' ? argv[++i] : a.slice('--exemptions='.length);
+@@ -1351,6 +1354,8 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
+     else files.push(a);
+   }
+   if (files.length === 0) return usage('no files given');
++  if (details && prose) return usage('choose --json or --prose');
++  details ||= prose;
+   let registry = [];
+   if (registryPath !== null) {
+     try {
+@@ -1441,8 +1446,15 @@ export function main(argv, { stdout = process.stdout, stderr = process.stderr, c
+       delete file.passages;
+     }
+   }
+-  stdout.write(JSON.stringify({ ...(details ? { schema: 'result@1' } : {}), files: out }, null, 2) + '\n');
+-  return unreadable ? 2 : code || (unknown ? 2 : 0);
++  const exitCode = unreadable ? 2 : code || (unknown ? 2 : 0);
++  if (prose) {
++    const sources = new Map(collected.map(({ path, raw }) => [path, raw]));
++    const bytesOf = (path) => typeof sources.get(path) === 'string' ? Buffer.from(sources.get(path)) : null;
++    stdout.write(proseReport(out, { bytesOf, supported: Object.keys(SUPPORTED), gate, exitCode }));
++  } else {
++    stdout.write(JSON.stringify({ ...(details ? { schema: 'result@1' } : {}), files: out }, null, 2) + '\n');
++  }
++  return exitCode;
+ }
+ 
+ function isMainModule() {
+diff --git a/playmaking/opera/shared/lang-check/prose.mjs b/playmaking/opera/shared/lang-check/prose.mjs
+new file mode 100644
+index 0000000..eb8d9b1
+--- /dev/null
++++ b/playmaking/opera/shared/lang-check/prose.mjs
+@@ -0,0 +1,81 @@
++// The same result as the JSON report, in sentences for a person or a model. It decides nothing.
++const names = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' });
++
++function languageName(tag) {
++  let name;
++  try { name = names.of(tag); } catch { /* not a tag at all */ }
++  return name ?? `"${tag}"`;
++}
++
++const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
++const series = (items) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
++const overlaps = (a, b) => a.span && b.span && a.span.start < b.span.end && b.span.start < a.span.end;
++
++/** The opening words of a passage, taken from the file by its byte span. Headings inside it are not judged and not quoted. */
++function quote(bytes, span) {
++  if (!bytes || !span) return '';
++  const words = bytes.subarray(span.start, span.end).toString('utf8')
++    .replace(/^#{1,6} .*$/gm, '').split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
++  return `: “${words.slice(0, 8).join(' ')}${words.length > 8 ? ' …' : ''}”`;
++}
++
++function sentence(message) {
++  const text = message.trim().replace(/^[a-z]/, (letter) => letter.toUpperCase());
++  return /[.!?]$/.test(text) ? text : `${text}.`;
++}
++
++function place({ line, section }) {
++  const where = section ? `, in "${section}",` : '';
++  return line === null || line === undefined ? '' : `Line ${line}${where}`;
++}
++
++function describeFile({ path, language, structural, findings }, bytes, supported) {
++  const measured = findings.filter(({ code, verdict }) => !code && verdict === 'match').length;
++  const exempt = findings.filter(({ verdict }) => verdict === 'exempt').length;
++  const byCode = (code) => findings.filter((finding) => finding.code === code);
++  const short = byCode('DETECT_TOO_SHORT').length;
++  const unsupported = new Set(byCode('DETECT_UNSUPPORTED').map(({ declared }) => declared));
++  const skipped = [...byCode('LINK_NOT_CHECKED'), ...byCode('SOURCEBOOK_NOT_CHECKED')];
++  const told = new Set(['DETECT_MISMATCH', 'DETECT_AMBIGUOUS', 'DETECT_TOO_SHORT', 'DETECT_UNSUPPORTED',
++    'LINK_NOT_CHECKED', 'SOURCEBOOK_NOT_CHECKED', 'NO_JUDGEABLE_PROSE']);
++  const faults = findings.filter(({ code }) => code && !told.has(code));
++
++  if (byCode('FILE_UNREADABLE').length) return [`${path}:`, ...faults.map(({ message }) => sentence(message))].join(' ');
++  const lines = [language ? `${path} is declared as ${languageName(language)} (${language}).` : `${path} has no language that this check could use.`];
++  lines.push(structural === 'PASS' ? 'Its form is in order.' : 'Its form is not in order:');
++  for (const finding of faults) lines.push(`- ${finding.line === null ? '' : `Line ${finding.line}: `}${sentence(finding.message)}`);
++  const mismatches = byCode('DETECT_MISMATCH');
++  const close = byCode('DETECT_AMBIGUOUS');
++  for (const finding of mismatches) {
++    const around = close.some((other) => overlaps(finding, other)) ? ' The words around it are too close to call.' : '';
++    lines.push(`- ${place(finding)} reads as ${languageName(finding.detected)}, but ${languageName(finding.declared)} is declared${quote(bytes, finding.span)}.${around}`);
++  }
++  for (const finding of close.filter((other) => !mismatches.some((mismatch) => overlaps(mismatch, other)))) {
++    lines.push(`- ${place(finding)} is too close to call. ${languageName(finding.declared)} is declared, and somebody who reads it has to say${quote(bytes, finding.span)}.`);
++  }
++  if (measured) lines.push(`${count(measured, 'stretch of about 20 words agrees', 'stretches of about 20 words agree')} with the declaration.`);
++  if (exempt) lines.push(`${count(exempt, 'reviewed exception was', 'reviewed exceptions were')} left out.`);
++  if (short) lines.push(`${count(short, 'passage is', 'passages are')} too short to measure.`);
++  if (unsupported.size) {
++    lines.push(`Text declared as ${[...unsupported].map(languageName).join(', ')} was not measured. This check can only tell ${series(supported.map(languageName))} apart.`);
++  }
++  if (!unsupported.size && byCode('NO_JUDGEABLE_PROSE').length) lines.push('No passage could be measured, so nothing is known about its language.');
++  for (const { line, message } of skipped) lines.push(`Not looked at, line ${line}: ${sentence(message)}`);
++  return lines.join('\n');
++}
++
++export function proseReport(files, { bytesOf, supported, gate, exitCode }) {
++  const mismatch = files.some(({ detection }) => detection === 'FAIL');
++  const endings = {
++    0: mismatch
++      ? 'The form is in order. The language findings are advice in this run, because it was started without --gate-detection.'
++      : files.some(({ detection }) => detection === 'UNKNOWN')
++        ? 'No fault was found, but the language of at least one file is not certain.'
++        : 'No fault was found.',
++    1: 'Something here has to be put right.',
++    2: gate && files.every(({ structural }) => structural === 'PASS')
++      ? 'No fault was found, but the language of at least one file is not certain. Somebody who reads it has to decide.'
++      : 'At least one file could not be read or placed, so the check is not complete.',
++  };
++  return `${files.map((file) => describeFile(file, bytesOf(file.path), supported)).join('\n\n')}\n\n${endings[exitCode]} (exit code ${exitCode})\n`;
++}
+diff --git a/playmaking/opera/shared/lang-check/test/lang-check.test.mjs b/playmaking/opera/shared/lang-check/test/lang-check.test.mjs
+index 51f14c8..f2f8efb 100644
+--- a/playmaking/opera/shared/lang-check/test/lang-check.test.mjs
++++ b/playmaking/opera/shared/lang-check/test/lang-check.test.mjs
+@@ -1809,3 +1809,49 @@ describe('step 1 v2 front-matter uses, source, sources, and --root', () => {
+     }
+   });
+ });
++
++describe('the report in sentences', () => {
++  const say = (...args) => {
++    const r = spawnSync(process.execPath, [CLI, '--prose', ...args], { encoding: 'utf8', cwd: ROOT });
++    return { code: r.status, text: r.stdout, stderr: r.stderr };
++  };
++
++  test('says the same as the JSON and ends with the same exit code', () => {
++    const files = ['de-pass', 'unmarked-switch', 'floor-14-words', 'unsupported-fr', 'missing-language', 'section-mismatch', 'nowhere'];
++    for (const name of files) for (const gate of [[], ['--gate-detection']]) {
++      const json = run(...gate, FX(`${name}.md`));
++      const prose = say(...gate, FX(`${name}.md`));
++      assert.equal(prose.code, json.code, name);
++      assert.equal(prose.stderr, json.stderr, name);
++      assert.ok(prose.text.endsWith(`(exit code ${json.code})\n`), prose.text);
++      assert.throws(() => JSON.parse(prose.text));
++      assert.doesNotMatch(prose.text, /undefined|null|NaN|DETECT_|LANG_/);
++    }
++  });
++
++  test('quotes the words that were judged, also behind a byte order mark and umlauts', (t) => {
++    const path = join(testDirectory(t), 'play.md');
++    const raw = '\uFEFF' + work('play', 'de', `## Name\n\nMüßige Größe\n\n## Arc\n\n${DA}\n\n## Estate\n\nSource: original work`);
++    writeFileSync(path, raw);
++    const { text, code } = say('--gate-detection', path);
++    assert.equal(code, 1);
++    assert.match(text, /is declared as German \(de\)\./);
++    assert.match(text, /Line 8, in "Name", reads as Danish, but German is declared: “Müßige Größe Hun skrev tallet ind i protokollen …”\./);
++    assert.match(text, /Something here has to be put right\. \(exit code 1\)/);
++  });
++
++  test('keeps advice, doubt and faults apart', () => {
++    assert.match(say(FX('de-pass.md')).text, /No fault was found\. \(exit code 0\)/);
++    assert.match(say(FX('unmarked-switch.md')).text, /advice in this run, because it was started without --gate-detection\. \(exit code 0\)/);
++    assert.match(say('--gate-detection', FX('floor-14-words.md')).text, /Somebody who reads it has to decide\. \(exit code 2\)/);
++    assert.match(say(FX('unsupported-fr.md')).text, /French was not measured\. This check can only tell English, German and Danish apart\./);
++    assert.match(say(FX('nowhere.md')).text, /Cannot read file: ENOENT\./);
++  });
++
++  test('refuses --json together with --prose', () => {
++    const r = say('--json', FX('de-pass.md'));
++    assert.equal(r.code, 2);
++    assert.equal(r.text, '');
++    assert.match(r.stderr, /choose --json or --prose/);
++  });
++});

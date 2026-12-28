@@ -1,6 +1,6 @@
 # Only scripts read and write strict formats
 
-Proposals of Preview Panel (1374) for the [Owner's direction](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8148954104), on Tech Table's [survey of 26 places](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8149289415). Nothing here is built, except where a row says so.
+Proposals of Preview Panel (1374) for the [Owner's direction](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8148954104), on Tech Table's [survey of 26 places](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8149289415). The Owner approved moves 1 and 2 on 28 December ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150641437)). They are built and wait for review in [`patches/`](patches). Moves 3 to 7 each wait for a decision of their own, and the KAAL draft isn't filed.
 
 - This page: which script takes over which format, and in which order
 - [`kaal-feedback.md`](kaal-feedback.md): a draft for the Owner, to be filed with KAAL or not
