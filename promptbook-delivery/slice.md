@@ -47,3 +47,9 @@ One run each. A difference may be chance, and a missing one as well. The slice s
 `run-slice.mjs` has three commands. `check` plays all eight sessions with a stand-in, without a model. `language` and `tongues` each want the link to the Owner's comment that allows that step. After each the program stops. `start-slice.ps1` runs it on Windows. Both follow Tech Table's draft (1256).
 
 If a scene changes: change it under `scenes/`, run `node make-slice.mjs --freeze`, then renew the hash in `run-slice.mjs` and after it the one in `start-slice.ps1`. The test says when they don't fit. **After the first session nothing is frozen anew.**
+
+## Why there is a second start (1355)
+
+On 28 December the first call of the first Language session answered in role, but wrote one line before its JSON object. The program stopped, as it was built to. No scene came about, and nothing of it was read.
+
+`scene-driver-3.mjs` accepts such an answer: exactly one JSON object with a `public_speech`, whatever words stand around it. The words are kept in the record as `outside_text`. They reach neither the other performer nor the reader's page, and the screen says how many answers had them. No object, two objects or a broken one still stop the program. Both conditions are treated alike, and no text that a performer reads has changed. `standin-server.mjs` now puts a line before the first answer of each performer, so that `check` rehearses the case. The room is `room-12`; `room-11` stays as it is.

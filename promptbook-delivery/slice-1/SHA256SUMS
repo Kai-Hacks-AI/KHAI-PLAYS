@@ -1,4 +1,5 @@
 44aada0d101fd8c3abcefd27b7c66a8d0d7caeccc995a167e92b9e4c47ad052c  promptbook-delivery/reader-page.txt
+725e299113fa1e1a57c554a2a7274101f361cdca97f5d4ed71ed9e876ffe50d5  promptbook-delivery/scene-driver-3.mjs
 da43dbf311871338a45374fc955228dc0c878dd76de66c8ee1a76744fc598b32  promptbook-delivery/seat.txt
 512e65148d75f3dbb4cab4397fbeee8f96c1bb3c4ed6ddaf6783cf43eb2a37d9  promptbook-delivery/slice-1/k1/opening.txt
 38cfb656a821ee45fd26ae7a5cbaa79415b38e072c30ed420f4a3d23145f9f47  promptbook-delivery/slice-1/k1/performer-a/patterns/language/process/language.md
@@ -33,4 +34,4 @@ c999abb50e86fbfe938bc973775205b5ce3d441ff82fdf984edb2f23e25dc8a5  promptbook-del
 0b400a244d5b3c7872194c6cfd1561b23a41d4c70b9c735488bc384cd3869d10  promptbook-delivery/slice-1/k4/performer-b/promptbook.md
 5c157974783ff22ffc7a55ac12469fc513ad959ae65c34aa81ab215239b785eb  promptbook-delivery/slice-1/k4/run.json
 54359677db9a6e00edf6921b473023ddaae9028bbaa2d1dcec8ea59a1d23bcb0  promptbook-delivery/slice-1/slice.json
-a0813a0c36a5633851f9da7508cc74fc75d0e108257ab4fc419de9060b68f61f  tongues-evaluation-2/scene-driver-2.mjs
+7fb12b2b29e865ce5539953a41fe1df7a819252c40d96fc9ca06061bf1bfbac1  promptbook-delivery/standin-server.mjs

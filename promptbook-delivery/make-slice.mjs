@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Makes the rooms for the first slice (1235): two scenes, each in two versions that differ only in the files linked for performer-a.
 //   node make-slice.mjs <new folder>
-//   node make-slice.mjs --freeze    writes slice-1/ anew, with SHA256SUMS over the rooms, the instruction, the reader's page and the driver. Only before a start, never after
+//   node make-slice.mjs --freeze    writes slice-1/ anew, with SHA256SUMS over the rooms, the instruction, the reader's page, the driver and the stand-in. Only before a start, never after
 // Calls no model and starts nothing. slice.json says which room is which. It stays outside the rooms and away from whoever reads the scenes.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -51,7 +51,7 @@ export function slice() {
   files['slice.json'] = `${JSON.stringify(list, null, 2)}\n`;
   return files;
 }
-export const FROZEN_BESIDE = ['promptbook-delivery/seat.txt', 'promptbook-delivery/reader-page.txt', 'tongues-evaluation-2/scene-driver-2.mjs'];
+export const FROZEN_BESIDE = ['promptbook-delivery/seat.txt', 'promptbook-delivery/reader-page.txt', 'promptbook-delivery/scene-driver-3.mjs', 'promptbook-delivery/standin-server.mjs'];
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const freeze = process.argv[2] === '--freeze';

@@ -21,13 +21,13 @@ if (-not $plays -and $Yes) { throw "STOP: -Yes is only valid with language or to
 
 # The room lies in the public folder: outside the user profile, and no name of a person or a test is in the path,
 # because every session is told its folder and the records keep it.
-$ROOM        = Join-Path (Join-Path $env:PUBLIC 'khai-plays') 'room-11'
+$ROOM        = Join-Path (Join-Path $env:PUBLIC 'khai-plays') 'room-12'
 $TEMP_ISO    = Join-Path $ROOM 'temp'
 $SOURCE_DIR  = Join-Path $ROOM 'source'
 $PROG_DIR    = Join-Path $ROOM 'programs'
 $CLAUDE_BIN  = Join-Path $ROOM 'programs\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
 $PROGRAM     = Join-Path $ROOM 'source\promptbook-delivery\run-slice.mjs'
-$PROGRAM_SHA = '70ff63a5ec688ed39c83d7019298adaa3241c47106a59c9d399f52f6987e3129'
+$PROGRAM_SHA = '72ec9bd57f99185c648d7facf12a998e8545d599881ae5c71dbb62c8649c109d'
 
 $userRoot = [IO.Path]::GetFullPath($env:USERPROFILE).TrimEnd('\') + '\'
 $roomFull = [IO.Path]::GetFullPath($ROOM).TrimEnd('\') + '\'
