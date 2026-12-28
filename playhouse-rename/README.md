@@ -1,6 +1,6 @@
 # House becomes Playhouse, the patches
 
-**The Owner said yes to this order on [#550](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550#issuecomment-8144372946) on 28 December. Each step still has its own review.** Steps 1 to 3 apply on `repertoire` at `f924fd4`, in this order, one PR each. Step 5 is made on the heads of #558 (`96c82d9`) and #561 (`f6af35a`).
+**The Owner said yes to this order on [#550](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550#issuecomment-8144372946) on 28 December. Each step still has its own review.** Steps 1 to 3 are merged. Steps 4 and 5 stand [below](#steps-4-and-5-on-todays-repertoire-1444).
 
 | Step | Patch | Branch | Route |
 |---|---|---|---|
@@ -19,6 +19,41 @@ Step 3 is refused before step 2 has landed. After step 3 a registry with `houses
 - **The name stays the same in every language:** *Grimm Playhouse* and *Andersen Playhouse* in English, German and Danish.
 - **Not touched before their tests:** the cast `patterns/andersen/play.md`. Its one line changes afterwards, in the same Casting as its `owner` line.
 - **Step 7 is ready (1153, renewed in 1350):** `7-meeting.patch`, on `e6afee2`, the tip of `rehearsal/plays/meeting-1845`. It joins the new name with the Owner's decisions on #553, in Scene Shop's wording of [1150](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8133500080). Since 1350 it also carries the correction on the German titles (242: 8148016047) and Scene Shop's five changes ([1324](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8147687892)), which the Owner accepted. One Casting, after both Playhouses are registered. The title stays open.
+
+## Steps 4 and 5 on today's `repertoire` (1444)
+
+Steps 1 to 3 are merged. Made and tried on `4614441706b387e810eb87d3fe9679e4a11e9247`, where the Playwright Skill has opened.
+
+| | Pull request | What | Goes when |
+|---|---|---|---|
+| A | `rigging/playhouse-template-test` | `4-template-test.patch` | now. It touches one test and no Skill |
+| B | `rigging/playhouse-rename-manifest` | `delivery/transitions/playhouse-rename.json` alone, written on the day by `make-transition.mjs` | **after the Openings of the Director and the Intendant** |
+| C | `commission/playhouse-rename` | step 4, one file: `{"rehearsal":"rehearsal/opera/playhouse-rename","manifest":"delivery/transitions/playhouse-rename.json","issue":550}` | after B. The Rehearsal is then made at that tip |
+| D | `workshop/opera/playhouse-rename/cast` | step 5, `5-skills-with-intendant.patch`: 6 Skills, 25 files | after C |
+| E | `workshop/opera/playhouse-rename/close` | the spent mark | after D |
+| F | the Rehearsal into `repertoire` | the Opening | after A and E |
+
+**What each one waits for in phase B**
+
+| Opening | A | B to F |
+|---|---|---|
+| Playwright | open since #579 | open since #579 |
+| Director | no | **before B.** The patch changes the same Skill, and a manifest made earlier is stale |
+| Grimm lens, Andersen lens | no | not by content. They come first in the Owner's order. If one opens after C, a Sync takes it in |
+| Intendant | no | **before B,** since the Owner [chose that slot](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8152463844) |
+
+**On the day of B:**
+
+```sh
+node make-transition.mjs <clean clone on the tip> <full commit> delivery/transitions/playhouse-rename.json 5-skills-with-intendant.patch
+node delivery/scripts/manifest.mjs verify delivery/transitions/playhouse-rename.json <full commit>
+```
+
+`5-skills.patch` alone, 5 Skills and 20 files, is for the case that the Intendant opens later after all. Its own five files then follow with [`playhouse-words.patch`](../intendant-delivery).
+
+**Steps 6 and 7 come after F:** the two Playhouses are registered, and *The Meeting* takes the names.
+
+**What we ran:** a trial copy with the Director's and the Intendant's Openings merged in. The delivery check passes A to F. `delivery/`: 717 tests, 694 pass and 23 skipped without the template tools. Those 23 pass with the tools, before and after step 5. Without A, test 8 fails after step 5. Dramaturg 26 of 26 and Playwright 124 of 124, both typechecks pass. Linux, Node 24, no model called.
 
 ## Steps 5 and 8 (1154, 1155)
 
