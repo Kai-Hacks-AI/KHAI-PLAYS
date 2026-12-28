@@ -5,6 +5,7 @@ company:
   performer-a: Kim
   performer-b: Robin
 plot: plot/der-freie-platz.md
+turns: 12
 ---
 
 ## Human

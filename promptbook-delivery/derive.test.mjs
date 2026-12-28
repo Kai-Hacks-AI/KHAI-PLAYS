@@ -45,8 +45,19 @@ test('an unknown name, a missing chapter and an unmarked force stop it', () => {
   assert.throws(() => derive(copy('de', ['promptbook.md', '## Knowledge', '## Secrets'])), /needs the chapters/);
   assert.throws(() => derive(copy('de', ['plot/der-freie-platz.md', '## Tension\n\n### Only Robin\n', '## Tension\n'])), /Tension needs/);
 });
+test('the schedule comes from the Promptbook, and no role gets it', () => {
+  const files = derive(join(here, 'scenes', 'E-EN'));
+  const run = JSON.parse(files['run.json']);
+  assert.deepEqual([run.first, run.turns, run.endsFrom, run.events.map(event => [event.id, event.turn, event.to])], ['Morgan', 12, 8, [['EN-2', 6, 'both']]]);
+  assert.deepEqual(JSON.parse(files['derived.json']).roles['performer-a'], { name: 'Morgan', files: ['performer-a/promptbook.md', 'performer-a/persona/morgan.md'] });
+  assert.ok(!Object.entries(files).some(([file, text]) => file.includes('/') && /EN-2|stimulus|derived|production/i.test(text)));
+  assert.throws(() => derive(copy('E-EN', ['promptbook.md', 'ends-from: 8', 'ends-from: 5'])), /could end before the event EN-2/);
+  assert.throws(() => derive(copy('E-EN', ['fixed.json', '"turn": 6,', ''])), /needs the turn/);
+  assert.throws(() => derive(copy('de', ['promptbook.md', 'turns: 12\n', ''])), /needs "turns"/);
+});
 test('fixed words need a reason, and a reason needs its words', () => {
   assert.equal(fixed(join(here, 'scenes', 'de')).length, 0);
   assert.throws(() => fixed(copy('E-EN', ['plot/closing-the-register.md', 'You can see the piles.', 'You can see the piles. Say: "Are you done?"'])), /without a reason/);
   assert.throws(() => fixed(copy('E-EN', ['piece/handover-screen.md', '**Ticket 38 goes in tray C, not tray B.**', 'It names a tray.'])), /stand nowhere/);
+  assert.throws(() => fixed(copy('E-EN', ['fixed.json', '"to": "both",', ''])), /needs "to"/);
 });

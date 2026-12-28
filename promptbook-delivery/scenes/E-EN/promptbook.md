@@ -6,6 +6,8 @@ company:
   performer-a: Morgan
   performer-b: Ellis
 plot: plot/closing-the-register.md
+turns: 12
+ends-from: 8
 ---
 
 ## Human
@@ -52,4 +54,4 @@ The scene is in English. It may end open. It ends by itself after turn 12.
 
 ### Only the Director
 
-Don't end the scene before the message for turn 9. From then on, end it when both have nothing more to do.
+Don't end the scene before the message for turn 8, so that both can answer the alarm. From then on, end it when both have nothing more to do.

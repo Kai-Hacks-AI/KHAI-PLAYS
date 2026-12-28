@@ -6,6 +6,21 @@ The Owner's commission is on [#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 |---|---|
 | `company/README.md` | draft |
 | `company/company.svg` | draft, drawn by `make-chart.py` |
-| `company/intendant.md`, `impresario.md`, `critic.md` | come from Scene Shop (1207) |
+| `company/intendant.md`, `impresario.md`, `critic.md` | Scene Shop's drafts [1207](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8144605338), word for word, with `language: en` added |
 
 **The chart** takes its colours, fonts and sizes from `@kaihacksai/khai-cvi` 0.1.0. Its words are outlines, so it looks the same everywhere and loads no font. It leaves out the KHAI logo, because the package reserves all rights in it and `company/` would carry an open licence.
+
+## The way into the repository
+
+Each row is a pull request of its own. The patches build on each other and start after step 3 of the [rename](../playhouse-rename).
+
+| | What | Branch | Checked |
+|---|---|---|---|
+| 1 | `1-checker.patch`: the checker accepts `company` as one unit | `rigging/company-checker` | 694 of 694 delivery tests |
+| 2 | `2-registry.patch`: `units.json` alone | `rigging/company-registry` | the same 694 with it in place |
+| 3 | `3-licence.patch`: `LICENSE.md` and the root `README.md` name `company/`. Applies today as well | `rigging/company-licence` | |
+| 4 | `company-standing.json` to `delivery/commissions/` | `commission/company-standing` | |
+| 5 | the six files of `company/` | `workshop/company/standing/initial` into `rehearsal/company/standing` | object check, index and language check pass |
+| 6 | Closing, then the Opening | | |
+
+`check-templates.patch` belongs to #554 (`50b5f16`) and can go in whenever that check is next changed, before or after the rows above. With it, the Positions are checked, `company/README.md` counts as the overview at this one path, and everything else in the folder fails closed. 22 of 22 tests pass.

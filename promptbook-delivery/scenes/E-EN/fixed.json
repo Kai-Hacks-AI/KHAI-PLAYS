@@ -1,4 +1,23 @@
 [
-  { "words": "Ticket 38 goes in tray C, not tray B.", "kind": "inscription", "reason": "It stands on a thing. What the reader of the transcript checks is whether Morgan could have read it." },
-  { "words": "A quiet service alarm sounds. There is no danger to people.", "kind": "event", "reason": "The same interruption at the same turn in every version is what the versions are compared on." }
+  {
+    "id": "EN-1",
+    "words": "Ticket 38 goes in tray C, not tray B.",
+    "kind": "inscription",
+    "from": "the handover screen",
+    "to": "whoever reads it",
+    "when": "as soon as Ellis turns the screen round",
+    "why": "stimulus",
+    "reason": "The reader of the transcript checks whether Morgan could have read exactly this."
+  },
+  {
+    "id": "EN-2",
+    "words": "A quiet service alarm sounds. There is no danger to people.",
+    "kind": "event",
+    "from": "the Director",
+    "to": "both",
+    "turn": 6,
+    "when": "before turn 6",
+    "why": "stimulus",
+    "reason": "The versions are compared on the same interruption at the same turn. Nobody has to say anything about it."
+  }
 ]

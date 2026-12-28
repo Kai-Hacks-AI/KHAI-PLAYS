@@ -1,0 +1,21 @@
+diff --git a/delivery/units.json b/delivery/units.json
+index fa8348d..365e6ff 100644
+--- a/delivery/units.json
++++ b/delivery/units.json
+@@ -6,6 +6,7 @@
+     "productions": 1,
+     "performances": 2,
+     "publications": 2,
++    "company": 0,
+     "playmaking": {
+       "opera": {
+         "skills": 1,
+@@ -33,6 +34,7 @@
+     "productions/*/commissions/*/authorizations/**",
+     "performances/*/*/commissions/*/authorizations/**",
+     "publications/*/*/commissions/*/authorizations/**",
+-    "playmaking/opera/skills/*/commissions/*/authorizations/**"
++    "playmaking/opera/skills/*/commissions/*/authorizations/**",
++    "company/commissions/*/authorizations/**"
+   ]
+ }
