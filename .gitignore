@@ -1,0 +1,8 @@
+# No binaries in GitHub: text only (the Owner, 28 December 2026).
+__pycache__/
+*.tgz
+*.zip
+*.pdf
+*.png
+*.jpg
+*.jpeg
