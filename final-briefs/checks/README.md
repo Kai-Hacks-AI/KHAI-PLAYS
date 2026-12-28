@@ -14,6 +14,6 @@ After an edit elsewhere in the file:
 node renew-reviewed.mjs meeting-author-brief-read.json <clone>\playmaking\opera\shared\lang-check\lang-check.mjs <clone> <clone>\meeting-author-brief-reviewed.json
 ```
 
-**The list of read paragraphs and `meeting-author-brief-reviewed-1350.json` belong to the author's brief after [`playhouse-rename/7-meeting.patch`](../../playhouse-rename/7-meeting.patch)**, with the historical correction and Scene Shop's five changes (1350). The two older results above belong to the older text.
+**The list of read paragraphs and `meeting-author-brief-reviewed-1351.json` belong to the author's brief after [`playhouse-rename/7-meeting.patch`](../../playhouse-rename/7-meeting.patch)**, with the historical correction and Scene Shop's changes (1350, 1351). The two older results above belong to the older text.
 
 `playhouse-quotations.json` (1356) is the list for the three Persona briefs under `final-briefs/playhouses/`: the German and Danish quotations and the English around them. Run from `final-briefs/`: `node <lang-check.mjs> --gate-detection --root . --exemptions checks/playhouse-quotations.json` and all three briefs in one run, because an entry for a missing file counts as an error. Without it, the check with `--gate-detection` ends with an error on these three files.

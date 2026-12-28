@@ -52,7 +52,7 @@ index e58d648..ba7a427 100644
  
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
-index 41b22e9..f670199 100644
+index 41b22e9..1ee779d 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 @@ -21,13 +21,13 @@ play_front_matter:
@@ -154,7 +154,7 @@ index 41b22e9..f670199 100644
  The two works are *Sneedronningen*, published in Danish in 1844, and *Svinedrengen*. One searchable version of the diary spells the first title with one e and another with two. How he wrote it himself is unknown, so don't claim a spelling of his. It is also unknown which book or edition he used, in which language he read and whether anyone translated. You get no text of either tale.
  
 -No German title of the two is known to have been in print by that evening. *Die Schneekönigin* is attested in a collection by Heinrich Zeise of 1846, and Andersen himself wrote *Der Schweinehirt* in a German letter of 14 January 1846 about a different reading. Use the Danish titles, or speak of the tale of the Snow Queen and the tale of the swineherd in plain German words.
-+Both tales had already appeared in print under German titles by the time of that evening. The story of the swineherd is called *Der kleine Schweinehirt* in the book that Dr. Le Petit translated for a publisher in Hamburg in 1845. The other story is called *Die Schneekönigin* in a collection translated by Heinrich Zeise. The title page of that collection says 1846, but Andersen already had bound copies in his hands in November 1845; when it reached the shops is not established. In January 1846 he used a third form, *Der Schweinehirt*, when he wrote a letter about a different reading.
++German titles for the two tales are attested in editions that existed before that evening. The story of the swineherd is called *Der kleine Schweinehirt* in the book that Dr. Le Petit translated for a publisher in Hamburg in 1845. The other story is called *Die Schneekönigin* in a collection translated by Heinrich Zeise. The title page of that collection says 1846, but Andersen already had bound copies in his hands in November 1845. He expected it to reach the shops towards Christmas; the actual date is not established. In January 1846 he used a third form, *Der Schweinehirt*, when he wrote a letter about a different reading.
 +
 +None of this tells you which title, book or language belonged to the reading at Savigny's, or how anyone took it. Whether and how the Play names the two tales is yours to choose: by a Danish title, by a German one or in words of your own. The general rule on titles above doesn't bind you here.
  
@@ -215,7 +215,7 @@ index 77d72f6..cbe92af 100644
  The Owner's order puts one Grimm Play and one Andersen Play before this one. The Owner reads both, and one Performance of each is staged for people who only watch (#489). This Play waits for that step and not for how it turns out. The Play doesn't use them, nor the two Patterns they are told with.
  
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
-index dc55846..5adae3e 100644
+index dc55846..284f1b6 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 @@ -5,14 +5,14 @@ unit: plays/meeting-1845
@@ -238,7 +238,7 @@ index dc55846..5adae3e 100644
    - plays/grimm-play/
    - plays/andersen-play/
    - any other file of this folder
-@@ -137,6 +137,22 @@ sourcebook_front_matter:
+@@ -137,6 +137,26 @@ sourcebook_front_matter:
        id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3898"
        language: da
        edition: "Deres broderligt hengivne. Et udvalg af breve fra H.C. Andersen, Niels Birger Wamberg (Hrsg.), 1975, Brief 159, SDU 3898; Tageszeit offen"
@@ -258,10 +258,14 @@ index dc55846..5adae3e 100644
 +      id: "url:https://museumodense.dk/udgivelser/boeger-af-h-c-andersen-i-hans-egen-bogsamling/"
 +      language: da
 +      edition: "undated Museum Odense, Museumsbeitrag, Bestimmung der im Brief vom 26.11.1845 genannten Exemplare"
++    - section: hans-christian-andersen-und-heinrich-zeise
++      id: "url:https://museumodense.dk/udgivelser/hans-christian-andersen-und-heinrich-zeise/"
++      language: de
++      edition: "undated Museum Odense, Museumsbeitrag, Anmerkung 5 mit dem Inhalt des zweiten Bandes, Hamburg: Robert Kittler, 1846"
      - section: brief-von-henrik-hertz-541845
        id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16947"
        language: da
-@@ -241,6 +257,11 @@ sourcebook_front_matter:
+@@ -241,6 +261,11 @@ sourcebook_front_matter:
        year: 1841
        authors:
          - name: C. C. Mønster
@@ -273,7 +277,7 @@ index dc55846..5adae3e 100644
      - id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3898"
        title: "Deres broderligt hengivne. Et udvalg af breve fra H.C. Andersen"
        year: 1975
-@@ -259,6 +280,7 @@ provenance:
+@@ -259,6 +284,7 @@ provenance:
      - "242: 8097808768 (338)"
      - "242: 8097859629 (340)"
      - "242: 8095835753 (Collin commentary)"
@@ -281,7 +285,7 @@ index dc55846..5adae3e 100644
  reader_findings: playmaking/opera/evaluation/reader-suitability/findings.md
  ---
  
-@@ -268,23 +290,23 @@ This text is for the operator and the graders. No author and no reader sees it.
+@@ -268,23 +294,23 @@ This text is for the operator and the graders. No author and no reader sees it.
  
  ## Running the writing
  
@@ -311,13 +315,13 @@ index dc55846..5adae3e 100644
  
  ## What comes after the Play
  
-@@ -419,6 +441,22 @@ Belegt ist geschriebene Sprache. Scene Shop hat vier Druckseiten im Bild geprüf
+@@ -419,6 +445,26 @@ Belegt ist geschriebene Sprache. Scene Shop hat vier Druckseiten im Bild geprüf
  
  Der Brief an Edvard Collin vom 27. Dezember erwähnt den Rat des jüngeren Savigny, von Italien nach Spanien zu reisen. Die Abfassungszeit ist nicht bekannt; der Brief ist kein Bericht über den Abend und belegt keinen ausgehändigten Empfehlungsbrief.
  
 +### Neue Mährchen, aus dem Dänischen von Dr. Le Petit
 +
-+Belegt ist ein deutscher Titel. Das Inhaltsverzeichnis der Hamburger Ausgabe von 1845 nennt auf Seite 159 *Der kleine Schweinehirt*. Der Eintrag dient nur der Bestimmung des Titels und der Ausgabe. Dass Andersen am Abend daraus las, behauptet er nicht.
++Für das Inhaltsverzeichnis der Hamburger Ausgabe von 1845 ist uns der Titel *Der kleine Schweinehirt* mit der Seitenangabe 159 genannt worden. Am Digitalisat ist das noch nicht nachgeprüft. Der Katalog der Universitätsbibliothek Frankfurt belegt die Ausgabe. Dass Andersen am Abend daraus las, behauptet der Eintrag nicht.
 +
 +### Widmung an August Bournonville, 12.1.1845
 +
@@ -325,25 +329,29 @@ index dc55846..5adae3e 100644
 +
 +### Brief an Edvard Collin, 26.11.1845
 +
-+Andersen schreibt aus Hamburg von drei schön gebundenen Exemplaren, die er erhalten hat, und von einem Besuch bei der Familie Zeise, deren Sohn die Märchen übersetzt hat. Belegt ist, dass es im November 1845 gebundene Exemplare gab. Wann das Buch in den Handel kam, steht nicht fest.
++Andersen schreibt aus Hamburg von drei schön gebundenen Exemplaren, die er erhalten hat. Er erwähnt eine Einladung bei der Familie Zeise, deren Sohn die Märchen übersetzt hat. Belegt sind gebundene Exemplare im November 1845; Andersen erwartete den Vertrieb gegen Weihnachten. Der tatsächliche Verkaufsbeginn ist nicht gesichert.
 +
 +### Bøger af H.C. Andersen i hans egen bogsamling
 +
-+Der Beitrag bestimmt die im Brief vom 26. November genannten Exemplare als die Sammlung *Neue Mährchen II*, die Heinrich Zeise übersetzt hat und deren Titelblatt das Jahr 1846 nennt. Das Druckjahr ist also nicht der Zeitpunkt, von dem an es Exemplare gab.
++Der Beitrag bestimmt die im Brief vom 26. November genannten Exemplare als die Sammlung *Neue Mährchen II*, die Heinrich Zeise übersetzt hat und deren Titelblatt das Jahr 1846 nennt. Das auf dem Titelblatt genannte Jahr ist also kein Beleg dafür, wann die ersten Exemplare vorlagen.
++
++### Hans Christian Andersen und Heinrich Zeise
++
++Die bibliographische Anmerkung 5 nennt *Die Schneekönigin* ausdrücklich unter den Märchen des zweiten Bandes. Sie belegt den Titel der Ausgabe, nicht die Worte bei Savigny.
 +
  ### Brief von Henrik Hertz 5.4.1845
  
  Hertz vergleicht im Brief vom 5. April Andersens Märchen mit Grimm; der Almanach verzeichnet an diesem Tag einen Brief von Hertz. Eine Lektüre einer bestimmten Grimm-Ausgabe durch Andersen folgt daraus nicht.
-@@ -461,7 +499,7 @@ Andersen berichtet in seinem Tagebuch vom Abend bei Savigny am 27. Dezember 1845
+@@ -461,7 +507,7 @@ Andersen berichtet in seinem Tagebuch vom Abend bei Savigny am 27. Dezember 1845
  
  Erschlossen ist, dass Friedrich Carl von Savigny der Gastgeber war und dass es sich um eine Zusammenkunft im privaten Umfeld eines Gelehrten handelte. Die datierten Beziehungen und Ämter legen das nahe.
  
 -Offen bleiben die genaue Uhrzeit, die Dauer, die Liste der Gäste, das Verwandtschaftsverhältnis und der Vorname des jüngeren Mannes, die genaue Berliner Anschrift im Jahr 1845, der Zugang, der Raum, die Einrichtung, die Kleidung, die Speisen, die Gegenstände und die tatsächlichen Reaktionen. Der Pariser Platz 3 ist nur für frühere Jahre belegt. Eine Beschuldigung, eine vorgegebene Entschuldigung, ein königlicher Gast, eine Mahlzeit oder eine private Unterredung wird nicht behauptet. Nicht gesichert ist, welche Ausgabe oder welches Buch benutzt wurde, in welcher Sprache gelesen und gesprochen wurde, ob übersetzt wurde, was wörtlich gesagt wurde und wie Andersen die Titel mit eigener Hand schrieb. Für *Sneedronningen* und *Svinedrengen* ist bisher kein deutscher Titel nachgewiesen, der bis zum 27. Dezember 1845 gedruckt war. Gesichert sind die dänischen Titel. Auf Deutsch kann man vom Märchen von der Schneekönigin und vom Märchen vom Schweinehirten sprechen, ohne einen Titel zu behaupten.
-+Offen bleiben die genaue Uhrzeit, die Dauer, die Liste der Gäste, das Verwandtschaftsverhältnis und der Vorname des jüngeren Mannes, die genaue Berliner Anschrift im Jahr 1845, der Zugang, der Raum, die Einrichtung, die Kleidung, die Speisen, die Gegenstände und die tatsächlichen Reaktionen. Der Pariser Platz 3 ist nur für frühere Jahre belegt. Eine Beschuldigung, eine vorgegebene Entschuldigung, ein königlicher Gast, eine Mahlzeit oder eine private Unterredung wird nicht behauptet. Nicht gesichert ist, welche Ausgabe oder welches Buch benutzt wurde, in welcher Sprache gelesen und gesprochen wurde, ob übersetzt wurde, was wörtlich gesagt wurde und wie Andersen die Titel mit eigener Hand schrieb. Für beide Märchen sind deutsche Titel schon vor dem 27. Dezember 1845 belegt. *Der kleine Schweinehirt* steht in der Sammlung von Le Petit, Hamburg 1845. *Die Schneekönigin* steht in der Sammlung von Heinrich Zeise, deren Titelblatt das Jahr 1846 nennt und von der Andersen schon im November 1845 gebundene Exemplare hatte; wann sie in den Handel kam, ist nicht gesichert. Daraus folgt nicht, welcher Titel am Abend genannt, aus welchem Buch und in welcher Sprache gelesen wurde oder wie jemand darauf reagierte.
++Offen bleiben die genaue Uhrzeit, die Dauer, die Liste der Gäste, das Verwandtschaftsverhältnis und der Vorname des jüngeren Mannes, die genaue Berliner Anschrift im Jahr 1845, der Zugang, der Raum, die Einrichtung, die Kleidung, die Speisen, die Gegenstände und die tatsächlichen Reaktionen. Der Pariser Platz 3 ist nur für frühere Jahre belegt. Eine Beschuldigung, eine vorgegebene Entschuldigung, ein königlicher Gast, eine Mahlzeit oder eine private Unterredung wird nicht behauptet. Nicht gesichert ist, welche Ausgabe oder welches Buch benutzt wurde, in welcher Sprache gelesen und gesprochen wurde, ob übersetzt wurde, was wörtlich gesagt wurde und wie Andersen die Titel mit eigener Hand schrieb. Für beide Märchen sind deutsche Titel schon vor dem 27. Dezember 1845 belegt. *Der kleine Schweinehirt* steht in der Sammlung von Le Petit, Hamburg 1845. *Die Schneekönigin* steht in der Sammlung von Heinrich Zeise, deren Titelblatt das Jahr 1846 nennt und von der Andersen schon im November 1845 gebundene Exemplare hatte; Andersen rechnete damit, dass sie gegen Weihnachten in den Buchhandel käme; der tatsächliche Zeitpunkt ist nicht gesichert. Daraus folgt nicht, welcher Titel am Abend genannt, aus welchem Buch und in welcher Sprache gelesen wurde oder wie jemand darauf reagierte.
  
  ### Berlin, die Wohnung der Grimms, Juli 1844 und 24. Dezember 1845
  
-@@ -495,7 +533,7 @@ Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die
+@@ -495,7 +541,7 @@ Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die
  
  Die Ausgaben von 1835 und 1843, die Bemerkung von 1844 ohne Vornamen und spätere Aussagen ergeben keine sichere Kette der Überlieferung, keine erwiesene direkte Übernahme und keine gesicherten privaten Motive von Jacob, Wilhelm oder Andersen. Von keiner der genannten Ausgaben ist belegt, dass sie am Abend benutzt wurde. Andersen nennt im Tagebuch die Titel der beiden vorgelesenen Werke. Sie geben keinen Text wieder und schreiben keine Folge der Lesungen vor. Eine historische Quelle darf nicht mit erfundenem Dialog verwechselt werden.
  
@@ -352,7 +360,7 @@ index dc55846..5adae3e 100644
  
  ### Offene Quellen
  
-@@ -506,4 +544,4 @@ Der Wissensstand der ausgeliehenen Personas endet am 26. Dezember 1845. Berichte
+@@ -506,4 +552,4 @@ Der Wissensstand der ausgeliehenen Personas endet am 26. Dezember 1845. Berichte
  
  ## Operator-only knowledge boundary and provenance (511)
  

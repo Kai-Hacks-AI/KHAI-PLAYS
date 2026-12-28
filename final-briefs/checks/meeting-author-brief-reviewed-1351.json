@@ -1,0 +1,47 @@
+[
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 21388,
+      "end": 21544
+    },
+    "text_hash": "e469e101370d7fb6ef7ed5637fdac1753df243ba2fbbcdd8548bc43da3ad67e2",
+    "reason": "Reviewed. English. It names a street, two hotels and families."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 24901,
+      "end": 25035
+    },
+    "text_hash": "9e2a4ca9a9f7d15b883886ac7f7cc7b0b5335359b75ac383f9c888a0224e8d06",
+    "reason": "Reviewed. English. It is about languages and names people."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 26001,
+      "end": 26115
+    },
+    "text_hash": "53fa36112ea036fa541936d75a6f7cafbb7ec9e1eaac893f4d4b29ce108bf274",
+    "reason": "Reviewed. English. It lists German word forms."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 26174,
+      "end": 26421
+    },
+    "text_hash": "9c770bc985ec499022ea78beaf9d18ce41a6478c24b020108ad425ea635c4999",
+    "reason": "Reviewed. English. It lists Danish word forms."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 26893,
+      "end": 27040
+    },
+    "text_hash": "75a61e490de4a4c3b9ca809a7c9f01211414a9f5e68402528bd4f8b5e6908912",
+    "reason": "Reviewed. English. It lists Prussian and Danish measures."
+  }
+]
