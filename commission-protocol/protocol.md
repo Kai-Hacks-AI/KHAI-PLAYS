@@ -50,7 +50,8 @@ The files of the art, the P-files, follow none of this.
 
 | | Item | State |
 |---|---|---|
-| 3 | Issues fade out: content in its context | open since 28 December; our design is [`content-in-context.md`](content-in-context.md) |
+| 3 | Issues fade out: content in its context | [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8151638360) for the draft on 28 December. Designs: [`content-in-context.md`](content-in-context.md) and [`postmaster/`](../postmaster/README.md). No migration yet |
+| 4 | The postcards and their states | open since 28 December |
 
 ## What this isn't
 

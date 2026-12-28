@@ -1,6 +1,6 @@
 # Content in its context: a design for the day issues fade (1339)
 
-*For [item 3 of #572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8147695013). Nothing here is implemented. Read at `repertoire` `0101d02f` on 28 December 2026.*
+*For [item 3 of #572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8147695013). Nothing here is implemented. The Intendant decided for it on 28 December ([8151638360](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8151638360)), with queues that live in the repository. Sections 3 to 5 are carried on by [`postmaster/`](../postmaster/README.md), and so is the place of commissions with a manifest. Read at `repertoire` `0101d02f` on 28 December 2026.*
 
 **The new address already exists. `delivery/commissions/<id>.json` names a unit, and the commission lies at `<unit>/commissions/<id>/commission.md`. So the registration can simply lose its issue number, and no new field is needed.**
 
