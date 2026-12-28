@@ -1,6 +1,6 @@
 # Preview: the authorization of the Grimm Play (1243)
 
-*Not an authorization, and nothing starts from it. It comes from a rehearsal with stand-in pictures. The hashes below hold only if none of the files changes before the day. The brief is counted with `princess-play-briefs/grimm-1278.patch`.*
+*Not an authorization, and nothing starts from it. It comes from a rehearsal with stand-in pictures, repeated on 28 December in the evening from the state after #582 and #586 (1541): every hash came out the same. The hashes below hold only if none of the files changes before the day. The brief is counted with `princess-play-briefs/grimm-1278.patch`.*
 
 ## The text of the pull request
 

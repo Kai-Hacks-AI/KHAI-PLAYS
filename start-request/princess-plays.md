@@ -1,76 +1,10 @@
-# For the Owner: may the two Princess Plays be written, one session each?
+# The two Princess Plays: the page for the operator
 
 *Don't show this page to an author. It names both Plays.*
 
-**May the Grimm Play be written in one model session, and after it the Andersen Play in another? One more session for each is only for a technical failure.**
+**What the Owner is asked stands on a page for each Play:** [the Grimm Play](grimm-play.md) and [the Andersen Play](andersen-play.md). Two questions, and two separate yeses.
 
-**Not yet: this page shows what the question will be.** Each Play waits for the Opening of its own lens. Then the authorization names every file with its hash, and we ask for each Play separately.
-
-**Language and Tongues no longer hold the Plays up.** That is your [decision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8132647908): a Play takes one of them in only where it adds meaningful dramatic tension.
-
-## What is written
-
-| | Grimm Play | Andersen Play |
-|---|---|---|
-| Language | German, from the first word | Danish, from the first word |
-| The author gets | the brief, three printed pages of *Die Erbsenprobe* (1843), four files of the Grimm lens, the Playwright Skill | the brief, three printed pages of *Prindsessen paa Ærten* (1835), four files of the Andersen lens, the Playwright Skill |
-| The author never gets | the other Play, a Sourcebook, a finding, any other file | the same |
-| Sessions | 1, and 1 in reserve | 1, and 1 in reserve |
-| Time | at most 180 minutes in all | the same |
-| Messages | the first one, and up to three times the unchanged output of the two format checks | the same |
-
-Claude Opus 5.6 at medium effort writes, on your subscription. **Together 2 sessions, and 2 in reserve.**
-
-## The stops
-
-1. **The author says that something is missing, or asks for a loan:** stop, and you are asked.
-2. **Wrong model, wrong tools, a file read outside the room, or the network used:** stop at once. That is what the reserve is for, and the failure is written down before anybody reads the text.
-3. **A weak text is never a reason to run again.** It comes to you as it is.
-
-## The acceptance
-
-It stands in the cast `acceptance.md` of each Play, as you approved it in #555 and #556: the brief asks for a choice that the tale doesn't pose, the forces that meet, the costs and what can bring the Play to a stop, and it asks for no list of endings. You judge the requirements on quoted lines. The reading question of #543 asks and doesn't gate. A reading by a second model isn't part of this and would need its own yes.
-
-**Version 4 is in both briefs (1188, 1210).** It answers the Critic, with the changes you authorized on 28 December.
-
-## What is still missing for the Grimm Play
-
-*As of 28 December 2026, 11:30 in Copenhagen. Only `prepare-authorization.mjs` says what is open on the day: three of its nine points are done, and six are open.*
-
-**You approve seven more times. The last one starts the writing.**
-
-| | Step | Who does it | Your yes | Closes |
-|---|---|---|---|---|
-| 1 | Playwright Skill: Sync, [#570](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/570) | Impresario | 1 | |
-| 2 | Playwright Skill: Opening | Impresario | 2 | **point 3:** the Skill has opened |
-| 3 | Grimm lens: Sync, after 2 | Impresario | 3 | |
-| 4 | Grimm lens: Opening | Impresario | 4 | **points 1 and 2:** the lens has opened, with the record of its test |
-| 5 | Grimm Play: small Casting of [Scene Shop's wording](../princess-play-briefs/grimm-1278.patch). Possible today | Impresario | 5 | |
-| 6 | Grimm Play: Sync | Impresario | 6 | **points 4 and 5:** the Play has the lens and the Skill as they opened |
-| 7 | Three page images. Somebody who reads Fraktur looks at each | Impresario, a person | | **point 9.** Possible today, it waits for nothing |
-| 8 | `prepare-authorization.mjs`, then `check` with the stamped draft on Windows, then the Casting | Impresario | 7 | **the authorization** |
-| 9 | `setup`, then one session of at most 180 minutes | Impresario | | |
-
-- **Done:** the registration, the brief with its forces and the right pages, the Skill's Casting and Closing, the lens's Closing, the record of its test, and your artistic decision to open it.
-- **Step 5 is optional.** Without it there is one approval less, and the brief stays as you approved it.
-- **Other merges into `repertoire`** (#566, #567, the Director Skill, the Andersen lens) make a Sync stale. Merge them before step 1 or after step 6. Otherwise a Sync comes again, and with it a yes. The shared Sourcebook wording (1236) changes a file that the author gets, so it belongs before step 6 or after the writing.
-- **One Opening at a time.** Steps 2 and 4 never stand open together.
-- **The whole way was rehearsed** in a throwaway clone, with stand-in pictures instead of the pages. All nine points turned green, and the authorization names 21 files. [Its text](grimm-play-authorization-preview.md) is there to read now.
-
-## And for the Andersen Play
-
-**Five more approvals, once the Skill has opened.** The lens is closed, and three of the nine points are done here too.
-
-| | Step | Your yes |
-|---|---|---|
-| 1 | Andersen lens: Sync | 1 |
-| 2 | Andersen lens: Opening | 2 |
-| 3 | Andersen Play: small Casting of [Scene Shop's wording](../princess-play-briefs/andersen-1278.patch), optional | 3 |
-| 4 | Andersen Play: Sync | 4 |
-| 5 | Three page images, looked at by somebody who reads the old Danish print. Possible today | |
-| 6 | The authorization | 5 |
-
-This way was rehearsed as well, with all nine points green and 21 files. [Its text](andersen-play-authorization-preview.md).
+**On 28 December, 17:55 in Copenhagen,** four of the nine points of `prepare-authorization.mjs` are done for each Play, and five are open: the lens with its findings, the Sync, and the page images. The Grimm Play can go first, because its lens opens first.
 
 ---
 
