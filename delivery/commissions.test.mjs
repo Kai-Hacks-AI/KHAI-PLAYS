@@ -530,6 +530,26 @@ test('Q12 a registry change travels alone through Rigging', t => {
   }
 });
 
+test('Doors travel through Rigging alone, or with their unit', t => {
+  const f = fixture(t, 'live');
+  const rig = { from: 'rigging/doors', to: 'main' };
+  for (const doors of [['plays/README.md'], ['playhouses/AGENTS.md'], ['plays/a/README.md', 'plays/b/README.md'],
+    ['plays/a/AGENTS.md', 'plays/README.md', 'AGENTS.md']]) {
+    f.cast(doors.join(', '), 'Rigging', Object.fromEntries(doors.map(path => [path, 'door'])), rig);
+  }
+  f.cast('a door with its unit', 'Casting', { 'plays/a/README.md': 'door', [a]: 'edited' });
+  assert.match(f.cast('the door of another unit', false, { 'plays/b/README.md': 'door', [a]: 'edited' }).stderr, /outside the registered unit/);
+  assert.match(f.cast('a door and a text through Rigging', false, { 'plays/a/README.md': 'door', [a]: 'edited' }, rig).stderr,
+    /requires a same-repository registered Rehearsal/);
+  assert.match(f.cast('a door before anything stands', false, { 'plays/new/README.md': 'door' }, rig).stderr, /opens on an empty unit/);
+  assert.match(f.cast('a door before the first text', false,
+    { 'plays/new/README.md': 'door', 'plays/new/AGENTS.md': 'door' }, rig).stderr, /opens on an empty unit/);
+  for (const path of ['plays/a/personas/README.md', 'plays/a/readme.md', 'company/README.md', 'playmaking/README.md',
+    'playmaking/opera/skills/example/README.md', 'unknown/README.md']) {
+    f.cast(`no door: ${path}`, false, { [path]: 'door' }, rig);
+  }
+});
+
 for (const name of ['skills/voice', 'shared/sourcebook', 'company', 'evaluation/new-study']) {
   test(`Live registry registers and casts OPERA ${name}`, t => {
     const f = fixture(t, 'live');
