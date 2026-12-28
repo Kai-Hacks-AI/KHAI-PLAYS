@@ -28,7 +28,7 @@ Three Positions can be asked: Intendant and Critic as accepted at `69350bb`, Imp
 
 **What one reading costs.** It draws on the same limits as the Owner's own work with Claude. No money is billed as long as extra usage is off. Nobody has measured a reading yet. My estimate for a usual pull request is 50,000 to 150,000 tokens of material, which would be about half a dollar to two dollars at list prices. The file stops at 600 kB of material, 40 turns and 20 minutes. GitHub's own minutes are free for a public repository.
 
-**Step 2 matters most.** A secret of the repository can be read by a workflow on any branch, and every seat can push a branch. In an environment that allows only `repertoire`, the token opens only for a file that the Owner has approved. That holds against everyone who can't change the repository's settings.
+**Step 2 matters most.** A secret of the repository can be read by a workflow on any branch, and every seat can push a branch. In an environment that allows only `repertoire`, the token opens only for a file that the Owner has approved. It doesn't bind an account with admin rights, which can change the environment itself. So before this is switched on, the account that the seats share should have write rights and no more.
 
 ## The guards
 
