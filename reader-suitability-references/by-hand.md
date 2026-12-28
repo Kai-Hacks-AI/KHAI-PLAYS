@@ -2,28 +2,29 @@
 
 Item 1600. The deletion (step 4 in [the plan](README.md)) stays held until the Owner agrees to this page and the result is there.
 
-**We propose: run the repaired script again, and save by hand the pages it still can't open. The script then looks for the passages in them.** Nobody reads a passage or a key, and no session sees one.
+**After the second run, 82 of 138 passages are there whole, and five more to 99 %. The other 51 stand on 17 pages: 16 have to be saved by hand, and one needs a second look.** Nobody reads a passage or a key, and no session sees one.
 
-## Why 91 passages were not matched on the first run
+## Where it stands
 
-[Tech Table's run](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/585#issuecomment-8161186053) found 47 of 138. The sources aren't shown to be wrong. For most of the others the first script couldn't have found anything.
+[Tech Table's second run](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/585#issuecomment-8162151213), with the repaired script:
 
-| Passages | Where | Likely cause | What happens now |
-|---:|---|---|---|
-| **34** Danish | 8 PDF files, on `retsinformation.dk` and `regjeringen.no` | **our script:** it read a PDF as if it were a web page | repaired. It takes the words out with `pdftotext` |
-| **8** Danish | 3 pages of `retsinformation.dk` | the page is built in the browser | save it by hand |
-| **1** Danish | `riksdagen.se`. The other passage from this page was found | an uncommon sign, or the law has a new version | run again, then look at the percentage |
-| **2** Danish | one page of `regjeringen.no` | the site didn't answer the script | three attempts, then save it by hand |
-| **40** German | 12 pages of `gesetze-im-internet.de` | the site didn't answer. **Our script** also ignored the older encoding that a page may name | three attempts and the encoding, then save it by hand |
-| **6** English | 4 pages. Others from three of them were found | probably **our script:** a sign such as `&sect;` left its name behind as letters | repaired. Then look at the percentage |
+| Passages | Result | What it means |
+|---:|---|---|
+| **82** | the whole passage stands on its page | **A,** accounted for. It was 47 on the first run |
+| **5** | 99 % of it does: da-04 item-059, da-06 item-013, da-07 item-036, da-11 item-046 and item-055 | **B,** if the Owner agrees to the rule below and the reason is written down in one word |
+| **1** | 76 %: en-13 item-034 | open. The source is one numbered part of a longer publication, so the passage may run into the next part |
+| **8** | 0 %: da-09 (six), da-12 (one), da-13 (one) | open. These three pages of `retsinformation.dk` are built in the browser, so the script saw an empty frame. **0 % here says nothing about the source** |
+| **42** | the page didn't open: 40 passages on 12 pages of `gesetze-im-internet.de`, two on da-08 | open. The first site didn't answer in time, the second refused the script (403) |
 
-These are causes that we read off the addresses and the script. The next run shows whether they are right. We can't open these sites from here.
+English is done except for one passage, Danish except for ten and the five short reasons. German is almost wholly open, 40 of 46, and hangs on one site.
 
-## The steps
+## The steps that are left
 
-1. **Tech Table runs `originals.mjs compare` again.** It reports counts, numbers and addresses, and for a passage that isn't there as a whole the share that is, in percent.
-2. **Somebody saves the pages that are still closed.** The script gives each page a name such as `da-09`. Open the address in a browser, save the page under that name in a local folder, and run `originals.mjs compare <folder>`. This can be Tech Table, or the operator. The folder is never committed.
-3. **What is then still open** goes into a list of numbers with one of the reasons below.
+1. **Save 16 pages.** They are de-01, de-02, de-03, de-05, de-06, de-07, de-08, de-11, de-12, de-13, de-14 and de-16, then da-08, da-09, da-12 and da-13. Open each address from the [run](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/585#issuecomment-8162151213) in a normal browser and save the page under its name, such as `da-09`, in one local folder. For the three pages of `retsinformation.dk`, save the PDF that the page offers if there is one, because the script reads those well. The folder is never committed. This takes a connection that reaches the sites, so it is Tech Table's if a browser gets through there, and otherwise the operator's.
+2. **Run `originals.mjs compare <folder>`.** It looks for the 50 passages in the saved pages and prints counts, numbers and percentages.
+3. **For en-13, save the part before and the part after** and join them with it in one file, `en-13`. If the passage is whole then, it is B with the reason *page break*, and the record names both parts.
+4. **Write one word for each of the five at 99 %.** Compare the share again after the signs of the PDF, such as a page number or a hyphen, are looked at by script. The passage itself isn't printed.
+5. **Write down the gaps** in the table below. It is part of the pull request that deletes the files, as the Owner [asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161348101).
 
 ## What counts as accounted for
 
@@ -35,6 +36,20 @@ These are causes that we read off the addresses and the script. The next run sho
 | **D** | less than 90 %, and the page seems never to have had it | **no.** The source record is wrong. It is corrected in the twins first |
 
 **The deletion may go ahead when no passage is in D and every one in C is listed by its number.** We propose that C doesn't stop it. The exact text stays in the Git history under its hash and `originals.mjs get` brings it back, so nothing is lost by the deletion. The page only shows where the text came from.
+
+## The record of the gaps
+
+It names every passage that isn't A, by its number. Today it would read:
+
+| Page | Passages | State |
+|---|---|---|
+| da-04, da-06, da-07, da-11 | 059; 013; 036; 046, 055 | B, reason to be written |
+| en-13 | 034 | open, 76 % |
+| da-09, da-12, da-13 | 022, 027, 042, 051, 052, 053; 047; 048 | open, page built in the browser |
+| da-08 | 015, 017 | open, 403 |
+| 12 German pages | 40 passages, listed in the run | open, no answer |
+
+**If a page still can't be opened by hand,** its passages go in as *page not confirmed*, with the date of each try. That is a gap that stays, and the Owner sees its number before saying yes to the deletion.
 
 ## Words for a yes
 
