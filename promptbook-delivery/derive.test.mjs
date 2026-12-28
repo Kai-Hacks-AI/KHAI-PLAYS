@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { derive, fixed } from './derive.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const copy = (name, ...changes) => {
+  const scene = join(mkdtempSync(join(tmpdir(), 'derive-')), name);
+  cpSync(join(here, 'scenes', name), scene, { recursive: true });
+  for (const [file, from, to] of changes) {
+    const text = readFileSync(join(scene, file), 'utf8');
+    assert.ok(text.includes(from), `${file} holds "${from}"`);
+    writeFileSync(join(scene, file), text.replace(from, () => to));
+  }
+  return scene;
+};
+const sentences = text => (text.match(/[^.;]+[.;]/g) ?? []).map(part => part.trim());
+
+test('the German scene gives the accepted proposal back: the same opening, and every sentence of each private card', () => {
+  const files = derive(join(here, 'scenes', 'de'));
+  const old = name => readFileSync(join(here, '..', 'tongues-evaluation-2', 'proposal-1109', 'scenes', 'de', name), 'utf8');
+  assert.equal(files['opening.txt'], old('opening.txt'));
+  for (const seat of ['a', 'b']) for (const part of sentences(old(`card-${seat}.md`))) assert.ok(files[`performer-${seat}/promptbook.md`].includes(part), part);
+});
+test('nobody gets what only the other one knows', () => {
+  const files = derive(join(here, 'scenes', 'de'));
+  assert.ok(files['performer-b/promptbook.md'].includes('ein Blatt gelöst'));
+  assert.ok(!Object.entries(files).some(([file, text]) => file.startsWith('performer-a/') && /Blatt/.test(text)));
+  const english = derive(join(here, 'scenes', 'E-EN'));
+  assert.ok(english['performer-b/piece/handover-screen.md'].includes('tray C'));
+  assert.ok(!Object.entries(english).some(([file, text]) => file.startsWith('performer-a/') && /tray C|loading-door/.test(text)));
+  assert.ok(!/alarm/.test(english['performer-a/promptbook.md'] + english['performer-b/promptbook.md']));
+});
+test('a private fact in the other Persona stops it', () => {
+  const scene = copy('de', ['persona/kim.md', 'Kim setzt den Finger', 'Robin hat bemerkt, dass sich ein Blatt gelöst hat. Kim setzt den Finger']);
+  assert.throws(() => derive(scene), /Kim would get what only Robin knows/);
+  const screen = copy('E-EN', ['persona/morgan.md', 'Squares a pile', 'Morgan knows that ticket 38 goes in tray C, not tray B. Squares a pile']);
+  assert.throws(() => derive(screen), /Morgan would get what only Ellis knows/);
+});
+test('an unknown name, a missing chapter and an unmarked force stop it', () => {
+  assert.throws(() => derive(copy('de', ['promptbook.md', '### Only Kim', '### Only Tom'])), /names nobody of the company/);
+  assert.throws(() => derive(copy('de', ['promptbook.md', '## Knowledge', '## Secrets'])), /needs the chapters/);
+  assert.throws(() => derive(copy('de', ['plot/der-freie-platz.md', '## Tension\n\n### Only Robin\n', '## Tension\n'])), /Tension needs/);
+});
+test('fixed words need a reason, and a reason needs its words', () => {
+  assert.equal(fixed(join(here, 'scenes', 'de')).length, 0);
+  assert.throws(() => fixed(copy('E-EN', ['plot/closing-the-register.md', 'You can see the piles.', 'You can see the piles. Say: "Are you done?"'])), /without a reason/);
+  assert.throws(() => fixed(copy('E-EN', ['piece/handover-screen.md', '**Ticket 38 goes in tray C, not tray B.**', 'It names a tray.'])), /stand nowhere/);
+});
