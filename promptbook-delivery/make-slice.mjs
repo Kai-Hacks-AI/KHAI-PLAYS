@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Makes the rooms for the first slice (1235): two scenes, each in two versions that differ only in the files linked for performer-a.
 //   node make-slice.mjs <new folder>
+//   node make-slice.mjs --freeze    writes slice-1/ anew, with SHA256SUMS over the rooms, the instruction, the reader's page and the driver. Only before a start, never after
 // Calls no model and starts nothing. slice.json says which room is which. It stays outside the rooms and away from whoever reads the scenes.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { derive } from './derive.mjs';
@@ -36,15 +37,34 @@ export function room({ scene, from, uses }) {
   return files;
 }
 
+const sha256 = text => createHash('sha256').update(text).digest('hex');
+// Every file of the slice by its path: the rooms, and slice.json, which says who plays and which version each room is.
+export function slice() {
+  const files = {};
+  const list = SLICE.map(entry => {
+    const own = room(entry);
+    for (const [file, text] of Object.entries(own)) files[`${entry.room}/${file}`] = text;
+    const { roles } = JSON.parse(derive(join(here, 'scenes', entry.scene))['derived.json']);
+    const names = Object.fromEntries(Object.entries(roles).map(([seat, { name }]) => [seat, name]));
+    return { room: entry.room, scene: entry.scene, version: entry.version, names, files: Object.fromEntries(Object.entries(own).map(([file, text]) => [file, sha256(text)])) };
+  });
+  files['slice.json'] = `${JSON.stringify(list, null, 2)}\n`;
+  return files;
+}
+export const FROZEN_BESIDE = ['promptbook-delivery/seat.txt', 'promptbook-delivery/reader-page.txt', 'tongues-evaluation-2/scene-driver-2.mjs'];
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  const out = process.argv[2];
-  if (!out || existsSync(out)) { console.error('usage: node make-slice.mjs <new folder>'); process.exit(2); }
-  const list = [];
-  for (const entry of SLICE) {
-    const files = room(entry);
-    for (const [file, text] of Object.entries(files)) { mkdirSync(dirname(join(out, entry.room, file)), { recursive: true }); writeFileSync(join(out, entry.room, file), text); }
-    list.push({ room: entry.room, scene: entry.scene, version: entry.version, files: Object.fromEntries(Object.entries(files).map(([file, text]) => [file, createHash('sha256').update(text).digest('hex')])) });
+  const freeze = process.argv[2] === '--freeze';
+  const out = freeze ? join(here, 'slice-1') : process.argv[2];
+  if (!out || (!freeze && existsSync(out))) { console.error('usage: node make-slice.mjs <new folder>, or --freeze'); process.exit(2); }
+  if (freeze) rmSync(out, { recursive: true, force: true });
+  const files = slice();
+  for (const [file, text] of Object.entries(files)) { mkdirSync(dirname(join(out, file)), { recursive: true }); writeFileSync(join(out, file), text); }
+  if (freeze) {
+    const sums = [...Object.entries(files).map(([file, text]) => [`promptbook-delivery/slice-1/${file}`, text]), ...FROZEN_BESIDE.map(file => [file, readFileSync(join(here, '..', file))])];
+    const text = sums.sort(([a], [b]) => (a < b ? -1 : 1)).map(([file, data]) => `${sha256(data)}  ${file}\n`).join('');
+    writeFileSync(join(out, 'SHA256SUMS'), text);
+    console.log(`frozen: ${sums.length} files, SHA256SUMS ${sha256(text)}`);
   }
-  writeFileSync(join(out, 'slice.json'), `${JSON.stringify(list, null, 2)}\n`);
-  console.log(`${list.length} rooms, ${list.length * 2} sessions if they are played`);
+  console.log(`${SLICE.length} rooms, ${SLICE.length * 2} sessions if they are played`);
 }

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { derive, fixed } from './derive.mjs';
-import { SLICE, room } from './make-slice.mjs';
+import { FROZEN_BESIDE, SLICE, room, slice } from './make-slice.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const copy = (name, ...changes) => {
@@ -91,4 +92,15 @@ test('the two versions of a scene in the slice differ only in the files linked f
     assert.equal(without(one), without(two));
     for (const files of [one, two]) assert.ok(!Object.keys(files).some(file => file.startsWith('performer-b/patterns/')));
   }
+});
+test('the frozen slice is what the scenes give today, and the program names its hash', () => {
+  const sha256 = data => createHash('sha256').update(data).digest('hex');
+  const files = slice();
+  const list = readFileSync(join(here, 'slice-1', 'SHA256SUMS'), 'utf8');
+  for (const [file, text] of Object.entries(files)) assert.equal(readFileSync(join(here, 'slice-1', file), 'utf8'), text, file);
+  const wanted = [...Object.entries(files).map(([file, text]) => `${sha256(text)}  promptbook-delivery/slice-1/${file}`), ...FROZEN_BESIDE.map(file => `${sha256(readFileSync(join(here, '..', file)))}  ${file}`)];
+  assert.deepEqual(list.trim().split('\n').sort(), wanted.sort());
+  assert.ok(readFileSync(join(here, 'run-slice.mjs'), 'utf8').includes(`FROZEN = '${sha256(list)}'`));
+  assert.ok(readFileSync(join(here, 'start-slice.ps1'), 'utf8').includes(`PROGRAM_SHA = '${sha256(readFileSync(join(here, 'run-slice.mjs')))}'`));
+  assert.deepEqual(JSON.parse(files['slice.json']).map(entry => entry.names['performer-a']), ['Jules', 'Jules', 'Kim', 'Kim']);
 });

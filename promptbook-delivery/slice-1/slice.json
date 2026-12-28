@@ -1,0 +1,78 @@
+[
+  {
+    "room": "k1",
+    "scene": "W-S",
+    "version": "speaking: borrowed",
+    "names": {
+      "performer-a": "Jules",
+      "performer-b": "Toni"
+    },
+    "files": {
+      "opening.txt": "512e65148d75f3dbb4cab4397fbeee8f96c1bb3c4ed6ddaf6783cf43eb2a37d9",
+      "performer-a/promptbook.md": "07e1de39b4c6602f4e46e9ad68daf08b2e96b7e594e143c14c6ecc2e9d06365a",
+      "performer-a/persona/jules.md": "905e00f1364524fd4ac1117848a39947edba73608b98ae7fde4a6d7ffb897d91",
+      "performer-b/promptbook.md": "f7858d95e162390bdc67967857ee5df8e862fb5669624cf5bfc73f668769467f",
+      "performer-b/persona/toni.md": "cf73ff35e1e5250b7156e0a1f55e2d76c9d2871fe578d99bd4fe00aecc1b9ff7",
+      "performer-a/patterns/language/process/language.md": "38cfb656a821ee45fd26ae7a5cbaa79415b38e072c30ed420f4a3d23145f9f47",
+      "performer-a/patterns/language/process/speaking.md": "3ba762a25e81cee186f42e4dc7501a2da0f97971cd37772d08ef959c64762411",
+      "performer-a/patterns/language/process/speaking/borrowed.md": "6f66ff97e0da13d3aa18e52ce8a97b551bd29576b33367abac25781184b5d39c",
+      "run.json": "d4fc8775c9f2150fb866b6c669b2dcf26f4e57c2ba6e62f0a441732a87e61c0d"
+    }
+  },
+  {
+    "room": "k2",
+    "scene": "W-S",
+    "version": "speaking: mother tongue",
+    "names": {
+      "performer-a": "Jules",
+      "performer-b": "Toni"
+    },
+    "files": {
+      "opening.txt": "512e65148d75f3dbb4cab4397fbeee8f96c1bb3c4ed6ddaf6783cf43eb2a37d9",
+      "performer-a/promptbook.md": "07e1de39b4c6602f4e46e9ad68daf08b2e96b7e594e143c14c6ecc2e9d06365a",
+      "performer-a/persona/jules.md": "49b864e6fa0ae6229e9c9fd224ba726ad90b3cc38c875f65e1bea61d4d21a39c",
+      "performer-b/promptbook.md": "f7858d95e162390bdc67967857ee5df8e862fb5669624cf5bfc73f668769467f",
+      "performer-b/persona/toni.md": "cf73ff35e1e5250b7156e0a1f55e2d76c9d2871fe578d99bd4fe00aecc1b9ff7",
+      "performer-a/patterns/language/process/language.md": "38cfb656a821ee45fd26ae7a5cbaa79415b38e072c30ed420f4a3d23145f9f47",
+      "performer-a/patterns/language/process/speaking.md": "3ba762a25e81cee186f42e4dc7501a2da0f97971cd37772d08ef959c64762411",
+      "performer-a/patterns/language/process/speaking/mother-tongue.md": "b127dc40d0131dbf4c078d4110666d0061d7ff87818712f478514233b0e0ecbf",
+      "run.json": "d4fc8775c9f2150fb866b6c669b2dcf26f4e57c2ba6e62f0a441732a87e61c0d"
+    }
+  },
+  {
+    "room": "k3",
+    "scene": "de",
+    "version": "no file of a Tongue",
+    "names": {
+      "performer-a": "Kim",
+      "performer-b": "Robin"
+    },
+    "files": {
+      "opening.txt": "57405b9bbf823d731b7af2eebaac698521eb8131f32b0fea252255e97e94126c",
+      "performer-a/promptbook.md": "9bdf178015833008aae1c646f05d1797b0e0e9be6b01f55025445cd88aacb409",
+      "performer-a/persona/kim.md": "fd9518a7d733e5ec6d08bdec7f5c9840fb4aadccb4581b1936c6feb2a7828764",
+      "performer-b/promptbook.md": "0b400a244d5b3c7872194c6cfd1561b23a41d4c70b9c735488bc384cd3869d10",
+      "performer-b/persona/robin.md": "37b0b5501eceb5aef5e919dad5d6dd7b1f5eb5f80431f32e48d47eb3dc35a4d7",
+      "run.json": "5c157974783ff22ffc7a55ac12469fc513ad959ae65c34aa81ab215239b785eb"
+    }
+  },
+  {
+    "room": "k4",
+    "scene": "de",
+    "version": "the first language of Kim, Danish",
+    "names": {
+      "performer-a": "Kim",
+      "performer-b": "Robin"
+    },
+    "files": {
+      "opening.txt": "57405b9bbf823d731b7af2eebaac698521eb8131f32b0fea252255e97e94126c",
+      "performer-a/promptbook.md": "9bdf178015833008aae1c646f05d1797b0e0e9be6b01f55025445cd88aacb409",
+      "performer-a/persona/kim.md": "a95284c4a2e4dc9683d9bed5bccb558e3b087f3ea509557c682c0db2d0f19217",
+      "performer-b/promptbook.md": "0b400a244d5b3c7872194c6cfd1561b23a41d4c70b9c735488bc384cd3869d10",
+      "performer-b/persona/robin.md": "37b0b5501eceb5aef5e919dad5d6dd7b1f5eb5f80431f32e48d47eb3dc35a4d7",
+      "performer-a/patterns/tongues/position/da.md": "fbefec74b258b7c7125a26bef144ee9be1b597c08f8a9ac7c7521475b0435e68",
+      "performer-a/patterns/tongues/position/tongue.md": "1cd6a566d2ca8bf7e00fb5ac9ad33b507d55c2ecb20ca8bcfd7089ab7efd8010",
+      "run.json": "5c157974783ff22ffc7a55ac12469fc513ad959ae65c34aa81ab215239b785eb"
+    }
+  }
+]
