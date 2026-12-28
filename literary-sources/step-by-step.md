@@ -26,7 +26,7 @@
 | `sources.mjs` | `eeca4ab5d2c0aa8ee17d5388a0a74af0cb3a3893` |
 | `sources.test.mjs` | `5646dcc6e23e09aa26e105840017dc6c1b3307bd` |
 
-**The three files of 3,** as long as neither the doors patch nor the Company check has landed before it. If one has, the patch still applies and only these three values differ:
+**The three files of 3,** as long as neither the doors patch nor the Company check has landed before it. If they have, the patch still applies and only these three values differ. [The road after the root Company](../road-after-company/README.md#4-to-13-the-six-copies) has the values for that case:
 
 | File | Blob |
 |---|---|
