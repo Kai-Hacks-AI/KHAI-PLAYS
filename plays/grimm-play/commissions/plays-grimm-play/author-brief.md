@@ -97,7 +97,7 @@ Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line
 
 ## The tale
 
-Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook must list whatever you borrowed, changed or invented, with nothing left out.
+Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
 
 Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
 
