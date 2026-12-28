@@ -1,0 +1,9 @@
+diff --git a/delivery/commissions/opera-company-front-matter.json b/delivery/commissions/opera-company-front-matter.json
+index 7dcd26a..1b21e4e 100644
+--- a/delivery/commissions/opera-company-front-matter.json
++++ b/delivery/commissions/opera-company-front-matter.json
+@@ -1 +1 @@
+-{"rehearsal":"rehearsal/opera/opera-company-front-matter","unit":"playmaking/opera/company","issue":442}
+\ No newline at end of file
++{"rehearsal":"rehearsal/opera/opera-company-front-matter","unit":"playmaking/opera/company","issue":442,"spent":true}
+\ No newline at end of file

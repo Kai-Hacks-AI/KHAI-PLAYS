@@ -1,6 +1,6 @@
 # The build of the OPERA package (1447, 1490)
 
-`playmaking/opera/company/build.mjs` packs the Skills for installation. It has failed since 26 December, and nobody noticed because no check runs it. Nothing on the way to the Plays uses this package.
+`playmaking/opera/company/build.mjs` packs the Skills for installation. It failed from 26 December on, and nobody noticed because no check runs it. Nothing on the way to the Plays uses this package.
 
 **It fails because it rewrites whole paragraphs that have to match to the letter.** Whoever changes such a paragraph in a Skill breaks the build:
 
@@ -20,21 +20,22 @@
 
 Linux, Node 24.24.0. So the patch can go in before the casting or after it.
 
-## The way in
+## The way in: chosen and half gone (1521)
 
-**The commission exists already: [#442](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/442).** It is about the same file, the Owner authorized it, and it is registered. It rests since the Owner's word of 26 December: ["Then use KAAL packages and don't build our own."](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8097661043)
+The Owner chose the repair through [#442](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/442). The patch landed in its Rehearsal with [#586](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/586). What is left:
 
-| | What it means |
-|---|---|
-| **A. Let it rest (recommended)** | One Rigging pull request puts a sentence into the root `README.md` that the package doesn't build at present. The patch stays here, and is brought up to date when somebody needs the package, or falls away with KAAL's. No CI job, because it would only report what we have decided not to repair |
-| **B. Repair through #442** | Rehearsal, Casting, Closing and Opening. Makes sense if the package is needed before KAAL's is published, or before the next change of the language check opens, because the Owner tied that Opening (#441) to a package that builds |
-| **C. Repair, and a CI job** | B, and a Rigging pull request for the job. From then on each Skill that changes such a paragraph is red until the package follows. As the two are different units, they can't travel together. So the job may report, but not block |
+| | Step | |
+|---:|---|---|
+| 1 | The installed package is tested on Windows | [`acceptance.md`](acceptance.md) |
+| 2 | Closing Casting: `workshop/opera/opera-company-front-matter/close` into the Rehearsal | [`close.patch`](close.patch), [`closing.md`](closing.md) |
+| 3 | A Sync, if `repertoire` has moved, in `workshop/opera/opera-company-front-matter/sync-<first seven of repertoire>` | with a merge commit |
+| 4 | Opening of the Rehearsal into `repertoire` | [`opening.md`](opening.md) |
 
-A new commission isn't needed in any case, and it would stand beside a registered one for the same folder.
+Whoever approves the Opening doesn't merge into the Rehearsal. One Opening is open at a time, and **the Director goes first:** its letter is complete, and every Opening before it would cost it a new Sync. Step 1 and 2 don't have to wait for it.
 
 ## What a CI job would need
 
-Nobody builds one now. For the day when somebody wants it:
+The Owner wants none in this repair. For the day when somebody wants it:
 
 - **The same setup as the policy tests:** Node 24 and `npm ci --ignore-scripts` in the Playwright, the Dramaturg and `shared/lang-check`. The build takes the TypeScript compiler from there.
 - **Network:** one test installs the packed file with npm, and gets the ten public packages it depends on if they aren't in the cache.

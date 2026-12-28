@@ -1,4 +1,4 @@
-// Acceptance tests for step 1 of item 166, version 2.
+// Acceptance tests for step 1 of item 166, version 3. C5 and C5b follow the rule of #512 (opened in #536): a Play or House names itself as its owner.
 // Usage: OPERA=<patched copy of playmaking/opera> node --test front-matter.test.mjs   (Node 24)
 // Or, against the installed package: PACKAGE=<node_modules/@kaihacksai/khai-plays-opera> node --test front-matter.test.mjs
 import assert from 'node:assert/strict';
@@ -146,11 +146,13 @@ test('C4 kinds in a circle fail', () => {
 });
 test('C5 an owner that is not the unit of the file fails', () => {
   const { repo, sha } = newRepo({ ...good, 'plays/sun/play.md': play(), 'plays/rain/anna.md': anna('\nowner: plays/sun/play.md') });
-  assert.deepEqual(index(repo, sha, 'plays').codes, ['owner-mismatch']);
+  assert.deepEqual(index(repo, sha, 'plays').codes, ['missing-lender-revision', 'owner-mismatch']);
 });
-test('C5b a Play that names an owner fails', () => {
+test('C5b a Play names itself as its owner, and no other Play', () => {
   const { repo, sha } = newRepo({ ...good, 'plays/rain/play.md': play(`\nowner: plays/rain/play.md${useAnna}`) });
-  assert.ok(index(repo, sha, 'plays').codes.includes('owner-mismatch'));
+  assert.ok(!index(repo, sha, 'plays').codes.includes('owner-mismatch'));
+  const other = newRepo({ ...good, 'plays/sun/play.md': play(), 'plays/rain/play.md': play(`\nowner: plays/sun/play.md${useAnna}`) });
+  assert.ok(index(other.repo, other.sha, 'plays').codes.includes('owner-mismatch'));
 });
 test('C6 loans: right revision passes; none, wrong, or unused lender fails', () => {
   const { repo, sha: first } = newRepo({ 'houses/oak/house.md': md('title: Oak\nlanguage: en', '# Oak'), 'houses/oak/personas/lotte.md': anna('\nowner: houses/oak/house.md') });
