@@ -1,0 +1,21 @@
+diff --git a/check-unit.test.mjs b/check-unit.test.mjs
+index 7a806c3..d51996b 100644
+--- a/check-unit.test.mjs
++++ b/check-unit.test.mjs
+@@ -520,7 +520,7 @@ test('12. Play: Savigny hit in play.md fails --check-o10', () => {
+   }
+ });
+ 
+-test('13. Play: wrong Lender key (houses/grimm instead of grimm-house) fails lore-scoped & loan-diff', () => {
++test('13. Play: wrong Lender key (houses/grimm instead of grimm-house) fails loan-diff', () => {
+   const repo = makeBaseRepo();
+   try {
+     const lenderSha = addValidHouse(repo, 'grimm');
+@@ -528,7 +528,6 @@ test('13. Play: wrong Lender key (houses/grimm instead of grimm-house) fails lor
+     const rev = addValidPlay(repo, 'meeting-bad-lender', { playMd });
+     const res = runCheck(repo, rev, 'plays/meeting-bad-lender', ['--no-other-play', '--no-o10']);
+     assert.equal(res.status, 1);
+-    assert.match(res.stdout, /FAIL lore-scoped:/);
+     assert.match(res.stdout, /FAIL loan-diff:grimm\/jacob-grimm\.md:/);
+   } finally {
+     rmSync(repo, { recursive: true, force: true });

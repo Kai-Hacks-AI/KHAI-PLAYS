@@ -1,0 +1,12 @@
+diff --git a/patterns/language/play.md b/patterns/language/play.md
+index 79d0c62..f828a6a 100644
+--- a/patterns/language/play.md
++++ b/patterns/language/play.md
+@@ -4,6 +4,7 @@ type: play
+ description: A reusable Pattern modeling per-channel linguistic capability independently of linguistic medium, culture, document language, and artistic voice.
+ language: en
+ voice: a call in the wings before the house opens; five are named, and none answers for another
++owner: patterns/language/play.md
+ source: patterns/language/sourcebook.md#origin
+ uses:
+   sections:

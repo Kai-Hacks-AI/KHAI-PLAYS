@@ -1,4 +1,4 @@
-# House becomes Playhouse, the first three steps (1125)
+# House becomes Playhouse, the patches
 
 **Held until the Owner says yes to the plan on [#550](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550).** Every patch applies on `repertoire` at `aceb503`, in this order, one PR each.
 
@@ -19,3 +19,21 @@ Step 3 is refused before step 2 has landed. After step 3 a registry with `houses
 - **The name stays the same in every language:** *Grimm Playhouse* and *Andersen Playhouse* in English, German and Danish.
 - **Not touched before their tests:** the cast `patterns/andersen/play.md`. Its one line changes afterwards, in the same Casting as its `owner` line.
 - **Step 7 is ready (1153):** `7-meeting.patch`, on `e6afee2`, the tip of `rehearsal/plays/meeting-1845`. It joins the new name with the Owner's decisions on #553, in Scene Shop's wording of [1150](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8133500080). One Casting, after both Playhouses are registered. The title stays open.
+
+## Steps 5 and 8 (1154, 1155)
+
+**Step 5, the five Skills.** `5-skills.patch` goes on top of the two Skill changes in [`skill-castings/`](../skill-castings), so those open first. All five Skills move in one transition, 20 files. After steps 1 to 3 and both Skill changes are in:
+
+```sh
+node make-transition.mjs <clean clone on the tip of repertoire> <full commit of that tip> delivery/transitions/playhouse-rename.json
+node delivery/scripts/manifest.mjs verify delivery/transitions/playhouse-rename.json <full commit>
+```
+
+The manifest lands alone in a Rigging PR, then the registration `delivery/commissions/playhouse-rename.json`, then the Casting with the patch. If the tip moves in one of the five Skills before that, run the script again. Our acceptance check follows with [`playhouse.patch`](../check-unit-source/playhouse.patch).
+
+**Step 8, Require for #512.** Two parts, in this order:
+
+1. `owner-lines/`: one line in the `play.md` of each Pattern, its own path as `owner`. Andersen's also gets the new name in its *Estate*. The patches are made on the cast texts (`49c542b`, `1a20127`, `97d33f9`, `60e7028`). Each one waits until the tests of its Pattern are over, because those tests are pinned to the cast text.
+2. `8-require.patch` for the Dramaturg, on top of step 5. It replaces `house-as-place/dramaturg-must.patch`. From then on the index reports a `play.md` or `playhouse.md` that keeps its relations in the front matter and names no owner.
+
+If part 2 came first, the index would report each of the four Patterns once.

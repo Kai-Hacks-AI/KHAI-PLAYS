@@ -1,0 +1,12 @@
+diff --git a/patterns/tongues/play.md b/patterns/tongues/play.md
+index 6ce6b9b..bdc27de 100644
+--- a/patterns/tongues/play.md
++++ b/patterns/tongues/play.md
+@@ -4,6 +4,7 @@ type: play
+ description: A reusable Pattern modeling historically situated linguistic media, variation, and bounded bidirectional links with Culture separately from individual capability.
+ language: en
+ voice: "An open exchange: distinct cadences meet in carefully balanced, responsive sentences, with room for an answer."
++owner: patterns/tongues/play.md
+ source: patterns/tongues/sourcebook.md#origin
+ uses:
+   sections:

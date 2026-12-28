@@ -1,0 +1,12 @@
+diff --git a/patterns/grimm/play.md b/patterns/grimm/play.md
+index 18880c4..04b7e9b 100644
+--- a/patterns/grimm/play.md
++++ b/patterns/grimm/play.md
+@@ -4,6 +4,7 @@ type: play
+ description: A reusable way of telling, drawn from the published tales of the brothers Grimm, that any Play can take up for a story of its own.
+ language: de
+ voice: Einladend, zur Truppe gesprochen, wie von jemandem, der eine Tür aufhält
++owner: patterns/grimm/play.md
+ source: patterns/grimm/sourcebook.md#origin
+ uses:
+   required:
