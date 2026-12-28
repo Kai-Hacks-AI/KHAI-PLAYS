@@ -67,7 +67,7 @@ if (JSON.parse(before).spent !== true) {
     writeFileSync(join(room, registration), `${before.slice(0, at)},"spent":true${before.slice(at)}`);
     git(['-c', 'core.autocrlf=false', 'commit', '-qam', `CLOSE: patterns/${name} (#${lens.brief})`], room);
   });
-  say('close', head, rehearsal, `CLOSE: the ${lens.title} lens, patterns/${name} (#${lens.brief})`, `**Closing Casting** of the ${lens.title} lens. It adds only \`,"spent":true\` to \`${registration}\`. After it the Rehearsal takes nothing but a Sync, so the text and its test record stand as they are at \`${tip.slice(0, 7)}\`.
+  say('close', head, rehearsal, `CLOSE: the ${lens.title} lens, patterns/${name} (#${lens.brief})`, `**Closing Casting** of the ${lens.title} lens. It adds only \`,"spent":true\` to \`${registration}\`. After it the Rehearsal takes nothing but a Sync, so the text and its test record stand as they are at \`${tip.slice(0, 7)}\`.${/: Not established\./.test(verdict) ? ` The test ended as *Not established*. The Owner opens the lens by a separate [artistic decision](${decision}).` : ''}
 
 **It isn't the Opening.** That comes to the Owner on its own, after a Sync.`);
 } else if (!synced) {
@@ -79,7 +79,7 @@ if (JSON.parse(before).spent !== true) {
   say('open', rehearsal, 'repertoire', `OPEN: the ${lens.title} lens (#${lens.brief})`, `**The ${lens.title} lens opens in \`repertoire\`.** Any Play may then use it, and the ${lens.title} Play is the first to wait for it.
 
 ${verdict}
-The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). ${/: Not established\./.test(verdict) ? 'It says nothing for or against the lens. The Opening rests on the Owner\'s artistic reading.' : 'Every condition was played once.'}${decision ? `\n\n**The Owner's decision on this result:** ${decision}` : ''}
+The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). ${/: Not established\./.test(verdict) ? 'The test ended at the check of its reader, before any scene was made, so it says nothing for or against the lens. It stays on record as it is.' : 'Every condition was played once.'}${decision ? `\n\n**Why the lens opens:** by the Owner's [artistic decision](${decision}), which stands apart from the test.` : ''}
 
 **What lands,** ${files.length} files:
 - the five files of the lens,
