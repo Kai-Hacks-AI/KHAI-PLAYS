@@ -52,7 +52,7 @@ index e58d648..ba7a427 100644
  
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
-index 41b22e9..1ee779d 100644
+index 41b22e9..d862df7 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 @@ -21,13 +21,13 @@ play_front_matter:
@@ -92,7 +92,7 @@ index 41b22e9..1ee779d 100644
        - language: da
          edition: "Andersen to Jonna Stampe, 27 December 1845, SDU 3899, H.C. Andersens Hus VI-25, undated edited digital letter"
 +      - language: de
-+        edition: "Neue Mährchen, aus dem Dänischen von Dr. Le Petit, Hamburg, Robert Kittler, 1845, title page and contents, p. 159"
++        edition: "Neue Mährchen, aus dem Dänischen von Dr. Le Petit, Hamburg, Robert Kittler, 1845, contents page, entry for p. 159"
 +      - language: da
 +        edition: "Andersen to August Bournonville, 12 January 1845, SDU 22288, dedication in a copy of that book, digital edition"
 +      - language: da
@@ -215,7 +215,7 @@ index 77d72f6..cbe92af 100644
  The Owner's order puts one Grimm Play and one Andersen Play before this one. The Owner reads both, and one Performance of each is staged for people who only watch (#489). This Play waits for that step and not for how it turns out. The Play doesn't use them, nor the two Patterns they are told with.
  
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
-index dc55846..284f1b6 100644
+index dc55846..50b8260 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 @@ -5,14 +5,14 @@ unit: plays/meeting-1845
@@ -243,9 +243,9 @@ index dc55846..284f1b6 100644
        language: da
        edition: "Deres broderligt hengivne. Et udvalg af breve fra H.C. Andersen, Niels Birger Wamberg (Hrsg.), 1975, Brief 159, SDU 3898; Tageszeit offen"
 +    - section: neue-mährchen-aus-dem-dänischen-von-dr-le-petit
-+      id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916202"
++      id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916206"
 +      language: de
-+      edition: "Hamburg: Robert Kittler, 1845, Titelblatt und Inhaltsverzeichnis mit S.159, Digitalisat der UB Frankfurt"
++      edition: "Hamburg: Robert Kittler, 1845, Inhaltsverzeichnis mit Eintrag für S. 159, Digitalisat der UB Frankfurt"
 +    - section: widmung-an-august-bournonville-1211845
 +      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=22288"
 +      language: da
@@ -269,7 +269,7 @@ index dc55846..284f1b6 100644
        year: 1841
        authors:
          - name: C. C. Mønster
-+    - id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916202"
++    - id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916206"
 +      title: Neue Mährchen
 +      year: 1845
 +      authors:
@@ -321,7 +321,7 @@ index dc55846..284f1b6 100644
  
 +### Neue Mährchen, aus dem Dänischen von Dr. Le Petit
 +
-+Für das Inhaltsverzeichnis der Hamburger Ausgabe von 1845 ist uns der Titel *Der kleine Schweinehirt* mit der Seitenangabe 159 genannt worden. Am Digitalisat ist das noch nicht nachgeprüft. Der Katalog der Universitätsbibliothek Frankfurt belegt die Ausgabe. Dass Andersen am Abend daraus las, behauptet der Eintrag nicht.
++Das Inhaltsverzeichnis der Hamburger Ausgabe von 1845 führt *Der kleine Schweinehirt* mit der Seitenangabe 159 auf. Das ist am Digitalisat geprüft. Das [Titelblatt](https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916202) ist ein eigenes Blatt. Der Katalog der Universitätsbibliothek Frankfurt belegt die Ausgabe. Dass Andersen am Abend daraus las, behauptet der Eintrag nicht.
 +
 +### Widmung an August Bournonville, 12.1.1845
 +
