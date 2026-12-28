@@ -1,0 +1,26 @@
+diff --git a/patterns/grimm/play.md b/patterns/grimm/play.md
+index 04b7e9b..cc7dd2f 100644
+--- a/patterns/grimm/play.md
++++ b/patterns/grimm/play.md
+@@ -15,7 +15,7 @@ uses:
+ 
+ ## Estate
+ 
+-Die Tür, vor der ihr steht, war schon einmal offen. Jacob und Wilhelm Grimm haben Geschichten gesammelt, ausgewählt, bearbeitet und als *Kinder- und Hausmärchen* drucken lassen. An einigen Stellen dieser Drucke lässt sich zeigen, wie dort erzählt wird, und [woher das alles kommt](sourcebook.md#origin), könnt ihr Quelle für Quelle nachlesen. Belegt ist es für die Stellen, die gelesen wurden. Ein Gesetz für alle Märchen ist es nicht.
++Die Tür, vor der ihr steht, war schon einmal offen. Jacob und Wilhelm Grimm haben Geschichten gesammelt, ausgewählt, bearbeitet und als *Kinder- und Hausmärchen* drucken lassen. An manchen Stellen dieser Drucke sind wir stehen geblieben. [Woher das alles kommt](sourcebook.md#origin), könnt ihr Quelle für Quelle nachlesen.
+ 
+ KHAI PLAYS hat daraus einige Weisen des Erzählens genommen und hält sie neuen Stücken hin. Das ist eine freie künstlerische Entscheidung, und KHAI PLAYS steht für sie ein. Die alten Märchen bleiben, wo sie sind: Keine ihrer Figuren kommt mit herüber und keiner ihrer Verse. Auch die Brüder selbst treten hier nicht auf.
+ 
+diff --git a/patterns/grimm/sourcebook.md b/patterns/grimm/sourcebook.md
+index b9d37dc..22edf9d 100644
+--- a/patterns/grimm/sourcebook.md
++++ b/patterns/grimm/sourcebook.md
+@@ -233,7 +233,7 @@ Scene Shop las den Inhaltsnachweis. In der sechsten Auflage steht unter Nummer 1
+ 
+ Zuerst die Grenzen, die wir uns selbst gesetzt haben. Aus den Märchen, die in Origin genannt sind, geht keine Figur, kein Ding, kein Vers und kein Satz in die Texte ein, mit denen ein Stück arbeitet. Die beiden Erzählungen, deren Drucke von 1835 und 1843 dort verglichen werden, bleiben auch als Vorbild draußen. Ihr Vergleich hält nur Herkunft fest. Jacob und Wilhelm werden nicht zu Rollen, und keine Erzählweise ist an eine Sprache gebunden. Das alles sind künstlerische Entscheidungen, und sie brauchen keinen Beleg.
+ 
+-Anders steht es mit dem, was wir über die Märchen sagen. Schwelle, Wiederkehr, Handlung und Rede, eine hörbare Erzählerstimme und verschiedene Schlüsse sind belegt, jeweils für die gelesenen Stellen und meist nach Transkriptionen. Wie häufig sie in der ganzen Sammlung vorkommen, haben wir nicht untersucht. Eine dritte und eine vierfache Wiederkehr sind belegt, und eine feste Zahl folgt daraus nicht. Dass die Frau in derselben Erzählung 1812 Mutter und 1843 Stiefmutter heißt, beruht auf dem Vergleich der Transkriptionen, und die unabhängige Prüfung steht noch aus.
++Anders steht es mit dem, was wir über die Märchen sagen. Schwelle, Wiederkehr, Handlung und Rede, eine hörbare Erzählerstimme und verschiedene Schlüsse sind belegt, jeweils für die gelesenen Stellen und meist nach Transkriptionen. Wie häufig sie in der ganzen Sammlung vorkommen, haben wir nicht untersucht; ein Gesetz für alle Märchen ist es nicht. Eine dritte und eine vierfache Wiederkehr sind belegt, und eine feste Zahl folgt daraus nicht. Dass die Frau in derselben Erzählung 1812 Mutter und 1843 Stiefmutter heißt, beruht auf dem Vergleich der Transkriptionen, und die unabhängige Prüfung steht noch aus.
+ 
+ Zwei Dinge fehlen uns als Fundstelle. Für den Humor und für einen verhaltenen Ton bei Gefahr nennt Origin keine einzelne Passage. Beides bieten wir als eigene Wahl an. Nach der Abfrage bei den beteiligten Teams wurde keine weitere bestimmte und zugängliche Quelle als noch zu beschaffen eingestuft.
+ 

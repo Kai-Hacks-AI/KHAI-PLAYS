@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { check } from '../page-images/check-pages.mjs';
 
 const PLAYS = {
-  'grimm-play': { title: 'Grimm Play', lens: 'grimm', issue: 503 },
-  'andersen-play': { title: 'Andersen Play', lens: 'andersen', issue: 504, cut: ' Page 42 is cut above the title, because the last two lines of another tale stand there.' },
+  'grimm-play': { title: 'Grimm Play', lens: 'grimm', pages: /441(–| bis )443/, issue: 503 },
+  'andersen-play': { title: 'Andersen Play', lens: 'andersen', pages: /42(–| to | til )44/, issue: 504, cut: ' Page 42 is cut above the title, because the last two lines of another tale stand there.' },
 };
 const here = dirname(fileURLToPath(import.meta.url));
 const [play, clone, pages, target] = process.argv.slice(2);
@@ -41,7 +41,7 @@ need(run('merge-base', '--is-ancestor', main, tip).status === 0, 'the Rehearsal 
 need([...lensFiles, ...skillFiles].every(path => blob(main, path) && blob(tip, path) === blob(main, path)), 'and has the lens and the Skill exactly as opened');
 const brief = show(tip, `${commission}/author-brief.md`);
 need(/what can bring the Play to a stop/.test(brief), 'the brief with forces, costs and a stop is cast');
-need(brief && !/433/.test(brief), 'the brief names the right pages of the tale');
+need(own.pages.test(brief) && !/433(–| bis )435/.test(brief), 'the brief names the right pages of the tale');
 need(!blob(tip, `${commission}/authorizations/auth-001.md`), 'no authorization is cast yet');
 const seen = check(play, pages);
 need(!seen.wrong.length, `the page images are checked${seen.wrong.length ? `: ${seen.wrong[0]}` : ''}`);

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Prepares the next step on the way of a tested lens to its Opening. It works in the clone only: it never pushes, opens or merges anything, and calls no model.
-//   node lens-opening/open-lens.mjs <grimm|andersen> <clone> [<folder for the pull request text>]
+//   node lens-opening/open-lens.mjs <grimm|andersen> <clone> [<folder for the pull request text>] [--decision <link>]
+// --decision: only if the test didn't end with "Value shown in this test". The link leads to the Owner's comment that says the lens may still open.
 // Fetch in the clone first. It looks where the lens stands and prepares one step: Closing, Sync or Opening. Run it again after each merge.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,8 +9,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const LENSES = { grimm: { title: 'Grimm', brief: 411, play: 'grimm-play' }, andersen: { title: 'Andersen', brief: 412, play: 'andersen-play' } };
-const [name, clone, out = '.'] = process.argv.slice(2);
-if (!Object.hasOwn(LENSES, name ?? '') || !clone) { console.error('usage: open-lens.mjs <grimm|andersen> <clone> [<folder>]'); process.exit(2); }
+const args = process.argv.slice(2);
+const at = args.indexOf('--decision');
+const decision = at < 0 ? null : args.splice(at, 2)[1] ?? '';
+const [name, clone, out = '.'] = args;
+if (!Object.hasOwn(LENSES, name ?? '') || !clone) { console.error('usage: open-lens.mjs <grimm|andersen> <clone> [<folder>] [--decision <link>]'); process.exit(2); }
 const lens = LENSES[name];
 const stop = text => { console.error(`STOP: ${text}`); process.exit(1); };
 const run = (args, cwd = clone) => spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
@@ -21,11 +25,22 @@ const registration = `delivery/commissions/patterns-${name}.json`;
 const evaluation = `${unit}/rehearsals/evaluation-1`;
 const main = git(['rev-parse', 'refs/remotes/origin/repertoire']);
 const show = (commit, path) => { const done = run(['show', `${commit}:${path}`]); return done.status ? null : done.stdout; };
-if (JSON.parse(show(main, registration)).spent) { console.log(`The ${lens.title} lens has opened. Next: a Sync of rehearsal/plays/${lens.play}, then writing-sessions/prepare-authorization.mjs.`); process.exit(0); }
+if (JSON.parse(show(main, registration)).spent === true) { console.log(`The ${lens.title} lens has opened. Next: a Sync of rehearsal/plays/${lens.play}, then writing-sessions/prepare-authorization.mjs.`); process.exit(0); }
 const tip = git(['rev-parse', `refs/remotes/origin/${rehearsal}`]);
 
 for (const file of ['findings.md', 'protocol.md', 'SHA256SUMS-results']) if (!show(tip, `${evaluation}/${file}`)) stop(`the test comes first: ${evaluation}/${file} isn't on ${rehearsal}`);
-if (!show(tip, `${unit}/play.md`).includes(`\nowner: ${unit}/play.md\n`) || !show(tip, `${unit}/sourcebook.md`).includes('(rehearsals/evaluation-1/findings.md)')) stop(`lens-opening/${name}.patch isn't cast yet: owner line, page numbers and the link to the findings`);
+const playText = show(tip, `${unit}/play.md`);
+const bookText = show(tip, `${unit}/sourcebook.md`);
+const missing = [
+  [playText.includes(`\nowner: ${unit}/play.md\n`), 'the owner line in play.md'],
+  [bookText.includes('S. 441–443') && !bookText.includes('433–435'), 'the right pages of Die Erbsenprobe in the Sourcebook'],
+  [bookText.includes('(rehearsals/evaluation-1/findings.md)'), 'the link to the findings in the Sourcebook'],
+  [!playText.includes('Andersen House'), '"Andersen Playhouse" in play.md'],
+].filter(([good]) => !good).map(([, text]) => text);
+if (missing.length) stop(`lens-opening/${name}.patch isn't cast as a whole. Missing: ${missing.join('; ')}`);
+const verdict = show(tip, `${evaluation}/findings.md`).split('\n').find(line => line.startsWith('**Result under the plan'));
+if (!verdict) stop('findings.md names no result');
+if (!/^\*\*Result under the plan of #473: Value shown in this test\.\*\*/.test(verdict) && !/^https:\/\/github\.com\/Kai-Hacks-AI\/KHAI-PLAYS\/(issues|pull)\/\d+#\S+$/i.test(decision ?? '')) stop(`the test didn't show a value, so the Owner decides before the Closing whether this lens opens. Then add --decision <link to that comment>.\n${verdict}`);
 const outside = git(['diff', '--name-only', `${git(['merge-base', main, tip])}`, tip]).split('\n').filter(path => !path.startsWith(`${unit}/`) && path !== registration);
 if (outside.length) stop(`the Rehearsal changes files outside the lens: ${outside.join(', ')}`);
 
@@ -45,7 +60,7 @@ const branch = (ref, make) => {
 
 const before = show(tip, registration);
 const synced = run(['merge-base', '--is-ancestor', main, tip]).status === 0;
-if (!JSON.parse(before).spent) {
+if (JSON.parse(before).spent !== true) {
   const head = `workshop/patterns/${name}/close`;
   branch(head, room => {
     const at = before.lastIndexOf('}');
@@ -61,12 +76,10 @@ if (!JSON.parse(before).spent) {
   say('sync', head, rehearsal, `SYNC: patterns/${name} with repertoire ${main.slice(0, 7)}`, `**Sync** of the closed Rehearsal with \`repertoire\` at \`${main.slice(0, 7)}\`. It changes no file of the lens. **Land it with a merge commit,** and let someone merge it who doesn't approve the Opening.`);
 } else {
   const files = git(['diff', '--name-only', main, tip]).split('\n');
-  const verdict = show(tip, `${evaluation}/findings.md`).split('\n').find(line => line.startsWith('**Result under the plan'));
-  if (!verdict) stop('findings.md names no result');
   say('open', rehearsal, 'repertoire', `OPEN: the ${lens.title} lens (#${lens.brief})`, `**The ${lens.title} lens opens in \`repertoire\`.** Any Play may then use it, and the ${lens.title} Play is the first to wait for it.
 
 ${verdict}
-The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). Every condition was played once.
+The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). Every condition was played once.${decision ? `\n\n**The Owner's decision on this result:** ${decision}` : ''}
 
 **What lands,** ${files.length} files:
 - the five files of the lens,

@@ -1,0 +1,82 @@
+diff --git a/patterns/language/play.md b/patterns/language/play.md
+index 79d0c62..ab14525 100644
+--- a/patterns/language/play.md
++++ b/patterns/language/play.md
+@@ -65,5 +65,3 @@ Before the scene opens, set down what is attested: which Tongue, which channel,
+ ## Stakes
+ 
+ Did it arrive? Did anybody check, or did somebody nod to be kind? What was smoothed over, what stayed unsaid, what came through three turns unharmed? That much can be won here, or lost.
+-
+-What anyone chooses to say, to hide or to try for is not decided on this page.
+diff --git a/patterns/language/process/language.md b/patterns/language/process/language.md
+index 285ff31..046b1ca 100644
+--- a/patterns/language/process/language.md
++++ b/patterns/language/process/language.md
+@@ -36,4 +36,4 @@ An author may let a person's language give way altogether under pressure. That i
+ 
+ The scene gets what its channels let through. A fragment. A nuance that survived. A correction that comes after the door has closed. A phrase that cost nothing, or an effort that nobody saw.
+ 
+-A channel that wasn't played keeps an empty place beside it. The five lengths lie beside one another, and where somebody belongs is marked on none of them. And once the gap lies open, what to do with it is not decided here.
++A channel that wasn't played keeps an empty place beside it. The five lengths lie beside one another, and where somebody belongs is marked on none of them.
+diff --git a/patterns/language/process/speaking/mother-tongue.md b/patterns/language/process/speaking/mother-tongue.md
+index 82b99e9..d5ce7dd 100644
+--- a/patterns/language/process/speaking/mother-tongue.md
++++ b/patterns/language/process/speaking/mother-tongue.md
+@@ -22,7 +22,7 @@ Fully at home in speaking this Tongue, the words are ready for a plain answer or
+ 
+ ## Initiated by
+ 
+-Somebody throws a remark across the room and it's back before it has landed, turned round a little, with a sting in it, or a kindness, and nobody planned that. It needn't have come back like that. It could, that's all. One may have come to this talk early, another much later, at home or far from it, and they may sound quite different. There can be more than one such home.
++Somebody throws a remark across the room and it's back before it has landed, turned round a little, with a sting in it, or a kindness, and nobody planned that. One may have come to this talk early, another much later, at home or far from it, and they may sound quite different. There can be more than one such home.
+ 
+ ## Direction
+ 
+@@ -34,4 +34,4 @@ Mind you, one can be dog-tired at home as well. Grief gets in, and nerves in fro
+ 
+ ## Effect
+ 
+-The whole range is there, and it needn't be used. Even here a word may go astray, and voices that are equally at home may sound quite different. What gets said with it, and whether anything gets said at all, depends on who has the word and on what hangs on it.
++A joke comes to the lips. A quieter word comes too. Even here a word may go astray, and voices that are equally at home may sound quite different.
+diff --git a/patterns/language/process/thinking.md b/patterns/language/process/thinking.md
+index 772d356..b44b45e 100644
+--- a/patterns/language/process/thinking.md
++++ b/patterns/language/process/thinking.md
+@@ -34,4 +34,4 @@ Alone, tired, pressed for time, or long among other voices, the inward words may
+ 
+ ## Effect
+ 
+-Inside the beat the wording may change. The sentence on the lips and the sentence on the page may be quite different ones, and neither tells what went before it. No score follows the words out, no ban on another Tongue and no duty to translate.
++Inside the beat the wording may change. The sentence on the lips and the sentence on the page may be quite different ones, and neither tells what went before it.
+diff --git a/patterns/language/process/thinking/mother-tongue.md b/patterns/language/process/thinking/mother-tongue.md
+index 9b90ba0..f4d79e6 100644
+--- a/patterns/language/process/thinking/mother-tongue.md
++++ b/patterns/language/process/thinking/mother-tongue.md
+@@ -34,4 +34,4 @@ Under pressure, or as the circumstances of a life change, another Tongue may com
+ 
+ ## Effect
+ 
+-The inward words stay inside. What is said or written outside tells nothing about that ease. No score comes of it, no stereotype and no rule against other Tongues.
++The inward words stay inside. What is said or written outside tells nothing about that ease.
+diff --git a/patterns/language/process/thinking/worn.md b/patterns/language/process/thinking/worn.md
+index 40c94f1..a57f90e 100644
+--- a/patterns/language/process/thinking/worn.md
++++ b/patterns/language/process/thinking/worn.md
+@@ -34,4 +34,4 @@ A long stay among other voices may wear a different path smooth. Fatigue, solitu
+ 
+ ## Effect
+ 
+-The old phrase is there, or another comes in its place. Nothing said aloud or written down shows that it came. It is no measure of how well anyone speaks, it closes no other Tongue to thought, and it asks for no translation.
++The old phrase is there, or another comes in its place. Nothing said aloud or written down shows that it came.
+diff --git a/patterns/language/sourcebook.md b/patterns/language/sourcebook.md
+index e9881e9..a827a12 100644
+--- a/patterns/language/sourcebook.md
++++ b/patterns/language/sourcebook.md
+@@ -488,7 +488,7 @@ Bilingual speakers vary in strength, frequency and ease by domain; frequent use
+ 
+ ### private-inner-speech
+ 
+-Covert verbal activity varies across people and contexts, and substantial cognition operates without inner speech. Its mechanisms, prevalence and links to emotion remain debated. Spoken or written output cannot establish inner speech; a thinking tie is reported as not shown rather than scored publicly.
++Covert verbal activity varies across people and contexts, and substantial cognition operates without inner speech. Its mechanisms, prevalence and links to emotion remain debated. Spoken or written output cannot establish inner speech. Private thought is not a score for linguistic ability in another channel. Its reach neither establishes cultural belonging nor excludes another Tongue, and does not imply a duty to translate. Unplayed or equally near inward reaches are recorded as not shown.
+ 
+ ### anxiety-effort-and-attrition
+ 

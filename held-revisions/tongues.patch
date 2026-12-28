@@ -1,0 +1,196 @@
+diff --git a/patterns/tongues/play.md b/patterns/tongues/play.md
+index 6ce6b9b..06e7dbd 100644
+--- a/patterns/tongues/play.md
++++ b/patterns/tongues/play.md
+@@ -26,18 +26,16 @@ Tongues
+ 
+ ## Arc
+ 
+-A word reaches someone. In one form of address it comes close; in another it keeps a little distance, and a different tongue may need a different sentence to give the same answer. The word placed first may carry the weight. The address that once brought someone near may no longer be the address one would choose; in another region or on another occasion, it may come quite naturally. Yet the tongue is not the person: skill, belief and belonging are not given with it, nor does it decide in what language or voice this work is written. One exchange can lead to another, or end there. What comes of it is still in the company’s hands.
++A word reaches someone. In one form of address it comes close; in another it keeps a little distance, and a different tongue may need a different sentence to give the same answer. The word placed first may carry the weight. The address that once brought someone near may no longer be the address one would choose; in another region or on another occasion, it may come quite naturally. One word is answered; another is still waiting for its answer.
+ 
+ ## Company
+ 
+ The [Tongue standing](position/tongue.md) gives the company common ground. Where the exchange calls for [English](position/en.md), [German](position/de.md) or [Danish](position/da.md), a more particular ground is available; none of those three is required in every telling.
+ 
+-Petuh has its place in the inquiry of the Sourcebook, not as a standing ready to enter the scene. The choice of a standard Tongue cannot bring an unsupported or contact variety into play under its name. Culture may draw on a Tongue; the Tongue does not choose a culture for the company.
+-
+ ## Triggers
+ 
+ A word comes first that had stood farther back. A letter opens in a form that belongs to its day. The same address falls differently here than elsewhere; the tongue and its time make a difference in the exchange. When the host brings one or more such media into play, their names and times are clear; what is ordinary today need not have been ordinary then.
+ 
+ ## Stakes
+ 
+-How near may a word come? What can be made plain, and what can be left unsaid? Address, order and the habits of a particular time can bring people together or keep them apart, can put a question into the open or leave its meaning in doubt. What was plain a moment ago may now be in question. What the participants make of it, whether they meet it, evade it or take it another way, is open.
++How near may a word come? What can be made plain, and what can be left unsaid? Address, order and the habits of a particular time can bring people together or keep them apart, can put a question into the open or leave its meaning in doubt. What was plain a moment ago may now be in question.
+diff --git a/patterns/tongues/position/da.md b/patterns/tongues/position/da.md
+index cff65e1..07ec0ae 100644
+--- a/patterns/tongues/position/da.md
++++ b/patterns/tongues/position/da.md
+@@ -14,19 +14,19 @@ uses:
+ 
+ ## Taxonomy
+ 
+-Det dansk, der i dag gælder som standardsprog, har jo ikke altid set sådan ud eller lydt sådan. Det har sin historie, men siger ikke i sig selv noget om, hvad den enkelte kan på sproget, hvor vedkommende hører til, eller hvem vedkommende er.
++Det dansk, der i dag gælder som standardsprog, har jo ikke altid set sådan ud eller lydt sådan. Et ord kan have lydt hjemligt dengang og fremmed nu.
+ 
+ ## Owner
+ 
+-I et brev såvel som i det, der bliver sagt, kan dansk bære [de former, sproget stiller til rådighed](tongue.md). Et lille ord kan jo få det, der står eller bliver sagt, til at veje lidt anderledes. Formen hører til sproget, men hvad den kommer til at betyde i netop dette møde, er ikke givet med den.
++I et brev såvel som i det, der bliver sagt, kan dansk bære [de former, sproget stiller til rådighed](tongue.md). Et lille ord kan jo få det, der står eller bliver sagt, til at veje lidt anderledes.
+ 
+ ## Has
+ 
+-Det var jo dét, der skulle siges først. Men hvis man lader noget andet komme frem, før sætningen er til ende, kan resten få en lidt anden vægt. Et lille *jo* kan lade noget stå som fælles viden, og et *vel* kan lade et spørgsmål blive stående. I det talte sprog er der også stødet, hvis rolle og udbredelse har vekslet med tid og egn. Hvilke sproglige muligheder den enkelte bringer i spil, er ikke givet på forhånd; stødet er ikke en egenskab, man kan tildele en figur ud fra dens identitet. Før 1948 så retskrivningen anderledes ud, og tiltalens former har deres egen historie; sønderjysk og andre regionale mål har deres egne grænser. En gammel stavemåde fortæller ikke i sig selv, hvordan et ord lød.
++Det var jo dét, der skulle siges først. Men hvis man lader noget andet komme frem, før sætningen er til ende, kan resten få en lidt anden vægt. Et lille *jo* kan lade noget stå som fælles viden, og et *vel* kan lade et spørgsmål blive stående. I det talte sprog er der også stødet, hvis rolle og udbredelse har vekslet med tid og egn. Før 1948 så retskrivningen anderledes ud, og tiltalens former har deres egen historie; sønderjysk og andre regionale mål har deres egne grænser. En gammel stavemåde fortæller ikke i sig selv, hvordan et ord lød.
+ 
+ ## Obligations
+ 
+-Har man valgt en måde at tiltale den anden på, så kan den bære forholdet videre fra den ene replik til den næste. Skifter tiltalen, må selve skiftet kunne mærkes i scenen. Når ældre stavning eller andre tiders tiltale kommer i brug, hører der en bestemt tid med til dem. Det er sprogets former, vi har med at gøre, ikke en fast egenskab hos den, der bruger dem, og heller ikke et mål for dennes kunnen.
++Har man valgt en måde at tiltale den anden på, så kan den bære forholdet videre fra den ene replik til den næste. Skifter tiltalen, må selve skiftet kunne mærkes i scenen. Når ældre stavning eller andre tiders tiltale kommer i brug, hører der en bestemt tid med til dem.
+ 
+ ## Loses
+ 
+@@ -34,4 +34,4 @@ Man kan vel ikke regne med, at en tiltale, der falder naturligt det ene sted, og
+ 
+ ## Drives
+ 
+-Et `du` eller et `De` kan rykke den anden lidt nærmere eller holde vedkommende på afstand. Men det afhænger jo af, hvem der taler til hvem, hvor og hvornår; nærhed kan også ligge i det høflige ord. Det kan jo siges sådan. Eller vel snarere sådan? Det, man nævner først, kan få en anden vægt, og et lille ord kan gøre udsagnet mildere eller lade andet blive hørt i det. Her kan et ord fra det fælles sprog falde naturligt; her kan et lokalt ord bære noget andet. Presset ligger i forholdet og i mødet, ikke i menneskets karakter. Hvad der siden bliver sagt, i hvilken tone, eller hvad nogen lader være med at sige, står endnu åbent.
++Et `du` eller et `De` kan rykke den anden lidt nærmere eller holde vedkommende på afstand. Men det afhænger jo af, hvem der taler til hvem, hvor og hvornår; nærhed kan også ligge i det høflige ord. Det kan jo siges sådan. Eller vel snarere sådan? Det, man nævner først, kan få en anden vægt, og et lille ord kan gøre udsagnet mildere eller lade andet blive hørt i det. Her kan et ord fra det fælles sprog falde naturligt; her kan et lokalt ord bære noget andet.
+diff --git a/patterns/tongues/position/de.md b/patterns/tongues/position/de.md
+index 8e1699d..dde7e78 100644
+--- a/patterns/tongues/position/de.md
++++ b/patterns/tongues/position/de.md
+@@ -14,24 +14,24 @@ uses:
+ 
+ ## Taxonomy
+ 
+-Was heute als Standarddeutsch gilt, ist nicht immer so gewesen. Was einst geläufig war, ist es heute vielleicht nicht mehr. Die Sprache trägt ihre Geschichte; wer sich ihrer bedient, wie gut er es vermag und wo er sich zugehörig fühlt, steht darum noch nicht fest.
++Was heute als Standarddeutsch gilt, ist nicht immer so gewesen. Was einst geläufig war, ist es heute vielleicht nicht mehr. Was heute vertraut klingt, mag einst neu geklungen haben.
+ 
+ ## Owner
+ 
+-Wo im Gespräch einer den anderen anspricht oder ein Brief sich an jemanden wendet, da stehen die [gemeinsamen sprachlichen Mittel](tongue.md) des Deutschen zur Wahl. Was im Satz vorn steht, was erst am Ende sein Gewicht erhält und wie die Anrede ausfällt, trägt die jeweilige Beziehung; über Herkunft und Können des Menschen ist damit noch nichts ausgemacht.
++Wo im Gespräch einer den anderen anspricht oder ein Brief sich an jemanden wendet, da stehen die [gemeinsamen sprachlichen Mittel](tongue.md) des Deutschen zur Wahl. Was im Satz vorn steht, was erst am Ende sein Gewicht erhält und wie die Anrede ausfällt, trägt die jeweilige Beziehung.
+ 
+ ## Has
+ 
+-Wer wem etwas gibt, wer wen anspricht, lässt sich an vielem im Satz erkennen, auch am Kasus. Ob aber einer zuerst den Namen nennt oder ihn erst später hinzufügt, kann einen Unterschied machen; und bis einer im Nebensatz, Wort um Wort, zu dem kommt, was er sagen will, mag man auf das Verb warten. Ein kleines *doch* kann einer Behauptung eine andere Wendung geben, ein *wohl* kann etwas in der Schwebe lassen. Alle diese Mittel stehen zur Wahl, ohne einer Figur als Eigenschaft anzuhaften. Soll die Szene im neunzehnten Jahrhundert liegen, so haben Schreibung, Satzzeichen und Anrede ihren damaligen Ort; neben der Standardsprache bestanden niederdeutsche und andere regionale Formen. Aus der Schreibung allein ergibt sich kein Klang.
++Wer wem etwas gibt, wer wen anspricht, lässt sich an vielem im Satz erkennen, auch am Kasus. Ob aber einer zuerst den Namen nennt oder ihn erst später hinzufügt, kann einen Unterschied machen; und bis einer im Nebensatz, Wort um Wort, zu dem kommt, was er sagen will, mag man auf das Verb warten. Ein kleines *doch* kann einer Behauptung eine andere Wendung geben, ein *wohl* kann etwas in der Schwebe lassen. Soll die Szene im neunzehnten Jahrhundert liegen, so haben Schreibung, Satzzeichen und Anrede ihren damaligen Ort; neben der Standardsprache bestanden niederdeutsche und andere regionale Formen. Aus der Schreibung allein ergibt sich kein Klang.
+ 
+ ## Obligations
+ 
+-Ein gewähltes `du` oder `Sie` trägt die Beziehung durch das Gespräch, solange die Anrede dieselbe bleibt; soll sie sich ändern, so tritt auch der Wechsel in der Szene hervor. Wo ältere Schreibweisen oder andere Anredegewohnheiten gelten, muss die Zeit, zu der sie gehören, erkennbar sein. Was die Sprache nahelegt, darf dabei weder als feste Eigenschaft einer Figur noch als Maß ihres Könnens gelten.
++Ein gewähltes `du` oder `Sie` trägt die Beziehung durch das Gespräch, solange die Anrede dieselbe bleibt; soll sie sich ändern, so tritt auch der Wechsel in der Szene hervor. Wo ältere Schreibweisen oder andere Anredegewohnheiten gelten, muss die Zeit, zu der sie gehören, erkennbar sein.
+ 
+ ## Loses
+ 
+-Nicht gleichgültig ist es, ob jemand mit Du oder mit Sie angeredet wird; doch lässt sich bisweilen gerade durch eine andere Wendung die Entscheidung darüber vermeiden. Nicht zu haben ist eine Umgangssprache, die überall und jederzeit dieselbe wäre, und Dialekt, Bildung und der Wert eines Menschen lassen sich nicht in eine feste Rangordnung bringen.
++Nicht gleichgültig ist es, ob jemand mit Du oder mit Sie angeredet wird; doch lässt sich bisweilen gerade durch eine andere Wendung die Entscheidung darüber vermeiden. Nicht zu haben ist eine Umgangssprache, die überall und jederzeit dieselbe wäre.
+ 
+ ## Drives
+ 
+-Sollten zwei Menschen einander näherkommen, so könnte ihnen ein anderes Wort der Anrede dazu dienen; aber auch ein höfliches Sie kann von Wärme zeugen, und ein Du kann abwehren. Je nachdem, wer wen anspricht und aus welchem Anlass, mag dieselbe Anrede vertraut klingen, Achtung bezeugen, jemanden abwehren oder einen Rang geltend machen. Was vorne im Satz seinen Platz findet, was in einem Nebensatz bis zuletzt zurückgehalten wird und was ein kleines *doch* in der Schwebe hält oder anders wiegen lässt, kann Behauptung, Einschränkung oder Zögern hörbar machen. Ob die Sprechenden sich dem fügen, es anders wenden oder schweigen, steht ihnen frei.
++Sollten zwei Menschen einander näherkommen, so könnte ihnen ein anderes Wort der Anrede dazu dienen; aber auch ein höfliches Sie kann von Wärme zeugen, und ein Du kann abwehren. Je nachdem, wer wen anspricht und aus welchem Anlass, mag dieselbe Anrede vertraut klingen, Achtung bezeugen, jemanden abwehren oder einen Rang geltend machen. Was vorne im Satz seinen Platz findet, was in einem Nebensatz bis zuletzt zurückgehalten wird und was ein kleines *doch* in der Schwebe hält oder anders wiegen lässt, kann Behauptung, Einschränkung oder Zögern hörbar machen. Manchmal bleibt auch das nächste Wort aus.
+diff --git a/patterns/tongues/position/en.md b/patterns/tongues/position/en.md
+index 7442efa..1708ba8 100644
+--- a/patterns/tongues/position/en.md
++++ b/patterns/tongues/position/en.md
+@@ -14,19 +14,19 @@ uses:
+ 
+ ## Taxonomy
+ 
+-It was said one way then; it is said another now. What passes for standard English today has a history, and it has not come to rest. A person’s use of that form tells us neither how skilled they are nor what nation they belong to.
++It was said one way then; it is said another now. What passes for standard English today has a history, and it has not come to rest.
+ 
+ ## Owner
+ 
+-A question asked in English and a question left on a page can both draw on [the forms held in common](tongue.md). This word comes first, or that one does; the sentence bears the choice. Neither the voice nor the page makes that choice a measure of the person’s skill or belonging.
++A question asked in English and a question left on a page can both draw on [the forms held in common](tongue.md). This word comes first, or that one does; the sentence bears the choice.
+ 
+ ## Has
+ 
+-A word can come first for a reason. The words may be the same, but put the weight on this one, not that one, and something else stands out. First a thing, then the thing; once named, it can become simply it. Someone does something, or is doing it: English has a form for the habit and a form for the action in progress, where that distinction matters. These are means at the company’s disposal, not qualities assigned to a character. The English of a nineteenth-century page is not quite the English of a page today; even the passage from `thou` to `you` takes different courses in different times, kinds of writing and dialects.
++A word can come first for a reason. The words may be the same, but put the weight on this one, not that one, and something else stands out. First a thing, then the thing; once named, it can become simply it. Someone does something, or is doing it: English has a form for the habit and a form for the action in progress, where that distinction matters. The English of a nineteenth-century page is not quite the English of a page today; even the passage from `thou` to `you` takes different courses in different times, kinds of writing and dialects.
+ 
+ ## Obligations
+ 
+-A name, a title, a level of courtesy can carry from one turn to the next. If the register shifts, the company can hear or read the shift rather than have a new convention silently take its place. The English of an earlier time stands in its own period, not under a present-day rule; a spelling or regional turn is no measure of skill or nationality.
++A name, a title, a level of courtesy can carry from one turn to the next. If the register shifts, the company can hear or read the shift rather than have a new convention silently take its place. The English of an earlier time stands in its own period, not under a present-day rule.
+ 
+ ## Loses
+ 
+@@ -34,4 +34,4 @@ You can call someone by the very same pronoun when you wish to draw near and whe
+ 
+ ## Drives
+ 
+-Ask straight out. Or leave space for the other person to say no. What does the person *do*? What is the person *doing*, just now? A habit and a moment can pull apart. Shift the weight of the words, and a different answer may be at stake. No sentence is settled in advance, and no motive comes with the form.
++Ask straight out. Or leave space for the other person to say no. What does the person *do*? What is the person *doing*, just now? A habit and a moment can pull apart. Shift the weight of the words, and a different answer may be at stake.
+diff --git a/patterns/tongues/position/tongue.md b/patterns/tongues/position/tongue.md
+index 8cd5a62..fd23057 100644
+--- a/patterns/tongues/position/tongue.md
++++ b/patterns/tongues/position/tongue.md
+@@ -8,24 +8,24 @@ owner: patterns/tongues/play.md
+ 
+ ## Taxonomy
+ 
+-Others have used these words before; others will use them again. Their forms carry a history. In them people can meet, but neither how well a person can use them nor where that person belongs is written into the tongue.
++Others have used these words before; others will use them again. Their forms carry a history. In them people meet; a form that once carried a greeting may carry a farewell now.
+ 
+ ## Owner
+ 
+-The forms have come down through many mouths and many pages. Where they are taken up in a voice or set down in a letter, they give the exchange its ground; what each person makes of them is their own. The written word can carry that ground after the writer is gone.
++The forms have come down through many mouths and many pages. They find a new voice in the exchange, or wait on a page for another hand. The written word can carry that ground after the writer is gone.
+ 
+ ## Has
+ 
+-Grammar bears the words in relation to one another; spelling bears them on the page. A form of address can bring a person near without a change of place, and register can leave a distance where the words themselves are friendly. The company has these forms to work with, not a certificate of anyone’s proficiency or ancestry. Here the name comes first; there it waits until the end. There is more than one way for a word to find its place.
++Grammar bears the words in relation to one another; spelling bears them on the page. A form of address can bring a person near without a change of place, and register can leave a distance where the words themselves are friendly. Here the name comes first; there it waits until the end. There is more than one way for a word to find its place.
+ 
+ ## Obligations
+ 
+-A form of address once chosen carries its relation into the next exchange. It can hold, or change so that the change itself is perceptible. An older spelling or way of addressing another person belongs to a time that the scene makes clear. The forms and their history remain the medium’s; the character, ability and cultural belonging of the one who uses them remain that person’s.
++A form of address once chosen carries its relation into the next exchange. It can hold, or change so that the change itself is perceptible. An older spelling or way of addressing another person belongs to a time that the scene makes clear.
+ 
+ ## Loses
+ 
+-A form that passed without remark in another place, or at another time, may stand out here. Not everything travels unnoticed from one tongue into another. Borderland speech cannot be put back into one neat line of ancestry; neither register nor class follows automatically from the other, and neither tells what a person is worth.
++A form that passed without remark in another place, or at another time, may stand out here. Not everything travels unnoticed from one tongue into another. At a border a familiar turn of speech may reach one ear differently from another.
+ 
+ ## Drives
+ 
+-One form brings a person nearer; another leaves room between. One makes a relation explicit; another lets it rest in what the company already understands. A standard form may pass quietly where a local form carries a different weight. People can choose among these possibilities, keep a convention, negotiate it or break with it. The medium gives them a ground on which to do so; it does not choose for them.
++One form brings a person nearer; another leaves room between. One makes a relation explicit; another lets it rest in what the company already understands. A standard form may pass quietly where a local form carries a different weight. People can choose among these possibilities, keep a convention, negotiate it or break with it.
+diff --git a/patterns/tongues/sourcebook.md b/patterns/tongues/sourcebook.md
+index f9ded51..421382d 100644
+--- a/patterns/tongues/sourcebook.md
++++ b/patterns/tongues/sourcebook.md
+@@ -295,11 +295,11 @@ This undated online web page (https://rostra.dk/pt/, reproducing an introduction
+ 
+ ## Restrictions
+ 
+-This Pattern was tested once, on 27 December 2026, and [it did not pass](rehearsals/evaluation-1/findings.md). A Persona had one of these Positions at hand in each of three short scenes, and a reader could not tell the first language from the speech in any of them. One model played each version once, so the record says what happened in those scenes and not how often it would happen again. The Positions here are the ones that were tested.
++This Pattern was tested once, on 27 December 2026, and [it did not pass](rehearsals/evaluation-1/findings.md). A Persona had one of these Positions at hand in each of three short scenes, and a reader could not tell the first language from the speech in any of them. One model played each version once, so the record says what happened in those scenes and not how often it would happen again. The Positions that were tested stand at commit `60e702874075`. The ones here were revised afterwards, and nobody has tested them.
+ 
+ ### standard-tongue-structures
+ 
+-Standard grammar references document optional structural tools in German, English and Danish. These structures do not define personality, national character or compulsory dialogue traits. They are distinct from an individual's capability, the language of a document, the audience language of a Production and the language of a Publication. A Tongue Position does not select a Culture Position, and a standard Tongue Position does not select an unsupported contact variety.
++Standard grammar references document optional structural tools in German, English and Danish. A Tongue describes linguistic forms, not a person. Do not infer or assign proficiency, identity, ancestry, nationality, cultural belonging, character, belief, class or human worth from a linguistic form or its use alone, or rank people or varieties by those features. A person's agency and feelings remain their own; no structural resource prescribes a choice or its resolution. This medium is distinct from individual capability, document language, file-level voice, audience language and Publication language. A Tongue Position does not select a Culture Position, and a standard Tongue Position does not select an unsupported contact variety.
+ 
+ ### historical-orthography-and-address
+ 
+@@ -339,7 +339,7 @@ A closed loop in which the two pathways reinforce one another remains a conjectu
+ 
+ ### general-tongue-boundary
+ 
+-The [obligations of a Tongue](position/tongue.md#obligations) carry the requirements of medium consistency, period marking and separation from personal identity; Restrictions explains the limits on file relations.
++The [obligations of a Tongue](position/tongue.md#obligations) carry the continuity of address and period marking; Restrictions records the boundary between the medium and the person.
+ 
+ ### german-address-pressure
+ 
+@@ -351,4 +351,4 @@ The Danish Position draws on historical and situational evidence when describing
+ 
+ ### english-historical-norms
+ 
+-The [obligations of English usage](position/en.md#obligations) reflect historical variation and the distinction between linguistic convention and personal identity.
++The [obligations of English usage](position/en.md#obligations) reflect historical variation in linguistic convention.

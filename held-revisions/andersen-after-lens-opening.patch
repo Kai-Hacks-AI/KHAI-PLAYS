@@ -1,0 +1,26 @@
+diff --git a/patterns/andersen/play.md b/patterns/andersen/play.md
+index bb91ffc..f154608 100644
+--- a/patterns/andersen/play.md
++++ b/patterns/andersen/play.md
+@@ -17,7 +17,7 @@ uses:
+ 
+ Kom indenfor, her er plads til flere, end der er stole. Det er KHAI PLAYS, der har skrevet dette Pattern og tager vare på det. Måderne at fortælle på er hentet i de eventyr, H. C. Andersen lod trykke, og eventyrene er og bliver hans. Digteren selv træffer I ikke her, for hans Persona hører hjemme i Andersen Playhouse.
+ 
+-Nogle steder i eventyrene er blevet læst, og det, de viser, er belagt netop dér. Det er ingen lov for dem alle. At tage nogle få måder at fortælle på med derfra og byde dem til et nyt Play er et frit valg, som KHAI PLAYS har truffet. Vil I vide, [hvor det hele kommer fra](sourcebook.md#origin), så gå om bagved og se efter; der er lys i værkstedet. Kommer I med et andet sprog end dansk, er I lige så velkomne.
++Et par af de måder at fortælle på har KHAI PLAYS taget med sig og byder jer nu at bruge i jeres eget Play. Vil I vide, [hvor det hele kommer fra](sourcebook.md#origin), så gå om bagved og se efter; der er lys i værkstedet. Kommer I med et andet sprog end dansk, er I lige så velkomne.
+ 
+ ## Name
+ 
+diff --git a/patterns/andersen/sourcebook.md b/patterns/andersen/sourcebook.md
+index ec05072..2a39e50 100644
+--- a/patterns/andersen/sourcebook.md
++++ b/patterns/andersen/sourcebook.md
+@@ -251,7 +251,7 @@ Scene Shop læste det redigerede brev, ikke håndskriftet. Andersen klager over,
+ 
+ ## Restrictions
+ 
+-Kilderne rækker til at sige noget om enkelte steder på tryk. De rækker ikke til at sige, hvordan alle eventyrene er fortalt, og ingen af dem lader os høre Andersens stemme. Intet af det, vi har taget med, er hans alene eller noget, en fortælling skal have. Her står det, som valgene hviler på, og det, som stadig er åbent.
++Kilderne rækker til at sige noget om enkelte steder på tryk. Det er ingen lov for dem alle, og ingen af kilderne lader os høre Andersens stemme. Intet af det, vi har taget med, er hans alene eller noget, en fortælling skal have. Her står det, som valgene hviler på, og det, som stadig er åbent.
+ 
+ ### Indskud i trykt tale
+ 

@@ -42,6 +42,36 @@ It stands in the cast `acceptance.md` of each Play, with one change that waits f
 | `check` has passed on Windows | can run as soon as the brief is cast | the same |
 | The authorization is stamped and cast, with `prepare-authorization.mjs` | last | last |
 
+## The whole way to the first writing session
+
+The Grimm Play comes first. **You decide 12 times,** and most of these are short: one comment and eleven pull requests. The two rows with letters can run side by side.
+
+| | Step | Who does it | Your yes | Closes |
+|---|---|---|---|---|
+| 1 | Merge the registration [#557](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/557) | you | 1 | |
+| 2 | Merge the brief [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | you | 2 | the brief is cast, with the right pages |
+| **a** | **The Playwright Skill** | | | |
+| a1 | Casting of the new wording | Impresario | 3 | |
+| a2 | Closing | Impresario | 4 | |
+| a3 | Opening | Impresario raises it | 5 | **point 3:** the Skill has opened |
+| **b** | **The Grimm lens** | | | |
+| b1 | "Yes" to the lens tests on [#473](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473) | you | 6 | |
+| b2 | 21 test sessions, one after the other | Impresario | | |
+| b3 | Compare the answers in a list of 139 rows, then make the record | a person, Impresario | | |
+| b4 | Casting of the record, with three small changes to the lens | Impresario | 7 | |
+| b5 | Closing. If the test shows no value, you first decide whether the lens opens | Impresario | 8 | |
+| b6 | Sync with `repertoire` | Impresario | 9 | |
+| b7 | Opening, after a3 | Impresario raises it | 10 | **points 1 and 2:** the lens has opened, with its findings |
+| 3 | Sync of the Grimm Play, after a3 and b7 | Impresario | 11 | **points 4 and 5:** the Play has the lens and the Skill as they opened |
+| 4 | Fetch three page images. Somebody who reads Fraktur looks at them | Impresario, a person | | the images are checked. Possible at any time |
+| 5 | `prepare-authorization.mjs`, then the Casting of the authorization | Impresario | 12 | **the stamp** |
+| 6 | `check`, `setup`, then one session of at most 180 minutes | Impresario | | |
+
+- **The two Openings never stand open together.** Whichever is ready first goes first, and the other gets a Sync.
+- **What takes longest** is b2 and b3. Nothing else waits for a model.
+- **An extra Sync** is needed whenever something else merges into `repertoire` in between. Each one is another yes.
+- **The Andersen Play** goes the same way with [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556), its 29 sessions and 185 rows. The Skill has opened by then, so that part falls away.
+
 ---
 
 # For the operator

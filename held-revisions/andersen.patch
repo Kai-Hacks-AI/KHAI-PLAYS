@@ -1,0 +1,35 @@
+diff --git a/patterns/andersen/play.md b/patterns/andersen/play.md
+index 2ae71a4..3cea544 100644
+--- a/patterns/andersen/play.md
++++ b/patterns/andersen/play.md
+@@ -16,7 +16,7 @@ uses:
+ 
+ Kom indenfor, her er plads til flere, end der er stole. Det er KHAI PLAYS, der har skrevet dette Pattern og tager vare på det. Måderne at fortælle på er hentet i de eventyr, H. C. Andersen lod trykke, og eventyrene er og bliver hans. Digteren selv træffer I ikke her, for hans Persona hører hjemme i Andersen House.
+ 
+-Nogle steder i eventyrene er blevet læst, og det, de viser, er belagt netop dér. Det er ingen lov for dem alle. At tage nogle få måder at fortælle på med derfra og byde dem til et nyt Play er et frit valg, som KHAI PLAYS har truffet. Vil I vide, [hvor det hele kommer fra](sourcebook.md#origin), så gå om bagved og se efter; der er lys i værkstedet. Kommer I med et andet sprog end dansk, er I lige så velkomne.
++Et par af de måder at fortælle på har KHAI PLAYS taget med sig og byder jer nu at bruge i jeres eget Play. Vil I vide, [hvor det hele kommer fra](sourcebook.md#origin), så gå om bagved og se efter; der er lys i værkstedet. Kommer I med et andet sprog end dansk, er I lige så velkomne.
+ 
+ ## Name
+ 
+diff --git a/patterns/andersen/sourcebook.md b/patterns/andersen/sourcebook.md
+index 536cb5b..219e49a 100644
+--- a/patterns/andersen/sourcebook.md
++++ b/patterns/andersen/sourcebook.md
+@@ -41,7 +41,7 @@ sources:
+ - section: die-erbsenprobe
+   id: url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg
+   language: de
+-  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 433–435'
++  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 441–443'
+ - section: brevet-til-jonas-collin
+   id: url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=2748
+   language: da
+@@ -249,7 +249,7 @@ Scene Shop læste det redigerede brev, ikke håndskriftet. Andersen klager over,
+ 
+ ## Restrictions
+ 
+-Kilderne rækker til at sige noget om enkelte steder på tryk. De rækker ikke til at sige, hvordan alle eventyrene er fortalt, og ingen af dem lader os høre Andersens stemme. Intet af det, vi har taget med, er hans alene eller noget, en fortælling skal have. Her står det, som valgene hviler på, og det, som stadig er åbent.
++Kilderne rækker til at sige noget om enkelte steder på tryk. Det er ingen lov for dem alle, og ingen af kilderne lader os høre Andersens stemme. Intet af det, vi har taget med, er hans alene eller noget, en fortælling skal have. Her står det, som valgene hviler på, og det, som stadig er åbent.
+ 
+ ### Indskud i trykt tale
+ 

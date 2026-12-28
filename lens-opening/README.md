@@ -25,7 +25,7 @@ One Opening at a time.
 
 Grimm doesn't wait for Andersen. The other way round there is one tie: Andersen's findings compare with Grimm's record.
 
-If a test ends with another result than *Value shown in this test*, the Owner decides before step 4 whether the lens opens at all. Never is a test repeated because of a weak result.
+If a test ends with another result than *Value shown in this test*, the Owner decides before step 4 whether the lens opens at all. Until then `open-lens.mjs` stops, also before the Closing. Afterwards it wants `--decision` with the link to the Owner's comment, and puts it into the text of the Opening. Never is a test repeated because of a weak result.
 
 ## Step 3, in one pull request with two commits
 
