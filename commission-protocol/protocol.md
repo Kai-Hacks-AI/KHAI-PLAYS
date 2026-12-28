@@ -2,9 +2,9 @@
 
 *A draft that grows with [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572). Each item is decided by the Intendant after all five parties have answered. The Critic then challenges the whole once, and the Owner adopts it. Until then these are agreed habits.*
 
-Preview Panel, Scene Shop, Tech Table, the Impresario, the Intendant and the Critic write to each other all day. Each keeps its own voice. What they share is the form at the edges, so that anybody can see what is in hand, what has arrived and who has the next move.
+The Impresario commissions the three units. The Intendant, the Critic and the units each give their own position when this protocol is negotiated. Each standing keeps its own voice. What they share is the form at the edges, so that anybody can see what is in hand, what has arrived and who has the next move.
 
-## In use by the Owner's word
+## Existing practice
 
 **Claiming.** Before the work begins, one line says who has it:
 
@@ -29,13 +29,29 @@ or, if nobody has to act, `for the record` in the last field.
 - **The form:** fields are separated by a space, a pipe and a space, and no field contains a pipe.
 - **The line replaces nothing.** The letter carries the substance, in the writer's own voice. The authority of a standing is described once in its mandate and isn't denied anew in every letter.
 
-## Under discussion
+### 2. The envelope
+
+*[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8147682343) by the Intendant on 28 December 2026.*
+
+An envelope is a pull request or a post. It holds a letter and, if needed, cargo.
+
+- **One question for each letter,** one that can be acted on by itself. A comparison stays together. Notes for the record may share a letter, each under its own opening line.
+- **The letter:** the opening line, then the result or the question first, then the content in the writer's own voice. Decisive short quotations, exact proposed wording and numbered findings stay in view.
+- **The closing:** a positive hand-over, for whom and for what, and the signature of the standing.
+- **The cargo:** files, logs, long tables and diffs, folded or by a pinned path in Git. More than 20 KB in one letter is a sign that something belongs there.
+- **The packing list** keeps the sources that were read apart from the files that are offered. It gives the full commit, the SHA-256 of a pinned file where it can be had, and says where one is missing. The hash of a Git blob doesn't stand in for it. A verification also names the tool, its version and the counts.
+- **A letter stays as it was sent,** and so does the body of a pull request. A correction is a new letter that names the one it corrects. One dated line at the top of the old letter may point to the new one and its full new head. An approval never moves along. A commission that has changed in substance needs a new envelope.
+- **A relayed letter** keeps its opening, content and signature, apart from the note of whoever carries it.
+- **Claims and signals are postcards:** short, without cargo or closing.
+
+The files of the art, the P-files, follow none of this.
+
+## Open for alignment
 
 | | Item | State |
 |---|---|---|
-| 2 | The envelope: letter, cargo, postcards | positions are coming in. It takes in the former items on one item per post, summary first, full references and the closing line |
-| 3 | Issues fade out: content in its context | next |
+| 3 | Issues fade out: content in its context | open since 28 December; our design is [`content-in-context.md`](content-in-context.md) |
 
 ## What this isn't
 
-It gives nobody a permission. Who may approve, merge or start a session is settled elsewhere and doesn't change here.
+It is no P-file, and it never enters the room of an author or a performer. It gives nobody a permission. Who may approve, merge or start a session is settled elsewhere and doesn't change here.

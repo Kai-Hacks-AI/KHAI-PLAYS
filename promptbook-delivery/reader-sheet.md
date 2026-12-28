@@ -10,15 +10,15 @@ When you return to the text, take the few words or the action that made an impre
 
 ## Before you begin
 
-**Who I am here, and what I knew about these scenes:**
+**Who I am here, and what I knew about these scenes.** Include anything you already know about how they were made, if relevant to this reading:
 
 ## Scene P
 
 | What I looked at | What I saw or heard, quoted | Why it matters | Strength, 0 to 5 | How sure I am |
 |---|---|---|---|---|
 | **Tension:** what does each want, and what does it cost? | | | | |
-| **Voice:** a person of their own, or costume? | | | | |
-| **Agency:** who chooses, refuses, surprises, or only carries out a task? | | | | |
+| **Voice:** what, if anything, makes this person's way of speaking or acting their own? | | | | |
+| **Agency:** where, if anywhere, does a person seem able to choose or refuse? What in the scene supports your reading? | | | | |
 | anything else | | | | |
 
 ## Scene Q
@@ -30,11 +30,11 @@ When you return to the text, take the few words or the action that made an impre
 | **Agency** | | | | |
 | anything else | | | | |
 
-**Strength:** 0 I looked for it and it isn't there · 1 faint · 2 some · 3 clear · 4 strong · 5 it carries what I saw. One quiet moment can be a 5. **How sure:** *sure*, *leaning* or *guessing*, and why. Empty rows are fine, and so is a page without numbers.
+**Strength:** 0 I looked for it and it isn't there · 1 faint · 2 some · 3 clear · 4 strong · 5 it carries what I saw. One quiet moment can be a 5. **How sure:** *sure*, *leaning* or *guessing* about this reading, and why. Empty rows are fine, and so is a page without numbers.
 
 ## Between the two
 
-**Is there a difference that matters to you? Where does it come from, as far as you can hear?** Neither sameness nor difference has to be explained.
+**Is there a difference that matters to you? What in the scenes gives you that impression? What you cannot tell may remain open.** Neither sameness nor difference has to be explained.
 
 **Which one, if either, would you go on watching, and why?**
 

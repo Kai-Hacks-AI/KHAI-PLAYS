@@ -2,7 +2,7 @@
 
 *A status, and no request. As of 28 December 2026, 11:30 in Copenhagen. Don't show this page to an author.*
 
-***The Meeting* is commissioned and briefed, and it is the last Play in the row. Two Princess Plays, two Playhouses and three Personas come before it. The one thing you can speed up today is a decision about the Personas.**
+***The Meeting* is commissioned and briefed, and it is the last Play in the row. The current delivery plan puts two Playhouses, their three Personas, two Princess Plays and their Watching Performances before it. The one thing you can speed up today is a decision about the Personas.**
 
 ## Ready
 
@@ -33,7 +33,9 @@ The numbers in 3, 4, 6 and 7 are the plans that lie before you or that you have 
 - **You have decided** that a [Play needn't wait](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8132647908) for them. For a Persona it is still open.
 - **More depends on it now.** You want to cast these three into the Company's Positions, and they exist only as briefs.
 
-**We recommend yes.** An author who knows how Andersen spoke German can write it without a Pattern, and may invent where the sources are silent. The Persona can take in Language or Tongues later, if that adds something. The price: the briefs and authorizations of the three have to be changed, which is a small Casting for each Playhouse, and the Personas would tell us nothing about the two Patterns.
+**We recommend yes, if you authorize revised briefs.** The author can draw on the bounded historical witnesses and invent a Persona's voice where they are silent, accounting for significant choices in the Sourcebook. A later edition may borrow Language or Tongues if authorized; existing castings retain their pinned revision. These first Personas would not be evidence for either Pattern. The changed briefs and authorizations need their own review and approval, which is a small Casting for each Playhouse.
+
+The Company can cast the approved Personas without waiting for *The Meeting*.
 
 ## What we can still prepare
 

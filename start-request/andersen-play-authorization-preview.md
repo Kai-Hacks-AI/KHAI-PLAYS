@@ -10,8 +10,8 @@
 >
 > **May the Andersen Play be written in one model session, with one more only for a technical failure?** Your approval of this pull request is the yes, and it is the only one: the session starts with exactly these files or not at all.
 >
-> - **Who writes:** `claude-opus-5-6` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times.
-> - **What the author gets:** 21 files, each named with its hash: the brief, three printed pages of the tale, four files of the lens, the Playwright Skill. Nothing else, no web, no other Play. Page 42 is cut above the title, because the end of another tale stands there.
+> - **Who writes:** `claude-opus-5-6` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times. Feedback during writing is limited to these mechanical checks; it does not direct the author to supply a particular artistic choice, image, feeling or ending.
+> - **What the author gets:** 21 files, each named with its hash: the brief, three exact page images of the tale, the four loaned lens files and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room. Page 42 is cut above the title, because the end of another tale stands there.
 > - **State of the briefs:** `<commit on the day>`, with the lens and the Skill as they opened.
 >
 > | File | SHA-256 |
@@ -22,7 +22,7 @@
 > | `tale/page-2.jpg`, stays on the operator's machine | `<on the day>` |
 > | `tale/page-3.jpg`, stays on the operator's machine | `<on the day>` |
 >
-> **It covers no reading or judgement of the Play, no second version, no Performance, no Opening and no Publication.** A weak text is never a reason to run again.
+> **It covers no reading or judgement of the Play, no second version, no Performance, no Opening and no Publication.** The work that arrives is the work to be read. The reserve is for a recorded technical failure only, not for dissatisfaction with the art.
 >
 > **One file enters:** `plays/andersen-play/commissions/plays-andersen-play/authorizations/auth-001.md`. It is frozen from then on. If a file on its list changes, it no longer holds and a new one is needed.
 
