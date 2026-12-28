@@ -25,7 +25,7 @@
 | Rehearsal | `rehearsal/playhouses/grimm` | `rehearsal/playhouses/andersen` |
 | `<text>` | `grimm-company` | `andersen-company` |
 | Draft of the authorization | [`auth-005.md`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-005.md) | [`auth-003.md`](../writing-sessions/playhouses/andersen/commissions/playhouses-andersen/authorizations/auth-003.md) |
-| SHA-256 of the draft | `eef92b99d9afb31d6fa38663a378d98b4b2a27ff6229c1cc168ee1df4700cbed` | `6562b2d3380c00e67cba0b2af0f80cca33d6119da6e939111f11a5fe5e9e9513` |
+| SHA-256 of the draft | `60a47fd18a5f660d35fc1c9790c85fcffcbb5c90a3bf03f35835a55014d73a3f` | `6562b2d3380c00e67cba0b2af0f80cca33d6119da6e939111f11a5fe5e9e9513` |
 | Room | `%PUBLIC%\khai-plays\room-15` | `%PUBLIC%\khai-plays\room-16` |
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |

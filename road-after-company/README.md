@@ -223,13 +223,13 @@ git -C $Work ls-tree HEAD "playhouses/$House/commissions/playhouses-$House/"
 | File | Grimm | Andersen |
 |---|---|---|
 | `acceptance.md` | `dd9585591532f8183f4739a43bef8cee2f51f03a` | `0c09fdc65f77c1770e22b3503611a845a41a83e9` |
-| `author-brief-company.md` | `ca4eebb5af0f576d3268e69ed584b8b4366523aa` | `019e5cdd2fd881df3470f7f750702991fe35dd71` |
+| `author-brief-company.md` | `35cab18cfeb68aad3a085602155e560ddcc31429` | `019e5cdd2fd881df3470f7f750702991fe35dd71` |
 | `author-brief-director.md` | `63ea7c3279f4eb5ba7f355de1b3d1437bec75dd9` | |
 | `author-brief-place.md` | `c14892759017cd6f632052b9f80e11a53a655f3f` | `c0404c72b8fb18abbf7bdd01eecab58e428c2da7` |
 | `commission.md` | `4c800609c6c13194eb4dfc040c0ab31c24f1fcb6` | `ba54fd34fde29bc94e461b78eb0cd2e99d979ea6` |
 | `operator-brief.md` | `aba075bd17a11e7156ad4a1470547c595bbb6fe3` | `12a9cb144f09d5aab971cdf1eb1ecb4fe2bf9194` |
 
-**Both Places have their titles since 28 December (1637):** *Schauspielhaus Grimm* and *Andersens Teater*. If the Owner refuses [the one sentence](../start-request/grimm-place.md#one-sentence-that-you-can-refuse) in the Grimm brief, `author-brief-place.md` has the blob `80eae87feea28e3ab374b068ed73655f0cf5fced`. After that come [the sessions](../start-request/playhouse-companies.md), each with its own yes.
+**Both Places have their titles since 28 December (1637):** *Schauspielhaus Grimm* and *Andersens Teater*. The one sentence about *gesammelt* is accepted, in the brief for the Place and in the one for the first texts. After that come [the sessions](../start-request/playhouse-companies.md), each with its own yes.
 
 ## The shorter way to the queue
 

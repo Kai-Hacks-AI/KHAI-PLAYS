@@ -31,7 +31,7 @@ These are offers. The author may find something better, or another name.
 
 ## The words of a yes
 
-> Yes to one session that writes up to three texts of the Grimm Playhouse, as in the draft `auth-005` with SHA-256 `eef92b99d9afb31d6fa38663a378d98b4b2a27ff6229c1cc168ee1df4700cbed`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
+> Yes to one session that writes up to three texts of the Grimm Playhouse, as in the draft `auth-005` with SHA-256 `60a47fd18a5f660d35fc1c9790c85fcffcbb5c90a3bf03f35835a55014d73a3f`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
 
 **Why you can say it now.** The draft already names all 14 files by their hash. What is still missing is the commit of the Rehearsal that holds them, and that Rehearsal is made only when the brief is cast. A script fills in the commit and refuses if any file differs from the draft.
 
@@ -62,4 +62,4 @@ If you prefer to say yes at the end, say it at step 3 with the commit. The words
 
 ---
 
-**For the operator:** `<text>` is `grimm-company`, the room is `%PUBLIC%\khai-plays\room-15`, the draft is [`auth-005`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-005.md), and the brief has the SHA-256 `7ea097d16cfbebba057108fab3459b77ef8bae657aac08d3c01adba85a7c2ec4`. The steps stand on [the page for both houses](playhouse-companies.md#for-the-operator).
+**For the operator:** `<text>` is `grimm-company`, the room is `%PUBLIC%\khai-plays\room-15`, the draft is [`auth-005`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-005.md), and the brief has the SHA-256 `e1cc23691aabf7c4deb37fb450d6b4d896dae0beb176dd8caa310dc1038176c6`. The steps stand on [the page for both houses](playhouse-companies.md#for-the-operator).

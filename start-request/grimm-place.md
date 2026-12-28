@@ -23,16 +23,7 @@
 
 **The Place is called *Schauspielhaus Grimm*,** as [you decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164798035). It stands in the brief as the title of the file. Folders and technical names stay as they are.
 
-## One sentence that you can refuse
-
-Scene Shop [suggests one more precision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8164958593) in the brief. The old sentence could be read as if the brothers had never rewritten a tale.
-
-| | In the brief | In German, for you |
-|---|---|---|
-| before | The title page of the tales says *gesammelt*, gathered, by the brothers, and not written by them. | Das Titelblatt der Märchen sagt *gesammelt*, von den Brüdern gesammelt und nicht von ihnen geschrieben. |
-| **now** | The title page of the tales says *gesammelt*: it calls them gathered by the brothers. | Das Titelblatt der Märchen sagt *gesammelt*: Es nennt sie von den Brüdern gesammelt. |
-
-**It is in the draft below.** If you would rather keep the old sentence, say yes to the draft with SHA-256 `e380ad828cbe06c74e74f33a19d72d66c85de4b54d56d39157d3c3653a4c4552` instead. The title stays either way. [One patch](grimm-place-old-sentence.patch) then puts the sentence back.
+**One sentence is new and accepted by you** ([28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165592853)): the title page "calls them gathered by the brothers". It no longer says that they weren't written by them.
 
 ## The words of a yes
 

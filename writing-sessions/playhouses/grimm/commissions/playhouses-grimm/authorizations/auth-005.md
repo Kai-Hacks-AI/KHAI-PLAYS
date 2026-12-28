@@ -28,7 +28,7 @@ sessions:
     minutes: 120
     inputs:
       - path: playhouses/grimm/commissions/playhouses-grimm/author-brief-company.md
-        sha256: "7ea097d16cfbebba057108fab3459b77ef8bae657aac08d3c01adba85a7c2ec4"
+        sha256: "e1cc23691aabf7c4deb37fb450d6b4d896dae0beb176dd8caa310dc1038176c6"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "e0889fe405f1902cb89b5adb1d04c50c5f4563dfdabddffad65c80dcdd43d2c0"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md

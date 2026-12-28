@@ -44,7 +44,7 @@ Once the brief is cast and the Sync has arrived, this fills the commit and every
 node writing-sessions/stamp-authorization.mjs writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-003.md <clone> <tip of rehearsal/playhouses/grimm> <new file>
 ```
 
-Cast the new file at the same path below `playhouses/`. If Cultures hasn't opened, its file is left out and the program says so. If any file changes afterwards, the authorization no longer holds.
+**For the two Places every command stands on [a page of its own](place-sessions.md).** Cast the new file at the same path below `playhouses/`. If Cultures hasn't opened, its file is left out and the program says so. If any file changes afterwards, the authorization no longer holds.
 
 ## The steps
 

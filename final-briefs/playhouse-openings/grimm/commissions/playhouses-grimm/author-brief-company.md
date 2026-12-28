@@ -27,7 +27,7 @@ You have this brief and the Playwright Skill in a separate session. Don't look f
 
 **Everything in this Playhouse is about the Brothers Grimm.** It shows that through things that mean something, as a culture does, and not through rules or the description of a style.
 
-Two facts can stand behind it. The title page of the tales says *gesammelt*, gathered, by the brothers, and not written by them. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing.
+Two facts can stand behind it. The title page of the tales says *gesammelt*: it calls them gathered by the brothers. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing.
 
 **Being Grimm doesn't mean sounding like a fairy tale.** Retell no tale and quote none, and take no person, thing, verse or sentence from one. The brothers don't appear and don't speak here.
 
