@@ -79,7 +79,7 @@ We tried it with both real accounts, as they stand in [#614](https://github.com/
 
 **Every session gets one,** also a session that failed or whose text was refused. Otherwise the reserve looks as if it had never been used.
 
-**The words of the session stay on the machine until the house has opened.** Whether they are deleted then or kept is the Owner's decision. We recommend keeping them privately, because the hash in the record is worth something only as long as the words exist.
+**The words of the session never enter the repository.** The Owner [keeps them privately or deletes them](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167226151), as the Owner likes. No period is promised, so the hash in the record can be compared with the words only while they exist. The public record stands on its own, and no later author receives the words.
 
 [`session-record.ts`](../house-records/session-record.ts) writes the page from the room. It changes nothing there and stops if a login or a path of the machine would stand in the page.
 

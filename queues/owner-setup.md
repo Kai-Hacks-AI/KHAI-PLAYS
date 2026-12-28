@@ -42,14 +42,22 @@
 
 **How often will that be?** We don't know yet. A round is quick, because the check needs about a minute and you see only what is new since your last look. The merge queue later takes away the fifth row, but not the second.
 
-## When something wrong lies in a queue
+## When something is wrong: waiting or accepted
 
-**Nobody rewrites a queue. The next plain commit puts it right.**
+**What may be put right depends on one thing: has it been accepted into `repertoire`?**
+
+| | **It still waits in the queue** | **It has been accepted into `repertoire`** |
+|---|---|---|
+| **May a later commit repair it or take it out?** | yes, a plain one | **never.** It stays for good, as it is |
+| **How is it corrected?** | in its place, or by a new text | **only by a new record.** A letter is replaced by a new letter that names it with `Replaces:`. A commission goes on with its next record, or is withdrawn and written anew. Both stay readable |
+| **What guards that?** | the description of the pull request names what was changed or taken out before you review it | **the required check.** On a queue it refuses every text that is already on `repertoire` and was changed, moved or removed. On every other route it refuses any touch of a letter or a record |
+
+**So this is about the left column only.** Nobody rewrites a queue there either. The next plain commit puts it right.
 
 | What is wrong | What happens |
 |---|---|
 | **A letter or a record that the check refuses** | It holds up its queue until it is repaired, and only that queue. Its sender repairs it. If the sender isn't there, anybody takes it out and writes to the sender. A record goes together with those of the same item that come after it |
-| **A good one was changed or taken out before it arrived** | The script and the description of the pull request name it, so that you see it. Anybody puts it back |
+| **A good one was changed or taken out before it was accepted** | The script and the description of the pull request name it, so that you see it. Anybody puts it back |
 | **Something that is no letter, or a changed file of ours** | The check refuses the whole queue until the file is as it is in `repertoire` |
 | **Something private or a binary** | Taking it out isn't enough, because **the history keeps it**, and the history lands too. Only you can lift the rule against rewriting. Please do that only for this |
 

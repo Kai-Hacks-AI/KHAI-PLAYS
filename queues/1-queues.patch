@@ -374,10 +374,10 @@ index 692466ee3a929410f2395c22b5e8096e03902551..2caf3829fb165b5262d96df950c54125
      return;
 diff --git a/delivery/items.md b/delivery/items.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..9d3e5d8c3542cd19d05bdaad6e7e54b2aea7211c
+index 0000000000000000000000000000000000000000..597e116a0c122f8ca9d7830d9092b375312fcd90
 --- /dev/null
 +++ b/delivery/items.md
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,80 @@
 +# The commissions
 +
 +Here stands what is to be made, who makes it, and whether it is done. **What we only say to each other is [a letter](post.md).**
@@ -454,6 +454,8 @@ index 0000000000000000000000000000000000000000..9d3e5d8c3542cd19d05bdaad6e7e54b2
 +**One pull request takes the queue as it is into the default branch.** The Postmaster sees to it, as with the letters, and any seat does while nobody has that one. It goes [as with the letters](post.md#taking-the-letters-home), with `queue/commission` for the queue and `node delivery/items.mjs queue` for the description. A record that comes in meanwhile is part of it, and the new state needs its own approval.
 +
 +**A record that the check refuses holds up the others until a plain commit puts it right.** Its sender repairs it. If the sender isn't there, anybody takes it out, together with those of the same item that come after it, and writes the sender a letter. The item then stands where it stood before.
++
++**That holds only while the record waits in the queue.** Once it lies on the default branch it has arrived, and it stays for good, as it is. Nobody edits, moves or removes it, and the check refuses that. What was wrong in it is put right by the next record: a delivery is returned, a claim is released, a commission is withdrawn. If the item is at its end, a new item takes its place and says so.
 +
 +**The approval says that these records may be kept.** Whoever writes "closed" has accepted the work for this commission. Openings, sessions and merges need their own yes, as always. Everything here is public and stays: write nothing private.
 diff --git a/delivery/items.mjs b/delivery/items.mjs
@@ -740,10 +742,10 @@ index 0000000000000000000000000000000000000000..291ae18aba676f2540585113cf57b70d
 +});
 diff --git a/delivery/post.md b/delivery/post.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..bf5cfe14e0745c5fa88a7ceb5dce4ecb81e171fb
+index 0000000000000000000000000000000000000000..db69e007b9928d9759de30c5b591414abfeb553a
 --- /dev/null
 +++ b/delivery/post.md
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,98 @@
 +# The post of the Company
 +
 +Here we keep what we say to each other: wishes, questions, answers, decisions, news. What we want made, and who makes it, stands in [the commissions](items.md). **Shall something be made or changed, even if it is a single page? Then it is a commission. Otherwise it is a letter.**
@@ -823,13 +825,18 @@ index 0000000000000000000000000000000000000000..bf5cfe14e0745c5fa88a7ceb5dce4ecb
 +
 +**The last push must not come from the account that approves.** GitHub refuses such an approval. Then somebody with another account pushes last, with the merge above or the next letter.
 +
-+**Something is wrong in the queue?** Nobody rewrites it. The next plain commit puts it right:
++**A letter has arrived once it lies on the default branch.** That makes the difference:
++
++- **It still waits in the queue:** a later plain commit may repair it or take it out.
++- **It has arrived:** it stays for good, as it is. Nobody edits, moves or removes it, on any way, and the check refuses it. Only a new letter with `Replaces:` takes its place, and both can be read.
++
++**Something is wrong in the queue, and hasn't arrived yet?** Nobody rewrites it. The next plain commit puts it right:
 +
 +| What | Who | How |
 +|---|---|---|
 +| The check refuses a letter | its sender | repairs it in its place |
 +| The sender isn't there | anybody | `git rm <file>`, and a letter to the sender. The others go on, and the sender writes it again |
-+| A good letter was changed or taken out | anybody | puts it back as it was. `post.mjs` and the pull request name it until then |
++| A good letter was changed or taken out, waiting or arrived | anybody | puts it back as it was. `post.mjs` and the pull request name it until then |
 +| Something that is no letter lies there, or another file was touched | anybody | puts the queue back to what the default branch has |
 +
 +**What was pushed once stays in the history,** also when it was taken out. If something private got in, tell the Owner at once. Only the Owner can lift the rule that keeps the history.

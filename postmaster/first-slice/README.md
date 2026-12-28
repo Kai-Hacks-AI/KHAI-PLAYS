@@ -2,7 +2,7 @@
 
 *Superseded for the first landing by [`queues/`](../queues/README.md) (1608): the patch there holds this one and the commissions.*
 
-*1504, the third form of 1459. Made for `repertoire` `4614441`. **It is not opened** until the Owner has said yes to the [way of the letters](../README.md#how-a-letter-travels) and authorized this slice.*
+*1504, the third form of 1459. Made for `repertoire` `4614441`. **It is not opened** until the Owner has said yes to the [way of the letters](../README.md#how-a-text-travels) and authorized this slice.*
 
 ## Opening it
 

@@ -17,7 +17,7 @@
 
 **All seats write to each other directly,** and each acts in its own right. Neither of the two owns a queue or runs one.
 
-**The way belongs to the Postmaster:** the mailboxes, the delivery to `repertoire`, that no record is changed or lost, what happens when two pushes meet, and the move from an issue to a mailbox. The Postmaster has no say in what a letter says, what is decided or commissioned, or whether a work is good. It isn't a third voice in this conversation. [More about it](../../queues/README.md#who-looks-after-them).
+**The way belongs to the Postmaster:** the mailboxes, the delivery to `repertoire`, that no record is changed or lost, what happens when two pushes meet, and the move from an issue to a mailbox. The Postmaster has no say in what a letter says, what is decided or commissioned, or whether a work is good. It isn't a third voice in this conversation. [More about it](../../postmaster/README.md).
 
 ## Where the two meet
 

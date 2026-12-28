@@ -1,6 +1,6 @@
 # The two queues: the smallest landing that works
 
-*Item 1608, for the Impresario and the Owner. Held. It comes after the root Positions have landed. It builds on [the post](../postmaster/README.md) (1504) and [the registrations](../registration-identity/README.md) (1599).*
+*Item 1608, for the Impresario and the Owner. Held. It comes after the root Positions have landed. The one who looks after both is [the Postmaster](../postmaster/README.md). This landing builds on [the registrations](../registration-identity/README.md) (1599).*
 
 **One Rigging pull request gives both queues a home in the repository, and from then on we don't need issues to talk or to commission.** The patch is [`1-queues.patch`](1-queues.patch). It is tested, and nothing is raised. **There are exactly two queues, `queue/communication` and `queue/commission`,** as [the Owner directed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165706134). [No third name](owner-setup.md#how-a-third-name-is-prevented) can be created or let in.
 
@@ -27,7 +27,7 @@
 
 | | |
 |---|---|
-| **The Postmaster looks after** | the mailboxes, the delivery of both queues to `repertoire`, that no record is changed or lost, what happens when two pushes meet, and the move of a seat from its issue to its mailbox |
+| **The Postmaster looks after** | the mailboxes, the delivery of both queues to `repertoire`, that no record is changed or lost, what happens when two pushes meet, and the move of a seat from its issue to its mailbox. [Its own page](../postmaster/README.md) |
 | **The Postmaster has no say in** | what a letter says, what is decided, what is commissioned, and whether a work is good |
 | **Every other seat** | uses both queues directly and in its own right: Impresario, Intendant, Critic and the units. It writes, answers, commissions and closes what it commissioned, without asking at the post |
 

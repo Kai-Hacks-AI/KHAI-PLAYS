@@ -32,7 +32,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 | **14** | `rigging/merge-queue-checks` | `repertoire` | Rigging, route B | 9 files, +480 −61 | [its own page](../merge-queue/how-it-gets-in.md) |
 | | **the switch** | | the Owner's setting | | the same page |
 | **15** | `rigging/merge-queue-rules` | `repertoire` | Rigging, first through the queue | 4 files, +53 −6 | below |
-| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1300 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
+| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1307 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
 | **17** | `workshop/playhouses/grimm/commission` | `rehearsal/playhouses/grimm` | Casting | 6 files, +568 | [below](#17-and-18-the-houses) |
 | **18** | `workshop/playhouses/andersen/commission` | `rehearsal/playhouses/andersen` | Casting | 5 files, +506 | below |
 | **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +467 | [its own page](../check-playhouse/README.md) |
@@ -54,7 +54,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and for commissions (#581)"
 ```
 
-15 files, +1300 −10.
+15 files, +1307 −10.
 
 **All other patches go in unchanged afterwards.** Because the queues are in the same files already, these are the values on this way. They take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) (number 8) and [the merge queue](../merge-queue/how-it-gets-in.md) (number 14). Every file that isn't named here keeps its value. **`AGENTS.md`** isn't touched by any of them. It stays as the Owner amended it in #607 (`5298e30d0eae07f90d236536fa134f6ecdbd1f0b`), and not as number 2 says further down.
 
@@ -64,10 +64,10 @@ Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and
 | **the queues,** on `21c5208` | `delivery/check-templates.mjs` | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
 | **the queues,** on `21c5208` | `delivery/check-templates.test.mjs` | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
 | **the queues,** on `21c5208` | `delivery/check.mjs` | `2caf3829fb165b5262d96df950c541253d72fcab` |
-| **the queues,** on `21c5208` | `delivery/items.md` | `9d3e5d8c3542cd19d05bdaad6e7e54b2aea7211c` |
+| **the queues,** on `21c5208` | `delivery/items.md` | `597e116a0c122f8ca9d7830d9092b375312fcd90` |
 | **the queues,** on `21c5208` | `delivery/items.mjs` | `5abbf7791799a92e82bf55f6559977760948bc40` |
 | **the queues,** on `21c5208` | `delivery/items.test.mjs` | `291ae18aba676f2540585113cf57b70d3272350f` |
-| **the queues,** on `21c5208` | `delivery/post.md` | `bf5cfe14e0745c5fa88a7ceb5dce4ecb81e171fb` |
+| **the queues,** on `21c5208` | `delivery/post.md` | `db69e007b9928d9759de30c5b591414abfeb553a` |
 | **the queues,** on `21c5208` | `delivery/post.mjs` | `5d6522a64daea6fe4046ebf5b98da9b70aeb43c8` |
 | **the queues,** on `21c5208` | `delivery/post.test.mjs` | `b375d3ac8ae03cbbb63719c849df65d10db86cce` |
 | **the queues,** on `21c5208` | `delivery/queue-fixture.mjs` | `69c873dff8fd9f310d6fb98e492289cb2b6acf06` |
