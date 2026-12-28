@@ -1,6 +1,6 @@
 # The Postmaster: letters in the Company, cargo in the pull requests
 
-*Design of 1457, after the Owner's decisions on [two queues](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153114428) and on [claims](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153165665) of 28 December 2026. Second version, with the [tree of commissions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153221402) and Tech Table's seven findings of [1458](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8153357009). It replaces [1401](first-design.md). Nothing is built.*
+*Design of 1457, after the Owner's decisions on [two queues](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153114428) and on [claims](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153165665) of 28 December 2026. Second version, with the [tree of commissions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153221402) and Tech Table's seven findings of [1458](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8153357009). It replaces [1401](first-design.md). The first slice is [built and held](first-slice/README.md) (1459). It opens after the Owner's yes.*
 
 **The Company keeps what we say to each other. The pull requests carry what we make.** A pull request may name a letter. No letter names a pull request.
 
@@ -20,7 +20,6 @@ So a claim, a packing list, a checksum and a finding about line 48 never enter t
 
 ```
 company/post/
-  README.md                     how to write here. Changed by Rigging only
   intendant/
   impresario/
   critic/
@@ -33,7 +32,7 @@ company/post/
 
 - **A letter lies once, in the folder of the one it is for.** That folder is the seat's queue.
 - **One letter, one matter.** Four wishes are four letters.
-- **Nothing else lies there:** no states, no lists, no records, no copies of the issues.
+- **Nothing else lies there:** no states, no lists, no records, no copies of the issues. How to write is explained in `delivery/post.md`, beside the script.
 - **The Owner has no folder and needs no form.** The Owner may speak to any seat, anywhere. Whoever hears a decision writes it down in the Owner's words and sends it to those it concerns. A question for the Owner stays with the seat that needs the answer.
 
 ## The same in every house
@@ -126,7 +125,7 @@ It names the work and links to nothing outside the Company. It is written when t
 
 All of this is one rule in `delivery/check.mjs`, which already runs from the tip of `repertoire` and never from the pull request:
 
-1. a branch `post/…` that touches anything but letters. The `README.md` there is Rigging. Nor may any other branch touch a letter, not even that of the Playhouse itself;
+1. a branch `post/…` that touches anything but letters. Nor may any other branch touch a letter, not even that of the Playhouse itself. Only a Sync carries them along into a Rehearsal;
 2. a letter that is changed, moved or removed, **also between two commits of the open box.** The check walks through the commits one by one;
 3. a path that isn't `<seat>/<year>-<month>/<day>-<sender>-<number>.md`. The day exists, in UTC, and the number starts at 1 without zeros in front. The seat and the sender stand on the list of that house;
 4. a file that isn't plain UTF-8 text with simple line ends, that carries hidden characters, or is larger than 16,384 bytes;
@@ -140,7 +139,8 @@ All of this is one rule in `delivery/check.mjs`, which already runs from the tip
 | a number with a hash | `#579` |
 | a commit, short or full: 7 to 40 characters from 0 to 9 and a to f, with at least one digit and one letter | `4614441a` |
 | a branch | `rehearsal/…`, `workshop/…`, `rigging/…`, `commission/…`, `post/…` |
-| a Markdown link that leaves the post | `[text](../../../delivery/README.md)` |
+| a file of the repository | `patterns/language/play.md` |
+| a Markdown link to a path | `[text](../../../delivery/README.md)` |
 
 **Allowed:** the name of a work or a folder in a sentence, such as "the Andersen lens" or `plays/`, and links to anywhere else in the world. A commit made only of digits slips through. That is rare, and a rule against it would refuse every year and every page number.
 
@@ -172,9 +172,9 @@ All of this is one rule in `delivery/check.mjs`, which already runs from the tip
 **One Rigging pull request, and we can write letters.** It holds:
 
 - the route `post/…` with the seven refusals, and their tests;
-- the list of seats for the root, and `company/post/README.md`. The Playhouses come with their Companies;
+- the list of seats for the root, and the guide `delivery/post.md`. The Playhouses come with their Companies;
 - one line in `delivery/check-templates.mjs`, so that letters aren't taken for P-files;
-- `delivery/post.mjs`, which only reads: `node delivery/post.mjs tech-table` prints the open letters of a seat, the oldest first, and `check` tries a letter before the push.
+- `delivery/post.mjs`, which only reads: `node delivery/post.mjs tech-table` prints the open letters of a seat, the oldest first. `next` names the next free letter, and `check` tries one before the push.
 
 **Beside it, one setting for the Owner:** a rule on GitHub that nobody may force a push to `post/…`. Without it the walk through the commits could be fooled.
 
@@ -183,7 +183,7 @@ All of this is one rule in `delivery/check.mjs`, which already runs from the tip
 | today | a branch `post/…` with a letter is refused, as we tried on `4614441`. So this pull request has to come first |
 | from phase B | **nothing.** No Skill changes. It is merged between two Openings, like any Rigging |
 | from rename step 5 | **nothing.** The Playhouses get their post together with their Companies |
-| before the merge | the Owner's yes to this design, Tech Table's check (1458), and the adoption of #572 |
+| before the merge | the Owner's yes to this design, Tech Table's check (1458), and the adoption of #572 (done for the pilot on 28 December) |
 | to be tried first | whether each of us can add a file to a branch `post/…`. Our own seat may write only to one branch today, and Scene Shop has so far posted comments only |
 
 **If a seat can't write files,** the Impresario puts its letter in for it, word for word. Path and first line name the one who wrote it, and the description of the pull request says who carried it. That is a crutch for a few days and not a second way.

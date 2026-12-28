@@ -1,0 +1,538 @@
+diff --git a/delivery/README.md b/delivery/README.md
+index 523dc82..3ceb3be 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -15,6 +15,7 @@ The [units registry](units.json) defines the Solution collections and the depth
+ | Closing Casting | `workshop/<area>/<scope>/close` → registered Rehearsal | Adds only the commission's spent mark |
+ | Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered scope and its own spent mark |
+ | Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` |
++| Post | This repository's `post/<date>-<number>` → default branch | New letters under `company/post/<seat>/` |
+ | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
+ | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
+ 
+@@ -32,6 +33,8 @@ The collection `playhouses/` was formerly called `houses/`. Older records and pr
+ 
+ `company/` holds the standing Positions of the Company, its overview with the current casting, and its chart. The whole folder is one unit, once the registry names it. `company` stays reserved as well.
+ 
++`company/post/` is no part of that unit. It keeps the [letters of the Company](post.md), and only the route `post/` brings them in. The checker refuses a letter that is changed, moved or removed, also between two commits of one PR. It refuses a letter that names a PR, an issue, a branch, a commit or a file of this repository. A PR may name a letter. `post.mjs` shows a seat what waits for it and writes nothing. The seats stand in `check.mjs`.
++
+ A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+ 
+ **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
+index 4588ca3..9b79dce 100644
+--- a/delivery/check-templates.mjs
++++ b/delivery/check-templates.mjs
+@@ -159,6 +159,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
+   const col = parts[0];
+   if (parts.length < 2 || !ACTIVE_COLLECTIONS.has(col)) return { check: false, reason: 'outside-active-collections' };
+   if (parts.includes('commissions')) return { check: false, reason: 'commission-doc' };
++  // The letters of the Company are correspondence. delivery/check.mjs reads them, on the route post/.
++  if (rel.startsWith('company/post/')) return { check: false, reason: 'company-post' };
+   if (isHistorical(rel, evidencePatterns)) return { check: false, reason: 'historical-evidence' };
+ 
+   const depths = opts.depths ?? {};
+diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
+index c8f3ec6..582a0f9 100644
+--- a/delivery/check-templates.test.mjs
++++ b/delivery/check-templates.test.mjs
+@@ -585,6 +585,13 @@ test('21. company/: Positions are checked, the overview and the chart pass', { s
+   assert.equal(res.loreCheck.ran, true);
+ });
+ 
++test('21b. company/post/: a letter is correspondence and no P-file', { skip: SKIP_REASON }, t => {
++  const r = makeRepo(t, {}, { 'company/post/critic/2026-12/28-impresario-1.md': 'Position: Impresario, wish | a word | for the record\n' });
++  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
++  assert.equal(res.ok, true, JSON.stringify(res, null, 2));
++  assert.deepEqual(res.pFiles, []);
++});
++
+ test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, t => {
+   for (const [rel, body] of [
+     ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
+diff --git a/delivery/check.mjs b/delivery/check.mjs
+index 2d65368..acb30c6 100644
+--- a/delivery/check.mjs
++++ b/delivery/check.mjs
+@@ -108,6 +108,8 @@ function unitLength(parts) {
+ }
+ 
+ function owningUnit(path) {
++  // The letters of the Company are correspondence, never part of its art.
++  if (isPostPath(path)) return null;
+   const parts = path.split('/');
+   const length = unitLength(parts);
+   return length && parts.length > length ? parts.slice(0, length).join('/') : null;
+@@ -506,6 +508,147 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
+     `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}. ${registeredRoute}`);
+ }
+ 
++// The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
++const postDirectory = 'company/post';
++export const seats = {
++  intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
++  'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
++};
++const seatSlugs = Object.keys(seats).join('|');
++const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
++const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
++const postBranch = /^post\/(\d{4}-\d{2}-\d{2})-[1-9]\d*(?![\s\S])/;
++const letterLimit = 16 * 1024;
++const postRoute = `Letters travel alone, through post/<date>-<number>, as new files under ${postDirectory}/<seat>/.`;
++
++function isPostPath(path) {
++  const lower = path.toLowerCase();
++  return lower === postDirectory || lower.startsWith(`${postDirectory}/`);
++}
++
++const isDay = day => !Number.isNaN(Date.parse(`${day}T00:00:00Z`)) && new Date(`${day}T00:00:00Z`).toISOString().startsWith(day);
++
++/** Splits the path of a letter into its name, seat, sender, day and number. Returns null for any other path. */
++export function letterAt(path) {
++  const [, seat, month, date, sender, number] = letterPath.exec(path) ?? [];
++  if (!seat || !isDay(`${month}-${date}`)) return null;
++  return { path, name: path.slice(postDirectory.length + 1, -3), seat, sender, day: `${month}-${date}`, number: Number(number) };
++}
++
++/** Reads the lines a script needs: the opening line, and the letters this one answers or replaces. */
++export function readLetter(text) {
++  const [first, ...rest] = text.split('\n');
++  const [, sender, action] = /^Position: ([^,|]+), [^|]*[^|\s] \| [^|]*[^|\s] \| (for [^|]*[^|\s])$/.exec(first) ?? [];
++  const asks = /^for (?:the )?([^:]+): \S/.exec(action ?? '')?.[1];
++  const refers = [];
++  for (const line of rest) {
++    const [, kind, name] = /^(Answers|Replaces): (.*)$/.exec(line) ?? [];
++    if (!kind) break;
++    refers.push({ kind, name });
++  }
++  return { sender, asks, news: action === 'for the record', refers };
++}
++
++// A pull request may name a letter. No letter names a pull request, an issue, a branch, a commit or a file of the repository.
++const repositoryLink = /kai-hacks-ai\/khai-plays/iu;
++const wrongWay = [
++  [repositoryLink, 'a link into this repository'],
++  [/(?<!&)#\d+\b|\bGH-\d+\b/iu, 'the number of a pull request or an issue'],
++  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
++  [/(?<![\w./-])(?:(?:refs\/heads|origin)\/\S|rehearsal\/[\w-]+\/[\w-]|workshop\/[\w-]+\/[\w-]+\/[\w-]|hotfix\/[\w-]+\/[\w-]|(?:rigging|commission)\/[\w-]|post\/\d{4}-)/iu, 'a branch'],
++  [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z]+\b/iu, 'a file of the repository'],
++];
++const abroad = /\bhttps?:\/\/[^\s<>()\]]+/giu;
++
++function wrongReference(text) {
++  // What a link to elsewhere contains is no reference to this repository. A letter is named without its folder and ending.
++  const prose = text.replace(abroad, link => repositoryLink.test(link) ? link : ' ');
++  for (const [pattern, what] of wrongWay) {
++    const found = pattern.exec(prose)?.[0];
++    if (found) return `It names ${what}: ${JSON.stringify(found)}.`;
++  }
++  for (const [, inline, defined] of prose.matchAll(/\]\(\s*<?([^\s)>]*)|^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gmu)) {
++    const target = inline ?? defined;
++    if (target && !target.startsWith('#')) return `It links to ${JSON.stringify(target)}, which is neither a web page elsewhere nor a place in the letter.`;
++  }
++  return undefined;
++}
++
++/** Says what is wrong with one letter, or returns undefined. `known` tells whether a letter of this path exists. */
++export function letterProblem(path, bytes, known) {
++  const letter = letterAt(path);
++  if (!letter) return `Its path isn't ${postDirectory}/<seat>/<year>-<month>/<day>-<sender>-<number>.md with seats and a day that exist.`;
++  if (bytes.length > letterLimit) return `It is larger than ${letterLimit} bytes.`;
++  let text;
++  try {
++    text = pathDecoder.decode(bytes);
++  } catch {
++    return 'It is not UTF-8 text.';
++  }
++  if (text.includes('\r')) return 'It has Windows line ends. Save it with simple ones.';
++  if (/[^\P{Cc}\n\t]|[\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/u.test(text)) return 'It holds hidden characters.';
++  if (!text.endsWith('\n')) return 'Its last line has no end.';
++  const { sender, asks, news, refers } = readLetter(text);
++  if (!sender || (!asks && !news)) {
++    return 'Its first line isn\'t "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.';
++  }
++  if (sender !== seats[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(seats[letter.sender])}.`;
++  if (asks && asks !== seats[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(seats[letter.seat])}.`;
++  for (const { kind, name } of refers) {
++    const target = letterAt(`${postDirectory}/${name}.md`);
++    if (!target || name === letter.name || !known(target.path)) return `${kind}: there is no letter ${JSON.stringify(name)}.`;
++    if (kind === 'Replaces' && target.sender !== letter.sender) return `Only its sender can replace ${name}.`;
++    if (target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
++  }
++  return wrongReference(text);
++}
++
++const lettersOf = files => new Map([...files].filter(([path]) => isPostPath(path)));
++
++function checkPost(route, paths) {
++  const { from, to, baseSha, headSha, sameRepository, defaultBranch, mergeFiles } = route;
++  const [, day] = postBranch.exec(from) ?? [];
++  if (!day || !isDay(day)) reject(`Invalid branch for letters: ${JSON.stringify(from)}.`, 'Use post/<year>-<month>-<day>-<number>.');
++  if (!sameRepository || to !== defaultBranch) reject('Letters require a same-repository branch.', `Target ${defaultBranch}.`);
++  if (baseSha !== requiredDefaultTip(route)) reject('Letters require the current default tip.', 'Refresh the PR and rerun the check.');
++  if (!paths.length) reject('There is no letter yet.', `Add one under ${postDirectory}/<seat>/.`);
++  const foreign = paths.find(path => !isPostPath(path));
++  if (foreign) reject(`${JSON.stringify(foreign)} is no letter.`, postRoute);
++
++  // Every commit keeps every letter of its parents, so nothing is changed, moved or removed on the way either.
++  const seen = new Map();
++  const at = sha => {
++    if (!seen.has(sha)) {
++      seen.set(sha, new Map(gitPaths('ls-tree', '-r', '-z', sha, '--', `${postDirectory}/`).map(line => {
++        const tab = line.indexOf('\t');
++        return [line.slice(tab + 1), line.slice(0, tab)];
++      })));
++    }
++    return seen.get(sha);
++  };
++  const keep = (before, after) => {
++    const lost = [...before].find(([path, entry]) => after.get(path) !== entry);
++    if (lost) {
++      reject(`The letter ${JSON.stringify(lost[0])} was changed, moved or removed.`,
++        'A letter stays as it was sent. Write a new one with "Replaces:". If this box holds the damage, shut it and open a new one with the good letters.');
++    }
++  };
++  for (const line of git('rev-list', '--reverse', '--parents', `${baseSha}..${headSha}`).trim().split('\n').filter(Boolean)) {
++    const [sha, ...parents] = line.split(' ');
++    for (const parent of parents) keep(at(parent), at(sha));
++  }
++  const letters = lettersOf(mergeFiles);
++  keep(at(baseSha), letters);
++  keep(at(headSha), letters);
++  for (const path of paths) {
++    const entry = letters.get(path);
++    if (!/^100644 blob /.test(entry ?? '')) reject(`The letter ${JSON.stringify(path)} is not a plain file.`, postRoute);
++    const problem = letterProblem(path, blob(oid(entry)), other => letters.has(other));
++    if (problem) reject(`The letter ${JSON.stringify(path)} can't be delivered. ${problem}`, 'Try it with node delivery/post.mjs check before the push.');
++  }
++  return 'Post';
++}
++
+ const commissionDirectory = 'delivery/commissions';
+ const commissionPath = new RegExp(`^${commissionDirectory}/(${slug})\\.json(?![\\s\\S])`);
+ // PLAN §3.1 closes the studies at 3259c1b. The 10-intent folder can still take additions.
+@@ -1406,6 +1549,10 @@ function judgeRoute(route, paths, retirementPaths) {
+   refuseOldCollector(to);
+   if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
+   if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
++  if (from.startsWith('post/')) return checkPost(route, paths);
++  const letter = paths.find(path => isPostPath(path));
++  const bringsLetters = to.startsWith('rehearsal/') && branchParts(from, 'workshop')?.at(-1).startsWith('sync-');
++  if (letter && !bringsLetters) reject(`${JSON.stringify(letter)} is a letter.`, postRoute);
+   if (from.startsWith('commission/')) {
+     if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
+     route.defaultTip = requiredDefaultTip(route);
+@@ -1472,7 +1619,7 @@ function advise(remote, ref, head) {
+     return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
+       changedPaths(baseSha, merge));
+   };
+-  if (/^(rehearsal|commission|rigging)\//.test(from)) {
++  if (/^(rehearsal|commission|rigging|post)\//.test(from)) {
+     console.log(`Delivery guidance: ${from} → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
+     return;
+   }
+diff --git a/delivery/post.md b/delivery/post.md
+new file mode 100644
+index 0000000..d0ffe0b
+--- /dev/null
++++ b/delivery/post.md
+@@ -0,0 +1,47 @@
++# The post of the Company
++
++Here we keep what we say to each other: wishes, questions, answers, decisions, news. What we make travels in pull requests. **Will it change a file of the repository? Then it belongs there. Otherwise it is a letter.**
++
++## Writing a letter
++
++One letter, one matter. It lies in the folder of the seat it is for, and its path is its name for ever.
++
++```
++node delivery/post.mjs next impresario tech-table
++company/post/tech-table/2026-12/28-impresario-4.md
++```
++
++Write it as you speak. Only the first line has a form:
++
++```
++Position: Impresario, wish | the cook's songs in Low German | for Tech Table: tell us who could judge them
++
++Scene Shop wants two of the songs sung on stage. We can't tell good from bad here.
++Do you know of a dictionary or a person for Flensborg around 1845?
++
++The Impresario
++```
++
++- **Somebody has to do something:** end the first line with `for <seat>: <what>`. The letter stays open until that seat answers.
++- **It is only news:** end it with `for the record`.
++- **You answer:** put `Answers: tech-table/2026-12/28-impresario-4` under the first line, and send your letter to the one who asked. "Not yet, I am waiting for the dictionary" is an answer too.
++- **You change your mind:** write a new letter with `Replaces: <letter>`. A letter that was sent stays as it was.
++
++**A letter names no pull request, issue, branch, commit or file of the repository.** Say "the Andersen lens", and everybody knows. A pull request may name a letter, with a line `Serves: tech-table/2026-12/28-impresario-4` in its description.
++
++## Reading
++
++```
++git fetch --prune
++node delivery/post.mjs tech-table
++```
++
++It shows what waits for you, whose answer you wait for, and the news since yesterday. Letters count as soon as they lie in the open box.
++
++## The box
++
++One branch `post/<date>-<number>` is always open, with its pull request. Add your letter there as a new file, after `node delivery/post.mjs check <file>`. Nobody writes comments on that pull request, and nobody changes a letter in it.
++
++Before the Owner is asked to approve it, the next box is opened from its last commit. Nothing is merged while an Opening is under way.
++
++**A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.
+diff --git a/delivery/post.mjs b/delivery/post.mjs
+new file mode 100644
+index 0000000..150a89a
+--- /dev/null
++++ b/delivery/post.mjs
+@@ -0,0 +1,84 @@
++#!/usr/bin/env node
++// Shows a seat of the Company what waits for it, and tries a letter before the push. It writes nothing.
++import { execFileSync } from 'node:child_process';
++import { readFileSync, realpathSync } from 'node:fs';
++import { fileURLToPath } from 'node:url';
++import { parseArgs } from 'node:util';
++import { letterAt, letterProblem, readLetter, seats } from './check.mjs';
++
++const usage = `usage: node delivery/post.mjs <seat>                 what waits for this seat
++       node delivery/post.mjs next <sender> <seat>    the path for a new letter
++       node delivery/post.mjs check <file>...         whether letters can be delivered, from the root of the checkout
++Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
++const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
++
++/** Every letter on the default branch and in the boxes that are still open, as last fetched. */
++export function collect(remote = 'origin') {
++  const refs = git('for-each-ref', '--format=%(refname)', `refs/remotes/${remote}/repertoire`, `refs/remotes/${remote}/post`).split('\n').filter(Boolean);
++  if (!refs.includes(`refs/remotes/${remote}/repertoire`)) throw new Error(`${remote}/repertoire is unknown here. Fetch first.`);
++  const letters = new Map();
++  for (const ref of refs) {
++    for (const line of git('ls-tree', '-r', '-z', '--full-tree', ref, '--', 'company/post/').split('\0').filter(Boolean)) {
++      const [meta, path] = line.split('\t');
++      const letter = letterAt(path);
++      if (letter && !letters.has(letter.name)) letters.set(letter.name, { ...readLetter(git('cat-file', 'blob', meta.split(' ')[2])), ...letter, id: meta.split(' ')[2] });
++    }
++  }
++  return letters;
++}
++
++const inOrder = (a, b) => a.day.localeCompare(b.day) || a.number - b.number || a.sender.localeCompare(b.sender);
++
++/** A letter that asks for something is open until its seat has answered, or its sender has replaced it. */
++export function openLetters(letters) {
++  const settled = new Set([...letters.values()].flatMap(letter => letter.refers
++    .filter(({ kind, name }) => kind === 'Replaces' || letter.sender === letters.get(name)?.seat).map(({ name }) => name)));
++  return [...letters.values()].filter(letter => letter.asks && !settled.has(letter.name)).sort(inOrder);
++}
++
++function show(seat, today) {
++  const letters = collect();
++  const open = openLetters(letters);
++  const yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
++  const parts = [
++    ['Waits for you', open.filter(letter => letter.seat === seat)],
++    ['You wait for an answer', open.filter(letter => letter.sender === seat)],
++    ['News for you since yesterday', [...letters.values()].filter(letter => letter.seat === seat && letter.news && letter.day >= yesterday).sort(inOrder)],
++  ];
++  return [seats[seat], ...parts.map(([title, list]) => `${title}: ${list.length || 'nothing'}`
++    + list.map(({ id, path }) => `\n- ${git('cat-file', 'blob', id).split('\n')[0]}\n  ${path}`).join(''))].join('\n\n');
++}
++
++function next(sender, seat, today) {
++  const taken = [...collect().values()].filter(letter => letter.sender === sender && letter.seat === seat && letter.day === today).map(({ number }) => number);
++  return `company/post/${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${Math.max(0, ...taken) + 1}.md`;
++}
++
++function check(files) {
++  const letters = collect();
++  const known = path => files.includes(path) || letters.has(letterAt(path)?.name);
++  return files.map(path => {
++    const problem = letterProblem(path, readFileSync(path), known);
++    if (problem) process.exitCode = 1;
++    return `${path}: ${problem ?? 'can be delivered.'}`;
++  }).join('\n');
++}
++
++function main(argv) {
++  const { positionals: [action, ...rest] } = parseArgs({ args: argv, allowPositionals: true });
++  const isSeat = name => Object.hasOwn(seats, name);
++  const today = new Date().toISOString().slice(0, 10);
++  if (action && isSeat(action) && !rest.length) return show(action, today);
++  if (action === 'next' && rest.length === 2 && rest.every(isSeat)) return next(...rest, today);
++  if (action === 'check' && rest.length) return check(rest.map(path => path.replaceAll('\\', '/')));
++  throw new Error(usage);
++}
++
++if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  try {
++    console.log(main(process.argv.slice(2)));
++  } catch (error) {
++    console.error(error.message);
++    process.exitCode = 2;
++  }
++}
+diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
+new file mode 100644
+index 0000000..a841687
+--- /dev/null
++++ b/delivery/post.test.mjs
+@@ -0,0 +1,156 @@
++// The letters of the Company: the route post/<date>-<number> in check.mjs, and post.mjs, which reads them.
++import assert from 'node:assert/strict';
++import { execFileSync, spawnSync } from 'node:child_process';
++import { copyFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { dirname, join } from 'node:path';
++import { test } from 'node:test';
++import { fileURLToPath } from 'node:url';
++import { letterProblem } from './check.mjs';
++
++const here = dirname(fileURLToPath(import.meta.url));
++const at = name => `company/post/${name}.md`;
++const wish = 'tech-table/2026-12/28-impresario-1';
++const answer = 'impresario/2026-12/28-tech-table-1';
++const letter = (from, end, body = 'Some words.\n', more = '') => `Position: ${from}, wish | the songs of the cook | ${end}\n${more}\n${body}`;
++const asked = letter('Impresario', 'for Tech Table: tell us who could judge them');
++const answered = letter('Tech Table', 'for the record', undefined, `Answers: ${wish}\n`);
++const box = 'post/2026-12-28-1';
++
++function repository(t) {
++  const cwd = mkdtempSync(join(tmpdir(), 'delivery-post-'));
++  t.after(() => rmSync(cwd, { recursive: true, force: true }));
++  const env = { ...process.env, GIT_CONFIG_GLOBAL: join(cwd, 'none'), GIT_CONFIG_NOSYSTEM: '1',
++    GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'test@example.invalid', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'test@example.invalid' };
++  const git = (...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8' }).trim();
++  git('init', '-q');
++  git('config', 'core.autocrlf', 'false');
++  for (const name of ['check.mjs', 'units.json']) copyFileSync(join(here, name), join(cwd, '.git', name));
++  /** Writes files, or removes those that are null, and commits them on top of `from`. */
++  const commit = (files, from) => {
++    if (from) git('checkout', '-q', '--detach', from);
++    for (const [path, text] of Object.entries(files)) {
++      if (text === null) git('rm', '-q', path);
++      else {
++        mkdirSync(join(cwd, dirname(path)), { recursive: true });
++        writeFileSync(join(cwd, path), text);
++      }
++    }
++    git('add', '-A');
++    git('commit', '-q', '--allow-empty', '-m', 'fixture');
++    return git('rev-parse', 'HEAD');
++  };
++  const ref = (branch, sha) => git('update-ref', `refs/remotes/origin/${branch}`, sha);
++  const base = commit({ 'README.md': 'KHAI PLAYS\n' });
++  ref('repertoire', base);
++  const judge = (head, { from = box, to = 'repertoire', tip = base, fork = false } = {}) => {
++    const merge = git('commit-tree', `${head}^{tree}`, '-p', tip, '-p', head, '-m', 'test merge');
++    const event = join(cwd, '.git', 'event.json');
++    writeFileSync(event, JSON.stringify({ number: 7, repository: { default_branch: 'repertoire' }, pull_request: {
++      base: { ref: to, sha: tip, repo: { id: 1 } }, head: { ref: from, sha: head, repo: { id: fork ? 2 : 1 } } } }));
++    const run = spawnSync(process.execPath, [join(cwd, '.git', 'check.mjs')], { cwd, encoding: 'utf8', env: { ...env, GITHUB_EVENT_PATH: event, GITHUB_SHA: merge } });
++    return run.status === 0 ? run.stdout.trim().split('\n').at(-1) : run.stderr.trim();
++  };
++  return { cwd, git, commit, ref, base, judge };
++}
++
++test('letters and their answers pass through a box', t => {
++  const { commit, base, judge } = repository(t);
++  assert.equal(judge(commit({ [at(answer)]: answered }, commit({ [at(wish)]: asked }, base))), 'Delivery route passed: Post.');
++});
++
++test('a box holds letters only, and letters travel in no other way', t => {
++  const { commit, base, judge } = repository(t);
++  const one = commit({ [at(wish)]: asked }, base);
++  for (const path of ['README.md', 'company/critic.md', 'plays/a/play.md', 'company/post/README.md', 'company/post/list.json', 'company/post/tech-table/notes.md']) {
++    assert.match(judge(commit({ [path]: 'Something else.\n' }, one)), /refused/, path);
++  }
++  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'post/today', 'post/2026-02-30-1', 'post/2026-12-28-0', 'post/2026-12-28-1/more']) {
++    assert.match(judge(one, { from }), /refused/, from);
++  }
++  assert.match(judge(one, { fork: true }), /same-repository/);
++  assert.match(judge(one, { to: 'rehearsal/company/standing' }), /same-repository branch/);
++});
++
++test('a letter stays as it was sent, on the default branch and inside an open box', t => {
++  const { git, commit, base, ref, judge } = repository(t);
++  const sent = commit({ [at(wish)]: asked }, base);
++  const lost = /was changed, moved or removed/;
++  assert.match(judge(commit({ [at(wish)]: `${asked}More.\n` }, sent)), lost, 'changed in the open box');
++  assert.match(judge(commit({ [at(wish)]: null, [at(answer)]: letter('Tech Table', 'for the record') }, sent)), lost, 'removed in the open box');
++  const back = commit({ [at(wish)]: asked }, commit({ [at(wish)]: `${asked}More.\n` }, sent));
++  assert.match(judge(back), lost, 'changed and changed back');
++  ref('repertoire', sent);
++  assert.match(judge(commit({ [at(wish)]: `${asked}More.\n` }, sent), { tip: sent }), lost, 'changed after the merge');
++  // A box may take in the default branch, and the next box may begin in the one before.
++  const other = commit({ [at('critic/2026-12/28-impresario-1')]: letter('Impresario', 'for the record') }, base);
++  git('checkout', '-q', '--detach', other);
++  git('merge', '-q', '--no-ff', '-m', 'update', sent);
++  assert.equal(judge(git('rev-parse', 'HEAD'), { tip: sent }), 'Delivery route passed: Post.');
++  assert.equal(judge(commit({ [at(answer)]: answered }, sent), { tip: sent, from: 'post/2026-12-28-2' }), 'Delivery route passed: Post.');
++});
++
++test('a letter is a plain file with one matter in the agreed form', () => {
++  const known = path => path === at(wish);
++  const problem = (name, text) => letterProblem(at(name), Buffer.from(text), known);
++  assert.equal(problem(wish, asked), undefined);
++  assert.equal(problem(wish, asked.replace('for Tech Table', 'for the Tech Table')), undefined);
++  assert.equal(problem(answer, answered), undefined);
++  for (const [name, text, why] of [
++    ['tech-table/2026-12/32-impresario-1', asked, /day/],
++    ['tech-table/2026-12/28-impresario-01', asked, /path/],
++    ['tech-table/2026-12/28-somebody-1', asked, /path/],
++    ['owner/2026-12/28-impresario-1', asked, /path/],
++    [wish, asked.replaceAll('\n', '\r\n'), /Windows/],
++    [wish, `\ufeff${asked}`, /hidden/],
++    [wish, `${asked}\u202eabc\n`, /hidden/],
++    [wish, asked.trimEnd(), /last line/],
++    [wish, asked + 'x'.repeat(16384), /larger/],
++    [wish, 'Dear all,\n', /first line/],
++    [wish, asked.replace('for Tech Table: tell us who could judge them', 'for Tech Table'), /first line/],
++    [wish, letter('Critic', 'for Tech Table: answer'), /names "Critic"/],
++    [wish, letter('Impresario', 'for Critic: answer'), /is for "Critic"/],
++    [answer, answered.replace(wish, 'tech-table/2026-12/28-impresario-9'), /no letter/],
++    ['critic/2026-12/28-scene-shop-1', letter('Scene Shop', 'for the record', undefined, `Answers: ${wish}\n`), /neither written/],
++    [answer, answered.replace('Answers', 'Replaces'), /Only its sender/],
++  ]) assert.match(problem(name, text) ?? 'passed', why, `${name}: ${text.slice(0, 80)}`);
++  assert.match(letterProblem(at(wish), Buffer.from([0xff, 0xfe, 0x0a]), known), /UTF-8/);
++});
++
++test('no letter points at a pull request, and ordinary words pass', () => {
++  const problem = body => letterProblem(at(wish), Buffer.from(letter('Impresario', 'for the record', `${body}\n`)), () => true);
++  for (const body of [
++    'See https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/579.', 'raw.githubusercontent.com/Kai-Hacks-AI/KHAI-PLAYS/main/README.md',
++    'It is in #579.', 'It is in GH-579.', 'Look at 4614441a.', `Look at ${'ab12'.repeat(10)}.`,
++    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On post/2026-12-28-1 now.', 'On origin/repertoire now.',
++    'Read patterns/language/play.md.', 'Read delivery/check.mjs.', '[here](../../../delivery/README.md)', '[here](28-impresario-2.md)', '[here]\n\n[here]: ../x',
++  ]) assert.match(problem(body) ?? 'passed', /^It (?:names|links)/, body);
++  for (const body of [
++    'The Andersen lens has opened, and plays/ has a new neighbour.', 'In 1845, on page 9350, with 12345678 words.', 'The facade was defaced.',
++    'See https://andersen.sdu.dk/liv/index.html#1845 and [the map](https://example.org/a1b2c3d4).', 'In the workshop/rehearsal of today.', 'Tea &#38; rum.', `As I wrote in ${wish}.`,
++  ]) assert.equal(problem(body), undefined, body);
++});
++
++test('post.mjs shows a seat what waits, from the default branch and the open box', t => {
++  const { cwd, commit, base, ref, git } = repository(t);
++  const today = new Date().toISOString().slice(0, 10);
++  const name = (seat, sender, number) => `${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${number}`;
++  const asks = (number, what) => ({ [at(name('tech-table', 'impresario', number))]: letter('Impresario', `for Tech Table: ${what}`) });
++  const merged = commit({ ...asks(1, 'find a dictionary'), ...asks(2, 'count the pages'), ...asks(3, 'weigh the paper') }, base);
++  ref('repertoire', merged);
++  const open = commit({ ...asks(10, 'come to dinner'),
++    [at(name('impresario', 'tech-table', 1))]: letter('Tech Table', 'for the record', undefined, `Answers: ${name('tech-table', 'impresario', 1)}\n`),
++    [at(name('critic', 'impresario', 1))]: letter('Impresario', 'for the record', undefined, `Replaces: ${name('tech-table', 'impresario', 3)}\n`) }, merged);
++  ref(box, open);
++  mkdirSync(join(cwd, 'delivery'));
++  for (const file of ['check.mjs', 'post.mjs']) cpSync(join(here, file), join(cwd, 'delivery', file));
++  const run = (args, folder = cwd) => spawnSync(process.execPath, [join(cwd, 'delivery/post.mjs'), ...args], { cwd: folder, encoding: 'utf8' });
++  const seen = run(['tech-table'], join(cwd, 'delivery')).stdout;
++  assert.match(seen, /^Tech Table\n\nWaits for you: 2\n- .*count the pages\n.*\n- .*come to dinner/, 'oldest first, 2 before 10');
++  assert.doesNotMatch(seen, /find a dictionary|weigh the paper/);
++  assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 2\n[\s\S]*News for you since yesterday: 1/);
++  assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 11)));
++  git('checkout', '-q', '--detach', open);
++  assert.equal(run(['check', at(name('tech-table', 'impresario', 10))]).status, 0);
++  assert.equal(run(['owner']).status, 2);
++});
