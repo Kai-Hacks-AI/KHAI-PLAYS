@@ -1,19 +1,21 @@
 # One runner for every session with a model
 
-*Item 1655, for the Owner's decision on [#613](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/613). A design and nothing more. Nothing is built, and nothing changes under the sessions that are authorized today.*
+*Items 1655 and 1672, for the Owner's decision on [#613](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/613). A design and nothing more. Nothing is built, and nothing changes under the sessions that are authorized today.*
 
-**You type one short line, and the runner finds the rest.** It knows the machine, the login, the authorization and the next step. It is written in TypeScript with the tests first, it belongs to the Flyman, and it lives in OPERA. No path into a scratch folder, no commit to copy, no login to paste.
+**You approve, and the session runs without you.** [A page of its own](while-the-owner-is-away.md) (1672) shows how: on a fresh machine at GitHub, with a login that no seat can reach. Where a person starts a session by hand, it is one short line, and the runner finds the rest. It is written in TypeScript with the tests first, it belongs to the Flyman, and it lives in OPERA. No path into a scratch folder, no commit to copy, no login to paste.
 
 ```
 khai session playhouses/andersen auth-006 check
 ```
 
-## What you see
+## The steps
 
-| You type | What happens | A model? |
+**With Claude Code they follow each other at GitHub, and nobody types them.** By hand they are needed for trying, and for Codex:
+
+| One types | What happens | A model? |
 |---|---|---|
 | `khai machine` | once for each computer: it asks where the clone and the rooms shall be, looks for the programs and shows what is missing | no |
-| `khai login claude` · `khai login codex` | once for each program, and again only when a login has run out | no |
+| `khai login codex` | once, in the browser, and again only when the login has run out | no |
 | `khai session <unit> <authorization> check` | tries everything with a stand-in for the model, and takes its own room away again | no |
 | `… setup` | makes the room with exactly the authorized files | no |
 | `… start` | **the only step that costs something.** First it shows model, time and files in a few lines | **yes** |
@@ -47,20 +49,17 @@ Scenes with several performers, and readings in two steps, come later in the sam
 | **How is it pinned?** | exact version, installed once, and the real program instead of a placeholder | the same |
 | **How is it shut in?** | it gets a new home, no settings of yours, no connectors, and only a handful of variables | the same, and its own read-only sandbox |
 | **How are tools denied?** | it starts with exactly the tools of the authorization. For a reading that is none | its shell can't be taken away, as far as we know. So the network and the web search are off, and **if it uses any tool, the reading doesn't count** |
-| **How does it log in without a paste?** | the runner takes the login out of the Windows store and hands it to this one program | it keeps its own login, made once in the browser. The runner lends it to the room for the run and takes it back |
+| **How does it log in without a paste?** | GitHub hands the login to the one step that runs the session, and the runner to this one program | it keeps its own login, made once in the browser. The runner lends it to the room for the run and takes it back |
 | **How do we know what really ran?** | its first message names model, version, tools and connectors | its log doesn't, but its own session file does |
 
 **Both are needed for the first readings,** because one of the two tested Danish readers is `gpt-6.2-astra`. **Antigravity gets an adapter when a session needs it.** We don't build it ahead.
 
 ## The login
 
-**It is stored once, encrypted for your Windows account, in the Windows Credential Manager.** The runner asks only if nothing is there or if it has run out.
-
-- **There is one last paste.** Today's stored login can only be opened by PowerShell. So you give the login of Claude Code once more, to the new store.
+- **Claude Code:** it lies in a protected environment at GitHub. You put it there yourself, once a year. [Who can reach it, and who can't](while-the-owner-is-away.md#what-has-to-be-true-first).
+- **Codex:** it keeps its own login on your machine, made once in the browser. OpenAI doesn't want it in a public repository, so for the time being you start these few readings yourself.
 - **It never stands** in a room, a log, the repository or a lasting variable. After each step the runner looks through everything it keeps. If the login stands there, it stops and tells you to revoke it.
 - **Only your two subscriptions are used.** The runner refuses a key that is billed by use.
-
-Node has no way into that store by itself. It needs one small package, [`@napi-rs/keyring`](https://www.npmjs.com/package/@napi-rs/keyring), under the MIT licence. **That is the first decision for the Flyman's list.**
 
 ## Where it lives
 
@@ -83,7 +82,7 @@ You said: *"Then use KAAL packages and don't build our own."* We looked into [`@
 | **KAAL has it, and we take it** | starting a program without a shell, folders, reading files out of Git at one commit, unpacking archives, locks, looking for links |
 | **KAAL doesn't have it yet** | a time limit that ends a program with everything it started, a store for logins, a room that is shut off |
 
-**We recommend to build the three missing parts here, each behind its own small door, and to offer them to KAAL.** When KAAL has them, ours go. Waiting for KAAL would hold up the readings, and with them both houses.
+**We recommend to build the time limit and the shut-off room here, each behind its own small door, and to offer them to KAAL.** The store for logins isn't needed any more. When KAAL has them, ours go. Waiting for KAAL would hold up the readings, and with them both houses.
 
 ## The order
 
@@ -91,8 +90,8 @@ You said: *"Then use KAAL packages and don't build our own."* We looked into [`@
 
 | | What | Done when |
 |---:|---|---|
-| **1** | the frame, `machine`, `login`, and **reading with Claude Code** | `check` passes on your Windows machine, and a stop is proven for each rule below |
-| **2** | **reading with Codex** | the same |
+| **1** | the frame, and **reading with Claude Code at GitHub** | [the four trials](while-the-owner-is-away.md#it-shows-first-that-it-holds) hold, and a stop is proven for each rule below |
+| **2** | **reading with Codex,** on your machine | `check` passes there, with the same proofs |
 | **3** | **writing** | the runner makes the room of a session that is over, and it is the same file by file as the one of the old script. Only then do the old scripts for writing retire |
 | **4** | scenes and readings in two steps | when a new evaluation needs them |
 
@@ -110,8 +109,8 @@ You said: *"Then use KAAL packages and don't build our own."* We looked into [`@
 | | Question | We recommend |
 |---:|---|---|
 | **1** | May the Flyman own this runner in OPERA, with this frame and one adapter for each program? | yes |
-| **2** | May it keep the login in the Windows Credential Manager, with that one package? | yes |
-| **3** | May we build the three parts that KAAL lacks here, and offer them to KAAL? | yes |
+| **2** | May we build the two parts that KAAL lacks here, and offer them to KAAL? | yes |
+| **3** | [How it runs while you are away](while-the-owner-is-away.md#what-we-ask), with three questions of its own | the fresh machine at GitHub |
 
 With these three answers we begin with step 1. The readings themselves get their own questions, each with its own authorization.
 
@@ -148,4 +147,4 @@ With these three answers we begin with step 1. The readings themselves get their
 - **Nothing is copied by hand** into `%PUBLIC%`. The runner is read out of the clone at the commit that the authorization names.
 - **The whole tree of a program is ended with `taskkill /T`,** which every Windows has. Node alone ends only the first process.
 
-**We haven't tried yet, and each is a test of step 1 or 2 on Windows:** the Credential Manager through that package, `taskkill` on a program with children, the lending of Codex' login when it renews itself during a run, and starting Claude Code with no tool at all.
+**We haven't tried yet, and each is a test of step 1 or 2 on Windows:** `taskkill` on a program with children, the lending of Codex' login when it renews itself during a run, and starting Claude Code with no tool at all.
