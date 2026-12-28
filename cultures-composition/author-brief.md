@@ -1,10 +1,10 @@
 # Author's brief: a culture in nine files
 
-*A draft for the Owner. No session follows from it. What stands in [square brackets] is filled in once the Owner has chosen the culture.*
+*A draft for the Owner, filled in with Scene Shop's candidate (1217). It holds only if the Owner chooses this culture. No session follows from it.*
 
 ## The work
 
-You write one original Play. In it a culture is alive: [the community, its place and its time]. The people in it live in this culture and hardly ever talk about it.
+You write one original Play. In it a culture is alive: **the Danish minority in Flensborg, today.** The people belong to a small association that you invent, and it is preparing an evening in a hall it shares with others. That is all that is given. The people in it live in this culture and hardly ever talk about it.
 
 At least one file of each of the nine types belongs to the Play: Persona, Place, Piece, Plot, Plan, Position, Process, Pitch and the Play itself. Write as many more as the Play needs. A Sourcebook goes with them.
 
@@ -18,7 +18,7 @@ The Personas are people of this culture and nobody's example of it. They have wi
 
 ## In its own tongues
 
-Write each file in the tongue and register it would have here: [the tongues of this community, from Scene Shop's proposal and the Owner's choice]. Choose for each file whose tongue it is, and let the choice do something. Several tongues can stand in one Play, and in one file where a passage needs it. Write each file in its tongue from the first word.
+Write each file in the tongue and register it would have here. **That is Danish as it is spoken and written in South Schleswig, and German as it is spoken in Flensburg.** They aren't two camps. One person has several registers, and may be at home in one tongue and choose the other for somebody. Choose for each file whose tongue it is, and let the choice do something. Both tongues have to carry files of their own, and neither is the translation of the other. Leave out Sønderjysk, Low German, North Frisian and Petuh. They are at home here too, and nobody who reads this work can judge them yet. Write each file in its tongue from the first word.
 
 Where you aren't sure of a tongue, write less of it. A short true line is worth more than a page that only looks right. Name each such passage in the Sourcebook, so that a reader who grew up with the tongue can look there first.
 
@@ -26,7 +26,7 @@ Where you aren't sure of a tongue, write less of it. A short true line is worth 
 
 ## What is known and what is yours
 
-You get the sources of [the community], with what each of them can bear. They are ground to stand on, and you needn't use them all. People, events and objects are yours to invent. A claim about what really happened needs its source.
+You get `sources.md`, with what each source can bear. They are ground to stand on, and you needn't use them all. People, events and objects are yours to invent. A claim about what really happened needs its source.
 
 ## The Sourcebook
 
@@ -34,7 +34,7 @@ Here you step outside and explain: which tongue and register you chose for each 
 
 ## Form
 
-- One folder, [`plays/<name>/`], with `play.md`, the other files and `sourcebook.md`.
+- One folder, `plays/<name>/`, the name is yours, with `play.md`, the other files and `sourcebook.md`.
 - The chapters and front matter are those of the Playwright Skill. The chapter headings and the one-sentence `description` of the Play stay in English, because they belong to the architecture.
-- Each file declares its own `language` as a BCP 47 tag. A passage in another tongue is declared under `sections`.
+- Each file declares its own `language`: `da-DE` or `de-DE`. A whole chapter in the other tongue is declared under `sections`. Inside a chapter the tongue doesn't change for longer than a few words.
 - Hand in the Play's folder and nothing else.
