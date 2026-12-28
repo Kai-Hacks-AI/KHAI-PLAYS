@@ -1,6 +1,6 @@
 # From the test of a lens to its Opening (1161)
 
-**Held.** Nothing here is cast, and `open-lens.mjs` never pushes, opens or merges anything. No author of a lens or a Play sees this folder.
+**28 December: both tests ended as *Not established*, and [the Owner opens both lenses](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/473#issuecomment-8144856306) as a separate artistic decision.** The table below shows the order as it was planned. What is left are steps 3 and 4 for each lens, with that comment as `--decision`. Nothing here is cast, and `open-lens.mjs` never pushes, opens or merges anything. No author of a lens or a Play sees this folder.
 
 ## Yes, the tests come first
 
@@ -36,7 +36,7 @@ If a test ends with another result than *Value shown in this test*, the Owner de
 |---|---|
 | `owner:` in `play.md` | step 8 of the rename requires it (#512) |
 | pages 441 to 443 instead of 433 to 435 for *Die Erbsenprobe*, in the Sourcebook | the old pages hold another tale (1159) |
-| one sentence with a link to the findings, in the Sourcebook | the commission asks for it. It doesn't repeat the result |
+| one sentence with a link to the findings, in the Sourcebook | the commission asks for it. It says that the test ended before any scene was made |
 | Andersen only: "Andersen Playhouse" in *Estate* | the new name (#550) |
 
 They wait until the test is over, because the test is pinned to the cast text.
