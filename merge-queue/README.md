@@ -63,7 +63,7 @@ Everything else in the ruleset stays: the approval, its dismissal on a push, the
 
 ## Who can push patch 1
 
-The Owner pushes the two workflow files and ChBrain the rest: [how the merge queue gets in](how-it-gets-in.md) (1597), with the commands and the letter.
+ChBrain, with the Git sign-in that the Owner allowed for this one patch (route B): [how the merge queue gets in](how-it-gets-in.md) (1621), with the commands and the letter.
 
 `delivery-policy.yml` stays as it is. It runs the tests of a Rigging PR on that PR and is not a required check.
 
