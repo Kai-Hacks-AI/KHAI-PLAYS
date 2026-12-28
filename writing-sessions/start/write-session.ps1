@@ -100,8 +100,8 @@ function Read-Authorization([string]$commit) {
   if (@($want.Keys | Where-Object { $_ -like 'tale/*' }) -join ' ' -cne ($tale -join ' ')) { throw "STOP: the authorization lists other pages of a tale than this session gets" }
   if ($Lens -and -not $want.Contains("patterns/$Lens/play.md")) { throw "STOP: the authorization does not list the $Lens lens" }
   foreach ($path in $want.Keys) {
-    if ($path -ceq "$Commission/$BriefName" -or $path -like 'tale/*' -or $path -like "$SKILL_SRC/*") { continue }
-    $pattern = $path -cmatch '^patterns/([a-z-]+)/(?!rehearsals/|commissions/)([a-z0-9-]+/)*[a-z0-9-]+\.md$' ? $Matches[1] : ''
+    if ($path -ceq "$Commission/$BriefName" -or $path -like 'tale/*' -or $path -clike "$SKILL_SRC/*") { continue }
+    $pattern = $path -cmatch '^patterns/([a-z-]+)/(?!(.*/)?(rehearsals|commissions)/)([a-z0-9-]+/)*[a-z0-9-]+\.md$' ? $Matches[1] : ''
     if (-not $pattern -or $path -like '*/sourcebook.md' -or ($pattern -in 'grimm', 'andersen' -and $pattern -ne $Lens)) { throw "STOP: $path must never reach this author" }
   }
   @{ pin = $pin; want = $want }
@@ -134,7 +134,10 @@ function New-Room {
   if ($pages.Count -and (-not $PagesDir -or -not (Test-Path -LiteralPath $PagesDir -PathType Container))) { throw 'STOP: -PagesDir needs the folder with page-1.jpg to page-3.jpg' }
   # The whole Skill, as the commit has it.
   $skillFiles = @(Invoke-Git ls-tree -r --name-only $pin "$SKILL_SRC/SKILL.md" "$SKILL_SRC/references/")
-  if (Compare-Object $skillFiles @($files | Where-Object { $_ -like "$SKILL_SRC/*" })) { throw 'STOP: the authorization lists other files of the Skill than the commit has' }
+  if (Compare-Object -CaseSensitive $skillFiles @($files | Where-Object { $_ -like "$SKILL_SRC/*" })) { throw 'STOP: the authorization lists other files of the Skill than the commit has' }
+
+  $odd = @(Invoke-Git ls-tree $pin '--' @files | Where-Object { $_ -notmatch '^100644 blob ' })
+  if ($odd.Count) { throw "STOP: no ordinary file: $(($odd[0] -split "`t")[1])" }
 
   New-Item -ItemType Directory -Force -Path $WORK, (Join-Path $ROOM 'temp') | Out-Null
   $tar = Join-Path $ROOM 'temp' 'inputs.tar'
