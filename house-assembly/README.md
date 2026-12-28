@@ -1,0 +1,67 @@
+# Putting a house together
+
+*Item 1676. For the Impresario, who raises the pull request, and for the Owner, who approves it. Nothing here is cast until the Owner has answered on the first texts.*
+
+**Both houses are ready up to the Owner's answers.** One command writes the five records of a house from the texts that are really in it. An accepted text brings its own title along and stands everywhere it belongs. A refused one leaves no line behind.
+
+| Record | Andersen | Grimm | Language |
+|---|---|---|---|
+| **The overview** of the Company | [read](andersen/example/company/README.md) | [read](grimm/example/company/README.md) | the house's own |
+| **The front page** with its table of works | [read](andersen/example/README.md) | [read](grimm/example/README.md) | the house's own |
+| **The Repertoire** | [read](andersen/example/repertoire.md) | [read](grimm/example/repertoire.md) | English |
+| **The Sourcebook** | [read](andersen/example/sourcebook.md) | [read](grimm/example/sourcebook.md) | English |
+| **AGENTS.md** | [read](andersen/example/AGENTS.md) | [read](grimm/example/AGENTS.md) | English |
+
+These pages show each house as if every text now in review had been accepted. **That is an example and no decision.**
+
+## On the day of the answers
+
+After the accepted texts have been merged, on `workshop/playhouses/<house>/records` from the fresh tip of the house's Rehearsal:
+
+```
+node house-assembly/assemble.ts <worktree> andersen
+node house-assembly/assemble.ts <worktree> andersen --check
+```
+
+The first command writes the five files and nothing else. **If a text changes or comes in later, run it again.** With `--check` it writes nothing and says which record is out of date. Afterwards comes the check of [the whole house](../check-playhouse/README.md).
+
+> Casting: the house is put together (#500)
+>
+> Position: Impresario, Andersens Teater put together | overview, front page, Repertoire, Sourcebook and AGENTS.md around the accepted texts | for the Owner: approve
+>
+> **The house now says what it holds.** No accepted text was changed. The front page and the overview invite visitors into the house's own conversation. Nobody can read it on the default branch before the Opening.
+>
+> **Undoing it:** revert this pull request.
+>
+> `<packing list>`
+
+For Grimm it is `#499`, *Schauspielhaus Grimm* and `grimm`.
+
+## What the Sourcebook holds
+
+**The authors' words stand there unchanged.** Their accounts come first under each section, and a test compares every line. Two accounts of the Grimm house have headings of their own, so the plan says which part belongs under which section. Nothing in them was rewritten.
+
+**After them come the witnesses,** because no author opened a source. What was read and what stays open is said again in English, from the older Sourcebooks and the earlier operator's briefs, with nothing added.
+
+**We carried over fewer witnesses than the operator's briefs propose.** They say that the accepted texts decide, and the new texts have left much of the old behind:
+
+| House | Comes in | Stays behind, and why |
+|---|---|---|
+| **Andersen** | *Til de ældre Læsere*, *Første Hefte*, the diary, the lodging in Berlin, *Den lille Idas Blomster*, *Den lille Havfrue*, the review in *Dansk Litteratur-Tidende*, the letter to Zeise | *Den uartige Dreng*, *Johan de Mylius* and *Litteraturhistorisk fremstilling* are about the child and the grown-up as two kinds of listeners, which the Position has given up. *Fyrtøiet* and *Keiserens nye Klæder* stood behind the old journey and the old sting. *Fædrelandet*, *Tom Lundskær-Nielsen* and the preface to the translation support nothing that the Pitch says now |
+| **Grimm** | the title page, the preface, the Kassel copies, *Zipes* twice, *Hänsel und Gretel* in three editions, *Uther*, the dwelling in Berlin | *Rothkäppchen*, *Aschenputtel*, *Fundevogel*, *Rumpelstilzchen* and *Der Froschkönig* stood behind the return and the threshold, which the Process has given up. *Brentano* and *Scott* stood behind the Pitch, which wasn't written |
+
+A witness that supports only refused texts leaves with them.
+
+**The Andersen book says that no native Danish literary reader has read its texts.** If the Owner wants the readings by the two models named there too, that sentence is added after them.
+
+## Three things to know
+
+1. **The accounts were taken from the pull requests** #614, #616 and #619 to #621. The files in the rooms are the originals. Please put those into `accounts/` before the first Casting: a line break may differ, and front matter is allowed.
+2. **The tables of works say *åbnet* and *eröffnet* already,** because the pages become visible with the Opening. The Princess Plays stand as *in the making*, with the Owner deciding when they are written. A refused text stands as *held*, with the Owner deciding.
+3. **The Grimm table has no row for a Pitch any more,** because its author left it out and [the Owner agreed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167610311).
+
+**A new kind of text in a house,** such as a Piece, stops the program until somebody has named it in `plan.json` and given it its lines. So nothing gets in without being named.
+
+## Checked
+
+Linux, Node 24. Seven tests and the strict type check pass. They try each of the eight possible sets of answers for both houses. On the real Rehearsals (`cc687dd`, `b76c903`) with the real texts in review, the house check passes in full for both, and also with a text refused and with the Place alone. The language check passes all records structurally; in the Grimm Sourcebook it can't decide on one paragraph, about a bicycle and in plain English, and that doesn't fail it. The Casting of the Andersen house passes today's delivery check. **Not run:** Windows. No model was called, nothing was cast.

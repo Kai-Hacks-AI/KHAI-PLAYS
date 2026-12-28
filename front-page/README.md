@@ -20,10 +20,10 @@ Right after an Opening, on a branch `rigging/front-page` from the fresh tip of `
 
 ```
 git fetch origin
-node front-page/front-page.ts <clone> <address of the conversation> > <worktree>/README.md
+node front-page/front-page.ts <clone> > <worktree>/README.md
 ```
 
-[`front-page.ts`](front-page.ts) looks at `repertoire` itself to see which houses have opened. **It stops** if none has, if a house stands there only in part, if its list of works is missing, or if the address is no conversation of ours. So no page can promise something that isn't there.
+[`front-page.ts`](front-page.ts) looks at `repertoire` itself to see which houses have opened. **It stops** if none has, if a house stands there only in part, or if its list of works is missing. So no page can promise something that isn't there.
 
 > Rigging: the front page opens to Andersen (#581)
 >
@@ -37,19 +37,17 @@ node front-page/front-page.ts <clone> <address of the conversation> > <worktree>
 
 ## Where the invitations lead
 
-**We recommend three conversations and no new category.** You decided to link directly to the relevant Discussion. So there is one for each place, and all three stand in the category *General*, which GitHub makes by itself:
+**Three conversations are open, one for each place.** The Postmaster [opened them](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167695186) on 28 December [with your yes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167657683), in the category *General* and with the first words of the front pages:
 
-| Place | Title | First words |
+| Place | Conversation | Language |
 |---|---|---|
-| **KHAI PLAYS** | *KHAI PLAYS* | What do you find here, and what would you like to see? Write in any language you like. Everybody can read what you write. |
-| **Andersen** | *Andersens Teater* | Her er et teater ved at finde sin form. Hvad lægger du mærke til, og hvad savner du? Skriv på det sprog, du helst vil bruge. Alle kan læse det, du skriver. |
-| **Grimm** | *Schauspielhaus Grimm* | Hier nimmt ein Schauspielhaus Gestalt an. Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? Schreiben Sie gern in Ihrer eigenen Sprache. Was Sie schreiben, können alle lesen. |
+| **KHAI PLAYS** | [622](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/622) | English |
+| **Andersen** | [623](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/623), *Andersens Teater* | Danish |
+| **Grimm** | [624](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/624), *Schauspielhaus Grimm* | German |
 
-The words are those of the front pages. **You open them yourself,** because people write to you there: *Discussions, New discussion, General*.
+**Visitors write in any language.** What they write carries no authority, and nobody answers by machine in your name.
 
-**A category for each house** would sort many conversations. Today there are none. It can come later, when a house has more than one, and the links stay right even then.
-
-**When?** The one for a house just before its front page is put together, because the page needs the number. The one for the root before the first Opening. The front page of the Company then gets its line too, in its next Casting.
+**The links follow one by one.** The program knows the first number, and [the assembly of the houses](../house-assembly/README.md) knows the other two. A house's link appears when that house opens. The front page of the Company gets its line in its next Casting.
 
 ## Checked
 

@@ -1,5 +1,5 @@
 // The root front page, written from what has really opened. It links a house only once that house stands on the default branch.
-//   node front-page.ts <clone> <address of the conversation> > README.md
+//   node front-page.ts <clone> [<address of the conversation>] > README.md
 // Everything from "## Licensing" on is taken over byte for byte.
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -43,6 +43,9 @@ What do you find here, and what would you like to see? [Write to the Owner of KH
 ${parts[1]}`;
 }
 
+/** The conversation of KHAI PLAYS, opened on 28 December 2026. */
+export const talk = 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/622';
+
 const git = (clone: string, ...args: string[]) => execFileSync('git', ['-C', clone, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 /** The houses on this revision, Grimm before Andersen. A house that stands there only in part stops everything. */
@@ -60,8 +63,8 @@ export function openHouses(clone: string, revision: string): House[] {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const [clone, conversation] = process.argv.slice(2);
-    if (!clone || !conversation) throw new Error('usage: node front-page.ts <clone> <address of the conversation>');
+    const [clone, conversation = talk] = process.argv.slice(2);
+    if (!clone) throw new Error('usage: node front-page.ts <clone> [<address of the conversation>]');
     checkConversation(conversation);
     const tip = 'refs/remotes/origin/repertoire';
     process.stdout.write(frontPage(git(clone, 'show', `${tip}:README.md`), openHouses(clone, tip), conversation));

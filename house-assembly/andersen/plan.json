@@ -1,0 +1,187 @@
+{
+  "name": "Andersen Playhouse",
+  "conversation": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/623",
+  "texts": [
+    "company/narrator.md",
+    "company/process/eftertryk.md",
+    "company/pitch/andersen.md"
+  ],
+  "accounts": [
+    {
+      "file": "place.md"
+    },
+    {
+      "file": "first-texts.md",
+      "parts": {
+        "Line of Work": {
+          "section": "Line of Work"
+        },
+        "Origin": {
+          "section": "Origin"
+        },
+        "Restrictions": {
+          "section": "Restrictions"
+        },
+        "Encoding": {
+          "section": "Encoding"
+        },
+        "Encoding > The Position, Fortæller": {
+          "section": "Encoding",
+          "needs": "company/narrator.md"
+        },
+        "Encoding > The Process, Eftertryk": {
+          "section": "Encoding",
+          "needs": "company/process/eftertryk.md"
+        },
+        "Encoding > The Pitch, Andersen": {
+          "section": "Encoding",
+          "needs": "company/pitch/andersen.md"
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "Til de ældre Læsere": {
+      "for": [],
+      "sources": [
+        {
+          "id": "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=12",
+          "language": "da",
+          "edition": "H. C. Andersen, Eventyr, fortalte for Børn, collected binding 1837, preface pp. V–VIII (p. VII / PDF 12)",
+          "publication": {
+            "title": "Eventyr, fortalte for Børn (1837 collected binding, preface)",
+            "year": 1837,
+            "authors": [
+              "Hans Christian Andersen"
+            ]
+          }
+        }
+      ]
+    },
+    "Første Hefte": {
+      "for": [],
+      "sources": [
+        {
+          "id": "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16",
+          "language": "da",
+          "edition": "Kjøbenhavn: C.A. Reitzel, Bianco Luno & Schneider, 1835, title page (PDF 16)",
+          "publication": {
+            "title": "Eventyr, fortalte for Børn, Første Hefte",
+            "year": 1835,
+            "authors": [
+              "Hans Christian Andersen"
+            ]
+          }
+        }
+      ]
+    },
+    "H. C. Andersens Dagbøger III, 1845–1850": {
+      "for": [],
+      "sources": [
+        {
+          "id": "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf",
+          "language": "da",
+          "edition": "ed. Helga Vang Lauridsen and Tue Gad, København: G.E.C. Gads Forlag, 1974, pp. 4–21, 8 November to 8 December 1845",
+          "publication": {
+            "title": "H. C. Andersens Dagbøger III, 1845–1850",
+            "year": 1974,
+            "authors": [
+              "Hans Christian Andersen"
+            ]
+          }
+        }
+      ]
+    },
+    "Andersen lodging — Berlin, December 1845": {
+      "for": [],
+      "sources": [
+        {
+          "id": "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf",
+          "language": "da",
+          "edition": "ed. Helga Vang Lauridsen and Tue Gad, København: G.E.C. Gads Forlag, 1974, 19 December 1845, p. 27 / PDF 50",
+          "publication": {
+            "title": "H. C. Andersens Dagbøger III, 1845–1850",
+            "year": 1974,
+            "authors": [
+              "Hans Christian Andersen"
+            ]
+          }
+        },
+        {
+          "id": "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16999",
+          "language": "da",
+          "edition": "undated SDU edited digital witness, Andersen to Ludwig Ross, 20 December 1845"
+        },
+        {
+          "id": "url:https://andersen.sdu.dk/forskning/bib/bibpost.html?BibID=2748",
+          "language": "da",
+          "edition": "ed. Topsøe-Jensen, Bom and Bøgh, København: Ejnar Munksgaard, 1945, 22 December 1845, SDU 3892, letter 149, p. 276",
+          "publication": {
+            "title": "H. C. Andersens Brevveksling med Jonas Collin den Ældre og andre Medlemmer af det Collinske Hus, I",
+            "year": 1945,
+            "authors": [
+              "Hans Christian Andersen",
+              "Jonas Collin"
+            ]
+          }
+        }
+      ]
+    },
+    "Den lille Idas Blomster": {
+      "for": [
+        "company/narrator.md",
+        "company/process/eftertryk.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16",
+          "language": "da",
+          "edition": "Kjøbenhavn: C.A. Reitzel, Bianco Luno & Schneider, 1835, pp. 45–61",
+          "publication": {
+            "title": "Eventyr, fortalte for Børn, Første Hefte",
+            "year": 1835,
+            "authors": [
+              "Hans Christian Andersen"
+            ]
+          }
+        }
+      ]
+    },
+    "Den lille Havfrue": {
+      "for": [
+        "company/narrator.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://tekstnet.dk/books/andersen-hc_den-lille-havfrue/",
+          "language": "da",
+          "edition": "H. C. Andersen, Eventyr, fortalte for Børn, third booklet, 1837, pp. 5–7; edited digital text"
+        }
+      ]
+    },
+    "Dansk Litteratur-Tidende": {
+      "for": [
+        "company/pitch/andersen.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://andersen.sdu.dk/forskning/anmeldelser/anmeldelse.html?aid=9673",
+          "language": "da",
+          "edition": "Anonymous review, signed H.T., Dansk Litteratur-Tidende, 6 January 1836; edited digital text"
+        }
+      ]
+    },
+    "Brevet til Heinrich Zeise": {
+      "for": [
+        "company/pitch/andersen.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3559",
+          "language": "da",
+          "edition": "H. C. Andersen to Heinrich Zeise, 6 March 1845, SDU 3559; edited digital text"
+        }
+      ]
+    }
+  }
+}

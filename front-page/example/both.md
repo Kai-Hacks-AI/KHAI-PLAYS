@@ -2,7 +2,7 @@
 
 Welcome to KHAI PLAYS. Here a [Company](company/README.md) makes theatre, and its Plays take shape in houses with lives of their own. Enter [Grimm](playhouses/grimm/README.md), where a telling passes from hand to hand, or [Andersen](playhouses/andersen/README.md), where a voice finds a room in which to be heard. Each speaks in its own language; its front page shows [the works of Grimm](playhouses/grimm/README.md#die-werke) and [the works of Andersen](playhouses/andersen/README.md#værkerne), what is taking shape and what is open to read. A Play can belong to one house or bring both into the same room.
 
-What do you find here, and what would you like to see? [Write to the Owner of KHAI PLAYS here.](LINK-TO-THE-CONVERSATION)
+What do you find here, and what would you like to see? [Write to the Owner of KHAI PLAYS here.](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/622)
 
 *You need a free GitHub account to write. Everybody can read what you write.*
 

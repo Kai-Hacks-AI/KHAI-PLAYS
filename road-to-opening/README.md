@@ -35,7 +35,7 @@
 
 ## What only the Owner can bring
 
-1. **The conversations.** All front pages invite the visitor to write. GitHub Discussions are [switched on](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167294889) now. What is left is to open one conversation for each house and one for the root, with [the words we propose](../front-page/README.md#where-the-invitations-lead). The one of a house is needed for step 3.
+1. **The conversations: done.** All front pages invite the visitor to write, and [the three conversations are open](../front-page/README.md#where-the-invitations-lead).
 2. **The yes for the readings** in steps 4 and 5. We bring the exact questions once the runner is decided.
 
 ## The Sourcebook of a house
@@ -55,13 +55,9 @@
 
 Under each section the texts of the house stand one after the other, each with its author's own words. Nobody smooths them. **What the authors haven't seen themselves,** the operator adds under *Origin*: the evidence that [the operator's brief](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/operator-brief.md) assigns to each text, with its sources named and linked. That comes in step 3, when it is clear which texts were accepted.
 
-[`sourcebook.ts`](../house-records/sourcebook.ts) puts the accounts together. It moves words and writes none, and it stops if a section is missing.
+[**The assembly of a house**](../house-assembly/README.md) puts the accounts together now, along with the overview, the Repertoire and the front page. It changes no author's words. It replaces `sourcebook.ts`, which wanted the four sections from every author and would have stopped at the two newer accounts of the Grimm house.
 
-```
-node sourcebook.ts andersen <account of the Place> <account of the next text> > sourcebook.md
-```
-
-We tried it with both real accounts, as they stand in [#614](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/614) and [#616](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/616). Every line is there. **For the pull request please use the two files from the rooms,** because a pull request's text may differ from them by a line break. If the author of the first texts hands in one account for all three, it goes in as one.
+**For the pull request please use the two files from the rooms,** because a pull request's text may differ from them by a line break. If the author of the first texts hands in one account for all three, it goes in as one.
 
 ## The record of a session
 

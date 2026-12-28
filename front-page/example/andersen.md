@@ -2,7 +2,7 @@
 
 Welcome to KHAI PLAYS. Here a [Company](company/README.md) makes theatre, and its Plays take shape in a house with a life of its own. Enter [Andersen](playhouses/andersen/README.md), where a voice finds a room in which to be heard. It speaks Danish; its front page shows [the works of Andersen](playhouses/andersen/README.md#værkerne), what is taking shape and what is open to read.
 
-What do you find here, and what would you like to see? [Write to the Owner of KHAI PLAYS here.](LINK-TO-THE-CONVERSATION)
+What do you find here, and what would you like to see? [Write to the Owner of KHAI PLAYS here.](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/622)
 
 *You need a free GitHub account to write. Everybody can read what you write.*
 

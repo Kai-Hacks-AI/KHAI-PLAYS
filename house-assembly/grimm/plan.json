@@ -1,0 +1,244 @@
+{
+  "name": "Grimm Playhouse",
+  "conversation": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/624",
+  "texts": [
+    "company/teller.md",
+    "company/director.md",
+    "company/process/von-hand-zu-hand.md"
+  ],
+  "accounts": [
+    {
+      "file": "place.md"
+    },
+    {
+      "file": "first-texts.md",
+      "parts": {
+        "": {
+          "section": "Line of Work"
+        },
+        "Position: Herausgeber": {
+          "section": "Encoding",
+          "needs": "company/teller.md"
+        },
+        "Process: Von Hand zu Hand": {
+          "section": "Encoding",
+          "needs": "company/process/von-hand-zu-hand.md"
+        },
+        "Pitch: left out": {
+          "section": "Encoding"
+        },
+        "What is historical and where it comes from": {
+          "section": "Origin"
+        }
+      }
+    },
+    {
+      "file": "director.md",
+      "needs": "company/director.md",
+      "parts": {
+        "": {
+          "section": "Line of Work"
+        },
+        "The six chapters": {
+          "section": "Encoding"
+        },
+        "The voice": {
+          "section": "Encoding"
+        },
+        "Origins": {
+          "section": "Origin"
+        },
+        "For those who borrow this Position": {
+          "section": "Restrictions"
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "Kinder und Hausmärchen, Zweiter Band — title leaf": {
+      "for": [],
+      "sources": [
+        {
+          "id": "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg",
+          "language": "de",
+          "edition": "1843, fifth large edition, much enlarged and improved, Göttingen: Dieterichische Buchhandlung, volume II, title page",
+          "publication": {
+            "title": "Kinder und Hausmärchen, Zweiter Band",
+            "year": 1843,
+            "authors": [
+              "Jacob Grimm",
+              "Wilhelm Grimm"
+            ]
+          }
+        }
+      ]
+    },
+    "Vorrede der Brüder Grimm": {
+      "for": [
+        "company/teller.md",
+        "company/process/von-hand-zu-hand.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://www.textlog.de/grimm/maerchen/vorrede",
+          "language": "de",
+          "edition": "Kinder- und Haus-Märchen, second edition, volume I, Berlin, 1819, preface; undated online transcription"
+        }
+      ]
+    },
+    "Kasseler Handexemplare": {
+      "for": [
+        "company/teller.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://www.kassel.de/buerger/kunst_und_kultur/brueder-grimm/weltdokumentenerbe.php",
+          "language": "de",
+          "edition": "Kassel, undated description of the holdings by the institution, read online on 25 December 2026"
+        }
+      ]
+    },
+    "Jack Zipes, Einleitung": {
+      "for": [
+        "company/teller.md"
+      ],
+      "sources": [
+        {
+          "id": "isbn:9780691173221",
+          "language": "en",
+          "edition": "The Original Folk and Fairy Tales of the Brothers Grimm: The Complete First Edition, ed. and trans. Jack Zipes, Princeton University Press, Introduction, 2016 paperback; copyright 2014",
+          "publication": {
+            "title": "The Original Folk and Fairy Tales of the Brothers Grimm: The Complete First Edition",
+            "year": 2016,
+            "authors": [
+              "Jack Zipes"
+            ]
+          }
+        }
+      ]
+    },
+    "Jack Zipes, Essay": {
+      "for": [
+        "company/teller.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://publicdomainreview.org/essay/the-forgotten-tales-of-the-brothers-grimm",
+          "language": "en",
+          "edition": "The Forgotten Tales of the Brothers Grimm, Jack Zipes, The Public Domain Review, online essay, undated in the read witness"
+        }
+      ]
+    },
+    "Hänsel und Gretel": {
+      "for": [
+        "company/teller.md",
+        "company/process/von-hand-zu-hand.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://de.wikisource.org/wiki/H%C3%A4nsel_und_Gretel_%281812%29",
+          "language": "de",
+          "edition": "Kinder- und Hausmärchen, first edition, Berlin: Realschulbuchhandlung, 1812, volume I, no. 15, pp. 52–54"
+        }
+      ]
+    },
+    "Hänsel und Grethel": {
+      "for": [
+        "company/teller.md",
+        "company/process/von-hand-zu-hand.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://de.wikisource.org/wiki/H%C3%A4nsel_und_Grethel_%281843%29",
+          "language": "de",
+          "edition": "Kinder- und Hausmärchen, fifth large edition, Göttingen: Dieterich, 1843, volume I, no. 15, pp. 91–100 (pp. 92 and 96–97)"
+        }
+      ]
+    },
+    "Hänsel und Grethel, Ausgabe von 1840": {
+      "for": [
+        "company/teller.md",
+        "company/process/von-hand-zu-hand.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://de.wikisource.org/wiki/H%C3%A4nsel_und_Grethel_%281840%29",
+          "language": "de",
+          "edition": "Kinder- und Hausmärchen, fourth large edition, Göttingen: Dieterich, 1840, volume I, no. 15, pp. 97–98"
+        }
+      ]
+    },
+    "Hans-Jörg Uther": {
+      "for": [
+        "company/teller.md",
+        "company/process/von-hand-zu-hand.md"
+      ],
+      "sources": [
+        {
+          "id": "doi:10.1515/9783110317633",
+          "language": "de",
+          "edition": "Handbuch zu den Kinder- und Hausmärchen der Brüder Grimm, Berlin: De Gruyter, 2013, p. 34",
+          "publication": {
+            "title": "Handbuch zu den \"Kinder- und Hausmärchen\" der Brüder Grimm: Entstehung, Wirkung, Interpretation",
+            "year": 2013,
+            "authors": [
+              "Hans-Jörg Uther"
+            ]
+          }
+        }
+      ]
+    },
+    "Bernhard Lauer — Authentische Orte und rekonstruierte Erinnerungsstätten am Beispiel der Brüder Grimm": {
+      "for": [],
+      "sources": [
+        {
+          "id": "doi:10.1515/9783839403143-012",
+          "language": "de",
+          "edition": "Atelier und Dichterzimmer in neuen Medienwelten, Bielefeld: transcript Verlag, 2005 print; digital chapter 2015, pp. 165–186; p. 178 (chapter PDF p. 14)"
+        }
+      ]
+    },
+    "Grimm dwelling — dated letter and Berlin residence records": {
+      "for": [],
+      "sources": [
+        {
+          "id": "url:https://digital.ub.uni-paderborn.de/ihd/content/structure/6595629",
+          "language": "de",
+          "edition": "Briefe der Brüder Grimm, collected by Hans Gürtler, ed. Albert Leitzmann, Jena: Frommann, 1923, Jacob to Blume, 13 March 1841, p. 30 (PDF p. 33)"
+        },
+        {
+          "id": "url:https://staatsbibliothek-berlin.de/die-staatsbibliothek/abteilungen/kinder-und-jugendbuecher/aktuelles/ausstellung/spuren-im-stadtbild/karten-und-stadtplaene",
+          "language": "de",
+          "edition": "undated exhibition of Berlin maps by the institution, chronology of residences"
+        },
+        {
+          "id": "url:https://landkreistag.de/images/stories/publikationen/bd-95.pdf",
+          "language": "de",
+          "edition": "undated for this register, history of the property, PDF p. 42"
+        }
+      ]
+    },
+    "Grimm dwelling — family and visits": {
+      "for": [],
+      "sources": [
+        {
+          "id": "url:https://www.grimmnetz.de/old-content/bv/tb/tb.html",
+          "language": "de",
+          "edition": "undated register of the correspondence, SBB Nachl. Grimm 151,1, nos. 2903–2923, July and August 1845"
+        },
+        {
+          "id": "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf",
+          "language": "da",
+          "edition": "ed. Helga Vang Lauridsen and Tue Gad, København: G.E.C. Gads Forlag, 1974, 24 December 1845, p. 31 / PDF 54",
+          "publication": {
+            "title": "H. C. Andersens Dagbøger III, 1845–1850",
+            "year": 1974,
+            "authors": [
+              "Hans Christian Andersen"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
