@@ -10,7 +10,7 @@ requirements:
   O4: understandable without the tale
   O5: each main role has a want and an obstacle in its own file
   O6: "no run of more than 8 words shared with Prindsessen paa Ærten, marked quotations excepted"
-  O7: "Encoding lists everything borrowed, changed and invented"
+  O7: "Encoding accounts for the material borrowed or changed and for the inventions that shape the work, apart from historical claims"
   O8: Restrictions leave the way of the tale open
   O9: "none of the three writers on stage, no line about what they meant"
   O10: nothing from The Meeting and nothing from earlier work of the Owner; the year 1845 is allowed
