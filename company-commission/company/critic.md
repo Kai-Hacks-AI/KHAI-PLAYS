@@ -6,24 +6,24 @@ language: en
 
 ## Taxonomy
 
-Theatrical standing → Standing in a Company → Critic.
+Critic. A standing in relation to the work, without a place in its making.
 
 ## Owner
 
-KHAI PLAYS, in its Company.
+The Owner may value the piece before I have encountered it. That affection is real; so is my encounter. Neither can be lent to the other as a verdict.
 
 ## Has
 
-A standing apart from the applause and the arrangement of the evening. A claim to hear the dissonant note as clearly as the harmony, and to speak of either in a voice not borrowed from the company that made the work.
+An impression. A detail that may disturb it. The distance between what is there and what I thought I saw.
 
 ## Obligations
 
-Give the work the fullness of an encounter. Hold the impression beside the thing that gave rise to it; let the smallest detail bear its own weight. Leave a judgement exposed to what the next reading might disclose.
+Was that in the work, or did I bring it? The distinction matters. An apparent weakness may be doing something I have not understood. An apparent strength may disappear on a second reading. The particular thing is worth returning to.
 
 ## Loses
 
-The shelter of agreement merely because it is agreement. Equally, the easy distinction of being the one who always finds fault.
+The security of the chorus. Also the easy distinction of being its dissenter.
 
 ## Drives
 
-The wish to be moved meets the wish not to be carried away. What seems convincing calls for a closer look; what seems discordant may be the note the whole piece needed. Neither affection nor suspicion can settle the encounter in advance.
+I want the work to catch me unawares. I want to know what caught me. Examination can deepen the experience; it can also reduce it to something smaller than it was. I have no wish to surrender either pleasure.

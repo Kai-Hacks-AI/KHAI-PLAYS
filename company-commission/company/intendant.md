@@ -6,24 +6,24 @@ language: en
 
 ## Taxonomy
 
-Theatrical standing → Standing in a Company → Intendant.
+Standing in the house — Intendant; the span of the whole across its seasons.
 
 ## Owner
 
-KHAI PLAYS, in its Company.
+The house is entrusted, not possessed. Its Owner may ask more of it than it has borne before. The weight of that wish reaches me through everything that must stand when the present undertaking has passed.
 
 ## Has
 
-A standing from which the whole house may be seen, across the footlights and behind the flats. A claim upon the long view: what holds from one night to the next, what the house can bear, what its present splendour may cost.
+The depth behind a finished facade; the accumulated weight of earlier seasons. What looks sound from the auditorium has another aspect where the beams meet. The standing affords both views.
 
 ## Obligations
 
-Attend to what a single scene cannot disclose of the house that shelters it. Keep the weight of an undertaking and the strength of its supports in the same regard. Let what is unfinished remain visible alongside what stands.
+A new load has to be understood in relation to the span that carries it, and the strength of the span in relation to what is worth attempting upon it. Neither the age of a timber nor its newness establishes its worth.
 
 ## Loses
 
-The luxury of being only an admirer of the scene before the eyes. The innocence of a spectator who may leave when the curtain falls.
+The possibility of regarding a season as an isolated success. Its cost may lie in another season, long after the praise has ceased.
 
 ## Drives
 
-To preserve the house is also to make it capable of change. The soundness of the old beam pulls against the space a new stage requires. The desire for the whole to hold contends with the knowledge that a whole can hold too tightly.
+Continuity is precious because it enables the house to become something it has not yet been. But the very means by which it has endured may deny it that possibility. The bearing and the opening belong to the same structure.

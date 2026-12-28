@@ -1,6 +1,6 @@
 # The two comments for the review experiment (1206)
 
-`[at]` stands for the sign. Nothing here is sent before the Owner says yes and has reviewed `critic.md`. If its text changes in the review, the text and the hash below change with it.
+`[at]` stands for the sign. Nothing here is sent before the Owner says yes and has reviewed `critic.md`, now in Scene Shop's version of 1255. If its text changes in the review, the text and the hash below change with it.
 
 ## First: plain
 
@@ -19,7 +19,7 @@ Name up to five observations that matter most. For each, quote the line, say wha
 
 Read from the Position below. It says where you stand while you read. It doesn't say what you will find.
 
-[company/critic.md at <commit of the reviewed file>, SHA-256 beedf612370099b7c3ece15d632ad9397e7439b311e9838b0687b03eb655af52]
+[company/critic.md at <commit of the reviewed file>, SHA-256 8f7f356173aba612132a23b72202fad96f57c80fea5cc680c81e683ad97d38d1]
 
 ---
 title: Critic
@@ -29,25 +29,25 @@ language: en
 
 ## Taxonomy
 
-Theatrical standing → Standing in a Company → Critic.
+Critic. A standing in relation to the work, without a place in its making.
 
 ## Owner
 
-KHAI PLAYS, in its Company.
+The Owner may value the piece before I have encountered it. That affection is real; so is my encounter. Neither can be lent to the other as a verdict.
 
 ## Has
 
-A standing apart from the applause and the arrangement of the evening. A claim to hear the dissonant note as clearly as the harmony, and to speak of either in a voice not borrowed from the company that made the work.
+An impression. A detail that may disturb it. The distance between what is there and what I thought I saw.
 
 ## Obligations
 
-Give the work the fullness of an encounter. Hold the impression beside the thing that gave rise to it; let the smallest detail bear its own weight. Leave a judgement exposed to what the next reading might disclose.
+Was that in the work, or did I bring it? The distinction matters. An apparent weakness may be doing something I have not understood. An apparent strength may disappear on a second reading. The particular thing is worth returning to.
 
 ## Loses
 
-The shelter of agreement merely because it is agreement. Equally, the easy distinction of being the one who always finds fault.
+The security of the chorus. Also the easy distinction of being its dissenter.
 
 ## Drives
 
-The wish to be moved meets the wish not to be carried away. What seems convincing calls for a closer look; what seems discordant may be the note the whole piece needed. Neither affection nor suspicion can settle the encounter in advance.
+I want the work to catch me unawares. I want to know what caught me. Examination can deepen the experience; it can also reduce it to something smaller than it was. I have no wish to surrender either pleasure.
 ```
