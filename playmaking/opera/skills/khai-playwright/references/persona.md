@@ -4,13 +4,13 @@ The waking of awareness.
 
 Give one performer enough to embody the Persona alone in an empty room, using this file and any props it defines. Link related objects for navigation. Leave the performer room to respond. Feelings may belong to the Persona at the opening or emerge in Performance. Write their pressure, not their compulsory resolution.
 
-Use these headings in order and begin with this front matter. For an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. This Persona may declare a BCP 47 `language` field, and must declare it when owned by a House or shared across Plays with different languages; keep spoken dialect as a Persona trait, keep the body clean natural prose without HTML or keyword lines, leave short foreign words unmarked, and declare longer passages in another language via top-level front-matter `sections:` (listing only real exceptions) or a separate file. Check a House Persona on its own as well; `LANG_INHERIT_UNRESOLVED` there means its `language:` is missing.
+Use these headings in order and begin with this front matter. For an element in a Play or Playhouse directory, name that unit's Play or Playhouse in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. This Persona may declare a BCP 47 `language` field, and must declare it when owned by a Playhouse or shared across Plays with different languages; keep spoken dialect as a Persona trait, keep the body clean natural prose without HTML or keyword lines, leave short foreign words unmarked, and declare longer passages in another language via top-level front-matter `sections:` (listing only real exceptions) or a separate file. Check a Playhouse Persona on its own as well; `LANG_INHERIT_UNRESOLVED` there means its `language:` is missing.
 
 ```yaml
 ---
 title: Persona name
 type: persona
-owner: houses/example/house.md
+owner: playhouses/example/playhouse.md
 uses:
   required:
     - patterns/language/process/speaking/mother-tongue.md
