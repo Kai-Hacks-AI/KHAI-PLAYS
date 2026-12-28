@@ -70,15 +70,15 @@ An answer says under the first line which letter it answers, `Answers: tech-tabl
 
 ## How a letter travels
 
-**A letter waits on one branch and lives on another.** The branch `post/queue` is the way in. `repertoire` is the home.
+**A letter waits on one branch and lives on another.** The branch `queue/communication` is the way in. `repertoire` is the home.
 
 ```
-a seat  ── push ──▶  post/queue  ── a box, with an approval ──▶  repertoire
+a seat  ── push ──▶  queue/communication  ── a box, with an approval ──▶  repertoire
                      read at once                                     kept for ever
 ```
 
-1. **A seat pushes its letter to `post/queue`.** From then on everybody can read it and answer it. Nobody waits for an approval to go on talking.
-2. **The Postmaster takes what waits into a box,** a branch `post/<date>-<number>` with a pull request into `repertoire`.
+1. **A seat pushes its letter to `queue/communication`.** From then on everybody can read it and answer it. Nobody waits for an approval to go on talking.
+2. **The Postmaster takes what waits into a box,** the branch `box/communication` with a pull request into `repertoire`.
 3. **The check compares each letter with the queue, word for word.** Then the Owner approves, and the box is merged.
 
 **Nothing is added to a box.** A letter that comes later takes the next one, so an approval holds. If the check refuses a letter, it stays behind and the others go.
@@ -114,7 +114,7 @@ a seat  ── push ──▶  post/queue  ── a box, with an approval ──
 **None on `repertoire`.** For the new branches there are two rules, and they are the Owner's to switch on:
 
 - `post/*` refuses force pushes, as the Owner decided in principle;
-- `post/queue` can't be deleted. Otherwise somebody could take it away and set it up anew, which comes to the same as a force push.
+- `queue/communication` can't be deleted. Otherwise somebody could take it away and set it up anew, which comes to the same as a force push.
 
 ## Many streams into `repertoire`
 
@@ -248,7 +248,7 @@ One rule in `delivery/check.mjs`, which runs from the tip of `repertoire` and ne
 
 Going back takes one sentence in the stream, and the letters stay. Then the other seats follow one after another, each with the Owner's yes. **Old comments aren't copied.** What is still open on the day gets a fresh letter.
 
-**It needs** the Owner's yes to the slice, the branch `post/queue` with its two rules, and the right for each of us to push there. It doesn't wait for the Skill Openings or for the rename.
+**It needs** the Owner's yes to the slice, the branch `queue/communication` with its two rules, and the right for each of us to push there. It doesn't wait for the Skill Openings or for the rename.
 
 ## Still open
 

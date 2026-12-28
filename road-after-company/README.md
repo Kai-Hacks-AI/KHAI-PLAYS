@@ -7,7 +7,7 @@
 **Two things to know before you start:**
 
 - **The houses needn't wait for this road.** Their commissions can be cast as soon as the Owner accepts them. Only their *Closing* needs the doors and the check for a Company, numbers 1 and 3.
-- **Proposed on 28 December: [the queues first](#the-queues-first-1650),** right after number 1. If the Impresario takes it, 16 falls away.
+- **28 December, 1 to 3 have landed. Next: [the queues first](#the-queues-first-1650).** Then 16 falls away.
 - **The numbers aren't the order.** The Impresario has [chosen the shorter way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8164511993) to the merge queue: **1, 2, 3, 8, 14, the switch, 15, 16. Then 4 to 7 and 9 to 13.** 17 and 18 go beside it.
 
 ## The road
@@ -32,53 +32,62 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 | **14** | `rigging/merge-queue-checks` | `repertoire` | Rigging, route B | 9 files, +480 −61 | [its own page](../merge-queue/how-it-gets-in.md) |
 | | **the switch** | | the Owner's setting | | the same page |
 | **15** | `rigging/merge-queue-rules` | `repertoire` | Rigging, first through the queue | 4 files, +53 −6 | below |
-| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1228 −7 | below, and [the letter](../queues/README.md#step-3) |
+| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1259 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
 | **17** | `workshop/playhouses/grimm/commission` | `rehearsal/playhouses/grimm` | Casting | 6 files, +568 | [below](#17-and-18-the-houses) |
 | **18** | `workshop/playhouses/andersen/commission` | `rehearsal/playhouses/andersen` | Casting | 5 files, +506 | below |
-| **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +317 | [its own page](../check-playhouse/README.md) |
+| **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +416 | [its own page](../check-playhouse/README.md) |
 
 **Both houses are registered already** (`playhouses-grimm`, `playhouses-andersen`). So what is left is to make the two Rehearsals and cast the commissions.
 
 ## The queues first (1650)
 
-**Yes, the two queues can land before the merge queue, right after number 1.** Nothing in them uses it. Only two places in the patch stood next to lines of the merge queue, and [a second version](../queues/2-queues-early.patch) puts them elsewhere. It fits after 1, after 2 or after 3.
+**The two queues can land before the merge queue, right after number 3 (#609).** Nothing in them uses it. Two passages of the patch stood next to lines of the merge queue, and they stand elsewhere now. It is tried on `repertoire` as #609 left it (`21c5208`).
 
-**The order then:** 1, **the queues**, the Owner sets up [the two branches](../queues/owner-setup.md), and we write there. Then 2, 3, 8, 14, the switch, 15, and the rest as before. **Number 16 falls away.**
+**The order then:** 3, **the queues**, the Owner sets up [the two branches](../queues/owner-setup.md), and we write there. Then 8, 14, the switch, 15, and the rest as before. **Number 16 falls away.**
 
-| | Before letters can go | Now |
+| | Before letters could go | Now |
 |---|---|---|
-| Pull requests after number 1 | 6 | **1** |
+| Pull requests after number 3 | 4 | **1** |
 | Acts of the Owner beside the reviews | the switch, then the two branches | **the two branches** |
 
 ```powershell
-Add-Patch rigging/queues queues/2-queues-early.patch "RIG: two queues, for letters and for commissions (#581)"
+Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and for commissions (#581)"
 ```
 
-15 files, +1228 −7. The nine new files have the blobs that stand under 16 below.
+15 files, +1259 −10.
 
-**All other patches go in unchanged afterwards.** Because the queues are in the same files already, these are the values on this way. They take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) (number 8) and [the merge queue](../merge-queue/how-it-gets-in.md) (number 14). Every file that isn't named here keeps its value.
+**All other patches go in unchanged afterwards.** Because the queues are in the same files already, these are the values on this way. They take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) (number 8) and [the merge queue](../merge-queue/how-it-gets-in.md) (number 14). Every file that isn't named here keeps its value. **`AGENTS.md`** isn't touched by any of them. It stays as the Owner amended it in #607 (`5298e30d0eae07f90d236536fa134f6ecdbd1f0b`), and not as number 2 says further down.
 
 | Step | File | Blob |
 |---|---|---|
-| **the queues** | `delivery/README.md` | `ce71fdfef6b325e96939a4ea6a3cc0df34658b51` |
-| **the queues** | `delivery/check.mjs` | `46fcdedf83593cbd293b3d85dbb907e150c523f1` |
-| **the queues** | `delivery/check-templates.mjs` | `5e1ef2983483c010216d4b90e00aefd94c142a14` |
-| **the queues** | `delivery/check-templates.test.mjs` | `8f8d82fa1810b271e25eaec879b9f3018bb2019e` |
-| **the queues** | `delivery/rulesets.mjs` | `4a667f63f23e9c368b706c8d3d6acc735eb1b458` |
-| **the queues** | `delivery/rulesets.test.mjs` | `a9b45f506679f141f8e5df79db9c3c3ec70e48d0` |
-| after 3 | `delivery/README.md` | `6466ccf616303ba645afdcb1fe989f834b951ec2` |
-| after 3 | `delivery/check.mjs` | `25391cb6326665b8b7d25f8416539a945ab0b0d9` |
-| after 3 | `delivery/check-templates.mjs` | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
-| after 3 | `delivery/check-templates.test.mjs` | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
-| after 3 | `delivery/commissions.test.mjs` | `0771dc5de69eb199df388d9d1b4a88908179621b` |
-| after 8 | `delivery/README.md` | `6ec194f7bcc423d64694d39f560e72f43ad6606b` |
-| after 8 | `delivery/check.mjs` | `3a42dd044b9e4905f2cb0b811e99ad61297fe83e` |
+| **the queues,** on `21c5208` | `delivery/README.md` | `31592bacb3ea0707c6e62e3cb932a32d33a9e0d0` |
+| **the queues,** on `21c5208` | `delivery/check-templates.mjs` | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
+| **the queues,** on `21c5208` | `delivery/check-templates.test.mjs` | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
+| **the queues,** on `21c5208` | `delivery/check.mjs` | `3c5e13b3029bea55fc3df5d4793914adc1f5550a` |
+| **the queues,** on `21c5208` | `delivery/items.md` | `575a542aa7c5a58fd55783b085a4086f37648946` |
+| **the queues,** on `21c5208` | `delivery/items.mjs` | `ccbcbd888fbced0b4fd5ae3e7cb56b9c396a6ae2` |
+| **the queues,** on `21c5208` | `delivery/items.test.mjs` | `0ddccbf93d01af811b1513d8230e36473e506981` |
+| **the queues,** on `21c5208` | `delivery/post.md` | `7ca917646d2c8943528c2960ea20e684973c5730` |
+| **the queues,** on `21c5208` | `delivery/post.mjs` | `68ea6406ea0821a1db73cbd739367ef6cdc8211a` |
+| **the queues,** on `21c5208` | `delivery/post.test.mjs` | `44c1f7144cf4208db24b60619ac64180e7c73289` |
+| **the queues,** on `21c5208` | `delivery/queue-fixture.mjs` | `459f73d1ab61305f04c19d0538d831f9b150cb65` |
+| **the queues,** on `21c5208` | `delivery/rulesets.mjs` | `e7844d4bae3c6d7baee76ed947d1f45bea1c4b32` |
+| **the queues,** on `21c5208` | `delivery/rulesets.test.mjs` | `9ec38d3555f7d6b021e5f6d9ed14e97307890cd3` |
+| **the queues,** on `21c5208` | `delivery/rulesets/queue-names.json` | `801b104d8a9da6a3925fe50d676059db94c853ed` |
+| **the queues,** on `21c5208` | `delivery/rulesets/queues.json` | `164666aec8932b2dd8671a80a61b9d66bdf54f31` |
+| after 8 | `delivery/README.md` | `006cfb796677af377633d9dd65f2e8985c63ee61` |
+| after 8 | `delivery/check.mjs` | `0d35848f00d889d07a6723629757556ab85f1937` |
 | after 8 | `delivery/commissions.test.mjs` | `329b6b667b7b3da74b786e134336ca4498b24047` |
-| after 14 | `delivery/README.md` | `25e1612eecca6510ac00a0d943d18646145ccde8` |
-| after 14 | `delivery/check.mjs` | `012b0201e58ac1db51a562dd89900760cbb2b2be` |
-| after 15 | `delivery/README.md` | `12fa9d1706883eed3bce61214f5a1431fee3b608` |
-| after 15 | `delivery/rulesets.mjs` | `d396d5b84f924de846fde286e30b0d2e2d2bf010` |
-| after 15 | `delivery/rulesets.test.mjs` | `b52c877269a0dd274f852a92819bbc36c38a7a5e` |
+| after 14 | `delivery/R0-boundary.md` | `7b2a6b669d534ff06cc22add88ac181843e79fc3` |
+| after 14 | `delivery/README.md` | `0b399c58aecac949cbf85160c3e292f16f550769` |
+| after 14 | `delivery/check.mjs` | `0281ec9d67aa10a212849dd5650c6ae7740f7ace` |
+| after 14 | `delivery/merge-queue.test.mjs` | `ec5c38276f009a93606307274409c8528f662844` |
+| after 14 | `delivery/verify-verdict.mjs` | `b2722230b59842902ed38ed1fe68101ff149f847` |
+| after 14 | `delivery/verify-verdict.test.mjs` | `63d5a704e5090f34eb2fe1cd747ac2b3554302f3` |
+| after 14 | `delivery/workflow.test.mjs` | `0c5f97d94b331dbcd84004532b5157fef4d059bc` |
+| after 15 | `delivery/README.md` | `2264cf5434c31b213d500068e0556caad5524756` |
+| after 15 | `delivery/rulesets.mjs` | `eda7077da3ffdacd88e5dc798c5e53d3863d0689` |
+| after 15 | `delivery/rulesets.test.mjs` | `0c07e02d5a1bf56499ed05fba9e0f431b079c697` |
 | after 15 | `delivery/rulesets/opening.json` | `0ea70a94e8f1bed3928f5fefdcf04b9ef089faf3` |
 
 **What it costs:** until the switch, each merge into `repertoire` makes the other approvals stale, and a box of letters is a merge too. So a box goes when nothing else waits for approval, for example once a day. **No letter waits for it:** it can be read and answered from the moment it is pushed.
@@ -172,36 +181,15 @@ After 2, `AGENTS.md` is `e0c18635d587f2c2d213f682ea1d1085c3fa80db`.
 
 ## 14 to 16: the merge queue and the two queues
 
-**14** has [its own page](../merge-queue/how-it-gets-in.md) with the check of the sign-in, and every value there holds. Then comes the Owner's switch. **15 and 16:**
+**14** has [its own page](../merge-queue/how-it-gets-in.md) with the check of the sign-in, and every value there holds except two, which stand [here](#the-queues-first-1650). Then comes the Owner's switch. **15:**
 
 ```powershell
 Add-Patch rigging/merge-queue-rules merge-queue/2-ruleset-and-rules.patch "RIG: the ruleset with the merge queue"
 ```
 
-```powershell
-Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and for commissions (#581)"
-```
+**16** has moved to the front, and its values stand [there](#the-queues-first-1650).
 
-| File | after 15 | after 16 |
-|---|---|---|
-| `delivery/README.md` | `fa1b8ac21353c28ca0cdc45c4305e469853f9679` | `be9ac1dced4040bdfc2d833bf26aa1237e6267b2` |
-| `delivery/rulesets.mjs` | `ca971977702c7d1ab4fdda37c2e6676cddebf929` | `4f2e183107982a9cd659b24ce80b1f069e34c1b0` |
-| `delivery/rulesets.test.mjs` | `03e29ba722866283a5be27b2d7e75ccdd83d0559` | `b52c877269a0dd274f852a92819bbc36c38a7a5e` |
-| `delivery/rulesets/opening.json` | `0ea70a94e8f1bed3928f5fefdcf04b9ef089faf3` | the same |
-| `delivery/check.mjs` | as after 14 | `012b0201e58ac1db51a562dd89900760cbb2b2be` |
-| `delivery/check-templates.mjs` | as after 3 | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
-| `delivery/check-templates.test.mjs` | as after 3 | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
-| `delivery/items.md` | | `2c707ba658b16b1e27c675b7c0e2265049d6a333` |
-| `delivery/items.mjs` | | `ccbcbd888fbced0b4fd5ae3e7cb56b9c396a6ae2` |
-| `delivery/items.test.mjs` | | `628095697cee07c38fb5bd608bcbf49bd8c03827` |
-| `delivery/post.md` | | `4371ccece66c11e29531f275caaa2c1061fd1526` |
-| `delivery/post.mjs` | | `68ea6406ea0821a1db73cbd739367ef6cdc8211a` |
-| `delivery/post.test.mjs` | | `369696dcc5768ec7c9c411a312ba8b402f402ce8` |
-| `delivery/queue-fixture.mjs` | | `459f73d1ab61305f04c19d0538d831f9b150cb65` |
-| `delivery/rulesets/queues-stay.json` | | `c9f45063d0064d028b46a2a132af0611e1da4420` |
-| `delivery/rulesets/queues.json` | | `c4565b9433c2f2d6ad457ce06294612cc6f8bc6a` |
-
-**The Owner has made [all six decisions](../queues/README.md#what-the-owner-decided) about 16.** The two waiting branches and their rules are an act of the Owner afterwards.
+**About the queues the Owner has made [all six decisions](../queues/README.md#what-the-owner-decided).** The two waiting branches and their rules are an act of the Owner afterwards.
 
 ## 17 and 18: the houses
 
@@ -233,7 +221,7 @@ git -C $Work ls-tree HEAD "playhouses/$House/commissions/playhouses-$House/"
 
 ## The shorter way to the queue
 
-**This is the order we go:** 1, 2, 3, 8, 14, the switch, 15, 16. After that 4 to 7 and 9 to 13.
+**This is the order we go:** 1, 2, 3, the queues, 8, 14, the switch, 15. After that 4 to 7 and 9 to 13. Without the queues at the front it was 1, 2, 3, 8, 14, the switch, 15, 16.
 
 | | In the order of the numbers | The shorter way, chosen |
 |---|---|---|
@@ -243,7 +231,7 @@ git -C $Work ls-tree HEAD "playhouses/$House/commissions/playhouses-$House/"
 
 - **Number 8 alone removes nothing.** It only allows six named files to go, with their exact blobs, and only when 9 to 13 ask for it. The study still lands before any copy leaves.
 - **What it costs:** the exception is in the check for a while before anybody uses it.
-- **No value changes.** Every table on this page holds for both orders.
+- **No value changes** through moving number 8. The queues at the front do change some, and those stand in their own table.
 
 ## If a value differs
 
@@ -261,7 +249,7 @@ Linux, Node 24, on a copy that began at `97bdace` with #603's head `ebb82bf`. Th
 | 17 and 18, before 1, after 3 and after 16 | pass each time |
 | delivery tests after 3, with the template tools | 721 of 721 |
 | delivery tests after 16, with the template tools | 785 of 785 |
-| the queues first, on `repertoire` with number 1 in it, then 2, 3, 8, 14, 15 | each passes on its route, 745 of 745 delivery tests after the queues. At the end only two passages stand in another place than in the other order |
+| the queues first, after #609, then 8, 14, 15 | each passes on its route, and 747 of 747 delivery tests pass after the queues |
 
 The commands of 1 to 3, 17 and 18 ran in PowerShell 7 against a local copy and gave these blobs.
 

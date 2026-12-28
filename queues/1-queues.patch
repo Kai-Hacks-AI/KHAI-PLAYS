@@ -1,5 +1,5 @@
 diff --git a/delivery/README.md b/delivery/README.md
-index f588b3d..79df362 100644
+index b8d95b27bf98385b0e0bdbc41b48d71a7c5141cd..09c03f1739ec2df7c00040713cdefc1ea04252dc 100644
 --- a/delivery/README.md
 +++ b/delivery/README.md
 @@ -14,7 +14,9 @@ The [units registry](units.json) defines the Solution collections and the depth
@@ -8,22 +8,22 @@ index f588b3d..79df362 100644
  | Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered scope and its own spent mark |
 -| Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` |
 +| Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` and `delivery/items/**` |
-+| Post | This repository's `post/<date>-<number>` → default branch | New letters under `company/post/<seat>/`, as they wait on `post/queue` |
-+| Items | This repository's `item/<date>-<number>` → default branch | New records of commissions under `delivery/items/<house>/<number>/`, as they wait on `item/queue` |
++| Post | This repository's `box/communication` → default branch | New letters under `company/post/<seat>/`, as they wait on `queue/communication` |
++| Items | This repository's `box/commission` → default branch | New records of commissions under `delivery/items/<house>/<number>/`, as they wait on `queue/commission` |
  | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
  | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
  
-@@ -34,6 +36,8 @@ The collection `playhouses/` was formerly called `houses/`. Older records and pr
- 
- Every Playhouse has a Company of its own at `playhouses/<playhouse>/company/`, in the unit of that Playhouse. A Closing and an Opening are refused while `playhouse.md` stands without `company/README.md`. The Playhouse chooses the Positions and the casting, and a seat may stand vacant.
- 
-+**Two queues bring in small records that are only ever added to:** the [letters of the Company](post.md) under `company/post/`, which is no part of the unit `company/`, and the [commissions](items.md) under `delivery/items/`. A seat pushes a letter to the branch `post/queue`, and a record of a commission to `item/queue`. Everybody can read it there at once. A box, `post/<date>-<number>` or `item/<date>-<number>`, takes what waits to the default branch, by pull request and with an approval. The checker compares each file in a box with its queue, word for word. What has arrived can't be changed, moved or removed on any route. It refuses a letter that names a PR, an issue, a branch, a commit or a file of this repository, and a record that names a PR or doesn't follow from the one before it. A record may name a commit. A PR may name a letter or an item, and neither names a PR. As long as each merge into the default branch makes the others stale, a box waits while a Sync or an Opening is under way. `post.mjs` and `items.mjs` show a seat what waits for it and write nothing. The seats stand in `check.mjs`. Two rulesets keep the branches: `queues` refuses a force push, and `queues-stay` refuses to delete the two queues.
-+
- A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+@@ -36,6 +38,8 @@ A publishable unit keeps its `package.json` and `package-lock.json` inside its f
  
  A `README.md` or `AGENTS.md` at the root of a collection or of one of its units is a door: the first for people, the second for agents. It carries a heading and no front matter, and it is no authored text. A unit may bring its doors through its own route. Rigging may add or change doors alone, once something stands behind them, and never together with a unit's texts. `company/README.md` is the Company's overview and moves with `company/`.
+ 
++**Two queues bring in small records that are only ever added to:** the [letters of the Company](post.md) under `company/post/`, which is no part of the unit `company/`, and the [commissions](items.md) under `delivery/items/`. A seat pushes a letter to the branch `queue/communication`, and a record of a commission to `queue/commission`. Everybody can read it there at once. A box, `box/communication` or `box/commission`, takes what waits to the default branch, by pull request and with an approval. The checker compares each file in a box with its queue, word for word. What has arrived can't be changed, moved or removed on any route. It refuses a letter that names a PR, an issue, a branch, a commit or a file of this repository, and a record that names a PR or doesn't follow from the one before it. A record may name a commit. A PR may name a letter or an item, and neither names a PR. As long as each merge into the default branch makes the others stale, a box waits while a Sync or an Opening is under way. `post.mjs` and `items.mjs` show a seat what waits for it and write nothing. The seats stand in `check.mjs`. These four names are the whole list. Every other name under `queue/` or `box/` is refused by the checker, and cannot be created: the ruleset `queue-names` refuses it. The ruleset `queues` keeps the two queues from force pushes and from deletion.
++
+ **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+ 
+ Change the registry structure in two steps.
 diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
-index 15454ce..d2e6ef2 100644
+index 621bfc7f0e651369ec9e9e5093f74ee80a44d892..5e1ef2983483c010216d4b90e00aefd94c142a14 100644
 --- a/delivery/check-templates.mjs
 +++ b/delivery/check-templates.mjs
 @@ -159,6 +159,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
@@ -36,7 +36,7 @@ index 15454ce..d2e6ef2 100644
  
    const depths = opts.depths ?? {};
 diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
-index 04fea6e..436de2a 100644
+index ddbf79fff04fe771408f1d71788d124653f76475..8f8d82fa1810b271e25eaec879b9f3018bb2019e 100644
 --- a/delivery/check-templates.test.mjs
 +++ b/delivery/check-templates.test.mjs
 @@ -591,6 +591,13 @@ test('21. company/: Positions are checked, the overview and the chart pass', { s
@@ -54,7 +54,7 @@ index 04fea6e..436de2a 100644
    for (const [rel, body] of [
      ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index dae9356..ed679f1 100644
+index 33e64bc19755f6d47435741895b0d1226aca78bb..bf263eb2176476e6e1592966b0b5752079d66479 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
 @@ -520,6 +520,291 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
@@ -62,9 +62,14 @@ index dae9356..ed679f1 100644
  }
  
 +// The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
-+// A letter waits on the branch post/queue, where its sender pushes it. A box post/<date>-<number> takes what waits there to
-+// the default branch, and lets nothing else through.
-+export const postQueue = 'post/queue';
++// A letter waits on the branch queue/communication, where its sender pushes it. The box box/communication takes what waits
++// there to the default branch, and lets nothing else through. These four names are the whole list. Every other name that
++// begins with queue/ or box/ is refused on every route, and the ruleset queue-names refuses to create it.
++export const postQueue = 'queue/communication';
++export const itemQueue = 'queue/commission';
++export const postBox = 'box/communication';
++export const itemBox = 'box/commission';
++const queueName = /^(?:queue|box)(?:\/|(?![\s\S]))/i;
 +const postDirectory = 'company/post';
 +export const seats = {
 +  intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
@@ -73,9 +78,8 @@ index dae9356..ed679f1 100644
 +const seatSlugs = Object.keys(seats).join('|');
 +const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 +const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
-+const postBranch = /^post\/(\d{4}-\d{2}-\d{2})-[1-9]\d*(?![\s\S])/;
 +const letterLimit = 16 * 1024;
-+const postRoute = `Letters travel alone, from ${postQueue} through post/<date>-<number> to the default branch, as new files under ${postDirectory}/<seat>/.`;
++const postRoute = `Letters travel alone, from ${postQueue} through ${postBox} to the default branch, as new files under ${postDirectory}/<seat>/.`;
 +
 +function isPostPath(path) {
 +  const lower = path.toLowerCase();
@@ -120,7 +124,7 @@ index dae9356..ed679f1 100644
 +  [pullRequest, 'a pull request or an issue'],
 +  [/\bissues?\s+#\d+\b|\b(?:issues|discussions|actions\/runs)\/\d+/iu, 'an issue or a run'],
 +  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
-+  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|post\/\d{4}-)/iu, 'a branch'],
++  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|(?:queue|box)\/(?:communication|commission)\b)/iu, 'a branch'],
 +  [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z][a-z\d]*\b/iu, 'a file of the repository'],
 +  [/(?<![\w./-])[\w-]+(?:\.[\w-]+)*\.(?:md|mjs|cjs|(?<!\bnode\.)js|ts|py|sh|json|ya?ml|ps1|patch|sha256)\b/iu, 'a file'],
 +];
@@ -212,13 +216,11 @@ index dae9356..ed679f1 100644
 +
 +// The Commission Queue: delivery/items/<house>/<number>/<record>.md. Record 1 says what is wanted. Each later record says
 +// in its first line what has happened since. Nothing is edited, so where an item stands is worked out from its records.
-+// They wait on the branch item/queue and travel in boxes item/<date>-<number>, as letters do.
-+export const itemQueue = 'item/queue';
++// They wait on the branch queue/commission and travel in the box box/commission, as letters do in theirs.
 +export const itemDirectory = 'delivery/items';
 +export const itemHouses = ['company'];
 +const itemPath = new RegExp(`^${itemDirectory}/((?:${itemHouses.join('|')})/[1-9]\\d*)/([1-9]\\d*)\\.md(?![\\s\\S])`);
-+const itemBranch = /^item\/(\d{4}-\d{2}-\d{2})-[1-9]\d*(?![\s\S])/;
-+const itemRoute = `Records of commissions travel alone, from ${itemQueue} through item/<date>-<number> to the default branch, as new files under ${itemDirectory}/<house>/<number>/.`;
++const itemRoute = `Records of commissions travel alone, from ${itemQueue} through ${itemBox} to the default branch, as new files under ${itemDirectory}/<house>/<number>/.`;
 +// What may follow what, and who may say it: the seat that commissioned, the one that holds the item, or any seat.
 +const itemSteps = {
 +  commissioned: { after: [undefined], by: 'any' },
@@ -280,10 +282,8 @@ index dae9356..ed679f1 100644
 +}
 +
 +/** What both queues ask of a box: it brings new files of one kind, word for word as they wait. Returns their contents. */
-+function openBox(route, paths, { branch, queue, one, own, boxRoute, correction }) {
-+  const { from, to, baseSha, sameRepository, defaultBranch, baseFiles, mergeFiles } = route;
-+  const [, day] = branch.exec(from) ?? [];
-+  if (!day || !isDay(day)) reject(`${JSON.stringify(from)} is no box for a ${one}.`, `Take what waits on ${queue} into a branch ${queue.split('/')[0]}/<year>-<month>-<day>-<number>.`);
++function openBox(route, paths, { queue, one, own, boxRoute, correction }) {
++  const { to, baseSha, sameRepository, defaultBranch, baseFiles, mergeFiles } = route;
 +  if (!sameRepository || to !== defaultBranch) reject('A box requires a same-repository branch.', `Target ${defaultBranch}.`);
 +  if (baseSha !== requiredDefaultTip(route)) reject('A box requires the current default tip.', 'Update the branch and rerun the check.');
 +  if (!paths.length) reject(`There is no new ${one} in this box.`, `Take what waits on ${queue}.`);
@@ -303,7 +303,7 @@ index dae9356..ed679f1 100644
 +}
 +
 +function checkPost(route, paths) {
-+  const letters = openBox(route, paths, { branch: postBranch, queue: postQueue, one: 'letter', own: isPostPath, boxRoute: postRoute,
++  const letters = openBox(route, paths, { queue: postQueue, one: 'letter', own: isPostPath, boxRoute: postRoute,
 +    correction: 'A letter that has arrived stays as it is. Write a new one with "Replaces:".' });
 +  const fresh = new Map();
 +  for (const [path, text] of letters) {
@@ -321,7 +321,7 @@ index dae9356..ed679f1 100644
 +}
 +
 +function checkItems(route, paths) {
-+  const records = openBox(route, paths, { branch: itemBranch, queue: itemQueue, one: 'record', own: isItemPath, boxRoute: itemRoute,
++  const records = openBox(route, paths, { queue: itemQueue, one: 'record', own: isItemPath, boxRoute: itemRoute,
 +    correction: 'A record that has arrived stays as it is. What happens next is the next record.' });
 +  const refuse = (path, problem) => reject(`The record ${JSON.stringify(path)} can't be delivered. ${problem}`, `Leave it and those after it out of this box. Its sender repairs it on ${itemQueue}.`);
 +  const items = new Map();
@@ -349,12 +349,17 @@ index dae9356..ed679f1 100644
  const commissionDirectory = 'delivery/commissions';
  const commissionPath = new RegExp(`^${commissionDirectory}/(${slug})\\.json(?![\\s\\S])`);
  // PLAN §3.1 closes the studies at 3259c1b. The 10-intent folder can still take additions.
-@@ -1489,6 +1774,13 @@ function judgeRoute(route, paths, retirementPaths) {
+@@ -1431,6 +1716,18 @@ function judgeRoute(route, paths, retirementPaths) {
    refuseOldCollector(to);
    if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
    if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
-+  if (from.startsWith('post/') || to.startsWith('post/')) return checkPost(route, paths);
-+  if (from.startsWith('item/') || to.startsWith('item/')) return checkItems(route, paths);
++  if (from === postBox) return checkPost(route, paths);
++  if (from === itemBox) return checkItems(route, paths);
++  const unknown = [from, to].find(name => queueName.test(name));
++  if (unknown) {
++    reject(`${JSON.stringify(unknown)} takes part in no pull request.`,
++      `Only ${postBox} and ${itemBox} do, into ${defaultBranch}. They bring what waits on ${postQueue} and ${itemQueue}. There are no other queues.`);
++  }
 +  const queued = paths.filter(path => isPostPath(path) || isItemPath(path));
 +  // A Sync carries the letters and records that have arrived. No other route brings, changes or removes one.
 +  const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
@@ -363,24 +368,21 @@ index dae9356..ed679f1 100644
    if (from.startsWith('commission/')) {
      if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
      route.defaultTip = requiredDefaultTip(route);
-@@ -1556,6 +1848,14 @@ function advise(remote, ref, head) {
+@@ -1498,6 +1795,11 @@ function advise(remote, ref, head) {
      return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
        changedPaths(baseSha, merge));
    };
-+  if (from.startsWith('post/')) {
-+    console.log(`Delivery guidance: ${from} → ${defaultBranch}. ${postRoute}`);
++  if ([postQueue, postBox, itemQueue, itemBox].includes(from)) {
++    console.log(`Delivery guidance: ${from}. ${from === postQueue || from === postBox ? postRoute : itemRoute}`);
 +    return;
 +  }
-+  if (from.startsWith('item/')) {
-+    console.log(`Delivery guidance: ${from} → ${defaultBranch}. ${itemRoute}`);
-+    return;
-+  }
++  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue and no box.`, `There are exactly four such names: ${[postQueue, itemQueue, postBox, itemBox].join(', ')}.`);
    if (/^(rehearsal|commission|rigging)\//.test(from)) {
      console.log(`Delivery guidance: ${from} → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
      return;
 diff --git a/delivery/items.md b/delivery/items.md
 new file mode 100644
-index 0000000..2c707ba
+index 0000000000000000000000000000000000000000..575a542aa7c5a58fd55783b085a4086f37648946
 --- /dev/null
 +++ b/delivery/items.md
 @@ -0,0 +1,87 @@
@@ -455,15 +457,15 @@ index 0000000..2c707ba
 +
 +## Sending
 +
-+It goes as with letters, on a branch of its own. Take the newest commit of `item/queue`, add your record, try it with `node delivery/items.mjs check <file>`, and push without force. **It counts from the push.**
++It goes as with letters, on a branch of its own. Take the newest commit of `queue/commission`, add your record, try it with `node delivery/items.mjs check <file>`, and push without force. **It counts from the push.**
 +
 +Now and then a box takes what waits into the default branch. The Intendant sees to it, and any seat may do it:
 +
 +```
 +git fetch --prune
 +node delivery/items.mjs queue
-+git switch -c item/2026-12-28-1 origin/repertoire
-+git checkout origin/item/queue -- delivery/items
++git switch -C box/commission origin/repertoire
++git checkout origin/queue/commission -- delivery/items
 +git commit -m "Commissions of 28 December, box 1"
 +git push -u origin HEAD
 +```
@@ -473,7 +475,7 @@ index 0000000..2c707ba
 +**The approval says that these records may be kept.** Whoever writes "closed" has accepted the work for this commission. Openings, sessions and merges need their own yes, as always. Everything here is public and stays: write nothing private.
 diff --git a/delivery/items.mjs b/delivery/items.mjs
 new file mode 100644
-index 0000000..ccbcbd8
+index 0000000000000000000000000000000000000000..ccbcbd888fbced0b4fd5ae3e7cb56b9c396a6ae2
 --- /dev/null
 +++ b/delivery/items.mjs
 @@ -0,0 +1,124 @@
@@ -603,11 +605,11 @@ index 0000000..ccbcbd8
 +}
 diff --git a/delivery/items.test.mjs b/delivery/items.test.mjs
 new file mode 100644
-index 0000000..6280956
+index 0000000000000000000000000000000000000000..0ddccbf93d01af811b1513d8230e36473e506981
 --- /dev/null
 +++ b/delivery/items.test.mjs
 @@ -0,0 +1,136 @@
-+// The records of commissions: the route item/<date>-<number> in check.mjs, and items.mjs, which reads them.
++// The records of commissions: the box box/commission in check.mjs, and items.mjs, which reads them.
 +import assert from 'node:assert/strict';
 +import { spawnSync } from 'node:child_process';
 +import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -616,8 +618,8 @@ index 0000000..6280956
 +import { itemStanding } from './check.mjs';
 +import { here, repository } from './queue-fixture.mjs';
 +
-+const box = 'item/2026-12-28-1';
-+const queue = 'item/queue';
++const box = 'box/commission';
++const queue = 'queue/commission';
 +const passed = 'Delivery route passed: Items.';
 +const at = (item, number) => `delivery/items/company/${item}/${number}.md`;
 +const say = (seat, step, end = 'for the record', more = '') => `Position: ${seat}, ${step} | the songs of the cook | ${end}\n${more}\nSome words.\n`;
@@ -687,7 +689,7 @@ index 0000000..6280956
 +    const both = commit({ [path]: wanted }, one);
 +    assert.match(judge(both), /refused/, path);
 +  }
-+  for (const from of ['rigging/x', 'commission/x', 'rehearsal/company/standing', 'item/today', 'item/2026-02-30-1', 'post/2026-12-28-1', queue]) {
++  for (const from of ['rigging/x', 'commission/x', 'rehearsal/company/standing', 'box/other', 'box/communication', 'queue/other', 'item/2026-12-28-1', queue]) {
 +    assert.match(judge(one, { from }), /refused/, from);
 +  }
 +  assert.match(judge(one, { from: 'rigging/x' }), /is a record of a commission/);
@@ -719,7 +721,7 @@ index 0000000..6280956
 +  mkdirSync(join(cwd, 'delivery'), { recursive: true });
 +  for (const file of ['check.mjs', 'post.mjs', 'items.mjs']) cpSync(join(here, file), join(cwd, '.git', file));
 +  const run = (...args) => spawnSync(process.execPath, [join(cwd, '.git/items.mjs'), ...args], { cwd, encoding: 'utf8' });
-+  assert.match(run('scene-shop').stderr, /origin\/item\/queue is unknown here/);
++  assert.match(run('scene-shop').stderr, /origin\/queue\/commission is unknown here/);
 +  const waiting = commit({ [at(7, 2)]: whole[1] }, arrived);
 +  ref(queue, waiting);
 +  assert.match(run('scene-shop').stdout, /^Scene Shop\n\nYou can begin: 1\n- company\/10, commissioned, part of company\/8\n[\s\S]*You hold: 1\n- company\/7, claimed, held by Scene Shop\n[\s\S]*acceptance: nothing/);
@@ -745,7 +747,7 @@ index 0000000..6280956
 +});
 diff --git a/delivery/post.md b/delivery/post.md
 new file mode 100644
-index 0000000..4371cce
+index 0000000000000000000000000000000000000000..7ca917646d2c8943528c2960ea20e684973c5730
 --- /dev/null
 +++ b/delivery/post.md
 @@ -0,0 +1,73 @@
@@ -797,7 +799,7 @@ index 0000000..4371cce
 +
 +## Sending
 +
-+Letters wait on one branch, `post/queue`. Take its newest commit, add your letter as a new file, try it with `node delivery/post.mjs check <file>`, and push.
++Letters wait on one branch, `queue/communication`. Take its newest commit, add your letter as a new file, try it with `node delivery/post.mjs check <file>`, and push.
 +
 +- **A letter counts from the push.** Everybody can read it there, and nobody waits for the merge to answer.
 +- **Two seats push at the same moment:** Git takes the first and refuses the second. Fetch, put your commit on top, and push again.
@@ -808,15 +810,15 @@ index 0000000..4371cce
 +```
 +git fetch --prune
 +node delivery/post.mjs queue
-+git switch -c post/2026-12-28-1 origin/repertoire
-+git checkout origin/post/queue -- company/post
++git switch -C box/communication origin/repertoire
++git checkout origin/queue/communication -- company/post
 +git commit -m "Letters of 28 December, box 1"
 +git push -u origin HEAD
 +```
 +
 +- **A box goes with one letter in it or with ten,** and at no fixed hour. As long as each merge makes the others stale, it lets a Sync or an Opening go first, and follows right after.
 +- **What `post.mjs queue` prints is the description** of the pull request.
-+- **What comes later takes the next box.** Nothing is added to a box, so its approval holds.
++- **What comes later takes the next box.** Nothing is added to a box, so its approval holds. There is one box at a time, always under this name, and GitHub removes it once it has landed.
 +- **A refused letter stays behind:** `git rm -f <file>` before the commit. The others go.
 +- **The approval says that these letters may be kept.** It doesn't say yes to what they ask.
 +- **Nobody writes comments there.** Write a letter.
@@ -824,7 +826,7 @@ index 0000000..4371cce
 +**A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.
 diff --git a/delivery/post.mjs b/delivery/post.mjs
 new file mode 100644
-index 0000000..68ea640
+index 0000000000000000000000000000000000000000..68ea6406ea0821a1db73cbd739367ef6cdc8211a
 --- /dev/null
 +++ b/delivery/post.mjs
 @@ -0,0 +1,168 @@
@@ -998,11 +1000,11 @@ index 0000000..68ea640
 +}
 diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
 new file mode 100644
-index 0000000..369696d
+index 0000000000000000000000000000000000000000..44c1f7144cf4208db24b60619ac64180e7c73289
 --- /dev/null
 +++ b/delivery/post.test.mjs
-@@ -0,0 +1,211 @@
-+// The letters of the Company: the route post/<date>-<number> in check.mjs, and post.mjs, which reads them.
+@@ -0,0 +1,217 @@
++// The letters of the Company: the box box/communication in check.mjs, and post.mjs, which reads them.
 +import assert from 'node:assert/strict';
 +import { spawnSync } from 'node:child_process';
 +import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -1017,8 +1019,8 @@ index 0000000..369696d
 +const letter = (from, end, body = 'Some words.\n', more = '') => `Position: ${from}, wish | the songs of the cook | ${end}\n${more}\n${body}`;
 +const asked = letter('Impresario', 'for Tech Table: tell us who could judge them');
 +const answered = letter('Tech Table', 'for the record', undefined, `Answers: ${wish}\n`);
-+const box = 'post/2026-12-28-1';
-+const queue = 'post/queue';
++const box = 'box/communication';
++const queue = 'queue/communication';
 +const passed = 'Delivery route passed: Post.';
 +
 +test('letters and their answers pass through a box', t => {
@@ -1041,11 +1043,17 @@ index 0000000..369696d
 +    const both = commit({ [path]: 'Something else.\n' }, one);
 +    assert.match(judge(both, { waiting: both }), /refused/, path);
 +  }
-+  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'post/today', 'post/2026-02-30-1', 'post/2026-12-28-0', 'post/2026-12-28-1/more', queue]) {
++  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'box', 'queue', 'box/other', 'box/commission', 'box/communication/more', 'Box/communication', 'queue/other', 'queue/commission', 'queue/communication-2', 'post/queue', 'post/2026-12-28-1', queue]) {
 +    assert.match(judge(one, { from, waiting: one }), /refused/, from);
 +  }
++  // Exactly two queues, each with one box. Whatever such a branch holds, no other name gets anywhere.
++  for (const content of [one, commit({ 'README.md': 'New.\n' }, base), commit({}, base)]) {
++    for (const from of ['queue/other', 'box/other', queue]) {
++      for (const to of ['repertoire', 'rehearsal/company/standing']) assert.match(judge(content, { from, to, waiting: one }), /takes part in no pull request[\s\S]*no other queues/, `${from} into ${to}`);
++    }
++  }
 +  assert.match(judge(one, { fork: true, waiting: one }), /same-repository/);
-+  for (const to of [queue, 'rehearsal/company/standing']) assert.match(judge(one, { to, waiting: one }), /Target repertoire/);
++  for (const to of [queue, 'queue/other', 'rehearsal/company/standing']) assert.match(judge(one, { to, waiting: one }), /Target repertoire/);
 +  assert.match(judge(one, { from: 'rigging/post', waiting: one }), /is a letter/);
 +  assert.match(judge(commit({ 'README.md': 'New.\n' }, base), { from: 'rigging/post', to: queue }), /refused/, 'nothing goes into the queue by pull request');
 +  assert.match(judge(commit({}, base)), /no new letter/);
@@ -1124,7 +1132,7 @@ index 0000000..369696d
 +    'See https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/579.', 'raw.githubusercontent.com/Kai-Hacks-AI/KHAI-PLAYS/main/README.md',
 +    'See https://github.com/Kai-Hacks-AI/KHAI%2DPLAYS/pull/579.', 'See https://github.com/Kai-Hacks-AI/KHAI%2525252DPLAYS/pull/579.', 'See https://example.org/?to=https%3A%2F%2Fgithub.com%2FKai-Hacks-AI%2FKHAI-PLAYS.', 'github.com/Kai-Hacks-AI/KHAI&#45;PLAYS',
 +    'It is in #579.', 'It is in &#35;579.', 'It is in GH-579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in issue #7.', 'It is in ../pull/579.', 'See /actions/runs/123456.', 'Look at 4614441a.', 'Run check.js.', 'Run start.sh.', `Look at ${'ab12'.repeat(10)}.`,
-+    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On rehearsal/foo now.', 'On workshop/cloud/foo now.', 'On claude/project-thread-abc now.', 'On post/2026-12-28-1 now.', 'On origin/repertoire now.',
++    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On rehearsal/foo now.', 'On workshop/cloud/foo now.', 'On claude/project-thread-abc now.', 'On queue/communication now.', 'On box/commission now.', 'On origin/repertoire now.',
 +    'Read patterns/language/play.md.', 'Read delivery/check.mjs.', 'Read delivery/foo.sha256.', 'Read README.md.', 'Read units.json.', '[here](../../../delivery/README.md)', '[here](28-impresario-2.md)', '[here]\n\n[here]: ../x',
 +  ]) assert.match(problem(body) ?? 'passed', /^It (?:names|links)/, body);
 +  for (const body of [
@@ -1154,7 +1162,7 @@ index 0000000..369696d
 +  for (const file of ['check.mjs', 'post.mjs']) cpSync(join(here, file), join(cwd, 'delivery', file));
 +  writeFileSync(join(cwd, '.git/info/exclude'), '/delivery/\n');
 +  const run = (args, folder = cwd) => spawnSync(process.execPath, [join(cwd, 'delivery/post.mjs'), ...args], { cwd: folder, encoding: 'utf8' });
-+  assert.match(run(['tech-table']).stderr, /origin\/post\/queue is unknown here/);
++  assert.match(run(['tech-table']).stderr, /origin\/queue\/communication is unknown here/);
 +  // The queue began before the first letters arrived and never took them in.
 +  const waiting = commit({ ...asks(10, 'come to dinner'),
 +    [at(name('impresario', 'tech-table', 1))]: letter('Tech Table', 'for the record', undefined, `Answers: ${name('tech-table', 'impresario', 1)}\n`),
@@ -1199,7 +1207,7 @@ index 0000000..369696d
 +  assert.doesNotMatch(git('cat-file', 'blob', `:${mine}`), /\r/);
 +  git('config', 'core.autocrlf', 'false');
 +  writeFileSync(join(cwd, at(name('tech-table', 'impresario', 10))), letter('Impresario', 'for Tech Table: stay at home'));
-+  assert.match(run(['check', at(name('tech-table', 'impresario', 10))]).stdout, /another letter of this name on post\/queue/);
++  assert.match(run(['check', at(name('tech-table', 'impresario', 10))]).stdout, /another letter of this name on queue\/communication/);
 +  assert.equal(run(['owner']).status, 2);
 +
 +  // What disappears from the queue is named. A letter that was no use to anybody may be repaired there.
@@ -1215,7 +1223,7 @@ index 0000000..369696d
 +});
 diff --git a/delivery/queue-fixture.mjs b/delivery/queue-fixture.mjs
 new file mode 100644
-index 0000000..459f73d
+index 0000000000000000000000000000000000000000..459f73d1ab61305f04c19d0538d831f9b150cb65
 --- /dev/null
 +++ b/delivery/queue-fixture.mjs
 @@ -0,0 +1,49 @@
@@ -1269,30 +1277,32 @@ index 0000000..459f73d
 +  return { cwd, git, commit, ref, base, judge };
 +}
 diff --git a/delivery/rulesets.mjs b/delivery/rulesets.mjs
-index ca97197..4f2e183 100644
+index d94ae74742da25ac8bb785653486be2a89651dc8..e7844d4bae3c6d7baee76ed947d1f45bea1c4b32 100644
 --- a/delivery/rulesets.mjs
 +++ b/delivery/rulesets.mjs
-@@ -14,6 +14,8 @@ export const targets = {
+@@ -14,8 +14,16 @@ export const targets = {
    opening: ['~DEFAULT_BRANCH'],
    rehearsal: ['refs/heads/repertoire/**/*'],
    'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
-+  queues: ['refs/heads/item/*', 'refs/heads/post/*'],
-+  'queues-stay': ['refs/heads/item/queue', 'refs/heads/post/queue'],
++  queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication'],
++  'queue-names': ['refs/heads/box', 'refs/heads/box/**/*', 'refs/heads/queue', 'refs/heads/queue/**/*'],
  };
  
- // Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
-@@ -34,6 +36,10 @@ export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2'
- // from which the checker recovers the PR. The limits of one entry at a time are the first setting, not a policy.
- export const queue = { merge_method: 'MERGE', grouping_strategy: 'ALLGREEN' };
- 
-+// Letters and the records of commissions are pushed to their queues without a pull request, so these two carry one
-+// rule each. What reaches the default branch from there is judged like everything else.
-+export const queueRules = { queues: ['non_fast_forward'], 'queues-stay': ['deletion'] };
++// Letters and the records of commissions are pushed to their queues without a pull request. `queues` keeps the two
++// branches from being rewritten or deleted. `queue-names` refuses to create any other branch under queue/ or box/, and
++// the four names that exist are its exclusions. What reaches the default branch is judged like everything else.
++export const queueRules = { queues: ['deletion', 'non_fast_forward'], 'queue-names': ['creation'] };
++export const exclusions = { 'queue-names': ['refs/heads/box/commission', 'refs/heads/box/communication', 'refs/heads/queue/commission', 'refs/heads/queue/communication'] };
 +
- // Every protection an approved ruleset must carry. Returns the list of violations (empty when compliant).
- export function policyErrors(ruleset) {
-   const errors = [];
-@@ -45,6 +51,10 @@ export function policyErrors(ruleset) {
+ // Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
+ // targets, merge methods, rules, checks, bypass actors), so order never decides MATCH or DIFFERS.
+ export function canonical(value) {
+@@ -35,10 +43,14 @@ export function policyErrors(ruleset) {
+   const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+   if (!(ruleset.name in targets)) errors.push(`unknown ruleset ${ruleset.name}`);
+   if (!same(ruleset.conditions?.ref_name?.include, targets[ruleset.name])) errors.push('include target differs from the approved target');
+-  if (!same(ruleset.conditions?.ref_name?.exclude, [])) errors.push('exclusions must be empty');
++  if (!same(ruleset.conditions?.ref_name?.exclude, exclusions[ruleset.name] ?? [])) errors.push('exclusions differ from the approved ones');
    if (ruleset.enforcement !== 'active') errors.push('enforcement must be active');
    if (ruleset.target !== 'branch') errors.push('target must be branch');
    if (!same(ruleset.bypass_actors, [])) errors.push('bypass actors must be empty');
@@ -1304,15 +1314,16 @@ index ca97197..4f2e183 100644
    const pr = rule('pull_request')?.parameters ?? {};
    if (!(pr.required_approving_review_count >= 1)) errors.push('at least one approval required');
 diff --git a/delivery/rulesets.test.mjs b/delivery/rulesets.test.mjs
-index 03e29ba..b52c877 100644
+index cd43a33402152f9ce8c83d9066dad97da73f5121..9ec38d3555f7d6b021e5f6d9ed14e97307890cd3 100644
 --- a/delivery/rulesets.test.mjs
 +++ b/delivery/rulesets.test.mjs
-@@ -5,14 +5,16 @@ import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+@@ -5,14 +5,17 @@ import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
  import { tmpdir } from 'node:os';
  import { join } from 'node:path';
  import { fileURLToPath } from 'node:url';
 -import { approved, canonical, checkedApproved, classify, install, knownLegacy, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
-+import { approved, canonical, checkedApproved, classify, install, knownLegacy, queueRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
++import { itemBox, itemQueue, postBox, postQueue } from './check.mjs';
++import { approved, canonical, checkedApproved, classify, exclusions, install, knownLegacy, queueRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
  
  const files = approved();
  const byName = Object.fromEntries(files.map(file => [file.name, file]));
@@ -1322,27 +1333,46 @@ index 03e29ba..b52c877 100644
  
 -test('the approved rulesets are opening, rehearsal and rehearsal-v2', () => {
 -  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'rehearsal', 'rehearsal-v2']);
-+test('the approved rulesets are opening, queues, queues-stay, rehearsal and rehearsal-v2', () => {
-+  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'queues', 'queues-stay', 'rehearsal', 'rehearsal-v2']);
++test('the approved rulesets are opening, queue-names, queues, rehearsal and rehearsal-v2', () => {
++  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'queue-names', 'queues', 'rehearsal', 'rehearsal-v2']);
  });
  
  for (const ruleset of files) {
-@@ -33,6 +35,14 @@ test('rehearsal-v2 is rehearsal with only its name and target changed', () => {
+@@ -33,6 +36,21 @@ test('rehearsal-v2 is rehearsal with only its name and target changed', () => {
    assert.ok(same(retarget, byName['rehearsal-v2']));
  });
  
-+test('the queue of the letters is kept from force pushes and from deletion, its boxes from force pushes', () => {
-+  assert.deepEqual(byName.queues.rules, [{ type: 'non_fast_forward' }]);
-+  assert.deepEqual(byName['queues-stay'].rules, [{ type: 'deletion' }]);
++test('the two queues are kept from force pushes and from deletion, and no other name under queue/ or box/ can be created', () => {
++  const branches = names => names.map(name => `refs/heads/${name}`).sort();
++  assert.deepEqual(byName.queues.rules, [{ type: 'deletion' }, { type: 'non_fast_forward' }]);
++  assert.deepEqual(byName.queues.conditions.ref_name.include, branches([postQueue, itemQueue]), 'the branches that the checker reads');
++  assert.deepEqual(byName['queue-names'].rules, [{ type: 'creation' }]);
++  assert.deepEqual(byName['queue-names'].conditions.ref_name.exclude, branches([postQueue, itemQueue, postBox, itemBox]));
 +  for (const name of Object.keys(queueRules)) {
-+    for (const rules of [[], [...byName[name].rules, { type: 'creation' }]]) assert.match(policyErrors({ ...byName[name], rules }).join(), /rules must be exactly/);
++    const { ref_name } = byName[name].conditions;
++    for (const exclude of [[...ref_name.exclude, 'refs/heads/queue/other'], ref_name.exclude.slice(1).concat('refs/heads/x')]) {
++      assert.match(policyErrors({ ...byName[name], conditions: { ref_name: { ...ref_name, exclude } } }).join(), /exclusions differ/);
++    }
++    for (const rules of [[], [...byName[name].rules, { type: 'update' }]]) assert.match(policyErrors({ ...byName[name], rules }).join(), /rules must be exactly/);
 +  }
 +});
 +
  test('normalize ignores volatile API fields and rule order', () => {
    const api = { ...byName.rehearsal, id: 1, node_id: 'x', created_at: 'now', _links: {},
      rules: [...byName.rehearsal.rules].reverse().map(entry => ({ ...entry, ruleset_id: 1, ruleset_source: 'r' })) };
-@@ -98,8 +108,8 @@ for (const [description, edit] of [
+@@ -46,9 +64,9 @@ test('a weakened copy is detected', () => {
+ });
+ 
+ for (const [name, include] of Object.entries(targets)) {
+-  test(`${name}: exact include target and no exclusions`, () => {
++  test(`${name}: exact include target and exact exclusions`, () => {
+     assert.deepEqual(byName[name].conditions.ref_name.include, include);
+-    assert.deepEqual(byName[name].conditions.ref_name.exclude, []);
++    assert.deepEqual(byName[name].conditions.ref_name.exclude, exclusions[name] ?? []);
+   });
+ }
+ 
+@@ -98,8 +116,8 @@ for (const [description, edit] of [
    ['a check from another app', ruleset => { ruleset.rules.find(r => r.type === 'required_status_checks').parameters.required_status_checks[0].integration_id = 1; }],
    ['evaluate-only enforcement', ruleset => { ruleset.enforcement = 'evaluate'; }],
  ]) {
@@ -1353,7 +1383,7 @@ index 03e29ba..b52c877 100644
        const changed = structuredClone(file);
        edit(changed);
        assert.notDeepEqual(policyErrors(changed), [], `${file.name} with ${description}`);
-@@ -148,7 +158,7 @@ const mutations = {
+@@ -148,7 +166,7 @@ const mutations = {
    'extra include': r => { r.conditions.ref_name.include.push('refs/heads/x'); },
    'an exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
  };
@@ -1362,38 +1392,45 @@ index 03e29ba..b52c877 100644
    test(`policy: ${ruleset.name} with ${what} is refused`, () => {
      const copy = structuredClone(ruleset); mutate(copy);
      assert.ok(policyErrors(copy).length > 0);
-diff --git a/delivery/rulesets/queues-stay.json b/delivery/rulesets/queues-stay.json
+diff --git a/delivery/rulesets/queue-names.json b/delivery/rulesets/queue-names.json
 new file mode 100644
-index 0000000..c9f4506
+index 0000000000000000000000000000000000000000..801b104d8a9da6a3925fe50d676059db94c853ed
 --- /dev/null
-+++ b/delivery/rulesets/queues-stay.json
-@@ -0,0 +1,20 @@
++++ b/delivery/rulesets/queue-names.json
+@@ -0,0 +1,27 @@
 +{
-+  "name": "queues-stay",
++  "name": "queue-names",
 +  "target": "branch",
 +  "enforcement": "active",
 +  "bypass_actors": [],
 +  "conditions": {
 +    "ref_name": {
-+      "exclude": [],
++      "exclude": [
++        "refs/heads/box/commission",
++        "refs/heads/box/communication",
++        "refs/heads/queue/commission",
++        "refs/heads/queue/communication"
++      ],
 +      "include": [
-+        "refs/heads/item/queue",
-+        "refs/heads/post/queue"
++        "refs/heads/box",
++        "refs/heads/box/**/*",
++        "refs/heads/queue",
++        "refs/heads/queue/**/*"
 +      ]
 +    }
 +  },
 +  "rules": [
 +    {
-+      "type": "deletion"
++      "type": "creation"
 +    }
 +  ]
 +}
 diff --git a/delivery/rulesets/queues.json b/delivery/rulesets/queues.json
 new file mode 100644
-index 0000000..c4565b9
+index 0000000000000000000000000000000000000000..164666aec8932b2dd8671a80a61b9d66bdf54f31
 --- /dev/null
 +++ b/delivery/rulesets/queues.json
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,23 @@
 +{
 +  "name": "queues",
 +  "target": "branch",
@@ -1403,12 +1440,15 @@ index 0000000..c4565b9
 +    "ref_name": {
 +      "exclude": [],
 +      "include": [
-+        "refs/heads/item/*",
-+        "refs/heads/post/*"
++        "refs/heads/queue/commission",
++        "refs/heads/queue/communication"
 +      ]
 +    }
 +  },
 +  "rules": [
++    {
++      "type": "deletion"
++    },
 +    {
 +      "type": "non_fast_forward"
 +    }
