@@ -28,7 +28,7 @@ commands:
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection plays/andersen-play/play.md <every other file with a type>
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . plays/andersen-play/sourcebook.md
   index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope plays/andersen-play --scope patterns
-  unit: node check-unit.mjs plays/andersen-play --repo . --revision <full sha> --package-dir <tools> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/grimm-play
+  unit: node check-unit.mjs plays/andersen-play --repo . --revision <full sha> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/grimm-play
   overlap: node overlap.mjs --play plays/andersen-play --source <text of the tale pages> --words 9
 ---
 

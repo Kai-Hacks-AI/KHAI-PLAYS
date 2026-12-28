@@ -55,7 +55,7 @@ Compare the finished Play with the tale by the script named in the front matter,
 
 ## What readers judge
 
-A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. When both literary Plays are finished and their names and titles are removed, a reader should tell which manner belongs to which, with at least two quoted lines each. The two Plays must ask different questions and turn on different decisions, and neither may link to the other.
+A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or a "once upon a time", count for nothing. When both literary Plays are finished and their names and titles are removed, a reader should tell which manner belongs to which, with at least two quoted lines each. The two Plays must ask different questions and turn on different decisions, and neither may link to the other.
 
 No reader is established for finding errors in Danish. The Owner's permission for a second Danish reading covers the Andersen Playhouse only, not this Play, so reading it needs a permission of its own. The quoted lines count, not the verdict. The Owner decides.
 
