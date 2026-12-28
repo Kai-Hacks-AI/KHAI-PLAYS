@@ -32,26 +32,29 @@ Claude Opus 5.6 at medium effort writes, on your subscription. The author also w
 
 ## Who reads it
 
-Three readings, apart from each other. Nobody sees another's result before handing in their own. A person reads. A reading by a model would need a yes of its own.
+Your two readings, and Tech Table's apart from them. Nobody sees another's result before handing in their own. A person reads. A reading by a model would need a yes of its own.
 
 | Reading | Who | Gets | Asks |
 |---|---|---|---|
-| **artistic** | you, or a person you name. Scene Shop wrote the sketch and can read as well, but not as the independent one | the Position, then the sketch | Is the chair alive while it is empty? Do its pulls really pull against each other, with more than one answer? Is it about the voices in the room now, and not about a page? Would it mean something in another room? |
-| **language** | a person who grew up with German. **Nobody is named yet** | the Position only | What sounds false, translated or like an office? |
+| **artistic** | **you** ([your word](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8157732426)). Scene Shop wrote the sketch and can read as well, but not as the independent one | the Position, then the sketch | Is the chair alive while it is empty? Do its pulls really pull against each other, with more than one answer? Is it about the voices in the room now, and not about a page? Would it mean something in another room? |
+| **language** | **you,** in the German | the Position only, before you look at the sketch again | What sounds false, translated or like an office? |
 | **technical** | Tech Table | the Position and its commit | headings, language, owner, checks, and whether anything of another text shows through |
 
 ## What is still missing
 
 | | |
 |---|---|
-| Your word that `playhouses/grimm` may be registered now, or only after step 5 of the rename | open, see below |
+| Your word that `playhouses/grimm` may be registered now | [given](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8157706350) |
+| The registration itself, one pull request | [ready](../playhouse-registration) |
 | You accept the brief | open |
 | The brief is cast into the Rehearsal | then |
 | The authorization with every hash is cast | then |
 | `check -Draft` has passed on the Windows machine | then |
-| A person for the German | wanted before a judgement, not before the writing |
+| Who reads the German | you |
 
-**Now or after step 5?** On `repertoire` nothing stands in the way of a registration today. We tried it on a copy. Step 5 changes words in the Playwright Skill, "House" becomes "Playhouse". If the session runs before that, its authorization names the older Skill. That does no harm to this text, because its brief names the owner itself. **We recommend not to wait,** as long as the brief can be registered alone. If the whole package of the Playhouse is to be accepted in one go, the chair waits for it.
+**Now, and not after step 5.** Step 5 changes words in the Playwright Skill, "House" becomes "Playhouse". The session names the Skill by hash, so its authorization is stamped and used before step 5 or after it, and not across it. The brief names the owner itself, so either Skill leads to the same path.
+
+**The template check will report two findings when the text arrives,** about its owner. They don't block, and they go away with step 5 and the Place. [What each state says](../playhouse-registration/README.md#what-the-checks-say-when-the-position-arrives).
 
 **What has to exist before the Closing, and not before the writing:** the Place, `playhouses/grimm/playhouse.md`. The Position names it as its owner, and the index reports a missing target until it is there.
 
@@ -62,7 +65,7 @@ Three readings, apart from each other. Nobody sees another's result before handi
 | | |
 |---|---|
 | Unit and Rehearsal | `playhouses/grimm`, `rehearsal/playhouses/grimm` |
-| Registration | `commission/playhouses-grimm`, one file: `{"rehearsal":"rehearsal/playhouses/grimm","unit":"playhouses/grimm","issue":<the issue>}` |
+| Registration | `commission/playhouses-grimm`, one file: `{"rehearsal":"rehearsal/playhouses/grimm","unit":"playhouses/grimm","issue":499}` |
 | The text | `playhouses/grimm/company/director.md`, owner `playhouses/grimm/playhouse.md` |
 | Draft of the authorization | [`auth-004.md`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-004.md) |
 | Room | `%PUBLIC%\khai-plays\room-14` |

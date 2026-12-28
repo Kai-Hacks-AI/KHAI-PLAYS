@@ -10,7 +10,7 @@
 
 | | Decision | We recommend |
 |---|---|---|
-| 1 | **Who looks at the three page images?** Somebody who reads Fraktur. It takes ten minutes and waits for nothing | you, or a person you name |
+| 1 | **Who looks at the three page images?** | **you,** [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8157780081). Ten minutes, and it waits for nothing |
 | 2 | **Should [Scene Shop's four wordings](../princess-play-briefs/grimm-1278.patch) go into the brief first?** They cost one approval. The example with the cold coffee goes out, because pictures in a brief come back in the work | yes |
 | 3 | **Who reads the finished German?** Wanted before you accept the Play, not before it is written | name somebody, or say that you judge it alone |
 
@@ -39,7 +39,7 @@ The authorization comes to you as a pull request with every hash in it. Your app
 
 | | Step | Your approval |
 |---:|---|---|
-| 1 | The Director's Opening, #587, because it is open and only one Opening may be | already on your list |
+| 1 | The Director's Opening, #587 | done, `6a652d2` |
 | 2 | Grimm lens: Sync | 1 |
 | 3 | Grimm lens: Opening, [its letter](../opening-letters/grimm.md) | 2 |
 | 4 | Grimm Play: the four wordings. Possible today | 3, if you want them |
