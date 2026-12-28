@@ -142,6 +142,17 @@ function changedPaths(base, candidate) {
   return gitPaths('diff', '--no-ext-diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', base, candidate);
 }
 
+// A door is the README.md for people or the AGENTS.md for agents, in the root of a collection or of one of its units.
+// It holds no artistic material. A unit may carry its doors through its own route, and Rigging may change doors alone.
+// company/ is a unit without a collection, and its README.md is the overview of the Company, not a door.
+function doorOf(path) {
+  const parts = path.split('/');
+  const depth = Object.hasOwn(registry.tree, parts[0]) ? registry.tree[parts[0]] : 0;
+  if (!Number.isInteger(depth) || depth < 1 || !['README.md', 'AGENTS.md'].includes(parts.at(-1))) return null;
+  if (parts.length === 2) return { collection: parts[0] };
+  return parts.length === depth + 2 && owningUnit(path) ? { unit: owningUnit(path) } : null;
+}
+
 function scopeBetween(paths) {
   if (!paths.length) {
     reject('The proposed merge changes no files.', 'Close the empty PR or add a change for its route.');
@@ -149,9 +160,12 @@ function scopeBetween(paths) {
 
   const units = new Set();
   const delivery = [];
+  const onlyDoors = paths.every(path => doorOf(path) || !owningUnit(path));
   for (const path of paths) {
     const unit = owningUnit(path);
-    if (unit) {
+    if (onlyDoors && doorOf(path)) {
+      delivery.push(path);
+    } else if (unit) {
       units.add(unit);
     } else if (path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
       path === 'AGENTS.md' ||
@@ -1383,6 +1397,17 @@ function check(event, merge) {
   return name;
 }
 
+// Behind the door of a unit there must be something to see.
+function checkDoors({ mergeFiles }, paths) {
+  for (const path of paths) {
+    const unit = mergeFiles.has(path) && doorOf(path)?.unit;
+    if (unit && ![...mergeFiles.keys()].some(file => file.startsWith(`${unit}/`) && !doorOf(file) &&
+        !file.startsWith(`${unit}/commissions/`))) {
+      reject(`The door ${JSON.stringify(path)} opens on an empty unit.`, 'Bring the door in with or after the first text.');
+    }
+  }
+}
+
 function validateProposedRegistry(entry) {
   let proposed;
   try {
@@ -1433,6 +1458,7 @@ function judgeRoute(route, paths, retirementPaths) {
   }
   const folder = scopeBetween(retirementPaths ? paths.filter(path => !retirementPaths.has(path)) : paths);
   const name = checkRoute(folder, route);
+  if (name === 'Rigging') checkDoors(route, paths);
   if (name === 'Rigging' && registryChange) validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
   return name;
 }

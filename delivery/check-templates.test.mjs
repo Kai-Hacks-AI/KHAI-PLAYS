@@ -510,7 +510,11 @@ test('18. removing type from an existing arbitrary-path P-file fails closed (M, 
 
 test('19. filename-exception smuggling (README.md, non-LORE sourcebook.md, Play repertoire.md) fails closed', { skip: SKIP_REASON }, t => {
   for (const [rel, body] of [
-    ['plays/demo/README.md', '# Disguised file\n'],
+    ['plays/demo/README.md', 'Disguised file\n'],
+    ['plays/demo/README.md', '---\nowner: plays/demo/play.md\n---\n\n# Disguised file\n'],
+    ['plays/demo/personas/README.md', '# Disguised file\n'],
+    ['plays/demo/personas/AGENTS.md', '# Disguised file\n'],
+    ['plays/demo/readme.md', '# Disguised file\n'],
     ['plays/demo/sourcebook.md', '# Not a LORE sourcebook\n'],
     ['plays/demo/repertoire.md', '# Demo Repertoire\n'],
   ]) {
@@ -621,4 +625,13 @@ test('23. company/README.md may name its casting, and the lore check reads it', 
   assert.deepEqual(good.pFiles, []);
   assert.equal(good.loreCheck.ran, true);
   assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
+});
+
+test('24. the doors of a unit, README.md and AGENTS.md at its root, need no type', { skip: SKIP_REASON }, t => {
+  for (const unit of ['plays/demo', 'patterns/demo', 'playhouses/demo']) {
+    const r = makeRepo(t, {}, { [`${unit}/README.md`]: '# Demo\n\nCome in.\n', [`${unit}/AGENTS.md`]: '# Working here\n' });
+    const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    assert.equal(res.ok, true, JSON.stringify(res, null, 2));
+    assert.deepEqual(res.pFiles, []);
+  }
 });

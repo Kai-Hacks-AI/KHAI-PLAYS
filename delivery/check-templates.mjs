@@ -201,8 +201,15 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
     return { check: false, isPromptbook: true, reason: 'authoritative-promptbook', hasRelations: meta.hasRelations };
   }
 
-  // Authoritative House/Playhouse Repertoire at exact unit root.
   const unitDepth = depths[col] ?? 1;
+
+  // The doors of a unit: README.md for people and AGENTS.md for agents, at the unit root alone. A door declares nothing in front matter.
+  if (['patterns', 'plays', 'playhouses'].includes(col) && parts.length === unitDepth + 2 &&
+      ['README.md', 'AGENTS.md'].includes(parts.at(-1)) && !meta.hasFm && meta.h1List.length > 0) {
+    return { check: false, reason: 'door', hasRelations: false };
+  }
+
+  // Authoritative House/Playhouse Repertoire at exact unit root.
   if (
     (col === 'houses' || col === 'playhouses') &&
     parts.length === unitDepth + 2 &&
