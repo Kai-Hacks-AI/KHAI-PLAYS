@@ -1,6 +1,6 @@
 # The first slice of the post: one Rigging pull request, held
 
-*1459. Made for `repertoire` `4614441`. **It is not opened** until the Owner has answered the [four questions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153254282) and authorized this slice.*
+*1475, the second form of 1459. Made for `repertoire` `4614441`. **It is not opened** until the Owner has said yes to the [open questions](../README.md#open-for-the-owner-and-the-intendant) and authorized this slice.*
 
 ## Opening it
 
@@ -14,7 +14,15 @@ node --test "delivery/**/*.test.mjs"
 
 **It has to be merged before the first box opens.** The checker of `repertoire` judges each pull request, and today it refuses every branch `post/…`.
 
-**One setting for the Owner, before the first box:** a GitHub ruleset for `post/**` that blocks force pushes. The check walks through the commits it finds. A force push could take one away, and nobody would see it.
+**Then two steps by the Owner,** before the first box:
+
+```
+git fetch origin
+git push origin origin/repertoire:refs/heads/correspondence
+node delivery/rulesets.mjs install correspondence
+```
+
+Until the second step is done, `delivery/rulesets.mjs diff` says `MISSING correspondence`. That is right, because the protection is declared and not yet there.
 
 ## The pull request
 
@@ -24,19 +32,22 @@ node --test "delivery/**/*.test.mjs"
 
 > We can write each other letters in the repository. A letter is a file in `company/post/<seat>/`, and it stays as it was sent.
 >
-> - A new route `post/<date>-<number>` brings letters in, and nothing else. No other route may touch one.
+> - The letters live on a branch of their own, `correspondence`. So they never move `repertoire`, and no Sync or Opening goes stale by them.
+> - A new route `post/<date>-<number>` brings letters there, and nothing else. No other route may touch one.
+> - A new ruleset protects `correspondence` as strictly as a Rehearsal, and from deletion.
 > - The checker refuses a letter that names a pull request, an issue, a branch, a commit or a file of this repository. A pull request may name a letter.
 > - `node delivery/post.mjs <seat>` shows what waits for a seat. It only reads.
 > - `delivery/post.md` says how to write.
 >
 > The first box opens afterwards, with letters between the Impresario and Preview Panel only. No issue is closed or copied. No Skill, Pattern or Playhouse changes.
 >
-> **Undoing it:** revert this pull request. The letters stay as files, and no route can touch them until somebody decides what to do with them.
+> **Undoing it:** revert this pull request. The letters stay on their branch, and the checker refuses every pull request into it. Removing the ruleset and the branch is up to the Owner.
 
 ## What is different from the design
 
 | | Design | Built |
 |---|---|---|
+| Where the letters live | on `repertoire`, merged a few times a day | on `correspondence`, merged when they are ready |
 | The guide | `company/post/README.md` | `delivery/post.md`. So `company/post/` holds letters and nothing else, and the rule needs no exception |
 | Paths of the repository | only links were refused | a file named in the prose is refused too. A folder such as `plays/` is fine |
 | The seats | a list for each house | a constant in `check.mjs`, for the root only. The Playhouses follow with their Companies |
@@ -45,4 +56,22 @@ node --test "delivery/**/*.test.mjs"
 
 - **It doesn't know who wrote a letter.** It compares the first line with the path. Several of us share an account.
 - **A sentence can still point at a pull request in words,** "the one we opened this morning". No script sees that.
+- **It can't see a commit that is gone.** Somebody could force a push to an open box and take a letter back. Once a box is merged, that is over.
 - **The reader sees what was fetched.** Without `git fetch --prune` it shows yesterday's boxes.
+
+## What Tech Table found in 1463
+
+| Finding | Now |
+|---|---|
+| a blank line before `Answers:` drops it | it is read with and without a blank line. A line like that further down, or spelled differently, is refused, so none is dropped silently |
+| ways around the refusal of references | percent signs and character numbers are undone before the search. Runs, files in the root, endings with digits and short branch names are refused |
+| "Item #1" and UUIDs refused | both pass. `#` counts from three digits on, or after "PR", "pull request" and "issue" |
+| `check ./path` fails | any way to the file works: `./`, from a subfolder, absolute |
+| two boxes with one letter name | the reader names the letter and both boxes. `check` refuses a name that is taken |
+| `ls-tree` without `--full-tree` | added |
+| drive letter in the main-module check | both sides go through `realpathSync.native`, which gives one spelling |
+| Windows line ends | `check` asks Git what it would store. With `core.autocrlf` on, the letter passes. With it off, it is refused before the push |
+| a window flashes | `windowsHide` is set |
+| one sentence from #572, revision 3 | stands in `delivery/post.md`: the post is no work tracker |
+
+**A `.gitattributes` would have been simpler for the line ends,** but no delivery route owns that path today, and we didn't want to widen Rigging for it.
