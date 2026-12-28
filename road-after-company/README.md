@@ -261,8 +261,8 @@ Linux, Node 24, on a copy that began at `97bdace` with #603's head `ebb82bf`. Th
 | 17 and 18, before 1, after 3 and after 16 | pass each time |
 | delivery tests after 3, with the template tools | 721 of 721 |
 | delivery tests after 16, with the template tools | 785 of 785 |
+| the queues first, on `repertoire` with number 1 in it, then 2, 3, 8, 14, 15 | each passes on its route, 745 of 745 delivery tests after the queues. At the end only two passages stand in another place than in the other order |
 
 The commands of 1 to 3, 17 and 18 ran in PowerShell 7 against a local copy and gave these blobs.
 
 **Not checked:** Windows, and what only GitHub can show, above all the merge queue itself.
-| the queues first, on `repertoire` with number 1 in it, then 2, 3, 8, 14, 15 | each passes on its route, 745 of 745 delivery tests after the queues. At the end only two passages stand in another place than in the other order |
