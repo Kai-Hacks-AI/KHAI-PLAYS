@@ -1,0 +1,87 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index ee68b50..665cab4 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -10,7 +10,7 @@ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmakin
+ 
+ The default scan covers authored `playmaking/`, `plays/`, `patterns/`, `playhouses/` and `company/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
+ 
+-For **same-repository Playhouse loans**, root-snapshot documents outside `playhouses/<playhouse>/` that name any file `playhouses/<playhouse>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<playhouse>: "<full Git SHA>"` (or `<playhouse>-playhouse`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); every file of the Playhouse counts, its own page `playhouse.md` and its records included. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `playhouse.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a Playhouse Persona does not break default scans across borrowing Plays:
++For **same-repository Playhouse loans**, root-snapshot documents outside `playhouses/<playhouse>/` that name any file `playhouses/<playhouse>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<playhouse>: "<full Git SHA>"` (or `<playhouse>-playhouse`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); where one file needs a revision of its own, its full path is the name, as in `playhouses/<playhouse>/<file>.md: "<full Git SHA>"`, and that revision counts for this file instead of the one of its lender; every file of the Playhouse counts, its own page `playhouse.md` and its records included. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `playhouse.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a Playhouse Persona does not break default scans across borrowing Plays:
+ - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
+ - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
+ - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+index d7b4bd4..5c645f8 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+@@ -162,8 +162,8 @@ function parseMarkdown(doc: Document): Parsed {
+     }
+     if ('lenders' in data) {
+       for (const [name, revision] of Object.entries(record(data.lenders))) {
+-        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(requiredText(revision))) {
+-          throw new Error('lenders: expected <name>: <full Git SHA>');
++        if (!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || lentFile.test(name)) || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(requiredText(revision))) {
++          throw new Error('lenders: expected <name or path of one borrowed file>: <full Git SHA>');
+         }
+         lenders.set(name, new Set([revision as string]));
+         declaredLenders.push(name);
+@@ -220,6 +220,9 @@ function lender(path: string) {
+   if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'playhouses' ? 'playhouse' : 'play'}`] };
+ }
+ 
++// One file may have a revision of its own. Then it counts for this file, and the lender's revision for all the others.
++const pinNames = (doc: Parsed, path: string, names: string[]) => doc.lenders.has(path) ? [path] : names;
++
+ function hasBackslashOrControlChar(value: string): boolean {
+   for (let i = 0; i < value.length; i += 1) {
+     const code = value.charCodeAt(i);
+@@ -272,7 +275,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+       const from = lender(resolvedPath);
+       if (from && !doc.path.startsWith(from.folder)) {
+         const set = consumedLenders.get(doc.address) ?? new Set<string>();
+-        for (const name of from.names) set.add(name);
++        for (const name of pinNames(doc, resolvedPath, from.names)) set.add(name);
+         consumedLenders.set(doc.address, set);
+       }
+     }
+@@ -397,9 +400,10 @@ export function buildIndex(snapshots: Snapshot[]) {
+         if (!from || doc.path.startsWith(from.folder) || checkedLoans.has(path)) continue;
+         checkedLoans.add(path);
+         const set = consumedLenders.get(doc.address) ?? new Set<string>();
+-        for (const name of from.names) set.add(name);
++        const pins = pinNames(doc, path, from.names);
++        for (const name of pins) set.add(name);
+         consumedLenders.set(doc.address, set);
+-        const revisions = [...new Set(from.names.flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
++        const revisions = [...new Set(pins.flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
+         if (!revisions.length) {
+           diagnostics.push({
+             code: 'missing-lender-revision',
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 2694fe8..7fa1a0b 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -1053,3 +1053,22 @@ test('a seat has one Position and one Persona, or stands vacant', t => {
+   assert.deepEqual(read(company({ intendant: [intendant], critic: [intendant] })), ['seat-casting critic'], 'one Position on two seats');
+   assert.deepEqual(read(company({ intendant: [intendant] }, lenders, [jacobFile])), ['seat-casting'], 'a Persona beside the seats');
+ });
++
++test('one borrowed file may have a revision of its own', t => {
++  const base = troupe(t);
++  const first = base.revision;
++  const second = writeCommit(base, { [jacobFile]: guest('Jacob', 'Somebody older.'), [wilhelmFile]: guest('Wilhelm', 'Somebody warmer.') }, 'both change');
++  const seats = { intendant: ['company/intendant.md', jacobFile], critic: ['company/critic.md', wilhelmFile] };
++  const read = (lenders: Record<string, string>, chosen: Record<string, string[]> = seats) => {
++    const { index } = buildCli(base.repo, writeCommit(base, { 'company/README.md': company(chosen, lenders) }, 'cast'));
++    return [index.diagnostics.map((item: { code: string }) => item.code), index.gaps.map((item: { target: string }) => item.target)];
++  };
++  assert.deepEqual(read({ grimm: second }), [[], []], 'one revision for both, as before');
++  assert.deepEqual(read({ grimm: second, [jacobFile]: first }), [[], [jacobFile]], 'Jacob stays at the first, and only he has changed since');
++  assert.deepEqual(read({ [jacobFile]: first, [wilhelmFile]: second }), [[], [jacobFile]], 'without a revision for the lender');
++  assert.deepEqual(read({ [jacobFile]: first })[0], ['missing-lender-revision'], 'Wilhelm needs one too');
++  assert.deepEqual(read({ grimm: second, [jacobFile]: '0'.repeat(40) })[0], ['invalid-lender-revision']);
++  assert.deepEqual(read({ grimm: second, [jacobFile]: first }, { critic: ['company/critic.md', wilhelmFile] })[0], ['unused-lender'], 'a pin nobody uses');
++  assert.deepEqual(read({ grimm: second, [jacobFile]: first, [wilhelmFile]: second })[0], ['unused-lender'], 'the lender covers nobody any more');
++  assert.ok(read({ grimm: second, 'company/critic.md': first })[0].includes('invalid-declaration'), 'only what a lender owns can be pinned');
++});

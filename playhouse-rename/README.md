@@ -40,3 +40,7 @@ The manifest lands alone in a Rigging PR, then the registration `delivery/commis
 With this patch, `check-unit-source/require.patch` goes on the tests of our acceptance check (Tech Table's 1163).
 
 If part 2 came first, the index would report each of the four Patterns once.
+
+## One test that turns red after step 5 (1336)
+
+Test 8 of `delivery/check-templates.test.mjs`, new with #554, expects that the index doesn't know `playhouse.md` yet. After the Opening of step 5 it does, the test fails, and *Delivery policy tests* is red on every Rigging pull request from then on. `4-template-test.patch` lets the test follow the index and passes on both sides of step 5. It applies on `0101d02f` today, before or after `company-commission/check-templates.patch`, and has to be merged before step 5 opens.

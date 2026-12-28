@@ -43,9 +43,14 @@ Both are scans by the library that owns the book. The Bavarian library allows no
 ```powershell
 # Grimm, in a new empty folder. The same for scan 00458 as page-2.jpg and 00459 as page-3.jpg
 curl.exe -o page-1.jpg "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10109707_00457/full/full/0/default.jpg"
-# Andersen, with Poppler. Rename the three files to page-1.jpg, page-2.jpg and page-3.jpg
-pdftoppm -jpeg -r 200 -f 59 -l 61 130014824392.pdf page
+# Andersen, with Poppler (pdftoppm) in the path, in another new empty folder
+curl.exe -o 130014824392.pdf "https://www.kb.dk/e-mat/dod/130014824392.pdf"
+node page-images/make-andersen.mjs 130014824392.pdf C:\khai-pages\andersen
+# look at page-1-whole.jpg, find a y between the rule and the title, and run it again
+node page-images/make-andersen.mjs 130014824392.pdf C:\khai-pages\andersen --cut <y>
 ```
+
+`make-andersen.mjs` cuts off the end of the other tale, takes away the uncut image, and prints the hash of the PDF and of the three images. Keep these lines with `pages.json`.
 
 ## How they are checked
 

@@ -1,0 +1,98 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index e727422..ee68b50 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -15,6 +15,8 @@ For **same-repository Playhouse loans**, root-snapshot documents outside `playho
+ - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
+ - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
+ 
++**A casting is a file without `type` that names a Position in a section under `uses.sections`,** such as `company/README.md`. Each such section is a seat. It names one Position and at most one Persona under `required:`, and a seat without a Persona stands vacant. One Persona may hold several seats, and a Position has one. Anything else is reported as `seat-casting` → `diagnostics` (exit `1`). A Play composes its cast in its own way and isn't read as a casting, and neither is a Repertoire that only offers Personas.
++
+ External `--lender` snapshot checks (`lender-revision-mismatch`, `unavailable-lender`) remain unchanged. Two limits apply to same-repository loan checks: **`productions/` is outside default LORE scope**, so Production borrows need `--scope productions` or the Casting `git diff` check; and **full Git history is required**, because a shallow clone lacks older commits and will falsely report valid loans as `not-commit` or `not-in-history`.
+ 
+ Plain Markdown links into `rehearsals/` are ignored by LORE, so verify consumer files with `git grep -nE '\]\([^)]*rehearsals/' -- patterns plays playhouses ':(exclude,glob)patterns/*/rehearsals/**' ':(exclude,glob)plays/*/rehearsals/**' ':(exclude,glob)patterns/*/sourcebook.md'` (expect no output, exit 1; this does not catch reference-style links `[x][ref]`).
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+index c60de5d..d7b4bd4 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+@@ -656,6 +656,36 @@ export function buildIndex(snapshots: Snapshot[]) {
+     });
+   }
+ 
++  // A file without a type that names a Position in one of its sections is a casting, and each such section is a seat.
++  for (const doc of documents.values()) {
++    if (doc.docType || !doc.frontMatter) continue;
++    const seats = new Map<string, { position: string[]; persona: string[] }>();
++    for (const use of doc.uses) {
++      let type: string | undefined;
++      try { type = referenced.get(targetAddress(doc, use.url, use.relative).split('#')[0])?.docType; } catch { continue; }
++      if (type !== 'position' && type !== 'persona') continue;
++      const seat = seats.get(use.section) ?? { position: [], persona: [] };
++      seat[type].push(use.url);
++      seats.set(use.section, seat);
++    }
++    if (![...seats].some(([section, seat]) => section && seat.position.length)) continue;
++    const refuse = (section: string, message: string, target?: string) => diagnostics.push({ code: 'seat-casting',
++      location: doc.address + (section ? '#' + section : ''), field: 'uses', ...(target ? { target } : {}), message });
++    const standing = new Map<string, string>();
++    for (const [section, { position, persona }] of seats) {
++      if (!section) {
++        refuse('', 'This file casts by section. Name each Position and Persona under the section of its seat.', [...position, ...persona][0]);
++        continue;
++      }
++      if (position.length !== 1) refuse(section, `A seat has one Position, and this one names ${position.length}.`);
++      if (persona.length > 1) refuse(section, `A seat has one Persona or stands vacant, and this one names ${persona.length}.`);
++      for (const url of position) {
++        if (standing.has(url)) refuse(section, `This Position has a seat already, under #${standing.get(url)}.`, url);
++        else standing.set(url, section);
++      }
++    }
++  }
++
+   for (const doc of documents.values()) {
+     const used = consumedLenders.get(doc.address);
+     for (const name of doc.declaredLenders) {
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 00bf92e..2694fe8 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -1017,3 +1017,39 @@ test('512: a Playhouse or a Play owns itself, and every file of it can be borrow
+   const foreign = writeCommit(base, { [place]: room(persona, 'A lamp.') }, 'a Playhouse cannot belong to its Persona');
+   assert.deepEqual(codes(buildCli(base.repo, foreign).index)[0], ['owner-cycle', 'owner-mismatch']);
+ });
++
++const position = (title: string) => `---\ntitle: ${title}\ntype: position\nlanguage: en\n---\n\n## Has\n\nA place.\n`;
++const guest = (title: string, text = 'Somebody.') => `---\ntitle: ${title}\ntype: persona\nlanguage: de\nowner: playhouses/grimm/playhouse.md\n---\n\n## Projection\n\n${text}\n`;
++const company = (seats: Record<string, string[]>, lenders: Record<string, string> = {}, whole: string[] = []) => {
++  const pins = Object.entries(lenders).map(([name, sha]) => `  ${name}: "${sha}"\n`).join('');
++  const lists = Object.entries(seats).map(([seat, files]) => `    ${seat}:\n      required:\n${files.map(file => `        - ${file}\n`).join('')}`).join('');
++  return `---\nlanguage: en\n${pins && `lenders:\n${pins}`}uses:\n${whole.length ? `  required:\n${whole.map(file => `    - ${file}\n`).join('')}` : ''}  sections:\n${lists}---\n\n# The Company\n\n`
++    + Object.keys(seats).map(seat => `## ${seat}\n\nA seat.\n`).join('\n');
++};
++const jacobFile = 'playhouses/grimm/personas/jacob.md';
++const wilhelmFile = 'playhouses/grimm/personas/wilhelm.md';
++const troupe = (t: Parameters<typeof fixture>[0]) => fixture(t, {
++  'playhouses/grimm/playhouse.md': '---\ntitle: Grimm\ntype: place\nlanguage: de\nowner: playhouses/grimm/playhouse.md\n---\n\n## Name\n\nGrimm\n',
++  [jacobFile]: guest('Jacob'), [wilhelmFile]: guest('Wilhelm'),
++  'company/intendant.md': position('Intendant'), 'company/critic.md': position('Critic'),
++});
++
++test('a seat has one Position and one Persona, or stands vacant', t => {
++  const base = troupe(t);
++  const lenders = { grimm: base.revision };
++  const read = (text: string, path = 'company/README.md') => {
++    const { index } = buildCli(base.repo, writeCommit(base, { [path]: text }, 'cast'));
++    return index.diagnostics.map((item: { code: string; location: string }) => `${item.code} ${item.location.split('#')[1] ?? ''}`.trim());
++  };
++  const [intendant, critic] = ['company/intendant.md', 'company/critic.md'];
++  // A Repertoire that only offers Personas is no casting.
++  assert.deepEqual(read(company({ historical: [jacobFile, wilhelmFile] }).replace('language: en\n', 'language: en\nowner: playhouses/grimm/playhouse.md\n'), 'playhouses/grimm/repertoire.md'), []);
++  assert.deepEqual(read(company({ intendant: [intendant, jacobFile], critic: [critic, wilhelmFile] }, lenders)), []);
++  assert.deepEqual(read(company({ intendant: [intendant], critic: [critic] })), [], 'both vacant');
++  assert.deepEqual(read(company({ intendant: [intendant, jacobFile], critic: [critic, jacobFile] }, lenders)), [], 'one Persona may hold two seats');
++  assert.deepEqual(read(company({ intendant: [intendant, jacobFile, wilhelmFile], critic: [critic] }, lenders)), ['seat-casting intendant']);
++  assert.deepEqual(read(company({ intendant: [intendant], critic: [jacobFile] }, lenders)), ['seat-casting critic'], 'a Persona without a Position');
++  assert.deepEqual(read(company({ intendant: [intendant, critic] })), ['seat-casting intendant'], 'two Positions');
++  assert.deepEqual(read(company({ intendant: [intendant], critic: [intendant] })), ['seat-casting critic'], 'one Position on two seats');
++  assert.deepEqual(read(company({ intendant: [intendant] }, lenders, [jacobFile])), ['seat-casting'], 'a Persona beside the seats');
++});
