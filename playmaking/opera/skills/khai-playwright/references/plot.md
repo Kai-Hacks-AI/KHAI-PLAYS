@@ -36,6 +36,6 @@ Set where participants are at the opening, how they can reach or affect one anot
 
 ## Tension
 
-Name who privately carries the knowledge, motive or resistance that complicates an Aim at the opening. Leave what they do with it to play.
+Name who privately carries the knowledge, motive or resistance that complicates an Aim at the opening. Give that pressure something to act upon; do not write its resolution.
 
 Cue and Stage establish the setup. Aim and Tension give the forces movement.
