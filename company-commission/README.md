@@ -52,3 +52,5 @@ A vacant seat names its Position only. Each seat needs a heading of its own, `##
 **A pin for one file is rarely needed.** One revision for the Grimm Playhouse serves both brothers as long as some commit holds both as they are wanted. It fails only if both have changed since and the scope takes the new version of one and not of the other. Every existing `lenders:` entry keeps its meaning, and the Playwright's check accepts the new form already.
 
 **What the seat check leaves alone:** a Play, which composes its cast in its own way, and a Repertoire that only offers Personas. One Persona may hold two seats. A casting needs no new type and no list of allowed files, because it is known by its shape: a file without `type` that names a Position in a section.
+
+**Where the casting is written, and how the table on the page stays true to it (1349):** [`casting/structure.md`](casting/structure.md), a design for the Owner.
