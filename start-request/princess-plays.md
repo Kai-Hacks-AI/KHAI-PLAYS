@@ -4,9 +4,28 @@
 
 **What the Owner is asked stands on a page for each Play:** [the Grimm Play](grimm-play.md) and [the Andersen Play](andersen-play.md). Two questions, and two separate yeses.
 
-**Both wait for the first Opening of their Playhouse** (1598). `prepare-authorization.mjs` and `write-session.ps1` look for single texts under `playhouses/<house>/company/` now, and no longer for a lens under `patterns/`.
+**Both are held until their house has opened its first texts.** The two houses don't wait for each other.
 
-**On the day, before the change to the briefs is cast:** put the name of the Process in the place of `<name>`, in the author's brief, the operator's brief and the draft of the authorization. Strike a text that the house left out from the same three places. The script compares them and stops if they differ.
+## On the day the house has opened
+
+One command finishes the question. It looks which texts the house has opened, whatever their author named them, and fills them into the brief and the draft with their hashes. It calls no model, commits nothing and pushes nothing.
+
+Run it in a checkout of `claude/project-thread-rvkaru`, at the commit that the Impresario writes down. The tale has to lie on the machine first, checked as [`page-images`](../page-images) says.
+
+```powershell
+git -C C:\src\KHAI-PLAYS fetch origin
+node writing-sessions/ready-to-ask.mjs grimm-play C:\src\KHAI-PLAYS C:\khai-pages\grimm C:\khai-ask\grimm
+```
+
+For Andersen: `andersen-play`, `C:\khai-pages\andersen` and `C:\khai-ask\andersen`.
+
+| It writes | For |
+|---|---|
+| `question.md` | the Owner: the question, the words of a yes with the draft's SHA-256, and every value that was open |
+| `brief.patch` | the Casting of the brief on the Rehearsal of the Play, with `git apply`. **It takes the place of the patch in `princess-play-briefs`** |
+| `auth-001.md` | the draft that the yes names. Only the commit is still open |
+
+It stops if the house offers nothing, if the house has two storytellers or two Processes, if the tale is not the right one, or if the brief or the Skill has changed since they were reviewed. **Cast nothing from its folder before the yes, except the brief if the Owner wants to review it first.**
 
 ---
 
@@ -41,7 +60,7 @@ Compare the copied files with this table before the first step: `Get-FileHash "$
 
 The tale comes first. It is fetched onto the own machine and never put into GitHub. [`page-images`](../page-images) says where it is, what a person looks at, and which check has to pass. A hash proves that a file is the same. Only a person can say that it is the right one.
 
-Then one command looks whether everything has arrived: the texts of the Playhouse, the changes to the Playwright Skill, the Sync, the brief and the tale. If something is open, it names it and writes nothing. If not, it writes `auth-001.md` with the commit and every hash, and `pr.md`, the text for its pull request.
+After the brief is cast and the Sync has landed, a second command looks whether everything has arrived: the texts of the Playhouse, the changes to the Playwright Skill, the Sync, the brief and the tale. If something is open, it names it and writes nothing. If not, it adds the commit to the draft from `C:\khai-ask`, refuses if any hash differs, and writes `auth-001.md` and `pr.md`, the text for its pull request.
 
 Run it in a checkout of `claude/project-thread-rvkaru`, the branch with these pages, at the commit that the Impresario writes down. `C:\src\KHAI-PLAYS` is the clone that it reads.
 
@@ -49,7 +68,7 @@ Run it in a checkout of `claude/project-thread-rvkaru`, the branch with these pa
 
 ```powershell
 git -C C:\src\KHAI-PLAYS fetch origin
-node writing-sessions/prepare-authorization.mjs grimm-play C:\src\KHAI-PLAYS C:\khai-pages\grimm C:\khai-auth\grimm
+node writing-sessions/prepare-authorization.mjs grimm-play C:\src\KHAI-PLAYS C:\khai-pages\grimm C:\khai-auth\grimm C:\khai-ask\grimm\auth-001.md
 pwsh -ExecutionPolicy Bypass -File "$env:PUBLIC\khai-plays\start\start-grimm-play.ps1" check -Draft C:\khai-auth\grimm\auth-001.md -PagesDir C:\khai-pages\grimm
 ```
 
@@ -57,7 +76,7 @@ pwsh -ExecutionPolicy Bypass -File "$env:PUBLIC\khai-plays\start\start-grimm-pla
 
 ```powershell
 git -C C:\src\KHAI-PLAYS fetch origin
-node writing-sessions/prepare-authorization.mjs andersen-play C:\src\KHAI-PLAYS C:\khai-pages\andersen C:\khai-auth\andersen
+node writing-sessions/prepare-authorization.mjs andersen-play C:\src\KHAI-PLAYS C:\khai-pages\andersen C:\khai-auth\andersen C:\khai-ask\andersen\auth-001.md
 pwsh -ExecutionPolicy Bypass -File "$env:PUBLIC\khai-plays\start\start-andersen-play.ps1" check -Draft C:\khai-auth\andersen\auth-001.md -PagesDir C:\khai-pages\andersen
 ```
 

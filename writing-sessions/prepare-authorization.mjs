@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Makes the authorization of one Princess Play ready to cast, once everything it waits for has arrived. No model, no commit, no push.
-//   node writing-sessions/prepare-authorization.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder>
+//   node writing-sessions/prepare-authorization.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder> [the draft that the Owner said yes to]
+// The draft comes from ready-to-ask.mjs. Every hash in it has to fit, and only the commit is added.
 // Fetch in the clone first. The new folder gets auth-001.md and pr.md. Exit 0: cast it. Anything else: it isn't time yet, and the lines say why.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -15,7 +16,7 @@ const PLAYS = {
   'andersen-play': { title: 'Andersen Play', playhouse: 'andersen', source: /42(–| to | til )44/, issue: 504, look: folder => check('andersen-play', folder), tale: 'three exact page images of the tale', cut: ' Page 42 is cut above the title, because the end of another tale stands there.' },
 };
 const here = dirname(fileURLToPath(import.meta.url));
-const [play, clone, pages, target] = process.argv.slice(2);
+const [play, clone, pages, target, seenDraft] = process.argv.slice(2);
 const own = Object.hasOwn(PLAYS, play ?? '') ? PLAYS[play] : null;
 if (!own || !target) { console.error('usage: prepare-authorization.mjs <grimm-play|andersen-play> <clone> <folder with the tale> <new folder>'); process.exit(2); }
 if (existsSync(target)) { console.error(`${target} exists already`); process.exit(2); }
@@ -25,7 +26,7 @@ const git = (...args) => { const done = run(...args); if (done.status) { console
 const main = git('rev-parse', 'refs/remotes/origin/repertoire');
 const tip = git('rev-parse', `refs/remotes/origin/rehearsal/plays/${play}`);
 const commission = `plays/${play}/commissions/plays-${play}`;
-const draft = join(here, commission, 'authorizations', 'auth-001.md');
+const draft = seenDraft ?? join(here, commission, 'authorizations', 'auth-001.md');
 const listed = [...readFileSync(draft, 'utf8').matchAll(/^ {6}- path: (\S+)$/gm)].map(match => match[1]);
 const blob = (commit, path) => { const done = run('rev-parse', '--verify', '--quiet', `${commit}:${path}`); return done.status ? null : done.stdout.trim(); };
 const show = (commit, path) => (blob(commit, path) ? run('show', `${commit}:${path}`).stdout : '');
@@ -57,7 +58,7 @@ if (stamped.status) { console.error(stamped.stderr); process.exit(2); }
 const hash = createHash('sha256').update(readFileSync(file)).digest('hex');
 writeFileSync(join(target, 'pr.md'), `CAST: authorization of the writing session for the ${own.title} (#${own.issue})
 
-**May the ${own.title} be written in one model session, with one more only for a technical failure?** Your approval of this pull request is the yes, and it is the only one: the session starts with exactly these files or not at all.
+**May the ${own.title} be written in one model session, with one more only for a technical failure?** This is the draft with SHA-256 \`${createHash('sha256').update(readFileSync(draft)).digest('hex')}\`, and its only new line is the commit. If you have said yes to that draft, please check only this. If you haven't, your approval here is the yes. The session starts with exactly these files or not at all.
 
 - **Who writes:** \`claude-opus-5-6\` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times. Feedback during writing is limited to these mechanical checks; it does not direct the author to supply a particular artistic choice, image, feeling or ending.
 - **What the author gets:** ${listed.length} files, each named with its hash: the brief, ${own.tale}, ${playhouseFiles.length} text${playhouseFiles.length === 1 ? '' : 's'} offered by the Playhouse and the thirteen Playwright Skill files named in the manifest. No other Play, evaluation criteria, reader sheets, operator notes or web access enters the author's room.${own.cut ?? ''}

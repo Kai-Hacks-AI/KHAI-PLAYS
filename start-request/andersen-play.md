@@ -1,20 +1,19 @@
 # For the Owner: may the Andersen Play be written, in one session?
 
-*Don't show this page to an author. As of 28 December 2026, 21:00 in Copenhagen (1598).*
+*Don't show this page to an author. It is held until Andersens Teater has opened its first texts. The Grimm Play has a question of its own, and one yes doesn't include the other.*
 
 **May one author write the Andersen Play in Danish, in one model session, with one more only for a technical failure?**
 
-**It waits for the Andersen Playhouse.** You decided that [the Companies come first](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581), so this Play is written when the first texts of its house have opened. Everything on this page is ready until then (1598).
+**It is complete but for the values that only the opened house can give:** the names of its texts, their hashes and the commit of its Opening. One command fills them in on the day and prints the finished question. Then it can be asked at once.
 
-**What is new: the author may borrow single texts of the house, and no lens comes as a bundle.** The house offers up to three: somebody who tells, a Process and a Pitch. Each is offered on its own. The author finds the question of the Play first, takes what the Play would be poorer without, and leaves the rest. One is enough. If none of them helps, the author stops and says why, and you look at the commission again. This is [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
+**The author may borrow single texts of the house.** The house offers up to three: somebody who tells, a Process and a Pitch. Each is offered on its own. The author finds the question of the Play first, takes what the Play would be poorer without, and leaves the rest. One is enough. If none of them helps, the author stops and says why, and you look at the commission again. This is [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
 
-## What you can decide today
+## What is decided, and what is open
 
-| | Decision | We recommend |
-|---|---|---|
-| 1 | **Who looks at the three page images?** Tech Table found all three whole. Somebody who reads the old Danish print looks once more. It takes ten minutes and waits for nothing | you, or a person you name |
-| 2 | Scene Shop's four wordings for the brief | [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158588453), subject to your look at [how each is applied](../princess-play-briefs/andersen-playhouse.patch) |
-| 3 | Who reads the finished Danish | [decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158724349): the two tested models, and a seat checks every finding. [How that works](../native-readers/play-reader-options.md). Each session still needs your yes |
+- Scene Shop's four wordings are [accepted](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158588453). You see [how each is applied](../princess-play-briefs/andersen-playhouse.patch) when you review the change to the brief.
+- The two tested models read the finished Danish, and a seat checks every finding ([decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158724349)). [How that works](../native-readers/play-reader-options.md). Each of those sessions still needs your yes.
+
+**One thing can be done today: somebody who reads the old Danish print looks at the three page images.** Tech Table found all three whole. It takes ten minutes, and it is you or a person you name.
 
 ## What is written
 
@@ -27,26 +26,36 @@
 | Time | at most 180 minutes |
 | What goes back | the unchanged output of the two format checks, at most three times |
 
-**The brief is pinned** when the authorization is made. [The change to it](../princess-play-briefs/andersen-playhouse.patch) is ready. Its hash follows when the name of the Process is known, because the brief names every file that is offered.
+## What is fixed today, and what the house still gives
 
-**The Playwright Skill is the one that opens with the rename** (#601). **The Director's Opening doesn't matter to this author,** who gets no file of the Director.
+| | |
+|---|---|
+| The thirteen files of the Playwright Skill | fixed by hash in [the draft](../writing-sessions/plays/andersen-play/commissions/plays-andersen-play/authorizations/auth-001.md), as they opened with the rename |
+| Model, program, tools, minutes, reserve, stops | fixed in the draft |
+| The words of the brief | fixed. [The change to it](../princess-play-briefs/andersen-playhouse.patch) gives a brief with SHA-256 `707e598ad3673769cc2a3a43622c32652255ada8d4b63d416d4439e00e78f853`, in which only the list of the offered texts and the commit of the Opening are open |
+| The tale | its hash comes from the operator's machine, where the three images stay |
+| The texts of the house | **open until it has opened.** Their author names the Process and may leave a text out |
+
+If the house opens none of its three texts, there is nothing to ask. If one of the fixed files has changed by then, the command refuses, and this page is renewed first.
 
 ## The words of a yes
 
-The authorization comes to you as a pull request with every hash in it. Your approving review there is the yes, and there is no second one. Its text can be:
+> Yes to one session that writes the Andersen Play, as in the draft `auth-001` with SHA-256 `<filled in when the house has opened>`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
 
-> Yes to one session that writes the Andersen Play, as in `auth-001` at `<full SHA of the head>`, with one in reserve for a technical failure. Writing only.
+**Please don't say it before the value stands there.** Until then nobody can know what the author would get.
 
 ## The way there
 
 | | Step | Your approval |
 |---:|---|---|
-| 1 | The rename of the Skills, F | 1, #601 |
-| 2 | The Andersen Playhouse opens with its first texts | its own |
-| 3 | Andersen Play: the brief with what the house offers, [the source of the tale and the four wordings](../princess-play-briefs/andersen-playhouse.patch), in one change | 2 |
-| 4 | Andersen Play: a Sync, so that it has the texts and the Skill as they opened | 3 |
-| 5 | Andersen Play: the authorization | 4, **the yes** |
+| 1 | Andersens Teater opens with its first texts | its own |
+| 2 | The command finishes this question | **the yes** |
+| 3 | Andersen Play: the brief with what the house offers, in one change | review |
+| 4 | Andersen Play: a Sync, so that it has the texts and the Skill as they opened | review |
+| 5 | Andersen Play: the authorization, whose only new line is the commit | review |
 | 6 | `setup` and the session | |
+
+If you prefer to say yes at the end, say it at step 5. The words are the same.
 
 **From step 4 until step 5 has landed, nothing else should merge into `repertoire`.** Otherwise the Sync comes again. After step 5 other work can move freely.
 
@@ -56,7 +65,8 @@ The authorization comes to you as a pull request with every hash in it. Your app
 
 1. **The author says that something is missing, or asks for a loan:** stop, and you are asked.
 2. **Wrong model, wrong tools, a file read outside the room, or the network used:** stop at once. That is what the reserve is for, and the failure is written down before anybody reads the text.
-3. **A weak text is never a reason to run again.** It comes to you as it is.
+3. **A file has another hash than the draft names:** no start. The authorization is void, and you get a new question.
+4. **A weak text is never a reason to run again.** It comes to you as it is.
 
 ## Who reads it
 
@@ -76,4 +86,4 @@ Apart from each other. Nobody sees another's result before handing in their own.
 
 ## For the operator
 
-Everything is on [the page for both Plays](princess-plays.md), with the commands, the files and their hashes. **Here:** `rehearsal/plays/andersen-play`, pages 42 to 44, page 42 cut above the title, `start-andersen-play.ps1`, `room-5`. The room is unused so far.
+**On the day:** [the one command](princess-plays.md#on-the-day-the-house-has-opened). Everything is on [the page for both Plays](princess-plays.md), with the commands, the files and their hashes. **Here:** `rehearsal/plays/andersen-play`, pages 42 to 44, page 42 cut above the title, `start-andersen-play.ps1`, `room-5`. The room is unused so far.
