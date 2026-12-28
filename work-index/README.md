@@ -14,6 +14,8 @@
 | open | eröffnet | åbnet | it can be read here, and the row links to it | never |
 | held | zurückgestellt | sat på hold | it waits for something else, and the row says for what | that has happened |
 
+**A proposal is no promise.** The Owner lets undecided works stand on the page [as long as they are marked as proposals](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164561729). So each page says under its table, in its own language, that a proposal is neither accepted nor commissioned, and that nobody may begin with it.
+
 **A proposal that is refused loses its row.** The letter that proposed it stays.
 
 ## The key of a row

@@ -7,7 +7,7 @@
 **Two things to know before you start:**
 
 - **The houses needn't wait for this road.** Their commissions can be cast as soon as the Owner accepts them. Only their *Closing* needs the doors and the check for a Company, numbers 1 and 3.
-- **Another order brings the merge queue nine pull requests earlier.** It ends in exactly the same files. We recommend it, [see below](#the-shorter-way-to-the-queue).
+- **The numbers aren't the order.** The Impresario has [chosen the shorter way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8164511993) to the merge queue: **1, 2, 3, 8, 14, the switch, 15, 16. Then 4 to 7 and 9 to 13.** 17 and 18 go beside it.
 
 ## The road
 
@@ -43,7 +43,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 
 | Where a Sync can be needed | How to avoid it |
 |---|---|
-| 4 to 7, and 10 to 13 | let nothing else land on `repertoire` between the registration and the Opening |
+| 4 to 7, and 10 to 13 | let nothing else land on `repertoire` between the registration and the Opening. In the chosen order they come after the switch, and then only a conflict asks for a Sync |
 | root Company, steps 1 to 4 | the same |
 | 17 and 18 | the Rehearsal grows older while the authors write. One Sync just before the Opening is enough, after the Closing. With the merge queue, only if there is a conflict |
 
@@ -155,7 +155,7 @@ Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and
 | `delivery/rulesets/queues-stay.json` | | `c9f45063d0064d028b46a2a132af0611e1da4420` |
 | `delivery/rulesets/queues.json` | | `c4565b9433c2f2d6ad457ce06294612cc6f8bc6a` |
 
-**16 still waits for the Owner's decisions 4 to 6** in [the queues](../queues/README.md).
+**The Owner has made [all six decisions](../queues/README.md#what-the-owner-decided) about 16.** The two waiting branches and their rules are an act of the Owner afterwards.
 
 ## 17 and 18: the houses
 
@@ -187,9 +187,9 @@ git -C $Work ls-tree HEAD "playhouses/$House/commissions/playhouses-$House/"
 
 ## The shorter way to the queue
 
-**1, 2, 3, then 8, then 14, the switch, 15 and 16. After that 4 to 7 and 9 to 13.**
+**This is the order we go:** 1, 2, 3, 8, 14, the switch, 15, 16. After that 4 to 7 and 9 to 13.
 
-| | The order above | The shorter way |
+| | In the order of the numbers | The shorter way, chosen |
 |---|---|---|
 | Pull requests before the switch | 14 | **5** |
 | Pull requests into `repertoire` that go through the queue instead of one by one | 2, and what follows | **7,** and what follows |

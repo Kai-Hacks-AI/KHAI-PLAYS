@@ -32,7 +32,7 @@
 | `andersen-henriette-wulff` | Henriette Wulff, en figur | forslag | ejeren bestemmer | [forslag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162018549) |
 <!-- END WORK INDEX -->
 
-*Forslag* betyder, at intet er bestemt endnu. *Planlagt* betyder, at det skal komme. *I gang* betyder, at opgaven er stillet. *Åbnet* betyder, at det kan læses her. Det, der er *sat på hold*, venter på noget andet.
+*Forslag* betyder, at værket er på tale. Det er hverken antaget eller bestilt, og ingen har fået lov til at gå i gang med det. *Planlagt* betyder, at det skal komme. *I gang* betyder, at opgaven er stillet. *Åbnet* betyder, at det kan læses her. Det, der er *sat på hold*, venter på noget andet.
 
 HCA er nummeret i [værkregistret](https://andersen.sdu.dk/vaerk/register/om.html) fra H.C. Andersen Centret i Odense. Et værk uden nummer i registret får et navn af os og beholder det.
 

@@ -36,7 +36,7 @@
 | `grimm-marie-hassenpflug` | Marie Hassenpflug, eine Figur | Vorschlag | vielleicht später | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 <!-- END WORK INDEX -->
 
-*Vorschlag* heißt: Noch ist nichts entschieden. *Geplant* heißt: Es soll kommen. *In Arbeit* heißt: Der Auftrag steht. *Eröffnet* heißt: Es ist hier zu lesen. Was *zurückgestellt* ist, wartet auf anderes.
+*Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *Geplant* heißt: Es soll kommen. *In Arbeit* heißt: Der Auftrag steht. *Eröffnet* heißt: Es ist hier zu lesen. Was *zurückgestellt* ist, wartet auf anderes.
 
 KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Die Jahreszahl nennt die Ausgabe, denn unter einer Nummer stand nicht immer dasselbe Märchen. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
 

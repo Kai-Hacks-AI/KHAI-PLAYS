@@ -237,7 +237,7 @@ One rule in `delivery/check.mjs`, which runs from the tip of `repertoire` and ne
 
 ## The trial
 
-**Two seats and one week.** The Impresario and Preview Panel write to each other here, and only here. It has worked if:
+**Two seats, until the evidence is there.** The Owner decided on [28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164531375): "event & evidence driven. Not time driven." What has to be shown stands with [the queues](../queues/README.md#when-the-issue-streams-retire). The Impresario and Preview Panel write to each other here, and only here. It has worked if:
 
 - no letter was lost, also when two sessions of one seat push at the same time, and when a letter comes while a box is waiting for its approval;
 - no Sync and no Opening had to be made anew because of a box;
