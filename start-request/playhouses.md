@@ -54,7 +54,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). It is the same scr
 | File in `start` | SHA-256 |
 |---|---|
 | `write-session.ps1`, does the work | `0b3e45f7a431a189fb5e3c2d14de16e06fd916d4ca37dbf865dc2a3c1ea68052` |
-| `start-playhouse.ps1`, for all five texts | `b204a4de01dbded3407b7b99f384e88e1c6ff2386483b9b2d3d719ac0cc238f0` |
+| `start-playhouse.ps1`, for all five texts, and for [the Director](grimm-director.md) | `ab820c24d2c5dfa8f3e2bca35c8dd78861940785253ff04988525ef351a406d3` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 | `write-grimm-place.txt` | `3fcd33712a20f9a44213c5d06f1958a3ded96d916f573451e5fa9957d351d7c4` |
 | `write-jacob-grimm.txt` | `2c33ad64baf3fe2106379d98883725650c3b71512f092658dce2d3e90ba76750` |

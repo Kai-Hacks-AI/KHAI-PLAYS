@@ -2,7 +2,7 @@
 # In a normal PowerShell 7 window:  pwsh -ExecutionPolicy Bypass -File "$env:PUBLIC\khai-plays\start\start-playhouse.ps1" <text> <check | setup | write | return>
 # write and return call the model. They need the Owner's yes and the cast authorization.
 param(
-  [Parameter(Mandatory = $true)][ValidateSet('grimm-place', 'jacob-grimm', 'wilhelm-grimm', 'andersen-place', 'hans-christian-andersen')][string]$Text,
+  [Parameter(Mandatory = $true)][ValidateSet('grimm-place', 'jacob-grimm', 'wilhelm-grimm', 'andersen-place', 'hans-christian-andersen', 'grimm-director')][string]$Text,
   [Parameter(Mandatory = $true)][ValidateSet('check', 'setup', 'write', 'return')][string]$Step,
   [string]$Repo = 'C:\src\KHAI-PLAYS',
   [string]$AuthCommit = '',
@@ -18,6 +18,7 @@ $one = @{
   'wilhelm-grimm' = @{ Playhouse = 'grimm'; Brief = 'wilhelm'; Auth = 'auth-002'; Room = 'room-8'; Minutes = 120; Message = '98f8f0145a36fc4b1c5529ad5464494162ee28a444522c7c0f37cf69f0d1022b' }
   'andersen-place' = @{ Playhouse = 'andersen'; Brief = 'place'; Auth = 'auth-002'; Room = 'room-9'; Minutes = 60; Message = 'eb9e9f1e87402935b39461a6ad17defcabe135616a62f22c6fef933a73783da1' }
   'hans-christian-andersen' = @{ Playhouse = 'andersen'; Brief = 'andersen'; Auth = 'auth-001'; Room = 'room-10'; Minutes = 120; Message = '51426ec661d7371f504484753a3134cf7ac002d1cc4da2d44b166d4a21e27351' }
+  'grimm-director' = @{ Playhouse = 'grimm'; Brief = 'director'; Auth = 'auth-004'; Room = 'room-14'; Minutes = 60; Message = 'dab2fcdc113f7e1270defe196f18b4bbe1f6d21e2297eaced808b92ac01d26a7' }
 }[$Text]
 $null = $PSBoundParameters.Remove('Text')
 $commission = "playhouses/$($one.Playhouse)/commissions/playhouses-$($one.Playhouse)"
