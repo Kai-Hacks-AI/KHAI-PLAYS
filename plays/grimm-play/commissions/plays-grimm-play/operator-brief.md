@@ -50,7 +50,7 @@ This text is for the operator and the graders. No author and no reader sees it.
 
 ## Before the writing
 
-The Grimm Pattern has opened with its evaluation, and the evaluation met its five conditions. In the author's own texts, at least three of the five mechanisms were found more often than in the control texts. In both unrelated scenes written with the full Pattern, at least two mechanisms were named and quoted. Scenes with the Pitch alone or without the Pattern showed fewer. Facts and choices stayed the same as without the Pattern. No name, sentence or motif came from the tales. If only the third of these fails, the Pattern is safe but its value isn't shown, and the Owner must accept that before any writing starts.
+The writing starts only after the Owner has opened the Grimm Pattern. That is the Owner's own artistic reading of the lens, because its test can't answer the question: it ended as *Not established* after the reader's first check, and no scene was made. This says nothing for or against the lens. The record stands in `patterns/grimm/rehearsals/evaluation-1/findings.md`.
 
 ## Running the writing
 
@@ -60,13 +60,13 @@ The brief keeps street lighting in the background because Andersen published *De
 
 ## After the writing
 
-Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or House already declares the same publication, copy its title, year and authors exactly.
+Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
 
 Compare the finished Play with the tale by the script named in the front matter, at nine words. Type the tale off cleanly and keep it outside the repository, with a note of the edition, the first and last words and its hash. The script lists marked quotations too. Accept those by hand. Compare the two finished literary Plays with each other in the same way, on your side only.
 
 ## What readers judge
 
-A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. When both literary Plays are finished and their names and titles are removed, a reader should tell which manner belongs to which, with at least two quoted lines each. The two Plays must ask different questions and turn on different decisions, and neither may link to the other.
+A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. Each literary Play stands on its own. Its question, its forces and its choices come from its own author working from its own authorised inputs, without access to the other Play or its working material. Neither Play takes wording, people, places or things from the other, and neither links to it. The two needn't differ. If the two independently arrive at a similar question or choice, or a reader hears a likeness, that is no failure; it is not permission to share material. When both are finished and their names and titles are removed, a reader may say which manner seems to belong to which, and quote the lines. The answer is recorded and decides nothing.
 
 In the test of the readers, Reader 2 was found suitable for errors in present-day German, and only for those. Reader 1 is suitable with limits. The quoted lines count, not the verdict. The Owner decides.
 

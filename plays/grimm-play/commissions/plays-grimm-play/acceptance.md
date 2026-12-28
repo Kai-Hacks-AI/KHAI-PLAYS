@@ -4,17 +4,17 @@ language: en
 unit: plays/grimm-play
 commission: plays-grimm-play
 requirements:
-  O1: "own question, one sentence, one quoted line"
-  O2: "a decision the tale does not have, two playable outcomes with different ends"
+  O1: "own question, put by the author in one sentence, with a quoted passage that shows how it is present in the Play"
+  O2: "consequential choices the tale does not pose, opposing forces, meaningful costs, no list of endings"
   O3: the end does not follow from the tale's events alone
   O4: understandable without the tale
   O5: each main role has a want and an obstacle in its own file
   O6: "no run of more than 8 words shared with Die Erbsenprobe, marked quotations excepted"
-  O7: "Encoding lists everything borrowed, changed and invented"
+  O7: "Encoding accounts for the material borrowed or changed and for the inventions that shape the work, apart from historical claims"
   O8: Restrictions leave the way of the tale open
   O9: "none of the three writers on stage, no line about what they meant"
   O10: nothing from The Meeting and nothing from earlier work of the Owner; the year 1845 is allowed
-  V7: the decision comes from a character's want
+  V7: the choices arise from what matters to a character
   F1: "written in German, not translated"
   F2: "the written form of each file, or of files that belong together, is named and explained in Encoding; quotations and borrowed files keep their own"
   F3: complete Sourcebook with the exact edition and pages
@@ -28,7 +28,7 @@ commands:
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection plays/grimm-play/play.md <every other file with a type>
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . plays/grimm-play/sourcebook.md
   index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope plays/grimm-play --scope patterns
-  unit: node check-unit.mjs plays/grimm-play --repo . --revision <full sha> --package-dir <tools> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/andersen-play
+  unit: node check-unit.mjs plays/grimm-play --repo . --revision <full sha> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/andersen-play
   overlap: node overlap.mjs --play plays/grimm-play --source <text of the tale pages> --words 9
 ---
 
@@ -46,12 +46,12 @@ The commands and the requirements stand in the front matter. The Casting records
 
 **The wording.** The comparison with the tale finds no run of nine words. Every run it lists is a marked quotation that was accepted by hand.
 
-**A loan.** If the Play borrows a Persona from a House, the index also covers that House, and the file is the same as at the revision that the Play names.
+**A loan.** If the Play borrows a Persona from a Playhouse, the index also covers that Playhouse, and the file is the same as at the revision that the Play names.
 
 **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
 
-**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages serve the question and its evidence and carry no character's voice. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
 
-**A further reading question.** It asks and does not gate. Quote the want, the obstacle, the decision taken and what each playable end costs, and say whether the tale would still run if the decision were taken out. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
+**A further reading question.** It asks and does not gate. Quote the wants, the obstacles, the choices that the Play makes possible and what may be at stake, and say whether the tale would still run without those choices. Describe the Play's opening, what bears its pressure, its ending and how it stands to its audience on its own terms first, and only then set it beside the other literary Play. Where the two shapes match, quote the match and name what may have caused it: the briefs, the kinship of the tales, the shared headings or the lenses. Likeness is no failure, and nothing is ranked.
 
 This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.

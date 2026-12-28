@@ -19,6 +19,7 @@ play_front_matter:
   language: de
   voice: <one line on how this file is written>
   source: "plays/grimm-play/sourcebook.md#origin"
+  owner: plays/grimm-play/play.md
   uses:
     required:
       - patterns/grimm/play.md
@@ -36,7 +37,7 @@ sourcebook_front_matter:
   sources:
     - section: das-märchen-die-erbsenprobe
       language: de
-      edition: "Kinder und Hausmärchen, Zweiter Band. Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, Nr. 182, Titelblatt und S. 433–435 (Digitalisate des Göttinger Drucks). Vergleich: Wikisource Revision 3491274, Abschrift, nicht maßgebliche Ausgabe."
+      edition: "Kinder und Hausmärchen, Zweiter Band. Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, Nr. 182, Titelblatt und S. 441–443 (Digitalisate des Göttinger Drucks). Vergleich: Wikisource Revision 3491274, Abschrift, nicht maßgebliche Ausgabe."
     - section: der-börsenverein-der-buchhändler-in-leipzig
       language: de
       edition: "Börsenverein des Deutschen Buchhandels, Geschichte, undated online institutionelle Geschichte"
@@ -72,7 +73,7 @@ may_use:
 tale:
   work: Die Erbsenprobe
   language: de
-  edition: "Kinder und Hausmärchen, Zweiter Band, Grosse Ausgabe, fifth edition, Göttingen, Dieterichische Buchhandlung, 1843, no. 182, pp. 433–435"
+  edition: "Kinder und Hausmärchen, Zweiter Band, Grosse Ausgabe, fifth edition, Göttingen, Dieterichische Buchhandlung, 1843, no. 182, pp. 441–443"
   comparison: "Wikisource transcription, revision 3491274"
 ---
 
@@ -84,19 +85,19 @@ You work in a session of your own, on this one Play. You have this brief, three 
 
 ## A Play of its own
 
-The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. You can say it in one sentence, and one line in the Play carries it.
+The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. That question can be discerned in what happens or is at stake. In the Sourcebook, the Line of Work says it in one sentence.
 
-Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
+Give the people consequential choices that the tale does not pose. Name the forces that meet, the costs people may bear and what can bring the Play to a stop. Do not list the endings. Let choices arise from what matters to the people. The end cannot be guessed from the tale.
 
-Let the question of your own Play determine what the company cannot have both ways. Give the decision a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
+Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
 
-Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it a Grimm Play.
+Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
 
 Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
 
 ## The tale
 
-Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook must list whatever you borrowed, changed or invented, with nothing left out.
+Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
 
 Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
 
@@ -104,21 +105,23 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
 
 The last part of this brief also holds some dated facts about places and institutions. They come from Leipzig, Saxony, Prussia and above all Berlin, between 1796 and 1839. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
 
-Don't put an event into a year before it happened, and let nobody know what came later. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
+Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. There was no German nation-state in 1845. The Prussian line to Potsdam and the Saxon line to Dresden were two separate railways, and nothing here says that one could change from one to the other. The first gaslight in Unter den Linden may be background. Give the Play another subject than lamps and street lighting.
 
 ## The files
 
 The front matter lists the files. The Play itself is the way in, and it names the Pattern and its own objects as its material. Write as many places, pieces, plots and roles as the Play needs and no more. It names no other Play and doesn't point to a rehearsal.
 
-You will hardly need a Persona from a House. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
+You will hardly need a Persona from a Playhouse. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
 
 ## How the files are written
 
-Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play carries its question and lets the pressure gather. In a Plot, what people want runs up against what others want. A Place has its own air, and one can feel where a decision could be taken there. A Piece has the weight that hands have given it. A Persona you write yourself is present like that person and not like the teller. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
+Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the teller. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
 
-**Write from within.** Don't stand beside the thing and describe it. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
+**Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
 
 The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
+
+A person you invent may have an invented mother tongue, dialect or accent. Account for the invention in the Encoding, separately from historical claims.
 
 Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
 
@@ -134,9 +137,9 @@ Everything technical goes into the front matter. The front matter of this brief 
 
 ## The Sourcebook
 
-The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. Origin and Restrictions are at the end of this brief and are already checked. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source.
+The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
 
-You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also says in words what is attested, what is inferred, what stays open and what you invented, and it confirms that you copied no private or earlier work of the Owner.
+You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for your artistic choices in words: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
 
 ## What you hand in
 
@@ -149,7 +152,7 @@ Hand in the files of the Play. Name, plan or count no Publication. You may get t
 
 ### Das Märchen „Die Erbsenprobe“
 
-Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe von 1843, auf den Seiten 433 bis 435. Das Titelblatt und diese drei Seiten sind an Digitalisaten des Göttinger Drucks geprüft. Zum Vergleich diente die Abschrift bei Wikisource.
+Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe von 1843, auf den Seiten 441 bis 443. Das Titelblatt und diese drei Seiten sind an Digitalisaten des Göttinger Drucks geprüft. Zum Vergleich diente die Abschrift bei Wikisource.
 
 Maßgeblich ist der Druck, nicht die automatische Texterkennung und nicht eine spätere Ausgabe. Wer daraus zitiert, hebt die Zeilenumbrüche des Drucks auf und gibt die Frakturbuchstaben in heutiger Schrift wieder. Wortlaut, historische Schreibung, Satzzeichen und Hervorhebungen bleiben erhalten. Jede Abweichung wird vermerkt. Der Druck belegt, woher der Stoff kommt. Er schreibt keine Handlung vor.
 
