@@ -1,0 +1,110 @@
+[
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-jacob.md",
+    "span": {
+      "start": 13733,
+      "end": 13984
+    },
+    "text_hash": "39adc507f9b55edabf89f95076f9db3868e9866868b954f22043ec35a697d879",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-jacob.md",
+    "span": {
+      "start": 14205,
+      "end": 14403
+    },
+    "text_hash": "d156c9bffbe005e2dce7ae52f9d4c4d0cfded35812d9ae1b7f0f37432beceaee",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-jacob.md",
+    "span": {
+      "start": 14462,
+      "end": 14700
+    },
+    "text_hash": "9f0f18786a590534178154a98d10df20963c94fc5507b6bcd297e27d84ed20f0",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-wilhelm.md",
+    "span": {
+      "start": 12296,
+      "end": 12488
+    },
+    "text_hash": "fc3aa750cdf67026e44175066de127d3dce7da96acfe155035fb2e2d2a6e033f",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-wilhelm.md",
+    "span": {
+      "start": 12490,
+      "end": 12692
+    },
+    "text_hash": "5759623c844aa252cac1c5bd26215bcbc855dd8283fa231198c9c9dbaf31b4fb",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-wilhelm.md",
+    "span": {
+      "start": 12694,
+      "end": 12879
+    },
+    "text_hash": "2cdc7e4e3dcd6e6aa0a76c7e78278aa62d680d00ac6e89cc9ccb5112cdf3d99b",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-wilhelm.md",
+    "span": {
+      "start": 12901,
+      "end": 13107
+    },
+    "text_hash": "66826aa0afb072f1bc092f277895cdfd2ebb5ed448b013163fc76ddbdcde04d2",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/grimm/commissions/playhouses-grimm/author-brief-wilhelm.md",
+    "span": {
+      "start": 13454,
+      "end": 13660
+    },
+    "text_hash": "67bb0fd883450f15f01283d6414720c06579da590a73f28ce05beb3ade557c35",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/andersen/commissions/playhouses-andersen/author-brief-andersen.md",
+    "span": {
+      "start": 15150,
+      "end": 15345
+    },
+    "text_hash": "14fba8895ad1aa3b816d0b45893afd8581d1d7c6d33b8acc0c6f6bde35e3d93c",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/andersen/commissions/playhouses-andersen/author-brief-andersen.md",
+    "span": {
+      "start": 15412,
+      "end": 15555
+    },
+    "text_hash": "fc7c458e1ba5024b73ab966615e8f922b009a924d1f4d818cd38bbf9a520ae02",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/andersen/commissions/playhouses-andersen/author-brief-andersen.md",
+    "span": {
+      "start": 15556,
+      "end": 15785
+    },
+    "text_hash": "490e72f08d612fac63ddd0bbe368501b10e8d7c8fd39eb2304550df5b195787a",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  },
+  {
+    "file": "playhouses/andersen/commissions/playhouses-andersen/author-brief-andersen.md",
+    "span": {
+      "start": 15858,
+      "end": 16050
+    },
+    "text_hash": "7d7054581fe772bf4ae764d67cc22a74adf17a0004a5ee9d9b7256048faba27c",
+    "reason": "Reviewed. English text around marked quotations from letters or a diary."
+  }
+]
