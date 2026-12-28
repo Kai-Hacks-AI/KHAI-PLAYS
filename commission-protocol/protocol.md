@@ -93,6 +93,8 @@ Position: <commissioner>, <item> superseded by <item>
 
 They follow [Tech Table's proposal 1455](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8153283715). Everything else is prose, and no script judges it.
 
+**These lines are records of the Commission Queue, not letters in the Company.** The queue has no place of its own yet. Until it has one, they're posted in the streams of the units, which are transitional, and count there as its records.
+
 ## Still open
 
 These are questions of design and not of this protocol: how the letters are laid out, and how an item is created and named. How the Commission Queue shows commissions, claims and states, and how claims are enforced, without a reference back from the Company. How delegation and acceptance work in the tree. How several seats claim a shared commission. In which form the Owner's decisions are kept. How authors are named.

@@ -1,5 +1,5 @@
 diff --git a/AGENTS.md b/AGENTS.md
-index 3933ed7..4ddd33f 100644
+index 3933ed7417f1e5ab50e94a92f20819b9146a0462..4ddd33f041b8ab833fb7805302e4915a2e5aeb0a 100644
 --- a/AGENTS.md
 +++ b/AGENTS.md
 @@ -1,3 +1,5 @@
@@ -9,7 +9,7 @@ index 3933ed7..4ddd33f 100644
 +
 +If you hold a Position or work for one of our units, follow the [commission protocol](delivery/protocol.md) when you take, deliver or hand over work. If you write or perform as an author or a Persona, you don't need it.
 diff --git a/delivery/README.md b/delivery/README.md
-index 523dc82..50aaeba 100644
+index 523dc82fca16119da2f6633e09918f8116025446..50aaeba946af4eff71170d3f5939d68d06f7a254 100644
 --- a/delivery/README.md
 +++ b/delivery/README.md
 @@ -4,6 +4,8 @@ This directory governs how changes reach the default branch. GitHub Actions runs
@@ -23,10 +23,10 @@ index 523dc82..50aaeba 100644
  | Move or route | PR or source | Ownership |
 diff --git a/delivery/protocol.md b/delivery/protocol.md
 new file mode 100644
-index 0000000..595f113
+index 0000000000000000000000000000000000000000..50c4d1bb157c5981c7c7db563d0dbbf355e48b3f
 --- /dev/null
 +++ b/delivery/protocol.md
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,100 @@
 +# The commission protocol
 +
 +*Adopted by the Owner for the pilot on 28 December 2026: [#572](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572), [revision 2](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153480903) as amended by [revision 3](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8153658272). If this page and those letters disagree, the letters hold.*
@@ -121,6 +121,8 @@ index 0000000..595f113
 +```
 +
 +They follow [Tech Table's proposal 1455](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8153283715). Everything else is prose, and no script judges it.
++
++**These lines are records of the Commission Queue, not letters in the Company.** The queue has no place of its own yet. Until it has one, they're posted in the streams of the units, which are transitional, and count there as its records.
 +
 +## Still open
 +

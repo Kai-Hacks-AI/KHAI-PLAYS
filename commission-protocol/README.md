@@ -21,7 +21,7 @@ It depends on nothing, and merges with the held patches for the post and the pac
 
 > Position: Impresario, the commission protocol raised | the text adopted for the pilot, on one page, with a pointer from the root | for the Owner: approve
 >
-> Until now the protocol stands in two letters of #572, and the second one amends the first. A new session has to find both and join them. This page holds the joined text in prose. Nothing is added and nothing is left out. If the page and the letters disagree, the letters hold.
+> Until now the protocol stands in two letters of #572, and the second one amends the first. A new session has to find both and join them. This page holds the joined text in prose. Nothing is left out. Three sentences aren't in the letters as such, but follow from them: that the page never enters the room of an author or a performer, that it gives nobody a permission, and that the lines for scripts are records of the Commission Queue, wherever they're posted. If the page and the letters disagree, the letters hold.
 >
 > - `delivery/protocol.md` is the protocol.
 > - `AGENTS.md` points those to it who hold a Position or work for a unit, and tells authors and performers that they don't need it.
