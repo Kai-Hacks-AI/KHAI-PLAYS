@@ -601,6 +601,8 @@ test('22. company/: everything else fails closed, the overview exception include
     ['company/README.md', '---\ntitle: Overview\ntype: position\n---\n\n# The Company\n'],
     ['company/README.md', '---\nbroken\n---\n\n# The Company\n'],
     ['company/deeper/README.md', '# The Company\n'],
+    ['playhouses/demo/company/deeper/README.md', '# The Company\n'],
+    ['plays/demo/company/README.md', '# The Company\n'],
   ]) {
     const r = makeRepo(t, {}, { [rel]: body });
     const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
@@ -634,4 +636,16 @@ test('24. the doors of a unit, README.md and AGENTS.md at its root, need no type
     assert.equal(res.ok, true, JSON.stringify(res, null, 2));
     assert.deepEqual(res.pFiles, []);
   }
+});
+
+test('25. a Playhouse has a Company of its own, checked like the one at the root', { skip: SKIP_REASON }, t => {
+  const at = 'playhouses/demo/company';
+  const run = position => {
+    const r = makeRepo(t, {}, { [`${at}/README.md`]: '# Das Ensemble\n\n[Gastgeber](gastgeber.md)\n', [`${at}/gastgeber.md`]: position });
+    return runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  };
+  const good = run(STANDING_POSITION('Host'));
+  assert.equal(good.ok, true, JSON.stringify(good, null, 2));
+  assert.deepEqual(good.pFiles, [`${at}/gastgeber.md`]);
+  assert.equal(run(STANDING_POSITION('Host').replace('## Loses', '## Costs')).ok, false);
 });

@@ -221,8 +221,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
     return { check: false, isRepertoire: true, reason: 'authoritative-repertoire', hasRelations: meta.hasRelations };
   }
 
-  // The overview of the standing Company, at this one path only. It may name its casting under uses and lenders, which the lore check reads.
-  if (rel === 'company/README.md' && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
+  // The overview of a Company: company/README.md at the root, and the same in each Playhouse. It may name its casting under uses and lenders, which the lore check reads.
+  if (/^(?:playhouses\/[^/]+\/)?company\/README\.md$/.test(rel) && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
     return { check: false, reason: 'authoritative-company-overview', hasRelations: meta.hasRelations };
   }
 
