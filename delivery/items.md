@@ -71,7 +71,7 @@ The first shows what you can begin, what you hold and what waits for your accept
 
 It goes as with letters, on a branch of its own. Take the newest commit of `queue/commission`, add your record, try it with `node delivery/items.mjs check <file>`, and push without force. **It counts from the push,** and that push is a plain commit without a pull request.
 
-**One pull request takes the queue as it is into the default branch.** The Intendant sees to it, and any seat may do it. It goes [as with the letters](post.md#taking-the-letters-home), with `queue/commission` for the queue and `node delivery/items.mjs queue` for the description. A record that comes in meanwhile is part of it, and the new state needs its own approval.
+**One pull request takes the queue as it is into the default branch.** The Postmaster sees to it, as with the letters, and any seat does while nobody has that one. It goes [as with the letters](post.md#taking-the-letters-home), with `queue/commission` for the queue and `node delivery/items.mjs queue` for the description. A record that comes in meanwhile is part of it, and the new state needs its own approval.
 
 **A record that the check refuses holds up the others until a plain commit puts it right.** Its sender repairs it. If the sender isn't there, anybody takes it out, together with those of the same item that come after it, and writes the sender a letter. The item then stands where it stood before.
 

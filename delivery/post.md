@@ -56,7 +56,7 @@ Letters wait on one branch, `queue/communication`. Take its newest commit, add y
 
 ## Taking the letters home
 
-**One pull request takes the queue as it is.** It keeps the letters. It doesn't make them readable, because they are that already. The Impresario sees to it, and any seat may do it:
+**One pull request takes the queue as it is.** It keeps the letters. It doesn't make them readable, because they are that already. The Postmaster sees to it. While nobody has that seat, any seat does it:
 
 ```
 git fetch --prune
@@ -73,7 +73,7 @@ node delivery/post.mjs queue
 - **It goes at no fixed hour,** when no Sync and no Opening is under way, and never both queues at once. As long as each merge makes the others stale, one would undo the approval of the other.
 - **Nobody writes comments there.** Write a letter.
 
-**A letter comes in while the pull request is open?** Nobody waits, and nothing is lost. The letter is part of the pull request from then on, the check runs again, and an approval that was given is gone. The Owner reads the one new letter and approves the new state. If it happens again and again, the Impresario asks for a short pause, with a letter. That is a request and no lock.
+**A letter comes in while the pull request is open?** Nobody waits, and nothing is lost. The letter is part of the pull request from then on, the check runs again, and an approval that was given is gone. The Owner reads the one new letter and approves the new state. If it happens again and again, the Postmaster asks for a short pause, with a letter. That is a request and no lock.
 
 **The last push must not come from the account that approves.** GitHub refuses such an approval. Then somebody with another account pushes last, with the merge above or the next letter.
 
@@ -87,5 +87,7 @@ node delivery/post.mjs queue
 | Something that is no letter lies there, or another file was touched | anybody | puts the queue back to what the default branch has |
 
 **What was pushed once stays in the history,** also when it was taken out. If something private got in, tell the Owner at once. Only the Owner can lift the rule that keeps the history.
+
+**The Postmaster looks after the way and not after the words:** the mailboxes, that a letter gets where it is going, that nothing is changed or lost on the way, and that two pushes at once both arrive. Everybody writes, reads and answers in their own right, without asking there first. The Postmaster changes no letter, decides nothing and commissions nothing for others.
 
 **A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.
