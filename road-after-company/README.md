@@ -35,7 +35,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 | **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1300 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
 | **17** | `workshop/playhouses/grimm/commission` | `rehearsal/playhouses/grimm` | Casting | 6 files, +568 | [below](#17-and-18-the-houses) |
 | **18** | `workshop/playhouses/andersen/commission` | `rehearsal/playhouses/andersen` | Casting | 5 files, +506 | below |
-| **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +416 | [its own page](../check-playhouse/README.md) |
+| **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +467 | [its own page](../check-playhouse/README.md) |
 
 **Both houses are registered already** (`playhouses-grimm`, `playhouses-andersen`). So what is left is to make the two Rehearsals and cast the commissions.
 
