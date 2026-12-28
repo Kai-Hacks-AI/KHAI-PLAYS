@@ -20,4 +20,6 @@ Install the dependencies first, with `npm ci --ignore-scripts` in `skills/khai-p
 
 `playhouse.patch` goes on top of all of them, once step 5 of the rename is in ([`playhouse-rename/`](../playhouse-rename)). It knows only `playhouses/`, `playhouse.md`, `--kind playhouse` and `--combined-playhouses`. It also drops one expectation in test 13 that has been out of date since #521: the index no longer takes a plain link for a loan, and the comparison with the lent revision still fails as it should.
 
+`require.patch` goes on top of `playhouse.patch` and changes only test 33: its invented Play now names itself as owner, as step 8 of the rename requires. It passes before and after that step.
+
 The two test commands above are written for a POSIX shell. In PowerShell, set the variable first: `$env:SOURCE_DIR = '<clone of KHAI-PLAYS>'`.

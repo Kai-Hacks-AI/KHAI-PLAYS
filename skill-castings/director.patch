@@ -7,7 +7,7 @@ index 7bd175e..2f42f37 100644
  When staging only part of the authored action, prepare a Strichfassung. Record selected boundaries, cuts, starting facts, stakes and cues. Link the authored files and record the authority for any changes.
  
 -Prepare or select the [Performance Promptbook](references/promptbook.md#performance) under the Production Promptbook. Choose how the Human and Company encounter this Play. Resolve staging conflicts within the commission and return decisions beyond it to the Human. Hand off the accepted conditions and the linked material a fresh Company needs.
-+Prepare or select the [Performance Promptbook](references/promptbook.md#performance) under the Production Promptbook. Choose how the Human and Company encounter this Play. Resolve staging conflicts within the commission and return decisions beyond it to the Human. Follow the canonical template of each Promptbook and verify its required headings, metadata and structural relationships before handoff; the required CI check must pass. Hand off the accepted conditions and the linked material a fresh Company needs.
++Prepare or select the [Performance Promptbook](references/promptbook.md#performance) under the Production Promptbook. Choose how the Human and Company encounter this Play. Resolve staging conflicts within the commission and return decisions beyond it to the Human. Follow the canonical template of each Promptbook and verify its required headings, metadata and structural relationships before handoff; where a required CI check covers the file, it must pass. Hand off the accepted conditions and the linked material a fresh Company needs.
  
  ## Enact the Production
  

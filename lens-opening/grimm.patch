@@ -1,0 +1,34 @@
+diff --git a/patterns/grimm/play.md b/patterns/grimm/play.md
+index 18880c4..04b7e9b 100644
+--- a/patterns/grimm/play.md
++++ b/patterns/grimm/play.md
+@@ -4,6 +4,7 @@ type: play
+ description: A reusable way of telling, drawn from the published tales of the brothers Grimm, that any Play can take up for a story of its own.
+ language: de
+ voice: Einladend, zur Truppe gesprochen, wie von jemandem, der eine Tür aufhält
++owner: patterns/grimm/play.md
+ source: patterns/grimm/sourcebook.md#origin
+ uses:
+   required:
+diff --git a/patterns/grimm/sourcebook.md b/patterns/grimm/sourcebook.md
+index 35a83f6..b9d37dc 100644
+--- a/patterns/grimm/sourcebook.md
++++ b/patterns/grimm/sourcebook.md
+@@ -73,7 +73,7 @@ sources:
+ - section: die-erbsenprobe
+   id: url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg
+   language: de
+-  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 433–435'
++  edition: 'Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr. 182, S. 441–443'
+ - section: prindsessen-paa-ærten
+   id: url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16
+   language: da
+@@ -143,6 +143,8 @@ Was kann ein neues Stück von den gedruckten Märchen der Brüder Grimm lernen,
+ 
+ Gesucht war also etwas, das im Tun des Erzählens sitzt. Zu entscheiden war, welche der belegten Erzählweisen wir anbieten, wo jede von ihnen ihren Platz bekommt und wie frei ein Stück mit ihnen umgehen darf. Die Entscheidungen gelten für dieses Pattern. Über die Märchen im Ganzen oder über die Brüder als Personen entscheiden sie nichts.
+ 
++Erprobt wurde das Pattern, bevor es sich öffnete. Was dabei geschah, steht in den [Befunden](rehearsals/evaluation-1/findings.md).
++
+ ## Origin
+ 
+ Scene Shop hat die Quellen gesucht und gelesen. Jeder Abschnitt hält fest, wie eingehend die jeweilige Quelle geprüft wurde.

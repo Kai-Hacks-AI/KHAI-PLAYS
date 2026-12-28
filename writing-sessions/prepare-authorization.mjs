@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+// Makes the authorization of one Princess Play ready to cast, once everything it waits for has arrived. No model, no commit, no push.
+//   node writing-sessions/prepare-authorization.mjs <grimm-play|andersen-play> <clone> <folder with the page images and pages.json> <new folder>
+// Fetch in the clone first. The new folder gets auth-001.md and pr.md. Exit 0: cast it. Anything else: it isn't time yet, and the lines say why.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { check } from '../page-images/check-pages.mjs';
+
+const PLAYS = {
+  'grimm-play': { title: 'Grimm Play', lens: 'grimm', issue: 503 },
+  'andersen-play': { title: 'Andersen Play', lens: 'andersen', issue: 504, cut: ' Page 42 is cut above the title, because the last two lines of another tale stand there.' },
+};
+const here = dirname(fileURLToPath(import.meta.url));
+const [play, clone, pages, target] = process.argv.slice(2);
+const own = Object.hasOwn(PLAYS, play ?? '') ? PLAYS[play] : null;
+if (!own || !target) { console.error('usage: prepare-authorization.mjs <grimm-play|andersen-play> <clone> <page images> <new folder>'); process.exit(2); }
+if (existsSync(target)) { console.error(`${target} exists already`); process.exit(2); }
+
+const run = (...args) => spawnSync('git', ['-C', clone, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const git = (...args) => { const done = run(...args); if (done.status) { console.error(`STOP: git ${args[0]}: ${done.stderr.trim()}`); process.exit(2); } return done.stdout.trim(); };
+const main = git('rev-parse', 'refs/remotes/origin/repertoire');
+const tip = git('rev-parse', `refs/remotes/origin/rehearsal/plays/${play}`);
+const commission = `plays/${play}/commissions/plays-${play}`;
+const draft = join(here, commission, 'authorizations', 'auth-001.md');
+const listed = [...readFileSync(draft, 'utf8').matchAll(/^ {6}- path: (\S+)$/gm)].map(match => match[1]);
+const blob = (commit, path) => { const done = run('rev-parse', '--verify', '--quiet', `${commit}:${path}`); return done.status ? null : done.stdout.trim(); };
+const show = (commit, path) => (blob(commit, path) ? run('show', `${commit}:${path}`).stdout : '');
+const spent = name => { try { return JSON.parse(show(main, `delivery/commissions/${name}.json`)).spent === true; } catch { return false; } };
+
+const open = [];
+const need = (good, text) => { console.log(`${good ? 'ok   ' : 'OPEN '} ${text}`); if (!good) open.push(text); };
+const lensFiles = listed.filter(path => path.startsWith('patterns/'));
+const skillFiles = listed.filter(path => path.startsWith('playmaking/'));
+need(spent(`patterns-${own.lens}`) && lensFiles.every(path => blob(main, path)), `the ${own.lens} lens has opened`);
+need(blob(main, `patterns/${own.lens}/rehearsals/evaluation-1/findings.md`), 'with the findings of its test');
+need(spent('khai-playwright-forces'), 'the changes to the Playwright Skill have opened');
+need(run('merge-base', '--is-ancestor', main, tip).status === 0, 'the Rehearsal of the Play has them all by a Sync');
+need([...lensFiles, ...skillFiles].every(path => blob(main, path) && blob(tip, path) === blob(main, path)), 'and has the lens and the Skill exactly as opened');
+const brief = show(tip, `${commission}/author-brief.md`);
+need(/what can bring the Play to a stop/.test(brief), 'the brief with forces, costs and a stop is cast');
+need(brief && !/433/.test(brief), 'the brief names the right pages of the tale');
+need(!blob(tip, `${commission}/authorizations/auth-001.md`), 'no authorization is cast yet');
+const seen = check(play, pages);
+need(!seen.wrong.length, `the page images are checked${seen.wrong.length ? `: ${seen.wrong[0]}` : ''}`);
+if (open.length) { console.error(`\nNOT YET: ${open.length} of 9 points are open. Nothing was written.`); process.exit(1); }
+
+mkdirSync(target, { recursive: true });
+const file = join(target, 'auth-001.md');
+const stamped = spawnSync(process.execPath, [join(here, 'stamp-authorization.mjs'), draft, clone, tip, file, pages], { encoding: 'utf8' });
+if (stamped.status) { console.error(stamped.stderr); process.exit(2); }
+const hash = createHash('sha256').update(readFileSync(file)).digest('hex');
+writeFileSync(join(target, 'pr.md'), `CAST: authorization of the writing session for the ${own.title} (#${own.issue})
+
+**May the ${own.title} be written in one model session, with one more only for a technical failure?** Your approval of this pull request is the yes, and it is the only one: the session starts with exactly these files or not at all.
+
+- **Who writes:** \`claude-opus-5-6\` at medium effort in Claude Code 2.1.358, on your subscription, at most 180 minutes. The author may get the output of the format checks back up to three times.
+- **What the author gets:** ${listed.length} files, each named with its hash: the brief, three printed pages of the tale, four files of the lens, the Playwright Skill. Nothing else, no web, no other Play.${own.cut ?? ''}
+- **State of the briefs:** \`${tip}\`, with the lens and the Skill as they opened.
+
+| File | SHA-256 |
+|---|---|
+| \`auth-001.md\` | \`${hash}\` |
+| \`author-brief.md\` | \`${createHash('sha256').update(brief).digest('hex')}\` |
+${seen.hashes.map(line => `| \`tale/${line.slice(66)}\`, stays on the operator's machine | \`${line.slice(0, 64)}\` |`).join('\n')}
+
+**It covers no reading or judgement of the Play, no second version, no Performance, no Opening and no Publication.** A weak text is never a reason to run again.
+
+**One file enters:** \`${commission}/authorizations/auth-001.md\`. It is frozen from then on. If a file on its list changes, it no longer holds and a new one is needed.
+`);
+console.log(`\nREADY TO CAST on rehearsal/plays/${play} at ${tip}\n${stamped.stdout.trim()}\nput auth-001.md under ${commission}/authorizations/ and take pr.md as the description`);

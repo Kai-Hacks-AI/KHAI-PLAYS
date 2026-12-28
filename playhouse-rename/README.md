@@ -34,6 +34,9 @@ The manifest lands alone in a Rigging PR, then the registration `delivery/commis
 **Step 8, Require for #512.** Two parts, in this order:
 
 1. `owner-lines/`: one line in the `play.md` of each Pattern, its own path as `owner`. Andersen's also gets the new name in its *Estate*. The patches are made on the cast texts (`49c542b`, `1a20127`, `97d33f9`, `60e7028`). Each one waits until the tests of its Pattern are over, because those tests are pinned to the cast text.
+   For Grimm and Andersen use [`lens-opening`](../lens-opening) instead. It holds the same line together with the right page numbers and the link to the findings, and it lands with the record of the test.
 2. `8-require.patch` for the Dramaturg, on top of step 5. It replaces `house-as-place/dramaturg-must.patch`. From then on the index reports a `play.md` or `playhouse.md` that keeps its relations in the front matter and names no owner.
+
+With this patch, `check-unit-source/require.patch` goes on the tests of our acceptance check (Tech Table's 1163).
 
 If part 2 came first, the index would report each of the four Patterns once.

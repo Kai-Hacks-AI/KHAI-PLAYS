@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+// Prepares the next step on the way of a tested lens to its Opening. It works in the clone only: it never pushes, opens or merges anything, and calls no model.
+//   node lens-opening/open-lens.mjs <grimm|andersen> <clone> [<folder for the pull request text>]
+// Fetch in the clone first. It looks where the lens stands and prepares one step: Closing, Sync or Opening. Run it again after each merge.
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const LENSES = { grimm: { title: 'Grimm', brief: 411, play: 'grimm-play' }, andersen: { title: 'Andersen', brief: 412, play: 'andersen-play' } };
+const [name, clone, out = '.'] = process.argv.slice(2);
+if (!Object.hasOwn(LENSES, name ?? '') || !clone) { console.error('usage: open-lens.mjs <grimm|andersen> <clone> [<folder>]'); process.exit(2); }
+const lens = LENSES[name];
+const stop = text => { console.error(`STOP: ${text}`); process.exit(1); };
+const run = (args, cwd = clone) => spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const git = (args, cwd) => { const done = run(args, cwd); if (done.status) stop(`git ${args.join(' ')}: ${(done.stderr || done.stdout).trim()}`); return done.stdout.trim(); };
+
+const unit = `patterns/${name}`;
+const rehearsal = `rehearsal/patterns/${name}`;
+const registration = `delivery/commissions/patterns-${name}.json`;
+const evaluation = `${unit}/rehearsals/evaluation-1`;
+const main = git(['rev-parse', 'refs/remotes/origin/repertoire']);
+const show = (commit, path) => { const done = run(['show', `${commit}:${path}`]); return done.status ? null : done.stdout; };
+if (JSON.parse(show(main, registration)).spent) { console.log(`The ${lens.title} lens has opened. Next: a Sync of rehearsal/plays/${lens.play}, then writing-sessions/prepare-authorization.mjs.`); process.exit(0); }
+const tip = git(['rev-parse', `refs/remotes/origin/${rehearsal}`]);
+
+for (const file of ['findings.md', 'protocol.md', 'SHA256SUMS-results']) if (!show(tip, `${evaluation}/${file}`)) stop(`the test comes first: ${evaluation}/${file} isn't on ${rehearsal}`);
+if (!show(tip, `${unit}/play.md`).includes(`\nowner: ${unit}/play.md\n`) || !show(tip, `${unit}/sourcebook.md`).includes('(rehearsals/evaluation-1/findings.md)')) stop(`lens-opening/${name}.patch isn't cast yet: owner line, page numbers and the link to the findings`);
+const outside = git(['diff', '--name-only', `${git(['merge-base', main, tip])}`, tip]).split('\n').filter(path => !path.startsWith(`${unit}/`) && path !== registration);
+if (outside.length) stop(`the Rehearsal changes files outside the lens: ${outside.join(', ')}`);
+
+const say = (step, head, base, title, body) => {
+  writeFileSync(join(out, `pr-${name}-${step}.md`), `${title}\n\n${body}\n`);
+  console.log(`NEXT: ${title}\n${head} → ${base}\ntext: ${join(out, `pr-${name}-${step}.md`)}`);
+};
+const branch = (ref, make) => {
+  if (!run(['rev-parse', '--verify', '--quiet', `refs/heads/${ref}`]).status) stop(`${ref} exists in the clone already. Remove it if it's an old try`);
+  const room = mkdtempSync(join(tmpdir(), 'lens-'));
+  git(['worktree', 'add', '-q', '--detach', room, tip]);
+  let made;
+  try { make(room); made = git(['rev-parse', 'HEAD'], room); } finally { run(['worktree', 'remove', '--force', room]); rmSync(room, { recursive: true, force: true }); }
+  git(['branch', ref, made]);
+  console.log(`made ${ref} at ${made}. Push it yourself.`);
+};
+
+const before = show(tip, registration);
+const synced = run(['merge-base', '--is-ancestor', main, tip]).status === 0;
+if (!JSON.parse(before).spent) {
+  const head = `workshop/patterns/${name}/close`;
+  branch(head, room => {
+    const at = before.lastIndexOf('}');
+    writeFileSync(join(room, registration), `${before.slice(0, at)},"spent":true${before.slice(at)}`);
+    git(['-c', 'core.autocrlf=false', 'commit', '-qam', `CLOSE: patterns/${name} (#${lens.brief})`], room);
+  });
+  say('close', head, rehearsal, `CLOSE: the ${lens.title} lens, patterns/${name} (#${lens.brief})`, `**Closing Casting** of the ${lens.title} lens. It adds only \`,"spent":true\` to \`${registration}\`. After it the Rehearsal takes nothing but a Sync, so the text and its test record stand as they are at \`${tip.slice(0, 7)}\`.
+
+**It isn't the Opening.** That comes to the Owner on its own, after a Sync.`);
+} else if (!synced) {
+  const head = `workshop/patterns/${name}/sync-${main.slice(0, 7)}`;
+  branch(head, room => git(['merge', '-q', '--no-ff', '-m', `SYNC: patterns/${name} with repertoire ${main.slice(0, 7)}`, main], room));
+  say('sync', head, rehearsal, `SYNC: patterns/${name} with repertoire ${main.slice(0, 7)}`, `**Sync** of the closed Rehearsal with \`repertoire\` at \`${main.slice(0, 7)}\`. It changes no file of the lens. **Land it with a merge commit,** and let someone merge it who doesn't approve the Opening.`);
+} else {
+  const files = git(['diff', '--name-only', main, tip]).split('\n');
+  const verdict = show(tip, `${evaluation}/findings.md`).split('\n').find(line => line.startsWith('**Result under the plan'));
+  if (!verdict) stop('findings.md names no result');
+  say('open', rehearsal, 'repertoire', `OPEN: the ${lens.title} lens (#${lens.brief})`, `**The ${lens.title} lens opens in \`repertoire\`.** Any Play may then use it, and the ${lens.title} Play is the first to wait for it.
+
+${verdict}
+The whole record is in [\`findings.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${tip}/${evaluation}/findings.md). Every condition was played once.
+
+**What lands,** ${files.length} files:
+- the five files of the lens,
+- the briefs and the authorization under \`commissions/\`,
+- the record of the test under \`rehearsals/evaluation-1/\`,
+- the mark that the registration is used up.
+
+**Changed since the test:** what [\`${name}.patch\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/claude/project-thread-rvkaru/lens-opening) holds, and nothing that tells a performer how to tell.
+
+**Your approval opens the lens.** It authorizes no session, no Performance and no Publication.`);
+  console.log('Before you raise it: no other Opening may be open, and the last Sync was merged by someone who will not approve this.');
+}

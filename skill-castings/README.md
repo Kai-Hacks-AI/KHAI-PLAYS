@@ -6,3 +6,4 @@
 |---|---|
 | `playwright.patch` | Scene Shop's 1101, 1114 and 1118, joined with the four older patches in [`voice-amendments/after-512`](../voice-amendments/after-512), which it replaces |
 | `director.patch` | Scene Shop's 1114 and 1118 for `SKILL.md`, `agent.md` and `promptbook.md` |
+| `pr-director.md` | the description of the Director's Casting, with the results of the checks to fill in |

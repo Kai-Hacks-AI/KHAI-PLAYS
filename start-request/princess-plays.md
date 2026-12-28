@@ -38,9 +38,9 @@ It stands in the cast `acceptance.md` of each Play, with one change that waits f
 | The lens is tested and opened with its findings | the test waits for your yes on #473 | after Grimm's |
 | The brief and the commission change once more (1122, 1135, 1145) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
 | The changes to the Playwright Skill (1119) have opened and arrived by a Sync | open | open |
-| Three page images, checked against the print. [Which ones, and how](../page-images) | the Impresario fetches them, **after the page numbers in the brief are corrected** | the same |
+| Three page images, checked against the print. [Which ones, and how](../page-images) | the Impresario fetches them | the same, with page 42 cut above the title |
 | `check` has passed on Windows | can run as soon as the brief is cast | the same |
-| The authorization is stamped and cast | last | last |
+| The authorization is stamped and cast, with `prepare-authorization.mjs` | last | last |
 
 ---
 
@@ -57,19 +57,20 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 
-**The briefs after 1145:** Grimm `ab250cc4c348b0e802d0a373f2fcde0025616f81a0aa9f73b1b9c20d7c8e0a09`, Andersen `a06e6a5c469f2f92d31f1dfa1fbe2abfaa6246f3f35304d529bafba6790f32ea`.
+**The briefs in #555 and #556:** Grimm `1c6a1953370ec112a5cad69b067565880498a9350fa695a466ef7215b96b7c13`, Andersen `a06e6a5c469f2f92d31f1dfa1fbe2abfaa6246f3f35304d529bafba6790f32ea`.
 
 ## Before the authorization
 
 The three page images come first. [`page-images`](../page-images) says where they are, what a person looks at, and which check has to pass.
 
-Once the brief is cast and the Sync has arrived, this fills the commit and all 21 hashes into the draft:
+Then one command looks whether everything has arrived: the lens with the findings of its test, the changes to the Playwright Skill, the Sync, the brief and the page images. If something is open, it names it and writes nothing. If not, it writes the authorization with the commit and all 21 hashes, and the text for its pull request:
 
 ```
-node writing-sessions/stamp-authorization.mjs writing-sessions/plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md <clone> <tip of rehearsal/plays/grimm-play> <new file> <folder with page-1.jpg to page-3.jpg>
+git -C <clone> fetch origin
+node writing-sessions/prepare-authorization.mjs grimm-play <clone> <folder with the page images> <new folder>
 ```
 
-Cast the new file as `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md`. The page images stay on the machine, and only their hashes are published. If any file changes afterwards, the authorization no longer holds.
+Cast `auth-001.md` from the new folder as `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md`, with `pr.md` as the description. The page images stay on the machine, and only their hashes are published. If any file changes afterwards, the authorization no longer holds.
 
 ## The steps
 

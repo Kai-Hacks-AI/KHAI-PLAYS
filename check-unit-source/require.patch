@@ -1,0 +1,13 @@
+diff --git a/check-unit.test.mjs b/check-unit.test.mjs
+index d51996b..cf315e7 100644
+--- a/check-unit.test.mjs
++++ b/check-unit.test.mjs
+@@ -843,7 +843,7 @@ test('33. Item 223: new-form Play fails without --allow-new-form and passes with
+   const repo = makeBaseRepo();
+   try {
+     const playMd =
+-      '---\ntitle: New Form Stub\ntype: play\ndescription: A stub German Play using #435 front matter.\nlanguage: de\nsource: original\nuses:\n  required:\n    - plays/new-form-stub/place/bahnsteig.md\n    - plays/new-form-stub/persona/bote.md\n---\n\n' +
++      '---\ntitle: New Form Stub\ntype: play\ndescription: A stub German Play using #435 front matter.\nlanguage: de\nowner: plays/new-form-stub/play.md\nsource: original\nuses:\n  required:\n    - plays/new-form-stub/place/bahnsteig.md\n    - plays/new-form-stub/persona/bote.md\n---\n\n' +
+       '## Estate\n\nDieses Stück gehört diesem Test.\n\n## Name\n\nNew Form Stub\n\n' +
+       '## Arc\n\nZwei Reisende warten am frühen Morgen.\n\n' +
+       '## Company\n\nDer [Bote](persona/bote.md) steht auf dem [Bahnsteig](place/bahnsteig.md).\n\n' +
