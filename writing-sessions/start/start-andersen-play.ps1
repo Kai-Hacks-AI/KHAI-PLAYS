@@ -5,11 +5,12 @@ param(
   [Parameter(Mandatory = $true)][ValidateSet('check', 'setup', 'write', 'return')][string]$Step,
   [string]$Repo = 'C:\src\KHAI-PLAYS',
   [string]$AuthCommit = '',
+  [string]$Draft = '',
   [string]$PagesDir = '',
   [string]$ProgramsDir = '',
   [string]$Output = ''
 )
 $ErrorActionPreference = 'Stop'
 $global:LASTEXITCODE = 0
-& (Join-Path $PSScriptRoot 'write-session.ps1') -Name 'andersen-play' -RoomName 'room-5' -MessageSha '4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5' @PSBoundParameters
+& (Join-Path $PSScriptRoot 'write-session.ps1') -Name 'andersen-play' -Lens 'andersen' -RoomName 'room-5' -MessageSha '4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5' @PSBoundParameters
 exit $LASTEXITCODE

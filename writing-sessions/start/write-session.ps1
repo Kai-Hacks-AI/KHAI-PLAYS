@@ -11,6 +11,8 @@ param(
   [string]$PagesDir = '',
   [string]$ProgramsDir = '',
   [string]$Output = '',
+  [string]$Draft = '',
+  [string]$Lens = '',
   [string]$Commission = "plays/$Name/commissions/plays-$Name",
   [string]$AuthName = 'auth-001.md',
   [string]$BriefName = 'author-brief.md',
@@ -29,6 +31,9 @@ $TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TU
 $SKILL_SRC = "playmaking/opera/skills/$SKILL"
 $STANDIN_SHA = 'c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3'
 $AUTH = "$Commission/authorizations/$AuthName"
+$UNIT = ($Commission -split '/')[0, 1] -join '/'
+if ($Draft -and $Step -ne 'check') { throw 'STOP: -Draft is only for check. Every other step needs the cast authorization' }
+if ($Draft -and $AuthCommit) { throw 'STOP: give -Draft or -AuthCommit, not both' }
 
 $trying = $Step -eq 'check'
 $ROOM = Join-Path $env:PUBLIC 'khai-plays' ($trying ? "$RoomName-try" : $RoomName)
@@ -62,16 +67,25 @@ for ($up = $ROOM; $up; $up = Split-Path $up) {
   foreach ($bad in '.git', '.claude', 'CLAUDE.md', 'CLAUDE.local.md') { if (Test-Path -LiteralPath (Join-Path $up $bad)) { throw "STOP: $bad lies in $up" } }
 }
 
-function New-Room {
-  if ($AuthCommit -notmatch '^[0-9a-f]{40}$') { throw 'STOP: -AuthCommit needs the full commit that cast the authorization' }
-  if (Test-Path -LiteralPath $WORK) { throw "STOP: $WORK exists already" }
-  $auth = (Invoke-Git show "${AuthCommit}:$AUTH") -join "`n"
+# What the authorization allows: its commit, and every file with its hash. Only files of this one session may stand in it.
+function Read-Authorization([string]$commit) {
+  if ($Draft) { $auth = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $Draft).ProviderPath).Replace("`r`n", "`n") }
+  else {
+    if ($commit -notmatch '^[0-9a-f]{40}$') { throw 'STOP: -AuthCommit needs the full commit that cast the authorization' }
+    & git -C $Repo cat-file -e "${commit}:$AUTH" 2>$null
+    if ($LASTEXITCODE) { throw "STOP: $commit holds no authorization of this session, or it isn't fetched yet: $AUTH" }
+    $auth = (Invoke-Git show "${commit}:$AUTH") -join "`n"
+  }
   if ($auth -notmatch '(?m)^definition_pin:\n  repo: \S+\n  commit: "?([0-9a-f]{40})"?$') { throw 'STOP: the authorization names no commit' }
   $pin = $Matches[1]
+  if ($pin -eq $commit) { throw 'STOP: -AuthCommit is the commit of the briefs, not the one that cast the authorization' }
+  foreach ($line in "id: $($AuthName -replace '\.md$')", "unit: $UNIT", "commission: $(($Commission -split '/')[-1])") {
+    if ($auth -notmatch "(?m)^$([regex]::Escape($line))$") { throw "STOP: this is the authorization of another session, it doesn't say $line" }
+  }
   foreach ($line in "model: $MODEL", "effort: $EFFORT", "program: Claude Code $PROGRAM", "minutes: $MaxMinutes") {
     if ($auth -notmatch "(?m)^    $([regex]::Escape($line))$") { throw "STOP: the authorization doesn't say $line" }
   }
-  $paths = [regex]::Matches($auth, '(?m)^      - path: (\S+)$')
+  $paths = [regex]::Matches($auth, '(?m)^ *- path: (\S+)$')
   $inputs = @([regex]::Matches($auth, '(?m)^      - path: (\S+)\n        sha256: "?([0-9a-f]{64})"?$'))
   if (-not $inputs.Count -or $inputs.Count -ne $paths.Count) { throw "STOP: $($paths.Count) files in the authorization, $($inputs.Count) with a hash" }
   $want = [ordered]@{}
@@ -81,10 +95,43 @@ function New-Room {
     if ($want.Contains($path)) { throw "STOP: $path is listed twice" }
     $want[$path] = $one.Groups[2].Value
   }
+  if (-not $want.Contains("$Commission/$BriefName")) { throw 'STOP: the authorization does not list the brief of this session' }
+  $tale = $Lens ? @('tale/page-1.jpg', 'tale/page-2.jpg', 'tale/page-3.jpg') : @()
+  if (@($want.Keys | Where-Object { $_ -like 'tale/*' }) -join ' ' -cne ($tale -join ' ')) { throw "STOP: the authorization lists other pages of a tale than this session gets" }
+  if ($Lens -and -not $want.Contains("patterns/$Lens/play.md")) { throw "STOP: the authorization does not list the $Lens lens" }
+  foreach ($path in $want.Keys) {
+    if ($path -ceq "$Commission/$BriefName" -or $path -like 'tale/*' -or $path -like "$SKILL_SRC/*") { continue }
+    $pattern = $path -cmatch '^patterns/([a-z-]+)/(?!rehearsals/|commissions/)([a-z0-9-]+/)*[a-z0-9-]+\.md$' ? $Matches[1] : ''
+    if (-not $pattern -or $path -like '*/sourcebook.md' -or ($pattern -in 'grimm', 'andersen' -and $pattern -ne $Lens)) { throw "STOP: $path must never reach this author" }
+  }
+  @{ pin = $pin; want = $want }
+}
+
+# An authorization that was right once may be outdated. GitHub's state of today decides.
+function Assert-Current($allowed, [string]$commit) {
+  $branch = "rehearsal/$UNIT"; $tip = "refs/remotes/origin/$branch"
+  Invoke-Git fetch --quiet origin "+refs/heads/${branch}:$tip"
+  if (-not $Draft) {
+    & git -C $Repo merge-base --is-ancestor $commit $tip
+    if ($LASTEXITCODE) { throw "STOP: $commit is not on $branch. Take the commit there that cast the authorization" }
+    if ((Invoke-Git rev-parse "${commit}:$AUTH") -ne (Invoke-Git rev-parse "${tip}:$AUTH")) { throw 'STOP: the authorization has changed since that commit' }
+    foreach ($other in @(Invoke-Git ls-tree --name-only $tip "$Commission/authorizations/")) {
+      if ((Invoke-Git show "${tip}:$other") -match "^supersedes: `"?$($AuthName -replace '\.md$')`"?$") { throw "STOP: $other has replaced this authorization" }
+    }
+  }
+  $files = @($allowed.want.Keys | Where-Object { $_ -notlike 'tale/*' })
+  $changed = @(Invoke-Git diff --name-only $allowed.pin $tip '--' @files)
+  if ($changed.Count) { throw "STOP: changed since the authorization, so it no longer holds: $($changed -join ', ')" }
+}
+
+function New-Room {
+  if (Test-Path -LiteralPath $WORK) { throw "STOP: $WORK exists already" }
+  $allowed = Read-Authorization $AuthCommit
+  Assert-Current $allowed $AuthCommit
+  $pin = $allowed.pin; $want = $allowed.want
   $pages = @($want.Keys | Where-Object { $_ -like 'tale/*' })
   $files = @($want.Keys | Where-Object { $_ -notlike 'tale/*' })
   if ($pages.Count -and (-not $PagesDir -or -not (Test-Path -LiteralPath $PagesDir -PathType Container))) { throw 'STOP: -PagesDir needs the folder with page-1.jpg to page-3.jpg' }
-  if ($files -notcontains "$Commission/$BriefName") { throw 'STOP: the authorization does not list the brief of this session' }
   # The whole Skill, as the commit has it.
   $skillFiles = @(Invoke-Git ls-tree -r --name-only $pin "$SKILL_SRC/SKILL.md" "$SKILL_SRC/references/")
   if (Compare-Object $skillFiles @($files | Where-Object { $_ -like "$SKILL_SRC/*" })) { throw 'STOP: the authorization lists other files of the Skill than the commit has' }
@@ -109,7 +156,11 @@ function New-Room {
   Copy-Item -LiteralPath $message -Destination (Join-Path $ROOM 'turn-1-input.txt')
   Save-Hashes $WORK (Join-Path $ROOM 'turn-1-inputs.sha256')
   [ordered]@{ authorization_commit = $AuthCommit; definition_commit = $pin; files = $want.Count } | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $ROOM 'room.json')
+  if ($Draft) { Write-Host 'LOOK  this is a try-out with a draft. It is no authorization' }
   Write-Host "ok    room made: $ROOM, $($want.Count) files as authorized, commit $pin"
+  Write-Host "      $UNIT, $BriefName"
+  $tale = [regex]::Match([IO.File]::ReadAllText((Join-Path $WORK "$Commission/$BriefName")), '(?m)^tale:\r?\n((?:  .*\r?\n)+)')
+  if ($tale.Success) { Write-Host ($tale.Groups[1].Value.TrimEnd() -replace '(?m)^  ', '      ') }
 }
 
 function Test-Program {
@@ -260,6 +311,8 @@ if ($Step -eq 'write') {
   if ($done -or (Test-Path (Join-Path $ROOM 'turn-1-session.jsonl'))) { throw 'STOP: the session has been started already' }
   Assert-Unchanged (Join-Path $ROOM 'turn-1-inputs.sha256')
   if ((Get-Sha (Join-Path $ROOM 'turn-1-input.txt')) -ne $MessageSha) { throw 'STOP: the first message is not the listed one' }
+  $commit = (Get-Content -Raw (Join-Path $ROOM 'room.json') | ConvertFrom-Json).authorization_commit
+  Assert-Current (Read-Authorization $commit) $commit
   $k = 1; $resume = ''
 }
 else {
@@ -268,7 +321,7 @@ else {
   if ($last.is_error -or $last.time_limit_reached) { throw 'STOP: the last message failed. Tell Preview Panel before anything else' }
   $k = $done + 1; $resume = $last.session_id
   if ($k -gt $MAX_TURNS) { throw 'STOP: no further message is allowed' }
-  if (-not $Output -or -not (Test-Path -LiteralPath $Output -PathType Leaf)) { throw 'STOP: -Output needs the file with the unchanged output of the acceptance commands' }
+  if (-not $Output -or -not (Test-Path -LiteralPath $Output -PathType Leaf)) { throw 'STOP: -Output needs the file that format-checks.mjs wrote' }
   $from = (Resolve-Path -LiteralPath $Output).ProviderPath
   if ($from.StartsWith([IO.Path]::GetFullPath($ROOM) + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'STOP: -Output lies in the room' }
   if (-not [IO.File]::ReadAllText($from).Trim()) { throw 'STOP: -Output is empty' }
@@ -278,5 +331,6 @@ else {
 $meta = Invoke-Turn $k $resume (Read-Login) '' ($MaxMinutes * 60)
 Write-Host "Message $k is done after $([Math]::Round($meta.elapsed_ms / 60000, 1)) minutes. The files are in $WORK."
 Write-Host "Don't change anything in that folder. The next message is refused otherwise."
-Write-Host 'STOP. Copy them to a clean clone outside the room and run the acceptance commands there.'
-Write-Host "Something fails: return -Output <file>, $($MAX_TURNS - $k) left. The author misses something or asks for a loan: stop and ask the Owner."
+Write-Host 'STOP. Copy them to a clean clone outside the room and run format-checks.mjs there.'
+Write-Host "It finds something: return -Output <the file it wrote>, $($MAX_TURNS - $k) left. Nothing else goes back to the author, no other output and no word of your own."
+Write-Host 'The author misses something or asks for a loan: stop and ask the Owner.'

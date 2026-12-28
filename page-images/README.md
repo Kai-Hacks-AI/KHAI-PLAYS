@@ -50,8 +50,8 @@ pdftoppm -jpeg -r 200 -f 59 -l 61 130014824392.pdf page
 ## How they are checked
 
 1. `node page-images/check-pages.mjs grimm-play <folder> --new` writes an empty `pages.json`.
-2. **A person who reads Fraktur looks at each image** and fills it in: copy, scan, printed page number, title, the first and last five words of the tale on that page, whether every line can be read, and whether a line of another tale is left. The words come from the image and not from the searchable text.
+2. **A person looks at each image,** for the Grimm pages somebody who reads Fraktur, for the Andersen pages somebody who reads Danish in the old print, and fills it in: copy, scan, printed page number, title, the first and last five words of the tale on that page, whether every line can be read, and whether a line of another tale is left. The words come from the image and not from the searchable text.
 3. `node page-images/check-pages.mjs grimm-play <folder>` compares this with the table above. It refuses a double page, an image too small or too large, hidden data in the file, two equal files, and any file too many. It ends with `PASS` and prints the three hashes.
-4. The same folder goes to `stamp-authorization.mjs` and to `-PagesDir`. `pages.json` never enters the author's room.
+4. Each Play has a folder of its own, `C:\khai-pages\grimm` and `C:\khai-pages\andersen`, because the files have the same names. The same folder goes to `prepare-authorization.mjs` and to `-PagesDir`. `pages.json` never enters the author's room.
 
 The program doesn't read the images. That the right words stand on them, only the person can say. `node --test page-images/check-pages.test.mjs` runs its tests.

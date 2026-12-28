@@ -8,3 +8,4 @@
 | `plays/`, `playhouses/` | the draft authorizations, with every hash open |
 | `stamp-authorization.mjs` | fills in the commit and the hashes when all files are ready |
 | `prepare-authorization.mjs` | for the two Princess Plays: looks whether everything has arrived, then stamps and writes the text of the pull request |
+| `format-checks.mjs` | runs the two format checks and writes the one file that may go back to an author |

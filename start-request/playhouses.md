@@ -42,8 +42,8 @@ You read the texts, or a person you name. A yes to this page is a yes to writing
 | The briefs are accepted and cast under `playhouses/` | open | open |
 | The changes to the Playwright Skill (1119) have opened | open | open |
 | Language and Tongues are tested and opened | not needed | open. Your decision that a Play needn't wait for them speaks of Plays. A Persona still gets files from both |
-| `check` has passed on Windows | can run as soon as the authorization is cast | the same |
-| The authorization is stamped and cast | last | last |
+| The authorization is stamped, and `check -Draft` has passed with it on Windows | then | then |
+| The authorization is cast | last | last |
 
 ---
 
@@ -53,8 +53,8 @@ Everything lies in [`writing-sessions`](../writing-sessions). It is the same scr
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `8916655993d56485a9b77619c0051a94f5816c57eefdc0872eefedeac4b9bd71` |
-| `start-playhouse.ps1`, for all five texts | `6b6d60df1478f3c09b3f12a8d865f7d904f2a6d78d55a540280ef005c04ec635` |
+| `write-session.ps1`, does the work | `4974eaa7ca99c3027f84583ca40dfb001c1198177dbbaf0193bc938d03afd1e0` |
+| `start-playhouse.ps1`, for all five texts | `b204a4de01dbded3407b7b99f384e88e1c6ff2386483b9b2d3d719ac0cc238f0` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 | `write-grimm-place.txt` | `3fcd33712a20f9a44213c5d06f1958a3ded96d916f573451e5fa9957d351d7c4` |
 | `write-jacob-grimm.txt` | `2c33ad64baf3fe2106379d98883725650c3b71512f092658dce2d3e90ba76750` |
@@ -86,12 +86,13 @@ In a normal PowerShell 7 window, with the programs, the clone and the locked fol
 
 ```powershell
 $S = "$env:PUBLIC\khai-plays\start\start-playhouse.ps1"
-pwsh -ExecutionPolicy Bypass -File "$S" grimm-place check  -AuthCommit <commit>
-pwsh -ExecutionPolicy Bypass -File "$S" grimm-place setup  -AuthCommit <commit>
+pwsh -ExecutionPolicy Bypass -File "$S" grimm-place check  -Draft <stamped file>
+pwsh -ExecutionPolicy Bypass -File "$S" grimm-place setup  -AuthCommit <commit that cast the authorization>
 pwsh -ExecutionPolicy Bypass -File "$S" grimm-place write
-pwsh -ExecutionPolicy Bypass -File "$S" grimm-place return -Output <file with the output of the checks>
+node writing-sessions/format-checks.mjs playhouses/grimm <clean clone> <new file> playhouses/grimm/playhouse.md
+pwsh -ExecutionPolicy Bypass -File "$S" grimm-place return -Output <that new file>
 ```
 
-`check` and `setup` call no model. `write` starts the session and needs the Owner's yes. `return` hands the unchanged output of the checks to the same session, at most three times.
+`check` and `setup` call no model. `write` starts the session and needs the Owner's yes. `format-checks.mjs` checks the one file of this session and writes the only file that may go back. `return` hands it to the same session, at most three times. The script stops if the authorization belongs to another text, names a file that must never reach this author, or has become outdated.
 
 **Run one session at a time, and never tell an author that others exist.** Between two messages nobody touches the author's folder, or the script refuses the next one. The text for the Sourcebook lies in `sourcebook-text.md`. It isn't cast as it is: the operator puts the Sourcebook together from all the texts.

@@ -6,6 +6,7 @@ param(
   [Parameter(Mandatory = $true)][ValidateSet('check', 'setup', 'write', 'return')][string]$Step,
   [string]$Repo = 'C:\src\KHAI-PLAYS',
   [string]$AuthCommit = '',
+  [string]$Draft = '',
   [string]$ProgramsDir = '',
   [string]$Output = ''
 )

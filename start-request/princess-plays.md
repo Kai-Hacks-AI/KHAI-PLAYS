@@ -17,7 +17,7 @@
 | The author never gets | the other Play, a Sourcebook, a finding, any other file | the same |
 | Sessions | 1, and 1 in reserve | 1, and 1 in reserve |
 | Time | at most 180 minutes in all | the same |
-| Messages | the first one, and up to three times the unchanged output of the format checks | the same |
+| Messages | the first one, and up to three times the unchanged output of the two format checks | the same |
 
 Claude Opus 5.6 at medium effort writes, on your subscription. **Together 2 sessions, and 2 in reserve.**
 
@@ -35,14 +35,17 @@ It stands in the cast `acceptance.md` of each Play, with one change that waits f
 
 ## What is still missing
 
+*As of 28 December 2026. This table is no green light. Only `prepare-authorization.mjs` says what is open on the day.*
+
 | | Grimm Play | Andersen Play |
 |---|---|---|
 | The lens is tested and opened with its findings | the test waits for your yes on #473 | after Grimm's |
 | The brief and the commission change once more (1122, 1135, 1145), best with [version 4](../princess-play-briefs/v4) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
 | The changes to the Playwright Skill (1119) have opened and arrived by a Sync | open | open |
 | Three page images, checked against the print. [Which ones, and how](../page-images) | the Impresario fetches them | the same, with page 42 cut above the title |
-| `check` has passed on Windows | can run as soon as the brief is cast | the same |
-| The authorization is stamped and cast, with `prepare-authorization.mjs` | last | last |
+| The authorization is stamped with `prepare-authorization.mjs` | as soon as everything above is there | the same |
+| `check` has passed on Windows with this stamped draft | before it is cast | the same |
+| The authorization is cast | last | last |
 
 ## The whole way to the first writing session
 
@@ -66,8 +69,8 @@ The Grimm Play comes first. **You decide 12 times,** and most of these are short
 | b7 | Opening, after a3 | Impresario raises it | 10 | **points 1 and 2:** the lens has opened, with its findings |
 | 3 | Sync of the Grimm Play, after a3 and b7 | Impresario | 11 | **points 4 and 5:** the Play has the lens and the Skill as they opened |
 | 4 | Fetch three page images. Somebody who reads Fraktur looks at them | Impresario, a person | | the images are checked. Possible at any time |
-| 5 | `prepare-authorization.mjs`, then the Casting of the authorization | Impresario | 12 | **the stamp** |
-| 6 | `check`, `setup`, then one session of at most 180 minutes | Impresario | | |
+| 5 | `prepare-authorization.mjs`, then `check` with the stamped draft on Windows, then the Casting of the authorization | Impresario | 12 | **the stamp** |
+| 6 | `setup`, then one session of at most 180 minutes | Impresario | | |
 
 - **The two Openings never stand open together.** Whichever is ready first goes first, and the other gets a Sync.
 - **What takes longest** is b2 and b3. Nothing else waits for a model.
@@ -78,61 +81,114 @@ The Grimm Play comes first. **You decide 12 times,** and most of these are short
 
 # For the operator
 
+**Look here first: which Play is it?** The names of the two differ only in one word. Use the names of one column and never mix them.
+
+| | Grimm Play | Andersen Play |
+|---|---|---|
+| Tale | *Die Erbsenprobe*, pages **441 to 443** | *Prindsessen paa Ærten*, pages **42 to 44**, page 42 cut above the title |
+| Branch | `rehearsal/plays/grimm-play` | `rehearsal/plays/andersen-play` |
+| The authorization is cast as | `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md` | `plays/andersen-play/commissions/plays-andersen-play/authorizations/auth-001.md` |
+| Folder with the page images | `C:\khai-pages\grimm` | `C:\khai-pages\andersen` |
+| Folder for the stamped draft | `C:\khai-auth\grimm` | `C:\khai-auth\andersen` |
+| Script | `start-grimm-play.ps1` | `start-andersen-play.ps1` |
+| Room | `room-4` | `room-5` |
+
 Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `start` to `%PUBLIC%\khai-plays\start`.
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `8916655993d56485a9b77619c0051a94f5816c57eefdc0872eefedeac4b9bd71` |
-| `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `967b8a2393ba8f602de835846fb3ce6dfa4483da551f7be96dca2a0ccd361e16` |
-| `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `016986e8e74df6e4051cdda78f03729cf8b17afc61150b1caef7cdd568bed780` |
+| `write-session.ps1`, does the work | `4974eaa7ca99c3027f84583ca40dfb001c1198177dbbaf0193bc938d03afd1e0` |
+| `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `e60e791f13956fcdfa550eb003cec761ddb8719a7f95a384a0ba5aa68ddaeb16` |
+| `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `a722cd7265bf6e04edc33f8879ddefeddb00ab7b99902f9ff76f800dd5d810af` |
 | `write-grimm-play.txt`, the first message | `91cbf80b40d77e3dfcef75c0fade65fb3e86c0779411ef94f2d7d183b8910ba7` |
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 
-**The briefs in #555 and #556 as they are now, before version 4:** Grimm `1c6a1953370ec112a5cad69b067565880498a9350fa695a466ef7215b96b7c13`, Andersen `a06e6a5c469f2f92d31f1dfa1fbe2abfaa6246f3f35304d529bafba6790f32ea`.
+Compare the copied files with this table before the first step: `Get-FileHash "$env:PUBLIC\khai-plays\start\*"`. The hash of a brief stands only in its cast authorization, because the briefs still change.
 
 ## Before the authorization
 
-The three page images come first. [`page-images`](../page-images) says where they are, what a person looks at, and which check has to pass.
+The three page images come first. [`page-images`](../page-images) says where they are, what a person looks at, and which check has to pass. A hash proves that a file is the same. Only the person who looked can say that it is the right page.
 
-Then one command looks whether everything has arrived: the lens with the findings of its test, the changes to the Playwright Skill, the Sync, the brief and the page images. If something is open, it names it and writes nothing. If not, it writes the authorization with the commit and all 21 hashes, and the text for its pull request:
+Then one command looks whether everything has arrived: the lens with the findings of its test, the changes to the Playwright Skill, the Sync, the brief and the page images. If something is open, it names it and writes nothing. If not, it writes `auth-001.md` with the commit and every hash, and `pr.md`, the text for its pull request.
 
+Run it in a checkout of `claude/project-thread-rvkaru`, the branch with these pages, at the commit that the Impresario writes down. `C:\src\KHAI-PLAYS` is the clone that it reads.
+
+**Grimm Play**
+
+```powershell
+git -C C:\src\KHAI-PLAYS fetch origin
+node writing-sessions/prepare-authorization.mjs grimm-play C:\src\KHAI-PLAYS C:\khai-pages\grimm C:\khai-auth\grimm
+pwsh -ExecutionPolicy Bypass -File "$env:PUBLIC\khai-plays\start\start-grimm-play.ps1" check -Draft C:\khai-auth\grimm\auth-001.md -PagesDir C:\khai-pages\grimm
 ```
-git -C <clone> fetch origin
-node writing-sessions/prepare-authorization.mjs grimm-play <clone> <folder with the page images> <new folder>
+
+**Andersen Play**
+
+```powershell
+git -C C:\src\KHAI-PLAYS fetch origin
+node writing-sessions/prepare-authorization.mjs andersen-play C:\src\KHAI-PLAYS C:\khai-pages\andersen C:\khai-auth\andersen
+pwsh -ExecutionPolicy Bypass -File "$env:PUBLIC\khai-plays\start\start-andersen-play.ps1" check -Draft C:\khai-auth\andersen\auth-001.md -PagesDir C:\khai-pages\andersen
 ```
 
-Cast `auth-001.md` from the new folder as `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md`, with `pr.md` as the description. The page images stay on the machine, and only their hashes are published. If any file changes afterwards, the authorization no longer holds.
+`check` with a draft is a try-out on Windows and no authorization. When it has passed, cast `auth-001.md` at the path in the table above, with `pr.md` as the description. The page images stay on the machine, and only their hashes are published. **If any file on the list changes afterwards, the authorization no longer holds.** If the Owner takes in Language or Tongues, the list gets longer, and it is reviewed again.
 
 ## The steps
 
-In a normal PowerShell 7 window. Claude Code 2.1.358 lies in `%PUBLIC%\khai-plays\programs`, beside the rooms, installed as for the lens tests, or name another folder with `-ProgramsDir`. The clone is `C:\src\KHAI-PLAYS`, or name another one with `-Repo`. Lock `%PUBLIC%\khai-plays` before `setup`, as you did for room-2, but give the right also to `SYSTEM` and `Administrators`, or Windows itself can't work there.
+In a normal PowerShell 7 window. Claude Code 2.1.358 lies in `%PUBLIC%\khai-plays\programs`, beside the rooms, installed as for the lens tests, or name another folder with `-ProgramsDir`. Lock `%PUBLIC%\khai-plays` before `setup`, as you did for room-2, but give the right also to `SYSTEM` and `Administrators`, or Windows itself can't work there.
+
+`<casting>` is the full commit on the Rehearsal that brought in `auth-001.md`. It is not the commit inside that file, and not the head of a pull request.
+
+**Grimm Play**
 
 ```powershell
 $S = "$env:PUBLIC\khai-plays\start\start-grimm-play.ps1"
-pwsh -ExecutionPolicy Bypass -File "$S" check  -AuthCommit <commit> -PagesDir <folder>
-pwsh -ExecutionPolicy Bypass -File "$S" setup  -AuthCommit <commit> -PagesDir <folder>
+pwsh -ExecutionPolicy Bypass -File "$S" setup  -AuthCommit <casting> -PagesDir C:\khai-pages\grimm
 pwsh -ExecutionPolicy Bypass -File "$S" write
-pwsh -ExecutionPolicy Bypass -File "$S" return -Output <file with the output of the checks>
+# copy the new files to a clean clone, here C:\khai-clean\grimm, then:
+node writing-sessions/format-checks.mjs plays/grimm-play C:\khai-clean\grimm C:\khai-auth\grimm\checks-1.txt
+pwsh -ExecutionPolicy Bypass -File "$S" return -Output C:\khai-auth\grimm\checks-1.txt
 ```
+
+**Andersen Play**
+
+```powershell
+$S = "$env:PUBLIC\khai-plays\start\start-andersen-play.ps1"
+pwsh -ExecutionPolicy Bypass -File "$S" setup  -AuthCommit <casting> -PagesDir C:\khai-pages\andersen
+pwsh -ExecutionPolicy Bypass -File "$S" write
+# copy the new files to a clean clone, here C:\khai-clean\andersen, then:
+node writing-sessions/format-checks.mjs plays/andersen-play C:\khai-clean\andersen C:\khai-auth\andersen\checks-1.txt
+pwsh -ExecutionPolicy Bypass -File "$S" return -Output C:\khai-auth\andersen\checks-1.txt
+```
+
+`setup` prints the tale, its edition and its pages. **Read these lines before `write`.**
 
 | Step | What it does | Model |
 |---|---|---|
 | `check` | makes a room of its own, tries the real program with a stand-in, and removes the room | none |
-| `setup` | takes exactly the files that the cast authorization lists, compares every hash, and stops at any difference | none |
-| `write` | the first message. Asks for the login and keeps it nowhere | **the session starts, needs the Owner's yes** |
-| `return` | the unchanged output of the acceptance commands, at most three times, in the same session | the same session |
+| `setup` | takes exactly the files that the cast authorization lists and compares every hash. It stops if the authorization belongs to another session, if a file on it must never reach this author, or if anything on the list has changed on the Rehearsal since | none |
+| `write` | looks at the Rehearsal once more, then sends the first message. Asks for the login and keeps it nowhere | **the session starts, needs the Owner's yes** |
+| `format-checks.mjs` | runs the two format checks on the author's files. If all pass, it writes no file, and nothing goes back | none |
+| `return` | sends the file that `format-checks.mjs` wrote, at most three times | the same session |
 
-After each message the script checks model, version, tools, Skill and connectors, and writes a `turn-<n>-meta.json` with times and hashes. Copy the new files to a clean clone outside the room and run the commands of `acceptance.md` there. Nobody uses the text before Tech Table or Preview Panel has read these records. The operator isn't the one who judges the text.
+**Only that file ever goes back to the author, unchanged and without a word of your own.** The output of the language check, the index, the acceptance script and the comparison with the tale stays with you, and so does every judgement. If one of them shows something that the author would have to change, stop and ask the Owner.
+
+After each message the script checks model, version, tools, Skill and connectors, and writes a `turn-<n>-meta.json` with times and hashes. The commands of `acceptance.md` run in the clean clone after the last message. Nobody uses the text before Tech Table or Preview Panel has read these records. The operator isn't the one who judges the text.
 
 **Between two messages nobody touches the author's folder.** Before `write` and before `return` the script compares every file with what it saw last, and stops if a file was added, changed or removed, or if a link lies there. It also stops if the login stands in anything it keeps.
 
 ## If the reserve is needed
 
-Only for a technical failure, written down before anybody reads the text.
+**Only a technical failure of a session that has started uses the reserve.** These are none:
 
-1. Rename the whole room, for example `room-4` to `room-4-failed`. Nothing in it is changed or deleted, because it is the evidence.
-2. Write next to it what failed, with the time and the last line of the script.
+- The author misses a source or asks for a loan: stop, and the Owner is asked.
+- The model or the program can't be had, or `setup` stops: nothing has started, so the session waits.
+- The text is weak: it comes to the Owner as it is.
+- A file on the list has changed: a new authorization is needed, not a second try.
+
+If you aren't sure which it is, stop and ask. For a real failure, before anybody reads the text:
+
+1. Rename the whole room to a name that doesn't exist yet, for example `room-4` to `room-4-failed-1`. Nothing in it is changed or deleted, because it is the evidence.
+2. Write next to it: which Play and which attempt, the step that failed, the time, the last line of the script, and the commit of the Casting.
 3. Run `setup` again with the same commit. The hashes must be the same, and then `write` starts the second and last session.
 
-A third session is never allowed.
+A third session is never allowed. The other Play stays apart in all of this: its author learns nothing of the first one, not even that it failed.
