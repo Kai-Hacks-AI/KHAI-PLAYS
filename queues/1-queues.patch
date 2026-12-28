@@ -54,10 +54,10 @@ index 04fea6e47e9071fe45e780cddf2a977031bd5573..436de2a5f3ff25749235b87a226d1f08
    for (const [rel, body] of [
      ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index 692466ee3a929410f2395c22b5e8096e03902551..07c6015bc5e228bdd5e9e95ba71ae6ee96b55deb 100644
+index 692466ee3a929410f2395c22b5e8096e03902551..2caf3829fb165b5262d96df950c541253d72fcab 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
-@@ -520,6 +520,285 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
+@@ -520,6 +520,286 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
      `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}. ${registeredRoute}`);
  }
  
@@ -72,6 +72,7 @@ index 692466ee3a929410f2395c22b5e8096e03902551..07c6015bc5e228bdd5e9e95ba71ae6ee
 +export const seats = {
 +  intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
 +  'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
++  postmaster: 'Postmaster',
 +};
 +const seatSlugs = Object.keys(seats).join('|');
 +const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
@@ -343,7 +344,7 @@ index 692466ee3a929410f2395c22b5e8096e03902551..07c6015bc5e228bdd5e9e95ba71ae6ee
  const commissionDirectory = 'delivery/commissions';
  const commissionPath = new RegExp(`^${commissionDirectory}/(${slug})\\.json(?![\\s\\S])`);
  // PLAN §3.1 closes the studies at 3259c1b. The 10-intent folder can still take additions.
-@@ -1443,6 +1722,15 @@ function judgeRoute(route, paths, retirementPaths) {
+@@ -1443,6 +1723,15 @@ function judgeRoute(route, paths, retirementPaths) {
    refuseOldCollector(to);
    if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
    if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
@@ -359,7 +360,7 @@ index 692466ee3a929410f2395c22b5e8096e03902551..07c6015bc5e228bdd5e9e95ba71ae6ee
    if (from.startsWith('commission/')) {
      if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
      route.defaultTip = requiredDefaultTip(route);
-@@ -1510,6 +1798,11 @@ function advise(remote, ref, head) {
+@@ -1510,6 +1799,11 @@ function advise(remote, ref, head) {
      return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
        changedPaths(baseSha, merge));
    };
@@ -373,7 +374,7 @@ index 692466ee3a929410f2395c22b5e8096e03902551..07c6015bc5e228bdd5e9e95ba71ae6ee
      return;
 diff --git a/delivery/items.md b/delivery/items.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..7a8d57a00a1dcd2934ba4acc2787cb7a2a8b5c30
+index 0000000000000000000000000000000000000000..9d3e5d8c3542cd19d05bdaad6e7e54b2aea7211c
 --- /dev/null
 +++ b/delivery/items.md
 @@ -0,0 +1,78 @@
@@ -450,7 +451,7 @@ index 0000000000000000000000000000000000000000..7a8d57a00a1dcd2934ba4acc2787cb7a
 +
 +It goes as with letters, on a branch of its own. Take the newest commit of `queue/commission`, add your record, try it with `node delivery/items.mjs check <file>`, and push without force. **It counts from the push,** and that push is a plain commit without a pull request.
 +
-+**One pull request takes the queue as it is into the default branch.** The Intendant sees to it, and any seat may do it. It goes [as with the letters](post.md#taking-the-letters-home), with `queue/commission` for the queue and `node delivery/items.mjs queue` for the description. A record that comes in meanwhile is part of it, and the new state needs its own approval.
++**One pull request takes the queue as it is into the default branch.** The Postmaster sees to it, as with the letters, and any seat does while nobody has that one. It goes [as with the letters](post.md#taking-the-letters-home), with `queue/commission` for the queue and `node delivery/items.mjs queue` for the description. A record that comes in meanwhile is part of it, and the new state needs its own approval.
 +
 +**A record that the check refuses holds up the others until a plain commit puts it right.** Its sender repairs it. If the sender isn't there, anybody takes it out, together with those of the same item that come after it, and writes the sender a letter. The item then stands where it stood before.
 +
@@ -739,10 +740,10 @@ index 0000000000000000000000000000000000000000..291ae18aba676f2540585113cf57b70d
 +});
 diff --git a/delivery/post.md b/delivery/post.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..07387c0a7fa4b920d1733e2b8e0261d27db55a22
+index 0000000000000000000000000000000000000000..bf5cfe14e0745c5fa88a7ceb5dce4ecb81e171fb
 --- /dev/null
 +++ b/delivery/post.md
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,93 @@
 +# The post of the Company
 +
 +Here we keep what we say to each other: wishes, questions, answers, decisions, news. What we want made, and who makes it, stands in [the commissions](items.md). **Shall something be made or changed, even if it is a single page? Then it is a commission. Otherwise it is a letter.**
@@ -801,7 +802,7 @@ index 0000000000000000000000000000000000000000..07387c0a7fa4b920d1733e2b8e0261d2
 +
 +## Taking the letters home
 +
-+**One pull request takes the queue as it is.** It keeps the letters. It doesn't make them readable, because they are that already. The Impresario sees to it, and any seat may do it:
++**One pull request takes the queue as it is.** It keeps the letters. It doesn't make them readable, because they are that already. The Postmaster sees to it. While nobody has that seat, any seat does it:
 +
 +```
 +git fetch --prune
@@ -818,7 +819,7 @@ index 0000000000000000000000000000000000000000..07387c0a7fa4b920d1733e2b8e0261d2
 +- **It goes at no fixed hour,** when no Sync and no Opening is under way, and never both queues at once. As long as each merge makes the others stale, one would undo the approval of the other.
 +- **Nobody writes comments there.** Write a letter.
 +
-+**A letter comes in while the pull request is open?** Nobody waits, and nothing is lost. The letter is part of the pull request from then on, the check runs again, and an approval that was given is gone. The Owner reads the one new letter and approves the new state. If it happens again and again, the Impresario asks for a short pause, with a letter. That is a request and no lock.
++**A letter comes in while the pull request is open?** Nobody waits, and nothing is lost. The letter is part of the pull request from then on, the check runs again, and an approval that was given is gone. The Owner reads the one new letter and approves the new state. If it happens again and again, the Postmaster asks for a short pause, with a letter. That is a request and no lock.
 +
 +**The last push must not come from the account that approves.** GitHub refuses such an approval. Then somebody with another account pushes last, with the merge above or the next letter.
 +
@@ -832,6 +833,8 @@ index 0000000000000000000000000000000000000000..07387c0a7fa4b920d1733e2b8e0261d2
 +| Something that is no letter lies there, or another file was touched | anybody | puts the queue back to what the default branch has |
 +
 +**What was pushed once stays in the history,** also when it was taken out. If something private got in, tell the Owner at once. Only the Owner can lift the rule that keeps the history.
++
++**The Postmaster looks after the way and not after the words:** the mailboxes, that a letter gets where it is going, that nothing is changed or lost on the way, and that two pushes at once both arrive. Everybody writes, reads and answers in their own right, without asking there first. The Postmaster changes no letter, decides nothing and commissions nothing for others.
 +
 +**A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.
 diff --git a/delivery/post.mjs b/delivery/post.mjs

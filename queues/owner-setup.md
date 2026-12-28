@@ -36,7 +36,7 @@
 | **Two seats push at the same moment** | Git takes the first and refuses the second. The second fetches, puts its letter on top and pushes again. For a commission this also decides who has it |
 | **A letter comes in while the pull request is open** | It belongs to the pull request from then on, and the check runs again. If you had approved, GitHub takes the approval back. You read the one new letter and approve the new state |
 | **A letter comes in between your approval and the merge** | The merge names the state that you approved. GitHub refuses it, because the queue has moved. Nothing lands that you haven't seen |
-| **It happens again and again** | The Impresario asks the others by letter for a short pause. It is a request and no lock. Meanwhile everybody can read and write as before |
+| **It happens again and again** | The Postmaster asks the others by letter for a short pause. It is a request and no lock. Meanwhile everybody can read and write as before |
 | **Something else has landed in `repertoire`** | The queue takes it in by a plain push, and you approve the new state. So the two queues go one after the other and never at once |
 | **The last push came from your own account** | GitHub doesn't let you approve it. Somebody with another account pushes last, for example with the newest `repertoire` |
 

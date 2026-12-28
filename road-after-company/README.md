@@ -32,7 +32,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 | **14** | `rigging/merge-queue-checks` | `repertoire` | Rigging, route B | 9 files, +480 −61 | [its own page](../merge-queue/how-it-gets-in.md) |
 | | **the switch** | | the Owner's setting | | the same page |
 | **15** | `rigging/merge-queue-rules` | `repertoire` | Rigging, first through the queue | 4 files, +53 −6 | below |
-| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1297 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
+| **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1300 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
 | **17** | `workshop/playhouses/grimm/commission` | `rehearsal/playhouses/grimm` | Casting | 6 files, +568 | [below](#17-and-18-the-houses) |
 | **18** | `workshop/playhouses/andersen/commission` | `rehearsal/playhouses/andersen` | Casting | 5 files, +506 | below |
 | **19** | `rigging/check-playhouse` | `repertoire` | Rigging, at any point before the first house closes | 2 files, +416 | [its own page](../check-playhouse/README.md) |
@@ -54,7 +54,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and for commissions (#581)"
 ```
 
-15 files, +1297 −10.
+15 files, +1300 −10.
 
 **All other patches go in unchanged afterwards.** Because the queues are in the same files already, these are the values on this way. They take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) (number 8) and [the merge queue](../merge-queue/how-it-gets-in.md) (number 14). Every file that isn't named here keeps its value. **`AGENTS.md`** isn't touched by any of them. It stays as the Owner amended it in #607 (`5298e30d0eae07f90d236536fa134f6ecdbd1f0b`), and not as number 2 says further down.
 
@@ -63,11 +63,11 @@ Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and
 | **the queues,** on `21c5208` | `delivery/README.md` | `701f9211139db86cb96f0c197ec1675196f7f8fb` |
 | **the queues,** on `21c5208` | `delivery/check-templates.mjs` | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
 | **the queues,** on `21c5208` | `delivery/check-templates.test.mjs` | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
-| **the queues,** on `21c5208` | `delivery/check.mjs` | `07c6015bc5e228bdd5e9e95ba71ae6ee96b55deb` |
-| **the queues,** on `21c5208` | `delivery/items.md` | `7a8d57a00a1dcd2934ba4acc2787cb7a2a8b5c30` |
+| **the queues,** on `21c5208` | `delivery/check.mjs` | `2caf3829fb165b5262d96df950c541253d72fcab` |
+| **the queues,** on `21c5208` | `delivery/items.md` | `9d3e5d8c3542cd19d05bdaad6e7e54b2aea7211c` |
 | **the queues,** on `21c5208` | `delivery/items.mjs` | `5abbf7791799a92e82bf55f6559977760948bc40` |
 | **the queues,** on `21c5208` | `delivery/items.test.mjs` | `291ae18aba676f2540585113cf57b70d3272350f` |
-| **the queues,** on `21c5208` | `delivery/post.md` | `07387c0a7fa4b920d1733e2b8e0261d27db55a22` |
+| **the queues,** on `21c5208` | `delivery/post.md` | `bf5cfe14e0745c5fa88a7ceb5dce4ecb81e171fb` |
 | **the queues,** on `21c5208` | `delivery/post.mjs` | `5d6522a64daea6fe4046ebf5b98da9b70aeb43c8` |
 | **the queues,** on `21c5208` | `delivery/post.test.mjs` | `b375d3ac8ae03cbbb63719c849df65d10db86cce` |
 | **the queues,** on `21c5208` | `delivery/queue-fixture.mjs` | `69c873dff8fd9f310d6fb98e492289cb2b6acf06` |
@@ -76,11 +76,11 @@ Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and
 | **the queues,** on `21c5208` | `delivery/rulesets/queue-names.json` | `b803046c2e6579b1a204c602febc4684998a8949` |
 | **the queues,** on `21c5208` | `delivery/rulesets/queues.json` | `164666aec8932b2dd8671a80a61b9d66bdf54f31` |
 | after 8 | `delivery/README.md` | `070287db0530dd8ade32d37286e3123a3a5e6da5` |
-| after 8 | `delivery/check.mjs` | `b7378688e2761a297cc777b903864c27c3cdc4b6` |
+| after 8 | `delivery/check.mjs` | `534a6324d633242ec9b20bfdae8a1584a5c806ad` |
 | after 8 | `delivery/commissions.test.mjs` | `329b6b667b7b3da74b786e134336ca4498b24047` |
 | after 14 | `delivery/R0-boundary.md` | `7b2a6b669d534ff06cc22add88ac181843e79fc3` |
 | after 14 | `delivery/README.md` | `3e631798a65c6082fd2572ca5dab8eafb905b29d` |
-| after 14 | `delivery/check.mjs` | `a06136fe2b9452a289ada869bafdd43cfa3ab1fb` |
+| after 14 | `delivery/check.mjs` | `f8a3142d1fa00280ed2f171161995c995d3adb9a` |
 | after 14 | `delivery/merge-queue.test.mjs` | `ec5c38276f009a93606307274409c8528f662844` |
 | after 14 | `delivery/verify-verdict.mjs` | `b2722230b59842902ed38ed1fe68101ff149f847` |
 | after 14 | `delivery/verify-verdict.test.mjs` | `63d5a704e5090f34eb2fe1cd747ac2b3554302f3` |

@@ -1,9 +1,9 @@
 diff --git a/delivery/check-playhouse.mjs b/delivery/check-playhouse.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..a209ef8fb6cf16a3bf26520b2741ddeac49da7c3
+index 0000000000000000000000000000000000000000..95ed6310941db926b92661ef15d784d9831b8f35
 --- /dev/null
 +++ b/delivery/check-playhouse.mjs
-@@ -0,0 +1,192 @@
+@@ -0,0 +1,209 @@
 +#!/usr/bin/env node
 +// Checks a finished Playhouse as a whole, before its Closing: one command instead of one for each text.
 +//   node delivery/check-playhouse.mjs playhouses/<name> [--repo <clone>] [--tools-dir <dir>]
@@ -140,9 +140,19 @@ index 0000000000000000000000000000000000000000..a209ef8fb6cf16a3bf26520b2741ddea
 +  // It calls some findings diagnostics and others gaps. A finished house has neither.
 +  return { documents: index.documents, findings: [...index.diagnostics, ...index.gaps] };
 +};
-+// What the house itself borrows is read along, so that each loan can be followed. The other house isn't judged here.
-+const lenders = [...new Set([...known].flatMap(path => (/^---\n(.*?)\n---(?:\n|$)/s.exec(read(path))?.[1] ?? '').match(/(?<![\w.\/-])(?:patterns|plays|playhouses)\/[a-z0-9-]+(?=\/)/g) ?? []))]
-+  .filter(folder => folder !== unit && existsSync(join(repo, folder)));
++// What the house borrows is read along, and what those texts need in turn, so that each loan can be followed.
++const needs = path => (/^---\n(.*?)\n---(?:\n|$)/s.exec(read(path))?.[1] ?? '').match(/(?<![\w.\/-])(?:patterns|plays|playhouses)\/[\w.\/-]+\.md(?![\w-])/g) ?? [];
++const folderOf = path => path.split('/').slice(0, 2).join('/');
++const borrowed = new Set();
++const follow = path => {
++  for (const target of needs(path)) {
++    if (folderOf(target) === unit || borrowed.has(target) || !existsSync(join(repo, target))) continue;
++    borrowed.add(target);
++    follow(target);
++  }
++};
++known.forEach(follow);
++const lenders = [...new Set([...borrowed].map(folderOf))];
 +const plays = objects.map((path, number) => ({ path, play: `plays/loan-trial-${number + 1}` }));
 +const borrower = (path, play) => `---
 +title: Loan trial
@@ -184,8 +194,15 @@ index 0000000000000000000000000000000000000000..a209ef8fb6cf16a3bf26520b2741ddea
 +} finally {
 +  rmSync(scratch, { recursive: true, force: true });
 +}
++// Every finding belongs to exactly one of three: a trial Play, whose findings count under "loans"; another unit's text that
++// this house doesn't borrow, which is named and doesn't fail this house; and everything else, which fails it here.
++const within = folders => ({ location }) => folders.some(folder => location.startsWith(`${folder}/`));
++const ofTrials = within(plays.map(({ play }) => play));
++const elsewhere = finding => within(lenders)(finding) && !borrowed.has(finding.location);
++const said = ({ location, code, message }) => `${location}: ${code}: ${message}`;
++for (const finding of quiet.findings.filter(elsewhere)) console.log(`NOTE in a house or Play that lends, and not in what is borrowed: ${said(finding)}`);
 +report('index', [
-+  ...quiet.findings.filter(({ location }) => ![...lenders, ...plays.map(({ play }) => play)].some(folder => location.startsWith(`${folder}/`))).map(({ location, code, message }) => `${location}: ${code}: ${message}`),
++  ...quiet.findings.filter(finding => !ofTrials(finding) && !elsewhere(finding)).map(said),
 +  ...known.filter(path => !quiet.documents.includes(path)).map(path => `${path} isn't in the index`),
 +], `${known.length} documents, no finding`);
 +const concerns = play => ({ location }) => location.startsWith(`${play}/`);
@@ -198,10 +215,10 @@ index 0000000000000000000000000000000000000000..a209ef8fb6cf16a3bf26520b2741ddea
 +process.exitCode = failed ? 1 : 0;
 diff --git a/delivery/check-playhouse.test.mjs b/delivery/check-playhouse.test.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..c38d9326bef83c36b357acdda429d99a08e0e2d1
+index 0000000000000000000000000000000000000000..53a19806b1131787132340702495788e55048570
 --- /dev/null
 +++ b/delivery/check-playhouse.test.mjs
-@@ -0,0 +1,224 @@
+@@ -0,0 +1,258 @@
 +// Tests for delivery/check-playhouse.mjs. They need the tools of the Skills, as the tests of check-templates.mjs do.
 +import assert from 'node:assert/strict';
 +import { execFileSync, spawnSync } from 'node:child_process';
@@ -418,6 +435,40 @@ index 0000000000000000000000000000000000000000..c38d9326bef83c36b357acdda429d99a
 +  const { status, stdout } = check(t, { [voice]: complete[voice].replace('---\n\n##', `uses:\n  required:\n    - ${unit}/company/absent.md\n---\n\n##`) });
 +  assert.equal(status, 1, stdout);
 +  assert.match(stdout, /^FAIL index\n {2}.*first-voice\.md: missing-target/m);
++});
++
++// Only the index finds these. If the house's own findings were left out, the house would pass.
++const faults = {
++  'unused-lender': { [voice]: complete[voice].replace('---\n\n##', `lenders:\n  other-playhouse: "${'0'.repeat(40)}"\n---\n\n##`) },
++  'invalid-declaration': { [`${unit}/sourcebook.md`]: complete[`${unit}/sourcebook.md`].replace('lore: 1', 'lore: 9') },
++};
++for (const [code, changes] of Object.entries(faults)) {
++  test(`a fault of the house that only the index sees fails the check: ${code}`, { skip }, t => {
++    const { status, stdout } = check(t, changes);
++    assert.equal(status, 1, stdout);
++    assert.match(stdout, new RegExp(`^FAIL index\\n(?: {2}.*\\n)*? {2}${unit}/.*: ${code}: `, 'm'));
++    assert.deepEqual([...stdout.matchAll(/^FAIL (?!index|loans|playhouses)(\w+)/gm)].map(([, name]) => name), []);
++    assert.match(stdout, /^FAIL: playhouses\/demo at /m);
++  });
++}
++
++test('a lender with a fault: what the house borrows fails, the rest is named', { skip }, t => {
++  const away = 'playhouses/other/playhouse.md';
++  const lent = 'playhouses/other/company/voice.md';
++  const foreign = (more = '') => text('position', 'Voice', more).replace(`owner: ${house}`, `owner: ${away}`);
++  const home = path => text('place', 'Another theatre').replace(`owner: ${house}`, `owner: ${path}`);
++  const broken = 'uses:\n  required:\n    - playhouses/other/company/absent.md\n';
++  const using = revision => ({ [voice]: text('position', 'First voice', `uses:\n  optional:\n    - ${lent}\nlenders:\n  other-playhouse: "${revision}"\n`) });
++  const beside = check(t, { [away]: home(away), [lent]: foreign(), 'playhouses/other/company/quiet.md': foreign(broken) }, { then: using });
++  passes(beside);
++  assert.match(beside.stdout, /^NOTE in a house or Play that lends, .*: playhouses\/other\/company\/quiet\.md: missing-target/m);
++  const inside = check(t, { [away]: home(away), [lent]: foreign(broken) }, { then: using });
++  assert.equal(inside.status, 1, inside.stdout);
++  assert.match(inside.stdout, /^FAIL index\n(?: {2}.*\n)*? {2}playhouses\/other\/company\/voice\.md: missing-target/m);
++  // A fault of the house isn't hidden by a lender that has none.
++  const own = check(t, { [away]: home(away), [lent]: foreign(), ...faults['invalid-declaration'] }, { then: using });
++  assert.equal(own.status, 1, own.stdout);
++  assert.match(own.stdout, /^FAIL index\n(?: {2}.*\n)*? {2}playhouses\/demo\/sourcebook\.md: invalid-declaration/m);
 +});
 +
 +test('it stops on changes that are not committed, and on anything but a Playhouse', { skip }, t => {

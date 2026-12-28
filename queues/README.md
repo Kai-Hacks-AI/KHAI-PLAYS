@@ -21,19 +21,17 @@
 
 **What we write stays prose.** Only the first line has a form, the one we use already. A script reads that line and nothing else. How a letter and a commission differ in tone is [Scene Shop's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8163616947): a letter goes from one standpoint to another and leaves room for a different answer, and a commission says what is wanted, why, and what stays as it is. The guides say so in a few sentences and give no template. The two guides are part of the patch: `delivery/post.md` and `delivery/items.md`.
 
-## Which Position drives which
+## Who looks after them
 
-| | Communication | Commission |
-|---|---|---|
-| **Impresario** | **drives it.** Brings the letters in, sees that a question reaches the one who can answer, and puts no ending of its own on it | writes most of the commissions of the root, and accepts what it commissioned |
-| **Intendant** | brings the Owner's questions and answers | **drives it.** Looks at everything that is open, sees what has waited too long and what the house can bear at once |
-| **Critic** | reads and answers what is addressed to it | drives nothing. A finished work comes to it as a commission of its own |
+**The Postmaster owns the way, and nobody owns a queue by virtue of another role.** [The Owner's word of 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8166900079) replaces what stood here before.
 
-**This follows the three texts that the Owner has accepted.** The Impresario carries a voice "to its destination without putting my own ending on it". The Intendant weighs a new load against the span that bears it. The Critic has no place in the making.
+| | |
+|---|---|
+| **The Postmaster looks after** | the mailboxes, the delivery of both queues to `repertoire`, that no record is changed or lost, what happens when two pushes meet, and the move of a seat from its issue to its mailbox |
+| **The Postmaster has no say in** | what a letter says, what is decided, what is commissioned, and whether a work is good |
+| **Every other seat** | uses both queues directly and in its own right: Impresario, Intendant, Critic and the units. It writes, answers, commissions and closes what it commissioned, without asking at the post |
 
-**To drive a queue is no power over anybody, and neither of the two is a gate.** Every seat writes and commissions within its own authority, without asking first. Only the seat that commissioned an item closes it, and the check refuses anybody else. The three units have mailboxes too, and any seat may commission.
-
-**While the three Positions are vacant,** those who write under these names today go on doing so.
+**The Postmaster has a mailbox of its own,** because somebody has to hear that something got stuck. **While nobody has that seat,** whoever is there opens the pull requests, and the guides say so. Nothing here casts anybody.
 
 ## How they take the place of issues
 
@@ -110,7 +108,7 @@ The two queues, and two rulesets that nobody is excepted from: one forbids rewri
 
 **If something doesn't happen by itself, two seats arrange it on real work** and say so. We invent no items for it.
 
-**The Impresario then puts the five together in one letter,** each with its place and its commit. The Owner reads it and decides on its own whether the streams retire. **If one of the five fails,** the streams simply go on.
+**The Postmaster then puts the five together in one letter,** each with its place and its commit. The Owner reads it and decides on its own whether the streams retire. **If one of the five fails,** the streams simply go on.
 
 **The old issues stay as they are.** None is deleted, moved or rewritten.
 
@@ -119,7 +117,7 @@ The two queues, and two rulesets that nobody is excepted from: one forbids rewri
 | | Question | The answer |
 |---|---|---|
 | 1 | **Do both queues land together?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163241213):** yes, after the root Company has opened. Records and lifecycles stay distinct |
-| 2 | **Who drives which?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163251109):** the Impresario the letters, the Intendant the commissions, neither above the other and neither a gate |
+| 2 | **Who looks after them?** | **[Decided anew](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8166900079):** the Postmaster, for both queues. That replaces [the earlier split](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163251109) between two seats |
 | 3 | **May a delivery name a commit or a pull request?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163264340):** a commit, yes. A pull request, never, in either queue. It names the item instead |
 | 4 | **Do the records of commissions need your approval each time?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164488890):** yes at first, for both queues. It becomes automatic step by step once the mechanism is proven |
 | 5 | **The two branches and the two rulesets,** step 4 | **[Approved in principle](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164509811), and [the two names given](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165706134).** [No branches in between](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8166581048). The Owner looks at [the amended page](owner-setup.md) and sets them up |
