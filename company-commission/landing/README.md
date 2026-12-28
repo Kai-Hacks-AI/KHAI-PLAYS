@@ -41,6 +41,37 @@
 
 The values hold whatever else lands. If something lands between 1 and 4, the Rehearsal needs a Sync before 4.
 
+## One line that the Owner is deciding (1632)
+
+**Today's overview says that the Impresario "carries messages between them".** Scene Shop found that this can be read as if everything had to pass through the Impresario. Since then the Owner has decided that neither of the two who look after a queue [is a gate](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163251109). [`README.company-open-way.md`](README.company-open-way.md) has Scene Shop's sentence instead, and nothing else is different:
+
+> **The Impresario keeps the way between them open.** Each may speak in their own right; a judgement of the Critic arrives as it was written.
+
+| | Before #603 is approved | After #603 has landed in the Rehearsal, and before the Closing | After the Opening |
+|---|---|---|---|
+| How | one more commit on #603 | one more Casting, `workshop/company/standing/overview` | a new commission with four pull requests |
+| What it costs the Owner | nothing extra, because the review is still to come | one more review | four |
+
+**It can't travel with the queues.** They are a Rigging change, and `company/` may only change through a Casting. So the line is cheap now and dear after the Opening.
+
+**The amendment to #603,** with `$Src` and `$Ours` as below and `$Fix` as a new folder:
+
+```powershell
+git -C $Src fetch origin
+git -C $Src -c core.autocrlf=false worktree add --detach $Fix origin/workshop/company/standing/initial
+git -C $Fix rev-parse HEAD
+Copy-Item "$Ours/company-commission/landing/README.company-open-way.md" "$Fix/company/README.md"
+git -C $Fix -c core.autocrlf=false add company/README.md
+git -C $Fix commit -m "CAST: the way between the Positions is open to each of them (#581)"
+git -C $Fix diff --stat HEAD~1 HEAD
+git -C $Fix rev-parse HEAD:company/README.md
+git -C $Fix push origin HEAD:refs/heads/workshop/company/standing/initial
+```
+
+**What it has to say:** first `ebb82bfdf9c069f78d24b1eae39370219f4f6120`, then one file with one line added and one removed, then the blob `91386d6c479c53dc98c1e9e493b73980308f8584`. The other three blobs stay. In the letter of #603 the blob of the overview changes, with one sentence more:
+
+> **One line of the overview is new since you approved it:** the Impresario keeps the way between the Positions open, and each may speak in their own right. It follows your decision that neither queue has a gate.
+
 ## The invitation
 
 **The overview gets one line in English at its end,** as soon as Discussions are switched on and there is a conversation for the Company:
