@@ -1,0 +1,31 @@
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+index c526b75..2567c7f 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+@@ -37,7 +37,7 @@ sourcebook_front_matter:
+   sources:
+     - section: das-märchen-die-erbsenprobe
+       language: de
+-      edition: "Kinder und Hausmärchen, Zweiter Band. Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, Nr. 182, Titelblatt und S. 433–435 (Digitalisate des Göttinger Drucks). Vergleich: Wikisource Revision 3491274, Abschrift, nicht maßgebliche Ausgabe."
++      edition: "Kinder und Hausmärchen, Zweiter Band. Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, Nr. 182, Titelblatt und S. 441–443 (Digitalisate des Göttinger Drucks). Vergleich: Wikisource Revision 3491274, Abschrift, nicht maßgebliche Ausgabe."
+     - section: der-börsenverein-der-buchhändler-in-leipzig
+       language: de
+       edition: "Börsenverein des Deutschen Buchhandels, Geschichte, undated online institutionelle Geschichte"
+@@ -73,7 +73,7 @@ may_use:
+ tale:
+   work: Die Erbsenprobe
+   language: de
+-  edition: "Kinder und Hausmärchen, Zweiter Band, Grosse Ausgabe, fifth edition, Göttingen, Dieterichische Buchhandlung, 1843, no. 182, pp. 433–435"
++  edition: "Kinder und Hausmärchen, Zweiter Band, Grosse Ausgabe, fifth edition, Göttingen, Dieterichische Buchhandlung, 1843, no. 182, pp. 441–443"
+   comparison: "Wikisource transcription, revision 3491274"
+ ---
+ 
+@@ -150,7 +150,7 @@ Hand in the files of the Play. Name, plan or count no Publication. You may get t
+ 
+ ### Das Märchen „Die Erbsenprobe“
+ 
+-Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe von 1843, auf den Seiten 433 bis 435. Das Titelblatt und diese drei Seiten sind an Digitalisaten des Göttinger Drucks geprüft. Zum Vergleich diente die Abschrift bei Wikisource.
++Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe von 1843, auf den Seiten 441 bis 443. Das Titelblatt und diese drei Seiten sind an Digitalisaten des Göttinger Drucks geprüft. Zum Vergleich diente die Abschrift bei Wikisource.
+ 
+ Maßgeblich ist der Druck, nicht die automatische Texterkennung und nicht eine spätere Ausgabe. Wer daraus zitiert, hebt die Zeilenumbrüche des Drucks auf und gibt die Frakturbuchstaben in heutiger Schrift wieder. Wortlaut, historische Schreibung, Satzzeichen und Hervorhebungen bleiben erhalten. Jede Abweichung wird vermerkt. Der Druck belegt, woher der Stoff kommt. Er schreibt keine Handlung vor.
+ 

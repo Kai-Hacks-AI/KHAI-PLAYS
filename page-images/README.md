@@ -1,0 +1,57 @@
+# The page images for the two Princess Plays
+
+*For the operator. An author sees only the three images of the own Play, and never this page.*
+
+Each author gets three images, `page-1.jpg` to `page-3.jpg`. They stay on the operator's machine, and only their hashes go into the authorization.
+
+## The Grimm brief names the wrong pages
+
+**The brief says pages 433 to 435. In the print of 1843, *Die Erbsenprobe* stands on pages 441 to 443.** On 433 begins *Die Nixe im Teich*, no. 181. An operator who follows the brief would hand over another tale.
+
+We found it in the copy of the Bavarian State Library, `bsb10109707`, by its searchable text:
+
+| Where | What stands there |
+|---|---|
+| contents, scan 15 | 181 *Die Nixe im Teich* with 433, 182 *Die Erbsenprobe* with 441 |
+| scan 449 | the printed number 433, and the title of no. 181 |
+| scan 457 | the printed number 441, the number 182, and the title *Die Erbsenprobe* |
+| scan 459 | the end of the tale, "noch heute die Hochzeit feiern" |
+| scan 460 | the beginning of no. 183 |
+
+We couldn't open the images themselves from here, so a person confirms this with the first look at scan 457.
+
+`grimm-play-pages.patch` corrects the three places in the author's brief, on `fda1dbc`, the head of #555. `meeting-pages.patch` corrects the one place in the operator's brief of *The Meeting*, on top of `playhouse-rename/7-meeting.patch`. The Sourcebooks of both cast lenses name the same wrong pages (`patterns/grimm/sourcebook.md` line 76, `patterns/andersen/sourcebook.md` line 44). No test run gets a Sourcebook, so that waits for the next Casting of each lens.
+
+## Which images
+
+| | Grimm Play | Andersen Play |
+|---|---|---|
+| Tale | *Die Erbsenprobe*, no. 182 | *Prindsessen paa Ærten* |
+| Print | *Kinder und Hausmärchen*, second volume, fifth edition, Göttingen 1843 | *Eventyr, fortalte for Børn*, first booklet, Copenhagen 1835 |
+| Copy | [Bavarian State Library](https://www.digitale-sammlungen.de/en/view/bsb10109707?page=457), `bsb10109707` | [Royal Danish Library](https://www.kb.dk/e-mat/dod/130014824392.pdf), `130014824392` |
+| `page-1.jpg` | page 441, scan 457 | page 42, page 59 of the PDF |
+| `page-2.jpg` | page 442, scan 458 | page 43, page 60 of the PDF |
+| `page-3.jpg` | page 443, scan 459 | page 44, page 61 of the PDF |
+| What else is on them | nothing, as far as the searchable text shows | **above the title on page 42 stand the last two lines of *Lille Claus og store Claus*** |
+
+Both are scans by the library that owns the book. The Bavarian library allows non-commercial use. The images are used in one session and never published.
+
+**Cut the two lines above the Danish title off.** That tale is on the list from which nothing may be borrowed, and the author shouldn't see its end. The printed page number may go with them, because it is written down in `pages.json`.
+
+## How to get them
+
+```powershell
+# Grimm, in a new empty folder. The same for scan 00458 as page-2.jpg and 00459 as page-3.jpg
+curl.exe -o page-1.jpg "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10109707_00457/full/full/0/default.jpg"
+# Andersen, with Poppler. Rename the three files to page-1.jpg, page-2.jpg and page-3.jpg
+pdftoppm -jpeg -r 200 -f 59 -l 61 130014824392.pdf page
+```
+
+## How they are checked
+
+1. `node page-images/check-pages.mjs grimm-play <folder> --new` writes an empty `pages.json`.
+2. **A person who reads Fraktur looks at each image** and fills it in: copy, scan, printed page number, title, the first and last five words of the tale on that page, whether every line can be read, and whether a line of another tale is left. The words come from the image and not from the searchable text.
+3. `node page-images/check-pages.mjs grimm-play <folder>` compares this with the table above. It refuses a double page, an image too small or too large, hidden data in the file, two equal files, and any file too many. It ends with `PASS` and prints the three hashes.
+4. The same folder goes to `stamp-authorization.mjs` and to `-PagesDir`. `pages.json` never enters the author's room.
+
+The program doesn't read the images. That the right words stand on them, only the person can say. `node --test page-images/check-pages.test.mjs` runs its tests.

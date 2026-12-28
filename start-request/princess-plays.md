@@ -38,7 +38,7 @@ It stands in the cast `acceptance.md` of each Play, with one change that waits f
 | The lens is tested and opened with its findings | the test waits for your yes on #473 | after Grimm's |
 | The brief and the commission change once more (1122, 1135, 1145) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
 | The changes to the Playwright Skill (1119) have opened and arrived by a Sync | open | open |
-| Three page images, checked against the print | the Impresario fetches them | the same |
+| Three page images, checked against the print. [Which ones, and how](../page-images) | the Impresario fetches them, **after the page numbers in the brief are corrected** | the same |
 | `check` has passed on Windows | can run as soon as the brief is cast | the same |
 | The authorization is stamped and cast | last | last |
 
@@ -60,6 +60,8 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 **The briefs after 1145:** Grimm `ab250cc4c348b0e802d0a373f2fcde0025616f81a0aa9f73b1b9c20d7c8e0a09`, Andersen `a06e6a5c469f2f92d31f1dfa1fbe2abfaa6246f3f35304d529bafba6790f32ea`.
 
 ## Before the authorization
+
+The three page images come first. [`page-images`](../page-images) says where they are, what a person looks at, and which check has to pass.
 
 Once the brief is cast and the Sync has arrived, this fills the commit and all 21 hashes into the draft:
 

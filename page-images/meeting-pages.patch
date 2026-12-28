@@ -1,0 +1,13 @@
+diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
+index 941af71..30d8a6b 100644
+--- a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
++++ b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
+@@ -112,7 +112,7 @@ sourcebook_front_matter:
+     - section: kinder-und-hausmärchen-zweiter-band--ausgabenidentität
+       id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
+       language: de
+-      edition: "Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr.182, S.433–435"
++      edition: "Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr.182, S.441–443"
+     - section: eventyr-fortalte-for-børn-første-hefte--ausgabenidentität
+       id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16"
+       language: da
