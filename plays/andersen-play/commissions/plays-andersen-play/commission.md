@@ -22,8 +22,7 @@ waits_for:
   - "#435 step 2: Sourcebook convention"
   - "#432 part A: tools skip commissions, authorizations are frozen"
   - "#433 and #434: Skill guidance"
-  - "#371 and #372: Language and Tongues tested and opened"
-  - patterns/andersen opened with rehearsals/evaluation-1/findings.md
+  - "patterns/andersen opened by the Owner's artistic decision, with the record of evaluation-1 (Not established)"
 decisions:
   - D17
   - D19
@@ -41,7 +40,9 @@ The Registration has fixed the name of this folder. The author gives the Play it
 
 ## What must be ready first
 
-The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The Patterns for Language and Tongues have been tested and opened. The Andersen Pattern has opened together with the findings of its evaluation.
+The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The writing starts only after the Owner has opened the Andersen Pattern on an artistic reading of the lens. The test of the lens is on record as *Not established*, and nothing here relies on it.
+
+The Play doesn't wait for the Patterns of Language and Tongues. It takes one of them in only where it adds meaningful dramatic tension. The Owner judges that for this Play, because a test of the Pattern can't answer it. Otherwise the Play goes ahead with its own lens. If one is taken in, the author's brief names its files first, and the Owner reviews that change.
 
 ## The six decisions of the Owner
 

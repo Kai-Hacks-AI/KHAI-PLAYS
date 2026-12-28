@@ -19,6 +19,7 @@ play_front_matter:
   language: da
   voice: <one line on how this file is written>
   source: "plays/andersen-play/sourcebook.md#origin"
+  owner: plays/andersen-play/play.md
   uses:
     required:
       - patterns/andersen/play.md
@@ -107,19 +108,19 @@ You work in a session of your own, on this one Play. You have this brief, three 
 
 ## A Play of its own
 
-The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. You can say it in one sentence, and one line in the Play carries it.
+The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. That question can be discerned in what happens or is at stake. In the Sourcebook, the Line of Work says it in one sentence.
 
-Somebody in it has to decide something that nobody decides in the tale. Both answers can be played, and they lead to different ends. The decision comes from what that person wants, never from the habit of tales to end in a certain way. Without the decision there would be no Play, and the end can't be guessed from the tale.
+Give the people consequential choices that the tale does not pose. Name the forces that meet, the costs people may bear and what can bring the Play to a stop. Do not list the endings. Let choices arise from what matters to the people. The end cannot be guessed from the tale.
 
-Let the question of your own Play determine what the company cannot have both ways. Give the decision a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
+Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
 
-Somebody who has never read the tale can follow who wants what from whom. The people are people, not figures from a tale. Each of the main roles wants something and has something in the way, and both stand in the role's own file, so that an actor can play it from that file alone. A crown, the number three or a "once upon a time" doesn't make it a Andersen Play.
+Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
 
 Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
 
 ## The tale
 
-Alongside this brief you get the three printed pages of Andersen's tale *Prindsessen paa Ærten* from the first booklet of 1835. The library's copy is bound in a collective volume of 1837, but the booklet is the one of 1835. That print counts, not a later edition. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook must list whatever you borrowed, changed or invented, with nothing left out.
+Alongside this brief you get the three printed pages of Andersen's tale *Prindsessen paa Ærten* from the first booklet of 1835. The library's copy is bound in a collective volume of 1837, but the booklet is the one of 1835. That print counts, not a later edition. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
 
 Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
 
@@ -127,21 +128,23 @@ Leave open how the tale travelled. The Play credits neither the Grimms nor Ander
 
 The last part of this brief also holds some dated facts about places and institutions. They come from Copenhagen, the Danish countryside, the towns of the four assemblies, and Holstein, between 1748 and 1845. They are an offer. None of them is a premise, a plot, a setting or an ending, and you may leave all of them aside.
 
-Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. Denmark had no parliament in 1845, only advisory assemblies. No railway ran on Zealand yet, and the line from Altona to Kiel lay in Holstein, where not everyone spoke Danish. The census is a source about households, not a list of roles. Copenhagen had no municipal gaslight yet, and that is an inference. Street lighting may be background, but it is never what the Play is about. Don't tell the story of a lamp that is retired or replaced, or of gaslight coming.
+Choose how time works in the Play; account for that choice in Encoding. If you present an event or someone's knowledge as historical, do not claim it for a date the witnesses do not support. Denmark had no parliament in 1845, only advisory assemblies. No railway ran on Zealand yet, and the line from Altona to Kiel lay in Holstein, where not everyone spoke Danish. The census is a source about households, not a list of roles. Copenhagen had no municipal gaslight yet, and that is an inference. Street lighting may be background. Give the Play another subject than lamps and street lighting.
 
 ## The files
 
 The front matter lists the files. The Play itself is the way in, and it names the Pattern and its own objects as its material. Write as many places, pieces, plots and roles as the Play needs and no more. It names no other Play and doesn't point to a rehearsal.
 
-You will hardly need a Persona from a House. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
+You will hardly need a Persona from a Playhouse. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
 
 ## How the files are written
 
-Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play asks its question in a voice that retells no tale. In a Plot, what people want runs up against what others want. A Place has its own air and its own possibilities. A Piece has its own shape, and somebody depends on it. A Persona you write yourself is present like that person and not like the narrator. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
+Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the narrator. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
 
-**Write from within.** Don't stand beside the thing and describe it. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
+**Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
 
 The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
+
+A person you invent may have an invented mother tongue, dialect or accent. Account for the invention in the Encoding, separately from historical claims.
 
 Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
 
