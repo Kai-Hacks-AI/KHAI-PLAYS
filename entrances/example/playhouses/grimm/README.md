@@ -27,7 +27,7 @@
 | `grimm-teller` | Erzähler, eine Position | in Arbeit | der Text wird geschrieben | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-process` | ein Vorgang, noch ohne Namen | in Arbeit | der Text wird geschrieben | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-pitch` | ein Ton | in Arbeit | der Text wird geschrieben | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
-| `grimm-director` | die Regie, eine Position | in Arbeit | der Text wird geschrieben | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+| `grimm-director` | Regie, eine Position | in Arbeit | der Text wird geschrieben | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-keeper` | Bewahrer, eine Position | zurückgestellt | wird geschrieben, wenn das Haus sie braucht | – |
 | `KHM-1812-24`, `KHM-1843-24` | *Frau Holle*, in den Ausgaben von 1812 und 1843 | Vorschlag | der Inhaber entscheidet | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162065160) |
 | `grimm-jacob-grimm` | Jacob Grimm, eine Figur | geplant | kommt nach der ersten Eröffnung des Hauses | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
