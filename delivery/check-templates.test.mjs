@@ -9,6 +9,13 @@ import { runTemplateCheck } from './check-templates.mjs';
 
 const TOOLS_DIR = process.env.TEMPLATE_TOOLS_DIR;
 const REGISTRY = process.env.TEMPLATE_REGISTRY;
+const HAS_TOOLS = Boolean(TOOLS_DIR && REGISTRY);
+if (!HAS_TOOLS && process.env.CI) {
+  throw new Error('TEMPLATE_TOOLS_DIR and TEMPLATE_REGISTRY must be set in CI.');
+}
+const SKIP_REASON = HAS_TOOLS
+  ? false
+  : 'Set TEMPLATE_TOOLS_DIR and TEMPLATE_REGISTRY to run check-templates tests locally (CI sets them in delivery-policy.yml).';
 
 function makeRepo(t, baseFiles, headFiles) {
   const dir = mkdtempSync(join(tmpdir(), 'tpl-test-'));
@@ -100,7 +107,7 @@ Two chairs and a lamp on the table.
 What lies behind the locked back door.
 `;
 
-test('1. non-P-file PR (delivery doc + commission brief) passes with 0 P-files checked', t => {
+test('1. non-P-file PR (delivery doc + commission brief) passes with 0 P-files checked', { skip: SKIP_REASON }, t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'delivery/README.md': '# Delivery\n',
     'patterns/demo/commissions/c1/author-brief.md': '---\ntitle: Brief\ntype: bogus\n---\n',
@@ -111,7 +118,7 @@ test('1. non-P-file PR (delivery doc + commission brief) passes with 0 P-files c
   assert.equal(res.touchedUnits.length, 0);
 });
 
-test('2. historicalEvidence path is excluded even if malformed', t => {
+test('2. historicalEvidence path is excluded even if malformed', { skip: SKIP_REASON }, t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'patterns/demo/rehearsals/eval-1/personas/bad.md': 'not valid front matter at all\n',
   });
@@ -121,7 +128,7 @@ test('2. historicalEvidence path is excluded even if malformed', t => {
   assert.equal(res.skippedHistoricalCount, 1);
 });
 
-test('3. valid P-file (play.md) passes check-object and build-lore-index', t => {
+test('3. valid P-file (play.md) passes check-object and build-lore-index', { skip: SKIP_REASON }, t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': VALID_PLAY(),
   });
@@ -132,7 +139,7 @@ test('3. valid P-file (play.md) passes check-object and build-lore-index', t => 
   assert.equal(res.loreCheck.exitCode, 0);
 });
 
-test('4. missing canonical heading fails check-object', t => {
+test('4. missing canonical heading fails check-object', { skip: SKIP_REASON }, t => {
   const broken = VALID_PLAY().replace('## Stakes\n\nWhichever door closes first cannot reopen today.\n', '');
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': broken,
@@ -142,7 +149,7 @@ test('4. missing canonical heading fails check-object', t => {
   assert.equal(res.objectCheck.exitCode, 1);
 });
 
-test('5. invalid front-matter type fails closed', t => {
+test('5. invalid front-matter type fails closed', { skip: SKIP_REASON }, t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': '---\ntitle: Bad\ntype: bogus\n---\n\n## Stuff\n',
   });
@@ -151,7 +158,7 @@ test('5. invalid front-matter type fails closed', t => {
   assert.equal(res.objectCheck.exitCode, 1);
 });
 
-test('6. broken owner/relationship fails build-lore-index while check-object stays green', t => {
+test('6. broken owner/relationship fails build-lore-index while check-object stays green', { skip: SKIP_REASON }, t => {
   const badOwner = VALID_PLAY('plays/other/play.md');
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': badOwner,
@@ -164,7 +171,7 @@ test('6. broken owner/relationship fails build-lore-index while check-object sta
   assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'owner-mismatch'));
 });
 
-test('7. missing required metadata (description) fails check-object', t => {
+test('7. missing required metadata (description) fails check-object', { skip: SKIP_REASON }, t => {
   const noDesc = VALID_PLAY().replace('description: A minimal valid demo Play for template compliance testing.\n', '');
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': noDesc,
@@ -175,7 +182,7 @@ test('7. missing required metadata (description) fails check-object', t => {
   assert.match(res.objectCheck.stderr, /description/);
 });
 
-test('8. playhouse.md (type: place) is selected and checked by check-object (note: lore-index needs #550 update)', t => {
+test('8. playhouse.md (type: place) is selected and checked by check-object (note: lore-index needs #550 update)', { skip: SKIP_REASON }, t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'playhouses/demo/playhouse.md': VALID_PLAYHOUSE,
   });
