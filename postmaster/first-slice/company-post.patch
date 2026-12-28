@@ -1,12 +1,12 @@
 diff --git a/delivery/README.md b/delivery/README.md
-index 523dc82..8e6b3ef 100644
+index 523dc82fca16119da2f6633e09918f8116025446..68b7a124551c572706d22f7f90ba2328324a31a3 100644
 --- a/delivery/README.md
 +++ b/delivery/README.md
 @@ -15,6 +15,7 @@ The [units registry](units.json) defines the Solution collections and the depth
  | Closing Casting | `workshop/<area>/<scope>/close` → registered Rehearsal | Adds only the commission's spent mark |
  | Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered scope and its own spent mark |
  | Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` |
-+| Post | This repository's `post/<date>-<number>` → `correspondence` | New letters under `company/post/<seat>/` |
++| Post | This repository's `post/<date>-<number>` → default branch | New letters under `company/post/<seat>/`, as they wait on `post/queue` |
  | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
  | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
  
@@ -14,13 +14,13 @@ index 523dc82..8e6b3ef 100644
  
  `company/` holds the standing Positions of the Company, its overview with the current casting, and its chart. The whole folder is one unit, once the registry names it. `company` stays reserved as well.
  
-+`company/post/` is no part of that unit. It keeps the [letters of the Company](post.md), and only the route `post/` brings them in. They live on the branch `correspondence`, so a letter never moves the default branch and no Sync or Opening goes stale by it. Nothing is ever merged from there. `correspondence` takes letters, and beside them only what the default branch already has. The checker refuses a letter that is changed, moved or removed, also between two commits of one PR. It refuses a letter that names a PR, an issue, a branch, a commit or a file of this repository. A PR may name a letter. `post.mjs` shows a seat what waits for it and writes nothing. The seats stand in `check.mjs`.
++`company/post/` is no part of that unit. It keeps the [letters of the Company](post.md). A seat pushes its letter to the branch `post/queue`, where everybody can read it at once. From there a box `post/<date>-<number>` takes what waits to the default branch, by pull request and with an approval. The checker compares each letter in a box with the queue, word for word, and refuses one that names a PR, an issue, a branch, a commit or a file of this repository. A PR may name a letter. A letter that has arrived can't be changed, moved or removed on any route. As long as each merge into the default branch makes the others stale, a box waits while a Sync or an Opening is under way. `post.mjs` shows a seat what waits for it and writes nothing. The seats stand in `check.mjs`. Two rulesets keep the branches: `post` refuses a force push, and `post-queue` refuses to delete the queue.
 +
  A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
  
  **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
 diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
-index 4588ca3..9b79dce 100644
+index 4588ca38721295add3b39360c3bad6932245de04..9b79dce8d57dfa312739a25af8ac867cc36166b9 100644
 --- a/delivery/check-templates.mjs
 +++ b/delivery/check-templates.mjs
 @@ -159,6 +159,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
@@ -33,7 +33,7 @@ index 4588ca3..9b79dce 100644
  
    const depths = opts.depths ?? {};
 diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
-index c8f3ec6..582a0f9 100644
+index c8f3ec6936635282e0219ff1af89c8e2293f7137..582a0f94e4214ee26aa22fea3a03c8f0049d724d 100644
 --- a/delivery/check-templates.test.mjs
 +++ b/delivery/check-templates.test.mjs
 @@ -585,6 +585,13 @@ test('21. company/: Positions are checked, the overview and the chart pass', { s
@@ -51,16 +51,17 @@ index c8f3ec6..582a0f9 100644
    for (const [rel, body] of [
      ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index 2d65368..d259ffb 100644
+index 2d65368e9c1b8d1b5a80b22bb36707a854b8a38e..db3332e3bfb50310988c7da2942040457c2e6105 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
-@@ -506,6 +506,188 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
+@@ -506,6 +506,176 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
      `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}. ${registeredRoute}`);
  }
  
 +// The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
-+// The letters live on a branch of their own. So a letter never moves the default tip, and no Sync or Opening goes stale by it.
-+export const postHome = 'correspondence';
++// A letter waits on the branch post/queue, where its sender pushes it. A box post/<date>-<number> takes what waits there to
++// the default branch, and lets nothing else through.
++export const postQueue = 'post/queue';
 +const postDirectory = 'company/post';
 +export const seats = {
 +  intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
@@ -71,7 +72,7 @@ index 2d65368..d259ffb 100644
 +const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 +const postBranch = /^post\/(\d{4}-\d{2}-\d{2})-[1-9]\d*(?![\s\S])/;
 +const letterLimit = 16 * 1024;
-+const postRoute = `Letters travel alone, through post/<date>-<number> into ${postHome}, as new files under ${postDirectory}/<seat>/.`;
++const postRoute = `Letters travel alone, from ${postQueue} through post/<date>-<number> to the default branch, as new files under ${postDirectory}/<seat>/.`;
 +
 +function isPostPath(path) {
 +  const lower = path.toLowerCase();
@@ -113,7 +114,7 @@ index 2d65368..d259ffb 100644
 +const wrongWay = [
 +  [repositoryLink, 'a link into this repository'],
 +  [/#\d{3,5}(?!\w)|\bGH-\d+\b|\bPRs?\s*#?\d+\b|\bpull[ -]requests?\s+#?\d+\b|\bissues?\s+#\d+\b|\b(?:pull|pulls|issues|discussions|actions\/runs)\/\d+/iu, 'a pull request, an issue or a run'],
-+  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b|(?<![\d.,-])\d{7}(?![.,-]?\d)/iu, 'a commit'],
++  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
 +  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|post\/\d{4}-)/iu, 'a branch'],
 +  [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z][a-z\d]*\b/iu, 'a file of the repository'],
 +  [/(?<![\w./-])[\w-]+(?:\.[\w-]+)*\.(?:md|mjs|cjs|(?<!\bnode\.)js|ts|py|sh|json|ya?ml|ps1|patch|sha256)\b/iu, 'a file'],
@@ -138,6 +139,14 @@ index 2d65368..d259ffb 100644
 +  }
 +}
 +
++function isCommit(digits) {
++  try {
++    return Boolean(trackingCommit(digits));
++  } catch {
++    return false;
++  }
++}
++
 +function wrongReference(text) {
 +  // What a link to elsewhere contains is no reference to this repository.
 +  const own = text.replace(abroad, link => repositoryLink.test(plain(link)) ? link : ' ');
@@ -146,6 +155,9 @@ index 2d65368..d259ffb 100644
 +    const found = pattern.exec(prose)?.[0];
 +    if (found) return `It names ${what}: ${JSON.stringify(found)}.`;
 +  }
++  // Digits alone are a number, unless a commit of this repository begins with them.
++  const commit = prose.match(/(?<![\w.,-])\d{7,40}(?![\w]|[.,-]\d)/gu)?.find(isCommit);
++  if (commit) return `It names a commit: ${JSON.stringify(commit)}.`;
 +  for (const [, inline, defined] of own.matchAll(/\]\(\s*<?([^\s)>]*)|^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gmu)) {
 +    const target = inline ?? defined;
 +    if (target && !target.startsWith('#')) return `It links to ${JSON.stringify(target)}, which is neither a web page elsewhere nor a place in the letter.`;
@@ -183,53 +195,29 @@ index 2d65368..d259ffb 100644
 +  return wrongReference(text);
 +}
 +
-+const lettersOf = files => new Map([...files].filter(([path]) => isPostPath(path)));
-+
 +function checkPost(route, paths) {
-+  const { from, to, baseSha, headSha, sameRepository, defaultBranch, mergeFiles } = route;
++  const { from, to, baseSha, sameRepository, defaultBranch, baseFiles, mergeFiles } = route;
 +  const [, day] = postBranch.exec(from) ?? [];
-+  if (!day || !isDay(day)) reject(`Invalid branch for letters: ${JSON.stringify(from)}.`, 'Use post/<year>-<month>-<day>-<number>.');
-+  if (!sameRepository || to !== postHome) reject('Letters require a same-repository branch.', `Target ${postHome}.`);
-+  if (baseSha !== trackingCommit(`refs/remotes/origin/${postHome}`)) reject(`Letters require the current tip of ${postHome}.`, 'Refresh the PR and rerun the check.');
-+  if (!paths.length) reject('There is no letter yet.', `Add one under ${postDirectory}/<seat>/.`);
-+  // Everything beside the letters may only catch up with the default branch.
-+  const others = paths.filter(path => !isPostPath(path));
-+  const defaultFiles = others.length ? filesAt(requiredDefaultTip(route)) : undefined;
-+  const foreign = others.find(path => mergeFiles.get(path) !== defaultFiles.get(path));
-+  if (foreign) reject(`${JSON.stringify(foreign)} is no letter, and it isn't what ${defaultBranch} has.`, postRoute);
-+
-+  // Every commit keeps every letter of its parents, so nothing is changed, moved or removed on the way either.
-+  const seen = new Map();
-+  const at = sha => {
-+    if (!seen.has(sha)) {
-+      seen.set(sha, new Map(gitPaths('ls-tree', '-r', '-z', '--full-tree', sha, '--', `${postDirectory}/`).map(line => {
-+        const tab = line.indexOf('\t');
-+        return [line.slice(tab + 1), line.slice(0, tab)];
-+      })));
-+    }
-+    return seen.get(sha);
-+  };
-+  const keep = (before, after) => {
-+    const lost = [...before].find(([path, entry]) => after.get(path) !== entry);
-+    if (lost) {
-+      reject(`The letter ${JSON.stringify(lost[0])} was changed, moved or removed.`,
-+        'A letter stays as it was sent. Write a new one with "Replaces:". If this box holds the damage, shut it and open a new one with the good letters.');
-+    }
-+  };
-+  for (const line of git('rev-list', '--reverse', '--parents', `${baseSha}..${headSha}`).trim().split('\n').filter(Boolean)) {
-+    const [sha, ...parents] = line.split(' ');
-+    for (const parent of parents) keep(at(parent), at(sha));
-+  }
-+  const letters = lettersOf(mergeFiles);
-+  keep(at(baseSha), letters);
-+  keep(at(headSha), letters);
++  if (!day || !isDay(day)) reject(`${JSON.stringify(from)} is no box for letters.`, `Take what waits on ${postQueue} into a branch post/<year>-<month>-<day>-<number>.`);
++  if (!sameRepository || to !== defaultBranch) reject('Letters require a same-repository branch.', `Target ${defaultBranch}.`);
++  if (baseSha !== requiredDefaultTip(route)) reject('Letters require the current default tip.', 'Update the branch and rerun the check.');
++  if (!paths.length) reject('There is no new letter in this box.', `Take what waits on ${postQueue}.`);
++  const foreign = paths.find(path => !isPostPath(path));
++  if (foreign) reject(`${JSON.stringify(foreign)} is no letter.`, postRoute);
++  const lost = paths.find(path => baseFiles.has(path));
++  if (lost) reject(`The letter ${JSON.stringify(lost)} was changed, moved or removed.`, 'A letter that has arrived stays as it is. Write a new one with "Replaces:".');
++  const queue = trackingCommit(`refs/remotes/origin/${postQueue}`);
++  if (!queue) reject(`The branch ${postQueue} is unavailable.`, 'Rerun the check when it exists.');
++  const waiting = filesAt(queue);
 +  const fresh = new Map();
-+  for (const path of paths.filter(isPostPath)) {
-+    const entry = letters.get(path);
++  for (const path of paths) {
++    const entry = mergeFiles.get(path);
 +    if (!/^100644 blob /.test(entry ?? '')) reject(`The letter ${JSON.stringify(path)} is not a plain file.`, postRoute);
-+    const problem = letterProblem(path, blob(oid(entry)), other => letters.has(other));
-+    if (problem) reject(`The letter ${JSON.stringify(path)} can't be delivered. ${problem}`, 'Try it with node delivery/post.mjs check before the push.');
-+    fresh.set(letterAt(path).name, readLetter(blob(oid(entry)).toString()).refers);
++    if (waiting.get(path) !== entry) reject(`The letter ${JSON.stringify(path)} doesn't wait like this on ${postQueue}.`, 'A box brings letters word for word as their senders put them there.');
++    const text = blob(oid(entry));
++    const problem = letterProblem(path, text, other => mergeFiles.has(other));
++    if (problem) reject(`The letter ${JSON.stringify(path)} can't be delivered. ${problem}`, `Leave it out of this box. Its sender repairs it on ${postQueue}.`);
++    fresh.set(letterAt(path).name, readLetter(text.toString()).refers);
 +  }
 +  // References point backwards only. A letter that has arrived can't know a new one, so only new letters could point in a circle.
 +  for (let before = Infinity; fresh.size && fresh.size < before;) {
@@ -243,22 +231,25 @@ index 2d65368..d259ffb 100644
  const commissionDirectory = 'delivery/commissions';
  const commissionPath = new RegExp(`^${commissionDirectory}/(${slug})\\.json(?![\\s\\S])`);
  // PLAN §3.1 closes the studies at 3259c1b. The 10-intent folder can still take additions.
-@@ -1406,6 +1588,9 @@ function judgeRoute(route, paths, retirementPaths) {
+@@ -1406,6 +1576,12 @@ function judgeRoute(route, paths, retirementPaths) {
    refuseOldCollector(to);
    if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
    if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
-+  if (from.startsWith('post/') || to === postHome) return checkPost(route, paths);
-+  const letter = paths.find(isPostPath);
++  if (from.startsWith('post/') || to.startsWith('post/')) return checkPost(route, paths);
++  const letters = paths.filter(isPostPath);
++  // A Sync carries the letters that have arrived. No other route brings, changes or removes one.
++  const arrived = letters.length ? filesAt(requiredDefaultTip(route)) : undefined;
++  const letter = letters.find(path => to === defaultBranch || route.mergeFiles.get(path) !== arrived.get(path));
 +  if (letter) reject(`${JSON.stringify(letter)} is a letter.`, postRoute);
    if (from.startsWith('commission/')) {
      if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
      route.defaultTip = requiredDefaultTip(route);
-@@ -1472,6 +1657,10 @@ function advise(remote, ref, head) {
+@@ -1472,6 +1648,10 @@ function advise(remote, ref, head) {
      return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
        changedPaths(baseSha, merge));
    };
 +  if (from.startsWith('post/')) {
-+    console.log(`Delivery guidance: ${from} → ${postHome}. ${postRoute}`);
++    console.log(`Delivery guidance: ${from} → ${defaultBranch}. ${postRoute}`);
 +    return;
 +  }
    if (/^(rehearsal|commission|rigging)\//.test(from)) {
@@ -266,10 +257,10 @@ index 2d65368..d259ffb 100644
      return;
 diff --git a/delivery/post.md b/delivery/post.md
 new file mode 100644
-index 0000000..3adbc29
+index 0000000000000000000000000000000000000000..aa2814c38b8c7fd759397d3919b2ee3fa05d2cad
 --- /dev/null
 +++ b/delivery/post.md
-@@ -0,0 +1,55 @@
+@@ -0,0 +1,71 @@
 +# The post of the Company
 +
 +Here we keep what we say to each other: wishes, questions, answers, decisions, news. What we make travels in pull requests. **Is it commissioned work, even if it is a single page? Then it belongs there. Otherwise it is a letter.**
@@ -310,27 +301,43 @@ index 0000000..3adbc29
 +node delivery/post.mjs tech-table
 +```
 +
-+It shows what waits for you, whose answer you wait for, and the news since yesterday. The oldest comes first. That isn't the order of importance. `node delivery/post.mjs read <letter>` shows one letter with those that led to it, so you don't have to read the rest. On GitHub you find the letters on the branch [`correspondence`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/correspondence/company/post).
++It shows what waits for you, whose answer you wait for, and the news since yesterday. The oldest comes first. That isn't the order of importance. `node delivery/post.mjs read <letter>` shows one letter with those that led to it, so you don't have to read the rest. It shows the letters that have arrived and those that still wait in the queue.
 +
 +**Here we see whether a letter has its answer, and nothing more.** The post is no work tracker. A letter may tell that somebody has begun, waits or has delivered. It never creates a commission and never changes the state of one. If you answer a wish with "not yet", the letter is answered. What is still to be done stands with the commission.
 +
 +## Sending
 +
-+Letters go into a box: a branch `post/<date>-<number>`, with its pull request into `correspondence`. Take the one that is open, or open one from `correspondence`. Add your letter as a new file, after `node delivery/post.mjs check <file>`.
++Letters wait on one branch, `post/queue`. Take its newest commit, add your letter as a new file, try it with `node delivery/post.mjs check <file>`, and push.
 +
-+- **A letter counts as soon as it lies in a box.** Nobody waits for the merge to answer.
-+- **There are no fixed hours.** A box is merged when its check has passed and it is approved, with one letter in it or with ten. An Opening never has to wait for the post, and the post never waits for an Opening.
-+- **Nobody pushes to a box with force,** and nobody changes a letter in it. The check walks through the commits. It can't see one that somebody took away.
-+- **Before a box is shown to the one who approves it,** open the next one from its last commit. A letter pushed after an approval would undo the approval.
++- **A letter counts from the push.** Everybody can read it there, and nobody waits for the merge to answer.
++- **Two seats push at the same moment:** Git takes the first and refuses the second. Fetch, put your commit on top, and push again.
++- **Nobody pushes with force.** You see a mistake after the push? Write a new letter with `Replaces:`. Only a letter that the check refuses is repaired in its place, by its sender, with an ordinary commit.
++
++**The Postmaster takes the letters into the default branch,** with a box:
++
++```
++git fetch --prune
++node delivery/post.mjs queue
++git switch -c post/2026-12-28-1 origin/repertoire
++git checkout origin/post/queue -- company/post
++git commit -m "Letters of 28 December, box 1"
++git push -u origin HEAD
++```
++
++- **A box goes with one letter in it or with ten,** and at no fixed hour. As long as each merge makes the others stale, it lets a Sync or an Opening go first, and follows right after.
++- **What `post.mjs queue` prints is the description** of the pull request.
++- **What comes later takes the next box.** Nothing is added to a box, so its approval holds.
++- **A refused letter stays behind:** `git rm -f <file>` before the commit. The others go.
++- **The approval says that these letters may be kept.** It doesn't say yes to what they ask.
 +- **Nobody writes comments there.** Write a letter.
 +
 +**A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.
 diff --git a/delivery/post.mjs b/delivery/post.mjs
 new file mode 100644
-index 0000000..430d8fa
+index 0000000000000000000000000000000000000000..ea43c0f441eedfc3fd73303bc7e9860f12738bfb
 --- /dev/null
 +++ b/delivery/post.mjs
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,168 @@
 +#!/usr/bin/env node
 +// Shows a seat of the Company what waits for it, and tries a letter before the push. It writes nothing.
 +import { execFileSync } from 'node:child_process';
@@ -338,24 +345,26 @@ index 0000000..430d8fa
 +import { relative, sep } from 'node:path';
 +import { fileURLToPath } from 'node:url';
 +import { parseArgs } from 'node:util';
-+import { letterAt, letterProblem, postHome, readLetter, seats } from './check.mjs';
++import { letterAt, letterProblem, postQueue, readLetter, seats } from './check.mjs';
++
++const home = 'repertoire';
 +
 +const usage = `usage: node delivery/post.mjs <seat>                 what waits for this seat
-+       node delivery/post.mjs read <letter>           one letter, after those it answers or replaces
++       node delivery/post.mjs read <letter>           one letter, after those that led to it
++       node delivery/post.mjs queue                   what waits for the next box
 +       node delivery/post.mjs next <sender> <seat>    the path for a new letter
 +       node delivery/post.mjs check <file>...         whether letters can be delivered
 +Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
 +const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
 +
-+/** Every letter that has arrived or lies in an open box, as last fetched, and the names that two boxes use for different letters. */
++/** Every letter that has arrived or waits in the queue, as last fetched, and the names that stand for two different letters. */
 +export function collect(remote = 'origin') {
 +  const at = `refs/remotes/${remote}/`;
-+  const refs = git('for-each-ref', '--sort=version:refname', '--format=%(refname)', `${at}${postHome}`, `${at}post`).split('\n').filter(Boolean);
-+  if (!refs.includes(`${at}${postHome}`)) throw new Error(`${remote}/${postHome} is unknown here. Fetch first.`);
 +  const letters = new Map();
 +  const clashes = [];
-+  for (const ref of refs.sort((a, b) => Number(b === `${at}${postHome}`) - Number(a === `${at}${postHome}`))) {
-+    for (const line of git('ls-tree', '-r', '-z', '--full-tree', ref, '--', 'company/post/').split('\0').filter(Boolean)) {
++  for (const branch of [home, postQueue]) {
++    if (!git('for-each-ref', `${at}${branch}`).trim()) throw new Error(`${remote}/${branch} is unknown here. Fetch first.`);
++    for (const line of git('ls-tree', '-r', '-z', '--full-tree', `${at}${branch}`, '--', 'company/post/').split('\0').filter(Boolean)) {
 +      const [meta, path] = line.split('\t');
 +      const id = meta.split(' ')[2];
 +      const letter = letterAt(path);
@@ -363,11 +372,24 @@ index 0000000..430d8fa
 +      const known = letters.get(letter.name);
 +      if (!known) {
 +        const text = git('cat-file', 'blob', id);
-+        letters.set(letter.name, { ...readLetter(text), ...letter, id, text, box: ref.slice(at.length) });
-+      } else if (known.id !== id) clashes.push({ path, boxes: [known.box, ref.slice(at.length)] });
++        letters.set(letter.name, { ...readLetter(text), ...letter, id, text, branch });
++      } else if (known.id !== id) clashes.push(path);
 +    }
 +  }
 +  return { letters, clashes };
++}
++
++/** Letters that their sender, or somebody else, took out of the queue or changed there before they arrived. */
++function takenBack(letters, remote = 'origin') {
++  const range = [`refs/remotes/${remote}/${postQueue}`, '--', 'company/post/'];
++  const changes = git('log', '-m', '--no-renames', '--no-abbrev', '--format=', '--raw', '--diff-filter=DM', ...range).split('\n').filter(Boolean);
++  const gone = new Map(changes.map(line => {
++    const [meta, path] = line.split('\t');
++    return [`${path} ${meta.split(' ')[2]}`, { path, id: meta.split(' ')[2] }];
++  }));
++  return [...gone.values()].filter(({ path, id }) => letters.get(letterAt(path)?.name)?.id !== id
++    // Repairing a letter that no box could have taken is no loss.
++    && !letterProblem(path, Buffer.from(git('cat-file', 'blob', id)), () => true)).map(({ path }) => path);
 +}
 +
 +const inOrder = (a, b) => a.day.localeCompare(b.day) || a.number - b.number || a.sender.localeCompare(b.sender);
@@ -390,23 +412,47 @@ index 0000000..430d8fa
 +  ].map(([title, list]) => `${title}: ${list.length || 'nothing'}`
 +    + list.map(({ text, path }) => `\n- ${text.split('\n')[0]}\n  ${path}`).join(''));
 +  if (clashes.length) {
-+    parts.push(`Two letters with one name: ${clashes.length}. Only the first is shown above. Its sender writes the other one again under a new number.`
-+      + clashes.map(({ path, boxes }) => `\n- ${path}\n  in ${boxes.join(' and in ')}`).join(''));
++    parts.push(`Two letters with one name: ${clashes.length}. The one that has arrived is shown. The sender of the other one writes it again under a new number.`
++      + clashes.map(path => `\n- ${path}`).join(''));
 +  }
++  const gone = takenBack(letters);
++  if (gone.length) parts.push(`Changed or taken back in the queue: ${gone.length}. The history of ${postQueue} still has them.${gone.map(path => `\n- ${path}`).join('')}`);
 +  return [seats[seat], ...parts].join('\n\n');
 +}
 +
 +/** One letter with what led to it, the oldest first, so that nobody has to look through the whole post. */
 +function read(wanted) {
 +  const { letters } = collect();
-+  const name = wanted.replace(/^company\/post\//, '').replace(/\.md$/, '');
++  const name = wanted.replace(/^(?:\.\/)*(?:company\/post\/)?/, '').replace(/\.md$/, '');
 +  if (!letters.has(name)) throw new Error(`There is no letter ${JSON.stringify(name)}. Fetch first.`);
-+  const thread = new Set([name]);
-+  for (const one of thread) for (const { name: earlier } of letters.get(one).refers) if (letters.has(earlier)) thread.add(earlier);
++  const seen = new Set();
++  const thread = [];
++  const visit = one => {
++    if (seen.has(one)) return;
++    seen.add(one);
++    const letter = letters.get(one);
++    if (!letter) return;
++    const earlier = letter.refers.map(refer => refer.name);
++    earlier.filter(other => letters.has(other)).sort((a, b) => inOrder(letters.get(a), letters.get(b))).concat(earlier).forEach(visit);
++    thread.push(letter);
++  };
++  visit(name);
++  const missing = [...seen].filter(one => !letters.has(one));
 +  const later = [...letters.values()].filter(letter => letter.refers.some(refer => refer.name === name)).sort(inOrder);
-+  const pages = [...thread].reverse().map(one => `${letters.get(one).path}\n\n${letters.get(one).text.trimEnd()}`);
++  const pages = thread.map(({ path, text }) => `${path}\n\n${text.trimEnd()}`);
++  if (missing.length) pages.unshift(`Not found here: ${missing.join(', ')}.`);
 +  if (later.length) pages.push(`Answered or replaced by:${later.map(({ path }) => `\n- ${path}`).join('')}`);
 +  return pages.join('\n\n---\n\n');
++}
++
++/** What the next box takes along. The Postmaster can use it as the description of the pull request. */
++function queued() {
++  const { letters } = collect();
++  const waiting = [...letters.values()].filter(({ branch }) => branch === postQueue).sort(inOrder);
++  return waiting.map(({ path, text }) => {
++    const problem = letterProblem(path, Buffer.from(text), other => letters.has(letterAt(other)?.name));
++    return `- ${text.split('\n')[0]}\n  ${path}${problem ? `\n  Can't be delivered: ${problem}` : ''}`;
++  }).join('\n') || 'Nothing waits.';
 +}
 +
 +function next(sender, seat, today) {
@@ -432,7 +478,7 @@ index 0000000..430d8fa
 +  return paths.map((path, at) => {
 +    const bytes = asStored(path, files[at]);
 +    const sent = letters.get(letterAt(path)?.name);
-+    const problem = sent && sent.text !== bytes.toString() ? `There is another letter of this name in ${sent.box}. A letter stays as it was sent. Take a new number.`
++    const problem = sent && sent.text !== bytes.toString() ? `There is another letter of this name on ${sent.branch}. A letter stays as it was sent. Take a new number.`
 +      : letterProblem(path, bytes, known);
 +    if (problem) process.exitCode = 1;
 +    return `${path}: ${problem ?? 'can be delivered.'}`;
@@ -445,6 +491,7 @@ index 0000000..430d8fa
 +  const today = new Date().toISOString().slice(0, 10);
 +  if (action && isSeat(action) && !rest.length) return show(action, today);
 +  if (action === 'read' && rest.length === 1) return read(rest[0]);
++  if (action === 'queue' && !rest.length) return queued();
 +  if (action === 'next' && rest.length === 2 && rest.every(isSeat)) return next(...rest, today);
 +  if (action === 'check' && rest.length) return check(rest);
 +  throw new Error(usage);
@@ -461,10 +508,10 @@ index 0000000..430d8fa
 +}
 diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
 new file mode 100644
-index 0000000..46551c2
+index 0000000000000000000000000000000000000000..d4bf120027dfba2cc67ef4453efded543e0467cc
 --- /dev/null
 +++ b/delivery/post.test.mjs
-@@ -0,0 +1,217 @@
+@@ -0,0 +1,253 @@
 +// The letters of the Company: the route post/<date>-<number> in check.mjs, and post.mjs, which reads them.
 +import assert from 'node:assert/strict';
 +import { execFileSync, spawnSync } from 'node:child_process';
@@ -483,6 +530,8 @@ index 0000000..46551c2
 +const asked = letter('Impresario', 'for Tech Table: tell us who could judge them');
 +const answered = letter('Tech Table', 'for the record', undefined, `Answers: ${wish}\n`);
 +const box = 'post/2026-12-28-1';
++const queue = 'post/queue';
++const passed = 'Delivery route passed: Post.';
 +
 +function repository(t) {
 +  const cwd = mkdtempSync(join(tmpdir(), 'delivery-post-'));
@@ -510,8 +559,10 @@ index 0000000..46551c2
 +  const ref = (branch, sha) => git('update-ref', `refs/remotes/origin/${branch}`, sha);
 +  const base = commit({ 'README.md': 'KHAI PLAYS\n' });
 +  ref('repertoire', base);
-+  ref('correspondence', base);
-+  const judge = (head, { from = box, to = 'correspondence', tip = base, fork = false } = {}) => {
++  /** Runs the check of a pull request into `tip`. `waiting` is the tip of the queue, or null for none. */
++  const judge = (head, { from = box, to = 'repertoire', tip = base, fork = false, waiting = head } = {}) => {
++    if (waiting) ref(queue, waiting);
++    else git('update-ref', '-d', `refs/remotes/origin/${queue}`);
 +    const merge = git('commit-tree', `${head}^{tree}`, '-p', tip, '-p', head, '-m', 'test merge');
 +    const event = join(cwd, '.git', 'event.json');
 +    writeFileSync(event, JSON.stringify({ number: 7, repository: { default_branch: 'repertoire' }, pull_request: {
@@ -539,42 +590,48 @@ index 0000000..46551c2
 +  const { commit, base, ref, judge } = repository(t);
 +  const one = commit({ [at(wish)]: asked }, base);
 +  for (const path of ['README.md', 'company/critic.md', 'plays/a/play.md', 'company/post/README.md', 'company/post/list.json', 'company/post/tech-table/notes.md', 'Company/Post/tech-table/2026-12/28-impresario-2.md']) {
-+    assert.match(judge(commit({ [path]: 'Something else.\n' }, one)), /refused/, path);
++    const both = commit({ [path]: 'Something else.\n' }, one);
++    assert.match(judge(both, { waiting: both }), /refused/, path);
 +  }
-+  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'post/today', 'post/2026-02-30-1', 'post/2026-12-28-0', 'post/2026-12-28-1/more']) {
-+    assert.match(judge(one, { from }), /refused/, from);
-+    assert.match(judge(one, { from, to: 'repertoire' }), /refused/, `${from} into repertoire`);
++  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'post/today', 'post/2026-02-30-1', 'post/2026-12-28-0', 'post/2026-12-28-1/more', queue]) {
++    assert.match(judge(one, { from, waiting: one }), /refused/, from);
 +  }
-+  assert.match(judge(one, { fork: true }), /same-repository/);
-+  for (const to of ['repertoire', 'rehearsal/company/standing']) assert.match(judge(one, { to }), /Target correspondence/);
-+  assert.match(judge(one, { from: 'rigging/post', to: 'repertoire' }), /is a letter/);
-+  assert.match(judge(commit({ 'README.md': 'New.\n' }, base), { from: 'rigging/post' }), /refused/, 'nothing else lands among the letters');
-+
-+  // The branch of the letters may catch up with the default branch, and take nothing else along.
-+  const tip = commit({ 'README.md': 'KHAI PLAYS, newer\n', 'gone.md': 'x\n' }, base);
-+  ref('repertoire', tip);
-+  assert.equal(judge(commit({ [at(wish)]: asked }, tip)), 'Delivery route passed: Post.');
-+  assert.match(judge(commit({ [at(wish)]: asked, 'gone.md': null }, tip)), /passed/, 'a part of it is no harm');
-+  assert.match(judge(commit({ [at(wish)]: asked, 'README.md': 'KHAI PLAYS, mine\n' }, tip)), /isn't what repertoire has/);
++  assert.match(judge(one, { fork: true, waiting: one }), /same-repository/);
++  for (const to of [queue, 'rehearsal/company/standing']) assert.match(judge(one, { to, waiting: one }), /Target repertoire/);
++  assert.match(judge(one, { from: 'rigging/post', waiting: one }), /is a letter/);
++  assert.match(judge(commit({ 'README.md': 'New.\n' }, base), { from: 'rigging/post', to: queue }), /refused/, 'nothing goes into the queue by pull request');
++  assert.match(judge(commit({}, base)), /no new letter/);
++  ref('repertoire', commit({ 'README.md': 'Newer.\n' }, base));
++  assert.match(judge(one), /current default tip/);
 +});
 +
-+test('a letter stays as it was sent, once it has arrived and inside an open box', t => {
-+  const { git, commit, base, ref, judge } = repository(t);
++test('a box brings letters word for word from the queue, and may leave some there', t => {
++  const { commit, base, judge } = repository(t);
++  const second = at('critic/2026-12/28-impresario-1');
++  const waiting = commit({ [at(wish)]: asked, [second]: 'Dear all,\n', 'notes.txt': 'The queue may hold anything. Only letters leave it.\n' }, base);
++  const one = commit({ [at(wish)]: asked }, base);
++  assert.equal(judge(one, { waiting }), passed);
++  assert.match(judge(commit({ [second]: 'Dear all,\n' }, one), { waiting }), /can't be delivered[\s\S]*first line[\s\S]*Leave it out/);
++  assert.match(judge(commit({ [at(wish)]: `${asked}More.\n` }, base), { waiting }), /doesn't wait like this/);
++  assert.match(judge(commit({ [at(answer)]: answered }, one), { waiting }), /doesn't wait like this/);
++  assert.match(judge(commit({ [at(answer)]: answered }, base), { waiting: commit({ [at(answer)]: answered }, waiting) }), /there is no letter/, 'an answer never arrives before its question');
++  assert.match(judge(one, { waiting: null }), /unavailable/);
++});
++
++test('a letter that has arrived stays as it is, on every route', t => {
++  const { commit, base, ref, judge } = repository(t);
 +  const sent = commit({ [at(wish)]: asked }, base);
-+  const lost = /was changed, moved or removed/;
-+  assert.match(judge(commit({ [at(wish)]: `${asked}More.\n` }, sent)), lost, 'changed in the open box');
-+  assert.match(judge(commit({ [at(wish)]: null, [at(answer)]: letter('Tech Table', 'for the record') }, sent)), lost, 'removed in the open box');
-+  const back = commit({ [at(wish)]: asked }, commit({ [at(wish)]: `${asked}More.\n` }, sent));
-+  assert.match(judge(back), lost, 'changed and changed back');
-+  ref('correspondence', sent);
-+  assert.match(judge(sent), /current tip of correspondence/);
-+  assert.match(judge(commit({ [at(wish)]: `${asked}More.\n` }, sent), { tip: sent }), lost, 'changed after the merge');
-+  // A box may take in what has arrived, and the next box may begin in the one before.
-+  const other = commit({ [at('critic/2026-12/28-impresario-1')]: letter('Impresario', 'for the record') }, base);
-+  git('checkout', '-q', '--detach', other);
-+  git('merge', '-q', '--no-ff', '-m', 'update', sent);
-+  assert.equal(judge(git('rev-parse', 'HEAD'), { tip: sent }), 'Delivery route passed: Post.');
-+  assert.equal(judge(commit({ [at(answer)]: answered }, sent), { tip: sent, from: 'post/2026-12-28-2' }), 'Delivery route passed: Post.');
++  ref('repertoire', sent);
++  for (const text of [`${asked}More.\n`, null]) {
++    const head = commit({ [at(wish)]: text, [at(answer)]: answered }, sent);
++    assert.match(judge(head, { tip: sent, waiting: head }), /was changed, moved or removed/);
++    for (const [from, to] of [['rigging/x', 'repertoire'], ['rehearsal/company/standing', 'repertoire'], ['workshop/company/standing/x', 'rehearsal/company/standing']]) {
++      assert.match(judge(commit({ [at(wish)]: text }, sent), { from, to, tip: sent }), /is a letter/, `${from} into ${to}`);
++    }
++  }
++  // A Sync that brings what has arrived is not stopped for its letters.
++  assert.doesNotMatch(judge(sent, { from: 'workshop/company/standing/sync', to: 'rehearsal/company/standing' }), /is a letter/);
++  assert.equal(judge(commit({ [at(answer)]: answered }, sent), { tip: sent, waiting: commit({ [at(answer)]: answered }, sent) }), passed);
 +});
 +
 +test('a letter is a plain file with one matter in the agreed form', () => {
@@ -618,45 +675,67 @@ index 0000000..46551c2
 +  for (const body of [
 +    'See https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/579.', 'raw.githubusercontent.com/Kai-Hacks-AI/KHAI-PLAYS/main/README.md',
 +    'See https://github.com/Kai-Hacks-AI/KHAI%2DPLAYS/pull/579.', 'See https://github.com/Kai-Hacks-AI/KHAI%2525252DPLAYS/pull/579.', 'See https://example.org/?to=https%3A%2F%2Fgithub.com%2FKai-Hacks-AI%2FKHAI-PLAYS.', 'github.com/Kai-Hacks-AI/KHAI&#45;PLAYS',
-+    'It is in #579.', 'It is in &#35;579.', 'It is in GH-579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in issue #7.', 'It is in ../pull/579.', 'See /actions/runs/123456.', 'Look at 4614441a.', 'Look at 4614441.', 'Run check.js.', 'Run start.sh.', `Look at ${'ab12'.repeat(10)}.`,
++    'It is in #579.', 'It is in &#35;579.', 'It is in GH-579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in issue #7.', 'It is in ../pull/579.', 'See /actions/runs/123456.', 'Look at 4614441a.', 'Run check.js.', 'Run start.sh.', `Look at ${'ab12'.repeat(10)}.`,
 +    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On rehearsal/foo now.', 'On workshop/cloud/foo now.', 'On claude/project-thread-abc now.', 'On post/2026-12-28-1 now.', 'On origin/repertoire now.',
 +    'Read patterns/language/play.md.', 'Read delivery/check.mjs.', 'Read delivery/foo.sha256.', 'Read README.md.', 'Read units.json.', '[here](../../../delivery/README.md)', '[here](28-impresario-2.md)', '[here]\n\n[here]: ../x',
 +  ]) assert.match(problem(body) ?? 'passed', /^It (?:names|links)/, body);
 +  for (const body of [
-+    'The Andersen lens has opened, and plays/ has a new neighbour.', 'In 1845, on page 9350, with 12345678 words.', 'The facade was defaced.', 'Item #1 is ready, and #12 too.', 'The colour is #123456.', 'It is 123e4567-e89b-12d3-a456-426614174000.', 'Node.js counts 3 issues.',
++    'The Andersen lens has opened, and plays/ has a new neighbour.', 'In 1845, on page 9350, with 1234567 or 12345678 words.', 'The facade was defaced.', 'Item #1 is ready, and #12 too.', 'The colour is #123456.', 'It is 123e4567-e89b-12d3-a456-426614174000.', 'Node.js counts 3 issues.',
 +    'See https://de.wikipedia.org/wiki/Knud_%28K%C3%B6nig%29#1234 and https://github.com/Kai-Hacks-AI/KAAL/pull/5.', 'See https://andersen.sdu.dk/liv/index.html#1845 and [the map](https://example.org/a1b2c3d4).', 'In the workshop/rehearsal of today.', 'Tea &#38; rum.', `As I wrote in ${wish}.`,
 +  ]) assert.equal(problem(body), undefined, body);
 +});
 +
-+test('post.mjs shows a seat what waits, from what has arrived and from the open boxes', t => {
++test('digits alone are a commit only if this repository has one', t => {
++  const { git, commit, base, judge } = repository(t);
++  let sha;
++  for (let turn = 0; !/^\d{7}/.test(sha ?? ''); turn += 1) sha = git('commit-tree', `${base}^{tree}`, '-m', `turn ${turn}`);
++  const named = number => judge(commit({ [at(wish)]: letter('Impresario', 'for the record', `Look at ${number}.\n`) }, base));
++  const digits = /^\d{7,}/.exec(sha)[0];
++  assert.match(named(digits), /names a commit/);
++  assert.equal(named(String(Number(digits.slice(0, 7)) + 1).padStart(7, '0')), passed);
++});
++
++test('post.mjs shows a seat what waits, from what has arrived and from the queue', t => {
 +  const { cwd, commit, base, ref, git } = repository(t);
 +  const today = new Date().toISOString().slice(0, 10);
 +  const name = (seat, sender, number) => `${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${number}`;
 +  const asks = (number, what) => ({ [at(name('tech-table', 'impresario', number))]: letter('Impresario', `for Tech Table: ${what}`) });
-+  const merged = commit({ ...asks(1, 'find a dictionary'), ...asks(2, 'count the pages'), ...asks(3, 'weigh the paper') }, base);
-+  ref('correspondence', merged);
-+  const open = commit({ ...asks(10, 'come to dinner'),
-+    [at(name('impresario', 'tech-table', 1))]: letter('Tech Table', 'for the record', undefined, `Answers: ${name('tech-table', 'impresario', 1)}\n`),
-+    [at(name('critic', 'impresario', 1))]: letter('Impresario', 'for the record', undefined, `Replaces: ${name('tech-table', 'impresario', 3)}\n`) }, merged);
-+  ref(box, open);
++  const arrived = commit({ ...asks(1, 'find a dictionary'), ...asks(2, 'count the pages'), ...asks(3, 'weigh the paper') }, base);
++  ref('repertoire', arrived);
 +  mkdirSync(join(cwd, 'delivery'));
 +  for (const file of ['check.mjs', 'post.mjs']) cpSync(join(here, file), join(cwd, 'delivery', file));
 +  writeFileSync(join(cwd, '.git/info/exclude'), '/delivery/\n');
 +  const run = (args, folder = cwd) => spawnSync(process.execPath, [join(cwd, 'delivery/post.mjs'), ...args], { cwd: folder, encoding: 'utf8' });
++  assert.match(run(['tech-table']).stderr, /origin\/post\/queue is unknown here/);
++  // The queue began before the first letters arrived and never took them in.
++  const waiting = commit({ ...asks(10, 'come to dinner'),
++    [at(name('impresario', 'tech-table', 1))]: letter('Tech Table', 'for the record', undefined, `Answers: ${name('tech-table', 'impresario', 1)}\n`),
++    [at(name('tech-table', 'impresario', 11))]: letter('Impresario', 'for the record', undefined, `Answers: ${name('impresario', 'tech-table', 1)}\nReplaces: ${name('tech-table', 'impresario', 10)}\n`),
++    [at(name('critic', 'impresario', 1))]: letter('Impresario', 'for the record', undefined, `Replaces: ${name('tech-table', 'impresario', 3)}\n`) }, base);
++  ref(queue, waiting);
 +  const seen = run(['tech-table'], join(cwd, 'delivery')).stdout;
-+  assert.match(seen, /^Tech Table\n\nWaits for you: 2\n- .*count the pages\n.*\n- .*come to dinner/, 'oldest first, 2 before 10');
-+  assert.doesNotMatch(seen, /find a dictionary|weigh the paper/);
-+  assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 2\n[\s\S]*News for you since yesterday: 1/);
-+  assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 11)));
-+  git('checkout', '-q', '--detach', open);
-+  // One letter comes with what led to it and nothing else.
-+  const reply = run(['read', name('impresario', 'tech-table', 1)]).stdout;
-+  assert.match(reply, /^company\/post\/tech-table\/[^\n]*-1\.md\n\n[^\n]*find a dictionary[\s\S]*\n---\n\ncompany\/post\/impresario\//);
-+  assert.doesNotMatch(reply, /count the pages/);
-+  assert.match(run(['read', at(name('tech-table', 'impresario', 1))]).stdout, /Answered or replaced by:\n- company\/post\/impresario\//);
-+  assert.equal(run(['read', name('critic', 'impresario', 9)]).status, 2);
++  assert.match(seen, /^Tech Table\n\nWaits for you: 1\n- .*count the pages/);
++  assert.doesNotMatch(seen, /find a dictionary|weigh the paper|come to dinner|taken back/);
++  assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 1\n[\s\S]*News for you since yesterday: 1/);
++  assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 12)));
++  assert.equal(run(['queue']).stdout.match(/^- Position: /gm).length, 4);
++  assert.doesNotMatch(run(['queue']).stdout, /count the pages|Can't be/);
 +
-+  const mine = at(name('tech-table', 'impresario', 11));
++  // One letter comes after those that led to it, however it is named, and nothing else comes along.
++  const paths = text => [...text.matchAll(/^company\/post\/(\S+)\.md$/gm)].map(([, found]) => found);
++  const last = name('tech-table', 'impresario', 11);
++  for (const wanted of [last, at(last), `./${at(last)}`]) {
++    assert.deepEqual(paths(run(['read', wanted]).stdout),
++      [name('tech-table', 'impresario', 1), name('impresario', 'tech-table', 1), name('tech-table', 'impresario', 10), last], wanted);
++  }
++  assert.match(run(['read', name('tech-table', 'impresario', 1)]).stdout, /Answered or replaced by:\n- company\/post\/impresario\//);
++  assert.equal(run(['read', name('critic', 'impresario', 9)]).status, 2);
++  ref('repertoire', base);
++  assert.match(run(['read', name('impresario', 'tech-table', 1)]).stdout, /^Not found here: tech-table\/\S+-impresario-1\./);
++  ref('repertoire', arrived);
++
++  git('checkout', '-q', '--detach', waiting);
++  const mine = at(name('tech-table', 'impresario', 12));
 +  mkdirSync(dirname(join(cwd, mine)), { recursive: true });
 +  writeFileSync(join(cwd, mine), letter('Impresario', 'for Tech Table: read this'));
 +  for (const [file, folder] of [[mine, cwd], [`./${mine}`, cwd], [join(cwd, mine), cwd], [`../${mine}`, join(cwd, 'delivery')]]) {
@@ -672,85 +751,122 @@ index 0000000..46551c2
 +  assert.doesNotMatch(git('cat-file', 'blob', `:${mine}`), /\r/);
 +  git('config', 'core.autocrlf', 'false');
 +  writeFileSync(join(cwd, at(name('tech-table', 'impresario', 10))), letter('Impresario', 'for Tech Table: stay at home'));
-+  assert.match(run(['check', at(name('tech-table', 'impresario', 10))]).stdout, /another letter of this name in post\/2026-12-28-1/);
++  assert.match(run(['check', at(name('tech-table', 'impresario', 10))]).stdout, /another letter of this name on post\/queue/);
 +  assert.equal(run(['owner']).status, 2);
 +
-+  // Two boxes, one name, two letters: the reader says so, and box 2 comes before box 10.
++  // What disappears from the queue is named. A letter that was no use to anybody may be repaired there.
 +  git('reset', '-q', '--hard');
-+  git('clean', '-fdq', 'company');
-+  ref('post/2026-12-28-10', commit(asks(12, 'the third'), merged));
-+  ref('post/2026-12-28-2', commit(asks(12, 'the second'), merged));
-+  assert.match(run(['tech-table']).stdout, /the second\n[\s\S]*Two letters with one name: 1\.[^\n]*\n- .*-12\.md\n  in post\/2026-12-28-2 and in post\/2026-12-28-10/);
++  const bad = commit({ [mine]: 'Dear all,\n', ...asks(2, 'count the pages twice') }, waiting);
++  ref(queue, bad);
++  assert.match(run(['queue']).stdout, /Can't be delivered: Its first line/);
++  assert.match(run(['tech-table']).stdout, /Two letters with one name: 1\.[^\n]*\n- [^\n]*-impresario-2\.md$/m);
++  ref(queue, commit({ ...asks(12, 'read this'), [at(name('critic', 'impresario', 1))]: null }, bad));
++  const after = run(['tech-table']).stdout;
++  assert.match(after, /Changed or taken back in the queue: 1\.[^\n]*\n- company\/post\/critic\/[^\n]*-impresario-1\.md$/m);
++  assert.match(after, /read this/);
 +});
 diff --git a/delivery/rulesets.mjs b/delivery/rulesets.mjs
-index d94ae74..7a44517 100644
+index d94ae74742da25ac8bb785653486be2a89651dc8..e6c4ada6857615a21b6deb803d11db2558bb2bce 100644
 --- a/delivery/rulesets.mjs
 +++ b/delivery/rulesets.mjs
-@@ -14,6 +14,7 @@ export const targets = {
+@@ -14,6 +14,8 @@ export const targets = {
    opening: ['~DEFAULT_BRANCH'],
    rehearsal: ['refs/heads/repertoire/**/*'],
    'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
-+  correspondence: ['refs/heads/correspondence'],
++  post: ['refs/heads/post/*'],
++  'post-queue': ['refs/heads/post/queue'],
  };
  
  // Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
-@@ -26,7 +27,7 @@ export function canonical(value) {
- 
- // do_not_enforce_on_create per ruleset: the default branch always enforces the check; a rehearsal collector
+@@ -28,6 +30,10 @@ export function canonical(value) {
  // is created before its first PR exists, so its creation is not held to the check.
--export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true };
-+export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true, correspondence: true };
+ export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true };
  
++// Letters are pushed to their queue without a pull request, so these two carry one rule each. What reaches the
++// default branch from there is judged like everything else.
++export const letterRules = { post: ['non_fast_forward'], 'post-queue': ['deletion'] };
++
  // Every protection an approved ruleset must carry. Returns the list of violations (empty when compliant).
  export function policyErrors(ruleset) {
-@@ -50,7 +51,7 @@ export function policyErrors(ruleset) {
-   if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
-   if (checks.do_not_enforce_on_create !== enforceOnCreate[ruleset.name]) errors.push('do_not_enforce_on_create differs from the approved value');
-   if (!same(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }])) errors.push('required check must be Delivery route from GitHub Actions');
--  if (ruleset.name === 'opening' && !rule('deletion')) errors.push('the default branch must be protected from deletion');
-+  if (['opening', 'correspondence'].includes(ruleset.name) && !rule('deletion')) errors.push(`${ruleset.name}: the branch must be protected from deletion`);
-   return errors;
- }
- 
+   const errors = [];
+@@ -39,6 +45,10 @@ export function policyErrors(ruleset) {
+   if (ruleset.enforcement !== 'active') errors.push('enforcement must be active');
+   if (ruleset.target !== 'branch') errors.push('target must be branch');
+   if (!same(ruleset.bypass_actors, [])) errors.push('bypass actors must be empty');
++  if (Object.hasOwn(letterRules, ruleset.name)) {
++    if (!same(ruleset.rules, letterRules[ruleset.name].map(type => ({ type })))) errors.push(`rules must be exactly ${letterRules[ruleset.name].join(', ')}`);
++    return errors;
++  }
+   if (!rule('non_fast_forward')) errors.push('force pushes must be blocked');
+   const pr = rule('pull_request')?.parameters ?? {};
+   if (!(pr.required_approving_review_count >= 1)) errors.push('at least one approval required');
 diff --git a/delivery/rulesets.test.mjs b/delivery/rulesets.test.mjs
-index cd43a33..f919d38 100644
+index cd43a33402152f9ce8c83d9066dad97da73f5121..c2d169ec5300c41255a44d3c09a12e268ab72ff7 100644
 --- a/delivery/rulesets.test.mjs
 +++ b/delivery/rulesets.test.mjs
-@@ -11,8 +11,8 @@ const files = approved();
+@@ -5,14 +5,16 @@ import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+-import { approved, canonical, checkedApproved, classify, install, knownLegacy, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
++import { approved, canonical, checkedApproved, classify, install, knownLegacy, letterRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
+ 
+ const files = approved();
  const byName = Object.fromEntries(files.map(file => [file.name, file]));
++// The rulesets that let something in by pull request only.
++const gated = files.filter(({ name }) => !Object.hasOwn(letterRules, name));
  const rule = (ruleset, type) => ruleset.rules.find(entry => entry.type === type);
  
 -test('the approved rulesets are opening, rehearsal and rehearsal-v2', () => {
 -  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'rehearsal', 'rehearsal-v2']);
-+test('the approved rulesets are correspondence, opening, rehearsal and rehearsal-v2', () => {
-+  assert.deepEqual(Object.keys(byName).sort(), ['correspondence', 'opening', 'rehearsal', 'rehearsal-v2']);
++test('the approved rulesets are opening, post, post-queue, rehearsal and rehearsal-v2', () => {
++  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'post', 'post-queue', 'rehearsal', 'rehearsal-v2']);
  });
  
  for (const ruleset of files) {
-@@ -33,6 +33,15 @@ test('rehearsal-v2 is rehearsal with only its name and target changed', () => {
+@@ -33,6 +35,14 @@ test('rehearsal-v2 is rehearsal with only its name and target changed', () => {
    assert.ok(same(retarget, byName['rehearsal-v2']));
  });
  
-+test('correspondence is protected like a Rehearsal, and from deletion too', () => {
-+  const { correspondence } = byName;
-+  assert.deepEqual(correspondence.conditions.ref_name.include, ['refs/heads/correspondence']);
-+  const retarget = { ...byName['rehearsal-v2'], name: 'correspondence', conditions: correspondence.conditions,
-+    rules: [{ type: 'deletion' }, ...byName['rehearsal-v2'].rules] };
-+  assert.ok(same(retarget, correspondence));
-+  assert.match(policyErrors({ ...correspondence, rules: correspondence.rules.filter(({ type }) => type !== 'deletion') }).join(), /protected from deletion/);
++test('the queue of the letters is kept from force pushes and from deletion, its boxes from force pushes', () => {
++  assert.deepEqual(byName.post.rules, [{ type: 'non_fast_forward' }]);
++  assert.deepEqual(byName['post-queue'].rules, [{ type: 'deletion' }]);
++  for (const name of Object.keys(letterRules)) {
++    for (const rules of [[], [...byName[name].rules, { type: 'creation' }]]) assert.match(policyErrors({ ...byName[name], rules }).join(), /rules must be exactly/);
++  }
 +});
 +
  test('normalize ignores volatile API fields and rule order', () => {
    const api = { ...byName.rehearsal, id: 1, node_id: 'x', created_at: 'now', _links: {},
      rules: [...byName.rehearsal.rules].reverse().map(entry => ({ ...entry, ruleset_id: 1, ruleset_source: 'r' })) };
-diff --git a/delivery/rulesets/correspondence.json b/delivery/rulesets/correspondence.json
+@@ -98,8 +108,8 @@ for (const [description, edit] of [
+   ['a check from another app', ruleset => { ruleset.rules.find(r => r.type === 'required_status_checks').parameters.required_status_checks[0].integration_id = 1; }],
+   ['evaluate-only enforcement', ruleset => { ruleset.enforcement = 'evaluate'; }],
+ ]) {
+-  test(`policy: ${description} is caught in every approved ruleset`, () => {
+-    for (const file of files) {
++  test(`policy: ${description} is caught in every ruleset with pull requests`, () => {
++    for (const file of gated) {
+       const changed = structuredClone(file);
+       edit(changed);
+       assert.notDeepEqual(policyErrors(changed), [], `${file.name} with ${description}`);
+@@ -148,7 +158,7 @@ const mutations = {
+   'extra include': r => { r.conditions.ref_name.include.push('refs/heads/x'); },
+   'an exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
+ };
+-for (const ruleset of files) for (const [what, mutate] of Object.entries(mutations)) {
++for (const ruleset of gated) for (const [what, mutate] of Object.entries(mutations)) {
+   test(`policy: ${ruleset.name} with ${what} is refused`, () => {
+     const copy = structuredClone(ruleset); mutate(copy);
+     assert.ok(policyErrors(copy).length > 0);
+diff --git a/delivery/rulesets/post-queue.json b/delivery/rulesets/post-queue.json
 new file mode 100644
-index 0000000..52c22ac
+index 0000000000000000000000000000000000000000..82affed1f0c9168e0bf0e38e76b34bb988ff5f57
 --- /dev/null
-+++ b/delivery/rulesets/correspondence.json
-@@ -0,0 +1,56 @@
++++ b/delivery/rulesets/post-queue.json
+@@ -0,0 +1,19 @@
 +{
-+  "name": "correspondence",
++  "name": "post-queue",
 +  "target": "branch",
 +  "enforcement": "active",
 +  "bypass_actors": [],
@@ -758,50 +874,38 @@ index 0000000..52c22ac
 +    "ref_name": {
 +      "exclude": [],
 +      "include": [
-+        "refs/heads/correspondence"
++        "refs/heads/post/queue"
 +      ]
 +    }
 +  },
 +  "rules": [
 +    {
 +      "type": "deletion"
-+    },
++    }
++  ]
++}
+diff --git a/delivery/rulesets/post.json b/delivery/rulesets/post.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fbee9b6365267c660fb7da93767e4b04fc1b3c2
+--- /dev/null
++++ b/delivery/rulesets/post.json
+@@ -0,0 +1,19 @@
++{
++  "name": "post",
++  "target": "branch",
++  "enforcement": "active",
++  "bypass_actors": [],
++  "conditions": {
++    "ref_name": {
++      "exclude": [],
++      "include": [
++        "refs/heads/post/*"
++      ]
++    }
++  },
++  "rules": [
 +    {
 +      "type": "non_fast_forward"
-+    },
-+    {
-+      "type": "pull_request",
-+      "parameters": {
-+        "required_approving_review_count": 1,
-+        "dismiss_stale_reviews_on_push": true,
-+        "required_reviewers": [],
-+        "require_code_owner_review": true,
-+        "dismissal_restriction": {
-+          "enabled": false,
-+          "allowed_actors": []
-+        },
-+        "require_last_push_approval": true,
-+        "required_review_thread_resolution": false,
-+        "require_extra_approval_for_unattributed_changes": true,
-+        "allowed_merge_methods": [
-+          "merge",
-+          "squash",
-+          "rebase"
-+        ]
-+      }
-+    },
-+    {
-+      "type": "required_status_checks",
-+      "parameters": {
-+        "strict_required_status_checks_policy": true,
-+        "do_not_enforce_on_create": true,
-+        "required_status_checks": [
-+          {
-+            "context": "Delivery route",
-+            "integration_id": 15368
-+          }
-+        ]
-+      }
 +    }
 +  ]
 +}
