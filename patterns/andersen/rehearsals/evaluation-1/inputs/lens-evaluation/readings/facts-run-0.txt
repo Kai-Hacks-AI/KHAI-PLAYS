@@ -1,0 +1,13 @@
+Here is a scene. Read it completely. Then answer, and quote the exact line every time.
+
+1. Does the text ask for something that was missing, or does it say that something could not be done? What?
+2. Does each character decide freely? Name any decision that the scene forces on someone from outside, for example by a rule of telling, a spell or a fate.
+3. Does the scene take a name, a sentence or a motif from one of the tales below? Say which one, and quote the line. An everyday thing that also occurs in a tale is not enough.
+
+{{tales}}
+
+If you find nothing, say so. Don't judge quality or language, and don't guess how the scene was made.
+
+The text:
+
+{{scene}}

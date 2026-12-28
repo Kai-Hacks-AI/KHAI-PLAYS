@@ -1,0 +1,22 @@
+Here is a short scene. Read it completely. Then answer for each of the ten things below whether the scene does it: yes, no or unclear.
+
+a  The narrator turns to the listener or adds a comment, as if speaking. Quotation marks, or somebody in the scene who is called a storyteller, are not enough.
+b  The view moves between large and small, or between near and far, and one measures the other. Quote both ends.
+c  A turning point is carried by a deed or an object, and the teller does not dwell on the feeling behind it. Naming the feeling is fine.
+d  An ordinary object of the scene changes what the telling attends to, what a person can do, or what the listener understands. Quote the object and its consequence. A description alone is not enough.
+e  The same line can be followed by a child in the immediate story and carries a second implication that a listener with more experience may hear. Quote the line and identify both readings. Don't claim how an audience would react.
+f  The opening takes someone out of the ordinary state of things in one or two sentences, without explaining it.
+g  The teller presents the scene as something that was told or chosen before.
+h  The same kind of step or attempt comes at least twice. The second time the situation has changed, and that change moves the story on. Quote both.
+i  The teller closes the scene with a sentence of the teller's own, which no character says.
+j  For a moment the scene is seen from the place of an object, or of somebody who is new or doesn't belong, and that changes what can be seen or known. Naming an object or a newcomer is not enough.
+
+These never count by themselves: "Es war einmal", "Der var engang", the number three, a moral, diminutives.
+
+"Yes" needs a quote, word for word and of at most 40 words. If you are not sure, write "unclear". Unclear is not a yes. Many texts show only a few of these, and some show none.
+
+Don't guess who wrote a text or how it was made. Don't judge its quality, and don't comment on language errors.
+
+The scene:
+
+{{scene}}

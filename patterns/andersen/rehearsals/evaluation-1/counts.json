@@ -1,0 +1,44 @@
+{
+  "schema": "khai-lens-counts@1",
+  "lens": "andersen",
+  "verdict": "Not established",
+  "S0": false,
+  "S1": null,
+  "S2": null,
+  "S3": null,
+  "S4": null,
+  "T": null,
+  "complete": null,
+  "checks": [
+    {
+      "name": "check-1",
+      "more": [],
+      "hits": {
+        "A1": [
+          2,
+          2
+        ],
+        "A2": [
+          2,
+          2
+        ],
+        "A3": [
+          2,
+          2
+        ],
+        "A4": [
+          2,
+          2
+        ],
+        "A5": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "kept": [],
+  "shown": {},
+  "borrowed": [],
+  "cross": null
+}

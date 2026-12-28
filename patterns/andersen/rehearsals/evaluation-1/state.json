@@ -1,0 +1,20 @@
+{
+  "schema": "khai-lens-steps@1",
+  "lens": "andersen",
+  "check": "2026-12-27T22:43:57.305Z",
+  "host": "win32 10.0.26300, Node v24.20.0",
+  "order": [
+    "run-4",
+    "run-1",
+    "run-2",
+    "run-3",
+    "run-6",
+    "run-5"
+  ],
+  "steps": {
+    "reader-1": {
+      "started": "2026-12-28T08:10:32.652Z",
+      "done": "2026-12-28T08:11:14.499Z"
+    }
+  }
+}
