@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { onPage, reduce } from './originals.mjs';
+import { onPage, reduce, share, words } from './originals.mjs';
 
 const script = fileURLToPath(new URL('./originals.mjs', import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
@@ -41,4 +41,21 @@ test('only a passage by others is taken out', () => {
 test('a passage is found through layout', () => {
   assert.ok(onPage('Den, der k&oslash;ber.'.replace('&oslash;', 'ø'), '<p>§ 1. Den, <b>der</b> k&oslash;&shy;ber.</p>'));
   assert.ok(!onPage('Den, der sælger.', '<p>Den, der køber.</p>'));
+});
+
+test('the name of a sign leaves no letters behind', () => {
+  assert.ok(onPage('The agency’s § 5 à la carte', '<p>The agency&rsquo;s &sect;&nbsp;5 &agrave; la carte</p>'));
+});
+
+test('a page is read in the encoding that it names', () => {
+  const page = '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><p>für die Behörde</p>';
+  assert.ok(share('für die Behörde', words(Buffer.from(page, 'latin1'))) === 100);
+  assert.ok(share('für die Behörde', words(Buffer.from('<p>für die Behörde</p>', 'latin1'), 'text/html; charset=ISO-8859-1')) === 100);
+});
+
+test('a passage with something in between is found in part', () => {
+  const passage = 'The first half of this sentence is long enough to be found, and so is the second half of the very same sentence.';
+  const part = share(passage, passage.replace(', and', ' [page 12 of the bulletin] , and'));
+  assert.ok(part > 90 && part < 100, String(part));
+  assert.equal(share(passage, 'Something else altogether stands on this page, and nothing of it is in the passage.'), 0);
 });

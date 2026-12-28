@@ -3,12 +3,14 @@
 // It never prints a text, a key or which item is changed.
 //   node originals.mjs check         the exact files can be had, and references/ says the same without the passages
 //   node originals.mjs get <folder>  writes the nine exact files into <folder>, for example into this study
-//   node originals.mjs compare       looks for each passage on the page that it came from
+//   node originals.mjs compare [folder]
+//                                    looks for each passage on the page that it came from. A page that the script can't open
+//                                    can be saved from the browser into the folder, under the name that the script gives it
 // Exit 0: as expected. Exit 1: something differs. Exit 2: it could not be done.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, parse, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -57,40 +59,99 @@ export function reduced(files) {
   }));
 }
 
+const accents = { grave: '\u0300', acute: '\u0301', circ: '\u0302', tilde: '\u0303', uml: '\u0308', ring: '\u030a', cedil: '\u0327' };
+const lettersByName = { szlig: 'ß', aelig: 'æ', AElig: 'Æ', oslash: 'ø', Oslash: 'Ø' };
+// A name that isn't a letter, such as &sect; or &rsquo;, must not leave its own letters behind.
+const byName = (_, name) => {
+  const accented = /^([a-zA-Z])(grave|acute|circ|tilde|uml|ring|cedil)$/.exec(name);
+  return accented ? accented[1] + accents[accented[2]] : lettersByName[name] ?? ' ';
+};
 const plain = html => html.replace(/<!--.*?-->|<(style|script|sup)\b.*?<\/\1>/gs, '').replace(/<[^>]*>/g, '')
   .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
   .replace(/&#(\d+);/g, (_, number) => String.fromCodePoint(Number(number)))
-  .replace(/&([a-zA-Z]+);/g, (whole, name) => ({ nbsp: ' ', amp: '&', shy: '', quot: '"', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä',
-    Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', aelig: 'æ', oslash: 'ø', aring: 'å', AElig: 'Æ', Oslash: 'Ø', Aring: 'Å', eacute: 'é' })[name] ?? whole);
+  .replace(/&([a-zA-Z]+);/g, byName);
 const letters = text => text.normalize('NFC').replace(/[^\p{L}]/gu, '').toLowerCase();
-export const onPage = (passage, html) => letters(plain(html)).includes(letters(passage));
 
-async function compare(files) {
-  let short = 0;
+// How much of a passage stands on the page, in percent: the letters that lie in some stretch of 24 that the page has too.
+export function share(passage, page) {
+  const [wanted, given] = [letters(passage), letters(page)];
+  if (wanted && given.includes(wanted)) return 100;
+  const stretch = 24;
+  let covered = 0;
+  let end = 0;
+  for (let at = 0; at + stretch <= wanted.length; at++) {
+    if (!given.includes(wanted.slice(at, at + stretch))) continue;
+    covered += at + stretch - Math.max(at, end);
+    end = at + stretch;
+  }
+  return Math.min(99, Math.floor(100 * covered / (wanted.length || 1)));
+}
+export const onPage = (passage, html) => share(passage, plain(html)) === 100;
+
+// The words of a page: a PDF through pdftotext, anything else in the encoding that it names.
+export function words(bytes, type = '') {
+  if (bytes.subarray(0, 5).toString('latin1') === '%PDF-') {
+    return execFileSync('pdftotext', ['-', '-'], { input: bytes, maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'ignore'] }).toString('utf8');
+  }
+  const encoding = (/charset=["']?([\w-]+)/i.exec(type) ?? /(?:charset|encoding)=["']?([\w-]+)/i.exec(bytes.subarray(0, 2048).toString('latin1')))?.[1];
+  const text = new TextDecoder(encoding ?? 'utf-8').decode(bytes);
+  return /<\w/.test(text) ? plain(text) : text;
+}
+
+async function open(url) {
+  let reason;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise(done => setTimeout(done, 2000 * attempt));
+    try {
+      const answer = await fetch(url, { headers: { 'user-agent': 'reader-suitability-check/1.0' }, signal: AbortSignal.timeout(60_000) });
+      if (answer.ok) return { bytes: Buffer.from(await answer.arrayBuffer()), type: answer.headers.get('content-type') ?? '' };
+      reason = `answered ${answer.status}`;
+    } catch (error) {
+      reason = error.cause?.code ?? error.name;
+    }
+  }
+  return { reason };
+}
+
+async function read(page, folder) {
+  const saved = folder && readdirSync(folder).find(name => parse(name).name === page.name);
+  const { bytes, type, reason } = saved ? { bytes: readFileSync(join(folder, saved)) } : await open(page.url);
+  if (!bytes) return { reason };
+  try {
+    return { text: words(bytes, type) };
+  } catch (error) {
+    return { reason: error.code === 'ENOENT' ? 'a PDF, and pdftotext is not installed' : 'could not be read' };
+  }
+}
+
+async function compare(files, folder) {
+  let left = 0;
   for (const language of languages) {
     const { sources } = JSON.parse(files.get(`origin-${language}.json`));
     const texts = new Map(JSON.parse(files.get(`items-${language}.json`)).items.map(item => [item.id, item.text]));
     const pages = new Map();
-    const lost = [];
-    const closed = [];
-    let found = 0;
     for (const [id, source] of Object.entries(sources)) {
       if (!source.url) continue;
-      if (!pages.has(source.url)) {
-        pages.set(source.url, await fetch(source.url, { headers: { 'user-agent': 'reader-suitability-check/1.0' } })
-          .then(answer => answer.ok ? answer.text() : null, () => null));
-      }
-      const page = pages.get(source.url);
-      if (page === null) closed.push(id);
-      else if (onPage(source.baseline ?? texts.get(id), page)) found++;
-      else lost.push(id);
+      const url = source.url.split('#')[0];
+      if (!pages.has(url)) pages.set(url, { url, name: `${language}-${String(pages.size + 1).padStart(2, '0')}`, ids: [] });
+      pages.get(url).ids.push(id);
     }
-    short += lost.length + closed.length;
-    console.log(`${language}: ${found} passages found on their page, ${lost.length} not found, ${closed.length} pages not opened`);
-    if (lost.length) console.log(`  not found, look by hand: ${lost.sort().join(', ')}`);
-    if (closed.length) console.log(`  not opened: ${closed.sort().join(', ')}`);
+    let found = 0;
+    const lines = [];
+    for (const page of pages.values()) {
+      const { text, reason } = await read(page, folder);
+      const rest = page.ids.map(id => [id, text === undefined ? 0 : share(sources[id].baseline ?? texts.get(id), text)]).filter(([, part]) => part < 100);
+      found += page.ids.length - rest.length;
+      left += rest.length;
+      if (!rest.length) continue;
+      lines.push(`  ${page.name} ${page.url}`);
+      lines.push(text === undefined ? `    not opened (${reason}): ${rest.map(([id]) => id).join(', ')}`
+        : `    not found whole: ${rest.map(([id, part]) => `${id} ${part} %`).join(', ')}`);
+    }
+    console.log(`${language}: ${found} of ${Object.values(sources).filter(source => source.url).length} passages found on their page`);
+    for (const line of lines) console.log(line);
   }
-  return short ? 1 : 0;
+  return left ? 1 : 0;
 }
 
 async function main([step, target]) {
@@ -111,8 +172,8 @@ async function main([step, target]) {
     console.log(`${files.size} files written. These are local copies. Don't commit them.`);
     return 0;
   }
-  if (step === 'compare') return compare(originals());
-  throw new Stop('usage: originals.mjs check | get <folder> | compare');
+  if (step === 'compare') return compare(originals(), target);
+  throw new Stop('usage: originals.mjs check | get <folder> | compare [folder with saved pages]');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

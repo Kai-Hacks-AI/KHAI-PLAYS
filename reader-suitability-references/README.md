@@ -22,13 +22,7 @@ Steps 2 and 3 can also go before the patch. Then a Sync brings the patch in befo
 
 ## Before step 4
 
-The passages have to be looked for on their pages once, from a machine that can open them:
-
-```
-node playmaking/opera/evaluation/reader-suitability/tools/originals.mjs compare
-```
-
-It names what it doesn't find by number only. Some of these sites build their pages in the browser, so a passage that isn't found is looked up by hand. It is no proof that the source is wrong.
+Every passage has to be accounted for on its page, once. [How that is done](by-hand.md), and what counts, waits for the Owner's yes. No person has to read a passage for it.
 
 ## How it was made
 
