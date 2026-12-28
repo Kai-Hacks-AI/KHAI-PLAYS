@@ -1,0 +1,133 @@
+diff --git a/delivery/post.md b/delivery/post.md
+index aa2814c..74ef9fb 100644
+--- a/delivery/post.md
++++ b/delivery/post.md
+@@ -27,6 +27,7 @@ The Impresario
+ - **Somebody has to do something:** end the first line with `for <seat>: <what>`. The letter stays open until that seat answers.
+ - **It is only news:** end it with `for the record`.
+ - **You answer:** put `Answers: tech-table/2026-12/28-impresario-4` under the first line, and send your letter to the one who asked. "Not yet, I am waiting for the dictionary" is an answer too.
++- **You need a word from the Owner:** write to the Intendant and end the first line with `for the Intendant: ask the Owner <what>`. One question, one letter. The Intendant answers it once the Owner has spoken, and quotes the Owner's words. The Owner's "not now" is an answer too.
+ - **You change your mind:** write a new letter with `Replaces: <letter>`. A letter that was sent stays as it was.
+ 
+ **A letter names no pull request, issue, branch, commit or file of the repository.** Say "the Andersen lens", and everybody knows. Another letter is named without its ending. A pull request may name a letter, with a line `Serves: tech-table/2026-12/28-impresario-4` in its description.
+@@ -40,6 +41,8 @@ node delivery/post.mjs tech-table
+ 
+ It shows what waits for you, whose answer you wait for, and the news since yesterday. The oldest comes first. That isn't the order of importance. `node delivery/post.mjs read <letter>` shows one letter with those that led to it, so you don't have to read the rest. It shows the letters that have arrived and those that still wait in the queue.
+ 
++`node delivery/post.mjs owner` shows what waits for the Owner, from all seats, with the oldest question first. It is worked out from the letters each time, so nobody keeps a list. An answer from the Intendant takes a question off it, and so does a `Replaces:` from the seat that asked.
++
+ **Here we see whether a letter has its answer, and nothing more.** The post is no work tracker. A letter may tell that somebody has begun, waits or has delivered. It never creates a commission and never changes the state of one. If you answer a wish with "not yet", the letter is answered. What is still to be done stands with the commission.
+ 
+ ## Sending
+diff --git a/delivery/post.mjs b/delivery/post.mjs
+index ea43c0f..993c4bb 100644
+--- a/delivery/post.mjs
++++ b/delivery/post.mjs
+@@ -10,6 +10,7 @@ import { letterAt, letterProblem, postQueue, readLetter, seats } from './check.m
+ const home = 'repertoire';
+ 
+ const usage = `usage: node delivery/post.mjs <seat>                 what waits for this seat
++       node delivery/post.mjs owner                   what waits for the Owner
+        node delivery/post.mjs read <letter>           one letter, after those that led to it
+        node delivery/post.mjs queue                   what waits for the next box
+        node delivery/post.mjs next <sender> <seat>    the path for a new letter
+@@ -80,6 +81,31 @@ function show(seat, today) {
+   return [seats[seat], ...parts].join('\n\n');
+ }
+ 
++/** What the seats want to know from the Owner. Each question lies with the Intendant and ends "for the Intendant: ask the Owner ...". */
++function forTheOwner(today) {
++  const { letters, clashes } = collect();
++  const waiting = openLetters(letters).filter(({ seat }) => seat === 'intendant').map(letter => {
++    const [what, result, action] = letter.text.split('\n')[0].replace(/^Position: [^,]+, /, '').split(' | ');
++    return { ...letter, what, result, wish: action.replace(/^for (?:the )?[^:]+: /, '') };
++  });
++  const isQuestion = ({ wish }) => /^ask the Owner\b/i.test(wish);
++  const questions = waiting.filter(isQuestion);
++  const unclear = waiting.filter(letter => !isQuestion(letter) && /\bOwner\b/i.test(letter.wish));
++  const age = day => {
++    const days = Math.max(0, Math.round((Date.parse(today) - Date.parse(day)) / 86400000));
++    return days ? `for ${days} ${days === 1 ? 'day' : 'days'}` : 'since today';
++  };
++  const parts = [`Waits for the Owner: ${questions.length || 'nothing'}`,
++    ...questions.map(({ what, result, wish, sender, day, path }, at) => `${at + 1}. ${what}: ${result}\n   ${wish[0].toUpperCase()}${wish.slice(1)}\n   ${seats[sender]}, ${age(day)}: ${path}`)];
++  if (unclear.length) {
++    parts.push(`These name the Owner, and the Intendant sorts them: ${unclear.length}`
++      + unclear.map(({ text, path }) => `\n- ${text.split('\n')[0]}\n  ${path}`).join(''));
++  }
++  if (clashes.length) parts.push(`Two letters with one name: ${clashes.length}. "node delivery/post.mjs intendant" shows them.`);
++  parts.push('Pull requests that wait for an approval are not in the post.');
++  return parts.join('\n\n');
++}
++
+ /** One letter with what led to it, the oldest first, so that nobody has to look through the whole post. */
+ function read(wanted) {
+   const { letters } = collect();
+@@ -151,6 +177,7 @@ function main(argv) {
+   const today = new Date().toISOString().slice(0, 10);
+   if (action && isSeat(action) && !rest.length) return show(action, today);
+   if (action === 'read' && rest.length === 1) return read(rest[0]);
++  if (action === 'owner' && !rest.length) return forTheOwner(today);
+   if (action === 'queue' && !rest.length) return queued();
+   if (action === 'next' && rest.length === 2 && rest.every(isSeat)) return next(...rest, today);
+   if (action === 'check' && rest.length) return check(rest);
+diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
+index d4bf120..c714c7c 100644
+--- a/delivery/post.test.mjs
++++ b/delivery/post.test.mjs
+@@ -238,7 +238,7 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
+   git('config', 'core.autocrlf', 'false');
+   writeFileSync(join(cwd, at(name('tech-table', 'impresario', 10))), letter('Impresario', 'for Tech Table: stay at home'));
+   assert.match(run(['check', at(name('tech-table', 'impresario', 10))]).stdout, /another letter of this name on post\/queue/);
+-  assert.equal(run(['owner']).status, 2);
++  assert.equal(run(['nobody']).status, 2);
+ 
+   // What disappears from the queue is named. A letter that was no use to anybody may be repaired there.
+   git('reset', '-q', '--hard');
+@@ -251,3 +251,46 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
+   assert.match(after, /Changed or taken back in the queue: 1\.[^\n]*\n- company\/post\/critic\/[^\n]*-impresario-1\.md$/m);
+   assert.match(after, /read this/);
+ });
++
++test('post.mjs owner lists the questions of all seats, until the Intendant answers or the seat takes them back', t => {
++  const { cwd, commit, base, ref } = repository(t);
++  const day = back => new Date(Date.now() - back * 86400000).toISOString().slice(0, 10);
++  const name = (seat, sender, number, back = 0) => `${seat}/${day(back).slice(0, 7)}/${day(back).slice(8)}-${sender}-${number}`;
++  mkdirSync(join(cwd, 'delivery'));
++  for (const file of ['check.mjs', 'post.mjs']) cpSync(join(here, file), join(cwd, 'delivery', file));
++  writeFileSync(join(cwd, '.git/info/exclude'), '/delivery/\n');
++  const owner = () => {
++    const run = spawnSync(process.execPath, [join(cwd, 'delivery/post.mjs'), 'owner'], { cwd, encoding: 'utf8' });
++    assert.equal(run.status, 0, run.stderr);
++    return run.stdout;
++  };
++  ref('repertoire', base);
++  ref(queue, base);
++  assert.match(owner(), /^Waits for the Owner: nothing\n\nPull requests/);
++
++  const songs = name('intendant', 'scene-shop', 1);
++  const reader = name('intendant', 'preview-panel', 1, 3);
++  const letters = {
++    [at(songs)]: letter('Scene Shop', 'for the Intendant: ask the Owner which song stays'),
++    [at(reader)]: letter('Preview Panel', 'for Intendant: Ask the Owner for a Danish reader'),
++    [at(name('intendant', 'tech-table', 1))]: letter('Tech Table', 'for the Intendant: for the Owner, two things to choose'),
++    [at(name('intendant', 'impresario', 1))]: letter('Impresario', 'for the Intendant: read the plan'),
++    [at(name('critic', 'impresario', 1))]: letter('Impresario', 'for the Critic: ask the Owner nothing yet'),
++  };
++  for (const [path, text] of Object.entries(letters)) assert.equal(letterProblem(path, Buffer.from(text), () => true), undefined, path);
++  const asked = commit(letters, base);
++  ref(queue, asked);
++  const seen = owner();
++  assert.match(seen, /^Waits for the Owner: 2\n\n1\. wish: the songs of the cook\n {3}Ask the Owner for a Danish reader\n {3}Preview Panel, for 3 days: \S+preview-panel-1\.md\n\n2\. [^\n]*\n {3}Ask the Owner which song stays\n {3}Scene Shop, since today: /);
++  assert.match(seen, /the Intendant sorts them: 1\n- Position: Tech Table/);
++  assert.doesNotMatch(seen, /read the plan|nothing yet/);
++
++  // Only the Intendant's answer or the seat's own change of mind takes a question away.
++  const meddled = commit({ [at(name('scene-shop', 'critic', 1))]: letter('Critic', 'for the record', undefined, `Answers: ${songs}\n`) }, asked);
++  ref(queue, meddled);
++  assert.match(owner(), /^Waits for the Owner: 2/);
++  const settled = commit({ [at(name('scene-shop', 'intendant', 1))]: letter('Intendant', 'for the record', undefined, `Answers: ${songs}\n`),
++    [at(name('intendant', 'preview-panel', 2))]: letter('Preview Panel', 'for the record', undefined, `Replaces: ${reader}\n`) }, meddled);
++  ref(queue, settled);
++  assert.match(owner(), /^Waits for the Owner: nothing\n/);
++});
