@@ -1,8 +1,30 @@
 diff --git a/playmaking/opera/company/build.mjs b/playmaking/opera/company/build.mjs
-index 6074ba2..49bef16 100644
+index 6074ba2..45351c7 100644
 --- a/playmaking/opera/company/build.mjs
 +++ b/playmaking/opera/company/build.mjs
-@@ -149,8 +149,8 @@ function rewriteShippedFiles(targetDir) {
+@@ -144,13 +144,30 @@ function replaceExact(text, from, to, label) {
+   return text.replace(from, to);
+ }
+ 
++/**
++ * Points a Skill's shipped pages and scripts at the compiled files, wherever a source file is named.
++ * A script that the package doesn't hold keeps its name, and the audit refuses it.
++ */
++function rewriteScriptNames(targetDir, skill) {
++  const skillDir = join(targetDir, 'skills', skill);
++  const compiled = name => existsSync(join(skillDir, 'scripts', `${name}.js`));
++  for (const file of listFiles(skillDir)) {
++    const text = readNormalizedUtf8(file);
++    const rewritten = file.endsWith('.md')
++      ? text.replace(/\bnode scripts\/([a-z0-9-]+)\.ts\b/g, (command, name) => compiled(name)
++        ? `node node_modules/${DIST_PACKAGE_JSON.name}/skills/${skill}/scripts/${name}.js` : command)
++      : text.replace(/\b([a-z0-9-]+)\.ts\b/g, (source, name) => compiled(name) ? `${name}.js` : source);
++    if (rewritten !== text) writeFileSync(file, rewritten);
++  }
++}
++
+ function rewriteShippedFiles(targetDir) {
+   const pwSkillPath = join(targetDir, 'skills', 'khai-playwright', 'SKILL.md');
    let pw = readNormalizedUtf8(pwSkillPath);
    pw = replaceExact(
      pw,
@@ -13,7 +35,13 @@ index 6074ba2..49bef16 100644
      'dist/skills/khai-playwright/SKILL.md',
    );
    pw = replaceExact(
-@@ -175,8 +175,8 @@ function rewriteShippedFiles(targetDir) {
+@@ -170,13 +187,14 @@ function rewriteShippedFiles(targetDir) {
+     'dist/skills/khai-dramaturg/references/lore-index.md',
+   );
+   writeFileSync(loreDocPath, lore);
++  rewriteScriptNames(targetDir, 'khai-dramaturg');
+ 
+   const lcReadmePath = join(targetDir, 'tools', 'lang-check', 'README.md');
    let lc = readNormalizedUtf8(lcReadmePath);
    lc = replaceExact(
      lc,
@@ -24,7 +52,7 @@ index 6074ba2..49bef16 100644
      'dist/tools/lang-check/README.md',
    );
    writeFileSync(lcReadmePath, lc);
-@@ -186,8 +186,8 @@ function rewriteShippedFiles(targetDir) {
+@@ -186,8 +204,8 @@ function rewriteShippedFiles(targetDir) {
    let lcScript = readNormalizedUtf8(lcScriptPath);
    lcScript = replaceExact(
      lcScript,
@@ -36,7 +64,7 @@ index 6074ba2..49bef16 100644
    );
    writeFileSync(lcScriptPath, lcScript);
 diff --git a/playmaking/opera/company/build.test.mjs b/playmaking/opera/company/build.test.mjs
-index 4ee3b2e..5bab2ea 100644
+index 4ee3b2e..b547cd7 100644
 --- a/playmaking/opera/company/build.test.mjs
 +++ b/playmaking/opera/company/build.test.mjs
 @@ -85,6 +85,7 @@ function assertInstalledBins(tmp, binDir, appDir, label) {
@@ -47,3 +75,39 @@ index 4ee3b2e..5bab2ea 100644
  
    const playRepo = join(tmp, `play-repo-${label}`);
    const specs = makeFixtures(playRepo);
+@@ -139,6 +140,17 @@ function assertInstalledBins(tmp, binDir, appDir, label) {
+   const brokenRes = runBin(binDir, 'khai-check-persona', [brokenPersona]);
+   assert.equal(brokenRes.status, 1, `${label} broken Persona should exit 1`);
+ 
++  // The casting script has no short name. It is called by its path, as the shipped guide says, once the Dramaturg brings it.
++  const casting = join(binDir, '..', '@kaihacksai', 'khai-plays-opera', 'skills', 'khai-dramaturg', 'scripts', 'casting.js');
++  if (existsSync(join(operaDir, 'skills', 'khai-dramaturg', 'scripts', 'casting.ts'))) {
++    const runCasting = (...args) => spawnSync(process.execPath, [casting, ...args], { cwd: playRepo, encoding: 'utf8', windowsHide: true });
++    const usage = runCasting();
++    assert.equal(usage.status, 2, `${label} casting: ${usage.stderr}`);
++    assert.match(usage.stderr, /usage: node casting\.js /);
++    const across = runCasting('--repo', playRepo, '--across');
++    assert.equal(across.status, 0, `${label} casting --across: ${across.stderr}${across.stdout}`);
++  }
++
+   // LORE index & query via short bins over all 3 Plays
+   const loreRes = runBin(binDir, 'khai-build-lore-index', ['--repo', playRepo, '--revision', rev], { cwd: appDir });
+   assert.equal(loreRes.status, 0, `${label} lore-index: ${loreRes.stderr}${loreRes.stdout}`);
+@@ -392,6 +404,17 @@ test('build is deterministic, places identical shared sourcebook, rewrites shipp
+     assert.ok(placed.equals(canonicalSourcebook), `sourcebook mismatch in ${skill}`);
+   }
+ 
++  // No shipped page or script of the Dramaturg names a source file, and each command names a script that is there
++  const dramaturg = first.filter(rel => rel.startsWith('skills/khai-dramaturg/'));
++  const scripts = readdirSync(join(operaDir, 'skills', 'khai-dramaturg', 'scripts')).filter(name => name.endsWith('.ts') && !name.endsWith('.test.ts'));
++  for (const rel of dramaturg) {
++    const text = readFileSync(join(distDir, rel), 'utf8');
++    for (const name of scripts) assert.ok(!new RegExp(`(?<![\\w-])${name.replace('.', '\\.')}\\b`).test(text), `${rel} names ${name}`);
++    for (const [, path] of text.matchAll(/node node_modules\/@kaihacksai\/khai-plays-opera\/(\S+?\.m?js)\b/g)) {
++      assert.ok(first.includes(path), `${rel} calls ${path}, which isn't in the package`);
++    }
++  }
++
+   // Verify AGENTS.md opens with role framing suitable for #363 agents arm
+   const agents = readFileSync(join(distDir, 'AGENTS.md'), 'utf8');
+   assert.match(agents, /^# Working with OPERA/u);
