@@ -12,6 +12,8 @@ The Owner's commission is on [#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 
 ## The way into the repository
 
+**Rows 1 to 3 have landed. For rows 4 to 6 take [the smallest Opening](landing/README.md) (1596).** It brings the three Positions and a short overview, and leaves the chart and the casting for later.
+
 Each row is a pull request of its own. The patches build on each other and start after step 3 of the [rename](../playhouse-rename).
 
 | | What | Branch | Checked |

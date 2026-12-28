@@ -1,0 +1,130 @@
+# The root Company: the smallest Opening that lands it
+
+*Item 1596, for the Impresario. It starts when rename F (#550) has landed. Nothing here is approved yet, and nobody is cast by it.*
+
+**Four pull requests bring four files: three Positions and one overview.** All seats are vacant. The three Positions are the ones that the Owner has accepted, byte for byte. Scene Shop has [read them side by side](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160526334) and finds three distinct standpoints and no hierarchy, and that no further Position is needed.
+
+## What we left out, and why
+
+| Left out | Why | When it comes |
+|---|---|---|
+| The casting record in the overview, and the script that writes it ([numbers 1 and 2](../casting/letters.md)) | It shows who sits where, and nobody sits anywhere. It costs five pull requests before the first Position lands | with the first Persona |
+| The chart | It draws exactly three Positions. A Company may hold any number of each kind of object now, so the drawing would soon be out of date. The table says the same | whenever the Owner wants it |
+| The paragraph about the brothers and Andersen as a possible cast | Personas are the second step, and the paragraph names nothing that is decided | with the first Persona |
+
+**So nothing is lost.** The longer overview stays ready in [`../company/README.md`](../company/README.md).
+
+## What the Owner decides
+
+1. **The short overview.** It is the wording accepted on 28 December with the three parts above taken out. One sentence is new: *All three are vacant. A Position stands even when nobody is cast in it.* Its second half is from the accepted wording.
+2. **The order.** The Positions land first, and the casting script follows with the first Persona. The order accepted before was the other way round.
+3. **Each of the four pull requests.**
+
+**Not to decide:** the words of the three Positions. They are accepted.
+
+**What the rules of 28 December change here: nothing in the Positions.** Their titles have no article already. The three don't mirror a Playhouse, and none of the houses has to have the same.
+
+## The four pull requests
+
+| | Branch | Into | Route | The file, and its blob at the head |
+|---|---|---|---|---|
+| **1** | `commission/company-standing` | `repertoire` | Registration | `delivery/commissions/company-standing.json` `444f459dda814f2d53e42641bc5d3812e82e0ac5` |
+| **2** | `workshop/company/standing/initial` | `rehearsal/company/standing` | Casting | four files, see below |
+| **3** | `workshop/company/standing/close` | the same Rehearsal | Closing | `delivery/commissions/company-standing.json` `410c794bc8eaeb57da2049597220f1ba98403ab9` |
+| **4** | `rehearsal/company/standing` | `repertoire` | Opening | as 2 and 3 left them |
+
+| File of 2 | Blob | Accepted |
+|---|---|---|
+| `company/intendant.md` | `89e067d1ea3db99fb401c178e87e29be3730ad8a` | at `69350bbeeefde9ca54f99e50d86b5d65ed8cd90b` |
+| `company/impresario.md` | `8a335c7eafcdad1d150a7e575919c82a5794ee3c` | at `9242741fb7538fb6e2eddf3a0bcbff2512136ef9` |
+| `company/critic.md` | `6f9ab4898499caff42cd732ff5be1c4ac28d9f10` | at `69350bbeeefde9ca54f99e50d86b5d65ed8cd90b` |
+| `company/README.md` | `3e6fb02d2d09f39046a6624238b4c3aa90858e10` | open, decision 1 |
+
+The values hold whatever else lands. If something lands between 1 and 4, the Rehearsal needs a Sync before 4.
+
+## The commands
+
+In PowerShell 7. `$Src` is the usual clone, `$Ours` and `$Work` are new folders.
+
+```powershell
+git -C $Src fetch --prune origin
+# without conversion of line ends, or the blobs don't fit
+git -C $Src -c core.autocrlf=false worktree add --detach $Ours <commit of the letter that brought you here>
+git -C $Src -c core.autocrlf=false worktree add --detach $Work origin/repertoire
+$C = "$Ours/company-commission"
+$Record = "$Work/delivery/commissions/company-standing.json"
+function Start-Branch($Branch, $From) {
+  git -C $Src fetch origin
+  git -C $Work -c core.autocrlf=false switch -c $Branch "origin/$From" --no-track
+}
+```
+
+**1**
+
+```powershell
+Start-Branch commission/company-standing repertoire
+Copy-Item "$C/company-standing.json" $Record
+git -C $Work -c core.autocrlf=false add delivery/commissions/company-standing.json
+git -C $Work commit -m "REGISTER: the Company of KHAI PLAYS (#581)"
+git -C $Work rev-parse HEAD:delivery/commissions/company-standing.json
+```
+
+**When 1 has landed,** the Rehearsal is made at that merge:
+
+```powershell
+git -C $Src fetch origin
+git -C $Src push origin "refs/remotes/origin/repertoire:refs/heads/rehearsal/company/standing"
+```
+
+**2**
+
+```powershell
+Start-Branch workshop/company/standing/initial rehearsal/company/standing
+New-Item -ItemType Directory "$Work/company" | Out-Null
+foreach ($Name in "intendant", "impresario", "critic") { Copy-Item "$C/company/$Name.md" "$Work/company/" }
+Copy-Item "$C/landing/README.company.md" "$Work/company/README.md"
+git -C $Work -c core.autocrlf=false add company
+git -C $Work commit -m "CAST: three Positions and an overview, all seats vacant (#581)"
+git -C $Work ls-tree HEAD company/
+```
+
+**3,** and 4 is the Opening of the Rehearsal itself.
+
+```powershell
+Start-Branch workshop/company/standing/close rehearsal/company/standing
+Copy-Item "$C/landing/company-standing-spent.json" $Record
+git -C $Work -c core.autocrlf=false add delivery/commissions/company-standing.json
+git -C $Work commit -m "CLOSE: the Company is ready to open (#581)"
+git -C $Work rev-parse HEAD:delivery/commissions/company-standing.json
+```
+
+## The letters
+
+Numbers 1 and 3 keep [the letters 3a and 3c](../casting/letters.md#3a-the-companys-commission). These two are new.
+
+> CAST: three Positions and an overview, all seats vacant (#581)
+>
+> Position: Impresario, the root Company proposed | Intendant, Impresario and Critic as you accepted them, and nobody cast | for the Owner: review the overview
+>
+> **With this approved, the three Positions have their final text.** The three files are the ones you accepted, byte for byte. New for you is only the overview: the wording you know, shorter, without a chart and without a casting.
+>
+> **All three are vacant, and the page says so.** The Personas come later, in a step of their own.
+>
+> `<packing list: four files with their blobs; checks at this head>`
+>
+> For the Owner, three chairs carried in, to be looked at from all sides. The Impresario
+
+> OPEN: the Company of KHAI PLAYS, three chairs and nobody in them yet (#581)
+>
+> Position: Impresario, Opening of the root Company proposed | three Positions and the overview, all vacant | for the Owner: approve, or say what is missing
+>
+> **With your approval the Company has its place at the root, and counts as landed.** It gives nobody a permission and casts nobody.
+>
+> `<packing list: four files and the record; base and head; checks at this head>`
+>
+> For the Owner, three chairs, and the light is on. The Impresario
+
+## What changes afterwards
+
+- **The casting script (numbers 1 and 2) then comes on top of a landed Company.** Its check asks for a casting record in the overview of every Company that a pull request touches. The page here has none, so the longer overview comes with the first Casting after that, which needs a registration of its own.
+- **The Dramaturg reads `company/` when asked for it by name.** That it does so by itself comes with number 1.
