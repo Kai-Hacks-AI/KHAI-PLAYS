@@ -16,11 +16,25 @@ may_use: []
 
 # Brief for the author of the Grimm Playhouse Place
 
-Write one Place in German from the first words, not by translating. It belongs to the Playhouse and is the Playhouse's own dramatic page. It is an original work for a company, not a description written by a historian or a list of the Playhouse's files. In another Play it must remain a place where something can happen without the presence of the historical person or anyone else named here.
+Write one Place in German from the first words, not by translating. It is the page on which the Grimm Playhouse shows itself: the first thing anybody meets there, and what every other file of the house names as its owner. It is an original work for a company, and neither a historian's description nor a list of the Playhouse's files.
 
-You have this brief and the Playwright Skill in a separate session. Do not look for other sources. Neither the Persona files nor their briefs are supplied. Choose how the Place is written before you begin. Let its voice be its own: a shape, cadence and manner of making the possibilities and boundaries of a place felt. Choose the Place's own literary form for what it affords in play. It need not copy anyone's manner, and no surrounding Play, neighbouring Playhouse or Persona must take on that voice.
+You have this brief and the Playwright Skill in a separate session. Do not look for other sources. No other text of this Playhouse is supplied, and you don't need one.
 
-Write from within the Place. Let the physical and dramatic relations give an arriving performer bearings, something they can actually do and something at stake. The Place may be quiet or active, hospitable or difficult, large or small; choose what belongs together. It can act or speak if that belongs to the fiction you make. Do not settle how a particular visitor feels, speaks, responds or what the visit must accomplish. Let the Place's voice, including any welcome or resistance, be perceptible in the possibilities and boundaries it offers an arriving performer. Account for invented speech or linguistic form in the Sourcebook if used. Let the author of a Play decide the circumstances of its use.
+## The house
+
+**This Playhouse is an artistic identity, and everything in it is about the Brothers Grimm.** It shows that identity through things that mean something, as a culture does, and not through rules or a description of a style. Your Place is one of these things.
+
+The house has the weight of a shared household, and of work that has accumulated over years. That is an artistic condition and no reconstruction. Two facts can stand behind it. The title page of the tales says *gesammelt*, gathered, by the brothers, and not written by them. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing.
+
+What that does to a place is yours to find. **If your Place could just as well belong to any scholar or any old house, look for what only this one has.** Being Grimm doesn't mean looking like a fairy tale: retell no tale and quote none.
+
+Nobody has to be at home. The brothers needn't be named, and in another Play something must be able to happen here without them.
+
+## How it is written
+
+Choose the voice of the Place before you begin, and let it be its own. Use today's German spelling. No dialect and no imitation of an older German is asked for.
+
+Write from within the Place. Let the physical and dramatic relations give an arriving performer bearings, something they can actually do and something at stake. The Place may be quiet or active, hospitable or difficult, large or small; choose what belongs together. It can act or speak if that belongs to the fiction you make. Do not settle how a visitor feels, speaks or responds, or what the visit must accomplish. The author of a Play decides that.
 
 Use exactly these six headings, in this order, and write natural prose under each:
 - **Taxonomy:** make the kind of place, from general to particular, present through its own prose.
@@ -32,15 +46,19 @@ Use exactly these six headings, in this order, and write natural prose under eac
 
 If the Skill asks for anything else under one of these headings, such as the project responsible under Owner, follow this brief instead.
 
-Write whole sentences, also in Taxonomy and Owner. No technical notes, sources, provenance statements, instructions to the Director, lists of files, or predetermined scene or ending. Declare the voice in the line `voice:`; name the Place itself in `owner:` as shown. No kind or uses is necessary. For this single authoring task no other dramatic file has been supplied or selected. That is the scope of this particular task, not a rule restricting what a future Playhouse or Play may use. A Place's ownership never makes its resident or another file part of a Play.
+Write whole sentences, also in Taxonomy and Owner. No technical notes, sources, provenance statements, instructions to the Director, lists of files, or predetermined scene or ending. Declare the voice in the line `voice:`; name the Place itself in `owner:` as shown. No `kind` and no `uses` is needed.
 
 ## Material for the Place
+
+**You need none of this to write the Place.** It is here so that you know what is attested and what you invent.
+
+The brothers lost their posts in Göttingen in 1837, lived in Kassel without a post, and came to Berlin in March 1841. The work on their German dictionary had begun in 1838.
 
 The dwelling that informs this Place is Lennéstraße 8, Berlin, at the edge of the Tiergarten, in the years 1841 to 1846. A dated letter by Jacob to Blume, 13 March 1841, reports that the family wanted to retain their accustomed open outlook and chose this address although it lay out of the way. It reports a substantial move, possessions sent on two freight wagons, and his wish for the unpacking to be over. These are his own reports at the time, not an inventory or view from a particular window in December 1845.
 
 Later residence histories identify the household of Jacob, Wilhelm, Dortchen and their children Herman, Rudolf and Auguste. The brothers also worked in institutions elsewhere. Dated summer 1845 correspondence entries show family members addressed at different places, and exchanges about practical family matters. A letter can reach a person absent from the house. The catalogue does not give the contents of those letters or certify their receipt. Dortchen had her own correspondence and literary participation, independently of any visitor's presence.
 
-The Berlin street history describes this as a residential and park edge; accounts identify visitors during the years of the household. Andersen's diary on 24 December 1845 records a visit to Jacob and a discussion of tales. It gives no room or exact words, and no reliable list of persons present there. These materials can inform approach, thresholds, shared holdings, work, family arrangements, absence, exchange and the conditions of access. They do not give a measured floor plan, room count, furniture, number of windows, permissions, precise view, schedules or a particular conversation. Do not transport the later Linkstraße dwelling into this historical address.
+The Berlin street history describes this as a residential and park edge; accounts identify visitors during the years of the household. These materials can inform approach, thresholds, shared holdings, work, family arrangements, absence, exchange and the conditions of access. They do not give a measured floor plan, room count, furniture, number of windows, permissions, precise view, schedules or a particular conversation. Do not transport the later Linkstraße dwelling into this historical address.
 
 You are free to invent the Place's material relations and living arrangements, including quite specific conditions and objects. They need not all be witnessed. Give the Place its own texture and pressure; if you choose a literary inflection it is yours. Do not pass off the invention as a recovered historical inventory. Keep the distinctions in the English return, not as disclaimers woven into the Place. This is not a request for a reconstruction of a particular evening.
 

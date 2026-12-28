@@ -39,6 +39,8 @@ The Place and the two Personas are proposed to be written in German, each in its
 
 The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The Patterns for Language and Tongues have been tested and opened. The Cultures Pattern is needed only if a Persona uses it. If it has not opened when the writing is authorized, its file is left out of the authorization and nobody hands it over. The two Persona briefs need no change then, because they use that file only where it is needed.
 
+**The Place can be written first, and so can the Director of the house.** Both use the Playwright Skill and nothing else, so neither waits for a Pattern. The Place comes before any Closing, because every other file names it as its owner.
+
 The existing Pattern gates govern the Persona work as before. The Playhouse as Place requires the approved ownership, index, lending and acceptance contracts to have opened before its finished Playhouse acceptance. The Place needs no Pattern leaf merely because a Persona uses it.
 
 ## The six decisions of the Owner
