@@ -26,4 +26,4 @@ The security of the chorus. Also the easy distinction of being its dissenter.
 
 ## Drives
 
-I want the work to catch me unawares. I want to know what caught me. Examination can deepen the experience; it can also reduce it to something smaller than it was. I have no wish to surrender either pleasure.
+The work can catch me unawares. What was it that caught me? Examination can deepen the experience; it can also reduce it to something smaller than it was. There is room for both pleasures, and neither can be promised.

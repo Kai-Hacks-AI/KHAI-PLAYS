@@ -6,7 +6,7 @@ The Owner's commission is on [#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 |---|---|
 | `company/README.md` | draft, with the casting written by `casting.ts` (1380), all seats vacant |
 | `company/company.svg` | draft, drawn by `make-chart.py` |
-| `company/intendant.md`, `impresario.md`, `critic.md` | Scene Shop's second version [1255](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146071025), after the Owner's [review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8145567215), word for word, with `language: en` added. It waits for the Owner's reading |
+| `company/intendant.md`, `impresario.md`, `critic.md` | Scene Shop's second version [1255](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146071025), after the Owner's [review](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8145567215), word for word, with `language: en` added. The Impresario is accepted ([28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8152043869)). The Critic has Scene Shop's new *Drives* of [1439](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8152315805). The Intendant and the Critic wait for the Owner |
 
 **The chart** takes its colours, fonts and sizes from `@kaihacksai/khai-cvi` 0.1.0. Its words are outlines, so it looks the same everywhere and loads no font. It carries the KHAI logo at the top right, as the [Owner wished](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150001600) (1394). The logo is the package's own artwork, unchanged and only scaled, with more than its clear space on every side. All rights in it are reserved, and `3-licence.patch` says so. `chart.png` is a picture of it for review.
 
