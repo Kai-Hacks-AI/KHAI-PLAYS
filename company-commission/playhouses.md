@@ -55,3 +55,44 @@ It looks like the Company at the root and belongs to the unit of its Playhouse. 
 ## What it costs
 
 For each Playhouse: one brief and one writing session for its Position files, each with a yes of its own. Scene Shop designs the five standings (1379). The overview needs no session. Neither Princess Play waits for this, because neither uses a Playhouse. The Meeting does.
+
+## What each house needs before its Company can be cast (1525)
+
+**The patch needs no change.** `playhouse-company-after-casting.patch` applies as it stands after the rename and after the first two steps of the [casting](casting/letters.md). The three accepted Positions of the root don't touch it, because it names no Position.
+
+**Four things come first, for both houses together:** step 5 of the rename, the Dramaturg's casting (1a to 1c), the template check (2), and this patch as a Rigging pull request. The root Company (3) doesn't have to exist.
+
+**Then for each house:**
+
+| | Grimm | Andersen |
+|---|---|---|
+| Language of the five Positions and the overview | German | Danish |
+| The accepted sketch of each standing (1379) | there, five rows | there, five rows |
+| Briefs for the five | the [Director's](../final-briefs/playhouses/grimm/commissions/playhouses-grimm/author-brief-director.md) is ready. Four are missing | none yet |
+| A yes for each writing session | none given | none given |
+| Somebody who reads it as a native speaker | not named | not named |
+| The prose of the overview, a few sentences in the house's own voice | missing. No session is planned for it, so Scene Shop proposes the words and the Owner accepts them | the same |
+| The Place, `playhouse.md`, which every Position names as its owner | its brief is ready | its brief is ready |
+| Personas | **not needed.** A vacant chair is complete | the same |
+
+**The commission of each house has to name the six files,** or the acceptance counts wrong. In `commission.md` under `files`, here for Grimm:
+
+```yaml
+  - playhouses/grimm/company/README.md
+  - playhouses/grimm/company/director.md
+  - playhouses/grimm/company/intendant.md
+  - playhouses/grimm/company/impresario.md
+  - playhouses/grimm/company/dramaturg.md
+  - playhouses/grimm/company/playwright.md
+```
+
+In `acceptance.md`:
+
+- **`expected_documents`** goes from 5 to **11** for Grimm and from 4 to **10** for Andersen. The index lists the overview as well.
+- **Each of the five Positions** gets a line with `check-object.ts` and one with the language check. The overview gets only the language check, because it is no Position.
+- **One new command:** `casting.ts playhouses/<house>/company/README.md`. It writes the seats in the house's own language, and it refuses a page that shows another cast.
+- **`check-unit.mjs`** gets the six files as `--expect-file`.
+
+**We put these lines in when the whole package of a house is cast,** together with the four briefs. The Grimm Director can be written before, on its own registration and brief.
+
+**What we ran** on a trial copy: the rename, the Dramaturg's casting, the template check, this patch and the root Company, one on the other, from `4614441`. Template check 24 of 24 with the tools, `delivery/commissions.test.mjs` 148 of 148. Then an invented Grimm Playhouse with a Place and five vacant chairs in German: `casting.ts` writes "Unbesetzt" under each chair, the index lists seven documents without a finding, and all five Positions pass. Linux, Node 24.24.0, no model called.

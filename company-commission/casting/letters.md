@@ -11,10 +11,10 @@ The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 | 1c | the Closing, then **the Opening** | the spent mark | 1b |
 | 2 | `rigging/company-casting-check` | [`check-templates-casting.patch`](check-templates-casting.patch), 2 files | 1c and `4-template-test.patch` |
 | 3a | `commission/company-standing` | [`company-standing.json`](../company-standing.json) to `delivery/commissions/` | 2 |
-| 3b | `workshop/company/standing/initial` into the Rehearsal | [`company/`](../company), 5 files, three vacant seats | 3a, and the Owner's yes to the Intendant and the Critic |
+| 3b | `workshop/company/standing/initial` into the Rehearsal | [`company/`](../company), 5 files, three vacant seats | 3a, the Owner has accepted all three Positions |
 | 3c | the Closing, then **the Opening** | the spent mark | 3b |
 
-**The Playhouses' own Companies (1370)** go after 2 with [`playhouse-company-after-casting.patch`](../playhouse-company-after-casting.patch), as Rigging, and before the first Playhouse closes. The older `playhouse-company.patch` fits only without number 2.
+**The Playhouses' own Companies (1370)** go after 2 with [`playhouse-company-after-casting.patch`](../playhouse-company-after-casting.patch), as Rigging, and before the first Playhouse closes. What each house needs stands in [`playhouses.md`](../playhouses.md#what-each-house-needs-before-its-company-can-be-cast-1525). The older `playhouse-company.patch` fits only without number 2.
 
 ## 1a. The Dramaturg's commission
 
@@ -67,7 +67,7 @@ The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 >
 > **With your approval each session can ask the Dramaturg who sits where, and gets the same answer as the page.** Nobody is cast by it, and no page is checked against it yet. That is number 2.
 >
-> **What it breaks:** the package of the OPERA Skills, which hasn't built since 26 December, needs one more repair afterwards. Nothing on the way to the Plays uses it. The repair is prepared (1490) and can also go in before.
+> **The OPERA package keeps building.** The repair of #586 already reckons with the new script.
 >
 > `<packing list: eight files and the record; tests of the Dramaturg and type check at this head>`
 >
@@ -105,13 +105,13 @@ The Owner [authorized the sequence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/i
 >
 > Position: Impresario, the root Company proposed | the Intendant, the Impresario and the Critic as you accepted them, and nobody cast | for the Owner: review the words
 >
-> **With this approved, the three Positions have their final text.** You accepted the Impresario at `9242741`, and the Intendant and the Critic at <accepted revisions>. The files here are the same, byte for byte.
+> **With this approved, the three Positions have their final text.** You accepted the Impresario at `9242741fb7538fb6e2eddf3a0bcbff2512136ef9`, and the Intendant and the Critic at `69350bbeeefde9ca54f99e50d86b5d65ed8cd90b`. The files here are the same, byte for byte.
 >
 > - **All three seats are vacant.** The front matter of the overview says so, and `casting.ts` compares the page with it.
 > - **The chart carries your brand.** Your logo and its use stay outside the open licence, as the licence says.
 > - **The Company names no pull request, branch or commit.** What we make never appears there, only what we are.
 >
-> `<packing list: five files; read: the accepted revisions; template check, Dramaturg's index and casting.ts at this head>`
+> `<packing list: five files; read: the three files at the two accepted revisions; template check, Dramaturg's index and casting.ts at this head>`
 >
 > For the Owner, three chairs carried in, to be looked at from all sides. The Impresario
 
