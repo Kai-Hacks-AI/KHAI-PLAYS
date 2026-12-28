@@ -6,7 +6,7 @@ commission: playhouses-andersen
 session: place
 deliverable: playhouses/andersen/playhouse.md
 place_front_matter:
-  title: "Andersen Playhouse"
+  title: "Andersens Teater"
   type: place
   language: da
   voice: <one line on how this Place is written>

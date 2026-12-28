@@ -1,6 +1,6 @@
 # For the Owner: may the Place of the Andersen Playhouse be written, in one session?
 
-*Don't show this page to an author. Renewed with 1626. The Grimm Playhouse has a [question of its own](grimm-place.md), and one yes doesn't include the other.*
+*Don't show this page to an author. Renewed with 1637. The Grimm Playhouse has a [question of its own](grimm-place.md), and one yes doesn't include the other.*
 
 **May one author write the Place of the Andersen Playhouse in Danish, in one model session, with one more only for a technical failure?** Everything the session gets is fixed, and the start has been tried out without a model.
 
@@ -21,9 +21,11 @@
 
 **What the brief doesn't ask for:** fairy-tale scenery, a tale, or a reconstruction of the hotel in Berlin. What is attested about it stands at the end of the brief, and the author may leave all of it out. **Nothing in it answers the other house.** The author doesn't learn that there is one.
 
+**The Place is called *Andersens Teater*,** as [you decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164798035). It stands in the brief as the title of the file, and it is the only thing that changed in the brief. Folders and technical names stay as they are.
+
 ## The words of a yes
 
-> Yes to one session that writes the Place of the Andersen Playhouse, as in the draft `auth-002` with SHA-256 `7e2ff22a5c3b797316c5fc43d492ce4feee99fb5af4ff0618ef1e79cdd438571`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
+> Yes to one session that writes the Place of the Andersen Playhouse, as in the draft `auth-002` with SHA-256 `c023f882aaab3725575df6e56845ea7ad43330388fdb7bb9b2ec1a683b9c4060`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
 
 **Why you can say it now:** the draft already names all 14 files by their hash. A script adds the commit of the Rehearsal and refuses if any file differs.
 
@@ -55,4 +57,4 @@
 
 ---
 
-**For the operator:** `<text>` is `andersen-place`, the room is `%PUBLIC%\khai-plays\room-9`, the draft is [`auth-002`](../writing-sessions/playhouses/andersen/commissions/playhouses-andersen/authorizations/auth-002.md), and the brief has the SHA-256 `9e7f16ba2726c846c1eb8dacc5348ff7bcec45beb66a4f58e501ea28a4ecc24f`. The message is `write-andersen-place.txt`, `eb9e9f1e87402935b39461a6ad17defcabe135616a62f22c6fef933a73783da1`. The other start files and the steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator), with `andersen-place` as `<text>` and `playhouses/andersen/playhouse.md` as the only file for `format-checks.mjs`.
+**For the operator:** `<text>` is `andersen-place`, the room is `%PUBLIC%\khai-plays\room-9`, the draft is [`auth-002`](../writing-sessions/playhouses/andersen/commissions/playhouses-andersen/authorizations/auth-002.md), and the brief has the SHA-256 `44fcae9dbe5a85067217687fcc1b5b43ed31790e73a3eab6dc91c2cc01182e29`. The message is `write-andersen-place.txt`, `eb9e9f1e87402935b39461a6ad17defcabe135616a62f22c6fef933a73783da1`. The other start files and the steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator), with `andersen-place` as `<text>` and `playhouses/andersen/playhouse.md` as the only file for `format-checks.mjs`.

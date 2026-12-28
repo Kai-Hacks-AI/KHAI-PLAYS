@@ -1,6 +1,6 @@
 # For the Owner: may the Place of the Grimm Playhouse be written, in one session?
 
-*Don't show this page to an author. Renewed with 1626. The Andersen Playhouse has a [question of its own](andersen-place.md), and one yes doesn't include the other.*
+*Don't show this page to an author. Renewed with 1637. The Andersen Playhouse has a [question of its own](andersen-place.md), and one yes doesn't include the other.*
 
 **May one author write the Place of the Grimm Playhouse in German, in one model session, with one more only for a technical failure?** Everything the session gets is fixed, and the start has been tried out without a model.
 
@@ -8,7 +8,7 @@
 
 ## What is written
 
-**The brief begins with the weight of a shared household, and of work that has accumulated over years.** Two facts stand behind it. The title page of the tales says *gesammelt*, gathered, and not written. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing. What that does to a place is the author's to find.
+**The brief begins with the weight of a shared household, and of work that has accumulated over years.** Two facts stand behind it. The title page of the tales says *gesammelt*: it calls them gathered by the brothers. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing. What that does to a place is the author's to find.
 
 | | |
 |---|---|
@@ -21,9 +21,22 @@
 
 **What the brief doesn't ask for:** fairy-tale scenery, a tale, or a reconstruction of the dwelling in Lennéstraße. What is attested about it stands at the end of the brief, and the author may leave all of it out.
 
+**The Place is called *Schauspielhaus Grimm*,** as [you decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8164798035). It stands in the brief as the title of the file. Folders and technical names stay as they are.
+
+## One sentence that you can refuse
+
+Scene Shop [suggests one more precision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8164958593) in the brief. The old sentence could be read as if the brothers had never rewritten a tale.
+
+| | In the brief | In German, for you |
+|---|---|---|
+| before | The title page of the tales says *gesammelt*, gathered, by the brothers, and not written by them. | Das Titelblatt der Märchen sagt *gesammelt*, von den Brüdern gesammelt und nicht von ihnen geschrieben. |
+| **now** | The title page of the tales says *gesammelt*: it calls them gathered by the brothers. | Das Titelblatt der Märchen sagt *gesammelt*: Es nennt sie von den Brüdern gesammelt. |
+
+**It is in the draft below.** If you would rather keep the old sentence, say yes to the draft with SHA-256 `e380ad828cbe06c74e74f33a19d72d66c85de4b54d56d39157d3c3653a4c4552` instead. The title stays either way. [One patch](grimm-place-old-sentence.patch) then puts the sentence back.
+
 ## The words of a yes
 
-> Yes to one session that writes the Place of the Grimm Playhouse, as in the draft `auth-003` with SHA-256 `0829053df94752b55b7cff3a40eda7e49ba9fc0136f439e13a997447290cfa08`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
+> Yes to one session that writes the Place of the Grimm Playhouse, as in the draft `auth-003` with SHA-256 `007b24f56703aaa35c80f231480d74b99b28e93c36d6613cd90ce96442e9c2de`, with one in reserve. Writing only. It holds once the brief and the authorization have been cast with my reviews, and only if nothing but the commit has been added to the draft.
 
 **Why you can say it now:** the draft already names all 14 files by their hash. A script adds the commit of the Rehearsal and refuses if any file differs.
 
@@ -54,4 +67,4 @@
 
 ---
 
-**For the operator:** `<text>` is `grimm-place`, the room is `%PUBLIC%\khai-plays\room-6`, the draft is [`auth-003`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-003.md), and the brief has the SHA-256 `2ffeff3ba23a1738d07eb93d1dd0e2de73c92cc157e8fd10f9f0c82b5926d286`. The message is `write-grimm-place.txt`, `3fcd33712a20f9a44213c5d06f1958a3ded96d916f573451e5fa9957d351d7c4`. The other start files and the steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator), with `grimm-place` as `<text>` and `playhouses/grimm/playhouse.md` as the only file for `format-checks.mjs`.
+**For the operator:** `<text>` is `grimm-place`, the room is `%PUBLIC%\khai-plays\room-6`, the draft is [`auth-003`](../writing-sessions/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-003.md), and the brief has the SHA-256 `e581a52e38739545e9a18862ca5db873472fe523e4b743965037625be9f4cde5`. The message is `write-grimm-place.txt`, `3fcd33712a20f9a44213c5d06f1958a3ded96d916f573451e5fa9957d351d7c4`. The other start files and the steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator), with `grimm-place` as `<text>` and `playhouses/grimm/playhouse.md` as the only file for `format-checks.mjs`.

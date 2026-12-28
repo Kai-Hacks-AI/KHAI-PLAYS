@@ -6,7 +6,7 @@ commission: playhouses-grimm
 session: place
 deliverable: playhouses/grimm/playhouse.md
 place_front_matter:
-  title: "Grimm Playhouse"
+  title: "Schauspielhaus Grimm"
   type: place
   language: de
   voice: <one line on how this Place is written>
@@ -24,7 +24,7 @@ You have this brief and the Playwright Skill in a separate session. Do not look 
 
 **This Playhouse is an artistic identity, and everything in it is about the Brothers Grimm.** It shows that identity through things that mean something, as a culture does, and not through rules or a description of a style. Your Place is one of these things.
 
-The house has the weight of a shared household, and of work that has accumulated over years. That is an artistic condition and no reconstruction. Two facts can stand behind it. The title page of the tales says *gesammelt*, gathered, by the brothers, and not written by them. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing.
+The house has the weight of a shared household, and of work that has accumulated over years. That is an artistic condition and no reconstruction. Two facts can stand behind it. The title page of the tales says *gesammelt*: it calls them gathered by the brothers. And the edition of 1843 calls itself much enlarged and improved. So the voices of others were taken in, and what was kept went on changing.
 
 What that does to a place is yours to find. **If your Place could just as well belong to any scholar or any old house, look for what only this one has.** Being Grimm doesn't mean looking like a fairy tale: retell no tale and quote none.
 

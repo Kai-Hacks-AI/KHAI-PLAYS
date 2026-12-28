@@ -28,7 +28,7 @@ sessions:
     minutes: 60
     inputs:
       - path: playhouses/andersen/commissions/playhouses-andersen/author-brief-place.md
-        sha256: "9e7f16ba2726c846c1eb8dacc5348ff7bcec45beb66a4f58e501ea28a4ecc24f"
+        sha256: "44fcae9dbe5a85067217687fcc1b5b43ed31790e73a3eab6dc91c2cc01182e29"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "e0889fe405f1902cb89b5adb1d04c50c5f4563dfdabddffad65c80dcdd43d2c0"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md
