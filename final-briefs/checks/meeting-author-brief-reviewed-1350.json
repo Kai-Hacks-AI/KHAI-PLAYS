@@ -1,0 +1,56 @@
+[
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 18901,
+      "end": 19027
+    },
+    "text_hash": "3c6ab9e36087397b04ff8452b41b275f465b5d89a1e328eaf0d0b03a642aa64d",
+    "reason": "Reviewed. English. It names German and Danish titles of tales."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 21349,
+      "end": 21477
+    },
+    "text_hash": "3a8802584cdbfb0f93edaf42fb01dc97f7775932851437003e35b17e7a8ebd32",
+    "reason": "Reviewed. English. It names a street, two hotels and families."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 22813,
+      "end": 22942
+    },
+    "text_hash": "5d0f9b3ea5c5837dec999e1108a9a475c11cedee2c3c156448d0ef7b8d0c9f5d",
+    "reason": "Reviewed. English. It names Hertz and Grimm."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 24860,
+      "end": 25090
+    },
+    "text_hash": "5a499b99fd21c3684bed111dddca47fa27e03b6c07684e730dde4cf75e669cd5",
+    "reason": "Reviewed. English. It is about languages and names people."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 26135,
+      "end": 26356
+    },
+    "text_hash": "7aea115f0d6aa338f06b656be871652e38984c5c91e95e72cee54a60919f1349",
+    "reason": "Reviewed. English. It lists Danish word forms."
+  },
+  {
+    "file": "plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md",
+    "span": {
+      "start": 26801,
+      "end": 27000
+    },
+    "text_hash": "9562342abc760038300eeb5bf050c27351b58e0b3007ef234be89ef04df0df32",
+    "reason": "Reviewed. English. It names German and Danish correspondents. English. It lists Prussian and Danish measures."
+  }
+]

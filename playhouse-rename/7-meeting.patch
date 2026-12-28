@@ -1,8 +1,8 @@
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
-index e58d648..565e5e3 100644
+index e58d648..ba7a427 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/acceptance.md
-@@ -4,9 +4,9 @@ language: en
+@@ -4,11 +4,11 @@ language: en
  unit: plays/meeting-1845
  commission: plays-meeting-1845
  requirements:
@@ -11,10 +11,13 @@ index e58d648..565e5e3 100644
 -  M3: each of the three has something to want and something to lose; Jacob and Wilhelm do not want the same
 +  M1: "a question of its own, described by the reader with a quoted passage"
 +  M2: "forces that may pull against one another; different possibilities playable, no prescribed decision, no list of endings"
-+  M3: each of the three has something to want and something to lose; Jacob and Wilhelm need not want the same
++  M3: "each of the three has forces of their own; their wants may converge or differ, and their feelings may remain or change"
    M4: understandable without the sources
-   M5: artistic invention is freely made and accounted for in the Sourcebook; historical claims do not misrepresent the witnesses
+-  M5: artistic invention is freely made and accounted for in the Sourcebook; historical claims do not misrepresent the witnesses
++  M5: artistic invention is freely made; the significant artistic choices and inventions that shape the work are accounted for in the Sourcebook; historical claims do not misrepresent the witnesses
  commands:
+   format:
+     - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts <every file with a type>
 @@ -16,11 +16,11 @@ commands:
    language:
      - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection plays/meeting-1845/play.md <every other file with a type>
@@ -40,8 +43,16 @@ index e58d648..565e5e3 100644
  
  **The unit.** The acceptance script passes with this folder in place. It also looks for links to a rehearsal and to this folder. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed. The links to the two literary Plays are searched by hand as soon as their names are final.
  
+@@ -39,6 +39,6 @@ The commands and the requirements stand in the front matter. The Casting records
+ 
+ **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The points under "What must hold in the end" in the operator's brief are checked one by one. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
+ 
+-**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the artistic choices, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Then quote one passage each from two files that couldn't change places, and one that only gives instructions or describes from outside, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
++**Artistic reading.** Read each newly written file as a text for the theatre in its own right. In the Sourcebook, the author's own passages account for the significant artistic choices and inventions that shape the work, their origins, grounding in witnesses, restrictions and encoding, and carry no character's voice. Witnesses inform invention without limiting it; a claim presented as historical must not misrepresent its grounding. A borrowed Persona is only checked for being unchanged. Is each file written from within, and does its whole prose keep to what its line `voice` says? Do Taxonomy and Owner speak about the content, with the facts about the file left to the front matter? Quote passages where a file's voice and forces serve what it embodies, and where, if anywhere, they fail to do so. A similarity between independently written files is not in itself a fault. Quote a passage that only gives instructions or describes from outside as well, if there is one. The voices don't have to match, and no device is required. This is a person's judgement and not a count. Old spelling and old turns that the author chose are no mistakes, and nobody corrects them to today's language. A real mistake in the language is still corrected. If the gated check fails, that is settled as the accepted rules for the check say, before the acceptance and never by passing over it.
+ 
+ This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
-index 41b22e9..7ae01ee 100644
+index 41b22e9..f670199 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
 @@ -21,13 +21,13 @@ play_front_matter:
@@ -76,17 +87,33 @@ index 41b22e9..7ae01ee 100644
    - the files under patterns/ that these three Personas name
  sources:
    - section: The evening
-@@ -155,17 +155,17 @@ You work in a session of your own, on this one Play. You have this brief, the Pe
+@@ -63,6 +63,12 @@ sources:
+         edition: "Andersen to Edvard Collin, 27 December 1845, SDU 3898, letter 159, edited selection by Niels Birger Wamberg, 1975; composition time unknown"
+       - language: da
+         edition: "Andersen to Jonna Stampe, 27 December 1845, SDU 3899, H.C. Andersens Hus VI-25, undated edited digital letter"
++      - language: de
++        edition: "Neue Mährchen, aus dem Dänischen von Dr. Le Petit, Hamburg, Robert Kittler, 1845, title page and contents, p. 159"
++      - language: da
++        edition: "Andersen to August Bournonville, 12 January 1845, SDU 22288, dedication in a copy of that book, digital edition"
++      - language: da
++        edition: "Andersen to Edvard Collin, 26 November 1845, SDU 3859, undated edited digital letter"
+   - section: The house
+     read:
+       - language: de
+@@ -153,21 +159,21 @@ You work in a session of your own, on this one Play. You have this brief, the Pe
  
- Three things are fixed: the evening at Savigny's on 27 December 1845, that both brothers are there, and that Andersen reads. Everything else is open or yours to invent. These are choices of this commission. The historical witnesses inform your invention without limiting it or asking for a certain outcome.
+ ## What the Play has to do
+ 
+-Three things are fixed: the evening at Savigny's on 27 December 1845, that both brothers are there, and that Andersen reads. Everything else is open or yours to invent. These are choices of this commission. The historical witnesses inform your invention without limiting it or asking for a certain outcome.
++Three things are fixed: the evening at Savigny's on 27 December 1845, that both brothers are there, and that Andersen reads. The reading is part of the encounter; its content, timing, language, reception and effect remain available to the work. Neither a response to it nor a change of mind is owed. Everything else is open or yours to invent. These are choices of this commission. The historical witnesses inform your invention without limiting it or asking for a certain outcome.
  
 -The Play asks one question of its own. You can say it in one sentence, and one line in the Play carries it. Somebody in the room decides something, and two outcomes can be played. Each of the three has something to want and something to lose that evening, and Jacob and Wilhelm don't want the same. Somebody who knows none of the sources can follow who wants what from whom.
-+The Play asks a question of its own. Let it be perceptible in the work; it need not be spoken aloud. Give the people in the room forces that may pull against one another, and give each of the three things they have reason to want and costs they may bear. Jacob and Wilhelm need not want the same thing. Let the people feel, hesitate, act or refrain from acting; neither what they feel nor what they finally do is owed to the Play. Make their different possibilities playable without listing endings or prescribing a decision. Somebody who knows none of the sources can follow who wants what from whom.
++The Play asks a question of its own. Let it be perceptible in the work; it need not be spoken aloud. Give the people in the room forces that may pull against one another, and give each of the three things they have reason to want and costs they may bear. Their wants may converge or differ, and their feelings may remain or change. Let the people feel, hesitate, act or refrain from acting; neither what they feel nor what they finally do is owed to the Play. Make their different possibilities playable without listing endings or prescribing a decision. Somebody who knows none of the sources can follow who wants what from whom.
  
  It is a Play that a company can perform. It is not a transcript of history, not a script for one Production and not a Publication. Don't write a part that a person from outside must take, so that a Production in which people only watch fits without changes. Prescribe neither the dialogue nor the end.
  
 -A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language may all be your invention. Account for these artistic choices in the Sourcebook; if you present something as historically attested, distinguish that claim from invention and ground it in the witnesses. A gap in the sources proves nothing. This also goes for any scene about the tale with the pea.
-+A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language may all be your invention. Account for the significant artistic choices and inventions that shape the work in the Sourcebook; if you present something as historically attested, distinguish that claim from invention and ground it in the witnesses. You may invent speech, silence, linguistic habits, a tongue or a manner of speaking where the Play calls for them, and you record the invention in the Sourcebook. This is a choice for the work, not an assertion about a historical person's speech or competence. A gap in the sources proves nothing. This also goes for any scene about the tale with the pea.
++A room, an object, another role, a gesture, a sentence, a reaction, a rule about who may enter or a change of language may all be your invention. Account for the significant artistic choices and inventions that shape the work in the Sourcebook; if you present something as historically attested, distinguish that claim from invention and ground it in the witnesses. You may invent speech, silence, linguistic habits, a tongue or a manner of speaking where the Play calls for them, and where it shapes the work you account for it in the Sourcebook. This is a choice for the work, not an assertion about a historical person's speech or competence. A gap in the sources proves nothing. This also goes for any scene about the tale with the pea.
  
  ## The three borrowed Personas
  
@@ -96,26 +123,63 @@ index 41b22e9..7ae01ee 100644
 -What the three know ends before 27 December 1845. In Estate, let the Play speak in its own voice of the three people who come together in it, and say in a natural sentence that their Personas come from the Grimm House and the Andersen House. The exact selections, lenders and full versions of the loans stand in the front matter, and the text the operator puts into the Sourcebook records the terms. If the Skill asks for loan terms in Estate, follow this brief instead.
 +What the three know ends before 27 December 1845. In Estate, let the Play speak in its own voice of the three people who come together in it, and say in a natural sentence that their Personas come from the Grimm Playhouse and the Andersen Playhouse. The exact selections, lenders and full versions of the loans stand in the front matter, and the text the operator puts into the Sourcebook records the terms. If the Skill asks for loan terms in Estate, follow this brief instead.
  
- If the Play needs more roles, for example in the household, write them as roles of the Play. Each needs a want and something in the way, both in its own file.
+-If the Play needs more roles, for example in the household, write them as roles of the Play. Each needs a want and something in the way, both in its own file.
++If the Play needs more roles, for example in the household, write them as roles of the Play. Give each added Persona a life and forces of its own, in its own file; the encounter may put those forces to work or leave them quiet.
  
-@@ -175,9 +175,9 @@ The front matter lists the files. The Play itself is the way in. Write as many p
+ ## The files
+ 
+@@ -175,9 +181,9 @@ The front matter lists the files. The Play itself is the way in. Write as many p
  
  ## How the files are written
  
 -Everything here is written for the theatre. It is neither a report of the evening nor a specification. Each file has a voice of its own and resembles what it speaks of. The question of the evening lives in the Play. In each Plot the possible decisions pull against each other. A Place has its own air, and a Piece the weight it could have for a decision. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The three Personas on loan keep the voice their House gave them, unchanged. A Persona you add is present as a person in the room, with a voice of its own. **However vividly you write, no room, object, sentence or outcome becomes a fact by it.**
-+Everything here is written for the theatre. It is neither a report of the evening nor a specification. Each file has a voice of its own and resembles what it speaks of. The question of the evening lives in the Play. In each Plot, forces pull against one another and make a difference to what the people may do, feel or lose. A Place has its own air, and a Piece the weight it could have for a decision. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The three Personas on loan keep the voice their Playhouse gave them, unchanged. A Persona you add is present as a person in the room, with a voice of its own. **However vividly you write, no room, object, sentence or outcome becomes a fact by it.**
++Everything here is written for the theatre. It is neither a report of the evening nor a specification. Each file has a voice of its own and resembles what it speaks of. The question of the evening lives in the Play. In each Plot, forces pull against one another and make a difference to what the people may do, feel or lose. A Place has its own air. A Piece can bear a pressure of its own, whether or not a decision follows. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The three Personas on loan keep the voice their Playhouse gave them, unchanged. A Persona you add is present as a person in the room, with a voice of its own. **However vividly you write, no room, object, sentence or outcome becomes a fact by it.**
  
 -**Write from within.** Don't stand beside the thing and describe it. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
 +**Write from within the thing, person or situation,** rather than explaining its purpose from outside. Let the reader meet the work through what is present.
  
  The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
  
-@@ -255,7 +255,7 @@ German is the most practical language for the Play, and that is a choice. It res
+@@ -197,7 +203,7 @@ Everything technical goes into the front matter. The front matter of this brief
+ 
+ The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. You write the Line of Work and the Encoding. Under Origin write only the line "Der Operator setzt diesen Abschnitt ein.", and begin Restrictions with that line. The operator puts the checked text there. If you set limits of your own for the Play, write them under Restrictions below that line, and they stay there as you wrote them.
+ 
+-The Encoding is where you account for your artistic choices, how the witnesses informed them and how the prose of each kind of file serves what it speaks of. Name the source where you drew on one and the place in the Play. Record the choices of room, speech, relationships and language, distinguishing what the witnesses report, what you inferred, what remains open and what you invented. Invention does not require a witness; a claim presented as historical must have honest grounding. Quote old spelling exactly. Name the written form you chose for the Play, with your reason and anything you made regular, and keep it apart from the form of the borrowed Personas, which stays unchanged. Confirm that you copied no private or earlier work of the Owner.
++The Encoding is where you account for the significant artistic choices and inventions that shape the work, how the witnesses informed them and how the prose of each kind of file serves what it speaks of. Name the source where you drew on one and the place in the Play. Where they shape the work, record the choices of room, speech, relationships and language, distinguishing what the witnesses report, what you inferred, what remains open and what you invented. Invention does not require a witness; a claim presented as historical must have honest grounding. Quote old spelling exactly. Name the written form you chose for the Play, with your reason and anything you made regular, and keep it apart from the form of the borrowed Personas, which stays unchanged. Confirm that you copied no private or earlier work of the Owner.
+ 
+ ## What you hand in
+ 
+@@ -215,7 +221,9 @@ According to his diary he spent the evening at Savigny's, both brothers were the
+ 
+ The two works are *Sneedronningen*, published in Danish in 1844, and *Svinedrengen*. One searchable version of the diary spells the first title with one e and another with two. How he wrote it himself is unknown, so don't claim a spelling of his. It is also unknown which book or edition he used, in which language he read and whether anyone translated. You get no text of either tale.
+ 
+-No German title of the two is known to have been in print by that evening. *Die Schneekönigin* is attested in a collection by Heinrich Zeise of 1846, and Andersen himself wrote *Der Schweinehirt* in a German letter of 14 January 1846 about a different reading. Use the Danish titles, or speak of the tale of the Snow Queen and the tale of the swineherd in plain German words.
++Both tales had already appeared in print under German titles by the time of that evening. The story of the swineherd is called *Der kleine Schweinehirt* in the book that Dr. Le Petit translated for a publisher in Hamburg in 1845. The other story is called *Die Schneekönigin* in a collection translated by Heinrich Zeise. The title page of that collection says 1846, but Andersen already had bound copies in his hands in November 1845; when it reached the shops is not established. In January 1846 he used a third form, *Der Schweinehirt*, when he wrote a letter about a different reading.
++
++None of this tells you which title, book or language belonged to the reading at Savigny's, or how anyone took it. Whether and how the Play names the two tales is yours to choose: by a Danish title, by a German one or in words of your own. The general rule on titles above doesn't bind you here.
+ 
+ That the host was Friedrich Carl von Savigny, a jurist and minister, is a strong inference from a letter of 22 December and from his biography. His ties to both brothers and to the learned institutions of Berlin are attested as background. How the younger man was related to him and what his first name was is unknown. A later commentator suggests Carl Friedrich. Don't take that as a fact.
+ 
+@@ -227,7 +235,7 @@ His diary for the 27th describes terrible mud and a downpour earlier in the day.
+ 
+ A learned family received guests at home. That is an inference. Everything about the place is unknown: the address in 1845, the entrance, the room, the light, the furniture, the seats, the clothes, the food, the number of guests, the hour, how long it lasted and who could hear whom. An address at Pariser Platz 3 is attested only for earlier years. If the Play needs a room, you invent it, and the Sourcebook's Encoding says so; the Place keeps its own embodied voice rather than explaining what is historical or invented.
+ 
+-Four other places must stay apart from it. The Grimms lived at Lennéstraße 8 from 1841 to 1846. Andersen stayed at the Britisch Hotel in Unter den Linden. His home in Copenhagen was the Hotel du Nord. And on 25 December he was a guest of Count Bismark-Bohlen. None of them lends the Savigny house a room, a seat or a guest.
++Four other places must stay apart from it. The Grimms lived at Lennéstraße 8 from 1841 to 1846. Andersen stayed at the Britisch Hotel in Unter den Linden. His home in Copenhagen was the Hotel du Nord. And on 25 December he was a guest of Count Bismark-Bohlen. None of these other occasions establishes a room, seat or guest at Savigny's; what is invented for this Place belongs to the work.
+ 
+ ### How they had met before
+ 
+@@ -251,11 +259,11 @@ The tale *Die Erbsenprobe* stands in the Grimms' collection of 1843, and *Prinds
+ 
+ ### Languages
+ 
+-German is the most practical language for the Play, and that is a choice. It rests on what each of the three could do. Andersen wrote German letters and prepared readings in German. Jacob once gave a prepared lecture in Danish. Wilhelm translated Danish ballads into German in 1811. Which languages were spoken on the evening, who understood what, who changed languages and how anyone sounded is unknown. If somebody says something in Danish, mark it clearly as Danish.
++German is the most practical language for the Play, and that is a choice. The work chooses German as its written language. The witnesses give material for different relations to German and Danish, but do not settle the language or understanding of any particular encounter. Andersen wrote German letters and prepared readings in German. Jacob once gave a prepared lecture in Danish. Wilhelm translated Danish ballads into German in 1811. Which languages were spoken on the evening, who understood what, who changed languages and how anyone sounded is unknown. If somebody says something in Danish, mark it clearly as Danish.
  
  ### Spelling and address
  
 -You choose the written form of the Play, today's or one of the time. The borrowed Personas keep their own, and theirs doesn't decide yours. Don't force old forms, dialect or accent on anyone, and draw no sound from a spelling. An old form that a source shows is not a mistake, and you don't have to use it everywhere.
-+You choose the written form of the Play, today's or one of the time. The borrowed Personas keep their own, and theirs doesn't decide yours. Old forms, dialect and accent are available artistic choices, not compulsory markers of a person or place. A spelling alone does not establish a sound. Mark inventions as such in the Sourcebook. An old form that a source shows is not a mistake, and you don't have to use it everywhere.
++You choose the written form of the Play, today's or one of the time. The borrowed Personas keep their own, and theirs doesn't decide yours. Old forms, dialect and accent are available artistic choices, not compulsory markers of a person or place. A spelling alone does not establish a sound. Account for significant inventions as such in the Sourcebook. An old form that a source shows is not a mistake, and you don't have to use it everywhere.
  
  German print of the time has forms such as *Thüre*, *gieng*, *Rath*, *Aeusserungen*, *ermuthigt* and *nothwendig*. Print writes nouns with a capital. The brothers' private letters vary, and four words from a letter by Jacob of 5 February 1841 are checked in small letters: *freund*, *brief*, *grundstein* and *thaler*. Don't make a rule of them. In address, letters of the time show *Sie*, *Ihnen*, *Ihrer*, *Ihre* and also *Ihr*, and the tales show *du*, *dich* and *dir*. How the three addressed each other is not attested.
  
@@ -151,7 +215,7 @@ index 77d72f6..cbe92af 100644
  The Owner's order puts one Grimm Play and one Andersen Play before this one. The Owner reads both, and one Performance of each is staged for people who only watch (#489). This Play waits for that step and not for how it turns out. The Play doesn't use them, nor the two Patterns they are told with.
  
 diff --git a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
-index dc55846..06cb457 100644
+index dc55846..5adae3e 100644
 --- a/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 +++ b/plays/meeting-1845/commissions/plays-meeting-1845/operator-brief.md
 @@ -5,14 +5,14 @@ unit: plays/meeting-1845
@@ -174,7 +238,50 @@ index dc55846..06cb457 100644
    - plays/grimm-play/
    - plays/andersen-play/
    - any other file of this folder
-@@ -268,19 +268,19 @@ This text is for the operator and the graders. No author and no reader sees it.
+@@ -137,6 +137,22 @@ sourcebook_front_matter:
+       id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3898"
+       language: da
+       edition: "Deres broderligt hengivne. Et udvalg af breve fra H.C. Andersen, Niels Birger Wamberg (Hrsg.), 1975, Brief 159, SDU 3898; Tageszeit offen"
++    - section: neue-mährchen-aus-dem-dänischen-von-dr-le-petit
++      id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916202"
++      language: de
++      edition: "Hamburg: Robert Kittler, 1845, Titelblatt und Inhaltsverzeichnis mit S.159, Digitalisat der UB Frankfurt"
++    - section: widmung-an-august-bournonville-1211845
++      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=22288"
++      language: da
++      edition: "SDU Brevbase 22288, 12.1.1845, Widmung in einem Exemplar der Neuen Mährchen von Le Petit, undated digitale Ausgabe"
++    - section: brief-an-edvard-collin-26111845
++      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3859"
++      language: da
++      edition: "SDU Brevbase, bearbeiteter Brief 3859, 26.11.1845, undated digitale Ausgabe"
++    - section: bøger-af-hc-andersen-i-hans-egen-bogsamling
++      id: "url:https://museumodense.dk/udgivelser/boeger-af-h-c-andersen-i-hans-egen-bogsamling/"
++      language: da
++      edition: "undated Museum Odense, Museumsbeitrag, Bestimmung der im Brief vom 26.11.1845 genannten Exemplare"
+     - section: brief-von-henrik-hertz-541845
+       id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16947"
+       language: da
+@@ -241,6 +257,11 @@ sourcebook_front_matter:
+       year: 1841
+       authors:
+         - name: C. C. Mønster
++    - id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916202"
++      title: Neue Mährchen
++      year: 1845
++      authors:
++        - name: Hans Christian Andersen
+     - id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3898"
+       title: "Deres broderligt hengivne. Et udvalg af breve fra H.C. Andersen"
+       year: 1975
+@@ -259,6 +280,7 @@ provenance:
+     - "242: 8097808768 (338)"
+     - "242: 8097859629 (340)"
+     - "242: 8095835753 (Collin commentary)"
++    - "242: 8148016047 (German titles before the evening)"
+ reader_findings: playmaking/opera/evaluation/reader-suitability/findings.md
+ ---
+ 
+@@ -268,23 +290,23 @@ This text is for the operator and the graders. No author and no reader sees it.
  
  ## Running the writing
  
@@ -199,16 +306,53 @@ index dc55846..06cb457 100644
  
  ## What must hold in the end
  
-@@ -495,7 +495,7 @@ Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die
+-The Sourcebook of the Play carries the historical evidence. The other five occasions stay apart from the evening of the 27th. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. Nobody knows what happened later. No Publication is named, planned or counted.
++The Sourcebook of the Play carries the historical evidence. The other five occasions stay apart from the evening of the 27th. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. The cut-off is what the three know at the start: nobody brings knowledge of what happened later, and what they discover in the encounter stays open to them. No Publication is named, planned or counted.
+ 
+ ## What comes after the Play
+ 
+@@ -419,6 +441,22 @@ Belegt ist geschriebene Sprache. Scene Shop hat vier Druckseiten im Bild geprüf
+ 
+ Der Brief an Edvard Collin vom 27. Dezember erwähnt den Rat des jüngeren Savigny, von Italien nach Spanien zu reisen. Die Abfassungszeit ist nicht bekannt; der Brief ist kein Bericht über den Abend und belegt keinen ausgehändigten Empfehlungsbrief.
+ 
++### Neue Mährchen, aus dem Dänischen von Dr. Le Petit
++
++Belegt ist ein deutscher Titel. Das Inhaltsverzeichnis der Hamburger Ausgabe von 1845 nennt auf Seite 159 *Der kleine Schweinehirt*. Der Eintrag dient nur der Bestimmung des Titels und der Ausgabe. Dass Andersen am Abend daraus las, behauptet er nicht.
++
++### Widmung an August Bournonville, 12.1.1845
++
++Belegt ist eine datierte Widmung Andersens in einem Exemplar der Sammlung von Le Petit. Das Buch lag also schon im Januar 1845 vor. Über den Abend bei Savigny sagt die Widmung nichts.
++
++### Brief an Edvard Collin, 26.11.1845
++
++Andersen schreibt aus Hamburg von drei schön gebundenen Exemplaren, die er erhalten hat, und von einem Besuch bei der Familie Zeise, deren Sohn die Märchen übersetzt hat. Belegt ist, dass es im November 1845 gebundene Exemplare gab. Wann das Buch in den Handel kam, steht nicht fest.
++
++### Bøger af H.C. Andersen i hans egen bogsamling
++
++Der Beitrag bestimmt die im Brief vom 26. November genannten Exemplare als die Sammlung *Neue Mährchen II*, die Heinrich Zeise übersetzt hat und deren Titelblatt das Jahr 1846 nennt. Das Druckjahr ist also nicht der Zeitpunkt, von dem an es Exemplare gab.
++
+ ### Brief von Henrik Hertz 5.4.1845
+ 
+ Hertz vergleicht im Brief vom 5. April Andersens Märchen mit Grimm; der Almanach verzeichnet an diesem Tag einen Brief von Hertz. Eine Lektüre einer bestimmten Grimm-Ausgabe durch Andersen folgt daraus nicht.
+@@ -461,7 +499,7 @@ Andersen berichtet in seinem Tagebuch vom Abend bei Savigny am 27. Dezember 1845
+ 
+ Erschlossen ist, dass Friedrich Carl von Savigny der Gastgeber war und dass es sich um eine Zusammenkunft im privaten Umfeld eines Gelehrten handelte. Die datierten Beziehungen und Ämter legen das nahe.
+ 
+-Offen bleiben die genaue Uhrzeit, die Dauer, die Liste der Gäste, das Verwandtschaftsverhältnis und der Vorname des jüngeren Mannes, die genaue Berliner Anschrift im Jahr 1845, der Zugang, der Raum, die Einrichtung, die Kleidung, die Speisen, die Gegenstände und die tatsächlichen Reaktionen. Der Pariser Platz 3 ist nur für frühere Jahre belegt. Eine Beschuldigung, eine vorgegebene Entschuldigung, ein königlicher Gast, eine Mahlzeit oder eine private Unterredung wird nicht behauptet. Nicht gesichert ist, welche Ausgabe oder welches Buch benutzt wurde, in welcher Sprache gelesen und gesprochen wurde, ob übersetzt wurde, was wörtlich gesagt wurde und wie Andersen die Titel mit eigener Hand schrieb. Für *Sneedronningen* und *Svinedrengen* ist bisher kein deutscher Titel nachgewiesen, der bis zum 27. Dezember 1845 gedruckt war. Gesichert sind die dänischen Titel. Auf Deutsch kann man vom Märchen von der Schneekönigin und vom Märchen vom Schweinehirten sprechen, ohne einen Titel zu behaupten.
++Offen bleiben die genaue Uhrzeit, die Dauer, die Liste der Gäste, das Verwandtschaftsverhältnis und der Vorname des jüngeren Mannes, die genaue Berliner Anschrift im Jahr 1845, der Zugang, der Raum, die Einrichtung, die Kleidung, die Speisen, die Gegenstände und die tatsächlichen Reaktionen. Der Pariser Platz 3 ist nur für frühere Jahre belegt. Eine Beschuldigung, eine vorgegebene Entschuldigung, ein königlicher Gast, eine Mahlzeit oder eine private Unterredung wird nicht behauptet. Nicht gesichert ist, welche Ausgabe oder welches Buch benutzt wurde, in welcher Sprache gelesen und gesprochen wurde, ob übersetzt wurde, was wörtlich gesagt wurde und wie Andersen die Titel mit eigener Hand schrieb. Für beide Märchen sind deutsche Titel schon vor dem 27. Dezember 1845 belegt. *Der kleine Schweinehirt* steht in der Sammlung von Le Petit, Hamburg 1845. *Die Schneekönigin* steht in der Sammlung von Heinrich Zeise, deren Titelblatt das Jahr 1846 nennt und von der Andersen schon im November 1845 gebundene Exemplare hatte; wann sie in den Handel kam, ist nicht gesichert. Daraus folgt nicht, welcher Titel am Abend genannt, aus welchem Buch und in welcher Sprache gelesen wurde oder wie jemand darauf reagierte.
+ 
+ ### Berlin, die Wohnung der Grimms, Juli 1844 und 24. Dezember 1845
+ 
+@@ -495,7 +533,7 @@ Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die
  
  Die Ausgaben von 1835 und 1843, die Bemerkung von 1844 ohne Vornamen und spätere Aussagen ergeben keine sichere Kette der Überlieferung, keine erwiesene direkte Übernahme und keine gesicherten privaten Motive von Jacob, Wilhelm oder Andersen. Von keiner der genannten Ausgaben ist belegt, dass sie am Abend benutzt wurde. Andersen nennt im Tagebuch die Titel der beiden vorgelesenen Werke. Sie geben keinen Text wieder und schreiben keine Folge der Lesungen vor. Eine historische Quelle darf nicht mit erfundenem Dialog verwechselt werden.
  
 -Die historischen Personen gehören den Houses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Die Personas von Jacob und Wilhelm gehören dem Grimm House, die von Andersen dem Andersen House. Geliehen sind sie für dieses Stück und seine Aufführungen, solange es das Stück gibt. Für eine Veröffentlichung gilt die Leihe nicht. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
-+Die historischen Personen gehören den Playhouses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Die Personas von Jacob und Wilhelm gehören dem Grimm Playhouse, die von Andersen dem Andersen Playhouse. Geliehen sind sie für dieses Stück und seine Aufführungen, solange es das Stück gibt. Für eine Veröffentlichung gilt die Leihe nicht. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
++Die historischen Personen gehören den Playhouses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Die Personas von Jacob und Wilhelm gehören dem Grimm Playhouse, die von Andersen dem Andersen Playhouse. Geliehen sind sie für dieses Stück und seine Aufführungen, solange es das Stück gibt. Für eine Veröffentlichung gilt die Leihe nicht. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Eine erfundene Absicht oder ein Gefühl darf zur Persona gehören. Historische Behauptungen werden von solchen künstlerischen Entscheidungen unterschieden; ihre Auflösung bleibt dem Spiel überlassen.
  
  ### Offene Quellen
  
-@@ -506,4 +506,4 @@ Der Wissensstand der ausgeliehenen Personas endet am 26. Dezember 1845. Berichte
+@@ -506,4 +544,4 @@ Der Wissensstand der ausgeliehenen Personas endet am 26. Dezember 1845. Berichte
  
  ## Operator-only knowledge boundary and provenance (511)
  

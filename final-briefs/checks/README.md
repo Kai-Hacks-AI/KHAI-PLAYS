@@ -14,4 +14,4 @@ After an edit elsewhere in the file:
 node renew-reviewed.mjs meeting-author-brief-read.json <clone>\playmaking\opera\shared\lang-check\lang-check.mjs <clone> <clone>\meeting-author-brief-reviewed.json
 ```
 
-`meeting-author-brief-reviewed-1153.json` belongs to the author's brief after [`playhouse-rename/7-meeting.patch`](../../playhouse-rename/7-meeting.patch).
+**The list of read paragraphs and `meeting-author-brief-reviewed-1350.json` belong to the author's brief after [`playhouse-rename/7-meeting.patch`](../../playhouse-rename/7-meeting.patch)**, with the historical correction and Scene Shop's five changes (1350). The two older results above belong to the older text.

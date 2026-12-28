@@ -18,7 +18,7 @@ Step 3 is refused before step 2 has landed. After step 3 a registry with `houses
 - **Step 5, the five Skills,** takes the sentences of [1105](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550#issuecomment-8133348775). "Playhouse" is the institution. An audience, a theatre building, a family home and a historical title keep their word.
 - **The name stays the same in every language:** *Grimm Playhouse* and *Andersen Playhouse* in English, German and Danish.
 - **Not touched before their tests:** the cast `patterns/andersen/play.md`. Its one line changes afterwards, in the same Casting as its `owner` line.
-- **Step 7 is ready (1153):** `7-meeting.patch`, on `e6afee2`, the tip of `rehearsal/plays/meeting-1845`. It joins the new name with the Owner's decisions on #553, in Scene Shop's wording of [1150](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8133500080). One Casting, after both Playhouses are registered. The title stays open.
+- **Step 7 is ready (1153, renewed in 1350):** `7-meeting.patch`, on `e6afee2`, the tip of `rehearsal/plays/meeting-1845`. It joins the new name with the Owner's decisions on #553, in Scene Shop's wording of [1150](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8133500080). Since 1350 it also carries the correction on the German titles (242: 8148016047) and Scene Shop's five changes ([1324](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8147687892)), which the Owner accepted. One Casting, after both Playhouses are registered. The title stays open.
 
 ## Steps 5 and 8 (1154, 1155)
 

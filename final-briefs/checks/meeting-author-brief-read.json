@@ -18,8 +18,12 @@
       "note": "English. It names two Danish titles."
     },
     {
-      "sha256": "b8ae66ba05084fabc91cb7352fa8b567d30039122caa2323edc3c8a07cbb1d96",
+      "sha256": "116a4c5293390ea7cf5d426b4f44462a5426d0cf78f4181821a4342bb2078fd6",
       "note": "English. It names German and Danish titles of tales."
+    },
+    {
+      "sha256": "0e2e0a7ea3d7296dfcf7a5f0ef137545cec5146d00304e960398d2608a9cbccb",
+      "note": "English. It says what the titles leave open."
     },
     {
       "sha256": "db6b3c261eb298d7684a53494b2b7741b22a235076687bba380b7ad92f02ed41",
@@ -38,7 +42,7 @@
       "note": "English. It names an address in Berlin."
     },
     {
-      "sha256": "c0266045d6ef331793308bb168bbbeb2353ce97364f916bd551961dcf82382b5",
+      "sha256": "93d3a14945c7227f6c8f897970219a4daa1e694c2ee3e4cb5ae8ff8862ee0cc2",
       "note": "English. It names a street, two hotels and families."
     },
     {
@@ -70,11 +74,11 @@
       "note": "English. It names a German and a Danish title."
     },
     {
-      "sha256": "a2047f33449790889bb00decb2ed7e43525f7c4a334268772b77da3fc0b42ebf",
+      "sha256": "a8ea63659ae85b2b08e0dbc89fa0b4c2d68ef6721802fb759a29b617ebe870cc",
       "note": "English. It is about languages and names people."
     },
     {
-      "sha256": "f1f4d1005e085e0528001d3a7f51c9910a37fc2f279b364e7a388159c4d7c58a",
+      "sha256": "a3018d0fcf68a203c86103cd49cf40d9170a4405021dd7392efd0df91f8579fc",
       "note": "English. It is about the choice of spelling."
     },
     {
