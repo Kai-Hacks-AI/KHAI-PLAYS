@@ -62,7 +62,7 @@ Propsmaster, Editor and Publisher are as in the next table: work for the whole, 
 
 ## Stage Manager
 
-**We recommend no, for both houses.** The craft is there already and is the same everywhere:
+**Not now, for both houses.** The Owner [agreed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8151184814): it waits until a first Performance shows the need, and it isn't refused for good. The craft is there already and is the same everywhere:
 
 - The Director's Skill carries the evening: opening, cues, pauses, resuming and the end.
 - The Performance Promptbook keeps the state from turn to turn.

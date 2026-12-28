@@ -1,0 +1,265 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index 2ad83dc..a8c74ee 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -15,10 +15,12 @@ For **same-repository Playhouse loans**, root-snapshot documents outside `playho
+ - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
+ - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
+ 
+-**A casting is a file without `type` that names a Position in a section under `uses.sections`,** such as `company/README.md`. Each such section is a seat. It names one Position and at most one Persona under `required:`, and a seat without a Persona stands vacant. One Persona may hold several seats, and a Position has one. Anything else is reported as `seat-casting` → `diagnostics` (exit `1`). A Play composes its cast in its own way and isn't read as a casting, and neither is a Repertoire that only offers Personas.
++**A casting is a file without `type` that names a Position in a section under `uses.sections`,** such as `company/README.md`. Each such section is a seat. It names one Position and at most one Persona under `required:`, and a seat without a Persona stands vacant. One Persona may hold several seats, in one Company and in several, and a Position has one. Anything else is reported as `seat-casting` → `diagnostics` (exit `1`). A Play composes its cast in its own way and isn't read as a casting, and neither is a Repertoire that only offers Personas.
+ 
+ What a reader sees of a casting is written by a script and never by hand. `node scripts/casting.ts --repo "$REPOSITORY" --write company/README.md` fills in each seat under its own heading, and without `--write` it exits `1` if a seat says anything else than the front matter. Run the index over its default scope once somebody is cast, since `--scope company` alone doesn't reach the Personas.
+ 
++**A Persona may sit in several Companies at once:** in its own Playhouse, in the root Company and as a guest in a sibling Playhouse. The file stays with the Playhouse that owns it. Its own Playhouse casts it without a revision, and every other Company names the lender and pins the revision, each its own. `node scripts/casting.ts --repo "$REPOSITORY" --across` prints every Persona with all its seats and revisions, and for each Company from which work its Personas come. Nothing in it is an error: it shows, and whoever casts decides.
++
+ External `--lender` snapshot checks (`lender-revision-mismatch`, `unavailable-lender`) remain unchanged. Two limits apply to same-repository loan checks: **`productions/` is outside default LORE scope**, so Production borrows need `--scope productions` or the Casting `git diff` check; and **full Git history is required**, because a shallow clone lacks older commits and will falsely report valid loans as `not-commit` or `not-in-history`.
+ 
+ Plain Markdown links into `rehearsals/` are ignored by LORE, so verify consumer files with `git grep -nE '\]\([^)]*rehearsals/' -- patterns plays playhouses ':(exclude,glob)patterns/*/rehearsals/**' ':(exclude,glob)plays/*/rehearsals/**' ':(exclude,glob)patterns/*/sourcebook.md'` (expect no output, exit 1; this does not catch reference-style links `[x][ref]`).
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/casting.ts b/playmaking/opera/skills/khai-dramaturg/scripts/casting.ts
+index 6738f34..83db2bb 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/casting.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/casting.ts
+@@ -1,5 +1,5 @@
+ import { execFileSync } from 'node:child_process';
+-import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
++import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+ import { posix, resolve } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { parseArgs } from 'node:util';
+@@ -10,10 +10,10 @@ import { list, record, requiredText } from './lore-identity.ts';
+ import { textOf } from './lore-index.ts';
+ 
+ // The casting of a Company stands once, in the front matter of its overview. What a reader sees under each seat is written from it.
+-const labels: Record<string, { revision: string; vacant: string; own: string }> = {
+-  en: { revision: 'Source revision', vacant: 'Vacant', own: 'of this house' },
+-  de: { revision: 'Fassung der Quelle', vacant: 'Unbesetzt', own: 'aus diesem Haus' },
+-  da: { revision: 'Kildens version', vacant: 'Ubesat', own: 'fra dette hus' },
++const labels: Record<string, { revision: string; vacant: string; own: string; others: string }> = {
++  en: { revision: 'Source revision', vacant: 'Vacant', own: 'of this house', others: 'Other seats here' },
++  de: { revision: 'Fassung der Quelle', vacant: 'Unbesetzt', own: 'aus diesem Haus', others: 'Weitere Plätze hier' },
++  da: { revision: 'Kildens version', vacant: 'Ubesat', own: 'fra dette hus', others: 'Andre pladser her' },
+ };
+ 
+ function split(text: string) {
+@@ -22,58 +22,118 @@ function split(text: string) {
+   return { header: header[0], data: record(parse(header[1])), body: text.slice(header[0].length) };
+ }
+ 
+-/** Returns the overview as it should read, with every seat written from the front matter. */
+-export function writeSeats(path: string, text: string, read: (path: string, revision?: string) => string) {
+-  const { header, data, body } = split(text);
+-  const words = labels[String(data.language ?? 'en').split('-')[0]] ?? labels.en;
++type Read = (path: string, revision?: string) => string;
++type Sitter = { file: string; title: string; revision?: string };
++type Seat = { seat: string; position: Sitter; persona?: Sitter };
++
++/** Reads who sits where from the front matter of one overview. */
++export function readSeats(path: string, text: string, read: Read): Seat[] {
++  const { data } = split(text);
+   const lenders = data.lenders === undefined ? {} : record(data.lenders);
+-  // A Playhouse owns its Personas and needs no revision for them. At the root everybody is borrowed.
++  // A Playhouse owns its Personas and needs no revision for them. Everybody else is borrowed, from a sibling as well, and at the root everybody is.
+   const house = posix.dirname(posix.dirname(path));
+   const own = (file: string) => house !== '.' && file.startsWith(house + '/');
+   const sections = record(record(data.uses ?? {}).sections ?? {});
+   if (!Object.keys(sections).length) throw new Error('the front matter names no seat under uses.sections');
+-  const lines = body.split(/\r?\n/);
+-  const slugger = new GithubSlugger();
+-  const headings = fromMarkdown(body).children.flatMap(node => node.type === 'heading'
+-    ? [{ slug: slugger.slug(textOf(node)), from: node.position!.start.line - 1, to: node.position!.end.line }] : []);
+-  const parts: { from: number; to: number; seat: string[] }[] = [];
+-  for (const [seat, value] of Object.entries(sections)) {
+-    const at = headings.findIndex(heading => heading.slug === seat);
+-    if (at < 0) throw new Error(`the seat ${seat} has no heading of its own`);
+-    const cast: Partial<Record<string, string>> = {};
++  return Object.entries(sections).map(([seat, value]) => {
++    const cast: { position?: Sitter; persona?: Sitter } = {};
+     for (const file of list(record(value).required).map(requiredText)) {
+       const [area, slug] = file.split('/');
+       const names = [file, slug, `${slug}-${area === 'plays' ? 'play' : 'playhouse'}`];
+       const pin = own(file) ? undefined : names.map(name => lenders[name]).find(revision => revision !== undefined);
+-      const { type, title } = split(read(file, pin === undefined ? undefined : requiredText(pin))).data;
++      const revision = pin === undefined ? undefined : requiredText(pin);
++      const { type, title } = split(read(file, revision)).data;
+       if (type !== 'position' && type !== 'persona') throw new Error(`the seat ${seat} names ${file}, which is no Position and no Persona`);
+       if (cast[type]) throw new Error(`the seat ${seat} names more than one ${type}`);
+-      cast[type] = `[${requiredText(title)}](${posix.relative(posix.dirname(path), file)})`;
+-      if (type === 'persona') {
+-        if (pin === undefined && !own(file)) throw new Error(`the seat ${seat} borrows ${file} without a revision under lenders`);
+-        cast.revision = pin === undefined ? words.own : `\`${pin}\``;
+-      }
++      if (type === 'persona' && revision === undefined && !own(file)) throw new Error(`the seat ${seat} borrows ${file} without a revision under lenders`);
++      cast[type] = { file, title: requiredText(title), revision };
+     }
+     if (!cast.position) throw new Error(`the seat ${seat} names no Position`);
+-    parts.push({ from: headings[at].to, to: headings[at + 1]?.from ?? lines.length, seat: [
+-      '', `- Position: ${cast.position}`, `- Persona: ${cast.persona ?? words.vacant}`, `- ${words.revision}: ${cast.revision ?? '—'}`, ''] });
+-  }
++    return { seat, position: cast.position, persona: cast.persona };
++  });
++}
++
++const link = (path: string, { title, file }: Sitter) => `[${title}](${posix.relative(posix.dirname(path), file)})`;
++
++/** Returns the overview as it should read, with every seat written from the front matter. */
++export function writeSeats(path: string, text: string, read: Read) {
++  const { header, data, body } = split(text);
++  const words = labels[String(data.language ?? 'en').split('-')[0]] ?? labels.en;
++  const lines = body.split(/\r?\n/);
++  const slugger = new GithubSlugger();
++  const headings = fromMarkdown(body).children.flatMap(node => node.type === 'heading'
++    ? [{ slug: slugger.slug(textOf(node)), from: node.position!.start.line - 1, to: node.position!.end.line }] : []);
++  const seats = readSeats(path, text, read);
++  const parts = seats.map(({ seat, position, persona }) => {
++    const at = headings.findIndex(heading => heading.slug === seat);
++    if (at < 0) throw new Error(`the seat ${seat} has no heading of its own`);
++    // One Persona may hold several seats. The page says so at each of them, and says nothing about it.
++    const others = seats.filter(other => persona && other.seat !== seat && other.persona?.file === persona.file);
++    const revision = !persona ? '—' : persona.revision === undefined ? words.own : `\`${persona.revision}\``;
++    return { from: headings[at].to, to: headings[at + 1]?.from ?? lines.length, seat: [
++      '', `- Position: ${link(path, position)}`, `- Persona: ${persona ? link(path, persona) : words.vacant}`, `- ${words.revision}: ${revision}`,
++      ...(others.length ? [`- ${words.others}: ${others.map(other => `[${other.position.title}](#${other.seat})`).join(', ')}`] : []), ''] };
++  });
+   for (const { from, to, seat } of parts.sort((a, b) => b.from - a.from)) lines.splice(from, to - from, ...seat);
+   return header + lines.join(body.includes('\r\n') ? '\r\n' : '\n');
+ }
+ 
++/** Returns one page on all Companies together: every Persona with every seat, and where each Company's guests come from. It counts and never judges. */
++export function acrossCompanies(companies: { path: string; seats: Seat[] }[]) {
++  const root = (file: string) => file.split('/').slice(0, 2).join('/');
++  const name = (path: string) => posix.dirname(path);
++  const cell = (text: string) => text.replaceAll('|', '\\|');
++  const people = new Map<string, { title: string; seats: string[] }>();
++  const rows = companies.map(({ path, seats }) => {
++    const homes = new Map<string, { seats: number; people: Set<string> }>();
++    for (const { position, persona } of seats) {
++      if (!persona) continue;
++      const person = people.get(persona.file) ?? { title: persona.title, seats: [] };
++      person.seats.push(`${position.title}, \`${name(path)}\`, ${persona.revision === undefined ? 'of this house' : `at \`${persona.revision}\``}`);
++      people.set(persona.file, person);
++      const home = homes.get(root(persona.file)) ?? { seats: 0, people: new Set() };
++      home.seats += 1;
++      home.people.add(persona.file);
++      homes.set(root(persona.file), home);
++    }
++    const from = [...homes].sort((a, b) => b[1].seats - a[1].seats || (a[0] < b[0] ? -1 : 1))
++      .map(([home, { seats, people }]) => `\`${home}\` ${seats} (${people.size} Persona${people.size === 1 ? '' : 's'})`);
++    return `| \`${name(path)}\` | ${seats.length} | ${seats.filter(({ persona }) => !persona).length} | ${from.join('<br>') || '—'} |`;
++  });
++  const persons = [...people].sort((a, b) => b[1].seats.length - a[1].seats.length || (a[0] < b[0] ? -1 : 1))
++    .map(([file, { title, seats }]) => `| ${cell(title)} | \`${file}\` | ${seats.length} | ${seats.map(cell).join('<br>')} |`);
++  return ['# Who sits where', '', '| Persona | File | Seats | Which |', '|---|---|---|---|', ...(persons.length ? persons : ['| — | — | 0 | — |']), '',
++    '## Where they come from', '', '| Company | Seats | Vacant | Seats held from |', '|---|---|---|---|', ...rows, ''].join('\n');
++}
++
++function overviews(repo: string) {
++  const houses = existsSync(resolve(repo, 'playhouses')) ? readdirSync(resolve(repo, 'playhouses')).sort() : [];
++  return ['company/README.md', ...houses.map(house => `playhouses/${house}/company/README.md`)].filter(path => existsSync(resolve(repo, path)));
++}
++
+ export function main(argv: string[]) {
+   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: {
+-    repo: { type: 'string', default: '.' }, write: { type: 'boolean', default: false },
++    repo: { type: 'string', default: '.' }, write: { type: 'boolean', default: false }, across: { type: 'boolean', default: false },
+   } });
+-  if (!positionals.length) {
+-    console.error('usage: node casting.ts [--repo <path>] [--write] <company overview>...');
++  if (values.across ? positionals.length || values.write : !positionals.length) {
++    console.error('usage: node casting.ts [--repo <path>] [--write] <company overview>...\n       node casting.ts [--repo <path>] --across');
+     return 2;
+   }
+   const repo = resolve(values.repo);
+   const read = (path: string, revision?: string) => revision === undefined ? readFileSync(resolve(repo, path), 'utf8')
+     : execFileSync('git', ['-C', repo, 'show', '--end-of-options', `${revision}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+   let status = 0;
++  if (values.across) {
++    const companies = overviews(repo).flatMap(path => {
++      try { return [{ path, seats: readSeats(path, read(path), read) }]; } catch (error) {
++        console.error(`${path}: ${(error as Error).message}`);
++        status = 1;
++        return [];
++      }
++    });
++    console.log(acrossCompanies(companies));
++    return status;
++  }
+   for (const path of positionals) {
+     try {
+       const text = read(path);
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 5e43467..c2ba290 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -1,12 +1,12 @@
+ import assert from 'node:assert/strict';
+ import { execFileSync, spawnSync } from 'node:child_process';
+-import { cpSync, mkdirSync, mkdtempSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
++import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
+ import { dirname, join } from 'node:path';
+ import { tmpdir } from 'node:os';
+ import { fileURLToPath } from 'node:url';
+ import test, { type TestContext } from 'node:test';
+ import { stringify } from 'yaml';
+-import { writeSeats } from './casting.ts';
++import { acrossCompanies, main as casting, readSeats, writeSeats } from './casting.ts';
+ import { bibliography, orcid, publicationKey } from './lore-identity.ts';
+ import { buildIndex } from './lore-index.ts';
+ import { queryIndex } from './query-lore.ts';
+@@ -1117,3 +1117,56 @@ test('the seats of an overview are written from its front matter', t => {
+   const own = writeSeats(house, overview({ gastgeber: ['playhouses/grimm/company/gastgeber.md', jacobFile] }).replace('language: en', 'language: de-DE'), read);
+   assert.equal(shown('gastgeber')(own), '- Position: [Gastgeber](gastgeber.md)\n- Persona: [Jacob](../personas/jacob.md)\n- Fassung der Quelle: aus diesem Haus');
+ });
++
++test('one Persona may hold several seats, at the root, at home and with a sibling, and the pages show it', t => {
++  const mathilde = 'playhouses/grimm/personas/mathilde.md';
++  const maren = 'playhouses/andersen/personas/maren.md';
++  const place = (house: string) => `---\ntitle: ${house}\ntype: place\nlanguage: de\nowner: playhouses/${house}/playhouse.md\n---\n\n## Name\n\n${house}\n`;
++  const first = fixture(t, {
++    'playhouses/grimm/playhouse.md': place('grimm'), 'playhouses/andersen/playhouse.md': place('andersen'),
++    [mathilde]: guest('Mathilde'), [maren]: guest('Maren').replace('playhouses/grimm', 'playhouses/andersen'),
++    'company/intendant.md': position('Intendant'), 'company/critic.md': position('Critic'), 'company/impresario.md': position('Impresario'),
++    'playhouses/grimm/company/intendant.md': position('Intendant'), 'playhouses/grimm/company/director.md': position('Director'),
++    'playhouses/andersen/company/director.md': position('Director'),
++  });
++  const second = writeCommit(first, { [mathilde]: guest('Mathilde', 'Somebody, a year later.') }, 'Mathilde changes');
++  const pages = {
++    'company/README.md': company({ intendant: ['company/intendant.md', mathilde], impresario: ['company/impresario.md', mathilde], critic: ['company/critic.md'] }, { grimm: first.revision }),
++    'playhouses/grimm/company/README.md': company({ intendant: ['playhouses/grimm/company/intendant.md', mathilde], director: ['playhouses/grimm/company/director.md', maren] }, { andersen: second }),
++    'playhouses/andersen/company/README.md': company({ director: ['playhouses/andersen/company/director.md', mathilde] }, { grimm: second }),
++  };
++  const cast = writeCommit(first, pages, 'three Companies');
++  const { index } = buildCli(first.repo, cast);
++  assert.deepEqual(index.diagnostics, [], 'the index refuses none of it');
++  assert.deepEqual(index.gaps.map((gap: { code: string }) => gap.code), ['lender-target-changed'], 'only the root still has the older text, on both seats');
++
++  execFileSync('git', ['-C', first.repo, 'checkout', '-q', '-f', cast]);
++  const run = (...args: string[]) => {
++    const said: string[] = [];
++    const log = t.mock.method(console, 'log', (text: string) => { said.push(text); });
++    const error = t.mock.method(console, 'error', (text: string) => { said.push(text); });
++    try { return { status: casting(['--repo', first.repo, ...args]), said: said.join('\n') }; } finally { log.mock.restore(); error.mock.restore(); }
++  };
++  assert.equal(run('--write', ...Object.keys(pages)).status, 0);
++  assert.equal(run(...Object.keys(pages)).status, 0, 'a page that shows several seats passes');
++  const root = readFileSync(join(first.repo, 'company/README.md'), 'utf8');
++  assert.match(root, /- Source revision: `[0-9a-f]{40}`\n- Other seats here: \[Impresario\]\(#impresario\)\n/);
++  assert.equal(root.match(/Other seats here/g)!.length, 2, 'at both seats, and not at the vacant one');
++  const andersen = readFileSync(join(first.repo, 'playhouses/andersen/company/README.md'), 'utf8');
++  assert.match(andersen, /- Persona: \[Mathilde\]\(\.\.\/\.\.\/grimm\/personas\/mathilde\.md\)\n/);
++  assert.doesNotMatch(andersen, /Other seats/, 'a page speaks of its own seats only');
++
++  const { status, said } = run('--across');
++  assert.equal(status, 0, 'it shows and never refuses');
++  assert.ok(said.includes(`| Mathilde | \`${mathilde}\` | 4 | Intendant, \`company\`, at \`${first.revision}\`<br>Impresario, \`company\`, at \`${first.revision}\``
++    + `<br>Director, \`playhouses/andersen/company\`, at \`${second}\`<br>Intendant, \`playhouses/grimm/company\`, of this house |`), said);
++  assert.ok(said.includes(`| Maren | \`${maren}\` | 1 | Director, \`playhouses/grimm/company\`, at \`${second}\` |`), said);
++  assert.ok(said.includes('| `company` | 3 | 1 | `playhouses/grimm` 2 (1 Persona) |'), said);
++  assert.ok(said.includes('| `playhouses/grimm/company` | 2 | 0 | `playhouses/andersen` 1 (1 Persona)<br>`playhouses/grimm` 1 (1 Persona) |'), said);
++
++  const read = (path: string) => readFileSync(join(first.repo, path), 'utf8');
++  assert.throws(() => readSeats('playhouses/andersen/company/README.md', pages['playhouses/andersen/company/README.md'].replace(/lenders:\n.*\n/, ''), read),
++    /without a revision/, 'a sibling pins what it borrows');
++  assert.match(acrossCompanies([]), /\| — \| — \| 0 \| — \|/);
++  assert.equal(run('--across', 'company/README.md').status, 2);
++});

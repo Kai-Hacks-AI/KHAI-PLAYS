@@ -22,8 +22,8 @@ There is a difference between coming to the table and undertaking the work. Betw
 
 ## Loses
 
-A whole afternoon with one piece of work. The pleasure of a neat arrangement when someone arrives late and has a better idea.
+A whole afternoon devoted to a single piece of work. A carefully arranged meeting can be undone when somebody arrives late with a better idea.
 
 ## Drives
 
-Another chair! There is room for someone else. And yet a gathering can grow until nobody can hear the person for whom it was called. I want the meeting to happen; I want each arrival still to have somewhere of their own to go.
+Another chair! There is room for someone else. And yet a gathering can grow until nobody can hear the person for whom it was called. An invitation can open a distance it cannot close.

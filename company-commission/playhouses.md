@@ -3,9 +3,9 @@
 **Approved by the Owner on 28 December** ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150203125)). It follows two sentences of the Owner:
 
 - *"Its root based. There might be companies inside at lower levels. Each is a decision. Playhouse will have mandatory ones."* ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8148575983))
-- *"A Playhouse should have a Director, an Intendant, an Impresario. Maybe more."* Dramaturg and Playwright were [added](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150218708), so there are **five core standings**. A Stage Manager is possible. A Critic and a Patron don't belong here for now ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150271436)).
+- *"A Playhouse should have a Director, an Intendant, an Impresario. Maybe more."* Dramaturg and Playwright were [added](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150218708), so there are **five core standings**. A Stage Manager waits until a first Performance shows the need ([decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8151184814)). A Critic and a Patron don't belong here for now ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150271436)).
 
-**Each Playhouse has its own Personas, and the root Company casts from them** ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150353093)). A Playhouse casts from its own folder without naming a revision. The root names the Playhouse as lender and pins the revision, as in 1380.
+**Each Playhouse has its own Personas, and the root Company casts from them** ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150353093)). A Playhouse casts from its own folder without naming a revision. The root names the Playhouse as lender and pins the revision, as in 1380. **A Playhouse may also borrow from its sibling** in the same way, and one Persona may hold several seats ([the design](casting/structure.md), 1419).
 
 **The check asks for a Company, not for five names.** The Owner chose option A ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8151172572)): `playhouse-company.patch` alone. The five stand in the acceptance of the current commissions, and later houses may have others. `playhouse-standings.patch`, which asks for the five as well, is not applied.
 
@@ -28,7 +28,7 @@ It looks like the Company at the root and belongs to the unit of its Playhouse. 
 |---|---|
 | `company/README.md` stands beside `playhouse.md` | which Positions there are beside the five core standings, and the voice of every one |
 | each Position follows the template | who is cast. A vacant seat is complete |
-| a seat has one Position and at most one Persona (1338) | whether one Persona holds two seats |
+| a seat has one Position and at most one Persona (1338) | whether one Persona holds several seats, here or in other Companies too |
 
 **The casting is written as at the root.** The Owner accepted that form on 28 December and wants the same principle here, with standings of the house's own and an empty first cast ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8149102917)). So the overview names its seats once, in the front matter, and the script of 1380 writes the visible table from it.
 
