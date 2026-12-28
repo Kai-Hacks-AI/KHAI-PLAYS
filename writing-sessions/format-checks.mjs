@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs the format checks of a writing session and writes the one file that may go back to the author. No model.
 //   node writing-sessions/format-checks.mjs <plays/grimm-play|plays/andersen-play|playhouses/...> <clone with the author's files> <new file> [file ...]
-// Without named files it takes every dramatic file of the unit. For a Playhouse name the one file of this session.
+// Without named files it takes every dramatic file of the unit. For a Playhouse name the files of this session.
 // Exit 0: everything passes, no file is written, nothing goes back. Exit 1: the file is written, hand it to "return -Output". Exit 2: stop.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ const all = readdirSync(join(clone, unit), { recursive: true, withFileTypes: tru
   .map(entry => slashes(relative(clone, join(entry.parentPath, entry.name))))
   .filter(path => !/\/(commissions|rehearsals)\//.test(path) && !/\/(sourcebook|repertoire)\.md$/.test(path)).sort();
 for (const path of named) if (!all.includes(path)) stop(`${path} is no file of ${unit}`);
-if (unit.startsWith('playhouses/') && named.length !== 1) stop('name the one file of this session, so that no other author\'s file is in the output');
+if (unit.startsWith('playhouses/') && !named.length) stop('name the files of this session, so that no other author\'s file is in the output');
 // A file without a type can't be sorted, so it is checked too and the author hears of it.
 const files = named.length ? named : all;
 if (!files.length) stop('there is no file to check');
