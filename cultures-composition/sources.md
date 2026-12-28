@@ -10,6 +10,8 @@
 
 **The tongues**
 
+Pedersen's 2006 study describes the population and practices it examined at that time. These are not present-day instructions for individual characters.
+
 - In most of these homes German is spoken. (3, p. 324)
 - Most people learned their Danish in the minority's own schools and associations, as a second language. (3, p. 338)
 - That Danish has grown into a variety of its own. It takes in German turns of phrase, and has words for things that don't exist in Denmark. (3, p. 338)

@@ -1,6 +1,6 @@
 # For the Owner: may the first four Language sessions start?
 
-*A draft. It comes to you as a question when the two points under "Still open" are done.*
+*A draft. It comes to you as a question when the check on Windows has passed.*
 
 **May two short scenes be played, four model sessions in all, and then read by a person?** You approved [the preparation](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8146308982) on 28 December. This is the start of the first half. The other four, for Tongues, come to you as a question of their own after the reading.
 
@@ -41,9 +41,9 @@ One person who reads German well, about fifteen minutes. **That can be you.** Th
 - **All eight sessions went through** on Linux with the real program and a stand-in for the model: 48 calls, the most there can be.
 - **The scenes are frozen for preparation:** 36 files on a list of hashes, and the program stops if one of them changes.
 
-**Still open, without a model:**
-1. Scene Shop reads both scenes once. If a sentence changes, they are frozen anew before you are asked.
-2. The Impresario runs `check` on Windows.
+- **Scene Shop has read both scenes** and [wants no change](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146580592).
+
+**Still open, without a model:** the Impresario runs `check` on Windows.
 
 ## What a yes doesn't cover
 
