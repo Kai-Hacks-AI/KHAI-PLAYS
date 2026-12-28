@@ -11,7 +11,7 @@
 
 **The town**
 
-- Flensborg was the largest town of the duchy and the largest place of trade in the monarchy outside Copenhagen. (7) It had about 10,000 inhabitants in 1800. (9)
+- Flensborg was the largest town of the duchy and the largest place of trade in the monarchy outside Copenhagen. (7) It had about 10,000 inhabitants in 1800 (9) and 9,350 at the census of 1845. About 1,700 of these came from northern Schleswig, Jutland or the Danish islands. (2, p. 106)
 - Its ships had sailed to the West Indies. Sugar and rum came from there, made by enslaved people. (7, 9) An author who mentions them needn't explain it and shouldn't make it charming.
 
 **The tongues, and who used which**
@@ -20,7 +20,7 @@
 - In villages of Angel and west of Flensborg the Danish dialect was the speech of daily life. German was the language of church, school, administration, law and trade. (2, p. 107)
 - Around 1840 Flensborg was „eine so gut wie rein deutschsprachige Stadt“. (2, p. 106) That means the public language. In daily life „Sonderjysk, Plattdeutsch und Hochdeutsch“ were spoken side by side. (2, p. 109)
 - Another historian speaks of a large Danish-speaking class of workers and craftsmen in a town whose majority spoke German. South Jutish and Low German were the speech of the day, Standard Danish and High German those of church and law. (7)
-- To be Danish in Flensborg before 1848 was „kein Sprach- sondern ein Gesinnungsdänentum“: a matter of loyalty and not of language. Loyalty to the King was declared in German. (2, pp. 107 and 110)
+- To be Danish in Flensborg before 1848 was „kein Sprach- sondern ein Gesinnungsdänentum“: a matter of loyalty and not of language. Loyalty to the King was declared in German. (2, pp. 106 and 110)
 - In 1840 a royal rescript introduced Danish in administration where the people spoke it, and strengthened German lessons in Danish schools. (1)
 - In Angel, east of the town, Danish was receding as a spoken language. (1)
 
@@ -47,7 +47,6 @@
 3. A volume of the *Flensburger Zeitung* or the *Dannevirke* from about 1845, for notices and advertisements.
 4. A woman's letters or household book, in Danish.
 5. A printer's or bookseller's account from the town: trade words, prices, hours.
-6. The number of inhabitants in 1845.
 
 **Sources**
 

@@ -30,7 +30,7 @@ A yes to this page is a yes to writing only. A performance, a reading by a model
 
 | | |
 |---|---|
-| The facts are compared with their originals (Tech Table, 1409) | open |
+| The facts are compared with their originals | done by Tech Table (1409), except Runge's pages 109 and 110 and source 7 |
 | The Playwright Skill has opened (#553) | open |
 | You accept the brief | open |
 | The registration `plays/flensborg-1845`, and the brief cast there | then |

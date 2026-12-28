@@ -10,7 +10,7 @@
 
 **Around 1845: Copenhagen, and away from it**
 
-- Rooms at Nyhavn 20 until 1 December 1838, then the Hotel du Nord on Kongens Nytorv until 1847. (3) He never had a house of his own in these years.
+- Rooms at Nyhavn 280, today's number 20, from September 1834 to 1 December 1838. Then the Hotel du Nord on Kongens Nytorv, until 13 May 1847. (3) He never had a house of his own in these years.
 - In the summer of 1844 he passed through Flensborg on the way to the island of Föhr and again on the way back, and stayed at Augustenborg from 11 to 29 September. (4)
 - In November 1845 he was a guest at Gråsten, the Duke of Augustenborg's house, from the 12th to the 21st. Then came Hamburg on the 22nd, Oldenburg from the 27th, and Berlin on 19 December. (5)
 
@@ -26,6 +26,6 @@
 
 1. *H.C. Andersen*, lex.dk. https://lex.dk/H.C._Andersen
 2. The Hans Christian Andersen Center, SDU, on the birthplace. https://andersen.sdu.dk/liv/biografi/foedested_e.html
-3. A page for visitors to Copenhagen. **Weak:** wanted is a dated letter or the Center's own list of addresses. https://www.copenhagentourism.org/hans-christian-andersen-copenhagen/
+3. The same Center, on his homes. The date of 1 December 1838 comes from an encyclopedia. https://andersen.sdu.dk/rundtom/faq/index_e.html?emne=boliger
 4. The same Center, timeline 1844. https://andersen.sdu.dk/liv/tidstavle/vis_e.html?aar=1844
 5. The same, timeline 1845. https://andersen.sdu.dk/liv/tidstavle/vis_e.html?aar=1845

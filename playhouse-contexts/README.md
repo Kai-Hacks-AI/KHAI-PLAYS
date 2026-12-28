@@ -14,4 +14,4 @@ The Owner [asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecom
 
 **How it reaches the authors:** each page becomes one more file beside the brief of its Persona, named in the authorization with its hash. The briefs themselves don't change. Scene Shop's sketched lines aren't passed on, because images in a brief come back in the text.
 
-**Before an author gets a page:** Tech Table compares every date with its source (1409). Two sources are weak and marked as such: Andersen's rooms in Copenhagen, and the childhood of the Grimms.
+**Checked by Tech Table** ([1409](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8152423520)), and corrected after it. Still to be seen in the original before an author gets a page: Andersen's days in the duchy in 1844 and 1845, Runge's pages 109 and 110, and source 7 of the culture. The childhood of the Grimms still rests on a biography for children.
