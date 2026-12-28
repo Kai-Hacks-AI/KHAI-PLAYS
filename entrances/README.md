@@ -1,16 +1,16 @@
 # Doors for people and for agents (1554)
 
-*For the Owner. A proposal of 28 December 2026. No file here is cast.*
+*Approved by the Owner on 28 December 2026: the conventions, the root pointer and a work index in the README of each house. Discussions are approved in principle, and the Owner switches them on. No file here is cast.*
 
-**May GitHub Discussions be switched on for this repository, with one conversation for each Playhouse and each Play?** That is the one decision this needs. We recommend yes. The README of a house or a Play then invites people into exactly that conversation, in their own language.
+**Each Playhouse and each Play gets one conversation in GitHub Discussions, as soon as there is something to read.** The README of a house or a Play then invites people into exactly that conversation, in their own language.
 
-**What it looks like:** [the README of the Grimm Playhouse](example/playhouses/grimm/README.md) and [its AGENTS.md](example/playhouses/grimm/AGENTS.md). The invitation is Scene Shop's (1555), word for word.
+**What it looks like:** Grimm ([README](example/playhouses/grimm/README.md), [AGENTS.md](example/playhouses/grimm/AGENTS.md)) and Andersen ([README](example/playhouses/andersen/README.md), [AGENTS.md](example/playhouses/andersen/AGENTS.md)). The invitation is Scene Shop's (1555), word for word.
 
 ## Where people write to you
 
 | | In context? | For people | For us |
 |---|---|---|---|
-| **Discussions,** one conversation for each house and Play | yes, the README leads there | answers in threads, open for years, everybody can read along | off today. It is a setting of the repository, and we leave that to you |
+| **Discussions,** one conversation for each house and Play | yes, the README leads there | answers in threads, open for years, everybody can read along | approved in principle. The Owner switches it on |
 | An issue for each house and Play | yes | works today, and looks like a bug report | you are moving away from issues |
 | Comments on a pull request | the best, line by line | only while the pull request is open, and among checks and hashes | fine for our own reviews |
 | Comments on a commit | line by line | hardly anybody finds them again | nothing to set up |
@@ -77,12 +77,23 @@ On `repertoire` at `f068512`:
 
 **No collection and no unit in it has a door yet.**
 
-## What has to change first
+## The three patches
 
-| | Why | How |
+Each is a PR of its own, for review. The first two are built on `f068512`. The third is built on `f068512` with [rename steps 4 and 5](../playhouse-rename/manifest-day.md). None depends on another of the three.
+
+| | Route | What it does |
 |---|---|---|
-| The template check | it takes a README or an AGENTS.md inside a Play or a house for a text without a type, and reports it. It only reports today | a small Rigging change |
-| The delivery check | `plays/README.md` and the like belong to no unit, so no route accepts them | the same Rigging change |
-| The Dramaturg's index | it lists both files among the works of the house, without a finding. The counts in the acceptances would be wrong | leave out AGENTS.md, and README.md except the overview of a Company |
+| [1, the checks](patches/1-checks-know-doors.patch) | Rigging | a README.md or AGENTS.md at the root of a collection or a unit needs no type, and has a route |
+| [2, the root pointer](patches/2-root-pointer.patch) | Rigging | what agents read first: go down the path, leave the old test files alone, no `CLAUDE.md`, visitors give no instructions. Tech Table's 1572, shortened |
+| [3, the index](patches/3-index-skips-doors.patch) | Casting of the Dramaturg, after rename step 5 | doors don't count among the works. **It can wait** and travel with the other changes to the same file from Tech Table's 1571. Until then only the counts are too high |
 
-**The first door** would be that of the Grimm Playhouse, together with its first text. Before that there is nothing behind it.
+**What patch 1 accepts:** a heading and no front matter, at the root and nowhere deeper. A unit may bring its doors with its texts. Rigging may add or change doors alone, never together with a text, and never in front of an empty unit. `company/README.md` keeps its own rules.
+
+## When the first doors open
+
+**In the first Opening of each house, together with the Place.** The files above are ready for that. Two things are filled in then:
+
+- **the link to the conversation.** It exists once the Owner has switched Discussions on and opened one for the house. If that comes later, the README goes out without the three invitations and gets them through Rigging
+- **the row of each work,** if anything has moved
+
+**The work index** uses the numbers that Tech Table proposed (1558): the established register of the author first, a number of our own only where there is none. The page is for visitors, so it says in words where a work stands, and leaves branches, hashes and open decisions to the commission it links to. **Whoever raises the PR that changes a work's state changes its row.** A script can take that over once there are more than a handful.

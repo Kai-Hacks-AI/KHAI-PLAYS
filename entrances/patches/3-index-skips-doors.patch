@@ -1,0 +1,67 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index 48cadf7..fad6318 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -8,7 +8,7 @@ node scripts/query-lore.ts --index lore-index.json --kind publication --key 'doi
+ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmaking/opera/foundations/common-pool-governance.md#self-governance'
+ ```
+ 
+-The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `playhouses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
++The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `playhouses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. A `README.md` or `AGENTS.md` at the root of a collection or a unit is a door for visitors and agents, not a holding: the scan leaves it out unless you pass that file itself. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
+ 
+ For **same-repository Playhouse loans**, root-snapshot documents outside `playhouses/<playhouse>/` that name any file `playhouses/<playhouse>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<playhouse>: "<full Git SHA>"` (or `<playhouse>-playhouse`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); every file of the Playhouse counts, its own page `playhouse.md` and its records included. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `playhouse.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a Playhouse Persona does not break default scans across borrowing Plays:
+ - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
+index 73efc1d..8a76a8d 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
+@@ -7,6 +7,8 @@ export const defaultScope = ['playmaking', 'plays', 'patterns', 'playhouses'];
+ const historical = /^(?:playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)|patterns\/[^/]+\/rehearsals|plays\/[^/]+\/rehearsals)\//;
+ const commissions = /^(?:(?:patterns|plays|playhouses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
+ const vendor = /(?:^|\/)(?:vendor|node_modules)\//;
++// The doors of a collection or a unit: README.md for people, AGENTS.md for agents. They are no holdings.
++const doors = /^(?:(?:patterns|plays|playhouses|productions)(?:\/[^/]+)?|(?:performances|publications)(?:\/[^/]+){0,2})\/(?:README|AGENTS)\.md$/;
+ const optedIn = (scope: string[], file: string, pattern: RegExp) =>
+   scope.some(s => pattern.test(`${s}/`) && (file === s || file.startsWith(`${s}/`)));
+ const decoder = new TextDecoder('utf-8', { fatal: true });
+@@ -33,7 +35,8 @@ export function readSnapshot(snapshot: Snapshot): Document[] {
+       const excluded = match && (
+         (historical.test(match[2]) && !optedIn(scope, match[2], historical)) ||
+         (vendor.test(match[2]) && !optedIn(scope, match[2], vendor)) ||
+-        (commissions.test(match[2]) && !optedIn(scope, match[2], commissions))
++        (commissions.test(match[2]) && !optedIn(scope, match[2], commissions)) ||
++        (doors.test(match[2]) && !scope.includes(match[2]))
+       );
+       if (!match || excluded) return [];
+       return [{ sha: match[1], path: match[2] }];
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 0455698..edb5dea 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -8,6 +8,7 @@ import test, { type TestContext } from 'node:test';
+ import { stringify } from 'yaml';
+ import { bibliography, orcid, publicationKey } from './lore-identity.ts';
+ import { buildIndex } from './lore-index.ts';
++import { readSnapshot } from './lore-snapshot.ts';
+ import { queryIndex } from './query-lore.ts';
+ 
+ const root = 'playmaking/opera';
+@@ -488,6 +489,18 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+   assert.ok(leakIdx.diagnostics.some(item => item.code === 'missing-target'));
+ });
+ 
++test('the doors of a collection or a unit are no holdings, unless passed themselves', t => {
++  const door = '# Come in\n\nA word to visitors.\n';
++  const doors = ['plays/README.md', 'plays/demo/README.md', 'plays/demo/AGENTS.md', 'playhouses/demo/README.md', 'patterns/demo/AGENTS.md'];
++  const deeper = 'plays/demo/personas/README.md';
++  const files = { 'plays/demo/play.md': '# Demo Play\n', [deeper]: door };
++  const paths = (scope: string[], repo = fixture(t, { ...files, ...Object.fromEntries(doors.map(path => [path, door])) })) =>
++    readSnapshot({ name: '', repo: repo.repo, revision: repo.revision, scope }).map(document => document.path).sort();
++  assert.deepEqual(paths([]), paths([], fixture(t, files)), 'the doors change nothing in the default scan');
++  assert.deepEqual(paths(['plays/demo']), [deeper, 'plays/demo/play.md'], 'nor under their own unit');
++  assert.deepEqual(paths(['plays/demo/README.md']), ['plays/demo/README.md']);
++});
++
+ test('query-lore executes and prints JSON when invoked through a symlink or Windows shim', t => {
+   const play = 'plays/alpha/play.md';
+   const note = 'plays/alpha/note.md';

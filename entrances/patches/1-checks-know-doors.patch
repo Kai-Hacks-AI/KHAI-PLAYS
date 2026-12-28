@@ -1,0 +1,157 @@
+diff --git a/delivery/README.md b/delivery/README.md
+index 523dc82..b8d95b2 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -34,6 +34,8 @@ The collection `playhouses/` was formerly called `houses/`. Older records and pr
+ 
+ A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
+ 
++A `README.md` or `AGENTS.md` at the root of a collection or of one of its units is a door: the first for people, the second for agents. It carries a heading and no front matter, and it is no authored text. A unit may bring its doors through its own route. Rigging may add or change doors alone, once something stands behind them, and never together with a unit's texts. `company/README.md` is the Company's overview and moves with `company/`.
++
+ **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
+ 
+ Change the registry structure in two steps.
+diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
+index 4588ca3..621bfc7 100644
+--- a/delivery/check-templates.mjs
++++ b/delivery/check-templates.mjs
+@@ -201,8 +201,15 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
+     return { check: false, isPromptbook: true, reason: 'authoritative-promptbook', hasRelations: meta.hasRelations };
+   }
+ 
+-  // Authoritative House/Playhouse Repertoire at exact unit root.
+   const unitDepth = depths[col] ?? 1;
++
++  // The doors of a unit: README.md for people and AGENTS.md for agents, at the unit root alone. A door declares nothing in front matter.
++  if (['patterns', 'plays', 'playhouses'].includes(col) && parts.length === unitDepth + 2 &&
++      ['README.md', 'AGENTS.md'].includes(parts.at(-1)) && !meta.hasFm && meta.h1List.length > 0) {
++    return { check: false, reason: 'door', hasRelations: false };
++  }
++
++  // Authoritative House/Playhouse Repertoire at exact unit root.
+   if (
+     (col === 'houses' || col === 'playhouses') &&
+     parts.length === unitDepth + 2 &&
+diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
+index c8f3ec6..045ec68 100644
+--- a/delivery/check-templates.test.mjs
++++ b/delivery/check-templates.test.mjs
+@@ -508,7 +508,11 @@ test('18. removing type from an existing arbitrary-path P-file fails closed (M,
+ 
+ test('19. filename-exception smuggling (README.md, non-LORE sourcebook.md, Play repertoire.md) fails closed', { skip: SKIP_REASON }, t => {
+   for (const [rel, body] of [
+-    ['plays/demo/README.md', '# Disguised file\n'],
++    ['plays/demo/README.md', 'Disguised file\n'],
++    ['plays/demo/README.md', '---\nowner: plays/demo/play.md\n---\n\n# Disguised file\n'],
++    ['plays/demo/personas/README.md', '# Disguised file\n'],
++    ['plays/demo/personas/AGENTS.md', '# Disguised file\n'],
++    ['plays/demo/readme.md', '# Disguised file\n'],
+     ['plays/demo/sourcebook.md', '# Not a LORE sourcebook\n'],
+     ['plays/demo/repertoire.md', '# Demo Repertoire\n'],
+   ]) {
+@@ -620,3 +624,12 @@ test('23. company/README.md may name its casting, and the lore check reads it',
+   assert.equal(good.loreCheck.ran, true);
+   assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
+ });
++
++test('24. the doors of a unit, README.md and AGENTS.md at its root, need no type', { skip: SKIP_REASON }, t => {
++  for (const unit of ['plays/demo', 'patterns/demo', 'playhouses/demo']) {
++    const r = makeRepo(t, {}, { [`${unit}/README.md`]: '# Demo\n\nCome in.\n', [`${unit}/AGENTS.md`]: '# Working here\n' });
++    const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
++    assert.equal(res.ok, true, JSON.stringify(res, null, 2));
++    assert.deepEqual(res.pFiles, []);
++  }
++});
+diff --git a/delivery/check.mjs b/delivery/check.mjs
+index 2d65368..33e64bc 100644
+--- a/delivery/check.mjs
++++ b/delivery/check.mjs
+@@ -142,6 +142,17 @@ function changedPaths(base, candidate) {
+   return gitPaths('diff', '--no-ext-diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', base, candidate);
+ }
+ 
++// A door is the README.md for people or the AGENTS.md for agents, in the root of a collection or of one of its units.
++// It holds no artistic material. A unit may carry its doors through its own route, and Rigging may change doors alone.
++// company/ is a unit without a collection, and its README.md is the overview of the Company, not a door.
++function doorOf(path) {
++  const parts = path.split('/');
++  const depth = Object.hasOwn(registry.tree, parts[0]) ? registry.tree[parts[0]] : 0;
++  if (!Number.isInteger(depth) || depth < 1 || !['README.md', 'AGENTS.md'].includes(parts.at(-1))) return null;
++  if (parts.length === 2) return { collection: parts[0] };
++  return parts.length === depth + 2 && owningUnit(path) ? { unit: owningUnit(path) } : null;
++}
++
+ function scopeBetween(paths) {
+   if (!paths.length) {
+     reject('The proposed merge changes no files.', 'Close the empty PR or add a change for its route.');
+@@ -149,9 +160,12 @@ function scopeBetween(paths) {
+ 
+   const units = new Set();
+   const delivery = [];
++  const onlyDoors = paths.every(path => doorOf(path) || !owningUnit(path));
+   for (const path of paths) {
+     const unit = owningUnit(path);
+-    if (unit) {
++    if (onlyDoors && doorOf(path)) {
++      delivery.push(path);
++    } else if (unit) {
+       units.add(unit);
+     } else if (path === 'README.md' || path === 'LICENSE.md' || path === 'kaal/README.md' ||
+       path === 'AGENTS.md' ||
+@@ -1383,6 +1397,17 @@ function check(event, merge) {
+   return name;
+ }
+ 
++// Behind the door of a unit there must be something to see.
++function checkDoors({ mergeFiles }, paths) {
++  for (const path of paths) {
++    const unit = mergeFiles.has(path) && doorOf(path)?.unit;
++    if (unit && ![...mergeFiles.keys()].some(file => file.startsWith(`${unit}/`) && !doorOf(file) &&
++        !file.startsWith(`${unit}/commissions/`))) {
++      reject(`The door ${JSON.stringify(path)} opens on an empty unit.`, 'Bring the door in with or after the first text.');
++    }
++  }
++}
++
+ function validateProposedRegistry(entry) {
+   let proposed;
+   try {
+@@ -1433,6 +1458,7 @@ function judgeRoute(route, paths, retirementPaths) {
+   }
+   const folder = scopeBetween(retirementPaths ? paths.filter(path => !retirementPaths.has(path)) : paths);
+   const name = checkRoute(folder, route);
++  if (name === 'Rigging') checkDoors(route, paths);
+   if (name === 'Rigging' && registryChange) validateProposedRegistry(route.mergeFiles.get('delivery/units.json'));
+   return name;
+ }
+diff --git a/delivery/commissions.test.mjs b/delivery/commissions.test.mjs
+index 53b7126..a9e6970 100644
+--- a/delivery/commissions.test.mjs
++++ b/delivery/commissions.test.mjs
+@@ -530,6 +530,26 @@ test('Q12 a registry change travels alone through Rigging', t => {
+   }
+ });
+ 
++test('Doors travel through Rigging alone, or with their unit', t => {
++  const f = fixture(t, 'live');
++  const rig = { from: 'rigging/doors', to: 'main' };
++  for (const doors of [['plays/README.md'], ['playhouses/AGENTS.md'], ['plays/a/README.md', 'plays/b/README.md'],
++    ['plays/a/AGENTS.md', 'plays/README.md', 'AGENTS.md']]) {
++    f.cast(doors.join(', '), 'Rigging', Object.fromEntries(doors.map(path => [path, 'door'])), rig);
++  }
++  f.cast('a door with its unit', 'Casting', { 'plays/a/README.md': 'door', [a]: 'edited' });
++  assert.match(f.cast('the door of another unit', false, { 'plays/b/README.md': 'door', [a]: 'edited' }).stderr, /outside the registered unit/);
++  assert.match(f.cast('a door and a text through Rigging', false, { 'plays/a/README.md': 'door', [a]: 'edited' }, rig).stderr,
++    /requires a same-repository registered Rehearsal/);
++  assert.match(f.cast('a door before anything stands', false, { 'plays/new/README.md': 'door' }, rig).stderr, /opens on an empty unit/);
++  assert.match(f.cast('a door before the first text', false,
++    { 'plays/new/README.md': 'door', 'plays/new/AGENTS.md': 'door' }, rig).stderr, /opens on an empty unit/);
++  for (const path of ['plays/a/personas/README.md', 'plays/a/readme.md', 'company/README.md', 'playmaking/README.md',
++    'playmaking/opera/skills/example/README.md', 'unknown/README.md']) {
++    f.cast(`no door: ${path}`, false, { [path]: 'door' }, rig);
++  }
++});
++
+ for (const name of ['skills/voice', 'shared/sourcebook', 'company', 'evaluation/new-study']) {
+   test(`Live registry registers and casts OPERA ${name}`, t => {
+     const f = fixture(t, 'live');
