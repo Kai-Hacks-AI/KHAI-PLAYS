@@ -10,7 +10,7 @@ commands:
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection patterns/cultures/play.md patterns/cultures/position/culture.md patterns/cultures/process/cultural-change.md
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . patterns/cultures/sourcebook.md
   index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope patterns
-  unit: node check-unit.mjs patterns/cultures --repo . --revision <full sha> --package-dir <tools> --kind play --allow-new-form --expect-legacy-gaps 1 --no-o10 --no-other-play
+  unit: node check-unit.mjs patterns/cultures --repo . --revision <full sha> --kind play --allow-new-form --expect-legacy-gaps 1 --no-o10 --no-other-play
   findings_link: test -f patterns/cultures/rehearsals/evaluation-1/findings.md
 ---
 

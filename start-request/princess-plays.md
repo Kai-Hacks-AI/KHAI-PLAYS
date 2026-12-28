@@ -31,12 +31,14 @@ Claude Opus 5.6 at medium effort writes, on your subscription. **Together 2 sess
 
 It stands in the cast `acceptance.md` of each Play, with one change that waits for your review (1122 and 1145, [`princess-play-briefs`](../princess-play-briefs)): the brief asks for a choice that the tale doesn't pose, the forces that meet, the costs and what can bring the Play to a stop, and it asks for no list of endings. You judge the requirements on quoted lines. The reading question of #543 asks and doesn't gate. A reading by a second model isn't part of this and would need its own yes.
 
+**Version 4 is ready (1188), and it answers the Critic.** It comes in two parts. The plain corrections change nothing that you judge. Three small changes need your word, and each can be taken or left alone: [`princess-play-briefs/v4`](../princess-play-briefs/v4).
+
 ## What is still missing
 
 | | Grimm Play | Andersen Play |
 |---|---|---|
 | The lens is tested and opened with its findings | the test waits for your yes on #473 | after Grimm's |
-| The brief and the commission change once more (1122, 1135, 1145) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
+| The brief and the commission change once more (1122, 1135, 1145), best with [version 4](../princess-play-briefs/v4) | [#555](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/555) | [#556](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/556) |
 | The changes to the Playwright Skill (1119) have opened and arrived by a Sync | open | open |
 | Three page images, checked against the print. [Which ones, and how](../page-images) | the Impresario fetches them | the same, with page 42 cut above the title |
 | `check` has passed on Windows | can run as soon as the brief is cast | the same |
@@ -87,7 +89,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
 
-**The briefs in #555 and #556:** Grimm `1c6a1953370ec112a5cad69b067565880498a9350fa695a466ef7215b96b7c13`, Andersen `a06e6a5c469f2f92d31f1dfa1fbe2abfaa6246f3f35304d529bafba6790f32ea`.
+**The briefs in #555 and #556 as they are now, before version 4:** Grimm `1c6a1953370ec112a5cad69b067565880498a9350fa695a466ef7215b96b7c13`, Andersen `a06e6a5c469f2f92d31f1dfa1fbe2abfaa6246f3f35304d529bafba6790f32ea`.
 
 ## Before the authorization
 

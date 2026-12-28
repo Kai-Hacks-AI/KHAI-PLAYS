@@ -1,5 +1,7 @@
 # The next change to the briefs of the two Princess Plays (1122, 1135, 1145)
 
+**This is version 3, open as #555 and #556. [Version 4](v4) goes on top of it.** #555 also carries the corrected pages of the tale, which `grimm-play.patch` here does not.
+
 **Ready to be cast on the merged briefs** (#551, #552), one Play at a time, before each writing session is authorized.
 
 | Patch | Applies on | What it does |

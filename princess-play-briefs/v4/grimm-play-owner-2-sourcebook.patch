@@ -1,0 +1,26 @@
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
+index 9f4bae6..6460272 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
+@@ -10,7 +10,7 @@ requirements:
+   O4: understandable without the tale
+   O5: each main role has a want and an obstacle in its own file
+   O6: "no run of more than 8 words shared with Die Erbsenprobe, marked quotations excepted"
+-  O7: "Encoding lists everything borrowed, changed and invented"
++  O7: "Encoding accounts for the material borrowed or changed and for the inventions that shape the work, apart from historical claims"
+   O8: Restrictions leave the way of the tale open
+   O9: "none of the three writers on stage, no line about what they meant"
+   O10: nothing from The Meeting and nothing from earlier work of the Owner; the year 1845 is allowed
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+index bcd2496..6c7c0e7 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
+@@ -97,7 +97,7 @@ Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line
+ 
+ ## The tale
+ 
+-Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook must list whatever you borrowed, changed or invented, with nothing left out.
++Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
+ 
+ Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
+ 

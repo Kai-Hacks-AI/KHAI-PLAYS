@@ -1,0 +1,68 @@
+diff --git a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
+index 3bc88ae..42e5ec1 100644
+--- a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
++++ b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
+@@ -28,7 +28,7 @@ commands:
+     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection plays/andersen-play/play.md <every other file with a type>
+     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . plays/andersen-play/sourcebook.md
+   index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope plays/andersen-play --scope patterns
+-  unit: node check-unit.mjs plays/andersen-play --repo . --revision <full sha> --package-dir <tools> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/grimm-play
++  unit: node check-unit.mjs plays/andersen-play --repo . --revision <full sha> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/grimm-play
+   overlap: node overlap.mjs --play plays/andersen-play --source <text of the tale pages> --words 9
+ ---
+ 
+diff --git a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
+index 0653508..fb7798d 100644
+--- a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
++++ b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
+@@ -114,7 +114,7 @@ Somebody in it faces a consequential choice that nobody faces in the tale. Both
+ 
+ Let the question of your own Play determine what the company cannot have both ways. Give the choice a cost on either side, which a person in it has reason to accept or refuse. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
+ 
+-Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. A crown, the number three or a "once upon a time" doesn't make it an Andersen Play. Other motifs remain open; a motif alone is not evidence of this lens.
++Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
+ 
+ Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
+ 
+@@ -138,11 +138,13 @@ You will hardly need a Persona from a Playhouse. If you want to borrow one that
+ 
+ ## How the files are written
+ 
+-Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play asks its question in a voice that retells no tale. In a Plot, what people want runs up against what others want. A Place has its own air and its own possibilities. A Piece has its own shape, and somebody depends on it. A Persona you write yourself is present like that person and not like the narrator. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
++Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the narrator. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
+ 
+ **Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
+ 
+-The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A person you invent may have an invented mother tongue, dialect or accent; in the Encoding, distinguish the invention from anything you claim as historical. A Persona on loan keeps its own line. The Sourcebook needs no such line.
++The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
++
++A person you invent may have an invented mother tongue, dialect or accent. Account for the invention in the Encoding, separately from historical claims.
+ 
+ Write whole sentences, also in the short chapters Taxonomy and Owner. Write no labels, no pointer lines and no lists of files.
+ 
+diff --git a/plays/andersen-play/commissions/plays-andersen-play/commission.md b/plays/andersen-play/commissions/plays-andersen-play/commission.md
+index 26b2a8d..408100e 100644
+--- a/plays/andersen-play/commissions/plays-andersen-play/commission.md
++++ b/plays/andersen-play/commissions/plays-andersen-play/commission.md
+@@ -42,7 +42,7 @@ The Registration has fixed the name of this folder. The author gives the Play it
+ 
+ The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The Andersen Pattern has opened together with the findings of its evaluation.
+ 
+-The Play doesn't wait for the Patterns of Language and Tongues. It takes one of them in only where it adds meaningful dramatic tension, as that Pattern's test has shown. Otherwise the Play goes ahead with its own lens. If one is taken in, the author's brief names its files first, and the Owner reviews that change.
++The Play doesn't wait for the Patterns of Language and Tongues. It takes one of them in only where it adds meaningful dramatic tension. The Owner judges that for this Play, because a test of the Pattern can't answer it. Otherwise the Play goes ahead with its own lens. If one is taken in, the author's brief names its files first, and the Owner reviews that change.
+ 
+ ## The six decisions of the Owner
+ 
+diff --git a/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md b/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
+index 9736691..97bbe87 100644
+--- a/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
++++ b/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
+@@ -55,7 +55,7 @@ Compare the finished Play with the tale by the script named in the front matter,
+ 
+ ## What readers judge
+ 
+-A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. When both literary Plays are finished and their names and titles are removed, a reader should tell which manner belongs to which, with at least two quoted lines each. The two Plays must ask different questions and turn on different decisions, and neither may link to the other.
++A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or a "once upon a time", count for nothing. When both literary Plays are finished and their names and titles are removed, a reader should tell which manner belongs to which, with at least two quoted lines each. The two Plays must ask different questions and turn on different decisions, and neither may link to the other.
+ 
+ No reader is established for finding errors in Danish. The Owner's permission for a second Danish reading covers the Andersen Playhouse only, not this Play, so reading it needs a permission of its own. The quoted lines count, not the verdict. The Owner decides.
+ 

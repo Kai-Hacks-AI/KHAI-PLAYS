@@ -19,7 +19,7 @@
 
 ## Where we depart from Scene Shop's 1126
 
-Its text for the Play, the Position and the Process stands almost word for word.
+Since the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102) the brief no longer drafts the Pattern itself (1188). It gives no menu of moves, no sample practices and no hedge for each chapter. We kept two short sentences that Scene Shop's wording would have dropped, because the acceptance judges them: "One person may belong in several ways at once" and "Do not list the endings".
 
 | | Scene Shop | Here | Why |
 |---|---|---|---|

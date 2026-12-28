@@ -16,7 +16,7 @@ commands:
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . playhouses/andersen/sourcebook.md
   index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope playhouses/andersen --scope patterns
   unit: >-
-    node check-unit.mjs playhouses/andersen --repo . --revision <full sha> --package-dir <tools> --kind playhouse
+    node check-unit.mjs playhouses/andersen --repo . --revision <full sha> --kind playhouse
     --allow-new-form --expect-legacy-gaps 1 --expect-file playhouses/andersen/playhouse.md --expect-file playhouses/andersen/personas/hans-christian-andersen.md --expect-file playhouses/andersen/sourcebook.md --expect-file playhouses/andersen/repertoire.md
   loan: git diff --exit-code <lender sha> HEAD -- <selected Playhouse file>
 ---
@@ -31,7 +31,7 @@ The commands stand in the front matter. The Casting records each command as it w
 
 **Index.** The index runs without an error, lists all four files of the Playhouse and identifies playhouse.md as both the unit root and a Place. The root's permitted self-ownership is neither a composition dependency nor an owner-cycle. A mistyped scope also ends without an error, so the list must be read.
 
-**The unit.** The acceptance script passes with this folder in place. It must run on the full revision in a clean copy. It starts the tools from the source, through a small folder made for this, so no built package is needed.
+**The unit.** The acceptance script passes with this folder in place. It must run on the full revision in a clean copy. It starts the tools from the source, so no built package is needed.
 
 **A loan.** In scratch copies, a Play in German borrows the Place alone, one Persona alone, and then both through explicit separate selections. In each case its Estate says in the Play's own voice what it borrows and whose work it is. Its front matter names the lender, pinned full revision and precise selections, and its Sourcebook records the loan terms. Each selected file stays the same Git blob and its original language and voice remain. Check the loan and language on the Play. No Persona or Place is inserted because of ownership, and neither record is a loan. The check must reject a modified selected file, wrong or missing owner and unresolved link where the approved contract requires them, not refuse the Place because it is a root. These are scratch checks, not new Play or Performance commissions.
 

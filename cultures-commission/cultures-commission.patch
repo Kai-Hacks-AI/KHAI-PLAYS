@@ -1,6 +1,6 @@
 diff --git a/patterns/cultures/commissions/patterns-cultures/acceptance.md b/patterns/cultures/commissions/patterns-cultures/acceptance.md
 new file mode 100644
-index 0000000..f04154f
+index 0000000..d13cdf4
 --- /dev/null
 +++ b/patterns/cultures/commissions/patterns-cultures/acceptance.md
 @@ -0,0 +1,43 @@
@@ -16,7 +16,7 @@ index 0000000..f04154f
 +    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection patterns/cultures/play.md patterns/cultures/position/culture.md patterns/cultures/process/cultural-change.md
 +    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . patterns/cultures/sourcebook.md
 +  index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope patterns
-+  unit: node check-unit.mjs patterns/cultures --repo . --revision <full sha> --package-dir <tools> --kind play --allow-new-form --expect-legacy-gaps 1 --no-o10 --no-other-play
++  unit: node check-unit.mjs patterns/cultures --repo . --revision <full sha> --kind play --allow-new-form --expect-legacy-gaps 1 --no-o10 --no-other-play
 +  findings_link: test -f patterns/cultures/rehearsals/evaluation-1/findings.md
 +---
 +
@@ -49,10 +49,10 @@ index 0000000..f04154f
 +This acceptance covers the finished Pattern. The Casting that brings in these briefs adds no file of the Pattern itself, so the acceptance script does not apply to it.
 diff --git a/patterns/cultures/commissions/patterns-cultures/author-brief.md b/patterns/cultures/commissions/patterns-cultures/author-brief.md
 new file mode 100644
-index 0000000..46be605
+index 0000000..66e796d
 --- /dev/null
 +++ b/patterns/cultures/commissions/patterns-cultures/author-brief.md
-@@ -0,0 +1,470 @@
+@@ -0,0 +1,463 @@
 +---
 +title: "Brief for the author of the Cultures Pattern"
 +language: en
@@ -351,9 +351,7 @@ index 0000000..46be605
 +
 +## The Play, `play.md`
 +
-+Let the company encounter what is available to a person because people have done something together before, and what may become difficult because the person wants something else now. A practice may be carried in a room, a tool, a form of address, a turn of work, or something quite different that you invent. A person can take it up, refuse it, alter it, forget it, or belong without doing what others expect. None of these is a move the company has to make.
-+
-+One person may belong in several ways at once, and what those ways afford or cost may not coincide. Let a shared practice be specific enough to act on and open enough to be acted against. Do not write an outcome, a correct response, a reconciliation or a list of endings.
++Let the Play be the way into the Pattern. Make shared practice, belonging and expectation available as dramatic material in their time and place. Give the company forces and costs it can put into play, including when practices change. One person may belong in several ways at once. You may make the Pattern concrete through an invented practice if it serves the work. Do not list the endings.
 +
 +The chapters are Estate, Name, Arc, Company, Triggers and Stakes, in this order. Estate says that KHAI PLAYS wrote this Pattern, and it leads to the part of the Sourcebook that tells where it comes from. Company leads to the Position and to the Process.
 +
@@ -361,16 +359,11 @@ index 0000000..46be605
 +
 +Write culture as the standing a shared practice makes possible, not a kind of person. The chapters are Taxonomy, Owner, Has, Obligations, Loses and Drives, in this order.
 +
-+- **Has** lets the resources, relationships or permissions of that standing become available.
-+- **Obligations** lets expectations have a source and an occasion: who expects what of whom, and what happens if nobody answers?
-+- **Loses** lets a choice carry a possible cost, without fixing the consequence or the judgement of others.
-+- **Drives** lets competing pulls be felt rather than assigned as the desires of every member.
-+
-+A custom may be quiet or explicit, welcomed or disputed. No membership is the person's true one by decree. The Position may put a person in difficulty. It cannot prescribe what they feel, what they decide or how those feelings resolve.
++**Has** makes the resources and relations of the standing perceptible. **Obligations** gives expectations a source and an occasion. **Loses** brings their costs into play. **Drives** gives the standing its competing pulls. These compose conditions; a person's actions and the resolution of feelings belong to Performance.
 +
 +## The Process, `process/cultural-change.md`
 +
-+Write cultural change as something people live through. A practice is repeated, taught, disputed, altered, abandoned or kept, as circumstances and institutions change. Something may remain while something else changes. No universal direction, rate or progress is required. Leave room for people who carry different histories or practices into the same place. Neither continuity nor change needs to win.
++Compose the movement of shared practices through time, including the forces by which they persist or change.
 +
 +The chapters are Taxonomy, Owner, Initiated by, Direction, Lever and Effect, in this order. In **Effect** make a changed possibility perceptible, not a guaranteed consequence.
 +
@@ -384,7 +377,7 @@ index 0000000..46be605
 +
 +Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words, and it speaks only of the prose of this one file. The Sourcebook needs no such line.
 +
-+**The text speaks about the content, not about the file.** In the Position and the Process, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there. That may be a person, but also a thing, such as a notice on a door. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
++**The text speaks about the content, not about the file.** In the Position and the Process, Taxonomy says what kind of thing this is in the world of a play, and Owner says who or what carries it there. That may be a person, but also a thing. That a file belongs to this Pattern stands only in the front matter. If the Skill asks under Owner for the work or project responsible, follow this brief instead.
 +
 +Write whole sentences everywhere, also in the short chapters. Write no labels, no lists of files and no technical notes. Put a link on words that the sentence needs anyway, and never on a file name or a path. Links lead only to the files of this Pattern and to the sources. Quote a title in the front matter that contains a colon.
 +

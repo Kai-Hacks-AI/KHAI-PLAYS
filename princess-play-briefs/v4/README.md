@@ -1,0 +1,20 @@
+# Version 4 of the Princess briefs (1188)
+
+These patches follow the Critic's [findings](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135321444) and Scene Shop's [answers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8135789102). They apply on the heads of #555 (`090ee85`) and #556 (`0aeca1d`). First comes the plain patch, then any of the other three, in any order.
+
+| Patch, for `grimm-play` and `andersen-play` | What it does |
+|---|---|
+| `….patch` | the plain corrections 1.3, 1.5, 1.6 and 1.7. In the acceptance, the unit command loses `--package-dir`, because the script starts the tools from the source |
+| `…-owner-1-choices.patch` | 1.1 and 1.2: no longer one choice with two answers, and no line that states the theme. Changes O1, O2, V7 and the reading question |
+| `…-owner-2-sourcebook.patch` | the Sourcebook accounts for the inventions that shape the work, not for every single one. Changes O7 |
+| `…-owner-3-lamp.patch` | one sentence instead of two against the story of a lamp. The subject stays excluded, because Andersen wrote a tale about an old street lamp in 1847. The author isn't told why |
+
+`check` in the start script and `prepare-authorization.mjs` need no change. Whoever stamps an authorization takes the hash from the cast brief.
+
+## Where this departs from Scene Shop's wording
+
+- **1.2:** O1 wants the question in one sentence. So the brief says where it goes: into the Line of Work in the Sourcebook.
+- **1.4:** the softer sentence about the Sourcebook waits together with O7. Otherwise the author would be told less than the acceptance asks.
+- **1.5:** the operator's brief for the Andersen Play named the number three as well. It names "once upon a time" now.
+- **1.6:** says that the Owner judges the dramatic tension.
+- **Lamp:** Scene Shop would delete both sentences, or give the reason in Restrictions. The author would then see it there, and the operator's brief forbids that.

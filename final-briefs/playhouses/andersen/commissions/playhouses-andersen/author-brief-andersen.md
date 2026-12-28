@@ -98,7 +98,7 @@ Other works will borrow the file without changing a word. So it must be playable
 
 This brief distinguishes what witnesses report, what is inferred and what remains unknown. These inform your artistic choices without limiting invention; account for the choices and their grounding in the Sourcebook. Unknown never means that something was absent.
 
-Keep apart what he wrote, what he prepared and read aloud, what he read, and how he spoke freely. One doesn't prove the other. You may invent a dialect or accent that gives this Persona a voice. Give him no diagnosis and derive no trait from his nation or rank. Distinguish your invention from anything the witnesses establish in the Sourcebook. Invent private thought as artistic material where it serves the Persona; account for it in the Sourcebook without claiming it as historical fact.
+Keep apart what he wrote, what he prepared and read aloud, what he read, and how he spoke freely. One doesn't prove the other. You may invent a dialect or accent as part of this Persona's embodied voice; give it a place in how the Persona can be played. What others hear may matter to an encounter; how they understand it belongs to that encounter. Give him no diagnosis and derive no trait from his nation or rank. Distinguish your invention from anything the witnesses establish in the Sourcebook. Invent private thought as artistic material where it serves the Persona; account for it in the Sourcebook without claiming it as historical fact.
 
 What he does, what he hides and what gives him away are yours to invent. That is welcome, as long as your text for the Sourcebook says that you invented it.
 
