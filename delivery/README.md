@@ -28,6 +28,8 @@ The checker verifies each Casting and the Rehearsal's total change against the r
 
 OPERA's registered units live under `playmaking/opera/` at `skills/<skill>`, `shared/<asset>`, `company` and `evaluation/<study>`. A folder outside the registry has no Solution route. Establish new units with a registry change before registering a commission.
 
+The collection `playhouses/` was formerly called `houses/`. Older records and protected evidence retain their original names and paths; the registered collection after the rename is `playhouses/`. Both collection names remain reserved.
+
 A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
 
 **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
