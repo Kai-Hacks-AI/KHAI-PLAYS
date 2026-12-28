@@ -32,7 +32,7 @@ Your [decision on #553](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#is
 2. **Wrong model, wrong tools, a file read outside the room, or the network used:** stop at once. That is what the reserve is for, and the failure is written down before anybody reads the text.
 3. **A weak text is never a reason to run again.** It comes to you as it is.
 
-You read the texts, or a person you name. A reading by a second model isn't part of this and would need its own yes.
+You read the texts, or a person you name. A yes to this page is a yes to writing only. The readings by a second model that the operator's briefs describe need a yes of their own.
 
 ## What is still missing
 

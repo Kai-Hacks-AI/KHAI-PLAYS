@@ -160,7 +160,7 @@ In his letter of 2 July 1844 he says that he had read and told stories in German
 
 From March to November 1845 he and Lina von Eisendecher wrote each other German letters with real content. That is attested. On 5 March he told her that he had neither written nor spoken a word of German for two months, and he feared that she would hardly understand him. Then he went on at length. Other German letters show other sides: a warm one to Robert Schumann of 29 July 1844, and a careful, formal one to Karl Gottlieb Theodor Winkler of 27 March 1845.
 
-In a Danish letter to Heinrich Zeise of 3 November 1845 he says that writing German comes less easily to him, and that he therefore prefers to write to Zeise. On 4 December 1845 he noted that Frau Eisendecker had corrected a letter for him. In which language it was written is not certain. So help is attested once. How often he had it, and how easily he wrote without it, is unknown. The evidence warrants neither a uniformly faultless nor a broken-German portrayal.
+In a Danish letter to Heinrich Zeise of 3 November 1845 he says that writing German comes less easily to him, and that he therefore prefers to write to Zeise. On 4 December 1845 he noted that Frau Eisendecker had corrected a letter for him. In which language it was written is not certain. So help is attested once. How often he had it, and how easily he wrote without it, is unknown. So the witnesses alone settle neither a faultless German nor a broken one. How he sounds in it is yours to shape, and the Sourcebook says what you invented.
 
 ### His meetings with the Grimms
 

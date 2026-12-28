@@ -16,7 +16,7 @@ commands:
     - node playmaking/opera/shared/lang-check/lang-check.mjs --root . playhouses/andersen/sourcebook.md
   index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope playhouses/andersen --scope patterns
   unit: >-
-    node check-unit.mjs playhouses/andersen --repo . --revision <full sha> --package-dir <tools> --kind house
+    node check-unit.mjs playhouses/andersen --repo . --revision <full sha> --package-dir <tools> --kind playhouse
     --allow-new-form --expect-legacy-gaps 1 --expect-file playhouses/andersen/playhouse.md --expect-file playhouses/andersen/personas/hans-christian-andersen.md --expect-file playhouses/andersen/sourcebook.md --expect-file playhouses/andersen/repertoire.md
   loan: git diff --exit-code <lender sha> HEAD -- <selected Playhouse file>
 ---
@@ -35,7 +35,7 @@ The commands stand in the front matter. The Casting records each command as it w
 
 **A loan.** In scratch copies, a Play in German borrows the Place alone, one Persona alone, and then both through explicit separate selections. In each case its Estate says in the Play's own voice what it borrows and whose work it is. Its front matter names the lender, pinned full revision and precise selections, and its Sourcebook records the loan terms. Each selected file stays the same Git blob and its original language and voice remain. Check the loan and language on the Play. No Persona or Place is inserted because of ownership, and neither record is a loan. The check must reject a modified selected file, wrong or missing owner and unresolved link where the approved contract requires them, not refuse the Place because it is a root. These are scratch checks, not new Play or Performance commissions.
 
-**Reading.** The readings follow the operator's brief and the authorization. Every quoted error has been settled by hand, and the Casting says what stays unknown.
+**Reading.** The readings follow the operator's brief and an authorization of their own. Every quoted error has been settled by hand, and the Casting says what stays unknown.
 
 **Facts and invention.** For each Persona, read the artistic choices alongside the Sourcebook's account of their origins, grounding, restrictions and encoding. Witnesses inform invention without limiting it; reject a claim presented as historical if it misrepresents the witnesses. An invented mother tongue, dialect or accent is acceptable where its artistic status is recorded in the Sourcebook. Review any asserted historical claim against the witness, not invented speech against an unattested sound. Check that the Persona's agency survives the operational instructions.
 

@@ -240,6 +240,8 @@ A Play that borrows one or more files of this Playhouse says in its Estate, in i
 
 ## Running the readings
 
+The authorization to write a text doesn't cover these readings. Each needs its own yes from the Owner first.
+
 The control texts and their keys stay with the operator. This folder holds only their hashes until the last reading is over. The reading packets are built with the script named in the front matter, from the finished files.
 
 Reader 2 reads each file once, first for the language and then with questions on the file. After Wilhelm's file, the same session gets both files without names. Reader 2 was found suitable for errors in today's standard German. A spelling that the register for the German of 1845 allows, such as *Thüre*, is not an error.

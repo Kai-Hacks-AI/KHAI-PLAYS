@@ -157,6 +157,8 @@ A Play that borrows one or more files of this Playhouse says in its Estate, in i
 
 ## Running the readings
 
+The authorization to write a text doesn't cover these readings. Each needs its own yes from the Owner first.
+
 The control texts and their keys stay with the operator. This folder holds only their hashes until the last reading is over. The reading packets are built with the script named in the front matter, from the finished file.
 
 Reader 2 reads the file for the language and then answers questions on it. Reader 1 reads it for the language only. This second reading is the one extra session the Owner allowed. A spelling that the register for the Danish of 1845 allows, such as *Aar*, is not an error. Whatever the readers find, finding errors in Danish stays unknown, because no reader was established for it. The Casting says so. That alone does not hold up the Playhouse.
