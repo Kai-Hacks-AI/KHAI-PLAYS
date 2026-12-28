@@ -9,7 +9,8 @@ These patches follow the Critic's [findings](https://github.com/Kai-Hacks-AI/KHA
 | `…-owner-2-sourcebook.patch` | the Sourcebook accounts for the inventions that shape the work, not for every single one. Changes O7 |
 | `…-owner-3-lamp.patch` | one sentence instead of two against the story of a lamp. The subject stays excluded, because Andersen wrote a tale about an old street lamp in 1847. The author isn't told why |
 | `…-owner-4-independence.patch` | 1197: the two Plays are written independently and copy nothing from each other, but they needn't differ. Changes one passage in the operator's brief |
-| `…-5-lens-result.patch` | the operator's brief no longer says that the lens test met its conditions. It ended as *Not established* (#473), and the Owner opens the Pattern on an artistic reading |
+| `…-5-lens-result.patch` | the commission and the operator's brief no longer say that the lens test met its conditions. It ended as *Not established* (#473), and the Owner opens the Pattern on an artistic reading |
+| `…-6-last-corrections.patch` | **on the pushed heads** `401fc8b` (#555) and `a1ada5c` (#556), which hold an earlier version of patch 5: the commission's two sentences on the lens test, and two sentences of Scene Shop's cold read (1201) in the operator's brief |
 
 `check` in the start script and `prepare-authorization.mjs` need no change. Whoever stamps an authorization takes the hash from the cast brief.
 

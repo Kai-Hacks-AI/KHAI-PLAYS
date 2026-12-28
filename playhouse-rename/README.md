@@ -1,6 +1,6 @@
 # House becomes Playhouse, the patches
 
-**Held until the Owner says yes to the plan on [#550](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550).** Every patch applies on `repertoire` at `aceb503`, in this order, one PR each.
+**The Owner said yes to this order on [#550](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/550#issuecomment-8144372946) on 28 December. Each step still has its own review.** Steps 1 to 3 apply on `repertoire` at `f924fd4`, in this order, one PR each. Step 5 is made on the heads of #558 (`96c82d9`) and #561 (`f6af35a`).
 
 | Step | Patch | Branch | Route |
 |---|---|---|---|

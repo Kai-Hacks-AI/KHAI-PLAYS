@@ -1,0 +1,35 @@
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/commission.md b/plays/grimm-play/commissions/plays-grimm-play/commission.md
+index f6c9f1de89..8b58d6219c 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/commission.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/commission.md
+@@ -22,7 +22,7 @@ waits_for:
+   - "#435 step 2: Sourcebook convention"
+   - "#432 part A: tools skip commissions, authorizations are frozen"
+   - "#433 and #434: Skill guidance"
+-  - patterns/grimm opened with rehearsals/evaluation-1/findings.md
++  - "patterns/grimm opened by the Owner's artistic decision, with the record of evaluation-1 (Not established)"
+ decisions:
+   - D17
+   - D19
+@@ -40,7 +40,7 @@ The Registration has fixed the name of this folder. The author gives the Play it
+ 
+ ## What must be ready first
+ 
+-The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The Grimm Pattern has opened together with the findings of its evaluation.
++The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The writing starts only after the Owner has opened the Grimm Pattern on an artistic reading of the lens. The test of the lens is on record as *Not established*, and nothing here relies on it.
+ 
+ The Play doesn't wait for the Patterns of Language and Tongues. It takes one of them in only where it adds meaningful dramatic tension. The Owner judges that for this Play, because a test of the Pattern can't answer it. Otherwise the Play goes ahead with its own lens. If one is taken in, the author's brief names its files first, and the Owner reviews that change.
+ 
+diff --git a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
+index 636bc7d2c1..7f653f0f7b 100644
+--- a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
++++ b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
+@@ -66,7 +66,7 @@ Compare the finished Play with the tale by the script named in the front matter,
+ 
+ ## What readers judge
+ 
+-A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. Each literary Play stands on its own. Its question, its forces and its choices come from its own author, who has seen nothing of the other Play. Neither Play takes wording, people, places or things from the other, and neither links to it. The two needn't differ. If both arrive at a similar question or choice independently, that is no failure. When both are finished and their names and titles are removed, a reader may say which manner seems to belong to which, and quote the lines. The answer is recorded and decides nothing.
++A reader who isn't told which Pattern was used should be able to quote lines for at least two of its mechanisms. General signs of a tale, such as a crown or the number three, count for nothing. Each literary Play stands on its own. Its question, its forces and its choices come from its own author working from its own authorised inputs, without access to the other Play or its working material. Neither Play takes wording, people, places or things from the other, and neither links to it. The two needn't differ. If the two independently arrive at a similar question or choice, or a reader hears a likeness, that is no failure; it is not permission to share material. When both are finished and their names and titles are removed, a reader may say which manner seems to belong to which, and quote the lines. The answer is recorded and decides nothing.
+ 
+ In the test of the readers, Reader 2 was found suitable for errors in present-day German, and only for those. Reader 1 is suitable with limits. The quoted lines count, not the verdict. The Owner decides.
+ 
