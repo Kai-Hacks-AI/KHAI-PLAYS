@@ -1,12 +1,14 @@
 # The Postmaster: the plan
 
+> **Replaced.** This is the design of 1401 with one queue for everything. Since the [Owner's decision](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153114428) on two queues, [`README.md`](README.md) holds.
+
 Each step is its own pull request with its own approval, and each can be stopped without harm to the one before. None is authorized yet.
 
 ## Before the first round
 
 | | Step | Route | Depends on |
 |---|---|---|---|
-| 1 | The Owner decides the three questions in [`README.md`](README.md), and item 4 of #572 is settled | | |
+| 1 | The Owner decides the three questions in [`README.md`](first-design.md), and item 4 of #572 is settled | | |
 | 2 | The checker learns the route `post/…`, and that `company/post/**` is no part of `company` | Rigging | the root Company's registry change, merged in #576 |
 | 3 | `units.json`: `company/post/letters/**` and `company/post/rounds/**` are evidence | Rigging, this file alone | 2 |
 | 4 | The Skill `khai-postmaster` with its script and tests | registration, Casting, Closing, Opening | rename step 5, so that it is written in the new words |

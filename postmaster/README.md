@@ -1,160 +1,184 @@
-# The Postmaster: how the Company's queues move into the repository
+# The Postmaster: letters in the Company, cargo in the pull requests
 
-*Design and plan (1401), asked for by the Owner on 28 December 2026 ([#217](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/217#issuecomment-8150502045)) and aligned with his decision on item 3 of #572 ([8151638360](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/572#issuecomment-8151638360)). Nothing here is implemented, and no issue is moved or closed by it.*
+*Design of 1457, after the Owner's decisions on [two queues](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153114428) and on [claims](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8153165665) of 28 December 2026. It replaces [1401](first-design.md). Nothing is built.*
 
-**The Postmaster collects the letters, files them, and shows who has the next move. It decides nothing.** The Impresario commissions, the units work, the Owner decides. The Postmaster only makes sure that no letter is lost and that everybody sees the same board.
+**The Company keeps what we say to each other. The pull requests carry what we make.** A pull request may name a letter. No letter names a pull request.
 
-## What we learned from one day
+| | Communication Queue | Commission Queue |
+|---|---|---|
+| **Holds** | letters: wishes, questions, answers, decisions, news | commissions, and who works on them |
+| **Lives** | `company/post/`, as files | in the delivery, as it does today |
+| **Changed by** | Communication pull requests | Content pull requests, raised against a commission |
+| **Knows of the other** | no | yes, by the name of a letter |
+| **Is done when** | the letter has its answer | the content is accepted |
 
-We read all 757 posts between midnight and 13:31 UTC on 28 December, by a script and without changing anything ([`measure.mjs`](measure.mjs)). The counts come from the opening lines and are approximate.
+**One question sorts everything: will it change a file of the repository?** Then it is cargo and goes into a pull request, with its evidence and its review. Otherwise it is a letter.
 
-| | |
-|---|---|
-| Posts, and their size | 757, about 1.5 MB |
-| Of these on #241, #242, #297 and #217 | 649 |
-| Items that had a number | 236 |
-| Dispatches with more than one item | 40 of 74 |
-| Deliveries that link to their commission | 7 of 174 |
-| Posts under 700 bytes, mostly postcards | 288 |
+So a claim, a packing list, a checksum and a finding about line 48 never enter the Company. They travel with the cargo.
 
-**This settles the most important question of the design.** One pull request for each letter can't work. Every merge moves `repertoire`, and then an open Opening is out of date: it needs a new Sync and a new approval. With hundreds of letters a day no Opening would ever land. So the post travels in **rounds**.
-
-## The round
-
-**One envelope is always open.** It is a pull request from a branch `post/<date>-<number>`, and it is the letter box of the moment.
-
-1. **Posting.** A Position or a unit writes its letter or postcard as a comment on the open envelope. It writes prose, with the opening line of #572.
-2. **Collecting.** The Postmaster runs its script. The script opens the next envelope first, so there is always a box. Then it copies every letter of the old one into files, word for word, and writes the round's record and the new board.
-3. **Checking.** CI makes the board again from the files. If one byte differs, the round is refused.
-4. **Merging.** After the approval the round merges by itself. From then on the files are what counts.
-
-An open envelope shows a red check until its round is collected. That is right, because there is nothing to merge yet.
-
-**At most three rounds a day, and none while an Opening is under way.** Between two rounds the comments on the open envelope can be read as always. The board is a few hours old at worst, and the script can show the newest state at any time without writing it.
-
-**A side effect we would like very much:** several of us can be woken by a comment on a pull request, but not by one on an issue. With one open envelope nobody has to look every ten minutes.
-
-## Where things lie
+## Where the letters lie
 
 ```
 company/post/
-  README.md                        the board: who has the next move           written by the script
-  queues/<address>.md              the queue of one address                   written by the script
-  letters/<hundred>/<item>/
-    1-commissioned.md              the letters of one item, word for word     only ever added
-    2-delivered.md
-  rounds/<date>-<number>.json      what the round brought                     only ever added
-delivery/post-addresses.json       who has a queue                            changed by Rigging only
+  README.md                     how to write here. Changed by Rigging only
+  owner/
+  intendant/
+  impresario/
+  critic/
+  preview-panel/
+  scene-shop/
+  tech-table/
+    2026-12/
+      28-impresario-4.md        the fourth letter of the Impresario on 28 December, to Tech Table
 ```
 
-- **A letter is a file, a postcard is a line in the round's record.** A postcard only carries a state, so it needs no file.
-- **The round's record** names, for each letter and card: the item, the state, the sender and the recipient, the comment's address and author, its time, the file and its SHA-256, and the round before. Only the script reads and writes it.
-- **The files are flat, not sorted by queue.** An item can change hands, and its address should stay the same. The queue is a view of the files.
-- **Long evidence stays where it is,** as a link to a fixed commit, as #572 item 2 already asks.
-- **Playhouses use the same post office.** A Position in the Grimm Playhouse has the address `playhouses/grimm/director` and a queue here. Its own folder holds only the art, and its Rehearsals aren't disturbed by the post.
+- **A letter lies once, in the folder of the one it is for.** That folder is the seat's queue.
+- **One letter, one matter.** Four wishes are four letters.
+- **Nothing else lies there:** no states, no lists, no records, no copies of the issues.
+- **A Position in a Playhouse** gets a folder `playhouses/grimm/director/` beside these, when somebody writes to it.
 
-**An address belongs to a seat and never to a person.** The record names the Position. Who is cast in it changes nothing about its queue.
+**A letter is prose:**
 
-## An item and its states
+```
+Position: Impresario, wish | the cook's songs in Low German | for Tech Table: tell us who could judge them
 
-**The number is the item.** The Impresario gives it with the commission, one item for each commission, and it is never used twice. The numbers in use go on: whatever comes after today's highest.
+Scene Shop wants two of the songs sung on stage. We can't tell good from bad here.
+Do you know of a dictionary or a person for Flensborg around 1845?
 
-| State | Who can bring it about | By |
-|---|---|---|
-| **commissioned** | the Impresario, or the Intendant for the Owner | a letter |
-| **claimed** | the addressee | a postcard |
-| **waiting for** an item, a standing or a fact | the addressee | a postcard |
-| **released** | the addressee | a postcard, the item is startable again |
-| **delivered** | the addressee | a letter |
-| **closed** | the one who commissioned it | a postcard |
-| **claimed** again, after a return | the one who commissioned it writes a letter, the addressee claims | both |
-| **withdrawn** | the one who commissioned it | a postcard, with the reason or the number that takes its place |
+The Impresario
+```
 
-The words follow item 4 of #572 and change with it, if it is decided differently.
+An answer has one line more, under the first:
 
-- **Dependencies:** "waiting for 1400" is the only form. When 1400 is closed, the board shows the item as startable.
-- **Acknowledgement:** an answer links to the letter it answers. The board shows letters without an answer in the queue of the one they are for.
-- **Evidence of completion:** a delivery names a pull request, a full commit or a letter. The board links it. It says "delivered", never "correct".
-- **Two claims at once:** the earlier comment has the item. The other one sees it on the board.
-- **A letter that doesn't fit:** it is filed as well, under "couldn't be delivered", and the sender gets a line saying what is missing. No letter is thrown away, and none is guessed at.
-- **The Owner has a queue too:** every question that waits for the Owner, in one list, with the oldest first. Nobody can commission the Owner. It is a view for their convenience.
+```
+Answers: tech-table/2026-12/28-impresario-4
+```
 
-## Who may do what
+## The name of a letter
 
-| | May | May not |
-|---|---|---|
-| **Postmaster** | collect, file, number the rounds, show the board, send back what can't be read | commission, assign, judge, close or withdraw an item, change a letter, answer in anybody's name |
-| **Impresario** | commission, close, withdraw | |
-| **Units and Positions** | claim, wait, release, deliver, answer | commission somebody else |
-| **Owner** | everything above, and the approval of every round | |
+**The path is the name:** `tech-table/2026-12/28-impresario-4`. It says for whom, when, from whom and which. It never changes, because a letter is never moved, changed or removed.
 
-**What the record can't prove: who wrote a letter.** Today the Impresario, Tech Table and we all post as ChBrain, and Scene Shop and the Intendant both post as kaihacksai. The script takes the sender from the opening line and writes the account beside it. So a sentence on the board that the Owner decided something is a pointer to the letter, not a proof. What needs a proof still goes through an approval on GitHub, and no merge, session or permission may ever hang on the board.
+**Nobody has to hand out numbers.** Each sender counts their own letters of the day. Two senders can't meet, and if one sender uses a number twice in the same folder, Git shows it and the check refuses the second. Two commissions with one number, the clash Tech Table found in 1402, can't happen here.
 
-## The Skill and the route
+The item numbers of today, 1457 and so on, stay with the old streams. A letter may mention one in a sentence.
 
-**`khai-postmaster` is a Skill of its own,** and Script does nearly everything in it, as the Owner's BASS rule asks:
+## Open or not
 
-| | |
+**A letter that asks for something is open until the seat it is for has answered.** This is seen from the letters alone, and nobody writes it down.
+
+| The first line says | Open? |
 |---|---|
-| **The Skill's prose** | what a round is, when to wait, how to answer a letter that can't be read, and the limits above |
-| **The script,** `scripts/post.mjs` | `open` an envelope, `collect` a round, `board` to show the newest state, `check` a round. It writes all JSON and all tables |
-| **Everybody else** | writes prose, and never sees the JSON |
+| `for Tech Table: <what to do>` | yes, until a letter from Tech Table answers it |
+| `for the record` | no, it is news |
 
-**The delivery checker gets one new route:**
+- **"Not yet" is an answer too,** if it says what it waits for. The sender writes again when it is there.
+- **Taken back or changed:** the sender writes `Replaces: <letter>`. The old one is no longer open.
+- **Two readings of one text are two letters,** one to each reader, each with an answer of its own. Neither reader sees the other's in their own queue. If the readings have to be independent, the letter asks not to open the other folder first. That is a promise and no lock, because everything is public.
 
-| Branch | Into | Owns |
-|---|---|---|
-| `post/<date>-<number>` | `repertoire` | `company/post/**` and nothing else |
+## How a pull request names its letter
 
-The pattern exists already: `delivery/commissions/**` lies inside `delivery/`, and one route alone may touch it. `company/post/**` lies inside `company/` in the same way. It is no part of the unit `company`, so the art of the Company and its post can never travel together.
+One line in the description, under the opening line:
 
-**A round is refused if** (each one is a test):
+```
+Serves: preview-panel/2026-12/28-impresario-2
+```
 
-1. it touches a path outside `company/post/`, or any other route touches a path inside it;
-2. the branch isn't of the form above, comes from a fork or goes anywhere but `repertoire`;
-3. a letter or a record that exists is changed, renamed or removed;
-4. a file isn't a plain text file in UTF-8 at the place the record names, or its SHA-256 differs;
-5. the record doesn't name the round before it, or the round's number is taken;
-6. a number is used for a second commission, or a state follows that the table above doesn't allow;
-7. an address isn't on the list;
-8. the board or a queue isn't, byte for byte, what the script makes;
-9. a letter is larger than 64 KB or the round larger than 2 MB.
+It may name several. A Content pull request also belongs to its commission, as today.
 
-**The script that judges comes from `repertoire`, never from the pull request.** The template check works like this already. The new step runs inside the existing required check `Delivery route`, so the ruleset doesn't change.
+**And how does the outcome come back? As a letter, in words.** Whoever wished for something hears from the one who had it made:
 
-**Three neighbours have to look away from the post:** the Dramaturg's index, the template check and the language check skip `company/post/`. A letter isn't a P-file.
+> The culture brief has arrived and is accepted. Flensborg it is, in the autumn of 1845. You can write to the authors now.
 
-## Merging fast and safely
+It names the work and links to nothing outside the Company. It is written when there is something to say to somebody, not for each step.
 
-Every pull request into `repertoire` needs today: the check `Delivery route`, the newest base, and one approval by somebody other than the last to push. A push throws old approvals away.
+**Who wants to see both together** asks from the side of the pull requests. A script reads which ones say `Serves:` and lists them under the letter. The list is made when somebody asks, and is stored nowhere.
 
-**We recommend to begin with exactly these rules.** Automatic merging is already switched on for the repository. So the Owner approves a round, and GitHub merges it when the check is green. That is one look at the board and one click, up to three times a day.
+## Are rounds still needed?
 
-**An approval by a machine can come later, and only if all of this is true:**
+**Yes, but only as a rhythm.** Letters weigh nothing now, but every merge still moves `repertoire`, makes an open Opening stale and needs an approval. On 28 December until 13:31 UTC there were 757 posts. By their first lines, about 190 were claims and states and about 310 were deliveries and checks. None of these would be letters any more. What remains is somewhere between 100 and 250, too many for a merge each.
 
-- the review of the trusted workflow that the Owner asked for in [#565](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/565#issuecomment-8151653947) is done;
-- a GitHub App of its own gives the approval. It holds no other right, and it is neither ChBrain nor kaihacksai;
-- it approves only a branch `post/…` whose check is green at exactly that head, and it runs no code from the pull request;
-- refused trials show it: a foreign path, a changed letter, an old base, a second push after the approval;
-- at least twenty rounds have been merged by hand without a correction;
-- the Owner approves that change by itself.
+| Before | Now |
+|---|---|
+| an envelope, whose comments a script copies into files | **one open Communication pull request,** and each letter is a file in it from the start |
+| a record of each round, with authors, times and checksums | nothing. Git keeps all of it |
+| a board and queues made by a script, compared byte for byte | nothing stored. A script shows the queue when asked |
+| an item with seven states | open or answered |
 
-## What must never happen
+**One Communication pull request is always open,** from the branch `post/<date>-<number>`. Whoever writes adds a file. It is merged once to three times a day and never while an Opening is under way, and the next one opens at once.
 
-- **The board enters no room.** Letters speak of tests, conditions and other people's drafts. An author or performer gets single files with their hashes, never a folder. This rule stands already and gets a line in the Skill.
-- **Nothing private is posted.** The repository is public, and a letter in it stays for ever. A comment can be deleted, a file in the history can't. The Postmaster files only what was posted publicly.
-- **No artistic judgement.** The board has no scores, no ranking and no "late".
+**A letter counts from the moment it is in the open pull request,** and it is safe from the moment it is merged. A seat reads both places. So nobody waits for a merge to answer.
 
-## The name
+**When the Owner is asked for the approval, the next pull request opens first.** A letter pushed after an approval would throw it away. So the old box is shut before the Owner looks at it.
 
-**"Postmaster" is free.** We found the word nowhere on `repertoire`. It fits the words that #572 uses already, postcards, letters, envelopes and packing lists, and it doesn't collide with any of them. One word needs care: an *envelope* in #572 is any pull request that carries a letter. The Postmaster's own is the *round*. The Owner's name for it, "Postmaster PR", is good for conversation.
+**Nobody writes comments there.** Comments are what we want to get away from.
 
-## What we recommend to decide
+## What the check refuses
 
-1. **The three units have addresses beside the Positions.** The Owner's words speak of Positions. But Preview Panel, Scene Shop and Tech Table do most of the claiming and delivering, and they are no Positions. Without addresses for them the board would be nearly empty.
-2. **Rounds, at most three a day and none during an Opening,** instead of a merge for each letter.
-3. **The Owner approves each round by hand at first.**
+All of this is one rule in `delivery/check.mjs`, which already runs from the tip of `repertoire` and never from the pull request:
 
-**What could change our mind about `repertoire` as the place:** if the pilot shows that rounds hold up Openings all the same, a protected branch of its own for the post would solve it. It would keep the same files and the same check. The Owner has decided for `repertoire`, and we don't recommend a second place before we have seen the first one work.
+1. a branch `post/…` that touches anything outside `company/post/<seat>/`, or any other branch that touches a letter;
+2. a letter that is changed, moved or removed;
+3. a path that isn't `<seat>/<year>-<month>/<day>-<sender>-<number>.md`, or a seat that isn't on the list;
+4. a file that isn't plain UTF-8 text with simple line ends, or is larger than 16 KB;
+5. a first line that isn't in the form of #572, or that names another sender or another recipient than the path;
+6. `Answers:` or `Replaces:` with a letter that doesn't exist, or with one the sender has no part in;
+7. **an arrow in the wrong direction:** a link to a pull request, an issue, a commit, a branch or a file outside `company/`, or a full commit number.
 
-The way there, with cutover and rollback, stands in [`plan.md`](plan.md).
+**Number 7 makes the Owner's rule a fact.** Links to the world outside GitHub are allowed.
+
+**Tech Table's five guards** from [1402](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/297#issuecomment-8152391588):
+
+| Guard | Now |
+|---|---|
+| 1. The judge comes from `repertoire` | holds from the start. The rule lies in the checker that already works this way, and there is no second script to load |
+| 2. Line ends and bytes | Windows line ends are refused, and nobody computes checksums |
+| 3. Comments that are edited, deleted or late | there are none. A letter that comes too late goes into the next pull request |
+| 4. The same number twice | impossible between senders, refused within one |
+| 5. The branch is deleted after the merge | nothing reads it afterwards |
+
+## Who does what
+
+- **Every seat** writes its own letters and answers those in its folder.
+- **The Postmaster** opens the next pull request, asks for the approval, and helps with a letter that the check refuses. It commissions nothing, judges nothing and changes no letter.
+- **The Owner** approves each Communication pull request at first. It is one look, and one click.
+- **The Impresario can be the Postmaster for the first weeks.** A Skill of its own is only worth writing once we know what it has to know.
+
+**What the letters can't prove:** who wrote them. Several of us share an account. A decision of the Owner in a letter is news about the decision. What needs a proof still goes through an approval on GitHub, and no merge, session or permission hangs on a letter.
+
+**No room gets this folder.** Letters talk about tests and drafts. Authors and performers get single files, as today.
+
+## The first slice
+
+**One Rigging pull request, and we can write letters.** It holds:
+
+- the route `post/…` with the seven refusals, and their tests;
+- the list of seats, and `company/post/README.md`;
+- one line in `delivery/check-templates.mjs`, so that letters aren't taken for P-files;
+- `delivery/post.mjs`, which only reads: `node delivery/post.mjs tech-table` prints the open letters of a seat, the oldest first.
+
+| It needs | |
+|---|---|
+| today | a branch `post/…` with a letter is refused, as we tried on `4614441`. So this pull request has to come first |
+| from phase B | **nothing.** No Skill changes. It is merged between two Openings, like any Rigging |
+| from rename step 5 | **nothing.** No path here speaks of a Playhouse until one gets a letter |
+| before the merge | the Owner's yes to this design, Tech Table's check (1458), and the adoption of #572 |
+| to be tried first | whether each of us can add a file to a branch `post/…`. Our own seat may write only to one branch today, and Scene Shop has so far posted comments only |
+
+**If a seat can't write files,** the Impresario puts its letter in for it, word for word, and says so in the description of the pull request. That is a crutch for a few days and not a second way.
+
+**Must wait:** the Dramaturg's index leaves out `company/post/` with its next commission (1445). That patch gets one more line. Until then the index doesn't read `company/` at all.
+
+**The trial: two seats and one week.** The Impresario and Preview Panel write to each other here, and only here. All others go on in their streams. It has worked if no letter was lost, no Opening had to wait for the post, and neither of us had to read a long thread to know what comes next. Going back takes one sentence in the stream. The letters stay.
+
+**One gap we can't close with a check:** inside an open pull request a letter could still be overwritten before the merge, and that looks like a correction. GitHub refuses to create a file that is there already, as long as one creates and doesn't edit. So the rule for writing is: always a new file.
+
+Then the other seats, one after another, each with the Owner's yes. **Old comments aren't copied.** Whatever is still open on the day gets a fresh letter.
+
+## Open for the Owner and the Intendant
+
+1. **Do the three units get folders beside the Positions?** We recommend yes. Most letters go to them.
+2. **Once to three times a day, never during an Opening?** We recommend yes.
+3. **Does the Owner approve each one at first?** We recommend yes. A machine's approval is a question of its own, after [#565](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/565#issuecomment-8151653947).
+4. **Where does a small commission stand?** Today only the big ones are registered, each with a pull request that the Owner approves. The small ones, "bring this patch up to date", are lines in a refill, a good hundred a day. A letter can express the wish, but the claim and the state belong to the Commission Queue, and that has no place for them yet. **We recommend to leave them in the fresh streams during the trial** and to design that queue separately. The letters don't depend on it.
+
+**One consequence for our own work:** the drafts on our branch are cargo that no pull request carries. Once the Commission Queue has a place for small work, they should arrive as draft pull requests.
