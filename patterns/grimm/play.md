@@ -4,6 +4,7 @@ type: play
 description: A reusable way of telling, drawn from the published tales of the brothers Grimm, that any Play can take up for a story of its own.
 language: de
 voice: Einladend, zur Truppe gesprochen, wie von jemandem, der eine Tür aufhält
+owner: patterns/grimm/play.md
 source: patterns/grimm/sourcebook.md#origin
 uses:
   required:
