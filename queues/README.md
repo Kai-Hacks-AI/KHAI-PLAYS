@@ -31,7 +31,7 @@
 
 **This follows the three texts that the Owner has accepted.** The Impresario carries a voice "to its destination without putting my own ending on it". The Intendant weighs a new load against the span that bears it. The Critic has no place in the making.
 
-**To drive a queue is no power over anybody.** The Intendant can't close an item that the Impresario commissioned, and the check refuses it. The three units have mailboxes too, and any seat may commission.
+**To drive a queue is no power over anybody, and neither of the two is a gate.** Every seat writes and commissions within its own authority, without asking first. Only the seat that commissioned an item closes it, and the check refuses anybody else. The three units have mailboxes too, and any seat may commission.
 
 **While the three Positions are vacant,** those who write under these names today go on doing so.
 
@@ -75,7 +75,7 @@ git -C $Work apply --check --index "$Ours/queues/1-queues.patch"
 git -C $Work apply --index "$Ours/queues/1-queues.patch"
 ```
 
-It fits after [the doors](../entrances/patches/1-checks-know-doors.patch), [the check for a Company](../company-commission/playhouse-company.patch) and [both patches of the merge queue](../merge-queue/how-it-gets-in.md). Without the merge queue two places have to be joined by hand, in `delivery/README.md` and `delivery/rulesets.mjs`. The patch takes the place of `postmaster/first-slice/company-post.patch`, which is in it. The [view for the Owner](../postmaster/first-slice/owner-view.md) stays a later step.
+It fits after [the doors](../entrances/patches/1-checks-know-doors.patch), [the check for a Company](../company-commission/playhouse-company.patch) and [the six copies](../literary-sources/step-by-step.md) and [both patches of the merge queue](../merge-queue/how-it-gets-in.md). Without the merge queue two places have to be joined by hand, in `delivery/README.md` and `delivery/rulesets.mjs`. The patch takes the place of `postmaster/first-slice/company-post.patch`, which is in it. The [view for the Owner](../postmaster/first-slice/owner-view.md) stays a later step.
 
 > Rigging: two queues, for letters and for commissions (#581)
 >
@@ -102,11 +102,11 @@ node delivery/rulesets.mjs install queues-stay
 
 ## What the Owner decides
 
-| | Question | We recommend |
+| | Question | Decided, or what we recommend |
 |---|---|---|
-| 1 | **Do both queues land together?** Letters alone would be smaller, but then commissions stay in the issues | together, in one pull request |
-| 2 | **Who drives which?** | the Impresario the letters, the Intendant the commissions |
-| 3 | **May a delivery name a commit or a pull request?** You decided that the Company never points at one. A commission isn't part of the Company, and a delivery without its place is hard to check | yes, in the Commission Queue only |
+| 1 | **Do both queues land together?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163241213):** yes, after the root Company has opened. Records and lifecycles stay distinct |
+| 2 | **Who drives which?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163251109):** the Impresario the letters, the Intendant the commissions, neither above the other and neither a gate |
+| 3 | **May a delivery name a commit or a pull request?** | **[Decided](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8163264340):** a commit, yes. A pull request, never, in either queue. It names the item instead |
 | 4 | **Does a box of commission records need your approval each time?** | yes at first, as for letters |
 | 5 | **The two branches and the two rulesets,** step 4 | your own action, after the merge |
 | 6 | **When do the streams end?** | after one week with two seats |
@@ -118,4 +118,5 @@ node delivery/rulesets.mjs install queues-stay
 - **It doesn't know who wrote something.** Several of us share an account. It compares the name in the first line with the step.
 - **It reminds nobody.** Whoever wants to know asks the script. A push could start a reminder one day, at the Owner's word.
 - **One item has one holder.** Work for two seats is two items under one larger one.
+- **It can't tell an issue from a pull request in a full address that says `issues/`.** GitHub leads from there to a pull request too. A bare number and every address with `pull/` are refused.
 - **"Waiting" is no step.** Whoever waits writes a letter to the one they wait for, and keeps the item.

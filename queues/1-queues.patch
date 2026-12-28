@@ -1,5 +1,5 @@
 diff --git a/delivery/README.md b/delivery/README.md
-index f588b3d6bc1fe3e80294cd2edc2a0990af403af3..07f9b1a5da44c8777a86e4197547299882586f85 100644
+index f588b3d..79df362 100644
 --- a/delivery/README.md
 +++ b/delivery/README.md
 @@ -14,7 +14,9 @@ The [units registry](units.json) defines the Solution collections and the depth
@@ -17,13 +17,13 @@ index f588b3d6bc1fe3e80294cd2edc2a0990af403af3..07f9b1a5da44c8777a86e41975472998
  
  Every Playhouse has a Company of its own at `playhouses/<playhouse>/company/`, in the unit of that Playhouse. A Closing and an Opening are refused while `playhouse.md` stands without `company/README.md`. The Playhouse chooses the Positions and the casting, and a seat may stand vacant.
  
-+**Two queues bring in small records that are only ever added to:** the [letters of the Company](post.md) under `company/post/`, which is no part of the unit `company/`, and the [commissions](items.md) under `delivery/items/`. A seat pushes a letter to the branch `post/queue`, and a record of a commission to `item/queue`. Everybody can read it there at once. A box, `post/<date>-<number>` or `item/<date>-<number>`, takes what waits to the default branch, by pull request and with an approval. The checker compares each file in a box with its queue, word for word. What has arrived can't be changed, moved or removed on any route. It refuses a letter that names a PR, an issue, a branch, a commit or a file of this repository, and a record that doesn't follow from the one before it. A PR may name a letter or an item. As long as each merge into the default branch makes the others stale, a box waits while a Sync or an Opening is under way. `post.mjs` and `items.mjs` show a seat what waits for it and write nothing. The seats stand in `check.mjs`. Two rulesets keep the branches: `queues` refuses a force push, and `queues-stay` refuses to delete the two queues.
++**Two queues bring in small records that are only ever added to:** the [letters of the Company](post.md) under `company/post/`, which is no part of the unit `company/`, and the [commissions](items.md) under `delivery/items/`. A seat pushes a letter to the branch `post/queue`, and a record of a commission to `item/queue`. Everybody can read it there at once. A box, `post/<date>-<number>` or `item/<date>-<number>`, takes what waits to the default branch, by pull request and with an approval. The checker compares each file in a box with its queue, word for word. What has arrived can't be changed, moved or removed on any route. It refuses a letter that names a PR, an issue, a branch, a commit or a file of this repository, and a record that names a PR or doesn't follow from the one before it. A record may name a commit. A PR may name a letter or an item, and neither names a PR. As long as each merge into the default branch makes the others stale, a box waits while a Sync or an Opening is under way. `post.mjs` and `items.mjs` show a seat what waits for it and write nothing. The seats stand in `check.mjs`. Two rulesets keep the branches: `queues` refuses a force push, and `queues-stay` refuses to delete the two queues.
 +
  A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
  
  A `README.md` or `AGENTS.md` at the root of a collection or of one of its units is a door: the first for people, the second for agents. It carries a heading and no front matter, and it is no authored text. A unit may bring its doors through its own route. Rigging may add or change doors alone, once something stands behind them, and never together with a unit's texts. `company/README.md` is the Company's overview and moves with `company/`.
 diff --git a/delivery/check-templates.mjs b/delivery/check-templates.mjs
-index 15454ce825a5fc27618959d8a1bf54fdfadaf835..d2e6ef2c68b45c36133fe10eaf4118af3cc9c102 100644
+index 15454ce..d2e6ef2 100644
 --- a/delivery/check-templates.mjs
 +++ b/delivery/check-templates.mjs
 @@ -159,6 +159,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
@@ -36,7 +36,7 @@ index 15454ce825a5fc27618959d8a1bf54fdfadaf835..d2e6ef2c68b45c36133fe10eaf4118af
  
    const depths = opts.depths ?? {};
 diff --git a/delivery/check-templates.test.mjs b/delivery/check-templates.test.mjs
-index 04fea6e47e9071fe45e780cddf2a977031bd5573..436de2a5f3ff25749235b87a226d1f0847eabf60 100644
+index 04fea6e..436de2a 100644
 --- a/delivery/check-templates.test.mjs
 +++ b/delivery/check-templates.test.mjs
 @@ -591,6 +591,13 @@ test('21. company/: Positions are checked, the overview and the chart pass', { s
@@ -54,10 +54,10 @@ index 04fea6e47e9071fe45e780cddf2a977031bd5573..436de2a5f3ff25749235b87a226d1f08
    for (const [rel, body] of [
      ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index dae93563c1e5444639360aa6c14e5d56fe8aa9ba..519c0071ea52b3f9fb7f9c4638dc2fa827238102 100644
+index dae9356..ed679f1 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
-@@ -520,6 +520,284 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
+@@ -520,6 +520,291 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
      `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}. ${registeredRoute}`);
  }
  
@@ -114,9 +114,11 @@ index dae93563c1e5444639360aa6c14e5d56fe8aa9ba..519c0071ea52b3f9fb7f9c4638dc2fa8
 +// A pull request may name a letter. No letter names a pull request, an issue, a branch, a commit or a file of the
 +// repository. This catches habits and slips. Whoever wants to get around it in plain words will manage.
 +const repositoryLink = /kai-hacks-ai\/khai-plays/iu;
++const pullRequest = /#\d{3,5}(?!\w)|\bGH-\d+\b|\bPRs?\s*#?\d+\b|\bpull[ -]requests?\s+#?\d+\b|\bpulls?\/\d+/iu;
 +const wrongWay = [
 +  [repositoryLink, 'a link into this repository'],
-+  [/#\d{3,5}(?!\w)|\bGH-\d+\b|\bPRs?\s*#?\d+\b|\bpull[ -]requests?\s+#?\d+\b|\bissues?\s+#\d+\b|\b(?:pull|pulls|issues|discussions|actions\/runs)\/\d+/iu, 'a pull request, an issue or a run'],
++  [pullRequest, 'a pull request or an issue'],
++  [/\bissues?\s+#\d+\b|\b(?:issues|discussions|actions\/runs)\/\d+/iu, 'an issue or a run'],
 +  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
 +  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|post\/\d{4}-)/iu, 'a branch'],
 +  [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z][a-z\d]*\b/iu, 'a file of the repository'],
@@ -150,9 +152,11 @@ index dae93563c1e5444639360aa6c14e5d56fe8aa9ba..519c0071ea52b3f9fb7f9c4638dc2fa8
 +  }
 +}
 +
++/** The text without links to elsewhere. What they contain is no reference to this repository. */
++const ownWords = text => text.replace(abroad, link => repositoryLink.test(plain(link)) ? link : ' ');
++
 +function wrongReference(text) {
-+  // What a link to elsewhere contains is no reference to this repository.
-+  const own = text.replace(abroad, link => repositoryLink.test(plain(link)) ? link : ' ');
++  const own = ownWords(text);
 +  const prose = plain(own).replace(uuid, ' ');
 +  for (const [pattern, what] of wrongWay) {
 +    const found = pattern.exec(prose)?.[0];
@@ -248,6 +252,9 @@ index dae93563c1e5444639360aa6c14e5d56fe8aa9ba..519c0071ea52b3f9fb7f9c4638dc2fa8
 +    if (number !== index + 1) return wrong(number, `Record ${index + 1} is missing before it.`);
 +    const { text, problem } = readPlain(bytes);
 +    if (problem) return wrong(number, problem);
++    // A record may name a commit. A pull request names the item, and never the other way round.
++    const pull = pullRequest.exec(plain(ownWords(text)))?.[0];
++    if (pull) return wrong(number, `It names a pull request or an issue by its number: ${JSON.stringify(pull)}. Name the commit, or the item.`);
 +    const first = text.split('\n', 1)[0];
 +    const { sender, asks, news } = readLetter(text);
 +    const step = /^Position: [^,|]+, ([a-z]+) \| /.exec(first)?.[1];
@@ -342,7 +349,7 @@ index dae93563c1e5444639360aa6c14e5d56fe8aa9ba..519c0071ea52b3f9fb7f9c4638dc2fa8
  const commissionDirectory = 'delivery/commissions';
  const commissionPath = new RegExp(`^${commissionDirectory}/(${slug})\\.json(?![\\s\\S])`);
  // PLAN §3.1 closes the studies at 3259c1b. The 10-intent folder can still take additions.
-@@ -1489,6 +1767,13 @@ function judgeRoute(route, paths, retirementPaths) {
+@@ -1489,6 +1774,13 @@ function judgeRoute(route, paths, retirementPaths) {
    refuseOldCollector(to);
    if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
    if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
@@ -356,7 +363,7 @@ index dae93563c1e5444639360aa6c14e5d56fe8aa9ba..519c0071ea52b3f9fb7f9c4638dc2fa8
    if (from.startsWith('commission/')) {
      if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
      route.defaultTip = requiredDefaultTip(route);
-@@ -1556,6 +1841,14 @@ function advise(remote, ref, head) {
+@@ -1556,6 +1848,14 @@ function advise(remote, ref, head) {
      return judgeRoute({ ...route, to, baseSha, merge, baseFiles: filesAt(baseSha), mergeFiles: filesAt(merge) },
        changedPaths(baseSha, merge));
    };
@@ -373,10 +380,10 @@ index dae93563c1e5444639360aa6c14e5d56fe8aa9ba..519c0071ea52b3f9fb7f9c4638dc2fa8
      return;
 diff --git a/delivery/items.md b/delivery/items.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..8ca40a508a033e2f963699a93c9dd88bdbc0a272
+index 0000000..660052f
 --- /dev/null
 +++ b/delivery/items.md
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,85 @@
 +# The commissions
 +
 +Here stands what is to be made, who makes it, and whether it is done. **What we only say to each other is [a letter](post.md).**
@@ -402,6 +409,7 @@ index 0000000000000000000000000000000000000000..8ca40a508a033e2f963699a93c9dd88b
 +The Impresario
 +```
 +
++- **You need nobody's leave.** Any seat commissions what lies within its own authority. Whoever looks after this queue is no gate that a commission has to pass.
 +- **Say what you want and when you will take it.** Whoever reads it shouldn't have to ask first.
 +- **One commission, one result.** If two seats shall each make something, write two.
 +- **`Part of:` names the larger item,** if there is one. It stands in the first record only.
@@ -427,7 +435,9 @@ index 0000000000000000000000000000000000000000..8ca40a508a033e2f963699a93c9dd88b
 +
 +**The first claim counts.** Both of you wrote `2.md`? Git takes the first push and refuses the second. Fetch, read the other record, and take something else.
 +
-+**A delivery says where the work is and what you checked.** Here it may name a commit or a pull request.
++**A delivery says where the work is and what you checked.** It names the commit that holds the work.
++
++**No record names a pull request.** A pull request names the item it serves, with a line `Serves: company/1610`, and never the other way round. A bare number such as `#1610` is refused too, because it can stand for one. An older decision that lies in an issue is named by its full address.
 +
 +**You wait for somebody?** Write them a letter. The item stays with you.
 +
@@ -445,7 +455,7 @@ index 0000000000000000000000000000000000000000..8ca40a508a033e2f963699a93c9dd88b
 +
 +It goes as with letters, on a branch of its own. Take the newest commit of `item/queue`, add your record, try it with `node delivery/items.mjs check <file>`, and push without force. **It counts from the push.**
 +
-+Now and then a box takes what waits into the default branch:
++Now and then a box takes what waits into the default branch. The Intendant sees to it, and any seat may do it:
 +
 +```
 +git fetch --prune
@@ -461,7 +471,7 @@ index 0000000000000000000000000000000000000000..8ca40a508a033e2f963699a93c9dd88b
 +**The approval says that these records may be kept.** Whoever writes "closed" has accepted the work for this commission. Openings, sessions and merges need their own yes, as always. Everything here is public and stays: write nothing private.
 diff --git a/delivery/items.mjs b/delivery/items.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..ccbcbd888fbced0b4fd5ae3e7cb56b9c396a6ae2
+index 0000000..ccbcbd8
 --- /dev/null
 +++ b/delivery/items.mjs
 @@ -0,0 +1,124 @@
@@ -591,10 +601,10 @@ index 0000000000000000000000000000000000000000..ccbcbd888fbced0b4fd5ae3e7cb56b9c
 +}
 diff --git a/delivery/items.test.mjs b/delivery/items.test.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..2ad0d3f0797dc0e8bff13d04887a6eb4ab7cbf62
+index 0000000..6280956
 --- /dev/null
 +++ b/delivery/items.test.mjs
-@@ -0,0 +1,121 @@
+@@ -0,0 +1,136 @@
 +// The records of commissions: the route item/<date>-<number> in check.mjs, and items.mjs, which reads them.
 +import assert from 'node:assert/strict';
 +import { spawnSync } from 'node:child_process';
@@ -651,6 +661,21 @@ index 0000000000000000000000000000000000000000..2ad0d3f0797dc0e8bff13d04887a6eb4
 +    assert.match(problem.text, why);
 +  }
 +  assert.match(itemStanding('company/7', [{ number: 1, bytes: Buffer.from(wanted) }, { number: 3, bytes: Buffer.from(whole[1]) }], () => true).problem.text, /Record 2 is missing/);
++});
++
++test('a record names the commit of the work, and never a pull request', () => {
++  const stand = more => itemStanding('company/7', [...whole.slice(0, 2), say('Scene Shop', 'delivered', 'for Impresario: read them', `\n${more}\n`)]
++    .map((text, index) => ({ number: index + 1, bytes: Buffer.from(text) })), () => true);
++  const home = 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS';
++  for (const good of ['It lies at 9c44c4c04b19f77e59f7d4498ab938a6deb1a755.', 'It lies at 9c44c4c, in plays/songs/cook.md.', `See ${home}/commit/9c44c4c.`,
++    `The Owner decided it in ${home}/issues/581#issuecomment-8163264340.`, 'See https://github.com/nodejs/node/pull/12345.', 'It serves company/1610.', 'It went through a pull request.']) {
++    assert.equal(stand(good).problem, undefined, good);
++  }
++  for (const bad of ['It is in #579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in GH-579.', `See ${home}/pull/579.`, `See ${home}/%70ull/579/files.`, 'See ../pull/579.', 'It is in &#35;579.']) {
++    const { problem } = stand(bad);
++    assert.equal(problem?.number, 3, bad);
++    assert.match(problem.text, /names a pull request/, bad);
++  }
 +});
 +
 +test('a box holds records only, and they travel in no other way', t => {
@@ -718,7 +743,7 @@ index 0000000000000000000000000000000000000000..2ad0d3f0797dc0e8bff13d04887a6eb4
 +});
 diff --git a/delivery/post.md b/delivery/post.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..2eeeb4a44c6ce9c7dbe48fb4073268f5c686fd31
+index 0000000..68d51b7
 --- /dev/null
 +++ b/delivery/post.md
 @@ -0,0 +1,71 @@
@@ -774,7 +799,7 @@ index 0000000000000000000000000000000000000000..2eeeb4a44c6ce9c7dbe48fb4073268f5
 +- **Two seats push at the same moment:** Git takes the first and refuses the second. Fetch, put your commit on top, and push again.
 +- **Nobody pushes with force.** You see a mistake after the push? Write a new letter with `Replaces:`. Only a letter that the check refuses is repaired in its place, by its sender, with an ordinary commit.
 +
-+**The Postmaster takes the letters into the default branch,** with a box:
++**A box takes the letters into the default branch.** The Impresario sees to it, and any seat may do it. Nobody has to pass a letter through anybody else:
 +
 +```
 +git fetch --prune
@@ -795,7 +820,7 @@ index 0000000000000000000000000000000000000000..2eeeb4a44c6ce9c7dbe48fb4073268f5
 +**A letter gives no permission.** Approvals, sessions and merges are settled where they always were. And everything here is public and stays: write nothing private.
 diff --git a/delivery/post.mjs b/delivery/post.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..f505af3d23a6f4b46ec7ce07b5f7f9f685bf08ab
+index 0000000..68ea640
 --- /dev/null
 +++ b/delivery/post.mjs
 @@ -0,0 +1,168 @@
@@ -906,7 +931,7 @@ index 0000000000000000000000000000000000000000..f505af3d23a6f4b46ec7ce07b5f7f9f6
 +  return pages.join('\n\n---\n\n');
 +}
 +
-+/** What the next box takes along. The Postmaster can use it as the description of the pull request. */
++/** What the next box takes along. It can serve as the description of the pull request. */
 +function queued() {
 +  const { letters } = collect();
 +  const waiting = [...letters.values()].filter(({ branch }) => branch === postQueue).sort(inOrder);
@@ -969,7 +994,7 @@ index 0000000000000000000000000000000000000000..f505af3d23a6f4b46ec7ce07b5f7f9f6
 +}
 diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..369696dcc5768ec7c9c411a312ba8b402f402ce8
+index 0000000..369696d
 --- /dev/null
 +++ b/delivery/post.test.mjs
 @@ -0,0 +1,211 @@
@@ -1186,7 +1211,7 @@ index 0000000000000000000000000000000000000000..369696dcc5768ec7c9c411a312ba8b40
 +});
 diff --git a/delivery/queue-fixture.mjs b/delivery/queue-fixture.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..459f73d1ab61305f04c19d0538d831f9b150cb65
+index 0000000..459f73d
 --- /dev/null
 +++ b/delivery/queue-fixture.mjs
 @@ -0,0 +1,49 @@
@@ -1240,7 +1265,7 @@ index 0000000000000000000000000000000000000000..459f73d1ab61305f04c19d0538d831f9
 +  return { cwd, git, commit, ref, base, judge };
 +}
 diff --git a/delivery/rulesets.mjs b/delivery/rulesets.mjs
-index ca971977702c7d1ab4fdda37c2e6676cddebf929..4f2e183107982a9cd659b24ce80b1f069e34c1b0 100644
+index ca97197..4f2e183 100644
 --- a/delivery/rulesets.mjs
 +++ b/delivery/rulesets.mjs
 @@ -14,6 +14,8 @@ export const targets = {
@@ -1275,7 +1300,7 @@ index ca971977702c7d1ab4fdda37c2e6676cddebf929..4f2e183107982a9cd659b24ce80b1f06
    const pr = rule('pull_request')?.parameters ?? {};
    if (!(pr.required_approving_review_count >= 1)) errors.push('at least one approval required');
 diff --git a/delivery/rulesets.test.mjs b/delivery/rulesets.test.mjs
-index 03e29ba722866283a5be27b2d7e75ccdd83d0559..b52c877269a0dd274f852a92819bbc36c38a7a5e 100644
+index 03e29ba..b52c877 100644
 --- a/delivery/rulesets.test.mjs
 +++ b/delivery/rulesets.test.mjs
 @@ -5,14 +5,16 @@ import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
@@ -1335,7 +1360,7 @@ index 03e29ba722866283a5be27b2d7e75ccdd83d0559..b52c877269a0dd274f852a92819bbc36
      assert.ok(policyErrors(copy).length > 0);
 diff --git a/delivery/rulesets/queues-stay.json b/delivery/rulesets/queues-stay.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..c9f45063d0064d028b46a2a132af0611e1da4420
+index 0000000..c9f4506
 --- /dev/null
 +++ b/delivery/rulesets/queues-stay.json
 @@ -0,0 +1,20 @@
@@ -1361,7 +1386,7 @@ index 0000000000000000000000000000000000000000..c9f45063d0064d028b46a2a132af0611
 +}
 diff --git a/delivery/rulesets/queues.json b/delivery/rulesets/queues.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..c4565b9433c2f2d6ad457ce06294612cc6f8bc6a
+index 0000000..c4565b9
 --- /dev/null
 +++ b/delivery/rulesets/queues.json
 @@ -0,0 +1,20 @@

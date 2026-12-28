@@ -2,29 +2,20 @@
 
 Item 1600. The deletion (step 4 in [the plan](README.md)) stays held until the Owner agrees to this page and the result is there.
 
-**After the second run, 82 of 138 passages are there whole, and five more to 99 %. The other 51 stand on 17 pages: 16 have to be saved by hand, and one needs a second look.** Nobody reads a passage or a key, and no session sees one.
+**135 of 138 passages stand where their record says, and none comes from a wrong place.** Three are left as gaps, by number, in the [record below](#the-record-of-the-gaps). Nobody read a passage or a key for this, and no session saw one.
 
 ## Where it stands
 
-[Tech Table's second run](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/585#issuecomment-8162151213), with the repaired script:
+| | Whole (A) | At 99 % (B) | Open or not confirmed | Together |
+|---|---:|---:|---:|---:|
+| English | 45 | 0 | 1 | 46 |
+| German | 44 | 2 | 0 | 46 |
+| Danish | 38 | 6 | 2 | 46 |
+| **All** | **127** | **8** | **3** | **138** |
 
-| Passages | Result | What it means |
-|---:|---|---|
-| **82** | the whole passage stands on its page | **A,** accounted for. It was 47 on the first run |
-| **5** | 99 % of it does: da-04 item-059, da-06 item-013, da-07 item-036, da-11 item-046 and item-055 | **B,** if the Owner agrees to the rule below and the reason is written down in one word |
-| **1** | 76 %: en-13 item-034 | open. The source is one numbered part of a longer publication, so the passage may run into the next part |
-| **8** | 0 %: da-09 (six), da-12 (one), da-13 (one) | open. These three pages of `retsinformation.dk` are built in the browser, so the script saw an empty frame. **0 % here says nothing about the source** |
-| **42** | the page didn't open: 40 passages on 12 pages of `gesetze-im-internet.de`, two on da-08 | open. The first site didn't answer in time, the second refused the script (403) |
+English and Danish come from [Tech Table's third run](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/585#issuecomment-8163440247), with four pages saved first. The German comes from the [Impresario's run](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8163504845) on a machine that reaches `gesetze-im-internet.de`. The Danish of that second machine doesn't count, because its `pdftotext` couldn't read the files.
 
-English is done except for one passage, Danish except for ten and the five short reasons. German is almost wholly open, 40 of 46, and hangs on one site.
-
-## The steps that are left
-
-1. **Save 16 pages.** They are de-01, de-02, de-03, de-05, de-06, de-07, de-08, de-11, de-12, de-13, de-14 and de-16, then da-08, da-09, da-12 and da-13. Open each address from the [run](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/585#issuecomment-8162151213) in a normal browser and save the page under its name, such as `da-09`, in one local folder. For the three pages of `retsinformation.dk`, save the PDF that the page offers if there is one, because the script reads those well. The folder is never committed. This takes a connection that reaches the sites, so it is Tech Table's if a browser gets through there, and otherwise the operator's.
-2. **Run `originals.mjs compare <folder>`.** It looks for the 50 passages in the saved pages and prints counts, numbers and percentages.
-3. **For en-13, save the part before and the part after** and join them with it in one file, `en-13`. If the passage is whole then, it is B with the reason *page break*, and the record names both parts.
-4. **Write one word for each of the five at 99 %.** Compare the share again after the signs of the PDF, such as a page number or a hyphen, are looked at by script. The passage itself isn't printed.
-5. **Write down the gaps** in the table below. It is part of the pull request that deletes the files, as the Owner [asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161348101).
+**What is left can wait, and nothing has to be repeated:** somebody may look at en-13 and da-08 in a browser. If nobody does, they stay in the record.
 
 ## What counts as accounted for
 
@@ -39,18 +30,19 @@ English is done except for one passage, Danish except for ten and the five short
 
 ## The record of the gaps
 
-It names every passage that isn't A, by its number. Today it would read:
+It goes into the pull request that deletes the files, as the Owner [asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161348101). As of 28 December 2026:
 
-| Page | Passages | State |
-|---|---|---|
-| da-04, da-06, da-07, da-11 | 059; 013; 036; 046, 055 | B, reason to be written |
-| en-13 | 034 | open, 76 % |
-| da-09, da-12, da-13 | 022, 027, 042, 051, 052, 053; 047; 048 | open, page built in the browser |
-| da-08 | 015, 017 | open, 403 |
-| 12 German pages | 40 passages, listed in the run | open, no answer |
+| Page | Passages | State | Why |
+|---|---|---|---|
+| en-13 | 034 | **open,** 76 % | It stands on page 6 of the publication, and 95 % of it fits in shorter pieces. Small differences inside the text are likely, and nobody has looked |
+| da-08 | 015, 017 | **page not confirmed** | the site refuses programs (403), and nobody went round that |
+| da-04, da-06 | 059; 013 | 99 % | a mark of the page stands in between |
+| da-07 | 036 | 99 % | a heading or a note stands in between |
+| da-09, da-11 | 042; 046, 055 | 99 % | a page ends in between |
+| de-03, de-08 | 062; 011 | 99 % | probably a mark of the page. The reason isn't shown yet |
 
-**If a page still can't be opened by hand,** its passages go in as *page not confirmed*, with the date of each try. That is a gap that stays, and the Owner sees its number before saying yes to the deletion.
+For the six Danish passages at 99 %, every letter is there. They only don't stand in one piece.
 
 ## Words for a yes
 
-> 1600: agreed. Every passage is accounted for as A, B or C before the nine files are deleted, and none is left in D. The deletion's pull request still needs my review.
+> 1600: agreed. Every passage is accounted for as A, B or C before the nine files are deleted, and none is left in D. The three gaps en-13 item-034, da-08 item-015 and item-017 may stay as recorded. The deletion's pull request still needs my review.
