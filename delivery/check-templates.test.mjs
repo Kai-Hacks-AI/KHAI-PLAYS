@@ -1,7 +1,7 @@
 // Tests for delivery/check-templates.mjs (#553 decision 1b; hardened per #554 review / dispatch 1195).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -295,7 +295,7 @@ test('7. missing required metadata (description) fails check-object', { skip: SK
   assert.match(res.objectCheck.stderr, /description/);
 });
 
-test('8. playhouse.md (type: place) is selected and checked by check-object (note: lore-index needs #550 update)', { skip: SKIP_REASON }, t => {
+test('8. playhouse.md (type: place) is selected and checked, by lore-index from step 5 of #550 on', { skip: SKIP_REASON }, t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'playhouses/demo/playhouse.md': VALID_PLAYHOUSE,
   });
@@ -304,8 +304,10 @@ test('8. playhouse.md (type: place) is selected and checked by check-object (not
   assert.equal(res.objectCheck.ran, true);
   assert.equal(res.objectCheck.exitCode, 0, res.objectCheck.stderr);
   assert.equal(res.loreCheck.ran, true);
-  // Pre-#550 lore-index.ts still knows only house.md, not playhouse.md (expected owner-mismatch until #550 PR 5 lands)
-  assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'owner-mismatch'));
+  // lore-index.ts knows playhouse.md from step 5 of #550 on. Until then it calls the file nobody's.
+  const knowsPlayhouse = readFileSync(join(TOOLS_DIR, 'khai-dramaturg/scripts/lore-index.ts'), 'utf8').includes("'playhouse.md'");
+  assert.deepEqual(res.loreCheck.diagnostics.map(d => d.code), knowsPlayhouse ? [] : ['owner-mismatch']);
+  assert.equal(res.ok, knowsPlayhouse);
 });
 
 test('9. deleting play.md while an owned Persona remains fails build-lore-index', { skip: SKIP_REASON }, t => {
