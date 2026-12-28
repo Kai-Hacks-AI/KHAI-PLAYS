@@ -1,6 +1,6 @@
 # The root Company: the smallest Opening that lands it
 
-*Item 1596, for the Impresario. It starts when rename F (#550) has landed. Nothing here is approved yet, and nobody is cast by it.*
+*Item 1596, for the Impresario. It starts when rename F (#550) has landed. The Owner approved the short overview and this order on [28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8161917884). Each pull request keeps its own review, and nobody is cast by it.*
 
 **Four pull requests bring four files: three Positions and one overview.** All seats are vacant. The three Positions are the ones that the Owner has accepted, byte for byte. Scene Shop has [read them side by side](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160526334) and finds three distinct standpoints and no hierarchy, and that no further Position is needed.
 
@@ -14,13 +14,12 @@
 
 **So nothing is lost.** The longer overview stays ready in [`../company/README.md`](../company/README.md).
 
-## What the Owner decides
+## What the Owner decided, and what is left
 
-1. **The short overview.** It is the wording accepted on 28 December with the three parts above taken out. One sentence is new: *All three are vacant. A Position stands even when nobody is cast in it.* Its second half is from the accepted wording.
-2. **The order.** The Positions land first, and the casting script follows with the first Persona. The order accepted before was the other way round.
-3. **Each of the four pull requests.**
-
-**Not to decide:** the words of the three Positions. They are accepted.
+- **The short overview is approved,** with the sentence *A Position stands even when nobody is cast in it.* It names no number of Positions and no vacancies, so it stays true when somebody is cast or a Position is added.
+- **Who sits where is told separately:** in the letters of pull requests 2 and 4 now, and in the casting record from the first Persona on.
+- **The words of the three Positions** were accepted before.
+- **Left is the review of each of the four pull requests.**
 
 **What the rules of 28 December change here: nothing in the Positions.** Their titles have no article already. The three don't mirror a Playhouse, and none of the houses has to have the same.
 
@@ -38,7 +37,7 @@
 | `company/intendant.md` | `89e067d1ea3db99fb401c178e87e29be3730ad8a` | at `69350bbeeefde9ca54f99e50d86b5d65ed8cd90b` |
 | `company/impresario.md` | `8a335c7eafcdad1d150a7e575919c82a5794ee3c` | at `9242741fb7538fb6e2eddf3a0bcbff2512136ef9` |
 | `company/critic.md` | `6f9ab4898499caff42cd732ff5be1c4ac28d9f10` | at `69350bbeeefde9ca54f99e50d86b5d65ed8cd90b` |
-| `company/README.md` | `3e6fb02d2d09f39046a6624238b4c3aa90858e10` | open, decision 1 |
+| `company/README.md` | `74a673057e943a83bf02338209d29bbf15f35458` | the simplification on 28 December. The Owner sees these words in 2 |
 
 The values hold whatever else lands. If something lands between 1 and 4, the Rehearsal needs a Sync before 4.
 
@@ -84,7 +83,7 @@ New-Item -ItemType Directory "$Work/company" | Out-Null
 foreach ($Name in "intendant", "impresario", "critic") { Copy-Item "$C/company/$Name.md" "$Work/company/" }
 Copy-Item "$C/landing/README.company.md" "$Work/company/README.md"
 git -C $Work -c core.autocrlf=false add company
-git -C $Work commit -m "CAST: three Positions and an overview, all seats vacant (#581)"
+git -C $Work commit -m "CAST: the Positions of the Company and an overview (#581)"
 git -C $Work ls-tree HEAD company/
 ```
 
@@ -102,13 +101,13 @@ git -C $Work rev-parse HEAD:delivery/commissions/company-standing.json
 
 Numbers 1 and 3 keep [the letters 3a and 3c](../casting/letters.md#3a-the-companys-commission). These two are new.
 
-> CAST: three Positions and an overview, all seats vacant (#581)
+> CAST: the Positions of the Company and an overview (#581)
 >
-> Position: Impresario, the root Company proposed | Intendant, Impresario and Critic as you accepted them, and nobody cast | for the Owner: review the overview
+> Position: Impresario, the root Company proposed | Intendant, Impresario and Critic as you accepted them, and nobody cast | for the Owner: review the four files
 >
-> **With this approved, the three Positions have their final text.** The three files are the ones you accepted, byte for byte. New for you is only the overview: the wording you know, shorter, without a chart and without a casting.
+> **With this approved, the three Positions have their final text.** The three files are the ones you accepted, byte for byte. The overview is the short one that you approved. It counts no Positions and no vacancies.
 >
-> **All three are vacant, and the page says so.** The Personas come later, in a step of their own.
+> **Today all three are vacant.** The page doesn't say so, because that will change. The Personas come later, in a step of their own.
 >
 > `<packing list: four files with their blobs; checks at this head>`
 >

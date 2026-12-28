@@ -4,7 +4,7 @@ language: en
 
 # The Company
 
-The Company makes KHAI PLAYS. Three Positions stand in it whatever Play is on, and each looks at the work from a place of its own.
+The Company makes KHAI PLAYS. Its Positions stand whatever Play is on, and each looks at the work from a place of its own.
 
 | Position | Relation to the work |
 |---|---|
@@ -12,13 +12,13 @@ The Company makes KHAI PLAYS. Three Positions stand in it whatever Play is on, a
 | **[Impresario](impresario.md)** | **Coordination.** Brings people, undertakings and time together, without speaking for those who undertake the work |
 | **[Critic](critic.md)** | **Independent challenge.** Encounters the work without a part in its making, questions what is there and what the encounter brings to it, and answers to no one else in the Company for that judgement |
 
-**All three are vacant.** A Position stands even when nobody is cast in it.
+**A Position stands even when nobody is cast in it.**
 
 ## The Owner
 
 **The Owner decides.** Artistic direction, approvals and Openings stay in the Owner's hands. The Owner has no file here, because the authority isn't a Position that anyone can be cast in.
 
-## How the three stand to each other
+## How they stand to each other
 
 **They are peers.** None of them directs another, and each is tied to the Owner directly.
 
