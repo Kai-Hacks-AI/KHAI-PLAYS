@@ -35,7 +35,7 @@
 
 ## What only the Owner can bring
 
-1. **A place for the conversation.** All front pages invite the visitor to write, and the link has to lead somewhere. GitHub Discussions are approved in principle and still switched off. *Settings, General, Features, Discussions* turns them on, and then one conversation is opened for each house and one for the root. **Without them** the houses can open all the same: their pages go out without the invitation and get it later.
+1. **The conversations.** All front pages invite the visitor to write. GitHub Discussions are [switched on](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167294889) now. What is left is to open one conversation for each house and one for the root, with [the words we propose](../front-page/README.md#where-the-invitations-lead). The one of a house is needed for step 3.
 2. **The yes for the readings** in steps 4 and 5. We bring the exact questions once the runner is decided.
 
 ## The Sourcebook of a house
