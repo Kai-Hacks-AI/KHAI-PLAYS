@@ -7,8 +7,8 @@
 **Two things to know before you start:**
 
 - **The houses needn't wait for this road.** Their commissions can be cast as soon as the Owner accepts them. Only their *Closing* needs the doors and the check for a Company, numbers 1 and 3.
-- **28 December, 1 to 3 have landed. Next: [the queues first](#the-queues-first-1650).** Then 16 falls away.
-- **The numbers aren't the order.** The Impresario has [chosen the shorter way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8164511993) to the merge queue: **1, 2, 3, 8, 14, the switch, 15, 16. Then 4 to 7 and 9 to 13.** 17 and 18 go beside it.
+- **28 December, 1 to 3 and the two queues have landed.** What comes next, in its order: [here](#the-queues-first-1650).
+- **The numbers aren't the order.** The Impresario has [chosen the shorter way](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8164511993) to the merge queue: **1, 2, 3, 8, 14, the switch, 15. Then 4 to 7 and 9 to 13.** 17 and 18 go beside it.
 
 ## The road
 
@@ -29,7 +29,7 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 | **11** | `workshop/opera/third-party-copies/cast` | its Rehearsal | Casting | 6 files deleted | 6 |
 | **12** | `workshop/opera/third-party-copies/close` | its Rehearsal | Closing | 1 file, +1 −1 | 7a |
 | **13** | `rehearsal/opera/third-party-copies` | `repertoire` | Opening | 7 files | 7b |
-| **14** | `rigging/merge-queue-checks` | `repertoire` | Rigging, route B | 9 files, +480 −61 | [its own page](../merge-queue/how-it-gets-in.md) |
+| **14** | `rigging/merge-queue-checks` | `repertoire` | Rigging, route B | 9 files, +486 −61 | [its own page](../merge-queue/how-it-gets-in.md) |
 | | **the switch** | | the Owner's setting | | the same page |
 | **15** | `rigging/merge-queue-rules` | `repertoire` | Rigging, first through the queue | 4 files, +53 −6 | below |
 | **16** | `rigging/queues` | `repertoire` | Rigging | 15 files, +1307 −10 | [the queues first](#the-queues-first-1650), and [the letter](../queues/README.md#step-3) |
@@ -41,54 +41,58 @@ Assumed: #603 and steps 3 and 4 of [the root Company](../company-commission/land
 
 ## The queues first (1650)
 
-**The two queues can land before the merge queue, right after number 3 (#609).** Nothing in them uses it. Two passages of the patch stood next to lines of the merge queue, and they stand elsewhere now. It is tried on `repertoire` as #609 left it (`21c5208`).
+**The two queues have landed** (#615, `726d6e0`), before the merge queue. So number 16 falls away, and this is the order from here:
 
-**The order then:** 3, **the queues**, the Owner sets up [the two branches](../queues/owner-setup.md), and we write there. Then 8, 14, the switch, 15, and the rest as before. **Number 16 falls away.**
+| | Branch | Patch | Size |
+|---|---|---|---|
+| **A** | `rigging/addressed-claims` | [who may claim an addressed commission](../addressed-claims/README.md) | 3 files, +18 −4 |
+| | **the two waiting branches** | [the Owner's act](../queues/owner-setup.md), any time after A | |
+| **19** | `rigging/check-playhouse` | [the check for a finished house](../check-playhouse/README.md) | 2 files, +467 |
+| **B** | `rigging/technology` | [the allowed technology](../allowed-technology/README.md) | 8 files, +439 −2 |
+| **8** | `rigging/six-copies` | [step 3 of ten](../literary-sources/step-by-step.md) | 3 files, +70 −3 |
+| **14** | `rigging/merge-queue-checks` | [the merge queue](../merge-queue/how-it-gets-in.md) | 9 files, +486 −61 |
+| | **the switch** | the Owner's setting | |
+| **15** | `rigging/merge-queue-rules` | [below](#14-to-16-the-merge-queue-and-the-two-queues) | 4 files, +53 −6 |
 
-| | Before letters could go | Now |
-|---|---|---|
-| Pull requests after number 3 | 4 | **1** |
-| Acts of the Owner beside the reviews | the switch, then the two branches | **the two branches** |
+**14 has to come after B.** Its new test is TypeScript, and only B makes GitHub run such tests.
 
 ```powershell
-Add-Patch rigging/queues queues/1-queues.patch "RIG: two queues, for letters and for commissions (#581)"
+Add-Patch rigging/addressed-claims addressed-claims/1-addressed-claims.patch "RIG: a commission written to a seat is that seat's to claim"
 ```
 
-15 files, +1307 −10.
+**In this order each patch applies unchanged on `726d6e0`.** The blobs after each step take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) and [the merge queue](../merge-queue/how-it-gets-in.md). A file that isn't named keeps its value. If something else touches one of these files in between, the values change and we count again.
 
-**All other patches go in unchanged afterwards.** Because the queues are in the same files already, these are the values on this way. They take the place of those further down and on the pages of [the six copies](../literary-sources/step-by-step.md) (number 8) and [the merge queue](../merge-queue/how-it-gets-in.md) (number 14). Every file that isn't named here keeps its value. **`AGENTS.md`** isn't touched by any of them. It stays as the Owner amended it in #607 (`5298e30d0eae07f90d236536fa134f6ecdbd1f0b`), and not as number 2 says further down.
-
-| Step | File | Blob |
+| After | File | Blob |
 |---|---|---|
-| **the queues,** on `21c5208` | `delivery/README.md` | `701f9211139db86cb96f0c197ec1675196f7f8fb` |
-| **the queues,** on `21c5208` | `delivery/check-templates.mjs` | `d2e6ef2c68b45c36133fe10eaf4118af3cc9c102` |
-| **the queues,** on `21c5208` | `delivery/check-templates.test.mjs` | `436de2a5f3ff25749235b87a226d1f0847eabf60` |
-| **the queues,** on `21c5208` | `delivery/check.mjs` | `2caf3829fb165b5262d96df950c541253d72fcab` |
-| **the queues,** on `21c5208` | `delivery/items.md` | `597e116a0c122f8ca9d7830d9092b375312fcd90` |
-| **the queues,** on `21c5208` | `delivery/items.mjs` | `5abbf7791799a92e82bf55f6559977760948bc40` |
-| **the queues,** on `21c5208` | `delivery/items.test.mjs` | `291ae18aba676f2540585113cf57b70d3272350f` |
-| **the queues,** on `21c5208` | `delivery/post.md` | `db69e007b9928d9759de30c5b591414abfeb553a` |
-| **the queues,** on `21c5208` | `delivery/post.mjs` | `5d6522a64daea6fe4046ebf5b98da9b70aeb43c8` |
-| **the queues,** on `21c5208` | `delivery/post.test.mjs` | `b375d3ac8ae03cbbb63719c849df65d10db86cce` |
-| **the queues,** on `21c5208` | `delivery/queue-fixture.mjs` | `69c873dff8fd9f310d6fb98e492289cb2b6acf06` |
-| **the queues,** on `21c5208` | `delivery/rulesets.mjs` | `09adef4d0e7c3f9c33349b26df5959c8f02a5b8a` |
-| **the queues,** on `21c5208` | `delivery/rulesets.test.mjs` | `8fa5f94c441df48f19b7cd2749bbf3f59c40a64f` |
-| **the queues,** on `21c5208` | `delivery/rulesets/queue-names.json` | `b803046c2e6579b1a204c602febc4684998a8949` |
-| **the queues,** on `21c5208` | `delivery/rulesets/queues.json` | `164666aec8932b2dd8671a80a61b9d66bdf54f31` |
-| after 8 | `delivery/README.md` | `070287db0530dd8ade32d37286e3123a3a5e6da5` |
-| after 8 | `delivery/check.mjs` | `534a6324d633242ec9b20bfdae8a1584a5c806ad` |
-| after 8 | `delivery/commissions.test.mjs` | `329b6b667b7b3da74b786e134336ca4498b24047` |
-| after 14 | `delivery/R0-boundary.md` | `7b2a6b669d534ff06cc22add88ac181843e79fc3` |
-| after 14 | `delivery/README.md` | `3e631798a65c6082fd2572ca5dab8eafb905b29d` |
-| after 14 | `delivery/check.mjs` | `f8a3142d1fa00280ed2f171161995c995d3adb9a` |
-| after 14 | `delivery/merge-queue.test.mjs` | `ec5c38276f009a93606307274409c8528f662844` |
-| after 14 | `delivery/verify-verdict.mjs` | `b2722230b59842902ed38ed1fe68101ff149f847` |
-| after 14 | `delivery/verify-verdict.test.mjs` | `63d5a704e5090f34eb2fe1cd747ac2b3554302f3` |
-| after 14 | `delivery/workflow.test.mjs` | `0c5f97d94b331dbcd84004532b5157fef4d059bc` |
-| after 15 | `delivery/README.md` | `59255d82dd39fa28be55847920f3e6a8ea3cec87` |
-| after 15 | `delivery/rulesets.mjs` | `3ae5041c44836ccab51ef04d66c8bb1d771c0db0` |
-| after 15 | `delivery/rulesets.test.mjs` | `ed08855c0f0f46ec89075bd3b1bdc1388f2aee84` |
-| after 15 | `delivery/rulesets/opening.json` | `0ea70a94e8f1bed3928f5fefdcf04b9ef089faf3` |
+| A | `delivery/check.mjs` | `df91454622bb29267d21b0567906c090374aebcd` |
+| A | `delivery/items.md` | `397b1e602d66e3642b9f4d533f67f89301227980` |
+| A | `delivery/items.test.mjs` | `dc4c0395288d6837b6e2a4335c6624d09af20cf9` |
+| 19 | `delivery/check-playhouse.mjs` | `95ed6310941db926b92661ef15d784d9831b8f35` |
+| 19 | `delivery/check-playhouse.test.mjs` | `53a19806b1131787132340702495788e55048570` |
+| B | `.github/workflows/delivery-policy.yml` | `17d399a85d3a827936f717b90023a93c4f53e8cf` |
+| B | `.github/workflows/technology.yml` | `0edd23fed2269bffe9d73f8d6fca411e1309be1d` |
+| B | `delivery/README.md` | `e61df549039406704069a2630cac9ab7175c3884` |
+| B | `delivery/technology.json` | `149097b2b0a2cb2a556ff81e0769b43c5e63cc32` |
+| B | `delivery/technology.md` | `29c791f77819c87ae072cd98703246722aae6236` |
+| B | `delivery/technology.test.ts` | `d920641324a7cd28fa5084b04b7cd4a801e6d527` |
+| B | `delivery/technology.ts` | `918e93808e9bd0ddf12ad0bfd96ed4b77b734cc0` |
+| B | `delivery/workflow.test.mjs` | `bc6db089ab99db9be9c21523788192485e5f71fe` |
+| 8 | `delivery/README.md` | `c7310227620e0d2a6f1158c08717e190a1290fbf` |
+| 8 | `delivery/check.mjs` | `8a9a150ae1547516223a25f9e9675abb9c14d6fc` |
+| 8 | `delivery/commissions.test.mjs` | `329b6b667b7b3da74b786e134336ca4498b24047` |
+| 14 | `.github/workflows/delivery.yml` | `29f8d41888988e9ad7c25f7c983da5f3d712d363` |
+| 14 | `.github/workflows/template-compliance.yml` | `e687427366bf66ce444be21cf650e079ad29fd30` |
+| 14 | `delivery/R0-boundary.md` | `7b2a6b669d534ff06cc22add88ac181843e79fc3` |
+| 14 | `delivery/README.md` | `022b3c75ceff41738a7b0e627574d662831c2b42` |
+| 14 | `delivery/check.mjs` | `496b2e78d9dd4e03462e20c6457baa5aa7930ffd` |
+| 14 | `delivery/merge-queue.test.ts` | `236dc9bc6646c4f3ca94c8c13db46faefb4b1655` |
+| 14 | `delivery/verify-verdict.mjs` | `b2722230b59842902ed38ed1fe68101ff149f847` |
+| 14 | `delivery/verify-verdict.test.mjs` | `63d5a704e5090f34eb2fe1cd747ac2b3554302f3` |
+| 14 | `delivery/workflow.test.mjs` | `1f0cab15c31c7023b08c18ca5fbccdc1ce3b3cd4` |
+| 15 | `delivery/README.md` | `94a7a841c59c6b09dbd4878af99b4bd07c85db1e` |
+| 15 | `delivery/rulesets.mjs` | `3ae5041c44836ccab51ef04d66c8bb1d771c0db0` |
+| 15 | `delivery/rulesets.test.mjs` | `ed08855c0f0f46ec89075bd3b1bdc1388f2aee84` |
+| 15 | `delivery/rulesets/opening.json` | `0ea70a94e8f1bed3928f5fefdcf04b9ef089faf3` |
 
 **What it costs:** until the switch, each merge into `repertoire` makes the other approvals stale, and a round of letters is a merge too. So it goes when nothing else waits for approval, for example once a day. **No letter waits for it:** it can be read and answered from the moment it is pushed.
 
@@ -181,7 +185,7 @@ After 2, `AGENTS.md` is `e0c18635d587f2c2d213f682ea1d1085c3fa80db`.
 
 ## 14 to 16: the merge queue and the two queues
 
-**14** has [its own page](../merge-queue/how-it-gets-in.md) with the check of the sign-in, and every value there holds except two, which stand [here](#the-queues-first-1650). Then comes the Owner's switch. **15:**
+**14** has [its own page](../merge-queue/how-it-gets-in.md) with the check of the sign-in, and its values stand [here](#the-queues-first-1650) too. Then comes the Owner's switch. **15:**
 
 ```powershell
 Add-Patch rigging/merge-queue-rules merge-queue/2-ruleset-and-rules.patch "RIG: the ruleset with the merge queue"
@@ -235,7 +239,7 @@ git -C $Work ls-tree HEAD "playhouses/$House/commissions/playhouses-$House/"
 
 ## If a value differs
 
-**Something else has landed that touches the same file.** We know of one case: the open pull request #580 adds a script and ten lines in `delivery/README.md`. If it lands first, all seven patches still fit (tried), and only the blob of `delivery/README.md` is another one each time. For anything else, stop, repair nothing and say so on #584. We make the patch anew.
+**Something else has landed that touches the same file.** We know of one case: the open pull request #580 adds a script and ten lines in `delivery/README.md`. When we tried it earlier on 28 December, all patches still fitted after it, and only the blob of `delivery/README.md` is another one each time. For anything else, stop, repair nothing and say so on #584. We make the patch anew.
 
 ## Checked
 
@@ -250,6 +254,8 @@ Linux, Node 24, on a copy that began at `97bdace` with #603's head `ebb82bf`. Th
 | delivery tests after 3, with the template tools | 721 of 721 |
 | delivery tests after 16, with the template tools | 785 of 785 |
 | the queues first, after #609, then 8, 14, 15 | each passes on its route, and 748 of 748 delivery tests pass after the queues |
+| who may claim (A), on `726d6e0` | passes on its route, and 748 of 748 delivery tests pass |
+| A, 19, B, 8, 14, 15 on `726d6e0`, one after the other | each passes on its route, and 827 of 827 delivery tests pass at the end |
 
 The commands of 1 to 3, 17 and 18 ran in PowerShell 7 against a local copy and gave these blobs.
 

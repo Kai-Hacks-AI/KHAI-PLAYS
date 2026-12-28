@@ -66,7 +66,7 @@
 
 **`delivery/check.mjs` goes last.** Every pull request depends on it, and the workflow takes this one file out of `repertoire` and runs it alone. So it can't simply load a second file. When its turn comes, the workflow changes with it, in a pull request of its own.
 
-**One patch that is ready would be refused by the new check:** the merge queue brings a new test, `delivery/merge-queue.test.mjs` (step 14). We write it again in TypeScript before that step is raised. The packing-list script of #580 is JavaScript as well and needs the same, or a named decision.
+**The merge queue is ready for it.** Its new test is written in TypeScript now (`delivery/merge-queue.test.ts`, step 14), and the new check passes that patch. The packing-list script of #580 is JavaScript and needs the same, or a named decision.
 
 ## What it can't do
 

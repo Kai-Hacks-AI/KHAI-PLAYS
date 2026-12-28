@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/delivery.yml b/.github/workflows/delivery.yml
-index c07350d..29f8d41 100644
+index c07350d1ed60e90c2e51f0edfc2f16f1d9826fd7..29f8d41888988e9ad7c25f7c983da5f3d712d363 100644
 --- a/.github/workflows/delivery.yml
 +++ b/.github/workflows/delivery.yml
 @@ -2,6 +2,8 @@ name: Delivery
@@ -75,7 +75,7 @@ index c07350d..29f8d41 100644
            git cat-file blob "$registry_blob" > "$checker_dir/units.json"
            node "$checker_dir/check.mjs"
 diff --git a/.github/workflows/template-compliance.yml b/.github/workflows/template-compliance.yml
-index 9502c33..e687427 100644
+index 9502c337756277f89ac72522510841ee15186a55..e687427366bf66ce444be21cf650e079ad29fd30 100644
 --- a/.github/workflows/template-compliance.yml
 +++ b/.github/workflows/template-compliance.yml
 @@ -1,11 +1,14 @@
@@ -141,7 +141,7 @@ index 9502c33..e687427 100644
              playmaking/opera/skills/khai-dramaturg \
              playmaking/opera/shared/lang-check \
 diff --git a/delivery/R0-boundary.md b/delivery/R0-boundary.md
-index f1ec8bd..7b2a6b6 100644
+index f1ec8bdf4cb88c3e04fdad99ef8c75288247847e..7b2a6b669d534ff06cc22add88ac181843e79fc3 100644
 --- a/delivery/R0-boundary.md
 +++ b/delivery/R0-boundary.md
 @@ -10,6 +10,8 @@ The workflow assumes a public repository for its credential-free Git fetch. It l
@@ -154,10 +154,10 @@ index f1ec8bd..7b2a6b6 100644
  
  1. Open a PR adding a workflow that reports a passing `Delivery route`. Verify that it cannot merge without independent `@kaihacksai` approval.
 diff --git a/delivery/README.md b/delivery/README.md
-index 523dc82..ea13393 100644
+index e61df549039406704069a2630cac9ab7175c3884..2dc327fa98189a023b4d33f590fad3bbb5998529 100644
 --- a/delivery/README.md
 +++ b/delivery/README.md
-@@ -36,6 +36,10 @@ A publishable unit keeps its `package.json` and `package-lock.json` inside its f
+@@ -46,6 +46,10 @@ A `README.md` or `AGENTS.md` at the root of a collection or of one of its units
  
  **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
  
@@ -169,10 +169,10 @@ index 523dc82..ea13393 100644
  
  1. Land a Rigging PR that updates `check.mjs` to accept the current and proposed registry structures.
 diff --git a/delivery/check.mjs b/delivery/check.mjs
-index 2d65368..683d6cb 100644
+index df91454622bb29267d21b0567906c090374aebcd..ed0daf3114de43ab9de8f55d1ebac6a161f7facd 100644
 --- a/delivery/check.mjs
 +++ b/delivery/check.mjs
-@@ -703,7 +703,9 @@ function trackingCommit(ref) {
+@@ -999,7 +999,9 @@ function trackingCommit(ref) {
    }
  }
  
@@ -183,7 +183,7 @@ index 2d65368..683d6cb 100644
    const tip = trackingCommit(`refs/remotes/${remote}/${defaultBranch}`);
    if (!tip) reject('The default branch tip is unavailable.', 'Rerun the check with the current default branch.');
    return tip;
-@@ -1356,9 +1358,15 @@ function checkNewRoute(route, paths) {
+@@ -1664,9 +1666,15 @@ function checkNewRoute(route, paths) {
    return hotfix ? 'Hotfix Casting' : 'Casting';
  }
  
@@ -201,7 +201,7 @@ index 2d65368..683d6cb 100644
      reject('The PR or test merge commit could not be identified.', 'Rerun the pull request check.');
    }
  
-@@ -1366,16 +1374,54 @@ function check(event, merge) {
+@@ -1674,16 +1682,54 @@ function check(event, merge) {
    if (parents !== `${base.sha} ${head.sha}`) {
      reject('The test merge commit does not match the PR base and head.', 'Update the branch or rerun CI on the current PR.');
    }
@@ -263,12 +263,12 @@ index 2d65368..683d6cb 100644
      paths.some(path => path === sharedCopiesPath || path.startsWith(`${sharedCopiesPath}/`));
    const retirementPaths = updateList ? checkSharedCopies(route, true) : undefined;
    const name = judgeRoute(route, paths, retirementPaths);
-diff --git a/delivery/merge-queue.test.mjs b/delivery/merge-queue.test.mjs
+diff --git a/delivery/merge-queue.test.ts b/delivery/merge-queue.test.ts
 new file mode 100644
-index 0000000..ec5c382
+index 0000000000000000000000000000000000000000..236dc9bc6646c4f3ca94c8c13db46faefb4b1655
 --- /dev/null
-+++ b/delivery/merge-queue.test.mjs
-@@ -0,0 +1,226 @@
++++ b/delivery/merge-queue.test.ts
+@@ -0,0 +1,232 @@
 +// The merge queue: the delivery workflow and the checker on `merge_group` events. Every case runs the workflow's own
 +// shell steps in a fresh clone of a small repository, with the event fields GitHub documents for `checks_requested`.
 +import assert from 'node:assert/strict';
@@ -276,9 +276,14 @@ index 0000000..ec5c382
 +import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 +import { tmpdir } from 'node:os';
 +import { join, resolve } from 'node:path';
-+import { test } from 'node:test';
++import { test, type TestContext } from 'node:test';
 +
-+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
++type Files = Record<string, string | null>;
++type QueueEvent = { action: string; merge_group: { base_ref: string; base_sha: string; head_ref: string; head_sha: string } } & Record<string, unknown>;
++type Run = { event: object; eventName: string; sha: string; gitRef: string; base: string; head: string; headRef?: string; baseRef?: string };
++type Result = { passed: boolean; output: string };
++
++const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 +const steps = [...read('../.github/workflows/delivery.yml').matchAll(/^ {8}run: \|\n((?: {10}.*\n|\n)+)/gm)]
 +  .map(([, script]) => script.replace(/^ {10}/gm, ''));
 +const checker = read('./check.mjs');
@@ -286,31 +291,31 @@ index 0000000..ec5c382
 +const bash = process.platform === 'win32'
 +  ? resolve(execFileSync('git', ['--exec-path'], { encoding: 'utf8' }).trim(), '../../../bin/bash.exe') : 'bash';
 +
-+const json = value => JSON.stringify(value);
++const json = (value: unknown) => JSON.stringify(value);
 +const one = { rehearsal: 'rehearsal/x/one', unit: 'plays/a', issue: 1 };
 +const two = { rehearsal: 'rehearsal/y/two', unit: 'plays/b', issue: 2 };
 +const c1 = 'delivery/commissions/c1.json';
 +const c2 = 'delivery/commissions/c2.json';
 +const c3 = 'delivery/commissions/c3.json';
-+const original = { 'delivery/check.mjs': checker, 'delivery/units.json': registry,
++const original: Files = { 'delivery/check.mjs': checker, 'delivery/units.json': registry,
 +  'plays/a/work.md': 'original', 'plays/b/work.md': 'original', [c1]: json(one), [c2]: json(two) };
-+const openOne = { 'plays/a/work.md': 'approved', [c1]: json({ ...one, spent: true }) };
-+const openTwo = { 'plays/b/work.md': 'approved', [c2]: json({ ...two, spent: true }) };
++const openOne: Files = { 'plays/a/work.md': 'approved', [c1]: json({ ...one, spent: true }) };
++const openTwo: Files = { 'plays/b/work.md': 'approved', [c2]: json({ ...two, spent: true }) };
 +
-+function repository(t) {
++function repository(t: TestContext) {
 +  const folder = mkdtempSync(join(tmpdir(), 'delivery-queue-'));
 +  t.after(() => rmSync(folder, { force: true, recursive: true, maxRetries: 5 }));
 +  const origin = join(folder, 'origin.git');
 +  const env = { ...process.env, GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'test@example.invalid',
 +    GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'test@example.invalid', GIT_INDEX_FILE: join(folder, 'index'),
 +    GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'core.autocrlf', GIT_CONFIG_VALUE_0: 'false' };
-+  const git = (args, input) => execFileSync('git', args, { cwd: origin, env, input, encoding: 'utf8' }).trim();
++  const git = (args: string[], input?: string) => execFileSync('git', args, { cwd: origin, env, input, encoding: 'utf8' }).trim();
 +  execFileSync('git', ['init', '-q', '--bare', origin], { env });
 +  git(['config', 'uploadpack.allowAnySHA1InWant', 'true']);
 +
-+  const commit = (tree, parents) => git(['commit-tree', tree, ...parents.flatMap(parent => ['-p', parent]), '-m', 'fixture']);
++  const commit = (tree: string, parents: string[]) => git(['commit-tree', tree, ...parents.flatMap(parent => ['-p', parent]), '-m', 'fixture']);
 +  // A commit on top of `parent` (or a first one) with the given files added, changed or, for null, removed.
-+  function change(files, parent) {
++  function change(files: Files, parent?: string) {
 +    git(['read-tree', ...(parent ? [parent] : ['--empty'])]);
 +    git(['update-index', '-z', '--index-info'], Object.entries(files).map(([path, text]) => text === null
 +      ? `0 ${'0'.repeat(40)}\t${path}\0`
@@ -318,13 +323,13 @@ index 0000000..ec5c382
 +    return commit(git(['write-tree']), parent ? [parent] : []);
 +  }
 +  // What GitHub builds for a queue entry with the merge method MERGE: the parent first, the PR head second.
-+  const entry = (parent, head) => commit(git(['merge-tree', '--write-tree', parent, head]).split('\n')[0], [parent, head]);
-+  const ref = (branch, sha) => git(['update-ref', ...(sha ? [`refs/heads/${branch}`, sha] : ['-d', `refs/heads/${branch}`])]);
-+  const tree = sha => git(['rev-parse', `${sha}^{tree}`]);
-+  const blob = (sha, path) => git(['rev-parse', `${sha}:${path}`]);
++  const entry = (parent: string, head: string) => commit(git(['merge-tree', '--write-tree', parent, head]).split('\n')[0], [parent, head]);
++  const ref = (branch: string, sha?: string) => git(['update-ref', ...(sha ? [`refs/heads/${branch}`, sha] : ['-d', `refs/heads/${branch}`])]);
++  const tree = (sha: string) => git(['rev-parse', `${sha}^{tree}`]);
++  const blob = (sha: string, path: string) => git(['rev-parse', `${sha}:${path}`]);
 +
 +  let runs = 0;
-+  function workflow({ event, eventName, sha, gitRef, base, head, headRef = '', baseRef = '' }) {
++  function workflow({ event, eventName, sha, gitRef, base, head, headRef = '', baseRef = '' }: Run): Result {
 +    const work = join(folder, `run-${runs += 1}`);
 +    execFileSync('git', ['clone', '-q', '--no-checkout', origin, work], { env });
 +    const eventPath = join(folder, `event-${runs}.json`);
@@ -342,7 +347,7 @@ index 0000000..ec5c382
 +    return { passed: true, output };
 +  }
 +
-+  function queued(sha, { number = 7, parent = git(['rev-parse', `${sha}^1`]), groupBase = parent, edit = () => {} } = {}) {
++  function queued(sha: string, { number = 7, parent = git(['rev-parse', `${sha}^1`]), groupBase = parent, edit = () => {} }: { number?: number; parent?: string; groupBase?: string; edit?: (event: QueueEvent) => void } = {}) {
 +    const gitRef = `refs/heads/gh-readonly-queue/main/pr-${number}-${parent}`;
 +    const event = { action: 'checks_requested', repository: { default_branch: 'main' }, merge_group: {
 +      head_sha: sha, head_ref: gitRef, base_sha: groupBase, base_ref: 'refs/heads/main', head_commit: { id: sha } } };
@@ -354,7 +359,7 @@ index 0000000..ec5c382
 +    ref(gitRef.slice('refs/heads/'.length));
 +    return result;
 +  }
-+  function pullRequest(from, head, base) {
++  function pullRequest(from: string, head: string, base: string) {
 +    const sha = entry(base, head);
 +    const event = { number: 7, repository: { default_branch: 'main' }, pull_request: {
 +      base: { ref: 'main', sha: base, repo: { id: 1 } }, head: { ref: from, sha: head, repo: { id: 1 } } } };
@@ -363,18 +368,18 @@ index 0000000..ec5c382
 +  return { git, change, entry, commit, ref, tree, blob, queued, pullRequest };
 +}
 +
-+function passes(result, route) {
++function passes(result: Result, route: string) {
 +  assert.ok(result.passed, result.output);
 +  assert.match(result.output, new RegExp(`^Delivery route passed: ${route}\\.$`, 'm'));
 +}
-+function refuses(result, reason) {
++function refuses(result: Result, reason: RegExp) {
 +  assert.ok(!result.passed, result.output);
 +  assert.match(result.output, /^Delivery route refused: /m);
 +  assert.match(result.output, reason);
 +}
 +
 +// The default branch, two closed Rehearsals, and an unrelated landing after both were closed.
-+function twoOpenings(t) {
++function twoOpenings(t: TestContext) {
 +  const f = repository(t);
 +  const start = f.change(original);
 +  const first = f.change(openOne, start);
@@ -480,13 +485,14 @@ index 0000000..ec5c382
 +test('refuses an event that does not name this queue entry', t => {
 +  const f = twoOpenings(t);
 +  const q1 = f.entry(f.tip, f.first);
-+  for (const edit of [
++  const edits: ((event: QueueEvent) => void)[] = [
 +    event => { event.action = 'destroyed'; },
 +    event => { event.merge_group.base_ref = 'refs/heads/other'; },
 +    event => { event.merge_group.head_ref = 'refs/heads/main'; },
 +    event => { event.merge_group.head_ref = event.merge_group.head_ref.replace('/main/', '/other/'); },
 +    event => { event.merge_group.head_ref = event.merge_group.head_ref.replace('pr-7', 'pr-x'); },
-+  ]) refuses(f.queued(q1, { edit }), /merge queue entry could not be identified/);
++  ];
++  for (const edit of edits) refuses(f.queued(q1, { edit }), /merge queue entry could not be identified/);
 +  refuses(f.queued(q1, { edit: event => { event.merge_group.head_sha = f.first; } }), /does not follow/);
 +});
 +
@@ -496,7 +502,7 @@ index 0000000..ec5c382
 +  refuses(f.pullRequest(one.rehearsal, f.first, f.start), /The default branch advanced/);
 +});
 diff --git a/delivery/verify-verdict.mjs b/delivery/verify-verdict.mjs
-index a3868c0..b272223 100644
+index a3868c0dc154a04e0557378a9f841bf12a616212..b2722230b59842902ed38ed1fe68101ff149f847 100644
 --- a/delivery/verify-verdict.mjs
 +++ b/delivery/verify-verdict.mjs
 @@ -28,39 +28,55 @@ function ghApi(endpoint, format = 'json') {
@@ -665,7 +671,7 @@ index a3868c0..b272223 100644
      console.error(`Delivery verdict not verified: ${error.message}`);
      process.exitCode = 1;
 diff --git a/delivery/verify-verdict.test.mjs b/delivery/verify-verdict.test.mjs
-index 76625d8..63d5a70 100644
+index 76625d84e624e2dc1d9e5ba970a11ceb8f7cf36e..63d5a704e5090f34eb2fe1cd747ac2b3554302f3 100644
 --- a/delivery/verify-verdict.test.mjs
 +++ b/delivery/verify-verdict.test.mjs
 @@ -111,3 +111,73 @@ test('job logs are fetched with escape sequences allowed; JSON calls are not', (
@@ -743,7 +749,7 @@ index 76625d8..63d5a70 100644
 +  });
 +}
 diff --git a/delivery/workflow.test.mjs b/delivery/workflow.test.mjs
-index 9f9b8e3..0c5f97d 100644
+index bc6db089ab99db9be9c21523788192485e5f71fe..1f0cab15c31c7023b08c18ca5fbccdc1ce3b3cd4 100644
 --- a/delivery/workflow.test.mjs
 +++ b/delivery/workflow.test.mjs
 @@ -9,11 +9,14 @@ function workflow(name) {

@@ -71,7 +71,7 @@ ChBrain, with the Git sign-in that the Owner allowed for this one patch (route B
 
 Linux, Node 24.24.0, Git 2.43. No model was called, and nothing was tried on GitHub.
 
-- `delivery/merge-queue.test.mjs` runs the workflow's own shell steps in fresh clones: two Openings at once, a Rigging PR ahead, a landing during the check, a removal with rebuild, two competing registrations, and the refusals.
+- `delivery/merge-queue.test.ts` runs the workflow's own shell steps in fresh clones: two Openings at once, a Rigging PR ahead, a landing during the check, a removal with rebuild, two competing registrations, and the refusals.
 - Each default-branch case of the existing commission suite was judged a second time as a queue entry: 194 verdicts, no difference.
 - The package Rehearsal as it stands (`f8bfee6`, closed and behind) was queued in a local copy on `f068512` plus patch 1. It passes as an Opening **without a Sync**, and the template check passes too.
 - All delivery tests: 745 of 746. The one that fails, number 8 of the template tests, fails in our copy without these changes too.

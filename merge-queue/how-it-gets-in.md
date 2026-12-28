@@ -14,6 +14,7 @@
 | 2 | the doors, [`1-checks-know-doors.patch`](../entrances/patches/1-checks-know-doors.patch) | one Rigging pull request |
 | 3 | the check for a Company, [`playhouse-company.patch`](../company-commission/playhouse-company.patch) | one Rigging pull request |
 | 4 | the six copies, [step 3 of ten](../literary-sources/step-by-step.md) | one Rigging pull request |
+| | the two queues (landed) and [the allowed technology](../allowed-technology/README.md). The new test here is TypeScript, and GitHub runs such tests only after that | Rigging |
 | **5** | **the queue, `1-checks-learn-the-queue.patch`** | **this page** |
 | 6 | the switch | the Owner |
 | 7 | `2-ruleset-and-rules.patch` | the first pull request in the queue |
@@ -75,14 +76,14 @@ git -C $Work diff --name-only $Tip HEAD
 git -C $Work ls-tree HEAD .github/workflows/ delivery/check.mjs delivery/README.md
 ```
 
-**Nine files, 480 lines added and 61 removed,** and these four blobs. **If the two queues have landed before,** `check.mjs` and `README.md` are the ones [on the road](../road-after-company/README.md#the-queues-first-1650), after 14. Anything else: **STOP.**
+**Nine files, 486 lines added and 61 removed,** and these four blobs, if the steps came [in the order of the road](../road-after-company/README.md#the-queues-first-1650). Anything else: **STOP.**
 
 | File | Blob |
 |---|---|
 | `.github/workflows/delivery.yml` | `29f8d41888988e9ad7c25f7c983da5f3d712d363` |
 | `.github/workflows/template-compliance.yml` | `e687427366bf66ce444be21cf650e079ad29fd30` |
-| `delivery/check.mjs` | `046a872734fb6b84283f5ff0c6bdc0e7eeadbbe5` |
-| `delivery/README.md` | `e9ec4ef282334064b524c5d9e4aadf6bc0ce0f84` |
+| `delivery/check.mjs` | `496b2e78d9dd4e03462e20c6457baa5aa7930ffd` |
+| `delivery/README.md` | `022b3c75ceff41738a7b0e627574d662831c2b42` |
 
 ### 4. Push it, once
 
@@ -150,5 +151,7 @@ Patch 2 brings the approved ruleset into the repository, and it is the first to 
 ## Checked for this page
 
 Linux, Node 24, on a copy. On `repertoire` at `9c44c4c`, the doors, the check for a Company, the six copies and then this patch apply without a change by hand, and patch 2 fits after it. All 754 delivery tests at that state: 729 passed, 25 skipped, because they need the template tools, and none failed. GitHub's activity list answers for ChBrain's token and names ChBrain for the pushes to `rigging/template-compliance`. The commands of steps 2 to 4 ran in PowerShell 7 against a local copy of the repository, with `gh` left out, and gave the nine files and the four blobs.
+
+**On 29 December the patch was made anew,** because its test is TypeScript now. The ten tests are the same and pass, the types are checked, and [the whole road](../road-after-company/README.md#the-queues-first-1650) up to patch 2 passes 827 of 827 delivery tests on `726d6e0`.
 
 **Not checked:** the sign-in on the Impresario's machine, which only its owner can see, and whether ChBrain may merge a pull request with workflow files.
