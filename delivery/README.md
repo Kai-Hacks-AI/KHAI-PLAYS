@@ -14,7 +14,9 @@ The [units registry](units.json) defines the Solution collections and the depth 
 | Sync | `workshop/<area>/<scope>/sync-<sha7>` → registered Rehearsal | Takes only the current default tip. The rules below govern the merge. |
 | Closing Casting | `workshop/<area>/<scope>/close` → registered Rehearsal | Adds only the commission's spent mark |
 | Opening | This repository's `rehearsal/<area>/<scope>` → default branch | The registered scope and its own spent mark |
-| Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` |
+| Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` and `delivery/items/**` |
+| Post | This repository's `box/communication` → default branch | New letters under `company/post/<seat>/`, as they wait on `queue/communication` |
+| Items | This repository's `box/commission` → default branch | New records of commissions under `delivery/items/<house>/<number>/`, as they wait on `queue/commission` |
 | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
 | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
 
@@ -37,6 +39,8 @@ Every Playhouse has a Company of its own at `playhouses/<playhouse>/company/`, i
 A publishable unit keeps its `package.json` and `package-lock.json` inside its folder. A change to a second unit moves through a separate PR in dependency order. Rigging owns `.github/`, `delivery/`, `.kaal/` for the KAAL consumer, the root `AGENTS.md`, `README.md` and `LICENSE.md`, and the [KAAL observation records](../kaal/README.md). Submit Rigging and Solution changes in separate PRs.
 
 A `README.md` or `AGENTS.md` at the root of a collection or of one of its units is a door: the first for people, the second for agents. It carries a heading and no front matter, and it is no authored text. A unit may bring its doors through its own route. Rigging may add or change doors alone, once something stands behind them, and never together with a unit's texts. `company/README.md` is the Company's overview and moves with `company/`.
+
+**Two queues bring in small records that are only ever added to:** the [letters of the Company](post.md) under `company/post/`, which is no part of the unit `company/`, and the [commissions](items.md) under `delivery/items/`. A seat pushes a letter to the branch `queue/communication`, and a record of a commission to `queue/commission`. Everybody can read it there at once. A box, `box/communication` or `box/commission`, takes what waits to the default branch, by pull request and with an approval. The checker compares each file in a box with its queue, word for word. What has arrived can't be changed, moved or removed on any route. It refuses a letter that names a PR, an issue, a branch, a commit or a file of this repository, and a record that names a PR or doesn't follow from the one before it. A record may name a commit. A PR may name a letter or an item, and neither names a PR. As long as each merge into the default branch makes the others stale, a box waits while a Sync or an Opening is under way. `post.mjs` and `items.mjs` show a seat what waits for it and write nothing. The seats stand in `check.mjs`. These four names are the whole list. Every other name under `queue/` or `box/` is refused by the checker, and cannot be created: the ruleset `queue-names` refuses it. The ruleset `queues` keeps the two queues from force pushes and from deletion.
 
 **Trusted revision.** The Delivery workflow fetches the default branch and runs its checker with its registry. The checker reads registrations from the same tip. Verdict verification requires the PR base, head and test merge to carry the default tip's `delivery.yml` blob. The current checker validates proposed registries and requires every existing evidence pattern to remain.
 

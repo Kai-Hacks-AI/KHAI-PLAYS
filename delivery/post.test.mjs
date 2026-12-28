@@ -1,0 +1,217 @@
+// The letters of the Company: the box box/communication in check.mjs, and post.mjs, which reads them.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { letterProblem, readLetter } from './check.mjs';
+import { here, repository } from './queue-fixture.mjs';
+
+const at = name => `company/post/${name}.md`;
+const wish = 'tech-table/2026-12/28-impresario-1';
+const answer = 'impresario/2026-12/28-tech-table-1';
+const letter = (from, end, body = 'Some words.\n', more = '') => `Position: ${from}, wish | the songs of the cook | ${end}\n${more}\n${body}`;
+const asked = letter('Impresario', 'for Tech Table: tell us who could judge them');
+const answered = letter('Tech Table', 'for the record', undefined, `Answers: ${wish}\n`);
+const box = 'box/communication';
+const queue = 'queue/communication';
+const passed = 'Delivery route passed: Post.';
+
+test('letters and their answers pass through a box', t => {
+  const { commit, base, judge } = repository(t, box, queue);
+  assert.equal(judge(commit({ [at(answer)]: answered }, commit({ [at(wish)]: asked }, base))), 'Delivery route passed: Post.');
+});
+
+test('references point backwards only', t => {
+  const { commit, base, judge } = repository(t, box, queue);
+  const third = 'tech-table/2026-12/28-impresario-2';
+  const chain = { [at(wish)]: asked, [at(answer)]: answered, [at(third)]: letter('Impresario', 'for the record', undefined, `Answers: ${answer}\n`) };
+  assert.equal(judge(commit(chain, base)), 'Delivery route passed: Post.');
+  assert.match(judge(commit({ ...chain, [at(wish)]: letter('Impresario', 'for Tech Table: tell us', undefined, `Answers: ${answer}\n`) }, base)), /refer to each other in a circle/);
+});
+
+test('a box holds letters only, and letters travel in no other way', t => {
+  const { commit, base, ref, judge } = repository(t, box, queue);
+  const one = commit({ [at(wish)]: asked }, base);
+  for (const path of ['README.md', 'company/critic.md', 'plays/a/play.md', 'company/post/README.md', 'company/post/list.json', 'company/post/tech-table/notes.md', 'Company/Post/tech-table/2026-12/28-impresario-2.md']) {
+    const both = commit({ [path]: 'Something else.\n' }, one);
+    assert.match(judge(both, { waiting: both }), /refused/, path);
+  }
+  for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'box', 'queue', 'box/other', 'box/commission', 'box/communication/more', 'Box/communication', 'queue/other', 'queue/commission', 'queue/communication-2', 'post/queue', 'post/2026-12-28-1', queue]) {
+    assert.match(judge(one, { from, waiting: one }), /refused/, from);
+  }
+  // Exactly two queues, each with one box. Whatever such a branch holds, no other name gets anywhere.
+  for (const content of [one, commit({ 'README.md': 'New.\n' }, base), commit({}, base)]) {
+    for (const from of ['queue/other', 'box/other', queue]) {
+      for (const to of ['repertoire', 'rehearsal/company/standing']) assert.match(judge(content, { from, to, waiting: one }), /takes part in no pull request[\s\S]*no other queues/, `${from} into ${to}`);
+    }
+  }
+  assert.match(judge(one, { fork: true, waiting: one }), /same-repository/);
+  for (const to of [queue, 'queue/other', 'rehearsal/company/standing']) assert.match(judge(one, { to, waiting: one }), /Target repertoire/);
+  assert.match(judge(one, { from: 'rigging/post', waiting: one }), /is a letter/);
+  assert.match(judge(commit({ 'README.md': 'New.\n' }, base), { from: 'rigging/post', to: queue }), /refused/, 'nothing goes into the queue by pull request');
+  assert.match(judge(commit({}, base)), /no new letter/);
+  ref('repertoire', commit({ 'README.md': 'Newer.\n' }, base));
+  assert.match(judge(one), /current default tip/);
+});
+
+test('a box brings letters word for word from the queue, and may leave some there', t => {
+  const { commit, base, judge } = repository(t, box, queue);
+  const second = at('critic/2026-12/28-impresario-1');
+  const waiting = commit({ [at(wish)]: asked, [second]: 'Dear all,\n', 'notes.txt': 'The queue may hold anything. Only letters leave it.\n' }, base);
+  const one = commit({ [at(wish)]: asked }, base);
+  assert.equal(judge(one, { waiting }), passed);
+  assert.match(judge(commit({ [second]: 'Dear all,\n' }, one), { waiting }), /can't be delivered[\s\S]*first line[\s\S]*Leave it out/);
+  assert.match(judge(commit({ [at(wish)]: `${asked}More.\n` }, base), { waiting }), /doesn't wait like this/);
+  assert.match(judge(commit({ [at(answer)]: answered }, one), { waiting }), /doesn't wait like this/);
+  assert.match(judge(commit({ [at(answer)]: answered }, base), { waiting: commit({ [at(answer)]: answered }, waiting) }), /there is no letter/, 'an answer never arrives before its question');
+  assert.match(judge(one, { waiting: null }), /unavailable/);
+});
+
+test('a letter that has arrived stays as it is, on every route', t => {
+  const { commit, base, ref, judge } = repository(t, box, queue);
+  const sent = commit({ [at(wish)]: asked }, base);
+  ref('repertoire', sent);
+  for (const text of [`${asked}More.\n`, null]) {
+    const head = commit({ [at(wish)]: text, [at(answer)]: answered }, sent);
+    assert.match(judge(head, { tip: sent, waiting: head }), /was changed, moved or removed/);
+    for (const [from, to] of [['rigging/x', 'repertoire'], ['rehearsal/company/standing', 'repertoire'], ['workshop/company/standing/x', 'rehearsal/company/standing']]) {
+      assert.match(judge(commit({ [at(wish)]: text }, sent), { from, to, tip: sent }), /is a letter/, `${from} into ${to}`);
+    }
+  }
+  // A Sync that brings what has arrived is not stopped for its letters.
+  assert.doesNotMatch(judge(sent, { from: 'workshop/company/standing/sync', to: 'rehearsal/company/standing' }), /is a letter/);
+  assert.equal(judge(commit({ [at(answer)]: answered }, sent), { tip: sent, waiting: commit({ [at(answer)]: answered }, sent) }), passed);
+});
+
+test('a letter is a plain file with one matter in the agreed form', () => {
+  const known = path => path === at(wish);
+  const problem = (name, text) => letterProblem(at(name), Buffer.from(text), known);
+  assert.equal(problem(wish, asked), undefined);
+  assert.equal(problem(wish, asked.replace('for Tech Table', 'for the Tech Table')), undefined);
+  assert.equal(problem(answer, answered), undefined);
+  for (const [name, text, why] of [
+    ['tech-table/2026-12/32-impresario-1', asked, /day/],
+    ['tech-table/2026-12/28-impresario-01', asked, /path/],
+    ['tech-table/2026-12/28-somebody-1', asked, /path/],
+    ['owner/2026-12/28-impresario-1', asked, /path/],
+    [wish, asked.replaceAll('\n', '\r\n'), /Windows/],
+    [wish, `\ufeff${asked}`, /hidden/],
+    [wish, `${asked}\u202eabc\n`, /hidden/],
+    [wish, asked.trimEnd(), /last line/],
+    [wish, asked + 'x'.repeat(16384), /larger/],
+    [wish, 'Dear all,\n', /first line/],
+    [wish, asked.replace('for Tech Table: tell us who could judge them', 'for Tech Table'), /first line/],
+    [wish, letter('Critic', 'for Tech Table: answer'), /names "Critic"/],
+    [wish, letter('Impresario', 'for Critic: answer'), /is for "Critic"/],
+    [answer, answered.replace(wish, 'tech-table/2026-12/28-impresario-9'), /no letter/],
+    ['critic/2026-12/28-scene-shop-1', letter('Scene Shop', 'for the record', undefined, `Answers: ${wish}\n`), /neither written/],
+    [answer, answered.replace('Answers', 'Replaces'), /Only its sender/],
+    [answer, answered.replace('Some words.', `Some words.\nAnswers: ${wish}`), /is not read there/],
+    [answer, answered.replace('Answers: ', 'Answers:'), /is not read there/],
+    [answer, answered.replace('Answers: ', '**Answers:** '), /is not read there/],
+  ]) assert.match(problem(name, text) ?? 'passed', why, `${name}: ${text.slice(0, 80)}`);
+  assert.match(letterProblem(at(wish), Buffer.from([0xff, 0xfe, 0x0a]), known), /UTF-8/);
+});
+
+test('what a letter answers is read with and without a blank line before it', () => {
+  const [first, ...rest] = answered.split('\n');
+  for (const text of [answered, [first, '', ...rest].join('\n')]) assert.deepEqual(readLetter(text).refers, [{ kind: 'Answers', name: wish }]);
+  assert.match(letterProblem(at(answer), Buffer.from([first, '', ...rest].join('\n')), () => false), /no letter/);
+});
+
+test('no letter points at a pull request, and ordinary words pass', () => {
+  const problem = body => letterProblem(at(wish), Buffer.from(letter('Impresario', 'for the record', `${body}\n`)), () => true);
+  for (const body of [
+    'See https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/579.', 'raw.githubusercontent.com/Kai-Hacks-AI/KHAI-PLAYS/main/README.md',
+    'See https://github.com/Kai-Hacks-AI/KHAI%2DPLAYS/pull/579.', 'See https://github.com/Kai-Hacks-AI/KHAI%2525252DPLAYS/pull/579.', 'See https://example.org/?to=https%3A%2F%2Fgithub.com%2FKai-Hacks-AI%2FKHAI-PLAYS.', 'github.com/Kai-Hacks-AI/KHAI&#45;PLAYS',
+    'It is in #579.', 'It is in &#35;579.', 'It is in GH-579.', 'It is in PR 7.', 'It is in pull request #7.', 'It is in issue #7.', 'It is in ../pull/579.', 'See /actions/runs/123456.', 'Look at 4614441a.', 'Run check.js.', 'Run start.sh.', `Look at ${'ab12'.repeat(10)}.`,
+    'On rehearsal/patterns/andersen now.', 'On workshop/a/b/c now.', 'On rigging/post now.', 'On rehearsal/foo now.', 'On workshop/cloud/foo now.', 'On claude/project-thread-abc now.', 'On queue/communication now.', 'On box/commission now.', 'On origin/repertoire now.',
+    'Read patterns/language/play.md.', 'Read delivery/check.mjs.', 'Read delivery/foo.sha256.', 'Read README.md.', 'Read units.json.', '[here](../../../delivery/README.md)', '[here](28-impresario-2.md)', '[here]\n\n[here]: ../x',
+  ]) assert.match(problem(body) ?? 'passed', /^It (?:names|links)/, body);
+  for (const body of [
+    'The Andersen lens has opened, and plays/ has a new neighbour.', 'In 1845, on page 9350, with 1234567 or 12345678 words.', 'The facade was defaced.', 'Item #1 is ready, and #12 too.', 'The colour is #123456.', 'It is 123e4567-e89b-12d3-a456-426614174000.', 'Node.js counts 3 issues.',
+    'See https://de.wikipedia.org/wiki/Knud_%28K%C3%B6nig%29#1234 and https://github.com/Kai-Hacks-AI/KAAL/pull/5.', 'See https://andersen.sdu.dk/liv/index.html#1845 and [the map](https://example.org/a1b2c3d4).', 'In the workshop/rehearsal of today.', 'Tea &#38; rum.', `As I wrote in ${wish}.`,
+  ]) assert.equal(problem(body), undefined, body);
+});
+
+test('digits alone are a commit only if this repository has one', t => {
+  const { git, commit, base, judge } = repository(t, box, queue);
+  let sha;
+  for (let turn = 0; !/^\d{7}/.test(sha ?? ''); turn += 1) sha = git('commit-tree', `${base}^{tree}`, '-m', `turn ${turn}`);
+  const named = number => judge(commit({ [at(wish)]: letter('Impresario', 'for the record', `Look at ${number}.\n`) }, base));
+  const digits = /^\d{7,}/.exec(sha)[0];
+  assert.match(named(digits), /names a commit/);
+  assert.equal(named(String(Number(digits.slice(0, 7)) + 1).padStart(7, '0')), passed);
+});
+
+test('post.mjs shows a seat what waits, from what has arrived and from the queue', t => {
+  const { cwd, commit, base, ref, git } = repository(t, box, queue);
+  const today = new Date().toISOString().slice(0, 10);
+  const name = (seat, sender, number) => `${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${number}`;
+  const asks = (number, what) => ({ [at(name('tech-table', 'impresario', number))]: letter('Impresario', `for Tech Table: ${what}`) });
+  const arrived = commit({ ...asks(1, 'find a dictionary'), ...asks(2, 'count the pages'), ...asks(3, 'weigh the paper') }, base);
+  ref('repertoire', arrived);
+  mkdirSync(join(cwd, 'delivery'));
+  for (const file of ['check.mjs', 'post.mjs']) cpSync(join(here, file), join(cwd, 'delivery', file));
+  writeFileSync(join(cwd, '.git/info/exclude'), '/delivery/\n');
+  const run = (args, folder = cwd) => spawnSync(process.execPath, [join(cwd, 'delivery/post.mjs'), ...args], { cwd: folder, encoding: 'utf8' });
+  assert.match(run(['tech-table']).stderr, /origin\/queue\/communication is unknown here/);
+  // The queue began before the first letters arrived and never took them in.
+  const waiting = commit({ ...asks(10, 'come to dinner'),
+    [at(name('impresario', 'tech-table', 1))]: letter('Tech Table', 'for the record', undefined, `Answers: ${name('tech-table', 'impresario', 1)}\n`),
+    [at(name('tech-table', 'impresario', 11))]: letter('Impresario', 'for the record', undefined, `Answers: ${name('impresario', 'tech-table', 1)}\nReplaces: ${name('tech-table', 'impresario', 10)}\n`),
+    [at(name('critic', 'impresario', 1))]: letter('Impresario', 'for the record', undefined, `Replaces: ${name('tech-table', 'impresario', 3)}\n`) }, base);
+  ref(queue, waiting);
+  const seen = run(['tech-table'], join(cwd, 'delivery')).stdout;
+  assert.match(seen, /^Tech Table\n\nWaits for you: 1\n- .*count the pages/);
+  assert.doesNotMatch(seen, /find a dictionary|weigh the paper|come to dinner|taken back/);
+  assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 1\n[\s\S]*News for you since yesterday: 1/);
+  assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 12)));
+  assert.equal(run(['queue']).stdout.match(/^- Position: /gm).length, 4);
+  assert.doesNotMatch(run(['queue']).stdout, /count the pages|Can't be/);
+
+  // One letter comes after those that led to it, however it is named, and nothing else comes along.
+  const paths = text => [...text.matchAll(/^company\/post\/(\S+)\.md$/gm)].map(([, found]) => found);
+  const last = name('tech-table', 'impresario', 11);
+  for (const wanted of [last, at(last), `./${at(last)}`]) {
+    assert.deepEqual(paths(run(['read', wanted]).stdout),
+      [name('tech-table', 'impresario', 1), name('impresario', 'tech-table', 1), name('tech-table', 'impresario', 10), last], wanted);
+  }
+  assert.match(run(['read', name('tech-table', 'impresario', 1)]).stdout, /Answered or replaced by:\n- company\/post\/impresario\//);
+  assert.equal(run(['read', name('critic', 'impresario', 9)]).status, 2);
+  ref('repertoire', base);
+  assert.match(run(['read', name('impresario', 'tech-table', 1)]).stdout, /^Not found here: tech-table\/\S+-impresario-1\./);
+  ref('repertoire', arrived);
+
+  git('checkout', '-q', '--detach', waiting);
+  const mine = at(name('tech-table', 'impresario', 12));
+  mkdirSync(dirname(join(cwd, mine)), { recursive: true });
+  writeFileSync(join(cwd, mine), letter('Impresario', 'for Tech Table: read this'));
+  for (const [file, folder] of [[mine, cwd], [`./${mine}`, cwd], [join(cwd, mine), cwd], [`../${mine}`, join(cwd, 'delivery')]]) {
+    const tried = run(['check', file], folder);
+    assert.equal(tried.stdout.trim(), `${mine}: can be delivered.`, tried.stderr);
+  }
+  // Written on Windows: what counts is what Git would keep.
+  writeFileSync(join(cwd, mine), letter('Impresario', 'for Tech Table: read this').replaceAll('\n', '\r\n'));
+  assert.match(run(['check', mine]).stdout, /Windows line ends/);
+  git('config', 'core.autocrlf', 'true');
+  assert.match(run(['check', mine]).stdout, /can be delivered/);
+  git('add', mine);
+  assert.doesNotMatch(git('cat-file', 'blob', `:${mine}`), /\r/);
+  git('config', 'core.autocrlf', 'false');
+  writeFileSync(join(cwd, at(name('tech-table', 'impresario', 10))), letter('Impresario', 'for Tech Table: stay at home'));
+  assert.match(run(['check', at(name('tech-table', 'impresario', 10))]).stdout, /another letter of this name on queue\/communication/);
+  assert.equal(run(['owner']).status, 2);
+
+  // What disappears from the queue is named. A letter that was no use to anybody may be repaired there.
+  git('reset', '-q', '--hard');
+  const bad = commit({ [mine]: 'Dear all,\n', ...asks(2, 'count the pages twice') }, waiting);
+  ref(queue, bad);
+  assert.match(run(['queue']).stdout, /Can't be delivered: Its first line/);
+  assert.match(run(['tech-table']).stdout, /Two letters with one name: 1\.[^\n]*\n- [^\n]*-impresario-2\.md$/m);
+  ref(queue, commit({ ...asks(12, 'read this'), [at(name('critic', 'impresario', 1))]: null }, bad));
+  const after = run(['tech-table']).stdout;
+  assert.match(after, /Changed or taken back in the queue: 1\.[^\n]*\n- company\/post\/critic\/[^\n]*-impresario-1\.md$/m);
+  assert.match(after, /read this/);
+});

@@ -591,6 +591,13 @@ test('21. company/: Positions are checked, the overview and the chart pass', { s
   assert.equal(res.loreCheck.ran, true);
 });
 
+test('21b. company/post/: a letter is correspondence and no P-file', { skip: SKIP_REASON }, t => {
+  const r = makeRepo(t, {}, { 'company/post/critic/2026-12/28-impresario-1.md': 'Position: Impresario, wish | a word | for the record\n' });
+  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  assert.equal(res.ok, true, JSON.stringify(res, null, 2));
+  assert.deepEqual(res.pFiles, []);
+});
+
 test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, t => {
   for (const [rel, body] of [
     ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
