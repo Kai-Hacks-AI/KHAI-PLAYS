@@ -1,6 +1,6 @@
 # For the Owner: may the first four Language sessions start again?
 
-**The start you authorized stopped at its first call, before there was a scene.** The performer had put one line before its answer in the agreed form, and our program refused that. It now accepts the answer and keeps the line in the record, apart from the scene. The scene and everything a performer reads are the same. Your first yes was for one start, so this one needs its own.
+**The start you authorized stopped at its first call, before there was a scene.** Jules' performer said one line beside the role before the contribution, and our program refused it. The program now takes the contribution and keeps such words apart. You and the Critic can read them after the reading of the scenes. The scene and everything a performer reads are the same. Your first yes was for one start, so this one needs its own.
 
 **May two short scenes be played, four model sessions in all, and then read by a person?** You approved [the preparation](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/553#issuecomment-8146308982) on 28 December. This is the start of the first half. The other four, for Tongues, come to you as a question of their own after the reading.
 
@@ -43,7 +43,7 @@ One person who reads German well, about fifteen minutes. **That can be you.** Th
 
 - **Scene Shop has read both scenes** and [wants no change](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/242#issuecomment-8146580592).
 
-- **The case that stopped us is now rehearsed:** in all eight sessions the stand-in puts a line before each performer's first answer, and the line stays out of the scene.
+- **The case that stopped us is now rehearsed:** in all eight sessions the stand-in says a line beside the role before each performer's first contribution, and the line stays out of the scene.
 - **The name of the model is right.** It is the one in the records of our earlier real sessions.
 
 **Still missing before your answer counts:** Tech Table's check of the change, and a new check on Windows in `room-12`.
@@ -58,11 +58,11 @@ Tongues, a repeat, a reading by a model, a change to the Pattern files, a Castin
 
 | File | SHA-256 |
 |---|---|
-| `promptbook-delivery/slice-1/SHA256SUMS` | `586ee20c92231e0a04f06eaac41a46d59bfd18155342233f29dde86d4d20073f` |
-| `promptbook-delivery/run-slice.mjs` | `72ec9bd57f99185c648d7facf12a998e8545d599881ae5c71dbb62c8649c109d` |
-| `promptbook-delivery/start-slice.ps1` | `9aea33d2b0d84acb5acee84b2fef3600eda9f4c5a42440dbde68ea788874e6da` |
+| `promptbook-delivery/slice-1/SHA256SUMS` | `4f3b470810f82c5d1e98c1c6f829535af9ff03eef0206bcaefdbbcb192a708ab` |
+| `promptbook-delivery/run-slice.mjs` | `2aa004d955e3534701bf8be67bbf6b297e4f7e5b4e77eaffaf3621520daaa38d` |
+| `promptbook-delivery/start-slice.ps1` | `106f9f5d67bae489c849a9d7149fde0ebc6d9a7c34b71b040c41d61f21e9d38c` |
 
-Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-12`. Take the frozen commit, `a25488e6a6e85bfa821c09668d4632a7d092dd62`.
+Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-12`. Take the frozen commit, `8540ba8b90aebdb377aa3d01bcd8d2376871f23e`.
 
 ```powershell
 $start = "$env:PUBLIC\khai-plays\start\start-slice.ps1"
@@ -84,5 +84,6 @@ pwsh -File $start -Step language -Yes <link to the Owner's comment>
 ```
 
 - Give the reader `results\for-the-reader-language.txt` and `reader-sheet.md`, and nothing else. Post the hash in `results\key-language.sha256` before the reading, and open `private\key-language.json` only after it.
+- `private\beside-the-role-language.txt` holds what the performers said beside their roles. It opens after the reading, together with the key.
 - If the screen says that files weren't opened, report it after the reading. It stands as it is.
 - Only `results` enters the record, and `private\key-language.json` after the reading. The login never does: the program looks for it in every file.
