@@ -1,0 +1,120 @@
+diff --git a/delivery/README.md b/delivery/README.md
+index 523dc82..8da2373 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -45,7 +45,7 @@ Change the registry structure in two steps.
+ 
+ After closing, compare each path with its version at the merge base. Take any one-sided change, keep a change both sides made identically, and refuse divergent changes. Absence is a version, and the spent mark stays byte-identical. If a conflict needs new work, withdraw the commission and cast the resolved work under a new registration.
+ 
+-**Preservation.** Casting, Hotfix Casting and Opening may add raw records, performances, accepted-edition files and historical evidence, including evidence declared in the registry. Existing protected files must remain unchanged. Raw records include paths in base `raw-sha256.txt` manifests, the manifests themselves, files under `raw/`, files named `raw-performance.jsonl`, and filenames with `-raw.`. An edition counts as accepted when its base contains `ACCEPTANCE.md`. This filename is the Impresario's operational choice, pending Owner review. Before closing, a Sync can keep a protected file's bytes from either input and can add new records. After closing, the three-way rule also applies.
++**Preservation.** Casting, Hotfix Casting and Opening may add raw records, performances, accepted-edition files and historical evidence, including evidence declared in the registry. Existing protected files must remain unchanged. Raw records include paths in base `raw-sha256.txt` manifests, the manifests themselves, files under `raw/`, files named `raw-performance.jsonl`, and filenames with `-raw.`. An edition counts as accepted when its base contains `ACCEPTANCE.md`. This filename is the Impresario's operational choice, pending Owner review. The checker names six copies of texts by others that a transition may remove from closed studies, each only with its exact blob. Every new name in that list needs the Owner's word. Before closing, a Sync can keep a protected file's bytes from either input and can add new records. After closing, the three-way rule also applies.
+ 
+ New and changed unit digests must be regular blobs of at most 1 MiB. Use UTF-8 SHA-256 sum records with LF or CRLF line endings, no BOM or NUL, and exact relative paths to existing regular files in the same unit. Paths must have no backslashes or trailing whitespace. An unreadable digest can be repaired in a digest-only PR through Casting and Opening. A replacement must retain every recovered in-unit entry and exclude entries that point elsewhere. An unrecognized non-empty line or a recovered in-unit entry that names no existing file blocks repair. If recovery finds no entries, an empty replacement or removal may proceed. This includes wholly unreadable gitlink, directory and binary digests. Removal is also subject to the preservation rules for the digest's location. Recovery reads regular blobs up to the 16 MiB Git limit and supports UTF-8, legacy UTF-16, and a Latin-1 fallback for invalid UTF-8.
+ 
+diff --git a/delivery/check.mjs b/delivery/check.mjs
+index 2d65368..41aea05 100644
+--- a/delivery/check.mjs
++++ b/delivery/check.mjs
+@@ -742,6 +742,16 @@ const manifestDirectory = /^delivery\/(?:relocations|transitions)(?:\/|$)/i;
+ const relocationPath = /^delivery\/relocations\/((?:[a-z0-9-]+\/)*[a-z0-9-]+)\/([a-z0-9-]+)\.json$/u;
+ const transitionPath = /^delivery\/transitions\/([a-z0-9-]+)\.json$/u;
+ const studyRoot = 'playmaking/opera/evaluation/';
++// Copies of texts by others that the Owner allowed to leave closed studies (#581, comment 8158700243).
++// Only a transition may remove one, and only with exactly this blob. Everything else in a closed study stays.
++const removableCopies = new Map([
++  ['playwright-faust-i/runs/261215-01/reading/A/faust-i-1808.txt', '698568d584b468a691ecd28cde0593e51c55b194'],
++  ['playwright-faust-i/runs/261215-01/reading/D/faust-i-1808.txt', '698568d584b468a691ecd28cde0593e51c55b194'],
++  ['playwright-faust-i/source/faust-i-1808.txt', '698568d584b468a691ecd28cde0593e51c55b194'],
++  ['playwright-frog-king/source/khm-001-1857.txt', 'de39a3dbd16361898c664ee08c54d3a06be33aa4'],
++  ['playwright-glocke/source/glocke-1800.txt', 'cc3f49749827ac9f5bdc1f5a226a1aa27b8615e7'],
++  ['playwright-lenz/source/lenz-1879.txt', '4ba6da29ef0c5f043b0cb50de4ab39735547378c'],
++].map(([path, blobId]) => [`${studyRoot}${path}`, blobId]));
+ const skillsReadme = 'playmaking/opera/skills/README.md';
+ const sharedCopiesPath = 'delivery/shared-copies.json';
+ const sharedDeclaration = /^playmaking\/opera\/skills\/[^/]+\/shared\.json(?![\s\S])/u;
+@@ -1143,7 +1153,8 @@ function planManifest(manifest, current, files, records, tip) {
+       manifestRule((oid(old) ?? null) === before && (!old || isRegularFile(old)),
+         `Transition before blob disagrees with its baseline at ${path}.`);
+       const openStudyAddition = !old && owner?.startsWith(studyRoot) && !closedStudy(owner, files);
+-      manifestRule(reversal || (!closedStudy(owner, files) && (openStudyAddition ||
++      const removedCopy = before !== null && after === null && removableCopies.get(path) === before;
++      manifestRule(reversal || removedCopy || (!closedStudy(owner, files) && (openStudyAddition ||
+         (!preservationClass(path, current) && (!old || !protectedManifestPath(path, current, protection))))),
+       `Transition cannot change protected path ${path}.`);
+       const fileMode = mode(reversal ? reversal.files.get(path) : old) ?? '100644';
+diff --git a/delivery/commissions.test.mjs b/delivery/commissions.test.mjs
+index 53b7126..8d84392 100644
+--- a/delivery/commissions.test.mjs
++++ b/delivery/commissions.test.mjs
+@@ -59,7 +59,7 @@ function fixture(t, units = registry, defaultBranch = 'main') {
+       return [`${mode} ${oid ?? blobs.get(text)}\t${path}\0`];
+     });
+     git(['update-index', '-z', '--index-info'], entries.join(''), fixtureIndex);
+-    const sha = git(['write-tree'], undefined, fixtureIndex);
++    const sha = git(['write-tree', '--missing-ok'], undefined, fixtureIndex);
+     return git(['commit-tree', sha, ...parents.flatMap(parent => ['-p', parent]), '-m', 'fixture']);
+   }
+   const ref = (branch, sha) => git(['update-ref', `refs/remotes/origin/${branch}`, sha]);
+@@ -1126,6 +1126,62 @@ test('R2 transitions', async t => {
+   });
+ });
+ 
++test('A transition removes the listed copies of texts by others and nothing else from closed studies', async t => {
++  const f = manifestFixture(t);
++  const studies = 'playmaking/opera/evaluation';
++  const [lenz, glocke] = ['playwright-lenz', 'playwright-glocke'].map(name => `${studies}/${name}`);
++  const [text, poem] = [`${lenz}/source/lenz-1879.txt`, `${glocke}/source/glocke-1800.txt`];
++  const [textBlob, poemBlob] = ['4ba6da29ef0c5f043b0cb50de4ab39735547378c', 'cc3f49749827ac9f5bdc1f5a226a1aa27b8615e7'];
++  const finding = `${lenz}/findings.md`;
++  const source = { [text]: { oid: textBlob }, [poem]: { oid: poemBlob }, [finding]: 'frozen' };
++  const path = 'delivery/transitions/copies.json';
++  const hash = value => f.git(['hash-object', '-w', '--stdin'], value);
++  const baseline = f.tree(source);
++  const manifest = { kind: 'transition', commission: 'copies', baseline, units: [lenz, glocke], changes: [
++    { path: text, before: textBlob, after: null }, { path: poem, before: poemBlob, after: null },
++  ] };
++  const authorization = { rehearsal: r1, manifest: path, issue: 1 };
++  const registered = { ...source, [path]: json(manifest), [c1]: json(authorization) };
++  const tip = f.tree(registered, baseline);
++  const work = { ...registered, [text]: null, [poem]: null };
++  const castTip = f.tree(work, tip);
++  const closed = { ...work, [c1]: json({ ...authorization, spent: true }) };
++  const land = (id, expected, changes = manifest.changes, files = source, base = baseline) =>
++    f.land(id, expected, { ...manifest, baseline: base, changes }, { base, files, target: path });
++  const cast = (id, expected, files) => f.gate(id, expected, { base: tip, tip, files });
++  const isProtected = result => assert.match(result.stderr, /Transition cannot change protected path/);
++  await cases(t, {
++    'lands, casts, closes and opens': id => {
++      land(id, 'Rigging');
++      cast(id, 'Casting', work);
++      f.gate(id, 'Closing Casting', { tip, base: castTip, from: close, files: closed });
++      f.gate(id, 'Opening', { tip, base: tip, from: r1, to: 'main', head: f.tree(closed, castTip) });
++    },
++    'refuses to remove another file': id => isProtected(land(id, false,
++      [...manifest.changes, { path: finding, before: hash('frozen'), after: null }])),
++    'refuses to change a listed copy': id => isProtected(land(id, false,
++      [manifest.changes[0], { ...manifest.changes[1], after: hash('new words') }])),
++    'refuses a listed path with other bytes': id => {
++      const files = { ...source, [poem]: 'other bytes' };
++      isProtected(land(id, false, [manifest.changes[0], { path: poem, before: hash('other bytes'), after: null }],
++        files, f.tree(files)));
++    },
++    'refuses to bring a copy back except by the reversal': id => {
++      const files = { [finding]: 'frozen' };
++      isProtected(land(id, false, manifest.changes.map(({ path: copy, before }) =>
++        ({ path: copy, before: null, after: before })), files, f.tree(files)));
++    },
++    'refuses a Casting that takes more with it': id => cast(id, false, { ...work, [finding]: null }),
++    'refuses to remove only half of the list': id => f.gate(id, false, { base: tip, tip, files: { ...work, [poem]: { oid: poemBlob } } }),
++    'can be reversed': id => {
++      const base = f.tree(closed, tip);
++      f.land(id, 'Rigging', { ...manifest, commission: 'copies-back', reverses: path, baseline: base,
++        changes: manifest.changes.map(({ path: copy, before }) => ({ path: copy, before: null, after: before })) },
++      { base, files: closed, target: 'delivery/transitions/copies-back.json' });
++    },
++  });
++});
++
+ test('R2 manifest helper generates, reverses and verifies', t => {
+   const f = manifestFixture(t);
+   const script = fileURLToPath(new URL('./scripts/manifest.mjs', import.meta.url));

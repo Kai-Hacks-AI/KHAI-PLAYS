@@ -1,0 +1,43 @@
+{
+  "kind": "transition",
+  "commission": "third-party-copies",
+  "baseline": "d88e99ec0d9c2f56b2143c03f5dafecd52a4490e",
+  "units": [
+    "playmaking/opera/evaluation/playwright-faust-i",
+    "playmaking/opera/evaluation/playwright-frog-king",
+    "playmaking/opera/evaluation/playwright-glocke",
+    "playmaking/opera/evaluation/playwright-lenz"
+  ],
+  "changes": [
+    {
+      "path": "playmaking/opera/evaluation/playwright-faust-i/runs/261215-01/reading/A/faust-i-1808.txt",
+      "before": "698568d584b468a691ecd28cde0593e51c55b194",
+      "after": null
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-faust-i/runs/261215-01/reading/D/faust-i-1808.txt",
+      "before": "698568d584b468a691ecd28cde0593e51c55b194",
+      "after": null
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-faust-i/source/faust-i-1808.txt",
+      "before": "698568d584b468a691ecd28cde0593e51c55b194",
+      "after": null
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-frog-king/source/khm-001-1857.txt",
+      "before": "de39a3dbd16361898c664ee08c54d3a06be33aa4",
+      "after": null
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-glocke/source/glocke-1800.txt",
+      "before": "cc3f49749827ac9f5bdc1f5a226a1aa27b8615e7",
+      "after": null
+    },
+    {
+      "path": "playmaking/opera/evaluation/playwright-lenz/source/lenz-1879.txt",
+      "before": "4ba6da29ef0c5f043b0cb50de4ab39735547378c",
+      "after": null
+    }
+  ]
+}

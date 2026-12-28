@@ -1,0 +1,90 @@
+{
+  "history": {
+    "repository": "https://github.com/Kai-Hacks-AI/KHAI-PLAYS",
+    "commit": "d88e99ec0d9c2f56b2143c03f5dafecd52a4490e"
+  },
+  "sources": [
+    {
+      "id": "faust-i-1808",
+      "work": "Johann Wolfgang von Goethe, Faust. Eine Tragödie. Tübingen: J. G. Cotta, 1808",
+      "rights": "public domain",
+      "page": "https://de.wikisource.org/w/index.php?title=Faust_-_Der_Trag%C3%B6die_erster_Teil&oldid=3790310",
+      "revision": 3790310,
+      "bytes": 193753,
+      "sha256": "fb3a425ac072f943280269d6e7da1dee2b475b92e7c6fe3d2062018af83f420f",
+      "blob": "698568d584b468a691ecd28cde0593e51c55b194",
+      "paths": [
+        "playmaking/opera/evaluation/playwright-faust-i/source/faust-i-1808.txt",
+        "playmaking/opera/evaluation/playwright-faust-i/runs/261215-01/reading/A/faust-i-1808.txt",
+        "playmaking/opera/evaluation/playwright-faust-i/runs/261215-01/reading/D/faust-i-1808.txt"
+      ],
+      "records": [
+        "playmaking/opera/evaluation/playwright-faust-i/evals.json",
+        "playmaking/opera/evaluation/playwright-faust-i/runs/261215-01/evals.json",
+        "playmaking/opera/evaluation/playwright-faust-i/runs/261215-01/run.json",
+        "playmaking/opera/evaluation/persona-isolation-faust-i/evals.json",
+        "playmaking/opera/evaluation/persona-isolation-faust-i/runs/261215-01/evals.json",
+        "playmaking/opera/evaluation/persona-isolation-faust-i/runs/261215-01/run.json"
+      ]
+    },
+    {
+      "id": "khm-001-1857",
+      "work": "Jacob und Wilhelm Grimm, Der Froschkönig oder der eiserne Heinrich, in: Kinder- und Haus-Märchen, vol. 1, 7th edition. Göttingen: Dieterich, 1857, pp. 1–5",
+      "rights": "public domain",
+      "page": "https://de.wikisource.org/w/index.php?oldid=3433594&title=Der_Froschk%C3%B6nig_oder_der_eiserne_Heinrich_%281857%29",
+      "revision": 3433594,
+      "bytes": 7827,
+      "sha256": "ac84fbe791cf7f37b1600321d561089a2cb740b0de47be80af83a78c3deca08e",
+      "blob": "de39a3dbd16361898c664ee08c54d3a06be33aa4",
+      "paths": [
+        "playmaking/opera/evaluation/playwright-frog-king/source/khm-001-1857.txt"
+      ],
+      "records": [
+        "playmaking/opera/evaluation/playwright-frog-king/evals.json",
+        "playmaking/opera/evaluation/playwright-frog-king/runs/261213-01/evals.json",
+        "playmaking/opera/evaluation/playwright-frog-king/runs/261213-01/run.json"
+      ]
+    },
+    {
+      "id": "glocke-1800",
+      "work": "Friedrich Schiller, Das Lied von der Glocke, in: Musen-Almanach für das Jahr 1800. Tübingen: J. G. Cotta, pp. 251–272",
+      "rights": "public domain",
+      "page": "https://de.wikisource.org/w/index.php?title=Das_Lied_von_der_Glocke_(1800)&oldid=4149996",
+      "revision": 4149996,
+      "bytes": 13087,
+      "sha256": "6b3df779d7d6f737ed7ea56c741eb7fad0cfc32fe3a6be1bee0c0b0e74901628",
+      "blob": "cc3f49749827ac9f5bdc1f5a226a1aa27b8615e7",
+      "paths": [
+        "playmaking/opera/evaluation/playwright-glocke/source/glocke-1800.txt"
+      ],
+      "records": [
+        "playmaking/opera/evaluation/playwright-glocke/source/provenance.md",
+        "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/preflight.txt",
+        "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/reader-calibration.md",
+        "playmaking/opera/evaluation/playwright-glocke/runs/261215-01/run.json"
+      ]
+    },
+    {
+      "id": "lenz-1879",
+      "work": "Georg Büchner, Lenz. Ein Novellen-Fragment, in: Georg Büchner’s sämmtliche Werke, ed. Karl Emil Franzos. Frankfurt am Main: Sauerland, 1879, pp. 205–239",
+      "rights": "public domain",
+      "page": "https://de.wikisource.org/wiki/Special:PermanentLink/3071239",
+      "revision": 3071239,
+      "bytes": 54981,
+      "sha256": "b15706838e7bffd19705c2316dc7f1617e88cb7eab19d18f014b2bf097503caf",
+      "blob": "4ba6da29ef0c5f043b0cb50de4ab39735547378c",
+      "paths": [
+        "playmaking/opera/evaluation/playwright-lenz/source/lenz-1879.txt"
+      ],
+      "records": [
+        "playmaking/opera/evaluation/playwright-lenz/evals.json",
+        "playmaking/opera/evaluation/playwright-lenz/source/provenance.md",
+        "playmaking/opera/evaluation/playwright-lenz/runs/261215-01/evals.json",
+        "playmaking/opera/evaluation/playwright-lenz/runs/261215-01/run.json",
+        "playmaking/opera/evaluation/playwright-lenz/runs/261215-01/frozen-stage-b.txt",
+        "playmaking/opera/evaluation/playwright-lenz/runs/261215-01/bare/1/audit.txt",
+        "playmaking/opera/evaluation/playwright-lenz/runs/261215-01/agents/1/audit.txt"
+      ]
+    }
+  ]
+}
