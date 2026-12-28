@@ -4,6 +4,8 @@ Item 1556 (a), for the Impresario. **Six copies of four literary texts leave the
 
 ## The route, in seven steps
 
+Every branch, command and expected value stands in [step by step](step-by-step.md).
+
 | | Branch into | What |
 |---|---|---|
 | 1 | `commission/literary-sources` into `repertoire` | [the registration](ready/literary-sources.record.json) of a new study |
