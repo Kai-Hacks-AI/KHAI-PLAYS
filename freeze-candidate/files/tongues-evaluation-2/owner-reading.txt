@@ -1,0 +1,8 @@
+Three transcripts of the same scene, P, Q and R. They were played on different files, and you don't learn which until you have answered. There is no right answer, and nothing is scored.
+
+1. Where does the way somebody speaks, apart from what they say, change something between the two? Name the line, or "nowhere".
+2. In which of the three does it matter most, or is there no difference?
+3. Is there a line that you would cut, because nobody would say it?
+4. Where does the way somebody speaks cost one of them something, or threaten to? Quote the line. If it only shows a manner, write "only a manner".
+
+{{transcripts}}

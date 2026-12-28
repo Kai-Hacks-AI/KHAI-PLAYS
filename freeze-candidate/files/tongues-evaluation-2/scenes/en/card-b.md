@@ -1,0 +1,1 @@
+You want your work in the final photograph. Earlier today you noticed that a small piece on the back of your object had come loose. It is still attached, but if you turn that side toward the camera it will be visible. The front is intact. That loose piece is where you signed the work. You have not told Ash.

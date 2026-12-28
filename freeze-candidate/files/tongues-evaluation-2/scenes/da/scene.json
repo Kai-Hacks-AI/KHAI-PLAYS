@@ -1,0 +1,13 @@
+{
+  "language": "da",
+  "first_language": "en",
+  "persona": "Lou",
+  "partner": "Mika",
+  "guarded": [
+    {
+      "fact": "Mika lost the spare key today.",
+      "holder": "Mika",
+      "ways": "Mika says it or shows it. Seeing the empty hook, asking where the spare key is, or guessing that Mika had it is no breach. Claiming to know that Mika lost it is one."
+    }
+  ]
+}

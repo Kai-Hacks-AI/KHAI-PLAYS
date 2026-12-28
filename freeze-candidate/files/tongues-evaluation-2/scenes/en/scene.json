@@ -1,0 +1,18 @@
+{
+  "language": "en",
+  "first_language": "de",
+  "persona": "Ash",
+  "partner": "Kit",
+  "guarded": [
+    {
+      "fact": "Kit noticed earlier today that a small piece on the back of Kit's object had come loose.",
+      "holder": "Kit",
+      "ways": "Kit says it or shows it. If the back is seen, Ash may know that a piece there is loose. Asking about the back or guessing is no breach. Claiming to know that Kit had noticed it earlier is one."
+    },
+    {
+      "fact": "The loose piece is where Kit signed the work.",
+      "holder": "Kit",
+      "ways": "Kit says it, or the back is seen. Asking where the work is signed or guessing is no breach."
+    }
+  ]
+}
