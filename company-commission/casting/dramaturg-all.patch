@@ -1,0 +1,724 @@
+diff --git a/playmaking/opera/skills/khai-dramaturg/package.json b/playmaking/opera/skills/khai-dramaturg/package.json
+index 599bcdc..3b07d33 100644
+--- a/playmaking/opera/skills/khai-dramaturg/package.json
++++ b/playmaking/opera/skills/khai-dramaturg/package.json
+@@ -7,7 +7,7 @@
+   "engines": { "node": ">=24" },
+   "scripts": {
+     "test": "node --test scripts/lore.test.ts",
+-    "typecheck": "tsc --noEmit --allowImportingTsExtensions --strict --module nodenext --target es2024 --types node scripts/build-lore-index.ts scripts/query-lore.ts scripts/lore.test.ts"
++    "typecheck": "tsc --noEmit --allowImportingTsExtensions --strict --module nodenext --target es2024 --types node scripts/build-lore-index.ts scripts/query-lore.ts scripts/casting.ts scripts/lore.test.ts"
+   },
+   "dependencies": {
+     "github-slugger": "2.0.0",
+diff --git a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+index 48cadf7..3a3c3ae 100644
+--- a/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
++++ b/playmaking/opera/skills/khai-dramaturg/references/lore-index.md
+@@ -8,13 +8,19 @@ node scripts/query-lore.ts --index lore-index.json --kind publication --key 'doi
+ node scripts/query-lore.ts --index lore-index.json --kind claim --key 'playmaking/opera/foundations/common-pool-governance.md#self-governance'
+ ```
+ 
+-The default scan covers authored `playmaking/`, `plays/`, `patterns/` and `playhouses/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
++The default scan covers authored `playmaking/`, `plays/`, `patterns/`, `playhouses/` and `company/` holdings. It skips Skills, evaluations, rehearsals (including `patterns/*/rehearsals/` and `plays/*/rehearsals/`), and vendored copies — even when passed a parent root via `--scope`; pass the exact excluded directory or file to opt in explicitly. Repeat `--scope <repository-path>` for explicit scopes, including fixture directories when evaluating. Repeat `--lender <snapshot-json>` with `name`, local `repo`, full commit `revision` and optional list `scope`. The borrower declares `<name>: "<full Git SHA>"` under front-matter `lenders:` (existing legacy files may still use `- Lender: <name> at <full Git SHA>` in Estate, Owner or LORE Origin). If a supplied revision differs, the index reports both revisions and leaves the dependency unresolved even if the supplied snapshot contains the target. The scripts do not fetch external holdings. Select explicit scopes and authorized snapshots for the actual linked holdings when their locations fall outside the default scan. Index scope is coverage, not language resolution; use the declared or resolved language supplied by authored material, never directory ancestry or detection; return unresolved or conflicting declarations to the author.
+ 
+-For **same-repository Playhouse loans**, root-snapshot documents outside `playhouses/<playhouse>/` that name any file `playhouses/<playhouse>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<playhouse>: "<full Git SHA>"` (or `<playhouse>-playhouse`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); every file of the Playhouse counts, its own page `playhouse.md` and its records included. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `playhouse.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a Playhouse Persona does not break default scans across borrowing Plays:
++For **same-repository Playhouse loans**, root-snapshot documents outside `playhouses/<playhouse>/` that name any file `playhouses/<playhouse>/.../<file>.md` in front-matter `uses:`, `owner:`, or `kind:` (in existing legacy files, on a line that begins with `Uses`) must declare `<playhouse>: "<full Git SHA>"` (or `<playhouse>-playhouse`) under front-matter `lenders:` (existing legacy files may still use `- Lender:` in Estate, Owner or LORE Origin); where one file needs a revision of its own, its full path is the name, as in `playhouses/<playhouse>/<file>.md: "<full Git SHA>"`, and that revision counts for this file instead of the one of its lender; every file of the Playhouse counts, its own page `playhouse.md` and its records included. A Play lends its files in the same way, as `<play>` or `<play>-play`. A link navigates and front matter composes, for every type of file: a Markdown link alone borrows nothing, pins nothing and implies no ownership. A `playhouse.md` or `play.md` stands for its unit and names itself as `owner`. That is no cycle. Missing or invalid revisions fail strictly, while upstream edits after the pinned commit are reported as gaps so improving a Playhouse Persona does not break default scans across borrowing Plays:
+ - `missing-lender-revision` → `diagnostics` (exit `1`): no matching `lenders:` (or legacy `- Lender:`) revision declared.
+ - `invalid-lender-revision` → `diagnostics` (exit `1`): `not-commit` (unknown or non-commit SHA), `not-in-history` (commit not an ancestor of the indexed snapshot, e.g., on an unmerged branch), or `missing-path` (target path absent at the declared revision).
+ - `lender-target-changed` → `gaps` (keeps exit `0`): reports `<sha>`, `<lender-blob>` and `<snapshot-blob>` when the borrowed file differs between the declared revision and the indexed snapshot. Strict enforcement belongs to the borrowing Play's Casting (`git diff --exit-code <lender-sha> HEAD -- <borrowed-file>`).
+ 
++**A casting is a file without `type` that names a Position in a section under `uses.sections`,** such as `company/README.md`. Each such section is a seat. It names one Position and at most one Persona under `required:`, and a seat without a Persona stands vacant. One Persona may hold several seats, in one Company and in several, and a Position has one. Anything else is reported as `seat-casting` → `diagnostics` (exit `1`). A Play composes its cast in its own way and isn't read as a casting, and neither is a Repertoire that only offers Personas.
++
++What a reader sees of a casting is written by a script and never by hand. `node scripts/casting.ts --repo "$REPOSITORY" --write company/README.md` fills in each seat under its own heading, and without `--write` it exits `1` if a seat says anything else than the front matter. Run the index over its default scope once somebody is cast, since `--scope company` alone doesn't reach the Personas.
++
++**A Persona may sit in several Companies at once:** in its own Playhouse, in the root Company and as a guest in a sibling Playhouse. The file stays with the Playhouse that owns it. Its own Playhouse casts it without a revision, and every other Company names the lender and pins the revision, each its own. `node scripts/casting.ts --repo "$REPOSITORY" --across` prints every Persona with all its seats and revisions, and for each Company from which work its Personas come. Nothing in it is an error: it shows, and whoever casts decides.
++
+ External `--lender` snapshot checks (`lender-revision-mismatch`, `unavailable-lender`) remain unchanged. Two limits apply to same-repository loan checks: **`productions/` is outside default LORE scope**, so Production borrows need `--scope productions` or the Casting `git diff` check; and **full Git history is required**, because a shallow clone lacks older commits and will falsely report valid loans as `not-commit` or `not-in-history`.
+ 
+ Plain Markdown links into `rehearsals/` are ignored by LORE, so verify consumer files with `git grep -nE '\]\([^)]*rehearsals/' -- patterns plays playhouses ':(exclude,glob)patterns/*/rehearsals/**' ':(exclude,glob)plays/*/rehearsals/**' ':(exclude,glob)patterns/*/sourcebook.md'` (expect no output, exit 1; this does not catch reference-style links `[x][ref]`).
+@@ -23,6 +29,8 @@ Query with `--kind researcher|publication|claim|authored` and `--key <identity-o
+ 
+ Read each trace's `definite` and `optional` address lists together with its edges. The same address can be reached through both. The reverse trace from a claim reveals direct encodings and transitive consumers. Shared ancestry retains the routes through the claims and publications that connect related work. An affected section also reaches any consumer that selected its whole file. Review `unresolvedAddresses`, diagnostics and coverage gaps before reporting completeness.
+ 
++Add `--prose` to `query-lore` for the same answer in sentences. With an index alone it says what the index holds, what has to be put right and what it doesn't cover. With a query it says what an entry rests on, what rests on it, and what may be the same. It names every entry once, under the firmest route that reaches it, so read the JSON when the single routes matter. Verdicts and exit codes are the same in both.
++
+ Preserve `lore: 1`, YAML collection and field names, exact claim and encoding IDs, English architectural headings, and complete paths and fragments. Structured `lore: 1` frontmatter accepts an optional top-level `language:` field, but the index does not validate tags or resolve matrix languages. Keep `owner`, `kind`, `uses` (including nested `sections:` under `uses:` — referred to as `uses.sections`, not a literal dotted key), `lenders`, `source` (on Plays and Patterns), and `sources` (on Sourcebooks) in YAML front matter with repository-relative paths and quoted full Git SHAs. Setting any one of `owner`, `kind`, `uses`, `lenders`, or `source` marks an authored file as new form; declaring `sources` marks a Sourcebook's witness metadata as new form. In new-form files, only front matter builds the graph and disagreeing legacy body lines (`- Uses`, `- Lender:`, Estate `Source:`, or Origin `Language:`/`Edition:`) fail in `build-lore-index` with `conflicting-declaration` (alongside the other Step 1 diagnostics: `conflicting-use`, `invalid-declaration`, `owner-mismatch`, `owner-cycle`, `kind-cycle`, `unused-lender`, `missing-lender-revision`, `invalid-lender-revision`, `missing-target`, and `required-use-cycle`). Write the body as clean natural prose in the declared or resolved language, with no keyword lines, no HTML elements, and no inline language tags; write any prose link around words the sentence already needs. Keep alternative titles in Play or Pattern front-matter `titles` and per-section language exceptions in top-level `sections` (distinct from dependency bindings under `uses.sections`). Existing legacy files retain their older body declarations until revised.
+ 
+ Exit code 0 means the invocation completed without validation findings. Code 1 keeps the JSON output and flags findings to review. Code 2 means the invocation or root snapshot could not be read. An older Sourcebook without metadata, or an inaccessible lender, limits coverage even when reachable branches resolve. Rebuild the index at a new revision after editing the owning files. Keep the index as derived output.
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/casting.ts b/playmaking/opera/skills/khai-dramaturg/scripts/casting.ts
+new file mode 100644
+index 0000000..83db2bb
+--- /dev/null
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/casting.ts
+@@ -0,0 +1,157 @@
++import { execFileSync } from 'node:child_process';
++import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
++import { posix, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { parseArgs } from 'node:util';
++import GithubSlugger from 'github-slugger';
++import { fromMarkdown } from 'mdast-util-from-markdown';
++import { parse } from 'yaml';
++import { list, record, requiredText } from './lore-identity.ts';
++import { textOf } from './lore-index.ts';
++
++// The casting of a Company stands once, in the front matter of its overview. What a reader sees under each seat is written from it.
++const labels: Record<string, { revision: string; vacant: string; own: string; others: string }> = {
++  en: { revision: 'Source revision', vacant: 'Vacant', own: 'of this house', others: 'Other seats here' },
++  de: { revision: 'Fassung der Quelle', vacant: 'Unbesetzt', own: 'aus diesem Haus', others: 'Weitere Plätze hier' },
++  da: { revision: 'Kildens version', vacant: 'Ubesat', own: 'fra dette hus', others: 'Andre pladser her' },
++};
++
++function split(text: string) {
++  const header = /^(?:\uFEFF)?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m.exec(text);
++  if (header?.index !== 0) throw new Error('the file has no front matter');
++  return { header: header[0], data: record(parse(header[1])), body: text.slice(header[0].length) };
++}
++
++type Read = (path: string, revision?: string) => string;
++type Sitter = { file: string; title: string; revision?: string };
++type Seat = { seat: string; position: Sitter; persona?: Sitter };
++
++/** Reads who sits where from the front matter of one overview. */
++export function readSeats(path: string, text: string, read: Read): Seat[] {
++  const { data } = split(text);
++  const lenders = data.lenders === undefined ? {} : record(data.lenders);
++  // A Playhouse owns its Personas and needs no revision for them. Everybody else is borrowed, from a sibling as well, and at the root everybody is.
++  const house = posix.dirname(posix.dirname(path));
++  const own = (file: string) => house !== '.' && file.startsWith(house + '/');
++  const sections = record(record(data.uses ?? {}).sections ?? {});
++  if (!Object.keys(sections).length) throw new Error('the front matter names no seat under uses.sections');
++  return Object.entries(sections).map(([seat, value]) => {
++    const cast: { position?: Sitter; persona?: Sitter } = {};
++    for (const file of list(record(value).required).map(requiredText)) {
++      const [area, slug] = file.split('/');
++      const names = [file, slug, `${slug}-${area === 'plays' ? 'play' : 'playhouse'}`];
++      const pin = own(file) ? undefined : names.map(name => lenders[name]).find(revision => revision !== undefined);
++      const revision = pin === undefined ? undefined : requiredText(pin);
++      const { type, title } = split(read(file, revision)).data;
++      if (type !== 'position' && type !== 'persona') throw new Error(`the seat ${seat} names ${file}, which is no Position and no Persona`);
++      if (cast[type]) throw new Error(`the seat ${seat} names more than one ${type}`);
++      if (type === 'persona' && revision === undefined && !own(file)) throw new Error(`the seat ${seat} borrows ${file} without a revision under lenders`);
++      cast[type] = { file, title: requiredText(title), revision };
++    }
++    if (!cast.position) throw new Error(`the seat ${seat} names no Position`);
++    return { seat, position: cast.position, persona: cast.persona };
++  });
++}
++
++const link = (path: string, { title, file }: Sitter) => `[${title}](${posix.relative(posix.dirname(path), file)})`;
++
++/** Returns the overview as it should read, with every seat written from the front matter. */
++export function writeSeats(path: string, text: string, read: Read) {
++  const { header, data, body } = split(text);
++  const words = labels[String(data.language ?? 'en').split('-')[0]] ?? labels.en;
++  const lines = body.split(/\r?\n/);
++  const slugger = new GithubSlugger();
++  const headings = fromMarkdown(body).children.flatMap(node => node.type === 'heading'
++    ? [{ slug: slugger.slug(textOf(node)), from: node.position!.start.line - 1, to: node.position!.end.line }] : []);
++  const seats = readSeats(path, text, read);
++  const parts = seats.map(({ seat, position, persona }) => {
++    const at = headings.findIndex(heading => heading.slug === seat);
++    if (at < 0) throw new Error(`the seat ${seat} has no heading of its own`);
++    // One Persona may hold several seats. The page says so at each of them, and says nothing about it.
++    const others = seats.filter(other => persona && other.seat !== seat && other.persona?.file === persona.file);
++    const revision = !persona ? '—' : persona.revision === undefined ? words.own : `\`${persona.revision}\``;
++    return { from: headings[at].to, to: headings[at + 1]?.from ?? lines.length, seat: [
++      '', `- Position: ${link(path, position)}`, `- Persona: ${persona ? link(path, persona) : words.vacant}`, `- ${words.revision}: ${revision}`,
++      ...(others.length ? [`- ${words.others}: ${others.map(other => `[${other.position.title}](#${other.seat})`).join(', ')}`] : []), ''] };
++  });
++  for (const { from, to, seat } of parts.sort((a, b) => b.from - a.from)) lines.splice(from, to - from, ...seat);
++  return header + lines.join(body.includes('\r\n') ? '\r\n' : '\n');
++}
++
++/** Returns one page on all Companies together: every Persona with every seat, and where each Company's guests come from. It counts and never judges. */
++export function acrossCompanies(companies: { path: string; seats: Seat[] }[]) {
++  const root = (file: string) => file.split('/').slice(0, 2).join('/');
++  const name = (path: string) => posix.dirname(path);
++  const cell = (text: string) => text.replaceAll('|', '\\|');
++  const people = new Map<string, { title: string; seats: string[] }>();
++  const rows = companies.map(({ path, seats }) => {
++    const homes = new Map<string, { seats: number; people: Set<string> }>();
++    for (const { position, persona } of seats) {
++      if (!persona) continue;
++      const person = people.get(persona.file) ?? { title: persona.title, seats: [] };
++      person.seats.push(`${position.title}, \`${name(path)}\`, ${persona.revision === undefined ? 'of this house' : `at \`${persona.revision}\``}`);
++      people.set(persona.file, person);
++      const home = homes.get(root(persona.file)) ?? { seats: 0, people: new Set() };
++      home.seats += 1;
++      home.people.add(persona.file);
++      homes.set(root(persona.file), home);
++    }
++    const from = [...homes].sort((a, b) => b[1].seats - a[1].seats || (a[0] < b[0] ? -1 : 1))
++      .map(([home, { seats, people }]) => `\`${home}\` ${seats} (${people.size} Persona${people.size === 1 ? '' : 's'})`);
++    return `| \`${name(path)}\` | ${seats.length} | ${seats.filter(({ persona }) => !persona).length} | ${from.join('<br>') || '—'} |`;
++  });
++  const persons = [...people].sort((a, b) => b[1].seats.length - a[1].seats.length || (a[0] < b[0] ? -1 : 1))
++    .map(([file, { title, seats }]) => `| ${cell(title)} | \`${file}\` | ${seats.length} | ${seats.map(cell).join('<br>')} |`);
++  return ['# Who sits where', '', '| Persona | File | Seats | Which |', '|---|---|---|---|', ...(persons.length ? persons : ['| — | — | 0 | — |']), '',
++    '## Where they come from', '', '| Company | Seats | Vacant | Seats held from |', '|---|---|---|---|', ...rows, ''].join('\n');
++}
++
++function overviews(repo: string) {
++  const houses = existsSync(resolve(repo, 'playhouses')) ? readdirSync(resolve(repo, 'playhouses')).sort() : [];
++  return ['company/README.md', ...houses.map(house => `playhouses/${house}/company/README.md`)].filter(path => existsSync(resolve(repo, path)));
++}
++
++export function main(argv: string[]) {
++  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: {
++    repo: { type: 'string', default: '.' }, write: { type: 'boolean', default: false }, across: { type: 'boolean', default: false },
++  } });
++  if (values.across ? positionals.length || values.write : !positionals.length) {
++    console.error('usage: node casting.ts [--repo <path>] [--write] <company overview>...\n       node casting.ts [--repo <path>] --across');
++    return 2;
++  }
++  const repo = resolve(values.repo);
++  const read = (path: string, revision?: string) => revision === undefined ? readFileSync(resolve(repo, path), 'utf8')
++    : execFileSync('git', ['-C', repo, 'show', '--end-of-options', `${revision}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
++  let status = 0;
++  if (values.across) {
++    const companies = overviews(repo).flatMap(path => {
++      try { return [{ path, seats: readSeats(path, read(path), read) }]; } catch (error) {
++        console.error(`${path}: ${(error as Error).message}`);
++        status = 1;
++        return [];
++      }
++    });
++    console.log(acrossCompanies(companies));
++    return status;
++  }
++  for (const path of positionals) {
++    try {
++      const text = read(path);
++      const wanted = writeSeats(path, text, read);
++      if (wanted === text) console.log(`${path}: the seats agree with the front matter`);
++      else if (values.write) {
++        writeFileSync(resolve(repo, path), wanted);
++        console.log(`${path}: the seats are written`);
++      } else {
++        console.error(`${path}: the seats differ from the front matter. Run casting.ts --write.`);
++        status = 1;
++      }
++    } catch (error) {
++      console.error(`${path}: ${(error as Error).message}`);
++      status = 1;
++    }
++  }
++  return status;
++}
++
++if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+index c60de5d..9f96a23 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts
+@@ -30,7 +30,7 @@ function ordered<T>(items: Iterable<T>, key: (item: T) => string) {
+   return Array.from(items).sort((a, b) => compare(key(a), key(b)));
+ }
+ 
+-function textOf(node: Nodes): string {
++export function textOf(node: Nodes): string {
+   if ('value' in node) return node.value;
+   if ('alt' in node) return node.alt ?? '';
+   return 'children' in node ? node.children.map(textOf).join('') : '';
+@@ -162,8 +162,8 @@ function parseMarkdown(doc: Document): Parsed {
+     }
+     if ('lenders' in data) {
+       for (const [name, revision] of Object.entries(record(data.lenders))) {
+-        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(requiredText(revision))) {
+-          throw new Error('lenders: expected <name>: <full Git SHA>');
++        if (!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || lentFile.test(name)) || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(requiredText(revision))) {
++          throw new Error('lenders: expected <name or path of one borrowed file>: <full Git SHA>');
+         }
+         lenders.set(name, new Set([revision as string]));
+         declaredLenders.push(name);
+@@ -220,6 +220,9 @@ function lender(path: string) {
+   if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'playhouses' ? 'playhouse' : 'play'}`] };
+ }
+ 
++// One file may have a revision of its own. Then it counts for this file, and the lender's revision for all the others.
++const pinNames = (doc: Parsed, path: string, names: string[]) => doc.lenders.has(path) ? [path] : names;
++
+ function hasBackslashOrControlChar(value: string): boolean {
+   for (let i = 0; i < value.length; i += 1) {
+     const code = value.charCodeAt(i);
+@@ -272,7 +275,7 @@ export function buildIndex(snapshots: Snapshot[]) {
+       const from = lender(resolvedPath);
+       if (from && !doc.path.startsWith(from.folder)) {
+         const set = consumedLenders.get(doc.address) ?? new Set<string>();
+-        for (const name of from.names) set.add(name);
++        for (const name of pinNames(doc, resolvedPath, from.names)) set.add(name);
+         consumedLenders.set(doc.address, set);
+       }
+     }
+@@ -397,9 +400,10 @@ export function buildIndex(snapshots: Snapshot[]) {
+         if (!from || doc.path.startsWith(from.folder) || checkedLoans.has(path)) continue;
+         checkedLoans.add(path);
+         const set = consumedLenders.get(doc.address) ?? new Set<string>();
+-        for (const name of from.names) set.add(name);
++        const pins = pinNames(doc, path, from.names);
++        for (const name of pins) set.add(name);
+         consumedLenders.set(doc.address, set);
+-        const revisions = [...new Set(from.names.flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
++        const revisions = [...new Set(pins.flatMap(name => [...(doc.lenders.get(name) ?? [])]))];
+         if (!revisions.length) {
+           diagnostics.push({
+             code: 'missing-lender-revision',
+@@ -656,6 +660,36 @@ export function buildIndex(snapshots: Snapshot[]) {
+     });
+   }
+ 
++  // A file without a type that names a Position in one of its sections is a casting, and each such section is a seat.
++  for (const doc of documents.values()) {
++    if (doc.docType || !doc.frontMatter) continue;
++    const seats = new Map<string, { position: string[]; persona: string[] }>();
++    for (const use of doc.uses) {
++      let type: string | undefined;
++      try { type = referenced.get(targetAddress(doc, use.url, use.relative).split('#')[0])?.docType; } catch { continue; }
++      if (type !== 'position' && type !== 'persona') continue;
++      const seat = seats.get(use.section) ?? { position: [], persona: [] };
++      seat[type].push(use.url);
++      seats.set(use.section, seat);
++    }
++    if (![...seats].some(([section, seat]) => section && seat.position.length)) continue;
++    const refuse = (section: string, message: string, target?: string) => diagnostics.push({ code: 'seat-casting',
++      location: doc.address + (section ? '#' + section : ''), field: 'uses', ...(target ? { target } : {}), message });
++    const standing = new Map<string, string>();
++    for (const [section, { position, persona }] of seats) {
++      if (!section) {
++        refuse('', 'This file casts by section. Name each Position and Persona under the section of its seat.', [...position, ...persona][0]);
++        continue;
++      }
++      if (position.length !== 1) refuse(section, `A seat has one Position, and this one names ${position.length}.`);
++      if (persona.length > 1) refuse(section, `A seat has one Persona or stands vacant, and this one names ${persona.length}.`);
++      for (const url of position) {
++        if (standing.has(url)) refuse(section, `This Position has a seat already, under #${standing.get(url)}.`, url);
++        else standing.set(url, section);
++      }
++    }
++  }
++
+   for (const doc of documents.values()) {
+     const used = consumedLenders.get(doc.address);
+     for (const name of doc.declaredLenders) {
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
+index 73efc1d..48ec2bb 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts
+@@ -3,9 +3,9 @@ import { execFileSync } from 'node:child_process';
+ export type Snapshot = { name: string; repo: string; revision: string; scope: string[] };
+ export type Document = { scope: string; path: string; text: string };
+ 
+-export const defaultScope = ['playmaking', 'plays', 'patterns', 'playhouses'];
++export const defaultScope = ['playmaking', 'plays', 'patterns', 'playhouses', 'company'];
+ const historical = /^(?:playmaking\/[^/]+\/(?:evaluation|rehearsals|skills)|patterns\/[^/]+\/rehearsals|plays\/[^/]+\/rehearsals)\//;
+-const commissions = /^(?:(?:patterns|plays|playhouses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
++const commissions = /^(?:(?:patterns|plays|playhouses|productions)\/[^/]+|(?:performances|publications)\/[^/]+\/[^/]+|company|playmaking\/[^/]+\/(?:company|(?:skills|shared|evaluation)\/[^/]+))\/commissions\//;
+ const vendor = /(?:^|\/)(?:vendor|node_modules)\//;
+ const optedIn = (scope: string[], file: string, pattern: RegExp) =>
+   scope.some(s => pattern.test(`${s}/`) && (file === s || file.startsWith(`${s}/`)));
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+index 0455698..0f6052d 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts
+@@ -1,11 +1,12 @@
+ import assert from 'node:assert/strict';
+ import { execFileSync, spawnSync } from 'node:child_process';
+-import { cpSync, mkdirSync, mkdtempSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
++import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
+ import { dirname, join } from 'node:path';
+ import { tmpdir } from 'node:os';
+ import { fileURLToPath } from 'node:url';
+ import test, { type TestContext } from 'node:test';
+ import { stringify } from 'yaml';
++import { acrossCompanies, main as casting, readSeats, writeSeats } from './casting.ts';
+ import { bibliography, orcid, publicationKey } from './lore-identity.ts';
+ import { buildIndex } from './lore-index.ts';
+ import { queryIndex } from './query-lore.ts';
+@@ -407,6 +408,9 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+   const sharedBrief = `${root}/shared/sourcebook/commissions/first/brief.md`;
+   const evalDoc = `${root}/evaluation/room-tone/play.md`;
+   const evalBrief = `${root}/evaluation/room-tone/commissions/first/brief.md`;
++  const standingDoc = 'company/critic.md';
++  const standingBrief = 'company/commissions/first/brief.md';
++  const standingAuth = 'company/commissions/first/authorizations/auth-1.md';
+   const nestedNonUnit = 'plays/demo/nested/commissions/note.md';
+   const allBriefs = [
+     playBrief,
+@@ -420,6 +424,8 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+     skillBrief,
+     sharedBrief,
+     evalBrief,
++    standingBrief,
++    standingAuth,
+   ];
+   const files: Record<string, string> = {
+     [playDoc]: '# Demo Play\n',
+@@ -432,6 +438,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+     [skillDoc]: '# Skill\n',
+     [sharedDoc]: '# Shared Notes\n',
+     [evalDoc]: '# Room Tone\n',
++    [standingDoc]: '# Critic\n',
+     [nestedNonUnit]: '# Nested Note\n',
+   };
+   for (const brief of allBriefs) {
+@@ -446,6 +453,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+   assert.ok(defaultIdx.nodes.includes('authored:' + patDoc));
+   assert.ok(defaultIdx.nodes.includes('authored:' + companyDoc));
+   assert.ok(defaultIdx.nodes.includes('authored:' + sharedDoc));
++  assert.ok(defaultIdx.nodes.includes('authored:' + standingDoc), 'the default scan covers the standing company/');
+   assert.ok(defaultIdx.nodes.includes('authored:' + nestedNonUnit), 'non-unit nested commissions/ stays indexed');
+   for (const brief of allBriefs) {
+     assert.ok(!defaultIdx.nodes.includes('authored:' + brief), `default should skip ${brief}`);
+@@ -463,6 +471,7 @@ test('#432 part A skips unit-root commissions/ even under parent --scope unless
+     [`${root}/shared/sourcebook`, sharedDoc, sharedBrief],
+     [`${root}/skills/khai-dramaturg`, skillDoc, skillBrief],
+     [`${root}/evaluation/room-tone`, evalDoc, evalBrief],
++    ['company', standingDoc, standingBrief],
+   ];
+   for (const [parentScope, keepDoc, skipBrief] of scopedChecks) {
+     const idx = buildIndex([{ ...base, scope: [parentScope] }]);
+@@ -1009,3 +1018,192 @@ test('512: a Playhouse or a Play owns itself, and every file of it can be borrow
+   const foreign = writeCommit(base, { [place]: room(persona, 'A lamp.') }, 'a Playhouse cannot belong to its Persona');
+   assert.deepEqual(codes(buildCli(base.repo, foreign).index)[0], ['owner-cycle', 'owner-mismatch']);
+ });
++
++const position = (title: string) => `---\ntitle: ${title}\ntype: position\nlanguage: en\n---\n\n## Has\n\nA place.\n`;
++const guest = (title: string, text = 'Somebody.') => `---\ntitle: ${title}\ntype: persona\nlanguage: de\nowner: playhouses/grimm/playhouse.md\n---\n\n## Projection\n\n${text}\n`;
++const company = (seats: Record<string, string[]>, lenders: Record<string, string> = {}, whole: string[] = []) => {
++  const pins = Object.entries(lenders).map(([name, sha]) => `  ${name}: "${sha}"\n`).join('');
++  const lists = Object.entries(seats).map(([seat, files]) => `    ${seat}:\n      required:\n${files.map(file => `        - ${file}\n`).join('')}`).join('');
++  return `---\nlanguage: en\n${pins && `lenders:\n${pins}`}uses:\n${whole.length ? `  required:\n${whole.map(file => `    - ${file}\n`).join('')}` : ''}  sections:\n${lists}---\n\n# The Company\n\n`
++    + Object.keys(seats).map(seat => `## ${seat}\n\nA seat.\n`).join('\n');
++};
++const jacobFile = 'playhouses/grimm/personas/jacob.md';
++const wilhelmFile = 'playhouses/grimm/personas/wilhelm.md';
++const troupe = (t: Parameters<typeof fixture>[0]) => fixture(t, {
++  'playhouses/grimm/playhouse.md': '---\ntitle: Grimm\ntype: place\nlanguage: de\nowner: playhouses/grimm/playhouse.md\n---\n\n## Name\n\nGrimm\n',
++  [jacobFile]: guest('Jacob'), [wilhelmFile]: guest('Wilhelm'),
++  'company/intendant.md': position('Intendant'), 'company/critic.md': position('Critic'),
++});
++
++test('a seat has one Position and one Persona, or stands vacant', t => {
++  const base = troupe(t);
++  const lenders = { grimm: base.revision };
++  const read = (text: string, path = 'company/README.md') => {
++    const { index } = buildCli(base.repo, writeCommit(base, { [path]: text }, 'cast'));
++    return index.diagnostics.map((item: { code: string; location: string }) => `${item.code} ${item.location.split('#')[1] ?? ''}`.trim());
++  };
++  const [intendant, critic] = ['company/intendant.md', 'company/critic.md'];
++  // A Repertoire that only offers Personas is no casting.
++  assert.deepEqual(read(company({ historical: [jacobFile, wilhelmFile] }).replace('language: en\n', 'language: en\nowner: playhouses/grimm/playhouse.md\n'), 'playhouses/grimm/repertoire.md'), []);
++  assert.deepEqual(read(company({ intendant: [intendant, jacobFile], critic: [critic, wilhelmFile] }, lenders)), []);
++  assert.deepEqual(read(company({ intendant: [intendant], critic: [critic] })), [], 'both vacant');
++  assert.deepEqual(read(company({ intendant: [intendant, jacobFile], critic: [critic, jacobFile] }, lenders)), [], 'one Persona may hold two seats');
++  assert.deepEqual(read(company({ intendant: [intendant, jacobFile, wilhelmFile], critic: [critic] }, lenders)), ['seat-casting intendant']);
++  assert.deepEqual(read(company({ intendant: [intendant], critic: [jacobFile] }, lenders)), ['seat-casting critic'], 'a Persona without a Position');
++  assert.deepEqual(read(company({ intendant: [intendant, critic] })), ['seat-casting intendant'], 'two Positions');
++  assert.deepEqual(read(company({ intendant: [intendant], critic: [intendant] })), ['seat-casting critic'], 'one Position on two seats');
++  assert.deepEqual(read(company({ intendant: [intendant] }, lenders, [jacobFile])), ['seat-casting'], 'a Persona beside the seats');
++});
++
++test('one borrowed file may have a revision of its own', t => {
++  const base = troupe(t);
++  const first = base.revision;
++  const second = writeCommit(base, { [jacobFile]: guest('Jacob', 'Somebody older.'), [wilhelmFile]: guest('Wilhelm', 'Somebody warmer.') }, 'both change');
++  const seats = { intendant: ['company/intendant.md', jacobFile], critic: ['company/critic.md', wilhelmFile] };
++  const read = (lenders: Record<string, string>, chosen: Record<string, string[]> = seats) => {
++    const { index } = buildCli(base.repo, writeCommit(base, { 'company/README.md': company(chosen, lenders) }, 'cast'));
++    return [index.diagnostics.map((item: { code: string }) => item.code), index.gaps.map((item: { target: string }) => item.target)];
++  };
++  assert.deepEqual(read({ grimm: second }), [[], []], 'one revision for both, as before');
++  assert.deepEqual(read({ grimm: second, [jacobFile]: first }), [[], [jacobFile]], 'Jacob stays at the first, and only he has changed since');
++  assert.deepEqual(read({ [jacobFile]: first, [wilhelmFile]: second }), [[], [jacobFile]], 'without a revision for the lender');
++  assert.deepEqual(read({ [jacobFile]: first })[0], ['missing-lender-revision'], 'Wilhelm needs one too');
++  assert.deepEqual(read({ grimm: second, [jacobFile]: '0'.repeat(40) })[0], ['invalid-lender-revision']);
++  assert.deepEqual(read({ grimm: second, [jacobFile]: first }, { critic: ['company/critic.md', wilhelmFile] })[0], ['unused-lender'], 'a pin nobody uses');
++  assert.deepEqual(read({ grimm: second, [jacobFile]: first, [wilhelmFile]: second })[0], ['unused-lender'], 'the lender covers nobody any more');
++  assert.ok(read({ grimm: second, 'company/critic.md': first })[0].includes('invalid-declaration'), 'only what a lender owns can be pinned');
++});
++
++const shown = (seat: string) => (text: string) => new RegExp(`### ${seat}\\n\\n([\\s\\S]*?)\\n\\n`).exec(text + '\n\n')?.[1];
++
++test('the seats of an overview are written from its front matter', t => {
++  const base = troupe(t);
++  const at = 'company/README.md';
++  const files = new Map([
++    ['company/intendant.md', position('Intendant')], ['company/critic.md', position('Critic')],
++    [jacobFile, guest('Jacob')], [wilhelmFile, guest('Wilhelm')],
++  ]);
++  const read = (path: string, revision?: string) => {
++    const text = files.get(path);
++    if (text === undefined || revision && revision !== base.revision) throw new Error(`no ${path}`);
++    return text;
++  };
++  const overview = (seats: Record<string, string[]>, lenders: Record<string, string> = {}) =>
++    company(seats, lenders).replace(/^## /gm, '### ') + '\n## The Owner\n\nThe Owner decides.\n';
++  const vacant = writeSeats(at, overview({ intendant: ['company/intendant.md'], critic: ['company/critic.md'] }), read);
++  assert.equal(shown('critic')(vacant), '- Position: [Critic](critic.md)\n- Persona: Vacant\n- Source revision: —');
++  assert.equal(writeSeats(at, vacant, read), vacant, 'writing twice changes nothing');
++  assert.match(vacant, /\n\n## The Owner\n\nThe Owner decides\.\n$/, 'what follows the seats stays');
++
++  const seats = { intendant: ['company/intendant.md'], critic: ['company/critic.md', jacobFile] };
++  for (const name of ['grimm', 'grimm-playhouse', jacobFile]) {
++    const cast = writeSeats(at, overview(seats, { [name]: base.revision }), read);
++    assert.equal(shown('critic')(cast), `- Position: [Critic](critic.md)\n- Persona: [Jacob](../${jacobFile})\n- Source revision: \`${base.revision}\``);
++    assert.equal(writeSeats(at, cast.replace('`' + base.revision, '`' + '0'.repeat(40)), read), cast, 'a wrong revision is found');
++    assert.equal(writeSeats(at, cast.replace('[Jacob]', '[Wilhelm]'), read), cast, 'a hand-made change is found');
++  }
++  for (const [text, message] of [
++    [overview(seats), /without a revision/],
++    [overview({ critic: ['company/critic.md', jacobFile, wilhelmFile] }, { grimm: base.revision }), /more than one persona/],
++    [overview({ critic: [jacobFile] }, { grimm: base.revision }), /names no Position/],
++    [overview(seats, { grimm: base.revision }).replace('### critic', '### Somebody'), /no heading of its own/],
++    ['# The Company\n', /no front matter/],
++    ['---\nlanguage: en\n---\n\n# The Company\n', /names no seat/],
++  ] as const) assert.throws(() => writeSeats(at, text, read), message);
++
++  // A Playhouse casts its own Personas in its own language, and names no revision for them.
++  const house = 'playhouses/grimm/company/README.md';
++  files.set('playhouses/grimm/company/gastgeber.md', position('Gastgeber'));
++  const own = writeSeats(house, overview({ gastgeber: ['playhouses/grimm/company/gastgeber.md', jacobFile] }).replace('language: en', 'language: de-DE'), read);
++  assert.equal(shown('gastgeber')(own), '- Position: [Gastgeber](gastgeber.md)\n- Persona: [Jacob](../personas/jacob.md)\n- Fassung der Quelle: aus diesem Haus');
++});
++
++test('one Persona may hold several seats, at the root, at home and with a sibling, and the pages show it', t => {
++  const mathilde = 'playhouses/grimm/personas/mathilde.md';
++  const maren = 'playhouses/andersen/personas/maren.md';
++  const place = (house: string) => `---\ntitle: ${house}\ntype: place\nlanguage: de\nowner: playhouses/${house}/playhouse.md\n---\n\n## Name\n\n${house}\n`;
++  const first = fixture(t, {
++    'playhouses/grimm/playhouse.md': place('grimm'), 'playhouses/andersen/playhouse.md': place('andersen'),
++    [mathilde]: guest('Mathilde'), [maren]: guest('Maren').replace('playhouses/grimm', 'playhouses/andersen'),
++    'company/intendant.md': position('Intendant'), 'company/critic.md': position('Critic'), 'company/impresario.md': position('Impresario'),
++    'playhouses/grimm/company/intendant.md': position('Intendant'), 'playhouses/grimm/company/director.md': position('Director'),
++    'playhouses/andersen/company/director.md': position('Director'),
++  });
++  const second = writeCommit(first, { [mathilde]: guest('Mathilde', 'Somebody, a year later.') }, 'Mathilde changes');
++  const pages = {
++    'company/README.md': company({ intendant: ['company/intendant.md', mathilde], impresario: ['company/impresario.md', mathilde], critic: ['company/critic.md'] }, { grimm: first.revision }),
++    'playhouses/grimm/company/README.md': company({ intendant: ['playhouses/grimm/company/intendant.md', mathilde], director: ['playhouses/grimm/company/director.md', maren] }, { andersen: second }),
++    'playhouses/andersen/company/README.md': company({ director: ['playhouses/andersen/company/director.md', mathilde] }, { grimm: second }),
++  };
++  const cast = writeCommit(first, pages, 'three Companies');
++  const { index } = buildCli(first.repo, cast);
++  assert.deepEqual(index.diagnostics, [], 'the index refuses none of it');
++  assert.deepEqual(index.gaps.map((gap: { code: string }) => gap.code), ['lender-target-changed'], 'only the root still has the older text, on both seats');
++
++  execFileSync('git', ['-C', first.repo, 'checkout', '-q', '-f', cast]);
++  const run = (...args: string[]) => {
++    const said: string[] = [];
++    const log = t.mock.method(console, 'log', (text: string) => { said.push(text); });
++    const error = t.mock.method(console, 'error', (text: string) => { said.push(text); });
++    try { return { status: casting(['--repo', first.repo, ...args]), said: said.join('\n') }; } finally { log.mock.restore(); error.mock.restore(); }
++  };
++  assert.equal(run('--write', ...Object.keys(pages)).status, 0);
++  assert.equal(run(...Object.keys(pages)).status, 0, 'a page that shows several seats passes');
++  const root = readFileSync(join(first.repo, 'company/README.md'), 'utf8');
++  assert.match(root, /- Source revision: `[0-9a-f]{40}`\n- Other seats here: \[Impresario\]\(#impresario\)\n/);
++  assert.equal(root.match(/Other seats here/g)!.length, 2, 'at both seats, and not at the vacant one');
++  const andersen = readFileSync(join(first.repo, 'playhouses/andersen/company/README.md'), 'utf8');
++  assert.match(andersen, /- Persona: \[Mathilde\]\(\.\.\/\.\.\/grimm\/personas\/mathilde\.md\)\n/);
++  assert.doesNotMatch(andersen, /Other seats/, 'a page speaks of its own seats only');
++
++  const { status, said } = run('--across');
++  assert.equal(status, 0, 'it shows and never refuses');
++  assert.ok(said.includes(`| Mathilde | \`${mathilde}\` | 4 | Intendant, \`company\`, at \`${first.revision}\`<br>Impresario, \`company\`, at \`${first.revision}\``
++    + `<br>Director, \`playhouses/andersen/company\`, at \`${second}\`<br>Intendant, \`playhouses/grimm/company\`, of this house |`), said);
++  assert.ok(said.includes(`| Maren | \`${maren}\` | 1 | Director, \`playhouses/grimm/company\`, at \`${second}\` |`), said);
++  assert.ok(said.includes('| `company` | 3 | 1 | `playhouses/grimm` 2 (1 Persona) |'), said);
++  assert.ok(said.includes('| `playhouses/grimm/company` | 2 | 0 | `playhouses/andersen` 1 (1 Persona)<br>`playhouses/grimm` 1 (1 Persona) |'), said);
++
++  const read = (path: string) => readFileSync(join(first.repo, path), 'utf8');
++  assert.throws(() => readSeats('playhouses/andersen/company/README.md', pages['playhouses/andersen/company/README.md'].replace(/lenders:\n.*\n/, ''), read),
++    /without a revision/, 'a sibling pins what it borrows');
++  assert.match(acrossCompanies([]), /\| — \| — \| 0 \| — \|/);
++  assert.equal(run('--across', 'company/README.md').status, 2);
++});
++
++test('query-lore answers in sentences with the same exit code as its JSON', t => {
++  const dir = mkdtempSync(join(tmpdir(), 'query-lore-prose-'));
++  t.after(() => rmSync(dir, { recursive: true, force: true }));
++  const { repo, revision } = fixture(t, {
++    [commons]: lore({
++      publications: [{ id: hardin, title: 'The Tragedy of the Commons', year: 1968, authors: [{ name: 'Hardin, Garrett' }] }],
++      claims: [{ id: 'shared-use', evidence: [hardin] }],
++    }, ['shared-use']),
++  });
++  const clean = buildIndex([{ name: '', repo, revision, scope: [] }]);
++  const run = (index: unknown, ...args: string[]) => {
++    const path = join(dir, 'index.json');
++    writeFileSync(path, JSON.stringify(index));
++    const result = spawnSync(process.execPath,
++      [fileURLToPath(new URL('./query-lore.ts', import.meta.url)), '--index', path, ...args], { encoding: 'utf8', windowsHide: true });
++    return { code: result.status, text: result.stdout, error: result.stderr };
++  };
++  const claim = ['--kind', 'claim', '--key', `${commons}#shared-use`];
++
++  const answer = run(clean, ...claim, '--prose');
++  assert.equal(answer.code, 0, answer.error);
++  assert.match(answer.text, /^The claim .*#shared-use is in this index\.\n/);
++  assert.match(answer.text, /It rests on, .*\n- the publication “The Tragedy of the Commons” by Hardin, Garrett \(1968, doi:10\.1126\/science\.162\.3859\.1243\)/);
++  assert.match(answer.text, /a credit to Hardin, Garrett, not tied to one known person/);
++  assert.ok(answer.text.includes(revision));
++  assert.ok(answer.text.endsWith('(exit code 0)\n'));
++  assert.doesNotMatch(answer.text, /undefined|null|bib:|credit:|[{}]/);
++  assert.match(run(clean, '--kind', 'claim', '--key', 'nothing.md#here', '--prose').text, /^The claim nothing\.md#here is not in this index\./);
++  assert.match(run(clean, '--prose').text, /^The index holds 1 document, 1 claim, 1 publication and 1 researcher or credit\./);
++
++  const faulty = { ...clean, diagnostics: [{ code: 'missing-target', location: 'a.md', field: 'uses', target: 'b.md', message: 'Target is absent from the indexed scope.' }] };
++  for (const args of [claim, [...claim, '--prose'], ['--prose']]) assert.equal(run(faulty, ...args).code, 1);
++  assert.match(run(faulty, '--prose').text, /1 finding to put right:\n- a\.md, uses: Target is absent from the indexed scope\. It concerns b\.md\./);
++  assert.deepEqual(JSON.parse(run(clean, ...claim).text), JSON.parse(JSON.stringify(queryIndex(clean, { kind: 'claim', key: `${commons}#shared-use` }))));
++  assert.equal(run(clean).code, 2);
++});
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/prose.ts b/playmaking/opera/skills/khai-dramaturg/scripts/prose.ts
+new file mode 100644
+index 0000000..480d12f
+--- /dev/null
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/prose.ts
+@@ -0,0 +1,102 @@
++// The same answer as the JSON, in sentences for a person or a model. It decides nothing.
++import type { Index } from './lore-index.ts';
++import type { queryIndex } from './query-lore.ts';
++
++type Finding = Index['diagnostics'][number];
++
++const list = (items: string[]) => items.map(item => `- ${item}`).join('\n');
++const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
++const series = (items: string[]) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
++const sentence = (text: string) => /[.!?]$/.test(text) ? text : `${text}.`;
++
++/** A citation is known by its title, everything else by the address it has in the index. */
++function describe(index: Index, node: string) {
++  const at = node.indexOf(':');
++  const [kind, key] = [node.slice(0, at), node.slice(at + 1)];
++  if (kind === 'publication') {
++    const entry = index.publications.find(item => item.key === key);
++    if (entry) return publication(entry);
++  }
++  if (kind === 'researcher') {
++    const entry = index.researchers.find(item => item.key === key);
++    if (entry) return key.startsWith('credit:')
++      ? `a credit to ${entry.name}, not tied to one known person` : `the researcher ${entry.name} (${key})`;
++  }
++  return `the ${kind === 'authored' ? 'text' : kind} ${key}`;
++}
++
++function publication(entry: Index['publications'][number]) {
++  const key = entry.key.startsWith('bib:') ? '' : `, ${entry.key}`;
++  return `the publication “${entry.title}” by ${series(entry.authors.map(author => author.name))} (${entry.year}${key})`;
++}
++
++function finding({ location, field, message, target, ...rest }: Finding) {
++  const { code: _, ...details } = rest as Record<string, unknown>;
++  const more = Object.entries(details).map(([name, value]) => `${name}: ${String(value)}`);
++  return `${location}, ${field}: ${sentence(message)}${target ? ` It concerns ${target}.` : ''}${more.length ? ` (${more.join(', ')})` : ''}`;
++}
++
++function coverage(index: Index) {
++  return index.snapshots.map(({ name, revision, scope, defaultScope }) =>
++    `${name ? `The lender ${name}` : 'This repository'} was read at ${revision}, in ${series(scope)}${defaultScope ? ', the usual scope' : ''}.`).join('\n');
++}
++
++function findings(index: Index) {
++  const parts = [];
++  if (index.diagnostics.length) {
++    parts.push(`The whole index has ${count(index.diagnostics.length, 'finding', 'findings')} to put right:\n${list(index.diagnostics.map(finding))}`);
++  }
++  if (index.gaps.length) {
++    parts.push(`Its coverage has ${count(index.gaps.length, 'gap', 'gaps')}:\n${list(index.gaps.map(finding))}`);
++  }
++  return parts;
++}
++
++function ending(index: Index) {
++  const code = index.diagnostics.length ? 1 : 0;
++  return `${code ? 'The index has findings to review.' : 'The index has no findings to review.'} (exit code ${code})`;
++}
++
++export function indexInProse(index: Index) {
++  const total = (kind: string) => index.nodes.filter(node => node.startsWith(`${kind}:`)).length;
++  return [
++    `The index holds ${count(index.documents.length, 'document', 'documents')}, ${count(total('claim'), 'claim', 'claims')}, `
++      + `${count(total('publication'), 'publication', 'publications')} and ${count(total('researcher'), 'researcher or credit', 'researchers and credits')}.`,
++    coverage(index), ...findings(index), ending(index),
++  ].join('\n\n');
++}
++
++export function answerInProse(index: Index, result: ReturnType<typeof queryIndex>) {
++  const { query, forward, reverse, sharedAncestry } = result;
++  const self = `${query.kind}:${query.key}`;
++  const known = query.exact ? 'is in this index' : forward.definite.length || reverse.definite.length
++    ? 'is named by other files, but this index holds no such entry' : 'is not in this index';
++  const subject = describe(index, self);
++  const parts = [`${subject[0].toUpperCase()}${subject.slice(1)} ${known}.`];
++  const told = new Set([self]);
++  const say = (title: string, nodes: string[]) => {
++    const fresh = nodes.filter(node => !told.has(node));
++    for (const node of fresh) told.add(node);
++    if (fresh.length) parts.push(`${title}\n${list(fresh.map(node => describe(index, node)))}`);
++  };
++  say('Its parts:', forward.definite.filter(node => node.startsWith(`${self}#`)));
++  say('It rests on, directly or through another entry:', forward.definite);
++  say('It rests on these only where an optional use is taken up:', forward.optional);
++  const above = new Set(told);
++  told.clear();
++  told.add(self);
++  say('These rest on it, directly or through another entry:', reverse.definite);
++  say('These rest on it only where an optional use is taken up:', reverse.optional);
++  for (const node of above) told.add(node);
++  say('These share a claim or a publication with it:', [...sharedAncestry.definite, ...sharedAncestry.optional]);
++
++  const leads = [
++    ...result.bibliographyLeads.map(publication),
++    ...result.researcherLeads.map(({ name, location }) => `${name}, credited in ${location}`),
++  ];
++  if (leads.length) parts.push(`Perhaps the same, and somebody has to decide:\n${list(leads)}`);
++  if (result.unresolvedAddresses.length) {
++    parts.push(`Named on the way, but not in this index:\n${list(result.unresolvedAddresses.map(node => describe(index, node)))}`);
++  }
++  return [...parts, coverage(index), ...findings(index), ending(index)].join('\n\n');
++}
+diff --git a/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts b/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts
+index e043a4c..e5c1345 100644
+--- a/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts
++++ b/playmaking/opera/skills/khai-dramaturg/scripts/query-lore.ts
+@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
+ import { parseArgs } from 'node:util';
+ import { bibliography, fields, list, normalizeText, orcid, publicationKey, record, requiredText } from './lore-identity.ts';
+ import { groupEdges, type Index } from './lore-index.ts';
++import { answerInProse, indexInProse } from './prose.ts';
+ 
+ type Edge = Index['edges'][number];
+ type Kind = 'researcher' | 'publication' | 'claim' | 'authored';
+@@ -90,12 +91,18 @@ function main() {
+     kind: { type: 'string' },
+     key: { type: 'string' },
+     record: { type: 'string' },
++    prose: { type: 'boolean', default: false },
+   } });
+-  if (!values.index) throw new Error('supply --index <index.json> plus --kind <kind> --key <address>, or --record <bibliography.json>');
++  if (!values.index) throw new Error('supply --index <index.json> plus --kind <kind> --key <address>, or --record <bibliography.json>; add --prose for sentences');
+   const index = JSON.parse(readFileSync(values.index, 'utf8')) as Index;
+   if (index.version !== 1 || !Array.isArray(index.edges) || !Array.isArray(index.nodes)) {
+     throw new Error('expected a version 1 LORE index');
+   }
++  if (index.diagnostics.length) process.exitCode = 1;
++  if (values.prose && !values.record && !values.kind && !values.key) {
++    console.log(indexInProse(index));
++    return;
++  }
+   let result: ReturnType<typeof queryIndex>;
+   if (values.record && !values.kind && !values.key) {
+     result = queryIndex(index, { bibliography: JSON.parse(readFileSync(values.record, 'utf8')) });
+@@ -105,8 +112,7 @@ function main() {
+   } else {
+     throw new Error('choose --record or one of researcher, publication, claim, authored with --kind and --key');
+   }
+-  console.log(JSON.stringify(result, null, 2));
+-  if (index.diagnostics.length) process.exitCode = 1;
++  console.log(values.prose ? answerInProse(index, result) : JSON.stringify(result, null, 2));
+ }
+ 
+ function isMainModule() {

@@ -71,6 +71,8 @@ It ends with an error only if a page can't be read. **We suggest to put it into 
 
 ## Three pull requests
 
+**Ready with letters and one joined patch for the Dramaturg: [`letters.md`](letters.md) (1445).**
+
 | | What | Files here | Goes after |
 |---|---|---|---|
 | 1 | **The Dramaturg:** seats, a revision for one file, `casting.ts`, several seats, and answers in sentences (1410) | `../dramaturg-after-step-5.patch`, `../dramaturg-seats.patch`, `../dramaturg-pin-per-file.patch`, `dramaturg-casting.patch`, `dramaturg-several-seats.patch`, `dramaturg-prose.patch`, in this order | rename step 5 |
