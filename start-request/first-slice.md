@@ -62,9 +62,9 @@ Tongues, a repeat, a reading by a model, a change to the Pattern files, a Castin
 |---|---|
 | `promptbook-delivery/slice-1/SHA256SUMS` | `3b8d4ff5b07349296d9913e4017373e1eaf29da599a7fc546986b4feb6861320` |
 | `promptbook-delivery/run-slice.mjs` | `77778651f7854b36e8138b52d5571e8c9ffcdc87b52a888de2648743390b9661` |
-| `promptbook-delivery/start-slice.ps1` | `73b334ee794a6d494577de6318ad45204a7a376acfe1bfdb2f4edeacceccf997` |
+| `promptbook-delivery/start-slice.ps1` | `89f0d8ae8d890ec32a04ab3c023bf23fc5c71ccbe2df7a158fb16813b4e11c8d` |
 
-Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-13`. Take the frozen commit, `0831f9df2f51dae09c7e1c167e42a0a01427fc7c`.
+Save `start-slice.ps1` as `%PUBLIC%\khai-plays\start\start-slice.ps1`. The room is `%PUBLIC%\khai-plays\room-13`. Take the frozen commit, `1b1e8af129fa411afdee4f50e4ddb7cd9bca398e`.
 
 ```powershell
 $start = "$env:PUBLIC\khai-plays\start\start-slice.ps1"
@@ -82,9 +82,10 @@ pwsh -File $start -Step check      # no model
 **Only after the Owner's yes:**
 
 ```powershell
-pwsh -File $start -Step language -Yes <link to the Owner's comment>
+pwsh -File $start -Step language -Yes '<link to the Owner''s comment>'
 ```
 
+- **The login** is asked for once, by the Owner's own hand. The script then offers to keep it encrypted for this Windows account. `-Step save-login` does that ahead of time or replaces it, and `-Step forget-login` deletes it.
 - Give the reader `results\for-the-reader-language.txt` and `reader-sheet.md`, and nothing else. Post the hash in `results\key-language.sha256` before the reading, and open `private\key-language.json` only after it.
 - `private\beside-the-role-language.txt` holds what the performers said beside their roles. It opens after the reading, together with the key.
 - If the screen says that files weren't opened, report it after the reading. It stands as it is.
