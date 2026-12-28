@@ -2,6 +2,7 @@
 // Puts one finished test record into a clean clone, ready for its Casting. No model, no commit, no push.
 //   node cast.mjs tongues <the folder evaluation-1 that make-record.mjs finished> <clone of KHAI-PLAYS>
 //   node cast.mjs bass <the folder that bass-record.mjs made> <clone of KHAI-PLAYS>
+//   node cast.mjs grimm|andersen <the folder evaluation-1 that lens-record/make-record.mjs finished> <clone> <tip of the rehearsal branch> <posted hash of findings.md> <posted hash of SHA256SUMS-results>
 // It looks for logins and private names first, copies byte for byte, stages, and compares what Git holds with the files.
 // It prints names, numbers and hashes, never a line of a text. Exit 0: the commit may be made. Anything else: stop and report.
 import { spawnSync } from 'node:child_process';
@@ -40,6 +41,14 @@ const KINDS = {
     beside: ['261226-record/SHA256SUMS-record'],
     attributes: false,
   },
+  ...Object.fromEntries(['grimm', 'andersen'].map(lens => [lens, {
+    // The tip and the hashes exist only after the test, so they come with the command.
+    branch: `rehearsal/patterns/${lens}`,
+    target: `patterns/${lens}/rehearsals/evaluation-1`,
+    list: 'SHA256SUMS-results',
+    beside: ['SHA256SUMS-results', 'protocol.md'],
+    attributes: true,
+  }])),
 };
 
 function stop(message) {
@@ -79,7 +88,7 @@ export function traces(folder, names) {
   const forms = [...TRACES, ...accountIn().map(form => ['the account in a path', form])];
   return names.flatMap(name => {
     const text = readFileSync(join(folder, name), 'utf8');
-    return forms.map(([kind, form]) => [name, kind, (text.match(form) ?? []).filter(hit => !/@(?:example\.(?:com|org)|users\.noreply\.github\.com)$/i.test(hit)).length]);
+    return forms.map(([kind, form]) => [name, kind, (text.match(form) ?? []).filter(hit => !/-invented["']?$/.test(hit) && !/@(?:example\.(?:com|org)|users\.noreply\.github\.com)$/i.test(hit)).length]);
   }).filter(([, , count]) => count);
 }
 
@@ -89,14 +98,15 @@ function git(clone, ...args) {
   return done.stdout;
 }
 
-function cast(kind, record, clone) {
-  const { base, branch, target, posted, list, beside, attributes, edit } = KINDS[kind];
+function cast(kind, record, clone, late) {
+  const { base, branch, target, posted, list, beside, attributes, edit } = { ...KINDS[kind], ...late };
   const from = resolve(record);
   const repo = resolve(clone);
   if (!existsSync(join(from, list))) stop(`${list} is missing in ${from}`);
 
   const names = filesIn(from);
   for (const [name, wanted] of Object.entries(posted)) if (sha256(readFileSync(join(from, name))) !== wanted) stop(`${name} is not the file whose hash was posted`);
+  if (late && /<[^>]*(?:link|number|stop)[^>]*>/.test(readFileSync(join(from, 'protocol.md'), 'utf8'))) stop('protocol.md still has an open place in <…>');
   const listed = new Map(readFileSync(join(from, list), 'utf8').trim().split(/\r?\n/).map(line => [line.slice(66), line.slice(0, 64)]));
   for (const [name, wanted] of listed) if (!existsSync(join(from, name)) || sha256(readFileSync(join(from, name))) !== wanted) stop(`${name} has changed or is missing`);
   const extra = names.filter(name => !listed.has(name) && !beside.includes(name));
@@ -143,7 +153,9 @@ function cast(kind, record, clone) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
-  const [kind, record, clone] = process.argv.slice(2);
-  if (!Object.hasOwn(KINDS, kind ?? '') || !record || !clone) stop('usage: node cast.mjs tongues|bass <record> <clone>');
-  cast(kind, record, clone);
+  const [kind, record, clone, tip, findings, results] = process.argv.slice(2);
+  if (!Object.hasOwn(KINDS, kind ?? '') || !record || !clone) stop('usage: node cast.mjs tongues|bass|grimm|andersen <record> <clone>, see the first lines of this file');
+  const lens = !KINDS[kind].base;
+  if (lens && !(/^[0-9a-f]{40}$/.test(tip ?? '') && [findings, results].every(hash => /^[0-9a-f]{64}$/.test(hash ?? '')))) stop('for a lens, name the full tip of its rehearsal branch and the two posted hashes');
+  cast(kind, record, clone, lens ? { base: tip, posted: { 'findings.md': findings, 'SHA256SUMS-results': results } } : undefined);
 }
