@@ -38,4 +38,4 @@ Name the options, privileges or claims that holding costs, limits or excludes.
 
 ## Drives
 
-Name the direction of pressure created by what the Position grants, requires and costs. Leave conduct and outcomes open.
+Name the direction of pressure created by what the Position grants, requires and costs. Give the holder competing pressures where they belong; show openness by leaving the conduct and its consequences unwritten.

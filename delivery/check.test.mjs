@@ -1255,7 +1255,7 @@ const withRegistry = edit => {
 const expandedRegistry = withRegistry(next => { next.collections.festivals = 1; });
 const compatibleChecker = currentChecker
   .replace("'publications', 'playmaking']", "'publications', 'festivals', 'playmaking']")
-  .replace('!hasKeys(tree, collections)', "!hasKeys(tree, collections.filter(name => name !== 'festivals' || Object.hasOwn(tree, name)))")
+  .replace('hasKeys(tree, list)', "hasKeys(tree, list.filter(name => name !== 'festivals' || Object.hasOwn(tree, name)))")
   .replace('some(name => tree[name] !==', 'some(name => Object.hasOwn(tree, name) && tree[name] !==');
 
 test('RC-1 1a directs a combined structural change to two Rigging PRs', t => expectRefusal(t, {
@@ -1294,6 +1294,104 @@ test('RC-1 lands a compatible checker, then the structural registry change', t =
     from: 'workshop/festivals/summer/scene/topic', to: 'rehearsal/festivals/summer/scene',
   }, 'Casting');
 });
+
+const renamedRegistry = withRegistry(next => {
+  next.historicalEvidence.push('houses/*/commissions/*/authorizations/**', 'playhouses/*/commissions/*/authorizations/**');
+  next.collections = Object.fromEntries(Object.entries(next.collections)
+    .map(([name, depth]) => [name === 'houses' ? 'playhouses' : name, depth]));
+});
+const editRenamed = edit => {
+  const next = JSON.parse(renamedRegistry);
+  edit(next);
+  return JSON.stringify(next);
+};
+
+test('RC-5 accepts the rename of houses to playhouses, and the units move with it', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-rename-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const installed = join(cwd, 'check.mjs');
+  copyFileSync(installedChecker, installed);
+  expectRoute(t, {
+    ...riggingRegistry, headFiles: { [registryPath]: renamedRegistry },
+    onPassedMerge: read => writeFileSync(join(cwd, 'units.json'), read(registryPath)),
+  }, 'Rigging');
+  const renamed = { checker: installed, baseFiles: { [registryPath]: renamedRegistry } };
+  const into = unit => ({
+    ...renamed, changes: [`${unit}/record.md`], from: `workshop/${unit}/scene/topic`, to: `rehearsal/${unit}/scene`,
+  });
+  expectRoute(t, into('playhouses/probe'), 'Casting');
+  expectRefusal(t, into('houses/probe'));
+  expectRefusal(t, into('patterns/houses'));
+  // A registry can't go back, because the pattern of the new name would be dropped.
+  expectRefusal(t, { ...renamed, from: 'rigging/routes', to: 'main', changes: [], headFiles: { [registryPath]: currentRegistry } },
+    /drops historical evidence pattern/);
+});
+
+for (const [label, proposed] of [
+  ['both names', editRenamed(next => { next.collections.houses = 1; })],
+  ['neither name', editRenamed(next => { delete next.collections.playhouses; })],
+  ['a deeper Playhouse', editRenamed(next => { next.collections.playhouses = 2; })],
+  ['the new pattern before the new name', withRegistry(next => { next.historicalEvidence.push('playhouses/*/rehearsals/**'); })],
+  ['the new name without the pattern of its authorizations', editRenamed(next => {
+    next.historicalEvidence = next.historicalEvidence.filter(pattern => !pattern.startsWith('playhouses/'));
+  })],
+  ['a pattern of an unknown collection', editRenamed(next => { next.historicalEvidence.push('festivals/*/rehearsals/**'); })],
+]) {
+  test(`RC-5 refuses a registry with ${label}`, t => expectRefusal(t, {
+    ...riggingRegistry, headFiles: { [registryPath]: proposed },
+  }, /Invalid proposed delivery\/units\.json/));
+}
+
+const companyRegistry = editRenamed(next => {
+  next.collections.company = 0;
+  next.historicalEvidence.push('company/commissions/*/authorizations/**');
+});
+const editCompany = edit => {
+  const next = JSON.parse(companyRegistry);
+  edit(next);
+  return JSON.stringify(next);
+};
+
+test('RC-5 accepts the standing Company as one unit, once the rename has landed', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-company-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const installed = join(cwd, 'check.mjs');
+  copyFileSync(installedChecker, installed);
+  writeFileSync(join(cwd, 'units.json'), renamedRegistry);
+  const cast = {
+    from: 'workshop/company/standing/initial', to: 'rehearsal/company/standing',
+    changes: ['company/critic.md', 'company/company.svg'],
+    registrations: {
+      'delivery/commissions/company-standing.json': '{"rehearsal":"rehearsal/company/standing","unit":"company","issue":217}',
+    },
+  };
+  expectRefusal(t, { ...cast, checker: installed, baseFiles: { [registryPath]: renamedRegistry } }, /eligible unit|No delivery route owns/);
+  expectRoute(t, {
+    ...riggingRegistry, checker: installed, baseFiles: { [registryPath]: renamedRegistry },
+    headFiles: { [registryPath]: companyRegistry },
+    onPassedMerge: read => writeFileSync(join(cwd, 'units.json'), read(registryPath)),
+  }, 'Rigging');
+  const landed = { checker: installed, baseFiles: { [registryPath]: companyRegistry } };
+  expectRoute(t, { ...landed, ...cast }, 'Casting');
+  expectRefusal(t, { ...landed, ...cast, changes: ['company/critic.md', 'plays/probe/play.md'] }, /outside the registered unit company/);
+  expectRefusal(t, { ...landed, ...cast, changes: ['plays/company/play.md'] }, /outside the registered unit|No delivery route owns/);
+  expectRefusal(t, { ...landed, ...riggingRegistry, baseFiles: landed.baseFiles, headFiles: { [registryPath]: renamedRegistry } },
+    /drops historical evidence pattern/);
+});
+
+for (const [label, proposed] of [
+  ['a deeper Company', editCompany(next => { next.collections.company = 1; })],
+  ['the Company without the pattern of its authorizations', editCompany(next => { next.historicalEvidence.pop(); })],
+  ['the pattern of the Company without the Company', editCompany(next => { delete next.collections.company; })],
+  ['the Company before the rename', withRegistry(next => {
+    next.collections.company = 0;
+    next.historicalEvidence.push('company/commissions/*/authorizations/**');
+  })],
+]) {
+  test(`RC-5 refuses a registry with ${label}`, t => expectRefusal(t, {
+    ...riggingRegistry, headFiles: { [registryPath]: proposed },
+  }, /Invalid proposed delivery\/units\.json/));
+}
 
 const studyFile = 'playmaking/evidence/study/x';
 const studyEdit = {
