@@ -157,10 +157,10 @@ index 0000000..fa6c84a
 +}
 diff --git a/delivery/packing-list.test.mjs b/delivery/packing-list.test.mjs
 new file mode 100644
-index 0000000..7799dfc
+index 0000000..e174906
 --- /dev/null
 +++ b/delivery/packing-list.test.mjs
-@@ -0,0 +1,117 @@
+@@ -0,0 +1,119 @@
 +import assert from 'node:assert/strict';
 +import { execFileSync, spawnSync } from 'node:child_process';
 +import { createHash } from 'node:crypto';
@@ -201,7 +201,9 @@ index 0000000..7799dfc
 +test('names every file that was offered, with the hash of its content', t => {
 +  const f = fixture(t);
 +  const base = f.commit({ 'a.md': 'old\n', 'gone.md': 'gone\n', 'same.md': 'same\n' });
-+  const head = f.commit({ 'a.md': 'new\n', 'gone.md': null, 'plays/kö pf/a|b.md': 'ö\r\n' });
++  // Windows refuses a pipe in a file name, so no table there can meet one. The umlaut and the spaces are tested everywhere.
++  const [file, shown, linked] = process.platform === 'win32' ? ['a b.md', 'a b.md', 'a%20b.md'] : ['a|b.md', 'a\\|b.md', 'a%7Cb.md'];
++  const head = f.commit({ 'a.md': 'new\n', 'gone.md': null, [`plays/kö pf/${file}`]: 'ö\r\n' });
 +  const { status, stdout } = f.run('--base', base);
 +  assert.equal(status, 0);
 +  assert.ok(stdout.startsWith('<details><summary>Packing list</summary>\n\n'));
@@ -209,7 +211,7 @@ index 0000000..7799dfc
 +  assert.match(stdout, /\*\*Offered\*\* \(3\)/);
 +  assert.ok(stdout.includes(`| [\`a.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${head}/a.md) | changed | \`${sha256('new\n')}\` |`));
 +  assert.ok(stdout.includes(`/blob/${base}/gone.md) | removed | \`${sha256('gone\n')}\`, as it was in the base |`));
-+  assert.ok(stdout.includes(`| [\`plays/kö pf/a\\|b.md\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${head}/plays/k%C3%B6%20pf/a%7Cb.md) | new | \`${sha256('ö\r\n')}\` |`));
++  assert.ok(stdout.includes(`| [\`plays/kö pf/${shown}\`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${head}/plays/k%C3%B6%20pf/${linked}) | new | \`${sha256('ö\r\n')}\` |`));
 +  assert.ok(!stdout.includes('same.md'));
 +});
 +
