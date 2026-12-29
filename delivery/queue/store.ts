@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { itemFolder, readRecord, standings, type Standing, type Step } from './commissions.ts';
 import { Refused } from './envelope.ts';
-import { byTime, expectReferences, letterFolder, readLetter, type Letter } from './letters.ts';
+import { byTime, expectReferences, inOrder, letterFolder, readLetter, type Letter } from './letters.ts';
 import type { IsCommit } from './text.ts';
 
 export const home = 'repertoire';
@@ -73,7 +73,7 @@ export function collect(remote = 'origin'): Found {
       found.bytes.set(file.path, file.bytes);
       return [one];
     }));
-  found.letters = gather(letterFolder, queues.letters, (path, bytes) => readLetter(path, bytes, isCommit)).sort(byTime);
+  found.letters = inOrder(gather(letterFolder, queues.letters, (path, bytes) => readLetter(path, bytes, isCommit)));
   try {
     expectReferences(found.letters);
   } catch (error) {
