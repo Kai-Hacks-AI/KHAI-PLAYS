@@ -1,0 +1,1254 @@
+From d0067d0d201373b9a800c8d9d9f926d4b1f55b3e Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 10:33:01 +0000
+Subject: [PATCH] RIG: say when a live ruleset is no longer the approved one
+ (1719)
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .github/workflows/delivery-policy.yml |   2 +-
+ .github/workflows/rulesets.yml        |  26 +++
+ delivery/README.md                    |   4 +-
+ delivery/rulesets.mjs                 | 198 ----------------
+ delivery/rulesets.test.mjs            | 277 ----------------------
+ delivery/rulesets.test.ts             | 320 ++++++++++++++++++++++++++
+ delivery/rulesets.ts                  | 215 +++++++++++++++++
+ delivery/rulesets/controls.md         |  51 ++++
+ delivery/rulesets/rehearsal.json      |  53 -----
+ delivery/workflow.test.mjs            |   2 +-
+ 10 files changed, 616 insertions(+), 532 deletions(-)
+ create mode 100644 .github/workflows/rulesets.yml
+ delete mode 100644 delivery/rulesets.mjs
+ delete mode 100644 delivery/rulesets.test.mjs
+ create mode 100644 delivery/rulesets.test.ts
+ create mode 100644 delivery/rulesets.ts
+ create mode 100644 delivery/rulesets/controls.md
+ delete mode 100644 delivery/rulesets/rehearsal.json
+
+diff --git a/.github/workflows/delivery-policy.yml b/.github/workflows/delivery-policy.yml
+index 3d4e6fc2848ac17cff7fd1326b70270f37f461e5..17d399a85d3a827936f717b90023a93c4f53e8cf 100644
+--- a/.github/workflows/delivery-policy.yml
++++ b/.github/workflows/delivery-policy.yml
+@@ -37,4 +37,4 @@ jobs:
+           ln -s "$tools_dir/playmaking/opera/shared/lang-check" "$tools_dir/lang-check"
+           echo "TEMPLATE_TOOLS_DIR=$tools_dir" >> "$GITHUB_ENV"
+           echo "TEMPLATE_REGISTRY=$GITHUB_WORKSPACE/delivery/units.json" >> "$GITHUB_ENV"
+-      - run: node --test --test-concurrency=2 delivery/*.test.mjs
++      - run: node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts
+diff --git a/.github/workflows/rulesets.yml b/.github/workflows/rulesets.yml
+new file mode 100644
+index 0000000000000000000000000000000000000000..cc6d370ce12012604049924ccd6aa772f3e32ebb
+--- /dev/null
++++ b/.github/workflows/rulesets.yml
+@@ -0,0 +1,26 @@
++name: Rulesets
++# Compares the live rulesets with delivery/rulesets/ and only reports. No merge waits for it.
++on:
++  pull_request:
++    branches: [repertoire]
++  push:
++    branches: [repertoire]
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  drift:
++    name: Rulesets as approved
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
++        with:
++          # The version before the current one comes from the history.
++          fetch-depth: 0
++          persist-credentials: false
++      - run: node delivery/rulesets.ts diff
++        env:
++          GH_TOKEN: ${{ github.token }}
+diff --git a/delivery/README.md b/delivery/README.md
+index 701f9211139db86cb96f0c197ec1675196f7f8fb..00ccb329e6564b295796e29390c07a1a493dbf62 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -88,13 +88,13 @@ node "$KAAL_CHECKOUT/packages/kaal-controls/skills/kaal-controls/scripts/check-c
+ 
+ Set `KAAL_CHECKOUT` to the path of that checkout. Discovery reads the declarations and their case references. Live GitHub results provide evidence for claims about enforcement.
+ 
+-Run the PR checks locally with `node --test --test-concurrency=2 delivery/*.test.mjs`.
++Run the PR checks locally with `node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts`.
+ 
+ The check covers changes to Git paths and the PR route. Cross-Play runtime dependencies and package contents need their own evidence when packages exist.
+ 
+ ## Owner activation
+ 
+-**Rulesets as code.** The approved rulesets live in [`rulesets/`](rulesets/), and their policy tests run in CI. `node delivery/rulesets.mjs diff` compares them with GitHub. `node delivery/rulesets.mjs install <name>` creates a missing approved ruleset and verifies it by reading it back. The script never updates or deletes a live ruleset: changing or removing protection stays an Owner action in GitHub settings. `diff` exits 1 on drift: an approved ruleset missing or different, or any other ruleset that is active or evaluating. One live ruleset is known legacy and must stay disabled: `repertoire` (27847988, creation and deletion rules on `repertoire/*`), which PLAN v2 §5 removes.
++**Rulesets as code.** The approved rulesets live in [`rulesets/`](rulesets/), one file for each in the format that GitHub imports, and [their page](rulesets/controls.md) says why each rule is there. `node delivery/rulesets.ts diff` compares them with GitHub and changes nothing. It says *pinned* when both agree, *outdated* when a change has landed here and GitHub still has the version before, and *drift* for everything else, with each difference. The workflow [Rulesets](../.github/workflows/rulesets.yml) does the same for every pull request to the default branch and after every landing. `node delivery/rulesets.ts install <name>` creates a missing ruleset. Changing or removing a live one stays an Owner action in GitHub settings.
+ 
+ 1. Apply the `opening` ruleset to the default branch and the new Rehearsal ruleset to `refs/heads/rehearsal/**/*`. Retirement of the `refs/heads/repertoire/**/*` ruleset is a separate Owner action under PLAN §5. Require PRs, the **Delivery route** status check, up-to-date branches, fresh reviews on new changes, independent approval of the last push, and code-owner review where `CODEOWNERS` is present. Block force pushes and keep bypass lists empty. The Owner explicitly reviews Founding.
+ 2. Enable automatic head-branch deletion. Keep Rehearsal creation and deletion open. Sync the Rehearsal if the default branch advances before Opening.
+diff --git a/delivery/rulesets.mjs b/delivery/rulesets.mjs
+deleted file mode 100644
+index 09adef4d0e7c3f9c33349b26df5959c8f02a5b8a..0000000000000000000000000000000000000000
+--- a/delivery/rulesets.mjs
++++ /dev/null
+@@ -1,198 +0,0 @@
+-// Repository rulesets as code. The JSON files in delivery/rulesets/ are the approved protection; this script
+-// compares them with GitHub (`diff`) and can create a missing one (`install <name>`). It never updates or
+-// deletes a live ruleset: changing or removing protection stays a deliberate Owner action in GitHub settings.
+-import { execFileSync } from 'node:child_process';
+-import { readFileSync, readdirSync, realpathSync } from 'node:fs';
+-import { pathToFileURL } from 'node:url';
+-
+-const dir = new URL('./rulesets/', import.meta.url);
+-const repo = process.env.RULESETS_REPO ?? 'Kai-Hacks-AI/KHAI-PLAYS';
+-const kept = ['name', 'target', 'enforcement', 'bypass_actors', 'conditions', 'rules'];
+-
+-// The approved include target of each ruleset. Exclusions must be empty.
+-export const targets = {
+-  opening: ['~DEFAULT_BRANCH'],
+-  rehearsal: ['refs/heads/repertoire/**/*'],
+-  'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
+-  queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication'],
+-  'queue-names': ['refs/heads/queue', 'refs/heads/queue/**/*'],
+-};
+-
+-// Letters and the records of commissions are pushed to their queues without a pull request. `queues` keeps the two
+-// branches from being rewritten or deleted. `queue-names` refuses to create any other branch under queue/, and the two
+-// queues are its exclusions. What reaches the default branch is judged like everything else.
+-export const queueRules = { queues: ['deletion', 'non_fast_forward'], 'queue-names': ['creation'] };
+-export const exclusions = { 'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication'] };
+-
+-// Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
+-// targets, merge methods, rules, checks, bypass actors), so order never decides MATCH or DIFFERS.
+-export function canonical(value) {
+-  if (Array.isArray(value)) return value.map(canonical).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+-  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+-  return value;
+-}
+-
+-// do_not_enforce_on_create per ruleset: the default branch always enforces the check; a rehearsal collector
+-// is created before its first PR exists, so its creation is not held to the check.
+-export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true };
+-
+-// Every protection an approved ruleset must carry. Returns the list of violations (empty when compliant).
+-export function policyErrors(ruleset) {
+-  const errors = [];
+-  const rule = type => (ruleset.rules ?? []).find(entry => entry.type === type);
+-  const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+-  if (!(ruleset.name in targets)) errors.push(`unknown ruleset ${ruleset.name}`);
+-  if (!same(ruleset.conditions?.ref_name?.include, targets[ruleset.name])) errors.push('include target differs from the approved target');
+-  if (!same(ruleset.conditions?.ref_name?.exclude, exclusions[ruleset.name] ?? [])) errors.push('exclusions differ from the approved ones');
+-  if (ruleset.enforcement !== 'active') errors.push('enforcement must be active');
+-  if (ruleset.target !== 'branch') errors.push('target must be branch');
+-  if (!same(ruleset.bypass_actors, [])) errors.push('bypass actors must be empty');
+-  if (Object.hasOwn(queueRules, ruleset.name)) {
+-    if (!same(ruleset.rules, queueRules[ruleset.name].map(type => ({ type })))) errors.push(`rules must be exactly ${queueRules[ruleset.name].join(', ')}`);
+-    return errors;
+-  }
+-  if (!rule('non_fast_forward')) errors.push('force pushes must be blocked');
+-  const pr = rule('pull_request')?.parameters ?? {};
+-  if (!(pr.required_approving_review_count >= 1)) errors.push('at least one approval required');
+-  if (pr.dismiss_stale_reviews_on_push !== true) errors.push('stale approvals must be dismissed');
+-  if (pr.require_code_owner_review !== true) errors.push('code-owner review required');
+-  if (pr.require_last_push_approval !== true) errors.push('last-push approval required');
+-  if (pr.require_extra_approval_for_unattributed_changes !== true) errors.push('unattributed changes need an extra approval');
+-  const checks = rule('required_status_checks')?.parameters ?? {};
+-  if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
+-  if (checks.do_not_enforce_on_create !== enforceOnCreate[ruleset.name]) errors.push('do_not_enforce_on_create differs from the approved value');
+-  if (!same(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }])) errors.push('required check must be Delivery route from GitHub Actions');
+-  if (ruleset.name === 'opening' && !rule('deletion')) errors.push('the default branch must be protected from deletion');
+-  return errors;
+-}
+-
+-// Live rulesets that are known and deliberately not tracked as approved protection. Each must stay disabled;
+-// if one is enabled (active or evaluate) it is drift. Removing it is an Owner action (PLAN v2 §5).
+-export const knownLegacy = [
+-  { name: 'repertoire', id: 27847988, note: 'legacy creation/deletion rules on repertoire/*, disabled; PLAN v2 §5 removes it' },
+-];
+-
+-// Reduce a ruleset (file or API response) to the fields that define protection.
+-export function normalize(ruleset) {
+-  const out = Object.fromEntries(kept.map(key => [key, ruleset[key]]));
+-  out.rules = (ruleset.rules ?? []).map(({ type, parameters }) => (parameters === undefined ? { type } : { type, parameters }));
+-  return canonical(out);
+-}
+-
+-export function same(a, b) {
+-  return JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
+-}
+-
+-export function approved() {
+-  return readdirSync(dir).filter(file => file.endsWith('.json')).sort()
+-    .map(file => JSON.parse(readFileSync(new URL(file, dir), 'utf8')));
+-}
+-
+-// Classify live rulesets against the approved files. Returns lines and whether there is drift.
+-export function classify(current, files = approved()) {
+-  const lines = [];
+-  let drift = false;
+-  for (const file of files) {
+-    // Names must be unique across the complete fetched set: an ambiguous match fails closed, whatever the
+-    // enforcement of the extra copy, so a second same-name ruleset can never hide behind a matching one.
+-    const matches = current.filter(ruleset => ruleset.name === file.name);
+-    if (matches.length > 1) {
+-      drift = true;
+-      lines.push(`DUPLICATE ${file.name} (${matches.map(r => `${r.id} ${r.enforcement}`).join(', ')})`);
+-      continue;
+-    }
+-    const [found] = matches;
+-    const state = !found ? 'MISSING' : same(found, file) ? 'MATCH' : 'DIFFERS';
+-    if (state !== 'MATCH') drift = true;
+-    lines.push(`${state} ${file.name}${found ? ` (${found.id})` : ''}`);
+-  }
+-  for (const extra of current.filter(ruleset => !files.some(file => file.name === ruleset.name))) {
+-    const legacy = knownLegacy.find(known => known.id === extra.id && known.name === extra.name);
+-    if (current.filter(ruleset => ruleset.name === extra.name).length > 1) {
+-      drift = true;
+-      lines.push(`DUPLICATE ${extra.name} (${extra.id}, ${extra.enforcement})`);
+-      continue;
+-    }
+-    const enabled = extra.enforcement !== 'disabled';
+-    if (legacy && !enabled) {
+-      lines.push(`KNOWN-LEGACY ${extra.name} (${extra.id}, disabled): ${legacy.note}`);
+-    } else if (enabled) {
+-      drift = true;
+-      lines.push(`UNEXPECTED ${extra.name} (${extra.id}, ${extra.enforcement})`);
+-    } else {
+-      lines.push(`UNTRACKED ${extra.name} (${extra.id}, disabled)`);
+-    }
+-  }
+-  return { lines, drift };
+-}
+-
+-function gh(args, input) {
+-  return JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com', ...args], { encoding: 'utf8', input }));
+-}
+-
+-// The complete set of live rulesets: every page is read until a short page, so uniqueness and drift are
+-// always judged on the whole set.
+-export function live(call = gh, perPage = 100) {
+-  const list = [];
+-  for (let page = 1; ; page += 1) {
+-    const batch = call([`repos/${repo}/rulesets?per_page=${perPage}&page=${page}`]);
+-    if (!Array.isArray(batch)) throw new Error('unexpected ruleset list response');
+-    list.push(...batch);
+-    if (batch.length < perPage) break;
+-  }
+-  return list.map(({ id }) => call([`repos/${repo}/rulesets/${id}`]));
+-}
+-
+-// Every approved file must itself satisfy the policy before it is compared or installed, so a stale or
+-// edited checkout can never install, or report MATCH for, weakened protection.
+-export function checkedApproved(files = approved()) {
+-  // The declarations must be exactly the expected set, each name once: a missing or duplicated declaration
+-  // would otherwise shrink what is compared, so an absent ruleset could never show as drift.
+-  const names = files.map(file => file.name);
+-  const expected = Object.keys(targets).sort();
+-  const duplicates = [...new Set(names.filter((name, i) => names.indexOf(name) !== i))];
+-  const missing = expected.filter(name => !names.includes(name));
+-  const unknown = [...new Set(names.filter(name => !expected.includes(name)))];
+-  if (duplicates.length || missing.length || unknown.length) {
+-    throw new Error(`approved declarations must be exactly ${expected.join(', ')}, each once`
+-      + `${missing.length ? `; missing ${missing.join(', ')}` : ''}${duplicates.length ? `; duplicated ${duplicates.join(', ')}` : ''}`
+-      + `${unknown.length ? `; unknown ${unknown.join(', ')}` : ''}`);
+-  }
+-  const bad = files.map(file => [file.name, policyErrors(file)]).filter(([, errors]) => errors.length);
+-  if (bad.length) throw new Error(`approved files violate policy: ${bad.map(([n, e]) => `${n}: ${e.join('; ')}`).join(' | ')}`);
+-  return files;
+-}
+-
+-// Create one approved ruleset; never updates or deletes. Throws unless the read-back is identical.
+-export function install(name, { files = approved(), current, call = gh } = {}) {
+-  const file = checkedApproved(files).find(ruleset => ruleset.name === name);
+-  if (!file) throw new Error(`No approved ruleset named ${name} in delivery/rulesets/.`);
+-  if (current.some(ruleset => ruleset.name === name)) throw new Error(`Ruleset ${name} already exists; installation only creates.`);
+-  const created = call(['--method', 'POST', `repos/${repo}/rulesets`, '--input', '-'], JSON.stringify(file));
+-  const readBack = call([`repos/${repo}/rulesets/${created.id}`]);
+-  if (!same(readBack, file)) throw new Error(`Ruleset ${name} (${created.id}) was created but differs from the approved file.`);
+-  return created.id;
+-}
+-
+-const entry = (() => { try { return realpathSync(process.argv[1] ?? ''); } catch { return ''; } })();
+-
+-if (entry && pathToFileURL(realpathSync(new URL(import.meta.url))).href === pathToFileURL(entry).href) {
+-  const [command, name] = process.argv.slice(2);
+-  try {
+-    if (!(command === 'diff' || (command === 'install' && name))) throw new Error('Usage: node delivery/rulesets.mjs diff | install <name>');
+-    const current = live();
+-    if (command === 'diff') {
+-      const { lines, drift } = classify(current, checkedApproved());
+-      for (const line of lines) console.log(line);
+-      process.exitCode = drift ? 1 : 0;
+-    } else if (command === 'install' && name) {
+-      const id = install(name, { current });
+-      console.log(`INSTALLED ${name} (${id}); read back identical to delivery/rulesets/${name}.json.`);
+-    } else {
+-      throw new Error('Usage: node delivery/rulesets.mjs diff | install <name>');
+-    }
+-  } catch (error) {
+-    console.error(`Rulesets: ${error.message}`);
+-    process.exitCode = 2;
+-  }
+-}
+diff --git a/delivery/rulesets.test.mjs b/delivery/rulesets.test.mjs
+deleted file mode 100644
+index 8fa5f94c441df48f19b7cd2749bbf3f59c40a64f..0000000000000000000000000000000000000000
+--- a/delivery/rulesets.test.mjs
++++ /dev/null
+@@ -1,277 +0,0 @@
+-import assert from 'node:assert/strict';
+-import { test } from 'node:test';
+-import { spawnSync } from 'node:child_process';
+-import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+-import { tmpdir } from 'node:os';
+-import { join } from 'node:path';
+-import { fileURLToPath } from 'node:url';
+-import { itemQueue, postQueue } from './check.mjs';
+-import { approved, canonical, checkedApproved, classify, exclusions, install, knownLegacy, queueRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
+-
+-const files = approved();
+-const byName = Object.fromEntries(files.map(file => [file.name, file]));
+-// The rulesets that let something in by pull request only.
+-const gated = files.filter(({ name }) => !Object.hasOwn(queueRules, name));
+-const rule = (ruleset, type) => ruleset.rules.find(entry => entry.type === type);
+-
+-test('the approved rulesets are opening, queue-names, queues, rehearsal and rehearsal-v2', () => {
+-  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'queue-names', 'queues', 'rehearsal', 'rehearsal-v2']);
+-});
+-
+-for (const ruleset of files) {
+-  test(`${ruleset.name}: satisfies every protection policy`, () => {
+-    assert.deepEqual(policyErrors(ruleset), []);
+-  });
+-}
+-
+-test('opening protects the default branch and its deletion', () => {
+-  assert.deepEqual(byName.opening.conditions.ref_name.include, ['~DEFAULT_BRANCH']);
+-  assert.ok(rule(byName.opening, 'deletion'));
+-});
+-
+-test('rehearsal-v2 is rehearsal with only its name and target changed', () => {
+-  assert.deepEqual(byName['rehearsal-v2'].conditions.ref_name.include, ['refs/heads/rehearsal/**/*']);
+-  const retarget = { ...byName.rehearsal, name: 'rehearsal-v2',
+-    conditions: { ref_name: { ...byName.rehearsal.conditions.ref_name, include: ['refs/heads/rehearsal/**/*'] } } };
+-  assert.ok(same(retarget, byName['rehearsal-v2']));
+-});
+-
+-test('the two queues are kept from force pushes and from deletion, and no other name under queue/ can be created', () => {
+-  const branches = names => names.map(name => `refs/heads/${name}`).sort();
+-  assert.deepEqual(byName.queues.rules, [{ type: 'deletion' }, { type: 'non_fast_forward' }]);
+-  assert.deepEqual(byName.queues.conditions.ref_name.include, branches([postQueue, itemQueue]), 'the branches that the checker reads');
+-  assert.deepEqual(byName['queue-names'].rules, [{ type: 'creation' }]);
+-  assert.deepEqual(byName['queue-names'].conditions.ref_name.exclude, branches([postQueue, itemQueue]));
+-  for (const name of Object.keys(queueRules)) {
+-    const { ref_name } = byName[name].conditions;
+-    for (const exclude of [[...ref_name.exclude, 'refs/heads/queue/other'], ref_name.exclude.slice(1).concat('refs/heads/x')]) {
+-      assert.match(policyErrors({ ...byName[name], conditions: { ref_name: { ...ref_name, exclude } } }).join(), /exclusions differ/);
+-    }
+-    for (const rules of [[], [...byName[name].rules, { type: 'update' }]]) assert.match(policyErrors({ ...byName[name], rules }).join(), /rules must be exactly/);
+-  }
+-});
+-
+-test('normalize ignores volatile API fields and rule order', () => {
+-  const api = { ...byName.rehearsal, id: 1, node_id: 'x', created_at: 'now', _links: {},
+-    rules: [...byName.rehearsal.rules].reverse().map(entry => ({ ...entry, ruleset_id: 1, ruleset_source: 'r' })) };
+-  assert.deepEqual(normalize(api), normalize(byName.rehearsal));
+-});
+-
+-test('a weakened copy is detected', () => {
+-  const weak = structuredClone(byName['rehearsal-v2']);
+-  rule(weak, 'pull_request').parameters.require_last_push_approval = false;
+-  assert.ok(!same(weak, byName['rehearsal-v2']));
+-});
+-
+-for (const [name, include] of Object.entries(targets)) {
+-  test(`${name}: exact include target and exact exclusions`, () => {
+-    assert.deepEqual(byName[name].conditions.ref_name.include, include);
+-    assert.deepEqual(byName[name].conditions.ref_name.exclude, exclusions[name] ?? []);
+-  });
+-}
+-
+-const live = () => files.map((file, index) => ({ ...structuredClone(file), id: 100 + index }));
+-const legacy = { name: 'repertoire', id: 27847988, enforcement: 'disabled', target: 'branch', bypass_actors: [], conditions: { ref_name: { include: ['refs/heads/repertoire/*'], exclude: [] } }, rules: [] };
+-
+-test('diff: tracked rulesets matching and the known legacy ruleset disabled is no drift', () => {
+-  const { drift, lines } = classify([...live(), legacy], files);
+-  assert.equal(drift, false);
+-  assert.ok(lines.some(line => line.startsWith('KNOWN-LEGACY repertoire (27847988')));
+-  assert.ok(knownLegacy.some(known => known.id === 27847988));
+-});
+-
+-for (const enforcement of ['active', 'evaluate']) {
+-  test(`diff: an unexpected ${enforcement} ruleset is drift`, () => {
+-    const extra = { ...legacy, name: 'surprise', id: 5, enforcement };
+-    const { drift, lines } = classify([...live(), legacy, extra], files);
+-    assert.equal(drift, true);
+-    assert.ok(lines.includes(`UNEXPECTED surprise (5, ${enforcement})`));
+-  });
+-  test(`diff: the known legacy ruleset enabled as ${enforcement} is drift`, () => {
+-    assert.equal(classify([...live(), { ...legacy, enforcement }], files).drift, true);
+-  });
+-}
+-
+-for (const [description, edit] of [
+-  ['a changed include target', ruleset => { ruleset.conditions.ref_name.include = ['refs/heads/rehearsal/*']; }],
+-  ['an added exclusion', ruleset => { ruleset.conditions.ref_name.exclude = ['refs/heads/rehearsal/patterns/**/*']; }],
+-]) {
+-  test(`diff: ${description} on a live ruleset is drift`, () => {
+-    const current = live();
+-    edit(current.find(ruleset => ruleset.name === 'rehearsal-v2'));
+-    assert.equal(classify(current, files).drift, true);
+-  });
+-  test(`policy: ${description} in both rehearsal files is caught`, () => {
+-    for (const name of ['rehearsal', 'rehearsal-v2']) {
+-      const changed = structuredClone(byName[name]);
+-      edit(changed);
+-      assert.notDeepEqual(policyErrors(changed), [], `${name} with ${description}`);
+-    }
+-  });
+-}
+-
+-for (const [description, edit] of [
+-  ['bypass actors', ruleset => { ruleset.bypass_actors = [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }]; }],
+-  ['no last-push approval', ruleset => { ruleset.rules.find(r => r.type === 'pull_request').parameters.require_last_push_approval = false; }],
+-  ['a check from another app', ruleset => { ruleset.rules.find(r => r.type === 'required_status_checks').parameters.required_status_checks[0].integration_id = 1; }],
+-  ['evaluate-only enforcement', ruleset => { ruleset.enforcement = 'evaluate'; }],
+-]) {
+-  test(`policy: ${description} is caught in every ruleset with pull requests`, () => {
+-    for (const file of gated) {
+-      const changed = structuredClone(file);
+-      edit(changed);
+-      assert.notDeepEqual(policyErrors(changed), [], `${file.name} with ${description}`);
+-    }
+-  });
+-}
+-
+-for (const enforcement of ['active', 'evaluate', 'disabled']) {
+-  test(`diff: a second ${enforcement} ruleset with an approved name fails closed`, () => {
+-    const twin = { ...structuredClone(byName['rehearsal-v2']), id: 999, enforcement,
+-      conditions: { ref_name: { include: ['refs/heads/other/**/*'], exclude: [] } } };
+-    const { drift, lines } = classify([...live(), legacy, twin], files);
+-    assert.equal(drift, true);
+-    assert.ok(lines.some(line => line.startsWith('DUPLICATE rehearsal-v2 (') && line.includes('999')));
+-    assert.ok(!lines.some(line => line.startsWith('MATCH rehearsal-v2')));
+-  });
+-}
+-
+-test('diff: an exact duplicate of an approved ruleset (identical content, second id) fails closed', () => {
+-  const copy = { ...structuredClone(byName.opening), id: 998 };
+-  assert.equal(classify([...live(), legacy, copy], files).drift, true);
+-});
+-
+-test('diff: a second ruleset named like the known legacy one fails closed', () => {
+-  const twin = { ...legacy, id: 997 };
+-  const { drift, lines } = classify([...live(), legacy, twin], files);
+-  assert.equal(drift, true);
+-  assert.ok(lines.some(line => line.startsWith('DUPLICATE repertoire')));
+-});
+-
+-// Review #245: every policy clause has a test that fails if the clause disappears.
+-const mutations = {
+-  'force pushes allowed': r => { r.rules = r.rules.filter(x => x.type !== 'non_fast_forward'); },
+-  'no approvals': r => { rule(r, 'pull_request').parameters.required_approving_review_count = 0; },
+-  'stale approvals kept': r => { rule(r, 'pull_request').parameters.dismiss_stale_reviews_on_push = false; },
+-  'no code-owner review': r => { rule(r, 'pull_request').parameters.require_code_owner_review = false; },
+-  'no last-push approval': r => { rule(r, 'pull_request').parameters.require_last_push_approval = false; },
+-  'unattributed changes unapproved': r => { rule(r, 'pull_request').parameters.require_extra_approval_for_unattributed_changes = false; },
+-  'branches not up to date': r => { rule(r, 'required_status_checks').parameters.strict_required_status_checks_policy = false; },
+-  'enforce-on-create flipped': r => { const c = rule(r, 'required_status_checks').parameters; c.do_not_enforce_on_create = !c.do_not_enforce_on_create; },
+-  'other required check': r => { rule(r, 'required_status_checks').parameters.required_status_checks = [{ context: 'Delivery route' }]; },
+-  'no pull request rule': r => { r.rules = r.rules.filter(x => x.type !== 'pull_request'); },
+-  'target tag': r => { r.target = 'tag'; },
+-  'evaluate only': r => { r.enforcement = 'evaluate'; },
+-  'bypass actor': r => { r.bypass_actors = [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }]; },
+-  'extra include': r => { r.conditions.ref_name.include.push('refs/heads/x'); },
+-  'an exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
+-};
+-for (const ruleset of gated) for (const [what, mutate] of Object.entries(mutations)) {
+-  test(`policy: ${ruleset.name} with ${what} is refused`, () => {
+-    const copy = structuredClone(ruleset); mutate(copy);
+-    assert.ok(policyErrors(copy).length > 0);
+-    assert.ok(!same(copy, ruleset));
+-  });
+-}
+-
+-test('policy: opening without deletion protection is refused', () => {
+-  const copy = structuredClone(byName.opening); copy.rules = copy.rules.filter(x => x.type !== 'deletion');
+-  assert.ok(policyErrors(copy).length > 0);
+-});
+-
+-test('compare: order of arrays and keys never decides', () => {
+-  const copy = structuredClone(byName.opening);
+-  rule(copy, 'pull_request').parameters.allowed_merge_methods.reverse();
+-  const reordered = Object.fromEntries(Object.entries(copy).reverse());
+-  assert.ok(same(reordered, byName.opening));
+-  assert.deepEqual(canonical({ b: [2, 1], a: 1 }), { a: 1, b: [1, 2] });
+-});
+-
+-test('diff: a MISSING approved ruleset is drift', () => {
+-  const { drift, lines } = classify(live().filter(r => r.name !== 'opening'), files);
+-  assert.equal(drift, true);
+-  assert.ok(lines.includes('MISSING opening'));
+-});
+-
+-const stub = rulesets => { const calls = []; return { calls, call: (args, input) => {
+-  calls.push(args);
+-  const [path, query] = args.find(a => a.startsWith('repos/')).split('?');
+-  if (args.includes('POST')) return { id: 9000, ...JSON.parse(input) };
+-  const id = /rulesets\/(\d+)$/.exec(path);
+-  if (id) return rulesets.find(r => r.id === +id[1]) ?? rulesets.created;
+-  const q = new URLSearchParams(query), n = +q.get('per_page'), p = +q.get('page');
+-  return rulesets.slice((p - 1) * n, p * n);
+-} }; };
+-
+-for (const count of [3, 100, 101, 250]) {
+-  test(`live: reads all ${count} rulesets across pages`, () => {
+-    const all = Array.from({ length: count }, (_, i) => ({ id: i + 1, name: `r${i}`, enforcement: 'disabled' }));
+-    assert.equal(listLive(stub(all).call).length, count);
+-  });
+-}
+-
+-test('install: refuses an existing name and sends no request', () => {
+-  const s = stub([]);
+-  assert.throws(() => install('rehearsal-v2', { files, current: live(), call: s.call }), /already exists/);
+-  assert.equal(s.calls.length, 0);
+-});
+-
+-test('install: refuses a policy-violating approved file and sends no request', () => {
+-  const weak = structuredClone(files); weak.find(r => r.name === 'rehearsal-v2').bypass_actors = [{ actor_id: 5 }];
+-  const s = stub([]);
+-  assert.throws(() => install('rehearsal-v2', { files: weak, current: [], call: s.call }), /violate policy/);
+-  assert.equal(s.calls.length, 0);
+-});
+-
+-test('install: creates once with POST and succeeds on an identical read-back', () => {
+-  const s = stub([]); s.call.created = null;
+-  const rulesets = []; const st = stub(rulesets);
+-  rulesets.created = { id: 9000, ...byName['rehearsal-v2'] };
+-  assert.equal(install('rehearsal-v2', { files, current: [], call: st.call }), 9000);
+-  assert.deepEqual(st.calls.map(a => a.includes('POST') ? 'POST' : 'GET'), ['POST', 'GET']);
+-});
+-
+-test('install: a differing read-back fails', () => {
+-  const rulesets = []; const st = stub(rulesets);
+-  rulesets.created = { ...structuredClone(byName['rehearsal-v2']), id: 9000, enforcement: 'evaluate' };
+-  assert.throws(() => install('rehearsal-v2', { files, current: [], call: st.call }), /differs/);
+-});
+-
+-test('checkedApproved: diff refuses to compare against weakened approved files', () => {
+-  const weak = structuredClone(files); weak[0].enforcement = 'disabled';
+-  assert.throws(() => checkedApproved(weak), /violate policy/);
+-});
+-
+-test('cli: run through a symlinked path it still runs (usage error, exit 2)', t => {
+-  const tmp = mkdtempSync(join(tmpdir(), 'rulesets-link-'));
+-  const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+-  try { symlinkSync(repoRoot, join(tmp, 'link'), 'junction'); } catch { t.skip('symlinks unavailable'); return; }
+-  const r = spawnSync(process.execPath, [join(tmp, 'link', 'delivery', 'rulesets.mjs')], { encoding: 'utf8' });
+-  rmSync(tmp, { recursive: true, force: true });
+-  assert.equal(r.status, 2);
+-  assert.match(r.stderr, /Usage/);
+-});
+-
+-// Owner follow-up on #239: the declaration set must be complete and unique at runtime.
+-for (const name of Object.keys(targets)) {
+-  test(`checkedApproved: a missing ${name} declaration is refused before any comparison`, () => {
+-    assert.throws(() => checkedApproved(files.filter(file => file.name !== name)), new RegExp(`missing ${name}`));
+-  });
+-  test(`checkedApproved: a duplicated ${name} declaration is refused`, () => {
+-    assert.throws(() => checkedApproved([...files, structuredClone(byName[name])]), new RegExp(`duplicated ${name}`));
+-  });
+-}
+-
+-test('checkedApproved: an unknown extra declaration is refused', () => {
+-  assert.throws(() => checkedApproved([...files, { ...structuredClone(byName.rehearsal), name: 'extra' }]), /unknown extra/);
+-});
+-
+-test('checkedApproved: the complete set passes', () => {
+-  assert.equal(checkedApproved(files).length, Object.keys(targets).length);
+-});
+-
+-test('install: a missing declaration elsewhere in the set refuses and sends no request', () => {
+-  const s = stub([]);
+-  assert.throws(() => install('rehearsal-v2', { files: files.filter(f => f.name !== 'opening'), current: [], call: s.call }), /missing opening/);
+-  assert.equal(s.calls.length, 0);
+-});
+diff --git a/delivery/rulesets.test.ts b/delivery/rulesets.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..f34e458ea131ebf0256b72d062f914b8c11f0442
+--- /dev/null
++++ b/delivery/rulesets.test.ts
+@@ -0,0 +1,320 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { spawnSync } from 'node:child_process';
++import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { fileURLToPath } from 'node:url';
++// @ts-ignore the checker is plain JavaScript
++import { itemQueue, postQueue } from './check.mjs';
++import { approved, approvedBefore, canonical, checkedApproved, differences, exclusions, install, judge, judgeAll, live as listLive, normalize, policyErrors, queueRules, report, same, targets } from './rulesets.ts';
++import type { Live, Rule, Ruleset } from './rulesets.ts';
++
++const files = approved();
++const byName: Record<string, Ruleset> = Object.fromEntries(files.map(file => [file.name, file]));
++// The rulesets that let something in by pull request only.
++const gated = files.filter(({ name }) => !Object.hasOwn(queueRules, name));
++const rule = (ruleset: { rules: Rule[] }, type: string): any => ruleset.rules.find(entry => entry.type === type);
++
++test('the approved rulesets are opening, queue-names, queues and rehearsal-v2', () => {
++  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'queue-names', 'queues', 'rehearsal-v2']);
++});
++
++for (const ruleset of files) {
++  test(`${ruleset.name}: satisfies every protection policy`, () => {
++    assert.deepEqual(policyErrors(ruleset), []);
++  });
++}
++
++test('opening protects the default branch and its deletion', () => {
++  assert.deepEqual(byName.opening.conditions.ref_name.include, ['~DEFAULT_BRANCH']);
++  assert.ok(rule(byName.opening, 'deletion'));
++});
++
++test('the two queues are kept from force pushes and from deletion, and no other name under queue/ can be created', () => {
++  const branches = (names: string[]) => names.map(name => `refs/heads/${name}`).sort();
++  assert.deepEqual(byName.queues.rules, [{ type: 'deletion' }, { type: 'non_fast_forward' }]);
++  assert.deepEqual(byName.queues.conditions.ref_name.include, branches([postQueue, itemQueue]), 'the branches that the checker reads');
++  assert.deepEqual(byName['queue-names'].rules, [{ type: 'creation' }]);
++  assert.deepEqual(byName['queue-names'].conditions.ref_name.exclude, branches([postQueue, itemQueue]));
++  for (const name of Object.keys(queueRules)) {
++    const { ref_name } = byName[name].conditions;
++    for (const exclude of [[...ref_name.exclude, 'refs/heads/queue/other'], ref_name.exclude.slice(1).concat('refs/heads/x')]) {
++      assert.match(policyErrors({ ...byName[name], conditions: { ref_name: { ...ref_name, exclude } } }).join(), /exclusions differ/);
++    }
++    for (const rules of [[], [...byName[name].rules, { type: 'update' }]]) assert.match(policyErrors({ ...byName[name], rules }).join(), /rules must be exactly/);
++  }
++});
++
++test('normalize ignores volatile API fields and rule order', () => {
++  const api = { ...byName['rehearsal-v2'], id: 1, node_id: 'x', created_at: 'now', _links: {},
++    rules: [...byName['rehearsal-v2'].rules].reverse().map(entry => ({ ...entry, ruleset_id: 1, ruleset_source: 'r' })) } as unknown as Live;
++  assert.deepEqual(normalize(api), normalize(byName['rehearsal-v2']));
++});
++
++test('a weakened copy is detected', () => {
++  const weak = structuredClone(byName['rehearsal-v2']);
++  rule(weak, 'pull_request').parameters.require_last_push_approval = false;
++  assert.ok(!same(weak, byName['rehearsal-v2']));
++});
++
++for (const [name, include] of Object.entries(targets)) {
++  test(`${name}: exact include target and exact exclusions`, () => {
++    assert.deepEqual(byName[name].conditions.ref_name.include, include);
++    assert.deepEqual(byName[name].conditions.ref_name.exclude, exclusions[name] ?? []);
++  });
++}
++
++const live = (): Live[] => files.map((file, index) => ({ ...structuredClone(file), id: 100 + index }));
++const liveOf = (name: string): Live => live().find(ruleset => ruleset.name === name)!;
++const states = (current: Live[], before = (_: Ruleset): Ruleset | undefined => undefined) => Object.fromEntries(judgeAll(current, files, before).map(({ name, state }) => [name, state]));
++const allPinned = Object.fromEntries(files.map(({ name }) => [name, 'pinned']));
++const extra = (name: string, enforcement: string): Live => ({ ...structuredClone(byName.opening), name, enforcement, id: 5 });
++
++test('diff: GitHub as approved is pinned, and the history is not asked', () => {
++  assert.deepEqual(states(live(), () => { throw new Error('asked'); }), allPinned);
++});
++
++for (const enforcement of ['active', 'evaluate', 'disabled']) {
++  test(`diff: a ruleset without an approved file is drift, also when ${enforcement}`, () => {
++    const verdicts = judgeAll([...live(), extra('surprise', enforcement)], files, () => undefined);
++    assert.deepEqual(verdicts.at(-1), { name: 'surprise', id: 5, state: 'drift', notes: [`GitHub has it (${enforcement}), and there is no approved file for it`] });
++  });
++  test(`diff: a second ${enforcement} ruleset with an approved name can't hide behind the first`, () => {
++    const verdicts = judgeAll([...live(), extra('rehearsal-v2', enforcement)], files, () => undefined);
++    assert.equal(verdicts.length, files.length);
++    const twin = verdicts.find(({ name }) => name === 'rehearsal-v2')!;
++    assert.equal(twin.state, 'drift');
++    assert.match(twin.notes.join(), new RegExp(`2 rulesets with this name: \\d+ active, 5 ${enforcement}`));
++  });
++}
++
++test('diff: two of one name without a file are one line', () => {
++  assert.equal(judgeAll([...live(), extra('surprise', 'active'), extra('surprise', 'active')], files, () => undefined).length, files.length + 1);
++});
++
++test('diff: an approved ruleset that GitHub lacks is drift', () => {
++  const verdicts = judgeAll(live().filter(({ name }) => name !== 'opening'), files, () => undefined);
++  assert.deepEqual(verdicts.find(({ name }) => name === 'opening'), { name: 'opening', state: 'drift', notes: ['approved, and GitHub does not have it'] });
++});
++
++const edits: [string, (ruleset: any) => void, string][] = [
++  ['a changed target', r => { r.conditions.ref_name.include = ['refs/heads/x']; }, 'conditions ref_name include: GitHub has ["refs/heads/x"], approved is ["refs/heads/rehearsal/**/*"]'],
++  ['an exclusion', r => { r.conditions.ref_name.exclude = ['refs/heads/x']; }, 'conditions ref_name exclude: GitHub has ["refs/heads/x"], approved is []'],
++  ['a rule less', r => { r.rules = r.rules.filter((one: Rule) => one.type !== 'non_fast_forward'); }, 'rule non_fast_forward: GitHub has nothing, approved is {}'],
++  ['a rule more', r => { r.rules.push({ type: 'update' }); }, 'rule update: GitHub has {}, approved is nothing'],
++  ['one parameter', r => { rule(r, 'pull_request').parameters.require_last_push_approval = false; }, 'rule pull_request require_last_push_approval: GitHub has false, approved is true'],
++  ['a bypass', r => { r.bypass_actors = [{ actor_id: 5 }]; }, 'bypass_actors: GitHub has [{"actor_id":5}], approved is []'],
++  ['another enforcement', r => { r.enforcement = 'disabled'; }, 'enforcement: GitHub has "disabled", approved is "active"'],
++];
++for (const [what, edit, note] of edits) {
++  test(`diff: ${what} is drift, and the report names exactly that place`, () => {
++    const changed = liveOf('rehearsal-v2');
++    edit(changed);
++    assert.deepEqual(judge(changed, byName['rehearsal-v2']), { name: 'rehearsal-v2', id: changed.id, state: 'drift', notes: [note] });
++  });
++}
++
++test('diff: several differences are all named, and two rules of one type are shown whole', () => {
++  const changed = liveOf('rehearsal-v2');
++  for (const [, edit] of edits.slice(0, 2)) edit(changed);
++  assert.equal(judge(changed, byName['rehearsal-v2']).notes.length, 2);
++  const twice = [{ type: 'a' }, { type: 'a', parameters: { x: 1 } }];
++  assert.deepEqual(differences({ rules: twice }, { rules: [{ type: 'a' }] }), [`rules: GitHub has ${JSON.stringify(twice)}, approved is [{"type":"a"}]`]);
++});
++
++test('diff: what was approved before is outdated, and anything else stays drift', () => {
++  const before = structuredClone(byName['rehearsal-v2']);
++  rule(before, 'pull_request').parameters.allowed_merge_methods = ['merge'];
++  const old: Live = { ...structuredClone(before), id: 7 };
++  const verdict = judge(old, byName['rehearsal-v2'], before);
++  assert.equal(verdict.state, 'outdated');
++  assert.deepEqual(verdict.notes, ['rule pull_request allowed_merge_methods: GitHub has ["merge"], approved is ["merge","rebase","squash"]']);
++  assert.equal(judge({ ...old, enforcement: 'disabled' }, byName['rehearsal-v2'], before).state, 'drift');
++  assert.equal(states(live().map(one => (one.name === 'rehearsal-v2' ? old : one)), file => (file.name === 'rehearsal-v2' ? before : undefined))['rehearsal-v2'], 'outdated');
++});
++
++test('diff: a bypass list that GitHub does not show is said and never taken for an empty one', () => {
++  const { bypass_actors: _, ...hidden } = liveOf('opening');
++  const verdict = judge(hidden, byName.opening);
++  assert.equal(verdict.state, 'pinned');
++  assert.match(verdict.notes.join(), /bypass list is not shown/);
++  assert.equal(states(live().map(one => (one.name === 'opening' ? hidden : one))).opening, 'pinned');
++  const changed = judge({ ...hidden, enforcement: 'evaluate' }, byName.opening);
++  assert.equal(changed.state, 'drift');
++  assert.equal(changed.notes.length, 2);
++  assert.equal(judge(hidden, byName.opening, { ...byName.opening, enforcement: 'evaluate' }).state, 'pinned');
++});
++
++test('history: the newest version that said something else, whatever its layout', () => {
++  const file = byName.opening;
++  const older = { ...structuredClone(file), enforcement: 'evaluate' };
++  const oldest = { ...structuredClone(file), enforcement: 'disabled' };
++  const versions: Record<string, string> = { d: JSON.stringify(file), c: JSON.stringify(file, null, 4), b: JSON.stringify(older), a: JSON.stringify(oldest) };
++  const run = (...args: string[]) => (args[0] === 'log' ? 'd\nc\nb\na\n' : versions[args[2].split(':')[0]]);
++  assert.deepEqual(approvedBefore(file, run), older);
++  assert.equal(approvedBefore(file, (...args) => (args[0] === 'log' ? 'd\nc\n' : versions[args[2].split(':')[0]])), undefined);
++});
++
++test('history: it can be read in this checkout', () => {
++  assert.doesNotThrow(() => approvedBefore(byName.opening));
++});
++
++test('report: one line for each ruleset, and its notes beneath', () => {
++  assert.equal(report([{ name: 'a', id: 1, state: 'pinned', notes: [] }, { name: 'b', state: 'drift', notes: ['x', 'y'] }]), 'pinned a (1)\ndrift b\n  x\n  y');
++});
++
++const weakenings: [string, (ruleset: any) => void][] = [
++  ['bypass actors', (ruleset: any) => { ruleset.bypass_actors = [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }]; }],
++  ['no last-push approval', (ruleset: any) => { ruleset.rules.find((r: Rule) => r.type === 'pull_request').parameters.require_last_push_approval = false; }],
++  ['a check from another app', (ruleset: any) => { ruleset.rules.find((r: Rule) => r.type === 'required_status_checks').parameters.required_status_checks[0].integration_id = 1; }],
++  ['evaluate-only enforcement', (ruleset: any) => { ruleset.enforcement = 'evaluate'; }],
++];
++for (const [description, edit] of weakenings) {
++  test(`policy: ${description} is caught in every ruleset with pull requests`, () => {
++    for (const file of gated) {
++      const changed = structuredClone(file);
++      edit(changed);
++      assert.notDeepEqual(policyErrors(changed), [], `${file.name} with ${description}`);
++    }
++  });
++}
++
++// Review #245: every policy clause has a test that fails if the clause disappears.
++const mutations: Record<string, (r: any) => void> = {
++  'force pushes allowed': r => { r.rules = r.rules.filter((x: Rule) => x.type !== 'non_fast_forward'); },
++  'no approvals': r => { rule(r, 'pull_request').parameters.required_approving_review_count = 0; },
++  'stale approvals kept': r => { rule(r, 'pull_request').parameters.dismiss_stale_reviews_on_push = false; },
++  'no code-owner review': r => { rule(r, 'pull_request').parameters.require_code_owner_review = false; },
++  'no last-push approval': r => { rule(r, 'pull_request').parameters.require_last_push_approval = false; },
++  'unattributed changes unapproved': r => { rule(r, 'pull_request').parameters.require_extra_approval_for_unattributed_changes = false; },
++  'branches not up to date': r => { rule(r, 'required_status_checks').parameters.strict_required_status_checks_policy = false; },
++  'enforce-on-create flipped': r => { const c = rule(r, 'required_status_checks').parameters; c.do_not_enforce_on_create = !c.do_not_enforce_on_create; },
++  'other required check': r => { rule(r, 'required_status_checks').parameters.required_status_checks = [{ context: 'Delivery route' }]; },
++  'no pull request rule': r => { r.rules = r.rules.filter((x: Rule) => x.type !== 'pull_request'); },
++  'target tag': r => { r.target = 'tag'; },
++  'evaluate only': r => { r.enforcement = 'evaluate'; },
++  'bypass actor': r => { r.bypass_actors = [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }]; },
++  'extra include': r => { r.conditions.ref_name.include.push('refs/heads/x'); },
++  'an exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
++};
++for (const ruleset of gated) for (const [what, mutate] of Object.entries(mutations)) {
++  test(`policy: ${ruleset.name} with ${what} is refused`, () => {
++    const copy = structuredClone(ruleset); mutate(copy);
++    assert.ok(policyErrors(copy).length > 0);
++    assert.ok(!same(copy, ruleset));
++  });
++}
++
++test('policy: opening without deletion protection is refused', () => {
++  const copy = structuredClone(byName.opening); copy.rules = copy.rules.filter(x => x.type !== 'deletion');
++  assert.ok(policyErrors(copy).length > 0);
++});
++
++test('compare: order of arrays and keys never decides', () => {
++  const copy = structuredClone(byName.opening);
++  rule(copy, 'pull_request').parameters.allowed_merge_methods.reverse();
++  const reordered = Object.fromEntries(Object.entries(copy).reverse()) as unknown as Ruleset;
++  assert.ok(same(reordered, byName.opening));
++  assert.deepEqual(canonical({ b: [2, 1], a: 1 }), { a: 1, b: [1, 2] });
++});
++
++const stub = (rulesets: any) => { const calls: string[][] = []; return { calls, call: (args: string[], input?: string) => {
++  calls.push(args);
++  const [path, query = ''] = args.find(a => a.startsWith('repos/'))!.split('?');
++  if (args.includes('POST')) return { id: 9000, ...JSON.parse(input!) };
++  const id = /rulesets\/(\d+)$/.exec(path);
++  if (id) return rulesets.find((r: Live) => r.id === +id[1]) ?? rulesets.created;
++  const q = new URLSearchParams(query), n = Number(q.get('per_page')), p = Number(q.get('page'));
++  return rulesets.slice((p - 1) * n, p * n);
++} }; };
++
++for (const count of [3, 100, 101, 250]) {
++  test(`live: reads all ${count} rulesets across pages`, () => {
++    const all = Array.from({ length: count }, (_, i) => ({ id: i + 1, name: `r${i}`, enforcement: 'disabled' }));
++    assert.equal(listLive(stub(all).call).length, count);
++  });
++}
++
++test('install: refuses an existing name and sends no request', () => {
++  const s = stub([]);
++  assert.throws(() => install('rehearsal-v2', { files, current: live(), call: s.call }), /already exists/);
++  assert.equal(s.calls.length, 0);
++});
++
++test('install: refuses a policy-violating approved file and sends no request', () => {
++  const weak = structuredClone(files); weak.find(r => r.name === 'rehearsal-v2')!.bypass_actors = [{ actor_id: 5 }];
++  const s = stub([]);
++  assert.throws(() => install('rehearsal-v2', { files: weak, current: [], call: s.call }), /violate policy/);
++  assert.equal(s.calls.length, 0);
++});
++
++test('install: creates once with POST and succeeds on an identical read-back', () => {
++  const rulesets: any = []; const st = stub(rulesets);
++  rulesets.created = { id: 9000, ...byName['rehearsal-v2'] };
++  assert.equal(install('rehearsal-v2', { files, current: [], call: st.call }), 9000);
++  assert.deepEqual(st.calls.map(a => a.includes('POST') ? 'POST' : 'GET'), ['POST', 'GET']);
++});
++
++test('install: a differing read-back fails', () => {
++  const rulesets: any = []; const st = stub(rulesets);
++  rulesets.created = { ...structuredClone(byName['rehearsal-v2']), id: 9000, enforcement: 'evaluate' };
++  assert.throws(() => install('rehearsal-v2', { files, current: [], call: st.call }), /differs/);
++});
++
++test('checkedApproved: diff refuses to compare against weakened approved files', () => {
++  const weak = structuredClone(files); weak[0].enforcement = 'disabled';
++  assert.throws(() => checkedApproved(weak), /violate policy/);
++});
++
++test('cli: run through a symlinked path it still runs (usage error, exit 2)', t => {
++  const tmp = mkdtempSync(join(tmpdir(), 'rulesets-link-'));
++  const repoRoot = fileURLToPath(new URL('..', import.meta.url));
++  try { symlinkSync(repoRoot, join(tmp, 'link'), 'junction'); } catch { t.skip('symlinks unavailable'); return; }
++  const r = spawnSync(process.execPath, [join(tmp, 'link', 'delivery', 'rulesets.ts')], { encoding: 'utf8' });
++  rmSync(tmp, { recursive: true, force: true });
++  assert.equal(r.status, 2);
++  assert.match(r.stderr, /Usage/);
++});
++
++// Owner follow-up on #239: the declaration set must be complete and unique at runtime.
++for (const name of Object.keys(targets)) {
++  test(`checkedApproved: a missing ${name} declaration is refused before any comparison`, () => {
++    assert.throws(() => checkedApproved(files.filter(file => file.name !== name)), new RegExp(`missing ${name}`));
++  });
++  test(`checkedApproved: a duplicated ${name} declaration is refused`, () => {
++    assert.throws(() => checkedApproved([...files, structuredClone(byName[name])]), new RegExp(`duplicated ${name}`));
++  });
++}
++
++test('checkedApproved: an unknown extra declaration is refused', () => {
++  assert.throws(() => checkedApproved([...files, { ...structuredClone(byName['rehearsal-v2']), name: 'extra' }]), /unknown extra/);
++});
++
++test('checkedApproved: the complete set passes', () => {
++  assert.equal(checkedApproved(files).length, Object.keys(targets).length);
++});
++
++test('install: a missing declaration elsewhere in the set refuses and sends no request', () => {
++  const s = stub([]);
++  assert.throws(() => install('rehearsal-v2', { files: files.filter(f => f.name !== 'opening'), current: [], call: s.call }), /missing opening/);
++  assert.equal(s.calls.length, 0);
++});
++
++const workflow = readFileSync(new URL('../.github/workflows/rulesets.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
++
++test('the workflow reads, compares and can do nothing else', () => {
++  assert.deepEqual(workflow.match(/^ *permissions:.*\n(?: +[^\n]+\n)*/gm), ['permissions:\n  contents: read\n']);
++  assert.match(workflow, /persist-credentials: false/);
++  assert.doesNotMatch(workflow, /\bsecrets\b|schedule:|install/);
++  assert.deepEqual(workflow.match(/^ +(?:- )?run: .*$/gm)?.map(line => line.trim()), ['- run: node delivery/rulesets.ts diff']);
++});
++
++test('the controls name every ruleset and every rule in it', () => {
++  const controls = readFileSync(new URL('./rulesets/controls.md', import.meta.url), 'utf8');
++  for (const file of files) {
++    const part = controls.split(`## \`${file.name}\``)[1]?.split('\n## ')[0];
++    assert.ok(part, file.name);
++    for (const { type } of file.rules) assert.ok(part.includes(`\`${type}\``), `${file.name}: ${type}`);
++  }
++});
+diff --git a/delivery/rulesets.ts b/delivery/rulesets.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b008a7db184e7a7cef473743a5d2f53b60f0960a
+--- /dev/null
++++ b/delivery/rulesets.ts
+@@ -0,0 +1,215 @@
++// Repository rulesets as code. The JSON files in delivery/rulesets/ are what the Owner approved, in the format that
++// GitHub imports; delivery/rulesets/controls.md says why each rule is there. `diff` compares them with GitHub and only
++// reports. `install <name>` creates a missing one. Neither changes or deletes a live ruleset: that is the Owner's act.
++import { execFileSync } from 'node:child_process';
++import { readFileSync, readdirSync, realpathSync } from 'node:fs';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++
++export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
++export type Rule = { type: string; parameters?: { [key: string]: Json } };
++export type Ruleset = {
++  name: string;
++  target: string;
++  enforcement: string;
++  bypass_actors: Json[];
++  conditions: { ref_name: { include: string[]; exclude: string[] } };
++  rules: Rule[];
++};
++/** What GitHub answers. It leaves the bypass list out for an account that may not change the ruleset. */
++export type Live = Omit<Ruleset, 'bypass_actors'> & { id: number; bypass_actors?: Json[] };
++export type Verdict = { name: string; id?: number; state: 'pinned' | 'drift' | 'outdated'; notes: string[] };
++export type Call = (args: string[], input?: string) => any;
++
++const dir = new URL('./rulesets/', import.meta.url);
++const repo = process.env.RULESETS_REPO ?? 'Kai-Hacks-AI/KHAI-PLAYS';
++const kept = ['name', 'target', 'enforcement', 'bypass_actors', 'conditions', 'rules'] as const;
++
++// The approved include target of each ruleset, and the approved exclusions where there are any.
++export const targets: Record<string, string[]> = {
++  opening: ['~DEFAULT_BRANCH'],
++  'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
++  queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication'],
++  'queue-names': ['refs/heads/queue', 'refs/heads/queue/**/*'],
++};
++export const exclusions: Record<string, string[]> = { 'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication'] };
++
++// Letters and records are pushed to their queues without a pull request. `queues` keeps the two branches from being
++// rewritten or deleted, and `queue-names` refuses any other branch under queue/.
++export const queueRules: Record<string, string[]> = { queues: ['deletion', 'non_fast_forward'], 'queue-names': ['creation'] };
++
++// The default branch always enforces the check. A Rehearsal is created before its first pull request exists.
++export const enforceOnCreate: Record<string, boolean> = { opening: false, 'rehearsal-v2': true };
++
++/** Keys sorted, and arrays too: every array in a ruleset is a set, so order never decides. */
++export function canonical(value: any): any {
++  if (Array.isArray(value)) return value.map(canonical).map(item => JSON.stringify(item)).sort().map(text => JSON.parse(text));
++  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
++  return value;
++}
++
++const equal = (a: unknown, b: unknown) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
++
++/** Every protection an approved ruleset must carry. Returns what is wrong, and nothing when it complies. */
++export function policyErrors(ruleset: Ruleset): string[] {
++  const errors: string[] = [];
++  const { name } = ruleset;
++  const rule = (type: string) => (ruleset.rules ?? []).find(entry => entry.type === type);
++  if (!Object.hasOwn(targets, name)) errors.push(`unknown ruleset ${name}`);
++  if (!equal(ruleset.conditions?.ref_name?.include, targets[name])) errors.push('include target differs from the approved target');
++  if (!equal(ruleset.conditions?.ref_name?.exclude, exclusions[name] ?? [])) errors.push('exclusions differ from the approved ones');
++  if (ruleset.enforcement !== 'active') errors.push('enforcement must be active');
++  if (ruleset.target !== 'branch') errors.push('target must be branch');
++  if (!equal(ruleset.bypass_actors, [])) errors.push('bypass actors must be empty');
++  if (Object.hasOwn(queueRules, name)) {
++    if (!equal(ruleset.rules, queueRules[name].map(type => ({ type })))) errors.push(`rules must be exactly ${queueRules[name].join(', ')}`);
++    return errors;
++  }
++  if (!rule('non_fast_forward')) errors.push('force pushes must be blocked');
++  const pr = rule('pull_request')?.parameters ?? {};
++  if (!(Number(pr.required_approving_review_count) >= 1)) errors.push('at least one approval required');
++  if (pr.dismiss_stale_reviews_on_push !== true) errors.push('stale approvals must be dismissed');
++  if (pr.require_code_owner_review !== true) errors.push('code-owner review required');
++  if (pr.require_last_push_approval !== true) errors.push('last-push approval required');
++  if (pr.require_extra_approval_for_unattributed_changes !== true) errors.push('unattributed changes need an extra approval');
++  const checks = rule('required_status_checks')?.parameters ?? {};
++  if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
++  if (checks.do_not_enforce_on_create !== enforceOnCreate[name]) errors.push('do_not_enforce_on_create differs from the approved value');
++  if (!equal(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }])) errors.push('required check must be Delivery route from GitHub Actions');
++  if (name === 'opening' && !rule('deletion')) errors.push('the default branch must be protected from deletion');
++  return errors;
++}
++
++/** A ruleset, from a file or from GitHub, reduced to the fields that protect something. */
++export function normalize(ruleset: Ruleset | Live): Json {
++  const out: Record<string, unknown> = Object.fromEntries(kept.map(key => [key, ruleset[key]]));
++  out.rules = (ruleset.rules ?? []).map(({ type, parameters }) => (parameters === undefined ? { type } : { type, parameters }));
++  return canonical(out);
++}
++
++export const same = (a: Ruleset | Live, b: Ruleset | Live) => JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
++
++const shown = (value: unknown) => (value === undefined ? 'nothing' : JSON.stringify(value));
++
++/** Each place where GitHub has something else than the file, named so that a person finds it in the settings. */
++export function differences(live: any, file: any, at = ''): string[] {
++  if (JSON.stringify(live) === JSON.stringify(file)) return [];
++  const isObject = (value: unknown) => value !== null && typeof value === 'object' && !Array.isArray(value);
++  if (at === 'rules') {
++    const byType = (rules: Rule[] = []) => Object.fromEntries(rules.map(({ type, parameters }) => [type, parameters ?? {}]));
++    // Two rules of one type can't be told apart by name. Then the lists are shown whole.
++    if ([live, file].every(rules => new Set(rules?.map((rule: Rule) => rule.type)).size === rules?.length)) return differences(byType(live), byType(file), 'rule');
++  }
++  if (!isObject(live) || !isObject(file)) return [`${at}: GitHub has ${shown(live)}, approved is ${shown(file)}`];
++  return [...new Set([...Object.keys(live), ...Object.keys(file)])].sort()
++    .flatMap(key => differences(live[key], file[key], at ? `${at} ${key}` : key));
++}
++
++/**
++ * `pinned`: GitHub has what is approved. `outdated`: GitHub still has the version approved before this one, so a change
++ * has landed here and hasn't been set there yet. `drift`: anything else.
++ */
++export function judge(live: Live, file: Ruleset, before?: Ruleset): Verdict {
++  const { name } = file;
++  const unseen = live.bypass_actors === undefined;
++  const as = (ruleset: Ruleset): Live => ({ ...ruleset, id: live.id, bypass_actors: unseen ? undefined : ruleset.bypass_actors });
++  const notes = unseen ? ['the bypass list is not shown to this account, so nobody has compared it here'] : [];
++  if (same(live, as(file))) return { name, id: live.id, state: 'pinned', notes };
++  const state = before && same(live, as(before)) ? 'outdated' : 'drift';
++  return { name, id: live.id, state, notes: [...differences(normalize(live), normalize(as(file))), ...notes] };
++}
++
++export function approved(): Ruleset[] {
++  return readdirSync(dir).filter(file => file.endsWith('.json')).sort()
++    .map(file => JSON.parse(readFileSync(new URL(file, dir), 'utf8')));
++}
++
++const git = (...args: string[]) => execFileSync('git', args, { cwd: fileURLToPath(dir), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
++
++/** The version of the file before the current one that said something else, from the history of this checkout. */
++export function approvedBefore(file: Ruleset, run = git): Ruleset | undefined {
++  const path = `delivery/rulesets/${file.name}.json`;
++  for (const commit of run('log', '--format=%H', '--diff-filter=AM', '--', `:/${path}`).split('\n').filter(Boolean)) {
++    const earlier = JSON.parse(run('cat-file', 'blob', `${commit}:${path}`));
++    if (!same(earlier, file)) return earlier;
++  }
++  return undefined;
++}
++
++/** Judges the whole set. Two rulesets with one name are drift, whatever they say: neither can hide behind the other. */
++export function judgeAll(current: Live[], files: Ruleset[], before: (file: Ruleset) => Ruleset | undefined = approvedBefore): Verdict[] {
++  const names = [...new Set([...files.map(file => file.name), ...current.map(live => live.name)])];
++  return names.map((name): Verdict => {
++    const file = files.find(one => one.name === name);
++    const found = current.filter(live => live.name === name);
++    if (found.length > 1) return { name, state: 'drift', notes: [`GitHub has ${found.length} rulesets with this name: ${found.map(live => `${live.id} ${live.enforcement}`).join(', ')}`] };
++    const [live] = found;
++    if (!file) return { name, id: live.id, state: 'drift', notes: [`GitHub has it (${live.enforcement}), and there is no approved file for it`] };
++    if (!live) return { name, state: 'drift', notes: ['approved, and GitHub does not have it'] };
++    return same(live, file) ? judge(live, file) : judge(live, file, before(file));
++  });
++}
++
++export function report(verdicts: Verdict[]): string {
++  return verdicts.map(({ name, id, state, notes }) => `${state} ${name}${id ? ` (${id})` : ''}${notes.map(note => `\n  ${note}`).join('')}`).join('\n');
++}
++
++const gh: Call = (args, input) => JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com', ...args], { encoding: 'utf8', input }));
++
++/** All live rulesets. Every page is read until a short one, so names are always judged on the whole set. */
++export function live(call: Call = gh, perPage = 100): Live[] {
++  const list: { id: number }[] = [];
++  for (let page = 1; ; page += 1) {
++    const batch = call([`repos/${repo}/rulesets?per_page=${perPage}&page=${page}`]);
++    if (!Array.isArray(batch)) throw new Error('unexpected ruleset list response');
++    list.push(...batch);
++    if (batch.length < perPage) break;
++  }
++  return list.map(({ id }) => call([`repos/${repo}/rulesets/${id}`]));
++}
++
++/** The files must be exactly the expected set and satisfy the policy, or nothing is compared or installed. */
++export function checkedApproved(files: Ruleset[] = approved()): Ruleset[] {
++  const names = files.map(file => file.name);
++  const expected = Object.keys(targets).sort();
++  const wrong = [
++    ['missing', expected.filter(name => !names.includes(name))],
++    ['duplicated', [...new Set(names.filter((name, i) => names.indexOf(name) !== i))]],
++    ['unknown', [...new Set(names.filter(name => !expected.includes(name)))]],
++  ].filter(([, list]) => list.length).map(([what, list]) => `; ${what} ${(list as string[]).join(', ')}`);
++  if (wrong.length) throw new Error(`approved declarations must be exactly ${expected.join(', ')}, each once${wrong.join('')}`);
++  const bad = files.map(file => ({ name: file.name, errors: policyErrors(file) })).filter(({ errors }) => errors.length);
++  if (bad.length) throw new Error(`approved files violate policy: ${bad.map(({ name, errors }) => `${name}: ${errors.join('; ')}`).join(' | ')}`);
++  return files;
++}
++
++/** Creates one approved ruleset; never updates or deletes. Throws unless GitHub reads back the same. */
++export function install(name: string, { files = approved(), current, call = gh }: { files?: Ruleset[]; current: Live[]; call?: Call }): number {
++  const file = checkedApproved(files).find(ruleset => ruleset.name === name);
++  if (!file) throw new Error(`No approved ruleset named ${name} in delivery/rulesets/.`);
++  if (current.some(ruleset => ruleset.name === name)) throw new Error(`Ruleset ${name} already exists; installation only creates.`);
++  const created = call(['--method', 'POST', `repos/${repo}/rulesets`, '--input', '-'], JSON.stringify(file));
++  if (!same(call([`repos/${repo}/rulesets/${created.id}`]), file)) throw new Error(`Ruleset ${name} (${created.id}) was created but differs from the approved file.`);
++  return created.id;
++}
++
++function main([command, name]: string[]): void {
++  if (command === 'diff' && !name) {
++    const files = checkedApproved();
++    const verdicts = judgeAll(live(), files);
++    console.log(report(verdicts));
++    process.exitCode = verdicts.every(({ state }) => state === 'pinned') ? 0 : 1;
++  } else if (command === 'install' && name) {
++    const id = install(name, { current: live() });
++    console.log(`Installed ${name} (${id}). GitHub reads back the same as delivery/rulesets/${name}.json.`);
++  } else throw new Error('Usage: node delivery/rulesets.ts diff | install <name>');
++}
++
++const entry = (() => { try { return realpathSync(process.argv[1] ?? ''); } catch { return ''; } })();
++if (entry && pathToFileURL(realpathSync(fileURLToPath(import.meta.url))).href === pathToFileURL(entry).href) {
++  try {
++    main(process.argv.slice(2));
++  } catch (error) {
++    console.error(`Rulesets: ${(error as Error).message}`);
++    process.exitCode = 2;
++  }
++}
+diff --git a/delivery/rulesets/controls.md b/delivery/rulesets/controls.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6e07175eb4611a401554dfcb76371c42c602a61
+--- /dev/null
++++ b/delivery/rulesets/controls.md
+@@ -0,0 +1,51 @@
++# Why each rule is there
++
++The files beside this page are the protection that the Owner approved. GitHub enforces them, and [the delivery check](../check.mjs) decides what a pull request may bring. Nobody can bypass any of them: every bypass list is empty.
++
++## `opening`
++
++For the default branch, where finished work lives.
++
++| Rule | Why |
++|---|---|
++| `deletion` | The default branch can't be deleted |
++| `non_fast_forward` | Its history can't be rewritten, so what was approved stays findable |
++| `pull_request` | Nothing arrives without a pull request and an approval. A new push takes the approval away, the person who pushed last can't give it, and files with an owner need that owner. A change that GitHub can't attribute needs one more approval |
++| `required_status_checks` | *Delivery route* has to pass, from GitHub Actions and nowhere else, on a branch that contains the newest default branch |
++
++## `rehearsal-v2`
++
++For every Rehearsal, where the parts of a work come together. It has the same rules as `opening`, with two differences.
++
++| Rule | Why |
++|---|---|
++| `non_fast_forward` | An approved Casting can't be rewritten afterwards |
++| `pull_request` | As above |
++| `required_status_checks` | As above. A Rehearsal can be created without the check, because it exists before its first pull request |
++
++**No `deletion` here,** because a Rehearsal may go when its work has opened.
++
++## `queues`
++
++For the two branches where letters and commissions wait. Every seat pushes to them, without a pull request.
++
++| Rule | Why |
++|---|---|
++| `deletion` | What waits can't disappear with its branch |
++| `non_fast_forward` | What somebody sent stays in the history, and if two claim at once, the second push is refused |
++
++## `queue-names`
++
++For every other name under `queue/`.
++
++| Rule | Why |
++|---|---|
++| `creation` | There are exactly two queues, and no third can be made by mistake |
++
++## Changing a rule
++
++1. The file changes in a Rigging pull request, and this page with it. The Owner approves it.
++2. After it has landed, the Owner sets the same in GitHub. Until then the comparison says *outdated*.
++3. `node delivery/rulesets.ts diff` says *pinned* again.
++
++If it says *drift*, GitHub was changed without this way. Either the setting goes back, or the change is proposed here.
+diff --git a/delivery/rulesets/rehearsal.json b/delivery/rulesets/rehearsal.json
+deleted file mode 100644
+index 56aeb61d7052a5487b6f3c0b4e99f677a53ad336..0000000000000000000000000000000000000000
+--- a/delivery/rulesets/rehearsal.json
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  "name": "rehearsal",
+-  "target": "branch",
+-  "enforcement": "active",
+-  "bypass_actors": [],
+-  "conditions": {
+-    "ref_name": {
+-      "exclude": [],
+-      "include": [
+-        "refs/heads/repertoire/**/*"
+-      ]
+-    }
+-  },
+-  "rules": [
+-    {
+-      "type": "non_fast_forward"
+-    },
+-    {
+-      "type": "pull_request",
+-      "parameters": {
+-        "required_approving_review_count": 1,
+-        "dismiss_stale_reviews_on_push": true,
+-        "required_reviewers": [],
+-        "require_code_owner_review": true,
+-        "dismissal_restriction": {
+-          "enabled": false,
+-          "allowed_actors": []
+-        },
+-        "require_last_push_approval": true,
+-        "required_review_thread_resolution": false,
+-        "require_extra_approval_for_unattributed_changes": true,
+-        "allowed_merge_methods": [
+-          "merge",
+-          "squash",
+-          "rebase"
+-        ]
+-      }
+-    },
+-    {
+-      "type": "required_status_checks",
+-      "parameters": {
+-        "strict_required_status_checks_policy": true,
+-        "do_not_enforce_on_create": true,
+-        "required_status_checks": [
+-          {
+-            "context": "Delivery route",
+-            "integration_id": 15368
+-          }
+-        ]
+-      }
+-    }
+-  ]
+-}
+diff --git a/delivery/workflow.test.mjs b/delivery/workflow.test.mjs
+index 9f9b8e3cc690160e06b0d874231aff8033245ea0..bc6db089ab99db9be9c21523788192485e5f71fe 100644
+--- a/delivery/workflow.test.mjs
++++ b/delivery/workflow.test.mjs
+@@ -72,5 +72,5 @@ test('the separate policy job runs the same-repository Rigging PR head tests', (
+   assert.match(policy, /^jobs:\n  policy:\n    name: Delivery policy tests$/m);
+   assert.match(policy, /github\.base_ref == github\.event\.repository\.default_branch &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
+   assert.match(policy, /with:\n          ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
+-  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs$/m);
++  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs delivery\/\*\.test\.ts$/m);
+ });
+-- 
+2.43.0
+
