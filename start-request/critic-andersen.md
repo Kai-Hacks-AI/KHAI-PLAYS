@@ -51,13 +51,13 @@ Then the question: **What do you make of this Company as it stands?**
 
 **After the two Danish readings, if you follow the order of [the road](../road-to-opening/README.md#the-road).** Then a correction to the Danish is already in, and the Critic meets what will open. If a text changes after your yes, the yes is void and you get this page again with the new text.
 
-**It also needs one more small part of the runner, 2d.** The parts that void a reading with a foreign Skill and take the opening text are in. Part 2d lets the runner accept the copy of the overview. It is built and waits for its Casting and for the check on Windows.
+**The runner is there and repaired,** and the draft names it (company/82). **Right before the reading you start one dry run:** `khai dry-run claude-code 2.1.358 claude-fable-5-2 high`. It is one neutral message through your real login, tells the Critic nothing, and says whether a reading would count. If not, the reading isn't started.
 
 ## The words of a yes
 
 **For the session (1716):**
 
-> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `00eb4642a2bead481e04dfbe609b97b863e14cb7d86611657db77ca1b6a0195b`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `eabb3dec96375b8c718c8e9cf751b05f20f2feccc4a09da047db0956a2a4f233`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
 
 ## Schauspielhaus Grimm
 
@@ -67,11 +67,11 @@ Then the question: **What do you make of this Company as it stands?**
 
 ## For the Impresario
 
-Four files go under `playhouses/andersen/commissions/playhouses-andersen/`, as a Casting in two commits:
+Three files go under `playhouses/andersen/commissions/playhouses-andersen/`, as a Casting in two commits:
 
-1. `text-overview.md`, if it didn't already come with the Danish readings, [`critic-opening.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/critic-opening.md) and [`reading-critic.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/reading-critic.md), the question
-2. [`authorizations/auth-006.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/authorizations/auth-006.md), with the first commit and the commit of the accepted runner filled in
+1. [`critic-opening.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/critic-opening.md) and [`reading-critic.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/reading-critic.md), the question
+2. [`authorizations/auth-006.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/authorizations/auth-006.md), with the first commit filled in. The runner stands in it already: `c764a9b31632d83240ade60eaf7ea9ce79ac9f0a`
 
-Please raise it only when the Danish readings are done and the runner is accepted. The numbers 004 and 005 are kept for those two readings.
+`text-overview.md` is on the Rehearsal already. Please raise this only when the Danish readings are done. The numbers 004, 005 and 007 belong to those.
 
-**The runner has to have part 2d.** We tried it with this draft, both commits filled in: the real Claude Code 2.1.358 against a stand-in, no model asked. The approved text arrives in the place of the program's own, and the texts and the question sign for sign.
+**Tried with this draft and the repaired runner,** the commit filled in: the real Claude Code 2.1.358 from setup to answer against a stand-in, no model asked, an invented login. The approved text arrives in the place of the program's own, and the texts and the question sign for sign.

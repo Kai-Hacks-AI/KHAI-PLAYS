@@ -28,31 +28,31 @@ Example of one object, for form only:
 [
   {
     "n": 1,
-    "text": "Trappen ender ved en dør, som sjældent er låst før midnat. Indenfor er gangen smal, og midt i den står en kuffert, for værelset kan ikke rumme både kuffert og gæst. Du kommer forbi, hvis du går sidelæns. Alle, der skal ind eller ud, kan se, om den er spændt til."
+    "text": "Så en stemme i værelset går lige ind i stuen. Den, der ejer stemmen, må ud i gangen, forbi kufferten og banke på.\n\nI stuen står elleve stole langs væggene. Den tolvte står for sig selv med ryggen mod den tynde dør og lampen ved siden af. Sidder man på den, har man hele stuen foran sig og håndtaget til værelset lige ved albuen."
   },
   {
     "n": 2,
-    "text": "Går rundt om den samme ting og strammer en smule for hver omgang."
+    "text": "Man kan tale koldt til folk, og man kan tale varmt, og det her er varmt. Blandt de varme toner er der dem, der bliver siddende og nikker, og så er der dem, der springer op og tager dig under armen, og det her er sådan en. Den er så glad for at se dig! Den havde slet ikke regnet med dig."
   },
   {
     "n": 3,
-    "text": "Til venstre ligger værelset med seng, bord og et vindue mod gaden. Der er koldt. For enden af gangen ligger stuen, og der står kakkelovnen. Væggen mellem dem er fælles, og i den sidder den tynde dør. Se efter, før du rækker ud: Der er kun håndtag på stuens side."
+    "text": "Vi kan ikke dæmpe det. Man kan blive siddende i stuen, til den sidste er gået; så hører man ikke, hvad der ville være blevet sagt.\n\nHvad der er læst højt, giver stuen ikke tilbage. Arket kan rettes, men elleve stole har hørt det, som det var.\n\nMere olie står i familiens skab, og nøglen er hos familien."
   },
   {
     "n": 4,
-    "text": "Det løsner sig, når glasset kommer på bordet hver dag og bliver brugt af folk, der er sultne. Det løsner sig også, når der bliver talt for længe om det, for så er det snakken, man hører, og låget er bare et låg. Men begynder en anden at skrue det for hårdt til, kan ingen med det samme sige, hvilken vej det går. Det kan være en hjælp, og det kan være et tyveri, og låget sidder fast."
+    "text": "Går lampen ud midt i en historie, må man spørge om nøglen og dermed holde inde, eller fortsætte uden at kunne se arket. Værelserne bag stuen viser vi ikke frem. Breve til andre navne kan du bære videre, men ikke åbne, uden at seglet fortæller det.\n\nUgen kan forlænges, hvis ingen anden har spurgt først. Messingskiltet kan ikke. Der er ikke plads til et navn mere på det, og vi har målt efter."
   },
   {
     "n": 5,
-    "text": "Der står et glas på køkkenbordet, og låget går op. Mere er der ikke sket. Men det låg plejede at sidde fast, for der var en i huset, der skruede alle låg for hårdt til, og de andre måtte banke på kanten med en kniv og holde glasset under den varme hane og til sidst råbe ud i gangen efter den, der havde gjort det."
+    "text": "Et rum har pladser, der hører til, og pladser, der bliver lånt ud. På nogle af de lånte sidder man stille, og på andre har man ordet. Fortæller er en plads, hvor man har ordet og tager de andre med gennem noget, de ikke selv har set. Man kan være helt hjemme i ordene. Stolen er stadig husets."
   },
   {
     "n": 6,
-    "text": "Når det holder op, står glasset der endnu, eller det er tomt og vasket af. De, der har haft hånden på låget, har set, hvem der tog forsigtigt fat, og det kan de ikke få uset. Bliver glasset taget frem i en senere scene, begynder det ikke forfra.\n\nEr den, der var væk, kommet hjem, kan låget sidde fast igen, og der kan blive råbt ud i gangen som før, men nu er det et råb, nogen lægger mærke til. Er der ikke kommet nogen, kan der stå et glas bagest i skabet, som blev skruet til dengang. Det har ingen prøvet at åbne."
+    "text": "Se, nu smiler de, og de smiler lige til dig, hele flokken. Så mange har aldrig smilet til dig på én gang. Du smiler igen, det kan man ikke lade være med, og du står kun tre skridt fra dem, og et sted mellem det første skridt og det tredje stikker det. Smilet bliver siddende. Det er et godt smil. Der er bare ikke nogen, der tager et billede af det."
   },
   {
     "n": 7,
-    "text": "Du kan banke på stuen. Du kan også lade være og læse højt inde fra værelset; det når ind alligevel, og derinde kan de lade, som om de ikke hører det, eller trække stolene nærmere. Sidder du selv i stuen, kan du lytte til det, der bliver øvet derinde, eller banke i døren og sige, at det kan høres."
+    "text": "Man må begynde, før alle har sat sig. Man må holde inde, og ordet er stadig ens eget, mens der er stille.\n\nMan må også flytte sig. Fra bordenden er det en middag, man fortæller om. Fra køkkendøren er det otte tallerkener, der skal ud igen. Der er ikke rørt ved noget på bordet imens.\n\nOg man må gå tæt på. Man må komme så nær til et menneske, at man ser, hvad det gør med hænderne under dugen."
   },
   {
     "n": 8,
@@ -60,138 +60,138 @@ Example of one object, for form only:
   },
   {
     "n": 9,
-    "text": "Huset taler selv, som en vært, der viser rundt med lampen i hånden: gæstfrit, nøjeregnende og med det ene øre ved døren."
+    "text": "Den tolvte stol er fri for enhver, der har noget at læse. Man spørger ikke, om det er færdigt. Så længe der læses, bliver ingen vist ud og intet afbrudt, heller ikke af posten. Kommer der et brev imens, bliver det lagt på hylden, og den, der så det komme, afgør selv, om det skal nævnes før sidste side."
   },
   {
     "n": 10,
-    "text": "Inde fra værelset kan den tynde dør ikke åbnes. Den kan heller ikke låses. Vil du have fred for stuen, må du bede om den, og så ved stuen, at du er hjemme.\n\nDøren er lige tynd begge veje. Når læsningen er forbi, og den, der læste, er gået udenom og ind til sig selv, begynder de at tale derinde."
-  },
-  {
-    "n": 11,
-    "text": "Se, nu smiler de, og de smiler lige til dig, hele flokken. Så mange har aldrig smilet til dig på én gang. Du smiler igen, det kan man ikke lade være med, og du står kun tre skridt fra dem, og et sted mellem det første skridt og det tredje stikker det. Smilet bliver siddende. Det er et godt smil. Der er bare ikke nogen, der tager et billede af det."
-  },
-  {
-    "n": 12,
-    "text": "Nu skal der tages et billede! Alle sammen ind, tættere, de små forrest, og hvor er du henne, vi kan ikke undvære dig, du er den eneste, der kan holde det lige. Så får du kameraet. Det bliver sagt i samme åndedrag som alt det andet, lige så varmt og ikke spor langsommere, og der er ingen, der har ment noget med det."
-  },
-  {
-    "n": 13,
-    "text": "Og billedet er blevet så fint! Du får det sendt dagen efter, og der er de, hver eneste en, glade og skarpe. De ser på nogen med sådan en varme, at du et øjeblik gerne vil vide, hvem det er."
-  },
-  {
-    "n": 14,
-    "text": "Hjertelig og hurtig, med en hånd på din arm og blikket på de andre."
-  },
-  {
-    "n": 15,
-    "text": "Vi kan ikke dæmpe det. Man kan blive siddende i stuen, til den sidste er gået; så hører man ikke, hvad der ville være blevet sagt.\n\nHvad der er læst højt, giver stuen ikke tilbage. Arket kan rettes, men elleve stole har hørt det, som det var.\n\nMere olie står i familiens skab, og nøglen er hos familien."
-  },
-  {
-    "n": 16,
     "text": "Vi er et hus i en by, hvor de fleste har travlt med at komme hjem. Vi er en lejlighed på anden sal i det hus, og i lejligheden er vi et værelse, der lejes ud for en uge ad gangen, og en stue, der ikke lejes ud. Mellem de to er der en tynd dør. Når nogen læser højt, så det kan høres på begge sider af den, er vi et teater. Resten af døgnet er vi værelse og stue igen, og der skal dækkes bord."
   },
   {
-    "n": 17,
-    "text": "Det strammer, så længe hånden venter en modstand og ikke får den. Et spørgsmål strammer, også det lille om, hvem der sidst havde glasset. Og en fremmed, der åbner det med to fingre og siger, at det var da nemt, kan stramme mere, end nogen i huset kunne have gjort."
-  },
-  {
-    "n": 18,
+    "n": 11,
     "text": "En værtinde kan have den, og en onkel, og en kollega med kage. En dørmåtte kan have den. Der står VELKOMMEN på den, og den ligger udenfor. Et helt Play kan tale sådan fra først til sidst, eller bare lige så længe, som det tager at hjælpe dig af med frakken."
   },
   {
-    "n": 19,
-    "text": "Meget kan forandre sig i et hus, uden at noget bliver flyttet. Vægten kan flytte sig. Den ligger på et ord i dag og på et andet i morgen, og af og til lægger den sig på en ting, som ingen har skænket en tanke, et låg, en lyskontakt, det tredje trin på trappen. Så har tingen fået eftertryk. Det er det tryk, der er at mærke, efter at den, der plejede at trykke, er væk."
-  },
-  {
-    "n": 20,
-    "text": "Den, der fortæller, har pladsen, så længe der bliver fortalt. Det kan være en, der lige er kommet ind fra gaden, og det kan være en, der altid har boet her og aldrig før er blevet hørt. Det kan være en telefonsvarer med en besked fra i går. Et helt Play kan også have den. To kan have den på én gang og fortælle hver sit om den samme aften. Rejser den ene sig, kan en anden sætte sig, og så går det videre fra en stol, der endnu er varm."
-  },
-  {
-    "n": 21,
-    "text": "Her er et selskab, hvor en stemme kan høre hjemme, uden at den, der taler, har fået sin egen plads. Det, der bliver sagt, kan nå helt hen til den, der ikke var ventet, og lyde anderledes dér. Sådan tager Andersens teater form i sit selskab.\n\nFortæller, en position, ubesat\nEftertryk, et forløb\nAndersen, en tone"
-  },
-  {
-    "n": 22,
-    "text": "Fra stuen kan døren til værelset åbnes. Så trækker varmen derind, og så kan alle se sengen, bordet og det ark, der ligger fremme.\n\nPå tavlen kan du skrive et navn, og fra da af kan breve finde det her. I bogen kan du skrive det næste sted, så de følger med. Du kan spænde kufferten til eller pakke den ud, men begge dele foregår i gangen, hvor folk kommer forbi."
-  },
-  {
-    "n": 23,
-    "text": "Alle i rummet skal have de samme ord, og man må vide, at ordene ikke når ens frem. Så gik døren op, siger man. Den, der venter nogen, har allerede set derhen. Den, der sidder med ryggen til, mærker det i nakken. Den, der burde være gået for en time siden, ser efter sin frakke."
-  },
-  {
-    "n": 24,
-    "text": "Hånden lærer det løse låg at kende, og en morgen griber den let om det, og så er det syltetøj igen. Det kan tage en uge, og det kan tage år, og det kan gå i stå midt i en omgang og tage fat på ny, fordi nogen er kommet hjem med den samme slags glas."
-  },
-  {
-    "n": 25,
-    "text": "Går lampen ud midt i en historie, må man spørge om nøglen og dermed holde inde, eller fortsætte uden at kunne se arket. Værelserne bag stuen viser vi ikke frem. Breve til andre navne kan du bære videre, men ikke åbne, uden at seglet fortæller det.\n\nUgen kan forlænges, hvis ingen anden har spurgt først. Messingskiltet kan ikke. Der er ikke plads til et navn mere på det, og vi har målt efter."
-  },
-  {
-    "n": 26,
-    "text": "Den har strikketøj, som må fortsætte under en læsning, og kopper, som ikke må. Den har plads til elleve, der sidder ned, og til dem, der bliver stående i døren med overtøjet på. Lampen bliver fyldt én gang, når det mørkner, og det rækker til en lang historie eller to korte."
-  },
-  {
-    "n": 27,
-    "text": "For hver omgang kommer der mere med: hvem der råbte, hvad der blev råbt tilbage, hvor længe der gik, før der kom nogen. Navnet er ikke blevet nævnt, og der er ikke sat en stol frem, men så længe låget drejer, er der en mere i køkkenet.\n\nDet kan også dreje den anden vej."
-  },
-  {
-    "n": 28,
-    "text": "Høflig og vågen, yderst på en lånt stol, med et øje på døren."
-  },
-  {
-    "n": 29,
-    "text": "Ingen af dem har hørt forkert.\n\nNår man flytter sig, skal de andre kunne mærke, hvor man nu står. De er fulgt med, og de har kun ordene at gå efter.\n\nEr man gået tæt på et menneske, kan man sige, at hænderne ligger under dugen. Hvorfor de ligger der, er ikke ens eget at give bort. Gætter man, må det blive stående som et gæt."
-  },
-  {
-    "n": 30,
-    "text": "Et rum har pladser, der hører til, og pladser, der bliver lånt ud. På nogle af de lånte sidder man stille, og på andre har man ordet. Fortæller er en plads, hvor man har ordet og tager de andre med gennem noget, de ikke selv har set. Man kan være helt hjemme i ordene. Stolen er stadig husets."
-  },
-  {
-    "n": 31,
-    "text": "Så en stemme i værelset går lige ind i stuen. Den, der ejer stemmen, må ud i gangen, forbi kufferten og banke på.\n\nI stuen står elleve stole langs væggene. Den tolvte står for sig selv med ryggen mod den tynde dør og lampen ved siden af. Sidder man på den, har man hele stuen foran sig og håndtaget til værelset lige ved albuen."
-  },
-  {
-    "n": 32,
-    "text": "Man kan tale koldt til folk, og man kan tale varmt, og det her er varmt. Blandt de varme toner er der dem, der bliver siddende og nikker, og så er der dem, der springer op og tager dig under armen, og det her er sådan en. Den er så glad for at se dig! Den havde slet ikke regnet med dig."
-  },
-  {
-    "n": 33,
-    "text": "Stuen er familiens, og det er stolene, lampen og olien i lampen også. Værelset tilhører den, der har betalt for ugen, dog kun til og med søndag. Familiens navn sidder i messing ved indgangen. Gæstens står nedenunder på en tavle, med kridt, og svampen hænger i en snor ved siden af.\n\nEr familien ude, passer vi på det hele imens, og reglerne er de samme. Kun ét har vi aldrig kunnet skrive på regningen: Så længe nogen læser, er stuen deres, der læser. Ingen flytter en stol, ingen dækker bord, og den, der ejer huset, venter i gangen med tallerkenerne."
-  },
-  {
-    "n": 34,
-    "text": "Man må begynde, før alle har sat sig. Man må holde inde, og ordet er stadig ens eget, mens der er stille.\n\nMan må også flytte sig. Fra bordenden er det en middag, man fortæller om. Fra køkkendøren er det otte tallerkener, der skal ud igen. Der er ikke rørt ved noget på bordet imens.\n\nOg man må gå tæt på. Man må komme så nær til et menneske, at man ser, hvad det gør med hænderne under dugen."
-  },
-  {
-    "n": 35,
-    "text": "Tingen bærer det, og tingen ved det ikke. Et syltetøjsglas kan bære det i månedsvis og er ikke blevet tungere. Et menneske kan bære det, en, der stadig siger godnat ud i gangen og først bagefter hører, at der ikke blev svaret. Et helt Play kan bære det, når alle i det går uden om det samme trin. Og bliver glasset smidt ud, kan det gå over på hylden, hvor det stod."
-  },
-  {
-    "n": 36,
-    "text": "Der er altid en stol, man ikke har set fra endnu, og den trækker. Men de andre er lige faldet til rette dér, hvor man satte dem, og hver gang man flytter sig, skal de op og med.\n\nJo tættere man er kommet på et menneske, jo mere vil de vide om det, og jo mindre af det er ens eget at sige. Man kan høre på dem, at de venter.\n\nImens bliver klokken mange. Nogen i huset skal tidligt op, og de er for høflige til at sige det."
-  },
-  {
-    "n": 37,
-    "text": "Man mister det, man så før. Fra køkkendøren er det halve selskab rygge, og en ryg, der ryster, kan være latter, og den kan være noget andet.\n\nMan mister også sin plads blandt dem, der hører efter. Man får aldrig at vide, hvordan det lød fra deres stole. Og det, der er sagt, kan man ikke bede om at få igen, når man går. Det er flyttet ind hos dem."
-  },
-  {
-    "n": 38,
-    "text": "Nu kommer hånden med alle sine kræfter, og låget gør ingen modstand, og der er syltetøj på ærmet.\n\nSådan viser det sig. Begyndt var det allerede, da en anden skruede låget på, og ingen lagde mærke til det. Hvor længe den, der er væk, bliver væk, kan man ikke se på glasset. Det kan være til på torsdag."
-  },
-  {
-    "n": 39,
+    "n": 12,
     "text": "Lyst er det, og let, og helt henne ved dit øre. Ordene er små, det er dem, man altid har på sig, og de kommer hurtigt, men de maser ikke. Der er luft til at le i, og du ler jo så dejligt. Ingen hæver stemmen, det behøves ikke, når man sidder så tæt. Og det er ment, hvert eneste ord."
   },
   {
-    "n": 40,
-    "text": "På hylden i gangen ligger posten. Der er breve til familien, breve til navnet på tavlen og et par stykker til navne, der for længst er tørret af. Ved siden af ligger en bog, hvor man kan skrive, hvor man rejser hen. Nogle har skrevet en gade, andre kun en by, og én har streget tre byer ud."
+    "n": 13,
+    "text": "Her er et selskab, hvor en stemme kan høre hjemme, uden at den, der taler, har fået sin egen plads. Det, der bliver sagt, kan nå helt hen til den, der ikke var ventet, og lyde anderledes dér. Sådan tager Andersens teater form i sit selskab.\n\nFortæller, en position, ubesat\nEftertryk, et forløb\nAndersen, en tone"
   },
   {
-    "n": 41,
+    "n": 14,
+    "text": "Det løsner sig, når glasset kommer på bordet hver dag og bliver brugt af folk, der er sultne. Det løsner sig også, når der bliver talt for længe om det, for så er det snakken, man hører, og låget er bare et låg. Men begynder en anden at skrue det for hårdt til, kan ingen med det samme sige, hvilken vej det går. Det kan være en hjælp, og det kan være et tyveri, og låget sidder fast."
+  },
+  {
+    "n": 15,
+    "text": "Man mister det, man så før. Fra køkkendøren er det halve selskab rygge, og en ryg, der ryster, kan være latter, og den kan være noget andet.\n\nMan mister også sin plads blandt dem, der hører efter. Man får aldrig at vide, hvordan det lød fra deres stole. Og det, der er sagt, kan man ikke bede om at få igen, når man går. Det er flyttet ind hos dem."
+  },
+  {
+    "n": 16,
+    "text": "Alle i rummet skal have de samme ord, og man må vide, at ordene ikke når ens frem. Så gik døren op, siger man. Den, der venter nogen, har allerede set derhen. Den, der sidder med ryggen til, mærker det i nakken. Den, der burde være gået for en time siden, ser efter sin frakke."
+  },
+  {
+    "n": 17,
+    "text": "For hver omgang kommer der mere med: hvem der råbte, hvad der blev råbt tilbage, hvor længe der gik, før der kom nogen. Navnet er ikke blevet nævnt, og der er ikke sat en stol frem, men så længe låget drejer, er der en mere i køkkenet.\n\nDet kan også dreje den anden vej."
+  },
+  {
+    "n": 18,
+    "text": "Hånden lærer det løse låg at kende, og en morgen griber den let om det, og så er det syltetøj igen. Det kan tage en uge, og det kan tage år, og det kan gå i stå midt i en omgang og tage fat på ny, fordi nogen er kommet hjem med den samme slags glas."
+  },
+  {
+    "n": 19,
+    "text": "Fra stuen kan døren til værelset åbnes. Så trækker varmen derind, og så kan alle se sengen, bordet og det ark, der ligger fremme.\n\nPå tavlen kan du skrive et navn, og fra da af kan breve finde det her. I bogen kan du skrive det næste sted, så de følger med. Du kan spænde kufferten til eller pakke den ud, men begge dele foregår i gangen, hvor folk kommer forbi."
+  },
+  {
+    "n": 20,
+    "text": "Der er altid en stol, man ikke har set fra endnu, og den trækker. Men de andre er lige faldet til rette dér, hvor man satte dem, og hver gang man flytter sig, skal de op og med.\n\nJo tættere man er kommet på et menneske, jo mere vil de vide om det, og jo mindre af det er ens eget at sige. Man kan høre på dem, at de venter.\n\nImens bliver klokken mange. Nogen i huset skal tidligt op, og de er for høflige til at sige det."
+  },
+  {
+    "n": 21,
+    "text": "Trappen ender ved en dør, som sjældent er låst før midnat. Indenfor er gangen smal, og midt i den står en kuffert, for værelset kan ikke rumme både kuffert og gæst. Du kommer forbi, hvis du går sidelæns. Alle, der skal ind eller ud, kan se, om den er spændt til."
+  },
+  {
+    "n": 22,
     "text": "Næste morgen går låget op igen. Den ene tager forsigtigt fat nu, og den anden tager fat som før, og på hver sin måde regner de begge med en, der ikke er der. Så bliver glasset stående fremme. Så bliver det sat på plads, og så er der nogen, der tager det ned uden at skulle have syltetøj."
   },
   {
+    "n": 23,
+    "text": "Hjertelig og hurtig, med en hånd på din arm og blikket på de andre."
+  },
+  {
+    "n": 24,
+    "text": "Og billedet er blevet så fint! Du får det sendt dagen efter, og der er de, hver eneste en, glade og skarpe. De ser på nogen med sådan en varme, at du et øjeblik gerne vil vide, hvem det er."
+  },
+  {
+    "n": 25,
+    "text": "Når det holder op, står glasset der endnu, eller det er tomt og vasket af. De, der har haft hånden på låget, har set, hvem der tog forsigtigt fat, og det kan de ikke få uset. Bliver glasset taget frem i en senere scene, begynder det ikke forfra.\n\nEr den, der var væk, kommet hjem, kan låget sidde fast igen, og der kan blive råbt ud i gangen som før, men nu er det et råb, nogen lægger mærke til. Er der ikke kommet nogen, kan der stå et glas bagest i skabet, som blev skruet til dengang. Det har ingen prøvet at åbne."
+  },
+  {
+    "n": 26,
+    "text": "Ingen af dem har hørt forkert.\n\nNår man flytter sig, skal de andre kunne mærke, hvor man nu står. De er fulgt med, og de har kun ordene at gå efter.\n\nEr man gået tæt på et menneske, kan man sige, at hænderne ligger under dugen. Hvorfor de ligger der, er ikke ens eget at give bort. Gætter man, må det blive stående som et gæt."
+  },
+  {
+    "n": 27,
+    "text": "Høflig og vågen, yderst på en lånt stol, med et øje på døren."
+  },
+  {
+    "n": 28,
+    "text": "Det strammer, så længe hånden venter en modstand og ikke får den. Et spørgsmål strammer, også det lille om, hvem der sidst havde glasset. Og en fremmed, der åbner det med to fingre og siger, at det var da nemt, kan stramme mere, end nogen i huset kunne have gjort."
+  },
+  {
+    "n": 29,
+    "text": "Du kan banke på stuen. Du kan også lade være og læse højt inde fra værelset; det når ind alligevel, og derinde kan de lade, som om de ikke hører det, eller trække stolene nærmere. Sidder du selv i stuen, kan du lytte til det, der bliver øvet derinde, eller banke i døren og sige, at det kan høres."
+  },
+  {
+    "n": 30,
+    "text": "Nu skal der tages et billede! Alle sammen ind, tættere, de små forrest, og hvor er du henne, vi kan ikke undvære dig, du er den eneste, der kan holde det lige. Så får du kameraet. Det bliver sagt i samme åndedrag som alt det andet, lige så varmt og ikke spor langsommere, og der er ingen, der har ment noget med det."
+  },
+  {
+    "n": 31,
+    "text": "Den, der fortæller, har pladsen, så længe der bliver fortalt. Det kan være en, der lige er kommet ind fra gaden, og det kan være en, der altid har boet her og aldrig før er blevet hørt. Det kan være en telefonsvarer med en besked fra i går. Et helt Play kan også have den. To kan have den på én gang og fortælle hver sit om den samme aften. Rejser den ene sig, kan en anden sætte sig, og så går det videre fra en stol, der endnu er varm."
+  },
+  {
+    "n": 32,
+    "text": "Huset taler selv, som en vært, der viser rundt med lampen i hånden: gæstfrit, nøjeregnende og med det ene øre ved døren."
+  },
+  {
+    "n": 33,
+    "text": "Tingen bærer det, og tingen ved det ikke. Et syltetøjsglas kan bære det i månedsvis og er ikke blevet tungere. Et menneske kan bære det, en, der stadig siger godnat ud i gangen og først bagefter hører, at der ikke blev svaret. Et helt Play kan bære det, når alle i det går uden om det samme trin. Og bliver glasset smidt ud, kan det gå over på hylden, hvor det stod."
+  },
+  {
+    "n": 34,
+    "text": "Inde fra værelset kan den tynde dør ikke åbnes. Den kan heller ikke låses. Vil du have fred for stuen, må du bede om den, og så ved stuen, at du er hjemme.\n\nDøren er lige tynd begge veje. Når læsningen er forbi, og den, der læste, er gået udenom og ind til sig selv, begynder de at tale derinde."
+  },
+  {
+    "n": 35,
+    "text": "På hylden i gangen ligger posten. Der er breve til familien, breve til navnet på tavlen og et par stykker til navne, der for længst er tørret af. Ved siden af ligger en bog, hvor man kan skrive, hvor man rejser hen. Nogle har skrevet en gade, andre kun en by, og én har streget tre byer ud."
+  },
+  {
+    "n": 36,
+    "text": "Stuen er familiens, og det er stolene, lampen og olien i lampen også. Værelset tilhører den, der har betalt for ugen, dog kun til og med søndag. Familiens navn sidder i messing ved indgangen. Gæstens står nedenunder på en tavle, med kridt, og svampen hænger i en snor ved siden af.\n\nEr familien ude, passer vi på det hele imens, og reglerne er de samme. Kun ét har vi aldrig kunnet skrive på regningen: Så længe nogen læser, er stuen deres, der læser. Ingen flytter en stol, ingen dækker bord, og den, der ejer huset, venter i gangen med tallerkenerne."
+  },
+  {
+    "n": 37,
+    "text": "Nu kommer hånden med alle sine kræfter, og låget gør ingen modstand, og der er syltetøj på ærmet.\n\nSådan viser det sig. Begyndt var det allerede, da en anden skruede låget på, og ingen lagde mærke til det. Hvor længe den, der er væk, bliver væk, kan man ikke se på glasset. Det kan være til på torsdag."
+  },
+  {
+    "n": 38,
+    "text": "Der står et glas på køkkenbordet, og låget går op. Mere er der ikke sket. Men det låg plejede at sidde fast, for der var en i huset, der skruede alle låg for hårdt til, og de andre måtte banke på kanten med en kniv og holde glasset under den varme hane og til sidst råbe ud i gangen efter den, der havde gjort det."
+  },
+  {
+    "n": 39,
+    "text": "Meget kan forandre sig i et hus, uden at noget bliver flyttet. Vægten kan flytte sig. Den ligger på et ord i dag og på et andet i morgen, og af og til lægger den sig på en ting, som ingen har skænket en tanke, et låg, en lyskontakt, det tredje trin på trappen. Så har tingen fået eftertryk. Det er det tryk, der er at mærke, efter at den, der plejede at trykke, er væk."
+  },
+  {
+    "n": 40,
+    "text": "Til venstre ligger værelset med seng, bord og et vindue mod gaden. Der er koldt. For enden af gangen ligger stuen, og der står kakkelovnen. Væggen mellem dem er fælles, og i den sidder den tynde dør. Se efter, før du rækker ud: Der er kun håndtag på stuens side."
+  },
+  {
+    "n": 41,
+    "text": "Den har strikketøj, som må fortsætte under en læsning, og kopper, som ikke må. Den har plads til elleve, der sidder ned, og til dem, der bliver stående i døren med overtøjet på. Lampen bliver fyldt én gang, når det mørkner, og det rækker til en lang historie eller to korte."
+  },
+  {
     "n": 42,
-    "text": "Den tolvte stol er fri for enhver, der har noget at læse. Man spørger ikke, om det er færdigt. Så længe der læses, bliver ingen vist ud og intet afbrudt, heller ikke af posten. Kommer der et brev imens, bliver det lagt på hylden, og den, der så det komme, afgør selv, om det skal nævnes før sidste side."
+    "text": "Går rundt om den samme ting og strammer en smule for hver omgang."
   }
 ]

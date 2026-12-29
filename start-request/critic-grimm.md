@@ -46,14 +46,16 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 **After [the reading for German errors](german-grimm.md), if you want one, and before the Closing.** Then a correction is already in, and the Critic meets what will open. If a text changes after your yes, the yes is void and you get this page again with the new text.
 
+**Right before the reading you start one dry run,** as in the other house: `khai dry-run claude-code 2.1.358 claude-fable-5-2 high`.
+
 **The two letters shouldn't be compared as if in a contest.** Each comes from a reader who knows one house only, and a second reader of the same house would write a different letter.
 
 ## The words of a yes
 
-> Yes to one reading of Schauspielhaus Grimm by the Critic, as in the draft `auth-006` of `playhouses-grimm` with SHA-256 `f9e91ca243a119ce8b1baa90df597380fad9f546b9b99a2f031c9a202ef506c5`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
+> Yes to one reading of Schauspielhaus Grimm by the Critic, as in the draft `auth-006` of `playhouses-grimm` with SHA-256 `308e9632202986ac54bb1976996bc726c8e50517a157e7b4858a4b47f7b898c3`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
 
 ---
 
 ## For the Impresario
 
-**The Casting is prepared as patches,** with every step: [the Castings of Schauspielhaus Grimm](castings-grimm.md). The opening text and the question are byte for byte those of the other house, and the draft names the runner that was accepted.
+**The Casting is prepared as patches,** with every step: [the Castings of Schauspielhaus Grimm](castings-grimm.md). The opening text and the question are byte for byte those of the other house, and the draft names the repaired runner, `c764a9b3` (company/82).

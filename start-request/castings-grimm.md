@@ -6,7 +6,7 @@
 
 | | Andersens Teater | Schauspielhaus Grimm |
 |---|---|---|
-| Runner | accepted with all its parts, `b63d0557` | the same |
+| Runner | accepted, and repaired since: `c764a9b3` for Claude Code | the same |
 | Packets without the invitation | corrected | corrected, and rendered again with the accepted runner: the same, to the letter |
 | Drafts | `auth-004` to `auth-006` | `auth-006` to `auth-008`, new hashes since today |
 | Castings | one accepted, one waiting for the Owner | three prepared here |
@@ -15,19 +15,19 @@
 
 ## What changed in the drafts
 
-**One line each:** `harness_commit` names the accepted runner, `b63d05575451953bed909439810ab73879e68ba6`. So a yes now leaves one value open instead of two, the commit of the package, which exists only when it is cast. No yes had been given to the older hashes.
+**One line each:** `harness_commit` names the accepted runner, for the Critic the repaired one, `c764a9b31632d83240ade60eaf7ea9ce79ac9f0a` (company/82), for Codex still `b63d05575451953bed909439810ab73879e68ba6`. So a yes now leaves one value open instead of two, the commit of the package, which exists only when it is cast. No yes had been given to the older hashes.
 
 | Draft | SHA-256 |
 |---|---|
-| [`auth-006`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-006.md), the Critic | `f9e91ca243a119ce8b1baa90df597380fad9f546b9b99a2f031c9a202ef506c5` |
-| [`auth-007`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-007.md), first German reading | `5185bb8c316010fe3e3564b1329ba1cc63a03a0601ae70668b793e00f601b4c0` |
+| [`auth-006`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-006.md), the Critic | `308e9632202986ac54bb1976996bc726c8e50517a157e7b4858a4b47f7b898c3` |
+| [`auth-007`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-007.md), first German reading. **Cast, refused by the runner, and replaced by `auth-009`, which is cast too** | `5185bb8c316010fe3e3564b1329ba1cc63a03a0601ae70668b793e00f601b4c0` |
 | [`auth-008`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-008.md), second German reading, only if the Owner wants it | `935f2be9fcf2812af5eee87f32acbb641306a2008ba046ebf6f6c19fdcc8009c` |
 
 ## The three Castings
 
 | | Patches, in this order | Then the draft |
 |---|---|---|
-| **First German reading** | [`1-overview`](../final-briefs/playhouse-openings/grimm/castings/1-overview.patch), [`2-german`](../final-briefs/playhouse-openings/grimm/castings/2-german.patch) | `auth-007` |
+| **First German reading** (done) | [`1-overview`](../final-briefs/playhouse-openings/grimm/castings/1-overview.patch), [`2-german`](../final-briefs/playhouse-openings/grimm/castings/2-german.patch) | `auth-007` |
 | **Second German reading** | none, if the first is in | `auth-008` |
 | **The Critic** | [`3-critic`](../final-briefs/playhouse-openings/grimm/castings/3-critic.patch), and before it `1-overview` if no German reading was cast | `auth-006` |
 
@@ -49,7 +49,7 @@ git add $C/authorizations/auth-007.md
 git commit -m "CAST: the authorization of the German reading with Claude Code (auth-007)"
 ```
 
-The hash that `sha256sum` prints must be the one in the Owner's yes. For the other two Castings, change the branch, the patches and the number. We suggest the branches `workshop/playhouses/grimm/german-codex` and `workshop/playhouses/grimm/critic`.
+The hash that `sha256sum` prints must be the one in the Owner's yes. Both patches of the first reading are on the Rehearsal now. For the other two Castings, change the branch, the patches and the number. We suggest the branches `workshop/playhouses/grimm/german-codex` and `workshop/playhouses/grimm/critic`.
 
 **If a German reading leads to a correction,** the house's text changes, and with it the draft for the Critic. Then we renew it and the Owner gets the page again.
 

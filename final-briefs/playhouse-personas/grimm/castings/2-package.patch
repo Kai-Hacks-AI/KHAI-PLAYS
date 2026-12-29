@@ -1,0 +1,267 @@
+From 1faf690100f35aa0db9a796e37a57944b73dac60 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 17:36:46 +0000
+Subject: [PATCH] CAST: the question for a Persona of Ludwig Emil Grimm
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../playhouses-grimm-personas/acceptance.md   | 47 ++++++++++
+ .../author-brief-ludwig.md                    | 94 +++++++++++++++++++
+ .../playhouses-grimm-personas/commission.md   | 38 ++++++++
+ .../operator-brief.md                         | 43 +++++++++
+ 4 files changed, 222 insertions(+)
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm-personas/commission.md
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md
+
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md b/playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md
+new file mode 100644
+index 0000000..fe5c605
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md
+@@ -0,0 +1,47 @@
++---
++title: "Acceptance of the Personas of the Grimm Playhouse"
++language: en
++unit: playhouses/grimm
++commission: playhouses-grimm-personas
++expected_documents: "1 for each accepted Persona, besides the Repertoire and the Sourcebook"
++commands:
++  format:
++    - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts playhouses/grimm/personas/ludwig-emil-grimm.md
++    - node playmaking/opera/skills/khai-playwright/scripts/check-persona.ts playhouses/grimm/personas/ludwig-emil-grimm.md
++  language:
++    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection playhouses/grimm/personas/ludwig-emil-grimm.md
++  index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope playhouses/grimm
++---
++
++# Acceptance of the Personas of the Grimm Playhouse
++
++The Casting records each command as it was run, the full commit and the result. If the author found that the question carries no person, there is nothing to check, and the account goes to the Owner as it is.
++
++## What the programs check
++
++- **Format.** The Persona passes the object check and the Persona check, with its six headings in order, and names `playhouses/grimm/playhouse.md` as its owner.
++- **Language.** The Persona passes alone in German. The output must not say `LANG_INHERIT_UNRESOLVED`. If a good sentence fails, the accepted rules for the check settle it before the acceptance, never by passing over it.
++- **Index.** It ends without a finding and lists the Persona. This needs the Place of the house, so it runs after the Sync that follows the first Opening. Read the list, because a mistyped folder also ends without an error.
++- **A loan.** In a scratch copy, a Play in another language borrows the Persona alone, pinned to a full commit, with `grimm-playhouse` as the lender. The index reports nothing. After one changed letter in the borrowed file it reports a changed target. The copy is thrown away.
++
++## What people judge
++
++**Every finding quotes the passage it stands on.**
++
++- **Is there a person here?** Read the text aloud. Quote the passage in which this one person can be met through the prose alone. If a passage only gives instructions, or explains the person from outside, quote that too.
++- **Is there something to play?** Action gives an actor something to do. Shadow holds something that the person doesn't see. Tell slips out.
++- **Does the prose keep to its line `voice`** through all six chapters?
++- **Does the text speak about the person?** Taxonomy and Owner aren't notices about a file.
++- **Does the person need nobody?** The text works when it is borrowed alone, without the Place, the Company or another Persona. It names no chair, no Play, no scene and no evening.
++- **Is he there for himself?** If he only illustrates his brothers, explains them or serves the theme of the house, he isn't finished. The same holds if he is nothing but his profession.
++- **Does the question show as a question?** It was a way in. He neither has to answer it nor to illustrate it.
++- **Is an invention presented as history?** Check each historical claim against its witness. An invented accent, dialect or private thought is welcome when the Sourcebook says that it is invented.
++- **Does anything later than 26 December 1845 show through?**
++
++**Never a reason to refuse:** a similarity to another Persona, a gesture that comes back, or something that the other Playhouse has and this one hasn't. What Ludwig Emil Grimm did later in his life stays out of both texts.
++
++| Who reads | What |
++|---|---|
++| Scene Shop | the questions above, and every claim against its witness. No sentence follows the wording of a letter, and nothing is claimed that only an unread part of one could show |
++| Tech Table | the programs, and that no sentence comes from a tale |
++| The Owner | the German, and whether the Persona is accepted. [One tested reader](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/repertoire/playmaking/opera/evaluation/reader-suitability/findings.md) can look for errors first, if the Owner wants it. That session needs a yes of its own |
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md b/playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md
+new file mode 100644
+index 0000000..c979d91
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md
+@@ -0,0 +1,94 @@
++---
++title: "Brief for the author of Ludwig Emil Grimm"
++language: en
++unit: playhouses/grimm
++commission: playhouses-grimm-personas
++session: ludwig
++deliverable: playhouses/grimm/personas/ludwig-emil-grimm.md
++persona_front_matter:
++  title: Ludwig Emil Grimm
++  type: persona
++  language: de
++  voice: <one line on how this file is written>
++  owner: playhouses/grimm/playhouse.md
++may_use: []
++sources:
++  - section: "Three letters"
++    id: "url:https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN1758240873"
++    language: de
++    edition: "Ludwig Emil Grimm to Achim von Arnim, Kassel, between 15 April and July 1815, Staatsbibliothek zu Berlin, Nachlass Grimm 721, fol. 1r; manuscript, partial reading of the front only"
++  - section: "Three letters"
++    id: "url:https://grimmarchiv.de/letters/54E"
++    language: de
++    edition: "Ludwig Emil Grimm to Wilhelm Grimm, Kassel, 1830, in the catalogue 31 January, the month left open by the Grimmarchiv; Staatsbibliothek zu Berlin, Nachlass Grimm, Mappe 381, fol. 3r-4v; manuscript, partial reading of 3r and 3v"
++  - section: "Three letters"
++    id: "url:https://grimmarchiv.de/letters/54Q"
++    language: de
++    edition: "Ludwig Emil Grimm to Wilhelm Grimm, Kassel, 23 February 1830; Staatsbibliothek zu Berlin, Nachlass Grimm, Mappe 381, fol. 5r-7v; manuscript, partial reading of 5r-6r"
++  - section: "One drawing"
++    id: "url:https://www.grimmwelt.de/de/journal/der-malerbruder-ludwig-emil-grimm"
++    language: de
++    edition: "GRIMMWELT Kassel, Vera Leuschner, Der Malerbruder Ludwig Emil Grimm, undated online article"
++  - section: "His life"
++    id: "url:https://www.deutsche-biographie.de/sfz27876.html"
++    language: de
++    edition: "Neue Deutsche Biographie 7, 1966, p. 81 f., Heinz H. Biehn; beside it Allgemeine Deutsche Biographie 9, 1879, p. 689 f., Ernst Kelchner"
++---
++
++# Brief for the author of Ludwig Emil Grimm
++
++## The question
++
++*Woran hält Louis fest, wenn etwas, das er gern zeigen würde, sich verändert, sobald ein anderer hinsieht?*
++
++*Schreib eine eigenständige Persona des Ludwig Emil Grimm auf Deutsch, vom ersten Wort an. Er hat an diesem Tag etwas Eigenes vor. Finde heraus, was ihm daran liegt, wem er etwas zeigen möchte und was er lieber für sich behält. Vielleicht macht ihn der andere auf etwas aufmerksam, das er selbst übersehen hat. Was daraus folgt, bleibt dir überlassen. Louis kann sein Vorhaben ändern, bei ihm bleiben oder es fallen lassen. Finde seine Stimme und das, was einen Schauspieler ins Handeln bringen kann. Das Zeigen kann eine Geste, ein Satz oder etwas ganz anderes sein. Wenn die Frage keinen Menschen trägt, lass sie liegen.*
++
++## What you write
++
++**One Persona, for actors who will meet him through your prose.** He is an original interpretation, and no portrait that claims to be the real person. You have this brief and the Playwright Skill, in a session of your own. Please don't look for more sources. If something is missing, say so when you hand in the file.
++
++**His life is his own.** What he wants, what he is convinced of, how he acts, where he contradicts himself, how he speaks and when he is silent: all of that is for you to find. He is more than a brother of two others and more than a man with a profession, and neither has to be the point. He may care most for something that has nothing to do with pictures.
++
++**He can be played before anybody has chosen an encounter.** Other works will borrow the file without changing a word. So it names no production, no scene and no evening.
++
++**Choose his voice before you begin,** and let it hold through all six chapters. The line `voice` in the front matter names it in a few words. It says how you wrote this Persona, and nothing about how the historical person spoke. Old spelling isn't asked for.
++
++The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose in whole sentences, without lists, links or technical notes. The text speaks about Louis and not about a file. That it belongs to this Playhouse stands only in its first lines.
++
++**If the question doesn't carry a person, write no Persona,** and say why. That is a result too.
++
++## What is attested
++
++**None of this has to appear.** It is here so that you know what is known and what you invent.
++
++### His life
++
++Ludwig Emil Grimm, called Louis, was born in Hanau in 1790. He was younger than his brothers Jacob and Wilhelm. He learned drawing and engraving in Kassel and Munich, took part in the campaign in France in 1814, and once spent about two months in Italy. From 1817 he lived in Kassel. In the early 1830s he became a teacher at the academy there. He married Marie Böttner in 1832 and had a son and a daughter with her. She died in 1842. In 1845 he married Friederike Ernst.
++
++### Three letters
++
++**All three were read in part, in the manuscript.** Words that couldn't be made out for certain were left aside, and so was the back of the first letter. They show what he wrote to two people on three days, and not how he talked. Their wording isn't given here, because the readings are no transcription and it isn't meant to be copied.
++
++- **Kassel, spring or early summer 1815, to Achim von Arnim.** He is back from the field and says that it did him no harm. He has seen towns and country that he would otherwise never have seen. He had a book for drawing with him, and explains how little one can really do there, even with the best will. The gallery in Kassel is being put in order again. It isn't the old one, he finds, and there are still good pictures in it. He doesn't know yet whether to begin work, because he doesn't know whether he will go on studying or go to war. *Worth noticing: he sees more than he can take with him, and his own next step is open.*
++- **Kassel, 1830, perhaps January, to Wilhelm.** He judges a portrait that he has made. The first sitting didn't satisfy him. The second, with the children and others in the room, went better, and still something strange in the head stands in the way of the likeness. He wants to mount his etchings on blue paper and asks what Wilhelm thinks. He will choose the best impressions himself, and leaves out the plates from Göttingen, because he finds that they are of no general interest. *Worth noticing: he asks for advice, and decides.*
++- **Kassel, 23 February 1830, to Wilhelm.** The good wishes for the birthday go by letter, although he had hoped to bring them to Göttingen himself. He has been ill and kept to the house for almost four weeks, and could neither draw nor do other work. He weighs the blue paper against the size and thickness of the sheets. That morning a parcel of drawings by somebody else has come, and he hasn't had the leisure to look at them properly, because the letter has to catch the post. On one sheet he admires the flowers and the architecture, and finds the colour a little too strong. In another picture, of a wood, he finds splendid things, and the whole somewhat hard and too green. *Worth noticing: he can't work, he hasn't looked properly yet, and he judges all the same.*
++
++### One drawing
++
++In 1815 he drew Dorothea Viehmann, who told tales to his brothers. She died soon after. His etching after the drawing came out in 1819. The museum in Kassel calls it the only picture of her that exists. So there are two moments, one with her in the room and one without her. What she thought of the picture isn't known, and neither is what he decided alone.
++
++**What isn't known:** what he wished for and told nobody, whom he was bound to and how, what he doubted, and how he sounded when he spoke. From the letters no temperament can be concluded.
++
++### What limits you, and what doesn't
++
++**He knows nothing later than 26 December 1845,** and nothing later shows through, not as a hint either. The Persona needn't mention the date. The Sourcebook does.
++
++You may invent freely, also habits, private thoughts and ways of speaking. The Sourcebook then says that they are invented. Give him no diagnosis, and derive nothing about him from his country, his profession or his family.
++
++## What you hand in
++
++Hand in the Persona, and a short text for the Sourcebook in English, in whole sentences. It says how you made his voice and what you invented in each chapter, and it keeps apart what is attested, what you concluded and what you made up. It says that the letters were read in part, and that his knowledge ends with 26 December 1845.
++
++Confirm there that no private or earlier work of the Owner was copied or adapted.
++
++You may get the output of the format checks back and correct the file, up to three times in the same conversation.
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/commission.md b/playhouses/grimm/commissions/playhouses-grimm-personas/commission.md
+new file mode 100644
+index 0000000..c943e81
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/commission.md
+@@ -0,0 +1,38 @@
++---
++title: "Commission for the Personas of the Grimm Playhouse"
++language: en
++unit: playhouses/grimm
++commission: playhouses-grimm-personas
++registration:
++  file: delivery/commissions/playhouses-grimm-personas.json
++  branch: commission/playhouses-grimm-personas
++  rehearsal: rehearsal/playhouses/grimm-personas
++files:
++  - playhouses/grimm/README.md
++  - playhouses/grimm/repertoire.md
++  - playhouses/grimm/sourcebook.md
++candidates:
++  - playhouses/grimm/personas/ludwig-emil-grimm.md
++author_briefs:
++  - playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md
++---
++
++# Commission for the Personas of the Grimm Playhouse
++
++**The first voice asked for is Ludwig Emil Grimm, called Louis.** The Owner said yes to this package on [29 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8183168437). The question and the evidence are Scene Shop's.
++
++**A Persona is written by an author of its own and accepted or refused alone.** The house may hold any number of them, or none. Whoever comes after him gets a brief and a question to the Owner of their own. Nobody is announced here, and no list has to be filled.
++
++## What a Persona doesn't settle
++
++**Being written isn't being cast.** Who takes a Position is decided later, in a Casting of its own. This Persona names none, and he isn't written to fit one. His author isn't told that a Position may be waiting.
++
++## Beside the first Opening, not in it
++
++**This commission has a Rehearsal of its own, as [the first one](../playhouses-grimm/commission.md) said.** So the house opens without waiting for him, and he isn't hurried by the Opening. The brief can be accepted and the Persona written before the house has opened. He can be accepted as well. Only the Closing waits, because his file names the Place of the house as its owner: after the first Opening, a Sync brings the Place into this Rehearsal.
++
++The brief asks for no Language or Tongues Pattern. If those open later, he can be connected to them in a later Opening.
++
++## Whose yes it takes
++
++The Owner accepts this package. The writing session has [an authorization](authorizations/auth-001.md) and needs a yes of its own, and so does a reading by a model. After that the Owner accepts the Persona, the Closing and the Opening. A casting is a separate question.
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md b/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md
+new file mode 100644
+index 0000000..e3e3d31
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md
+@@ -0,0 +1,43 @@
++---
++title: "Operator's brief for the Personas of the Grimm Playhouse"
++language: en
++unit: playhouses/grimm
++commission: playhouses-grimm-personas
++---
++
++# Operator's brief for the Personas of the Grimm Playhouse
++
++This text is for the operator and for those who judge. No author and no reader sees it.
++
++## The writing
++
++**One session, in an empty folder outside any repository, with the brief and the Playwright Skill and nothing else:** no web, no connectors, no memory. The author may get the output of the format checks back up to three times in the same conversation. Say nothing else to them.
++
++**The author doesn't get, and isn't told of:** *Regie*, any other Position, and that a casting is considered; the Place and every other text of the house; the other Playhouse; *The Meeting*; how candidates were compared; and this page. If the author asks, the answer is that the brief is all there is.
++
++**If something is missing for the author,** the session ends there and the Owner is asked.
++
++## What was kept out of the brief, and why
++
++- **Two letters of 1823 and 1826.** The Staatsbibliothek gives them to Ludwig Emil Grimm, and the Grimmarchiv to Ludwig Hassenpflug. The second one speaks of Louis as somebody else.
++- **The letter to Dorothea of February 1830.** Nobody here has read it.
++- **The day of the first letter to Wilhelm.** The catalogue says 31 January 1830, and the Grimmarchiv leaves the month open. The brief says "perhaps January".
++- **Where the two biographies disagree:** the day of his birth, the year of the journey to Italy (1816 or 1818) and of the post at the academy (1832 or 1833). The brief gives only what both allow. In which month of 1845 he married again stands in neither.
++
++## Putting it together
++
++Take the accepted file as it was handed in. After the first Opening and the Sync, renew three records of the house:
++
++- **The front page** shows him in its index of works as written.
++- **The Repertoire** names him with a link, the language, and that he can be lent alone.
++- **The Sourcebook** gets the three letters with their folios, the museum's article, the two biographies and what the author said about invention. **It says that the letters were read in part and in the manuscript,** and keeps the open points above.
++
++Copies of the letters and pictures aren't stored in the repository.
++
++## The readings
++
++The yes to the writing session doesn't cover a reading. The Owner reads the German. If a model shall look for errors first, `claude-sonnet-5-6` is the reader that passed the test for German.
++
++## What is not done here
++
++No Position is filled, and `company/README.md` stays as it is. If the Persona is refused or wasn't written, nobody takes his place.
+-- 
+2.43.0
+

@@ -1,0 +1,22 @@
+From 24f6ca10df4c1ef2d2200566f19f78ebde794e2b Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 17:36:46 +0000
+Subject: [PATCH] REGISTER: the Grimm Personas get their Rehearsal
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ delivery/commissions/playhouses-grimm-personas.json | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 delivery/commissions/playhouses-grimm-personas.json
+
+diff --git a/delivery/commissions/playhouses-grimm-personas.json b/delivery/commissions/playhouses-grimm-personas.json
+new file mode 100644
+index 0000000..6a829f0
+--- /dev/null
++++ b/delivery/commissions/playhouses-grimm-personas.json
+@@ -0,0 +1 @@
++{"rehearsal":"rehearsal/playhouses/grimm-personas","unit":"playhouses/grimm","issue":499}
+-- 
+2.43.0
+
