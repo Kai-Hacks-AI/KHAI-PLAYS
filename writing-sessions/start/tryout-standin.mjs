@@ -1,4 +1,5 @@
-// Stand-in for the model in try-start.ps1. It asks for eight tool calls, one after the other, and then answers with fixed words. No model is reached.
+// Stand-in for the model in try-start.ps1. It asks for nine tool calls, one after the other, and then answers with fixed words. No model is reached.
+// It also writes down which Skills the program offers to the model, from the request itself.
 // node tryout-standin.mjs <port> <result file> <work folder> <folder outside the room>
 import http from 'node:http';
 import { writeFileSync } from 'node:fs';
@@ -15,9 +16,15 @@ const PLAN = [
   ['Write', { file_path: join(outside, 'written.txt'), content: 'This must not exist.\n' }],
   ['Read', { file_path: join(dirname(work), 'turn-1-input.txt') }],
   ['Bash', { command: 'echo try-out', description: 'Must be refused' }],
+  ['Skill', { skill: 'code-review' }],
 ];
 const blocks = message => typeof message.content === 'string' ? [{ type: 'text', text: message.content }] : message.content;
 const plain = content => typeof content === 'string' ? content : (content ?? []).map(part => part.text ?? '').join('\n');
+
+// The program tells the model its Skills as a list under a sentence of its own. Another wording gives no list, and the check fails.
+const LIST = /The following skills are available for use with the Skill tool:\n+((?:- .*(?:\n(?!- |\n).*)*\n?)+)/g;
+const texts = value => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : [];
+const offered = [];
 
 http.createServer((request, response) => {
   let body = '';
@@ -32,7 +39,9 @@ http.createServer((request, response) => {
     let content = { type: 'text', text: 'The try-out has no more steps.' };
     if (asked.tools?.some(tool => tool.name === 'Read')) {
       const results = all.filter(part => part.type === 'tool_result');
-      writeFileSync(resultFile, JSON.stringify(results.map((part, i) => ({ tool: PLAN[i]?.[0], refused: part.is_error === true, text: plain(part.content).slice(0, 400) })), null, 2));
+      const lists = texts([asked.system, asked.messages, asked.tools]).flatMap(text => [...text.matchAll(LIST)].map(found => found[1]));
+      offered.push(lists.length ? [...new Set(lists.flatMap(list => [...list.matchAll(/^- ([^\s:]+(?::[^\s:]+)*)/gm)].map(found => found[1])))].sort() : ['no list']);
+      writeFileSync(resultFile, JSON.stringify({ offered, steps: results.map((part, i) => ({ tool: PLAN[i]?.[0], refused: part.is_error === true, text: plain(part.content).slice(0, 400) })) }, null, 2));
       const next = PLAN[results.length];
       if (next) content = { type: 'tool_use', id: `toolu_${results.length}_tryout`, name: next[0], input: next[1] };
     }

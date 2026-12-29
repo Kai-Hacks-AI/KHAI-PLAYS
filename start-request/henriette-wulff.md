@@ -70,14 +70,15 @@ Merge with a merge commit, so that the commit that it names stays there.
 >
 > No reading, no casting, no other text.
 
-**3. The session,** once the yes is there. `<text>` is `henriette-wulff`, the room is `%PUBLIC%\khai-plays\room-17`, and the file for `format-checks.mjs` is `playhouses/andersen/personas/henriette-wulff.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator). Three start files are new:
+**3. The session,** once the yes is there. `<text>` is `henriette-wulff`, the room is `%PUBLIC%\khai-plays\room-17`, and the file for `format-checks.mjs` is `playhouses/andersen/personas/henriette-wulff.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator). Four start files are new:
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
-| `write-session.ps1`, finds the Rehearsal by the name of the commission | `dc4147d81226ce87d96dfafde63c48d040c2257dd0638ee8892ea3ef95d5f011` |
+| `write-session.ps1`, finds the Rehearsal by the name of the commission, and offers our Skill alone | `155409116c1784d88acf639742c228d11d2e4cfad02af91f26637991da90811b` |
+| `tryout-standin.mjs`, writes down which Skills are offered | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
 | `start-playhouse.ps1`, knows this text | `5197d742157cec6419cf954c3de06fd726815fa005ad18ace8dce7075364bb41` |
 | `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |
 
-Both scripts are the ones you used last night, changed in one place each. They stay PowerShell until the runner can hold a writing session.
+Both scripts are the ones you used last night with these changes. They stay PowerShell until the runner can hold a writing session.
 
-The program still offers its own bundled Skills beside ours, as it did for the first texts (1705). They can't read outside the room or use the network. The runner will switch them off.
+**She is offered the Playwright Skill and no other.** For the first texts the program also offered its own bundled Skills (1705). They are switched off now, and the session stops at once if another one appears. [The trial on Windows](../writing-sessions/trial-on-windows.md) comes before the session (company/42).

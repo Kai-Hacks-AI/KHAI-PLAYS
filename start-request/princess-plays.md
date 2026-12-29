@@ -52,7 +52,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `a722cd7265bf6e04edc33f8879ddefeddb00ab7b99902f9ff76f800dd5d810af` |
 | `write-grimm-play.txt`, the first message | `7fcd4846ab4213c66a10368c84fb43aec549c54220a00fafe9421d2624d6337c` |
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
-| `tryout-standin.mjs`, stands in for the model in `check` | `c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3` |
+| `tryout-standin.mjs`, stands in for the model in `check` | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
 
 Compare the copied files with this table before the first step: `Get-FileHash "$env:PUBLIC\khai-plays\start\*"`. The hash of a brief stands only in its cast authorization, because the briefs still change.
 

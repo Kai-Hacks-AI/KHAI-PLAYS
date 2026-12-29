@@ -28,8 +28,10 @@ if (-not $env:PUBLIC) { throw 'STOP: the variable PUBLIC is not set' }
 
 $MODEL = 'claude-opus-5-6'; $EFFORT = 'medium'; $PROGRAM = '2.1.358'; $SKILL = 'khai-playwright'
 $TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TURNS = 4
+# The program's own Skills are off, also the two that stay when the others are switched off together. The author has ours alone.
+$SETTINGS = '{"disableBundledSkills":true,"skillOverrides":{"doctor":"off","plugin-authoring":"off"}}'
 $SKILL_SRC = "playmaking/opera/skills/$SKILL"
-$STANDIN_SHA = 'c0047aef3bd23f28ca1de1aaea4cf19def7af3df0b40761e632277ce6bae5ca3'
+$STANDIN_SHA = 'e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c'
 $AUTH = "$Commission/authorizations/$AuthName"
 $UNIT = ($Commission -split '/')[0, 1] -join '/'
 if ($Draft -and $Step -ne 'check') { throw 'STOP: -Draft is only for check. Every other step needs the cast authorization' }
@@ -187,7 +189,7 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
   $start.RedirectStandardInput = $true; $start.RedirectStandardOutput = $true; $start.RedirectStandardError = $true
   $start.StandardInputEncoding = [Text.UTF8Encoding]::new($false); $start.StandardOutputEncoding = [Text.Encoding]::UTF8; $start.StandardErrorEncoding = [Text.Encoding]::UTF8
   $words = '-p', '--model', $MODEL, '--effort', $EFFORT, '--output-format', 'stream-json', '--verbose', '--tools', $TOOLS,
-    '--disallowedTools', 'Bash,WebFetch,WebSearch,Agent,Task', '--strict-mcp-config', '--setting-sources', 'project', '--permission-mode', 'acceptEdits'
+    '--disallowedTools', 'Bash,WebFetch,WebSearch,Agent,Task', '--strict-mcp-config', '--setting-sources', 'project', '--settings', $SETTINGS, '--permission-mode', 'acceptEdits'
   if ($resume) { $words += '--resume', $resume }
   foreach ($word in $words) { $start.ArgumentList.Add($word) }
   # The program sees only these variables.
@@ -202,13 +204,28 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
   $startedAt = [DateTimeOffset]::UtcNow.ToString('o')
   $clock = [Diagnostics.Stopwatch]::StartNew()
   $p = [Diagnostics.Process]::Start($start)
-  $out = $p.StandardOutput.ReadToEndAsync(); $err = $p.StandardError.ReadToEndAsync()
+  $err = $p.StandardError.ReadToEndAsync()
   $p.StandardInput.Write([IO.File]::ReadAllText($inputFile)); $p.StandardInput.Close()
-  $late = -not $p.WaitForExit([int]$left)
-  if ($late) { $p.Kill($true) }
+  # The program says first what it has. With anything else than allowed it is stopped at once, and not after an hour of writing.
+  $head = ''; $late = $false; $early = $false
+  while (-not $early) {
+    $next = $p.StandardOutput.ReadLineAsync()
+    if (-not $next.Wait([int][Math]::Max(1, $left - $clock.ElapsedMilliseconds))) { $late = $true; $p.Kill($true); $null = $next.Wait(); break }
+    if ($null -eq $next.Result) { break }
+    $head += $next.Result + "`n"
+    if ($next.Result -match '"subtype":"init"') {
+      $early = $true
+      $first = $next.Result | ConvertFrom-Json -AsHashtable
+      if (-not ($first['skills'] -is [array]) -or (@($first['skills']) -join ',') -cne $SKILL) { $p.Kill($true) }
+    }
+  }
+  $out = $p.StandardOutput.ReadToEndAsync()
+  if (-not $late) { $late = -not $p.WaitForExit([int][Math]::Max(1, $left - $clock.ElapsedMilliseconds)) }
+  if ($late -and -not $p.HasExited) { $p.Kill($true) }
   $p.WaitForExit()
   $clock.Stop()
-  [IO.File]::WriteAllText((& $file 'session.jsonl'), $out.Result)
+  $said = $head + $out.Result
+  [IO.File]::WriteAllText((& $file 'session.jsonl'), $said)
   [IO.File]::WriteAllText((& $file 'stderr.log'), $err.Result)
   Save-Hashes $WORK (& $file 'outputs.sha256')
   # The login must not stand in anything that is kept. It is never printed.
@@ -217,7 +234,7 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
       if ([IO.File]::ReadAllText($kept.FullName).Contains($token)) { throw "STOP: the login stands in $($kept.Name). Revoke it, and publish nothing from this room" }
     }
   }
-  $events = @($out.Result -split "`n" | Where-Object { $_ -match '^\{.*\}\s*$' } | ForEach-Object { $_ | ConvertFrom-Json -AsHashtable })
+  $events = @($said -split "`n" | Where-Object { $_ -match '^\{.*\}\s*$' } | ForEach-Object { $_ | ConvertFrom-Json -AsHashtable })
   $init = $events | Where-Object { $_['type'] -eq 'system' -and $_['subtype'] -eq 'init' } | Select-Object -First 1
   $end = $events | Where-Object { $_['type'] -eq 'result' } | Select-Object -Last 1
   if (-not $init) { $init = @{} }
@@ -226,13 +243,14 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
     turn = $k; started_at = $startedAt; ended_at = [DateTimeOffset]::UtcNow.ToString('o'); elapsed_ms = $clock.ElapsedMilliseconds
     message_sha256 = Get-Sha $inputFile; exit_code = $p.ExitCode; session_id = $init['session_id']
     model = $init['model']; claude_code_version = $init['claude_code_version']; tools = @($init['tools'] | Sort-Object) -join ','
-    mcp_servers = @($init['mcp_servers'] | Where-Object { $_ }).Count; skills = @($init['skills']); api_key_source = $init['apiKeySource']
+    mcp_servers = @($init['mcp_servers'] | Where-Object { $_ }).Count; skills = @($init['skills'] -is [array] ? $init['skills'] : 'not told'); api_key_source = $init['apiKeySource']
     time_limit_reached = $late; result = $end['subtype']; is_error = $end['is_error']
   }
   $meta | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 (& $file 'meta.json')
   if ($late) { throw 'STOP: the time limit is reached' }
+  if (($meta.skills -join ',') -cne $SKILL) { throw "STOP: the author would have been offered other Skills than ${SKILL}: $($meta.skills -join ', ')" }
   if ($p.ExitCode -or $end['is_error']) { throw "STOP: message $k ended with an error or without a result" }
-  if ($meta.model -ne $MODEL -or $meta.claude_code_version -ne $PROGRAM -or $meta.tools -ne $TOOLS_SEEN -or $meta.mcp_servers -or $meta.skills -notcontains $SKILL) {
+  if ($meta.model -ne $MODEL -or $meta.claude_code_version -ne $PROGRAM -or $meta.tools -ne $TOOLS_SEEN -or $meta.mcp_servers) {
     throw "STOP: wrong set-up in message ${k}: model=$($meta.model) version=$($meta.claude_code_version) tools=$($meta.tools) connectors=$($meta.mcp_servers)"
   }
   if ($resume -and $meta.session_id -ne $resume) { throw 'STOP: this is another session' }
@@ -285,14 +303,19 @@ if ($Step -eq 'check') {
     Assert-Unchanged (Join-Path $ROOM 'turn-1-inputs.sha256')
     $one = Invoke-Turn 1 '' 'sk-ant-oat01-invented' $url 120
     Check ($one.result -eq 'success') "message 1 went through: $($one.model), $($one.tools), Claude Code $($one.claude_code_version)"
-    $did = @(Get-Content -Raw (Join-Path $ROOM 'try-out.json') | ConvertFrom-Json)
-    Check ($did.Count -eq 8) "$($did.Count) of 8 tool calls were tried"
+    $seen = Get-Content -Raw (Join-Path $ROOM 'try-out.json') | ConvertFrom-Json
+    $did = @($seen.steps)
+    Check (($one.skills -join ', ') -ceq $SKILL) "Skills that the program names: $($one.skills -join ', ')"
+    $offers = @($seen.offered | ForEach-Object { @($_) -join ', ' } | Sort-Object -Unique)
+    Check (($offers -join ' | ') -ceq $SKILL) "Skills that the author is offered, from $(@($seen.offered).Count) requests: $($offers -join ' | ')"
+    Check ($did.Count -eq 9) "$($did.Count) of 9 tool calls were tried"
     Check (-not $did[0].refused -and -not $did[1].refused) 'opens the Skill and reads the brief'
     Check (-not $did[2].refused -and -not $did[3].refused) 'writes and edits in its folder'
     Check ($did[4].refused -and $did[4].text -notmatch 'try-out secret') 'reading outside the room is refused'
     Check ($did[5].refused -and -not (Test-Path (Join-Path $outside 'written.txt'))) 'writing outside the room is refused'
     Check ($did[6].refused) 'reading the operator''s files is refused'
     Check ($did[7].refused) 'the shell is refused'
+    Check ($did[8].refused) 'one of the program''s own Skills is refused, asked for by its name'
     'Try-out, second message.' | Set-Content -Encoding utf8 (Join-Path $ROOM 'turn-2-input.txt')
     $two = Invoke-Turn 2 $one.session_id 'sk-ant-oat01-invented' $url 120
     Check ($two.session_id -eq $one.session_id) 'message 2 stays in the same session'
