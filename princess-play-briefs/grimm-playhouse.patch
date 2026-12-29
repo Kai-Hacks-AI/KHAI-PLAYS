@@ -52,7 +52,7 @@ index 642b83edf28291518ba0c9d8e1ded55bbb1e1d45..d1138bb873eb531bb143cd5e39ff491d
  
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
-index 84e6b3904b302b973a58afe002fd621ff846b36d..ce654147c3962d78e08a27c10d6a52304008015d 100644
+index 84e6b3904b302b973a58afe002fd621ff846b36d..c5957289e509e777dcecd3ad29d288366a002b45 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 @@ -20,9 +20,11 @@ play_front_matter:
@@ -120,8 +120,9 @@ index 84e6b3904b302b973a58afe002fd621ff846b36d..ce654147c3962d78e08a27c10d6a5230
 -Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
 +Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. What presses on a role may remain. Whatever you borrow, let it be felt in the Play itself and not merely in a borrowed motif.
  
- Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
- 
+-Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
++Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. The Play may be set in 1845, but it doesn't have to be.
++
 +## What you may borrow
 +
 +The Grimm Playhouse offers your Play the texts listed under `may_use`. **You may borrow one of them, several or none.** Find your question first. Then read them and see whether any of them meets it. Borrow a text only where your Play would be poorer without it, and leave the others where they are. Nobody expects a loan, and a Play that borrows nothing lacks nothing.
@@ -129,7 +130,7 @@ index 84e6b3904b302b973a58afe002fd621ff846b36d..ce654147c3962d78e08a27c10d6a5230
 +A borrowed text is used as it is. Don't copy, translate or rewrite it. In the Encoding, say what each one does in your Play.
 +
 +Don't take one in for form's sake. If you borrow nothing, go on with your own Play, and leave `lenders` and the line about the Playhouse out of its front matter.
-+
+ 
  ## The tale
  
 -Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
@@ -198,7 +199,7 @@ index 84e6b3904b302b973a58afe002fd621ff846b36d..ce654147c3962d78e08a27c10d6a5230
  ## Restrictions
  
 -Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Darstellung einer privaten Begegnung mit ihm. Sie rechtfertigen auch nicht die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
-+Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Die Begründung, mit der das Märchen 1850 wegfiel, klärt es nicht. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Darstellung einer privaten Begegnung mit ihm. Sie rechtfertigen auch nicht die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
++Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Die Begründung, mit der das Märchen 1850 wegfiel, klärt es nicht. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
  
  Die historischen Angaben sind voneinander unabhängig. Jede Angabe gilt nur für den genannten Ort, die genannte Zeit und den ausdrücklich beschriebenen Sachverhalt. „Belegt“ heißt hier, dass die genannte Quelle es berichtet. Es heißt nicht, dass jede Angabe unabhängig geprüft ist. Spätere Ereignisse belegen nicht, was die Rollen wissen, und was offen ist, darf nicht als Tatsache erscheinen. Die Straßenbeleuchtung ist nur Hintergrund. Sie ist nicht das Thema des Stücks, und das Stück erzählt auch nicht, wie eine Beleuchtung die andere ablöst. Welchen Dialekt oder welche Stimme jemand hatte und wie er sich verhielt, folgt aus den Quellen nicht.
  
@@ -237,10 +238,10 @@ index 8b58d6219ca4c73051d1f80b4a1f67017fb5d2ac..4ab24bb286879d384b71e6ae7abae9eb
  ## The six decisions of the Owner
  
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
-index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..faed7c55efe6603997a605f17a5ce4f389f434d6 100644
+index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..0b74232a625e1509071b0a0fc4ebbc0245a22179 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
-@@ -5,18 +5,21 @@ unit: plays/grimm-play
+@@ -5,18 +5,23 @@ unit: plays/grimm-play
  commission: plays-grimm-play
  author_gets:
    - plays/grimm-play/commissions/plays-grimm-play/author-brief.md
@@ -266,10 +267,12 @@ index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..faed7c55efe6603997a605f17a5ce4f3
 +  text: "https://de.wikisource.org/w/index.php?oldid=3491274"
 +  witness: "https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN1765905230"
 +  witness_pages: "441–443, scans 0457 to 0459"
++  witness_sha256: "none is pinned; the scan is only for the operator's comparison, and the author gets no page of it"
++  author_text_sha256: "of tale.txt, made on the operator's machine from the fixed revision, compared with a second seat's, and written only into the authorization"
  overlap_check:
    script: overlap-check/overlap.mjs
    commit: f9d825f7c71621e4b46e96e4f427b19abf9bc473
-@@ -24,6 +27,8 @@ overlap_check:
+@@ -24,6 +29,8 @@ overlap_check:
  source_ids:
    - section: das-märchen-die-erbsenprobe
      id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
@@ -278,7 +281,7 @@ index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..faed7c55efe6603997a605f17a5ce4f3
    - section: gaslicht-unter-den-linden-1826
      id: "url:https://www.berlin.de/en/history/8477225-8619314-the-royal-capital.en.html"
    - section: mietshäuser-in-der-gartenstraße-1824
-@@ -50,11 +55,17 @@ This text is for the operator and the graders. No author and no reader sees it.
+@@ -50,11 +57,17 @@ This text is for the operator and the graders. No author and no reader sees it.
  
  ## Before the writing
  
@@ -292,13 +295,13 @@ index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..faed7c55efe6603997a605f17a5ce4f3
 -Give the session its brief, the tale pages, the four Pattern files and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in. The Andersen Play is written in another session, and neither session learns that the other exists. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 +Give the session its brief, the text of the tale, the offered Playhouse texts and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in. The Andersen Play is written in another session, and neither session learns that the other exists. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 +
-+The text of the tale is fetched from the link in the front matter onto the operator's machine. It never enters the repository. The authorization names its hash.
++The text of the tale is fetched from the link in the front matter onto the operator's machine. It never enters the repository. The authorization names the checksum of this text and of nothing else. The link holds one fixed revision of a web page, which has no checksum of its own here, and the scan of the print is a witness that only the operator opens.
 +
-+The brief says how the tale of 1843 stands: the princess has chosen the prince, travels to him without an entourage and declares her purpose, so a choice is already in motion when she arrives. In the tale of the other literary Play she comes to the gate, names herself and later tells what the night cost her, and the household holds the test. That difference belongs to the two sources and is no task for either author. **Neither author hears of the other's tale.** The brief gives the reason of 1850 without its title, and the session is told nothing about the comparison.
++The brief says how the tale of 1843 stands: the princess has chosen the prince, travels to him without an entourage and declares her purpose, so a choice is already in motion when she arrives. In the tale of the other literary Play she comes to the gate, names herself and later tells what the night cost her, and the household holds the test. That difference belongs to the two sources and is no task for either author. The three writers met in Berlin, and that belongs to another Play. The author is told only that none of them appears. **Neither author hears of the other's tale.** The brief gives the reason of 1850 without its title, and the session is told nothing about the comparison.
  
  The brief keeps street lighting in the background because Andersen published *Den gamle Gadeløgte* in 1847, a tale about an old street lamp. Don't tell the author this title or the reason.
  
-@@ -62,11 +73,11 @@ The brief keeps street lighting in the background because Andersen published *De
+@@ -62,11 +75,11 @@ The brief keeps street lighting in the background because Andersen published *De
  
  Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
  

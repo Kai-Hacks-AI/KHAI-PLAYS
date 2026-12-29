@@ -14,7 +14,7 @@ import { check as checkText } from '../page-images/tale-text.mjs';
 
 // The brief as reviewed, with its open places. If the patch or the Rehearsal changes, this value has to be looked at again.
 const PLAYS = {
-  'grimm-play': { title: 'Grimm Play', house: 'grimm', name: 'Grimm', brief: '47115bebad5d7dc86b05d5654dd555a5a161d10b79028d3c46b48f1aa5ec54a0', look: checkText },
+  'grimm-play': { title: 'Grimm Play', house: 'grimm', name: 'Grimm', brief: 'd7c25b8d9d5e0acdf71e42ffe91d15e07bce3977478959904df0ff0fb97fb3a8', look: checkText },
   'andersen-play': { title: 'Andersen Play', house: 'andersen', name: 'Andersen', brief: '01597ed457cdeea49b36c2d732165ea6bacccc0bfa1839c7b6c2232625ff4e3e', look: folder => check('andersen-play', folder) },
 };
 const here = dirname(fileURLToPath(import.meta.url));

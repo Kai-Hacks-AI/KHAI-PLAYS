@@ -32,7 +32,7 @@
 |---|---|
 | The thirteen files of the Playwright Skill | fixed by hash in [the draft](../writing-sessions/plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md), as they opened with the rename |
 | Model, program, tools, minutes, reserve, stops | fixed in the draft |
-| The words of the brief | fixed. [The change to it](../princess-play-briefs/grimm-playhouse.patch) gives a brief with SHA-256 `47115bebad5d7dc86b05d5654dd555a5a161d10b79028d3c46b48f1aa5ec54a0`, in which only the list of the offered texts and the commit of the Opening are open |
+| The words of the brief | fixed. [The change to it](../princess-play-briefs/grimm-playhouse.patch) gives a brief with SHA-256 `d7c25b8d9d5e0acdf71e42ffe91d15e07bce3977478959904df0ff0fb97fb3a8`, in which only the list of the offered texts and the commit of the Opening are open |
 | The tale | its hash comes from the operator's machine, where the text stays |
 | The texts of the house | **open until it has opened.** Their author names the Process and may leave a text out |
 

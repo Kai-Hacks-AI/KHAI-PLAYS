@@ -50,7 +50,7 @@ The merged brief said nothing false about the tale. It said too little: neither 
 
 ## The Grimm brief at the ground of the Princess Plays (company/67)
 
-**`grimm-playhouse.patch` is new and holds everything for the Grimm Play.** It is also a finished commit on the tip `f9e027c` of the Rehearsal: `51f7a8135f1fc7a618516c3264248ddb706a96cd`.
+**`grimm-playhouse.patch` is new and holds everything for the Grimm Play.** It is also a finished commit on the tip `f9e027c` of the Rehearsal: `51f7a8135f1fc7a618516c3264248ddb706a96cd`. **A second, `fc2221a6501f04b2b1802b7be363a19c4a771fe9`,** carries over the Owner's two corrections of Andersen's brief (company/71).
 
 | Now in the author's brief | Rests on |
 |---|---|
