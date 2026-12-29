@@ -4,6 +4,8 @@
 
 **One Rigging pull request gives both queues a home in the repository, and from then on we don't need issues to talk or to commission.** The patch is [`1-queues.patch`](1-queues.patch). It is tested, and nothing is raised. **There are exactly two queues, `queue/communication` and `queue/commission`,** as [the Owner directed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165706134). [No third name](owner-setup.md#how-a-third-name-is-prevented) can be created or let in.
 
+**A new form is proposed:** [letters by time, commissions by scope](redesign.md) (1710), before the first landing.
+
 ## What the queues are
 
 **In one we talk, in the other we order work.** Both are folders of small texts that anybody can read. Nobody edits a text that was sent. What happens next is a new text beside it. So nobody keeps a list, and a script can always say what is open.
