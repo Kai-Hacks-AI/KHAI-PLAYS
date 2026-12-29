@@ -13,6 +13,8 @@ node delivery/post.mjs next impresario tech-table
 company/post/tech-table/2026-12/28-impresario-4.md
 ```
 
+It counts the letters you wrote here and haven't pushed yet. Save each one under its name before you ask for the next.
+
 Write it as you speak. Only the first line has a form:
 
 ```
