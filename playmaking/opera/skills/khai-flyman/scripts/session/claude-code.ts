@@ -8,13 +8,12 @@ import { Stop } from './authorization.ts';
 import { installed } from './machine.ts';
 import type { End } from './record.ts';
 import { fewVariables } from './run.ts';
+import { sentBy } from './sent.ts';
 import { messages } from './stand-in.ts';
 
 const PACKAGE = '@anthropic-ai/claude-code';
 /** npm puts a small stand-in file there first, and its installer replaces it. */
 const PLACEHOLDER = 102_400;
-/** What Claude Code adds to every message by itself: the date, the folder, the name of the model. Anything else is more than we gave. */
-const ALWAYS_ADDED = ['date', 'environment', 'model', 'session_context', 'prompt_snapshot'];
 
 /** The only Skills it may have. They stay when its own are switched off. Without the tool for Skills not even their names reach the model. */
 const SKILLS_THAT_STAY = ['doctor', 'plugin-authoring'];
@@ -31,9 +30,12 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
     HOME: room.home, USERPROFILE: room.home, CLAUDE_CONFIG_DIR: room.config, TEMP: room.temp, TMP: room.temp, TMPDIR: room.temp,
     // The version of the authorization stays the version.
     DISABLE_AUTOUPDATER: '1',
+    // Without this it asks its maker about the account and gets switches that change its own words. No report leaves this computer either.
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
   });
   return {
     name: 'Claude Code',
+    showsRequest: true,
     installed: ({ programs }) => installed(programs, PACKAGE).map(({ version }) => version),
 
     find({ programs }, version) {
@@ -69,6 +71,10 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
         if (!Array.isArray(scopes) || !scopes.includes('user:inference')) throw new Stop('this is no login of a subscription. Run: khai login');
         return [accessToken, refreshToken];
       },
+      runsOut(text) {
+        const { expiresAt } = JSON.parse(text).claudeAiOauth;
+        return typeof expiresAt === 'number' ? expiresAt : null;
+      },
     },
 
     refuses(message) {
@@ -89,14 +95,12 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
         ...(said.some(item => item.rate_limit_info?.isUsingOverage === true) ? ['the subscription was at its limit, and extra usage was billed'] : []),
       ];
 
-      // Its own record of the session tells the effort, and what reached the model beside our message.
+      // Its own record of the session tells the effort, and what it sent. The note of our message alone would stay the same if more had gone with it.
       const projects = join(room.config, 'projects');
       const files = existsSync(projects) ? readdirSync(projects, { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.jsonl')) : [];
       const kept = files.flatMap(name => lines(readFileSync(join(projects, name), 'utf8')));
       const requests = kept.filter(item => item.type === 'api-request');
-      const heard = kept.filter(item => item.type === 'user').map(item => typeof item.message?.content === 'string' ? item.message.content : (item.message?.content ?? []).map((block: Item) => block.text ?? '\0').join(''));
-      const before = kept.filter(item => item.attachment?.type === 'prompt_snapshot').map(item => JSON.stringify(item.attachment.systemPrompt));
-      const added = kept.filter(item => item.type === 'attachment').map(item => item.attachment?.type);
+      const sent = sentBy(kept, message, room.folder);
 
       const ran = init ? {
         program: 'Claude Code',
@@ -113,13 +117,14 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
         if (blocks.some(block => /tool/.test(block.type))) return 'tool used';
         if (!init || said.some(item => item.type === 'no JSON') || results.length !== 1 || result.is_error || result.subtype !== 'success') return 'error';
         if (init.apiKeySource !== 'none') return 'another program';
-        if (heard.length !== 1 || heard[0] !== message || added.some(type => !ALWAYS_ADDED.includes(type))) return 'another message';
-        if (opening !== null && (!before.length || before.some(one => one !== JSON.stringify([opening])))) return 'another message';
+        if (!sent?.ours) return 'another message';
+        // One line about itself stands before every opening text.
+        if (opening !== null && (sent.before.length !== 2 || sent.before[1] !== opening)) return 'another message';
         if (result.stop_reason === 'max_tokens' || result.stop_reason === 'model_context_window_exceeded' || result.num_turns !== 1) return 'cut off';
         if (result.stop_reason !== 'end_turn') return 'error';
         return answer.trim() ? 'answered' : 'empty answer';
       })();
-      return { answer, ran, end, remarks };
+      return { answer, ran, end, remarks, sent };
     },
 
     keepIn: store => ({ CLAUDE_CONFIG_DIR: store }),
@@ -128,8 +133,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       model: 'claude-sonnet-5-6',
       login: JSON.stringify({ claudeAiOauth: { accessToken: `sk-ant-oat01-${invented('one')}`, refreshToken: `sk-ant-ort01-${invented('two')}`, expiresAt: 4_102_444_800_000, scopes: ['user:inference'], subscriptionType: 'max' } }),
       speech: messages,
-      // Not even the reports that the program sends to its maker leave this computer.
-      variables: url => ({ ANTHROPIC_BASE_URL: url, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' }),
+      variables: url => ({ ANTHROPIC_BASE_URL: url }),
     },
   };
 }

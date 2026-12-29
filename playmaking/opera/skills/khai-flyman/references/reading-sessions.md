@@ -13,12 +13,25 @@ In a reading a model gets one message and gives one answer. It has no tool, no c
 | `khai machine --clone <folder>` | Writes where the clone, the rooms and the programs lie, and shows what is missing. On Windows the last two lie in `%PUBLIC%\khai-plays` unless `--rooms` and `--programs` say otherwise | no |
 | `khai try <program> <version>` | Runs the real program against a stand-in on this computer | no |
 | `khai login <program>` | Logs in with the subscription, in the browser | no |
+| `khai dry-run <program> <version> <model> <effort>` | One neutral message through the real login. It shows what the login adds, and it never counts. The Owner starts it | **once** |
 | `khai session <unit> <authorization> check` | The same trial with the message of this reading | no |
 | `khai session <unit> <authorization> setup` | Makes the room with the message | no |
 | `khai session <unit> <authorization> start` | The reading | **once** |
 | `khai session <unit> <authorization> record <worktree>` | Puts the public page about the reading into a worktree | no |
 
 Each step looks at GitHub’s state of now. If something is wrong, it stops, names the reason and changes nothing.
+
+## The dry run
+
+A trial with a stand-in can't show what a real login adds. So the Owner can start a dry run before a reading, with the same program, version, model and effort:
+
+```
+khai dry-run claude-code 2.1.351 claude-sonnet-5-6 medium
+```
+
+It sends *Please answer with this one word: ready*, with the program’s own words before it. Then it says which notes the program made only because of the login, whether the model got anything beside the message that it doesn’t get without a login, and whether a reading like this would count. It covers addresses and numbers on the screen. **Its room is private,** because the program’s own notes there may hold whose login it is.
+
+**It also renews a login that has run out.** Claude Code learns with the renewal whose login it is, and may then put the account’s address before the message. So a reading doesn’t start with a login that runs out before its time limit and a quarter of an hour more. Nothing is used up by that. A dry run just before a reading is the simplest way to have a fresh one.
 
 ## Setting up a computer
 
@@ -97,6 +110,20 @@ cost_ceiling: null
 - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
 - **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.
 
+## What decides whether a reading counts
+
+**What was sent to the model decides, and not what the program notes for itself.** Claude Code keeps a record of each request, with a hash for each part. The runner puts the request together from it and works out every hash again. A reading only counts if all of this holds:
+
+- Our message went out once, by itself, in a part of its own. The note that Claude Code makes of our message isn’t enough, because it stays the same when more is sent with it.
+- No tool was offered, and the request has no field and no setting that the runner doesn’t know.
+- What stood around the message is the same, line for line and in the same order, as in a trial without anybody’s account. `start` makes that trial itself, just before the reading begins. Only the name of the room and the day may differ.
+- An opening text of ours, if there is one, stands there word for word, after the one line in which the program names itself.
+- No second request about something else was sent.
+
+If the records don’t show the whole request, the reading doesn’t count. A note that never reaches the model, such as the number of an organization, changes nothing.
+
+**Claude Code doesn’t ask its maker for anything but the answer.** The runner switches the rest off, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`. Otherwise it would fetch settings for the account that change its own words, and the trial would no longer show what the reading gets.
+
 ## What is different with Codex
 
 - **Install it the same way,** in a folder of its own: `npm install --prefix <programs>/codex-0.179.0 @openai/codex@0.179.0`. It has no installer that has to run.
@@ -116,5 +143,6 @@ The login lies in the runner’s own folder in the profile and is lent to the ro
 ## What the runner can’t see
 
 - Whether the subscription may bill extra usage. That is a setting of the account. The runner only reports it afterwards.
-- Settings that an organization gives to an account through its login.
+- Settings that an organization gives to an account through its login, if they change neither the request nor what the program says about itself.
+- What the maker adds after the request has arrived there.
 - Who sat at the keyboard. An accepted pull request proves the account and not the person.

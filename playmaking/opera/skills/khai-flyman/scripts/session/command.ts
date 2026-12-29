@@ -6,9 +6,10 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { withLock } from '@kaihacksai/kaal-hosts';
 import type { Adapter } from './adapter.ts';
-import { Stop, type Session } from './authorization.ts';
+import { EFFORTS, Stop, type Session } from './authorization.ts';
 import { claudeCode } from './claude-code.ts';
 import { codex } from './codex.ts';
+import { dryRun } from './dry-run.ts';
 import { refuseBilledKeys, storeOf } from './login.ts';
 import { homeOf, needNode24, readMachine, writeMachine, type Machine } from './machine.ts';
 import { asMessage } from './message.ts';
@@ -22,6 +23,8 @@ khai try <program> <version>
     tries a program with a stand-in for the model. No model is asked
 khai login <program>
     logs in once, in the browser. The login is kept for readings only
+khai dry-run <program> <version> <model> <effort>
+    one neutral message through the real login, before a reading. It asks the model once, and it never counts
 khai session <unit> <authorization> check
     the same trial with the message of this reading. No model is asked
 khai session <unit> <authorization> setup
@@ -97,6 +100,11 @@ async function main([what, ...words]: string[]): Promise<number> {
     const adapter = adapterFor(words[0])!;
     const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: words[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
     return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
+  }
+  if (what === 'dry-run' && words.length === 4 && adapterFor(words[0]) && EFFORTS.includes(words[3])) {
+    needNode24(process.versions.node);
+    const [, version, model, effort] = words;
+    return await dryRun(stage(), adapterFor(words[0])!, { version, model, effort }) ? 0 : 1;
   }
   if (what === 'session') {
     const [unit, id, step, ...more] = words;

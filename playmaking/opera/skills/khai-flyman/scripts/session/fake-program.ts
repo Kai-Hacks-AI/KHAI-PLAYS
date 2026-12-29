@@ -3,8 +3,11 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { hashOf } from './sent.ts';
 
-const [mode, ...words] = process.argv.slice(2);
+const [wanted, ...words] = process.argv.slice(2);
+// In the trial before a reading nothing is wrong yet.
+const mode = process.env.ANTHROPIC_BASE_URL?.startsWith('http://127.0.0.1:') ? 'good' : wanted;
 const after = (flag: string) => words[words.indexOf(flag) + 1];
 const config = process.env.CLAUDE_CONFIG_DIR!;
 const login = join(config, '.credentials.json');
@@ -34,14 +37,22 @@ if (mode === 'with a child that stays') {
   const effort = mode === 'another effort' ? 'high' : after('--effort');
   const folder = join(config, 'projects', 'work');
   mkdirSync(folder, { recursive: true });
+  const block = (text: string) => ({ type: 'text', text });
+  const opening = words.includes('--system-prompt-file') ? readFileSync(after('--system-prompt-file'), 'utf8') : 'You are an agent.\n\nBe brief.';
+  const turned = (text: string) => text.split('\n').reverse().join('\n');
+  const before = mode === 'its own words in another order' ? [turned(opening)] : mode === 'more before it' ? [opening, 'And more.'] : [mode === 'another opening' ? 'Be strict.' : mode === 'a word more of its own' ? `${opening}\nBe kind.` : opening];
+  const shape = { system: ['You are a Claude agent.', ...before].map(block), tools: [] };
+  const own = { role: 'user', content: [...(mode === 'tells whose login it is' ? [block('<system-reminder>\nThe address is nobody@example.org.\n</system-reminder>\n')] : []), block(mode === 'another message' ? `${message} and more` : message)] };
+  const note = { role: 'system', content: [block(`# Environment\n - Folder: ${process.cwd()}\n\nToday's date is 2027-01-02.`)] };
+  const sent = [own, ...(mode === 'hears twice' ? [own] : []), note, ...(mode === 'a file came along' ? [{ role: 'system', content: [block('A file.')] }] : [])];
   const kept = [
-    line('user', { message: { role: 'user', content: mode === 'another message' ? `${message} and more` : message } }),
-    line('attachment', { attachment: { type: mode === 'a file came along' ? 'file' : 'date' } }),
-    line('api-request', { version, params: { model, output_config: { effort } } }),
+    line('user', { message: { role: 'user', content: message } }),
+    line('attachment', { attachment: { type: 'date' } }),
+    ...(mode === 'notes for itself' ? [line('attachment', { attachment: { type: 'credential_org', organizationUuid: session } })] : []),
+    ...(mode === 'no word of what stood before' ? [] : [line('api-request-shape', { shapeHash: hashOf(shape), shape })]),
+    ...sent.map(one => line('api-request-blob', { hash: hashOf(one), message: one })),
+    line('api-request', { version, shapeHash: hashOf(shape), params: { model, output_config: { effort } }, keep: 0, tail: sent.map(hashOf) }),
   ];
-  const opening = words.includes('--system-prompt-file') ? readFileSync(after('--system-prompt-file'), 'utf8') : 'You are an agent.';
-  if (mode !== 'no word of what stood before') kept.push(line('attachment', { attachment: { type: 'prompt_snapshot', systemPrompt: mode === 'more before it' ? [opening, 'And more.'] : [mode === 'another opening' ? 'Be strict.' : opening] } }));
-  if (mode === 'hears twice') kept.push(kept[0]);
   if (mode !== 'keeps no session') writeFileSync(join(folder, `${session}.jsonl`), kept.join('\n'));
   const text = mode === 'empty answer' ? ' ' : 'Jeg læste det.\nDet er dansk.';
   const content: object[] = [{ type: 'thinking', thinking: 'hm' }, { type: 'text', text }];

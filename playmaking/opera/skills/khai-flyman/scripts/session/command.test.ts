@@ -14,7 +14,7 @@ function khai(home: string, ...words: string[]) {
 
 test('without words, or with wrong ones, it says how it is used and does nothing', t => {
   const home = emptyFolder(t);
-  for (const words of [[], ['help'], ['sesion'], ['session', 'playhouses/andersen', 'auth-006'], ['session', 'playhouses/andersen', 'auth-006', 'begin'], ['session', 'a', 'auth-006', 'start', 'more'], ['login'], ['login', 'word'], ['try', 'claude-code'], ['machine', '--clone'], ['machine', '--token', 'x']]) {
+  for (const words of [[], ['help'], ['sesion'], ['session', 'playhouses/andersen', 'auth-006'], ['session', 'playhouses/andersen', 'auth-006', 'begin'], ['session', 'a', 'auth-006', 'start', 'more'], ['login'], ['login', 'word'], ['try', 'claude-code'], ['dry-run', 'claude-code', '2.1.351', 'claude-sonnet-5-6'], ['dry-run', 'claude-code', '2.1.351', 'claude-sonnet-5-6', 'much'], ['machine', '--clone'], ['machine', '--token', 'x']]) {
     const { status, out, err } = khai(home, ...words);
     assert.equal(status, words[0] === 'help' ? 0 : 2, words.join(' '));
     assert.match(out + err, /khai session <unit> <authorization> check/);

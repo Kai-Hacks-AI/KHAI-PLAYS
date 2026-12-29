@@ -5,7 +5,7 @@ import { zstdDecompressSync } from 'node:zlib';
 
 export type Way = 'answers' | 'asks for a tool' | 'is cut off' | 'keeps silent';
 /** What one request held: the login, the words that stand last before the conversation, our texts, how much the program added in the user's name, and the tools that it offered. */
-export type Asked = { login: string; opening: string; texts: string[]; added: number; tools: string[]; model: string; effort: string };
+export type Asked = { login: string; /** Every text of the request in its order, where the way of the program lets us compare it. */ whole?: string[]; opening: string; texts: string[]; added: number; tools: string[]; model: string; effort: string };
 /** How the makers of a program speak with their models. */
 export type Speech = { path: string; hear(body: any): Omit<Asked, 'login'>; reply(body: any, way: Way): string };
 
@@ -21,7 +21,10 @@ export const messages: Speech = {
   hear(body) {
     const blocks = body.messages.filter((one: any) => one.role === 'user').flatMap((one: any) => typeof one.content === 'string' ? [one.content] : one.content.map((block: any) => block.text ?? block.type));
     const ours = blocks.filter((text: string) => !text.startsWith('<system-reminder>'));
-    return { opening: body.system?.at(-1)?.text ?? '', texts: ours, added: blocks.length - ours.length, tools: (body.tools ?? []).map((tool: any) => tool.name), model: body.model, effort: body.output_config?.effort ?? 'none' };
+    // The first line is a counter for its maker, and its records leave it out.
+    const before = (body.system ?? []).map((one: any) => one.text).filter((text: string) => !text.startsWith('x-anthropic-billing-header:'));
+    const spoken = body.messages.flatMap((one: any) => typeof one.content === 'string' ? [one.content] : one.content.map((block: any) => block.text ?? block.type));
+    return { whole: [...before, ...spoken], opening: body.system?.at(-1)?.text ?? '', texts: ours, added: blocks.length - ours.length, tools: (body.tools ?? []).map((tool: any) => tool.name), model: body.model, effort: body.output_config?.effort ?? 'none' };
   },
   reply(body, way) {
     const tool = way === 'asks for a tool';
