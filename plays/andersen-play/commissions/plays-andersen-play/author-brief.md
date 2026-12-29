@@ -20,9 +20,11 @@ play_front_matter:
   voice: <one line on how this file is written>
   source: "plays/andersen-play/sourcebook.md#origin"
   owner: plays/andersen-play/play.md
+  lenders:
+    andersen-playhouse: "<commit of the Opening of the Andersen Playhouse, 40 characters>"
   uses:
     required:
-      - patterns/andersen/play.md
+      - playhouses/andersen/company/<each file you borrow, if any>
       - plays/andersen-play/plot/<file>.md
       - plays/andersen-play/persona/<file>.md
 object_front_matter:
@@ -38,6 +40,12 @@ sourcebook_front_matter:
     - section: eventyret-prindsessen-paa-ærten
       language: da
       edition: "Eventyr, fortalte for Børn af H. C. Andersen. Første Hefte. Kjøbenhavn, Forlagt af Universitets-Boghandler C. A. Reitzel, Trykt hos Bianco Luno & Schneider, 1835, s. 42–44. Det Kgl. Biblioteks eksemplar 130014824392 (samlingsbind 1837), titelblad PDF s. 16, tekst PDF s. 59–61. Sammenholdt med ADL, bind I, s. 41–42; ikke den afgørende trykudgave."
+    - section: håndskriftet-til-prindsessen-paa-ærten
+      language: da
+      edition: "Det Kgl. Bibliotek, Collin 36 kvart, Eventyr og historier, I, 3, brudstykke, ét blad, uden dato. Læst i faksimile"
+    - section: andersens-oplysning-om-eventyrets-herkomst
+      language: da
+      edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind VI, s. 4 (Andersens tekst, dateret juni 1862), og bind VII, s. 25 (kommentar)"
     - section: skolereformerne-1814
       language: da
       edition: "Danmarkshistorien, Birgit Løgstrup, Skole og undervisning efter 1814, undated netartikel"
@@ -81,14 +89,13 @@ sourcebook_front_matter:
       language: da
       edition: "HOFOR, Historien om bygas, undated netartikel"
 may_use:
-  - patterns/andersen/play.md
-  - patterns/andersen/position/narrator.md
-  - patterns/andersen/process/telling.md
-  - patterns/andersen/pitch/andersen.md
+  - playhouses/andersen/company/narrator.md
+  - playhouses/andersen/company/process/eftertryk.md
+  - playhouses/andersen/company/pitch/andersen.md
 tale:
   work: Prindsessen paa Ærten
   language: da
-  edition: "Eventyr, fortalte for Børn, Første Hefte, Kjøbenhavn, C. A. Reitzel, 1835, pp. 42–44"
+  edition: "Eventyr, fortalte for Børn, Første Hefte, Kjøbenhavn, C. A. Reitzel, 1835, pp. 42–44, published 8 May 1835"
   copy: "Royal Danish Library copy 130014824392 (1837 collective binding), title PDF p. 16, tale PDF pp. 59–61"
 sections_that_stay_together:
   - - det-første-teaterhus-på-kongens-nytorv
@@ -102,27 +109,41 @@ sections_that_stay_together:
 
 # Brief for the author of the Andersen Play
 
-You write one original Play in Danish. It is told in the manner that the opened Andersen Pattern describes, and it can't do without that Pattern. Write it in Danish from the first word, never by translating.
+You write one original Play in Danish. Write it in Danish from the first word, never by translating.
 
-You work in a session of your own, on this one Play. You have this brief, three printed pages of one tale, the four Pattern files it allows and the Playwright Skill. Please don't look for more sources and don't open any other file of the Pattern. If something is missing, say so when you hand in the Play.
+You work in a session of your own, on this one Play. You have this brief, three printed pages of one tale, the texts that the Andersen Playhouse offers you and the Playwright Skill. Please don't look for more sources and don't open any other file of the Playhouse. If something is missing, say so when you hand in the Play.
 
 ## A Play of its own
 
 The Play is not the tale retold. It asks one question of its own that differs from the question of the tale. That question can be discerned in what happens or is at stake. In the Sourcebook, the Line of Work says it in one sentence.
 
-Give the people consequential choices that the tale does not pose. Name the forces that meet, the costs people may bear and what can bring the Play to a stop. Do not list the endings. Let choices arise from what matters to the people. The end cannot be guessed from the tale.
+Give the people forces and costs that make consequential choices possible beyond those of the tale. Name the forces that meet, the costs people may bear and what can bring the Play to a stop. Do not list the endings. Let choices arise from what matters to the people. The end cannot be guessed from the tale.
 
-Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
+Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. What the Playhouse offers are invitations, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
 
-Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
+Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. What presses on a role may remain. Whatever you borrow, let it be felt in the Play itself and not merely in a borrowed motif.
 
 Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
 
+## What you may borrow
+
+The Andersen Playhouse offers your Play the texts listed under `may_use`. **You may borrow one of them, several or none.** Find your question first. Then read them and see whether any of them meets it. Borrow a text only where your Play would be poorer without it, and leave the others where they are. Nobody expects a loan, and a Play that borrows nothing lacks nothing.
+
+A borrowed text is used as it is. Don't copy, translate or rewrite it. In the Encoding, say what each one does in your Play.
+
+Don't take one in for form's sake. If you borrow nothing, go on with your own Play, and leave `lenders` and the line about the Playhouse out of its front matter.
+
 ## The tale
 
-Alongside this brief you get the three printed pages of Andersen's tale *Prindsessen paa Ærten* from the first booklet of 1835. The library's copy is bound in a collective volume of 1837, but the booklet is the one of 1835. That print counts, not a later edition. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
+Alongside this brief you get the three printed pages of Andersen's tale *Prindsessen paa Ærten* from the first booklet, published on 8 May 1835. The library's copy is bound in a collective volume of 1837, but the booklet is the one of 1835. That print counts, not a later edition. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
 
-Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
+**What the print shows.** On an evening of storm somebody knocks at the town gate, and the old king opens. A princess stands outside and says that she is a real princess. The old queen has her doubts, keeps them to herself and makes up the bed, with a pea under twenty mattresses and twenty eiderdowns. In the morning the household asks how she slept, and she tells what the night has cost her. So she comes, names herself and speaks of the night, while the household holds the test. The tale never says that anybody told her of it. This is how the source stands. It is not the question your Play has to ask, and you are free to borrow all of it, some of it or nothing.
+
+**What the handwritten leaf shows.** A leaf of the tale survives at the Royal Danish Library, which attributes it to Andersen and calls it a fragment. One reader has read it. The princess does the same there: she stands at the gate, says that she is a real princess and tells of her night. The bed has the same twenty and twenty, and a clause in its description is crossed out. The leaf has no date. That it came before the print is likely, but nobody has shown it. It doesn't say why the clause was crossed out, or what Andersen wanted with the tale.
+
+**Where the tale came from is open.** In June 1862 Andersen wrote that he had heard it as a child, in the spinning room and at the hop picking. That is his own word, twenty-seven years after the print. The critical edition calls the origin of the tale disputed, because no such tale is known from Danish oral tradition. Leave it open. The Play credits neither the Grimms nor Andersen with copying from the other.
+
+**Keep three things apart in the Sourcebook:** what a witness shows, what you conclude from it, and what you invent. Invention needs no excuse. It only mustn't look like a witness.
 
 ## Material from the time
 
@@ -132,15 +153,15 @@ Choose how time works in the Play; account for that choice in Encoding. If you p
 
 ## The files
 
-The front matter lists the files. The Play itself is the way in, and it names the Pattern and its own objects as its material. Write as many places, pieces, plots and roles as the Play needs and no more. It names no other Play and doesn't point to a rehearsal.
+The front matter lists the files. The Play itself is the way in, and it names its own objects, and whatever it borrows, as its material. Write as many places, pieces, plots and roles as the Play needs and no more. It names no other Play and doesn't point to a rehearsal.
 
 You will hardly need a Persona from a Playhouse. If you want to borrow one that isn't one of the three writers, ask when you hand in, because a loan needs its exact version. Don't copy, translate or rewrite one.
 
 ## How the files are written
 
-Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the narrator. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
+Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the narrator. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. If you borrow the Pitch of the Playhouse, it is still not the tone of every file.
 
-**Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
+**Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work.
 
 The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
 
@@ -160,9 +181,9 @@ Everything technical goes into the front matter. The front matter of this brief 
 
 ## The Sourcebook
 
-The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. Some of them rest on more than one source and have more than one section. The front matter says which sections belong together. Keep or remove those as a group. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
+The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. The section on the tale stays. The sections on the handwritten leaf and on Andersen's own account of the tale stay only if you use them. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. Some of them rest on more than one source and have more than one section. The front matter says which sections belong together. Keep or remove those as a group. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
 
-You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for your artistic choices in words: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
+You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for significant artistic choices and inventions that shape the work: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
 
 ## What you hand in
 
@@ -175,9 +196,21 @@ Hand in the files of the Play. Name, plan or count no Publication. You may get t
 
 ### Eventyret „Prindsessen paa Ærten“
 
-H. C. Andersens *Prindsessen paa Ærten* står på side 42 til 44 i *Eventyr, fortalte for Børn af H. C. Andersen. Første Hefte.* fra 1835. Titelbladet og de tre sider er kontrolleret i Det Kgl. Biblioteks eksemplar, der er indbundet i et samlingsbind fra 1837. Teksten er sammenholdt med udgaven i ADL, bind I, side 41 til 42.
+H. C. Andersens *Prindsessen paa Ærten* står på side 42 til 44 i *Eventyr, fortalte for Børn af H. C. Andersen. Første Hefte.* fra 1835. Heftet udkom den 8. maj 1835. Titelbladet og de tre sider er kontrolleret i Det Kgl. Biblioteks eksemplar, der er indbundet i et samlingsbind fra 1837. Teksten er sammenholdt med Erik Dals kritiske udgave, bind I, side 41 til 42, som den findes i ADL.
 
-Trykket fra 1835 er afgørende, ikke den automatiske tekstgenkendelse og ikke en senere udgave. Ved citater ophæves trykkets linjeskift, men den historiske stavning, de store bogstaver, tegnsætningen, sammensætningerne og betydningsbærende fremhævelser bevares. Enhver afvigelse anføres, også når et trykt tegn gengives med et andet tegn. Trykket viser, hvor stoffet kommer fra. Det foreskriver ikke noget handlingsforløb.
+Trykket viser, hvad der sker: Prinsessen kommer selv til porten, siger, at hun er en rigtig prinsesse, og fortæller om morgenen, hvad natten har kostet hende. Det er husets folk, der stiller prøven. Eventyret siger ikke, at nogen har fortalt hende om den.
+
+Trykket fra 1835 er afgørende, ikke den automatiske tekstgenkendelse og ikke en senere udgave. Ved citater ophæves trykkets linjeskift, men den historiske stavning, de store bogstaver, tegnsætningen, sammensætningerne og betydningsbærende fremhævelser bevares. Enhver afvigelse anføres, også når et trykt tegn gengives med et andet tegn. Trykket viser, hvilket eventyr det nye stykke går ud fra. Det foreskriver ikke noget handlingsforløb.
+
+### Håndskriftet til „Prindsessen paa Ærten“
+
+Der er bevaret et blad i Det Kgl. Biblioteks Collinske samling, 36 kvart, I, 3. Biblioteket tilskriver Andersen det og kalder det et brudstykke. Prinsessen gør det samme på bladet som i trykket: Hun står ved porten, siger, at hun er en rigtig prinsesse, og fortæller om sin nat. Der er tyve madrasser og tyve dyner begge steder. I beskrivelsen af sengen er en sætning streget over.
+
+Bladet har ingen dato, og hånden er ikke undersøgt på ny. Det er læst af én læser. Det er sandsynligt, at bladet er ældre end trykket, men det er ikke påvist. Overstregningen viser ikke, hvorfor ordene gik ud.
+
+### Andersens oplysning om eventyrets herkomst
+
+I en tekst dateret juni 1862 skriver Andersen, at han som barn havde hørt eventyret i spindestuen og ved humleplukningen. Det er hans egen oplysning, givet 27 år efter trykket. Erik Dals kritiske udgave kalder eventyret et af de mest omdiskuterede, fordi det ikke kendes i dansk folketradition. Hvor Andersen havde det fra, er derfor uafklaret.
 
 De følgende historiske oplysninger kan bruges efter behov. De er uafhængige af hinanden og fastlægger hverken tid eller sted. I den færdige Sourcebook står kun de kilder, der faktisk er brugt.
 
@@ -239,7 +272,7 @@ Det kan med forbehold sluttes, at det senere kommunale gasbelysningssystem endnu
 
 ## Restrictions
 
-Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Trykket viser ikke, hvad forfatteren ville med eventyret, og det bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
+Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Andersens egen oplysning fra 1862 afgør det ikke. Hverken trykket eller håndskriftet viser, hvad forfatteren ville med eventyret, og de bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
 
 De historiske oplysninger er uafhængige af hinanden. Hver oplysning gælder kun det angivne sted, det angivne tidspunkt og det forhold, kilden beskriver. »Belagt« betyder her, at den nævnte kilde fortæller det. Det betyder ikke, at hver oplysning er efterprøvet uafhængigt. Senere forhold er ikke belæg for, hvad rollerne ved, og det uafklarede må ikke fremstilles som en kendsgerning. Gadebelysningen tjener alene som baggrund. Den er ikke stykkets emne, og stykket handler heller ikke om overgangen fra én slags belysning til en anden. Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig.
 
