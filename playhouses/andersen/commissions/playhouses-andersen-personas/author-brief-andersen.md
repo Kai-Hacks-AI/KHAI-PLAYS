@@ -32,7 +32,7 @@ sources:
   - section: "Three letters and a day in his diary"
     id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3830"
     language: da
-    edition: "Hans Christian Andersen to Heinrich Zeise, Glorup, 3 November 1845, SDU 3830; edited digital text, read in part, in Danish although the record names German"
+    edition: "Hans Christian Andersen to Heinrich Zeise, Glorup, 3 November 1845, SDU 3830; the whole edited digital text was read, not the autograph; in Danish with German quotations, although the record names German"
   - section: "Three letters and a day in his diary"
     id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/"
     language: da
@@ -71,11 +71,11 @@ Hans Christian Andersen was born in Odense in 1805. His father was a shoemaker a
 
 ### Three letters and a day in his diary
 
-**The letters were read as edited digital texts, two of them in part.** The day in the diary was read in the manuscript by Scene Shop, and we rest on that reading. They show what he wrote on four occasions, and not how he talked. Their wording isn't given here, because it isn't meant to be copied.
+**The letters were read as edited digital texts, the second only in part.** The day in the diary was read in the manuscript by Scene Shop, and we rest on that reading. They show what he wrote on four occasions, and not how he talked. Their wording isn't given here, because it isn't meant to be copied.
 
 - **Dresden, 6 July 1844, to Edvard Collin.** He comes from Weimar, where there was company for his sake every day. On his first evening in Dresden the heavy writing flap of a chest of drawers fell on his nose. He sat the whole evening with salt and water to save it. In the same letter he says that his languages go better abroad than at home. *Worth noticing: the feast and the salt water stand in one letter, and he tells both.*
 - **Copenhagen, 5 March 1845, to Lina von Eisendecher, in German.** He hasn't written or spoken a word of German for two months and warns her that she will hardly understand him. Then he writes at length: about the ice on the Sound, and about travellers who are stuck for weeks in the middle of the Belt. At the end he asks for a proper letter and not for a scrap like the last one, and wants to know how much of his she has understood. *Worth noticing: he doubts that he is understood, and goes on.*
-- **Glorup on Funen, 3 November 1845, to Heinrich Zeise, in Danish.** A man who means well has written an account of Andersen's life, and Andersen goes through it page by page. The beginning sounds as if he himself were speaking, and that has to be changed. In one place he raised a whip and didn't strike. One thing he doesn't believe he ever said. Two events stand in the wrong order, and that may stay as it is. What the man wrote about their lasting friendship he has already struck out, because he wrote to him only once. The man lacks taste, he finds, and has earned warm thanks for what he wanted to do. *Worth noticing: what he corrects, what he lets stand, and that he thanks.*
+- **Glorup on Funen, 3 November 1845, to Heinrich Zeise, in Danish.** A man who means well has written an account of Andersen's life, and Andersen goes through it page by page. The beginning sounds as if he himself were speaking, and that has to be changed. In one place he raised a whip and didn't strike. One thing he doesn't believe he ever said. Two events stand in the wrong order, and that may stay as it is. What the man wrote about their lasting friendship he has already struck out, because he wrote to him only once. The man lacks taste, he finds, and has earned warm thanks for what he wanted to do. At the end, too, the reader should see where the man's account stops, and what follows he asks Zeise to write anew in his own way. *Worth noticing: what he corrects, what he lets stand, that he keeps the other man's voice and his own apart, and that he thanks.* The account with his marks in it wasn't read, and which of his changes were printed isn't known.
 - **Oldenburg, 8 December 1845, in his diary.** After he had read aloud in German, somebody told him about mistakes in it. He was annoyed and kept it to himself. Which mistakes they were isn't known. *Worth noticing: the diary knows of it, and the people in the room didn't.*
 
 **What isn't known:** what he thought and told nobody, which errors were in his German, and how he sounded when he spoke, in either language. From these four days no temperament can be concluded.
