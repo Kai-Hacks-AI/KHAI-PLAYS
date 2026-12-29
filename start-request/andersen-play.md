@@ -32,7 +32,7 @@
 |---|---|
 | The thirteen files of the Playwright Skill | fixed by hash in [the draft](../writing-sessions/plays/andersen-play/commissions/plays-andersen-play/authorizations/auth-001.md), as they opened with the rename |
 | Model, program, tools, minutes, reserve, stops | fixed in the draft |
-| The words of the brief | fixed. [The change to it](../princess-play-briefs/andersen-playhouse.patch) gives a brief with SHA-256 `feb258092734d17048d89873a747584bfe8d4d605272824136f3f41e865e08f1`, in which only the list of the offered texts and the commit of the Opening are open |
+| The words of the brief | fixed. [The change to it](../princess-play-briefs/andersen-playhouse.patch) gives a brief with SHA-256 `98aea253639614b8ab108424464c72758ccf0f4ec79d608a023ced56ef2d62bf`, in which only the list of the offered texts and the commit of the Opening are open |
 | The tale | its hash comes from the operator's machine, where the three images stay |
 | The texts of the house | **open until it has opened.** Their author names the Process and may leave a text out |
 

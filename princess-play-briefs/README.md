@@ -35,7 +35,7 @@ The language check finds nothing in the author's briefs and the acceptances, and
 
 ## Andersen's brief at the ground of the Princess Plays (company/66)
 
-**`andersen-playhouse.patch` is new and holds everything for the Andersen Play.** It is also a finished commit on the tip `1032790` of the Rehearsal: `468676febcfb4830f83f9bf23d2b4c575a41e562`.
+**`andersen-playhouse.patch` is new and holds everything for the Andersen Play.** It is also a finished commit on the tip `1032790` of the Rehearsal: `468676febcfb4830f83f9bf23d2b4c575a41e562`, and a second on top of it for company/70: `6f6ce665d16dde4301aa0e2a878ebc3ff0c81247`.
 
 | Now in the author's brief | Rests on |
 |---|---|
@@ -46,7 +46,7 @@ The language check finds nothing in the author's briefs and the acceptances, and
 
 The merged brief said nothing false about the tale. It said too little: neither the leaf nor Andersen's own word was in it. The process of the house has its name, `eftertryk.md`. The difference to the other tale stands only in the operator's brief.
 
-**Still to come:** company/49 (where the tales came from) and company/50 (what was read aloud in Berlin). They may sharpen the third passage. The commit of the house's Opening stays open until that day.
+**Added from company/49 (company/70):** the letter of 26 March 1835, known through [Dal VII, 19](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890600113216.pdf), and the foreword of 1837 ([Dal I, 19–20](https://tekster.kb.dk/text/adl-texts-hcaeventyr01val-root)). From company/50 nothing goes to the author: no source places this tale among those read in Berlin. The commit of the house's Opening stays open until that day.
 
 ## The Grimm brief at the ground of the Princess Plays (company/67)
 

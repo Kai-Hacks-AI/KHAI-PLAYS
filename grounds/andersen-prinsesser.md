@@ -47,7 +47,7 @@ At der ikke er fundet et håndskrift, betyder ikke, at det er gået tabt.
 
 ## Hvor *Prindsessen paa Ærten* kom fra
 
-Andersen skrev i juni 1862, at han havde hørt eventyret som barn, i spindestuen og ved humleplukningen ([Dal, bind VI, s. 4](https://tekster.kb.dk/text/adl-texts-hcaeventyr06val-shoot-idm139779805354496.pdf)). Den kritiske udgave kalder det omdiskuteret, fordi eventyret ikke kendes i dansk folketradition ([Dal, bind VII, s. 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf)). Spørgsmålet er åbent. De andre eventyr er ikke undersøgt endnu.
+Andersens egne ord peger ikke samme vej. I et brev fra den 26. marts 1835 kalder han hæftets fire eventyr originale ([Dal, bind VII, s. 19](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890600113216.pdf)). I forordet fra 1837 regner han dette blandt dem, han havde hørt som barn ([Dal, bind I, s. 19–20](https://tekster.kb.dk/text/adl-texts-hcaeventyr01val-root)). Han skrev i juni 1862, at han havde hørt eventyret som barn, i spindestuen og ved humleplukningen ([Dal, bind VI, s. 4](https://tekster.kb.dk/text/adl-texts-hcaeventyr06val-shoot-idm139779805354496.pdf)). Den kritiske udgave kalder det omdiskuteret, fordi eventyret ikke kendes i dansk folketradition ([Dal, bind VII, s. 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf)). Spørgsmålet er åbent. For de ti andre eventyr har Scene Shop samlet det samme i company/49.
 
 ## Holdt udenfor
 

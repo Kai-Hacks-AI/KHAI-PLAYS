@@ -1,5 +1,5 @@
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
-index 7fb9df1bf6168c64295228b30ff6ddca10143014..b882ca95b665b5b661eb2943bcd4f1230a9bb7a6 100644
+index 7fb9df1bf6168c64295228b30ff6ddca10143014..c244b9b82b95f16d0021cd2d2349fbbe7165b4fd 100644
 --- a/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
 +++ b/plays/andersen-play/commissions/plays-andersen-play/acceptance.md
 @@ -5,10 +5,10 @@ unit: plays/andersen-play
@@ -20,7 +20,7 @@ index 7fb9df1bf6168c64295228b30ff6ddca10143014..b882ca95b665b5b661eb2943bcd4f123
    F1: "written in Danish, not translated"
    F2: "the written form of each file, or of files that belong together, is named and explained in Encoding; quotations and borrowed files keep their own"
 -  F3: complete Sourcebook with the exact edition and pages
-+  F3: "complete Sourcebook with the exact edition and pages; the handwritten leaf and Andersen's word of 1862, where used, keep the limits that the brief names"
++  F3: "complete Sourcebook with the exact edition and pages; the handwritten leaf and Andersen's words of 1835, 1837 and 1862, where used, keep the limits that the brief names"
    F4: every role playable from its own file
    F5: "no Publication named, planned or counted"
  commands:
@@ -48,7 +48,7 @@ index 7fb9df1bf6168c64295228b30ff6ddca10143014..b882ca95b665b5b661eb2943bcd4f123
 -**A loan.** If the Play borrows a Persona from a Playhouse, the index also covers that Playhouse, and the file is the same as at the revision that the Play names.
 +**Loans.** The Play may borrow one text of the Andersen Playhouse, several or none. A Play without a loan is as good as one with a loan, and nobody asks it for a reason. Where it borrows, each loan does something in the Play, the index also covers that Playhouse, the borrowed file is the same as at the revision that the Play names, and the Encoding says what it does here.
 +
-+**Evidence, inference, invention.** Take each sentence of Origin and Encoding that says something about the tale, the leaf or Andersen, and name which of the three it is. The leaf has no date and one reader. What Andersen wrote in 1862 is his word and not proof. That the princess names herself and the household holds the test is how the source stands, and a Play that turns it round is as good as one that keeps it.
++**Evidence, inference, invention.** Take each sentence of Origin and Encoding that says something about the tale, the leaf or Andersen, and name which of the three it is. The leaf has no date and one reader. What Andersen wrote in 1835, 1837 and 1862 is his word and not proof. That the princess names herself and the household holds the test is how the source stands, and a Play that turns it round is as good as one that keeps it.
  
  **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
  
@@ -60,7 +60,7 @@ index 7fb9df1bf6168c64295228b30ff6ddca10143014..b882ca95b665b5b661eb2943bcd4f123
  
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
-index 541ae936d2123d206f6070b3f442e049bf162f47..e946307dbb23f583a5e2dcf86d06065f23cbdaf8 100644
+index 541ae936d2123d206f6070b3f442e049bf162f47..d2451cdebbe56928b727559020cc63790acd8bba 100644
 --- a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
 +++ b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
 @@ -20,9 +20,11 @@ play_front_matter:
@@ -85,7 +85,7 @@ index 541ae936d2123d206f6070b3f442e049bf162f47..e946307dbb23f583a5e2dcf86d06065f
 +      edition: "Det Kgl. Bibliotek, Collin 36 kvart, Eventyr og historier, I, 3, brudstykke, ét blad, uden dato. Læst i faksimile"
 +    - section: andersens-oplysning-om-eventyrets-herkomst
 +      language: da
-+      edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind VI, s. 4 (Andersens tekst, dateret juni 1862), og bind VII, s. 25 (kommentar)"
++      edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind I, s. 19–20 (Andersens forord fra 1837), bind VI, s. 4 (Andersens tekst, dateret juni 1862), og bind VII, s. 19 og 25 (kommentar)"
      - section: skolereformerne-1814
        language: da
        edition: "Danmarkshistorien, Birgit Løgstrup, Skole og undervisning efter 1814, undated netartikel"
@@ -124,23 +124,24 @@ index 541ae936d2123d206f6070b3f442e049bf162f47..e946307dbb23f583a5e2dcf86d06065f
  
 -Give the people consequential choices that the tale does not pose. Name the forces that meet, the costs people may bear and what can bring the Play to a stop. Do not list the endings. Let choices arise from what matters to the people. The end cannot be guessed from the tale.
 +Give the people forces and costs that make consequential choices possible beyond those of the tale. Name the forces that meet, the costs people may bear and what can bring the Play to a stop. Do not list the endings. Let choices arise from what matters to the people. The end cannot be guessed from the tale.
- 
--Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
++
 +Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. What the Playhouse offers are invitations, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
- 
--Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
++
 +Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. What presses on a role may remain. Whatever you borrow, let it be felt in the Play itself and not merely in a borrowed motif.
  
- Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
+-Let the question of your own Play determine which wants or obligations cannot readily be met together. Give the people reason to bear or resist the costs. The lens's examples are invitations to ways of telling, not a supply of situations or a route through the story. Its furniture, entrances and endings need not be yours.
++Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. The Play may be set in 1845, but it doesn't have to be.
  
+-Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and obstacles of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. A role's obstacle may remain. Let the lens be perceptible in the telling and not merely in a borrowed motif.
 +## What you may borrow
-+
+ 
+-Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
 +The Andersen Playhouse offers your Play the texts listed under `may_use`. **You may borrow one of them, several or none.** Find your question first. Then read them and see whether any of them meets it. Borrow a text only where your Play would be poorer without it, and leave the others where they are. Nobody expects a loan, and a Play that borrows nothing lacks nothing.
 +
 +A borrowed text is used as it is. Don't copy, translate or rewrite it. In the Encoding, say what each one does in your Play.
 +
 +Don't take one in for form's sake. If you borrow nothing, go on with your own Play, and leave `lenders` and the line about the Playhouse out of its front matter.
-+
+ 
  ## The tale
  
 -Alongside this brief you get the three printed pages of Andersen's tale *Prindsessen paa Ærten* from the first booklet of 1835. The library's copy is bound in a collective volume of 1837, but the booklet is the one of 1835. That print counts, not a later edition. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
@@ -151,7 +152,7 @@ index 541ae936d2123d206f6070b3f442e049bf162f47..e946307dbb23f583a5e2dcf86d06065f
 +**What the handwritten leaf shows.** A leaf of the tale survives at the Royal Danish Library, which attributes it to Andersen and calls it a fragment. One reader has read it. The princess does the same there: she stands at the gate, says that she is a real princess and tells of her night. The bed has the same twenty and twenty, and a clause in its description is crossed out. The leaf has no date. That it came before the print is likely, but nobody has shown it. It doesn't say why the clause was crossed out, or what Andersen wanted with the tale.
  
 -Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
-+**Where the tale came from is open.** In June 1862 Andersen wrote that he had heard it as a child, in the spinning room and at the hop picking. That is his own word, twenty-seven years after the print. The critical edition calls the origin of the tale disputed, because no such tale is known from Danish oral tradition. Leave it open. The Play credits neither the Grimms nor Andersen with copying from the other.
++**Where the tale came from is open, and Andersen's own words point two ways.** The first dated trace is a letter of 26 March 1835, which names the four tales of the booklet and calls them original. In the foreword of 1837 he counts this one among the tales he had heard as a child and told again from memory, with every change he found fitting. In June 1862 he names the spinning room and the hop picking as the places where he had heard it. That is all his own word. Nobody has found the teller, or the tale in Danish oral tradition, and so the critical edition calls its origin disputed. It compares the tale with a Swedish one and with a play by Tieck from 1797. A likeness is no source. Leave the question open, and let the Play take no side in it.
 +
 +**Keep three things apart in the Sourcebook:** what a witness shows, what you conclude from it, and what you invent. Invention needs no excuse. It only mustn't look like a witness.
  
@@ -188,7 +189,7 @@ index 541ae936d2123d206f6070b3f442e049bf162f47..e946307dbb23f583a5e2dcf86d06065f
  
  ## What you hand in
  
-@@ -175,9 +196,21 @@ Hand in the files of the Play. Name, plan or count no Publication. You may get t
+@@ -175,9 +196,23 @@ Hand in the files of the Play. Name, plan or count no Publication. You may get t
  
  ### Eventyret „Prindsessen paa Ærten“
  
@@ -206,18 +207,20 @@ index 541ae936d2123d206f6070b3f442e049bf162f47..e946307dbb23f583a5e2dcf86d06065f
 +Bladet har ingen dato, og hånden er ikke undersøgt på ny. Det er læst af én læser. Det er sandsynligt, at bladet er ældre end trykket, men det er ikke påvist. Overstregningen viser ikke, hvorfor ordene gik ud.
 +
 +### Andersens oplysning om eventyrets herkomst
++
++Det tidligste daterede spor er et brev til Henriette Hanck fra den 26. marts 1835. Dér nævner Andersen de fire eventyr i heftet og kalder dem originale. I forordet fra 1837 regner han dette eventyr blandt dem, han havde hørt som barn og genfortalt efter hukommelsen, med de forandringer han fandt passende. I en tekst dateret juni 1862 nævner han spindestuen og humleplukningen som de steder, hvor han havde hørt det. Det er alt sammen hans egne ord, og de peger ikke samme vej. Brevet er kendt gennem udgavens kommentar og er ikke selv læst.
  
 -Trykket fra 1835 er afgørende, ikke den automatiske tekstgenkendelse og ikke en senere udgave. Ved citater ophæves trykkets linjeskift, men den historiske stavning, de store bogstaver, tegnsætningen, sammensætningerne og betydningsbærende fremhævelser bevares. Enhver afvigelse anføres, også når et trykt tegn gengives med et andet tegn. Trykket viser, hvor stoffet kommer fra. Det foreskriver ikke noget handlingsforløb.
-+I en tekst dateret juni 1862 skriver Andersen, at han som barn havde hørt eventyret i spindestuen og ved humleplukningen. Det er hans egen oplysning, givet 27 år efter trykket. Erik Dals kritiske udgave kalder eventyret et af de mest omdiskuterede, fordi det ikke kendes i dansk folketradition. Hvor Andersen havde det fra, er derfor uafklaret.
++Erik Dals kritiske udgave kalder eventyret et af de mest omdiskuterede, fordi det ikke kendes i dansk folketradition. Udgaven sammenligner det med et svensk eventyr og med et skuespil af Tieck fra 1797. En lighed er ikke en kilde. Hvor Andersen havde det fra, er derfor uafklaret.
  
  De følgende historiske oplysninger kan bruges efter behov. De er uafhængige af hinanden og fastlægger hverken tid eller sted. I den færdige Sourcebook står kun de kilder, der faktisk er brugt.
  
-@@ -239,7 +272,7 @@ Det kan med forbehold sluttes, at det senere kommunale gasbelysningssystem endnu
+@@ -239,7 +274,7 @@ Det kan med forbehold sluttes, at det senere kommunale gasbelysningssystem endnu
  
  ## Restrictions
  
 -Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Trykket viser ikke, hvad forfatteren ville med eventyret, og det bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
-+Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Andersens egen oplysning fra 1862 afgør det ikke. Hverken trykket eller håndskriftet viser, hvad forfatteren ville med eventyret, og de bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
++Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Andersens egne oplysninger fra 1835, 1837 og 1862 afgør det ikke. Hverken trykket eller håndskriftet viser, hvad forfatteren ville med eventyret, og de bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
  
  De historiske oplysninger er uafhængige af hinanden. Hver oplysning gælder kun det angivne sted, det angivne tidspunkt og det forhold, kilden beskriver. »Belagt« betyder her, at den nævnte kilde fortæller det. Det betyder ikke, at hver oplysning er efterprøvet uafhængigt. Senere forhold er ikke belæg for, hvad rollerne ved, og det uafklarede må ikke fremstilles som en kendsgerning. Gadebelysningen tjener alene som baggrund. Den er ikke stykkets emne, og stykket handler heller ikke om overgangen fra én slags belysning til en anden. Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig.
  
@@ -256,7 +259,7 @@ index 9d026c492dddb3d5e0b5b16a65e7c723c8ff1545..966c6bb60f5ce926144c72787b5b98e0
  ## The six decisions of the Owner
  
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md b/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
-index d87d7447aa69f75bceb4dad4178804f35e977a39..110b71ccb63816301187845e51fac699be3df96b 100644
+index d87d7447aa69f75bceb4dad4178804f35e977a39..e6ec15d2e6bec3df506d4c0633c3a6b2b2714637 100644
 --- a/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
 +++ b/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
 @@ -6,17 +6,21 @@ commission: plays-andersen-play
@@ -298,7 +301,7 @@ index d87d7447aa69f75bceb4dad4178804f35e977a39..110b71ccb63816301187845e51fac699
  publications:
    - id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16"
      title: "Eventyr, fortalte for Børn, Første Hefte"
-@@ -39,11 +47,17 @@ This text is for the operator and the graders. No author and no reader sees it.
+@@ -39,11 +47,19 @@ This text is for the operator and the graders. No author and no reader sees it.
  
  ## Before the writing
  
@@ -315,10 +318,12 @@ index d87d7447aa69f75bceb4dad4178804f35e977a39..110b71ccb63816301187845e51fac699
 +The pages of the tale are fetched from the link in the front matter onto the operator's machine. They never enter the repository. The authorization names their hashes.
 +
 +The brief says how the tale of 1835 stands: the princess comes to the gate, names herself and later tells what the night cost her, and the household holds the test. In the tale of the other literary Play she travels without an entourage to a prince she has chosen and declares her purpose, so a choice is already in motion when she arrives. That difference belongs to the two sources and is no task for either author. **Neither author hears of the other's tale,** and the session is told nothing about the comparison.
++
++Two things were found and are kept from the author. In a letter of 26 July 1844 Andersen writes that Grimm is said to have taken in a tale he calls his original. It is taken to be this one, but the letter gives no title. And no source places this tale among those he read aloud in Berlin in 1844 and 1845.
  
  The brief keeps street lighting in the background because Andersen published *Den gamle Gadeløgte* in 1847, a tale about an old street lamp. Don't tell the author this title or the reason.
  
-@@ -55,7 +69,7 @@ Compare the finished Play with the tale by the script named in the front matter,
+@@ -55,7 +71,7 @@ Compare the finished Play with the tale by the script named in the front matter,
  
  ## What readers judge
  
