@@ -103,4 +103,4 @@ The comparison has eight tests, `node --test writing-sessions/trial/what-was-sen
 
 **The comparison is one new TypeScript file.** The start files stay PowerShell until the runner can hold a writing session. Then both go.
 
-Ludwig Emil Grimm's session and the two Princess Plays use the same files. Their pages name the new hashes.
+Ludwig Emil Grimm's session has [a trial of its own](trial-ludwig-emil-grimm.md). The two Princess Plays use the same files, and their pages name the new hashes.
