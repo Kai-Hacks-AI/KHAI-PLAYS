@@ -1,6 +1,6 @@
-From 2aeb8ef970fc916d0d12b6b3c9700bd02b87d59c Mon Sep 17 00:00:00 2001
+From 72b111f7d9bc6e6b580fa765a56cc9dd983a7583 Mon Sep 17 00:00:00 2001
 From: Preview Panel <preview-panel@plays.kaihacks.ai>
-Date: Tue, 29 Dec 2026 22:30:06 +0000
+Date: Tue, 29 Dec 2026 23:13:21 +0000
 Subject: [PATCH] CAST: the authorization of Henriette Wulff's writing session,
  for the new runner (auth-009)
 
@@ -15,7 +15,7 @@ Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
 
 diff --git a/playhouses/andersen/commissions/playhouses-andersen-personas/authorizations/auth-009.md b/playhouses/andersen/commissions/playhouses-andersen-personas/authorizations/auth-009.md
 new file mode 100644
-index 0000000..a276b21
+index 0000000..a8a75fb
 --- /dev/null
 +++ b/playhouses/andersen/commissions/playhouses-andersen-personas/authorizations/auth-009.md
 @@ -0,0 +1,85 @@
@@ -30,11 +30,11 @@ index 0000000..a276b21
 +supersedes: auth-001
 +definition_pin:
 +  repo: Kai-Hacks-AI/KHAI-PLAYS
-+  commit: null
++  commit: "dc9380c9c53f9725c8624cb8ca413cd195e80aa5"
 +evidence_pins:
 +  promptbook_sha256: null
 +  scorer_sha256: null
-+  harness_commit: "48a1a414ae5ba44d0944bc1bb664cce38458357b"
++  harness_commit: "9932639fafa53c3f3cf050087d5fe85a30b7f27d"
 +sessions:
 +  - id: W1
 +    role: writing

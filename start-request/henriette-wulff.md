@@ -2,11 +2,11 @@
 
 *1713. Don't show this page to an author. [You said yes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179884518) to putting this package together. This is the separate question about the session.*
 
-**The state of 29 December, 23:40 Copenhagen: the session now runs with `khai-plays`, and needs a new authorization, `auth-009`.** You asked for it first ([your word](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/48de122/company/post/impresario/2026-12/29-intendant-70.md)). It takes the place of `auth-001`, which you confirmed and which was never used. **For the author nothing changes:** the same question, brief, Skill, model, time and first message, word for word.
+**The state of 30 December, 00:15 Copenhagen: the session now runs with `khai-plays`, and needs a new authorization, `auth-009`.** You asked for it first ([your word](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/48de122/company/post/impresario/2026-12/29-intendant-70.md)). It takes the place of `auth-001`, which you confirmed and which was never used. **For the author nothing changes:** the same question, brief, Skill, model, time and first message, word for word.
 
 | New in `auth-009` | |
 |---|---|
-| The runner is fixed | `48a1a414`, the commit that is tried on Windows. It is valid as long as it is merged unchanged |
+| The runner is fixed | `9932639f`, the commit that is tried on Windows. It is valid as long as it is merged unchanged |
 | The first message is fixed | it is a file beside the brief now, so you accept it too |
 | No token is pasted | the runner uses the login of the readings |
 
@@ -22,7 +22,7 @@
 | The author never gets | *Fortæller*, that a casting is considered, the Place or any other text of the house, the other house, *The Meeting*, how candidates were compared, or the web |
 | Who writes | Claude Opus 5.6 at medium effort, on your subscription, at most 120 minutes, as for the first texts of the house |
 | Sessions | 1, and 1 in reserve |
-| What goes back | the unchanged output of the format checks, at most three times |
+| What goes back | the output of the format checks, at most three times. The runner runs them itself, and nobody can add a word |
 | What you get | one Persona, which you accept or refuse, and a short English account that keeps apart what is attested, concluded and invented |
 
 ## The letters
@@ -33,7 +33,7 @@
 
 ## The words of a yes
 
-> Yes to one session that writes the Persona of Henriette Wulff, as in the draft `auth-009` of `playhouses-andersen-personas` with SHA-256 `b2b6889f66c4cb518ef3ab366126868f99e9b1a11ecfb04800f2f36348ee24dd`, with one in reserve. Writing only, no casting. It holds once the runner that it names is merged unchanged and has passed its trial on Windows.
+> Yes to one session that writes the Persona of Henriette Wulff, as in the draft `auth-009` of `playhouses-andersen-personas` with SHA-256 `acca65dcaf0c0533a23560da89dbb9bda8e82d716f1405aa45c7913da0ff32eb`, with one in reserve. Writing only, no casting. It holds once the runner that it names is merged unchanged and has passed its trial on Windows.
 
 **Merging the pull request below says the same for the authorization.** When the session starts is a word of its own, as you asked.
 
@@ -51,17 +51,17 @@ Scene Shop reads her, then you. The two tested readers read the Danish, and each
 
 ## For the Impresario
 
-**The brief is in its Rehearsal already.** New is one Casting in two commits, `dc9380c9` and `2aeb8ef9`, on the Rehearsal as it is (`aac714f8`). It can be raised as it stands:
+**The brief is in its Rehearsal already.** New is one Casting in two commits, `dc9380c9` and `72b111f7`, on the Rehearsal as it is (`aac714f8`). It can be raised as it stands:
 
 ```text
 git fetch origin
-git push origin 2aeb8ef970fc916d0d12b6b3c9700bd02b87d59c:refs/heads/workshop/playhouses/andersen-personas/henriette-wulff-session-2
+git push origin 72b111f7d9bc6e6b580fa765a56cc9dd983a7583:refs/heads/workshop/playhouses/andersen-personas/henriette-wulff-session-2
 ```
 
 | Commit | Brings |
 |---|---|
 | `dc9380c9` | `writing-henriette.md`, the first message |
-| `2aeb8ef9` | `authorizations/auth-009.md`, stamped with the first commit |
+| `72b111f7` | `authorizations/auth-009.md`, stamped with the first commit |
 
 > CAST: Henriette Wulff's writing session, for the new runner (auth-009)
 >
@@ -83,11 +83,11 @@ git show $O/henriette-2-authorization.patch | sed "s/^+  commit: null/+  commit:
 git show HEAD:$A | sed "s/^  commit: \"$P\"/  commit: null/" | sha256sum
 ```
 
-The last line must print `b2b6889f66c4cb518ef3ab366126868f99e9b1a11ecfb04800f2f36348ee24dd`.
+The last line must print `acca65dcaf0c0533a23560da89dbb9bda8e82d716f1405aa45c7913da0ff32eb`.
 
 **The order:**
 
-1. The trial on Windows ([part 5 of the runner](../session-runner/build/5-writing-sessions.md#what-the-windows-trial-should-show)) with `48a1a414`. **Its result is the evidence that the Owner asked for, and nobody but you can bring it.** If something has to be repaired, the runner gets a new commit and this authorization a new hash. We renew it then.
+1. The trial on Windows ([part 5 of the runner](../session-runner/build/5-writing-sessions.md#what-the-windows-trial-should-show)) with `9932639f`. **Its result is the evidence that the Owner asked for, and nobody but you can bring it.** If something has to be repaired, the runner gets a new commit and this authorization a new hash. We renew it then.
 2. The runner merged with a merge commit, unchanged.
 3. This Casting, reviewed by the Owner.
 4. Then the session. The first line and `setup` on your own, the others with the Owner:
@@ -97,10 +97,10 @@ khai-plays session playhouses/andersen auth-009 check
 khai-plays dry-run claude-code 2.1.358 claude-opus-5-6 medium writing
 khai-plays session playhouses/andersen auth-009 setup
 khai-plays session playhouses/andersen auth-009 start
-khai-plays session playhouses/andersen auth-009 return <output of the format checks>
+khai-plays session playhouses/andersen auth-009 return
 khai-plays session playhouses/andersen auth-009 record <worktree>
 ```
 
-The dry run, `start` and `return` ask a model. The file for [`format-checks.mjs`](../writing-sessions/format-checks.mjs) is `playhouses/andersen/personas/henriette-wulff.md`. **The PowerShell start files aren't used for her any more.**
+The dry run, `start` and `return` ask a model. `return` runs the format checks itself and sends nothing if they find nothing. **The PowerShell start files aren't used for her any more.**
 
 **Tried on Linux on 29 December,** on a copy with both Castings merged as they would be: check, setup, start, one return and the record, with the real Claude Code 2.1.358, an invented login and a stand-in in place of the model. The first message was the one listed on this page before, SHA-256 `c6cd82fb…`. The delivery check takes the commit as a Casting. **Not tried:** Windows, and a real dry run.
