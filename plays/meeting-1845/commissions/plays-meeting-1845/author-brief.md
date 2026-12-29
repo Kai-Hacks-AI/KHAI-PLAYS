@@ -134,7 +134,21 @@ sources:
       - language: da
         edition: "Mit Livs Eventyr, work of 1855, Danish edition of 1908, pp. 385–387"
       - language: da
-        edition: "Fenger, pp. 28, 39 and 40, with Andersen to Carl Alexander, 17 May 1856, as reported there"
+        edition: "Fenger, pp. 28, 39 and 40"
+      - language: da
+        edition: "Andersen to Duchess Louise Sophie, 12 January 1846, SDU 3920"
+      - language: de
+        edition: "Andersen to Mary Howitt, 28 September 1846, SDU 4241"
+      - language: de
+        edition: "Andersen to Grand Duke Carl Alexander, 17 May 1856, SDU 8102"
+      - language: da
+        edition: "C. C. Rafn to Andersen, 27 February 1857, SDU 20521"
+      - language: da
+        edition: "Andersen to Carl Andersen, 4 March 1858, SDU 17991, and 3 April 1858, SDU 18000"
+      - language: da
+        edition: "P. Chr. Asbjørnsen to Jacob Grimm, undated, autograph, Staatsbibliothek zu Berlin, Nachlass Grimm 753, f. 2r; in print Ernst Schmidt, 1885, p. 269"
+      - language: da
+        edition: "Andersen, diary, autograph, Det Kgl. Bibliotek, Collin 7 kvart, 1, 12 September to 14 November 1860, pp. 29–30"
   - section: Bettina von Arnim and the Savigny circle
     read:
       - language: da
@@ -339,13 +353,22 @@ On 2 January Andersen wrote to the composer Hartmann that he was often with the 
 
 **Here the ground grows thin, and the Play may still go on.**
 
-- Andersen sent Jacob a volume of new tales with a dedication. It calls Jacob a noble poet of the German tale, and itself a friendly remembrance. One source dates it to April 1847, another to March 1848. Whether there was one volume or two is open, and no answer is known.
-- In 1847 and in 1855 Andersen published accounts of his life. They tell of the first call, of the packing and of Wilhelm's words, all without dates. They are memories.
-- The collection of 1850 no longer had *Die Erbsenprobe*.
-- In May 1856 he praised a painted portrait of the two brothers in a letter to the Grand Duke of Weimar.
+**What witnesses report:**
+
+- On 12 January 1846 Andersen wrote from Weimar that he had been much with the brothers. In September he counted their house among those in Berlin that had opened to him that winter. Neither letter gives another day.
+- He wrote a dedication in a volume of new tales. It calls Grimm a noble poet of the German tale, and itself a friendly remembrance. It has no date and no first name. The letter database takes him to be Jacob and dates it to March 1848; the literature says April 1847. When it was sent, whether it arrived and what was said to it is unknown.
+- In 1847 and in 1855 Andersen published accounts of his life, the first written in 1846. Both tell of the first call, of Jacob coming while he packed and of Wilhelm's words, without dates. In the first Jacob comes within the same month, in the second some weeks later, and only the second has the postman. They are two tellings by one man, from memory.
+- The collection of 1850 no longer had *Die Erbsenprobe*. Nothing shows that Andersen asked for it or was told.
+- In May 1856 he praised the painted portraits of the two brothers in a letter to the Grand Duke of Weimar.
+- In February 1857 C. C. Rafn asked him for his name on a leaf for his daughter Dagmar, to be kept with Jacob's and Wilhelm's.
+- On 4 March 1858 Andersen asked Carl Andersen, who was in Berlin, to greet both brothers. **This is the last dated step of his towards them that has been found.** Whether the greeting was given is unknown. A month later Carl was in Dresden.
 - Wilhelm died in December 1859 and Jacob in September 1863. Andersen lived until 1875.
 
-No meeting after the New Year of 1846, no letter from either brother to him and nothing about how the acquaintance ended has been found. His later diaries have not been searched for it. What Andersen thought when the brothers died is unknown. If your Play goes there, it goes by invention, and it may.
+**A visit that nobody can place.** The Norwegian collector P. Chr. Asbjørnsen wrote to Jacob, without a date, that he had met a Dr. Andersen from Copenhagen in Dresden, and that this man had lately visited Jacob in Berlin. The letter gives no first name and doesn't mention Wilhelm. **What can be concluded:** a spring between 1856 and 1858 is plausible, and Carl Andersen fits the places and the season. But in March he was addressed as a candidate and not as a doctor, and nothing proves that it was he. The letter can't be counted as another meeting with Hans Christian Andersen. Who the visitor was stays open.
+
+**What is not known.** No meeting of the three after New Year's Day 1846 is securely attested, and no letter from either brother to Andersen has been found. His later diaries have been searched only in part. In November 1860 he passed through Berlin, and the lines read of those days don't name Jacob. Nothing tells what he thought when the brothers died, or how the acquaintance ended.
+
+**What you may invent.** If your Play goes into these years, it goes by invention, and it may. That holds for the visit in Asbjørnsen's letter too: who comes to Jacob there is your choice, and the Sourcebook says so.
 
 ### Bettina von Arnim and the Savigny circle
 
