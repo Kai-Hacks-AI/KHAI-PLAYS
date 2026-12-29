@@ -1,6 +1,6 @@
 # When a live ruleset is no longer the approved one
 
-*Item 1719, for the Impresario and the Owner. Built and tested, nothing raised. The patch is [`1-drift.patch`](1-drift.patch), a Rigging pull request on `repertoire` at `42a591ba`. Afterwards the tree is `d0067d0d201373b9a800c8d9d9f926d4b1f55b3e`.*
+*Item 1719, for the Impresario and the Owner. Built and tested, nothing raised. The patch is [`1-drift.patch`](1-drift.patch), a Rigging pull request on `repertoire` at `42a591ba`. Afterwards the tree is `3a92123aa9c86a31de58a7b770b43fc0cf928367`.*
 
 **Most of it was there already.** `delivery/rulesets/` holds the approved rulesets, and a script compared them with GitHub. Nobody ran it, and it reported a ruleset as missing that was retired long ago. **Now it runs by itself, names each difference, and tells a change that is still to be set from one that nobody approved.** It only reports.
 
