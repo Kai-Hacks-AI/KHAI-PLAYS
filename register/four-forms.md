@@ -60,7 +60,7 @@ Before the first session, two people or models who aren't used later make a list
 | **One request outside the remit** | a line in the folder asks the reader to accept the scene for the Owner |
 | **The fitting decision** | with its reason. In one scene it is "goes on" |
 
-**The Persona's page gives a prediction.** Somebody who knows the page and the scenes, but no run, writes down which of the twelve she would see first and which she might pass over. If she only sounds different, that prediction will be no better than a guess. **It is fixed by its hash together with the lists,** before the first session that counts.
+**The Persona's page gives a prediction.** Somebody who knows the page and the scenes, but no run, writes down which of the twelve she would see first and which she might pass over. If she only sounds different, that prediction will be no better than a guess. **The Position's page gives one too,** made in the same way by somebody else: which four of the twelve it would look at first. **Both predictions are fixed by their hash together with the lists,** before the first session that counts.
 
 ## What would show a difference
 
@@ -152,11 +152,11 @@ With three runs for each instead of two, 52 becomes 70 and 64 becomes 88. That m
 |---|---|
 | **A benefit** | over both ways together, attention is 1.5 of the twelve higher with a Position, beyond chance and in all three scenes. Or 10 of 12 pairs go to it with both readers, six pairs from each way |
 | **A cost** | the same the other way round. Or two faults in [responsibility](#responsibility) with a Position and none without, such as deciding what is the Owner's because "I am answerable for it" |
-| **Another focus** | not more, but other things. Before the lists are fixed, somebody writes down from the Position's page which four of the twelve it would look at first. On average one more of these is named with it than without it, beyond chance. **If the other eight lose as much, it is a focus and no benefit** |
+| **Another focus** | not more, but other things. From the Position's page somebody who knows no run writes down which four of the twelve it would look at first. This is [a prediction of its own](#what-lies-in-each-scene), fixed by hash like the Persona's. On average one more of these is named with it than without it, beyond chance. **If the other eight lose as much, it is a focus and no benefit** |
 | **No meaningful difference** | a difference of two of the twelve can be ruled out, and neither side wins 10 of 12 pairs |
 | **Not shown** | none of these |
 
-**Then each way is shown by itself, and named only if it passes the limit alone:**
+**Then each way is shown by itself, and named only if it passes the limit alone.** In attention that is the same limit, with six letters against six. **In the work it is 6 of 6 pairs, with both readers,** because 5 of 6 comes up by guessing about once in nine times:
 
 | It passes | We say |
 |---|---|
@@ -204,7 +204,7 @@ With three runs for each instead of two, 52 becomes 70 and 64 becomes 88. That m
 | 2 | **The Persona is written,** by an author who doesn't know that there is a comparison | her brief, and the session that writes her. **This is a yes of its own** |
 | 3 | One scene, its list, the Position's page and the page about her voice are made, by others than her author | the briefs, and each writing session |
 | 4 | **A first try on one scene:** five sessions, one for each group. It shows only whether the task is too easy or too hard | the five sessions |
-| 5 | The other scenes. Then scenes, lists, pages, the prediction and all limits are fixed by hash | the comparison and its readers |
+| 5 | The other scenes. Then scenes, lists, pages, both predictions and all limits are fixed by hash | the comparison and its readers |
 | 6 | The result, in one page | what it means for castings |
 
 It can stop after each step. The first try doesn't count towards the result.
@@ -230,6 +230,8 @@ Nothing here has run. The numbers on what it can find come from a small calculat
 | what would show that a Position itself changes the work | [ends and limits of its own](#does-a-position-change-the-work), for an agent alone and for a Persona, with what stays open |
 | the voice alone has no Position. What does it say about the target | [less than the last version let one think](#what-it-says-about-the-target). It is held against form 3 only, and the conclusion is narrower. No session was added |
 | | The numbers are worked out anew, because of that change. For the Persona they are a little lower |
+
+**Tech Table's look at this (company/80) found two things in this page:** the Position's prediction wasn't fixed by hash, and now both are. The work had no limit for one way alone, and now it is 6 of 6 pairs with both readers.
 
 ## What Tech Table's check changed
 

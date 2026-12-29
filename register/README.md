@@ -67,7 +67,8 @@ Takes on the Critic for the final readings of both houses.
 | `uncast` | the Persona holds it no longer | names the casting. It ends the assignment too |
 | `remit-changed` | the same agent goes on, for something else from now on | names the assignment that it replaces, and says the whole new remit. [How it works](#if-the-remit-changes) |
 | `granted` | the Owner allows this address, or the agent in it, something that otherwise only the Owner decides | what exactly, whether it goes with the address or with the assignment, and what ends it. See [grants](#where-the-authority-comes-from) |
-| `withdrawn` | a grant is over | names the grant |
+| `withdrawn` | the Owner ends a grant | names the grant |
+| `used` | a grant for one act is spent | names the grant and the act, also if the act went wrong |
 | `retired` | this temporary seat is closed | nothing open is left. See [below](#how-a-temporary-seat-retires) |
 
 - **It holds no account, no address of a session, no person's name and no key.** Everything here is public. The agent gets a plain name such as `agent-7`. **It is the agent's name and not the seat's:** whoever acts in two seats has the same name in both, and only so can the board see it. A new conversation gets the next free number. **The same name with another `runs-on` is refused,** as long as an assignment under that name is open. So a number can't be used twice by mistake.
@@ -117,6 +118,7 @@ id: 51c0e7a2-…
 address: impresario
 step: granted
 goes-with: address
+post: [commissioned, withdrawn]
 ends: the Owner withdraws it
 sent: 2027-01-04T10:31:00Z
 ---
@@ -124,9 +126,18 @@ sent: 2027-01-04T10:31:00Z
 May commission work from every seat, and take it back.
 ```
 
+| Field | Says | The check |
+|---|---|---|
+| `goes-with` | `address` or `assignment` | without it, `assignment` counts |
+| `assignment` | the identity of the one assignment that the grant belongs to | must be there with `goes-with: assignment`, and that assignment must be open at this address. Refused beside `goes-with: address` |
+| `post` | which kinds of records in the post it allows, by their names there. `[]` if it is about something outside the post | a record of that kind needs an open grant that lists it. The text says what the list can't, and people read that |
+| `for` | the commissions that it is limited to, if it is | a record on another commission isn't covered |
+| `once` | `true` for one act | the first record that needs the grant spends it |
+| `ends` | the event that ends it | shown on the board. A person decides whether it has happened |
+
 - **It covers what it says, and nothing that would follow from it.** Leave to prepare a session isn't leave to start one. What isn't said isn't granted. If the words leave room, the agent asks before the step and not after it.
 - **Within a grant the agent uses its own judgement,** also when it was assigned the work directly and has no Position. Nobody has to ask again for each step that the grant covers.
-- **It is as wide as the Owner says:** one act, one commission, or a kind of act for as long as it lasts. A grant for one act is used up by that act, also when it goes wrong. So a reserve has to be in the grant.
+- **It is as wide as the Owner says:** one act, one commission, or a kind of act for as long as it lasts. A grant with `once: true` is used up by that act, also when it goes wrong. So a reserve has to be in the grant. **`used` closes it.** For an act in the post the check counts it as spent from the first record on, and the line follows with the next change to the register. For an act outside the post only the line can say it, so it is due with the delivery, and until then the board shows the grant as open.
 - **An authorization that the Owner has already approved in its own file,** as for each writing session, is such a grant. The register doesn't repeat it.
 - **It can't be handed on.** Who holds a grant may ask others for work, but gives them no part of the grant.
 
@@ -134,17 +145,19 @@ May commission work from every seat, and take it back.
 
 | At | The work and the letters | A grant with `goes-with: address` | A grant with `goes-with: assignment` |
 |---|---|---|---|
-| **a handover to the next agent** | stay with the address | **passes on.** The new line names it, so the Owner sees it once more when approving | **ends.** The successor asks anew |
+| **a handover to the next agent** | stay with the address | **passes on, and has to be named.** The new line lists it under `grants`, so the Owner sees it once more when approving | **ends.** The successor asks anew |
 | **a changed remit** | stay | stays, and is named again | ends, because the assignment ends |
 | **a casting, or its end** | stay | stays with the Position. It was never hers | ends, because a new assignment follows |
 | **a vacant address** | wait | rests. Nobody can use it | has ended |
 | **the end of a temporary seat** | each gets a new address | **ends. It never moves to the Position that takes the work over** | ends |
 
+**An open grant of the address can't be forgotten.** If a new line, be it `handed-over`, `assigned` or `remit-changed`, doesn't list it, and no `withdrawn` for it arrives in the same pull request, the check refuses the line and names the grant. So it neither ends nor goes on in silence. This is the one thing where silence doesn't mean *gone*.
+
 **If the Owner says nothing about it, a grant goes with the assignment.** Then the worst that can happen is one question too many.
 
 **Something begun under a grant that ends** is written down where it stands and stops, unless stopping is what does the damage, as with a session that is already running. It then ends by itself, and the letter at the handover says so.
 
-**What the check can see:** a commission or a landing record in the post without a grant that covers it. **What it can't see** are acts outside the post: a session on somebody's machine, a click on GitHub. There the line only makes it possible to ask *who said so?* and get an answer.
+**What the check can see:** a record in the post whose kind needs a grant, and no open one lists that kind in `post` or covers its commission in `for`. **What it can't see** are acts outside the post: a session on somebody's machine, a click on GitHub. There the line only makes it possible to ask *who said so?* and get an answer.
 
 ## The remit
 
@@ -178,7 +191,7 @@ Listens to the Danish of two finished texts and says where it stumbles.
 **`remit-changed` ends one assignment and begins another, for the same agent.**
 
 - **It has an identity of its own.** From then on the old one counts as ended, and the check treats it like any other end. So a conversation that still writes under the old one is refused, or named as *sent across the handover* if it couldn't know yet.
-- **It says everything again:** what it is for, `for`, `through`, and the grants that go on with the address. What isn't said is gone. **Without `through` the Persona goes.** Nothing is carried over in silence.
+- **It says everything again:** what it is for, `for`, `through`, and the grants that go on with the address. What isn't said is gone, except that [a grant of the address](#what-ends-and-what-passes-on) has to be named or withdrawn. **Without `through` the Persona goes.** Nothing is carried over in silence.
 - **It is checked like `assigned`.** If the address has a Position's page by now, `through` is refused here too.
 
 **If something changes:**
@@ -213,7 +226,7 @@ For each new letter or record the check asks:
 1. Was this assignment open at `as-of`, and is it for the address in `from`?
 2. Is `as-of` a state that `repertoire` really had? And does it follow from the one in this address's letter or record before, or is it the same? *Follow* means that the earlier commit is an ancestor of the later one, and *before* goes by `sent`, never by the order in which the files arrived.
 3. Has the assignment ended since?
-4. Does its remit or an open grant allow this kind of file, and is the commission one of those under `for`? This is asked of commission records only. **A letter about finished work is always allowed** as long as the assignment is open, so the last word to the one who commissioned it can still be sent.
+4. Does its remit or an open grant allow this kind of file, and is the commission one of those under `for`? **This is asked of commission records only, and of no letter.** Whoever holds an open assignment may write any letter for that address, whatever it is about. So the last word after finished work can still be sent.
 
 | What it finds | What happens |
 |---|---|
@@ -336,6 +349,15 @@ Steps 7, 8 and 9 don't wait for each other. Letters from before step 3 stay as t
 | what a grant covers | a line of its own, `granted`. It covers what it says. Within it the agent judges for itself, also when assigned directly |
 | what ends or passes on | [a table](#what-ends-and-what-passes-on). A grant belongs to the address or to the assignment, and without a word to the assignment |
 | the meanings of Position, Persona and grant | kept apart in the first table. `may` is gone, because a wider right is a grant |
+
+**Tech Table's look at this (company/80) found three things in this page:**
+
+| It found | Now |
+|---|---|
+| nothing tied a grant to its assignment, and the check had no field to read what it covers | `assignment`, `post` and `for`, [in a table](#where-the-authority-comes-from) |
+| no step closed a grant for one act | `used`, and in the post the first record spends it |
+| what if a handover forgets a grant of the address | the line is refused until the grant is named or withdrawn |
+| *left from company/77:* which letters does the remit bind | none. It binds commission records only |
 
 ## What the fourth form changed
 
