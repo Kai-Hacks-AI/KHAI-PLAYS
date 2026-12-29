@@ -59,3 +59,13 @@ test('a thread holds all that led to a letter and all that came of it, the oldes
   for (const start of [0, 1, 2, 4]) assert.deepEqual(thread(ids[start], all.toReversed()).map(({ id }) => id), [ids[0], ids[1], ids[2], ids[4]]);
   assert.deepEqual(thread(ids[3], all).map(({ id }) => id), [ids[3]]);
 });
+
+test('in a thread an answer comes after what it answers, also when both were sent in the same second', () => {
+  // The question has the later identity, so time and identity alone would put the answer first.
+  const question = make(0, { id: ids[5], wants: 'name a judge' });
+  const answer = make(0, { id: ids[0], from: 'tech-table', to: ['impresario'], answers: [ids[5]] });
+  const again = make(0, { id: ids[1], replaces: [ids[5]] });
+  for (const order of [[question, answer, again], [again, answer, question]]) {
+    assert.deepEqual(thread(ids[0], order).map(({ id }) => id), [ids[5], ids[0], ids[1]]);
+  }
+});
