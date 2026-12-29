@@ -31,7 +31,7 @@ This text is for the operator and for those who judge. No author and no reader s
 **Scene Shop checked every reference of the older brief** ([company/99](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/00e5a3d/delivery/items/company/99/3.md)). Preview Panel then read the letters named in this brief again, as digital texts and with a program that reads web pages, and compared single passages word for word.
 
 - **Nobody has compared the four letters with the manuscripts.** For what the brief says that isn't necessary, and the Sourcebook has to say it.
-- **The letter of 18 January 1838 carries the question.** Scene Shop has read its greeting and address. The passage about the money is ours, so it is worth a second reading before the brief is accepted.
+- **The letter of 18 January 1838 carries the question.** Scene Shop has read the whole printed text, pp. 886-888 (company/102), and the question holds. Whoever wrote the note and whoever gave the money are different people. What became of the bill isn't in the letter. The autograph and the unsigned enclosure weren't read.
 
 ## Putting it together
 
