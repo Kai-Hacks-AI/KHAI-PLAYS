@@ -1,0 +1,456 @@
+From dad203a16731157f462cf5a2e8fcc6791838f354 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 13:32:06 +0000
+Subject: [PATCH] RIG: the packing list keeps one root, one head and only
+ pushed links
+
+Files are resolved from the repository root for the hash and for the link.
+HEAD and the working copy are checked again after the command.
+Every revision named or linked must be on a remote branch, or the script warns.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ delivery/README.md             |   2 +-
+ delivery/packing-list.mjs      | 148 ++++++++++++++++++++++----------
+ delivery/packing-list.test.mjs | 149 +++++++++++++++++++++++++++++++--
+ 3 files changed, 249 insertions(+), 50 deletions(-)
+
+diff --git a/delivery/README.md b/delivery/README.md
+index d87214d3..f21f2ab7 100644
+--- a/delivery/README.md
++++ b/delivery/README.md
+@@ -85,7 +85,7 @@ A letter or a pull request that offers files closes with a packing list. `packin
+ node delivery/packing-list.mjs --base origin/repertoire --read origin/repertoire:LICENSE.md -- node --test delivery/packing-list.test.mjs
+ ```
+ 
+-It names every file that differs from the base with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. The script refuses when the working copy differs from the head, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
++It names every file that the head has changed since it left the base, with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. Several test runs are added up. On Windows, a script such as npm is started with `-- cmd /c npm test`. The script refuses when the working copy differs from the head before or after the command, or when a file would stand under both offered and read. Paths start at the root of the repository, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
+ 
+ ## Controls
+ 
+diff --git a/delivery/packing-list.mjs b/delivery/packing-list.mjs
+index fa6c84a4..6022c9bd 100644
+--- a/delivery/packing-list.mjs
++++ b/delivery/packing-list.mjs
+@@ -4,37 +4,44 @@
+ import { execFileSync, spawnSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+ import { realpathSync } from 'node:fs';
+-import { pathToFileURL } from 'node:url';
++import { fileURLToPath } from 'node:url';
+ import { parseArgs, stripVTControlCharacters } from 'node:util';
+ 
+ const usage = `usage: node delivery/packing-list.mjs [--base <revision>] [--head <revision>] [--only <path>]... [--read [<revision>:]<path>]... [-- <command>...]
+ 
+-  --base   offer every file that differs between this revision and the head
++  --base   offer every file that the head has changed since it left this revision
+   --head   the revision that is offered (default: HEAD)
+   --only   offer only what lies at or under this path
+   --read   name a file that was read and is not offered (default revision: the head)
+-  --       run this command on the head and record how it ended`;
+-const site = process.env.PACKING_LIST_SITE ?? 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS';
++  --       run this command on the head and record how it ended
++
++Paths start at the root of the repository, wherever you stand. The command runs where you stand.`;
++const site = 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS';
+ const kinds = { A: 'new', M: 'changed', D: 'removed', T: 'changed kind' };
+ 
+-function git(args, options = {}) {
++function git(args) {
+   try {
+-    return execFileSync('git', args, { maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, ...options });
++    return execFileSync('git', args, { maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+   } catch (error) {
+-    throw new Error(`git ${args[0]}: ${String(error.stderr ?? error.message).trim()}`);
++    throw new Error(`git ${args.find(arg => !arg.startsWith('--'))}: ${String(error.stderr ?? error.message).trim()}`);
+   }
+ }
+ 
+ const commitOf = revision => git(['rev-parse', '--verify', '--end-of-options', `${revision}^{commit}`]).toString().trim();
++/** Text as a Markdown code span that keeps every backtick and space. Line breaks and other control characters are written out. */
+ const code = text => {
+-  const fence = '`'.repeat(1 + Math.max(0, ...(text.match(/`+/g) ?? []).map(run => run.length)));
+-  const pad = text.startsWith('`') || text.endsWith('`') ? ' ' : '';
+-  return `${fence}${pad}${text}${pad}${fence}`;
++  const shown = /\p{Cc}/u.test(text) ? JSON.stringify(text).replace(/\p{Cc}/gu, sign => `\\u${sign.codePointAt(0).toString(16).padStart(4, '0')}`) : text;
++  const fence = '`'.repeat(1 + Math.max(0, ...(shown.match(/`+/g) ?? []).map(run => run.length)));
++  const pad = /^`|`$|^ .* $/.test(shown) ? ' ' : '';
++  return `${fence}${pad}${shown}${pad}${fence}`;
+ };
+-const address = (commit, path) => `${site}/blob/${commit}/${path.split('/').map(encodeURIComponent).join('/')}`;
++// A bracket left as it is would end the Markdown link.
++const encoded = part => encodeURIComponent(part).replace(/[!'()*]/g, sign => `%${sign.charCodeAt(0).toString(16).toUpperCase()}`);
++const address = (commit, path) => `${site}/blob/${commit}/${path.split('/').map(encoded).join('/')}`;
+ 
+ function entry(commit, path) {
+-  const tree = git(['--literal-pathspecs', 'ls-tree', '-z', commit, '--', path]).toString();
++  if (!path) throw new Error('--read needs a path');
++  const tree = git(['--literal-pathspecs', 'ls-tree', '--full-tree', '-z', commit, '--', path]).toString();
+   const match = /^(\d+) (\w+) ([0-9a-f]+)\t([^\0]+)\0$/s.exec(tree);
+   if (!match || match[4] !== path) throw new Error(`${path} is not in ${commit}`);
+   const [, mode, type, object] = match;
+@@ -44,14 +51,39 @@ function entry(commit, path) {
+   return { path, commit, hash, note: mode === '120000' ? 'a link, hashed as its target path' : '' };
+ }
+ 
+-function offered(base, head, only) {
+-  const fields = git(['--literal-pathspecs', 'diff', '--no-renames', '--name-status', '-z', base, head, '--', ...only]).toString().split('\0');
+-  const files = [];
+-  for (let at = 0; at + 1 < fields.length; at += 2) {
+-    const [status, path] = [fields[at], fields[at + 1]];
+-    files.push({ ...entry(status === 'D' ? base : head, path), kind: kinds[status] ?? status });
++/** Where the head left the base. What the base has gained since then is not the head's doing, and must not look like a removal. */
++function origin(base, head) {
++  try {
++    return git(['merge-base', base, head]).toString().trim();
++  } catch {
++    throw new Error(`${base} and ${head} have no history in common`);
++  }
++}
++
++/** What differs between base and head, as pairs of status and path. */
++function changes(base, head, only = []) {
++  const paths = only.map(path => `:(top,literal)${path}`);
++  const fields = git(['diff', '--no-renames', '--no-relative', '--name-status', '-z', base, head, '--', ...paths]).toString().split('\0');
++  const pairs = [];
++  for (let at = 0; at + 1 < fields.length; at += 2) pairs.push([fields[at], fields[at + 1]]);
++  return pairs;
++}
++
++/** A file named by --read. What stands before the first colon is a revision if Git knows it as one. */
++function readFile(head, item) {
++  const at = item.indexOf(':');
++  if (at < 0) return entry(head, item);
++  let commit;
++  try {
++    commit = commitOf(item.slice(0, at));
++  } catch {
++    try {
++      return entry(head, item);
++    } catch (error) {
++      throw new Error(`${error.message}, and ${item.slice(0, at) || 'nothing'} is no revision`);
++    }
+   }
+-  return files;
++  return entry(commit, item.slice(at + 1));
+ }
+ 
+ function row({ path, commit, hash, note, kind }) {
+@@ -60,21 +92,44 @@ function row({ path, commit, hash, note, kind }) {
+   return `| ${name} | ${kind ? `${kind} | ` : ''}${value} |`;
+ }
+ 
+-/** Runs the command on the head itself, so that its answer speaks of the files on the list. */
+-function checked(head, command) {
+-  if (commitOf('HEAD') !== head) throw new Error('check out the head before a command can speak for it');
++function assertHead(head, when) {
++  if (commitOf('HEAD') !== head) throw new Error(when === 'before' ? 'check out the head before a command can speak for it' : 'the command left another commit checked out, so its answer does not stand for the head');
+   if (git(['status', '--porcelain', '--untracked-files=normal']).toString()) {
+-    throw new Error('the working copy differs from the head; commit or remove the differences before a command can speak for it');
++    throw new Error(when === 'before'
++      ? 'the working copy differs from the head; commit or remove the differences before a command can speak for it'
++      : 'the command changed the working copy, so its answer does not stand for the head; see git status');
+   }
++}
++
++/** The totals of every test run in the output, added up. Nothing, if there is none or if one of them is incomplete. */
++export function totals(output) {
++  const names = ['tests', 'pass', 'fail', 'skipped'];
++  const runs = [];
++  for (const [, name, number] of stripVTControlCharacters(output).matchAll(/^(?:#|ℹ) (tests|pass|fail|skipped) (\d+)\r?$/gm)) {
++    if (name === 'tests') runs.push({});
++    if (!runs.length) return '';
++    runs.at(-1)[name] = Number(number);
++  }
++  if (!runs.length || runs.some(run => names.some(name => !(name in run)))) return '';
++  const [tests, pass, fail, skipped] = names.map(name => runs.reduce((sum, run) => sum + run[name], 0));
++  return ` It counted ${tests} tests${runs.length > 1 ? ` in ${runs.length} runs` : ''}: ${pass} passed, ${fail} failed, ${skipped} skipped.`;
++}
++
++/** Why a command could not start. Windows starts npm and its like only through its own shell. */
++export function startProblem(program, error, platform = process.platform) {
++  const hint = platform === 'win32' && ['ENOENT', 'EINVAL'].includes(error.code) ? `. If it is a script such as npm, write: -- cmd /c ${program} ...` : '';
++  return `cannot run ${program}: ${error.message}${hint}`;
++}
++
++/** Runs the command on the head itself, so that its answer speaks of the files on the list. */
++function checked(head, command) {
++  assertHead(head, 'before');
+   const run = spawnSync(command[0], command.slice(1), { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, windowsHide: true });
+-  if (run.error) throw new Error(`cannot run ${command[0]}: ${run.error.message}`);
++  if (run.error) throw new Error(startProblem(command[0], run.error));
+   process.stderr.write(run.stdout + run.stderr);
+-  const counts = {};
+-  for (const [, name, number] of stripVTControlCharacters(run.stdout).matchAll(/^(?:#|ℹ) (tests|pass|fail|skipped) (\d+)\r?$/gm)) counts[name] = number;
+-  const totals = ['tests', 'pass', 'fail', 'skipped'].every(name => name in counts)
+-    ? ` It counted ${counts.tests} tests: ${counts.pass} passed, ${counts.fail} failed, ${counts.skipped} skipped.` : '';
++  assertHead(head, 'after');
+   const ending = run.status === null ? `was stopped by ${run.signal}` : `ended with exit code ${run.status}`;
+-  return { failed: run.status !== 0, text: `${code(command.join(' '))} ${ending} on this commit, with Node ${process.version}.${totals}` };
++  return { failed: run.status !== 0, text: `${code(command.join(' '))} ${ending} on this commit, with Node ${process.version}.${totals(run.stdout)}` };
+ }
+ 
+ export function main(argv) {
+@@ -84,28 +139,33 @@ export function main(argv) {
+   } });
+   const split = argv.indexOf('--');
+   const command = split < 0 ? [] : argv.slice(split + 1);
+-  if (positionals.length !== command.length) throw new Error(usage);
++  if (positionals.length !== command.length || (split >= 0 && !command.length)) throw new Error(usage);
+   if (!values.base && !values.read.length) throw new Error(usage);
+   if (values.only.length && !values.base) throw new Error('--only needs --base');
+ 
+   const head = commitOf(values.head);
+   const parts = [`**Commit** ${code(head)}`];
++  const named = new Set([head]);
++  let files = [];
+   if (values.base) {
+-    const base = commitOf(values.base);
+-    const files = offered(base, head, values.only);
++    const asked = commitOf(values.base);
++    const base = origin(asked, head);
++    named.add(asked).add(base);
++    files = changes(base, head, values.only).map(([status, path]) => ({ ...entry(status === 'D' ? base : head, path), kind: kinds[status] ?? status }));
+     if (!files.length) throw new Error(`nothing differs between ${base} and ${head}${values.only.length ? ' at these paths' : ''}`);
+-    parts[0] += `, compared with ${code(base)}`;
+-    const total = values.only.length ? offered(base, head, []).length - files.length : 0;
++    parts[0] += `, compared with ${code(base)}${asked === base ? '' : `, where it left the history of ${code(asked)}`}`;
++    const total = values.only.length ? changes(base, head).length - files.length : 0;
+     parts.push(`**Offered** (${files.length}${total ? `; ${total} more changed outside ${values.only.map(code).join(', ')}` : ''})\n\n`
+       + `| File | | SHA-256 |\n|---|---|---|\n${files.map(row).join('\n')}`);
+   }
+   if (values.read.length) {
+-    const files = values.read.map(item => {
+-      const at = item.indexOf(':');
+-      return at < 0 ? entry(head, item) : entry(commitOf(item.slice(0, at)), item.slice(at + 1));
+-    });
+-    parts.push(`**Read, not offered** (${files.length})\n\n| File | SHA-256 | Commit |\n|---|---|---|\n`
+-      + files.map(file => `${row(file)} ${code(file.commit)} |`).join('\n'));
++    const identity = file => [file.path, file.hash ?? file.note].join('\0');
++    const read = values.read.map(item => readFile(head, item));
++    const both = read.find(file => files.some(other => identity(other) === identity(file)));
++    if (both) throw new Error(`${both.path} is offered, so it cannot stand under "Read, not offered"`);
++    for (const file of read) named.add(file.commit);
++    parts.push(`**Read, not offered** (${read.length})\n\n| File | SHA-256 | Commit |\n|---|---|---|\n`
++      + read.map(file => `${row(file)} ${code(file.commit)} |`).join('\n'));
+   }
+   let failed = false;
+   if (command.length) {
+@@ -113,14 +173,16 @@ export function main(argv) {
+     failed = result.failed;
+     parts.push(`**Checked:** ${result.text}`);
+   }
+-  if (!git(['branch', '--remotes', '--contains', head]).toString().trim()) {
+-    process.stderr.write('packing-list: no remote branch known here holds this commit. Push it, or the links will not open.\n');
++  for (const commit of named) {
++    if (git(['branch', '--remotes', '--contains', commit]).toString().trim()) continue;
++    process.stderr.write(`packing-list: no remote branch known here holds ${commit}. Push it, or its links will not open.\n`);
+   }
+   process.stdout.write(`<details><summary>Packing list</summary>\n\n${parts.join('\n\n')}\n\n</details>\n`);
+   return failed ? 1 : 0;
+ }
+ 
+-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
++// The native real paths agree on the case of a Windows drive letter, however the caller wrote it.
++if (process.argv[1] && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
+   try {
+     process.exitCode = main(process.argv.slice(2));
+   } catch (error) {
+diff --git a/delivery/packing-list.test.mjs b/delivery/packing-list.test.mjs
+index e1749067..b89e4446 100644
+--- a/delivery/packing-list.test.mjs
++++ b/delivery/packing-list.test.mjs
+@@ -1,11 +1,12 @@
+ import assert from 'node:assert/strict';
+ import { execFileSync, spawnSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
++import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { dirname, join } from 'node:path';
+ import test from 'node:test';
+ import { fileURLToPath } from 'node:url';
++import { startProblem, totals } from './packing-list.mjs';
+ 
+ const script = fileURLToPath(new URL('./packing-list.mjs', import.meta.url));
+ const sha256 = text => createHash('sha256').update(text).digest('hex');
+@@ -13,7 +14,7 @@ const sha256 = text => createHash('sha256').update(text).digest('hex');
+ function fixture(t) {
+   const cwd = mkdtempSync(join(tmpdir(), 'packing-list-'));
+   t.after(() => rmSync(cwd, { force: true, recursive: true }));
+-  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(?:GIT_|NODE_TEST_CONTEXT$|PACKING_LIST_)/.test(name)));
++  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(?:GIT_|NODE_TEST_CONTEXT$)/.test(name)));
+   Object.assign(env, { GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(cwd, 'no-config') });
+   const git = (...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+   const commit = files => {
+@@ -28,11 +29,11 @@ function fixture(t) {
+   };
+   git('init', '-q');
+   for (const [key, value] of [['user.name', 'Fixture'], ['user.email', 'fixture@example.invalid'], ['commit.gpgsign', 'false'], ['core.autocrlf', 'false']]) git('config', key, value);
+-  const run = (...args) => {
+-    const { status, stdout, stderr } = spawnSync(process.execPath, [script, ...args], { cwd, env, encoding: 'utf8' });
++  const runIn = (folder, ...args) => {
++    const { status, stdout, stderr } = spawnSync(process.execPath, [script, ...args], { cwd: join(cwd, folder), env, encoding: 'utf8' });
+     return { status, stdout, stderr };
+   };
+-  return { cwd, git, commit, run };
++  return { cwd, git, commit, run: (...args) => runIn('.', ...args), runIn };
+ }
+ 
+ test('names every file that was offered, with the hash of its content', t => {
+@@ -100,6 +101,11 @@ test('refuses what it cannot vouch for', t => {
+     [['--read', 'folder'], /is a folder/],
+     [['--read', 'missing.md'], /missing\.md is not in/],
+     [['--base', base, 'stray'], /^usage:/],
++    [['--base', base, '--'], /^usage:/],
++    [['--read', 'typo:folder/a.md'], /typo:folder\/a\.md is not in .*, and typo is no revision/],
++    [['--read', 'HEAD:'], /--read needs a path/],
++    [['--base', base, '--read', 'folder/a.md'], /folder\/a\.md is offered/],
++    [['--base', base, '--read', 'HEAD:folder/a.md'], /folder\/a\.md is offered/],
+     [['--base', base, '--', 'no-such-program'], /cannot run no-such-program/],
+   ]) {
+     const { status, stdout, stderr } = f.run(...args);
+@@ -113,7 +119,138 @@ test('warns while the commit is not on a remote branch known here', t => {
+   const f = fixture(t);
+   const base = f.commit({ 'a.md': '1' });
+   const head = f.commit({ 'a.md': '2' });
+-  assert.match(f.run('--base', base).stderr, /Push it, or the links will not open/);
++  assert.equal(f.run('--base', base).stderr.match(/Push it, or its links will not open/g).length, 2);
++  f.git('update-ref', 'refs/remotes/origin/workshop/x', base);
++  assert.match(f.run('--base', base).stderr, new RegExp(`^packing-list: no remote branch known here holds ${head}[^\\n]*\\n$`));
+   f.git('update-ref', 'refs/remotes/origin/workshop/x', head);
+   assert.equal(f.run('--base', base).stderr, '');
++  // A base or a source beside the pushed line has links of its own.
++  f.git('checkout', '-q', '--detach', base);
++  const aside = f.commit({ 'b.md': '3' });
++  for (const args of [['--base', aside, '--head', head], ['--read', `${aside}:b.md`, '--head', head]]) {
++    assert.match(f.run(...args).stderr, new RegExp(`holds ${aside}`));
++  }
++});
++
++test('offers only what the head itself changed, also when the base has moved on', t => {
++  const f = fixture(t);
++  const start = f.commit({ 'a.md': 'old\n', 'b.md': 'old\n' });
++  const base = f.commit({ 'letter.md': 'landed later\n', 'b.md': 'newer\n' });
++  f.git('checkout', '-q', start);
++  const head = f.commit({ 'a.md': 'new\n' });
++  const { status, stdout } = f.run('--base', base);
++  assert.equal(status, 0);
++  assert.ok(stdout.includes(`**Commit** \`${head}\`, compared with \`${start}\`, where it left the history of \`${base}\``));
++  assert.match(stdout, /\*\*Offered\*\* \(1\)/);
++  assert.ok(!stdout.includes('letter.md') && !stdout.includes('b.md'));
++
++  f.git('merge', '-q', '--no-edit', base);
++  const synced = f.run('--base', base).stdout;
++  assert.ok(synced.includes(`compared with \`${base}\`\n`));
++  assert.match(synced, /\*\*Offered\*\* \(1\)/);
++
++  f.git('checkout', '-q', '--orphan', 'alone');
++  f.commit({ 'c.md': 'alone\n' });
++  const alone = f.run('--base', base);
++  assert.equal(alone.status, 2);
++  assert.match(alone.stderr, /no history in common/);
++});
++
++test('answers when its own path is spelled in another way', t => {
++  const f = fixture(t);
++  const other = process.platform === 'win32'
++    ? script.replace(/^[a-z]/i, drive => (drive === drive.toLowerCase() ? drive.toUpperCase() : drive.toLowerCase()))
++    : join(f.cwd, 'linked.mjs');
++  if (process.platform !== 'win32') symlinkSync(script, other);
++  assert.match(spawnSync(process.execPath, [other], { encoding: 'utf8' }).stderr, /^usage: /);
++});
++
++test('takes paths from the root, wherever it is called', t => {
++  const f = fixture(t);
++  const base = f.commit({ 'a.md': '1', 'folder/b.md': '1', 'read.md': '1' });
++  f.commit({ 'a.md': '2', 'folder/b.md': '2' });
++  for (const args of [['--base', base], ['--base', base, '--only', 'folder/b.md', '--read', 'read.md'], ['--base', base, '--read', `${base}:a.md`]]) {
++    const there = f.runIn('folder', ...args);
++    assert.equal(there.status, 0, there.stderr);
++    assert.equal(there.stdout, f.run(...args).stdout);
++  }
++  const relative = f.runIn('folder', '--base', base, '--only', 'b.md');
++  assert.match(relative.stderr, /nothing differs/);
++});
++
++test('keeps odd file names whole', t => {
++  const f = fixture(t);
++  const base = f.commit({ 'a.md': '1' });
++  const names = { 'notes (1).md': ['`notes (1).md`', 'notes%20%281%29.md'], "it's!.md": ["`it's!.md`", 'it%27s%21.md'], '`tick.md': ['`` `tick.md ``', '%60tick.md'] };
++  // Windows has no such names.
++  if (process.platform !== 'win32') Object.assign(names, {
++    'line\nbreak.md': ['`"line\\nbreak.md"`', 'line%0Abreak.md'],
++    ' both ': ['`  both  `', '%20both%20'],
++    'two:parts.md': ['`two:parts.md`', 'two%3Aparts.md'],
++    'star*.md': ['`star*.md`', 'star%2A.md'],
++  });
++  const head = f.commit(Object.fromEntries(Object.keys(names).map(name => [name, name])));
++  const { stdout } = f.run('--base', base);
++  for (const [name, [shown, linked]] of Object.entries(names)) {
++    assert.ok(stdout.includes(`\n| [${shown}](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/${head}/${linked}) | new | \`${sha256(name)}\` |`), `${name}\n${stdout}`);
++  }
++  if (process.platform !== 'win32') {
++    for (const item of ['two:parts.md', 'HEAD:two:parts.md']) assert.equal(f.run('--read', item).status, 0, item);
++  }
++});
++
++test('hashes the bytes Git keeps, also of links and of a file with Windows line ends', t => {
++  const f = fixture(t);
++  const base = f.commit({ 'a.md': '1' });
++  const bytes = Buffer.from([0, 255, 13, 10, 128]);
++  const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: f.cwd, input: 'a.md', encoding: 'utf8' }).trim();
++  writeFileSync(join(f.cwd, 'bin.dat'), bytes);
++  f.git('add', '-A');
++  // Written straight into the index, because not every Windows account may make a link.
++  f.git('update-index', '--add', '--cacheinfo', `120000,${blob},link.md`);
++  f.git('update-index', '--add', '--cacheinfo', `160000,${base},other`);
++  f.git('commit', '-qm', 'fixture');
++  const { stdout } = f.run('--base', base);
++  assert.ok(stdout.includes(`| new | \`${sha256(bytes)}\` |`));
++  assert.ok(stdout.includes(`| new | \`${sha256('a.md')}\`, a link, hashed as its target path |`));
++  assert.ok(stdout.includes(`| new | another repository at \`${base}\` |`));
++});
++
++test('refuses an answer from a command that changed what it checked', t => {
++  const f = fixture(t);
++  const base = f.commit({ 'a.md': '1', '.gitignore': 'log\n' });
++  f.commit({ 'a.md': '2' });
++  const node = text => f.run('--base', base, '--', process.execPath, '-e', text);
++  assert.equal(node("require('fs').writeFileSync('log', 'ignored files may come and go')").status, 0);
++  for (const [text, expected] of [
++    ["require('fs').writeFileSync('a.md', 'changed')", /changed the working copy/],
++    ["const git = (...args) => require('child_process').execFileSync('git', args); git('checkout', '-q', '--detach', 'HEAD~1')", /another commit checked out/],
++  ]) {
++    const { status, stdout, stderr } = node(text);
++    f.git('checkout', '-q', '--', 'a.md');
++    assert.deepEqual([status, stdout], [2, ''], stderr);
++    assert.match(stderr, expected);
++  }
++});
++
++test('adds up the totals of several test runs, and gives none that is incomplete', () => {
++  const block = (...numbers) => ['tests', 'pass', 'fail', 'skipped'].map((name, at) => `# ${name} ${numbers[at]}`).join('\n');
++  assert.equal(totals(`${block(5, 0, 5, 0)}\n${block(1, 1, 0, 0)}\n`), ' It counted 6 tests in 2 runs: 1 passed, 5 failed, 0 skipped.');
++  assert.equal(totals(`\u001b[34mℹ tests 2\u001b[39m\r\nℹ pass 1\r\nℹ fail 0\r\nℹ skipped 1\r\n`), ' It counted 2 tests: 1 passed, 0 failed, 1 skipped.');
++  assert.equal(totals(`${block(5, 0, 5, 0)}\n# tests 1\n# pass 1\n`), '');
++  assert.equal(totals('# pass 1\nall good\n'), '');
++});
++
++test('says how Windows starts a script such as npm', () => {
++  const missing = Object.assign(new Error('spawnSync npm ENOENT'), { code: 'ENOENT' });
++  assert.match(startProblem('npm', missing, 'win32'), /write: -- cmd \/c npm \.\.\.$/);
++  assert.equal(startProblem('npm', missing, 'linux'), 'cannot run npm: spawnSync npm ENOENT');
++});
++
++test('runs npm through the shell of Windows', { skip: process.platform !== 'win32' && 'Windows only' }, t => {
++  const f = fixture(t);
++  const base = f.commit({ 'a.md': '1' });
++  f.commit({ 'a.md': '2' });
++  assert.match(f.run('--base', base, '--', 'npm', '--version').stderr, /cmd \/c npm/);
++  assert.equal(f.run('--base', base, '--', 'cmd', '/c', 'npm', '--version').status, 0);
+ });
+-- 
+2.43.0
+
