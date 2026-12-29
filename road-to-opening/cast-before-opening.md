@@ -1,6 +1,6 @@
 # How a house's Company is cast before its Opening
 
-*company/100, for the Impresario. State of 30 December 2026, 00:20 Copenhagen. Nothing here is raised or started. Don't show this page to an author, a reader or the Critic.*
+*company/100, for the Impresario. State of 29 December 2026, 23:00 Copenhagen. Nothing here is raised or started. Don't show this page to an author, a reader or the Critic.*
 
 **An accepted Persona goes into the Rehearsal of her house, as one file and unchanged. No rule and no check has to change for that.** The Place lies there, so the index finds her owner. The Owner's casting is then one line in the overview.
 

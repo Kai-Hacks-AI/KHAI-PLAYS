@@ -1,6 +1,6 @@
 # The Closing, the Sync and the Opening of Andersens Teater
 
-*company/97, for the Impresario. State of 30 December 2026, 00:20 Copenhagen. Nothing here is raised or started. Don't show this page to an author, a reader or the Critic.*
+*company/97, for the Impresario. State of 29 December 2026, 23:00 Copenhagen. Nothing here is raised or started. Don't show this page to an author, a reader or the Critic.*
 
 **Three pull requests, in this order, and each needs the Owner's approval.** They come after the casting and after the Critic's letter, as [the Owner decided](cast-before-opening.md). The new order changes when they come and how many files the Opening brings. It changes nothing in how they are done.
 
