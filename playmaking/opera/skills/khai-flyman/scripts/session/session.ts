@@ -28,12 +28,12 @@ export type Stage = {
   minute?: number;
 };
 
-const command = (unit: string, id: string, step: string) => `khai-plays session ${unit} ${id} ${step}`;
+export const command = (unit: string, id: string, step: string) => `khai-plays session ${unit} ${id} ${step}`;
 
-function roomFor({ machine }: Stage, unit: string, id: string): Room {
+export function roomFor({ machine }: Stage, unit: string, id: string, more = ''): Room {
   if (!isUnit(unit)) throw new Stop('the unit is no plain path');
   if (!AUTHORIZATION_ID.test(id)) throw new Stop('the number of an authorization is auth- and three digits');
-  return roomOf(machine.rooms, `${unit.replaceAll('/', '-')}-${id}`);
+  return roomOf(machine.rooms, `${unit.replaceAll('/', '-')}-${id}${more}`);
 }
 
 /** Everything that has to be clear before a room is made, and again before the program starts. */
@@ -88,7 +88,7 @@ export async function read(stage: Stage, adapter: Adapter, program: Parameters<t
   const said = began ? readFileSync(room.said) : null;
   const { answer, ran, end: told, remarks, sent = null } = said ? adapter.read(said.toString('utf8'), room, message.text, message.opening) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
   const end = ((): End => {
-    if (ended !== 'ended') return ended;
+    if (ended !== 'ended') return ended === 'interrupted' ? 'stopped' : ended;
     if (told === 'tool used') return told;
     if (exitCode !== 0) return 'error';
     if (ran?.otherSkills.length) return 'another Skill';
@@ -126,25 +126,32 @@ export async function start(stage: Stage, unit: string, id: string): Promise<voi
   stage.say(`Its public page, without a word of the answer: ${command(unit, id, 'record')} <worktree>`);
 }
 
-function refuseLogin(room: Room, secrets: string[]): void {
+export function refuseLogin(room: Room, secrets: string[]): void {
   const found = filesWith(secrets, room.folder);
   if (found.length) throw new Stop(`the login stands in ${found.join(', ')}. Revoke it in the browser, log in again with khai-plays login, and publish nothing from ${room.folder} before that`);
 }
 
-/** Puts the public page into a worktree. Nothing is committed. */
+/** The room of a session that failed for a technical reason, once its reserve has begun. */
+export const FAILED = '-failed';
+
+/** Puts the public page into a worktree, and before it the one of the session that its reserve replaced. Nothing is committed. */
 export function publish(stage: Stage, unit: string, id: string, worktree: string): void {
-  const room = roomFor(stage, unit, id);
-  if (!existsSync(room.record)) throw new Stop('there is no record. A reading that never began has none');
-  const adapters = Object.values(stage.adapters);
-  for (const { login, name } of adapters) {
+  const rooms = [roomFor(stage, unit, id, FAILED), roomFor(stage, unit, id)].filter(({ record }) => existsSync(record));
+  if (!rooms.length) throw new Stop('there is no record. A session that never began has none');
+  for (const room of rooms) for (const { login, name } of Object.values(stage.adapters)) {
     const kept = join(storeOf(stage.home, name), login.file);
     if (existsSync(kept)) refuseLogin(room, login.secrets(readFileSync(kept, 'utf8')));
   }
-  const [{ path: from }] = everything(room.record).filter(({ kind }) => kind === 'file');
-  const to = join(worktree, from.slice(room.record.length + 1));
-  if (!existsSync(dirname(to))) throw new Stop(`${worktree} is no worktree of this commission: there is no folder ${dirname(to)}. The one called authorizations has to be there`);
-  if (existsSync(to)) throw new Stop(`${to} exists already`);
-  writeFileSync(to, readFileSync(from));
-  stage.say(`Written: ${to}`);
+  const pages = rooms.flatMap(({ record }) => everything(record).filter(({ kind }) => kind === 'file').map(({ path: from }) => ({ from, to: join(worktree, from.slice(record.length + 1)) })));
+  // The failed one may have been published before its reserve began.
+  const left = pages.filter(({ from, to }, at) => at === pages.length - 1 || !existsSync(to) || !readFileSync(to).equals(readFileSync(from)));
+  for (const { to } of left) {
+    if (!existsSync(dirname(to))) throw new Stop(`${worktree} is no worktree of this commission: there is no folder ${dirname(to)}. The one called authorizations has to be there`);
+    if (existsSync(to)) throw new Stop(`${to} exists already`);
+  }
+  for (const { from, to } of left) {
+    writeFileSync(to, readFileSync(from));
+    stage.say(`Written: ${to}`);
+  }
   stage.say('Look at it, and it can go into its pull request.');
 }

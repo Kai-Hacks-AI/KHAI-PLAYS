@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { findAccepted, findWriting, roleOf } from './accepted.ts';
+import { readAuthorization, readWriting, Stop } from './authorization.ts';
+import { authorization, folder, sha256, unit } from './fixture.ts';
+import { brief, first, inputs, SKILL_FOLDER, writingAuthorization, writingStage } from './writing-fixture.ts';
+
+const pin = 'a'.repeat(40);
+const harness = 'b'.repeat(40);
+const good = writingAuthorization({ pin, harness });
+const stops = (words: RegExp) => (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error));
+const refused = (text: string, words: RegExp) => assert.throws(() => readWriting(text), stops(words));
+const swap = (from: string | RegExp, to: string) => { const text = good.replace(from, to); assert.notEqual(text, good, `nothing to change: ${from}`); return text; };
+const all = Object.entries(inputs).map(([path, text]) => [path, sha256(text)] as [string, string]);
+const sha = 'c'.repeat(64);
+
+test('a complete authorization that writes is read as it stands', () => {
+  const { session, harness: runner } = readWriting(good);
+  assert.equal(runner, harness);
+  assert.deepEqual([session.model, session.effort, session.program, session.version, session.minutes, session.reserve, session.brief], ['claude-opus-5-6', 'medium', 'Claude Code', '2.1.358', 60, 1, brief]);
+  assert.deepEqual(session.message, { path: first[0], sha256: sha256(first[1]) });
+  assert.deepEqual(session.inputs.map(({ path }) => path), Object.keys(inputs));
+});
+
+test('a reading is no writing, and a writing is no reading', () => {
+  refused(authorization({ pin, harness }), /is no writing/);
+  assert.throws(() => readAuthorization(good), stops(/only.*reading/));
+});
+
+test('every field that is missing or unknown stops it, and the runner has a commit', () => {
+  for (const field of ['model', 'effort', 'program', 'tools', 'minutes']) refused(swap(new RegExp(`^    ${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
+  refused(swap(/    message:\n.*\n.*\n/, ''), /message is missing/);
+  refused(swap('    minutes: 60\n', '    minutes: 60\n    network: true\n'), /network is unknown/);
+  refused(swap(`harness_commit: "${harness}"`, 'harness_commit: null'), /harness_commit/);
+});
+
+test('an author has these four tools and no other', () => {
+  for (const tools of ['[]', '[Read, Write, Edit]', '[Read, Write, Edit, Skill, Bash]', '[Read, Write, Edit, WebFetch]']) refused(swap('[Read, Write, Edit, Skill]', tools), /tools are not Read, Write, Edit, Skill/);
+});
+
+test('one session with at most one in reserve, and no more than three hours', () => {
+  refused(swap('ceiling: 2', 'ceiling: 3'), /ceiling/);
+  refused(swap('  writing: 1', '  writing: 2').replace('ceiling: 2', 'ceiling: 3'), /reserve/);
+  refused(swap('minutes: 60', 'minutes: 181'), /minutes/);
+  assert.equal(readWriting(swap('  writing: 1', '  writing: 0').replace('ceiling: 2', 'ceiling: 1')).session.reserve, 0);
+});
+
+test('an author gets one brief, the Skill and opened Patterns, and nothing from behind the stage', () => {
+  for (const path of [
+    `${folder}/operator-brief.md`, `${folder}/acceptance.md`, `${folder}/reading-danish.md`, `${folder}/authorizations/auth-002.md`, `${folder}/writing-narrator.md`, `${folder}/authorizations/author-brief.md`,
+    `${unit}/playhouse.md`, `${unit}/sourcebook.md`, `${unit}/company/narrator.md`, 'playhouses/grimm/company/narrator.md', 'playhouses/grimm/commissions/playhouses-grimm/author-brief-x.md',
+    'patterns/language/sourcebook.md', 'patterns/andersen/lens.md', 'patterns/grimm/lens.md', 'patterns/language/commissions/x/brief.md', 'patterns/language/rehearsals/x/y.md', 'patterns/README.md',
+    'playmaking/opera/skills/khai-playwright-two/SKILL.md', 'playmaking/opera/skills/khai-flyman/SKILL.md', 'company/critic.md', 'tale/more/page-1.jpg', 'tale/page.exe', '.claude/settings.json',
+  ]) refused(writingAuthorization({ pin, harness, inputs: [...all, [path, sha]] }), /must not reach this author|plain path/);
+  refused(writingAuthorization({ pin, harness, inputs: all.slice(1) }), /exactly one brief/);
+  refused(writingAuthorization({ pin, harness, inputs: [...all, [`${folder}/author-brief.md`, sha]] }), /exactly one brief/);
+  refused(writingAuthorization({ pin, harness, inputs: [...all, all[1]] }), /twice/);
+  refused(writingAuthorization({ pin, harness, inputs: [[brief, 'abc'], ...all.slice(1)] }), /hash/);
+  for (const path of [brief, `${folder}/reading-danish.md`, 'writing-narrator.md', `${unit}/writing-narrator.md`]) refused(writingAuthorization({ pin, harness, first: [path, sha] }), /no first message/);
+});
+
+test('a Play may borrow from one house, without the overview of its Company, and may bring its tale', () => {
+  const play = (paths: string[]) => writingAuthorization({ pin, harness, inputs: [...all, ...paths.map(path => [path, sha] as [string, string])], change: text => text.replaceAll(folder, 'plays/andersen-play/commissions/plays-andersen-play').replace(`unit: ${unit}`, 'unit: plays/andersen-play').replace('commission: playhouses-andersen', 'commission: plays-andersen-play') });
+  const { session } = readWriting(play(['playhouses/andersen/company/narrator.md', 'tale/page-1.jpg']));
+  assert.deepEqual([session.house, session.inputs.at(-1)!.path], ['playhouses/andersen', 'tale/page-1.jpg']);
+  refused(play(['playhouses/andersen/company/README.md']), /must not reach/);
+  refused(play(['playhouses/andersen/playhouse.md']), /must not reach/);
+  refused(play(['playhouses/andersen/company/narrator.md', 'playhouses/grimm/company/narrator.md']), /more than one Playhouse/);
+});
+
+test('the accepted authorization is found with its files, and its role is told', t => {
+  const one = writingStage(t);
+  const commit = one.authorizeWriting();
+  const ask = { clone: one.clone, unit, id: 'auth-006', runner: one.runner };
+  assert.equal(roleOf(ask), 'writing');
+  const found = findWriting(ask);
+  assert.equal(found.acceptedIn, commit);
+  assert.deepEqual(found.files.map(({ path, bytes }) => [path, bytes.toString('utf8')]), Object.entries(inputs));
+  assert.equal(found.message.bytes.toString('utf8'), first[1]);
+  assert.throws(() => findAccepted(ask), stops(/only.*reading/));
+  one.authorize({ id: 'auth-007' });
+  assert.equal(roleOf({ ...ask, id: 'auth-007' }), 'reading');
+  assert.throws(() => findWriting({ ...ask, id: 'auth-007' }), stops(/is no writing/));
+});
+
+test('the Skill is offered whole, as the commit has it', t => {
+  const one = writingStage(t);
+  one.authorizeWriting({ inputs: all.filter(([path]) => !path.endsWith('place.md')) });
+  assert.throws(() => findWriting({ clone: one.clone, unit, id: 'auth-006', runner: one.runner }), stops(/references\/place\.md/));
+});
+
+test('a brief that has changed since the yes, and a first message of another brief, stop it', t => {
+  const one = writingStage(t);
+  const ask = { clone: one.clone, unit, id: 'auth-006', runner: one.runner };
+  one.authorizeWriting();
+  one.put({ [brief]: 'other' });
+  assert.throws(() => findWriting(ask), stops(/author-brief-narrator\.md has changed/));
+  const two = writingStage(t);
+  const words = first[1].replace(brief, `${folder}/author-brief-other.md`);
+  const other = two.put({ [first[0]]: words });
+  two.authorizeWriting({ pin: other, first: [first[0], sha256(words)] });
+  assert.throws(() => findWriting({ ...ask, clone: two.clone, runner: two.runner }), stops(/doesn't name the brief/));
+  assert.ok(inputs[`${SKILL_FOLDER}/SKILL.md`]);
+});

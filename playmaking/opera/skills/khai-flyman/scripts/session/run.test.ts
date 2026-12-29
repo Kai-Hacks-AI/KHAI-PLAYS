@@ -87,3 +87,16 @@ test('what was said earlier is never written over', async t => {
   await assert.rejects(run({ program: { file: process.execPath, first: ['-e', ''], version: '1' }, words: [], cwd: one.folder, env: fewVariables(process.env), input: '', milliseconds: 1000, said: one.said, errors: one.errors }));
   assert.equal(readFileSync(one.said, 'utf8'), 'the only reading');
 });
+
+test('it hears each whole line as it is said, and can interrupt the program at once', async t => {
+  const heard: string[] = [];
+  const one = starts(t, 'process.stdout.write("æ one\\ntw"); setTimeout(() => process.stdout.write("o\\nthree\\n"), 200); setInterval(() => {}, 1000)', { watch: async line => { heard.push(line); return line !== 'two'; } });
+  const { end, milliseconds } = await one.done;
+  assert.equal(end, 'interrupted');
+  assert.deepEqual(heard, ['æ one', 'two']);
+  assert.ok(milliseconds < 15_000);
+  const two = starts(t, 'console.log("x"); setInterval(() => {}, 1000)', { watch: () => { throw new Error('no'); } });
+  assert.equal((await two.done).end, 'interrupted', 'who can\'t hear doesn\'t let it go on');
+  const three = starts(t, 'console.log("x")', { watch: () => true });
+  assert.equal((await three.done).end, 'ended');
+});

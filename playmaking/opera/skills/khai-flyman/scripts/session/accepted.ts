@@ -5,10 +5,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
-import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, REPOSITORY, split, Stop, type Authorization, type Listed } from './authorization.ts';
+import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, readWriting, REPOSITORY, roleIn, SKILL_FOLDER, split, Stop, type Authorization, type Listed, type WritingAuthorization } from './authorization.ts';
 
 export type AcceptedFile = Listed & { bytes: Buffer };
 export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null };
+/** `tale` lies in no repository. Whoever makes the room brings it, and only its hashes stand in the authorization. */
+export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder' | 'files'> & { authorization: WritingAuthorization; message: AcceptedFile; tale: Listed[] };
 
 const DEFAULT_BRANCH = 'repertoire';
 const FLYMAN = 'playmaking/opera/skills/khai-flyman';
@@ -97,7 +99,10 @@ function checkRunner(git: Git, harness: string, all: Registration[], folder: str
 
 const ownFolder = fileURLToPath(new URL('../..', import.meta.url));
 
-export function findAccepted({ clone, unit, id, runner = ownFolder }: { clone: string; unit: string; id: string; runner?: string }): Accepted {
+type Asked = { clone: string; unit: string; id: string; runner?: string };
+
+/** The accepted text of an authorization, and where it lies. */
+function find({ clone, unit, id }: Asked) {
   if (!isUnit(unit)) throw new Stop('the unit is no plain path');
   if (!AUTHORIZATION_ID.test(id)) throw new Stop('the number of an authorization is auth- and three digits');
   const git = open(clone);
@@ -123,7 +128,14 @@ export function findAccepted({ clone, unit, id, runner = ownFolder }: { clone: s
     if (entry.mode !== '100644') throw new Stop(`${name} is no ordinary file`);
     return entry.object;
   };
-  const authorization = readAuthorization(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(git.blob(ordinary(tip, path))));
+  const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(git.blob(ordinary(tip, path)));
+  return { git, all, commission, rehearsal, tip, folder, path, text, ordinary, acceptedIn: steps[0] };
+}
+
+export const roleOf = (asked: Asked) => roleIn(find(asked).text);
+
+/** Whether it still counts, and a way to its files. */
+function prove({ git, all, commission, rehearsal, tip, folder, path, ordinary, acceptedIn }: ReturnType<typeof find>, authorization: Authorization | WritingAuthorization, { unit, id, runner = ownFolder }: Asked) {
   if (authorization.id !== id || authorization.unit !== unit || authorization.commission !== commission) throw new Stop(`${path} is the authorization ${authorization.id} of ${authorization.unit}, ${authorization.commission}`);
   for (const other of git.entries(tip, `${folder}/authorizations/`)) {
     const name = other.path.slice(other.path.lastIndexOf('/') + 1);
@@ -132,15 +144,39 @@ export function findAccepted({ clone, unit, id, runner = ownFolder }: { clone: s
   checkRunner(git, authorization.harness, all, runner);
 
   const { pin } = authorization;
-  if (pin === steps[0] || !git.isAncestor(pin, steps[0])) throw new Stop(`definition_pin ${pin} doesn't lie before the authorization on ${rehearsal}`);
-  const readFile = ({ path: name, sha256: hash }: Listed): AcceptedFile => {
+  if (pin === acceptedIn || !git.isAncestor(pin, acceptedIn)) throw new Stop(`definition_pin ${pin} doesn't lie before the authorization on ${rehearsal}`);
+  return ({ path: name, sha256: hash }: Listed): AcceptedFile => {
     const object = ordinary(pin, name);
     const bytes = git.blob(object);
     if (sha256(bytes) !== hash) throw new Stop(`${name} has another hash than the authorization says`);
     if (git.entries(tip, name)[0]?.object !== object) throw new Stop(`${name} has changed on ${rehearsal} since the authorization, so it no longer holds`);
     return { path: name, sha256: hash, bytes };
   };
+}
+
+export function findAccepted(asked: Asked): Accepted {
+  const found = find(asked);
+  const authorization = readAuthorization(found.text);
+  const readFile = prove(found, authorization, asked);
   const { message, instructions } = authorization.session;
   const files = message.map(readFile);
-  return { authorization, opening: instructions && readFile(instructions), acceptedIn: steps[0], rehearsal, path, commissionFolder: folder, files };
+  return { authorization, opening: instructions && readFile(instructions), acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files };
+}
+
+export function findWriting(asked: Asked): AcceptedWriting {
+  const found = find(asked);
+  const authorization = readWriting(found.text);
+  const readFile = prove(found, authorization, asked);
+  const { pin, session: { message, inputs, brief, house } } = authorization;
+  const tale = inputs.filter(({ path }) => path.startsWith('tale/'));
+  const files = inputs.filter(one => !tale.includes(one)).map(readFile);
+  const first = readFile(message);
+
+  const has = files.map(({ path }) => path).filter(path => path.startsWith(`${SKILL_FOLDER}/`));
+  const whole = ['SKILL.md', 'references/'].flatMap(path => found.git.entries(pin, `${SKILL_FOLDER}/${path}`, '-r')).map(({ path }) => path);
+  const differ = [...whole.filter(path => !has.includes(path)), ...has.filter(path => !whole.includes(path))];
+  if (differ.length || !whole.length) throw new Stop(`the author gets the Skill whole, SKILL.md and its references. Listed and there aren't the same: ${differ.join(', ') || 'there is none'}`);
+  if (!first.bytes.includes(brief)) throw new Stop(`${message.path} doesn't name the brief ${brief}`);
+  if (house && !files.find(({ path }) => path === brief)!.bytes.includes(`${house}/company/`)) throw new Stop(`the brief doesn't speak of ${house}, so none of its texts may lie in this room`);
+  return { authorization, message: first, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files, tale };
 }

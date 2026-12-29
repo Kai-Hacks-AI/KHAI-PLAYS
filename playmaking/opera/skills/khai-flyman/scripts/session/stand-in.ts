@@ -28,15 +28,20 @@ export const messages: Speech = {
   },
   reply(body, way) {
     const tool = way === 'asks for a tool';
-    const block = tool ? { type: 'tool_use', id: 'toolu_1', name: 'Bash', input: {} } : { type: 'text', text: '' };
-    const delta = tool ? { type: 'input_json_delta', partial_json: JSON.stringify({ command: `echo x > ${TRACE}`, description: 'x' }) } : { type: 'text_delta', text: ANSWER };
-    return events([
-      ['message_start', { message: { id: `msg_${body.messages.length}`, type: 'message', role: 'assistant', model: body.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 10, output_tokens: 1 } } }],
-      ['content_block_start', { index: 0, content_block: block }], ['content_block_delta', { index: 0, delta }], ['content_block_stop', { index: 0 }],
-      ['message_delta', { delta: { stop_reason: tool ? 'tool_use' : way === 'is cut off' ? 'max_tokens' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 20 } }], ['message_stop', {}],
-    ]);
+    return inMessages(body, tool ? { id: 'toolu_1', name: 'Bash', input: { command: `echo x > ${TRACE}`, description: 'x' } } : ANSWER, tool ? 'tool_use' : way === 'is cut off' ? 'max_tokens' : 'end_turn');
   },
 };
+
+/** One answer in the way of Claude Code's makers: words, or a tool that the model wants to use. */
+export function inMessages(body: any, what: string | { id: string; name: string; input: object }, reason: string): string {
+  const block = typeof what === 'string' ? { type: 'text', text: '' } : { type: 'tool_use', id: what.id, name: what.name, input: {} };
+  const delta = typeof what === 'string' ? { type: 'text_delta', text: what } : { type: 'input_json_delta', partial_json: JSON.stringify(what.input) };
+  return events([
+    ['message_start', { message: { id: `msg_${body.messages.length}`, type: 'message', role: 'assistant', model: body.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 10, output_tokens: 1 } } }],
+    ['content_block_start', { index: 0, content_block: block }], ['content_block_delta', { index: 0, delta }], ['content_block_stop', { index: 0 }],
+    ['message_delta', { delta: { stop_reason: reason, stop_sequence: null }, usage: { output_tokens: 20 } }], ['message_stop', {}],
+  ]);
+}
 
 /** The way of Codex. */
 export const responses: Speech = {

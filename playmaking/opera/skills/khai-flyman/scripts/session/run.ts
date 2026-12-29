@@ -3,6 +3,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { closeSync, openSync, readFileSync, writeSync } from 'node:fs';
 import { join } from 'node:path';
+import { StringDecoder } from 'node:string_decoder';
 import { runArgv } from '@kaihacksai/kaal-hosts';
 import { Stop } from './authorization.ts';
 import type { Environment, Program } from './machine.ts';
@@ -25,14 +26,16 @@ export function alive(pid: number): boolean {
   try { return !/^\d+ \(.*\) Z/s.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return false; }
 }
 
-export type Run = { began: Date | null; milliseconds: number; exitCode: number | null; end: 'ended' | 'time limit' | 'stopped' | 'not started' };
+export type Run = { began: Date | null; milliseconds: number; exitCode: number | null; end: 'ended' | 'time limit' | 'stopped' | 'interrupted' | 'not started' };
 type Asked = {
   program: Program; words: string[]; cwd: string; env: Record<string, string>; input: string; milliseconds: number;
   /** Two new files, for what it says and what it complains about. They are never written over. */
   said: string; errors: string; stop?: AbortSignal;
+  /** Hears each whole line as it is said. False interrupts the program at once, so nobody waits an hour for something that doesn't count. */
+  watch?(line: string): boolean | Promise<boolean>;
 };
 
-export async function run({ program, words, cwd, env, input, milliseconds, said, errors, stop }: Asked): Promise<Run> {
+export async function run({ program, words, cwd, env, input, milliseconds, said, errors, stop, watch }: Asked): Promise<Run> {
   if (stop?.aborted) return { began: null, milliseconds: 0, exitCode: null, end: 'stopped' };
   const files = [openSync(said, 'wx', 0o600), openSync(errors, 'wx', 0o600)];
   const began = new Date();
@@ -44,7 +47,16 @@ export async function run({ program, words, cwd, env, input, milliseconds, said,
     if (!await new Promise<boolean>(done => { child.once('spawn', () => done(true)); child.once('error', () => done(false)); })) return { began: null, milliseconds: 0, exitCode: null, end: 'not started' };
     child.on('error', () => { /* A signal that came too late. */ });
     let open = true;
-    child.stdout.on('data', (data: Buffer) => { if (open) writeSync(files[0], data); });
+    const interrupt = new AbortController();
+    const decoder = new StringDecoder('utf8');
+    let rest = '';
+    let heard = Promise.resolve();
+    const hear = (data: Buffer) => {
+      const lines = (rest + decoder.write(data)).split('\n');
+      rest = lines.pop()!;
+      for (const line of lines) heard = heard.then(async () => { if (!interrupt.signal.aborted && !await watch!(line)) interrupt.abort(); }).catch(() => { interrupt.abort(); });
+    };
+    child.stdout.on('data', (data: Buffer) => { if (!open) return; writeSync(files[0], data); if (watch) hear(data); });
     child.stderr.on('data', (data: Buffer) => { if (open) writeSync(files[1], data); });
     const exited = new Promise<void>(done => { child.once('exit', () => done()); });
     const closed = new Promise<void>(done => { child.once('close', () => done()); });
@@ -54,6 +66,7 @@ export async function run({ program, words, cwd, env, input, milliseconds, said,
     const end = await new Promise<Run['end']>(done => {
       const limit = setTimeout(() => done('time limit'), milliseconds);
       stop?.addEventListener('abort', () => done('stopped'), { once: true });
+      interrupt.signal.addEventListener('abort', () => done('interrupted'), { once: true });
       void exited.then(() => { clearTimeout(limit); done('ended'); });
     });
     const took = since();

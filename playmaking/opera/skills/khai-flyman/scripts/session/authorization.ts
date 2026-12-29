@@ -1,4 +1,4 @@
-// Reads the authorization of one reading and says what is wrong with it. It touches nothing else.
+// Reads the authorization of one reading or of one writing session and says what is wrong with it. It touches nothing else.
 import { parse } from 'yaml';
 
 /** The session doesn't go on. The message says why, one reason in a line. */
@@ -6,7 +6,11 @@ export class Stop extends Error {}
 
 export type Listed = { path: string; sha256: string };
 export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[] };
-export type Authorization = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string; session: Session };
+/** A session in which an author writes: the brief, everything else that lies in the folder, and the first message. */
+export type Writing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { message: Listed; inputs: Listed[]; brief: string; /** The one Playhouse from which a Play may borrow. */ house: string | null; reserve: 0 | 1 };
+type Common = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string };
+export type Authorization = Common & { session: Session };
+export type WritingAuthorization = Common & { session: Writing };
 
 export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
 export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
@@ -22,6 +26,8 @@ const FIELDS = {
   evidence_pins: ['promptbook_sha256', 'scorer_sha256', 'harness_commit'],
   session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'layout', 'message'],
   reserve: ['reading'],
+  writing: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'message', 'inputs'],
+  writingReserve: ['writing'],
   file: ['path', 'sha256'],
 };
 
@@ -57,7 +63,29 @@ function kindOf(path: string, unit: string, commission: string): 'question' | 't
   return name === 'readme.md' && parts.join('/') !== 'company/README.md' ? null : 'text';
 }
 
-export function readAuthorization(text: string): Authorization {
+export const WRITING_TOOLS = ['Read', 'Write', 'Edit', 'Skill'];
+/** The one Skill that an author is offered, and where it lies in the repository. */
+export const SKILL = 'khai-playwright';
+export const SKILL_FOLDER = `playmaking/opera/skills/${SKILL}`;
+/** The two lenses are tried on readers first, so no author gets them. */
+const LENSES = ['grimm', 'andersen'];
+
+/** What an author may get. A Play may borrow single texts from the Company of a Playhouse, and the overview of that Company is a record. Everything not named here is refused. */
+function givenAs(path: string, unit: string, commission: string): 'brief' | 'tale' | 'skill' | 'house' | 'pattern' | null {
+  const folder = `${commissionFolder({ unit, commission })}/`;
+  if (path.startsWith(folder)) return /^author-brief(-[a-z0-9]+)*\.md$/.test(path.slice(folder.length)) ? 'brief' : null;
+  if (/^tale\/[a-z0-9-]+\.(jpg|png|txt)$/.test(path)) return 'tale';
+  if (path.startsWith(`${SKILL_FOLDER}/`)) return 'skill';
+  if (unit.startsWith('plays/') && /^playhouses\/[a-z0-9-]+\/company\/(?!README\.md$)([a-z0-9-]+\/)*[a-z0-9-]+\.md$/.test(path)) return 'house';
+  const pattern = /^patterns\/([a-z0-9-]+)\/(?!(.*\/)?(rehearsals|commissions)\/)([a-z0-9-]+\/)*[a-z0-9-]+\.md$/.exec(path)?.[1];
+  return pattern && !LENSES.includes(pattern) && !path.endsWith('/sourcebook.md') ? 'pattern' : null;
+}
+
+type Fields = (value: unknown, names: string[], where: string) => Record<string, unknown>;
+type Given = { one: Record<string, unknown>; unit: string; commission: string; reserve: 0 | 1; check(good: boolean, problem: string): void; fields: Fields; listed(value: unknown, where: string): Listed[] };
+
+/** Everything that both roles have in common, and then what the one role asks for. */
+function readAll<S>(text: string, role: 'reading' | 'writing', own: (given: Given) => S): Common & { session: S & Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> } {
   const problems: string[] = [];
   const check = (good: boolean, problem: string) => { if (!good) problems.push(problem); };
   const fields = (value: unknown, names: string[], where: string): Record<string, unknown> => {
@@ -65,6 +93,20 @@ export function readAuthorization(text: string): Authorization {
     for (const name of names) check(Object.hasOwn(value, name), `${where}: ${name} is missing`);
     for (const name of Object.keys(value)) check(names.includes(name), `${where}: ${name} is unknown`);
     return value as Record<string, unknown>;
+  };
+
+  /** A list of files, each with a plain path and a whole hash, and each once. */
+  const listed = (value: unknown, where: string): Listed[] => {
+    check(Array.isArray(value), `the session: ${where} is no list`);
+    const found: Listed[] = [];
+    for (const entry of Array.isArray(value) ? value : []) {
+      const { path, sha256 } = fields(entry, FIELDS.file, `a file of the ${where}`);
+      if (typeof path !== 'string' || !PLAIN_PATH.test(path)) { problems.push(`${JSON.stringify(path)} is no plain path`); continue; }
+      check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
+      check(!found.some(file => file.path.toLowerCase() === path.toLowerCase()), `${path} stands twice`);
+      found.push({ path, sha256: String(sha256) });
+    }
+    return found;
   };
 
   const all = fields(split(text, 'the authorization').front, FIELDS.authorization, 'the authorization');
@@ -80,52 +122,74 @@ export function readAuthorization(text: string): Authorization {
   check(typeof evidence.harness_commit === 'string' && COMMIT.test(evidence.harness_commit), 'evidence_pins: harness_commit is no whole commit');
 
   const sessions = Array.isArray(all.sessions) ? all.sessions : [];
-  check(sessions.length === 1, 'the authorization of a reading holds exactly one session');
-  const one = fields(sessions[0] ?? {}, FIELDS.session, 'the session');
+  check(sessions.length === 1, `the authorization of a ${role} holds exactly one session`);
+  const its = (sessions[0] as { role?: unknown } | undefined)?.role;
+  if (its !== undefined && its !== role) throw new Stop([...problems, role === 'reading' ? 'the session: only the role reading is meant here' : 'the session: this is no writing, its role is another one'].join('\n'));
+  const one = fields(sessions[0], role === 'reading' ? FIELDS.session : FIELDS.writing, 'the session');
   check(typeof one.id === 'string' && /^[A-Z]\d{1,2}$/.test(one.id), 'the session: id is no letter with a number');
-  check(one.role === 'reading', 'the session: this runner knows only one role, reading');
   check(typeof one.model === 'string' && /^(claude-[a-z]+-\d+(-\d+)*|gpt-\d+(\.\d+)*(-[a-z]+)*)$/.test(one.model) && !one.model.endsWith('-latest'), 'the session: model has no exact version');
   check(EFFORTS.includes(one.effort as string), 'the session: effort is unknown');
   const program = typeof one.program === 'string' ? /^(Claude Code|Codex) (\d+\.\d+\.\d+)$/.exec(one.program) : null;
   check(program !== null, 'the session: program is not Claude Code or Codex with an exact version');
-  check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
   check(Number.isInteger(one.minutes) && (one.minutes as number) >= 1 && (one.minutes as number) <= LONGEST, `the session: minutes is no whole number from 1 to ${LONGEST}`);
-  check(one.layout === 'texts' || one.layout === 'passages', 'the session: layout is neither texts nor passages');
-  let instructions: Listed | null = null;
-  if (one.instructions !== null) {
-    const { path, sha256 } = fields(one.instructions, FIELDS.file, 'instructions');
-    const inCommission = `${commissionFolder({ unit: String(all.unit), commission: String(all.commission) })}/`;
-    check(typeof path === 'string' && path.startsWith(inCommission) && /^[a-z0-9-]+-opening\.md$/.test(path.slice(inCommission.length)), `instructions: ${JSON.stringify(path)} is no opening text, a file <name>-opening.md of this commission`);
-    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
-    instructions = { path: String(path), sha256: String(sha256) };
-  }
-
-  const reserve = fields(all.reserve, FIELDS.reserve, 'reserve').reading;
-  check(reserve === 0 || reserve === 1, 'reserve: a reading has one in reserve or none');
-  check(all.ceiling === 1 + Number(reserve), 'ceiling is not the reading and its reserve');
-
-  const message: Listed[] = [];
-  const kinds: (string | null)[] = [];
-  check(Array.isArray(one.message), 'the session: message is no list');
-  for (const entry of Array.isArray(one.message) ? one.message : []) {
-    const { path, sha256 } = fields(entry, FIELDS.file, 'a file of the message');
-    if (typeof path !== 'string' || !PLAIN_PATH.test(path)) { problems.push(`${JSON.stringify(path)} is no plain path`); continue; }
-    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
-    check(!message.some(file => file.path.toLowerCase() === path.toLowerCase()), `${path} stands twice`);
-    const kind = kindOf(path, String(all.unit), String(all.commission));
-    check(kind !== null, `${path} must not reach this reader`);
-    message.push({ path, sha256: String(sha256) });
-    kinds.push(kind);
-  }
-  check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
-  check(kinds.includes('text'), 'the message holds no text');
-  check(one.layout !== 'passages' || kinds[0] === 'question', 'before passages the question has to stand first');
-  check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
+  const reserve = fields(all.reserve, role === 'reading' ? FIELDS.reserve : FIELDS.writingReserve, 'reserve')[role];
+  check(reserve === 0 || reserve === 1, `reserve: a ${role} has one in reserve or none`);
+  check(all.ceiling === 1 + Number(reserve), `ceiling is not the ${role} and its reserve`);
+  const session = own({ one, unit: String(all.unit), commission: String(all.commission), reserve: Number(reserve) as 0 | 1, check, fields, listed });
 
   if (problems.length) throw new Stop(problems.join('\n'));
   return {
     id: all.id as string, unit: all.unit as string, commission: all.commission as string, supersedes: all.supersedes as string | null,
     pin: pin.commit as string, harness: evidence.harness_commit as string,
-    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, instructions, layout: one.layout as Session['layout'], message },
+    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, ...session },
   };
+}
+
+export const readAuthorization = (text: string): Authorization => readAll(text, 'reading', ({ one, unit, commission, check, fields, listed }) => {
+  check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
+  check(one.layout === 'texts' || one.layout === 'passages', 'the session: layout is neither texts nor passages');
+  let instructions: Listed | null = null;
+  if (one.instructions !== null) {
+    const { path, sha256 } = fields(one.instructions, FIELDS.file, 'instructions');
+    const inCommission = `${commissionFolder({ unit, commission })}/`;
+    check(typeof path === 'string' && path.startsWith(inCommission) && /^[a-z0-9-]+-opening\.md$/.test(path.slice(inCommission.length)), `instructions: ${JSON.stringify(path)} is no opening text, a file <name>-opening.md of this commission`);
+    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
+    instructions = { path: String(path), sha256: String(sha256) };
+  }
+
+  const message = listed(one.message, 'message');
+  const kinds = message.map(({ path }) => kindOf(path, unit, commission));
+  message.forEach(({ path }, at) => { check(kinds[at] !== null, `${path} must not reach this reader`); });
+  check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
+  check(kinds.includes('text'), 'the message holds no text');
+  check(one.layout !== 'passages' || kinds[0] === 'question', 'before passages the question has to stand first');
+  check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
+  return { instructions, layout: one.layout as Session['layout'], message };
+});
+
+export const readWriting = (text: string): WritingAuthorization => readAll(text, 'writing', ({ one, unit, commission, reserve, check, fields, listed }) => {
+  check(JSON.stringify(one.tools) === JSON.stringify(WRITING_TOOLS), `the session: its tools are not ${WRITING_TOOLS.join(', ')}`);
+  const { path, sha256 } = fields(one.message, FIELDS.file, 'message');
+  const inCommission = `${commissionFolder({ unit, commission })}/`;
+  check(typeof path === 'string' && path.startsWith(inCommission) && /^writing(-[a-z0-9]+)+\.md$/.test(path.slice(inCommission.length)), `${JSON.stringify(path)} is no first message, a file writing-<name>.md of this commission`);
+  check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
+
+  const inputs = listed(one.inputs, 'inputs');
+  const briefs: string[] = [];
+  const houses = new Set<string>();
+  for (const { path } of inputs) {
+    const kind = givenAs(path, unit, commission);
+    check(kind !== null, `${path} must not reach this author`);
+    if (kind === 'brief') briefs.push(path);
+    if (kind === 'house') houses.add(path.split('/').slice(0, 2).join('/'));
+  }
+  check(briefs.length === 1, 'the author needs exactly one brief, a file author-brief-<name>.md of this commission');
+  check(houses.size <= 1, 'the author would get texts of more than one Playhouse');
+  return { message: { path: String(path), sha256: String(sha256) }, inputs, brief: briefs[0], house: [...houses][0] ?? null, reserve };
+});
+
+/** Which of the two it is. Whether it is right is asked elsewhere. */
+export function roleIn(text: string): 'reading' | 'writing' {
+  const { sessions } = split(text, 'the authorization').front;
+  return Array.isArray(sessions) && sessions[0]?.role === 'writing' ? 'writing' : 'reading';
 }

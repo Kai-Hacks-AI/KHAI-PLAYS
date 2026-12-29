@@ -33,11 +33,11 @@ const ENDS = {
 } as const;
 
 const sha256 = (data: Buffer) => createHash('sha256').update(data).digest('hex');
-const code = (value: string) => `\`${value}\``;
-const table = (heads: string[], rows: string[][]) => [heads, heads.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
+export const code = (value: string) => `\`${value}\``;
+export const table = (heads: string[], rows: string[][]) => [heads, heads.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
 /** A name or a version as programs give them. Anything longer or with other signs is no such thing. */
-const name = (value: string) => { if (!/^[A-Za-z0-9][A-Za-z0-9 ._:+()-]{0,99}$/.test(value)) throw new Stop("what the program reported can't stand in a record"); return value; };
-const names = (values: string[]) => values.map(name).join(', ') || 'none';
+export const name = (value: string) => { if (!/^[A-Za-z0-9][A-Za-z0-9 ._:+()-]{0,99}$/.test(value)) throw new Stop("what the program reported can't stand in a record"); return value; };
+export const names = (values: string[]) => values.map(name).join(', ') || 'none';
 
 /** How what ran differs from what was authorized. */
 export function differences({ authorization: { session } }: Pick<Accepted, 'authorization'>, ran: Ran): string[] {

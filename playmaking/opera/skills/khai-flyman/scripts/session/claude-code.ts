@@ -4,9 +4,10 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
 import type { Adapter } from './adapter.ts';
-import { Stop } from './authorization.ts';
+import { SKILL, Stop, WRITING_TOOLS } from './authorization.ts';
 import { installed } from './machine.ts';
-import type { End } from './record.ts';
+import type { End, Ran } from './record.ts';
+import type { Room } from './room.ts';
 import { fewVariables } from './run.ts';
 import { sentBy } from './sent.ts';
 import { messages } from './stand-in.ts';
@@ -23,6 +24,33 @@ const managedPlaces = () => process.platform === 'win32' ? ['C:\\Program Files\\
 const invented = (seed: string) => createHash('sha512').update(seed).digest('base64url');
 type Item = Record<string, any>;
 const lines = (text: string): Item[] => text.split('\n').filter(line => line.trim()).map(line => { try { return JSON.parse(line); } catch { return { type: 'no JSON' }; } });
+/** Its own records of a session. It may still be writing the last line. */
+const recordsIn = (room: Room): Item[] => {
+  const projects = join(room.config, 'projects');
+  if (!existsSync(projects)) return [];
+  return readdirSync(projects, { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.jsonl')).flatMap(name => lines(readFileSync(join(projects, name), 'utf8')));
+};
+/** Extra words cost extra money, and the subscription may allow it. */
+const remarksOn = (said: Item[]) => said.some(item => item.rate_limit_info?.isUsingOverage === true) ? ['the subscription was at its limit, and extra usage was billed'] : [];
+const isGreeting = (item: Item) => item.type === 'system' && item.subtype === 'init';
+
+function ranBy(init: Item, answers: Item[], results: Item[], requests: Item[], skills: (all: string[]) => string[]): Ran {
+  return {
+    program: 'Claude Code',
+    version: different([init.claude_code_version, ...requests.map(item => item.version)]),
+    model: different([init.model, ...answers.map(item => item.message?.model), ...requests.map(item => item.params?.model), ...results.flatMap(item => Object.keys(item.modelUsage ?? {}))]),
+    effort: different(requests.map(item => item.params?.output_config?.effort ?? 'none')),
+    tools: Array.isArray(init.tools) ? init.tools.map(String) : ['unknown'],
+    otherSkills: Array.isArray(init.skills) && init.skills.every((one: unknown) => typeof one === 'string') ? skills(init.skills) : ['unknown'],
+    connectors: Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => String(one?.name)) : ['unknown'],
+  };
+}
+/** An author is offered our one Skill and has no other. */
+const besidesOurs = (all: string[]) => all.includes(SKILL) ? all.filter(one => one !== SKILL) : [...all, `no ${SKILL}`];
+
+/** The two Skills that stay beside the others can be switched off one by one, and so can one that comes with a login. */
+const FOR_WRITING = { disableBundledSkills: true, skillOverrides: Object.fromEntries([...SKILLS_THAT_STAY, 'eval-builder'].map(name => [name, 'off'])) };
+
 const different = (values: unknown[]) => [...new Set(values.filter(value => typeof value === 'string' && value))].join(' + ') || 'unknown';
 
 export function claudeCode({ managed = managedPlaces() }: { managed?: string[] } = {}): Adapter {
@@ -86,31 +114,18 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
 
     read(output, room, message, opening) {
       const said = lines(output);
-      const init = said.find(item => item.type === 'system' && item.subtype === 'init');
+      const init = said.find(isGreeting);
       const answers = said.filter(item => item.type === 'assistant');
       const results = said.filter(item => item.type === 'result');
       const blocks = answers.flatMap(item => Array.isArray(item.message?.content) ? item.message.content as Item[] : []);
       const answer = blocks.filter(block => block.type === 'text').map(block => block.text).join('');
-      const remarks = [
-        ...(said.some(item => item.rate_limit_info?.isUsingOverage === true) ? ['the subscription was at its limit, and extra usage was billed'] : []),
-      ];
+      const remarks = remarksOn(said);
 
       // Its own record of the session tells the effort, and what it sent. The note of our message alone would stay the same if more had gone with it.
-      const projects = join(room.config, 'projects');
-      const files = existsSync(projects) ? readdirSync(projects, { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.jsonl')) : [];
-      const kept = files.flatMap(name => lines(readFileSync(join(projects, name), 'utf8')));
+      const kept = recordsIn(room);
       const requests = kept.filter(item => item.type === 'api-request');
       const sent = sentBy(kept, message, room.folder);
-
-      const ran = init ? {
-        program: 'Claude Code',
-        version: different([init.claude_code_version, ...requests.map(item => item.version)]),
-        model: different([init.model, ...answers.map(item => item.message?.model), ...requests.map(item => item.params?.model), ...results.flatMap(item => Object.keys(item.modelUsage ?? {}))]),
-        effort: different(requests.map(item => item.params?.output_config?.effort ?? 'none')),
-        tools: Array.isArray(init.tools) ? init.tools.map(String) : ['unknown'],
-        otherSkills: Array.isArray(init.skills) && init.skills.every((one: unknown) => typeof one === 'string') ? init.skills.filter((one: string) => !SKILLS_THAT_STAY.includes(one)) : ['unknown'],
-        connectors: Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => String(one?.name)) : ['unknown'],
-      } : null;
+      const ran = init ? ranBy(init, answers, results, requests, all => all.filter(one => !SKILLS_THAT_STAY.includes(one))) : null;
 
       const [result] = results;
       const end = ((): End => {
@@ -125,6 +140,29 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
         return answer.trim() ? 'answered' : 'empty answer';
       })();
       return { answer, ran, end, remarks, sent };
+    },
+
+    writing: {
+      words: ({ model, effort }, conversation) => [
+        '-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', WRITING_TOOLS.join(','), '--disallowedTools', 'Bash,WebFetch,WebSearch,Agent,Task',
+        '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify(FOR_WRITING), '--permission-mode', 'acceptEdits', ...(conversation ? ['--resume', conversation] : []),
+      ],
+      variables: { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
+      greets(line) {
+        const [item] = lines(line);
+        return item && isGreeting(item) ? ranBy(item, [], [], [], besidesOurs) : null;
+      },
+      speaks: line => lines(line)[0]?.type === 'assistant',
+      records: room => recordsIn(room).filter(item => item.type !== 'no JSON'),
+      read(output, room) {
+        const said = lines(output);
+        const init = said.find(isGreeting);
+        const results = said.filter(item => item.type === 'result');
+        const [result] = results;
+        const ran = init ? ranBy(init, said.filter(item => item.type === 'assistant'), results, recordsIn(room).filter(item => item.type === 'api-request'), besidesOurs) : null;
+        const good = init !== undefined && init.apiKeySource === 'none' && !said.some(item => item.type === 'no JSON') && results.length === 1 && !result.is_error && result.subtype === 'success' && result.stop_reason === 'end_turn';
+        return { answer: typeof result?.result === 'string' ? result.result : '', ran, conversation: typeof init?.session_id === 'string' ? init.session_id : null, good, remarks: remarksOn(said) };
+      },
     },
 
     keepIn: store => ({ CLAUDE_CONFIG_DIR: store }),
