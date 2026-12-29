@@ -29,7 +29,7 @@ The Impresario
 - **`Part of:` names the larger item,** if there is one. It stands in the first record only.
 - **You want something else now?** Withdraw the item and write a new one.
 
-**Write it to somebody.** Say what you want to receive, why it matters, and what shall stay as it is. Then leave the how to the one who makes it. Don't write down the thoughts they are to have, and don't ask them to agree with you. Be plain where a limit or a stop has to be exact. That is no place for a picture.
+**Write it to somebody.** Say what you want to receive, why it matters, and what shall stay as it is. Then leave the how to the one who makes it. Any seat may do it? End the first line with `for the record`. Don't write down the thoughts they are to have, and don't ask them to agree with you. Be plain where a limit or a stop has to be exact. That is no place for a picture.
 
 ## Working on it
 
@@ -38,7 +38,7 @@ Each record begins with one line of the same form. Its first word after the name
 | Step | Who | After |
 |---|---|---|
 | `commissioned` | any seat | nothing. It is always the first |
-| `claimed` | any seat | `commissioned`, `released` |
+| `claimed` | the seat it is written to, or any seat if it is written to none | `commissioned`, `released` |
 | `delivered` | the seat that holds it | `claimed`, `returned` |
 | `released` | the seat that holds it, with the reason | `claimed`, `returned` |
 | `returned` | the seat that commissioned it, with what is missing | `delivered` |
@@ -49,7 +49,9 @@ Each record begins with one line of the same form. Its first word after the name
 Position: Scene Shop, claimed | the songs of the cook | for the record
 ```
 
-**The first claim counts.** Both of you wrote `2.md`? Git takes the first push and refuses the second. Fetch, read the other record, and take something else.
+**A commission written to you waits for you.** Nobody else can claim it. You can't do it? Claim it and release it, with the reason. From then on any seat can take it, and whoever commissioned it can withdraw it and ask somebody else.
+
+**For everybody else, the first claim counts.** Both of you wrote `2.md`? Git takes the first push and refuses the second. Fetch, read the other record, and take something else.
 
 **A delivery says where the work is and what you checked.** It names the commit that holds the work. Say what really came of it, and also what couldn't be done.
 
