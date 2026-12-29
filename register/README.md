@@ -48,7 +48,7 @@ Takes on the Critic for the final readings of both houses.
 | `ended` | the agent has stopped, and nobody follows yet | names the assignment |
 | `cast` | this Persona holds the Position | the Position's page and the Persona's page have both arrived. It names each page with its path, its SHA-256 and the commit of `repertoire` where that version lies |
 | `uncast` | the Persona holds it no longer | names the casting. It ends the assignment too |
-| `remit-changed` | the same agent goes on, for something else from now on | names the assignment that it replaces, and the new remit |
+| `remit-changed` | the same agent goes on, for something else from now on | names the assignment that it replaces, and says the whole new remit. [How it works](#if-the-remit-changes) |
 | `retired` | this temporary seat is closed | nothing open is left. See [below](#how-a-temporary-seat-retires) |
 
 - **It holds no account, no address of a session, no person's name and no key.** Everything here is public. The agent gets a plain name such as `agent-7`. **It is the agent's name and not the seat's:** whoever acts in two seats has the same name in both, and only so can the board see it. A new conversation gets the next free number. **The same name with another `runs-on` is refused,** as long as an assignment under that name is open. So a number can't be used twice by mistake.
@@ -69,7 +69,7 @@ Takes on the Critic for the final readings of both houses.
 
 **Younger, because a Persona changes how one works.** An agent that began before the casting has never met her. So a casting asks for a new assignment, if need be to the same agent, and that agent then gets the Persona's page to act through.
 
-**Nobody comes into a Position by the side door.** `through` is refused at an address with the page of a Position. There a Persona arrives only by the Owner's casting. If a temporary seat gets such a page while a Persona works there, the check asks for a casting or for a new assignment without her.
+**Nobody comes into a Position by the side door.** `through` is refused at an address with the page of a Position. There a Persona arrives only by the Owner's casting. If a temporary seat gets such a page while a Persona works there, **her assignment stays open and her letters and records still count.** The landing names each one as *a Position has come, and she isn't cast*. The Owner then casts her, or a new assignment goes on without her. Until one of the two arrives, nobody else can be assigned there through a Persona.
 
 **The same Persona may be at work in two places.** The table shows both. Each assignment names her page with its SHA-256, so it is always clear which version of her was meant.
 
@@ -99,6 +99,14 @@ Listens to the Danish of two finished texts and says where it stumbles.
 | **Which work** | `for` names the commissions, or says `open` for a seat that takes what is sent to it | whatever the page covers |
 | **What it may do in the post** | write letters, claim and deliver. **This needs no line.** `may` is only written if a seat may do more, such as commission or conclude a meeting, or less | the same. For today's seats the program proposes what each one already does |
 | **Where it comes from** | the pull request with the Owner's approval | the same, and the page that the Owner accepted |
+
+### If the remit changes
+
+**`remit-changed` ends one assignment and begins another, for the same agent.**
+
+- **It has an identity of its own.** From then on the old one counts as ended, and the check treats it like any other end. So a conversation that still writes under the old one is refused, or named as *sent across the handover* if it couldn't know yet.
+- **It says everything again:** what it is for, `for`, `may` and `through`. What isn't said is gone. **Without `through` the Persona goes.** Nothing is carried over in silence.
+- **It is checked like `assigned`.** If the address has a Position's page by now, `through` is refused here too.
 
 **If something changes:**
 
@@ -132,7 +140,7 @@ For each new letter or record the check asks:
 1. Was this assignment open at `as-of`, and is it for the address in `from`?
 2. Is `as-of` a state that `repertoire` really had? And does it follow from the one in this address's letter or record before, or is it the same? *Follow* means that the earlier commit is an ancestor of the later one, and *before* goes by `sent`, never by the order in which the files arrived.
 3. Has the assignment ended since?
-4. Does its remit allow this kind of file, and is the commission one of those under `for`?
+4. Does its remit allow this kind of file, and is the commission one of those under `for`? This is asked of commission records only. **A letter about finished work is always allowed** as long as the assignment is open, so the last word to the one who commissioned it can still be sent.
 
 | What it finds | What happens |
 |---|---|
@@ -202,13 +210,13 @@ Nobody is cast in any of them. The two Playhouses have Companies of their own. I
 | 4 | **The check only reports.** It names letters **and commission records** without a fitting assignment and lets them through | | none. It comes with step 2 |
 | 5 | **The check refuses** | each queue has landed once without [a wrong report](#what-a-wrong-report-is) | the Owner, on a pull request with one line |
 | 6 | **The first real handover** | the next agent took up one open commission and one open letter from the board alone, without asking the one before | the Owner approves the line. We learn from it before going on |
-| 7 | **One piece of work through a Persona, without a Position** | her page is accepted, and the Owner has seen the result of [the comparison](four-forms.md), or wants to go on without it | the Owner approves the line |
+| 7 | **One piece of work through a Persona, without a Position** | her page is accepted. Writing it was a yes of its own, also if she was written for [the comparison](four-forms.md). The Owner has seen its result, or wants to go on without it | the Owner approves the line |
 | 8 | **One Position gets a Persona** | the Position's page and the Persona's page are accepted, and an agent has shown in a trial that it can act through her | the Owner casts |
 | 9 | **The temporary seats retire,** one at a time | [below](#how-a-temporary-seat-retires) | the Owner, for each by itself |
 
 ### What a wrong report is
 
-**The check named a letter whose writer did hold the seat, or let one pass whose writer didn't.** Who lands a queue goes through the report with the seats that it names, and writes in the pull request of the landing what was right and what wasn't. After a wrong one the program is corrected, and the counting begins again with the next landing of each queue.
+**The check named a letter or a commission record whose writer did hold the seat, or let one pass whose writer didn't.** The same goes for the remit. Who lands a queue goes through the report with the seats that it names, and writes in the pull request of the landing what was right and what wasn't. After a wrong one the program is corrected, and the counting begins again with the next landing of each queue.
 
 Steps 7, 8 and 9 don't wait for each other. Letters from before step 3 stay as they are, without the new line.
 
@@ -271,3 +279,11 @@ Steps 7, 8 and 9 don't wait for each other. Letters from before step 3 stay as t
 | an approved page had a hash, and nothing said where to find that version | the commit stands beside the hash |
 | the same agent name could be used twice by mistake | refused if `runs-on` differs |
 | the reporting step spoke only of letters, and the list of open proposals had no gate | letters and records. The Owner's approval of the retirement settles the list |
+
+**Its look at the four forms (company/74) found three things in this page:**
+
+| It found | Now |
+|---|---|
+| does `remit-changed` make a new assignment, and what of the Persona | a new identity, everything is said again, and without `through` she goes |
+| what counts while a Position's page has come and she isn't cast | her work still counts and is named, and nobody new can be assigned through a Persona |
+| "a letter" where records are meant, the yes for writing her, and the last letter after the work | said in all three places |
