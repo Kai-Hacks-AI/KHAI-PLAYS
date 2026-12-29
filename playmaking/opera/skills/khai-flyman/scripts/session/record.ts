@@ -7,7 +7,7 @@ import { Stop } from './authorization.ts';
 import type { Message } from './message.ts';
 
 /** What a program says that it was. An adapter reports it, and nothing here believes it without comparing. */
-export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[] };
+export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[]; /** Beyond those that its adapter allows, or `unknown` when the program didn't say. */ otherSkills: string[] };
 export type End = keyof typeof ENDS;
 export type Reading = {
   began: Date | null; milliseconds: number | null; end: End; exitCode: number | null; ran: Ran | null;
@@ -25,6 +25,7 @@ const ENDS = {
   'broken off': 'The runner was ended before the reading was.',
   'another program': 'What ran was not what the authorization names.',
   'another message': 'The model got something other than the message, or something beside it.',
+  'another Skill': "It had a Skill that nobody allowed, or it didn't say which it had.",
   'tool used': 'It used a tool.',
   'empty answer': 'Its answer was empty.',
   'cut off': 'The program said that the answer was cut off.',
@@ -42,7 +43,7 @@ const names = (values: string[]) => values.map(name).join(', ') || 'none';
 export function differences({ authorization: { session } }: Pick<Accepted, 'authorization'>, ran: Ran): string[] {
   const pairs: [string, string, string][] = [
     ['program', session.program, ran.program], ['version', session.version, ran.version], ['model', session.model, ran.model], ['effort', session.effort, ran.effort],
-    ['tools', '', ran.tools.join(', ')], ['connectors', '', ran.connectors.join(', ')],
+    ['tools', '', ran.tools.join(', ')], ['connectors', '', ran.connectors.join(', ')], ['Skills', '', ran.otherSkills.join(', ')],
   ];
   return pairs.filter(([, wanted, was]) => wanted !== was).map(([what]) => what);
 }
@@ -75,6 +76,7 @@ ${table(['', 'Authorized', 'Reported by the program'], [
   ['Effort', session.effort, ran ? name(ran.effort) : 'nothing'],
   ['Tools', 'none', ran ? names(ran.tools) : 'nothing'],
   ['Connectors', 'none', ran ? names(ran.connectors) : 'nothing'],
+  ['Other Skills', 'none', ran ? names(ran.otherSkills) : 'nothing'],
 ])}
 
 ${table(['', ''], [

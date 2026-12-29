@@ -16,7 +16,7 @@ const PLACEHOLDER = 102_400;
 /** What Claude Code adds to every message by itself: the date, the folder, the name of the model. Anything else is more than we gave. */
 const ALWAYS_ADDED = ['date', 'environment', 'model', 'session_context', 'prompt_snapshot'];
 
-/** The Skills that stay when its own are switched off. Without the tool for Skills not even their names reach the model. */
+/** The only Skills it may have. They stay when its own are switched off. Without the tool for Skills not even their names reach the model. */
 const SKILLS_THAT_STAY = ['doctor', 'plugin-authoring'];
 
 const managedPlaces = () => process.platform === 'win32' ? ['C:\\Program Files\\ClaudeCode', 'C:\\ProgramData\\ClaudeCode'] : process.platform === 'darwin' ? ['/Library/Application Support/ClaudeCode'] : ['/etc/claude-code'];
@@ -41,7 +41,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       const one = all.find(found => found.version === version);
       if (!one) throw new Stop(`Claude Code ${version} is needed. In ${programs} there is ${all.map(found => found.version).join(', ') || 'none'}`);
       const file = join(one.folder, 'bin', 'claude.exe');
-      if (!existsSync(file) || statSync(file).size <= PLACEHOLDER) throw new Stop(`${file} is only a placeholder. Install Claude Code ${version} again, with its own installer allowed to run`);
+      if (!existsSync(file) || statSync(file).size <= PLACEHOLDER) throw new Stop(`${file} is only a placeholder. Its installer didn't run. references/reading-sessions.md says how to allow it`);
       const said = (runArgv(file, ['--version'], { cwd: one.folder, env: fewVariables(process.env) }).detail as RunDetail | undefined)?.stdout?.toString('utf8').trim() ?? '';
       if (!said.startsWith(`${version} `)) throw new Stop(`${file} calls itself ${JSON.stringify(said.slice(0, 60))} and not ${version}`);
       const settings = managed.filter(place => existsSync(place));
@@ -85,10 +85,8 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       const results = said.filter(item => item.type === 'result');
       const blocks = answers.flatMap(item => Array.isArray(item.message?.content) ? item.message.content as Item[] : []);
       const answer = blocks.filter(block => block.type === 'text').map(block => block.text).join('');
-      const more = (Array.isArray(init?.skills) ? init.skills.map(String) : []).filter((name: string) => !SKILLS_THAT_STAY.includes(name));
       const remarks = [
         ...(said.some(item => item.rate_limit_info?.isUsingOverage === true) ? ['the subscription was at its limit, and extra usage was billed'] : []),
-        ...(more.length ? [`Claude Code had Skills that nobody asked for: ${more.join(', ')}`] : []),
       ];
 
       // Its own record of the session tells the effort, and what reached the model beside our message.
@@ -105,6 +103,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
         model: different([init.model, ...answers.map(item => item.message?.model), ...requests.map(item => item.params?.model), ...results.flatMap(item => Object.keys(item.modelUsage ?? {}))]),
         effort: different(requests.map(item => item.params?.output_config?.effort ?? 'none')),
         tools: Array.isArray(init.tools) ? init.tools.map(String) : ['unknown'],
+        otherSkills: Array.isArray(init.skills) && init.skills.every((one: unknown) => typeof one === 'string') ? init.skills.filter((one: string) => !SKILLS_THAT_STAY.includes(one)) : ['unknown'],
         connectors: Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => String(one?.name)) : ['unknown'],
       } : null;
 

@@ -1,11 +1,12 @@
 // For the tests only: a small GitHub on this computer, a clone of it, and a house whose authorization has been accepted.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import type { TestContext } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { makeTempDir, removeTree, runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
+import { realPath, removeTree, runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
 
 export const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
 export const skill = fileURLToPath(new URL('../..', import.meta.url)).replace(/[\\/]$/, '');
@@ -74,7 +75,7 @@ export function git(cwd: string, ...args: string[]): string {
 }
 
 export function stage(t: TestContext) {
-  const { path: root } = makeTempDir('khai-session-').detail as { path: string };
+  const root = newFolder();
   t.after(() => { removeTree(root); });
   const github = join(root, 'github');
   const clone = join(root, 'clone');
@@ -118,8 +119,11 @@ export function stage(t: TestContext) {
   return { root, github, clone, runner, pin, harness, put, on, authorize };
 }
 
+/** On Windows the folder for temporary files lies in the profile, where no room may be. */
+const newFolder = () => realPath(mkdtempSync(join(process.platform === 'win32' ? process.env.PUBLIC! : tmpdir(), 'khai-session-')));
+
 export function emptyFolder(t: TestContext): string {
-  const { path } = makeTempDir('khai-session-').detail as { path: string };
+  const path = newFolder();
   t.after(() => { removeTree(path); });
   return path;
 }

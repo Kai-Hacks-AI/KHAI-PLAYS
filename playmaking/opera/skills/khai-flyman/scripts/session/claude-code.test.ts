@@ -78,7 +78,7 @@ function read(t: TestContext, mode: string) {
 }
 
 test('it reports what really ran, and the answer unchanged', t => {
-  assert.deepEqual(read(t, 'good'), { end: 'answered', answer: 'Jeg læste det.\nDet er dansk.', remarks: [], ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [] } });
+  assert.deepEqual(read(t, 'good'), { end: 'answered', answer: 'Jeg læste det.\nDet er dansk.', remarks: [], ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [], otherSkills: [] } });
 });
 
 test('what differs is reported and not judged', t => {
@@ -102,9 +102,9 @@ test('how it ended', t => {
   assert.equal(claudeCode().read('no JSON\n', roomOf(emptyFolder(t), 'a'), 'x').end, 'error');
 });
 
-test('a Skill that nobody asked for is told', t => {
-  assert.match(read(t, 'has a Skill').remarks.join(), /deep-research/);
-  assert.doesNotMatch(read(t, 'has a Skill').remarks.join(), /doctor/);
+test('of the Skills only those beyond the two allowed are reported, and what can\'t be read counts as unknown', t => {
+  assert.deepEqual(read(t, 'has a Skill').ran?.otherSkills, ['deep-research']);
+  for (const mode of ['says no Skills', 'says Skills unreadably', 'says one Skill unreadably']) assert.deepEqual(read(t, mode).ran?.otherSkills, ['unknown'], mode);
 });
 
 test('extra usage that is billed is told', t => {

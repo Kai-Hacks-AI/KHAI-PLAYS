@@ -79,6 +79,7 @@ test('start before setup, twice, or after a failure: nothing runs', async t => {
 test('whatever goes wrong, the reading doesn\'t count, and its record says why', async t => {
   const ways: Record<string, RegExp> = {
     'another version': /was not what the authorization names/, 'another model': /was not what/, 'a second model': /was not what/, 'another effort': /was not what/, 'has a tool': /was not what/, 'has a connector': /was not what/, billed: /was not what/,
+    'has a Skill': /a Skill that nobody allowed[\s\S]*\| deep-research \|/, 'says no Skills': /didn't say which[\s\S]*\| unknown \|/, 'says Skills unreadably': /didn't say which/, 'says one Skill unreadably': /didn't say which/,
     'uses a tool': /used a tool/, 'another message': /other than the message/, 'a file came along': /other than the message/, 'empty answer': /empty/, 'cut off': /cut off/, 'an error': /with an error/, 'ends with 3': /with an error/, 'says nothing': /with an error/,
   };
   for (const [mode, says] of Object.entries(ways)) {

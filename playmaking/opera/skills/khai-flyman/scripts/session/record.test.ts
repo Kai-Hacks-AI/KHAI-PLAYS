@@ -16,7 +16,7 @@ const message = layOut(found);
 const answer = 'Kære ejer, her er mit brev om zirkoner.';
 const good: Reading = {
   began: new Date('2026-12-29T09:00:00.500Z'), milliseconds: 61_400, end: 'answered', exitCode: 0,
-  ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [] },
+  ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [], otherSkills: [] },
   answer: Buffer.from(answer), said: Buffer.from(`{"said":"${answer}"}`), secrets: ['an-invented-login-000111222'],
 };
 const refused = (change: Partial<Reading>, words: RegExp) => assert.throws(() => recordOf(found, message, { ...good, ...change }), (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
@@ -38,10 +38,13 @@ test('a reading that failed gets its page too, whatever is missing', () => {
   const page = recordOf(found, message, { ...good, end: 'another program', ran: { ...good.ran!, model: 'claude-other-1-0', tools: ['Read'] } }).text;
   assert.match(page, /claude-other-1-0/);
   assert.match(page, /Read/);
+  const skill = recordOf(found, message, { ...good, end: 'another Skill', ran: { ...good.ran!, otherSkills: ['deep-research'] } }).text;
+  assert.match(skill, /a Skill that nobody allowed.*\*\*This reading doesn't count\.\*\*/);
+  assert.match(skill, /\| Other Skills \| none \| deep-research \|/);
 });
 
 test('it doesn\'t call a reading good that ran otherwise than authorized, or that says nothing', () => {
-  for (const ran of [{ model: 'claude-other-1-0' }, { version: '2.1.352' }, { program: 'Codex' }, { effort: 'high' }, { tools: ['Read'] }, { connectors: ['mail'] }]) refused({ ran: { ...good.ran!, ...ran } }, /answered/);
+  for (const ran of [{ model: 'claude-other-1-0' }, { version: '2.1.352' }, { program: 'Codex' }, { effort: 'high' }, { tools: ['Read'] }, { connectors: ['mail'] }, { otherSkills: ['deep-research'] }, { otherSkills: ['unknown'] }]) refused({ ran: { ...good.ran!, ...ran } }, /answered/);
   refused({ ran: null }, /answered/);
   refused({ answer: Buffer.from(' \n') }, /answered/);
   refused({ said: null }, /answered/);
