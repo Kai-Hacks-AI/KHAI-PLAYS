@@ -2,7 +2,7 @@
 
 *Commission company/85. Built and tested, raised nowhere. It is step 2 of [the way there](README.md#the-way-there-step-by-step), "the register's program and its route". Its landing is the Owner's decision, and today's lines are another one.*
 
-**The commit is [`6ccc23bc`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/6ccc23bcf825c189d774f83226d65f5a6c1d877a),** on the state of 29 December, 23:40 Copenhagen. It takes the place of `c5942d4f`. It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
+**The commit is [`42f7d859`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/42f7d85997067ab90df058e687296bed909ff59d),** on the state of 29 December, 23:40 Copenhagen. It takes the place of `c5942d4f`. It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
 
 ## What it stands on
 
@@ -60,4 +60,4 @@ We chose, and each choice is one line to change:
 
 On Linux with Node 24. **Windows isn't checked,** and neither is the way in on GitHub itself: the tests run the delivery check as the workflow lays it out, on small repositories.
 
-*Words for a yes: "Owner yes to landing the register's program and its way in, as in commit 6ccc23bc. No line, no grant and no check of letters comes with it."*
+*Words for a yes: "Owner yes to landing the register's program and its way in, as in commit 42f7d859. No line, no grant and no check of letters comes with it."*
