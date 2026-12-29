@@ -118,11 +118,11 @@ Scene Shop and Preview Panel consulted the edited diary for 19 December 1845, wh
 
 ### Den lille Idas Blomster
 
-Scene Shop read transcribed passages and the description of the text, and made no new visual collation of all pages. A child's question, a student's fanciful explanation of the life of flowers and a grown-up's sceptical reaction show different ways of understanding the same thing. The tale gives meaning to things and plants of the home by taking a perspective that resembles a human one. This holds for that tale and is no demand on any other work.
+The work is HCA-9 in the register of the H.C. Andersen Centre. Scene Shop read transcribed passages and the description of the text, and made no new visual collation of all pages. A child's question, a student's fanciful explanation of the life of flowers and a grown-up's sceptical reaction show different ways of understanding the same thing. The tale gives meaning to things and plants of the home by taking a perspective that resembles a human one. This holds for that tale and is no demand on any other work.
 
 ### Den lille Havfrue
 
-Scene Shop read the edited digital text. The narrator corrects a notion that the reader might have, and compares the strange with something familiar at home. This is an address in print and no witness of a conversation. The distance between near and far changes in this passage. The text doesn't show how often that happens elsewhere.
+The work is HCA-16 in the register of the H.C. Andersen Centre. Scene Shop read the edited digital text. The narrator corrects a notion that the reader might have, and compares the strange with something familiar at home. This is an address in print and no witness of a conversation. The distance between near and far changes in this passage. The text doesn't show how often that happens elsewhere.
 
 ### Dansk Litteratur-Tidende
 

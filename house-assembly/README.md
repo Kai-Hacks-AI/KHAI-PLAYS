@@ -1,8 +1,8 @@
 # Putting a house together
 
-*Item 1676. For the Impresario, who raises the pull request, and for the Owner, who approves it. Nothing here is cast until the Owner has answered on the first texts.*
+*Item 1676. For the Impresario, who raises the pull request, and for the Owner, who approves it.*
 
-**Both houses are ready up to the Owner's answers.** One command writes the five records of a house from the texts that are really in it. An accepted text brings its own title along and stands everywhere it belongs. A refused one leaves no line behind.
+**Both houses can be put together now.** The Owner has accepted all six first texts, and they lie in the two Rehearsals. One command writes the five records of a house from the texts that are really in it. An accepted text brings its own title along and stands everywhere it belongs. A refused one leaves no line behind.
 
 | Record | Andersen | Grimm | Language |
 |---|---|---|---|
@@ -12,11 +12,11 @@
 | **The Sourcebook** | [read](andersen/example/sourcebook.md) | [read](grimm/example/sourcebook.md) | English |
 | **AGENTS.md** | [read](andersen/example/AGENTS.md) | [read](grimm/example/AGENTS.md) | English |
 
-These pages show each house as if every text now in review had been accepted. **That is an example and no decision.**
+These pages show each house exactly as the command writes it today, from the Rehearsals at `2ca4df5` and `635b2b2`.
 
-## On the day of the answers
+## How
 
-After the accepted texts have been merged, on `workshop/playhouses/<house>/records` from the fresh tip of the house's Rehearsal:
+On `workshop/playhouses/<house>/records` from the fresh tip of the house's Rehearsal:
 
 ```
 node house-assembly/assemble.ts <worktree> andersen

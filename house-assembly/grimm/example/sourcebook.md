@@ -158,7 +158,7 @@ Scene Shop read the account of how tales were chosen and worked on in the course
 
 ### Hänsel und Gretel
 
-Scene Shop compared the transcribed passages of 1812 with the edition of 1843. In the earlier passage of conflict the woman is called mother. The two versions name the role in the family differently. Who made the change, what caused it and whether the name was made the same throughout the tale stays open. On page 54 the fright follows the call at once, and the later answer is missing.
+The tale is number 15 (KHM-15) in each of the three editions that were read here. They are three witnesses of one work. Scene Shop compared the transcribed passages of 1812 with the edition of 1843. In the earlier passage of conflict the woman is called mother. The two versions name the role in the family differently. Who made the change, what caused it and whether the name was made the same throughout the tale stays open. On page 54 the fright follows the call at once, and the later answer is missing.
 
 ### Hänsel und Grethel
 

@@ -39,6 +39,6 @@
 
 *Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *Geplant* heißt: Es soll kommen. *In Arbeit* heißt: Der Auftrag steht. *Eröffnet* heißt: Es ist hier zu lesen. Was *zurückgestellt* ist, wartet auf anderes.
 
-KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Die Jahreszahl nennt die Ausgabe, denn unter einer Nummer stand nicht immer dasselbe Märchen. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
+KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Eine Jahreszahl vor der Nummer nennt die Ausgabe, wenn später ein anderes Märchen unter dieser Nummer stand. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
 
 *Zum Schreiben brauchen Sie ein kostenloses GitHub-Konto. Was Sie schreiben, können alle lesen. Die Texte dieses Hauses entstehen mit Hilfe einer KI.*
