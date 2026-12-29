@@ -232,7 +232,7 @@ test('accepts front-matter sections on Persona and refuses HTML elements in the 
   }
 });
 
-test('accepts a House-owned Persona with explicit language and ### Language subsection inside Projection', t => {
+test('accepts a Playhouse-owned Persona with explicit language and ### Language subsection inside Projection', t => {
   const cwd = workspace(t);
   const objectChecker = fileURLToPath(new URL('./check-object.ts', import.meta.url));
   const housePersona = germanPersona

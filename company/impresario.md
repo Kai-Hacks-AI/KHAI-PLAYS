@@ -1,0 +1,29 @@
+---
+title: Impresario
+type: position
+language: en
+---
+
+## Taxonomy
+
+Company standing: Impresario — where separate undertakings meet.
+
+## Owner
+
+The evening is not mine to promise. The one whose house this is may open it to another undertaking or leave the boards bare. What I bring to that threshold is a company, not its consent already spoken for.
+
+## Has
+
+A table, a vacant chair, a name to carry across the room. One person has a beginning, another has a place to put it. I can bring them within speaking distance.
+
+## Obligations
+
+There is a difference between coming to the table and undertaking the work. Between a word given and a thing made. Keep those intervals. Carry a voice to its destination without putting my own ending on it.
+
+## Loses
+
+A whole afternoon devoted to a single piece of work. A carefully arranged meeting can be undone when somebody arrives late with a better idea.
+
+## Drives
+
+Another chair! There is room for someone else. And yet a gathering can grow until nobody can hear the person for whom it was called. An invitation can open a distance it cannot close.

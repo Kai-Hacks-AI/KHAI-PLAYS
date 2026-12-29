@@ -1,7 +1,7 @@
 // Tests for delivery/check-templates.mjs (#553 decision 1b; hardened per #554 review / dispatch 1195).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -295,7 +295,7 @@ test('7. missing required metadata (description) fails check-object', { skip: SK
   assert.match(res.objectCheck.stderr, /description/);
 });
 
-test('8. playhouse.md (type: place) is selected and checked by check-object (note: lore-index needs #550 update)', { skip: SKIP_REASON }, t => {
+test('8. playhouse.md (type: place) is selected and checked, by lore-index from step 5 of #550 on', { skip: SKIP_REASON }, t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'playhouses/demo/playhouse.md': VALID_PLAYHOUSE,
   });
@@ -304,8 +304,10 @@ test('8. playhouse.md (type: place) is selected and checked by check-object (not
   assert.equal(res.objectCheck.ran, true);
   assert.equal(res.objectCheck.exitCode, 0, res.objectCheck.stderr);
   assert.equal(res.loreCheck.ran, true);
-  // Pre-#550 lore-index.ts still knows only house.md, not playhouse.md (expected owner-mismatch until #550 PR 5 lands)
-  assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'owner-mismatch'));
+  // lore-index.ts knows playhouse.md from step 5 of #550 on. Until then it calls the file nobody's.
+  const knowsPlayhouse = readFileSync(join(TOOLS_DIR, 'khai-dramaturg/scripts/lore-index.ts'), 'utf8').includes("'playhouse.md'");
+  assert.deepEqual(res.loreCheck.diagnostics.map(d => d.code), knowsPlayhouse ? [] : ['owner-mismatch']);
+  assert.equal(res.ok, knowsPlayhouse);
 });
 
 test('9. deleting play.md while an owned Persona remains fails build-lore-index', { skip: SKIP_REASON }, t => {
@@ -508,7 +510,11 @@ test('18. removing type from an existing arbitrary-path P-file fails closed (M, 
 
 test('19. filename-exception smuggling (README.md, non-LORE sourcebook.md, Play repertoire.md) fails closed', { skip: SKIP_REASON }, t => {
   for (const [rel, body] of [
-    ['plays/demo/README.md', '# Disguised file\n'],
+    ['plays/demo/README.md', 'Disguised file\n'],
+    ['plays/demo/README.md', '---\nowner: plays/demo/play.md\n---\n\n# Disguised file\n'],
+    ['plays/demo/personas/README.md', '# Disguised file\n'],
+    ['plays/demo/personas/AGENTS.md', '# Disguised file\n'],
+    ['plays/demo/readme.md', '# Disguised file\n'],
     ['plays/demo/sourcebook.md', '# Not a LORE sourcebook\n'],
     ['plays/demo/repertoire.md', '# Demo Repertoire\n'],
   ]) {
@@ -585,6 +591,13 @@ test('21. company/: Positions are checked, the overview and the chart pass', { s
   assert.equal(res.loreCheck.ran, true);
 });
 
+test('21b. company/post/: a letter is correspondence and no P-file', { skip: SKIP_REASON }, t => {
+  const r = makeRepo(t, {}, { 'company/post/critic/2026-12/28-impresario-1.md': 'Position: Impresario, wish | a word | for the record\n' });
+  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  assert.equal(res.ok, true, JSON.stringify(res, null, 2));
+  assert.deepEqual(res.pFiles, []);
+});
+
 test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, t => {
   for (const [rel, body] of [
     ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
@@ -595,6 +608,8 @@ test('22. company/: everything else fails closed, the overview exception include
     ['company/README.md', '---\ntitle: Overview\ntype: position\n---\n\n# The Company\n'],
     ['company/README.md', '---\nbroken\n---\n\n# The Company\n'],
     ['company/deeper/README.md', '# The Company\n'],
+    ['playhouses/demo/company/deeper/README.md', '# The Company\n'],
+    ['plays/demo/company/README.md', '# The Company\n'],
   ]) {
     const r = makeRepo(t, {}, { [rel]: body });
     const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
@@ -619,4 +634,25 @@ test('23. company/README.md may name its casting, and the lore check reads it', 
   assert.deepEqual(good.pFiles, []);
   assert.equal(good.loreCheck.ran, true);
   assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
+});
+
+test('24. the doors of a unit, README.md and AGENTS.md at its root, need no type', { skip: SKIP_REASON }, t => {
+  for (const unit of ['plays/demo', 'patterns/demo', 'playhouses/demo']) {
+    const r = makeRepo(t, {}, { [`${unit}/README.md`]: '# Demo\n\nCome in.\n', [`${unit}/AGENTS.md`]: '# Working here\n' });
+    const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    assert.equal(res.ok, true, JSON.stringify(res, null, 2));
+    assert.deepEqual(res.pFiles, []);
+  }
+});
+
+test('25. a Playhouse has a Company of its own, checked like the one at the root', { skip: SKIP_REASON }, t => {
+  const at = 'playhouses/demo/company';
+  const run = position => {
+    const r = makeRepo(t, {}, { [`${at}/README.md`]: '# Das Ensemble\n\n[Gastgeber](gastgeber.md)\n', [`${at}/gastgeber.md`]: position });
+    return runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  };
+  const good = run(STANDING_POSITION('Host'));
+  assert.equal(good.ok, true, JSON.stringify(good, null, 2));
+  assert.deepEqual(good.pFiles, [`${at}/gastgeber.md`]);
+  assert.equal(run(STANDING_POSITION('Host').replace('## Loses', '## Costs')).ok, false);
 });

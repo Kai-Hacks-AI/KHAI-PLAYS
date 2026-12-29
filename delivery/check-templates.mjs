@@ -159,6 +159,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
   const col = parts[0];
   if (parts.length < 2 || !ACTIVE_COLLECTIONS.has(col)) return { check: false, reason: 'outside-active-collections' };
   if (parts.includes('commissions')) return { check: false, reason: 'commission-doc' };
+  // The letters of the Company are correspondence. delivery/check.mjs reads them, on the route post/.
+  if (rel.startsWith('company/post/')) return { check: false, reason: 'company-post' };
   if (isHistorical(rel, evidencePatterns)) return { check: false, reason: 'historical-evidence' };
 
   const depths = opts.depths ?? {};
@@ -201,8 +203,15 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
     return { check: false, isPromptbook: true, reason: 'authoritative-promptbook', hasRelations: meta.hasRelations };
   }
 
-  // Authoritative House/Playhouse Repertoire at exact unit root.
   const unitDepth = depths[col] ?? 1;
+
+  // The doors of a unit: README.md for people and AGENTS.md for agents, at the unit root alone. A door declares nothing in front matter.
+  if (['patterns', 'plays', 'playhouses'].includes(col) && parts.length === unitDepth + 2 &&
+      ['README.md', 'AGENTS.md'].includes(parts.at(-1)) && !meta.hasFm && meta.h1List.length > 0) {
+    return { check: false, reason: 'door', hasRelations: false };
+  }
+
+  // Authoritative House/Playhouse Repertoire at exact unit root.
   if (
     (col === 'houses' || col === 'playhouses') &&
     parts.length === unitDepth + 2 &&
@@ -214,8 +223,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
     return { check: false, isRepertoire: true, reason: 'authoritative-repertoire', hasRelations: meta.hasRelations };
   }
 
-  // The overview of the standing Company, at this one path only. It may name its casting under uses and lenders, which the lore check reads.
-  if (rel === 'company/README.md' && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
+  // The overview of a Company: company/README.md at the root, and the same in each Playhouse. It may name its casting under uses and lenders, which the lore check reads.
+  if (/^(?:playhouses\/[^/]+\/)?company\/README\.md$/.test(rel) && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
     return { check: false, reason: 'authoritative-company-overview', hasRelations: meta.hasRelations };
   }
 

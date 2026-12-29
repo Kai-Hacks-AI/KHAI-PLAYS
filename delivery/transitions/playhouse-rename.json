@@ -1,0 +1,114 @@
+{
+  "kind": "transition",
+  "commission": "playhouse-rename",
+  "units": [
+    "playmaking/opera/skills/khai-director",
+    "playmaking/opera/skills/khai-dramaturg",
+    "playmaking/opera/skills/khai-impresario",
+    "playmaking/opera/skills/khai-playwright",
+    "playmaking/opera/skills/khai-propsmaster"
+  ],
+  "baseline": "f06851215b5877f69653f322c3ded6f3034af0bf",
+  "changes": [
+    {
+      "path": "playmaking/opera/skills/khai-director/SKILL.md",
+      "before": "686fc19c79e3f3ab1a227f27f057eb096336a72b",
+      "after": "cd1f3ed2c25b110090fb5af392dd7249bfed3eab"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-director/references/promptbook.md",
+      "before": "41aeefe7a03170f3d03b0d146637ec87c2d2c555",
+      "after": "ee860a3efdaaaaeaa3a834d3943df99f575c25fe"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-dramaturg/references/lore-index.md",
+      "before": "dc03a09ffc07efab7e2b84d592ddbcb1b2e281ee",
+      "after": "48cadf7b384c99d57d83ecf99dfe6b7c14028376"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-dramaturg/scripts/lore-index.ts",
+      "before": "c94d4c434d94ddbee30a46086bb98859aab54567",
+      "after": "c60de5d428d1f39d6afb2d321ba6f5acc1107d36"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-dramaturg/scripts/lore-snapshot.ts",
+      "before": "98d3aa3726ae52fe49625b40d1680b37f62a5de4",
+      "after": "73efc1df2245a4039a710c6195a05d22ed884316"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-dramaturg/scripts/lore.test.ts",
+      "before": "779c514cec8a9f4ecb9c7fe87b97e61bb13cb031",
+      "after": "04556984a1832e5c2fd1b6c27e0398d18500aae7"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-impresario/SKILL.md",
+      "before": "f12563766a409eb22709dbacbb82cf09b56ad715",
+      "after": "c65f836cd1d8c5a3f38ae083368769c2eb9cf0f4"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-impresario/references/repertoire.md",
+      "before": "f7a462903c5811355110cd3f34d5777837aa55d8",
+      "after": "9bb1d051daa52069164237716b863f431a496b7d"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/SKILL.md",
+      "before": "2718858d328dce65be75aa52697a4da5eff9c37a",
+      "after": "877377c73c3000794cf2953c468d1f612d78b19b"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/persona.md",
+      "before": "e3609557d5c7a3fcb1ca6c1ee812f5154628ad7f",
+      "after": "34eab4540d901f04806b379b2751226556e24b34"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/piece.md",
+      "before": "81c607495b09e85436feeab3581a28bc03db044b",
+      "after": "8aa1758f654cee88288e4a3913b2c69098073d5a"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/pitch.md",
+      "before": "aa16315a6dc62a8e4ce6b1a3ab42eb7e29e556c6",
+      "after": "cfec0e52b6ac802628d554500d1fd3754872a573"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/place.md",
+      "before": "7f71df278cb702632acd25020d32d84f3d28f3c9",
+      "after": "765e26884e794b49c3bcf5b018380227ac3801ac"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/plan.md",
+      "before": "09de7445e496129b807ffeece25defdb1ba2ce9d",
+      "after": "1c4b3b7a0e3a4798ae4c43c9e7e88bb22cb3d6f0"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/plot.md",
+      "before": "0154d0f0fd0ac455577d6491440119eae18c8950",
+      "after": "725516b240249bfc50fa6b4680db717286ca0ccd"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/position.md",
+      "before": "0080d363090e57a83abb3ae22564bc86f5be4e0a",
+      "after": "ef78b902b38f85b9a1b4cf14d33f52b7b5d5af4f"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/references/process.md",
+      "before": "83c34f441e029883669255bb94465834652be994",
+      "after": "2c8c2f398137f7d675e4e2b5dda01274177f5818"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/scripts/check-object.test.ts",
+      "before": "eec90c520b24adc5edf852ad92a4f3629dd28a9a",
+      "after": "591ca4e3e914a87e485754f0e37b3efb9475088b"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-playwright/scripts/check-persona.test.ts",
+      "before": "d976a2bb4f4ea1018ce6244dd830fa00bd6b03ef",
+      "after": "1cd530e08068988a9ded9a43d6932ea967abbd55"
+    },
+    {
+      "path": "playmaking/opera/skills/khai-propsmaster/SKILL.md",
+      "before": "ea91809cd3241483c1945f4bc530a34f55f140d8",
+      "after": "773b950525b96f8a987b3c0179d8f735214d178f"
+    }
+  ]
+}
