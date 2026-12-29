@@ -52,7 +52,7 @@ export function layOut({ commissionFolder, files, opening, authorization }: Pick
   const parts = files.map(file => {
     const { path } = file;
     const { front, body } = open(file);
-    if (path.startsWith(`${commissionFolder}/`)) return body;
+    if (path.startsWith(`${commissionFolder}/reading-`)) return body;
     const title = line(front.title);
     if (!title) throw new Stop(`${path}: it has no title`);
     const heading = `# ${title}`;

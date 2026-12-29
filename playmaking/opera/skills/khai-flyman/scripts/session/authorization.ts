@@ -41,10 +41,13 @@ export function split(text: string, name: string): { front: Record<string, unkno
   return { front: front as Record<string, unknown>, body: found[2] };
 }
 
-/** What a reader may get: one question from the commission, and finished texts of the same unit. Everything not named here is refused. */
+/** What a reader may get: one question from the commission, and finished texts of the same unit or reading copies of them. Everything not named here is refused. */
 function kindOf(path: string, unit: string, commission: string): 'question' | 'text' | null {
   const inCommission = `${commissionFolder({ unit, commission })}/`;
-  if (path.startsWith(inCommission)) return /^reading-[a-z0-9-]+\.md$/.test(path.slice(inCommission.length)) ? 'question' : null;
+  if (path.startsWith(inCommission)) {
+    const name = path.slice(inCommission.length);
+    return /^reading-[a-z0-9-]+\.md$/.test(name) ? 'question' : /^text-[a-z0-9-]+\.md$/.test(name) ? 'text' : null;
+  }
   if (!path.startsWith(`${unit}/`) || !path.endsWith('.md')) return null;
   const parts = path.slice(unit.length + 1).split('/');
   if (parts.some(part => ['commissions', 'authorizations', 'rehearsals', 'evaluation'].includes(part.toLowerCase()))) return null;
