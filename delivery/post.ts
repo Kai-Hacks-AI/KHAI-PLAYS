@@ -3,7 +3,7 @@
 // at most, and pushes nothing.
 import { parseArgs } from 'node:util';
 import { isSeat, newId, now, owner, seats, write, type Envelope } from './queue/envelope.ts';
-import { byTime, due, letterName, thread, type Letter } from './queue/letters.ts';
+import { due, letterName, thread, type Letter } from './queue/letters.ts';
 import { byIdentity, collect, landing } from './queue/store.ts';
 import { ids, runAsCommand, textFrom, tryFiles, writeNew } from './queue/desk.ts';
 
@@ -65,7 +65,7 @@ runAsCommand(import.meta.url, ([action, ...rest]) => {
   if (action === 'find' && rest.length) {
     const words = rest.join(' ').toLowerCase().split(/\s+/);
     return collect().letters.filter(letter => words.every(word => `${letter.subject}\n${letter.wants ?? ''}\n${letter.body}\n${letter.sent}\n${letter.from}\n${letter.formerly ?? ''}`.toLowerCase().includes(word)))
-      .sort(byTime).map(line).join('\n') || 'Nothing found.';
+      .map(line).join('\n') || 'Nothing found.';
   }
   if (action === 'queue' && !rest.length) return landing('letters');
   if (action === 'check' && rest.length) return tryFiles('letters', rest);
