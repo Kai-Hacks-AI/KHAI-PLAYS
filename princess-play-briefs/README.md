@@ -50,12 +50,12 @@ The merged brief said nothing false about the tale. It said too little: neither 
 
 ## The Grimm brief at the ground of the Princess Plays (company/67)
 
-**`grimm-playhouse.patch` is new and holds everything for the Grimm Play.** It is also a finished commit on the tip `f9e027c` of the Rehearsal: `51f7a8135f1fc7a618516c3264248ddb706a96cd`. **A second, `fc2221a6501f04b2b1802b7be363a19c4a771fe9`,** carries over the Owner's two corrections of Andersen's brief (company/71).
+**`grimm-playhouse.patch` is new and holds everything for the Grimm Play.** It is also a finished commit on the tip `f9e027c` of the Rehearsal: `51f7a8135f1fc7a618516c3264248ddb706a96cd`. **A second, `fc2221a6501f04b2b1802b7be363a19c4a771fe9`,** carries over the Owner's two corrections of Andersen's brief (company/71). **The newest, `7f59229a09f0ea56971266804ae16d7408e04e92`,** takes the suggested reason for 1850 and every mention of Andersen out of what the author reads. It stands in the operator's brief, with its source.
 
 | Now in the author's brief | Rests on |
 |---|---|
 | What the edition of 1843 shows: she has chosen the prince, comes without an entourage and says what she wants; the queen makes the test | our [ground](../grounds/grimm-koenigstoechter.md), read again in [a modern reprint](https://www.childstories.org/de/die-erbsenprobe-372.html) |
-| Wilhelm had the tale from his son Herman, and it was left out in 1850 because it probably came from Andersen | [Dal VII, 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf), after Bolte and Polívka, III, 331. Neither those notes nor a Grimm manuscript has been read |
+| Wilhelm had the tale from his son Herman, and the edition of 1850 leaves it out. The suggested reason stands only with the operator | [Dal VII, 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf), after Bolte and Polívka, III, 331. Neither those notes nor a Grimm manuscript has been read |
 | Two texts of the house, no Pitch | the Rehearsal of Schauspielhaus Grimm, which has none |
 
 company/48 (who told the Grimms their tales) has arrived and says the same about this tale. It adds Kirsten Fenger as a second report and calls it a later one, not a note from the day of the telling. The brief already says so.
