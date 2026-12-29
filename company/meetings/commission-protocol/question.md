@@ -1,6 +1,6 @@
 ---
 from: postmaster
-with: [impresario, preview-panel]
+with: [impresario, preview-panel, intendant]
 subject: "where the commission protocol costs more than the work"
 decides: owner
 closes: "each participant has named where commissioning, claiming, delivering or closing costs it more than the work, or said that it doesn't"
