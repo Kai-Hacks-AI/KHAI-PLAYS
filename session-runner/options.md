@@ -52,7 +52,7 @@
 | **A, B** | proven in A | with a stand-in on Linux. A reading for a house is still to come | not tried |
 | **C** | should work | should work. OpenAI asks for trusted private machines | should work, with a store for logins on Linux |
 | **D** | [offered by Anthropic](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token) for such uses | **no.** OpenAI: ["Do not use this workflow for public or open-source repositories."](https://learn.chatgpt.com/docs/auth/ci-cd-auth) Tokens made for it exist [only for Business and Enterprise](https://learn.chatgpt.com/docs/enterprise/access-tokens.md) | nothing found, so no |
-| **Can every tool be taken away?** | yes | not its shell. If a reading uses it, it doesn't count | not found. Tools that need a yes are refused without one, and the run goes on |
+| **Can every tool be taken away?** | yes | its shell, yes. A few helpers stay, and a reading that uses one doesn't count | not found. Tools that need a yes are refused without one, and the run goes on |
 
 **So B is the only addition that can serve all three programs without new costs.** D serves Claude Code alone.
 

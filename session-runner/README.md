@@ -50,7 +50,7 @@ Scenes with several performers, and readings in two steps, come later in the sam
 |---|---|---|
 | **How is it pinned?** | exact version, installed once, and the real program instead of a placeholder | the same |
 | **How is it shut in?** | it gets a new home, no settings of yours, no connectors, and only a handful of variables | the same, and its own read-only sandbox |
-| **How are tools denied?** | it starts with exactly the tools of the authorization. For a reading that is none | its shell can't be taken away, as far as we know. So the network and the web search are off, and **if it uses any tool, the reading doesn't count** |
+| **How are tools denied?** | it starts with exactly the tools of the authorization. For a reading that is none | its shell, the network and the web search are switched off. A few helpers always stay, so **if it uses any tool, the reading doesn't count** |
 | **How does it log in without a paste?** | it keeps a login of its own for the stage, made once in the browser. The runner lends it to the room for the run and takes it back | the same |
 | **How do we know what really ran?** | its first message names model, version, tools and connectors | its log doesn't, but its own session file does |
 
@@ -77,7 +77,7 @@ Scenes with several performers, and readings in two steps, come later in the sam
 
 ## What comes from KAAL
 
-You said: *"Then use KAAL packages and don't build our own."* We looked into [`@kaihacksai/kaal-hosts`](https://www.npmjs.com/package/@kaihacksai/kaal-hosts) `0.0.1-rc.0`.
+You said: *"Then use KAAL packages and don't build our own."* We looked into [`@kaihacksai/kaal-hosts`](https://www.npmjs.com/package/@kaihacksai/kaal-hosts) `0.0.1-rc.1`, which is published as `next`. Its latest version, `rc.0`, has only a small part of this.
 
 | | |
 |---|---|
@@ -98,7 +98,7 @@ You said: *"Then use KAAL packages and don't build our own."* We looked into [`@
 | **4** | **the account for the stage,** so that approved sessions run while you are away | Tech Table hasn't been able to take an invented login from the normal account |
 | **5** | scenes and readings in two steps | when a new evaluation needs them |
 
-**Steps 1 and 2 are what the houses need.** An authorization names the exact commit of its runner. So a reading can use it as soon as you have accepted it in OPERA's Rehearsal, and doesn't wait for the Opening of OPERA.
+**Steps 1 and 2 are what the houses need,** and [this is the plan for them](first-step.md). An authorization names the exact commit of its runner. So a reading can use it as soon as you have accepted it in OPERA's Rehearsal, and doesn't wait for the Opening of OPERA.
 
 **What happens to today's scripts:**
 
@@ -135,7 +135,7 @@ With these three answers we begin with step 1. The readings themselves get their
 | **Room** | It is outside the user's profile and outside every repository. No `.git`, `.claude`, `CLAUDE.md` or `CLAUDE.local.md` lies in any folder above it. The same goes for `AGENTS.md` with Codex | same, `check-host-isolation.mjs` |
 | | No settings that the machine's administrator gives to Claude Code apply to it | `check-host-isolation.mjs` |
 | | The program sees a few named variables and nothing else of the environment. Its home, settings and temporary files are new | both |
-| **Windows** | Git reads with `core.autocrlf=false` every time. Archives are unpacked without `tar`, because two of them may stand on the path. Node 22 or 24, and no other | Tech Table 1671 |
+| **Windows** | Git reads with `core.autocrlf=false` every time. Archives are unpacked without `tar`, because two of them may stand on the path. Node 24 and no other, because the Flyman's package and KAAL's ask for it | Tech Table 1671 |
 | | The variables that are taken away stand in one list: proxies, `NO_PROXY`, `NODE_EXTRA_CA_CERTS` and the like. `SYSTEMDRIVE` and the few that Windows needs stand in another. The runner says which it kept | same |
 | **Codex** | No `config.toml`, `config.json` or `.mcp.json` lies in its home. `USERNAME`, `USERDOMAIN`, `USERDOMAIN_ROAMINGPROFILE` and `LOGONSERVER` say nothing about the person. `HOMEDRIVE` and `HOMEPATH` point into the room. `NO_COLOR=1` | `bass-run/check-host-isolation.mjs` |
 | **Program** | The version is exact, the file is larger than 102,400 bytes and so no placeholder, and what ran is compared with what was authorized: model, version, tools, connectors, Skill | both |
@@ -143,7 +143,7 @@ With these three answers we begin with step 1. The readings themselves get their
 | | A returned message continues the same session. There are at most four messages | `write-session.ps1` |
 | | **A return is refused** when the last message failed or ran out of time, when the text to return is empty or lies in the room, or when a file of the author has changed since the last message | `write-session.ps1` |
 | | Every file of the Skill at its commit is there and has its hash | same |
-| | `kaal-hosts` is pinned to its exact version and integrity. Its look for links and its reading out of Git are proven on Windows before anything relies on them | Tech Table 1671 |
+| | `kaal-hosts` is pinned to its exact version and integrity. Its look for links and its reading out of Git, which changes line ends where Git is set to do so, are proven on Windows before anything relies on them | Tech Table 1671 |
 | **Time** | All messages together have one limit. When it is reached, the program ends with everything it started | same |
 | **Login** | It is in no file that is kept. A key that is billed by use is refused, also one in the environment | same, `start-slice.ps1`, `lenses.mjs` |
 | **Failure** | A failed session stays as it is and gets its record. The runner never starts it again and never takes the reserve by itself | same |
@@ -157,4 +157,4 @@ With these three answers we begin with step 1. The readings themselves get their
 - **Nothing is copied by hand** into `%PUBLIC%`. The runner is read out of the clone at the commit that the authorization names.
 - **The whole tree of a program is ended with `taskkill /T`,** which every Windows has. Node alone ends only the first process.
 
-**We haven't tried yet, and each is a test of step 1 or 2 on Windows:** `taskkill` on a program with children, the lending of a login that renews itself during a run, for both programs, and starting Claude Code with no tool at all.
+**We haven't tried yet, and each is a test of step 1 or 2 on Windows:** `taskkill` on a program with children, the lending of a login that renews itself during a run, for both programs. Starting Claude Code with no tool at all works on Linux with a stand-in, and Windows is still to be tried.
