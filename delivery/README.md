@@ -77,6 +77,16 @@ The [pre-push hook](hooks/pre-push) uses the committed changes and the remote-tr
 
 **Re-raising from a recovery ref.** A recovery ref keeps the whole history of the Rehearsal it was cut from. The reviewer must verify the purpose of the recovered changes. Re-raise only the commission's own paths, byte-identical, on a Workshop branch made from its registered Rehearsal. Compare the PR's file list with the commission before raising it.
 
+## Packing lists
+
+A letter or a pull request that offers files closes with a packing list. `packing-list.mjs` writes it from Git, so nobody copies a commit or a hash by hand:
+
+```sh
+node delivery/packing-list.mjs --base origin/repertoire --read origin/repertoire:LICENSE.md -- node --test delivery/packing-list.test.mjs
+```
+
+It names every file that the head has changed since it left the base, with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. Several test runs are added up. On Windows, a script such as npm is started with `-- cmd /c npm test`. The script refuses when the working copy differs from the head before or after the command, or when a file would stand under both offered and read. Paths start at the root of the repository, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
+
 ## Controls
 
 Read the [control declarations](controls/) and the [intent they serve](controls/intent.md). To list or validate them with KAAL Controls in external mode, use a separate KAAL checkout at [revision `0f92f1a`](https://github.com/Kai-Hacks-AI/KAAL/tree/0f92f1a4fb977fc13794154ddbc5d37fb26bf080). From this repository root, run:
