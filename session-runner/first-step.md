@@ -1,6 +1,6 @@
 # The first step: readings, on this computer
 
-*Item 1685, for the Flyman to build from and for the Owner's yes. A plan and nothing more: no program is written, no login is moved and no session is asked for. It carries out steps 1 and 2 of [the design](README.md#the-order), on place A of [the comparison](options.md).*
+*Item 1685, for the Flyman to build from. **[The Owner said yes to the building](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8178416527) on 29 December: build and test only,** no session with a model and no real login. What is ready stands in [the delivery](build/README.md). It carries out steps 1 and 2 of [the design](README.md#the-order), on place A of [the comparison](options.md).*
 
 **Three pull requests of code, and the runner can read.** The first starts no model's program at all. The second lets Claude Code read, the third Codex. After that the Critic can meet a house and two models can read the Danish, each when you say yes to that reading.
 
@@ -83,7 +83,7 @@ sessions:
     program: Claude Code 2.1.351
     tools: []
     minutes: 30
-    instructions: <path of a short file, or none for the program's own words>
+    instructions: null   # the program's own words. Anything else waits for the Owner
     message:
       - path: <the question or the instructions>
         sha256: …
@@ -91,7 +91,7 @@ sessions:
         sha256: …
 ```
 
-**Nothing is put between the files except one line with the title of each text.** A path would tell the reader how our folders are built, so none stands there. The runner writes how long the message is before it starts, in characters.
+**Each text stands under its title, followed by its `voice`,** the one line in the front matter that its author wrote for readers. The rest of the front matter stays out, because its paths would tell the reader how our folders are built. The question comes first or last and has no title. The runner writes how long the message is before it starts, in characters.
 
 **Each reading needs its own authorization and its own yes.** This page asks for none.
 
@@ -106,7 +106,7 @@ Both let us put a short text of our own in that place. We tried it with a stand-
 | **For the Danish readings** | **we recommend this.** The readers were tested this way, and another way would be another reader | |
 | **For the Critic** | | **we recommend this,** one or two sentences that say only that somebody reads. The words go into the Critic's authorization, so you read them before you say yes |
 
-The runner can do both, because the authorization says which. **So this holds up no code.**
+The Owner decides this separately. Until then the runner takes only the program's own words. **So this holds up no code.**
 
 ## The tests, before the code
 
@@ -141,7 +141,7 @@ The runner can do both, because the authorization says which. **So this holds up
 
 **T2,** the four guards for a returned message, and the look at every file of a Skill from **T5** belong to writing and come with step 3 of the design. **T6** is the pin of KAAL's package: its version and hash are checked, and its look for links is tried on Windows in 1 with every kind that Windows has, symbolic link, junction and the placeholder of a cloud folder, before anything relies on it. The hash of `0.0.1-rc.1` is `sha512-I/Z5rc6/9YkPB7VqAPPBk8KoHShUlpyDRhnPLv5l8FyybdSGz759GYtAyMfuQ2KLJddkZStnCkulxjuHo5cSAw==`.
 
-**The tests start no model and need no login.** They run in GitHub like the Flyman's others. What only Windows can show runs in `check`, on the Owner's computer, and Tech Table reads the result.
+**The tests start no model and need no login.** GitHub doesn't run the tests of the Flyman's package today, neither these nor the older ones. Tech Table and the Impresario run them, on Linux and on Windows. What only Windows can show runs in `check`, on the Owner's computer, and Tech Table reads the result.
 
 ## What we have tried already
 

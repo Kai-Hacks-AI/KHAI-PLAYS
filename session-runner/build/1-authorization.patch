@@ -1,0 +1,1117 @@
+diff --git a/playmaking/opera/skills/khai-flyman/package-lock.json b/playmaking/opera/skills/khai-flyman/package-lock.json
+index fb3fa62..6691206 100644
+--- a/playmaking/opera/skills/khai-flyman/package-lock.json
++++ b/playmaking/opera/skills/khai-flyman/package-lock.json
+@@ -9,7 +9,9 @@
+       "version": "0.0.0",
+       "license": "CC-BY-NC-SA-4.0",
+       "dependencies": {
+-        "@kaihacksai/kaal-shares": "0.0.1-rc.0"
++        "@kaihacksai/kaal-hosts": "0.0.1-rc.1",
++        "@kaihacksai/kaal-shares": "0.0.1-rc.0",
++        "yaml": "2.9.1"
+       },
+       "devDependencies": {
+         "@types/node": "^24.0.0",
+@@ -19,6 +21,18 @@
+         "node": ">=24"
+       }
+     },
++    "node_modules/@kaihacksai/kaal-hosts": {
++      "version": "0.0.1-rc.1",
++      "resolved": "https://registry.npmjs.org/@kaihacksai/kaal-hosts/-/kaal-hosts-0.0.1-rc.1.tgz",
++      "integrity": "sha512-I/Z5rc6/9YkPB7VqAPPBk8KoHShUlpyDRhnPLv5l8FyybdSGz759GYtAyMfuQ2KLJddkZStnCkulxjuHo5cSAw==",
++      "license": "MIT",
++      "bin": {
++        "kaal-hosts": "dist/13-source/bin.js"
++      },
++      "engines": {
++        "node": ">=24"
++      }
++    },
+     "node_modules/@kaihacksai/kaal-shares": {
+       "version": "0.0.1-rc.0",
+       "resolved": "https://registry.npmjs.org/@kaihacksai/kaal-shares/-/kaal-shares-0.0.1-rc.0.tgz",
+@@ -61,6 +75,21 @@
+       "integrity": "sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==",
+       "dev": true,
+       "license": "MIT"
++    },
++    "node_modules/yaml": {
++      "version": "2.9.1",
++      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
++      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
++      "license": "ISC",
++      "bin": {
++        "yaml": "bin.mjs"
++      },
++      "engines": {
++        "node": ">= 14.6"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/eemeli"
++      }
+     }
+   }
+ }
+diff --git a/playmaking/opera/skills/khai-flyman/package.json b/playmaking/opera/skills/khai-flyman/package.json
+index 952b548..286e25d 100644
+--- a/playmaking/opera/skills/khai-flyman/package.json
++++ b/playmaking/opera/skills/khai-flyman/package.json
+@@ -8,11 +8,13 @@
+     "node": ">=24"
+   },
+   "scripts": {
+-    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts",
+-    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/identity.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts"
++    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/authorization.test.ts scripts/session/accepted.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/links.test.ts",
++    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/identity.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/authorization.ts scripts/session/accepted.ts scripts/session/message.ts scripts/session/record.ts scripts/session/fixture.ts scripts/session/authorization.test.ts scripts/session/accepted.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/links.test.ts"
+   },
+   "dependencies": {
+-    "@kaihacksai/kaal-shares": "0.0.1-rc.0"
++    "@kaihacksai/kaal-hosts": "0.0.1-rc.1",
++    "@kaihacksai/kaal-shares": "0.0.1-rc.0",
++    "yaml": "2.9.1"
+   },
+   "devDependencies": {
+     "@types/node": "^24.0.0",
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/accepted.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.test.ts
+new file mode 100644
+index 0000000..977025c
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.test.ts
+@@ -0,0 +1,214 @@
++import assert from 'node:assert/strict';
++import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test } from 'node:test';
++import { findAccepted, Git } from './accepted.ts';
++import { Stop } from './authorization.ts';
++import { folder, git, page, sha256, stage, texts, unit } from './fixture.ts';
++import { layOut } from './message.ts';
++
++type Stage = ReturnType<typeof stage>;
++const find = ({ clone, runner }: Stage, id = 'auth-006') => findAccepted({ clone, unit, id, runner });
++const refused = (one: Stage, words: RegExp, id?: string) => assert.throws(() => find(one, id), (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++
++test('T1: a clone that has seen nothing yet fetches first and finds the accepted authorization', t => {
++  const one = stage(t);
++  const commit = one.authorize();
++  const found = find(one);
++  assert.equal(found.acceptedIn, commit);
++  assert.equal(found.rehearsal, 'rehearsal/playhouses/andersen');
++  assert.equal(found.path, `${folder}/authorizations/auth-006.md`);
++  assert.deepEqual(found.files.map(({ path, bytes }) => [path, bytes.toString('utf8')]), Object.entries(texts));
++});
++
++test('when GitHub can\'t be reached, what the clone knew before is not used', t => {
++  const one = stage(t);
++  one.authorize();
++  find(one);
++  git(one.clone, 'config', '--unset', git(one.clone, 'config', '--name-only', '--get-regexp', '^url\\.'));
++  git(one.clone, 'config', `url.file://${one.root}/nowhere.insteadOf`, 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS.git');
++  refused(one, /GitHub/);
++});
++
++test('a clone of another repository, a folder without one and a cut-off history are refused', t => {
++  const one = stage(t);
++  one.authorize();
++  assert.throws(() => findAccepted({ clone: one.root, unit, id: 'auth-006', runner: one.runner }), Stop);
++  git(one.clone, 'remote', 'set-url', 'origin', 'https://github.com/Somebody/ELSE.git');
++  refused(one, /KHAI-PLAYS/);
++  git(one.clone, 'remote', 'set-url', 'origin', 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS.git');
++  git(one.clone, 'fetch', '-q', '--depth=1', 'origin', 'repertoire');
++  refused(one, /shallow/);
++});
++
++test('an authorization that nobody accepted is none', t => {
++  const one = stage(t);
++  refused(one, /not on/);
++  one.on('workshop/playhouses/andersen/ask', 'rehearsal/playhouses/andersen');
++  one.authorize();
++  refused(one, /not on/);
++  refused(one, /three digits/, '../auth-006');
++  for (const other of ['../andersen', 'playhouses/andersen/', '-x']) assert.throws(() => findAccepted({ clone: one.clone, unit: other, id: 'auth-006', runner: one.runner }), /no plain path/);
++});
++
++test('a closed commission gives no session', t => {
++  const one = stage(t);
++  one.authorize();
++  one.on('repertoire');
++  one.put({ 'delivery/commissions/playhouses-andersen.json': JSON.stringify({ rehearsal: 'rehearsal/playhouses/andersen', unit, issue: 500, spent: true }) });
++  refused(one, /open commission/);
++});
++
++test('an authorization that was changed after its acceptance no longer counts, even if it was changed back', t => {
++  const one = stage(t);
++  one.authorize();
++  one.authorize({ change: text => text.replace('minutes: 30', 'minutes: 60') });
++  refused(one, /changed/);
++  one.authorize();
++  refused(one, /changed/);
++});
++
++test('what was changed inside the pull request before its acceptance does no harm: the merge is the acceptance', t => {
++  const one = stage(t);
++  one.on('workshop/playhouses/andersen/ask', 'rehearsal/playhouses/andersen');
++  one.authorize({ change: text => text.replace('minutes: 30', 'minutes: 60') });
++  const last = one.authorize();
++  one.on('rehearsal/playhouses/andersen');
++  git(one.github, 'merge', '-q', '--no-ff', '-m', 'accepted', 'workshop/playhouses/andersen/ask');
++  const merge = git(one.github, 'rev-parse', 'HEAD');
++  assert.notEqual(merge, last);
++  assert.equal(find(one).acceptedIn, merge);
++});
++
++test('the same number in two open commissions of one unit is no answer', t => {
++  const one = stage(t);
++  one.authorize();
++  one.on('rehearsal/playhouses/andersen-personas', 'rehearsal/playhouses/andersen');
++  one.put({ [`${unit}/commissions/andersen-personas/authorizations/auth-006.md`]: 'x' });
++  one.on('repertoire');
++  one.put({ 'delivery/commissions/andersen-personas.json': JSON.stringify({ rehearsal: 'rehearsal/playhouses/andersen-personas', unit, issue: 501 }) });
++  refused(one, /more than one/);
++});
++
++test('without Git it says so', t => {
++  const one = stage(t);
++  const path = process.env.PATH;
++  t.after(() => { process.env.PATH = path; });
++  process.env.PATH = '';
++  refused(one, /Git can't be started/);
++});
++
++test('a later authorization replaces it', t => {
++  const one = stage(t);
++  one.authorize();
++  one.authorize({ id: 'auth-007', supersedes: 'auth-006' });
++  refused(one, /auth-007/);
++  assert.equal(find(one, 'auth-007').authorization.id, 'auth-007');
++});
++
++test('an authorization that says it is another one is refused', t => {
++  const one = stage(t);
++  one.put({ [`${folder}/authorizations/auth-006.md`]: readFileSync(join(one.github, (one.authorize({ id: 'auth-008' }), `${folder}/authorizations/auth-008.md`)), 'utf8') });
++  refused(one, /auth-008/);
++});
++
++test('a file with another hash, a missing one, a link and an executable one are refused', t => {
++  const path = `${unit}/company/narrator.md`;
++  const rest = Object.entries(texts).filter(([name]) => name !== path).map(([name, text]) => [name, sha256(text)] as [string, string]);
++  const wrong = stage(t);
++  wrong.authorize({ message: [...rest, [path, 'd'.repeat(64)]] });
++  refused(wrong, /narrator\.md.*hash/);
++  const missing = stage(t);
++  missing.authorize({ message: [...rest, [`${unit}/company/nobody.md`, 'd'.repeat(64)]] });
++  refused(missing, /nobody\.md/);
++  const link = stage(t);
++  const blob = git(link.github, 'hash-object', '-w', `${unit}/playhouse.md`);
++  for (const mode of ['120000', '100755']) {
++    git(link.github, 'update-index', '--add', '--cacheinfo', `${mode},${blob},${unit}/company/linked.md`);
++    git(link.github, 'commit', '-q', '-m', mode);
++    const pin = git(link.github, 'rev-parse', 'HEAD');
++    git(link.github, 'checkout', '-q', '-B', 'rehearsal/playhouses/andersen', pin, '-f');
++    link.authorize({ pin, id: mode === '120000' ? 'auth-006' : 'auth-007', message: [...rest, [`${unit}/company/linked.md`, sha256(texts[`${unit}/playhouse.md`])]] });
++    refused(link, /linked\.md.*ordinary/, mode === '120000' ? 'auth-006' : 'auth-007');
++  }
++});
++
++test('a text that has changed on the Rehearsal since the pin ends the authorization', t => {
++  const one = stage(t);
++  one.authorize();
++  one.put({ [`${unit}/company/narrator.md`]: page('Fortæller', 'En ny tekst.') });
++  refused(one, /narrator\.md.*changed/);
++});
++
++test('the pin lies in the history of the Rehearsal, before the authorization', t => {
++  const one = stage(t);
++  one.on('elsewhere', 'rehearsal/playhouses/andersen');
++  const pin = one.put({ 'note.md': 'x' });
++  one.on('rehearsal/playhouses/andersen');
++  one.authorize({ pin });
++  refused(one, /definition_pin/);
++});
++
++test('the runner that runs is the one that the authorization names', t => {
++  const one = stage(t);
++  one.authorize();
++  const code = join(one.runner, 'scripts', 'session', 'run.ts');
++  writeFileSync(code, 'export const run = 1;\r\n');
++  find(one); // A checkout with Windows line ends is the same program.
++  writeFileSync(code, 'export const run = 2;\n');
++  refused(one, /run\.ts/);
++  writeFileSync(code, 'export const run = 1;\n');
++  mkdirSync(join(one.runner, 'scripts', 'more'));
++  writeFileSync(join(one.runner, 'scripts', 'more', 'extra.ts'), '');
++  refused(one, /extra\.ts/);
++});
++
++test('a runner with another package, or with a link in it, is refused', t => {
++  const one = stage(t);
++  one.authorize();
++  const installed = join(one.runner, 'node_modules', '.package-lock.json');
++  const right = readFileSync(installed, 'utf8');
++  writeFileSync(installed, right.replace('sha512-right', 'sha512-other'));
++  refused(one, /tool/);
++  writeFileSync(installed, '{"packages":{}}');
++  refused(one, /tool/);
++  writeFileSync(installed, right);
++  find(one);
++  symlinkSync(join(one.root, 'github'), join(one.runner, 'scripts', 'linked'), 'junction');
++  refused(one, /link/);
++});
++
++test('a runner whose commit nobody accepted is refused', t => {
++  const one = stage(t);
++  one.on('workshop/opera/session-runner/try', 'rehearsal/opera/session-runner');
++  const harness = one.put({ 'note.md': 'x' });
++  one.on('rehearsal/playhouses/andersen');
++  one.authorize({ harness });
++  refused(one, /harness_commit/);
++});
++
++test('T3: a Git that turns line ends into those of Windows, and variables that lead it elsewhere, change nothing', t => {
++  const one = stage(t);
++  one.authorize();
++  const before = layOut(find(one));
++  git(one.clone, 'config', 'core.autocrlf', 'true');
++  git(one.clone, 'config', 'core.eol', 'crlf');
++  const kept = { ...process.env };
++  t.after(() => { for (const key of ['GIT_DIR', 'GIT_CONFIG_COUNT', 'GIT_CONFIG_KEY_0', 'GIT_CONFIG_VALUE_0']) if (kept[key] === undefined) delete process.env[key]; else process.env[key] = kept[key]; });
++  Object.assign(process.env, { GIT_DIR: join(one.root, 'nowhere'), GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'core.autocrlf', GIT_CONFIG_VALUE_0: 'true' });
++  assert.equal(new Git(one.clone).text('', 'config', '--get', 'core.autocrlf'), 'false');
++  const after = layOut(find(one));
++  assert.equal(after.text, before.text);
++  assert.doesNotMatch(after.text, /\r/);
++});
++
++test('an object that somebody swapped inside the clone is not taken', t => {
++  const one = stage(t);
++  one.authorize();
++  find(one);
++  const old = git(one.github, 'rev-parse', `HEAD:${unit}/company/narrator.md`);
++  writeFileSync(join(one.clone, 'other.md'), page('Fortæller', 'Noget andet.'));
++  const other = git(one.clone, 'hash-object', '-w', 'other.md');
++  git(one.clone, 'replace', old, other);
++  assert.equal(find(one).files.find(({ path }) => path.endsWith('narrator.md'))!.bytes.toString('utf8'), texts[`${unit}/company/narrator.md`]);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/accepted.ts b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.ts
+new file mode 100644
+index 0000000..b66cbf7
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.ts
+@@ -0,0 +1,144 @@
++// Fetches, then finds the authorization that was accepted, looks whether it still counts, and reads its files at their commit.
++// In the clone only the remembered branches of GitHub change. No file of it is written, and nothing is unpacked.
++import { createHash } from 'node:crypto';
++import { readdirSync, readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
++import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, REPOSITORY, split, Stop, type Authorization, type Listed } from './authorization.ts';
++
++export type AcceptedFile = Listed & { bytes: Buffer };
++export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[] };
++
++const DEFAULT_BRANCH = 'repertoire';
++const FLYMAN = 'playmaking/opera/skills/khai-flyman';
++/** What decides which program this is: the scripts, and the packages they load. */
++const RUNNER = ['package.json', 'package-lock.json', 'scripts'];
++const sha256 = (data: Buffer) => createHash('sha256').update(data).digest('hex');
++const remote = (branch: string) => `refs/remotes/origin/${branch}`;
++
++/** Git without a shell, without variables that lead it elsewhere, without swapped objects, and without a change of line ends. */
++export class Git {
++  readonly clone: string;
++  readonly env: Record<string, string | undefined>;
++  constructor(clone: string) {
++    this.clone = clone;
++    this.env = { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key))), GIT_NO_REPLACE_OBJECTS: '1', GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' };
++  }
++  run(...args: string[]): RunDetail {
++    const done = runArgv('git', ['-C', this.clone, '-c', 'core.autocrlf=false', ...args], { env: this.env });
++    const detail = done.detail as RunDetail | undefined;
++    if (!detail?.started) throw new Stop(`Git can't be started: ${done.diagnostics[0]?.message}`);
++    return detail;
++  }
++  bytes(problem: string, ...args: string[]): Buffer {
++    const { status, stdout } = this.run(...args);
++    if (status !== 0) throw new Stop(problem);
++    return stdout;
++  }
++  text(problem: string, ...args: string[]): string { return this.bytes(problem, ...args).toString('utf8').trim(); }
++  /** The entries at a commit: mode, object and path. A path that isn't there has none. */
++  entries(commit: string, path: string, ...more: string[]): { mode: string; object: string; path: string }[] {
++    return this.text(`${commit} can't be read`, 'ls-tree', '-z', '--full-tree', ...more, commit, '--', path).split('\0').filter(Boolean).map(line => {
++      const [, mode, object, name] = /^(\d+) \S+ ([0-9a-f]+)\t([\s\S]+)$/.exec(line)!;
++      return { mode, object, path: name };
++    });
++  }
++  blob(object: string): Buffer { return this.bytes(`${object} can't be read`, 'cat-file', 'blob', object); }
++  isAncestor(older: string, newer: string): boolean { return this.run('merge-base', '--is-ancestor', older, newer).status === 0; }
++}
++
++function open(clone: string): Git {
++  const git = new Git(clone);
++  const address = git.text(`${clone} is no clone with a remote called origin`, 'config', '--get', 'remote.origin.url');
++  if (!new RegExp(`^(https://github\\.com/|git@github\\.com:|ssh://git@github\\.com/)${REPOSITORY}(\\.git)?/?$`, 'i').test(address)) throw new Stop(`the clone belongs to another repository than ${REPOSITORY}`);
++  if (git.text('the clone can\'t be read', 'rev-parse', '--is-shallow-repository') !== 'false') throw new Stop('the clone is shallow: it holds only a part of the history. Run: git fetch --unshallow');
++  return git;
++}
++
++const fetch = (git: Git, branches: string[]) => {
++  git.bytes(`GitHub couldn't be asked for ${branches.join(' and ')}. What this clone knew before isn't used`,
++    'fetch', '--quiet', '--no-tags', '--no-recurse-submodules', '--no-write-fetch-head', 'origin', ...branches.map(branch => `+refs/heads/${branch}:${remote(branch)}`));
++};
++
++type Registration = { commission: string; rehearsal: string; unit: string; spent: boolean };
++const registrations = (git: Git): Registration[] => git.entries(remote(DEFAULT_BRANCH), 'delivery/commissions/').map(({ object, path }) => {
++  const { rehearsal, unit, spent } = JSON.parse(git.blob(object).toString('utf8'));
++  return { commission: path.replace(/^.*\/|\.json$/g, ''), rehearsal, unit, spent: spent === true };
++});
++
++/** The program that runs here is the accepted one of the authorization: every script, and every package that it loads. */
++function checkRunner(git: Git, harness: string, all: Registration[], folder: string) {
++  const homes = all.filter(({ unit, spent }) => unit === FLYMAN && !spent).map(({ rehearsal }) => rehearsal);
++  if (homes.length) fetch(git, homes);
++  if (![DEFAULT_BRANCH, ...homes].some(branch => git.isAncestor(harness, remote(branch)))) throw new Stop(`harness_commit ${harness} is on no branch where the runner is accepted`);
++
++  const wanted = new Map(RUNNER.flatMap(path => git.entries(harness, `${FLYMAN}/${path}`, '-r')).map(({ object, path }) => [path.slice(FLYMAN.length + 1), object]));
++  const here: string[] = [];
++  const walk = (path: string) => {
++    const kind = (inspectPath(join(folder, path)).detail as PathInfo | undefined)?.kind;
++    if (kind === 'folder') for (const name of readdirSync(join(folder, path))) walk(`${path}/${name}`);
++    else if (kind === 'file') here.push(path);
++    else if (kind !== 'absent') throw new Stop(`the runner holds a link or something else that is no file: ${path}`);
++  };
++  RUNNER.forEach(walk);
++  // A checkout with Windows line ends is the same program.
++  const plain = (data: Buffer) => data.toString('latin1').replaceAll('\r\n', '\n');
++  const differ = [...new Set([...wanted.keys(), ...here])].filter(path => !wanted.has(path) || !here.includes(path) || plain(readFileSync(join(folder, path))) !== plain(git.blob(wanted.get(path)!)));
++  if (differ.length || !wanted.size) throw new Stop(`the runner here is not the one of harness_commit ${harness}: ${differ.join(', ') || 'there is none at that commit'}`);
++
++  type Lock = { packages: Record<string, { version?: string; integrity?: string; dev?: boolean }> };
++  const lock = JSON.parse(readFileSync(join(folder, 'package-lock.json'), 'utf8')) as Lock;
++  let installed: Lock = { packages: {} };
++  try { installed = JSON.parse(readFileSync(join(folder, 'node_modules', '.package-lock.json'), 'utf8')); } catch { /* Then every package is missing. */ }
++  const wrong = Object.entries(lock.packages).filter(([name, { dev, integrity }]) => name && !dev && (!integrity || installed.packages[name]?.integrity !== integrity)).map(([name]) => name.replace('node_modules/', ''));
++  if (wrong.length) throw new Stop(`packages of the runner are missing or are others: ${wrong.join(', ')}. Run: npm ci --ignore-scripts`);
++}
++
++const ownFolder = fileURLToPath(new URL('../..', import.meta.url));
++
++export function findAccepted({ clone, unit, id, runner = ownFolder }: { clone: string; unit: string; id: string; runner?: string }): Accepted {
++  if (!isUnit(unit)) throw new Stop('the unit is no plain path');
++  if (!AUTHORIZATION_ID.test(id)) throw new Stop('the number of an authorization is auth- and three digits');
++  const git = open(clone);
++  fetch(git, [DEFAULT_BRANCH]);
++  const all = registrations(git);
++  const live = all.filter(one => one.unit === unit && !one.spent);
++  if (!live.length) throw new Stop(`${unit} has no open commission`);
++  fetch(git, live.map(({ rehearsal }) => rehearsal));
++
++  const places = live.map(one => ({ ...one, tip: git.text(`${one.rehearsal} can't be read`, 'rev-parse', '--verify', `${remote(one.rehearsal)}^{commit}`), folder: commissionFolder(one) }))
++    .filter(({ tip, folder }) => git.entries(tip, `${folder}/authorizations/${id}.md`).length);
++  if (!places.length) throw new Stop(`${id} is not on ${live.map(({ rehearsal }) => rehearsal).join(' or ')}. There is no session before it is accepted there`);
++  if (places.length > 1) throw new Stop(`${id} stands in more than one open commission of ${unit}`);
++  const [{ commission, rehearsal, tip, folder }] = places;
++  const path = `${folder}/authorizations/${id}.md`;
++
++  // Each accepted pull request is one step on the Rehearsal. The authorization came in with one of them and hasn't changed since.
++  const steps = git.text(`${path} has no history`, 'log', '--first-parent', '--format=%H', tip, '--', path).split('\n').filter(Boolean);
++  if (steps.length !== 1) throw new Stop(`${id} was changed after it was accepted, so it no longer counts`);
++  const ordinary = (commit: string, name: string) => {
++    const [entry] = git.entries(commit, name);
++    if (!entry) throw new Stop(`${name} is not there at ${commit}`);
++    if (entry.mode !== '100644') throw new Stop(`${name} is no ordinary file`);
++    return entry.object;
++  };
++  const authorization = readAuthorization(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(git.blob(ordinary(tip, path))));
++  if (authorization.id !== id || authorization.unit !== unit || authorization.commission !== commission) throw new Stop(`${path} is the authorization ${authorization.id} of ${authorization.unit}, ${authorization.commission}`);
++  for (const other of git.entries(tip, `${folder}/authorizations/`)) {
++    const name = other.path.slice(other.path.lastIndexOf('/') + 1);
++    if (/^auth-\d{3}\.md$/.test(name) && split(git.blob(other.object).toString('utf8'), other.path).front.supersedes === id) throw new Stop(`${name.replace('.md', '')} has replaced ${id}`);
++  }
++  checkRunner(git, authorization.harness, all, runner);
++
++  const { pin } = authorization;
++  if (pin === steps[0] || !git.isAncestor(pin, steps[0])) throw new Stop(`definition_pin ${pin} doesn't lie before the authorization on ${rehearsal}`);
++  const files = authorization.session.message.map(({ path: name, sha256: hash }) => {
++    const object = ordinary(pin, name);
++    const bytes = git.blob(object);
++    if (sha256(bytes) !== hash) throw new Stop(`${name} has another hash than the authorization says`);
++    if (git.entries(tip, name)[0]?.object !== object) throw new Stop(`${name} has changed on ${rehearsal} since the authorization, so it no longer holds`);
++    return { path: name, sha256: hash, bytes };
++  });
++  return { authorization, acceptedIn: steps[0], rehearsal, path, commissionFolder: folder, files };
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
+new file mode 100644
+index 0000000..b363e99
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
+@@ -0,0 +1,103 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { readAuthorization, Stop } from './authorization.ts';
++import { authorization, commission, folder, sha256, texts, unit } from './fixture.ts';
++
++const pin = 'a'.repeat(40);
++const harness = 'b'.repeat(40);
++const good = authorization({ pin, harness });
++const refused = (text: string, words: RegExp) => assert.throws(() => readAuthorization(text), (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++const swap = (from: string | RegExp, to: string) => { const text = good.replace(from, to); assert.notEqual(text, good, `nothing to change: ${from}`); return text; };
++
++test('a complete authorization of a reading is read as it stands', () => {
++  const found = readAuthorization(good);
++  assert.deepEqual([found.id, found.unit, found.commission, found.supersedes, found.pin, found.harness], ['auth-006', unit, commission, null, pin, harness]);
++  assert.deepEqual([found.session.model, found.session.effort, found.session.program, found.session.version, found.session.minutes], ['claude-sonnet-5-6', 'medium', 'Claude Code', '2.1.351', 30]);
++  assert.deepEqual(found.session.message.map(({ path }) => path), Object.keys(texts));
++  assert.equal(found.session.message[1].sha256, sha256(Object.values(texts)[1]));
++});
++
++test('Codex can be named too', () => {
++  const { session } = readAuthorization(swap('Claude Code 2.1.351', 'Codex 0.179.0').replace('claude-sonnet-5-6', 'gpt-6.2-astra'));
++  assert.deepEqual([session.program, session.version, session.model], ['Codex', '0.179.0', 'gpt-6.2-astra']);
++});
++
++test('every field that is missing stops it, and the field is named', () => {
++  for (const field of ['title', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'ceiling', 'cost_ceiling']) refused(swap(new RegExp(`^${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
++  for (const field of ['role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions']) refused(swap(new RegExp(`^    ${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
++  refused(swap(/^  harness_commit: .*\n/m, ''), /harness_commit is missing/);
++});
++
++test('a field that stands twice or that nobody knows stops it', () => {
++  refused(swap('    minutes: 30\n', '    minutes: 30\n    minutes: 90\n'), /unique|twice/i);
++  refused(swap('    minutes: 30\n', '    minutes: 30\n    network: true\n'), /network is unknown/);
++  refused(swap('ceiling: 2\n', 'ceiling: 2\nnote: hello\n'), /note is unknown/);
++});
++
++test('a reading has no tool, and nothing but a reading is known', () => {
++  refused(swap('tools: []', 'tools:\n      - Read'), /no tool/);
++  refused(swap('role: reading', 'role: writing'), /only.*reading/);
++});
++
++test('model and program have an exact version', () => {
++  for (const model of ['sonnet', 'claude-sonnet-latest', 'claude-sonnet', 'claude-sonnet-5-6[1m]', '"claude-sonnet-5-6 --verbose"']) refused(swap('claude-sonnet-5-6', model), /model/);
++  for (const program of ['Claude Code', 'Claude Code 2.1', 'Claude Code latest', 'Antigravity 1.0.0', 'Claude Code 2.1.351-beta']) refused(swap('Claude Code 2.1.351', program), /program/);
++});
++
++test('the commits are whole, and the runner has one', () => {
++  refused(authorization({ pin: 'abc123', harness }), /definition_pin/);
++  refused(swap(`harness_commit: "${harness}"`, 'harness_commit: null'), /harness_commit/);
++  refused(swap('repo: Kai-Hacks-AI/KHAI-PLAYS', 'repo: Somebody/ELSE'), /repo/);
++});
++
++test('one authorization is one reading with at most one in reserve', () => {
++  const session = /  - id: R1[\s\S]*?(?=reserve:)/.exec(good)![0];
++  refused(swap('reserve:\n', `${session.replace('R1', 'R2')}reserve:\n`), /one session/);
++  refused(swap('ceiling: 2', 'ceiling: 3'), /ceiling/);
++  refused(swap('  reading: 1', '  reading: 5').replace('ceiling: 2', 'ceiling: 6'), /reserve/);
++  refused(swap('minutes: 30', 'minutes: 0'), /minutes/);
++  refused(swap('minutes: 30', 'minutes: 100000'), /minutes/);
++});
++
++test('other words in place of the program\'s own are not decided yet', () => refused(swap('instructions: null', 'instructions: words.md'), /instructions/));
++
++test('each file has a plain path and a whole hash, and stands once', () => {
++  const one = Object.entries(texts).map(([path, text]) => [path, sha256(text)] as [string, string]);
++  refused(authorization({ pin, harness, message: [...one, one[1]] }), /twice/);
++  refused(authorization({ pin, harness, message: [...one, [one[1][0].replace('playhouse.md', 'Playhouse.md'), one[1][1]]] }), /twice/);
++  refused(authorization({ pin, harness, message: [one[0], [one[1][0], 'abc']] }), /hash/);
++  for (const path of ['playhouses/andersen/../grimm/playhouse.md', '/etc/passwd', 'C:/x.md', 'playhouses\\andersen\\playhouse.md', '"playhouses/andersen/company/a b.md"']) refused(authorization({ pin, harness, message: [one[0], [path, one[1][1]]] }), /plain path|must not reach/);
++});
++
++test('a reader gets one question and finished texts of this unit, and nothing from behind the stage', () => {
++  const sha = 'c'.repeat(64);
++  const [question] = Object.keys(texts);
++  for (const path of [
++    `${folder}/author-brief-company.md`, `${folder}/operator-brief.md`, `${folder}/acceptance.md`, `${folder}/commission.md`,
++    `${folder}/authorizations/auth-002.md`, `${folder}/authorizations/reading-danish.md`, `${unit}/sourcebook.md`, `${unit}/repertoire.md`, `${unit}/AGENTS.md`, `${unit}/README.md`,
++    'playhouses/grimm/playhouse.md', 'playhouses/andersen-two/playhouse.md', 'company/critic.md', 'plays/andersen-play/play.md', `${unit}/rehearsals/one/playhouse.md`, `${unit}/company/evaluation/x.md`, `${unit}/company/notes.txt`,
++  ]) refused(authorization({ pin, harness, message: [[question, sha], [path, sha]] }), /must not reach/);
++  refused(authorization({ pin, harness, message: [[`${unit}/playhouse.md`, sha]] }), /one question/);
++  refused(authorization({ pin, harness, message: [[question, sha]] }), /no text/);
++  refused(authorization({ pin, harness, message: [[question, sha], [`${unit}/playhouse.md`, sha], [`${folder}/reading-critic.md`, sha]] }), /one question/);
++  refused(authorization({ pin, harness, message: [[`${unit}/playhouse.md`, sha], [question, sha], [`${unit}/company/README.md`, sha]] }), /first or last/);
++  assert.equal(readAuthorization(authorization({ pin, harness, message: [[`${unit}/playhouse.md`, sha], [question, sha]] })).session.message.length, 2);
++});
++
++test('names, numbers and effort have their form', () => {
++  refused(swap('id: auth-006', 'id: auth-6'), /three digits/);
++  refused(swap(`unit: ${unit}`, 'unit: ../andersen'), /unit is no plain path/);
++  refused(swap(`commission: ${commission}`, 'commission: a/b'), /commission is no plain name/);
++  refused(swap('supersedes: null', 'supersedes: the first one'), /supersedes/);
++  refused(swap('id: R1', 'id: 1'), /letter with a number/);
++  refused(swap('effort: medium', 'effort: much'), /effort/);
++  refused(swap(/    message:\n(      .*\n)+/, '    message: all of it\n'), /message is no list/);
++});
++
++test('all that is wrong is said at once, and text that is no authorization is refused', () => {
++  refused(swap('ceiling: 2', 'ceiling: 9').replace('minutes: 30', 'minutes: no'), /minutes[\s\S]*ceiling|ceiling[\s\S]*minutes/);
++  refused('Hello.\n', /begins with no front matter/);
++  refused('---\n- one\n---\n\nx\n', /front matter holds no fields/);
++  refused(good.replaceAll('\n', '\r\n'), /line ends/);
++  refused(swap('type: run-authorization', 'type: note'), /type/);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
+new file mode 100644
+index 0000000..3c1a10c
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
+@@ -0,0 +1,118 @@
++// Reads the authorization of one reading and says what is wrong with it. It touches nothing else.
++import { parse } from 'yaml';
++
++/** The session doesn't go on. The message says why, one reason in a line. */
++export class Stop extends Error {}
++
++export type Listed = { path: string; sha256: string };
++export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; message: Listed[] };
++export type Authorization = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string; session: Session };
++
++export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
++export const AUTHORIZATION_ID = /^auth-\d{3}$/;
++export const isUnit = (value: unknown): value is string => typeof value === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/.test(value);
++const COMMIT = /^[0-9a-f]{40}$/;
++const PLAIN_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(\/[A-Za-z0-9_][A-Za-z0-9._-]*)+$/;
++const LONGEST = 180;
++
++const FIELDS = {
++  authorization: ['title', 'language', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'definition_pin', 'evidence_pins', 'sessions', 'reserve', 'ceiling', 'stop_rules', 'cost_ceiling'],
++  definition_pin: ['repo', 'commit'],
++  evidence_pins: ['promptbook_sha256', 'scorer_sha256', 'harness_commit'],
++  session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'message'],
++  reserve: ['reading'],
++  file: ['path', 'sha256'],
++};
++
++export const commissionFolder = ({ unit, commission }: { unit: string; commission: string }) => `${unit}/commissions/${commission}`;
++
++/** The front matter of a text and what stands below it. Only clean text with the line ends of the repository is read. */
++export function split(text: string, name: string): { front: Record<string, unknown>; body: string } {
++  if (text.includes('\r')) throw new Stop(`${name}: it has other line ends than the repository`);
++  const found = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
++  if (!found) throw new Stop(`${name}: it begins with no front matter`);
++  let front: unknown;
++  try {
++    front = parse(found[1], { maxAliasCount: 0 });
++  } catch (error) {
++    throw new Stop(`${name}: its front matter can't be read: ${(error as Error).message.split('\n')[0]}`);
++  }
++  if (front === null || typeof front !== 'object' || Array.isArray(front)) throw new Stop(`${name}: its front matter holds no fields`);
++  return { front: front as Record<string, unknown>, body: found[2] };
++}
++
++/** What a reader may get: one question from the commission, and finished texts of the same unit. Everything not named here is refused. */
++function kindOf(path: string, unit: string, commission: string): 'question' | 'text' | null {
++  const inCommission = `${commissionFolder({ unit, commission })}/`;
++  if (path.startsWith(inCommission)) return /^reading-[a-z0-9-]+\.md$/.test(path.slice(inCommission.length)) ? 'question' : null;
++  if (!path.startsWith(`${unit}/`) || !path.endsWith('.md')) return null;
++  const parts = path.slice(unit.length + 1).split('/');
++  if (parts.some(part => ['commissions', 'authorizations', 'rehearsals', 'evaluation'].includes(part.toLowerCase()))) return null;
++  const name = parts.at(-1)!.toLowerCase();
++  if (['sourcebook.md', 'repertoire.md', 'agents.md', 'claude.md'].includes(name)) return null;
++  return name === 'readme.md' && parts.join('/') !== 'company/README.md' ? null : 'text';
++}
++
++export function readAuthorization(text: string): Authorization {
++  const problems: string[] = [];
++  const check = (good: boolean, problem: string) => { if (!good) problems.push(problem); };
++  const fields = (value: unknown, names: string[], where: string): Record<string, unknown> => {
++    if (value === null || typeof value !== 'object' || Array.isArray(value)) { problems.push(`${where} holds no fields`); return {}; }
++    for (const name of names) check(Object.hasOwn(value, name), `${where}: ${name} is missing`);
++    for (const name of Object.keys(value)) check(names.includes(name), `${where}: ${name} is unknown`);
++    return value as Record<string, unknown>;
++  };
++
++  const all = fields(split(text, 'the authorization').front, FIELDS.authorization, 'the authorization');
++  check(all.type === 'run-authorization', 'type is not run-authorization');
++  check(typeof all.id === 'string' && AUTHORIZATION_ID.test(all.id), 'id is no auth- and three digits');
++  check(isUnit(all.unit), 'unit is no plain path');
++  check(typeof all.commission === 'string' && isUnit(all.commission) && !all.commission.includes('/'), 'commission is no plain name');
++  check(all.supersedes === null || typeof all.supersedes === 'string' && AUTHORIZATION_ID.test(all.supersedes), 'supersedes names no authorization');
++  const pin = fields(all.definition_pin, FIELDS.definition_pin, 'definition_pin');
++  check(pin.repo === REPOSITORY, `definition_pin: repo is not ${REPOSITORY}`);
++  check(typeof pin.commit === 'string' && COMMIT.test(pin.commit), 'definition_pin: commit is no whole commit');
++  const evidence = fields(all.evidence_pins, FIELDS.evidence_pins, 'evidence_pins');
++  check(typeof evidence.harness_commit === 'string' && COMMIT.test(evidence.harness_commit), 'evidence_pins: harness_commit is no whole commit');
++
++  const sessions = Array.isArray(all.sessions) ? all.sessions : [];
++  check(sessions.length === 1, 'the authorization of a reading holds exactly one session');
++  const one = fields(sessions[0] ?? {}, FIELDS.session, 'the session');
++  check(typeof one.id === 'string' && /^[A-Z]\d{1,2}$/.test(one.id), 'the session: id is no letter with a number');
++  check(one.role === 'reading', 'the session: this runner knows only one role, reading');
++  check(typeof one.model === 'string' && /^(claude-[a-z]+-\d+(-\d+)*|gpt-\d+(\.\d+)*(-[a-z]+)*)$/.test(one.model) && !one.model.endsWith('-latest'), 'the session: model has no exact version');
++  check(['low', 'medium', 'high', 'xhigh', 'max'].includes(one.effort as string), 'the session: effort is unknown');
++  const program = typeof one.program === 'string' ? /^(Claude Code|Codex) (\d+\.\d+\.\d+)$/.exec(one.program) : null;
++  check(program !== null, 'the session: program is not Claude Code or Codex with an exact version');
++  check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
++  check(Number.isInteger(one.minutes) && (one.minutes as number) >= 1 && (one.minutes as number) <= LONGEST, `the session: minutes is no whole number from 1 to ${LONGEST}`);
++  check(one.instructions === null, "the session: instructions has to be null. Other words in place of the program's own are not decided yet");
++
++  const reserve = fields(all.reserve, FIELDS.reserve, 'reserve').reading;
++  check(reserve === 0 || reserve === 1, 'reserve: a reading has one in reserve or none');
++  check(all.ceiling === 1 + Number(reserve), 'ceiling is not the reading and its reserve');
++
++  const message: Listed[] = [];
++  const kinds: (string | null)[] = [];
++  check(Array.isArray(one.message), 'the session: message is no list');
++  for (const entry of Array.isArray(one.message) ? one.message : []) {
++    const { path, sha256 } = fields(entry, FIELDS.file, 'a file of the message');
++    if (typeof path !== 'string' || !PLAIN_PATH.test(path)) { problems.push(`${JSON.stringify(path)} is no plain path`); continue; }
++    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
++    check(!message.some(file => file.path.toLowerCase() === path.toLowerCase()), `${path} stands twice`);
++    const kind = kindOf(path, String(all.unit), String(all.commission));
++    check(kind !== null, `${path} must not reach this reader`);
++    message.push({ path, sha256: String(sha256) });
++    kinds.push(kind);
++  }
++  check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
++  check(kinds.includes('text'), 'the message holds no text');
++  check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
++
++  if (problems.length) throw new Stop(problems.join('\n'));
++  return {
++    id: all.id as string, unit: all.unit as string, commission: all.commission as string, supersedes: all.supersedes as string | null,
++    pin: pin.commit as string, harness: evidence.harness_commit as string,
++    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, message },
++  };
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+new file mode 100644
+index 0000000..587d757
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+@@ -0,0 +1,119 @@
++// For the tests only: a small GitHub on this computer, a clone of it, and a house whose authorization has been accepted.
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import type { TestContext } from 'node:test';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { makeTempDir, removeTree, runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
++
++export const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
++export const skill = fileURLToPath(new URL('../..', import.meta.url)).replace(/[\\/]$/, '');
++export const unit = 'playhouses/andersen';
++export const commission = 'playhouses-andersen';
++export const folder = `${unit}/commissions/${commission}`;
++const flyman = 'playmaking/opera/skills/khai-flyman';
++
++export const page = (title: string, body: string, more = '') => `---\ntitle: "${title}"\nlanguage: da\n${more}owner: playhouses/andersen/playhouse.md\n---\n\n${body}\n`;
++export const texts: Record<string, string> = {
++  [`${folder}/reading-danish.md`]: page('Instruks', 'Læs teksterne. Skriv, hvad der ikke er dansk.'),
++  [`${unit}/playhouse.md`]: page('Et hus', '## Owner\n\nHuset er åbent til søndag.', 'voice: "Huset taler selv."\n'),
++  [`${unit}/company/README.md`]: page('Selskabet', '# Selskabet\n\nHer er et selskab.'),
++  [`${unit}/company/narrator.md`]: page('Fortæller', '## Has\n\nMan må begynde, før alle har sat sig.'),
++};
++
++export type Form = { pin: string; harness: string; message?: [string, string][]; id?: string; supersedes?: string; change?: (text: string) => string };
++export function authorization({ pin, harness, message = Object.entries(texts).map(([path, text]) => [path, sha256(text)]), id = 'auth-006', supersedes = 'null', change = text => text }: Form): string {
++  return change(`---
++title: Authorization of a reading of the Danish
++language: en
++type: run-authorization
++id: ${id}
++guid: "daef6fee-68d2-5368-9584-138cbc174589"
++commission: ${commission}
++unit: ${unit}
++supersedes: ${supersedes}
++definition_pin:
++  repo: Kai-Hacks-AI/KHAI-PLAYS
++  commit: "${pin}"
++evidence_pins:
++  promptbook_sha256: null
++  scorer_sha256: null
++  harness_commit: "${harness}"
++sessions:
++  - id: R1
++    role: reading
++    model: claude-sonnet-5-6
++    effort: medium
++    program: Claude Code 2.1.351
++    tools: []
++    minutes: 30
++    instructions: null
++    message:
++${message.map(([path, sha]) => `      - path: ${path}\n        sha256: "${sha}"`).join('\n')}
++reserve:
++  reading: 1
++ceiling: 2
++stop_rules:
++  - The planned number of sessions is reached.
++cost_ceiling: null
++---
++
++# Authorization of a reading of the Danish
++
++One reading. Not a content approval.
++`);
++}
++
++const env = { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key))), GIT_CONFIG_NOSYSTEM: '1' };
++export function git(cwd: string, ...args: string[]): string {
++  const done = runArgv('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args], { cwd, env });
++  const detail = done.detail as RunDetail;
++  assert.ok(detail?.started && detail.status === 0, `git ${args.join(' ')}: ${detail?.stderr}`);
++  return detail.stdout.toString('utf8').trim();
++}
++
++export function stage(t: TestContext) {
++  const { path: root } = makeTempDir('khai-session-').detail as { path: string };
++  t.after(() => { removeTree(root); });
++  const github = join(root, 'github');
++  const clone = join(root, 'clone');
++  const runner = join(root, 'runner');
++  mkdirSync(github);
++  git(github, 'init', '-q', '-b', 'repertoire');
++  const put = (files: Record<string, string | null>, words = 'change') => {
++    for (const [path, text] of Object.entries(files)) {
++      if (text === null) rmSync(join(github, path));
++      else { mkdirSync(dirname(join(github, path)), { recursive: true }); writeFileSync(join(github, path), text); }
++    }
++    git(github, 'add', '-A');
++    git(github, 'commit', '-q', '-m', words);
++    return git(github, 'rev-parse', 'HEAD');
++  };
++  const on = (branch: string, ...from: string[]) => git(github, 'checkout', '-q', ...(from.length ? ['-b', branch, ...from] : [branch]));
++
++  // The default branch: who is registered for what. The runner: its own Rehearsal in OPERA.
++  put({
++    'delivery/commissions/playhouses-andersen.json': JSON.stringify({ rehearsal: 'rehearsal/playhouses/andersen', unit, issue: 500 }),
++    'delivery/commissions/old-andersen.json': JSON.stringify({ rehearsal: 'rehearsal/houses/andersen', unit, issue: 400, spent: true }),
++    'delivery/commissions/session-runner.json': JSON.stringify({ rehearsal: 'rehearsal/opera/session-runner', unit: flyman, issue: 613 }),
++  });
++  on('rehearsal/opera/session-runner', 'repertoire');
++  const code = { 'package.json': '{"name":"khai-flyman"}\n', 'package-lock.json': '{"packages":{"node_modules/tool":{"version":"1.0.0","integrity":"sha512-right"},"node_modules/typescript":{"version":"5.9.3","integrity":"sha512-dev","dev":true}}}\n', 'scripts/session/run.ts': 'export const run = 1;\n' };
++  const harness = put(Object.fromEntries(Object.entries(code).map(([path, text]) => [`${flyman}/${path}`, text])));
++  cpSync(join(github, flyman), runner, { recursive: true });
++  mkdirSync(join(runner, 'node_modules', 'tool'), { recursive: true });
++  writeFileSync(join(runner, 'node_modules', '.package-lock.json'), '{"packages":{"node_modules/tool":{"version":"1.0.0","integrity":"sha512-right"}}}');
++
++  // The house: its texts, then the authorization, by itself.
++  on('rehearsal/playhouses/andersen', 'repertoire');
++  const pin = put(texts, 'texts');
++  const authorize = (form: Partial<Form> = {}) => put({ [`${folder}/authorizations/${form.id ?? 'auth-006'}.md`]: authorization({ pin, harness, ...form }) }, 'authorization');
++
++  // The clone knows GitHub by its real address, and Git leads it to the folder here. It has seen nothing of the Rehearsals yet.
++  mkdirSync(clone);
++  git(clone, 'init', '-q', '-b', 'repertoire');
++  git(clone, 'remote', 'add', 'origin', 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS.git');
++  git(clone, 'config', `url.${pathToFileURL(github).href}.insteadOf`, 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS.git');
++  return { root, github, clone, runner, pin, harness, put, on, authorize };
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/links.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/links.test.ts
+new file mode 100644
+index 0000000..2d40642
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/links.test.ts
+@@ -0,0 +1,41 @@
++// T6: KAAL's look for links, tried with every kind before the runner relies on it.
++// The placeholder of a cloud folder can't be made by a test. On Windows, name one in KHAI_CLOUD_PLACEHOLDER, a file that is only in the cloud.
++import assert from 'node:assert/strict';
++import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test, type TestContext } from 'node:test';
++import { inspectPath, makeLink, makeTempDir, removeTree, type PathInfo } from '@kaihacksai/kaal-hosts';
++import { skill } from './fixture.ts';
++
++const kind = (path: string) => (inspectPath(path).detail as PathInfo).kind;
++const room = (t: TestContext) => { const { path } = makeTempDir('khai-links-').detail as { path: string }; t.after(() => { removeTree(path); }); mkdirSync(join(path, 'folder')); writeFileSync(join(path, 'file'), 'x'); return path; };
++
++test('a file and a folder are what they are', t => {
++  const path = room(t);
++  assert.deepEqual([kind(join(path, 'file')), kind(join(path, 'folder')), kind(join(path, 'nothing'))], ['file', 'folder', 'absent']);
++});
++
++for (const [link, target] of [['symbolic', 'file'], ['symbolic', 'folder'], ['junction', 'folder']] as const) {
++  test(`a ${link} link to a ${target} is seen as a link`, t => {
++    const path = room(t);
++    const made = makeLink(link, join(path, target), join(path, 'link'));
++    if (made.outcome === 'FAIL' && made.diagnostics[0].code === 'link-refused') return t.skip('this account may not make one');
++    assert.equal(made.outcome, 'PASS');
++    assert.equal(kind(join(path, 'link')), 'link');
++    removeTree(join(path, target));
++    assert.equal(kind(join(path, 'link')), 'link', 'also when it leads nowhere');
++  });
++}
++
++test('the placeholder of a cloud folder: how it is seen', { skip: process.env.KHAI_CLOUD_PLACEHOLDER ? false : 'KHAI_CLOUD_PLACEHOLDER names none' }, t => {
++  // Nothing relies on this yet. The room of part 2 has to know the answer.
++  t.diagnostic(`KAAL sees it as: ${kind(process.env.KHAI_CLOUD_PLACEHOLDER!)}`);
++});
++
++test('KAAL\'s package is pinned to one version and one hash', () => {
++  const lock = JSON.parse(readFileSync(join(skill, 'package-lock.json'), 'utf8'));
++  const installed = JSON.parse(readFileSync(join(skill, 'node_modules', '.package-lock.json'), 'utf8'));
++  const integrity = 'sha512-I/Z5rc6/9YkPB7VqAPPBk8KoHShUlpyDRhnPLv5l8FyybdSGz759GYtAyMfuQ2KLJddkZStnCkulxjuHo5cSAw==';
++  for (const { packages } of [lock, installed]) assert.deepEqual([packages['node_modules/@kaihacksai/kaal-hosts'].version, packages['node_modules/@kaihacksai/kaal-hosts'].integrity], ['0.0.1-rc.1', integrity]);
++  assert.equal(lock.packages[''].dependencies['@kaihacksai/kaal-hosts'], '0.0.1-rc.1');
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
+new file mode 100644
+index 0000000..3f89d70
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
+@@ -0,0 +1,50 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { Stop } from './authorization.ts';
++import { folder, page, sha256, texts, unit } from './fixture.ts';
++import { layOut } from './message.ts';
++
++const files = (all: Record<string, string | Buffer>) => ({ commissionFolder: folder, files: Object.entries(all).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })) });
++const refused = (all: Record<string, string | Buffer>, words: RegExp) => assert.throws(() => layOut(files(all)), (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++const question = `${folder}/reading-danish.md`;
++
++test('the message is the question and the texts in their order, each under its title, and nothing of our folders', () => {
++  const message = layOut(files(texts));
++  assert.equal(message.text, `Læs teksterne. Skriv, hvad der ikke er dansk.
++
++# Et hus
++
++Huset taler selv.
++
++## Owner
++
++Huset er åbent til søndag.
++
++# Selskabet
++
++Her er et selskab.
++
++# Fortæller
++
++## Has
++
++Man må begynde, før alle har sat sig.
++`);
++  assert.equal(message.sha256, sha256(message.text));
++  assert.equal(message.characters, [...message.text].length);
++  assert.doesNotMatch(message.text, /playhouses\/|owner:|---/);
++});
++
++test('the same files give the same message, byte for byte, and another order gives another', () => {
++  assert.deepEqual(layOut(files(texts)), layOut(files(texts)));
++  const turned = Object.fromEntries(Object.entries(texts).reverse());
++  assert.notEqual(layOut(files(turned)).text, layOut(files(texts)).text);
++  assert.ok(layOut(files(turned)).text.endsWith('Læs teksterne. Skriv, hvad der ikke er dansk.\n'));
++});
++
++test('a text without a title or without words, and bytes that are no clean text, are refused', () => {
++  refused({ [question]: texts[question], [`${unit}/playhouse.md`]: 'No front matter.\n' }, /playhouse\.md.*front matter/);
++  refused({ [question]: texts[question], [`${unit}/playhouse.md`]: '---\nlanguage: da\n---\n\nWords.\n' }, /playhouse\.md.*title/);
++  refused({ [question]: page('Instruks', ''), [`${unit}/playhouse.md`]: texts[`${unit}/playhouse.md`] }, /reading-danish\.md.*empty/);
++  for (const bytes of [Buffer.from([0xff, 0xfe, 0x41]), Buffer.from('\uFEFF---\ntitle: x\n---\n\nx\n'), Buffer.from('---\r\ntitle: x\r\n---\r\n\r\nx\r\n'), Buffer.from('---\ntitle: x\n---\n\nx\0\n')]) refused({ [question]: texts[question], [`${unit}/playhouse.md`]: bytes }, /playhouse\.md/);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/message.ts b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+new file mode 100644
+index 0000000..301afc5
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+@@ -0,0 +1,31 @@
++// Puts the files of an authorization into one message, in its order. The same files always give the same message.
++import { createHash } from 'node:crypto';
++import type { Accepted } from './accepted.ts';
++import { split, Stop } from './authorization.ts';
++
++export type Message = { text: string; sha256: string; characters: number };
++
++const line = (value: unknown) => typeof value === 'string' && value.trim() !== '' && !value.includes('\n') ? value.trim() : null;
++
++/**
++ * The question arrives without a heading. Each text stands under its title, followed by its voice if it has one, as the author wrote them.
++ * The rest of the front matter stays out, because it tells the reader how our folders are built.
++ */
++export function layOut({ commissionFolder, files }: Pick<Accepted, 'commissionFolder' | 'files'>): Message {
++  const parts = files.map(({ path, bytes }) => {
++    let decoded: string;
++    try { decoded = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Stop(`${path}: it is no clean text`); }
++    if (/[\0\uFEFF]/.test(decoded)) throw new Stop(`${path}: it is no clean text`);
++    const { front, body: below } = split(decoded, path);
++    const body = below.replace(/^\n+|\s+$/g, '');
++    if (!body.trim()) throw new Stop(`${path}: it is empty below its front matter`);
++    if (path.startsWith(`${commissionFolder}/`)) return body;
++    const title = line(front.title);
++    if (!title) throw new Stop(`${path}: it has no title`);
++    const heading = `# ${title}`;
++    const voice = line(front.voice);
++    return [...(body.split('\n')[0].trimEnd() === heading ? [] : [heading]), ...(voice ? [voice] : []), body].join('\n\n');
++  });
++  const text = `${parts.join('\n\n')}\n`;
++  return { text, sha256: createHash('sha256').update(text).digest('hex'), characters: [...text].length };
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+new file mode 100644
+index 0000000..9ed7d1f
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+@@ -0,0 +1,62 @@
++import assert from 'node:assert/strict';
++import { homedir } from 'node:os';
++import { test } from 'node:test';
++import { readAuthorization, Stop } from './authorization.ts';
++import { authorization, folder, sha256, texts } from './fixture.ts';
++import { layOut } from './message.ts';
++import { lookThrough, recordOf, type Reading } from './record.ts';
++
++const pin = 'a'.repeat(40);
++const harness = 'b'.repeat(40);
++const found = {
++  authorization: readAuthorization(authorization({ pin, harness })), acceptedIn: 'c'.repeat(40), rehearsal: 'rehearsal/playhouses/andersen', path: `${folder}/authorizations/auth-006.md`, commissionFolder: folder,
++  files: Object.entries(texts).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })),
++};
++const message = layOut(found);
++const answer = 'Kære ejer, her er mit brev om zirkoner.';
++const good: Reading = {
++  began: new Date('2026-12-29T09:00:00.500Z'), milliseconds: 61_400, end: 'answered', exitCode: 0,
++  ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [] },
++  answer: Buffer.from(answer), said: Buffer.from(`{"said":"${answer}"}`), secrets: ['an-invented-login-000111222'],
++};
++const refused = (change: Partial<Reading>, words: RegExp) => assert.throws(() => recordOf(found, message, { ...good, ...change }), (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++
++test('the page has every hash, the time, what ran and how it ended', () => {
++  const page = recordOf(found, message, good);
++  assert.equal(page.path, `${folder}/authorizations/auth-006-record.md`);
++  for (const part of [pin, harness, found.acceptedIn, message.sha256, sha256(answer), sha256(good.said!), '2026-12-29 09:00:00', '61', 'claude-sonnet-5-6', '2.1.351', 'It answered', ...found.files.flatMap(file => [file.path, file.sha256])]) assert.ok(page.text.includes(part), part);
++  assert.match(page.text, /^---\ntitle: "Record of the reading under auth-006"\nlanguage: en\n---\n\n# Record of the reading under auth-006\n/);
++  assert.equal(recordOf(found, message, good).text, page.text);
++});
++
++test('a reading that failed gets its page too, whatever is missing', () => {
++  for (const end of ['time limit', 'error', 'empty answer', 'cut off', 'tool used', 'another program', 'not started'] as const) {
++    const page = recordOf(found, message, { ...good, end, exitCode: null, ran: null, answer: null, said: null }).text;
++    assert.match(page, /\*\*This reading doesn't count\.\*\*/);
++    assert.ok(page.includes(message.sha256));
++  }
++  const page = recordOf(found, message, { ...good, end: 'another program', ran: { ...good.ran!, model: 'claude-other-1-0', tools: ['Read'] } }).text;
++  assert.match(page, /claude-other-1-0/);
++  assert.match(page, /Read/);
++});
++
++test('it doesn\'t call a reading good that ran otherwise than authorized, or that says nothing', () => {
++  for (const ran of [{ model: 'claude-other-1-0' }, { version: '2.1.352' }, { program: 'Codex' }, { effort: 'high' }, { tools: ['Read'] }, { connectors: ['mail'] }]) refused({ ran: { ...good.ran!, ...ran } }, /answered/);
++  refused({ ran: null }, /answered/);
++  refused({ answer: Buffer.from(' \n') }, /answered/);
++  refused({ said: null }, /answered/);
++  refused({ exitCode: 1 }, /answered/);
++});
++
++test('no login, no folder of this computer, no number of a session and no word of what was said can stand in it', () => {
++  const ran = good.ran!;
++  assert.ok(!recordOf(found, message, good).text.includes('zirkoner'));
++  for (const model of ['sk-ant-oat01-abc', 'an-invented-login-000111222', 'C:\\Users\\somebody', 'C:/rooms/one', '/home/somebody', '\\\\server\\share', homedir(), 'daef6fee-68d2-5368-9584-138cbc174589', answer]) refused({ end: 'another program', ran: { ...ran, model } }, /must not stand|can't stand/);
++  refused({ end: 'tool used', ran: { ...ran, tools: ['a|b'] } }, /can't stand/);
++  refused({ end: 'tool used', secrets: ['claude-sonnet-5-6'] }, /must not stand/);
++});
++
++test('the finished page is looked through once more, whatever let something in', () => {
++  lookThrough('A page about `playhouses/andersen/playhouse.md`, see https://github.com/x.', ['an-invented-login-000111222']);
++  for (const found of ['an-invented-login-000111222', 'sk-ant-oat01-x', 'eyJhbGciOiJIUzI1NiJ9', 'D:\\rooms', 'D:/rooms', '\\\\server\\share', '/home/x/y', '/Users/x/y', homedir(), 'daef6fee-68d2-5368-9584-138cbc174589']) assert.throws(() => lookThrough(`A page with ${found} in it.`, ['an-invented-login-000111222']), Stop, found);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+new file mode 100644
+index 0000000..c35a44c
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+@@ -0,0 +1,98 @@
++// Writes the public page about one reading, also about one that failed. No login, no folder of this computer, no number of the session
++// and no word of what was said can stand in it: it takes only values of a known form, and looks through the finished page once more.
++import { createHash } from 'node:crypto';
++import { homedir } from 'node:os';
++import type { Accepted } from './accepted.ts';
++import { Stop } from './authorization.ts';
++import type { Message } from './message.ts';
++
++/** What a program says that it was. An adapter reports it, and nothing here believes it without comparing. */
++export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[] };
++export type End = keyof typeof ENDS;
++export type Reading = {
++  began: Date | null; milliseconds: number; end: End; exitCode: number | null; ran: Ran | null;
++  /** The answer, and everything that was said. Only their hashes are written down. */
++  answer: Buffer | null; said: Buffer | null;
++  /** What must stand nowhere, such as the login that was lent. */
++  secrets: string[];
++};
++
++const ENDS = {
++  answered: 'It answered.',
++  'not started': 'It was not started.',
++  'time limit': 'The time limit stopped it.',
++  'another program': 'What ran was not what the authorization names.',
++  'tool used': 'It used a tool.',
++  'empty answer': 'Its answer was empty.',
++  'cut off': 'The program said that the answer was cut off.',
++  error: 'The program ended with an error.',
++} as const;
++
++const sha256 = (data: Buffer) => createHash('sha256').update(data).digest('hex');
++const code = (value: string) => `\`${value}\``;
++const table = (heads: string[], rows: string[][]) => [heads, heads.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
++/** A name or a version as programs give them. Anything longer or with other signs is no such thing. */
++const name = (value: string) => { if (!/^[A-Za-z0-9][A-Za-z0-9 ._:+()-]{0,63}$/.test(value)) throw new Stop("what the program reported can't stand in a record"); return value; };
++const names = (values: string[]) => values.map(name).join(', ') || 'none';
++
++/** How what ran differs from what was authorized. */
++export function differences({ authorization: { session } }: Pick<Accepted, 'authorization'>, ran: Ran): string[] {
++  const pairs: [string, string, string][] = [
++    ['program', session.program, ran.program], ['version', session.version, ran.version], ['model', session.model, ran.model], ['effort', session.effort, ran.effort],
++    ['tools', '', ran.tools.join(', ')], ['connectors', '', ran.connectors.join(', ')],
++  ];
++  return pairs.filter(([, wanted, was]) => wanted !== was).map(([what]) => what);
++}
++
++/** Stops when a login, a folder of this computer or the number of a session stands in a text that will be public. */
++export function lookThrough(text: string, secrets: string[]): void {
++  const shapes = [/sk-[a-z]+-/i, /eyJ[\w-]{10}/, /\b[A-Za-z]:[\\/]/, /\\\\/, /\/(home|Users|root|tmp|var|private)\//i, /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i];
++  if ([...secrets, homedir()].some(secret => secret.length > 1 && text.includes(secret)) || shapes.some(shape => shape.test(text))) throw new Stop('a login, a folder of this computer or the number of a session must not stand in a record');
++}
++
++export function recordOf(accepted: Accepted, message: Message, reading: Reading): { path: string; text: string } {
++  const { authorization: { id, pin, harness, session }, acceptedIn, path, files } = accepted;
++  const { began, milliseconds, end, exitCode, ran, answer, said, secrets } = reading;
++  const answered = end === 'answered';
++  if (answered && !(began && exitCode === 0 && ran && !differences(accepted, ran).length && said?.length && answer?.toString('utf8').trim())) {
++    throw new Stop('this reading can\'t be called answered: something is missing, or what ran is not what was authorized');
++  }
++  const text = `---
++title: "Record of the reading under ${id}"
++language: en
++---
++
++# Record of the reading under ${id}
++
++${ENDS[end]}${answered ? '' : " **This reading doesn't count.**"}
++
++${table(['', 'Authorized', 'Reported by the program'], [
++  ['Program', `${session.program} ${session.version}`, ran ? `${name(ran.program)} ${name(ran.version)}` : 'nothing'],
++  ['Model', session.model, ran ? name(ran.model) : 'nothing'],
++  ['Effort', session.effort, ran ? name(ran.effort) : 'nothing'],
++  ['Tools', 'none', ran ? names(ran.tools) : 'nothing'],
++  ['Connectors', 'none', ran ? names(ran.connectors) : 'nothing'],
++])}
++
++${table(['', ''], [
++  ['Began (UTC)', began ? began.toISOString().slice(0, 19).replace('T', ' ') : 'never'],
++  ['Seconds', `${Math.round(milliseconds / 1000)} of ${session.minutes * 60}`],
++  ['Exit code', exitCode === null ? 'none' : String(exitCode)],
++  ['Authorization, accepted in', code(acceptedIn)], ['Texts as of', code(pin)], ['Runner', code(harness)],
++])}
++
++## What the reader was given
++
++One message of ${message.characters} characters, SHA-256 ${code(message.sha256)}, from these files in this order:
++
++${table(['File', 'SHA-256'], files.map(file => [code(file.path), code(file.sha256)]))}
++
++## What stays private
++
++Neither the answer nor anything else that was said stands here. While they exist, they can be recognized by this:
++
++${table(['', 'SHA-256'], [['The answer', answer ? code(sha256(answer)) : 'none'], ['Everything that was said', said ? code(sha256(said)) : 'none']])}
++`;
++  lookThrough(text, secrets);
++  return { path: path.replace(/\.md$/, '-record.md'), text };
++}
