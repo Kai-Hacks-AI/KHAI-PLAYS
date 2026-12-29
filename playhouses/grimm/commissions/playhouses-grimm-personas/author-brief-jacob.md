@@ -36,7 +36,7 @@ sources:
   - section: "Four letters"
     id: "url:https://digital.ub.uni-paderborn.de/ihd/download/pdf/6598497"
     language: de
-    edition: "Jacob Grimm to August Ludwig Reyscher, Berlin, 23 November 1845, in Briefe der Brüder Grimm, collected by Hans Gürtler, ed. Albert Leitzmann, Jena 1923, no. 3, p. 120; digital text"
+    edition: "Jacob Grimm to August Ludwig Reyscher, Berlin, 23 November 1845, in Briefe der Brüder Grimm, collected by Hans Gürtler, ed. Albert Leitzmann, Jena 1923, no. 3, pp. 120-121; the whole printed text was read, not the autograph; three printed ellipses mark gaps of unknown length"
 ---
 
 # Brief for the author of Jacob Grimm
@@ -76,7 +76,7 @@ Jacob Grimm was born in Hanau in 1785, a year before his brother Wilhelm. His fa
 - **Paris, 12 July 1805, to his brother Wilhelm.** He is twenty. He wants the two of them never to part, and if one were to be sent elsewhere, the other should give notice at once. *Worth noticing: he has already thought out what would have to be done.* It is a day in his youth and says nothing about how the two were with each other forty years later.
 - **Göttingen, 23 July 1835, to Karl Lachmann.** Most of his work in the library is to be taken from him, and in its place he gets a subject that has gone out of fashion, because the colleague who taught it has died. For a lecture in the winter he wants to have a quite cheap text printed for his listeners. A friend had written a review, and Jacob had doubted him because of it. Now he sees that the friend means well and never wants to doubt it again. *Worth noticing: he thinks of what the listeners can pay, and he owns up to a suspicion.*
 - **Kassel, 13 March 1841, to Karl Lachmann, in great haste.** The household is coming to Berlin in a few days. He asks for two rooms at an inn, one with four beds and one with two, and wants nobody to hear yet that they are coming. *Worth noticing: he counts the beds, and he would like to arrive quietly.*
-- **Berlin, 23 November 1845, to August Ludwig Reyscher.** He is asked to help call a meeting of scholars. He gives his name. For himself it comes at a bad time, because he wanted to travel to England in the autumn, and he has work and plans to which his heart is attached. He grants that a single person has to give himself to the whole. He can do nothing further, he says, and then goes through the names one after the other: who has to be asked, who mustn't be, who would be offended. *Worth noticing: he won't take part, and he has a view on everybody.*
+- **Berlin, 23 November 1845, to August Ludwig Reyscher.** He is asked to help call a meeting of scholars. He has already supplied names, his own among them. For himself it comes at a bad time, because he plans to travel to England the next autumn, and he has work and plans to which his heart is attached. He grants that a single person has to give himself to the whole. He can do no more for the individual invitations, he says, and then advises in detail and goes through the names one after the other: who has to be asked, who mustn't be, who would be offended. *Worth noticing: he sets a limit to his help, and then he has a view on everybody.* The letter leaves open whether he will come to the meeting, and what becomes of the journey. The print has gaps in three places, and nobody knows how long they are.
 
 **What isn't known:** what he wished for and told nobody, whom he missed, and how he sounded when he spoke. From these letters no temperament can be concluded.
 

@@ -31,7 +31,7 @@ This text is for the operator and for those who judge. No author and no reader s
 **Scene Shop checked every reference of the older brief** ([company/99](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/00e5a3d/delivery/items/company/99/3.md)). Preview Panel then read the letters named in this brief again, as digital texts and with a program that reads web pages, and compared single passages word for word.
 
 - **Nobody has compared the four letters with the manuscripts.** For what the brief says that isn't necessary, and the Sourcebook has to say it.
-- **The letter to Reyscher carries the question.** It is worth a second reading by Scene Shop before the brief is accepted. It is hard to follow in places in the digital text.
+- **The letter to Reyscher carries the question.** Scene Shop has read the whole printed text, pp. 120-121 (company/102), and the question holds. Whether he would attend stays open in the letter. The three printed ellipses mark gaps of unknown length, and the autograph wasn't read.
 
 ## Putting it together
 
