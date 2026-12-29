@@ -49,15 +49,16 @@ function prepare(stage: Stage, unit: string, id: string) {
   return { room, accepted, adapter, message, program: adapter.find(stage.machine, session.version) };
 }
 
-function show(stage: Stage, { authorization: { id, session }, files }: Accepted, message: Message) {
+function show(stage: Stage, { authorization: { id, session }, files, opening }: Accepted, message: Message) {
   stage.say(`${id}: ${session.program} ${session.version}, ${session.model}, ${session.effort}, no tools, at most ${session.minutes} minutes`);
-  stage.say(`One message of ${message.characters} characters, from these files in this order:`);
+  stage.say(`Before it stands ${opening ? `our text ${opening.path}, in place of the program's own words` : "what the program says by itself"}`);
+  stage.say(`One message of ${message.characters} characters, ${session.layout === 'passages' ? 'in numbered passages from these files' : 'from these files in this order'}:`);
   for (const { path } of files) stage.say(`  ${path}`);
 }
 
 export function setUp(stage: Stage, unit: string, id: string): void {
   const { room, accepted, message } = prepare(stage, unit, id);
-  makeRoom(room, message.text);
+  makeRoom(room, message.text, message.opening);
   show(stage, accepted, message);
   stage.say(`The room is ready: ${room.folder}`);
   stage.say(`No model was asked. The next step asks one, once: ${command(unit, id, 'start')}`);
@@ -83,7 +84,7 @@ export async function read(stage: Stage, adapter: Adapter, program: Parameters<t
     input: message.text, milliseconds: session.minutes * (stage.minute ?? 60_000), said: room.said, errors: room.errors, stop: stage.stop,
   });
   const said = began ? readFileSync(room.said) : null;
-  const { answer, ran, end: told, remarks } = said ? adapter.read(said.toString('utf8'), room, message.text) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
+  const { answer, ran, end: told, remarks } = said ? adapter.read(said.toString('utf8'), room, message.text, message.opening) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
   const end = ((): End => {
     if (ended !== 'ended') return ended;
     if (told === 'tool used') return told;
@@ -99,7 +100,7 @@ export async function start(stage: Stage, unit: string, id: string): Promise<voi
   if (existsSync(early.begun)) throw new Stop(`this reading has begun already. It is never begun again, and its reserve needs your word. What came of it lies in ${early.folder}`);
   refuseBilledKeys(stage.environment, Object.values(stage.adapters).flatMap(({ login }) => login.refused));
   const { room, accepted, adapter, message, program } = prepare(stage, unit, id);
-  expectUntouched(room, message.text);
+  expectUntouched(room, message.text, message.opening);
   const { session } = accepted.authorization;
   show(stage, accepted, message);
   stage.say(`The program gets these variables of this computer and no other: ${Object.keys(fewVariables(stage.environment)).join(', ')}`);

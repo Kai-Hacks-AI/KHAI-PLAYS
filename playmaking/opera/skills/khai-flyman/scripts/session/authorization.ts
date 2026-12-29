@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 export class Stop extends Error {}
 
 export type Listed = { path: string; sha256: string };
-export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; message: Listed[] };
+export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[] };
 export type Authorization = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string; session: Session };
 
 export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
@@ -19,7 +19,7 @@ const FIELDS = {
   authorization: ['title', 'language', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'definition_pin', 'evidence_pins', 'sessions', 'reserve', 'ceiling', 'stop_rules', 'cost_ceiling'],
   definition_pin: ['repo', 'commit'],
   evidence_pins: ['promptbook_sha256', 'scorer_sha256', 'harness_commit'],
-  session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'message'],
+  session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'layout', 'message'],
   reserve: ['reading'],
   file: ['path', 'sha256'],
 };
@@ -86,7 +86,15 @@ export function readAuthorization(text: string): Authorization {
   check(program !== null, 'the session: program is not Claude Code or Codex with an exact version');
   check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
   check(Number.isInteger(one.minutes) && (one.minutes as number) >= 1 && (one.minutes as number) <= LONGEST, `the session: minutes is no whole number from 1 to ${LONGEST}`);
-  check(one.instructions === null, "the session: instructions has to be null. Other words in place of the program's own are not decided yet");
+  check(one.layout === 'texts' || one.layout === 'passages', 'the session: layout is neither texts nor passages');
+  let instructions: Listed | null = null;
+  if (one.instructions !== null) {
+    const { path, sha256 } = fields(one.instructions, FIELDS.file, 'instructions');
+    const inCommission = `${commissionFolder({ unit: String(all.unit), commission: String(all.commission) })}/`;
+    check(typeof path === 'string' && path.startsWith(inCommission) && /^[a-z0-9-]+-opening\.md$/.test(path.slice(inCommission.length)), `instructions: ${JSON.stringify(path)} is no opening text, a file <name>-opening.md of this commission`);
+    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
+    instructions = { path: String(path), sha256: String(sha256) };
+  }
 
   const reserve = fields(all.reserve, FIELDS.reserve, 'reserve').reading;
   check(reserve === 0 || reserve === 1, 'reserve: a reading has one in reserve or none');
@@ -107,12 +115,13 @@ export function readAuthorization(text: string): Authorization {
   }
   check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
   check(kinds.includes('text'), 'the message holds no text');
+  check(one.layout !== 'passages' || kinds[0] === 'question', 'before passages the question has to stand first');
   check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
 
   if (problems.length) throw new Stop(problems.join('\n'));
   return {
     id: all.id as string, unit: all.unit as string, commission: all.commission as string, supersedes: all.supersedes as string | null,
     pin: pin.commit as string, harness: evidence.harness_commit as string,
-    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, message },
+    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, instructions, layout: one.layout as Session['layout'], message },
   };
 }

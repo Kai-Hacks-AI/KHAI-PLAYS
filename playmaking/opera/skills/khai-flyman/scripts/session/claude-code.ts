@@ -54,7 +54,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
 
     shutIn: own,
 
-    words: ({ model, effort }) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true })],
+    words: ({ model, effort, instructions }, room) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true }), ...(instructions ? ['--system-prompt-file', room.opening] : [])],
 
     login: {
       file: '.credentials.json',
@@ -78,7 +78,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       return null;
     },
 
-    read(output, room, message) {
+    read(output, room, message, opening) {
       const said = lines(output);
       const init = said.find(item => item.type === 'system' && item.subtype === 'init');
       const answers = said.filter(item => item.type === 'assistant');
@@ -95,6 +95,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       const kept = files.flatMap(name => lines(readFileSync(join(projects, name), 'utf8')));
       const requests = kept.filter(item => item.type === 'api-request');
       const heard = kept.filter(item => item.type === 'user').map(item => typeof item.message?.content === 'string' ? item.message.content : (item.message?.content ?? []).map((block: Item) => block.text ?? '\0').join(''));
+      const before = kept.filter(item => item.attachment?.type === 'prompt_snapshot').map(item => JSON.stringify(item.attachment.systemPrompt));
       const added = kept.filter(item => item.type === 'attachment').map(item => item.attachment?.type);
 
       const ran = init ? {
@@ -113,6 +114,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
         if (!init || said.some(item => item.type === 'no JSON') || results.length !== 1 || result.is_error || result.subtype !== 'success') return 'error';
         if (init.apiKeySource !== 'none') return 'another program';
         if (heard.length !== 1 || heard[0] !== message || added.some(type => !ALWAYS_ADDED.includes(type))) return 'another message';
+        if (opening !== null && (!before.length || before.some(one => one !== JSON.stringify([opening])))) return 'another message';
         if (result.stop_reason === 'max_tokens' || result.stop_reason === 'model_context_window_exceeded' || result.num_turns !== 1) return 'cut off';
         if (result.stop_reason !== 'end_turn') return 'error';
         return answer.trim() ? 'answered' : 'empty answer';

@@ -1,4 +1,4 @@
-// The room of one reading: the message, and empty folders for the program. It lies outside every profile and every repository.
+// The room of one reading: the message, with an opening text if there is one, and empty folders for the program. It lies outside every profile and every repository.
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { inspectPath, realPath, removeTree, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
@@ -8,6 +8,8 @@ export type Room = {
   folder: string;
   /** Where the program runs. It is empty and stays so. */
   work: string; home: string; config: string; temp: string; message: string;
+  /** The opening text, if there is one of ours. */
+  opening: string;
   /** Everything that was said, the program's complaints, and the answer. */
   said: string; errors: string; answer: string;
   /** It is there as soon as the reading has begun. */
@@ -19,7 +21,7 @@ export type Room = {
 export function roomOf(rooms: string, name: string): Room {
   const folder = join(resolve(rooms), name);
   const at = (path: string) => join(folder, path);
-  return { folder, work: at('work'), home: at('home'), config: at('config'), temp: at('temp'), message: at('message.txt'), said: at('said.jsonl'), errors: at('errors.txt'), answer: at('answer.md'), begun: at('begun.txt'), record: at('record') };
+  return { folder, work: at('work'), home: at('home'), config: at('config'), temp: at('temp'), message: at('message.txt'), opening: at('opening.txt'), said: at('said.jsonl'), errors: at('errors.txt'), answer: at('answer.md'), begun: at('begun.txt'), record: at('record') };
 }
 
 const FOR_PROGRAMS = ['.git', '.claude', 'CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.md', '.codex', '.mcp.json'];
@@ -46,13 +48,14 @@ function closeToOthers(folder: string): void {
   if (!me || tool('icacls.exe', folder, '/inheritance:r', '/grant:r', `*${me}:(OI)(CI)F`)?.status !== 0) throw new Stop(`${folder} can't be closed to the other accounts of this computer`);
 }
 
-export function makeRoom(room: Room, message: string): void {
+export function makeRoom(room: Room, message: string, opening: string | null = null): void {
   if (kindOf(room.folder) !== 'absent') throw new Stop(`${room.folder} exists already. If no reading has begun there, take it away yourself and run setup again`);
   try {
     mkdirSync(room.folder, { recursive: true });
     closeToOthers(room.folder);
     for (const folder of [room.work, room.home, room.config, room.temp]) mkdirSync(folder);
     writeFileSync(room.message, message);
+    if (opening !== null) writeFileSync(room.opening, opening);
   } catch (error) {
     removeTree(room.folder);
     throw error;
@@ -70,13 +73,14 @@ export function everything(folder: string): { path: string; kind: Kind }[] {
 }
 
 /** The room is exactly as setup made it. What it has to be follows from the authorization, so no list in the room can be changed with it. */
-export function expectUntouched(room: Room, message: string): void {
+export function expectUntouched(room: Room, message: string, opening: string | null = null): void {
   if (kindOf(room.folder) !== 'folder') throw new Stop('there is no room yet. Run setup first');
-  const wanted = new Map<string, string>([...[room.work, room.home, room.config, room.temp].map(path => [path, 'folder'] as const), [room.message, 'file']]);
+  const files = new Map([[room.message, message], ...(opening === null ? [] : [[room.opening, opening] as const])]);
+  const wanted = new Map<string, string>([...[room.work, room.home, room.config, room.temp].map(path => [path, 'folder'] as const), ...[...files.keys()].map(path => [path, 'file'] as const)]);
   const there = everything(room.folder);
   const link = there.find(({ kind }) => kind === 'link');
   if (link) throw new Stop(`a link lies in the room: ${link.path}`);
   const wrong = [...there.filter(({ path, kind }) => wanted.get(path) !== kind).map(({ path }) => path), ...[...wanted.keys()].filter(path => !there.some(one => one.path === path))];
-  if (!wrong.length && !readFileSync(room.message).equals(Buffer.from(message))) wrong.push(room.message);
+  if (!wrong.length) for (const [path, text] of files) if (!readFileSync(path).equals(Buffer.from(text))) wrong.push(path);
   if (wrong.length) throw new Stop(`the room has changed since setup: ${[...new Set(wrong)].map(path => relative(room.folder, path)).join(', ')}`);
 }

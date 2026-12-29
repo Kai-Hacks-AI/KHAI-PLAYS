@@ -55,7 +55,7 @@ export function lookThrough(text: string, secrets: string[]): void {
 }
 
 export function recordOf(accepted: Accepted, message: Message, reading: Reading): { path: string; text: string } {
-  const { authorization: { id, pin, harness, session }, acceptedIn, path, files } = accepted;
+  const { authorization: { id, pin, harness, session }, acceptedIn, path, files, opening } = accepted;
   const { began, milliseconds, end, exitCode, ran, answer, said, secrets } = reading;
   const answered = end === 'answered';
   if (answered && !(began && exitCode === 0 && ran && !differences(accepted, ran).length && said?.length && answer?.toString('utf8').trim())) {
@@ -88,7 +88,9 @@ ${table(['', ''], [
 
 ## What the reader was given
 
-One message of ${message.characters} characters, SHA-256 ${code(message.sha256)}, from these files in this order:
+Before the message stood ${opening ? `our opening text ${code(opening.path)}, SHA-256 ${code(opening.sha256)}, in place of the program's own words` : "the program's own words"}.
+
+One message of ${message.characters} characters, SHA-256 ${code(message.sha256)}, ${session.layout === 'passages' ? 'in passages from these files. They were numbered and stood in another order' : 'from these files in this order'}:
 
 ${table(['File', 'SHA-256'], files.map(file => [code(file.path), code(file.sha256)]))}
 

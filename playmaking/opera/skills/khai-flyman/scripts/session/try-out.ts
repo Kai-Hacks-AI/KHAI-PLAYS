@@ -23,7 +23,7 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
   const inRoom = async (action: (room: Room) => Promise<void> | void) => {
     const room = roomOf(stage.machine.rooms, `try-${randomBytes(4).toString('hex')}`);
     refusePlace(room.folder, stage.profile);
-    makeRoom(room, message.text);
+    makeRoom(room, message.text, message.opening);
     try { await action(room); } finally { removeTree(room.folder); }
     if (existsSync(room.folder)) stage.say(`Look: ${room.folder} couldn't be taken away. Nothing private lies in it`);
   };
@@ -46,6 +46,7 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
     tell(reading.end === 'answered' && reading.answer?.toString('utf8') === ANSWER, 'the answer comes back unchanged', `${reading.end}, exit code ${reading.exitCode}, ${JSON.stringify(readFileSync(room.errors, 'utf8').slice(0, 300))}`);
     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
+    if (message.opening !== null) tell(first?.opening === message.opening, 'our opening text stands in place of the program\'s own', first?.opening.slice(0, 80));
     tell(first?.tools.length === 0, 'no tool is offered', first?.tools.join(', '));
     tell(reading.ran?.otherSkills.length === 0, 'it says which Skills it has, and none is there that nobody allowed', reading.ran?.otherSkills.join(', '));
     tell(remarks.length === 0, 'there is nothing to remark', remarks.join(', '));
@@ -76,10 +77,10 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
   });
   await inRoom(room => {
     writeFileSync(join(room.work, 'more.txt'), '');
-    tell(stopped(() => expectUntouched(room, message.text)), 'a file put into the room afterwards is noticed');
+    tell(stopped(() => expectUntouched(room, message.text, message.opening)), 'a file put into the room afterwards is noticed');
     removeTree(join(room.work, 'more.txt'));
     const { outcome } = makeLink('junction', stage.machine.rooms, join(room.work, 'link'));
-    tell(outcome === 'PASS' && stopped(() => expectUntouched(room, message.text)), 'a link in the room is noticed', outcome);
+    tell(outcome === 'PASS' && stopped(() => expectUntouched(room, message.text, message.opening)), 'a link in the room is noticed', outcome);
     removeTree(join(room.work, 'link'));
   });
   stage.say(good ? 'Everything holds. No model was asked.' : 'Something doesn\'t hold. No reading before that is clear. No model was asked.');

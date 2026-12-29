@@ -5,7 +5,7 @@ import { test, type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Stop } from './authorization.ts';
 import { claudeCode } from './claude-code.ts';
-import { emptyFolder, folder, inventedLogin, sha256, stage, texts, unit, type Form } from './fixture.ts';
+import { emptyFolder, folder, inventedLogin, opening, sha256, stage, texts, unit, withOpening, type Form } from './fixture.ts';
 import { layOut } from './message.ts';
 import { publish, setUp, start, type Stage } from './session.ts';
 
@@ -15,7 +15,7 @@ const words = layOut({ commissionFolder: folder, files: Object.entries(texts).ma
 
 function house(t: TestContext, mode = 'good', form: Partial<Form> = {}) {
   const github = stage(t);
-  github.authorize(form);
+  github.authorize(form.change === withOpening ? { ...form, pin: github.put({ [opening[0]]: opening[1] }) } : form);
   const home = join(github.root, 'home');
   const store = join(home, 'logins', 'claude-code');
   mkdirSync(store, { recursive: true });
@@ -61,6 +61,16 @@ test('a reading from the yes to the record', async t => {
   assert.equal(readFileSync(join(worktree, folder, 'authorizations/auth-006-record.md'), 'utf8'), one.record());
   assert.throws(() => publish(one.on, unit, 'auth-006', worktree), stops(/exists already/));
   assert.throws(() => publish(one.on, unit, 'auth-006', emptyFolder(t)), stops(/authorizations/));
+});
+
+test('a reading with an opening text of ours', async t => {
+  const one = house(t, 'good', { change: withOpening });
+  await go(one);
+  assert.equal(one.inRoom('opening.txt'), 'You are a reader. Answer in a letter.');
+  assert.match(one.lines.join('\n'), /critic-opening\.md/);
+  assert.match(one.record(), /It answered\.[\s\S]*critic-opening\.md/);
+  const other = house(t, 'another opening', { change: withOpening });
+  await assert.rejects(go(other), stops(/another message/));
 });
 
 test('start before setup, twice, or after a failure: nothing runs', async t => {

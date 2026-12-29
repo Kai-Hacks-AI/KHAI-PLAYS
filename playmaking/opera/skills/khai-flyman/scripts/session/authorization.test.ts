@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readAuthorization, Stop } from './authorization.ts';
-import { authorization, commission, folder, sha256, texts, unit } from './fixture.ts';
+import { authorization, commission, folder, opening, sha256, texts, unit, withOpening } from './fixture.ts';
 
 const pin = 'a'.repeat(40);
 const harness = 'b'.repeat(40);
@@ -24,7 +24,7 @@ test('Codex can be named too', () => {
 
 test('every field that is missing stops it, and the field is named', () => {
   for (const field of ['title', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'ceiling', 'cost_ceiling']) refused(swap(new RegExp(`^${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
-  for (const field of ['role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions']) refused(swap(new RegExp(`^    ${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
+  for (const field of ['role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'layout']) refused(swap(new RegExp(`^    ${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
   refused(swap(/^  harness_commit: .*\n/m, ''), /harness_commit is missing/);
 });
 
@@ -59,7 +59,23 @@ test('one authorization is one reading with at most one in reserve', () => {
   refused(swap('minutes: 30', 'minutes: 100000'), /minutes/);
 });
 
-test('other words in place of the program\'s own are not decided yet', () => refused(swap('instructions: null', 'instructions: words.md'), /instructions/));
+test('an opening text of ours is a file of the commission with its hash, and nothing else', () => {
+  assert.equal(readAuthorization(good).session.instructions, null);
+  assert.deepEqual(readAuthorization(withOpening(good)).session.instructions, { path: opening[0], sha256: sha256(opening[1]) });
+  refused(swap('instructions: null', 'instructions: words.md'), /instructions holds no fields/);
+  for (const path of [`${folder}/reading-danish.md`, `${folder}/author-brief-company.md`, `${folder}/authorizations/critic-opening.md`, `${unit}/critic-opening.md`, 'playhouses/grimm/commissions/playhouses-grimm/critic-opening.md', '../critic-opening.md', `${'x'.repeat(folder.length + 1)}critic-opening.md`]) refused(withOpening(good).replace(opening[0], path), /no opening text/);
+  refused(withOpening(good).replace(sha256(opening[1]), 'abc'), /critic-opening\.md has no whole hash/);
+  const [first, ...rest] = Object.entries(texts).map(([path, text]) => [path, sha256(text)] as [string, string]);
+  refused(authorization({ pin, harness, message: [first, [opening[0], sha256(opening[1])], ...rest] }), /must not reach/);
+});
+
+test('the texts arrive whole or in passages, and passages need their question first', () => {
+  assert.equal(readAuthorization(good).session.layout, 'texts');
+  assert.equal(readAuthorization(swap('layout: texts', 'layout: passages')).session.layout, 'passages');
+  refused(swap('layout: texts', 'layout: words'), /layout/);
+  const [first, ...rest] = Object.entries(texts).map(([path, text]) => [path, sha256(text)] as [string, string]);
+  refused(authorization({ pin, harness, message: [...rest, first], change: text => text.replace('layout: texts', 'layout: passages') }), /question has to stand first/);
+});
 
 test('each file has a plain path and a whole hash, and stands once', () => {
   const one = Object.entries(texts).map(([path, text]) => [path, sha256(text)] as [string, string]);

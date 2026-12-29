@@ -23,6 +23,10 @@ export const texts: Record<string, string> = {
   [`${unit}/company/narrator.md`]: page('Fortæller', '## Has\n\nMan må begynde, før alle har sat sig.'),
 };
 
+/** Three sentences that stand in place of the program's own. */
+export const opening: [string, string] = [`${folder}/critic-opening.md`, '---\ntitle: The opening text\nlanguage: en\n---\n\nYou are a reader. Answer in a letter.\n'];
+export const withOpening = (text: string) => text.replace('instructions: null', `instructions:\n      path: ${opening[0]}\n      sha256: "${sha256(opening[1])}"`);
+
 export type Form = { pin: string; harness: string; message?: [string, string][]; id?: string; supersedes?: string; change?: (text: string) => string };
 export function authorization({ pin, harness, message = Object.entries(texts).map(([path, text]) => [path, sha256(text)]), id = 'auth-006', supersedes = 'null', change = text => text }: Form): string {
   return change(`---
@@ -50,6 +54,7 @@ sessions:
     tools: []
     minutes: 30
     instructions: null
+    layout: texts
     message:
 ${message.map(([path, sha]) => `      - path: ${path}\n        sha256: "${sha}"`).join('\n')}
 reserve:

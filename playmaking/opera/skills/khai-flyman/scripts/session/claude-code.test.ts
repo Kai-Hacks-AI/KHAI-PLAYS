@@ -10,7 +10,8 @@ import { emptyFolder, inventedLogin } from './fixture.ts';
 import { makeRoom, roomOf } from './room.ts';
 
 const stops = (action: () => unknown, words: RegExp) => assert.throws(action, (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
-const session = { model: 'claude-sonnet-5-6', effort: 'medium' };
+const session = { model: 'claude-sonnet-5-6', effort: 'medium', instructions: null };
+const ours = { ...session, instructions: { path: 'x', sha256: 'x' } };
 const nothing = { clone: '', rooms: '' };
 
 /** An installed program: its folder, its version and a file that answers. On Windows no small script can stand in for an .exe. */
@@ -68,13 +69,13 @@ test('it starts without tools, connectors and settings, and keeps everything in 
 });
 
 const fake = fileURLToPath(new URL('./fake-program.ts', import.meta.url));
-function read(t: TestContext, mode: string) {
+function read(t: TestContext, mode: string, opening: string | null = null) {
   const adapter = claudeCode();
   const room = roomOf(emptyFolder(t), 'a');
-  makeRoom(room, 'Læs.\n');
+  makeRoom(room, 'Læs.\n', opening);
   writeFileSync(join(room.config, adapter.login.file), inventedLogin());
-  const done = runArgv(process.execPath, [fake, mode, ...adapter.words(session, room)], { cwd: room.work, env: { ...process.env, ...adapter.shutIn(room) }, input: Buffer.from('Læs.\n') });
-  return adapter.read((done.detail as { stdout: Buffer }).stdout.toString('utf8'), room, 'Læs.\n');
+  const done = runArgv(process.execPath, [fake, mode, ...adapter.words(opening ? ours : session, room)], { cwd: room.work, env: { ...process.env, ...adapter.shutIn(room) }, input: Buffer.from('Læs.\n') });
+  return adapter.read((done.detail as { stdout: Buffer }).stdout.toString('utf8'), room, 'Læs.\n', opening);
 }
 
 test('it reports what really ran, and the answer unchanged', t => {
@@ -99,7 +100,7 @@ test('how it ended', t => {
   };
   for (const [mode, end] of Object.entries(ends)) assert.equal(read(t, mode).end, end, mode);
   assert.equal(read(t, 'says nothing').ran, null);
-  assert.equal(claudeCode().read('no JSON\n', roomOf(emptyFolder(t), 'a'), 'x').end, 'error');
+  assert.equal(claudeCode().read('no JSON\n', roomOf(emptyFolder(t), 'a'), 'x', null).end, 'error');
 });
 
 test('of the Skills only those beyond the two allowed are reported, and what can\'t be read counts as unknown', t => {
@@ -107,8 +108,17 @@ test('of the Skills only those beyond the two allowed are reported, and what can
   for (const mode of ['says no Skills', 'says Skills unreadably', 'says one Skill unreadably']) assert.deepEqual(read(t, mode).ran?.otherSkills, ['unknown'], mode);
 });
 
+test('an opening text stands in place of the program\'s own, alone, or the reading doesn\'t count', t => {
+  const room = roomOf(emptyFolder(t), 'a');
+  const words = claudeCode().words(ours, room);
+  assert.equal(words[words.indexOf('--system-prompt-file') + 1], room.opening);
+  assert.equal(read(t, 'good', 'You read.').end, 'answered');
+  for (const mode of ['another opening', 'more before it', 'no word of what stood before']) assert.equal(read(t, mode, 'You read.').end, 'another message', mode);
+  assert.equal(read(t, 'another opening').end, 'answered');
+});
+
 test('extra usage that is billed is told', t => {
   const room = roomOf(emptyFolder(t), 'a');
   makeRoom(room, 'x');
-  assert.match(claudeCode().read(JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { isUsingOverage: true } }), room, 'x').remarks.join(), /billed/);
+  assert.match(claudeCode().read(JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { isUsingOverage: true } }), room, 'x', null).remarks.join(), /billed/);
 });
