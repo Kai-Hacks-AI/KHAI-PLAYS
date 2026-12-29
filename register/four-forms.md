@@ -120,19 +120,20 @@ Benefit and cost can both be true. Then the result names both, and doesn't add t
 | | Step | The Owner decides |
 |---:|---|---|
 | 1 | This design | whether it is worth doing, and the two questions below |
-| 2 | One scene, its list and the pages are made | the briefs, and each writing session |
-| 3 | **A first try on one scene:** five sessions, one for each group. It shows only whether the task is too easy or too hard | the five sessions |
-| 4 | The other scenes. Then everything is fixed by hash | the comparison and its readers |
-| 5 | The result, in one page | what it means for castings |
+| 2 | **The Persona is written,** by an author who doesn't know that there is a comparison | her brief, and the session that writes her. **This is a yes of its own** |
+| 3 | One scene, its list, the Position's page and the page about her voice are made, by others than her author | the briefs, and each writing session |
+| 4 | **A first try on one scene:** five sessions, one for each group. It shows only whether the task is too easy or too hard | the five sessions |
+| 5 | The other scenes. Then everything is fixed by hash | the comparison and its readers |
+| 6 | The result, in one page | what it means for castings |
 
 It can stop after each step. The first try doesn't count towards the result.
 
 ## Two questions for the Owner
 
-1. **Which Persona?** We recommend one that you would really consider for the Company, written in English by an author who doesn't know of this comparison. A historical person would bring what the model already knows about them, and Jette Wulff speaks Danish. One made only for the test would prove little about those you care for.
+1. **Which Persona?** We recommend one that you would really consider for the Company, written in English by an author who doesn't know of this comparison. The Impresario agrees with that. A historical person would bring what the model already knows about them, and Jette Wulff speaks Danish. One made only for the test would prove little about those you care for.
 2. **Which Position?** We recommend a page made for this, somebody who reads drafts. Of the accepted ones the Critic is closest, but the Critic has no place in the making, and this task ends with a rewritten passage.
 
-*Words for a yes: "Owner yes to the design of register/four-forms.md and to preparing step 2 as briefs. Every session, reading and casting comes separately."*
+*Words for a yes: "Owner yes to the design of register/four-forms.md and to preparing the Persona's brief for step 2. Every session, reading and casting comes separately."*
 
 ## What we haven't tried
 

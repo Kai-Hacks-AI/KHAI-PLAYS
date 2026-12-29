@@ -46,12 +46,12 @@ Takes on the Critic for the final readings of both houses.
 | `assigned` | this agent acts here from now on, and **for what**. If it is to act through a Persona who holds no Position, it names her | no other agent is assigned here. See [the remit](#the-remit) |
 | `handed-over` | this agent takes over from the one before, in one step | names the assignment that ends |
 | `ended` | the agent has stopped, and nobody follows yet | names the assignment |
-| `cast` | this Persona holds the Position | the Position's page and the Persona's page have both arrived. It names each page with its path and its SHA-256 |
+| `cast` | this Persona holds the Position | the Position's page and the Persona's page have both arrived. It names each page with its path, its SHA-256 and the commit of `repertoire` where that version lies |
 | `uncast` | the Persona holds it no longer | names the casting. It ends the assignment too |
 | `remit-changed` | the same agent goes on, for something else from now on | names the assignment that it replaces, and the new remit |
 | `retired` | this temporary seat is closed | nothing open is left. See [below](#how-a-temporary-seat-retires) |
 
-- **It holds no account, no address of a session, no person's name and no key.** Everything here is public. The agent gets a plain name such as `agent-7`. **It is the agent's name and not the seat's:** whoever acts in two seats has the same name in both, and only so can the board see it. A new conversation gets the next free number.
+- **It holds no account, no address of a session, no person's name and no key.** Everything here is public. The agent gets a plain name such as `agent-7`. **It is the agent's name and not the seat's:** whoever acts in two seats has the same name in both, and only so can the board see it. A new conversation gets the next free number. **The same name with another `runs-on` is refused,** as long as an assignment under that name is open. So a number can't be used twice by mistake.
 - **An event begins and ends an assignment, never a date.** The reason stands in the text: a conversation was closed, a Persona was cast, the Owner gave the seat to somebody else.
 - **Each line arrives by a small pull request of its own,** `register/<name>` into `repertoire`, with nothing else in it. **Here the Owner's approval is the decision itself,** unlike with the post, where it only says that a letter may be kept.
 - **`node delivery/company.ts` prints the table** of who holds what, worked out from the files. The page of the Company links to it and keeps no list of its own.
@@ -85,8 +85,8 @@ step: assigned
 agent: agent-12
 through: company/persona/<name>.md
 through-sha256: "…"
+through-commit: "…"
 for: [company/81, company/84]
-may: [write, claim, deliver]
 sent: 2027-01-04T10:20:00Z
 ---
 
@@ -97,7 +97,7 @@ Listens to the Danish of two finished texts and says where it stumbles.
 |---|---|---|
 | **What it is for** | the sentence in the assignment | the page of the Position, named with its SHA-256 |
 | **Which work** | `for` names the commissions, or says `open` for a seat that takes what is sent to it | whatever the page covers |
-| **What it may do in the post** | `may`: write letters, claim, deliver, commission, conclude a meeting | the same list, so that nobody has to guess it from prose |
+| **What it may do in the post** | write letters, claim and deliver. **This needs no line.** `may` is only written if a seat may do more, such as commission or conclude a meeting, or less | the same. For today's seats the program proposes what each one already does |
 | **Where it comes from** | the pull request with the Owner's approval | the same, and the page that the Owner accepted |
 
 **If something changes:**
@@ -112,7 +112,7 @@ Listens to the Danish of two finished texts and says where it stumbles.
 
 **Which pages count.** The page of a Position is `company/<address>.md` with `type: position`. The page of a Persona has `type: persona`, wherever its house keeps it, and the casting names the path. Nothing else is searched for.
 
-**If a page changes after the casting,** its hash no longer fits. The table then says *page changed since the casting*, and the casting goes on with the version that the Owner approved. Only a new `cast` brings in the new one. So nobody is quietly replaced by another version of herself.
+**If a page changes after the casting,** its hash no longer fits. The table then says *page changed since the casting*, and the casting goes on with the version that the Owner approved. The program reads that version at the commit named in the casting. Only a new `cast` brings in the new one. So nobody is quietly replaced by another version of herself.
 
 **Each address moves by itself.** The Critic can be held by a Persona while Tech Table is still a temporary seat. A Position can stay without a Persona for ever.
 
@@ -125,17 +125,19 @@ Listens to the Danish of two finished texts and says where it stumbles.
 | `assignment` | the identity of the assignment under which it was written |
 | `as-of` | the commit of `repertoire` that the program had fetched just before |
 
-**Both stand in the envelope.** The rule that a letter names no commit is about its text, so it doesn't apply to them.
+**Both stand in the envelope,** and the program that checks the text for commits and numbers doesn't read either of them there. The rule that a letter names no commit is about its text.
 
 For each new letter or record the check asks:
 
 1. Was this assignment open at `as-of`, and is it for the address in `from`?
-2. Is `as-of` a state that `repertoire` really had, and not an older one than this address used last time?
+2. Is `as-of` a state that `repertoire` really had? And does it follow from the one in this address's letter or record before, or is it the same? *Follow* means that the earlier commit is an ancestor of the later one, and *before* goes by `sent`, never by the order in which the files arrived.
 3. Has the assignment ended since?
 4. Does its remit allow this kind of file, and is the commission one of those under `for`?
 
 | What it finds | What happens |
 |---|---|
+| `repertoire` never had that state | refused |
+| the state is older than the one before it | the file counts, and the landing names it as *written from an older state*. Two files that arrive in the wrong order are no fault, because `sent` puts them right |
 | it had already ended at `as-of` | refused. That agent no longer speaks for this seat |
 | the remit doesn't cover it | refused, with the line of the remit in the message. The seat can ask for a wider one |
 | it was open at `as-of` and has ended since | the letter counts, and the landing names it as *sent across the handover*, so that the new agent looks at it |
@@ -197,7 +199,7 @@ Nobody is cast in any of them. The two Playhouses have Companies of their own. I
 | 1 | **The new post is in use** | it has landed, and both queues have arrived once (company/34) | the Owner, already set out there |
 | 2 | **The register's program and its route,** as Rigging | tests for every step in the table, with what is refused | the Owner, on the pull request |
 | 3 | **Today's lines** | each seat has confirmed its own by letter | **the Owner. This is where it is decided who holds what** |
-| 4 | **The check only reports.** It names letters without a fitting assignment and lets them through | | none. It comes with step 2 |
+| 4 | **The check only reports.** It names letters **and commission records** without a fitting assignment and lets them through | | none. It comes with step 2 |
 | 5 | **The check refuses** | each queue has landed once without [a wrong report](#what-a-wrong-report-is) | the Owner, on a pull request with one line |
 | 6 | **The first real handover** | the next agent took up one open commission and one open letter from the board alone, without asking the one before | the Owner approves the line. We learn from it before going on |
 | 7 | **One piece of work through a Persona, without a Position** | her page is accepted, and the Owner has seen the result of [the comparison](four-forms.md), or wants to go on without it | the Owner approves the line |
@@ -215,7 +217,7 @@ Steps 7, 8 and 9 don't wait for each other. Letters from before step 3 stay as t
 **A seat retires when its work has found a new home, and not before.**
 
 1. **Evidence.** One real commission of the kind this seat does was taken, delivered and accepted elsewhere in the Company, without its help.
-2. **The list.** The program prints everything open: commissions it holds or has given, and letters that wait for its answer or for which it waits. **Open pull requests aren't in the queues, so the program can't see them.** The seat adds by hand which ones it raised, still has to correct, or has promised to check.
+2. **The list.** The program prints everything open: commissions it holds or has given, and letters that wait for its answer or for which it waits. **Open pull requests aren't in the queues, so the program can't see them.** The seat adds by hand which ones it raised, still has to correct, or has promised to check. No program can say whether that part is complete. **The Owner's approval in step 5 of this list is what settles it.**
 3. **Each open thing gets a new address or an end.** The `retired` file names them all, each with the Position that takes it over. From then on the board shows it there. The old records stay word for word.
 4. **The check refuses** a retirement that forgets something, or that hands work to an address that nobody holds.
 5. **The Owner approves it.** The address is then closed for ever and its name isn't used again. Its letters and its history can still be read under it.
@@ -260,3 +262,12 @@ Steps 7, 8 and 9 don't wait for each other. Letters from before step 3 stay as t
 | open pull requests were forgotten at a retirement | listed by hand, because no program of ours sees them |
 | the new lines and the rule against naming commits | the rule is about the text of a letter |
 | the table of today, and what a wrong report is | brought up to date, and explained |
+
+**Its second look (company/68) found seven of the eight answered, and four small things more:**
+
+| It found | Now |
+|---|---|
+| "not older" could be read in two ways, and two files can arrive out of order | an ancestor in the history of `repertoire`, ordered by `sent`. An older state is named and not refused |
+| an approved page had a hash, and nothing said where to find that version | the commit stands beside the hash |
+| the same agent name could be used twice by mistake | refused if `runs-on` differs |
+| the reporting step spoke only of letters, and the list of open proposals had no gate | letters and records. The Owner's approval of the retirement settles the list |
