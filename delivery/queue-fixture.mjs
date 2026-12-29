@@ -1,6 +1,6 @@
 // What the tests of both queues share.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,19 +16,18 @@ export function repository(t, queue) {
   const git = (...args) => execFileSync('git', args, { cwd, env, encoding: 'utf8' }).trim();
   git('init', '-q');
   git('config', 'core.autocrlf', 'false');
+  git('config', 'core.ignorecase', 'false');
   for (const name of ['check.mjs', 'units.json']) copyFileSync(join(here, name), join(cwd, '.git', name));
-  /** Writes files, or removes those that are null, and commits them on top of `from`. */
+  /** Commits files, or their removal where the text is null, on top of `from`. */
   const commit = (files, from) => {
     if (from) git('checkout', '-q', '--detach', from);
     for (const [path, text] of Object.entries(files)) {
       if (text === null) git('rm', '-q', path);
-      else {
-        mkdirSync(join(cwd, dirname(path)), { recursive: true });
-        writeFileSync(join(cwd, path), text);
-      }
+      // Straight into Git and not over the disk: Windows would put Delivery/Items into the folder delivery/items.
+      else git('update-index', '--add', '--cacheinfo', `100644,${execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, env, input: text, encoding: 'utf8' }).trim()},${path}`);
     }
-    git('add', '-A');
     git('commit', '-q', '--allow-empty', '-m', 'fixture');
+    git('checkout', '-q', '-f', '--detach', 'HEAD');
     return git('rev-parse', 'HEAD');
   };
   const ref = (branch, sha) => git('update-ref', `refs/remotes/origin/${branch}`, sha);
