@@ -1,0 +1,118 @@
+// Reads the authorization of one reading and says what is wrong with it. It touches nothing else.
+import { parse } from 'yaml';
+
+/** The session doesn't go on. The message says why, one reason in a line. */
+export class Stop extends Error {}
+
+export type Listed = { path: string; sha256: string };
+export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; message: Listed[] };
+export type Authorization = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string; session: Session };
+
+export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
+export const AUTHORIZATION_ID = /^auth-\d{3}$/;
+export const isUnit = (value: unknown): value is string => typeof value === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/.test(value);
+const COMMIT = /^[0-9a-f]{40}$/;
+const PLAIN_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(\/[A-Za-z0-9_][A-Za-z0-9._-]*)+$/;
+const LONGEST = 180;
+
+const FIELDS = {
+  authorization: ['title', 'language', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'definition_pin', 'evidence_pins', 'sessions', 'reserve', 'ceiling', 'stop_rules', 'cost_ceiling'],
+  definition_pin: ['repo', 'commit'],
+  evidence_pins: ['promptbook_sha256', 'scorer_sha256', 'harness_commit'],
+  session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'message'],
+  reserve: ['reading'],
+  file: ['path', 'sha256'],
+};
+
+export const commissionFolder = ({ unit, commission }: { unit: string; commission: string }) => `${unit}/commissions/${commission}`;
+
+/** The front matter of a text and what stands below it. Only clean text with the line ends of the repository is read. */
+export function split(text: string, name: string): { front: Record<string, unknown>; body: string } {
+  if (text.includes('\r')) throw new Stop(`${name}: it has other line ends than the repository`);
+  const found = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
+  if (!found) throw new Stop(`${name}: it begins with no front matter`);
+  let front: unknown;
+  try {
+    front = parse(found[1], { maxAliasCount: 0 });
+  } catch (error) {
+    throw new Stop(`${name}: its front matter can't be read: ${(error as Error).message.split('\n')[0]}`);
+  }
+  if (front === null || typeof front !== 'object' || Array.isArray(front)) throw new Stop(`${name}: its front matter holds no fields`);
+  return { front: front as Record<string, unknown>, body: found[2] };
+}
+
+/** What a reader may get: one question from the commission, and finished texts of the same unit. Everything not named here is refused. */
+function kindOf(path: string, unit: string, commission: string): 'question' | 'text' | null {
+  const inCommission = `${commissionFolder({ unit, commission })}/`;
+  if (path.startsWith(inCommission)) return /^reading-[a-z0-9-]+\.md$/.test(path.slice(inCommission.length)) ? 'question' : null;
+  if (!path.startsWith(`${unit}/`) || !path.endsWith('.md')) return null;
+  const parts = path.slice(unit.length + 1).split('/');
+  if (parts.some(part => ['commissions', 'authorizations', 'rehearsals', 'evaluation'].includes(part.toLowerCase()))) return null;
+  const name = parts.at(-1)!.toLowerCase();
+  if (['sourcebook.md', 'repertoire.md', 'agents.md', 'claude.md'].includes(name)) return null;
+  return name === 'readme.md' && parts.join('/') !== 'company/README.md' ? null : 'text';
+}
+
+export function readAuthorization(text: string): Authorization {
+  const problems: string[] = [];
+  const check = (good: boolean, problem: string) => { if (!good) problems.push(problem); };
+  const fields = (value: unknown, names: string[], where: string): Record<string, unknown> => {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) { problems.push(`${where} holds no fields`); return {}; }
+    for (const name of names) check(Object.hasOwn(value, name), `${where}: ${name} is missing`);
+    for (const name of Object.keys(value)) check(names.includes(name), `${where}: ${name} is unknown`);
+    return value as Record<string, unknown>;
+  };
+
+  const all = fields(split(text, 'the authorization').front, FIELDS.authorization, 'the authorization');
+  check(all.type === 'run-authorization', 'type is not run-authorization');
+  check(typeof all.id === 'string' && AUTHORIZATION_ID.test(all.id), 'id is no auth- and three digits');
+  check(isUnit(all.unit), 'unit is no plain path');
+  check(typeof all.commission === 'string' && isUnit(all.commission) && !all.commission.includes('/'), 'commission is no plain name');
+  check(all.supersedes === null || typeof all.supersedes === 'string' && AUTHORIZATION_ID.test(all.supersedes), 'supersedes names no authorization');
+  const pin = fields(all.definition_pin, FIELDS.definition_pin, 'definition_pin');
+  check(pin.repo === REPOSITORY, `definition_pin: repo is not ${REPOSITORY}`);
+  check(typeof pin.commit === 'string' && COMMIT.test(pin.commit), 'definition_pin: commit is no whole commit');
+  const evidence = fields(all.evidence_pins, FIELDS.evidence_pins, 'evidence_pins');
+  check(typeof evidence.harness_commit === 'string' && COMMIT.test(evidence.harness_commit), 'evidence_pins: harness_commit is no whole commit');
+
+  const sessions = Array.isArray(all.sessions) ? all.sessions : [];
+  check(sessions.length === 1, 'the authorization of a reading holds exactly one session');
+  const one = fields(sessions[0] ?? {}, FIELDS.session, 'the session');
+  check(typeof one.id === 'string' && /^[A-Z]\d{1,2}$/.test(one.id), 'the session: id is no letter with a number');
+  check(one.role === 'reading', 'the session: this runner knows only one role, reading');
+  check(typeof one.model === 'string' && /^(claude-[a-z]+-\d+(-\d+)*|gpt-\d+(\.\d+)*(-[a-z]+)*)$/.test(one.model) && !one.model.endsWith('-latest'), 'the session: model has no exact version');
+  check(['low', 'medium', 'high', 'xhigh', 'max'].includes(one.effort as string), 'the session: effort is unknown');
+  const program = typeof one.program === 'string' ? /^(Claude Code|Codex) (\d+\.\d+\.\d+)$/.exec(one.program) : null;
+  check(program !== null, 'the session: program is not Claude Code or Codex with an exact version');
+  check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
+  check(Number.isInteger(one.minutes) && (one.minutes as number) >= 1 && (one.minutes as number) <= LONGEST, `the session: minutes is no whole number from 1 to ${LONGEST}`);
+  check(one.instructions === null, "the session: instructions has to be null. Other words in place of the program's own are not decided yet");
+
+  const reserve = fields(all.reserve, FIELDS.reserve, 'reserve').reading;
+  check(reserve === 0 || reserve === 1, 'reserve: a reading has one in reserve or none');
+  check(all.ceiling === 1 + Number(reserve), 'ceiling is not the reading and its reserve');
+
+  const message: Listed[] = [];
+  const kinds: (string | null)[] = [];
+  check(Array.isArray(one.message), 'the session: message is no list');
+  for (const entry of Array.isArray(one.message) ? one.message : []) {
+    const { path, sha256 } = fields(entry, FIELDS.file, 'a file of the message');
+    if (typeof path !== 'string' || !PLAIN_PATH.test(path)) { problems.push(`${JSON.stringify(path)} is no plain path`); continue; }
+    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
+    check(!message.some(file => file.path.toLowerCase() === path.toLowerCase()), `${path} stands twice`);
+    const kind = kindOf(path, String(all.unit), String(all.commission));
+    check(kind !== null, `${path} must not reach this reader`);
+    message.push({ path, sha256: String(sha256) });
+    kinds.push(kind);
+  }
+  check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
+  check(kinds.includes('text'), 'the message holds no text');
+  check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
+
+  if (problems.length) throw new Stop(problems.join('\n'));
+  return {
+    id: all.id as string, unit: all.unit as string, commission: all.commission as string, supersedes: all.supersedes as string | null,
+    pin: pin.commit as string, harness: evidence.harness_commit as string,
+    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, message },
+  };
+}
