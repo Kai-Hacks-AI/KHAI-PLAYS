@@ -75,7 +75,7 @@ Merge with a merge commit, so that the commit that it names stays there.
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
 | `write-session.ps1`, finds the Rehearsal by the name of the commission | `dc4147d81226ce87d96dfafde63c48d040c2257dd0638ee8892ea3ef95d5f011` |
-| `start-playhouse.ps1`, knows this text | `24cc34a749970337b7ac647dfdc67aad0a1880bab900099fb6c968971cb9e4c8` |
+| `start-playhouse.ps1`, knows this text | `5197d742157cec6419cf954c3de06fd726815fa005ad18ace8dce7075364bb41` |
 | `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |
 
 Both scripts are the ones you used last night, changed in one place each. They stay PowerShell until the runner can hold a writing session.

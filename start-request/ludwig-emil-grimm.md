@@ -1,0 +1,83 @@
+# For the Owner: may a Persona of Ludwig Emil Grimm be written, in one session?
+
+*1726, now company/24. Don't show this page to an author. [You said yes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8183168437) to putting this package together. This is the separate question about the session.*
+
+**May one author write Louis in German, in one model session, with one more only for a technical failure?** He is wanted for himself. Nothing about a casting is decided by it.
+
+> *Woran hält Louis fest, wenn etwas, das er gern zeigen würde, sich verändert, sobald ein anderer hinsieht?*
+
+**That is the question the author gets,** with the rest of what Scene Shop wrote for them, word for word, at the head of [the brief](../final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md). After it come what a Persona of ours is, a few facts of his life, what three of his letters show, and the drawing of Dorothea Viehmann. "Wenn die Frage keinen Menschen trägt, lass sie liegen" is meant: then you get the reasons and no Persona.
+
+| | |
+|---|---|
+| The author gets | the brief and the thirteen files of the Playwright Skill, 14 in all |
+| The author never gets | *Regie*, that a casting is considered, the Place or any other text of the house, the other house, *The Meeting*, how candidates were compared, or the web |
+| Who writes | Claude Opus 5.6 at medium effort, on your subscription, at most 120 minutes, as for the first texts of the house |
+| Sessions | 1, and 1 in reserve |
+| What goes back | the unchanged output of the format checks, at most three times |
+| What you get | one Persona, which you accept or refuse, and a short English account that keeps apart what is attested, concluded and invented |
+
+## The letters were read in part
+
+**This is the limit you asked to keep in view.** Scene Shop read selected passages in the manuscripts and left out what it couldn't make out for certain. The back of the letter of 1815 is unread. The brief tells the author so, gives what the letters show and not their wording, and draws no temperament from them.
+
+**We haven't seen the images ourselves.** The archives can't be reached from where we work. For Jette Wulff we could read the letters again, and here we could not. Tech Table is checking whether each reference leads to the right letter. If it finds a difference, the brief changes before you decide, and so does the number below.
+
+**His knowledge ends with 26 December 1845.** The brief says nothing about what came later in his life. Two letters that may be by Ludwig Hassenpflug stay out.
+
+## The words of a yes
+
+> Yes to one session that writes the Persona of Ludwig Emil Grimm, as in the draft `auth-001` of `playhouses-grimm-personas` with SHA-256 `de0221b33e7bc87acb201991d2cb0f86cb46326dd7dc9629fec2be571d7d0bcf`, with one in reserve. Writing only. It holds once the package has been cast with my review, and only if nothing but the commit has been added to the draft.
+
+**Merging the second pull request below says the same.** If you want to accept the brief and not the session yet, the authorization is a commit of its own and comes out of it.
+
+## It doesn't hold up the house
+
+The Personas have [a commission of their own](../final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas/commission.md). The house can close and open while he is being written. Only his own Closing waits for the Opening, because his file names the Place as its owner.
+
+## Afterwards
+
+Scene Shop reads him, then you read the German. If you want a model to look for errors first, one reading by Claude Sonnet is enough, and it needs a yes of its own. *Regie* and a casting come after that, as a separate question.
+
+**A weak text is never a reason to run again.** It comes to you as it is.
+
+---
+
+## For the Impresario
+
+**1. The registration,** alone, on `commission/playhouses-grimm-personas` into `repertoire`. One file, `delivery/commissions/playhouses-grimm-personas.json`:
+
+```json
+{"rehearsal":"rehearsal/playhouses/grimm-personas","unit":"playhouses/grimm","issue":499}
+```
+
+Issue 499 stands there because the check still wants a number. After the merge, `rehearsal/playhouses/grimm-personas` is made from the tip of `repertoire`.
+
+**2. The package,** on `workshop/playhouses/grimm-personas/ludwig-emil-grimm` into that Rehearsal, in two commits:
+
+- the four files of [the commission](../final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas), under `playhouses/grimm/commissions/playhouses-grimm-personas/`;
+- the authorization, stamped with the first of the two commits:
+
+```
+node writing-sessions/stamp-authorization.mjs final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas/authorizations/auth-001.md <clone> <first commit> <new file>
+```
+
+Merge with a merge commit, so that the commit that it names stays there.
+
+> CAST: the question for a Persona of Ludwig Emil Grimm
+>
+> Position: Impresario, a package for reading | one German Persona, asked for by Scene Shop's question | for the Owner: read the brief, and decide whether the session may be held
+>
+> **The author gets one question, what three of his letters show, and one drawing.** The letters were read in part, and the brief says so. He isn't written for a Position, and the author isn't told of one. **Merging is your yes to one writing session,** with one in reserve for a technical failure. If you want to accept only the brief, say so, and the second commit comes out.
+>
+> No reading, no casting, no other text.
+
+**3. The session,** once the yes is there. `<text>` is `ludwig-emil-grimm`, the room is `%PUBLIC%\khai-plays\room-18`, and the file for `format-checks.mjs` is `playhouses/grimm/personas/ludwig-emil-grimm.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator).
+
+| File in [`start`](../writing-sessions/start) | SHA-256 |
+|---|---|
+| `write-session.ps1`, as for Jette Wulff | `dc4147d81226ce87d96dfafde63c48d040c2257dd0638ee8892ea3ef95d5f011` |
+| `start-playhouse.ps1`, knows this text too | `5197d742157cec6419cf954c3de06fd726815fa005ad18ace8dce7075364bb41` |
+| `write-ludwig-emil-grimm.txt` | `9785ca42dcef25b4511a19deb443fa009856bc1341073d89aab946a150b2b6b5` |
+
+`start-playhouse.ps1` gained one line and serves both Personas. The number on [Jette Wulff's page](henriette-wulff.md) is renewed. Her brief and her authorization are untouched.

@@ -8,55 +8,31 @@ registration:
   branch: commission/playhouses-grimm-personas
   rehearsal: rehearsal/playhouses/grimm-personas
 files:
+  - playhouses/grimm/README.md
   - playhouses/grimm/repertoire.md
   - playhouses/grimm/sourcebook.md
 candidates:
-  - playhouses/grimm/personas/jacob-grimm.md
-  - playhouses/grimm/personas/wilhelm-grimm.md
-  - playhouses/grimm/personas/dortchen-wild.md
+  - playhouses/grimm/personas/ludwig-emil-grimm.md
 author_briefs:
-  - playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-jacob.md
-  - playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-wilhelm.md
-  - playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-dortchen.md
-waits_for:
-  - "the first Opening of the Grimm Playhouse"
-  - "for each brief that says so, dated passages in the person's own words"
+  - playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md
 ---
 
 # Commission for the Personas of the Grimm Playhouse
 
-**This is the second step of the house.** It opens first with its Place, its Company and its first objects. Then the people come who can be cast in it. The Owner asked for this order on [28 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159716132).
+**The first voice asked for is Ludwig Emil Grimm, called Louis.** The Owner said yes to this package on [29 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8183168437). The question and the evidence are Scene Shop's.
 
-## Who is asked for
-
-**Each Persona is a candidate, written by an author of its own and accepted or refused alone.** The house may hold any number of them, or none. The list isn't a cast to be completed, and the other Playhouse is no measure for it.
-
-| Persona | Brief |
-|---|---|
-| [Jacob Grimm](author-brief-jacob.md) | ready |
-| [Wilhelm Grimm](author-brief-wilhelm.md) | ready |
-| [Dortchen Wild](author-brief-dortchen.md) | waits for dated passages from her own letters |
-
-All are written in German, each in a voice of its own.
-
-Marie Hassenpflug is a possible later voice and has no brief. Dorothea Viehmann died in 1815 and can't be written as living in 1845.
-
-**The brothers are concepts that already existed,** as Scene Shop puts it. Nothing here says that either of them will be *Erzähler* or Director of the house.
-
-**What is missing for Dortchen Wild:** two or three dated passages in her own words from before 27 December 1845, read in an edition, with the page. Scene Shop named the Ehrhardt edition of 1998 and early annotated witnesses as the places to look. A letter about her in somebody else's words doesn't fill the gap.
+**A Persona is written by an author of its own and accepted or refused alone.** The house may hold any number of them, or none. Whoever comes after him gets a brief and a question to the Owner of their own. Nobody is announced here, and no list has to be filled.
 
 ## What a Persona doesn't settle
 
-**Being written isn't being cast.** Who sits on which chair is decided later, in a Casting of its own. No Persona names a chair, and none is written to fit one. A Play that borrows one of them says so itself.
+**Being written isn't being cast.** Who takes a Position is decided later, in a Casting of its own. This Persona names none, and he isn't written to fit one. His author isn't told that a Position may be waiting.
 
-## When it can begin
+## Beside the first Opening, not in it
 
-It begins after the first Opening of the house, because each Persona names `playhouses/grimm/playhouse.md` as its owner, and because a closed Rehearsal takes nothing more. A brief that is ready doesn't wait for one that isn't. If a Persona comes too late for this Rehearsal, it goes into the next.
+**This commission has a Rehearsal of its own, as [the first one](../playhouses-grimm/commission.md) said.** So the house opens without waiting for him, and he isn't hurried by the Opening. The brief can be accepted and the Persona written before the house has opened. He can be accepted as well. Only the Closing waits, because his file names the Place of the house as its owner: after the first Opening, a Sync brings the Place into this Rehearsal.
 
-**The briefs ask for no Language or Tongues Pattern.** The older ones did, and those Patterns haven't opened. The new briefs ask the author to let others notice how somebody speaks, in ordinary prose. If the Patterns open later, a Persona can be connected to them in a Sync or a later Opening. *The Owner has not decided this yet.*
+The brief asks for no Language or Tongues Pattern. If those open later, he can be connected to them in a later Opening.
 
 ## Whose yes it takes
 
-The Owner accepts this package. Each writing session then needs an authorization and a yes of its own, and so does each reading by a model. After that the Owner accepts each Persona, the Closing and the Opening.
-
-**This commission authorizes no session with a model and no casting.**
+The Owner accepts this package. The writing session has [an authorization](authorizations/auth-001.md) and needs a yes of its own, and so does a reading by a model. After that the Owner accepts the Persona, the Closing and the Opening. A casting is a separate question.
