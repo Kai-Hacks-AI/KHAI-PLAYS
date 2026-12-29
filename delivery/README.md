@@ -85,7 +85,7 @@ A letter or a pull request that offers files closes with a packing list. `packin
 node delivery/packing-list.mjs --base origin/repertoire --read origin/repertoire:LICENSE.md -- node --test delivery/packing-list.test.mjs
 ```
 
-It names every file that differs from the base with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. The script refuses when the working copy differs from the head, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
+It names every file that the head has changed since it left the base, with its status, the SHA-256 of its content as Git stores it, and a link to the exact commit. Files that were only read stand apart. A command after `--` runs on the checked-out head, and its exit code and test counts are recorded. Several test runs are added up. On Windows, a script such as npm is started with `-- cmd /c npm test`. The script refuses when the working copy differs from the head before or after the command, or when a file would stand under both offered and read. Paths start at the root of the repository, and it names how many changed files a selection with `--only` leaves out. It ends with 0 when the list is complete, 1 when the recorded command failed, and 2 without a list.
 
 ## Controls
 
