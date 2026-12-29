@@ -59,7 +59,7 @@ Then the question: **What do you make of this Company as it stands?**
 
 ## Schauspielhaus Grimm
 
-**The same form:** the same question, the same opening text, that house's own texts in German. Its page comes next.
+**The same form:** the same question, the same opening text, that house's own texts in German. [Its page](critic-grimm.md) is ready.
 
 ---
 
