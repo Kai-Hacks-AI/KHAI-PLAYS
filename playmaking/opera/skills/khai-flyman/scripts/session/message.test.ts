@@ -88,3 +88,14 @@ test('a text without a title or without words, and bytes that are no clean text,
   refused({ [question]: page('Instruks', ''), [`${unit}/playhouse.md`]: texts[`${unit}/playhouse.md`] }, /reading-danish\.md.*empty/);
   for (const bytes of [Buffer.from([0xff, 0xfe, 0x41]), Buffer.from('\uFEFF---\ntitle: x\n---\n\nx\n'), Buffer.from('---\r\ntitle: x\r\n---\r\n\r\nx\r\n'), Buffer.from('---\ntitle: x\n---\n\nx\0\n')]) refused({ [question]: texts[question], [`${unit}/playhouse.md`]: bytes }, /playhouse\.md/);
 });
+
+test('a reading copy from the commission arrives as the text itself would, whole and in passages', () => {
+  const place = page('Et hus', 'Huset taler selv.').replace('---\n\n', 'voice: Som en vært.\n---\n\n');
+  const there = { [question]: page('Instruks', 'You get 2 short texts.'), [`${unit}/playhouse.md`]: place };
+  const copied = { [question]: there[question], [`${folder}/text-house.md`]: place };
+  assert.match(layOut(files(there)).text, /# Et hus\n\nSom en vært\./);
+  assert.equal(layOut(files(copied)).text, layOut(files(there)).text);
+  const authorization = { id: 'auth-004', session: { layout: 'passages' as const } };
+  assert.equal(layOut({ ...files(copied), authorization }).text, layOut({ ...files(there), authorization }).text);
+  refused({ [question]: texts[question], [`${folder}/text-house.md`]: '---\nlanguage: da\n---\n\nWords.\n' }, /text-house\.md.*title/);
+});

@@ -92,6 +92,7 @@ test('a reader gets one question and finished texts of this unit, and nothing fr
     `${folder}/author-brief-company.md`, `${folder}/operator-brief.md`, `${folder}/acceptance.md`, `${folder}/commission.md`,
     `${folder}/authorizations/auth-002.md`, `${folder}/authorizations/reading-danish.md`, `${unit}/sourcebook.md`, `${unit}/repertoire.md`, `${unit}/AGENTS.md`, `${unit}/README.md`,
     'playhouses/grimm/playhouse.md', 'playhouses/andersen-two/playhouse.md', 'company/critic.md', 'plays/andersen-play/play.md', `${unit}/rehearsals/one/playhouse.md`, `${unit}/company/evaluation/x.md`, `${unit}/company/notes.txt`,
+    `${folder}/text-.md`, `${folder}/text-Overview.md`, `${folder}/authorizations/text-overview.md`, `${folder}/my-text-overview.md`, 'playhouses/grimm/commissions/playhouses-grimm/text-overview.md',
   ]) refused(authorization({ pin, harness, message: [[question, sha], [path, sha]] }), /must not reach/);
   refused(authorization({ pin, harness, message: [[`${unit}/playhouse.md`, sha]] }), /one question/);
   refused(authorization({ pin, harness, message: [[question, sha]] }), /no text/);
@@ -116,4 +117,12 @@ test('all that is wrong is said at once, and text that is no authorization is re
   refused('---\n- one\n---\n\nx\n', /front matter holds no fields/);
   refused(good.replaceAll('\n', '\r\n'), /line ends/);
   refused(swap('type: run-authorization', 'type: note'), /type/);
+});
+
+test('a reading copy of a text can lie in the commission, and it is a text and no question', () => {
+  const sha = 'c'.repeat(64);
+  const [question] = Object.keys(texts);
+  const copy = `${folder}/text-overview.md`;
+  assert.deepEqual(readAuthorization(authorization({ pin, harness, message: [[question, sha], [copy, sha]] })).session.message.map(({ path }) => path), [question, copy]);
+  refused(authorization({ pin, harness, message: [[copy, sha], [`${unit}/playhouse.md`, sha]] }), /one question/);
 });
