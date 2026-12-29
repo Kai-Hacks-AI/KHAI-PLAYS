@@ -61,4 +61,9 @@ jobs:
           git cat-file blob "$checker_blob" > "$checker_dir/check.mjs"
           registry_blob="$(git rev-parse --verify "$default_tip:delivery/units.json")"
           git cat-file blob "$registry_blob" > "$checker_dir/units.json"
+          # The rules of the two queues, from the same tip. The checker asks for them only where a queue is concerned.
+          if git cat-file -e "$default_tip:delivery/queue" 2>/dev/null; then
+            printf 'Delivery queue rules tree=%s\n' "$(git rev-parse --verify "$default_tip:delivery/queue")"
+            git archive "$default_tip" delivery/queue | tar -x --strip-components=1 -C "$checker_dir"
+          fi
           node "$checker_dir/check.mjs"
