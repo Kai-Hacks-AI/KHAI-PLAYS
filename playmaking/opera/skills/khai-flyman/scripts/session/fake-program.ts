@@ -39,6 +39,8 @@ if (mode === 'with a child that stays') {
     line('attachment', { attachment: { type: mode === 'a file came along' ? 'file' : 'date' } }),
     line('api-request', { version, params: { model, output_config: { effort } } }),
   ];
+  const opening = words.includes('--system-prompt-file') ? readFileSync(after('--system-prompt-file'), 'utf8') : 'You are an agent.';
+  if (mode !== 'no word of what stood before') kept.push(line('attachment', { attachment: { type: 'prompt_snapshot', systemPrompt: mode === 'more before it' ? [opening, 'And more.'] : [mode === 'another opening' ? 'Be strict.' : opening] } }));
   if (mode === 'hears twice') kept.push(kept[0]);
   if (mode !== 'keeps no session') writeFileSync(join(folder, `${session}.jsonl`), kept.join('\n'));
   const text = mode === 'empty answer' ? ' ' : 'Jeg læste det.\nDet er dansk.';

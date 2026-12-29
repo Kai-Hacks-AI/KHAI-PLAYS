@@ -22,11 +22,11 @@ export type Adapter = {
   find(machine: Machine, version: string): Program;
   /** Its home, its settings and its temporary files, all in the room. */
   shutIn(room: Room): Record<string, string>;
-  /** How it is started: without tools. */
-  words(session: Pick<Session, 'model' | 'effort'>, room: Room): string[];
+  /** How it is started: without tools, and with the opening text of the room if the session names one. */
+  words(session: Pick<Session, 'model' | 'effort' | 'instructions'>, room: Room): string[];
   login: LoginKind;
   /** The answer, what really ran, and how it ended as far as the program tells. */
-  read(output: string, room: Room, message: string): { answer: string; ran: Ran | null; end: End; remarks: string[] };
+  read(output: string, room: Room, message: string, opening: string | null): { answer: string; ran: Ran | null; end: End; remarks: string[] };
   /** Why this program would take the message for more than text, or null. */
   refuses(message: string): string | null;
   /** For its own login: the program keeps it in this folder. */

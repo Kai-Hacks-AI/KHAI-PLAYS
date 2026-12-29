@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { messages, standIn } from './stand-in.ts';
 
-const ask = (url: string, more: object = {}) => fetch(`${url}/v1/messages?beta=true`, { method: 'POST', headers: { authorization: 'Bearer invented' }, body: JSON.stringify({ model: 'm', stream: true, messages: [{ role: 'user', content: 'Læs.' }], ...more }) });
+const ask = (url: string, more: object = {}) => fetch(`${url}/v1/messages?beta=true`, { method: 'POST', headers: { authorization: 'Bearer invented' }, body: JSON.stringify({ model: 'm', stream: true, system: [{ type: 'text', text: 'A line.' }, { type: 'text', text: 'You read.' }], messages: [{ role: 'user', content: 'Læs.' }], ...more }) });
 
 test('it answers on this computer only, and keeps what it was asked', async () => {
   const one = await standIn(messages, 'answers');
@@ -11,7 +11,7 @@ test('it answers on this computer only, and keeps what it was asked', async () =
     const text = await (await ask(one.url)).text();
     assert.match(text, /message_start[\s\S]*Stand-in\.[\s\S]*end_turn[\s\S]*message_stop/);
     assert.equal((await fetch(`${one.url}/anything`)).status, 404);
-    assert.deepEqual(one.asked, [{ login: 'Bearer invented', texts: ['Læs.'], added: 0, tools: [], model: 'm', effort: 'none' }]);
+    assert.deepEqual(one.asked, [{ login: 'Bearer invented', opening: 'You read.', texts: ['Læs.'], added: 0, tools: [], model: 'm', effort: 'none' }]);
   } finally { await one.close(); }
 });
 

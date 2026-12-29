@@ -8,7 +8,7 @@ import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai
 import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, REPOSITORY, split, Stop, type Authorization, type Listed } from './authorization.ts';
 
 export type AcceptedFile = Listed & { bytes: Buffer };
-export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[] };
+export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null };
 
 const DEFAULT_BRANCH = 'repertoire';
 const FLYMAN = 'playmaking/opera/skills/khai-flyman';
@@ -133,12 +133,14 @@ export function findAccepted({ clone, unit, id, runner = ownFolder }: { clone: s
 
   const { pin } = authorization;
   if (pin === steps[0] || !git.isAncestor(pin, steps[0])) throw new Stop(`definition_pin ${pin} doesn't lie before the authorization on ${rehearsal}`);
-  const files = authorization.session.message.map(({ path: name, sha256: hash }) => {
+  const readFile = ({ path: name, sha256: hash }: Listed): AcceptedFile => {
     const object = ordinary(pin, name);
     const bytes = git.blob(object);
     if (sha256(bytes) !== hash) throw new Stop(`${name} has another hash than the authorization says`);
     if (git.entries(tip, name)[0]?.object !== object) throw new Stop(`${name} has changed on ${rehearsal} since the authorization, so it no longer holds`);
     return { path: name, sha256: hash, bytes };
-  });
-  return { authorization, acceptedIn: steps[0], rehearsal, path, commissionFolder: folder, files };
+  };
+  const { message, instructions } = authorization.session;
+  const files = message.map(readFile);
+  return { authorization, opening: instructions && readFile(instructions), acceptedIn: steps[0], rehearsal, path, commissionFolder: folder, files };
 }

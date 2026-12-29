@@ -70,7 +70,8 @@ sessions:
     program: Claude Code 2.1.351
     tools: []
     minutes: 30
-    instructions: null          # the program’s own words
+    instructions: null          # the program’s own words, or path and sha256 of an opening text of ours
+    layout: texts               # or passages
     message:
       - path: <unit>/commissions/<commission>/reading-<name>.md
         sha256: "<of the file>"
@@ -86,6 +87,9 @@ cost_ceiling: null
 
 - **The question is the one file `reading-<name>.md`,** and it stands first or last. It reaches the reader without a heading.
 - **The texts belong to the same unit.** Each arrives under its title and with its `voice`, and without the rest of its front matter. Sourcebook, Repertoire, front page, records and authorizations are refused.
+- **An opening text stands in place of the program’s own words.** It is a file `<name>-opening.md` of the same commission, and the Owner has accepted its wording. Without its front matter it is what the model hears before the message. The program still adds one line about itself and a note on the day and the surroundings, which it can’t leave out.
+- **`layout: texts` is for a reader who meets a whole work.** The texts arrive one after the other and unbroken.
+- **`layout: passages` is for a reader who checks a language,** in the form in which such readers were tested. The runner cuts the texts at their sentences into numbered passages of at least 50 words, except where a section is shorter, and puts them in an order that comes from the authorization. Headings are left out. The question stands first and names the number of passages in its first line. If the number isn’t right, the runner stops and says the right one.
 - **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
 - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
 - **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.

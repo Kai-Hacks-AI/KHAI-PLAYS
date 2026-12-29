@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { homedir } from 'node:os';
 import { test } from 'node:test';
 import { readAuthorization, Stop } from './authorization.ts';
-import { authorization, folder, sha256, texts } from './fixture.ts';
+import { authorization, folder, opening, sha256, texts } from './fixture.ts';
 import { layOut } from './message.ts';
 import { lookThrough, recordOf, type Reading } from './record.ts';
 
@@ -10,7 +10,7 @@ const pin = 'a'.repeat(40);
 const harness = 'b'.repeat(40);
 const found = {
   authorization: readAuthorization(authorization({ pin, harness })), acceptedIn: 'c'.repeat(40), rehearsal: 'rehearsal/playhouses/andersen', path: `${folder}/authorizations/auth-006.md`, commissionFolder: folder,
-  files: Object.entries(texts).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })),
+  opening: null, files: Object.entries(texts).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })),
 };
 const message = layOut(found);
 const answer = 'Kære ejer, her er mit brev om zirkoner.';
@@ -27,6 +27,18 @@ test('the page has every hash, the time, what ran and how it ended', () => {
   for (const part of [pin, harness, found.acceptedIn, message.sha256, sha256(answer), sha256(good.said!), '2026-12-29 09:00:00', '61', 'claude-sonnet-5-6', '2.1.351', 'It answered', ...found.files.flatMap(file => [file.path, file.sha256])]) assert.ok(page.text.includes(part), part);
   assert.match(page.text, /^---\ntitle: "Record of the reading under auth-006"\nlanguage: en\n---\n\n# Record of the reading under auth-006\n/);
   assert.equal(recordOf(found, message, good).text, page.text);
+});
+
+test('the page says which words stood before the message, and how the texts were laid out', () => {
+  assert.match(recordOf(found, message, good).text, /stood the program's own words/);
+  const ours = { ...found, opening: { path: opening[0], sha256: sha256(opening[1]), bytes: Buffer.from(opening[1]) } };
+  const page = recordOf(ours, message, good).text;
+  assert.ok(page.includes(opening[0]) && page.includes(sha256(opening[1])));
+  assert.doesNotMatch(page, /stood the program's own words/);
+  assert.doesNotMatch(page, /in passages/);
+  const cut = structuredClone(found.authorization);
+  cut.session.layout = 'passages';
+  assert.match(recordOf({ ...found, authorization: cut }, message, good).text, /in passages/);
 });
 
 test('a reading that failed gets its page too, whatever is missing', () => {

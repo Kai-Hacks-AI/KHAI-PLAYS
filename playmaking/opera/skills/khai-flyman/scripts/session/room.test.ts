@@ -18,6 +18,17 @@ test('a room holds the message and empty folders, and nothing else', t => {
   if (process.platform !== 'win32') assert.equal(statSync(room.folder).mode & 0o777, 0o700, 'no other account can look in');
 });
 
+test('an opening text lies beside the message, and a room with another one is no longer the same', t => {
+  const room = roomOf(emptyFolder(t), 'a');
+  makeRoom(room, 'x', 'You read.');
+  assert.equal(readFileSync(room.opening, 'utf8'), 'You read.');
+  expectUntouched(room, 'x', 'You read.');
+  stops(() => expectUntouched(room, 'x', 'You write.'), /opening/);
+  stops(() => expectUntouched(room, 'x'), /opening/);
+  rmSync(room.opening);
+  stops(() => expectUntouched(room, 'x', 'You read.'), /opening/);
+});
+
 test('a room that exists is never made again', t => {
   const room = roomOf(emptyFolder(t), 'a');
   makeRoom(room, 'one');

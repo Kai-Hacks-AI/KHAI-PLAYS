@@ -1,26 +1,57 @@
 // Puts the files of an authorization into one message, in its order. The same files always give the same message.
 import { createHash } from 'node:crypto';
-import type { Accepted } from './accepted.ts';
-import { split, Stop } from './authorization.ts';
+import type { Accepted, AcceptedFile } from './accepted.ts';
+import { split, Stop, type Session } from './authorization.ts';
 
-export type Message = { text: string; sha256: string; characters: number };
+export type Message = { text: string; sha256: string; characters: number; /** What stands in place of the program's own words, or null. */ opening: string | null };
 
 const line = (value: unknown) => typeof value === 'string' && value.trim() !== '' && !value.includes('\n') ? value.trim() : null;
 
-export const asMessage = (text: string): Message => ({ text, sha256: createHash('sha256').update(text).digest('hex'), characters: [...text].length });
+const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
+export const asMessage = (text: string, opening: string | null = null): Message => ({ text, sha256: sha256(text), characters: [...text].length, opening });
+
+function open({ path, bytes }: AcceptedFile): { front: Record<string, unknown>; body: string } {
+  let decoded: string;
+  try { decoded = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Stop(`${path}: it is no clean text`); }
+  if (/[\0\uFEFF]/.test(decoded)) throw new Stop(`${path}: it is no clean text`);
+  const { front, body: below } = split(decoded, path);
+  const body = below.replace(/^\n+|\s+$/g, '');
+  if (!body.trim()) throw new Stop(`${path}: it is empty below its front matter`);
+  return { front, body };
+}
+
+/** As long as the texts with which the readers were tested, of which the shortest had 51 words. */
+const LONG_ENOUGH = 50;
+const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
+
+/**
+ * Cuts a text at its sentences into pieces that can be judged alone. No word is changed. Headings are left out, and of a link its words remain.
+ * What is left over at the end of a section joins the piece before it.
+ */
+export function passagesOf(body: string, language: string): string[] {
+  const segmenter = new Intl.Segmenter(language, { granularity: 'sentence' });
+  return body.split(/^#{1,6} .*$/m).flatMap(section => {
+    const plain = section.replace(/^[-*] +/gm, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+    const pieces = [''];
+    for (const { segment } of segmenter.segment(plain)) {
+      if (words(pieces.at(-1)!) >= LONG_ENOUGH) pieces.push('');
+      pieces[pieces.length - 1] += segment;
+    }
+    if (pieces.length > 1 && words(pieces.at(-1)!) < LONG_ENOUGH) { const rest = pieces.pop()!; pieces[pieces.length - 1] += rest; }
+    return pieces.map(piece => piece.trim()).filter(Boolean);
+  });
+}
 
 /**
  * The question arrives without a heading. Each text stands under its title, followed by its voice if it has one, as the author wrote them.
  * The rest of the front matter stays out, because it tells the reader how our folders are built.
  */
-export function layOut({ commissionFolder, files }: Pick<Accepted, 'commissionFolder' | 'files'>): Message {
-  const parts = files.map(({ path, bytes }) => {
-    let decoded: string;
-    try { decoded = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Stop(`${path}: it is no clean text`); }
-    if (/[\0\uFEFF]/.test(decoded)) throw new Stop(`${path}: it is no clean text`);
-    const { front, body: below } = split(decoded, path);
-    const body = below.replace(/^\n+|\s+$/g, '');
-    if (!body.trim()) throw new Stop(`${path}: it is empty below its front matter`);
+export function layOut({ commissionFolder, files, opening, authorization }: Pick<Accepted, 'commissionFolder' | 'files'> & Partial<Pick<Accepted, 'opening'>> & { authorization?: { id: string; session: Pick<Session, 'layout'> } }): Message {
+  const before = opening ? open(opening).body : null;
+  if (authorization?.session.layout === 'passages') return asMessage(inPassages(files, authorization.id), before);
+  const parts = files.map(file => {
+    const { path } = file;
+    const { front, body } = open(file);
     if (path.startsWith(`${commissionFolder}/`)) return body;
     const title = line(front.title);
     if (!title) throw new Stop(`${path}: it has no title`);
@@ -28,5 +59,18 @@ export function layOut({ commissionFolder, files }: Pick<Accepted, 'commissionFo
     const voice = line(front.voice);
     return [...(body.split('\n')[0].trimEnd() === heading ? [] : [heading]), ...(voice ? [voice] : []), body].join('\n\n');
   });
-  return asMessage(`${parts.join('\n\n')}\n`);
+  return asMessage(`${parts.join('\n\n')}\n`, before);
+}
+
+/** The form in which the readers of a language were tested: the question, then numbered pieces that don't follow each other. The order comes from the authorization and is always the same. */
+function inPassages([question, ...files]: AcceptedFile[], id: string): string {
+  const asked = open(question).body;
+  const pieces = files.flatMap(file => {
+    const { front, body } = open(file);
+    const voice = line(front.voice);
+    return [...(voice ? [voice] : []), ...passagesOf(body, typeof front.language === 'string' ? front.language : 'und')];
+  });
+  if (/\d+/.exec(asked.split('\n')[0])?.[0] !== String(pieces.length)) throw new Stop(`the texts make ${pieces.length} passages, and the first line of ${question.path} speaks of another number`);
+  const inOrder = pieces.map(text => ({ text, at: sha256(`${id}\n${text}`) })).sort((a, b) => a.at < b.at ? -1 : 1);
+  return `${asked}\n\n${JSON.stringify(inOrder.map(({ text }, index) => ({ n: index + 1, text })), null, 2)}\n`;
 }

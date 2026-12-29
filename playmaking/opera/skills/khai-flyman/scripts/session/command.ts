@@ -94,7 +94,7 @@ async function main([what, ...words]: string[]): Promise<number> {
   if (what === 'try' && words.length === 2 && adapterFor(words[0])) {
     needNode24(process.versions.node);
     const adapter = adapterFor(words[0])!;
-    const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: words[1], minutes: 1, message: [] };
+    const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: words[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
     return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
   }
   if (what === 'session') {

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { findAccepted, Git } from './accepted.ts';
 import { Stop } from './authorization.ts';
-import { folder, git, page, sha256, stage, texts, unit } from './fixture.ts';
+import { folder, git, opening, page, sha256, stage, texts, unit, withOpening } from './fixture.ts';
 import { layOut } from './message.ts';
 
 type Stage = ReturnType<typeof stage>;
@@ -131,6 +131,22 @@ test('a file with another hash, a missing one, a link and an executable one are 
     link.authorize({ pin, id: mode === '120000' ? 'auth-006' : 'auth-007', message: [...rest, [`${unit}/company/linked.md`, sha256(texts[`${unit}/playhouse.md`])]] });
     refused(link, /linked\.md.*ordinary/, mode === '120000' ? 'auth-006' : 'auth-007');
   }
+});
+
+test('the opening text is read at the pin like every other file, and nothing else is', t => {
+  const one = stage(t);
+  assert.equal(find((one.authorize(), one)).opening, null);
+  const two = stage(t);
+  const pin = two.put({ [opening[0]]: opening[1] });
+  two.authorize({ pin, change: withOpening });
+  const found = find(two);
+  assert.equal(found.opening?.bytes.toString('utf8'), opening[1]);
+  assert.deepEqual(found.files.map(({ path }) => path), Object.keys(texts));
+  two.put({ [opening[0]]: opening[1].replace('letter', 'poem') });
+  refused(two, /critic-opening\.md.*changed/);
+  const three = stage(t);
+  three.authorize({ pin: three.put({ [opening[0]]: opening[1].replace('letter', 'poem') }), change: withOpening });
+  refused(three, /critic-opening\.md.*hash/);
 });
 
 test('a text that has changed on the Rehearsal since the pin ends the authorization', t => {
