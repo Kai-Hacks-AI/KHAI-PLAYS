@@ -2,11 +2,11 @@
 
 *Commission company/85. Built and tested, raised nowhere. It is step 2 of [the way there](README.md#the-way-there-step-by-step), "the register's program and its route". Its landing is the Owner's decision, and today's lines are another one.*
 
-**The commit is [`42f7d859`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/42f7d85997067ab90df058e687296bed909ff59d),** on the state of 29 December, 23:30 Copenhagen. It takes the place of `c5942d4f`. It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
+**The commit is [`abb34cdb`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/abb34cdb98490bce709647340e414f891080133b),** on the state of 29 December, 23:40 Copenhagen. It takes the place of `c5942d4f`. It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
 
 ## What it stands on
 
-**The post's new tools and the meetings are on `repertoire` now,** in the order that the Postmaster asked for, and the register sits beside both. One small thing is still on its way: the template check has to let the files of a meeting pass (`rigging/meeting-templates`, `cc510a58`). Our commit lies on top of that one, because both add a line in the same place. **Once it has landed, the register can be raised as it is.**
+**The post's new tools, the meetings and the repair of the template check are on `repertoire` now,** and the commit lies on top of them (`0876f9fe`). **It can be raised as it is.**
 
 **New against `c5942d4f`:** the template check would have refused every line of the register, as it refused the first meeting. It lets them pass now, with a test. Another test keeps the meetings and the register apart: neither travels with the other.
 
@@ -60,4 +60,4 @@ We chose, and each choice is one line to change:
 
 On Linux with Node 24. **Windows isn't checked,** and neither is the way in on GitHub itself: the tests run the delivery check as the workflow lays it out, on small repositories.
 
-*Words for a yes: "Owner yes to landing the register's program and its way in, as in commit 42f7d859. No line, no grant and no check of letters comes with it."*
+*Words for a yes: "Owner yes to landing the register's program and its way in, as in commit abb34cdb. No line, no grant and no check of letters comes with it."*
