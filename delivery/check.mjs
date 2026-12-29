@@ -680,6 +680,7 @@ export const itemHouses = ['company'];
 const itemPath = new RegExp(`^${itemDirectory}/((?:${itemHouses.join('|')})/[1-9]\\d*)/([1-9]\\d*)\\.md(?![\\s\\S])`);
 const itemRoute = `Records of commissions travel alone, from ${itemQueue} to the default branch, as new files under ${itemDirectory}/<house>/<number>/.`;
 // What may follow what, and who may say it: the seat that commissioned, the one that holds the item, or any seat.
+// A commission written to a seat is that seat's to claim, until it gives it back.
 const itemSteps = {
   commissioned: { after: [undefined], by: 'any' },
   claimed: { after: ['commissioned', 'released'], by: 'any' },
@@ -726,13 +727,14 @@ export function itemStanding(item, records, known) {
     const { after, by } = itemSteps[step];
     if (!after.includes(standing.state)) return wrong(number, `${JSON.stringify(step)} can't follow ${standing.state ? JSON.stringify(standing.state) : 'nothing. An item begins with "commissioned"'}.`);
     if (by !== 'any' && sender !== standing[by]) return wrong(number, `Only ${standing[by]} can say ${JSON.stringify(step)} here.`);
+    if (step === 'claimed' && standing.asked && sender !== standing.asked) return wrong(number, `This commission is written to ${standing.asked}. Others can claim it once ${standing.asked} has released it.`);
     const partOf = [...text.matchAll(/^Part of: (.*)$/gm)].map(match => match[1]);
     if (partOf.length && (number > 1 || partOf.length > 1 || partOf[0] === item || !known(partOf[0]))) {
       return wrong(number, '"Part of: <item>" names one other item that exists, and stands in the first record only.');
     }
     if (step === 'commissioned') Object.assign(standing, { commissioner: sender, asked: asks, partOf: partOf[0] });
     if (step === 'claimed') standing.holder = sender;
-    if (step === 'released') standing.holder = undefined;
+    if (step === 'released') Object.assign(standing, { asked: undefined, holder: undefined });
     standing.state = step;
     standing.lines.push(first);
   }
