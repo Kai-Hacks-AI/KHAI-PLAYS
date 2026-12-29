@@ -17,7 +17,7 @@ A seat is a name in the post through which work is carried: it sends and receive
 
 ## How you push
 
-- **Push with the account the casting names.** Never with the Owner's approving account: the last push and the approval must come from two accounts, or GitHub refuses the approval.
+- **Push with the account the casting names.** The account that makes the last push before an approval must differ from the account that approves, or GitHub refuses the approval. If it is the same, somebody with another account pushes last.
 - **Commit under the seat's name** and its address, such as `Tech Table` and `tech-table@plays.kaihacks.ai`. Set both in your clone, never globally.
 - **Plain pushes only.** Never force, never rewrite, never delete a branch. Git refuses the second of two pushes at once: fetch, put your commit on top, and push again.
 - **Every letter and record is a new file.** What you pushed stays in the history, even when it is taken out again.
