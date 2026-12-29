@@ -31,6 +31,7 @@ test('whoever opens a meeting closes it, and only those who take part speak', ()
   assert.match(problem({ ...whole, [at('critic.md')]: said('critic', 'I wasn\'t asked.\n') }).problem, /Critic doesn't take part/);
   assert.match(problem({ ...whole, [at('tech-table.md')]: said('scene-shop', 'Not mine.\n') }).problem, /file of Tech Table, so it is from tech-table/);
   assert.match(problem({ ...whole, [at('question.md')]: question({ with: '[intendant, tech-table]' }) }).problem, /takes part anyway/);
+  assert.match(problem({ ...whole, [at('question.md')]: question({ with: '[tech-table, tech-table]' }) }).problem, /names each seat once/);
   assert.match(problem({ ...whole, [at('question.md')]: question({ decides: 'critic' }) }).problem, /"decides" is together, owner, or a seat/);
   assert.equal(problem({ ...whole, [at('question.md')]: question({ decides: 'owner' }) }), undefined);
   const { [at('question.md')]: _, ...headless } = whole;

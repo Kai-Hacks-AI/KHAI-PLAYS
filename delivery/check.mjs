@@ -865,6 +865,7 @@ export function meetingProblem(name, files) {
   const { from: convenor, with: taking, decides } = question;
   if (!Array.isArray(taking) || taking.some(seat => !Object.hasOwn(seats, seat))) return { path: at('question.md'), problem: '"with" names the seats that take part, as [a, list].' };
   if (taking.includes(convenor)) return { path: at('question.md'), problem: 'Whoever opens the meeting takes part anyway, and isn\'t named in "with".' };
+  if (new Set(taking).size < taking.length) return { path: at('question.md'), problem: '"with" names each seat once.' };
   if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !taking.includes(decides)) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
   for (const [key, fields] of read) {
     const seat = key.replace(/^apart-/, '');

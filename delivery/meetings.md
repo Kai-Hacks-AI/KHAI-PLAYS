@@ -29,9 +29,16 @@ Each seat named in `with` pushes one file of its own to the branch, `<seat>.md`,
 
 ## Closing
 
-**Whoever opened the meeting closes it,** with `conclusion.md` and the single field `from: <convenor>`. It says what was concluded, who was heard, and what still needs the Owner's word. A seat that spoke and doesn't share the conclusion may add `apart-<seat>.md`, in its own words.
+**Whoever opened the meeting closes it,** with `conclusion.md` and the single field `from: <convenor>`. The convenor records the outcome; recording it decides nothing. The conclusion says, in plain words:
 
-The check refuses a meeting without its conclusion, so a pull request can only bring a closed one. The Postmaster brings the branch current, raises the pull request, and merges it after the Owner's approval. **Its arrival is the minutes:** it stays as it is, the name is used once, and no other route brings, changes or removes a meeting file.
+- **What was decided,** and by whom: what the seat, the seats together, or the Owner named in `decides` actually decided. If they decided nothing, it says so.
+- **What is still pending,** and with whom it stays: a decision that wasn't made remains with the one or the seats authorised to make it. The conclusion doesn't take it over.
+- **Whether the condition in `closes` was met.** A meeting may close without it, inconclusively, and the conclusion says that plainly.
+- **Who was heard, and who stayed silent.** Silence is recorded as silence, and is read as neither agreement nor objection.
+
+A seat that spoke and doesn't share the conclusion may add `apart-<seat>.md`, in its own words.
+
+The check refuses a meeting without its conclusion, so a pull request can only bring a closed one. The Postmaster brings the branch current, raises the pull request, and merges it after the Owner's approval. **Its arrival is the minutes:** the record of the meeting, which stays as it is; the name is used once, and no other route brings, changes or removes a meeting file. Work that follows from it is commissioned separately, under the authority that applies to that work, and names the meeting.
 
 ## The words
 
