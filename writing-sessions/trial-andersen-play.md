@@ -1,0 +1,84 @@
+# The writing setup for Andersen's Princess Play, tried without a model
+
+*Commission company/72, for the Impresario to run on Windows. No model is asked, the login is invented, and no session is authorized by it. Don't show this page to an author.*
+
+**The session starts from the same setup as Jette Wulff's.** The author is offered `khai-playwright` and no other Skill. The program's own Skills are off, `doctor`, `plugin-authoring` and `eval-builder` also by name. If the program names another Skill, or none at all, the session stops at once.
+
+**Nothing in the start files had to change for that.** `start-andersen-play.ps1` calls the same `write-session.ps1` that passed on Windows in company/42. What was missing is a trial for this Play. Its Rehearsal has neither the texts of the house nor today's Skill yet, and both come only after the house has opened. So a small new program puts together what the session will find then.
+
+## What stays open
+
+**One value waits for the house: the commit of its Opening.** It stands once in the author's brief. These follow from it, and a command fills them in on the day:
+
+| Follows | From |
+|---|---|
+| the hash of the brief | the brief with that commit in it |
+| the commit in the authorization | the Rehearsal after the brief is cast and synced |
+
+The hashes of the three page images come from the operator's machine, as before, and don't wait for the house.
+
+**The three texts of the house are named now, with their hashes,** as they lie in its Rehearsal at `71b5742c`. If a reading changes one of them before the Opening, the command takes the new hash, and the Owner sees it in the question.
+
+| Offered text | SHA-256 |
+|---|---|
+| `narrator.md` | `e4a1444d1c883b081afb607e7b6c8ef66c8a8de01bf900b7009530e85ee05ed0` |
+| `process/eftertryk.md` | `8806dbcb3b76429c9bb24a594d7797ddc6b8fed3dce30a44f87269e22d2ab4b5` |
+| `pitch/andersen.md` | `c0244aa70788e0cfb6c0de97a5c4e05a7769a6231b83da69c6a577bcd61d649d` |
+
+## Before you begin
+
+| | |
+|---|---|
+| PowerShell 7, Node 22 or 24, Claude Code 2.1.358 | as for Jette's trial |
+| The clone | `C:\src\KHAI-PLAYS`, fetched, with the corrected brief at `40c938a7d13909f5d35bdd8ca530d413d1575ece` |
+| No folder | `%PUBLIC%\khai-plays\room-5-try` and `C:\khai-trial\andersen` |
+
+These files of [`start`](start) go to `%PUBLIC%\khai-plays\start`, with exactly these hashes:
+
+| File | SHA-256 |
+|---|---|
+| `write-session.ps1`, the same as in Jette's trial | `7f775ece02e37cdfca11e56c7f33ddfb77a39abaa9a27e09692b878f2a910a06` |
+| `start-andersen-play.ps1` | `a722cd7265bf6e04edc33f8879ddefeddb00ab7b99902f9ff76f800dd5d810af` |
+| `tryout-standin.mjs`, the same | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
+| `write-andersen-play.txt` | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
+
+## The trial
+
+From a checkout of our branch, put the trial together. It only reads the clone. Everything it writes lies in the new folder, and none of it is ever pushed:
+
+```powershell
+git -C C:\src\KHAI-PLAYS fetch origin
+node writing-sessions/trial/make-trial.ts C:\src\KHAI-PLAYS C:\khai-trial\andersen --brief 40c938a7d13909f5d35bdd8ca530d413d1575ece
+```
+
+With Node 22, write `node --experimental-strip-types` in place of `node`.
+
+It says `TRIAL READY` and names the draft. **As long as `repertoire` has the Skill of today and the house its three texts of today, the draft has the SHA-256 `d4d1e14f099a70f762c0240d285f8be608b8ac1503300af683ac33a7f8c72a17`.**
+
+Then, in a normal PowerShell 7 window:
+
+```powershell
+$S = "$env:PUBLIC\khai-plays\start\start-andersen-play.ps1"
+$T = "C:\khai-trial\andersen"
+pwsh -ExecutionPolicy Bypass -File "$S" check -Repo "$T\clone" -Draft "$T\auth-trial.md" -PagesDir "$T\tale" | Tee-Object "$env:PUBLIC\khai-plays\andersen-play-trial.txt"
+```
+
+**It has passed if the last line says `CHECK PASSED` and these three stand above it:**
+
+```
+ok    Skills that the program names: khai-playwright
+ok    Skills that the author is offered, from 10 requests: khai-playwright
+ok    one of the program's own Skills is refused, asked for by its name
+```
+
+`andersen-play-trial.txt` is the record. The room is removed again. `C:\khai-trial\andersen` can go too.
+
+## What it doesn't show
+
+- **The page images.** The trial uses three stand-ins with a line of text. With `--tale C:\khai-pages\andersen` it takes the real ones, if they are already made.
+- **The real login.** What it brings shows only on the day. If another Skill comes with it, the session stops before the author has written.
+- **The real authorization.** On the day, [the two commands](../start-request/princess-plays.md) make it, and `check` runs once more with it.
+
+## Checked here
+
+On Linux, with the real program 2.1.358 and the stand-in for the model: all fifteen points hold. With the settings taken out it failed on the program's own Skills, and with only the first setting it failed on `doctor` and `plugin-authoring`. The new program has four tests. **Windows is yours.**

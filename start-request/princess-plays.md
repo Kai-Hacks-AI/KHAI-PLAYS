@@ -54,6 +54,8 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
 
+**Before the house has opened,** the setup of the Andersen Play can be tried on Windows already: [the trial](../writing-sessions/trial-andersen-play.md).
+
 Compare the copied files with this table before the first step: `Get-FileHash "$env:PUBLIC\khai-plays\start\*"`. The hash of a brief stands only in its cast authorization, because the briefs still change.
 
 ## Before the authorization

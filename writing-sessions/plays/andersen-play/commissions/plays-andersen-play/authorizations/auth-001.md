@@ -30,11 +30,11 @@ sessions:
       - path: plays/andersen-play/commissions/plays-andersen-play/author-brief.md
         sha256: null
       - path: playhouses/andersen/company/narrator.md
-        sha256: null
-      - path: playhouses/andersen/company/process/<name>.md
-        sha256: null
+        sha256: "e4a1444d1c883b081afb607e7b6c8ef66c8a8de01bf900b7009530e85ee05ed0"
+      - path: playhouses/andersen/company/process/eftertryk.md
+        sha256: "8806dbcb3b76429c9bb24a594d7797ddc6b8fed3dce30a44f87269e22d2ab4b5"
       - path: playhouses/andersen/company/pitch/andersen.md
-        sha256: null
+        sha256: "c0244aa70788e0cfb6c0de97a5c4e05a7769a6231b83da69c6a577bcd61d649d"
       - path: tale/page-1.jpg
         sha256: null
       - path: tale/page-2.jpg

@@ -4,7 +4,7 @@
 
 **May one author write the Andersen Play in Danish, in one model session, with one more only for a technical failure?**
 
-**It is complete but for the values that only the opened house can give:** the names of its texts, their hashes and the commit of its Opening. One command fills them in on the day and prints the finished question. Then it can be asked at once.
+**It waits for one value from the house: the commit of its Opening.** The three texts are named with their hashes as they stand in its Rehearsal today. If one of them still changes, the new hash comes in with the commit. One command fills everything in on the day and prints the finished question. Then it can be asked at once.
 
 **The author may borrow texts of the house: one, several or none.** The house offers up to three: somebody who tells, a Process and a Pitch. The author finds the question of the Play first, borrows only what the Play would be poorer without, and leaves the rest. A Play that borrows nothing goes on like any other and owes no reason. So it stands in the brief, in the acceptance and in the commission, as [you asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165843962). The offer itself began as [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
 
@@ -34,7 +34,8 @@
 | Model, program, tools, minutes, reserve, stops | fixed in the draft |
 | The words of the brief | fixed. [The change to it](../princess-play-briefs/andersen-playhouse.patch) gives a brief with SHA-256 `01597ed457cdeea49b36c2d732165ea6bacccc0bfa1839c7b6c2232625ff4e3e`, in which only the list of the offered texts and the commit of the Opening are open |
 | The tale | its hash comes from the operator's machine, where the three images stay |
-| The texts of the house | **open until it has opened.** Their author names the Process and may leave a text out |
+| The texts of the house | `narrator.md`, `eftertryk.md` and `andersen.md`, fixed by hash in the draft as they stand today. **The commit of the Opening is open** |
+| The setup | tried without a model: the author is offered the Playwright Skill and no other. [The trial for Windows](../writing-sessions/trial-andersen-play.md) |
 
 If the house opens more than one text of a kind, a person names the ones that mean something to this Play, and the question shows what is offered and what isn't. If it opens nothing that can be lent, the Play can still be written, and we change its brief and its start script first. If one of the fixed files has changed by then, the command refuses, and this page is renewed first.
 
