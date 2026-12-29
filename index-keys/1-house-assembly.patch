@@ -1,0 +1,43 @@
+diff --git a/house-assembly/andersen/records/evidence.md b/house-assembly/andersen/records/evidence.md
+index 1a82627dd9d06148f89846f932c226e46972ea5c..2bcd6fc28fe78eeb06b3f6beb6ef55103445ed07 100644
+--- a/house-assembly/andersen/records/evidence.md
++++ b/house-assembly/andersen/records/evidence.md
+@@ -16,11 +16,11 @@ Scene Shop and Preview Panel consulted the edited diary for 19 December 1845, wh
+ 
+ ## Den lille Idas Blomster
+ 
+-Scene Shop read transcribed passages and the description of the text, and made no new visual collation of all pages. A child's question, a student's fanciful explanation of the life of flowers and a grown-up's sceptical reaction show different ways of understanding the same thing. The tale gives meaning to things and plants of the home by taking a perspective that resembles a human one. This holds for that tale and is no demand on any other work.
++The work is HCA-9 in the register of the H.C. Andersen Centre. Scene Shop read transcribed passages and the description of the text, and made no new visual collation of all pages. A child's question, a student's fanciful explanation of the life of flowers and a grown-up's sceptical reaction show different ways of understanding the same thing. The tale gives meaning to things and plants of the home by taking a perspective that resembles a human one. This holds for that tale and is no demand on any other work.
+ 
+ ## Den lille Havfrue
+ 
+-Scene Shop read the edited digital text. The narrator corrects a notion that the reader might have, and compares the strange with something familiar at home. This is an address in print and no witness of a conversation. The distance between near and far changes in this passage. The text doesn't show how often that happens elsewhere.
++The work is HCA-16 in the register of the H.C. Andersen Centre. Scene Shop read the edited digital text. The narrator corrects a notion that the reader might have, and compares the strange with something familiar at home. This is an address in print and no witness of a conversation. The distance between near and far changes in this passage. The text doesn't show how often that happens elsewhere.
+ 
+ ## Dansk Litteratur-Tidende
+ 
+diff --git a/house-assembly/grimm/records/README.md b/house-assembly/grimm/records/README.md
+index ae00ce24acb131f749e978266e0c378b8cab7d26..c71193d88a1a56159020a23bc93cd1d30f9e1fc3 100644
+--- a/house-assembly/grimm/records/README.md
++++ b/house-assembly/grimm/records/README.md
+@@ -39,6 +39,6 @@
+ 
+ *Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *Geplant* heißt: Es soll kommen. *In Arbeit* heißt: Der Auftrag steht. *Eröffnet* heißt: Es ist hier zu lesen. Was *zurückgestellt* ist, wartet auf anderes.
+ 
+-KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Die Jahreszahl nennt die Ausgabe, denn unter einer Nummer stand nicht immer dasselbe Märchen. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
++KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Eine Jahreszahl vor der Nummer nennt die Ausgabe, wenn später ein anderes Märchen unter dieser Nummer stand. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
+ 
+ *Zum Schreiben brauchen Sie ein kostenloses GitHub-Konto. Was Sie schreiben, können alle lesen. Die Texte dieses Hauses entstehen mit Hilfe einer KI.*
+diff --git a/house-assembly/grimm/records/evidence.md b/house-assembly/grimm/records/evidence.md
+index c7c39d6c8d36ea245d3ff13b034033b4740974f8..b1d042c518f952d7b9fbd84304305b98d8acebdb 100644
+--- a/house-assembly/grimm/records/evidence.md
++++ b/house-assembly/grimm/records/evidence.md
+@@ -20,7 +20,7 @@ Scene Shop read the account of how tales were chosen and worked on in the course
+ 
+ ## Hänsel und Gretel
+ 
+-Scene Shop compared the transcribed passages of 1812 with the edition of 1843. In the earlier passage of conflict the woman is called mother. The two versions name the role in the family differently. Who made the change, what caused it and whether the name was made the same throughout the tale stays open. On page 54 the fright follows the call at once, and the later answer is missing.
++The tale is number 15 (KHM-15) in each of the three editions that were read here. They are three witnesses of one work. Scene Shop compared the transcribed passages of 1812 with the edition of 1843. In the earlier passage of conflict the woman is called mother. The two versions name the role in the family differently. Who made the change, what caused it and whether the name was made the same throughout the tale stays open. On page 54 the fright follows the call at once, and the later answer is missing.
+ 
+ ## Hänsel und Grethel
+ 
