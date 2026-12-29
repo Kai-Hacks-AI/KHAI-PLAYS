@@ -28,7 +28,7 @@ sessions:
     minutes: 120
     inputs:
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-ludwig.md
-        sha256: "458eed6a7e1d6e508b0fbebd0a2b75d1a9a3716a3c75517408838f1b20f915cf"
+        sha256: "6bfa9a998a0d83a6558d183bbc0070acb85c28c71dcd43059db8b74f7a015936"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "e0889fe405f1902cb89b5adb1d04c50c5f4563dfdabddffad65c80dcdd43d2c0"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md

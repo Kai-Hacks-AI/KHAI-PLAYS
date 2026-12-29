@@ -21,13 +21,13 @@
 
 **This is the limit you asked to keep in view.** Scene Shop read selected passages in the manuscripts and left out what it couldn't make out for certain. The back of the letter of 1815 is unread. The brief tells the author so, gives what the letters show and not their wording, and draws no temperament from them.
 
-**We haven't seen the images ourselves.** The archives can't be reached from where we work. For Jette Wulff we could read the letters again, and here we could not. Tech Table has checked that every reference leads to the letter it names, with its date, keeper and folio, and all of them hold (company/16 and company/18). It didn't check the reading itself.
+**We have since read the two letters of 1830 ourselves, in the images.** What the brief says about them holds, with one correction. In the letter of 23 February the wood that is too green is a picture of its own, and he finds splendid things in it. He also says that he hasn't had time to look properly yet. The brief had it as part of another sheet and said that he looks as closely as ever. It now says what stands there. The letter of 1815 we couldn't reach, so for that one Scene Shop's reading stands alone. Tech Table has checked that every reference leads to the letter it names, with its date, keeper and folio, and all of them hold (company/16 and company/18). It didn't check the reading itself.
 
 **His knowledge ends with 26 December 1845.** The brief says nothing about what came later in his life. Two letters that may be by Ludwig Hassenpflug stay out.
 
 ## The words of a yes
 
-> Yes to one session that writes the Persona of Ludwig Emil Grimm, as in the draft `auth-001` of `playhouses-grimm-personas` with SHA-256 `de0221b33e7bc87acb201991d2cb0f86cb46326dd7dc9629fec2be571d7d0bcf`, with one in reserve. Writing only. It holds once the package has been cast with my review, and only if nothing but the commit has been added to the draft.
+> Yes to one session that writes the Persona of Ludwig Emil Grimm, as in the draft `auth-001` of `playhouses-grimm-personas` with SHA-256 `33febabad46884540ec75e5007bda99847b4d3d0a6352b0040b4fcbf797c3912`, with one in reserve. Writing only. It holds once the package has been cast with my review, and only if nothing but the commit has been added to the draft.
 
 **Merging the second pull request below says the same.** If you want to accept the brief and not the session yet, the authorization is a commit of its own and comes out of it.
 
