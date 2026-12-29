@@ -21,6 +21,10 @@ The Playhouse lends its [Place](playhouse.md) and these texts of its Company, ea
 - [Herausgeber](company/teller.md)
 - [Von Hand zu Hand](company/process/von-hand-zu-hand.md)
 
+It also lends this Persona, whole and by itself:
+
+- [Ludwig Emil Grimm](personas/ludwig-emil-grimm.md)
+
 They are written in German and keep their language and their voice wherever they are borrowed. Borrowing one brings no other with it, and no work has to borrow any.
 
 [Regie](company/director.md) belongs to the Company too, but the Playhouse keeps it for its own rehearsals and doesn't lend it.
