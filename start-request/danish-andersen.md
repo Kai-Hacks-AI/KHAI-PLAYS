@@ -4,7 +4,7 @@
 
 **Two sessions, one by each of the two tested readers, and a yes of its own for each.** They look for language errors in the five artistic texts of the house. They don't judge the house, and they change nothing.
 
-**The second reader can go first.** It needs the runner with its two new small parts, accepted and checked on Windows. The first one also needs the runner's third part, for Codex, which we build next.
+**The second reader can go first.** It needs the runner with its two new small parts, accepted and checked on Windows. The first one also needs the runner's third part, for Codex, which is built and waits for the same.
 
 ## 1. Who reads
 
@@ -33,13 +33,16 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 | | |
 |---|---|
 | **Where** | a new, empty folder for each reader, with a settings folder of its own. The message comes in directly, so there is nothing to open |
-| **Tools, web, connectors, memory** | none |
+| **Tools, web, connectors, memory** | none that works. Codex always offers four small helpers. Two do nothing any more, two only write to the person, and if one is used the reading doesn't count |
+| **What your accounts bring along** | nothing. Your apps, plugins and connectors are switched off, and the runner checks afterwards that they stayed off |
 | **Time** | at most 30 minutes each |
 | **Sessions** | one each, none in reserve. If one fails, you are asked |
 | **What the program says before us** | its own words, unchanged, because the readers were tested with them |
 | **Claude Code's own Skills** (1705) | switched off. Without a tool their names never reached this reader anyway: the request is the same with and without them, so it is still the reader that was tested. If another Skill turns up, the reading doesn't count (1723) |
 
 **Not with today's scripts.** They know only authors who write, with tools and a folder of files. A reader put into them would be another reader than the tested one, and teaching them would mean new PowerShell. The runner is built for exactly this.
+
+**One difference from the test:** there the first reader ran in the ordinary Codex, with its shell and Skills on offer, and it used none of them. Now they are switched off. The model, the effort, the instructions and Codex's own words are the same.
 
 ## 4. After the answers
 

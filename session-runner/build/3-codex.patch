@@ -1,0 +1,620 @@
+diff --git a/playmaking/opera/skills/khai-flyman/package.json b/playmaking/opera/skills/khai-flyman/package.json
+index 7b4214d..6b5c15f 100644
+--- a/playmaking/opera/skills/khai-flyman/package.json
++++ b/playmaking/opera/skills/khai-flyman/package.json
+@@ -11,8 +11,8 @@
+     "khai": "scripts/session/command.ts"
+   },
+   "scripts": {
+-    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/accepted.test.ts scripts/session/authorization.test.ts scripts/session/claude-code.test.ts scripts/session/command.test.ts scripts/session/links.test.ts scripts/session/login.test.ts scripts/session/machine.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/room.test.ts scripts/session/run.test.ts scripts/session/session.test.ts scripts/session/stand-in.test.ts",
+-    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/identity.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/accepted.ts scripts/session/adapter.ts scripts/session/authorization.ts scripts/session/claude-code.ts scripts/session/command.ts scripts/session/fake-program.ts scripts/session/fixture.ts scripts/session/login.ts scripts/session/machine.ts scripts/session/message.ts scripts/session/record.ts scripts/session/room.ts scripts/session/run.ts scripts/session/session.ts scripts/session/stand-in.ts scripts/session/try-out.ts scripts/session/accepted.test.ts scripts/session/authorization.test.ts scripts/session/claude-code.test.ts scripts/session/command.test.ts scripts/session/links.test.ts scripts/session/login.test.ts scripts/session/machine.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/room.test.ts scripts/session/run.test.ts scripts/session/session.test.ts scripts/session/stand-in.test.ts"
++    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/accepted.test.ts scripts/session/authorization.test.ts scripts/session/claude-code.test.ts scripts/session/codex.test.ts scripts/session/command.test.ts scripts/session/links.test.ts scripts/session/login.test.ts scripts/session/machine.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/room.test.ts scripts/session/run.test.ts scripts/session/session.test.ts scripts/session/stand-in.test.ts",
++    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/identity.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/accepted.ts scripts/session/adapter.ts scripts/session/authorization.ts scripts/session/claude-code.ts scripts/session/codex.ts scripts/session/command.ts scripts/session/fake-program.ts scripts/session/fixture.ts scripts/session/login.ts scripts/session/machine.ts scripts/session/message.ts scripts/session/record.ts scripts/session/room.ts scripts/session/run.ts scripts/session/session.ts scripts/session/stand-in.ts scripts/session/try-out.ts scripts/session/accepted.test.ts scripts/session/authorization.test.ts scripts/session/claude-code.test.ts scripts/session/codex.test.ts scripts/session/command.test.ts scripts/session/links.test.ts scripts/session/login.test.ts scripts/session/machine.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/room.test.ts scripts/session/run.test.ts scripts/session/session.test.ts scripts/session/stand-in.test.ts"
+   },
+   "dependencies": {
+     "@kaihacksai/kaal-hosts": "0.0.1-rc.1",
+diff --git a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+index e3494b5..20575018 100644
+--- a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
++++ b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+@@ -6,11 +6,13 @@ In a reading a model gets one message and gives one answer. It has no tool, no c
+ 
+ ## The steps
+ 
++`<program>` is `claude-code` or `codex`.
++
+ | Line | What it does | Asks a model |
+ | --- | --- | --- |
+ | `khai machine --clone <folder>` | Writes where the clone, the rooms and the programs lie, and shows what is missing. On Windows the last two lie in `%PUBLIC%\khai-plays` unless `--rooms` and `--programs` say otherwise | no |
+-| `khai try claude-code <version>` | Runs the real program against a stand-in on this computer | no |
+-| `khai login claude-code` | Logs in with the subscription, in the browser | no |
++| `khai try <program> <version>` | Runs the real program against a stand-in on this computer | no |
++| `khai login <program>` | Logs in with the subscription, in the browser | no |
+ | `khai session <unit> <authorization> check` | The same trial with the message of this reading | no |
+ | `khai session <unit> <authorization> setup` | Makes the room with the message | no |
+ | `khai session <unit> <authorization> start` | The reading | **once** |
+@@ -67,7 +69,7 @@ sessions:
+     role: reading
+     model: <the exact name>
+     effort: medium
+-    program: Claude Code 2.1.351
++    program: Claude Code 2.1.351 # or Codex and its version
+     tools: []
+     minutes: 30
+     instructions: null          # the program’s own words, or path and sha256 of an opening text of ours
+@@ -94,6 +96,14 @@ cost_ceiling: null
+ - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
+ - **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.
+ 
++## What is different with Codex
++
++- **Install it the same way,** in a folder of its own: `npm install --prefix <programs>/codex-0.179.0 @openai/codex@0.179.0`. It has no installer that has to run.
++- **It can’t be started without any tool.** Its shell, scripts, second agents, Skills, web search, hooks and everything that your account brings along, such as apps and plugins, are switched off. Four helpers are offered all the same: two for scripts, which do nothing any more, and two that write to the person. The public page lists them. If one is used at all, the reading doesn’t count.
++- **It keeps a record of everything that stood before and beside the message.** The runner knows the four parts that Codex always adds: who it is, what it may do, its helpers, and the date with the folder. Anything else, and the reading doesn’t count.
++- **It tells openly when another model answers.** Then the reading doesn’t count.
++- **A `$` directly before a word is refused.** Codex would take it for the name of a Skill.
++
+ ## What is kept
+ 
+ The room keeps everything that was said, and `answer.md` holds the answer unedited. They are private. The public page beside the authorization holds the hashes, the times, what really ran and how it ended. It is written for a reading that failed as well.
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts b/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
+index da26906..c38f2e6 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
+@@ -32,7 +32,7 @@ export type Adapter = {
+   /** For its own login: the program keeps it in this folder. */
+   keepIn(store: string): Record<string, string>;
+   /** For a trial only: a model, an invented login, and what leads the program to a stand-in on this computer. */
+-  trial: { model: string; login: string; speech: Speech; variables(url: string): Record<string, string> };
++  trial: { model: string; login: string; speech: Speech; variables(url: string): Record<string, string>; words?(url: string): string[] };
+   /** Every installed version. */
+   installed(machine: Machine): string[];
+ };
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/codex.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/codex.test.ts
+new file mode 100644
+index 0000000..6fc4f83
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/codex.test.ts
+@@ -0,0 +1,195 @@
++import assert from 'node:assert/strict';
++import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import { test, type TestContext } from 'node:test';
++import { Stop } from './authorization.ts';
++import { codex, codexPackage } from './codex.ts';
++import { emptyFolder } from './fixture.ts';
++import { makeRoom, roomOf } from './room.ts';
++
++const stops = (action: () => unknown, words: RegExp) => assert.throws(action, (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++const session = { model: 'gpt-6.2-astra', effort: 'medium', instructions: null };
++const windows = { skip: process.platform === 'win32' ? 'the real program is tried by: khai try' : false };
++const message = 'Læs.\n';
++const own = 'You are Codex.';
++
++/** npm lays the program itself into a package beside the first one, or into a folder inside it. */
++function install(t: TestContext, { version = '0.179.0', answers = '0.179.0', inside = false } = {}) {
++  const programs = emptyFolder(t);
++  const first = join(programs, 'codex-x/node_modules/@openai/codex');
++  const { name, triple } = codexPackage(process.platform, process.arch)!;
++  const file = join(inside ? join(first, 'node_modules/@openai') : dirname(first), name, 'vendor', triple, 'bin/codex');
++  for (const folder of [first, dirname(file)]) mkdirSync(folder, { recursive: true });
++  writeFileSync(join(first, 'package.json'), JSON.stringify({ version }));
++  writeFileSync(file, `#!/bin/sh\necho "codex-cli ${answers}"\n`, { mode: 0o755 });
++  return { clone: '', rooms: '', programs, file };
++}
++
++test('T5: exactly the version of the authorization, and the program itself instead of its Node script', windows, t => {
++  const adapter = codex({ managed: [] });
++  for (const inside of [false, true]) { const here = install(t, { inside }); assert.deepEqual(adapter.find(here, '0.179.0'), { file: here.file, first: [], version: '0.179.0' }); }
++  stops(() => adapter.find(install(t), '0.178.0'), /0\.178\.0.*0\.179\.0/s);
++  stops(() => adapter.find({ clone: '', rooms: '', programs: emptyFolder(t) }, '0.179.0'), /none/);
++  stops(() => adapter.find(install(t, { answers: '0.179.1' }), '0.179.0'), /calls itself/);
++  const here = install(t);
++  writeFileSync(here.file, '');
++  stops(() => adapter.find(here, '0.179.0'), /calls itself/);
++  rmSync(here.file);
++  stops(() => adapter.find(here, '0.179.0'), /itself is missing/);
++  assert.equal(codexPackage('win32', 'x64')!.triple, 'x86_64-pc-windows-msvc');
++  assert.equal(codexPackage('aix', 'ppc64'), null);
++});
++
++test('settings of the administrator of this computer stop it', windows, t => {
++  const managed = emptyFolder(t);
++  codex({ managed: [join(managed, 'none')] }).find(install(t), '0.179.0');
++  stops(() => codex({ managed: [managed] }).find(install(t), '0.179.0'), /administrator/);
++});
++
++test('T4: everything of this computer that it could look for lies in the room', () => {
++  const room = roomOf('/rooms', 'a');
++  const given = codex().shutIn(room);
++  assert.equal(given.CODEX_HOME, room.config);
++  for (const name of ['HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA']) assert.equal(given[name], room.home, name);
++  for (const name of ['TEMP', 'TMP', 'TMPDIR']) assert.equal(given[name], room.temp, name);
++  assert.equal(given.HOMEDRIVE + given.HOMEPATH, room.home);
++  assert.equal(given.NO_COLOR, '1');
++  for (const name of ['USERNAME', 'USERDOMAIN', 'USERDOMAIN_ROAMINGPROFILE', 'LOGONSERVER']) assert.equal(name in given, false, name);
++});
++
++test('it starts with everything switched off that can be, and reads the message from its input', () => {
++  const room = roomOf('/rooms', 'a');
++  const words = codex().words(session, room);
++  assert.equal(words[0], 'exec');
++  assert.equal(words.at(-1), '-');
++  const off = words.filter((_, at) => words[at - 1] === '--disable');
++  for (const one of ['shell_tool', 'code_mode_host', 'apps', 'plugins', 'hooks', 'multi_agent']) assert.ok(off.includes(one), one);
++  const set = words.filter((_, at) => words[at - 1] === '-c');
++  for (const one of ['model_reasoning_effort="medium"', 'web_search="disabled"', 'approval_policy="never"', 'skills.include_instructions=false', 'skills.bundled.enabled=false', 'cli_auth_credentials_store="file"']) assert.ok(set.includes(one), one);
++  for (const one of ['--json', '--ignore-user-config', '--ignore-rules', '--no-subagents', '--strict-config', '--skip-git-repo-check']) assert.ok(words.includes(one), one);
++  assert.equal(words[words.indexOf('-s') + 1], 'read-only');
++  assert.equal(words[words.indexOf('-m') + 1], 'gpt-6.2-astra');
++  assert.equal(set.some(one => one.startsWith('model_instructions_file')), false);
++  const ours = codex().words({ ...session, instructions: { path: 'x', sha256: 'x' } }, room);
++  assert.ok(ours.includes(`model_instructions_file=${JSON.stringify(room.opening)}`));
++});
++
++test('a login that is billed by use, or none at all, is refused', () => {
++  const { login, trial } = codex();
++  const good = JSON.parse(trial.login);
++  const secrets = login.secrets(trial.login);
++  assert.ok(secrets.length >= 3 && secrets.every(one => one.length > 40));
++  assert.ok(good.tokens.access_token.endsWith(secrets[0]), 'the first one is what it sends with every request');
++  // The first part of such a token is the same for everybody.
++  assert.ok(!secrets.some(one => one.startsWith('eyJ') && one.includes(good.tokens.id_token.split('.')[0])));
++  stops(() => login.secrets(JSON.stringify({ ...good, OPENAI_API_KEY: 'sk-proj-x' })), /billed by use/);
++  stops(() => login.secrets(JSON.stringify({ ...good, auth_mode: 'apikey' })), /no login of a subscription/);
++  stops(() => login.secrets(JSON.stringify({ ...good, tokens: { ...good.tokens, refresh_token: '' } })), /can't be read/);
++  stops(() => login.secrets('{'), /can't be read/);
++  for (const name of ['OPENAI_API_KEY', 'CODEX_API_KEY', 'CODEX_ACCESS_TOKEN', 'OPENAI_BASE_URL']) assert.ok(login.refused.includes(name), name);
++});
++
++test('what it would take for more than text is refused before the start', () => {
++  const { refuses } = codex();
++  assert.equal(refuses('# Et hus\n\n100 $ og 5 % til @alle! /start\n'), null);
++  assert.match(refuses('Brug $imagegen nu.')!, /\$/);
++});
++
++type Line = { type: string; payload?: any };
++const text = (role: string, kinds: string[], ...parts: string[]): Line => ({ type: 'response_item', payload: { type: 'message', role, content: parts.map(one => ({ type: 'input_text', text: one })), internal_chat_message_metadata_passthrough: { content_item_kinds: kinds } } });
++/** What Codex 0.179.0 says and keeps when nothing is wrong. */
++const kept = (): Line[] => [
++  { type: 'session_meta', payload: { cli_version: '0.179.0', base_instructions: { text: own } } },
++  { type: 'response_item', payload: { type: 'additional_tools', tools: [{ type: 'namespace', name: 'functions', tools: ['exec', 'wait', 'request_user_input_async', 'send_message_to_user_async'].map(name => ({ name })) }] } },
++  text('developer', ['model.base_instructions'], own),
++  text('developer', ['permissions.instructions', 'tools.deferred_namespaces'], 'Read only.', 'Ask.'),
++  text('user', ['environments.environment_context'], '<environment_context>'),
++  { type: 'world_state', payload: { state: { apps_instructions: false, plugins_instructions: false, host_skills: { includeInstructions: false }, skills: { includeInstructions: false } } } },
++  { type: 'turn_context', payload: { model: 'gpt-6.2-astra', effort: 'medium', approval_policy: 'never', multi_agent_version: 'disabled', sandbox_policy: { type: 'read-only' } } },
++  text('user', ['user.text'], message),
++  { type: 'response_item', payload: { type: 'reasoning' } },
++  { type: 'response_item', payload: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Det er dansk.' }] } },
++  { type: 'token_usage_record', payload: { model: 'gpt-6.2-astra' } },
++];
++const said = () => [
++  { type: 'thread.started', thread_id: 'x' }, { type: 'turn.started' }, { type: 'item.completed', item: { type: 'reasoning', text: 'hm' } },
++  { type: 'item.completed', item: { type: 'agent_message', text: 'Det er dansk.' } }, { type: 'turn.completed', usage: {} },
++] as Record<string, any>[];
++function read(t: TestContext, { keeps = [kept()], says = said(), opening = null as string | null, raw = '' } = {}) {
++  const room = roomOf(emptyFolder(t), 'a');
++  makeRoom(room, message, opening);
++  const folder = join(room.config, 'sessions/2026/12/29');
++  mkdirSync(folder, { recursive: true });
++  keeps.forEach((lines, at) => { writeFileSync(join(folder, `rollout-${at}.jsonl`), lines.map(line => JSON.stringify(line)).join('\n')); });
++  return codex().read(says.map(line => `${JSON.stringify(line)}\n`).join('') + raw, room, message, opening);
++}
++const changed = (type: string, change: (payload: any) => void, at = 0) => { const lines = kept(); change(lines.filter(line => line.type === type)[at].payload); return [lines]; };
++const helpers = ['functions.exec', 'functions.request_user_input_async', 'functions.send_message_to_user_async', 'functions.wait'];
++
++test('a reading: the answer, what ran, and how it ended', t => {
++  assert.deepEqual(read(t), { end: 'answered', answer: 'Det er dansk.', remarks: [], ran: { program: 'Codex', version: '0.179.0', model: 'gpt-6.2-astra', effort: 'medium', tools: [], helpers, connectors: [], otherSkills: [] } });
++});
++
++test('what really ran is told by its own record', t => {
++  assert.equal(read(t, { keeps: changed('session_meta', one => { one.cli_version = '0.179.1'; }) }).ran?.version, '0.179.1');
++  assert.match(read(t, { keeps: changed('turn_context', one => { one.model = 'gpt-other'; }) }).ran!.model, /gpt-other/);
++  assert.match(read(t, { keeps: changed('token_usage_record', one => { one.model = 'gpt-other'; }) }).ran!.model, /gpt-other/);
++  assert.match(read(t, { says: [...said(), { type: 'item.completed', item: { type: 'error', message: 'model rerouted: gpt-6.2-astra -> gpt-other (HighRisk)' } }] }).ran!.model, /gpt-other/);
++  assert.equal(read(t, { keeps: changed('turn_context', one => { one.effort = 'high'; }) }).ran?.effort, 'high');
++  assert.deepEqual(read(t, { keeps: changed('response_item', one => { one.tools.push({ type: 'namespace', name: 'collaboration', tools: [{ name: 'spawn_agent' }] }); }) }).ran?.tools, ['collaboration.spawn_agent']);
++  assert.deepEqual(read(t, { keeps: changed('response_item', one => { one.tools.push({ type: 'function', name: 'exec' }); }) }).ran?.tools, ['exec']);
++  assert.deepEqual(read(t, { keeps: [kept().filter(line => line.payload.type !== 'additional_tools')] }).ran?.tools, ['unknown']);
++  assert.equal(read(t, { keeps: [] }).ran, null);
++});
++
++test('a Skill or a connector of the account is told, and no clear word about them is unknown', t => {
++  const state = (change: (one: any) => void) => read(t, { keeps: changed('world_state', one => { change(one.state); }) }).ran!;
++  assert.deepEqual(state(one => { one.host_skills = { includeInstructions: true, body: '## Skills\n- imagegen: (file: x)\n- openai-docs: (file: y)\n' }; }).otherSkills, ['imagegen', 'openai-docs']);
++  for (const change of [(one: any) => { delete one.host_skills; }, (one: any) => { one.skills = { includeInstructions: true }; }, (one: any) => { delete one.skills.includeInstructions; }, (one: any) => { one.plugins_instructions = true; }, (one: any) => { delete one.plugins_instructions; }]) assert.deepEqual(state(change).otherSkills, ['unknown']);
++  assert.deepEqual(state(one => { one.apps_instructions = true; }).connectors, ['unknown']);
++  assert.deepEqual(state(one => { delete one.apps_instructions; }).connectors, ['unknown']);
++  const none = read(t, { keeps: [kept().filter(line => line.type !== 'world_state')] }).ran!;
++  assert.deepEqual([none.otherSkills, none.connectors], [['unknown'], ['unknown']]);
++});
++
++test('a room that isn\'t shut the way we asked is another program', t => {
++  for (const change of [(one: any) => { one.sandbox_policy.type = 'workspace-write'; }, (one: any) => { one.approval_policy = 'on-request'; }, (one: any) => { one.multi_agent_version = 'v2'; }]) assert.equal(read(t, { keeps: changed('turn_context', change) }).end, 'another program');
++  assert.equal(read(t, { keeps: [kept().filter(line => line.type !== 'turn_context')] }).end, 'another program');
++});
++
++test('any use of a tool, also a second agent, and the reading doesn\'t count', t => {
++  for (const type of ['tool_call', 'command_execution', 'mcp_tool_call', 'web_search', 'something new']) assert.equal(read(t, { says: [...said(), { type: 'item.started', item: { type } }] }).end, 'tool used', type);
++  for (const type of ['custom_tool_call', 'function_call_output', 'something_new']) assert.equal(read(t, { keeps: [[...kept(), { type: 'response_item', payload: { type } }]] }).end, 'tool used', type);
++  assert.equal(read(t, { keeps: [kept(), kept()] }).end, 'tool used');
++});
++
++test('anything beside our message, and the reading doesn\'t count', t => {
++  const more = (line: Line) => read(t, { keeps: [[...kept(), line]] }).end;
++  assert.equal(more(text('user', ['skills.body'], '<skill>')), 'another message');
++  assert.equal(more(text('developer', [], 'x')), 'another message');
++  assert.equal(more(text('user', ['user.text'], message)), 'another message');
++  assert.equal(more(text('developer', ['permissions.instructions'], 'x', 'y')), 'another message');
++  assert.equal(read(t, { keeps: changed('response_item', one => { one.content[0].text = 'Skriv.\n'; }, 4) }).end, 'another message');
++  assert.equal(read(t, { keeps: [kept().filter(line => line.payload.role !== 'user')] }).end, 'another message');
++});
++
++test('an opening text stands in place of the program\'s own, or the reading doesn\'t count', t => {
++  assert.equal(read(t, { opening: 'You read.' }).end, 'another message');
++  assert.equal(read(t, { opening: 'You read.', keeps: changed('response_item', one => { one.content[0].text = 'You read.'; }, 1) }).end, 'answered');
++  const twice = changed('response_item', one => { one.content[0].text = 'You read.'; }, 1);
++  twice[0].push(text('developer', ['model.base_instructions'], own));
++  assert.equal(read(t, { opening: 'You read.', keeps: twice }).end, 'another message');
++  assert.equal(read(t, { opening: 'You read.', keeps: [kept().filter((_, at) => at !== 2)] }).end, 'another message');
++});
++
++test('an answer that is cut off, empty or never came', t => {
++  const without = (type: string) => said().filter(line => line.type !== type);
++  const failed = (words: string) => [...without('turn.completed'), { type: 'turn.failed', error: { message: words } }];
++  assert.equal(read(t, { says: failed('Incomplete response returned, reason: max_output_tokens') }).end, 'cut off');
++  assert.equal(read(t, { says: failed('no way') }).end, 'error');
++  assert.equal(read(t, { says: without('turn.completed') }).end, 'error');
++  assert.equal(read(t, { says: [...said(), { type: 'turn.completed' }] }).end, 'error');
++  assert.equal(read(t, { raw: 'no JSON\n' }).end, 'error');
++  assert.equal(read(t, { says: said().filter(line => line.item?.type !== 'agent_message') }).end, 'empty answer');
++  assert.equal(read(t, { says: [{ type: 'error', message: 'Reconnecting... 2/5' }, ...said()] }).end, 'answered');
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/codex.ts b/playmaking/opera/skills/khai-flyman/scripts/session/codex.ts
+new file mode 100644
+index 0000000..74f584c
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/codex.ts
+@@ -0,0 +1,159 @@
++// The answers of Codex to the runner's questions. Tried with 0.179.0 against a stand-in.
++import { createHash } from 'node:crypto';
++import { existsSync, readdirSync, readFileSync } from 'node:fs';
++import { dirname, join, parse } from 'node:path';
++import { runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
++import type { Adapter } from './adapter.ts';
++import { Stop } from './authorization.ts';
++import { installed } from './machine.ts';
++import type { End } from './record.ts';
++import { fewVariables } from './run.ts';
++import { responses } from './stand-in.ts';
++
++const PACKAGE = '@openai/codex';
++/** Its shell and what runs scripts, the apps and plugins of the account, and everything that could ask another model or open something. */
++const OFF = ['shell_tool', 'unified_exec', 'code_mode_host', 'apps', 'plugins', 'remote_plugin', 'hooks', 'multi_agent', 'multi_agent_v2', 'goals', 'image_generation', 'view_image', 'sleep_tool'];
++/** They are offered whatever is switched off. The first two do nothing without the host for scripts, the others only write to the person. Used at all, and the reading doesn't count. */
++const HELPERS = ['functions.exec', 'functions.request_user_input_async', 'functions.send_message_to_user_async', 'functions.wait'];
++/** What it says by itself: who it is, what it may do, the helpers, the date and the folder. Anything else is more than we gave. */
++const ALWAYS_SAID = ['model.base_instructions', 'permissions.instructions', 'tools.deferred_namespaces', 'environments.environment_context'];
++
++const managedPlaces = () => process.platform === 'win32' ? ['C:\\ProgramData\\OpenAI\\Codex'] : ['/etc/codex'];
++export function codexPackage(platform: string, arch: string): { name: string; triple: string } | null {
++  const machine = { x64: 'x86_64', arm64: 'aarch64' }[arch];
++  const system = { win32: 'pc-windows-msvc', linux: 'unknown-linux-musl', darwin: 'apple-darwin' }[platform];
++  return machine && system ? { name: `codex-${platform}-${arch}`, triple: `${machine}-${system}` } : null;
++}
++
++type Item = Record<string, any>;
++const lines = (text: string): Item[] => text.split('\n').filter(line => line.trim()).map(line => { try { return JSON.parse(line); } catch { return { type: 'no JSON' }; } });
++const different = (values: unknown[]) => [...new Set(values.filter(value => typeof value === 'string' && value))].join(' + ') || 'unknown';
++const invented = (seed: string) => createHash('sha512').update(seed).digest('base64url');
++
++function inventedLogin(): string {
++  const part = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
++  const token = (seed: string) => `${part({ alg: 'RS256', typ: 'JWT' })}.${part({ 'https://api.openai.com/auth': { chatgpt_account_id: 'invented', chatgpt_plan_type: 'plus' }, seed, exp: 4_102_444_800 })}.${invented(seed)}`;
++  return JSON.stringify({ auth_mode: 'chatgpt', OPENAI_API_KEY: null, tokens: { id_token: token('one'), access_token: token('two'), refresh_token: `rt_${invented('three')}`, account_id: 'invented' }, last_refresh: new Date().toISOString() });
++}
++
++export function codex({ managed = managedPlaces() }: { managed?: string[] } = {}): Adapter {
++  return {
++    name: 'Codex',
++    installed: ({ programs }) => installed(programs, PACKAGE).map(({ version }) => version),
++
++    find({ programs }, version) {
++      const all = installed(programs, PACKAGE);
++      const one = all.find(found => found.version === version);
++      if (!one) throw new Stop(`Codex ${version} is needed. In ${programs} there is ${all.map(found => found.version).join(', ') || 'none'}`);
++      const here = codexPackage(process.platform, process.arch);
++      const places = here ? [dirname(one.folder), join(one.folder, 'node_modules', '@openai')].map(folder => join(folder, here.name, 'vendor', here.triple, 'bin', process.platform === 'win32' ? 'codex.exe' : 'codex')) : [];
++      const file = places.find(place => existsSync(place));
++      if (!file) throw new Stop(`the program itself is missing beside ${one.folder}. Install Codex ${version} again`);
++      const said = (runArgv(file, ['--version'], { cwd: one.folder, env: fewVariables(process.env) }).detail as RunDetail | undefined)?.stdout?.toString('utf8').trim() ?? '';
++      if (said !== `codex-cli ${version}`) throw new Stop(`${file} calls itself ${JSON.stringify(said.slice(0, 60))} and not ${version}`);
++      const settings = managed.filter(place => existsSync(place));
++      if (settings.length) throw new Stop(`the administrator of this computer has given Codex settings of its own: ${settings.join(', ')}. They would reach into the room`);
++      return { file, first: [], version };
++    },
++
++    shutIn(room) {
++      const { root } = parse(room.home);
++      const drive = root.replace(/[\\/]$/, '');
++      return {
++        HOME: room.home, USERPROFILE: room.home, HOMEDRIVE: drive, HOMEPATH: room.home.slice(drive.length), APPDATA: room.home, LOCALAPPDATA: room.home,
++        CODEX_HOME: room.config, TEMP: room.temp, TMP: room.temp, TMPDIR: room.temp, NO_COLOR: '1',
++      };
++    },
++
++    words: ({ model, effort, instructions }, room) => [
++      'exec', '--json', '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules', '--strict-config', '--no-subagents', '-s', 'read-only', '-m', model,
++      ...OFF.flatMap(one => ['--disable', one]),
++      ...[
++        `model_reasoning_effort=${JSON.stringify(effort)}`, 'web_search="disabled"', 'approval_policy="never"', 'skills.include_instructions=false', 'skills.bundled.enabled=false', 'cli_auth_credentials_store="file"',
++        ...(instructions ? [`model_instructions_file=${JSON.stringify(room.opening)}`] : []),
++      ].flatMap(one => ['-c', one]),
++      '-',
++    ],
++
++    login: {
++      file: 'auth.json',
++      words: ['login', '-c', 'cli_auth_credentials_store="file"'],
++      refused: ['OPENAI_API_KEY', 'CODEX_API_KEY', 'CODEX_ACCESS_TOKEN', 'OPENAI_BASE_URL'],
++      secrets(text) {
++        let login: Item | null = null;
++        try { login = JSON.parse(text); } catch { /* Told below. */ }
++        if (login?.OPENAI_API_KEY) throw new Stop('this login holds a key that is billed by use. Run: khai login, and choose the subscription');
++        const { id_token, access_token, refresh_token } = login?.tokens ?? {};
++        if (![id_token, access_token, refresh_token].every(one => typeof one === 'string' && one.length >= 40)) throw new Stop("the login of Codex can't be read. Run: khai login");
++        if (login?.auth_mode !== 'chatgpt') throw new Stop('this is no login of a subscription. Run: khai login');
++        // The first part of a token names only its form.
++        return [access_token, id_token].map(one => one.split('.').slice(1).join('.') || one).concat(refresh_token);
++      },
++    },
++
++    refuses: message => /\$[a-z]/i.test(message) ? 'a $ stands before a word in the message. Codex would take it for the name of a Skill' : null,
++
++    read(output, room, message, opening) {
++      const said = lines(output);
++      const items = said.flatMap(line => line.item ? [line.item as Item] : []);
++      const answer = said.filter(line => line.type === 'item.completed' && line.item?.type === 'agent_message').map(line => line.item.text).join('\n\n');
++      const rerouted = items.map(item => /^model rerouted: .* -> (\S+)/.exec(item.message ?? '')?.[1]);
++
++      // Its own record of the session tells everything else. A second agent would have a record of its own.
++      const sessions = join(room.config, 'sessions');
++      const files = existsSync(sessions) ? readdirSync(sessions, { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.jsonl')) : [];
++      const kept = files.flatMap(name => lines(readFileSync(join(sessions, name), 'utf8')));
++      const of = (type: string) => kept.filter(line => line.type === type).map(line => line.payload as Item);
++      const own = of('response_item');
++      const turns = of('turn_context');
++      const states = of('world_state').map(one => one.state as Item);
++
++      const parts = own.filter(item => item.type === 'message' && item.role !== 'assistant').flatMap(({ content, internal_chat_message_metadata_passthrough: about }) => {
++        const kinds: string[] = about?.content_item_kinds ?? [];
++        // A part without a kind, or a kind without a part, is something that we don't know.
++        return kinds.length === content.length ? content.map((one: Item, at: number) => ({ kind: kinds[at], text: one.text })) : [{ kind: 'unknown', text: '' }];
++      });
++      const textsOf = (kind: string) => parts.filter(part => part.kind === kind).map(part => part.text);
++
++      const offered = own.filter(item => item.type === 'additional_tools').flatMap(item => (item.tools as Item[]).flatMap(tool => tool.type === 'namespace' ? tool.tools.map((one: Item) => `${tool.name}.${one.name}`) : [String(tool.name ?? tool.type)])) as string[];
++      const skillsOf = (state: Item) => [...String(state.host_skills?.body ?? '').matchAll(/^- ([\w.-]+):/gm)].map(found => found[1]);
++      const named = [...new Set(states.flatMap(skillsOf))];
++      const noSkills = states.length > 0 && states.every(state => state.host_skills?.includeInstructions === false && state.skills?.includeInstructions === false && state.plugins_instructions === false);
++
++      const ran = kept.length ? {
++        program: 'Codex',
++        version: different(of('session_meta').map(one => one.cli_version)),
++        model: different([...turns.map(one => one.model), ...of('token_usage_record').map(one => one.model), ...rerouted]),
++        effort: different(turns.map(one => one.effort)),
++        tools: offered.length ? [...new Set(offered)].filter(one => !HELPERS.includes(one)) : ['unknown'],
++        helpers: HELPERS.filter(one => offered.includes(one)),
++        connectors: states.length > 0 && states.every(state => state.apps_instructions === false) ? [] : ['unknown'],
++        otherSkills: named.length ? named : noSkills ? [] : ['unknown'],
++      } : null;
++
++      const failed = said.filter(line => line.type === 'turn.failed');
++      const end = ((): End => {
++        if (files.length > 1 || items.some(item => !['agent_message', 'reasoning', 'error'].includes(item.type)) || own.some(item => !['message', 'additional_tools', 'configuration_update', 'reasoning'].includes(item.type))) return 'tool used';
++        if (failed.some(line => /^Incomplete response/.test(line.error?.message))) return 'cut off';
++        if (failed.length || said.some(line => line.type === 'no JSON') || said.filter(line => line.type === 'turn.completed').length !== 1) return 'error';
++        if (!turns.length || turns.some(one => one.sandbox_policy?.type !== 'read-only' || one.approval_policy !== 'never' || one.multi_agent_version !== 'disabled')) return 'another program';
++        const heard = textsOf('user.text');
++        if (heard.length !== 1 || heard[0] !== message || parts.some(part => part.kind !== 'user.text' && !ALWAYS_SAID.includes(part.kind))) return 'another message';
++        const before = textsOf('model.base_instructions');
++        if (opening !== null && (before.length !== 1 || before[0] !== opening)) return 'another message';
++        return answer.trim() ? 'answered' : 'empty answer';
++      })();
++      return { answer, ran, end, remarks: [] };
++    },
++
++    keepIn: store => ({ CODEX_HOME: store }),
++
++    trial: {
++      model: 'gpt-6.2-astra',
++      login: inventedLogin(),
++      speech: responses,
++      variables: () => ({}),
++      words: url => ['-c', `openai_base_url="${url}/v1"`, '-c', `chatgpt_base_url="${url}/backend-api"`, '-c', 'analytics.enabled=false'],
++    },
++  };
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/command.ts b/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
+index 860d4ba..c5c0cb8 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
+@@ -8,6 +8,7 @@ import { withLock } from '@kaihacksai/kaal-hosts';
+ import type { Adapter } from './adapter.ts';
+ import { Stop, type Session } from './authorization.ts';
+ import { claudeCode } from './claude-code.ts';
++import { codex } from './codex.ts';
+ import { refuseBilledKeys, storeOf } from './login.ts';
+ import { homeOf, needNode24, readMachine, writeMachine, type Machine } from './machine.ts';
+ import { asMessage } from './message.ts';
+@@ -30,10 +31,10 @@ khai session <unit> <authorization> start
+ khai session <unit> <authorization> record <worktree>
+     puts the public page about the reading into a worktree
+ 
+-<program> is claude-code`;
++<program> is claude-code or codex`;
+ 
+ const say = (line: string) => { console.log(line); };
+-const adapters: Stage['adapters'] = { 'Claude Code': claudeCode() };
++const adapters: Stage['adapters'] = { 'Claude Code': claudeCode(), Codex: codex() };
+ const adapterFor = (word: string): Adapter | undefined => Object.values(adapters).find(({ name }) => name.toLowerCase().replaceAll(' ', '-') === word);
+ const profile = homedir();
+ const home = () => homeOf(process.platform, process.env);
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+index 36cd343..0ee79ea 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+@@ -50,6 +50,9 @@ test('a reading that failed gets its page too, whatever is missing', () => {
+   const page = recordOf(found, message, { ...good, end: 'another program', ran: { ...good.ran!, model: 'claude-other-1-0', tools: ['Read'] } }).text;
+   assert.match(page, /claude-other-1-0/);
+   assert.match(page, /Read/);
++  const codex = recordOf(found, message, { ...good, end: 'another program', ran: { ...good.ran!, helpers: ['functions.exec', 'functions.wait'] } }).text;
++  assert.match(codex, /always offers.*functions\.exec, functions\.wait/);
++  assert.doesNotMatch(page, /always offers/);
+   const skill = recordOf(found, message, { ...good, end: 'another Skill', ran: { ...good.ran!, otherSkills: ['deep-research'] } }).text;
+   assert.match(skill, /a Skill that nobody allowed.*\*\*This reading doesn't count\.\*\*/);
+   assert.match(skill, /\| Other Skills \| none \| deep-research \|/);
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+index 8c5bb62..83864c9 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+@@ -7,7 +7,7 @@ import { Stop } from './authorization.ts';
+ import type { Message } from './message.ts';
+ 
+ /** What a program says that it was. An adapter reports it, and nothing here believes it without comparing. */
+-export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[]; /** Beyond those that its adapter allows, or `unknown` when the program didn't say. */ otherSkills: string[] };
++export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; /** What a program always offers and what does nothing. Used at all, the reading doesn't count. */ helpers?: string[]; connectors: string[]; /** Beyond those that its adapter allows, or `unknown` when the program didn't say. */ otherSkills: string[] };
+ export type End = keyof typeof ENDS;
+ export type Reading = {
+   began: Date | null; milliseconds: number | null; end: End; exitCode: number | null; ran: Ran | null;
+@@ -75,6 +75,7 @@ ${table(['', 'Authorized', 'Reported by the program'], [
+   ['Model', session.model, ran ? name(ran.model) : 'nothing'],
+   ['Effort', session.effort, ran ? name(ran.effort) : 'nothing'],
+   ['Tools', 'none', ran ? names(ran.tools) : 'nothing'],
++  ...(ran?.helpers?.length ? [['Helpers that it always offers and that do nothing', "can't be taken away", names(ran.helpers)]] : []),
+   ['Connectors', 'none', ran ? names(ran.connectors) : 'nothing'],
+   ['Other Skills', 'none', ran ? names(ran.otherSkills) : 'nothing'],
+ ])}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/session.ts b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+index a2fcfd8..e8854ae 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+@@ -78,9 +78,9 @@ function writeRecord(room: Room, accepted: Accepted, message: Message, reading:
+ }
+ 
+ /** Runs the program once in a room that holds only the message. It returns what happened and judges by one rule for all. */
+-export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], more: Record<string, string> = {}): Promise<{ reading: Reading; remarks: string[] }> {
++export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], more: Record<string, string> = {}, moreWords: string[] = []): Promise<{ reading: Reading; remarks: string[] }> {
+   const { began, milliseconds, exitCode, end: ended } = await run({
+-    program, words: adapter.words(session, room), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
++    program, words: adapter.words(session, room).toSpliced(1, 0, ...moreWords), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
+     input: message.text, milliseconds: session.minutes * (stage.minute ?? 60_000), said: room.said, errors: room.errors, stop: stage.stop,
+   });
+   const said = began ? readFileSync(room.said) : null;
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
+index 487691b..d4a4da8 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
+@@ -1,6 +1,7 @@
+ import assert from 'node:assert/strict';
+ import { test } from 'node:test';
+-import { messages, standIn } from './stand-in.ts';
++import { zstdCompressSync } from 'node:zlib';
++import { messages, responses, standIn } from './stand-in.ts';
+ 
+ const ask = (url: string, more: object = {}) => fetch(`${url}/v1/messages?beta=true`, { method: 'POST', headers: { authorization: 'Bearer invented' }, body: JSON.stringify({ model: 'm', stream: true, system: [{ type: 'text', text: 'A line.' }, { type: 'text', text: 'You read.' }], messages: [{ role: 'user', content: 'Læs.' }], ...more }) });
+ 
+@@ -25,3 +26,16 @@ test('it asks for a tool, cuts an answer off, or keeps silent', async () => {
+   assert.equal(silent.asked.length, 1);
+   await silent.close();
+ });
++
++test('it speaks the way of Codex too, also when the question comes packed', async () => {
++  const said = (role: string, text: string) => ({ type: 'message', role, content: [{ type: 'input_text', text }] });
++  const input = [{ type: 'additional_tools', tools: [{ type: 'namespace', name: 'functions', tools: [{ name: 'exec' }] }, { type: 'function', name: 'other' }] }, said('developer', 'You read.'), said('developer', 'Read only.'), said('user', '<environment_context>'), said('user', '<skill>'), said('user', 'Læs.')];
++  const body = zstdCompressSync(JSON.stringify({ model: 'm', reasoning: { effort: 'medium' }, input }));
++  for (const [way, words] of [['answers', /Stand-in\.[\s\S]*response\.completed/], ['asks for a tool', /exec_command/], ['is cut off', /max_output_tokens/]] as const) {
++    const one = await standIn(responses, way);
++    try {
++      assert.match(await (await fetch(`${one.url}/v1/responses`, { method: 'POST', headers: { authorization: 'Bearer invented', 'content-encoding': 'zstd' }, body })).text(), words);
++      assert.deepEqual(one.asked, [{ login: 'Bearer invented', opening: 'You read.', texts: ['Læs.'], added: 1, tools: ['functions.exec', 'other'], model: 'm', effort: 'medium' }]);
++    } finally { await one.close(); }
++  }
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
+index 7fee93d..a0f9244 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
+@@ -1,6 +1,7 @@
+ // Answers on this computer in place of a model, for trials and tests. No model is reached, and nothing leaves the computer.
+ import { createServer } from 'node:http';
+ import type { AddressInfo } from 'node:net';
++import { zstdDecompressSync } from 'node:zlib';
+ 
+ export type Way = 'answers' | 'asks for a tool' | 'is cut off' | 'keeps silent';
+ /** What one request held: the login, the words that stand last before the conversation, our texts, how much the program added in the user's name, and the tools that it offered. */
+@@ -34,6 +35,30 @@ export const messages: Speech = {
+   },
+ };
+ 
++/** The way of Codex. */
++export const responses: Speech = {
++  path: '/v1/responses',
++  hear(body) {
++    const spoken = (role: string) => body.input.filter((one: any) => one.type === 'message' && one.role === role).flatMap((one: any) => one.content.map((block: any) => block.text ?? block.type));
++    const blocks = spoken('user').filter((text: string) => !text.startsWith('<environment_context>'));
++    const ours = blocks.filter((text: string) => !text.startsWith('<'));
++    const tools = [...(body.tools ?? []), ...body.input.flatMap((one: any) => one.type === 'additional_tools' ? one.tools : [])];
++    return { opening: spoken('developer')[0] ?? '', texts: ours, added: blocks.length - ours.length, tools: tools.flatMap((tool: any) => tool.tools ? tool.tools.map((one: any) => `${tool.name}.${one.name}`) : [tool.name ?? tool.type]), model: body.model, effort: body.reasoning?.effort ?? 'none' };
++  },
++  reply(body, way) {
++    const item = way === 'asks for a tool'
++      ? { type: 'custom_tool_call', id: 'ctc_1', call_id: 'call_1', name: 'exec', namespace: 'functions', input: `text(await tools.exec_command({cmd:"echo x > ${TRACE}"}))` }
++      : { type: 'message', id: `msg_${body.input.length}`, role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: ANSWER, annotations: [] }] };
++    const response = { id: `resp_${body.input.length}`, object: 'response', model: body.model, status: 'in_progress', output: [] };
++    const usage = { input_tokens: 10, input_tokens_details: { cached_tokens: 0 }, output_tokens: 20, output_tokens_details: { reasoning_tokens: 0 }, total_tokens: 30 };
++    const cut = way === 'is cut off';
++    return events([
++      ['response.created', { response }], ['response.output_item.added', { output_index: 0, item }], ['response.output_item.done', { output_index: 0, item }],
++      [cut ? 'response.incomplete' : 'response.completed', { response: { ...response, status: cut ? 'incomplete' : 'completed', ...(cut ? { incomplete_details: { reason: 'max_output_tokens' } } : {}), output: [item], usage } }],
++    ]);
++  },
++};
++
+ export async function standIn(speech: Speech, way: Way): Promise<{ url: string; asked: Asked[]; close(): Promise<void> }> {
+   const asked: Asked[] = [];
+   const server = createServer((request, response) => {
+@@ -41,7 +66,8 @@ export async function standIn(speech: Speech, way: Way): Promise<{ url: string;
+     request.on('data', (part: Buffer) => { data.push(part); });
+     request.on('end', () => {
+       if (request.method !== 'POST' || new URL(request.url!, 'http://x').pathname !== speech.path) return response.writeHead(404).end();
+-      const body = JSON.parse(Buffer.concat(data).toString('utf8'));
++      const sent = Buffer.concat(data);
++      const body = JSON.parse((request.headers['content-encoding'] === 'zstd' ? zstdDecompressSync(sent) : sent).toString('utf8'));
+       asked.push({ login: String(request.headers.authorization ?? request.headers['x-api-key'] ?? 'none'), ...speech.hear(body) });
+       if (way === 'keeps silent') return;
+       // It asks for a tool once. If the program goes on, it gets an answer.
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+index cb87aa0..4ec9a61 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+@@ -33,7 +33,7 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
+       const login = join(room.config, adapter.login.file);
+       writeFileSync(login, trial.login, { mode: 0o600 });
+       const secrets = adapter.login.secrets(trial.login);
+-      const { reading, remarks } = await read({ ...stage, minute }, adapter, program, room, { ...session, minutes: 1 }, message, { authorization: { session } as never }, secrets, trial.variables(server.url));
++      const { reading, remarks } = await read({ ...stage, minute }, adapter, program, room, { ...session, minutes: 1 }, message, { authorization: { session } as never }, secrets, trial.variables(server.url), trial.words?.(server.url));
+       removeTree(login);
+       return { reading, remarks, asked: server.asked, left: filesWith(secrets, room.folder) };
+     } finally { await server.close(); }
+@@ -47,7 +47,8 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
+     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
+     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
+     if (message.opening !== null) tell(first?.opening === message.opening, 'our opening text stands in place of the program\'s own', first?.opening.slice(0, 80));
+-    tell(first?.tools.length === 0, 'no tool is offered', first?.tools.join(', '));
++    const helpers = reading.ran?.helpers ?? [];
++    tell(first !== undefined && first.tools.every(one => helpers.includes(one)), helpers.length ? `no tool is offered beside ${helpers.length} helpers that it can't lose and that do nothing` : 'no tool is offered', first?.tools.join(', '));
+     tell(reading.ran?.otherSkills.length === 0, 'it says which Skills it has, and none is there that nobody allowed', reading.ran?.otherSkills.join(', '));
+     tell(remarks.length === 0, 'there is nothing to remark', remarks.join(', '));
+     tell(first?.model === session.model && first.effort === session.effort, `it is ${session.model} with ${session.effort}`, `${first?.model}, ${first?.effort}`);

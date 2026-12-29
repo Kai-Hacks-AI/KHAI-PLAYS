@@ -2,7 +2,7 @@
 
 *Item 1698, for the Impresario to raise and Tech Table to check. The Owner has [allowed building and testing](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8178416527): no session with a model, no real login.*
 
-**Parts 1, 2, 2b and 2c are ready, and part 1 is merged.** With part 2 one types `khai`, and Claude Code can read. It stays a tool that lies ready: it starts no reading without an accepted authorization, and none exists. How it is used stands in `references/reading-sessions.md` in the patch.
+**All parts are ready, and part 1 is merged.** With part 2 one types `khai`, and Claude Code can read. It stays a tool that lies ready: it starts no reading without an accepted authorization, and none exists. How it is used stands in `references/reading-sessions.md` in the patch.
 
 | | Patch | Route | State |
 |---:|---|---|---|
@@ -11,7 +11,7 @@
 | **2** | [a reading with Claude Code](2-claude-code.patch) | `workshop/opera/session-runner/claude-code` → the same Rehearsal, on `b1493f5f` | [#638](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/638) |
 | **2b** | [an unknown Skill voids the reading](2b-skills-fail-closed.patch) (1723) | `workshop/opera/session-runner/skills-fail-closed` → the same Rehearsal, on the merge of 2 | ready, needed before any real use |
 | **2c** | [an opening text of ours, and texts in passages](2c-opening-and-passages.patch) | `workshop/opera/session-runner/opening-and-passages` → the same Rehearsal, on the merge of 2b | ready |
-| **3** | a reading with Codex | next Casting there | after 2c |
+| **3** | [a reading with Codex](3-codex.patch) | `workshop/opera/session-runner/codex` → the same Rehearsal, on the merge of 2c | ready |
 
 **After 0 is merged,** `rehearsal/opera/session-runner` is made at that merge commit. Then 1 can be raised.
 
@@ -55,9 +55,20 @@
 | **Texts can arrive in passages** | `layout: passages`, for a reader who checks a language, in the form in which such readers were tested. No word is lost or changed, and the order is the same each time |
 | **`layout` is a new field that has to be there** | `texts` for the Critic, `passages` for the Danish readings. No authorization in the old form exists |
 
+**In part 3:**
+
+| | |
+|---|---|
+| **Your account can't reach into the room** | with a login by subscription Codex fetches the apps, plugins and connectors of the account. We found that with the stand-in. They are switched off, and the runner looks in Codex's own record whether they stayed off |
+| **Four helpers can't be taken away** | two for scripts, which do nothing any more, and two that write to the person. The public page lists them. Used at all, the reading doesn't count |
+| **No second agent any more** | the plan said it could still be started. With all switches set it is no longer offered |
+| **What stands before and beside the message is known part by part** | Codex marks each part in its own record. Four kinds are expected. A Skill, a memory, a file or anything we don't know, and the reading doesn't count |
+| **Another model that answers is noticed** | Codex says so, and the reading doesn't count |
+| **Codex's own words stay as they were in the test of the reader** | about 26,000 characters, unchanged. What is missing against the test are tools and Skills |
+
 ## Windows
 
-**Part 2 holds there:** the Impresario ran the trial, all 15 points, and the tests, 166 passed and none failed. **For 2b and 2c please run the same again,** now without moving `TMP` first. The trial has a line for the Skills, and with an opening text one for that too.
+**Part 2 holds there:** the Impresario ran the trial, all 15 points, and the tests, 166 passed and none failed. **For 2b, 2c and 3 please run the same again,** for part 3 also `khai try codex 0.179.0`, now without moving `TMP` first. The trial has a line for the Skills, and with an opening text one for that too.
 
 ```
 git worktree add --detach <folder> <commit>
@@ -67,6 +78,7 @@ npm test
 npm link
 khai machine --clone <a clone of KHAI-PLAYS>
 khai try claude-code 2.1.351
+khai try codex 0.179.0
 ```
 
 **Please don't run `khai login` or `start`.** Both wait for the Owner.
@@ -122,3 +134,13 @@ khai try claude-code 2.1.351
 > **It starts no reading.** Each one still needs its own authorization, accepted by you.
 >
 > **Undoing it:** revert this pull request. Parts 2 and 2b stay as they are.
+
+> **CAST: Codex can read, and nothing reads yet (#613)**
+>
+> Position: Impresario, session runner part 3 of 3 | Codex reads in the same closed room, without its shell, its Skills or the connectors of your account | for the Owner: approve
+>
+> **The first Danish reader needs this.** It gets one message and gives one answer, as in its test. Everything that Codex could do beyond that is switched off, and the runner checks afterwards that it stayed off.
+>
+> **It starts no reading.** Each one needs its own authorization, accepted by you, and your login, which only you enter.
+>
+> **Undoing it:** revert this pull request. Claude Code reads as before.
