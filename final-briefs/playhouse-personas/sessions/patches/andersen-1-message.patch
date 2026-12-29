@@ -1,0 +1,30 @@
+From 220b166e6c4ef546f25862737230af0abf9df545 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 23:16:20 +0000
+Subject: [PATCH] CAST: the first message to the author of Hans Christian
+ Andersen
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../playhouses-andersen-personas/writing-andersen.md      | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+ create mode 100644 playhouses/andersen/commissions/playhouses-andersen-personas/writing-andersen.md
+
+diff --git a/playhouses/andersen/commissions/playhouses-andersen-personas/writing-andersen.md b/playhouses/andersen/commissions/playhouses-andersen-personas/writing-andersen.md
+new file mode 100644
+index 0000000..642e830
+--- /dev/null
++++ b/playhouses/andersen/commissions/playhouses-andersen-personas/writing-andersen.md
+@@ -0,0 +1,8 @@
++---
++title: "First message to the author of Hans Christian Andersen"
++language: en
++unit: playhouses/andersen
++commission: playhouses-andersen-personas
++---
++
++Read playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md and write the Persona that it asks for, at the path that it names, in this folder. Write the text for the Sourcebook to sourcebook-text.md in the same folder. Use the khai-playwright Skill. The programs that the Skill mentions are not here. Someone else runs them and sends you their output. When you have finished, say in a few sentences whether anything was missing.
+-- 
+2.43.0
+

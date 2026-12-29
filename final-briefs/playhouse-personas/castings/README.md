@@ -60,7 +60,7 @@ For the other two the name, the language and the question change.
 
 1. Scene Shop's look at the one letter, if you want it.
 2. The Owner's acceptance of the package.
-3. The new runner merged. Then we draft the authorization and the first message, which name its commit.
+3. The new runner merged. [The authorization and the first message are drafted](../sessions/README.md) and get its commit then.
 4. The Owner's yes to the session.
 
 ## Checked

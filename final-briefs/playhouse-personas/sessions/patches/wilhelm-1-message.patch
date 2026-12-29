@@ -1,0 +1,29 @@
+From 988a8ba01b220c142b3a2d5b9b19d2a41f201963 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 23:16:24 +0000
+Subject: [PATCH] CAST: the first message to the author of Wilhelm Grimm
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../playhouses-grimm-personas/writing-wilhelm.md          | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm-personas/writing-wilhelm.md
+
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/writing-wilhelm.md b/playhouses/grimm/commissions/playhouses-grimm-personas/writing-wilhelm.md
+new file mode 100644
+index 0000000..862845b
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/writing-wilhelm.md
+@@ -0,0 +1,8 @@
++---
++title: "First message to the author of Wilhelm Grimm"
++language: en
++unit: playhouses/grimm
++commission: playhouses-grimm-personas
++---
++
++Read playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-wilhelm.md and write the Persona that it asks for, at the path that it names, in this folder. Write the text for the Sourcebook to sourcebook-text.md in the same folder. Use the khai-playwright Skill. The programs that the Skill mentions are not here. Someone else runs them and sends you their output. When you have finished, say in a few sentences whether anything was missing.
+-- 
+2.43.0
+
