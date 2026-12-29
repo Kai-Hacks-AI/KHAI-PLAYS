@@ -2,14 +2,16 @@
 
 *Item 1698, for the Impresario to raise and Tech Table to check. The Owner has [allowed building and testing](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8178416527): no session with a model, no real login.*
 
-**Parts 1 and 2 are ready, and part 1 is merged.** With part 2 one types `khai`, and Claude Code can read. It stays a tool that lies ready: it starts no reading without an accepted authorization, and none exists. How it is used stands in `references/reading-sessions.md` in the patch.
+**Parts 1, 2, 2b and 2c are ready, and part 1 is merged.** With part 2 one types `khai`, and Claude Code can read. It stays a tool that lies ready: it starts no reading without an accepted authorization, and none exists. How it is used stands in `references/reading-sessions.md` in the patch.
 
 | | Patch | Route | State |
 |---:|---|---|---|
 | **0** | [the registration](0-registration.patch), one small file | `commission/session-runner` → `repertoire` | merged |
 | **1** | [authorization, files, message, record](1-authorization.patch) | `workshop/opera/session-runner/authorization` → `rehearsal/opera/session-runner` | merged ([#632](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/632)) |
-| **2** | [a reading with Claude Code](2-claude-code.patch) | `workshop/opera/session-runner/claude-code` → the same Rehearsal, on `b1493f5f` | ready |
-| **3** | a reading with Codex | next Casting there | after 2 |
+| **2** | [a reading with Claude Code](2-claude-code.patch) | `workshop/opera/session-runner/claude-code` → the same Rehearsal, on `b1493f5f` | [#638](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/638) |
+| **2b** | [an unknown Skill voids the reading](2b-skills-fail-closed.patch) (1723) | `workshop/opera/session-runner/skills-fail-closed` → the same Rehearsal, on the merge of 2 | ready, needed before any real use |
+| **2c** | [an opening text of ours, and texts in passages](2c-opening-and-passages.patch) | `workshop/opera/session-runner/opening-and-passages` → the same Rehearsal, on the merge of 2b | ready |
+| **3** | a reading with Codex | next Casting there | after 2c |
 
 **After 0 is merged,** `rehearsal/opera/session-runner` is made at that merge commit. Then 1 can be raised.
 
@@ -33,16 +35,29 @@
 | **Its own Skills are switched off** (1705) | two stay, for its own care. Without a tool not even their names reach a reader: the request is the same with and without them, so the Danish reader is still the one that was tested |
 | **The login is lent and taken back** | also when it renewed itself on the way. Afterwards everything that is kept is searched for it, also in pieces and in other spellings |
 | **A reading that has begun is never begun again** | not after a failure either. Its reserve needs a word of the Owner |
-| **The opening text for the Critic isn't in it** | it waits for the Owner's yes to the wording. Until then such an authorization is refused |
 
-## What Windows still has to show
+**In part 2b**, a small one:
 
-**We build on Linux, so these four are open.** The first two and the last show themselves with `khai try claude-code 2.1.351`, which needs no login and asks no model:
+| | |
+|---|---|
+| **Claude Code may have two Skills, `doctor` and `plugin-authoring`, and no other** (1723) | if another one is there, the reading doesn't count, and its public page names the Skill. Before, the runner only remarked on it |
+| **No evidence is no good evidence** | if the program doesn't say which Skills it has, or says it in a form that can't be read, the reading doesn't count either, and the page says *unknown* |
+| **One or both of the two may be missing** | then the reader had less, not more |
+| **It is seen when the program has ended** | the program names its Skills only once it is running, and the message is sent with the start. So such a reading is spent. `check` shows the same beforehand with an invented login. Only what an account brings along through the real login shows itself in the reading |
+| **The tests make their rooms in `%PUBLIC%` on Windows** | the folder for temporary files lies in the profile there, where the runner rightly refuses a room |
+| **A newer npm stops the installer of Claude Code** | the page for the operator has the two lines that allow it. Tried with npm 12.2.3 |
 
-1. The time limit also ends what the program has started.
-2. The room is closed to the other accounts of the computer.
-3. `npm test` in the Flyman's folder.
-4. "No tools" arrives as an empty word.
+**In part 2c**, a small one:
+
+| | |
+|---|---|
+| **An opening text can stand in place of the program's own words** | `instructions` names a file `<name>-opening.md` of the commission with its hash. The [Owner approved the Critic's](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8180744493). The trial shows that exactly this text arrives, and after a reading the runner looks it up in the program's own record. If another text stood there, the reading doesn't count |
+| **Texts can arrive in passages** | `layout: passages`, for a reader who checks a language, in the form in which such readers were tested. No word is lost or changed, and the order is the same each time |
+| **`layout` is a new field that has to be there** | `texts` for the Critic, `passages` for the Danish readings. No authorization in the old form exists |
+
+## Windows
+
+**Part 2 holds there:** the Impresario ran the trial, all 15 points, and the tests, 166 passed and none failed. **For 2b and 2c please run the same again,** now without moving `TMP` first. The trial has a line for the Skills, and with an opening text one for that too.
 
 ```
 git worktree add --detach <folder> <commit>
@@ -84,6 +99,26 @@ khai try claude-code 2.1.351
 >
 > **It starts no reading by itself.** Each one needs its own authorization, accepted by you, and your login, which only you enter.
 >
-> **Not in it:** Codex, which is part 3, and the opening text for the Critic, which waits for your decision.
+> **Not in it:** Codex, which is part 3, and the opening text for the Critic, which comes next in a small part of its own.
 >
 > **Undoing it:** revert this pull request. Part 1 stays as it is.
+
+> **CAST: a reading with a Skill that nobody allowed doesn't count (#613)**
+>
+> Position: Impresario, session runner part 2b | unknown Skills now void a reading, and so does a program that doesn't say which it has | for the Owner: approve
+>
+> **You asked for this before any real use.** Claude Code may bring two Skills for its own care. Any other one, or no clear word about it, and the reading doesn't count. The public page says why.
+>
+> **It starts no reading.** It also lets the runner's tests pass on Windows without preparation.
+>
+> **Undoing it:** revert this pull request. Part 2 stays as it is.
+
+> **CAST: the runner takes the Critic's opening text, and texts in passages (#613)**
+>
+> Position: Impresario, session runner part 2c | the opening text you approved can stand in place of the program's own words, and a Danish reader gets numbered passages as in its test | for the Owner: approve
+>
+> **Two readings of Andersens Teater need this:** the Critic's, which begins with your three sentences, and the Danish one with Claude Code, which has to look like the test of the reader.
+>
+> **It starts no reading.** Each one still needs its own authorization, accepted by you.
+>
+> **Undoing it:** revert this pull request. Parts 2 and 2b stay as they are.

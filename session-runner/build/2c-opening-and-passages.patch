@@ -1,0 +1,824 @@
+diff --git a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+index baedcdd..e3494b5 100644
+--- a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
++++ b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+@@ -70,7 +70,8 @@ sessions:
+     program: Claude Code 2.1.351
+     tools: []
+     minutes: 30
+-    instructions: null          # the program’s own words
++    instructions: null          # the program’s own words, or path and sha256 of an opening text of ours
++    layout: texts               # or passages
+     message:
+       - path: <unit>/commissions/<commission>/reading-<name>.md
+         sha256: "<of the file>"
+@@ -86,6 +87,9 @@ cost_ceiling: null
+ 
+ - **The question is the one file `reading-<name>.md`,** and it stands first or last. It reaches the reader without a heading.
+ - **The texts belong to the same unit.** Each arrives under its title and with its `voice`, and without the rest of its front matter. Sourcebook, Repertoire, front page, records and authorizations are refused.
++- **An opening text stands in place of the program’s own words.** It is a file `<name>-opening.md` of the same commission, and the Owner has accepted its wording. Without its front matter it is what the model hears before the message. The program still adds one line about itself and a note on the day and the surroundings, which it can’t leave out.
++- **`layout: texts` is for a reader who meets a whole work.** The texts arrive one after the other and unbroken.
++- **`layout: passages` is for a reader who checks a language,** in the form in which such readers were tested. The runner cuts the texts at their sentences into numbered passages of at least 50 words, except where a section is shorter, and puts them in an order that comes from the authorization. Headings are left out. The question stands first and names the number of passages in its first line. If the number isn’t right, the runner stops and says the right one.
+ - **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
+ - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
+ - **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/accepted.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.test.ts
+index 977025c..ed3b9ac 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/accepted.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.test.ts
+@@ -4,7 +4,7 @@ import { join } from 'node:path';
+ import { test } from 'node:test';
+ import { findAccepted, Git } from './accepted.ts';
+ import { Stop } from './authorization.ts';
+-import { folder, git, page, sha256, stage, texts, unit } from './fixture.ts';
++import { folder, git, opening, page, sha256, stage, texts, unit, withOpening } from './fixture.ts';
+ import { layOut } from './message.ts';
+ 
+ type Stage = ReturnType<typeof stage>;
+@@ -133,6 +133,22 @@ test('a file with another hash, a missing one, a link and an executable one are
+   }
+ });
+ 
++test('the opening text is read at the pin like every other file, and nothing else is', t => {
++  const one = stage(t);
++  assert.equal(find((one.authorize(), one)).opening, null);
++  const two = stage(t);
++  const pin = two.put({ [opening[0]]: opening[1] });
++  two.authorize({ pin, change: withOpening });
++  const found = find(two);
++  assert.equal(found.opening?.bytes.toString('utf8'), opening[1]);
++  assert.deepEqual(found.files.map(({ path }) => path), Object.keys(texts));
++  two.put({ [opening[0]]: opening[1].replace('letter', 'poem') });
++  refused(two, /critic-opening\.md.*changed/);
++  const three = stage(t);
++  three.authorize({ pin: three.put({ [opening[0]]: opening[1].replace('letter', 'poem') }), change: withOpening });
++  refused(three, /critic-opening\.md.*hash/);
++});
++
+ test('a text that has changed on the Rehearsal since the pin ends the authorization', t => {
+   const one = stage(t);
+   one.authorize();
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/accepted.ts b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.ts
+index b66cbf7..182d647 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/accepted.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/accepted.ts
+@@ -8,7 +8,7 @@ import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai
+ import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, REPOSITORY, split, Stop, type Authorization, type Listed } from './authorization.ts';
+ 
+ export type AcceptedFile = Listed & { bytes: Buffer };
+-export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[] };
++export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null };
+ 
+ const DEFAULT_BRANCH = 'repertoire';
+ const FLYMAN = 'playmaking/opera/skills/khai-flyman';
+@@ -133,12 +133,14 @@ export function findAccepted({ clone, unit, id, runner = ownFolder }: { clone: s
+ 
+   const { pin } = authorization;
+   if (pin === steps[0] || !git.isAncestor(pin, steps[0])) throw new Stop(`definition_pin ${pin} doesn't lie before the authorization on ${rehearsal}`);
+-  const files = authorization.session.message.map(({ path: name, sha256: hash }) => {
++  const readFile = ({ path: name, sha256: hash }: Listed): AcceptedFile => {
+     const object = ordinary(pin, name);
+     const bytes = git.blob(object);
+     if (sha256(bytes) !== hash) throw new Stop(`${name} has another hash than the authorization says`);
+     if (git.entries(tip, name)[0]?.object !== object) throw new Stop(`${name} has changed on ${rehearsal} since the authorization, so it no longer holds`);
+     return { path: name, sha256: hash, bytes };
+-  });
+-  return { authorization, acceptedIn: steps[0], rehearsal, path, commissionFolder: folder, files };
++  };
++  const { message, instructions } = authorization.session;
++  const files = message.map(readFile);
++  return { authorization, opening: instructions && readFile(instructions), acceptedIn: steps[0], rehearsal, path, commissionFolder: folder, files };
+ }
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts b/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
+index a9769c9..da26906 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
+@@ -22,11 +22,11 @@ export type Adapter = {
+   find(machine: Machine, version: string): Program;
+   /** Its home, its settings and its temporary files, all in the room. */
+   shutIn(room: Room): Record<string, string>;
+-  /** How it is started: without tools. */
+-  words(session: Pick<Session, 'model' | 'effort'>, room: Room): string[];
++  /** How it is started: without tools, and with the opening text of the room if the session names one. */
++  words(session: Pick<Session, 'model' | 'effort' | 'instructions'>, room: Room): string[];
+   login: LoginKind;
+   /** The answer, what really ran, and how it ended as far as the program tells. */
+-  read(output: string, room: Room, message: string): { answer: string; ran: Ran | null; end: End; remarks: string[] };
++  read(output: string, room: Room, message: string, opening: string | null): { answer: string; ran: Ran | null; end: End; remarks: string[] };
+   /** Why this program would take the message for more than text, or null. */
+   refuses(message: string): string | null;
+   /** For its own login: the program keeps it in this folder. */
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
+index b363e99..e992b20 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
+@@ -1,7 +1,7 @@
+ import assert from 'node:assert/strict';
+ import { test } from 'node:test';
+ import { readAuthorization, Stop } from './authorization.ts';
+-import { authorization, commission, folder, sha256, texts, unit } from './fixture.ts';
++import { authorization, commission, folder, opening, sha256, texts, unit, withOpening } from './fixture.ts';
+ 
+ const pin = 'a'.repeat(40);
+ const harness = 'b'.repeat(40);
+@@ -24,7 +24,7 @@ test('Codex can be named too', () => {
+ 
+ test('every field that is missing stops it, and the field is named', () => {
+   for (const field of ['title', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'ceiling', 'cost_ceiling']) refused(swap(new RegExp(`^${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
+-  for (const field of ['role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions']) refused(swap(new RegExp(`^    ${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
++  for (const field of ['role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'layout']) refused(swap(new RegExp(`^    ${field}: .*\\n`, 'm'), ''), new RegExp(`${field} is missing`));
+   refused(swap(/^  harness_commit: .*\n/m, ''), /harness_commit is missing/);
+ });
+ 
+@@ -59,7 +59,23 @@ test('one authorization is one reading with at most one in reserve', () => {
+   refused(swap('minutes: 30', 'minutes: 100000'), /minutes/);
+ });
+ 
+-test('other words in place of the program\'s own are not decided yet', () => refused(swap('instructions: null', 'instructions: words.md'), /instructions/));
++test('an opening text of ours is a file of the commission with its hash, and nothing else', () => {
++  assert.equal(readAuthorization(good).session.instructions, null);
++  assert.deepEqual(readAuthorization(withOpening(good)).session.instructions, { path: opening[0], sha256: sha256(opening[1]) });
++  refused(swap('instructions: null', 'instructions: words.md'), /instructions holds no fields/);
++  for (const path of [`${folder}/reading-danish.md`, `${folder}/author-brief-company.md`, `${folder}/authorizations/critic-opening.md`, `${unit}/critic-opening.md`, 'playhouses/grimm/commissions/playhouses-grimm/critic-opening.md', '../critic-opening.md', `${'x'.repeat(folder.length + 1)}critic-opening.md`]) refused(withOpening(good).replace(opening[0], path), /no opening text/);
++  refused(withOpening(good).replace(sha256(opening[1]), 'abc'), /critic-opening\.md has no whole hash/);
++  const [first, ...rest] = Object.entries(texts).map(([path, text]) => [path, sha256(text)] as [string, string]);
++  refused(authorization({ pin, harness, message: [first, [opening[0], sha256(opening[1])], ...rest] }), /must not reach/);
++});
++
++test('the texts arrive whole or in passages, and passages need their question first', () => {
++  assert.equal(readAuthorization(good).session.layout, 'texts');
++  assert.equal(readAuthorization(swap('layout: texts', 'layout: passages')).session.layout, 'passages');
++  refused(swap('layout: texts', 'layout: words'), /layout/);
++  const [first, ...rest] = Object.entries(texts).map(([path, text]) => [path, sha256(text)] as [string, string]);
++  refused(authorization({ pin, harness, message: [...rest, first], change: text => text.replace('layout: texts', 'layout: passages') }), /question has to stand first/);
++});
+ 
+ test('each file has a plain path and a whole hash, and stands once', () => {
+   const one = Object.entries(texts).map(([path, text]) => [path, sha256(text)] as [string, string]);
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
+index 3c1a10c..a5da267 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
+@@ -5,7 +5,7 @@ import { parse } from 'yaml';
+ export class Stop extends Error {}
+ 
+ export type Listed = { path: string; sha256: string };
+-export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; message: Listed[] };
++export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[] };
+ export type Authorization = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string; session: Session };
+ 
+ export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
+@@ -19,7 +19,7 @@ const FIELDS = {
+   authorization: ['title', 'language', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'definition_pin', 'evidence_pins', 'sessions', 'reserve', 'ceiling', 'stop_rules', 'cost_ceiling'],
+   definition_pin: ['repo', 'commit'],
+   evidence_pins: ['promptbook_sha256', 'scorer_sha256', 'harness_commit'],
+-  session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'message'],
++  session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'layout', 'message'],
+   reserve: ['reading'],
+   file: ['path', 'sha256'],
+ };
+@@ -86,7 +86,15 @@ export function readAuthorization(text: string): Authorization {
+   check(program !== null, 'the session: program is not Claude Code or Codex with an exact version');
+   check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
+   check(Number.isInteger(one.minutes) && (one.minutes as number) >= 1 && (one.minutes as number) <= LONGEST, `the session: minutes is no whole number from 1 to ${LONGEST}`);
+-  check(one.instructions === null, "the session: instructions has to be null. Other words in place of the program's own are not decided yet");
++  check(one.layout === 'texts' || one.layout === 'passages', 'the session: layout is neither texts nor passages');
++  let instructions: Listed | null = null;
++  if (one.instructions !== null) {
++    const { path, sha256 } = fields(one.instructions, FIELDS.file, 'instructions');
++    const inCommission = `${commissionFolder({ unit: String(all.unit), commission: String(all.commission) })}/`;
++    check(typeof path === 'string' && path.startsWith(inCommission) && /^[a-z0-9-]+-opening\.md$/.test(path.slice(inCommission.length)), `instructions: ${JSON.stringify(path)} is no opening text, a file <name>-opening.md of this commission`);
++    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
++    instructions = { path: String(path), sha256: String(sha256) };
++  }
+ 
+   const reserve = fields(all.reserve, FIELDS.reserve, 'reserve').reading;
+   check(reserve === 0 || reserve === 1, 'reserve: a reading has one in reserve or none');
+@@ -107,12 +115,13 @@ export function readAuthorization(text: string): Authorization {
+   }
+   check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
+   check(kinds.includes('text'), 'the message holds no text');
++  check(one.layout !== 'passages' || kinds[0] === 'question', 'before passages the question has to stand first');
+   check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
+ 
+   if (problems.length) throw new Stop(problems.join('\n'));
+   return {
+     id: all.id as string, unit: all.unit as string, commission: all.commission as string, supersedes: all.supersedes as string | null,
+     pin: pin.commit as string, harness: evidence.harness_commit as string,
+-    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, message },
++    session: { id: one.id as string, model: one.model as string, effort: one.effort as string, program: program![1] as Session['program'], version: program![2], minutes: one.minutes as number, instructions, layout: one.layout as Session['layout'], message },
+   };
+ }
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
+index a0b8d1f..3abed8c 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
+@@ -10,7 +10,8 @@ import { emptyFolder, inventedLogin } from './fixture.ts';
+ import { makeRoom, roomOf } from './room.ts';
+ 
+ const stops = (action: () => unknown, words: RegExp) => assert.throws(action, (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
+-const session = { model: 'claude-sonnet-5-6', effort: 'medium' };
++const session = { model: 'claude-sonnet-5-6', effort: 'medium', instructions: null };
++const ours = { ...session, instructions: { path: 'x', sha256: 'x' } };
+ const nothing = { clone: '', rooms: '' };
+ 
+ /** An installed program: its folder, its version and a file that answers. On Windows no small script can stand in for an .exe. */
+@@ -68,13 +69,13 @@ test('it starts without tools, connectors and settings, and keeps everything in
+ });
+ 
+ const fake = fileURLToPath(new URL('./fake-program.ts', import.meta.url));
+-function read(t: TestContext, mode: string) {
++function read(t: TestContext, mode: string, opening: string | null = null) {
+   const adapter = claudeCode();
+   const room = roomOf(emptyFolder(t), 'a');
+-  makeRoom(room, 'Læs.\n');
++  makeRoom(room, 'Læs.\n', opening);
+   writeFileSync(join(room.config, adapter.login.file), inventedLogin());
+-  const done = runArgv(process.execPath, [fake, mode, ...adapter.words(session, room)], { cwd: room.work, env: { ...process.env, ...adapter.shutIn(room) }, input: Buffer.from('Læs.\n') });
+-  return adapter.read((done.detail as { stdout: Buffer }).stdout.toString('utf8'), room, 'Læs.\n');
++  const done = runArgv(process.execPath, [fake, mode, ...adapter.words(opening ? ours : session, room)], { cwd: room.work, env: { ...process.env, ...adapter.shutIn(room) }, input: Buffer.from('Læs.\n') });
++  return adapter.read((done.detail as { stdout: Buffer }).stdout.toString('utf8'), room, 'Læs.\n', opening);
+ }
+ 
+ test('it reports what really ran, and the answer unchanged', t => {
+@@ -99,7 +100,7 @@ test('how it ended', t => {
+   };
+   for (const [mode, end] of Object.entries(ends)) assert.equal(read(t, mode).end, end, mode);
+   assert.equal(read(t, 'says nothing').ran, null);
+-  assert.equal(claudeCode().read('no JSON\n', roomOf(emptyFolder(t), 'a'), 'x').end, 'error');
++  assert.equal(claudeCode().read('no JSON\n', roomOf(emptyFolder(t), 'a'), 'x', null).end, 'error');
+ });
+ 
+ test('of the Skills only those beyond the two allowed are reported, and what can\'t be read counts as unknown', t => {
+@@ -107,8 +108,17 @@ test('of the Skills only those beyond the two allowed are reported, and what can
+   for (const mode of ['says no Skills', 'says Skills unreadably', 'says one Skill unreadably']) assert.deepEqual(read(t, mode).ran?.otherSkills, ['unknown'], mode);
+ });
+ 
++test('an opening text stands in place of the program\'s own, alone, or the reading doesn\'t count', t => {
++  const room = roomOf(emptyFolder(t), 'a');
++  const words = claudeCode().words(ours, room);
++  assert.equal(words[words.indexOf('--system-prompt-file') + 1], room.opening);
++  assert.equal(read(t, 'good', 'You read.').end, 'answered');
++  for (const mode of ['another opening', 'more before it', 'no word of what stood before']) assert.equal(read(t, mode, 'You read.').end, 'another message', mode);
++  assert.equal(read(t, 'another opening').end, 'answered');
++});
++
+ test('extra usage that is billed is told', t => {
+   const room = roomOf(emptyFolder(t), 'a');
+   makeRoom(room, 'x');
+-  assert.match(claudeCode().read(JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { isUsingOverage: true } }), room, 'x').remarks.join(), /billed/);
++  assert.match(claudeCode().read(JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { isUsingOverage: true } }), room, 'x', null).remarks.join(), /billed/);
+ });
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
+index 71f2b56..463ea9f 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
+@@ -54,7 +54,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
+ 
+     shutIn: own,
+ 
+-    words: ({ model, effort }) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true })],
++    words: ({ model, effort, instructions }, room) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true }), ...(instructions ? ['--system-prompt-file', room.opening] : [])],
+ 
+     login: {
+       file: '.credentials.json',
+@@ -78,7 +78,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
+       return null;
+     },
+ 
+-    read(output, room, message) {
++    read(output, room, message, opening) {
+       const said = lines(output);
+       const init = said.find(item => item.type === 'system' && item.subtype === 'init');
+       const answers = said.filter(item => item.type === 'assistant');
+@@ -95,6 +95,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
+       const kept = files.flatMap(name => lines(readFileSync(join(projects, name), 'utf8')));
+       const requests = kept.filter(item => item.type === 'api-request');
+       const heard = kept.filter(item => item.type === 'user').map(item => typeof item.message?.content === 'string' ? item.message.content : (item.message?.content ?? []).map((block: Item) => block.text ?? '\0').join(''));
++      const before = kept.filter(item => item.attachment?.type === 'prompt_snapshot').map(item => JSON.stringify(item.attachment.systemPrompt));
+       const added = kept.filter(item => item.type === 'attachment').map(item => item.attachment?.type);
+ 
+       const ran = init ? {
+@@ -113,6 +114,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
+         if (!init || said.some(item => item.type === 'no JSON') || results.length !== 1 || result.is_error || result.subtype !== 'success') return 'error';
+         if (init.apiKeySource !== 'none') return 'another program';
+         if (heard.length !== 1 || heard[0] !== message || added.some(type => !ALWAYS_ADDED.includes(type))) return 'another message';
++        if (opening !== null && (!before.length || before.some(one => one !== JSON.stringify([opening])))) return 'another message';
+         if (result.stop_reason === 'max_tokens' || result.stop_reason === 'model_context_window_exceeded' || result.num_turns !== 1) return 'cut off';
+         if (result.stop_reason !== 'end_turn') return 'error';
+         return answer.trim() ? 'answered' : 'empty answer';
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/command.ts b/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
+index a893043..860d4ba 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
+@@ -94,7 +94,7 @@ async function main([what, ...words]: string[]): Promise<number> {
+   if (what === 'try' && words.length === 2 && adapterFor(words[0])) {
+     needNode24(process.versions.node);
+     const adapter = adapterFor(words[0])!;
+-    const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: words[1], minutes: 1, message: [] };
++    const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: words[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
+     return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
+   }
+   if (what === 'session') {
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts b/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
+index 8a66715..41a1dd9 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
+@@ -39,6 +39,8 @@ if (mode === 'with a child that stays') {
+     line('attachment', { attachment: { type: mode === 'a file came along' ? 'file' : 'date' } }),
+     line('api-request', { version, params: { model, output_config: { effort } } }),
+   ];
++  const opening = words.includes('--system-prompt-file') ? readFileSync(after('--system-prompt-file'), 'utf8') : 'You are an agent.';
++  if (mode !== 'no word of what stood before') kept.push(line('attachment', { attachment: { type: 'prompt_snapshot', systemPrompt: mode === 'more before it' ? [opening, 'And more.'] : [mode === 'another opening' ? 'Be strict.' : opening] } }));
+   if (mode === 'hears twice') kept.push(kept[0]);
+   if (mode !== 'keeps no session') writeFileSync(join(folder, `${session}.jsonl`), kept.join('\n'));
+   const text = mode === 'empty answer' ? ' ' : 'Jeg læste det.\nDet er dansk.';
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+index ed3ca24..6ea9d35 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+@@ -23,6 +23,10 @@ export const texts: Record<string, string> = {
+   [`${unit}/company/narrator.md`]: page('Fortæller', '## Has\n\nMan må begynde, før alle har sat sig.'),
+ };
+ 
++/** Three sentences that stand in place of the program's own. */
++export const opening: [string, string] = [`${folder}/critic-opening.md`, '---\ntitle: The opening text\nlanguage: en\n---\n\nYou are a reader. Answer in a letter.\n'];
++export const withOpening = (text: string) => text.replace('instructions: null', `instructions:\n      path: ${opening[0]}\n      sha256: "${sha256(opening[1])}"`);
++
+ export type Form = { pin: string; harness: string; message?: [string, string][]; id?: string; supersedes?: string; change?: (text: string) => string };
+ export function authorization({ pin, harness, message = Object.entries(texts).map(([path, text]) => [path, sha256(text)]), id = 'auth-006', supersedes = 'null', change = text => text }: Form): string {
+   return change(`---
+@@ -50,6 +54,7 @@ sessions:
+     tools: []
+     minutes: 30
+     instructions: null
++    layout: texts
+     message:
+ ${message.map(([path, sha]) => `      - path: ${path}\n        sha256: "${sha}"`).join('\n')}
+ reserve:
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
+index 3f89d70..3caa83e 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
+@@ -1,8 +1,8 @@
+ import assert from 'node:assert/strict';
+ import { test } from 'node:test';
+ import { Stop } from './authorization.ts';
+-import { folder, page, sha256, texts, unit } from './fixture.ts';
+-import { layOut } from './message.ts';
++import { folder, opening, page, sha256, texts, unit } from './fixture.ts';
++import { layOut, passagesOf } from './message.ts';
+ 
+ const files = (all: Record<string, string | Buffer>) => ({ commissionFolder: folder, files: Object.entries(all).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })) });
+ const refused = (all: Record<string, string | Buffer>, words: RegExp) => assert.throws(() => layOut(files(all)), (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
+@@ -42,6 +42,46 @@ test('the same files give the same message, byte for byte, and another order giv
+   assert.ok(layOut(files(turned)).text.endsWith('Læs teksterne. Skriv, hvad der ikke er dansk.\n'));
+ });
+ 
++test('the opening text is what stands below its front matter, and it is no part of the message', () => {
++  assert.equal(layOut(files(texts)).opening, null);
++  const message = layOut({ ...files(texts), opening: { path: opening[0], sha256: '', bytes: Buffer.from(opening[1]) } });
++  assert.equal(message.opening, 'You are a reader. Answer in a letter.');
++  assert.equal(message.text, layOut(files(texts)).text);
++  assert.throws(() => layOut({ ...files(texts), opening: { path: opening[0], sha256: '', bytes: Buffer.from('---\ntitle: x\n---\n\n') } }), /critic-opening\.md.*empty/);
++});
++
++const long = (sign: string, count: number) => `${Array.from({ length: count }, (_, at) => `${sign}${at}`).join(' ')}.`;
++
++test('passages are cut at sentences, long enough to be judged alone, and no word is lost or changed', () => {
++  const body = `## A\n\n${long('A', 30)} ${long('B', 30)} Kort.\n\n${long('C', 50)}\n\n## B\n\nKun lidt.\n\n- [Et navn](x.md), en ting\n- **To**`;
++  const found = passagesOf(body, 'da');
++  assert.deepEqual(found, [`${long('A', 30)} ${long('B', 30)}`, `Kort.\n\n${long('C', 50)}`, 'Kun lidt.\n\nEt navn, en ting\n**To**']);
++  assert.deepEqual(passagesOf(`${long('A', 60)} ${long('B', 10)}`, 'da'), [`${long('A', 60)} ${long('B', 10)}`], 'a short end joins what stands before it');
++  assert.equal(passagesOf(`${long('A', 50)} ${long('B', 50)}`, 'da').length, 2);
++  assert.equal(passagesOf(`${long('A', 49)} ${long('B', 99)}`, 'da').length, 1);
++  assert.equal(passagesOf(`${long('A', 50)} ${long('B', 49)}`, 'da').length, 1);
++});
++
++test('in passages the question comes first, then every text in numbered pieces in an order of its own', () => {
++  const asked = { ...texts, [question]: page('Instruks', 'You get 4 short texts, numbered.') };
++  const arranged = (id: string, all = asked) => layOut({ ...files(all), authorization: { id, session: { layout: 'passages' } } });
++  const { text } = arranged('auth-004');
++  const [head, list] = text.split(/\n\n(?=\[)/);
++  assert.equal(head, 'You get 4 short texts, numbered.');
++  const pieces = JSON.parse(list) as { n: number; text: string }[];
++  assert.deepEqual(pieces.map(({ n }) => n), [1, 2, 3, 4]);
++  assert.deepEqual(pieces.map(piece => piece.text).sort(), ['Huset taler selv.', 'Huset er åbent til søndag.', 'Her er et selskab.', 'Man må begynde, før alle har sat sig.'].sort());
++  assert.equal(arranged('auth-004').text, text);
++  assert.notEqual(arranged('auth-005').text, text);
++});
++
++test('a question that speaks of another number of passages is refused', () => {
++  const arranged = (words: string) => layOut({ ...files({ ...texts, [question]: page('Instruks', words) }), authorization: { id: 'auth-004', session: { layout: 'passages' } } });
++  assert.throws(() => arranged('You get 64 short texts.'), /4 passages/);
++  assert.throws(() => arranged('You get some texts.\n\n4'), /4 passages/);
++  assert.equal(arranged('You get 4 short texts.').text.startsWith('You get 4'), true);
++});
++
+ test('a text without a title or without words, and bytes that are no clean text, are refused', () => {
+   refused({ [question]: texts[question], [`${unit}/playhouse.md`]: 'No front matter.\n' }, /playhouse\.md.*front matter/);
+   refused({ [question]: texts[question], [`${unit}/playhouse.md`]: '---\nlanguage: da\n---\n\nWords.\n' }, /playhouse\.md.*title/);
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/message.ts b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+index 89fcd13..26ca7e5 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+@@ -1,26 +1,57 @@
+ // Puts the files of an authorization into one message, in its order. The same files always give the same message.
+ import { createHash } from 'node:crypto';
+-import type { Accepted } from './accepted.ts';
+-import { split, Stop } from './authorization.ts';
++import type { Accepted, AcceptedFile } from './accepted.ts';
++import { split, Stop, type Session } from './authorization.ts';
+ 
+-export type Message = { text: string; sha256: string; characters: number };
++export type Message = { text: string; sha256: string; characters: number; /** What stands in place of the program's own words, or null. */ opening: string | null };
+ 
+ const line = (value: unknown) => typeof value === 'string' && value.trim() !== '' && !value.includes('\n') ? value.trim() : null;
+ 
+-export const asMessage = (text: string): Message => ({ text, sha256: createHash('sha256').update(text).digest('hex'), characters: [...text].length });
++const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
++export const asMessage = (text: string, opening: string | null = null): Message => ({ text, sha256: sha256(text), characters: [...text].length, opening });
++
++function open({ path, bytes }: AcceptedFile): { front: Record<string, unknown>; body: string } {
++  let decoded: string;
++  try { decoded = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Stop(`${path}: it is no clean text`); }
++  if (/[\0\uFEFF]/.test(decoded)) throw new Stop(`${path}: it is no clean text`);
++  const { front, body: below } = split(decoded, path);
++  const body = below.replace(/^\n+|\s+$/g, '');
++  if (!body.trim()) throw new Stop(`${path}: it is empty below its front matter`);
++  return { front, body };
++}
++
++/** As long as the texts with which the readers were tested, of which the shortest had 51 words. */
++const LONG_ENOUGH = 50;
++const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
++
++/**
++ * Cuts a text at its sentences into pieces that can be judged alone. No word is changed. Headings are left out, and of a link its words remain.
++ * What is left over at the end of a section joins the piece before it.
++ */
++export function passagesOf(body: string, language: string): string[] {
++  const segmenter = new Intl.Segmenter(language, { granularity: 'sentence' });
++  return body.split(/^#{1,6} .*$/m).flatMap(section => {
++    const plain = section.replace(/^[-*] +/gm, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
++    const pieces = [''];
++    for (const { segment } of segmenter.segment(plain)) {
++      if (words(pieces.at(-1)!) >= LONG_ENOUGH) pieces.push('');
++      pieces[pieces.length - 1] += segment;
++    }
++    if (pieces.length > 1 && words(pieces.at(-1)!) < LONG_ENOUGH) { const rest = pieces.pop()!; pieces[pieces.length - 1] += rest; }
++    return pieces.map(piece => piece.trim()).filter(Boolean);
++  });
++}
+ 
+ /**
+  * The question arrives without a heading. Each text stands under its title, followed by its voice if it has one, as the author wrote them.
+  * The rest of the front matter stays out, because it tells the reader how our folders are built.
+  */
+-export function layOut({ commissionFolder, files }: Pick<Accepted, 'commissionFolder' | 'files'>): Message {
+-  const parts = files.map(({ path, bytes }) => {
+-    let decoded: string;
+-    try { decoded = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new Stop(`${path}: it is no clean text`); }
+-    if (/[\0\uFEFF]/.test(decoded)) throw new Stop(`${path}: it is no clean text`);
+-    const { front, body: below } = split(decoded, path);
+-    const body = below.replace(/^\n+|\s+$/g, '');
+-    if (!body.trim()) throw new Stop(`${path}: it is empty below its front matter`);
++export function layOut({ commissionFolder, files, opening, authorization }: Pick<Accepted, 'commissionFolder' | 'files'> & Partial<Pick<Accepted, 'opening'>> & { authorization?: { id: string; session: Pick<Session, 'layout'> } }): Message {
++  const before = opening ? open(opening).body : null;
++  if (authorization?.session.layout === 'passages') return asMessage(inPassages(files, authorization.id), before);
++  const parts = files.map(file => {
++    const { path } = file;
++    const { front, body } = open(file);
+     if (path.startsWith(`${commissionFolder}/`)) return body;
+     const title = line(front.title);
+     if (!title) throw new Stop(`${path}: it has no title`);
+@@ -28,5 +59,18 @@ export function layOut({ commissionFolder, files }: Pick<Accepted, 'commissionFo
+     const voice = line(front.voice);
+     return [...(body.split('\n')[0].trimEnd() === heading ? [] : [heading]), ...(voice ? [voice] : []), body].join('\n\n');
+   });
+-  return asMessage(`${parts.join('\n\n')}\n`);
++  return asMessage(`${parts.join('\n\n')}\n`, before);
++}
++
++/** The form in which the readers of a language were tested: the question, then numbered pieces that don't follow each other. The order comes from the authorization and is always the same. */
++function inPassages([question, ...files]: AcceptedFile[], id: string): string {
++  const asked = open(question).body;
++  const pieces = files.flatMap(file => {
++    const { front, body } = open(file);
++    const voice = line(front.voice);
++    return [...(voice ? [voice] : []), ...passagesOf(body, typeof front.language === 'string' ? front.language : 'und')];
++  });
++  if (/\d+/.exec(asked.split('\n')[0])?.[0] !== String(pieces.length)) throw new Stop(`the texts make ${pieces.length} passages, and the first line of ${question.path} speaks of another number`);
++  const inOrder = pieces.map(text => ({ text, at: sha256(`${id}\n${text}`) })).sort((a, b) => a.at < b.at ? -1 : 1);
++  return `${asked}\n\n${JSON.stringify(inOrder.map(({ text }, index) => ({ n: index + 1, text })), null, 2)}\n`;
+ }
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+index 8d97e7e..36cd343 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
+ import { homedir } from 'node:os';
+ import { test } from 'node:test';
+ import { readAuthorization, Stop } from './authorization.ts';
+-import { authorization, folder, sha256, texts } from './fixture.ts';
++import { authorization, folder, opening, sha256, texts } from './fixture.ts';
+ import { layOut } from './message.ts';
+ import { lookThrough, recordOf, type Reading } from './record.ts';
+ 
+@@ -10,7 +10,7 @@ const pin = 'a'.repeat(40);
+ const harness = 'b'.repeat(40);
+ const found = {
+   authorization: readAuthorization(authorization({ pin, harness })), acceptedIn: 'c'.repeat(40), rehearsal: 'rehearsal/playhouses/andersen', path: `${folder}/authorizations/auth-006.md`, commissionFolder: folder,
+-  files: Object.entries(texts).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })),
++  opening: null, files: Object.entries(texts).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })),
+ };
+ const message = layOut(found);
+ const answer = 'Kære ejer, her er mit brev om zirkoner.';
+@@ -29,6 +29,18 @@ test('the page has every hash, the time, what ran and how it ended', () => {
+   assert.equal(recordOf(found, message, good).text, page.text);
+ });
+ 
++test('the page says which words stood before the message, and how the texts were laid out', () => {
++  assert.match(recordOf(found, message, good).text, /stood the program's own words/);
++  const ours = { ...found, opening: { path: opening[0], sha256: sha256(opening[1]), bytes: Buffer.from(opening[1]) } };
++  const page = recordOf(ours, message, good).text;
++  assert.ok(page.includes(opening[0]) && page.includes(sha256(opening[1])));
++  assert.doesNotMatch(page, /stood the program's own words/);
++  assert.doesNotMatch(page, /in passages/);
++  const cut = structuredClone(found.authorization);
++  cut.session.layout = 'passages';
++  assert.match(recordOf({ ...found, authorization: cut }, message, good).text, /in passages/);
++});
++
+ test('a reading that failed gets its page too, whatever is missing', () => {
+   for (const end of ['time limit', 'error', 'empty answer', 'cut off', 'tool used', 'another program', 'not started'] as const) {
+     const page = recordOf(found, message, { ...good, end, exitCode: null, ran: null, answer: null, said: null }).text;
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+index 940f22c..8c5bb62 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+@@ -55,7 +55,7 @@ export function lookThrough(text: string, secrets: string[]): void {
+ }
+ 
+ export function recordOf(accepted: Accepted, message: Message, reading: Reading): { path: string; text: string } {
+-  const { authorization: { id, pin, harness, session }, acceptedIn, path, files } = accepted;
++  const { authorization: { id, pin, harness, session }, acceptedIn, path, files, opening } = accepted;
+   const { began, milliseconds, end, exitCode, ran, answer, said, secrets } = reading;
+   const answered = end === 'answered';
+   if (answered && !(began && exitCode === 0 && ran && !differences(accepted, ran).length && said?.length && answer?.toString('utf8').trim())) {
+@@ -88,7 +88,9 @@ ${table(['', ''], [
+ 
+ ## What the reader was given
+ 
+-One message of ${message.characters} characters, SHA-256 ${code(message.sha256)}, from these files in this order:
++Before the message stood ${opening ? `our opening text ${code(opening.path)}, SHA-256 ${code(opening.sha256)}, in place of the program's own words` : "the program's own words"}.
++
++One message of ${message.characters} characters, SHA-256 ${code(message.sha256)}, ${session.layout === 'passages' ? 'in passages from these files. They were numbered and stood in another order' : 'from these files in this order'}:
+ 
+ ${table(['File', 'SHA-256'], files.map(file => [code(file.path), code(file.sha256)]))}
+ 
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/room.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/room.test.ts
+index e03596e..577f7f8 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/room.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/room.test.ts
+@@ -18,6 +18,17 @@ test('a room holds the message and empty folders, and nothing else', t => {
+   if (process.platform !== 'win32') assert.equal(statSync(room.folder).mode & 0o777, 0o700, 'no other account can look in');
+ });
+ 
++test('an opening text lies beside the message, and a room with another one is no longer the same', t => {
++  const room = roomOf(emptyFolder(t), 'a');
++  makeRoom(room, 'x', 'You read.');
++  assert.equal(readFileSync(room.opening, 'utf8'), 'You read.');
++  expectUntouched(room, 'x', 'You read.');
++  stops(() => expectUntouched(room, 'x', 'You write.'), /opening/);
++  stops(() => expectUntouched(room, 'x'), /opening/);
++  rmSync(room.opening);
++  stops(() => expectUntouched(room, 'x', 'You read.'), /opening/);
++});
++
+ test('a room that exists is never made again', t => {
+   const room = roomOf(emptyFolder(t), 'a');
+   makeRoom(room, 'one');
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/room.ts b/playmaking/opera/skills/khai-flyman/scripts/session/room.ts
+index 23a3a1e..a08682b 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/room.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/room.ts
+@@ -1,4 +1,4 @@
+-// The room of one reading: the message, and empty folders for the program. It lies outside every profile and every repository.
++// The room of one reading: the message, with an opening text if there is one, and empty folders for the program. It lies outside every profile and every repository.
+ import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+ import { dirname, join, relative, resolve, sep } from 'node:path';
+ import { inspectPath, realPath, removeTree, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
+@@ -8,6 +8,8 @@ export type Room = {
+   folder: string;
+   /** Where the program runs. It is empty and stays so. */
+   work: string; home: string; config: string; temp: string; message: string;
++  /** The opening text, if there is one of ours. */
++  opening: string;
+   /** Everything that was said, the program's complaints, and the answer. */
+   said: string; errors: string; answer: string;
+   /** It is there as soon as the reading has begun. */
+@@ -19,7 +21,7 @@ export type Room = {
+ export function roomOf(rooms: string, name: string): Room {
+   const folder = join(resolve(rooms), name);
+   const at = (path: string) => join(folder, path);
+-  return { folder, work: at('work'), home: at('home'), config: at('config'), temp: at('temp'), message: at('message.txt'), said: at('said.jsonl'), errors: at('errors.txt'), answer: at('answer.md'), begun: at('begun.txt'), record: at('record') };
++  return { folder, work: at('work'), home: at('home'), config: at('config'), temp: at('temp'), message: at('message.txt'), opening: at('opening.txt'), said: at('said.jsonl'), errors: at('errors.txt'), answer: at('answer.md'), begun: at('begun.txt'), record: at('record') };
+ }
+ 
+ const FOR_PROGRAMS = ['.git', '.claude', 'CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.md', '.codex', '.mcp.json'];
+@@ -46,13 +48,14 @@ function closeToOthers(folder: string): void {
+   if (!me || tool('icacls.exe', folder, '/inheritance:r', '/grant:r', `*${me}:(OI)(CI)F`)?.status !== 0) throw new Stop(`${folder} can't be closed to the other accounts of this computer`);
+ }
+ 
+-export function makeRoom(room: Room, message: string): void {
++export function makeRoom(room: Room, message: string, opening: string | null = null): void {
+   if (kindOf(room.folder) !== 'absent') throw new Stop(`${room.folder} exists already. If no reading has begun there, take it away yourself and run setup again`);
+   try {
+     mkdirSync(room.folder, { recursive: true });
+     closeToOthers(room.folder);
+     for (const folder of [room.work, room.home, room.config, room.temp]) mkdirSync(folder);
+     writeFileSync(room.message, message);
++    if (opening !== null) writeFileSync(room.opening, opening);
+   } catch (error) {
+     removeTree(room.folder);
+     throw error;
+@@ -70,13 +73,14 @@ export function everything(folder: string): { path: string; kind: Kind }[] {
+ }
+ 
+ /** The room is exactly as setup made it. What it has to be follows from the authorization, so no list in the room can be changed with it. */
+-export function expectUntouched(room: Room, message: string): void {
++export function expectUntouched(room: Room, message: string, opening: string | null = null): void {
+   if (kindOf(room.folder) !== 'folder') throw new Stop('there is no room yet. Run setup first');
+-  const wanted = new Map<string, string>([...[room.work, room.home, room.config, room.temp].map(path => [path, 'folder'] as const), [room.message, 'file']]);
++  const files = new Map([[room.message, message], ...(opening === null ? [] : [[room.opening, opening] as const])]);
++  const wanted = new Map<string, string>([...[room.work, room.home, room.config, room.temp].map(path => [path, 'folder'] as const), ...[...files.keys()].map(path => [path, 'file'] as const)]);
+   const there = everything(room.folder);
+   const link = there.find(({ kind }) => kind === 'link');
+   if (link) throw new Stop(`a link lies in the room: ${link.path}`);
+   const wrong = [...there.filter(({ path, kind }) => wanted.get(path) !== kind).map(({ path }) => path), ...[...wanted.keys()].filter(path => !there.some(one => one.path === path))];
+-  if (!wrong.length && !readFileSync(room.message).equals(Buffer.from(message))) wrong.push(room.message);
++  if (!wrong.length) for (const [path, text] of files) if (!readFileSync(path).equals(Buffer.from(text))) wrong.push(path);
+   if (wrong.length) throw new Stop(`the room has changed since setup: ${[...new Set(wrong)].map(path => relative(room.folder, path)).join(', ')}`);
+ }
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
+index b697746..58146f4 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
+@@ -5,7 +5,7 @@ import { test, type TestContext } from 'node:test';
+ import { fileURLToPath } from 'node:url';
+ import { Stop } from './authorization.ts';
+ import { claudeCode } from './claude-code.ts';
+-import { emptyFolder, folder, inventedLogin, sha256, stage, texts, unit, type Form } from './fixture.ts';
++import { emptyFolder, folder, inventedLogin, opening, sha256, stage, texts, unit, withOpening, type Form } from './fixture.ts';
+ import { layOut } from './message.ts';
+ import { publish, setUp, start, type Stage } from './session.ts';
+ 
+@@ -15,7 +15,7 @@ const words = layOut({ commissionFolder: folder, files: Object.entries(texts).ma
+ 
+ function house(t: TestContext, mode = 'good', form: Partial<Form> = {}) {
+   const github = stage(t);
+-  github.authorize(form);
++  github.authorize(form.change === withOpening ? { ...form, pin: github.put({ [opening[0]]: opening[1] }) } : form);
+   const home = join(github.root, 'home');
+   const store = join(home, 'logins', 'claude-code');
+   mkdirSync(store, { recursive: true });
+@@ -63,6 +63,16 @@ test('a reading from the yes to the record', async t => {
+   assert.throws(() => publish(one.on, unit, 'auth-006', emptyFolder(t)), stops(/authorizations/));
+ });
+ 
++test('a reading with an opening text of ours', async t => {
++  const one = house(t, 'good', { change: withOpening });
++  await go(one);
++  assert.equal(one.inRoom('opening.txt'), 'You are a reader. Answer in a letter.');
++  assert.match(one.lines.join('\n'), /critic-opening\.md/);
++  assert.match(one.record(), /It answered\.[\s\S]*critic-opening\.md/);
++  const other = house(t, 'another opening', { change: withOpening });
++  await assert.rejects(go(other), stops(/another message/));
++});
++
+ test('start before setup, twice, or after a failure: nothing runs', async t => {
+   const one = house(t);
+   await assert.rejects(start(one.on, unit, 'auth-006'), stops(/setup/));
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/session.ts b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+index 7a8a145..a2fcfd8 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+@@ -49,15 +49,16 @@ function prepare(stage: Stage, unit: string, id: string) {
+   return { room, accepted, adapter, message, program: adapter.find(stage.machine, session.version) };
+ }
+ 
+-function show(stage: Stage, { authorization: { id, session }, files }: Accepted, message: Message) {
++function show(stage: Stage, { authorization: { id, session }, files, opening }: Accepted, message: Message) {
+   stage.say(`${id}: ${session.program} ${session.version}, ${session.model}, ${session.effort}, no tools, at most ${session.minutes} minutes`);
+-  stage.say(`One message of ${message.characters} characters, from these files in this order:`);
++  stage.say(`Before it stands ${opening ? `our text ${opening.path}, in place of the program's own words` : "what the program says by itself"}`);
++  stage.say(`One message of ${message.characters} characters, ${session.layout === 'passages' ? 'in numbered passages from these files' : 'from these files in this order'}:`);
+   for (const { path } of files) stage.say(`  ${path}`);
+ }
+ 
+ export function setUp(stage: Stage, unit: string, id: string): void {
+   const { room, accepted, message } = prepare(stage, unit, id);
+-  makeRoom(room, message.text);
++  makeRoom(room, message.text, message.opening);
+   show(stage, accepted, message);
+   stage.say(`The room is ready: ${room.folder}`);
+   stage.say(`No model was asked. The next step asks one, once: ${command(unit, id, 'start')}`);
+@@ -83,7 +84,7 @@ export async function read(stage: Stage, adapter: Adapter, program: Parameters<t
+     input: message.text, milliseconds: session.minutes * (stage.minute ?? 60_000), said: room.said, errors: room.errors, stop: stage.stop,
+   });
+   const said = began ? readFileSync(room.said) : null;
+-  const { answer, ran, end: told, remarks } = said ? adapter.read(said.toString('utf8'), room, message.text) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
++  const { answer, ran, end: told, remarks } = said ? adapter.read(said.toString('utf8'), room, message.text, message.opening) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
+   const end = ((): End => {
+     if (ended !== 'ended') return ended;
+     if (told === 'tool used') return told;
+@@ -99,7 +100,7 @@ export async function start(stage: Stage, unit: string, id: string): Promise<voi
+   if (existsSync(early.begun)) throw new Stop(`this reading has begun already. It is never begun again, and its reserve needs your word. What came of it lies in ${early.folder}`);
+   refuseBilledKeys(stage.environment, Object.values(stage.adapters).flatMap(({ login }) => login.refused));
+   const { room, accepted, adapter, message, program } = prepare(stage, unit, id);
+-  expectUntouched(room, message.text);
++  expectUntouched(room, message.text, message.opening);
+   const { session } = accepted.authorization;
+   show(stage, accepted, message);
+   stage.say(`The program gets these variables of this computer and no other: ${Object.keys(fewVariables(stage.environment)).join(', ')}`);
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
+index 0b909dc..487691b 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
+@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
+ import { test } from 'node:test';
+ import { messages, standIn } from './stand-in.ts';
+ 
+-const ask = (url: string, more: object = {}) => fetch(`${url}/v1/messages?beta=true`, { method: 'POST', headers: { authorization: 'Bearer invented' }, body: JSON.stringify({ model: 'm', stream: true, messages: [{ role: 'user', content: 'Læs.' }], ...more }) });
++const ask = (url: string, more: object = {}) => fetch(`${url}/v1/messages?beta=true`, { method: 'POST', headers: { authorization: 'Bearer invented' }, body: JSON.stringify({ model: 'm', stream: true, system: [{ type: 'text', text: 'A line.' }, { type: 'text', text: 'You read.' }], messages: [{ role: 'user', content: 'Læs.' }], ...more }) });
+ 
+ test('it answers on this computer only, and keeps what it was asked', async () => {
+   const one = await standIn(messages, 'answers');
+@@ -11,7 +11,7 @@ test('it answers on this computer only, and keeps what it was asked', async () =
+     const text = await (await ask(one.url)).text();
+     assert.match(text, /message_start[\s\S]*Stand-in\.[\s\S]*end_turn[\s\S]*message_stop/);
+     assert.equal((await fetch(`${one.url}/anything`)).status, 404);
+-    assert.deepEqual(one.asked, [{ login: 'Bearer invented', texts: ['Læs.'], added: 0, tools: [], model: 'm', effort: 'none' }]);
++    assert.deepEqual(one.asked, [{ login: 'Bearer invented', opening: 'You read.', texts: ['Læs.'], added: 0, tools: [], model: 'm', effort: 'none' }]);
+   } finally { await one.close(); }
+ });
+ 
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
+index 472ac21..7fee93d 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
+@@ -3,8 +3,8 @@ import { createServer } from 'node:http';
+ import type { AddressInfo } from 'node:net';
+ 
+ export type Way = 'answers' | 'asks for a tool' | 'is cut off' | 'keeps silent';
+-/** What one request held: the login, our texts, how much the program added in the user's name, and the tools that it offered. */
+-export type Asked = { login: string; texts: string[]; added: number; tools: string[]; model: string; effort: string };
++/** What one request held: the login, the words that stand last before the conversation, our texts, how much the program added in the user's name, and the tools that it offered. */
++export type Asked = { login: string; opening: string; texts: string[]; added: number; tools: string[]; model: string; effort: string };
+ /** How the makers of a program speak with their models. */
+ export type Speech = { path: string; hear(body: any): Omit<Asked, 'login'>; reply(body: any, way: Way): string };
+ 
+@@ -20,7 +20,7 @@ export const messages: Speech = {
+   hear(body) {
+     const blocks = body.messages.filter((one: any) => one.role === 'user').flatMap((one: any) => typeof one.content === 'string' ? [one.content] : one.content.map((block: any) => block.text ?? block.type));
+     const ours = blocks.filter((text: string) => !text.startsWith('<system-reminder>'));
+-    return { texts: ours, added: blocks.length - ours.length, tools: (body.tools ?? []).map((tool: any) => tool.name), model: body.model, effort: body.output_config?.effort ?? 'none' };
++    return { opening: body.system?.at(-1)?.text ?? '', texts: ours, added: blocks.length - ours.length, tools: (body.tools ?? []).map((tool: any) => tool.name), model: body.model, effort: body.output_config?.effort ?? 'none' };
+   },
+   reply(body, way) {
+     const tool = way === 'asks for a tool';
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+index 64fa979..cb87aa0 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+@@ -23,7 +23,7 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
+   const inRoom = async (action: (room: Room) => Promise<void> | void) => {
+     const room = roomOf(stage.machine.rooms, `try-${randomBytes(4).toString('hex')}`);
+     refusePlace(room.folder, stage.profile);
+-    makeRoom(room, message.text);
++    makeRoom(room, message.text, message.opening);
+     try { await action(room); } finally { removeTree(room.folder); }
+     if (existsSync(room.folder)) stage.say(`Look: ${room.folder} couldn't be taken away. Nothing private lies in it`);
+   };
+@@ -46,6 +46,7 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
+     tell(reading.end === 'answered' && reading.answer?.toString('utf8') === ANSWER, 'the answer comes back unchanged', `${reading.end}, exit code ${reading.exitCode}, ${JSON.stringify(readFileSync(room.errors, 'utf8').slice(0, 300))}`);
+     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
+     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
++    if (message.opening !== null) tell(first?.opening === message.opening, 'our opening text stands in place of the program\'s own', first?.opening.slice(0, 80));
+     tell(first?.tools.length === 0, 'no tool is offered', first?.tools.join(', '));
+     tell(reading.ran?.otherSkills.length === 0, 'it says which Skills it has, and none is there that nobody allowed', reading.ran?.otherSkills.join(', '));
+     tell(remarks.length === 0, 'there is nothing to remark', remarks.join(', '));
+@@ -76,10 +77,10 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
+   });
+   await inRoom(room => {
+     writeFileSync(join(room.work, 'more.txt'), '');
+-    tell(stopped(() => expectUntouched(room, message.text)), 'a file put into the room afterwards is noticed');
++    tell(stopped(() => expectUntouched(room, message.text, message.opening)), 'a file put into the room afterwards is noticed');
+     removeTree(join(room.work, 'more.txt'));
+     const { outcome } = makeLink('junction', stage.machine.rooms, join(room.work, 'link'));
+-    tell(outcome === 'PASS' && stopped(() => expectUntouched(room, message.text)), 'a link in the room is noticed', outcome);
++    tell(outcome === 'PASS' && stopped(() => expectUntouched(room, message.text, message.opening)), 'a link in the room is noticed', outcome);
+     removeTree(join(room.work, 'link'));
+   });
+   stage.say(good ? 'Everything holds. No model was asked.' : 'Something doesn\'t hold. No reading before that is clear. No model was asked.');

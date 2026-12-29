@@ -1,0 +1,252 @@
+diff --git a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+index bbd2507..baedcdd 100644
+--- a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
++++ b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+@@ -35,7 +35,12 @@ npm link
+ npm install --prefix <programs>/claude-code-2.1.351 @anthropic-ai/claude-code@2.1.351
+ ```
+ 
+-Its installer has to run, because it puts the real program in the place of a placeholder.
++Its installer has to run, because it puts the real program in the place of a placeholder. A newer npm stops it and says so. Then allow it for this one package:
++
++```
++npm install-scripts approve --prefix <programs>/claude-code-2.1.351 @anthropic-ai/claude-code
++npm rebuild --prefix <programs>/claude-code-2.1.351
++```
+ 
+ ## The authorization of a reading
+ 
+@@ -83,7 +88,7 @@ cost_ceiling: null
+ - **The texts belong to the same unit.** Each arrives under its title and with its `voice`, and without the rest of its front matter. Sourcebook, Repertoire, front page, records and authorizations are refused.
+ - **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
+ - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
+-- **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. The trial shows it.
++- **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.
+ 
+ ## What is kept
+ 
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
+index f439a42..a0b8d1f 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
+@@ -78,7 +78,7 @@ function read(t: TestContext, mode: string) {
+ }
+ 
+ test('it reports what really ran, and the answer unchanged', t => {
+-  assert.deepEqual(read(t, 'good'), { end: 'answered', answer: 'Jeg læste det.\nDet er dansk.', remarks: [], ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [] } });
++  assert.deepEqual(read(t, 'good'), { end: 'answered', answer: 'Jeg læste det.\nDet er dansk.', remarks: [], ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [], otherSkills: [] } });
+ });
+ 
+ test('what differs is reported and not judged', t => {
+@@ -102,9 +102,9 @@ test('how it ended', t => {
+   assert.equal(claudeCode().read('no JSON\n', roomOf(emptyFolder(t), 'a'), 'x').end, 'error');
+ });
+ 
+-test('a Skill that nobody asked for is told', t => {
+-  assert.match(read(t, 'has a Skill').remarks.join(), /deep-research/);
+-  assert.doesNotMatch(read(t, 'has a Skill').remarks.join(), /doctor/);
++test('of the Skills only those beyond the two allowed are reported, and what can\'t be read counts as unknown', t => {
++  assert.deepEqual(read(t, 'has a Skill').ran?.otherSkills, ['deep-research']);
++  for (const mode of ['says no Skills', 'says Skills unreadably', 'says one Skill unreadably']) assert.deepEqual(read(t, mode).ran?.otherSkills, ['unknown'], mode);
+ });
+ 
+ test('extra usage that is billed is told', t => {
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
+index 1724653..71f2b56 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
+@@ -16,7 +16,7 @@ const PLACEHOLDER = 102_400;
+ /** What Claude Code adds to every message by itself: the date, the folder, the name of the model. Anything else is more than we gave. */
+ const ALWAYS_ADDED = ['date', 'environment', 'model', 'session_context', 'prompt_snapshot'];
+ 
+-/** The Skills that stay when its own are switched off. Without the tool for Skills not even their names reach the model. */
++/** The only Skills it may have. They stay when its own are switched off. Without the tool for Skills not even their names reach the model. */
+ const SKILLS_THAT_STAY = ['doctor', 'plugin-authoring'];
+ 
+ const managedPlaces = () => process.platform === 'win32' ? ['C:\\Program Files\\ClaudeCode', 'C:\\ProgramData\\ClaudeCode'] : process.platform === 'darwin' ? ['/Library/Application Support/ClaudeCode'] : ['/etc/claude-code'];
+@@ -41,7 +41,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
+       const one = all.find(found => found.version === version);
+       if (!one) throw new Stop(`Claude Code ${version} is needed. In ${programs} there is ${all.map(found => found.version).join(', ') || 'none'}`);
+       const file = join(one.folder, 'bin', 'claude.exe');
+-      if (!existsSync(file) || statSync(file).size <= PLACEHOLDER) throw new Stop(`${file} is only a placeholder. Install Claude Code ${version} again, with its own installer allowed to run`);
++      if (!existsSync(file) || statSync(file).size <= PLACEHOLDER) throw new Stop(`${file} is only a placeholder. Its installer didn't run. references/reading-sessions.md says how to allow it`);
+       const said = (runArgv(file, ['--version'], { cwd: one.folder, env: fewVariables(process.env) }).detail as RunDetail | undefined)?.stdout?.toString('utf8').trim() ?? '';
+       if (!said.startsWith(`${version} `)) throw new Stop(`${file} calls itself ${JSON.stringify(said.slice(0, 60))} and not ${version}`);
+       const settings = managed.filter(place => existsSync(place));
+@@ -85,10 +85,8 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
+       const results = said.filter(item => item.type === 'result');
+       const blocks = answers.flatMap(item => Array.isArray(item.message?.content) ? item.message.content as Item[] : []);
+       const answer = blocks.filter(block => block.type === 'text').map(block => block.text).join('');
+-      const more = (Array.isArray(init?.skills) ? init.skills.map(String) : []).filter((name: string) => !SKILLS_THAT_STAY.includes(name));
+       const remarks = [
+         ...(said.some(item => item.rate_limit_info?.isUsingOverage === true) ? ['the subscription was at its limit, and extra usage was billed'] : []),
+-        ...(more.length ? [`Claude Code had Skills that nobody asked for: ${more.join(', ')}`] : []),
+       ];
+ 
+       // Its own record of the session tells the effort, and what reached the model beside our message.
+@@ -105,6 +103,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
+         model: different([init.model, ...answers.map(item => item.message?.model), ...requests.map(item => item.params?.model), ...results.flatMap(item => Object.keys(item.modelUsage ?? {}))]),
+         effort: different(requests.map(item => item.params?.output_config?.effort ?? 'none')),
+         tools: Array.isArray(init.tools) ? init.tools.map(String) : ['unknown'],
++        otherSkills: Array.isArray(init.skills) && init.skills.every((one: unknown) => typeof one === 'string') ? init.skills.filter((one: string) => !SKILLS_THAT_STAY.includes(one)) : ['unknown'],
+         connectors: Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => String(one?.name)) : ['unknown'],
+       } : null;
+ 
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts b/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
+index 4aadec5..8a66715 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
+@@ -29,7 +29,7 @@ if (mode === 'with a child that stays') {
+   if (mode === 'keeps the login') writeFileSync(join(config, 'debug.log'), `x\\u0022${JSON.parse(readFileSync(login, 'utf8')).claudeAiOauth.accessToken.slice(20, 60)}`);
+   if (mode === 'renews and fails') process.exit(3);
+   if (mode === 'says nothing') process.exit(0);
+-  say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a tool' ? ['Bash'] : [], mcp_servers: mode === 'has a connector' ? [{ name: 'mail', status: 'connected' }] : [], model: mode === 'another model' ? 'claude-haiku-5-5' : model, claude_code_version: mode === 'begins as another version' ? '9.9.9' : version, skills: mode === 'has a Skill' ? ['doctor', 'deep-research'] : ['doctor', 'plugin-authoring'], apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
++  say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a tool' ? ['Bash'] : [], mcp_servers: mode === 'has a connector' ? [{ name: 'mail', status: 'connected' }] : [], model: mode === 'another model' ? 'claude-haiku-5-5' : model, claude_code_version: mode === 'begins as another version' ? '9.9.9' : version, ...(mode === 'says no Skills' ? {} : { skills: mode === 'has a Skill' ? ['doctor', 'deep-research'] : mode === 'says Skills unreadably' ? 'doctor' : mode === 'says one Skill unreadably' ? ['doctor', { name: 'deep-research' }] : ['doctor', 'plugin-authoring'] }), apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
+   const line = (type: string, more: object) => JSON.stringify({ type, sessionId: session, ...more });
+   const effort = mode === 'another effort' ? 'high' : after('--effort');
+   const folder = join(config, 'projects', 'work');
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+index 44c3fe3..ed3ca24 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+@@ -1,11 +1,12 @@
+ // For the tests only: a small GitHub on this computer, a clone of it, and a house whose authorization has been accepted.
+ import assert from 'node:assert/strict';
+ import { createHash } from 'node:crypto';
+-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
++import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
+ import { dirname, join } from 'node:path';
+ import type { TestContext } from 'node:test';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+-import { makeTempDir, removeTree, runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
++import { realPath, removeTree, runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
+ 
+ export const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
+ export const skill = fileURLToPath(new URL('../..', import.meta.url)).replace(/[\\/]$/, '');
+@@ -74,7 +75,7 @@ export function git(cwd: string, ...args: string[]): string {
+ }
+ 
+ export function stage(t: TestContext) {
+-  const { path: root } = makeTempDir('khai-session-').detail as { path: string };
++  const root = newFolder();
+   t.after(() => { removeTree(root); });
+   const github = join(root, 'github');
+   const clone = join(root, 'clone');
+@@ -118,8 +119,11 @@ export function stage(t: TestContext) {
+   return { root, github, clone, runner, pin, harness, put, on, authorize };
+ }
+ 
++/** On Windows the folder for temporary files lies in the profile, where no room may be. */
++const newFolder = () => realPath(mkdtempSync(join(process.platform === 'win32' ? process.env.PUBLIC! : tmpdir(), 'khai-session-')));
++
+ export function emptyFolder(t: TestContext): string {
+-  const { path } = makeTempDir('khai-session-').detail as { path: string };
++  const path = newFolder();
+   t.after(() => { removeTree(path); });
+   return path;
+ }
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+index 9ed7d1f..8d97e7e 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.test.ts
+@@ -16,7 +16,7 @@ const message = layOut(found);
+ const answer = 'Kære ejer, her er mit brev om zirkoner.';
+ const good: Reading = {
+   began: new Date('2026-12-29T09:00:00.500Z'), milliseconds: 61_400, end: 'answered', exitCode: 0,
+-  ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [] },
++  ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [], otherSkills: [] },
+   answer: Buffer.from(answer), said: Buffer.from(`{"said":"${answer}"}`), secrets: ['an-invented-login-000111222'],
+ };
+ const refused = (change: Partial<Reading>, words: RegExp) => assert.throws(() => recordOf(found, message, { ...good, ...change }), (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
+@@ -38,10 +38,13 @@ test('a reading that failed gets its page too, whatever is missing', () => {
+   const page = recordOf(found, message, { ...good, end: 'another program', ran: { ...good.ran!, model: 'claude-other-1-0', tools: ['Read'] } }).text;
+   assert.match(page, /claude-other-1-0/);
+   assert.match(page, /Read/);
++  const skill = recordOf(found, message, { ...good, end: 'another Skill', ran: { ...good.ran!, otherSkills: ['deep-research'] } }).text;
++  assert.match(skill, /a Skill that nobody allowed.*\*\*This reading doesn't count\.\*\*/);
++  assert.match(skill, /\| Other Skills \| none \| deep-research \|/);
+ });
+ 
+ test('it doesn\'t call a reading good that ran otherwise than authorized, or that says nothing', () => {
+-  for (const ran of [{ model: 'claude-other-1-0' }, { version: '2.1.352' }, { program: 'Codex' }, { effort: 'high' }, { tools: ['Read'] }, { connectors: ['mail'] }]) refused({ ran: { ...good.ran!, ...ran } }, /answered/);
++  for (const ran of [{ model: 'claude-other-1-0' }, { version: '2.1.352' }, { program: 'Codex' }, { effort: 'high' }, { tools: ['Read'] }, { connectors: ['mail'] }, { otherSkills: ['deep-research'] }, { otherSkills: ['unknown'] }]) refused({ ran: { ...good.ran!, ...ran } }, /answered/);
+   refused({ ran: null }, /answered/);
+   refused({ answer: Buffer.from(' \n') }, /answered/);
+   refused({ said: null }, /answered/);
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+index df0afca..940f22c 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+@@ -7,7 +7,7 @@ import { Stop } from './authorization.ts';
+ import type { Message } from './message.ts';
+ 
+ /** What a program says that it was. An adapter reports it, and nothing here believes it without comparing. */
+-export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[] };
++export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[]; /** Beyond those that its adapter allows, or `unknown` when the program didn't say. */ otherSkills: string[] };
+ export type End = keyof typeof ENDS;
+ export type Reading = {
+   began: Date | null; milliseconds: number | null; end: End; exitCode: number | null; ran: Ran | null;
+@@ -25,6 +25,7 @@ const ENDS = {
+   'broken off': 'The runner was ended before the reading was.',
+   'another program': 'What ran was not what the authorization names.',
+   'another message': 'The model got something other than the message, or something beside it.',
++  'another Skill': "It had a Skill that nobody allowed, or it didn't say which it had.",
+   'tool used': 'It used a tool.',
+   'empty answer': 'Its answer was empty.',
+   'cut off': 'The program said that the answer was cut off.',
+@@ -42,7 +43,7 @@ const names = (values: string[]) => values.map(name).join(', ') || 'none';
+ export function differences({ authorization: { session } }: Pick<Accepted, 'authorization'>, ran: Ran): string[] {
+   const pairs: [string, string, string][] = [
+     ['program', session.program, ran.program], ['version', session.version, ran.version], ['model', session.model, ran.model], ['effort', session.effort, ran.effort],
+-    ['tools', '', ran.tools.join(', ')], ['connectors', '', ran.connectors.join(', ')],
++    ['tools', '', ran.tools.join(', ')], ['connectors', '', ran.connectors.join(', ')], ['Skills', '', ran.otherSkills.join(', ')],
+   ];
+   return pairs.filter(([, wanted, was]) => wanted !== was).map(([what]) => what);
+ }
+@@ -75,6 +76,7 @@ ${table(['', 'Authorized', 'Reported by the program'], [
+   ['Effort', session.effort, ran ? name(ran.effort) : 'nothing'],
+   ['Tools', 'none', ran ? names(ran.tools) : 'nothing'],
+   ['Connectors', 'none', ran ? names(ran.connectors) : 'nothing'],
++  ['Other Skills', 'none', ran ? names(ran.otherSkills) : 'nothing'],
+ ])}
+ 
+ ${table(['', ''], [
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
+index 10e40a4..b697746 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
+@@ -79,6 +79,7 @@ test('start before setup, twice, or after a failure: nothing runs', async t => {
+ test('whatever goes wrong, the reading doesn\'t count, and its record says why', async t => {
+   const ways: Record<string, RegExp> = {
+     'another version': /was not what the authorization names/, 'another model': /was not what/, 'a second model': /was not what/, 'another effort': /was not what/, 'has a tool': /was not what/, 'has a connector': /was not what/, billed: /was not what/,
++    'has a Skill': /a Skill that nobody allowed[\s\S]*\| deep-research \|/, 'says no Skills': /didn't say which[\s\S]*\| unknown \|/, 'says Skills unreadably': /didn't say which/, 'says one Skill unreadably': /didn't say which/,
+     'uses a tool': /used a tool/, 'another message': /other than the message/, 'a file came along': /other than the message/, 'empty answer': /empty/, 'cut off': /cut off/, 'an error': /with an error/, 'ends with 3': /with an error/, 'says nothing': /with an error/,
+   };
+   for (const [mode, says] of Object.entries(ways)) {
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/session.ts b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+index 4267115..7a8a145 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+@@ -88,6 +88,7 @@ export async function read(stage: Stage, adapter: Adapter, program: Parameters<t
+     if (ended !== 'ended') return ended;
+     if (told === 'tool used') return told;
+     if (exitCode !== 0) return 'error';
++    if (ran?.otherSkills.length) return 'another Skill';
+     return ran && differences(accepted, ran).length ? 'another program' : told;
+   })();
+   return { remarks, reading: { began, milliseconds, end, exitCode, ran, answer: answer.trim() ? Buffer.from(answer) : null, said: said?.length ? said : null, secrets } };
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+index a67b098..64fa979 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+@@ -47,7 +47,8 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
+     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
+     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
+     tell(first?.tools.length === 0, 'no tool is offered', first?.tools.join(', '));
+-    tell(remarks.length === 0, 'there is nothing to remark, such as a Skill that nobody asked for', remarks.join(', '));
++    tell(reading.ran?.otherSkills.length === 0, 'it says which Skills it has, and none is there that nobody allowed', reading.ran?.otherSkills.join(', '));
++    tell(remarks.length === 0, 'there is nothing to remark', remarks.join(', '));
+     tell(first?.model === session.model && first.effort === session.effort, `it is ${session.model} with ${session.effort}`, `${first?.model}, ${first?.effort}`);
+     tell(first?.login.includes(adapter.login.secrets(trial.login)[0]) === true, 'it uses the login that it was lent');
+     tell(left.length === 0, 'the login stands in nothing that it leaves', left.join(', '));

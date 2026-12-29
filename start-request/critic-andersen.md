@@ -1,10 +1,10 @@
 # For the Owner: may the Critic meet Andersens Teater?
 
-*1716 and 1701. [You said yes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8180368752) to preparing the reading. This page asks for two things: the wording of the opening text, and later the session. Don't show it to the Critic.*
+*1716 and 1701. [You said yes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8180368752) to preparing the reading. [You approved the opening text](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8180744493) as it stands here. What is left is your yes to the session. Don't show it to the Critic.*
 
 **The Critic gets the finished house, your one question, and three short sentences before it.** One session, one letter, unedited, to you.
 
-## 1. The opening text, for your approval
+## 1. The opening text, approved
 
 A program speaks to the model before we do. These three sentences take the place of about 11,000 characters that Claude Code would otherwise say about being an agent and working with software:
 
@@ -12,7 +12,7 @@ A program speaks to the model before we do. These three sentences take the place
 
 **It says that somebody reads, and nothing about how.** No role, no praise or severity asked for, no hint that the work comes from a model.
 
-**One choice in it is yours to confirm.** You called the Critic [the final review, from the hip](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158967153), and the commission adds "challenges only". You also decided on [one question and nothing else](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376). We followed the question and put neither phrase into the text. A reader who is told to challenge will find something to challenge, and you wouldn't know whether the house gave cause for it. From the hip it is anyway: one sitting, no preparation, no second round.
+**One choice in it, which you confirmed.** You called the Critic [the final review, from the hip](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8158967153), and the commission adds "challenges only". You also decided on [one question and nothing else](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165269376). We followed the question and put neither phrase into the text. A reader who is told to challenge will find something to challenge, and you wouldn't know whether the house gave cause for it. From the hip it is anyway: one sitting, no preparation, no second round.
 
 ## 2. What the Critic reads
 
@@ -49,21 +49,17 @@ Then the question: **What do you make of this Company as it stands?**
 
 **After the two Danish readings, if you follow the order of [the road](../road-to-opening/README.md#the-road).** Then a correction to the Danish is already in, and the Critic meets what will open. If a text changes after your yes, the yes is void and you get this page again with the new text.
 
-**It also needs the second part of the runner,** which has to learn to take an opening text. We build that only once you have approved the wording.
+**It also needs the runner with its small parts 2b and 2c.** The first voids a reading with a Skill that nobody allowed, the second takes the opening text. Both are built and wait for their Castings and for the check on Windows.
 
 ## The words of a yes
 
-**Now, for the opening text (1701):**
+**For the session (1716):**
 
-> Yes to the Critic's opening text as it stands in `critic-opening.md`, SHA-256 `094c134c6e26da161a19940974871230370127df579e18468c34ead8f7268d97`, for the Critic's readings of both houses. No session.
-
-**Later, for the session (1716):**
-
-> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `c8deb056b08a05c584814a35d03c93b8bc2a1708606f86541800340bbba25a21`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `6470c187e96ba3a6718500edbc0e7b7c31d219b5bc29d3229ee8715936eb58b5`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
 
 ## Schauspielhaus Grimm
 
-**The same form:** the same question, the same opening text, that house's own texts in German. We prepare its page once you have approved the wording here, so that one correction from you is enough for both.
+**The same form:** the same question, the same opening text, that house's own texts in German. Its page comes next.
 
 ---
 
@@ -76,4 +72,4 @@ Three files go under `playhouses/andersen/commissions/playhouses-andersen/`, as 
 
 Please raise it only when the Danish readings are done and the runner is accepted. The numbers 004 and 005 are kept for those two readings.
 
-**Today's runner refuses this authorization, as it should,** because it takes only the program's own words. After the Owner's yes to the wording it learns one thing: `instructions` may name a file of the commission with its hash, and the trial without a model then proves that exactly this text stands in that place.
+**The runner has to have part 2c.** We tried it with this draft, both commits filled in: the real Claude Code 2.1.358 against a stand-in, no model asked. The approved text arrives in the place of the program's own, and the texts and the question sign for sign.

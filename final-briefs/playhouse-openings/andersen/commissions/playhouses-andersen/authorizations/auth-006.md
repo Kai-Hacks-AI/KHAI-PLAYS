@@ -25,6 +25,7 @@ sessions:
     instructions:
       path: playhouses/andersen/commissions/playhouses-andersen/critic-opening.md
       sha256: "094c134c6e26da161a19940974871230370127df579e18468c34ead8f7268d97"
+    layout: texts
     message:
       - path: playhouses/andersen/playhouse.md
         sha256: "53cc79dfc4e83b958c444524b551cee041d59f601df4856e87e4eee208e4158d"
