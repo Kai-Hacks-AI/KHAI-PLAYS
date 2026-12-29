@@ -31,7 +31,7 @@ This text is for the operator and for those who judge. No author and no reader s
 **Scene Shop checked every reference of the older brief** ([company/99](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/00e5a3d/delivery/items/company/99/3.md)). Preview Panel then read the letters named in this brief again, as digital texts and with a program that reads web pages, and compared single passages word for word.
 
 - **The diary of 8 December 1845** rests on Scene Shop's reading alone, and the printed page couldn't be opened.
-- **The letter to Zeise is the one that carries the question.** It is worth a second reading by Scene Shop before the brief is accepted, in full and beside the account by Petit, if that can be reached.
+- **The letter to Zeise is the one that carries the question.** Scene Shop has read the whole transcription, up to the signature (company/102), and the question holds. Petit's account with Andersen's marks, the enclosures and the autograph weren't read. Which changes reached print isn't established.
 
 ## Putting it together
 
