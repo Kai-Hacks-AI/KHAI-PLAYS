@@ -54,7 +54,7 @@ node writing-sessions/trial/make-trial.ts C:\src\KHAI-PLAYS C:\khai-trial\anders
 
 With Node 22, write `node --experimental-strip-types` in place of `node`.
 
-It says `TRIAL READY` and names the draft. **As long as `repertoire` has the Skill of today and the house its three texts of today, the draft has the SHA-256 `d4d1e14f099a70f762c0240d285f8be608b8ac1503300af683ac33a7f8c72a17`.**
+It says `TRIAL READY` and names the draft. The draft's hash is another one each time the house's Rehearsal has moved, because the trial takes its newest commit in place of the Opening. So there is no fixed hash to compare. What has to be the same are the 20 files, and `check` compares each with the draft.
 
 Then, in a normal PowerShell 7 window:
 

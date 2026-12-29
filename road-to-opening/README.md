@@ -1,5 +1,7 @@
 # From the accepted Place to the open house
 
+**What is left today stands on [a newer page](what-is-left.md)** (29 December, company/90). This one keeps the reasons.
+
 *Items 1662 to 1664, for the Owner and the Impresario. State of 28 December 2026, 23:55 Copenhagen. This page authorizes nothing and casts nothing.*
 
 **Andersen is seven steps from its Opening and Grimm seven too, with one more text on the way.** Both Places are accepted and stand in their Rehearsals. The sessions for the first texts have the Owner's yes. Nothing in one house waits for the other, except the last step: only one Opening goes at a time.
