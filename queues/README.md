@@ -4,7 +4,7 @@
 
 **One Rigging pull request gives both queues a home in the repository, and from then on we don't need issues to talk or to commission.** The patch is [`1-queues.patch`](1-queues.patch). It is tested, and nothing is raised. **There are exactly two queues, `queue/communication` and `queue/commission`,** as [the Owner directed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165706134). [No third name](owner-setup.md#how-a-third-name-is-prevented) can be created or let in.
 
-**A new form is proposed:** [letters by time, commissions by scope](redesign.md) (1710), before the first landing.
+**A new form is approved:** [letters by time, commissions by scope](redesign.md) (1710). It comes before the first landing. [How it gets built](implementation.md) (1718) waits for the Owner.
 
 ## What the queues are
 
