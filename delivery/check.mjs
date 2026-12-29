@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -800,6 +801,29 @@ function checkItems(route, paths) {
     }
   }
   return 'Items';
+}
+
+// The register of the Company: company/register/<address>/<number>.md, one line for each event. It says who acts for which
+// address and what the Owner has granted there. Lines travel alone, and here the approval is the decision itself. What a
+// line has to be stands in queue/register.ts, which the workflow hands over with the rules of the queues.
+const registerDirectory = 'company/register';
+const registerBranch = /^register\/[a-z\d]+(?:-[a-z\d]+)*(?![\s\S])/;
+const registerRoute = `Lines of the register travel alone, from register/<name> to the default branch, as new files under ${registerDirectory}/<address>/.`;
+
+function isRegisterPath(path) {
+  return `${path.toLowerCase()}/`.startsWith(`${registerDirectory}/`);
+}
+
+function checkRegister(route, paths) {
+  const lines = openQueue(route, paths, { queue: route.from, one: 'line of the register', own: isRegisterPath, way: registerRoute,
+    correction: 'A line that has arrived stays as it is. What happens next is the next line.' });
+  try {
+    createRequire(import.meta.url)('./queue/roll.ts').judgeRegister(route.baseSha, [...lines].map(([path, bytes]) => ({ path, bytes })));
+  } catch (error) {
+    if (error?.constructor?.name !== 'Refused') throw error;
+    reject(`The line ${JSON.stringify(error.path)} can't be delivered. ${error.message}`, `Put it right with a plain commit on ${route.from}. \`node delivery/company.ts check <file>\` says the same before the push.`);
+  }
+  return 'Register';
 }
 
 const commissionDirectory = 'delivery/commissions';
@@ -1729,11 +1753,16 @@ function judgeRoute(route, paths, retirementPaths) {
   if (from === postQueue) return checkPost(route, paths);
   if (from === itemQueue) return checkItems(route, paths);
   if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}, and no other queues.`);
-  const queued = paths.filter(path => isPostPath(path) || isItemPath(path));
-  // A Sync carries the letters and records that have arrived. No other route brings, changes or removes one.
+  if (/^register(?:\/|(?![\s\S]))/i.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, registerRoute);
+  if (/^register(?:\/|(?![\s\S]))/i.test(from)) {
+    if (!registerBranch.test(from)) reject(`${JSON.stringify(from)} is no branch for the register.`, 'It is register/<name>, with small letters, digits and single hyphens.');
+    return checkRegister(route, paths);
+  }
+  const queued = paths.filter(path => isPostPath(path) || isItemPath(path) || isRegisterPath(path));
+  // A Sync carries the letters, records and lines that have arrived. No other route brings, changes or removes one.
   const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
   const stray = queued.find(path => to === defaultBranch || route.mergeFiles.get(path) !== arrived.get(path));
-  if (stray) reject(`${JSON.stringify(stray)} is a ${isPostPath(stray) ? 'letter' : 'record of a commission'}.`, isPostPath(stray) ? postRoute : itemRoute);
+  if (stray) reject(`${JSON.stringify(stray)} is a ${isPostPath(stray) ? 'letter' : isItemPath(stray) ? 'record of a commission' : 'line of the register'}.`, isPostPath(stray) ? postRoute : isItemPath(stray) ? itemRoute : registerRoute);
   if (from.startsWith('commission/')) {
     if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
     route.defaultTip = requiredDefaultTip(route);
@@ -1806,7 +1835,7 @@ function advise(remote, ref, head) {
     return;
   }
   if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}.`);
-  if (/^(rehearsal|commission|rigging)\//.test(from)) {
+  if (/^(rehearsal|commission|rigging|register)\//.test(from)) {
     console.log(`Delivery guidance: ${from} → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
     return;
   }
