@@ -1,3 +1,9 @@
+---
+lore: 1
+title: "Sourcebook text for Fortæller, Eftertryk and Andersen"
+language: en
+---
+
 # Sourcebook text for Fortæller, Eftertryk and Andersen
 
 ## Line of Work

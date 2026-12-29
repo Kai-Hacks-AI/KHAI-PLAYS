@@ -1,3 +1,8 @@
+---
+lore: 1
+language: en
+---
+
 # Andersens Teater: text for the Sourcebook
 
 ## Line of Work

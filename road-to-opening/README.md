@@ -83,7 +83,7 @@ Under each section the texts of the house stand one after the other, each with i
 node session-record.ts <room-9> auth-002 playhouses/andersen/playhouse.md=<its path in the room> > auth-002-record.md
 ```
 
-**In the new runner** this becomes its last step, and nobody has to think of it. Until then the five sessions of today need the script.
+**The five sessions of 28 December are prepared,** and [one command for each house](../house-records/README.md) finishes them. In the new runner this becomes the last step, and nobody has to think of it.
 
 ## The next pull request for each house
 

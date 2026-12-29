@@ -61,7 +61,7 @@ test("an author's words arrive unchanged", () => {
     assert.equal(run().status, 0);
     const book = read('sourcebook.md');
     for (const file of files) {
-      const lines = readFileSync(join(dirname(script), house, 'accounts', file), 'utf8').split('\n').filter(line => line && !line.startsWith('#'));
+      const lines = readFileSync(join(dirname(script), house, 'accounts', file), 'utf8').replace(/^---\n.*?\n---\n/s, '').split('\n').filter(line => line && !line.startsWith('#'));
       for (const line of lines) assert.equal(book.split('\n').filter(one => one === line.replaceAll('](../../company/', '](company/')).length, 1, line.slice(0, 80));
     }
   }

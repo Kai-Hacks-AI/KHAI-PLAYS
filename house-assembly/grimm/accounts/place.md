@@ -1,3 +1,12 @@
+---
+lore: 1
+language: en
+sources:
+  - section: "the-commission-brief"
+    language: en
+    edition: "undated"
+---
+
 # Schauspielhaus Grimm: text for the Sourcebook
 
 ## Line of Work

@@ -23,11 +23,11 @@ node house-assembly/assemble.ts <worktree> andersen
 node house-assembly/assemble.ts <worktree> andersen --check
 ```
 
-The first command writes the five files and nothing else. **If a text changes or comes in later, run it again.** With `--check` it writes nothing and says which record is out of date. Afterwards comes the check of [the whole house](../check-playhouse/README.md).
+The first command writes the five files and nothing else. **If a text changes or comes in later, run it again.** With `--check` it writes nothing and says which record is out of date. The [records of the writing sessions](../house-records/README.md) travel in the same pull request. Afterwards comes the check of [the whole house](../check-playhouse/README.md).
 
 > Casting: the house is put together (#500)
 >
-> Position: Impresario, Andersens Teater put together | overview, front page, Repertoire, Sourcebook and AGENTS.md around the accepted texts | for the Owner: approve
+> Position: Impresario, Andersens Teater put together | overview, front page, Repertoire, Sourcebook and AGENTS.md around the accepted texts, and the records of the writing sessions | for the Owner: approve
 >
 > **The house now says what it holds.** No accepted text was changed. The front page and the overview invite visitors into the house's own conversation. Nobody can read it on the default branch before the Opening.
 >
@@ -56,7 +56,7 @@ A witness that supports only refused texts leaves with them.
 
 ## Three things to know
 
-1. **The accounts were taken from the pull requests** #614, #616 and #619 to #621. The files in the rooms are the originals. Please put those into `accounts/` before the first Casting: a line break may differ, and front matter is allowed.
+1. **The accounts are the files from the rooms,** byte for byte, as the Impresario [handed them over](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/584#issuecomment-8176446966). Against the copies from the pull requests only the front matter of three of them was missing, and no line of text differs. The Sourcebooks came out the same as before.
 2. **The tables of works say *åbnet* and *eröffnet* already,** because the pages become visible with the Opening. The Princess Plays stand as *in the making*, with the Owner deciding when they are written. A refused text stands as *held*, with the Owner deciding.
 3. **The Grimm table has no row for a Pitch any more,** because its author left it out and [the Owner agreed](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8167610311).
 
