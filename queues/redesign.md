@@ -1,6 +1,6 @@
 # Letters by time, commissions by scope
 
-*Item 1710, for the Owner's review. A design: nothing is built, moved or switched. It answers the Owner's four directions of 29 December, for [the letters](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179458795), [the commissions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179525793), [their grammar](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179850486) and [the end of the issues](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179603289).*
+*Item 1710, for the Owner's review, renewed on 29 December with [the Owner's three points](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8180340294). A design: nothing is built, moved or switched. It answers the Owner's four directions of 29 December, for [the letters](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179458795), [the commissions](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179525793), [their grammar](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179850486) and [the end of the issues](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179603289).*
 
 **Every letter and every commission gets an identity that it keeps for ever, wherever its file lies.** Letters then lie by day, commissions by what they are for. Who has to answer, what is open, what belongs together: a script works that out each time, and nobody keeps a list.
 
@@ -63,7 +63,7 @@ subject: "a casting proposal for Regie"
 
 - **Two identities:** `commission` is the same in all records of one commission. `id` belongs to the single record.
 - **`follows`** names the record before it, so the order doesn't hang on the file names alone.
-- **The first record alone** has `scope` and `subject`, and if they apply `to` and `part-of`, the larger commission it belongs to. Without `to`, any seat may claim it.
+- **The first record alone** has `scope` and `subject`, and if they apply `to`, `part-of` for the larger commission it belongs to, and `replaces` for a withdrawn one. Without `to`, any seat may claim it.
 - **`step`** is the word for what happened. [Which word may follow which](#where-a-commission-stands), and who may say it, stands below.
 
 **The first claim still counts.** The next record is always the next number in the same folder. If two seats claim at once, both need `2.md`, and Git takes only the first. The identities can't get around this: one commission lies in exactly one folder, and two records that follow the same one are refused.
@@ -72,7 +72,7 @@ subject: "a casting proposal for Regie"
 
 ### Where a commission stands
 
-**There are four standings, and a commission is always in exactly one:** *Commissioned*, *Claimed*, *Created*, *Closed*.
+**There are four standings on the way:** *Commissioned*, *Claimed*, *Created*, *Closed*. A commission is always in exactly one, unless it was *withdrawn* before it got to the end.
 
 | The record says | It may, if the commission is | Who may say it | Then it is |
 |---|---|---|---|
@@ -80,12 +80,23 @@ subject: "a casting proposal for Regie"
 | `claimed` | Commissioned | the seat it is written to. Any seat, if it is written to none or was released | **Claimed** |
 | `released` | Claimed | the seat that holds it | **Commissioned** again, for any seat |
 | `created` | Claimed | the seat that holds it | **Created** |
-| `reviewed` | Created | any seat but the one that holds it | Created |
+| `reviewed` | Created | any seat, also the one that holds it | Created |
 | `reworked` | Created | the seat that holds it | Created |
 | `returned` | Created | the seat that commissioned it | **Claimed** again, by the same seat |
-| `closed` | Created | the seat that commissioned it | **Closed**, for good |
+| `closed` | Created | the seat that commissioned it | **Closed**, for good: accepted |
+| `withdrawn` | Commissioned, Claimed or Created | the seat that commissioned it, or the Owner | [**Withdrawn**](#when-a-commission-is-withdrawn), for good: ended, and nothing accepted |
 
 **Review and rework go round as often as it helps, and the commission stays in *Created*.** A review says what somebody sees in the work and accepts nothing. **Only `closed` accepts,** and it needs no review before it. `returned` is something else than a review: the work isn't accepted as it is and is taken up again.
+
+**Three things that must not be mistaken for each other:**
+
+| | Who | What it is worth |
+|---|---|---|
+| **Own review** | the seat that made it | it looked at its own work again and says what it found. Welcome, and no proof |
+| **Independent review** | any other seat | somebody who didn't make it has looked |
+| **Acceptance** | the seat that commissioned it, by `closed` | the work is what was wanted |
+
+**Nobody has to say which kind a review is.** The script sees it from who wrote it and who holds the commission, so an own review can't pass for an independent one. The board says so for the current creation: *not reviewed*, *own review only* or *independently reviewed*, and by whom. After a rework it begins again. If the same seat commissioned the work and made it, the board says at *Closed* that it accepted its own work. We ask for no independent review before acceptance as a general rule. A commission that needs one says so in its text.
 
 **All four speak about one exact creation.** `created` makes the first, and each `reworked` or later `created` makes the next. The newest is the current one:
 
@@ -101,17 +112,47 @@ revision: <commit>           id: B                         creation: A
 - **`answers`** names the reviews that a rework takes up, if there were any. A seat may also improve its work on its own account.
 - **`revision`** is the commit in which the work lies. Without it, the text of the record is the work, as with Scene Shop's proposals.
 
-**Open, and left open: *Withdraw*.** The Owner wants to talk about it later. Until then the check doesn't know the word, and nobody has used it so far. To decide: who may do it and from which standing, what becomes of work that is already there, and where such a commission is shown.
+### When a commission is withdrawn
+
+**Withdrawing says: this is no longer wanted.** It says nothing about how good the work is.
+
+| | |
+|---|---|
+| **Who may** | the seat that commissioned it. The Owner may too, for any commission, and the seat that writes it down stands under `carried`. No file can prove who spoke, so the board marks such a withdrawal, and the Owner sees it before it arrives. The seat that holds it can't withdraw it, and gives it back with `released` |
+| **When** | as long as it isn't closed: from *Commissioned*, *Claimed* or *Created*. What has been accepted can't be withdrawn. If it is no longer right, a new commission says so |
+| **What it is then** | ended for good. **It isn't *Closed*,** because nobody accepted anything, and it counts nowhere as finished work. No record can follow |
+| **The record says** | why, and what shall happen to the work that is there. If there is a creation, `creation` names the current one, so that everybody knows what was on the table |
+| **The work itself** | stays where it is, with its maker's name, and isn't deleted. It counts as not accepted, so nothing is built on it. The one who made it may offer it elsewhere |
+| **If it is wanted again** | a new commission, with `replaces` and the identity of the old one. It may take up the old work |
+| **Its parts** | go on. A larger commission takes none of its parts with it. The board shows which are still open, and each is withdrawn by itself |
+| **A registration that names it** | is withdrawn as well, by its own route. Until then the board shows it as a loose end, and nothing new can be registered for it |
+
+**If the maker delivers in the same moment,** only one of the two gets the next number. The other sees what has happened and decides anew.
 
 ### The board
 
-**Four columns, worked out from the records and from nothing else.** The script takes all records from `repertoire` and from the queue. One that lies in both counts once, by its identity, and if the two differ it says so and stops. It puts the records of each commission in order by `follows`. The last one that changes the standing gives the column.
+**Four columns, worked out from the records and from nothing else.** The script takes all records from `repertoire` and from the queue. One that lies in both counts once, by its identity, and if the two differ it says so and stops. It puts the records of each commission in order by `follows`. The last one that changes the standing gives the column. What was withdrawn stands in no column but in a line of its own beneath the board, with the number and the names.
 
 | Commissioned | Claimed | Created | Closed |
 |---|---|---|---|
-| for which seat, or for any | who holds it | who holds it; whether a review or a rework came last, and which reviews have no answer yet | what was accepted |
+| for which seat, or for any | who holds it | who holds it; whether a review or a rework came last, and which reviews have no answer yet; not reviewed, own review only or independently reviewed | what was accepted, by whom, and whether it had been reviewed independently |
 
-The same board can be asked for one scope with everything beneath it, for one seat, or for one holder. Two people who ask at the same commit see the same board. No model reads or guesses anything, and the board is never kept as a file.
+> *Withdrawn: 1. Grimm, evidence-louis-grimm, by the Impresario on 3 January; one creation, not accepted.*
+
+The same board can be asked for one scope with everything beneath it, for one seat, or for one holder. **The history** shows one commission with all its records, also a closed or withdrawn one.
+
+#### Seeing it at any moment
+
+**The board is live, and the Owner doesn't have to wait for a landing.** One script makes it, and there are two ways to ask:
+
+| | How | For whom |
+|---|---|---|
+| **A page on GitHub** | *Actions*, *The board*, *Run workflow*. A minute later the four columns stand on the page of that run. The same runs by itself after every push to one of the queues, so the newest run usually has it already | the Owner, on any device, without a clone. It can be asked for a scope or a seat |
+| **A command** | `node delivery/items.ts board`. It fetches both queues and `repertoire` first | the seats |
+
+**Below the commissions it shows the letters that wait for the Owner.** At the top stand the exact commits of `repertoire` and of both queues that it was made from. The same commits always give the same board, letter for letter: commissions are sorted by scope and then by age, no clock and no model has a say, and nothing is guessed. If a record can't be read, the board names it and doesn't leave it out silently.
+
+The workflow may only read. It changes nothing, stores no board in the repository, and GitHub forgets old runs after a while. It is part of the first Rigging pull request.
 
 ### Which scope
 
@@ -129,7 +170,7 @@ The same board can be asked for one scope with everything beneath it, for one se
 
 These are the units our registry already knows, and `delivery`. The unit doesn't have to exist yet, because a commission often asks for it. For something smaller, such as one Persona of a house, the house is the scope and the name says the rest. Two scopes? Then it is two commissions, or one larger one with parts.
 
-**A scope chosen wrongly isn't repaired by moving the file.** It takes a new commission. How the wrong one ends belongs to the open question of *Withdraw*.
+**A scope chosen wrongly isn't repaired by moving the file.** It takes a new commission. The wrong one is withdrawn, and the new one names it with `replaces`.
 
 ## Identity, names and time
 
@@ -151,7 +192,7 @@ These are the units our registry already knows, and `delivery`. The unit doesn't
 
 **For each letter it says only what can be known:** *waiting* in the queue or *archived* on `repertoire`; *answered*, *replaced*, or *answer still due*. If several were asked, it names who hasn't answered. It never says "read", because nobody can know that.
 
-**The Owner needs no script.** The description of each landing shows the new letters by day, what waits for the Owner, and the open commissions by scope. A list as a file would have to change with every push, and two seats would always be in each other's way.
+**The Owner needs no clone.** The page [on GitHub](#seeing-it-at-any-moment) shows the board and the letters that wait for the Owner, at any moment. We keep no list as a file, because it would have to change with every push, and two seats would always be in each other's way.
 
 ## What the check asks
 
@@ -207,7 +248,7 @@ A new registration names its commission by identity:
 {"rehearsal":"rehearsal/plays/…","unit":"plays/…","commission":"2d7a890b-d05f-42b9-ac94-9f1af8197f67"}
 ```
 
-**The check asks** that this commission has arrived, isn't closed and is for that unit. `issue` is refused in anything new.
+**The check asks** that this commission has arrived, is neither closed nor withdrawn, and is for that unit. `issue` is refused in anything new.
 
 | The 48 registrations of today | |
 |---|---|
@@ -238,7 +279,7 @@ A new registration names its commission by identity:
 | | Step | Who |
 |---:|---|---|
 | 1 | The Owner says yes to this page, or changes it | Owner |
-| 2 | **One Rigging pull request:** check, script and both guides in the new form. It knows only the new form | Preview Panel builds, Owner approves |
+| 2 | **One Rigging pull request:** check, scripts, the page with the board and both guides in the new form. It knows only the new form | Preview Panel builds, Owner approves |
 | 3 | The Postmaster converts what waits, one plain commit on each queue. Whoever pushes the old form after that gets it converted while it waits | Postmaster |
 | 4 | The first landing of the letters, then of the commissions (#631 with new content) | Owner approves |
 | 5 | **A second Rigging pull request:** registrations by identity. Then the twelve open ones are exchanged, and `issue` is gone from everything new | Owner approves |
@@ -256,7 +297,5 @@ A new registration names its commission by identity:
 2. Commissions are named in words, not numbers.
 3. The first seven commissions belong to the two houses and leave the root.
 4. The Owner is an address in the letters, and such a letter approves nothing.
-5. Any seat but the holder may review. After a release any seat may claim.
-6. A seat may rework without having been reviewed.
-
-**One question stays yours for later:** what *Withdraw* means.
+5. After a release any seat may claim. A seat may rework without having been reviewed.
+6. Only the seat that commissioned, or the Owner, withdraws. Withdrawn work stands beneath the board and in no column.
