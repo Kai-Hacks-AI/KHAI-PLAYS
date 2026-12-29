@@ -64,7 +64,7 @@ type Adapter = {
 
 **The frame compares `ran` with the authorization.** An adapter only reports, and it never decides whether a session counts.
 
-**From KAAL** come starting short programs such as Git, looking at paths and links, temporary folders, and the lock (`@kaihacksai/kaal-hosts`, pinned with its hash). **It has to be `0.0.1-rc.1`.** The design named `rc.0`, and that one starts no programs and has no look at links. `rc.1` is published as `next`. It waits for a program to end and has no time limit, so `run.ts` starts the model's program itself. That is one of the two parts we offer to KAAL afterwards.
+**From KAAL** come starting short programs such as Git, looking at paths and links, temporary folders, and the lock (`@kaihacksai/kaal-hosts`, pinned with its hash). **It has to be `0.0.1-rc.1`.** The design named `rc.0`. That one can run a line of commands, but it can't pass separate arguments, variables or input to a program, and it refuses links in a path without being able to say what lies there. `rc.1` can, and is published as `next`. It waits for a program to end and has no time limit, so `run.ts` starts the model's program itself. That is one of the two parts we offer to KAAL afterwards.
 
 **The texts are read out of Git one by one, as they lie there.** KAAL can export a whole commit, but on a computer where Git turns line ends into those of Windows, the exported texts change and no hash fits (tried). A reading has few texts and needs no export.
 
@@ -120,26 +120,26 @@ The runner can do both, because the authorization says which. **So this holds up
 | | The runner that runs isn't the one of `harness_commit` | 1 |
 | **Files** | A file is missing, has another hash, is a link, stands twice, or has changed on the Rehearsal since its pin | 1 |
 | | A Critic's message with a brief, a Sourcebook, a record, an authorization or a text of another house | 1 |
-| | **T3** A Git that turns line ends into those of Windows changes nothing in the message. Nothing is unpacked, so no `tar` is needed | 1 |
+| | **T3** A Git that turns line ends into those of Windows changes nothing in the message. Every call of Git carries `core.autocrlf=false`, because KAAL's package doesn't set it. Nothing is unpacked, so no `tar` is needed | 1 |
 | **Record** | It has every hash, the time, what ran and how it ended, also after a failure. No login, no path of this computer, no number of the session, no word of what was said | 1 |
 | **Room** | It lies in a user's profile or in a repository. `.git`, `.claude`, `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `.codex` or `.mcp.json` lies in a folder above it | 2 |
 | | Something was added to it, taken out or changed since `setup`. A link lies in it | 2 |
 | | `setup` breaks off: the room goes away. A session has begun: the room stays | 2 |
 | **Program** | **T5** Another version, or a file of 102,400 bytes or less. A Node other than 24, because the Flyman's package and KAAL's ask for it | 2 |
 | | The administrator of this computer has given Claude Code settings of its own | 2 |
-| | **T3** Only the named variables arrive. Proxies, `NO_PROXY` and `NODE_EXTRA_CA_CERTS` don't. It says which it kept | 2 |
+| | **T3** Only the named variables arrive. Proxies, `NO_PROXY` and `NODE_EXTRA_CA_CERTS` don't. `SYSTEMDRIVE` is one of the few that Windows needs. It says which it kept | 2 |
 | | Its first message names another model or version, any tool, or any connector | 2 |
 | **Time** | The program and one that it started are both gone after the limit, on Windows and on Linux | 2 |
 | **Login** | A key that is billed by use, in the login or in the environment | 2 |
 | | The login stands in anything that is kept, also in pieces in JSON. The search is tried with an invented one | 2 |
-| | The login goes back also when the session fails. Two sessions can't borrow it at once | 2 |
+| | The login goes back also when the session fails. Two sessions can't borrow it at once. If the runner itself is killed, KAAL's lock stays behind: the next start says so and gives nothing away by itself | 2 |
 | **Once** | `start` twice, or after a failure. It never repeats and never takes the reserve | 2 |
 | | The answer is empty, or the program says that it was cut off | 2 |
-| **Codex** | **T4** `config.toml`, `config.json` or `.mcp.json` in its home. The person's name in a variable. `HOMEDRIVE` and `HOMEPATH` point into the room, and `NO_COLOR` is set | 3 |
+| **Codex** | **T4** `config.toml`, `config.json` or `.mcp.json` in its home. The person or the computer in `USERNAME`, `USERDOMAIN`, `USERDOMAIN_ROAMINGPROFILE` or `LOGONSERVER`. `HOMEDRIVE` and `HOMEPATH` point into the room, and `NO_COLOR=1` is set | 3 |
 | | Its shell is off, and a command it asks for doesn't run | 3 |
 | | Any use of a tool, also a second agent: the reading doesn't count, and the record says so | 3 |
 
-**T2,** the four guards for a returned message, and the look at every file of a Skill from **T5** belong to writing and come with step 3 of the design. **T6** is the pin of KAAL's package: its version and hash are checked, and its look for links is tried on Windows in 1, before anything relies on it.
+**T2,** the four guards for a returned message, and the look at every file of a Skill from **T5** belong to writing and come with step 3 of the design. **T6** is the pin of KAAL's package: its version and hash are checked, and its look for links is tried on Windows in 1 with every kind that Windows has, symbolic link, junction and the placeholder of a cloud folder, before anything relies on it. The hash of `0.0.1-rc.1` is `sha512-I/Z5rc6/9YkPB7VqAPPBk8KoHShUlpyDRhnPLv5l8FyybdSGz759GYtAyMfuQ2KLJddkZStnCkulxjuHo5cSAw==`.
 
 **The tests start no model and need no login.** They run in GitHub like the Flyman's others. What only Windows can show runs in `check`, on the Owner's computer, and Tech Table reads the result.
 
