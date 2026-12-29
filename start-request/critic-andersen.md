@@ -49,9 +49,18 @@ Then the question: **What do you make of this Company as it stands?**
 
 ## 4. When
 
-**After the two Danish readings, if you follow the order of [the road](../road-to-opening/README.md#the-road).** Then a correction to the Danish is already in, and the Critic meets what will open. If a text changes after your yes, the yes is void and you get this page again with the new text.
+**The Critic reads only what is finished.** So these come first:
 
-**The runner is there and repaired,** and the draft names it (company/82). **Right before the reading you start one dry run:** `khai dry-run claude-code 2.1.358 claude-fable-5-2 high`. It is one neutral message through your real login, tells the Critic nothing, and says whether a reading would count. If not, the reading isn't started.
+1. **The Danish reading with Codex** (`auth-008`) is held and on record.
+2. **Every mark of both Danish readings is checked,** and you have decided on each correction.
+3. **Scene Shop has read the texts side by side** (company/91), and you have decided whether anything in them changes.
+4. **What changes is cast,** the overview together with its reading copy, and the house check passes.
+
+**If a text changes after your yes, the yes is void,** and you get this page again with the new text. The runner refuses such a reading by itself.
+
+**Nothing else has to be ready.** The house can be judged as a whole without a Persona, and the Sourcebook, the Closing and the Opening come afterwards or don't reach the Critic.
+
+**Right before the reading you start one dry run:** `khai dry-run claude-code 2.1.358 claude-fable-5-2 high`. It is one neutral message through your real login, tells the Critic nothing, and says whether a reading would count. If not, the reading isn't started.
 
 ## The words of a yes
 
@@ -67,11 +76,46 @@ Then the question: **What do you make of this Company as it stands?**
 
 ## For the Impresario
 
-Three files go under `playhouses/andersen/commissions/playhouses-andersen/`, as a Casting in two commits:
+**One Casting in two commits, ready as patches** (company/92). Please raise it when the list above is done. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
 
-1. [`critic-opening.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/critic-opening.md) and [`reading-critic.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/reading-critic.md), the question
-2. [`authorizations/auth-006.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/authorizations/auth-006.md), with the first commit filled in. The runner stands in it already: `c764a9b31632d83240ade60eaf7ea9ce79ac9f0a`
+```text
+git fetch origin rehearsal/playhouses/andersen claude/project-thread-rvkaru
+git switch -c workshop/playhouses/andersen/critic origin/rehearsal/playhouses/andersen
 
-`text-overview.md` is on the Rehearsal already. Please raise this only when the Danish readings are done. The numbers 004, 005 and 007 belong to those.
+O=origin/claude/project-thread-rvkaru:final-briefs/playhouse-openings/andersen/castings
+A=playhouses/andersen/commissions/playhouses-andersen/authorizations/auth-006.md
+git show $O/1-critic.patch | git am
+P=$(git rev-parse HEAD)
+git show $O/2-critic-authorization.patch | sed "s/^+  commit: null/+  commit: \"$P\"/" | git am
 
-**Tried with this draft and the repaired runner,** the commit filled in: the real Claude Code 2.1.358 from setup to answer against a stand-in, no model asked, an invented login. The approved text arrives in the place of the program's own, and the texts and the question sign for sign.
+git show HEAD:$A | sed "s/^  commit: \"$P\"/  commit: null/" | sha256sum
+```
+
+The last line must print `eabb3dec96375b8c718c8e9cf751b05f20f2feccc4a09da047db0956a2a4f233`, the hash in the Owner's yes. It shows that nothing but the commit was added.
+
+| Patch | Brings |
+|---|---|
+| [`1-critic.patch`](../final-briefs/playhouse-openings/andersen/castings/1-critic.patch) | `critic-opening.md`, the approved text, and `reading-critic.md`, the question |
+| [`2-critic-authorization.patch`](../final-briefs/playhouse-openings/andersen/castings/2-critic-authorization.patch) | `auth-006.md`, with the repaired runner `c764a9b31632d83240ade60eaf7ea9ce79ac9f0a` |
+
+**Merge with a merge commit,** so that the commit it names stays there. If the Rehearsal moves before that, run the steps again from its new tip. If a text of the house has changed since today, don't raise it: we renew the draft first.
+
+> CAST: the Critic's reading of Andersens Teater (auth-006)
+>
+> Position: Impresario, an authorization for the Owner's decision | the Critic meets the finished Company, once | for the Owner: may the reading be held?
+>
+> **Merging is the yes to one reading,** with none in reserve. The opening text is the one you approved. The five texts are fixed by their hashes, and the letter comes to you unedited. A dry run comes first.
+
+**After the merge,** the first line on your own, the others with the Owner:
+
+```text
+khai session playhouses/andersen auth-006 check
+khai dry-run claude-code 2.1.358 claude-fable-5-2 high
+khai session playhouses/andersen auth-006 setup
+khai session playhouses/andersen auth-006 start
+khai session playhouses/andersen auth-006 record <worktree>
+```
+
+Only the dry run and `start` ask a model, once each, and both are the Owner's to start.
+
+**Tried on 29 December,** on a copy with the Rehearsal as it is: the steps above, the delivery check, then check, setup and reading with the real Claude Code 2.1.358, an invented login and a stand-in. The message is [the one on this page](../final-briefs/playhouse-openings/andersen/rendered-readings/critic.txt), to the letter. With one text changed, the runner refused. **Not tried:** Windows, and a real dry run with Fable.

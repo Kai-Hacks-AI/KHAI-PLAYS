@@ -44,9 +44,17 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 ## 4. When
 
-**After [the reading for German errors](german-grimm.md), if you want one, and before the Closing.** Then a correction is already in, and the Critic meets what will open. If a text changes after your yes, the yes is void and you get this page again with the new text.
+**The Critic reads only what is finished.** So these come first:
 
-**Right before the reading you start one dry run,** as in the other house: `khai dry-run claude-code 2.1.358 claude-fable-5-2 high`.
+1. **The marks of the German reading** (`auth-009`) are checked, and you have decided on each correction.
+2. **Scene Shop has read the texts side by side** (company/91), and you have decided whether anything in them changes.
+3. **What changes is cast,** the overview together with its reading copy, and the house check passes.
+
+**If a text changes after your yes, the yes is void,** and you get this page again with the new text. The runner refuses such a reading by itself.
+
+**Nothing else has to be ready,** no Persona and no casting for *Regie*. Andersens Teater opens first, but this reading doesn't have to wait for that.
+
+**Right before the reading you start one dry run,** also if the other house had one: `khai dry-run claude-code 2.1.358 claude-fable-5-2 high`. If it says that a reading wouldn't count, the reading isn't started.
 
 **The two letters shouldn't be compared as if in a contest.** Each comes from a reader who knows one house only, and a second reader of the same house would write a different letter.
 
@@ -58,4 +66,46 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 ## For the Impresario
 
-**The Casting is prepared as patches,** with every step: [the Castings of Schauspielhaus Grimm](castings-grimm.md). The opening text and the question are byte for byte those of the other house, and the draft names the repaired runner, `c764a9b3` (company/82).
+**One Casting in two commits, ready as patches** (company/92). Please raise it when the list above is done. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
+
+```text
+git fetch origin rehearsal/playhouses/grimm claude/project-thread-rvkaru
+git switch -c workshop/playhouses/grimm/critic origin/rehearsal/playhouses/grimm
+
+O=origin/claude/project-thread-rvkaru:final-briefs/playhouse-openings/grimm/castings
+A=playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-006.md
+git show $O/3-critic.patch | git am
+P=$(git rev-parse HEAD)
+git show $O/4-critic-authorization.patch | sed "s/^+  commit: null/+  commit: \"$P\"/" | git am
+
+git show HEAD:$A | sed "s/^  commit: \"$P\"/  commit: null/" | sha256sum
+```
+
+The last line must print `308e9632202986ac54bb1976996bc726c8e50517a157e7b4858a4b47f7b898c3`, the hash in the Owner's yes. It shows that nothing but the commit was added.
+
+| Patch | Brings |
+|---|---|
+| [`3-critic.patch`](../final-briefs/playhouse-openings/grimm/castings/3-critic.patch) | `critic-opening.md`, the approved text, and `reading-critic.md`, the question |
+| [`4-critic-authorization.patch`](../final-briefs/playhouse-openings/grimm/castings/4-critic-authorization.patch) | `auth-006.md`, with the repaired runner `c764a9b31632d83240ade60eaf7ea9ce79ac9f0a` |
+
+**Merge with a merge commit,** so that the commit it names stays there. If the Rehearsal moves before that, run the steps again from its new tip. If a text of the house has changed since today, don't raise it: we renew the draft first.
+
+> CAST: the Critic's reading of Schauspielhaus Grimm (auth-006)
+>
+> Position: Impresario, an authorization for the Owner's decision | the Critic meets the finished Company, once | for the Owner: may the reading be held?
+>
+> **Merging is the yes to one reading,** with none in reserve. The opening text is the one you approved. The five texts are fixed by their hashes, and the letter comes to you unedited. A dry run comes first.
+
+**After the merge,** the first line on your own, the others with the Owner:
+
+```text
+khai session playhouses/grimm auth-006 check
+khai dry-run claude-code 2.1.358 claude-fable-5-2 high
+khai session playhouses/grimm auth-006 setup
+khai session playhouses/grimm auth-006 start
+khai session playhouses/grimm auth-006 record <worktree>
+```
+
+Only the dry run and `start` ask a model, once each, and both are the Owner's to start.
+
+**Tried on 29 December,** on a copy with the Rehearsal as it is: the steps above, the delivery check, then check, setup and reading with the real Claude Code 2.1.358, an invented login and a stand-in. The message is [the one on this page](../final-briefs/playhouse-openings/grimm/rendered-readings/critic.txt), to the letter. **Not tried:** Windows, and a real dry run with Fable.

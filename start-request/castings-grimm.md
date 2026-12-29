@@ -29,7 +29,7 @@
 |---|---|---|
 | **First German reading** (done) | [`1-overview`](../final-briefs/playhouse-openings/grimm/castings/1-overview.patch), [`2-german`](../final-briefs/playhouse-openings/grimm/castings/2-german.patch) | `auth-007` |
 | **Second German reading** | none, if the first is in | `auth-008` |
-| **The Critic** | [`3-critic`](../final-briefs/playhouse-openings/grimm/castings/3-critic.patch), and before it `1-overview` if no German reading was cast | `auth-006` |
+| **The Critic** | [`3-critic`](../final-briefs/playhouse-openings/grimm/castings/3-critic.patch), then [`4-critic-authorization`](../final-briefs/playhouse-openings/grimm/castings/4-critic-authorization.patch). **Its steps stand on [its own page](critic-grimm.md#for-the-impresario)** | `auth-006`, in the second patch |
 
 **The draft is a commit of its own,** because it has to name the commit before it. In Git Bash, in a clone of KHAI-PLAYS, for the first German reading:
 

@@ -15,7 +15,7 @@
 | 1 | **Danish reading with Codex,** `auth-008` | cast. The Owner allowed it if the local check and the dry run pass | the Impresario checks, **the Owner starts** |
 | 2 | Every mark of both readings is checked by hand | **open: how the marks reach whoever checks them** | the Owner decides, then Preview Panel and Scene Shop |
 | 3 | Corrections, if any, and the sentence about the readings in the Sourcebook | the sentence is drafted, its numbers come from step 2. The Sourcebook still says only that no native Danish literary reader has read the texts | Preview Panel prepares, the Owner approves |
-| 4 | **The Critic,** `auth-006` | question, opening text and draft are ready. **Not made into patches yet,** as Grimm's are | Preview Panel, then **the Owner's yes** and a dry run |
+| 4 | **The Critic,** `auth-006` | ready as patches since company/92 | **the Owner's yes** and a dry run |
 | 5 | The Closing: one line in the registration | not prepared, small | the Impresario raises, the Owner approves |
 | 6 | A fresh Sync, then the Opening | the same | the Impresario raises, the Owner approves |
 | 7 | The root front page gets its link | the program is ready | the Impresario raises, the Owner approves |
@@ -41,7 +41,7 @@
 
 1. **The reading with Codex.** The Owner starts the dry run and then the reading. Everything else on this road waits for it, because no text is corrected before it.
 2. **The way of the marks,** decided now, so that step 2 doesn't stop. See below.
-3. **The Critic's Casting as patches,** like Grimm's. We can do that at once. It is raised only after the corrections.
+3. **The Critic's Casting.** [Ready as patches](../start-request/critic-andersen.md#for-the-impresario) since company/92. It is raised only after the corrections.
 
 **Schauspielhaus Grimm**
 
@@ -56,9 +56,8 @@
 ## What nobody has prepared yet
 
 - The way of the marks, above, and a list to enter them in.
-- The Critic's patches for Andersen.
 - The words for the two Closings, Syncs and Openings.
-- **The question of the acceptance that needs all texts side by side:** does one say again what another already does? The records and approvals we found speak of the texts one by one. If Scene Shop has answered it, a line in the record is enough. If not, it is a short commission for them, and can be done now for both houses.
+- **The question of the acceptance that needs all texts side by side:** does one say again what another already does? The records and approvals we found speak of the texts one by one. It is commissioned now, to Scene Shop (company/91), and comes before the Critic in both houses.
 
 ## The Personas stand beside the road
 
