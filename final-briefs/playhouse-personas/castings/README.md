@@ -1,6 +1,6 @@
 # Three packages: Hans Christian Andersen, Jacob Grimm, Wilhelm Grimm
 
-*company/98, corrected for company/106, for the Impresario. State of 30 December 2026, 00:55 Copenhagen. Nothing here is raised, and no session is asked for. Don't show this page to an author.*
+*company/98, corrected for company/106, for the Impresario. State of 30 December 2026, 00:45 Copenhagen. Nothing here is raised, and no session is asked for. Don't show this page to an author.*
 
 **Each man has a package of his own with four files, and none waits for another.** They touch no file that is there already, so they can be raised in any order and side by side, also beside [the patches for the new order](../../../road-to-opening/cast-before-opening.md#what-has-to-be-corrected-in-writing).
 

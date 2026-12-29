@@ -1,6 +1,6 @@
 # Three writing sessions, drafted: Hans Christian Andersen, Jacob Grimm, Wilhelm Grimm
 
-*company/104, renewed with the corrected briefs of company/106, for the Impresario. State of 30 December 2026, 00:55 Copenhagen. Drafts only: nothing is raised, started or asked of the Owner yet. Don't show this page to an author.*
+*company/104, renewed with the corrected briefs of company/106, for the Impresario. State of 30 December 2026, 00:45 Copenhagen. Drafts only: nothing is raised, started or asked of the Owner yet. Don't show this page to an author.*
 
 **Each man has a draft of his own, and none waits for another.** Each names the Personas commission of its house, and its author gets fourteen files: the man's own brief and the Playwright Skill. No author hears of a Position, a casting, the other house or another Persona.
 
