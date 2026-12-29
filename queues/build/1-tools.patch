@@ -1,0 +1,1656 @@
+diff --git a/.github/workflows/delivery-policy.yml b/.github/workflows/delivery-policy.yml
+index 3d4e6fc2..4f27c13c 100644
+--- a/.github/workflows/delivery-policy.yml
++++ b/.github/workflows/delivery-policy.yml
+@@ -37,4 +37,4 @@ jobs:
+           ln -s "$tools_dir/playmaking/opera/shared/lang-check" "$tools_dir/lang-check"
+           echo "TEMPLATE_TOOLS_DIR=$tools_dir" >> "$GITHUB_ENV"
+           echo "TEMPLATE_REGISTRY=$GITHUB_WORKSPACE/delivery/units.json" >> "$GITHUB_ENV"
+-      - run: node --test --test-concurrency=2 delivery/*.test.mjs
++      - run: node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts delivery/queue/*.test.ts
+diff --git a/.github/workflows/delivery.yml b/.github/workflows/delivery.yml
+index c07350d1..421f6632 100644
+--- a/.github/workflows/delivery.yml
++++ b/.github/workflows/delivery.yml
+@@ -61,4 +61,9 @@ jobs:
+           git cat-file blob "$checker_blob" > "$checker_dir/check.mjs"
+           registry_blob="$(git rev-parse --verify "$default_tip:delivery/units.json")"
+           git cat-file blob "$registry_blob" > "$checker_dir/units.json"
++          # The rules of the two queues, from the same tip. The checker asks for them only where a queue is concerned.
++          if git cat-file -e "$default_tip:delivery/queue" 2>/dev/null; then
++            printf 'Delivery queue rules tree=%s\n' "$(git rev-parse --verify "$default_tip:delivery/queue")"
++            git archive "$default_tip" delivery/queue | tar -x --strip-components=1 -C "$checker_dir"
++          fi
+           node "$checker_dir/check.mjs"
+diff --git a/delivery/items.test.ts b/delivery/items.test.ts
+new file mode 100644
+index 00000000..bd2d2f17
+--- /dev/null
++++ b/delivery/items.test.ts
+@@ -0,0 +1,87 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test } from 'node:test';
++import { repository } from './queue/fixture.ts';
++
++const songs = ['commission', '--from', 'impresario', '--to', 'scene-shop', '--scope', 'playhouses/grimm', '--subject', 'the songs | of the *cook*', '--name', 'songs'];
++const folder = 'playhouses/grimm/songs';
++const by = (word: string, from: string, ...more: string[]) => [word, folder, '--from', from, ...more];
++
++test('a commission goes through the hands of the seats, and each sees when it is its turn', t => {
++  const { run, send, git } = repository(t);
++  const wanted = send('items', songs);
++  assert.equal(wanted.path, `delivery/items/${folder}/1.md`);
++  assert.match(run('items', ['scene-shop']).stdout, /You can begin: 1\n- playhouses\/grimm\/songs, Commissioned: the songs/);
++  assert.match(run('items', by('claimed', 'tech-table'), 'Mine.\n').stderr, /written to Scene Shop/);
++  const claimed = send('items', by('claimed', 'scene-shop'));
++  assert.match(claimed.page, new RegExp(`\\nfollows: ${wanted.id}\\nstep: claimed\\n`));
++  assert.match(run('items', ['scene-shop']).stdout, /You hold: 1\n/);
++  const made = send('items', by('created', 'scene-shop', '--revision', 'HEAD'));
++  assert.match(made.page, new RegExp(`\\nrevision: "${git('rev-parse', 'HEAD~1')}"\\n`));
++  assert.match(run('items', ['impresario']).stdout, new RegExp(`Waits for your acceptance: 1\\n[^\\n]*\\n {2}creation ${made.id}, not reviewed`));
++  // Whoever accepts says what they looked at. The program doesn't fill it in, because then nobody would have looked.
++  assert.match(run('items', by('closed', 'impresario'), 'Good.\n').stderr, /names the current creation/);
++  const review = send('items', by('reviewed', 'critic', '--creation', made.id));
++  assert.match(run('items', ['scene-shop']).stdout, /Reviews wait for you: 1\n/);
++  const reworked = send('items', by('reworked', 'scene-shop', '--creation', made.id.slice(0, 8), '--answers', review.id));
++  assert.match(run('items', by('closed', 'impresario', '--creation', made.id), 'Good.\n').stderr, /has been replaced/);
++  send('items', by('closed', 'impresario', '--creation', reworked.id));
++  assert.match(run('items', ['impresario']).stdout, /Waits for your acceptance: nothing/);
++  assert.match(run('items', ['read', folder]).stdout, /1\.md\n[^]*commissioned by Impresario[^]*6\.md\n[^]*closed by Impresario, about/);
++  assert.match(run('items', ['read', wanted.page.match(/^commission: (.*)$/m)![1].slice(0, 8)]).stdout, /^- playhouses/);
++  assert.match(run('items', ['queue']).stdout, /: commissioned, claimed, created, reviewed, reworked, closed\n {2}delivery\/items\/playhouses\/grimm\/songs\n/);
++  assert.match(run('items', songs, 'Again.\n').stderr, /name is taken/);
++});
++
++test('two seats that take one step at once: the second is refused before it pushes', t => {
++  const { cwd, run, send, git, ref } = repository(t);
++  send('items', songs.filter((_, at) => at !== 3 && at !== 4));
++  const before = git('rev-parse', 'refs/remotes/origin/queue/commission');
++  const first = send('items', by('claimed', 'scene-shop'));
++  const after = ref('queue/commission', git('rev-parse', 'HEAD'));
++  ref('queue/commission', before);
++  git('checkout', '-q', '-f', '--detach', before);
++  assert.equal(run('items', by('claimed', 'tech-table'), 'Mine.\n').status, 0);
++  ref('queue/commission', after);
++  const { status, stdout } = run('items', ['check', first.path]);
++  assert.match(stdout, /Somebody was here first/);
++  assert.equal(status, 1);
++  assert.match(readFileSync(join(cwd, first.path), 'utf8'), /from: tech-table/);
++});
++
++test('the board shows four columns, the same for the same commits, and names what it can\'t read', t => {
++  const { cwd, run, send, git, commit, ref } = repository(t);
++  // The command fetches first, from this very repository.
++  git('config', 'remote.origin.url', cwd);
++  git('config', 'remote.origin.fetch', '+refs/remotes/origin/*:refs/remotes/origin/*');
++  send('items', songs);
++  send('items', by('claimed', 'scene-shop'));
++  const made = send('items', by('created', 'scene-shop'));
++  send('items', ['commission', '--from', 'tech-table', '--scope', 'delivery', '--subject', 'the switch']);
++  send('items', ['commission', '--from', 'critic', '--scope', 'plays/tea', '--subject', 'the tea', '--part-of', folder]);
++  send('items', ['withdrawn', 'plays/tea/the-tea', '--from', 'owner', '--carried', 'intendant']);
++  send('post', ['write', '--from', 'intendant', '--to', 'owner', '--subject', 'Two houses', '--wants', 'choose one']);
++  const { stdout } = run('items', ['board']);
++  assert.equal(run('items', ['board']).stdout, stdout);
++  assert.match(stdout, /\n\| Commissioned \(1\) \| Claimed \(0\) \| Created \(1\) \| Closed \(0\) \|\n\| --- \| --- \| --- \| --- \|\n/);
++  assert.match(stdout, /\| \*\*delivery\/the-switch\*\*<br>the switch<br>for any seat \|  \| \*\*playhouses\/grimm\/songs\*\*<br>the songs \\\| of the \\\*cook\\\*<br>held by Scene Shop<br>last: created<br>not reviewed \|/);
++  assert.match(stdout, /Withdrawn: 1\.\n- plays\/tea\/the-tea, by \*\*the Owner\*\* on /);
++  assert.match(stdout, /wait for the Owner\n\n- \*\*Two houses\*\*, from Intendant, [\d-]+: choose one\n/);
++  for (const branch of ['repertoire', 'queue/communication', 'queue/commission']) assert.ok(stdout.includes(`\`${branch}\` at \`${git('rev-parse', `refs/remotes/origin/${branch}`)}\``));
++  assert.match(run('items', ['board', 'playhouses/grimm']).stdout, /# The board: playhouses\/grimm\n[^]*Commissioned \(0\)[^]*Created \(1\)/);
++  assert.match(run('items', ['board', 'tech-table']).stdout, /# The board: Tech Table\n[^]*Commissioned \(1\)[^]*Created \(0\)/);
++  assert.match(run('items', ['board', 'nowhere']).stderr, /no seat and no scope/);
++
++  // What has arrived and still lies in the queue counts once. A record that can't be read is named.
++  const tip = git('rev-parse', 'refs/remotes/origin/queue/commission');
++  ref('repertoire', tip);
++  assert.equal(run('items', ['board']).stdout.replace(/\nMade from .*\n/, ''), stdout.replace(/\nMade from .*\n/, ''));
++  const wrong = made.page.replace(/^step: created$/m, 'step: closed');
++  ref('queue/commission', commit({ [`delivery/items/${folder}/4.md`]: wrong.replace(made.id, '36f88860-5df2-4906-b85c-9a6a5082f339'), 'delivery/items/company/9/1.md': 'Position: …\n' }, tip));
++  const broken = run('items', ['board']).stdout;
++  assert.match(broken, /Created \(1\)[^]*## What can't be read\n\n- delivery\/items\/playhouses\/grimm\/songs\/4\.md: [^\n]*follows[^]*\nIn the old form: 1/);
++  // One identity with two meanings stops everything, because nobody could say which is right.
++  ref('queue/commission', commit({ [made.path]: made.page.replace('Some words', 'Other words') }, tip));
++  assert.match(run('items', ['board']).stderr, /one identity and say different things/);
++});
+diff --git a/delivery/items.ts b/delivery/items.ts
+new file mode 100644
+index 00000000..d34690db
+--- /dev/null
++++ b/delivery/items.ts
+@@ -0,0 +1,89 @@
++#!/usr/bin/env node
++// The commissions, for the seats: where they stand, and the next record. It writes one file at most, and pushes nothing.
++import { parseArgs } from 'node:util';
++import { board } from './queue/board.ts';
++import { itemFolder, steps, type Standing } from './queue/commissions.ts';
++import { isSeat, newId, now, seats, slug, write, type Envelope } from './queue/envelope.ts';
++import { byIdentity, collect, git, landing, type Found } from './queue/store.ts';
++import { ids, runAsCommand, textFrom, tryFiles, writeNew } from './queue/desk.ts';
++
++const usage = `usage: node delivery/items.ts <seat>                 what this seat can begin, holds, or has to accept
++       node delivery/items.ts board [<scope>|<seat>]   where everything stands. It fetches first
++       node delivery/items.ts read <commission>        one commission with all its records
++       node delivery/items.ts commission --from <seat> --scope <scope> --subject "<what it is>" [--name <name>]
++            [--to <seat>] [--part-of <commission>] [--replaces <commission>] --text <file>
++       node delivery/items.ts <step> <commission> --from <seat> [--creation <id>] [--answers <id>[,<id>]]
++            [--revision <commit>] [--carried <seat>] --text <file>
++       node delivery/items.ts queue                    what the next landing brings
++       node delivery/items.ts check <file>...          whether records can be delivered
++Steps: ${steps.slice(1).join(', ')}. Once something is created, name the creation you looked at.
++A commission is named by its folder, such as playhouses/grimm/casting-regie, or by its identity.
++Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
++
++const find = (wanted: string, { standings }: Found): Standing => standings.find(({ folder }) => folder === wanted.replace(/^delivery\/items\//, '').replace(/\/$/, ''))
++  ?? byIdentity(wanted, standings, ({ commission }) => commission);
++const line = (one: Standing) => `- ${one.folder}, ${one.state}${one.holder && one.state !== 'Closed' ? `, held by ${seats[one.holder]}` : ''}: ${one.subject}${one.creation ? `\n  creation ${one.creation}, ${one.reviewed}` : ''}`;
++
++function desk(name: string): string {
++  const found = collect();
++  const listed = (title: string, which: (one: Standing) => boolean) => {
++    const list = found.standings.filter(which);
++    return `${title}: ${list.length || 'nothing'}${list.map(one => `\n${line(one)}`).join('')}`;
++  };
++  return [seats[name],
++    listed('You can begin', ({ state, asked }) => state === 'Commissioned' && asked === name),
++    listed('You hold', ({ state, holder }) => state === 'Claimed' && holder === name),
++    listed('Reviews wait for you', ({ state, holder, unanswered }) => state === 'Created' && holder === name && unanswered.length > 0),
++    listed('Waits for your acceptance', ({ state, commissioner }) => state === 'Created' && commissioner === name),
++    listed('For any seat', ({ state, asked }) => state === 'Commissioned' && !asked),
++    ...found.problems.length ? [`Can't be read: ${found.problems.length}${found.problems.map(({ path, message }) => `\n- ${path}\n  ${message}`).join('')}`] : [],
++    ...found.old ? [`In the old form: ${found.old}. They wait to be moved and aren't shown here.`] : [],
++  ].join('\n\n');
++}
++
++function compose(step: string, args: string[]): string {
++  const text = { type: 'string' } as const;
++  const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { from: text, to: text, scope: text, subject: text, name: text, 'part-of': text, replaces: text,
++    creation: text, answers: text, revision: text, carried: text, text } });
++  if (!v.from || !v.text) throw new Error(usage);
++  const found = collect();
++  const envelope: Envelope = { id: newId(), commission: newId(), step, from: v.from, sent: now() };
++  const set = (name: string, value?: string | string[]) => { if (value !== undefined) envelope[name] = value; };
++  set('carried', v.carried);
++  if (step === 'commissioned') {
++    if (positionals.length || !v.scope || !v.subject) throw new Error(usage);
++    for (const name of ['creation', 'answers', 'revision'] as const) if (v[name]) throw new Error(usage);
++    for (const name of ['to', 'scope', 'subject'] as const) set(name, v[name]);
++    for (const name of ['part-of', 'replaces'] as const) set(name, v[name] && find(v[name], found).commission);
++    const name = v.name ?? slug(v.subject);
++    // A name that is taken stops here. A second commission with nearly the same name would only be mistaken for the first.
++    return writeNew('commissions', again => again ? undefined : `${itemFolder}/${v.scope}/${name}/1.md`, write('record', envelope, textFrom(v.text)));
++  }
++  if (positionals.length !== 1 || v.to || v.scope || v.subject || v.name || v['part-of'] || v.replaces) throw new Error(usage);
++  const one = find(positionals[0], found);
++  const known = one.records.map(({ id }) => id);
++  envelope.commission = one.commission;
++  set('follows', known.at(-1));
++  set('creation', v.creation && ids(v.creation, known, id => id)[0]);
++  set('answers', v.answers && ids(v.answers, known, id => id) || undefined);
++  set('revision', v.revision && git('rev-parse', '--verify', '--end-of-options', `${v.revision}^{commit}`).trim());
++  return writeNew('commissions', again => again ? undefined : `${itemFolder}/${one.folder}/${known.length + 1}.md`, write('record', envelope, textFrom(v.text)));
++}
++
++runAsCommand(import.meta.url, ([action, ...rest]) => {
++  if (action && isSeat(action) && !rest.length) return desk(action);
++  if (action === 'board' && rest.length < 2) {
++    git('fetch', '--quiet', '--prune', 'origin');
++    return board(collect(), rest[0]);
++  }
++  if (action === 'read' && rest.length === 1) {
++    const one = find(rest[0], collect());
++    return `${line(one)}\n\n${one.records.map(({ path, id, step, from, sent, creation, revision, body }) =>
++      `${path}\n${id}, ${sent}, ${step} by ${seats[from] ?? 'the Owner'}${creation ? `, about ${creation}` : ''}${revision ? `, revision ${revision}` : ''}\n\n${body.trimEnd()}`).join('\n\n---\n\n')}`;
++  }
++  if (action === 'commission') return compose('commissioned', rest);
++  if (action && steps.slice(1).includes(action)) return compose(action, rest);
++  if (action === 'queue' && !rest.length) return landing('commissions');
++  if (action === 'check' && rest.length) return tryFiles('commissions', rest);
++  throw new Error(usage);
++});
+diff --git a/delivery/post.test.ts b/delivery/post.test.ts
+new file mode 100644
+index 00000000..3392700d
+--- /dev/null
++++ b/delivery/post.test.ts
+@@ -0,0 +1,74 @@
++import assert from 'node:assert/strict';
++import { existsSync, readdirSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test } from 'node:test';
++import { repository } from './queue/fixture.ts';
++
++const write = (from: string, to: string, subject: string, ...more: string[]) => ['write', '--from', from, '--to', to, '--subject', subject, ...more];
++
++test('a seat writes, others find what waits for them, and an answer settles it for the one who gave it', t => {
++  const { run, send } = repository(t);
++  const asked = send('post', write('intendant', 'critic,tech-table,owner', 'Whose turn is it?', '--wants', 'say where you look'), 'We meet by post.\n');
++  assert.match(asked.path, /^company\/post\/\d\d\/\d\d\/\d\d\/\d{4}-whose-turn-is-it\.md$/);
++  assert.match(asked.page, /\nto: \[critic, tech-table, owner\]\n[^]*\nwants: "say where you look"\n---\n\nWe meet by post\.\n$/);
++  for (const seat of ['critic', 'owner']) assert.match(run('post', [seat]).stdout, /Waits for you: 1\n- [\da-f]{8}, [^\n]*The Intendant|Waits for you: 1\n[^\n]*Whose turn is it\?/, seat);
++  const answer = send('post', write('critic', 'intendant', 'I look at the house', '--answers', asked.id.slice(0, 8)));
++  assert.match(answer.page, new RegExp(`\\nanswers: \\[${asked.id}\\]\\n`));
++  assert.match(run('post', ['critic']).stdout, /Waits for you: nothing/);
++  assert.match(run('post', ['intendant']).stdout, /You wait for an answer: 1\n[^]*still due from Tech Table, the Owner\n\nNews for you since yesterday: 1\n/);
++  const thread = run('post', ['read', answer.id]).stdout;
++  assert.ok(thread.indexOf('We meet by post.') < thread.indexOf('→ '), thread);
++  assert.match(thread, /waiting in the queue, answer still due from Tech Table, the Owner/);
++  assert.match(run('post', ['find', 'HOUSE', 'look']).stdout, /^- [\da-f]{8}, [^\n]*I look at the house\n[^\n]*\n$/);
++  assert.match(run('post', ['queue']).stdout, /^queue\/communication at [\da-f]{40}\n\n- Whose turn/);
++});
++
++test('what can\'t be delivered isn\'t written', t => {
++  const { cwd, run, send } = repository(t);
++  const files = () => readdirSync(cwd, { recursive: true, encoding: 'utf8' }).filter(name => name.startsWith('company') && name.endsWith('.md'));
++  for (const [args, text, why] of [
++    [write('critic', 'intendant', 'A house'), 'See delivery/post.md.\n', /It names a file/],
++    [write('critic', 'somebody', 'A house'), 'Words.\n', /no seat "somebody"/],
++    [write('critic', 'critic', 'A house'), 'Words.\n', /same seat/],
++    [write('critic', 'intendant', 'A house', '--answers', '12345678'), 'Words.\n', /Nothing here has the identity/],
++    [write('critic', 'intendant', 'A house'), '\n', /says nothing/],
++    [['write', '--from', 'critic'], 'Words.\n', /usage/],
++    [['somebody'], undefined, /usage/],
++  ] as const) {
++    const { status, stderr } = run('post', [...args], text);
++    assert.ok(status && why.test(stderr), `${why}: ${stderr}`);
++    assert.deepEqual(files(), []);
++  }
++  // Two letters in one minute with the same words lie beside each other.
++  const paths = [1, 2].map(() => send('post', write('critic', 'intendant', 'A house')).path);
++  assert.ok(paths[0].slice(0, -3) + '-2.md' === paths[1] || paths[0].slice(0, 27) !== paths[1].slice(0, 27), paths.join(' '));
++});
++
++test('a letter that was written by hand is tried in the same way', t => {
++  const { cwd, run, send, git } = repository(t);
++  const { path, page } = send('post', write('critic', 'intendant', 'A house'));
++  assert.match(run('post', ['check', path]).stdout, /can be delivered/);
++  writeFileSync(join(cwd, path), page.replaceAll('\n', '\r\n'));
++  assert.match(run('post', ['check', path]).stdout, /can be delivered/, 'Git gives Windows other line ends');
++  writeFileSync(join(cwd, path), page.replace('Some words', 'Other words'));
++  const { status, stdout } = run('post', ['check', path]);
++  assert.match(stdout, /Somebody was here first/);
++  assert.equal(status, 1);
++  git('checkout', '-q', '-f');
++  assert.ok(existsSync(join(cwd, path)));
++});
++
++test('old files are counted, unreadable ones are named, and what was moved unharmed is no loss', t => {
++  const { run, commit, ref, base, git } = repository(t);
++  const old = 'Position: Impresario, wish | the songs | for Critic: read them\n\nWords.\n';
++  const first = commit({ 'company/post/critic/2026-12/28-impresario-1.md': old, 'company/post/26/12/29/0800-broken.md': 'Hello.\n' }, base);
++  ref('queue/communication', first);
++  assert.match(run('post', ['critic']).stdout, /Can't be read: 1\n- company\/post\/26\/12\/29\/0800-broken\.md\n[^]*\nIn the old form: 1/);
++  const envelope = '---\nid: 36f88860-5df2-4906-b85c-9a6a5082f339\nfrom: impresario\nto: [critic]\nsent: 2026-12-28T08:05:25Z\nsubject: "the songs"\nwants: "read them"\nformerly: "critic/2026-12/28-impresario-1"\n---\n\n';
++  ref('queue/communication', commit({ 'company/post/critic/2026-12/28-impresario-1.md': null, 'company/post/26/12/28/0805-the-songs.md': envelope + old }, first));
++  const { stdout } = run('post', ['queue']);
++  assert.doesNotMatch(stdout, /taken back|In the old form/);
++  assert.match(stdout, /Can't be delivered: company\/post\/26\/12\/29\/0800-broken\.md/);
++  ref('queue/communication', commit({ 'company/post/26/12/29/0800-broken.md': null }, git('rev-parse', 'refs/remotes/origin/queue/communication')));
++  assert.match(run('post', ['queue']).stdout, /Changed or taken back before it arrived: company\/post\/26\/12\/29\/0800-broken\.md/);
++});
+diff --git a/delivery/post.ts b/delivery/post.ts
+new file mode 100644
+index 00000000..7c3937d0
+--- /dev/null
++++ b/delivery/post.ts
+@@ -0,0 +1,73 @@
++#!/usr/bin/env node
++// The letters of the Company, for the seats: what waits, how to write one, and what belongs together. It writes one file
++// at most, and pushes nothing.
++import { parseArgs } from 'node:util';
++import { isSeat, newId, now, owner, seats, write, type Envelope } from './queue/envelope.ts';
++import { byTime, due, letterName, thread, type Letter } from './queue/letters.ts';
++import { byIdentity, collect, landing } from './queue/store.ts';
++import { ids, runAsCommand, textFrom, tryFiles, writeNew } from './queue/desk.ts';
++
++const usage = `usage: node delivery/post.ts <seat>            what waits for this seat, or for the owner
++       node delivery/post.ts write --from <seat> --to <seat>[,<seat>] --subject "<what it is about>"
++            [--wants "<what they should do>"] [--answers <id>[,<id>]] [--replaces <id>] [--carried <seat>] --text <file>
++       node delivery/post.ts read <id>          one letter, with all that led to it and came of it
++       node delivery/post.ts find <words>       letters with these words
++       node delivery/post.ts queue              what the next landing brings
++       node delivery/post.ts check <file>...    whether letters can be delivered
++Without --wants a letter is news and waits for nobody. An identity can be given by its first eight signs.
++Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
++
++const nameOf = (name: string) => name === owner ? 'the Owner' : seats[name];
++const line = ({ id, sent, from, to, subject, wants, path }: Letter) => `- ${id.slice(0, 8)}, ${sent.slice(0, 10)}, ${nameOf(from)} to ${to.map(nameOf).join(', ')}: ${subject}${wants ? `\n  wants: ${wants}` : ''}\n  ${path}`;
++
++function mailbox(name: string): string {
++  const found = collect();
++  const { letters } = found;
++  const since = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
++  const listed = (title: string, list: string[]) => `${title}: ${list.length || 'nothing'}${list.map(one => `\n${one}`).join('')}`;
++  return [nameOf(name).replace('the', 'The'),
++    listed('Waits for you', letters.filter(letter => due(letter, letters).includes(name)).map(line)),
++    listed('You wait for an answer', letters.filter(({ from }) => from === name).map(letter => ({ letter, who: due(letter, letters) })).filter(({ who }) => who.length)
++      .map(({ letter, who }) => `${line(letter)}\n  still due from ${who.map(nameOf).join(', ')}`)),
++    listed('News for you since yesterday', letters.filter(({ to, wants, sent }) => to.includes(name) && !wants && sent.slice(0, 10) >= since).map(line)),
++    ...found.problems.length ? [listed('Can\'t be read', found.problems.map(({ path, message }) => `- ${path}\n  ${message}`))] : [],
++    ...found.old ? [`In the old form: ${found.old}. They wait to be moved and aren't shown here.`] : [],
++  ].join('\n\n');
++}
++
++function show(wanted: string): string {
++  const { letters, branch } = collect();
++  const { id } = byIdentity(wanted, letters, letter => letter.id);
++  return thread(id, letters).map(letter => {
++    const who = due(letter, letters);
++    const standing = [branch.get(letter.path) === 'repertoire' ? 'archived' : 'waiting in the queue',
++      letters.some(({ replaces }) => replaces.includes(letter.id)) ? 'replaced' : who.length ? `answer still due from ${who.map(nameOf).join(', ')}` : letter.wants ? 'answered' : 'news'];
++    return `${letter.id === id ? '→ ' : ''}${letter.path} (${standing.join(', ')})\n${letter.id}, ${letter.sent}, ${nameOf(letter.from)} to ${letter.to.map(nameOf).join(', ')}\n${letter.subject}${letter.wants ? `\nwants: ${letter.wants}` : ''}\n\n${letter.body.trimEnd()}`;
++  }).join('\n\n---\n\n');
++}
++
++function compose(args: string[]): string {
++  const text = { type: 'string' } as const;
++  const { values: v } = parseArgs({ args, options: { from: text, to: text, subject: text, wants: text, answers: text, replaces: text, carried: text, text } });
++  if (!v.from || !v.to || !v.subject || !v.text) throw new Error(usage);
++  const { letters } = collect();
++  const named = (list?: string) => list ? ids(list, letters, letter => letter.id) : undefined;
++  const envelope: Envelope = { id: newId(), from: v.from, to: v.to.split(','), sent: now(), subject: v.subject };
++  for (const [name, value] of Object.entries({ wants: v.wants, answers: named(v.answers), replaces: named(v.replaces), carried: v.carried })) if (value !== undefined) envelope[name] = value;
++  const page = write('letter', envelope, textFrom(v.text));
++  return writeNew('letters', again => letterName(envelope.sent as string, v.subject!, again), page);
++}
++
++runAsCommand(import.meta.url, ([action, ...rest]) => {
++  if (action && (isSeat(action) || action === owner) && !rest.length) return mailbox(action);
++  if (action === 'write') return compose(rest);
++  if (action === 'read' && rest.length === 1) return show(rest[0]);
++  if (action === 'find' && rest.length) {
++    const words = rest.join(' ').toLowerCase().split(/\s+/);
++    return collect().letters.filter(letter => words.every(word => `${letter.subject}\n${letter.wants ?? ''}\n${letter.body}\n${letter.sent}\n${letter.from}\n${letter.formerly ?? ''}`.toLowerCase().includes(word)))
++      .sort(byTime).map(line).join('\n') || 'Nothing found.';
++  }
++  if (action === 'queue' && !rest.length) return landing('letters');
++  if (action === 'check' && rest.length) return tryFiles('letters', rest);
++  throw new Error(usage);
++});
+diff --git a/delivery/queue/board.ts b/delivery/queue/board.ts
+new file mode 100644
+index 00000000..4be35122
+--- /dev/null
++++ b/delivery/queue/board.ts
+@@ -0,0 +1,50 @@
++// The board: where every commission stands, and which letters wait for the Owner. The same commits always give the same
++// board, sign for sign. No clock has a say in it, and what can't be read is named.
++import { isScope, type Standing, type State } from './commissions.ts';
++import { isSeat, owner, seats } from './envelope.ts';
++import { due } from './letters.ts';
++import type { Found } from './store.ts';
++
++const columns: State[] = ['Commissioned', 'Claimed', 'Created', 'Closed'];
++const closedShown = 20;
++const cell = (text: string) => text.replaceAll('\\', '\\\\').replaceAll('|', '\\|').replace(/[<>*_`[\]]/g, sign => `\\${sign}`);
++
++function details(one: Standing): string[] {
++  const { state, asked, holder, commissioner, last, unanswered, reviewed } = one;
++  const by = seats[commissioner];
++  if (state === 'Commissioned') return [asked ? `for ${seats[asked]}` : 'for any seat'];
++  if (state === 'Claimed') return [`held by ${seats[holder!]}`, ...last === 'returned' ? [`returned by ${by}`] : []];
++  if (state === 'Created') return [`held by ${seats[holder!]}`, `last: ${last}`, reviewed!, ...unanswered.length ? [`${unanswered.length === 1 ? 'one review' : `${unanswered.length} reviews`} without an answer`] : []];
++  return [commissioner === holder ? `${by} accepted its own work` : `accepted by ${by}`, reviewed!];
++}
++
++/** Asked for everything, for one scope with all that lies beneath it, or for one seat. */
++export function board(found: Found, asked?: string): string {
++  const seat = asked !== undefined && isSeat(asked) ? asked : undefined;
++  if (asked !== undefined && !seat && !isScope(asked) && !found.standings.some(({ scope }) => scope.startsWith(`${asked}/`))) throw new Error(`There is no seat and no scope ${JSON.stringify(asked)}.`);
++  const all = found.standings.filter(one => seat ? [one.commissioner, one.asked, one.holder].includes(seat)
++    : asked === undefined || one.scope === asked || one.scope.startsWith(`${asked}/`));
++  const names = new Map(found.standings.map(one => [one.commission, one.folder]));
++  const lists = columns.map(state => {
++    const list = all.filter(one => one.state === state);
++    // The newest that were closed come first, and older ones are counted. Nothing else is cut.
++    if (state === 'Closed') list.sort((a, b) => a.records.at(-1)!.sent < b.records.at(-1)!.sent ? 1 : a.records.at(-1)!.sent > b.records.at(-1)!.sent ? -1 : a.commission < b.commission ? -1 : 1);
++    const cells = list.slice(0, state === 'Closed' ? closedShown : undefined).map(one =>
++      [`**${cell(one.folder)}**`, cell(one.subject), ...details(one), ...one.partOf ? [`part of ${cell(names.get(one.partOf) ?? one.partOf)}`] : []].join('<br>'));
++    if (list.length > cells.length) cells.push(`and ${list.length - cells.length} more`);
++    return { title: `${state} (${list.length})`, cells };
++  });
++  const row = (cells: string[]) => `| ${cells.join(' | ')} |`;
++  const rows = Array.from({ length: Math.max(...lists.map(({ cells }) => cells.length)) }, (_, at) => row(lists.map(({ cells }) => cells[at] ?? '')));
++  const withdrawn = all.filter(({ state }) => state === 'Withdrawn').map(one => `${cell(one.folder)}, by ${one.withdrawnBy === owner ? '**the Owner**' : seats[one.withdrawnBy!]} on ${one.records.at(-1)!.sent.slice(0, 10)}${one.creation ? '; one creation, not accepted' : ''}`);
++  const waiting = found.letters.filter(letter => due(letter, found.letters).includes(owner));
++  return [
++    `# The board${asked ? `: ${seat ? seats[seat] : asked}` : ''}`,
++    `Made from ${[...found.commits].map(([branch, commit]) => `\`${branch}\` at \`${commit}\``).join(', ')}.`,
++    [row(lists.map(({ title }) => title)), row(columns.map(() => '---')), ...rows].join('\n'),
++    `Withdrawn: ${withdrawn.length || 'nothing'}.${withdrawn.map(line => `\n- ${line}`).join('')}`,
++    `## Letters that wait for the Owner\n\n${waiting.map(({ subject, from, sent, wants }) => `- **${cell(subject)}**, from ${seats[from] ?? 'the Owner'}, ${sent.slice(0, 10)}: ${cell(wants!)}`).join('\n') || 'None.'}`,
++    ...found.problems.length ? [`## What can't be read\n\n${found.problems.map(({ path, message }) => `- ${cell(path)}: ${cell(message)}`).join('\n')}`] : [],
++    ...found.old ? [`In the old form: ${found.old}. They wait to be moved and aren't on this board.`] : [],
++  ].join('\n\n') + '\n';
++}
+diff --git a/delivery/queue/check.test.ts b/delivery/queue/check.test.ts
+new file mode 100644
+index 00000000..3963777a
+--- /dev/null
++++ b/delivery/queue/check.test.ts
+@@ -0,0 +1,50 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { judgeMove, judgeQueue, type File } from './check.ts';
++import { Refused, write, type Envelope } from './envelope.ts';
++
++const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`;
++const letter = (n: number, more: Envelope = {}, fresh = true): File => ({ path: `company/post/26/12/29/08${String(n).padStart(2, '0')}-songs.md`, fresh,
++  bytes: Buffer.from(write('letter', { id: id(n), from: 'impresario', to: ['critic'], sent: `2026-12-29T08:${String(n).padStart(2, '0')}:00Z`, subject: 'the songs', ...more }, 'Words.\n')) });
++const wanted = (n: number, more: Envelope = {}, fresh = true): File => ({ path: `delivery/items/company/songs-${n}/1.md`, fresh,
++  bytes: Buffer.from(write('record', { id: id(n), commission: id(n + 500), step: 'commissioned', from: 'impresario', sent: '2026-12-29T08:00:00Z', scope: 'company', subject: 'the songs', ...more }, 'Words.\n')) });
++const judge = (kind: 'letters' | 'commissions', ...files: File[]) => judgeQueue(kind, files, () => false);
++const refused = (why: RegExp) => (error: unknown) => error instanceof Refused && why.test(error.message) && Boolean(error.path);
++
++test('an identity stands for one thing, over letters, records and commissions together', () => {
++  judge('letters', letter(1), letter(2, {}, false), wanted(3, {}, false));
++  assert.throws(() => judge('letters', letter(1), { ...letter(2, { id: id(1) }), fresh: false }), refused(/identity/));
++  assert.throws(() => judge('letters', letter(3), wanted(3, {}, false)), refused(/identity/));
++  assert.throws(() => judge('letters', letter(4, { id: id(503) }), wanted(3, {}, false)), refused(/identity/));
++  assert.throws(() => judge('commissions', wanted(1, { commission: id(1) })), refused(/identity/));
++});
++
++test('an old name is kept until the first of its kind has arrived, and occurs once', () => {
++  judge('letters', letter(1, { formerly: 'critic/2026-12/28-impresario-1' }), letter(2));
++  judge('commissions', wanted(1, { formerly: 'company/1' }), letter(2, {}, false));
++  assert.throws(() => judge('commissions', wanted(1, { formerly: 'company/1' }), wanted(2, {}, false)), refused(/"formerly"/));
++  assert.throws(() => judge('letters', letter(1, { formerly: 'critic/2026-12/28-impresario-1' }), letter(2, {}, false)), refused(/"formerly"/));
++  assert.throws(() => judge('commissions', wanted(1, { formerly: 'company/1' }), wanted(2, { formerly: 'company/1' })), refused(/stands for two/));
++  // What has arrived keeps its old name.
++  judge('letters', letter(1, { formerly: 'critic/2026-12/28-impresario-1' }, false), letter(2));
++});
++
++test('a file that lies there and is no letter is refused, wherever it comes from', () => {
++  assert.throws(() => judge('letters', { path: 'company/post/README.md', bytes: Buffer.from('Hello.\n'), fresh: true }), refused(/path/));
++  assert.throws(() => judge('commissions', { path: 'delivery/items/company/24/1.md', bytes: Buffer.from('Position: …\n'), fresh: true }), refused(/path/));
++});
++
++test('a move changes the place and nothing else', () => {
++  const before = [wanted(1, {}, false), letter(2, {}, false)];
++  const to = (file: File, path: string): File => ({ ...file, path, fresh: true });
++  const place = 'delivery/items/playhouses/grimm/songs-1/1.md';
++  judgeMove(before, [to(before[0], place), before[1]]);
++  assert.throws(() => judgeMove(before, [to(before[0], place)]), refused(/is gone/));
++  assert.throws(() => judgeMove(before, [to(wanted(1, { subject: 'other songs' }), place), before[1]]), refused(/changed/));
++  assert.throws(() => judgeMove(before, [to(before[0], place), before[1], letter(3)]), refused(/new/));
++  assert.throws(() => judgeMove(before, [...before, to(before[0], place)]), refused(/identity|two/));
++  assert.throws(() => judgeMove(before, [to(before[0], 'delivery/items/company/24/1.md'), before[1]]), refused(/path/));
++  const second: File = { path: 'delivery/items/company/songs-1/2.md', fresh: false, bytes: Buffer.from(write('record', { id: id(9), commission: id(501), follows: id(1), step: 'claimed', from: 'critic', sent: '2026-12-29T09:00:00Z' }, 'Mine.\n')) };
++  assert.throws(() => judgeMove([...before, second], [to(before[0], place), before[1], second]), refused(/missing|begins/));
++  judgeMove([...before, second], [to(before[0], place), before[1], to(second, 'delivery/items/playhouses/grimm/songs-1/2.md')]);
++});
+diff --git a/delivery/queue/check.ts b/delivery/queue/check.ts
+new file mode 100644
+index 00000000..fd5a1064
+--- /dev/null
++++ b/delivery/queue/check.ts
+@@ -0,0 +1,59 @@
++// What the delivery check asks of a queue as a whole. delivery/check.mjs finds the files, and this says whether they fit.
++import { expectCommissions, itemFolder, readRecord, type Entry } from './commissions.ts';
++import { Refused } from './envelope.ts';
++import { expectReferences, letterFolder, readLetter, type Letter } from './letters.ts';
++import type { IsCommit } from './text.ts';
++
++/** A file under one of the two folders, and whether the pull request brings it. */
++export type File = { path: string; bytes: Uint8Array; fresh: boolean };
++const isUnder = (folder: string) => ({ path }: File) => path.toLowerCase().startsWith(`${folder}/`);
++
++function readAll(files: File[], isCommit: IsCommit): { letters: Letter[]; entries: Entry[] } {
++  const letters = files.filter(isUnder(letterFolder)).map(({ path, bytes }) => readLetter(path, bytes, isCommit));
++  const entries = files.filter(isUnder(itemFolder)).map(({ path, bytes, fresh }) => ({ record: readRecord(path, bytes), fresh }));
++  const taken = new Map<string, string>();
++  const take = (id: string, path: string) => {
++    const other = taken.get(id);
++    if (other) throw new Refused(`Its identity ${id} already stands for something else, in ${other}. A program makes a new one for each.`, path);
++    taken.set(id, path);
++  };
++  for (const { id, path } of [...letters, ...entries.map(({ record }) => record)]) take(id, path);
++  for (const { record: { commission, number, path } } of entries) if (number === 1) take(commission, path);
++  return { letters, entries };
++}
++
++/** Judges what a queue brings, together with everything that has arrived. */
++export function judgeQueue(kind: 'letters' | 'commissions', files: File[], isCommit: IsCommit): void {
++  const { letters, entries } = readAll(files, isCommit);
++  expectReferences(letters);
++  expectCommissions(entries);
++  // An old name tells what an old text means by it. Only what was there before the new form has one.
++  const own = kind === 'letters' ? letters : entries.map(({ record }) => record);
++  const fresh = new Set(files.filter(file => file.fresh).map(({ path }) => path));
++  const arrived = own.some(({ path }) => !fresh.has(path));
++  const names = new Set<string>();
++  for (const { formerly, path } of own) {
++    if (!formerly) continue;
++    if (arrived && fresh.has(path)) throw new Refused('Nothing new has the field "formerly". It belongs to what was moved into the new form before the first landing.', path);
++    if (names.has(formerly)) throw new Refused(`The old name ${JSON.stringify(formerly)} stands for two.`, path);
++    names.add(formerly);
++  }
++}
++
++/** Judges a move of what has arrived: the same identities with the same bytes, in places that exist. */
++export function judgeMove(before: File[], after: File[]): void {
++  const now = readAll(after, () => false);
++  expectReferences(now.letters);
++  expectCommissions(now.entries.map(({ record }) => ({ record, fresh: false })));
++  const byPath = new Map(after.map(file => [file.path, file.bytes]));
++  const placed = new Map([...now.letters, ...now.entries.map(({ record }) => record)].map(({ id, path }) => [id, path]));
++  const was = readAll(before, () => false);
++  const bytesBefore = new Map(before.map(file => [file.path, file.bytes]));
++  for (const { id, path } of [...was.letters, ...was.entries.map(({ record }) => record)]) {
++    const place = placed.get(id);
++    if (!place) throw new Refused(`It is gone, and nothing with its identity ${id} is there instead.`, path);
++    if (Buffer.compare(byPath.get(place)!, bytesBefore.get(path)!)) throw new Refused('Its text has changed. A move changes the place and nothing else.', place);
++    placed.delete(id);
++  }
++  for (const path of placed.values()) throw new Refused('It is new. A move brings nothing new.', path);
++}
+diff --git a/delivery/queue/commissions.test.ts b/delivery/queue/commissions.test.ts
+new file mode 100644
+index 00000000..fbbb8198
+--- /dev/null
++++ b/delivery/queue/commissions.test.ts
+@@ -0,0 +1,140 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { Refused, write, type Envelope } from './envelope.ts';
++import { expectCommissions, isScope, itemFolder, readRecord, standings, type Entry, type Standing } from './commissions.ts';
++
++const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`;
++const songs = id(900);
++const revision = '4'.repeat(40);
++/** One step of one commission. `n` is its number in the folder, and its identity too. */
++const step = (n: number, from: string, word: string, more: Envelope = {}, folder = 'playhouses/grimm/songs', commission = songs, fresh = true): Entry => {
++  const envelope: Envelope = { id: id(n + Number(commission.slice(0, 8)) * 100), commission, step: word, from, sent: `2026-12-29T08:${String(n).padStart(2, '0')}:00Z`,
++    ...n === 1 ? { scope: folder.split('/').slice(0, -1).join('/'), subject: 'the songs of the cook' } : { follows: id(n - 1 + Number(commission.slice(0, 8)) * 100) }, ...more };
++  const path = `${itemFolder}/${folder}/${n}.md`;
++  return { record: readRecord(path, Buffer.from(write('record', envelope, 'Some words.\n'))), fresh };
++};
++const at = (n: number) => id(n + 90000);
++const stand = (...entries: Entry[]): Standing => { expectCommissions(entries); return standings(entries.map(({ record }) => record))[0]; };
++const refused = (why: RegExp) => (error: unknown) => error instanceof Refused && why.test(error.message);
++
++const wanted = step(1, 'impresario', 'commissioned', { to: 'scene-shop' });
++const claimed = step(2, 'scene-shop', 'claimed');
++const created = step(3, 'scene-shop', 'created', { revision });
++
++test('a commission goes from its beginning to its end, with reviews and reworks on the way', () => {
++  assert.equal(stand(wanted).state, 'Commissioned');
++  assert.equal(stand(wanted).asked, 'scene-shop');
++  assert.equal(stand(wanted, claimed).holder, 'scene-shop');
++  const all = [wanted, claimed, created,
++    step(4, 'scene-shop', 'reviewed', { creation: at(3) }), step(5, 'tech-table', 'reviewed', { creation: at(3) }),
++    step(6, 'scene-shop', 'reworked', { creation: at(3), answers: [at(5)], revision }),
++    step(7, 'impresario', 'returned', { creation: at(6) }), step(8, 'scene-shop', 'created'), step(9, 'impresario', 'closed', { creation: at(8) })];
++  const after = (n: number) => stand(...all.slice(0, n));
++  assert.deepEqual([after(3).state, after(3).creation, after(3).reviewed], ['Created', at(3), 'not reviewed']);
++  assert.equal(after(4).reviewed, 'own review only');
++  assert.equal(after(5).reviewed, 'independently reviewed by Tech Table');
++  assert.deepEqual(after(5).unanswered, [at(4), at(5)]);
++  assert.deepEqual([after(6).state, after(6).creation, after(6).reviewed, after(6).last], ['Created', at(6), 'not reviewed', 'reworked']);
++  assert.deepEqual(after(6).unanswered, [at(4)]);
++  assert.deepEqual([after(7).state, after(7).holder, after(7).creation], ['Claimed', 'scene-shop', at(6)]);
++  assert.deepEqual([after(9).state, after(9).creation], ['Closed', at(8)]);
++});
++
++test('every step has its moment and its seat', () => {
++  const free = step(1, 'impresario', 'commissioned');
++  assert.equal(stand(free, step(2, 'tech-table', 'claimed')).holder, 'tech-table');
++  const given = [wanted, claimed, step(3, 'scene-shop', 'released')];
++  assert.deepEqual([stand(...given).state, stand(...given).asked], ['Commissioned', undefined]);
++  assert.equal(stand(...given, step(4, 'tech-table', 'claimed')).holder, 'tech-table');
++  // Every word, on every standing, from the right seat. What isn't in this table is refused.
++  const states: Record<string, Entry[]> = { nothing: [], Commissioned: [wanted], Claimed: [wanted, claimed], Created: [wanted, claimed, created],
++    Closed: [wanted, claimed, created, step(4, 'impresario', 'closed', { creation: at(3) })], Withdrawn: [wanted, step(2, 'impresario', 'withdrawn')] };
++  const may: Record<string, string[]> = { nothing: ['commissioned'], Commissioned: ['claimed', 'withdrawn'], Claimed: ['released', 'created', 'withdrawn'],
++    Created: ['reviewed', 'reworked', 'returned', 'closed', 'withdrawn'], Closed: [], Withdrawn: [] };
++  const says: Record<string, string> = { commissioned: 'impresario', claimed: 'scene-shop', released: 'scene-shop', created: 'scene-shop', reviewed: 'critic', reworked: 'scene-shop',
++    returned: 'impresario', closed: 'impresario', withdrawn: 'impresario' };
++  for (const [state, before] of Object.entries(states)) for (const [word, from] of Object.entries(says)) {
++    const creation: Envelope = state === 'Created' && word !== 'commissioned' ? { creation: at(3) } : {};
++    const next = () => stand(...before, step(before.length + 1, from, word, creation));
++    if (may[state].includes(word)) assert.doesNotThrow(next, `${word} on ${state}`);
++    else assert.throws(next, refused(/can't follow|has no/), `${word} on ${state}`);
++  }
++  for (const [before, next, why] of [
++    [[wanted], step(2, 'tech-table', 'claimed'), /written to Scene Shop/],
++    [[wanted], step(2, 'impresario', 'claimed'), /written to Scene Shop/],
++    [[wanted, claimed], step(3, 'tech-table', 'created'), /Only Scene Shop/],
++    [[wanted, claimed], step(3, 'impresario', 'released'), /Only Scene Shop/],
++    [[wanted, claimed], step(3, 'scene-shop', 'withdrawn'), /Only Impresario or the Owner/],
++    [[wanted, claimed, created], step(4, 'scene-shop', 'closed', { creation: at(3) }), /Only Impresario/],
++    [[wanted, claimed, created], step(4, 'tech-table', 'reworked', { creation: at(3) }), /Only Scene Shop/],
++    [[wanted, claimed, created], step(4, 'tech-table', 'returned', { creation: at(3) }), /Only Impresario/],
++  ] as const) assert.throws(() => stand(...before, next), refused(why), String(why));
++});
++
++test('whoever speaks about a creation names the current one', () => {
++  const reworked = step(4, 'scene-shop', 'reworked', { creation: at(3) });
++  for (const [word, from] of [['closed', 'impresario'], ['returned', 'impresario'], ['reviewed', 'critic'], ['withdrawn', 'impresario'], ['reworked', 'scene-shop']] as const) {
++    assert.throws(() => stand(wanted, claimed, created, reworked, step(5, from, word, { creation: at(3) })), refused(/has been replaced/), word);
++    assert.throws(() => stand(wanted, claimed, created, step(4, from, word)), refused(/names the current creation/), word);
++    assert.throws(() => stand(wanted, claimed, created, step(4, from, word, { creation: at(2) })), refused(/no creation/), word);
++  }
++  assert.throws(() => stand(wanted, step(2, 'impresario', 'withdrawn', { creation: at(1) })), refused(/no creation/));
++  assert.throws(() => stand(wanted, claimed, step(3, 'scene-shop', 'created', { creation: at(2) })), refused(/"created" has no "creation"/));
++  assert.throws(() => stand(wanted, claimed, created, step(4, 'scene-shop', 'reworked', { creation: at(3), answers: [at(2)] })), refused(/no review/));
++});
++
++test('the Owner may withdraw, and nothing else, and somebody has written it down', () => {
++  const by = stand(wanted, claimed, step(3, 'owner', 'withdrawn', { carried: 'intendant' }));
++  assert.deepEqual([by.state, by.withdrawnBy], ['Withdrawn', 'owner']);
++  assert.throws(() => stand(wanted, step(2, 'owner', 'withdrawn')), refused(/carried/));
++  for (const word of ['claimed', 'reviewed']) assert.throws(() => stand(wanted, claimed, created, step(4, 'owner', word, { carried: 'intendant' })), refused(/Owner/), word);
++  assert.throws(() => stand(step(1, 'owner', 'commissioned', { carried: 'intendant' })), refused(/Owner/));
++});
++
++test('the fields that belong to a step, and no others', () => {
++  for (const [entry, why] of [
++    [() => step(1, 'impresario', 'commissioned', { follows: at(2) }), /"commissioned" has no "follows"/],
++    [() => step(2, 'scene-shop', 'claimed', { subject: 'songs' }), /"claimed" has no "subject"/],
++    [() => step(2, 'scene-shop', 'claimed', { to: 'critic' }), /"claimed" has no "to"/],
++    [() => step(2, 'scene-shop', 'claimed', { formerly: 'company/1' }), /"claimed" has no "formerly"/],
++    [() => step(4, 'critic', 'reviewed', { creation: at(3), revision }), /"reviewed" has no "revision"/],
++    [() => step(2, 'scene-shop', 'began'), /no step "began"/],
++  ] as const) assert.throws(entry, refused(why));
++  const bare = (fields: Envelope) => readRecord(`${itemFolder}/company/a/1.md`, Buffer.from(write('record', { id: at(1), commission: songs, step: 'commissioned', from: 'impresario', sent: '2026-12-29T08:00:00Z', ...fields }, 'Words.\n')));
++  assert.throws(() => bare({ scope: 'company' }), refused(/"subject"/));
++  assert.throws(() => bare({ subject: 'songs' }), refused(/"scope"/));
++  assert.throws(() => bare({ scope: 'company', subject: 'songs, see #641' }), refused(/pull request/));
++});
++
++test('one commission lies in one folder, without a gap, and its scope says where', () => {
++  assert.throws(() => stand(wanted, step(3, 'scene-shop', 'claimed', { follows: at(1) })), refused(/2\.md is missing/));
++  assert.throws(() => stand(wanted, step(2, 'scene-shop', 'claimed', { follows: at(7) })), refused(/follows/));
++  assert.throws(() => stand(wanted, step(2, 'scene-shop', 'claimed', { commission: id(901) })), refused(/another commission/));
++  assert.throws(() => stand(wanted, step(1, 'impresario', 'commissioned', { id: at(50) }, 'playhouses/grimm/verses')), refused(/two folders/));
++  assert.throws(() => stand(step(1, 'impresario', 'commissioned', { scope: 'playhouses/andersen' })), refused(/scope/));
++  // Once it has arrived, a move may take it elsewhere, and its envelope still says what the scope is.
++  assert.equal(stand(step(1, 'impresario', 'commissioned', { scope: 'playhouses/andersen' }, undefined, undefined, false)).scope, 'playhouses/andersen');
++  const orphan = { id: at(1), commission: songs, follows: at(9), step: 'claimed', from: 'scene-shop', sent: '2026-12-29T08:00:00Z' };
++  assert.throws(() => stand({ record: readRecord(`${itemFolder}/company/songs/1.md`, Buffer.from(write('record', orphan, 'Mine.\n'))), fresh: true }), refused(/begins with "commissioned"/));
++  for (const path of ['company/24/1.md', 'company/songs/01.md', 'company/songs/0.md', 'company/Songs/1.md', 'company/1.md', 'nowhere/songs/1.md', 'company/songs/notes.md', 'company/con/1.md'])
++    assert.throws(() => readRecord(`${itemFolder}/${path}`, Buffer.from('')), refused(/path/), path);
++});
++
++test('scopes are the units that the registry knows, and the delivery', () => {
++  for (const good of ['company', 'delivery', 'playhouses/grimm', 'plays/meeting-1845', 'performances/a/b', 'patterns/language', 'playmaking/opera/skills/khai-flyman', 'playmaking/opera/company'])
++    assert.ok(isScope(good), good);
++  for (const bad of ['', 'playhouses', 'playhouses/grimm/company', 'performances/a', 'playmaking/opera', 'playmaking/opera/skills', 'somewhere/a', 'toString', 'plays/con']) assert.ok(!isScope(bad), bad);
++});
++
++test('commissions belong together, and never in a circle', () => {
++  const house = id(901); const third = id(902);
++  const part = (commission: string, name: string, more: Envelope) => step(1, 'impresario', 'commissioned', more, `company/${name}`, commission);
++  assert.equal(standings([part(house, 'house', {}), part(third, 'third', { 'part-of': house })].map(({ record }) => record))[1].partOf, house);
++  expectCommissions([part(house, 'house', {}), part(third, 'third', { 'part-of': house })]);
++  assert.throws(() => expectCommissions([part(third, 'third', { 'part-of': house })]), refused(/no commission/));
++  assert.throws(() => expectCommissions([part(house, 'house', { 'part-of': third }), part(third, 'third', { 'part-of': house })]), refused(/part of itself/));
++  assert.throws(() => expectCommissions([part(house, 'house', { replaces: house })]), refused(/itself/));
++  // A new commission takes the place of one that was withdrawn, and of no other.
++  assert.throws(() => expectCommissions([part(house, 'house', {}), part(third, 'third', { replaces: house })]), refused(/withdrawn/));
++  expectCommissions([part(house, 'house', {}), step(2, 'impresario', 'withdrawn', {}, 'company/house', house), part(third, 'third', { replaces: house })]);
++});
+diff --git a/delivery/queue/commissions.ts b/delivery/queue/commissions.ts
+new file mode 100644
+index 00000000..6c177c6f
+--- /dev/null
++++ b/delivery/queue/commissions.ts
+@@ -0,0 +1,167 @@
++// The commissions: delivery/items/<scope>/<name>/<number>.md. The first record says what is wanted, and each later one what
++// has happened since. Where a commission stands is worked out from its records. Nobody keeps a list.
++import { readFileSync } from 'node:fs';
++import { isSafeName, owner, read, Refused, seats, type Envelope } from './envelope.ts';
++import { byTime } from './letters.ts';
++import { expectRecordWords, plainText } from './text.ts';
++
++export const itemFolder = 'delivery/items';
++
++export type Step = {
++  path: string; folder: string; number: number; id: string; commission: string; follows?: string; step: string; from: string; to?: string;
++  sent: string; scope?: string; subject?: string; partOf?: string; replaces?: string; creation?: string; answers: string[]; revision?: string;
++  carried?: string; formerly?: string; body: string;
++};
++/** A record, and whether it is new here. Only a new one has to lie where its scope says. */
++export type Entry = { record: Step; fresh: boolean };
++export type State = 'Commissioned' | 'Claimed' | 'Created' | 'Closed' | 'Withdrawn';
++export type Standing = {
++  commission: string; folder: string; scope: string; subject: string; commissioner: string; asked?: string; holder?: string; state: State;
++  partOf?: string; replaces?: string; formerly?: string;
++  /** The newest creation, how it was reviewed, and all reviews that no rework has taken up yet. */
++  creation?: string; revision?: string; reviewed?: string; unanswered: string[];
++  last: string; withdrawnBy?: string; records: Step[];
++};
++
++type Rule = { after: (State | undefined)[]; then: State; by: 'any' | 'asked' | 'holder' | 'commissioner'; has: string[] };
++// Which word may follow which standing, who may say it, what it makes of the commission, and its own fields.
++const rules: Record<string, Rule> = {
++  commissioned: { after: [undefined], then: 'Commissioned', by: 'any', has: ['to', 'scope', 'subject', 'part-of', 'replaces', 'formerly'] },
++  claimed: { after: ['Commissioned'], then: 'Claimed', by: 'asked', has: ['follows'] },
++  released: { after: ['Claimed'], then: 'Commissioned', by: 'holder', has: ['follows'] },
++  created: { after: ['Claimed'], then: 'Created', by: 'holder', has: ['follows', 'revision'] },
++  reviewed: { after: ['Created'], then: 'Created', by: 'any', has: ['follows', 'creation'] },
++  reworked: { after: ['Created'], then: 'Created', by: 'holder', has: ['follows', 'creation', 'answers', 'revision'] },
++  returned: { after: ['Created'], then: 'Claimed', by: 'commissioner', has: ['follows', 'creation'] },
++  closed: { after: ['Created'], then: 'Closed', by: 'commissioner', has: ['follows', 'creation'] },
++  withdrawn: { after: ['Commissioned', 'Claimed', 'Created'], then: 'Withdrawn', by: 'commissioner', has: ['follows', 'creation'] },
++};
++export const steps = Object.keys(rules);
++const always = ['id', 'commission', 'step', 'from', 'sent', 'carried'];
++const quote = JSON.stringify;
++
++type Tree = { [name: string]: number | Tree };
++let units: Tree | undefined;
++/** The scope is a unit that the registry knows, or the delivery itself. */
++export function isScope(scope: string): boolean {
++  if (scope === 'delivery') return true;
++  let node: number | Tree | undefined = units ??= JSON.parse(readFileSync(new URL('../units.json', import.meta.url), 'utf8')).collections as Tree;
++  const parts = scope.split('/');
++  while (typeof node === 'object') {
++    const part = parts.shift();
++    node = part !== undefined && Object.hasOwn(node, part) ? node[part] : undefined;
++  }
++  return parts.length === node && parts.every(isSafeName);
++}
++
++function placeOf(path: string): { folder: string; number: number } {
++  const [, folder, number] = /^delivery\/items\/([a-z\d/-]+)\/([1-9]\d*)\.md(?![\s\S])/.exec(path) ?? [];
++  const parts = folder?.split('/') ?? [];
++  const name = parts.pop() ?? '';
++  if (!isSafeName(name) || /^\d+$/.test(name) || !isScope(parts.join('/'))) {
++    throw new Refused(`Its path isn't ${itemFolder}/<scope>/<name>/<number>.md, with a scope that exists and a name in small letters from a to z, digits and hyphens.`);
++  }
++  return { folder, number: Number(number) };
++}
++
++/** Reads one record, or refuses it. How it fits to the others is judged by `expectCommissions`. */
++export function readRecord(path: string, bytes: Uint8Array): Step {
++  try {
++    const place = placeOf(path);
++    const { envelope, body } = read('record', plainText(bytes));
++    const { id, commission, follows, step, from, to, sent, scope, subject, replaces, creation, answers = [], revision, carried, formerly } = envelope as Envelope & Step;
++    const rule = Object.hasOwn(rules, step) ? rules[step] : undefined;
++    if (!rule) throw new Refused(`There is no step ${quote(step)}. There are ${steps.join(', ')}.`);
++    for (const name of Object.keys(envelope)) if (!always.includes(name) && !rule.has.includes(name)) throw new Refused(`A record that says ${quote(step)} has no ${quote(name)}.`);
++    for (const name of ['follows', 'scope', 'subject']) if (rule.has.includes(name) && envelope[name] === undefined) throw new Refused(`A record that says ${quote(step)} needs ${quote(name)}.`);
++    if (scope !== undefined && !isScope(scope)) throw new Refused(`There is no scope ${quote(scope)}.`);
++    if (from === owner && step !== 'withdrawn') throw new Refused(`The Owner can withdraw a commission. ${quote(step)} is said by a seat.`);
++    if (from === owner && !carried) throw new Refused('A seat writes down what the Owner withdraws, and stands under "carried".');
++    expectRecordWords([subject, body].filter(Boolean).join('\n\n'));
++    return { path, ...place, id, commission, follows, step, from, to, sent, scope, subject, partOf: envelope['part-of'] as string | undefined, replaces, creation, answers, revision, carried, formerly, body };
++  } catch (error) {
++    if (error instanceof Refused) error.path ??= path;
++    throw error;
++  }
++}
++
++const nameOf = (seat: string) => seat === owner ? 'the Owner' : seats[seat];
++
++/** Goes through the records of one folder and says where the commission stands. The first record that doesn't fit is refused. */
++function follow(folder: string, records: Step[]): Standing {
++  let standing: Standing | undefined;
++  const reviews = new Map<string, { from: string; creation: string; answered: boolean }>();
++  const creations: string[] = [];
++  for (const [index, record] of records.toSorted((a, b) => a.number - b.number).entries()) {
++    const { path, number, id, commission, follows, step, from } = record;
++    const no = (message: string): never => { throw new Refused(message, path); };
++    if (number !== index + 1) no(`${itemFolder}/${folder}/${index + 1}.md is missing before it.`);
++    const { after, then, by } = rules[step];
++    if (!after.includes(standing?.state)) no(standing ? `${quote(step)} can't follow here. The commission is ${standing.state}.` : `A commission begins with "commissioned", and not with ${quote(step)}.`);
++    if (!standing) {
++      standing = { commission, folder, scope: record.scope!, subject: record.subject!, commissioner: from, asked: record.to, state: then, partOf: record.partOf,
++        replaces: record.replaces, formerly: record.formerly, unanswered: [], last: step, records: [record] };
++      continue;
++    }
++    if (commission !== standing.commission) no(`It belongs to another commission than the records before it.`);
++    if (follows !== standing.records.at(-1)!.id) no(`"follows" names the record before it, ${standing.records.at(-1)!.id}.`);
++    if (step === 'claimed' && standing.asked && from !== standing.asked) no(`This commission is written to ${seats[standing.asked]}. Others can claim it once ${seats[standing.asked]} has released it.`);
++    if (by === 'holder' && from !== standing.holder) no(`Only ${seats[standing.holder!]} can say ${quote(step)} here.`);
++    if (by === 'commissioner' && from !== standing.commissioner && from !== owner) no(`Only ${seats[standing.commissioner]}${step === 'withdrawn' ? ' or the Owner' : ''} can say ${quote(step)} here.`);
++    if (rules[step].has.includes('creation')) {
++      const current = standing.creation;
++      if (record.creation && !creations.includes(record.creation)) no(`There is no creation ${record.creation} in this commission.`);
++      if (current && !record.creation) no(`A record that says ${quote(step)} names the current creation, ${current}.`);
++      if (record.creation !== current) no(`The creation ${record.creation} has been replaced. The current one is ${current}. Look at it first.`);
++    }
++    for (const review of record.answers) {
++      if (!reviews.has(review)) no(`There is no review ${review} in this commission.`);
++      reviews.get(review)!.answered = true;
++    }
++    if (step === 'claimed') standing.holder = from;
++    if (step === 'released') Object.assign(standing, { asked: undefined, holder: undefined });
++    if (step === 'reviewed') reviews.set(id, { from, creation: record.creation!, answered: false });
++    if (step === 'created' || step === 'reworked') {
++      creations.push(id);
++      Object.assign(standing, { creation: id, revision: record.revision });
++    }
++    if (step === 'withdrawn') standing.withdrawnBy = from;
++    const others = [...new Set([...reviews.values()].filter(review => review.creation === standing!.creation).map(review => review.from))];
++    const independent = others.filter(other => other !== standing!.holder);
++    standing.reviewed = !standing.creation ? undefined : independent.length ? `independently reviewed by ${independent.map(nameOf).join(' and ')}` : others.length ? 'own review only' : 'not reviewed';
++    standing.unanswered = [...reviews].filter(([, { answered }]) => !answered).map(([review]) => review);
++    Object.assign(standing, { state: then, last: step });
++    standing.records.push(record);
++  }
++  return standing!;
++}
++
++/** Where every commission stands, by scope and then by age. */
++export function standings(records: Step[]): Standing[] {
++  const all = [...Map.groupBy(records, ({ folder }) => folder)].map(([folder, list]) => follow(folder, list));
++  return all.sort((a, b) => a.scope < b.scope ? -1 : a.scope > b.scope ? 1 : byTime(a.records[0], b.records[0]));
++}
++
++/** Judges all commissions together. */
++export function expectCommissions(entries: Entry[]): void {
++  const all = standings(entries.map(({ record }) => record));
++  const byId = new Map<string, Standing>();
++  for (const one of all) {
++    const twin = byId.get(one.commission);
++    if (twin) throw new Refused(`One commission lies in two folders, ${twin.folder} and ${one.folder}.`, one.records[0].path);
++    byId.set(one.commission, one);
++  }
++  for (const { record: { path, folder, scope }, fresh } of entries) {
++    if (fresh && scope !== undefined && folder.slice(0, folder.lastIndexOf('/')) !== scope) throw new Refused(`Its scope is ${quote(scope)}, so it lies in ${itemFolder}/${scope}/.`, path);
++  }
++  for (const { commission, partOf, replaces, records: [{ path }] } of all) {
++    for (const other of [partOf, replaces]) if (other && !byId.has(other)) throw new Refused(`There is no commission ${other}.`, path);
++    if (replaces === commission) throw new Refused('It can\'t replace itself.', path);
++    if (replaces && byId.get(replaces)!.state !== 'Withdrawn') throw new Refused(`It replaces a commission that hasn't been withdrawn, ${replaces}.`, path);
++    const seen = new Set<string>();
++    for (let one: string | undefined = commission; one; one = byId.get(one)?.partOf) {
++      if (seen.has(one)) throw new Refused('It is part of itself, by way of another commission.', path);
++      seen.add(one);
++    }
++  }
++}
+diff --git a/delivery/queue/desk.ts b/delivery/queue/desk.ts
+new file mode 100644
+index 00000000..72760f71
+--- /dev/null
++++ b/delivery/queue/desk.ts
+@@ -0,0 +1,81 @@
++// What both commands of the seats share: they write one new file, try it, and take it away again if it can't be delivered.
++import { mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
++import { dirname, join, relative, sep } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { judgeQueue, type File } from './check.ts';
++import { itemFolder } from './commissions.ts';
++import { Refused } from './envelope.ts';
++import { letterFolder } from './letters.ts';
++import { byIdentity, filesAt, git, home, isCommit, isOldForm, queues, type Which } from './store.ts';
++
++const root = () => realpathSync.native(git('rev-parse', '--show-toplevel').trimEnd());
++
++/** The text of a file, with simple line ends and an end to its last line, as Git keeps it. */
++export const textFrom = (file: string): string => `${readFileSync(file, 'utf8').replaceAll('\r\n', '\n').trim()}\n`;
++export const ids = <T>(list: string, all: T[], idOf: (one: T) => string): string[] => list.split(',').map(one => idOf(byIdentity(one.trim(), all, idOf)));
++
++/** What has arrived and what waits, with some files of this clone on top. */
++function together(which: Which, here: File[]): File[] {
++  const folders = { [letterFolder]: queues.letters, [itemFolder]: queues.commissions };
++  const files = new Map<string, File>();
++  for (const [folder, queue] of Object.entries(folders)) for (const branch of [queue, home]) {
++    if (branch !== home && queue !== queues[which]) continue;
++    for (const { path, bytes } of filesAt(`refs/remotes/origin/${branch}`, folder)) if (!isOldForm(path)) files.set(path, { path, bytes, fresh: branch !== home });
++  }
++  for (const file of here) {
++    const sent = files.get(file.path);
++    if (sent && Buffer.compare(sent.bytes, file.bytes)) throw new Refused('Somebody was here first: another text has this name. Read it, and write yours anew.', file.path);
++    if (!sent) files.set(file.path, file);
++  }
++  return [...files.values()];
++}
++
++/** Writes a new file and tries it. `place` gives its path, and another one if the first is taken, or nothing. */
++export function writeNew(which: Which, place: (again: string) => string | undefined, page: string): string {
++  const known = new Set([home, ...Object.values(queues)].flatMap(branch => git('ls-tree', '-r', '-z', '--name-only', '--full-tree', `refs/remotes/origin/${branch}`).split('\0')));
++  for (let count = 1; ; count++) {
++    const path = place(count === 1 ? '' : `-${count}`);
++    if (!path) throw new Error('This name is taken, here or in the queue. Fetch, read what lies there, and choose another name or write the next record.');
++    if (known.has(path)) continue;
++    const file = join(root(), ...path.split('/'));
++    mkdirSync(dirname(file), { recursive: true });
++    try {
++      writeFileSync(file, page, { flag: 'wx' });
++    } catch (error) {
++      if ((error as NodeJS.ErrnoException).code === 'EEXIST') continue;
++      throw error;
++    }
++    try {
++      judgeQueue(which, together(which, [{ path, bytes: Buffer.from(page), fresh: true }]), isCommit);
++    } catch (error) {
++      rmSync(file);
++      throw error;
++    }
++    return `${path}\nIt can be delivered. Commit this one file on top of ${queues[which]}, and push it plainly.`;
++  }
++}
++
++/** Says of each file whether it can be delivered, together with the others named here. */
++export function tryFiles(which: Which, files: string[]): string {
++  const here = files.map(file => ({ path: relative(root(), realpathSync.native(file)).split(sep).join('/'), bytes: Buffer.from(readFileSync(file, 'latin1').replaceAll('\r\n', '\n'), 'latin1'), fresh: true }));
++  try {
++    judgeQueue(which, together(which, here), isCommit);
++  } catch (error) {
++    if (!(error instanceof Refused)) throw error;
++    process.exitCode = 1;
++    return `${error.path}: ${error.message}`;
++  }
++  return here.map(({ path }) => `${path}: can be delivered.`).join('\n');
++}
++
++export function runAsCommand(url: string, main: (args: string[]) => string): void {
++  // native gives Windows paths one spelling, whatever case the drive letter came in.
++  if (!process.argv[1] || realpathSync.native(process.argv[1]) !== realpathSync.native(fileURLToPath(url))) return;
++  try {
++    console.log(main(process.argv.slice(2)));
++  } catch (error) {
++    const { message, path } = error as Refused;
++    console.error(path && error instanceof Refused ? `${path}: ${message}` : message);
++    process.exitCode = error instanceof Refused ? 1 : 2;
++  }
++}
+diff --git a/delivery/queue/envelope.test.ts b/delivery/queue/envelope.test.ts
+new file mode 100644
+index 00000000..294cb78a
+--- /dev/null
++++ b/delivery/queue/envelope.test.ts
+@@ -0,0 +1,86 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { isId, isSafeName, isTime, newId, read, Refused, slug, write, type Envelope } from './envelope.ts';
++
++const id = '36f88860-5df2-4906-b85c-9a6a5082f339';
++const other = '97eb0570-d50e-4254-8795-c14a81f337a1';
++const letter: Envelope = { id, from: 'intendant', to: ['impresario', 'owner'], sent: '2026-12-29T08:05:25Z',
++  subject: 'both houses, "in parallel": and # the \\ relay', wants: 'say yes or no', answers: [other], carried: 'impresario' };
++const page = `---
++id: ${id}
++from: intendant
++to: [impresario, owner]
++sent: 2026-12-29T08:05:25Z
++subject: "both houses, \\"in parallel\\": and # the \\\\ relay"
++wants: "say yes or no"
++answers: [${other}]
++carried: impresario
++---
++
++Both houses go on.
++`;
++const refused = (why: RegExp) => (error: unknown) => error instanceof Refused && why.test(error.message);
++
++test('what is written is read again, sign for sign', () => {
++  assert.equal(write('letter', letter, 'Both houses go on.\n'), page);
++  assert.deepEqual(read('letter', page), { envelope: letter, body: 'Both houses go on.\n' });
++});
++
++test('there is one way to write an envelope, and nothing is repaired in silence', () => {
++  const change = (from: string, to: string) => { assert.ok(page.includes(from), from); return page.replace(from, () => to); };
++  for (const [text, why] of [
++    ['Both houses go on.\n', /begins with/],
++    [change('\n---\n\n', '\n\n'), /no end/],
++    [change('---\n\nBoth', '---\nBoth'), /empty line/],
++    [change('Both houses go on.\n', ''), /says nothing/],
++    [change('Both houses go on.', '\n\nBoth houses go on.'), /one empty line/],
++    [change('from: intendant\nto: [impresario, owner]', 'to: [impresario, owner]\nfrom: intendant'), /order/],
++    [change('wants: ', 'wishes: '), /no field "wishes"/],
++    [change('wants: "say yes or no"', 'wants: say yes or no'), /quotation marks/],
++    [change('wants: "say yes or no"', 'wants:  "say yes or no"'), /wants/],
++    [change('wants: "say yes or no"', 'wants: "say yes or no" '), /wants/],
++    [change('wants: "say yes or no"', 'wants: "say \\u0079es"'), /wants/],
++    [change('wants: "say yes or no"', 'wants: ""'), /wants/],
++    [change('wants: "say yes or no"', 'wants: " say"'), /wants/],
++    [change('carried: impresario', 'carried: impresario\ncarried: critic'), /twice/],
++    [change('from: intendant\n', ''), /"from" is missing/],
++    [change('from: intendant', 'from: Intendant'), /no seat "Intendant"/],
++    [change('from: intendant', 'from: somebody'), /no seat "somebody"/],
++    [change('carried: impresario', 'carried: owner'), /no seat "owner"/],
++    [change('[impresario, owner]', '[impresario, impresario]'), /twice/],
++    [change('[impresario, owner]', '[impresario,owner]'), /to/],
++    [change('[impresario, owner]', 'impresario'), /square brackets/],
++    [change('[impresario, owner]', '[]'), /to/],
++    [change('2026-12-29T08:05:25Z', '2026-12-29T09:05:25+01:00'), /UTC/],
++    [change('2026-12-29T08:05:25Z', '2026-02-30T08:05:25Z'), /UTC/],
++    [change(id, id.toUpperCase()), /identity/],
++    [change(id, 'casting-regie'), /identity/],
++  ] as const) assert.throws(() => read('letter', text), refused(why), `${why}\n${text}`);
++});
++
++test('a record has fields of its own', () => {
++  const record: Envelope = { id, commission: other, step: 'commissioned', from: 'impresario', to: 'scene-shop', sent: '2026-12-29T07:56:46Z',
++    scope: 'playhouses/grimm', subject: 'a casting proposal for Regie', formerly: 'company/1' };
++  const text = write('record', record, 'Propose it.\n');
++  assert.deepEqual(read('record', text).envelope, record);
++  assert.match(text, /\nto: scene-shop\n/);
++  assert.throws(() => read('letter', text), refused(/no field "commission"/));
++  // Forty digits could be read as a number, so the commit stands in quotation marks.
++  const made: Envelope = { id, commission: other, follows: id, step: 'created', from: 'scene-shop', sent: '2026-12-29T07:56:46Z', revision: '1'.repeat(40) };
++  assert.match(write('record', made, 'Here.\n'), /\nrevision: "1{40}"\n/);
++  assert.throws(() => write('record', { ...made, revision: '4ac8ee9d' }, 'Here.\n'), refused(/revision/));
++});
++
++test('a program makes identities and names that every machine can keep', () => {
++  assert.ok(isId(newId()));
++  assert.notEqual(newId(), newId());
++  assert.ok(!isId('36f88860-5df2-1906-b85c-9a6a5082f339'), 'version 4 only');
++  assert.ok(isTime('2026-12-29T08:05:25Z') && !isTime('2026-12-29T24:00:00Z') && !isTime('2026-12-29'));
++  assert.equal(slug('Für Ødis: "Die Größe" & æble, café!'), 'fuer-oedis-die-groesse-aeble-cafe');
++  assert.equal(slug('Старый дом'), 'untitled');
++  assert.equal(slug('CON'), 'con-1');
++  const long = slug('one word after the other until nobody wants to read the name of this file any more');
++  assert.ok(long.length <= 48 && !long.endsWith('-') && 'one-word-after-the-other-until-nobody-wants-to-read'.startsWith(long), long);
++  for (const good of ['casting-regie', '0805-both-houses', 'a1']) assert.ok(isSafeName(good), good);
++  for (const bad of ['', 'Regie', 'ø', 'a b', 'a--b', '-a', 'a-', 'a.b', 'con', 'aux', 'lpt9', 'com1', 'nul', 'prn', 'a'.repeat(65)]) assert.ok(!isSafeName(bad), bad);
++});
+diff --git a/delivery/queue/envelope.ts b/delivery/queue/envelope.ts
+new file mode 100644
+index 00000000..5c40a89b
+--- /dev/null
++++ b/delivery/queue/envelope.ts
+@@ -0,0 +1,132 @@
++// The envelope: the lines at the top of a letter or a record. A program writes them and a program reads them, so there is
++// exactly one way to write each. Whatever differs is refused with a sentence that says why. Nothing is guessed or repaired.
++import { randomUUID } from 'node:crypto';
++
++/** Something in a letter or a record that can't stay as it is. `path` is filled in by whoever knows the file. */
++export class Refused extends Error {
++  path?: string;
++  constructor(message: string, path?: string) {
++    super(message);
++    this.path = path;
++  }
++}
++
++export const seats: Record<string, string> = {
++  intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
++  'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
++  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing',
++};
++/** An address in the letters, and no seat of the Company. */
++export const owner = 'owner';
++export const isSeat = (name: string): boolean => Object.hasOwn(seats, name);
++
++export type Envelope = Record<string, string | string[]>;
++export type Kind = 'letter' | 'record';
++
++const quote = JSON.stringify;
++const fail = (message: string): never => { throw new Refused(message); };
++
++export const newId = (): string => randomUUID();
++export const isId = (text: string): boolean => /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}(?![\s\S])/.test(text);
++export const isTime = (text: string): boolean => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ(?![\s\S])/.test(text)
++  && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString() === text.replace('Z', '.000Z');
++export const now = (): string => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
++
++// Names of files and folders. Windows keeps some for itself, whatever stands after them.
++const reservedOnWindows = /^(?:con|prn|aux|nul|com\d|lpt\d)(?![\s\S])/;
++export const isSafeName = (name: string): boolean => name.length <= 64 && /^[a-z\d]+(?:-[a-z\d]+)*(?![\s\S])/.test(name) && !reservedOnWindows.test(name);
++
++const spelled: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss', æ: 'ae', ø: 'oe', å: 'aa' };
++/** A name for people, made of the first words of a subject. */
++export function slug(subject: string): string {
++  const words = subject.normalize('NFC').toLowerCase().replace(/[äöüßæøå]/g, sign => spelled[sign]).normalize('NFD')
++    .replace(/\p{M}/gu, '').split(/[^a-z\d]+/).filter(Boolean);
++  let name = '';
++  for (const word of words) {
++    if (name && name.length + 1 + word.length > 48) break;
++    name += (name && '-') + word;
++  }
++  name = name.slice(0, 48) || 'untitled';
++  return isSafeName(name) ? name : `${name}-1`;
++}
++
++type Form = { takes: (value: string | string[]) => string | undefined; write: (value: string | string[]) => string; read: (text: string) => string | string[] };
++
++const bare = (takes: (value: string) => string | undefined): Form => ({
++  takes: value => typeof value === 'string' ? takes(value) : 'It holds one value.', write: value => value as string, read: text => text });
++const quoted = (takes: (value: string) => string | undefined): Form => ({
++  takes: value => typeof value === 'string' ? takes(value) : 'It holds one value.', write: value => quote(value),
++  read: text => {
++    if (!/^"(?:[^"\\]|\\["\\])*"(?![\s\S])/.test(text)) fail(`It stands in quotation marks, with \\" and \\\\ inside: ${text}`);
++    return JSON.parse(text) as string;
++  } });
++const list = (takes: (value: string) => string | undefined): Form => ({
++  takes: value => !Array.isArray(value) || !value.length ? 'It holds a list.'
++    : new Set(value).size !== value.length ? 'One of them stands there twice.' : value.map(takes).find(Boolean),
++  write: value => `[${(value as string[]).join(', ')}]`,
++  read: text => /^\[[^\][]+\](?![\s\S])/.test(text) ? text.slice(1, -1).split(', ') : fail(`It stands in square brackets, with ", " between: ${text}`) });
++
++const identity = (text: string) => isId(text) ? undefined : `${quote(text)} is no identity. A program makes them.`;
++const seat = (text: string) => isSeat(text) ? undefined : `There is no seat ${quote(text)}.`;
++const address = (text: string) => text === owner ? undefined : seat(text);
++const time = (text: string) => isTime(text) ? undefined : `${quote(text)} is no time in UTC such as 2026-12-29T08:05:25Z.`;
++const words = (text: string) => !text || text !== text.trim() || text.length > 300 || /\p{Cc}/u.test(text)
++  ? 'It is one line of at most 300 signs, without space at its ends.' : undefined;
++const word = (text: string) => /^[a-z]+(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no step.`;
++const place = (text: string) => text.split('/').every(isSafeName) ? undefined : `${quote(text)} is no scope.`;
++const revision = (text: string) => /^[\da-f]{40}(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no whole commit of 40 signs.`;
++
++// In this order. The mark says whether every envelope of the kind has the field.
++const forms: Record<Kind, [string, boolean, Form][]> = {
++  letter: [
++    ['id', true, bare(identity)], ['from', true, bare(address)], ['to', true, list(address)], ['sent', true, bare(time)],
++    ['subject', true, quoted(words)], ['wants', false, quoted(words)], ['answers', false, list(identity)],
++    ['replaces', false, list(identity)], ['carried', false, bare(seat)], ['formerly', false, quoted(words)],
++  ],
++  record: [
++    ['id', true, bare(identity)], ['commission', true, bare(identity)], ['follows', false, bare(identity)], ['step', true, bare(word)],
++    ['from', true, bare(address)], ['to', false, bare(seat)], ['sent', true, bare(time)], ['scope', false, bare(place)],
++    ['subject', false, quoted(words)], ['part-of', false, bare(identity)], ['replaces', false, bare(identity)],
++    ['creation', false, bare(identity)], ['answers', false, list(identity)], ['revision', false, quoted(revision)],
++    ['carried', false, bare(seat)], ['formerly', false, quoted(words)],
++  ],
++};
++
++export function write(kind: Kind, envelope: Envelope, body: string): string {
++  const known = new Set(forms[kind].map(([name]) => name));
++  for (const name of Object.keys(envelope)) if (!known.has(name)) fail(`A ${kind} has no field ${quote(name)}.`);
++  const lines = forms[kind].flatMap(([name, always, form]) => {
++    const value = envelope[name];
++    if (value === undefined) return always ? fail(`The field ${quote(name)} is missing.`) : [];
++    const problem = form.takes(value);
++    return problem ? fail(`${quote(name)}: ${problem}`) : `${name}: ${form.write(value)}`;
++  });
++  return `---\n${lines.join('\n')}\n---\n\n${body}`;
++}
++
++export function read(kind: Kind, text: string): { envelope: Envelope; body: string } {
++  if (!text.startsWith('---\n')) fail('It begins with "---" on a line of its own, and the envelope under it.');
++  const end = text.indexOf('\n---\n', 3);
++  if (end < 0) fail('Its envelope has no end: "---" on a line of its own.');
++  const envelope: Envelope = {};
++  for (const line of text.slice(4, end).split('\n')) {
++    const [, name, value] = /^([a-z-]+): (.*)$/.exec(line) ?? fail(`This line of the envelope can't be read: ${quote(line)}.`);
++    const form = forms[kind].find(([known]) => known === name)?.[2] ?? fail(`A ${kind} has no field ${quote(name)}.`);
++    if (Object.hasOwn(envelope, name)) fail(`The field ${quote(name)} stands there twice.`);
++    try {
++      envelope[name] = form.read(value);
++    } catch (error) {
++      fail(`${quote(name)}: ${(error as Error).message}`);
++    }
++  }
++  const rest = text.slice(end + 5);
++  if (!rest.startsWith('\n')) fail('An empty line stands between the envelope and the text.');
++  const body = rest.slice(1);
++  if (!body.trim()) fail('It says nothing under its envelope.');
++  if (body.startsWith('\n')) fail('Only one empty line stands between the envelope and the text.');
++  if (write(kind, envelope, body) !== text) {
++    const wanted = write(kind, envelope, body).slice(4, -body.length - 6);
++    fail(`The fields stand in another order or in another way of writing. This is how it goes:\n${wanted}`);
++  }
++  return { envelope, body };
++}
+diff --git a/delivery/queue/fixture.ts b/delivery/queue/fixture.ts
+new file mode 100644
+index 00000000..4436eba6
+--- /dev/null
++++ b/delivery/queue/fixture.ts
+@@ -0,0 +1,57 @@
++// A small repository with both queues, for the tests of the commands.
++import { execFileSync, spawnSync } from 'node:child_process';
++import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { dirname, join } from 'node:path';
++import type { TestContext } from 'node:test';
++import { fileURLToPath } from 'node:url';
++
++const here = dirname(dirname(fileURLToPath(import.meta.url)));
++
++export function repository(t: TestContext) {
++  const cwd = realpathSync.native(mkdtempSync(join(tmpdir(), 'delivery-queue-')));
++  t.after(() => rmSync(cwd, { recursive: true, force: true }));
++  const env = { ...process.env, GIT_CONFIG_GLOBAL: join(cwd, 'none'), GIT_CONFIG_NOSYSTEM: '1',
++    GIT_AUTHOR_NAME: 'Fixture', GIT_AUTHOR_EMAIL: 'test@example.invalid', GIT_COMMITTER_NAME: 'Fixture', GIT_COMMITTER_EMAIL: 'test@example.invalid' };
++  const git = (...args: string[]) => execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
++  git('init', '-q');
++  git('config', 'core.autocrlf', 'false');
++  /** Commits files, or takes them out where there is no text, on top of a commit. */
++  const commit = (files: Record<string, string | null>, from?: string) => {
++    if (from) git('checkout', '-q', '-f', '--detach', from);
++    for (const [path, text] of Object.entries(files)) {
++      if (text === null) { git('rm', '-q', '--', path); continue; }
++      mkdirSync(dirname(join(cwd, path)), { recursive: true });
++      writeFileSync(join(cwd, path), text);
++      git('add', '--', path);
++    }
++    git('commit', '-q', '--allow-empty', '-m', 'fixture');
++    return git('rev-parse', 'HEAD');
++  };
++  const ref = (branch: string, sha: string) => { git('update-ref', `refs/remotes/origin/${branch}`, sha); return sha; };
++  const base = commit({ 'README.md': 'KHAI PLAYS\n' });
++  for (const branch of ['repertoire', 'queue/communication', 'queue/commission']) ref(branch, base);
++  /** Runs one of the two commands. A text is handed over as a file. */
++  const run = (command: 'post' | 'items', args: string[], text?: string) => {
++    if (text !== undefined) {
++      writeFileSync(join(cwd, '.git', 'text.md'), text);
++      args = [...args, '--text', join(cwd, '.git', 'text.md')];
++    }
++    const { status, stdout, stderr } = spawnSync(process.execPath, [join(here, `${command}.ts`), ...args], { cwd, env, encoding: 'utf8' });
++    return { status, stdout, stderr };
++  };
++  /** Writes with a command, and sends the file to its queue. Returns the path and the identity. */
++  const send = (command: 'post' | 'items', args: string[], text = 'Some words.\n') => {
++    const queue = command === 'post' ? 'queue/communication' : 'queue/commission';
++    git('checkout', '-q', '-f', '--detach', `refs/remotes/origin/${queue}`);
++    const { status, stdout, stderr } = run(command, args, text);
++    if (status) throw new Error(stderr);
++    const path = stdout.split('\n')[0];
++    git('add', '--', path);
++    git('commit', '-q', '-m', 'sent');
++    ref(queue, git('rev-parse', 'HEAD'));
++    const page = readFileSync(join(cwd, path), 'utf8');
++    return { path, page, id: /^id: (.*)$/m.exec(page)![1] };
++  };
++  return { cwd, git, commit, ref, base, run, send };
++}
+diff --git a/delivery/queue/letters.test.ts b/delivery/queue/letters.test.ts
+new file mode 100644
+index 00000000..4ae233e1
+--- /dev/null
++++ b/delivery/queue/letters.test.ts
+@@ -0,0 +1,61 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { Refused, write, type Envelope } from './envelope.ts';
++import { due, expectReferences, letterFolder, letterName, readLetter, settled, thread, type Letter } from './letters.ts';
++
++const ids = 'abcdef'.split('').map(sign => `${sign.repeat(8)}-0000-4000-8000-000000000000`);
++const at = (sent: string, name = 'songs') => `${letterFolder}/${sent.slice(2, 10).replaceAll('-', '/')}/${sent.slice(11, 13)}${sent.slice(14, 16)}-${name}.md`;
++const sent = (minute: number) => `2026-12-29T08:0${minute}:25Z`;
++const make = (n: number, fields: Envelope, body = 'Some words.\n'): Letter => {
++  const envelope: Envelope = { id: ids[n], from: 'impresario', to: ['tech-table'], sent: sent(n), subject: 'the songs of the cook', ...fields };
++  return readLetter(at(envelope.sent as string), Buffer.from(write('letter', envelope, body)), () => false);
++};
++const refused = (why: RegExp) => (error: unknown) => error instanceof Refused && why.test(error.message);
++
++test('a letter lies by its day and hour, under a name for people', () => {
++  assert.equal(letterName(sent(5), 'Beide Häuser, zugleich!'), 'company/post/26/12/29/0805-beide-haeuser-zugleich.md');
++  assert.equal(make(0, {}).path, 'company/post/26/12/29/0800-songs.md');
++  const bytes = Buffer.from(write('letter', { id: ids[0], from: 'critic', to: ['owner'], sent: sent(0), subject: 'a house' }, 'It breathes.\n'));
++  assert.equal(readLetter('company/post/26/12/29/0800-quite-another-name-2.md', bytes, () => false).subject, 'a house');
++  for (const path of ['company/post/26/12/30/0800-songs.md', 'company/post/26/12/29/0801-songs.md']) assert.throws(() => readLetter(path, bytes, () => false), refused(/was sent/), path);
++  for (const path of ['company/post/critic/2026-12/29-owner-1.md', 'company/post/26/12/29/songs.md', 'company/post/26/12/29/0800-Songs.md', 'company/post/26/12/29/0800-ø.md', 'company/post/26/12/29/0800-.md', 'company/post/26/12/29/0800-songs.txt', 'company/post/0800-songs.md'])
++    assert.throws(() => readLetter(path, bytes, () => false), refused(/path/), path);
++});
++
++test('subject and wish are words of the letter too', () => {
++  for (const fields of [{ subject: 'about #641' }, { wants: 'read delivery/post.md' }] as Envelope[]) assert.throws(() => make(0, fields), refused(/It names/));
++  assert.throws(() => make(0, { to: ['critic', 'impresario'] }), refused(/same seat/));
++  assert.throws(() => make(0, {}, 'See 9c44c4c.\n'), refused(/a commit/));
++  assert.throws(() => make(0, {}, 'x'.repeat(17000)), refused(/larger/));
++  assert.throws(() => make(0, {}, 'Words'), refused(/no end/));
++});
++
++test('answers and replacements lead to letters that are there, and never in a circle', () => {
++  const asks = make(0, { wants: 'name a judge' });
++  const answers = make(1, { from: 'tech-table', to: ['impresario'], answers: [ids[0]] });
++  expectReferences([asks, answers]);
++  assert.throws(() => expectReferences([answers]), refused(/no letter/));
++  assert.throws(() => expectReferences([asks, make(1, { from: 'critic', to: ['impresario'], answers: [ids[0]] })]), refused(/neither wrote nor got/));
++  assert.throws(() => expectReferences([asks, make(1, { from: 'tech-table', to: ['impresario'], replaces: [ids[0]] })]), refused(/Only its sender/));
++  expectReferences([asks, make(1, { replaces: [ids[0]] })]);
++  assert.throws(() => expectReferences([make(0, { answers: [ids[0]] })]), refused(/circle/));
++  assert.throws(() => expectReferences([make(0, { answers: [ids[2]] }), make(1, { answers: [ids[0]] }), make(2, { answers: [ids[1]] })]), refused(/circle/));
++});
++
++test('a letter to several waits for each of them, and news waits for nobody', () => {
++  const asks = make(0, { to: ['tech-table', 'critic', 'owner'], wants: 'say whose turn it is' });
++  const one = make(1, { from: 'tech-table', to: ['impresario'], answers: [ids[0]] });
++  assert.deepEqual(due(asks, [asks]), ['tech-table', 'critic', 'owner']);
++  assert.deepEqual(due(asks, [asks, one]), ['critic', 'owner']);
++  assert.ok(!settled(asks, [asks, one]));
++  // Its own sender may add to it, and that settles nothing.
++  assert.deepEqual(due(asks, [asks, one, make(2, { answers: [ids[0]] })]), ['critic', 'owner']);
++  assert.deepEqual(due(asks, [asks, one, make(2, { replaces: [ids[0]] })]), []);
++  assert.deepEqual(due(make(3, { to: ['critic'] }), []), []);
++});
++
++test('a thread holds all that led to a letter and all that came of it, the oldest first', () => {
++  const all = [make(0, { wants: 'name a judge' }), make(1, { from: 'tech-table', to: ['impresario'], answers: [ids[0]] }), make(2, { answers: [ids[1]] }), make(3, {}), make(4, { replaces: [ids[0]] })];
++  for (const start of [0, 1, 2, 4]) assert.deepEqual(thread(ids[start], all.toReversed()).map(({ id }) => id), [ids[0], ids[1], ids[2], ids[4]]);
++  assert.deepEqual(thread(ids[3], all).map(({ id }) => id), [ids[3]]);
++});
+diff --git a/delivery/queue/letters.ts b/delivery/queue/letters.ts
+new file mode 100644
+index 00000000..f8b96746
+--- /dev/null
++++ b/delivery/queue/letters.ts
+@@ -0,0 +1,78 @@
++// The letters of the Company: company/post/<year>/<month>/<day>/<time>-<name>.md, one letter each. Who waits for whom is
++// worked out from the letters themselves. Nobody keeps a list.
++import { read, Refused, slug, type Envelope } from './envelope.ts';
++import { expectLetterWords, plainText, type IsCommit } from './text.ts';
++
++export const letterFolder = 'company/post';
++const letterPath = new RegExp(`^${letterFolder}/(\\d\\d/\\d\\d/\\d\\d)/(\\d{4})-[a-z\\d]+(?:-[a-z\\d]+)*\\.md(?![\\s\\S])`);
++
++export type Letter = {
++  path: string; id: string; from: string; to: string[]; sent: string; subject: string; wants?: string;
++  answers: string[]; replaces: string[]; carried?: string; formerly?: string; body: string;
++};
++
++const folderOf = (sent: string) => sent.slice(2, 10).replaceAll('-', '/');
++const minuteOf = (sent: string) => sent.slice(11, 13) + sent.slice(14, 16);
++export const letterName = (sent: string, subject: string, again = ''): string => `${letterFolder}/${folderOf(sent)}/${minuteOf(sent)}-${slug(subject)}${again}.md`;
++
++/** Reads one letter, or refuses it. What it refers to is judged with all the others, by `expectReferences`. */
++export function readLetter(path: string, bytes: Uint8Array, isCommit: IsCommit): Letter {
++  try {
++    const [, folder, minute] = letterPath.exec(path) ?? [];
++    if (!folder) throw new Refused(`Its path isn't ${letterFolder}/<year>/<month>/<day>/<time>-<name>.md, with small letters from a to z, digits and hyphens.`);
++    const { envelope, body } = read('letter', plainText(bytes));
++    const { id, from, to, sent, subject, wants, answers = [], replaces = [], carried, formerly } = envelope as Envelope & Letter;
++    if (folder !== folderOf(sent) || minute !== minuteOf(sent)) throw new Refused(`It was sent at ${sent}, so its path begins with ${letterFolder}/${folderOf(sent)}/${minuteOf(sent)}-.`);
++    if (to.includes(from)) throw new Refused(`It is from ${JSON.stringify(from)} and to the same seat.`);
++    expectLetterWords([subject, wants, body].filter(Boolean).join('\n\n'), isCommit);
++    return { path, id, from, to, sent, subject, wants, answers, replaces, carried, formerly, body };
++  } catch (error) {
++    if (error instanceof Refused) error.path ??= path;
++    throw error;
++  }
++}
++
++/** Each letter leads only to letters that are there, and only to those that its sender may answer or replace. */
++export function expectReferences(letters: Letter[]): void {
++  const byId = new Map(letters.map(letter => [letter.id, letter]));
++  for (const { path, id, from, answers, replaces } of letters) {
++    for (const [name, wanted] of [['answers', answers], ['replaces', replaces]] as const) for (const other of wanted) {
++      const target = byId.get(other);
++      if (!target) throw new Refused(`${JSON.stringify(name)}: there is no letter ${other}.`, path);
++      if (other === id) throw new Refused('It leads back to itself in a circle.', path);
++      if (name === 'replaces' && target.from !== from) throw new Refused(`Only its sender can replace the letter ${other}.`, path);
++      if (target.from !== from && !target.to.includes(from)) throw new Refused(`The seat ${JSON.stringify(from)} neither wrote nor got the letter ${other}, so it can't answer it.`, path);
++    }
++  }
++  const open = new Map(byId);
++  for (let before = Infinity; open.size && open.size < before;) {
++    before = open.size;
++    for (const [id, { answers, replaces }] of open) if (![...answers, ...replaces].some(other => open.has(other))) open.delete(id);
++  }
++  const [first] = open.values();
++  if (first) throw new Refused('It leads back to itself in a circle. An answer names the earlier letter, and the earlier letter stays as it is.', first.path);
++}
++
++/** Those who were asked and haven't answered. A letter that was replaced waits for nobody. */
++export function due(letter: Letter, letters: Letter[]): string[] {
++  if (!letter.wants || letters.some(({ replaces }) => replaces.includes(letter.id))) return [];
++  return letter.to.filter(name => !letters.some(({ from, answers }) => from === name && name !== letter.from && answers.includes(letter.id)));
++}
++export const settled = (letter: Letter, letters: Letter[]): boolean => !due(letter, letters).length;
++
++export const byTime = (a: { sent: string; id: string }, b: { sent: string; id: string }): number =>
++  a.sent < b.sent ? -1 : a.sent > b.sent ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
++
++/** All that led to a letter and all that came of it, the oldest first. */
++export function thread(id: string, letters: Letter[]): Letter[] {
++  const found = new Set([id]);
++  for (let before = 0; before < found.size;) {
++    before = found.size;
++    for (const letter of letters) {
++      const others = [...letter.answers, ...letter.replaces];
++      if (found.has(letter.id)) others.forEach(other => found.add(other));
++      else if (others.some(other => found.has(other))) found.add(letter.id);
++    }
++  }
++  return letters.filter(letter => found.has(letter.id)).sort(byTime);
++}
+diff --git a/delivery/queue/store.ts b/delivery/queue/store.ts
+new file mode 100644
+index 00000000..ee2adf35
+--- /dev/null
++++ b/delivery/queue/store.ts
+@@ -0,0 +1,141 @@
++// Finds the letters and the records with Git: on the default branch, and in the queue where they wait. It changes nothing.
++import { execFileSync } from 'node:child_process';
++import { itemFolder, readRecord, standings, type Standing, type Step } from './commissions.ts';
++import { Refused } from './envelope.ts';
++import { byTime, expectReferences, letterFolder, readLetter, type Letter } from './letters.ts';
++import type { IsCommit } from './text.ts';
++
++export const home = 'repertoire';
++export const queues = { letters: 'queue/communication', commissions: 'queue/commission' } as const;
++export type Which = keyof typeof queues;
++
++export const git = (...args: string[]): string => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
++export const isCommit: IsCommit = digits => {
++  try { return git('rev-parse', '--verify', '--quiet', '--end-of-options', `${digits}^{commit}`).trim() !== ''; } catch { return false; }
++};
++
++export type Blob = { path: string; blob: string; bytes: Buffer };
++/** All files under a folder of one commit, with their contents. */
++export function filesAt(commit: string, folder: string): Blob[] {
++  const entries = git('ls-tree', '-r', '-z', '--full-tree', commit, '--', `${folder}/`).split('\0').filter(Boolean).map(line => {
++    const [meta, path] = line.split('\t');
++    return { path, blob: meta.split(' ')[2] };
++  });
++  if (!entries.length) return [];
++  const answer = execFileSync('git', ['cat-file', '--batch'], { input: `${entries.map(({ blob }) => blob).join('\n')}\n`, maxBuffer: 256 * 1024 * 1024, windowsHide: true });
++  let at = 0;
++  return entries.map(entry => {
++    const end = answer.indexOf(10, at);
++    const size = Number(answer.toString('latin1', at, end).split(' ')[2]);
++    const bytes = answer.subarray(end + 1, end + 1 + size);
++    at = end + size + 2;
++    return { ...entry, bytes };
++  });
++}
++
++/** Files in the form that both queues had before. They wait to be moved. */
++export const isOldForm = (path: string): boolean => /^company\/post\/[a-z-]+\/\d{4}-\d\d\/[^/]+\.md$/.test(path) || /^delivery\/items\/[a-z]+\/\d+\/\d+\.md$/.test(path);
++
++export type Problem = { path: string; message: string };
++export type Found = {
++  letters: Letter[]; standings: Standing[]; problems: Problem[];
++  /** How many files still have the old form, the branch of each new one, and the exact commits all this was read from. */
++  old: number; branch: Map<string, string>; bytes: Map<string, Buffer>; commits: Map<string, string>;
++};
++
++/** Everything that has arrived or waits, as last fetched. What lies in both places counts once, by its identity. */
++export function collect(remote = 'origin'): Found {
++  const found: Found = { letters: [], standings: [], problems: [], old: 0, branch: new Map(), bytes: new Map(), commits: new Map() };
++  for (const branch of [home, ...Object.values(queues)]) {
++    const commit = git('for-each-ref', '--format=%(objectname)', `refs/remotes/${remote}/${branch}`).trim();
++    if (!commit) throw new Error(`${remote}/${branch} is unknown here. Fetch first.`);
++    found.commits.set(branch, commit);
++  }
++  const seen = new Map<string, Blob>();
++  const gather = <T extends { id: string; path: string }>(folder: string, queue: string, readOne: (path: string, bytes: Buffer) => T): T[] => [home, queue].flatMap(branch =>
++    filesAt(found.commits.get(branch)!, folder).flatMap(file => {
++      if (isOldForm(file.path)) { found.old++; return []; }
++      let one: T;
++      try {
++        one = readOne(file.path, file.bytes);
++      } catch (error) {
++        if (!(error instanceof Refused)) throw error;
++        found.problems.push({ path: file.path, message: error.message });
++        return [];
++      }
++      const twin = seen.get(one.id);
++      if (twin) {
++        if (twin.blob !== file.blob) throw new Error(`${twin.path} and ${file.path} have one identity and say different things. The one on ${home} is what arrived. Somebody has to put the other one right.`);
++        return [];
++      }
++      seen.set(one.id, file);
++      found.branch.set(file.path, branch);
++      found.bytes.set(file.path, file.bytes);
++      return [one];
++    }));
++  found.letters = gather(letterFolder, queues.letters, (path, bytes) => readLetter(path, bytes, isCommit)).sort(byTime);
++  try {
++    expectReferences(found.letters);
++  } catch (error) {
++    if (!(error instanceof Refused)) throw error;
++    found.problems.push({ path: error.path!, message: error.message });
++  }
++  // A record that doesn't fit is named, and the commission stands where the records before it leave it.
++  for (let records of Map.groupBy(gather(itemFolder, queues.commissions, readRecord), ({ folder }) => folder).values()) {
++    while (records.length) {
++      try {
++        found.standings.push(...standings(records));
++        break;
++      } catch (error) {
++        if (!(error instanceof Refused)) throw error;
++        found.problems.push({ path: error.path!, message: error.message });
++        const bad = records.find(({ path }) => path === error.path)!.number;
++        records = records.filter(({ number }) => number < bad);
++      }
++    }
++  }
++  found.standings.sort((a, b) => a.scope < b.scope ? -1 : a.scope > b.scope ? 1 : byTime(a.records[0], b.records[0]));
++  found.problems.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
++  return found;
++}
++
++/** Finds the one thing that is meant by a whole identity or by its first signs, eight at least. */
++export function byIdentity<T>(wanted: string, all: T[], idOf: (one: T) => string): T {
++  const fit = /^[\da-f-]{8,36}$/.test(wanted) ? all.filter(one => idOf(one).startsWith(wanted)) : [];
++  if (fit.length === 1) return fit[0];
++  throw new Error(fit.length ? `${JSON.stringify(wanted)} fits more than one. Give more signs.` : `Nothing here has the identity ${JSON.stringify(wanted)}. Fetch first.`);
++}
++
++/** Files that somebody took out of a queue or changed there before they arrived. What was moved with its text unharmed is no loss. */
++export function takenBack(which: Which, found: Found, remote = 'origin'): string[] {
++  const folder = which === 'letters' ? letterFolder : itemFolder;
++  const log = git('log', '-m', '--no-renames', '--no-abbrev', '--format=', '--raw', '--diff-filter=DM', `refs/remotes/${remote}/${queues[which]}`, `^refs/remotes/${remote}/${home}`, '--', `${folder}/`);
++  const own: { path: string; body: string }[] = which === 'letters' ? found.letters : found.standings.flatMap(({ records }) => records);
++  const kept = new Set(own.flatMap(({ path, body }) => [found.bytes.get(path)!.toString('latin1'), Buffer.from(body).toString('latin1')]));
++  const gone = new Set<string>();
++  for (const line of log.split('\n').filter(Boolean)) {
++    const [meta, path] = line.split('\t');
++    if (!kept.has(execFileSync('git', ['cat-file', 'blob', meta.split(' ')[2]], { maxBuffer: 64 * 1024 * 1024, windowsHide: true }).toString('latin1'))) gone.add(path);
++  }
++  return [...gone].sort();
++}
++
++/** What a landing of this queue would bring. It can serve as the description of its pull request. */
++export function landing(which: Which, remote = 'origin'): string {
++  const found = collect(remote);
++  const queue = queues[which];
++  const [main, tip] = [found.commits.get(home)!, found.commits.get(queue)!];
++  const lines = [`${queue} at ${tip}`];
++  if (git('merge-base', main, tip).trim() !== main) lines.push(`Not ready: it lacks the newest ${home}. Merge that into it first.`);
++  const waits = (path: string) => found.branch.get(path) === queue;
++  const list = which === 'letters'
++    ? found.letters.filter(({ path }) => waits(path)).map(({ path, subject }) => `- ${subject}\n  ${path}`)
++    : found.standings.map(({ subject, folder, records }) => ({ subject, folder, fresh: records.filter(({ path }: Step) => waits(path)) })).filter(({ fresh }) => fresh.length)
++      .map(({ subject, folder, fresh }) => `- ${subject}: ${fresh.map(({ step }) => step).join(', ')}\n  ${itemFolder}/${folder}`);
++  lines.push('', list.join('\n') || 'Nothing waits.');
++  const folder = which === 'letters' ? letterFolder : itemFolder;
++  for (const { path, message } of found.problems.filter(({ path }) => path.startsWith(folder))) lines.push(`- Can't be delivered: ${path}\n  ${message}`);
++  if (found.old) lines.push(`- In the old form: ${found.old}. They have to be moved first.`);
++  for (const path of takenBack(which, found, remote)) lines.push(`- Changed or taken back before it arrived: ${path}`);
++  return lines.join('\n');
++}
+diff --git a/delivery/queue/text.ts b/delivery/queue/text.ts
+new file mode 100644
+index 00000000..1e8675ff
+--- /dev/null
++++ b/delivery/queue/text.ts
+@@ -0,0 +1,82 @@
++// What holds for the words of letters and records alike. The rules are those both queues had from the beginning.
++import { Refused } from './envelope.ts';
++
++const limit = 16 * 1024;
++const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
++
++/** Whether these signs are the beginning of a commit of this repository. Only Git knows. */
++export type IsCommit = (digits: string) => boolean;
++
++/** The text of a file, if it is plain text that every machine shows alike. */
++export function plainText(bytes: Uint8Array): string {
++  if (bytes.length > limit) throw new Refused(`It is larger than ${limit} bytes.`);
++  let text: string;
++  try {
++    text = decoder.decode(bytes);
++  } catch {
++    throw new Refused('It is not UTF-8 text.');
++  }
++  if (text.includes('\r')) throw new Refused('It has Windows line ends. Save it with simple ones.');
++  if (/[^\P{Cc}\n\t]|[\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/u.test(text)) throw new Refused('It holds hidden characters.');
++  if (!text.endsWith('\n')) throw new Refused('Its last line has no end.');
++  return text;
++}
++
++// A pull request may name a letter or a commission, and never the other way round. This catches habits and slips.
++// Whoever wants to get around it in plain words will manage.
++const repositoryLink = /kai-hacks-ai\/khai-plays/iu;
++const pullRequest = /#\d{3,5}(?!\w)|\bGH-\d+\b|\bPRs?\s*#?\d+\b|\bpull[ -]requests?\s+#?\d+\b|\bpulls?\/\d+/iu;
++const wrongWay: [RegExp, string][] = [
++  [repositoryLink, 'a link into this repository'],
++  [pullRequest, 'a pull request or an issue'],
++  [/\bissues?\s+#\d+\b|\b(?:issues|discussions|actions\/runs)\/\d+/iu, 'an issue or a run'],
++  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
++  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|queue\/(?:communication|commission)\b)/iu, 'a branch'],
++  [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z][a-z\d]*\b/iu, 'a file of the repository'],
++  [/(?<![\w./-])[\w-]+(?:\.[\w-]+)*\.(?:md|mjs|cjs|(?<!\bnode\.)js|ts|py|sh|json|ya?ml|ps1|patch|sha256)\b/iu, 'a file'],
++];
++const abroad = /\bhttps?:\/\/[^\s<>()\]]+/giu;
++const uuid = /\b[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\b/giu;
++
++/** Undoes percent signs and character numbers, which show a reader one thing and a search another. */
++function plain(text: string): string {
++  // Each round makes the text shorter, so this comes to an end.
++  for (;;) {
++    const next = text
++      .replace(/&#(?:x([\da-f]{1,6})|(\d{1,7}));/giu, (all, hex, decimal) => {
++        const point = hex ? parseInt(hex, 16) : Number(decimal);
++        return point <= 0x10ffff ? String.fromCodePoint(point) : all;
++      })
++      .replace(/(?:%[\da-f]{2})+/giu, all => {
++        try { return decodeURIComponent(all); } catch { return all; }
++      });
++    if (next === text) return text;
++    text = next;
++  }
++}
++
++/** The text without links to elsewhere. What they contain is no reference to this repository. */
++const ownWords = (text: string) => text.replace(abroad, link => repositoryLink.test(plain(link)) ? link : ' ');
++
++/** A letter names no pull request, issue, branch, commit or file of the repository. */
++export function expectLetterWords(text: string, isCommit: IsCommit): void {
++  const own = ownWords(text);
++  const prose = plain(own).replace(uuid, ' ');
++  for (const [pattern, what] of wrongWay) {
++    const found = pattern.exec(prose)?.[0];
++    if (found) throw new Refused(`It names ${what}: ${JSON.stringify(found)}.`);
++  }
++  // Digits alone are a number, unless a commit of this repository begins with them.
++  const commit = prose.match(/(?<![\w.,-])\d{7,40}(?![\w]|[.,-]\d)/gu)?.find(isCommit);
++  if (commit) throw new Refused(`It names a commit: ${JSON.stringify(commit)}.`);
++  for (const [, inline, defined] of own.matchAll(/\]\(\s*<?([^\s)>]*)|^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gmu)) {
++    const target = inline ?? defined;
++    if (target && !target.startsWith('#')) throw new Refused(`It links to ${JSON.stringify(target)}, which is neither a web page elsewhere nor a place in the letter.`);
++  }
++}
++
++/** A record may name a commit and a file. It names no pull request. */
++export function expectRecordWords(text: string): void {
++  const pull = pullRequest.exec(plain(ownWords(text)))?.[0];
++  if (pull) throw new Refused(`It names a pull request or an issue by its number: ${JSON.stringify(pull)}. Name the commit, or the commission.`);
++}
+diff --git a/delivery/workflow.test.mjs b/delivery/workflow.test.mjs
+index 9f9b8e3c..aca4b94d 100644
+--- a/delivery/workflow.test.mjs
++++ b/delivery/workflow.test.mjs
+@@ -44,6 +44,11 @@ test('the verdict checks out the event base and executes only the fetched defaul
+     '          git cat-file blob "$checker_blob" > "$checker_dir/check.mjs"',
+     '          registry_blob="$(git rev-parse --verify "$default_tip:delivery/units.json")"',
+     '          git cat-file blob "$registry_blob" > "$checker_dir/units.json"',
++    '          # The rules of the two queues, from the same tip. The checker asks for them only where a queue is concerned.',
++    '          if git cat-file -e "$default_tip:delivery/queue" 2>/dev/null; then',
++    '            printf \'Delivery queue rules tree=%s\\n\' "$(git rev-parse --verify "$default_tip:delivery/queue")"',
++    '            git archive "$default_tip" delivery/queue | tar -x --strip-components=1 -C "$checker_dir"',
++    '          fi',
+     '          node "$checker_dir/check.mjs"',
+   ].join('\n')));
+   assert.doesNotMatch(verdict, /node --test|\bgit (?:checkout|switch|worktree)\b|\b(?:npm|npx)\b/);
+@@ -72,5 +77,5 @@ test('the separate policy job runs the same-repository Rigging PR head tests', (
+   assert.match(policy, /^jobs:\n  policy:\n    name: Delivery policy tests$/m);
+   assert.match(policy, /github\.base_ref == github\.event\.repository\.default_branch &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
+   assert.match(policy, /with:\n          ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
+-  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs$/m);
++  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs delivery\/\*\.test\.ts delivery\/queue\/\*\.test\.ts$/m);
+ });
