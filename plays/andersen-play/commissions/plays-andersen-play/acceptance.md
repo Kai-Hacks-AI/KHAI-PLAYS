@@ -17,7 +17,7 @@ requirements:
   V7: the choices arise from what matters to a character
   F1: "written in Danish, not translated"
   F2: "the written form of each file, or of files that belong together, is named and explained in Encoding; quotations and borrowed files keep their own"
-  F3: "complete Sourcebook with the exact edition and pages; the handwritten leaf and Andersen's word of 1862, where used, keep the limits that the brief names"
+  F3: "complete Sourcebook with the exact edition and pages; the handwritten leaf and Andersen's words of 1835, 1837 and 1862, where used, keep the limits that the brief names"
   F4: every role playable from its own file
   F5: "no Publication named, planned or counted"
 commands:
@@ -50,7 +50,7 @@ The commands and the requirements stand in the front matter. The Casting records
 
 **Loans.** The Play may borrow one text of the Andersen Playhouse, several or none. A Play without a loan is as good as one with a loan, and nobody asks it for a reason. Where it borrows, each loan does something in the Play, the index also covers that Playhouse, the borrowed file is the same as at the revision that the Play names, and the Encoding says what it does here.
 
-**Evidence, inference, invention.** Take each sentence of Origin and Encoding that says something about the tale, the leaf or Andersen, and name which of the three it is. The leaf has no date and one reader. What Andersen wrote in 1862 is his word and not proof. That the princess names herself and the household holds the test is how the source stands, and a Play that turns it round is as good as one that keeps it.
+**Evidence, inference, invention.** Take each sentence of Origin and Encoding that says something about the tale, the leaf or Andersen, and name which of the three it is. The leaf has no date and one reader. What Andersen wrote in 1835, 1837 and 1862 is his word and not proof. That the princess names herself and the household holds the test is how the source stands, and a Play that turns it round is as good as one that keeps it.
 
 **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
 

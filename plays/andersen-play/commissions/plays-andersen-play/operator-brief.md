@@ -59,6 +59,8 @@ The pages of the tale are fetched from the link in the front matter onto the ope
 
 The brief says how the tale of 1835 stands: the princess comes to the gate, names herself and later tells what the night cost her, and the household holds the test. In the tale of the other literary Play she travels without an entourage to a prince she has chosen and declares her purpose, so a choice is already in motion when she arrives. That difference belongs to the two sources and is no task for either author. **Neither author hears of the other's tale,** and the session is told nothing about the comparison.
 
+Two things were found and are kept from the author. In a letter of 26 July 1844 Andersen writes that Grimm is said to have taken in a tale he calls his original. It is taken to be this one, but the letter gives no title. And no source places this tale among those he read aloud in Berlin in 1844 and 1845.
+
 The brief keeps street lighting in the background because Andersen published *Den gamle Gadeløgte* in 1847, a tale about an old street lamp. Don't tell the author this title or the reason.
 
 ## After the writing

@@ -45,7 +45,7 @@ sourcebook_front_matter:
       edition: "Det Kgl. Bibliotek, Collin 36 kvart, Eventyr og historier, I, 3, brudstykke, ét blad, uden dato. Læst i faksimile"
     - section: andersens-oplysning-om-eventyrets-herkomst
       language: da
-      edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind VI, s. 4 (Andersens tekst, dateret juni 1862), og bind VII, s. 25 (kommentar)"
+      edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind I, s. 19–20 (Andersens forord fra 1837), bind VI, s. 4 (Andersens tekst, dateret juni 1862), og bind VII, s. 19 og 25 (kommentar)"
     - section: skolereformerne-1814
       language: da
       edition: "Danmarkshistorien, Birgit Løgstrup, Skole og undervisning efter 1814, undated netartikel"
@@ -123,7 +123,7 @@ Let the question of your own Play determine which wants or obligations cannot re
 
 Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. What presses on a role may remain. Whatever you borrow, let it be felt in the Play itself and not merely in a borrowed motif.
 
-Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
+Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. The Play may be set in 1845, but it doesn't have to be.
 
 ## What you may borrow
 
@@ -141,7 +141,7 @@ Alongside this brief you get the three printed pages of Andersen's tale *Prindse
 
 **What the handwritten leaf shows.** A leaf of the tale survives at the Royal Danish Library, which attributes it to Andersen and calls it a fragment. One reader has read it. The princess does the same there: she stands at the gate, says that she is a real princess and tells of her night. The bed has the same twenty and twenty, and a clause in its description is crossed out. The leaf has no date. That it came before the print is likely, but nobody has shown it. It doesn't say why the clause was crossed out, or what Andersen wanted with the tale.
 
-**Where the tale came from is open.** In June 1862 Andersen wrote that he had heard it as a child, in the spinning room and at the hop picking. That is his own word, twenty-seven years after the print. The critical edition calls the origin of the tale disputed, because no such tale is known from Danish oral tradition. Leave it open. The Play credits neither the Grimms nor Andersen with copying from the other.
+**Where the tale came from is open, and Andersen's own words point two ways.** The first dated trace is a letter of 26 March 1835, which names the four tales of the booklet and calls them original. In the foreword of 1837 he counts this one among the tales he had heard as a child and told again from memory, with every change he found fitting. In June 1862 he names the spinning room and the hop picking as the places where he had heard it. That is all his own word. Nobody has found the teller, or the tale in Danish oral tradition, and so the critical edition calls its origin disputed. It compares the tale with a Swedish one and with a play by Tieck from 1797. A likeness is no source. Leave the question open, and let the Play take no side in it.
 
 **Keep three things apart in the Sourcebook:** what a witness shows, what you conclude from it, and what you invent. Invention needs no excuse. It only mustn't look like a witness.
 
@@ -210,7 +210,9 @@ Bladet har ingen dato, og hånden er ikke undersøgt på ny. Det er læst af én
 
 ### Andersens oplysning om eventyrets herkomst
 
-I en tekst dateret juni 1862 skriver Andersen, at han som barn havde hørt eventyret i spindestuen og ved humleplukningen. Det er hans egen oplysning, givet 27 år efter trykket. Erik Dals kritiske udgave kalder eventyret et af de mest omdiskuterede, fordi det ikke kendes i dansk folketradition. Hvor Andersen havde det fra, er derfor uafklaret.
+Det tidligste daterede spor er et brev til Henriette Hanck fra den 26. marts 1835. Dér nævner Andersen de fire eventyr i heftet og kalder dem originale. I forordet fra 1837 regner han dette eventyr blandt dem, han havde hørt som barn og genfortalt efter hukommelsen, med de forandringer han fandt passende. I en tekst dateret juni 1862 nævner han spindestuen og humleplukningen som de steder, hvor han havde hørt det. Det er alt sammen hans egne ord, og de peger ikke samme vej. Brevet er kendt gennem udgavens kommentar og er ikke selv læst.
+
+Erik Dals kritiske udgave kalder eventyret et af de mest omdiskuterede, fordi det ikke kendes i dansk folketradition. Udgaven sammenligner det med et svensk eventyr og med et skuespil af Tieck fra 1797. En lighed er ikke en kilde. Hvor Andersen havde det fra, er derfor uafklaret.
 
 De følgende historiske oplysninger kan bruges efter behov. De er uafhængige af hinanden og fastlægger hverken tid eller sted. I den færdige Sourcebook står kun de kilder, der faktisk er brugt.
 
@@ -272,7 +274,7 @@ Det kan med forbehold sluttes, at det senere kommunale gasbelysningssystem endnu
 
 ## Restrictions
 
-Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Andersens egen oplysning fra 1862 afgør det ikke. Hverken trykket eller håndskriftet viser, hvad forfatteren ville med eventyret, og de bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
+Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Andersens egne oplysninger fra 1835, 1837 og 1862 afgør det ikke. Hverken trykket eller håndskriftet viser, hvad forfatteren ville med eventyret, og de bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
 
 De historiske oplysninger er uafhængige af hinanden. Hver oplysning gælder kun det angivne sted, det angivne tidspunkt og det forhold, kilden beskriver. »Belagt« betyder her, at den nævnte kilde fortæller det. Det betyder ikke, at hver oplysning er efterprøvet uafhængigt. Senere forhold er ikke belæg for, hvad rollerne ved, og det uafklarede må ikke fremstilles som en kendsgerning. Gadebelysningen tjener alene som baggrund. Den er ikke stykkets emne, og stykket handler heller ikke om overgangen fra én slags belysning til en anden. Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig.
 
