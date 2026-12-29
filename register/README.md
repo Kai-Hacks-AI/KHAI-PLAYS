@@ -1,6 +1,6 @@
 # Who holds what
 
-*Commission company/43, for the Owner's review, through the Impresario. A design. Nothing is built, moved or retired by it, and no casting is proposed. Revised on 29 December after [Tech Table's check](#what-tech-tables-check-changed) (company/52).*
+*Commission company/43, for the Owner's review, through the Impresario. A design. Nothing is built, moved or retired by it, and no casting is proposed. Revised on 29 December after [Tech Table's check](#what-tech-tables-check-changed) (company/52), and again for [the fourth form](#the-four-forms-side-by-side) that the Owner asked for. How to find out what each form adds is a page of its own: [Does a Persona contribute more than flavour?](four-forms.md)*
 
 **We propose one small register in the Company. It says who acts for whom, from which event to which. The check of the post reads it and refuses a letter from a seat that its writer doesn't hold.** Letters and open work belong to the Position and never to the agent. So an agent can leave in the middle of something, and the next one finds everything in its place.
 
@@ -11,7 +11,7 @@
 | | What it is | Where it stands | Who decides |
 |---|---|---|---|
 | **Position** | a standing in relation to the work. It stays when nobody is there | its page, such as `company/critic.md` | the Owner accepts the page |
-| **Persona** | somebody with a voice of their own who holds a Position | the page of the Persona, and **a casting** in the register | the Owner casts |
+| **Persona** | somebody with a voice and a view of their own. She can hold a Position, or do one piece of work without holding any | the page of the Persona, and in the register either **a casting** or a line in **an assignment** | the Owner, by a casting or by approving the line |
 | **Agent** | who does the work for a time: one running conversation with its memory. A new conversation is a new agent, also with the same model | **an assignment** in the register | the Owner, by approving the line |
 
 **A temporary seat is an address without a Position.** It has a mailbox and open work, but no page in the Company. Today these are Preview Panel, Scene Shop, Tech Table and the Postmaster. Each is writing a page now, and [what that means](#what-the-owner-decides) is a question for the Owner.
@@ -43,11 +43,12 @@ Takes on the Critic for the final readings of both houses.
 | Step | Says | Needs |
 |---|---|---|
 | `opened` | this address exists, as a temporary seat | what it is for, and which event ends it |
-| `assigned` | this agent acts here from now on | no other agent is assigned here |
+| `assigned` | this agent acts here from now on, and **for what**. If it is to act through a Persona who holds no Position, it names her | no other agent is assigned here. See [the remit](#the-remit) |
 | `handed-over` | this agent takes over from the one before, in one step | names the assignment that ends |
 | `ended` | the agent has stopped, and nobody follows yet | names the assignment |
 | `cast` | this Persona holds the Position | the Position's page and the Persona's page have both arrived. It names each page with its path and its SHA-256 |
 | `uncast` | the Persona holds it no longer | names the casting. It ends the assignment too |
+| `remit-changed` | the same agent goes on, for something else from now on | names the assignment that it replaces, and the new remit |
 | `retired` | this temporary seat is closed | nothing open is left. See [below](#how-a-temporary-seat-retires) |
 
 - **It holds no account, no address of a session, no person's name and no key.** Everything here is public. The agent gets a plain name such as `agent-7`. **It is the agent's name and not the seat's:** whoever acts in two seats has the same name in both, and only so can the board see it. A new conversation gets the next free number.
@@ -55,17 +56,59 @@ Takes on the Critic for the final readings of both houses.
 - **Each line arrives by a small pull request of its own,** `register/<name>` into `repertoire`, with nothing else in it. **Here the Owner's approval is the decision itself,** unlike with the post, where it only says that a letter may be kept.
 - **`node delivery/company.ts` prints the table** of who holds what, worked out from the files. The page of the Company links to it and keeps no list of its own.
 
-## The three forms, side by side
+## The four forms, side by side
 
 **No file says which form applies. The check works it out from the Company,** so a wrong label can't exist.
 
-| Form | The check finds |
-|---|---|
-| **Work ← Agent** | an open address without a page of a Position, and an assignment |
-| **Work ← Position ← Agent** | the page of the Position on `repertoire`, and an assignment. No casting |
-| **Work ← Position ← Persona ← Agent** | the page of the Position, an open casting, the page of the Persona, and an assignment that is younger than the casting |
+| Form | The check finds | The remit comes from |
+|---|---|---|
+| **Work ← Agent** | an open address without a page of a Position, and an assignment | the assignment |
+| **Work ← Position ← Agent** | the page of the Position on `repertoire`, and an assignment. No casting | the page of the Position |
+| **Work ← Persona ← Agent** | an open address without a page of a Position, and an assignment that names the page of a Persona under `through` | the assignment. **Her own page never gives her one** |
+| **Work ← Position ← Persona ← Agent** | the page of the Position, an open casting, the page of the Persona, and an assignment that is younger than the casting | the page of the Position |
 
 **Younger, because a Persona changes how one works.** An agent that began before the casting has never met her. So a casting asks for a new assignment, if need be to the same agent, and that agent then gets the Persona's page to act through.
+
+**Nobody comes into a Position by the side door.** `through` is refused at an address with the page of a Position. There a Persona arrives only by the Owner's casting. If a temporary seat gets such a page while a Persona works there, the check asks for a casting or for a new assignment without her.
+
+**The same Persona may be at work in two places.** The table shows both. Each assignment names her page with its SHA-256, so it is always clear which version of her was meant.
+
+## The remit
+
+**Whoever acts can be asked: for what, and who said so?** The register answers with one line, and the check can follow it.
+
+```
+---
+id: 7d1f0a35-…
+address: danish-ear
+step: assigned
+agent: agent-12
+through: company/persona/<name>.md
+through-sha256: "…"
+for: [company/81, company/84]
+may: [write, claim, deliver]
+sent: 2027-01-04T10:20:00Z
+---
+
+Listens to the Danish of two finished texts and says where it stumbles.
+```
+
+| | At an address without a Position | For a Position |
+|---|---|---|
+| **What it is for** | the sentence in the assignment | the page of the Position, named with its SHA-256 |
+| **Which work** | `for` names the commissions, or says `open` for a seat that takes what is sent to it | whatever the page covers |
+| **What it may do in the post** | `may`: write letters, claim, deliver, commission, conclude a meeting | the same list, so that nobody has to guess it from prose |
+| **Where it comes from** | the pull request with the Owner's approval | the same, and the page that the Owner accepted |
+
+**If something changes:**
+
+| | What happens |
+|---|---|
+| **The remit changes** | a new line, `remit-changed`. What was claimed under the old one stays claimed, and the board marks what no longer fits. Somebody decides about each: go on, release, or give it to another |
+| **The page of the Position changes** | the table says *page changed since the assignment*. Nothing stops. The next assignment names the new page |
+| **The work is done** | `ended`. If `for` names commissions and all are closed, the board says *nothing left to do here*, and nobody has to remember it |
+| **The Persona goes, and the work stays** | a new assignment without `through`. The remit doesn't change with her |
+| **The agent goes** | `handed-over` or `ended`, as before. In the third form the next agent gets the same Persona page, or the line says that she goes too |
 
 **Which pages count.** The page of a Position is `company/<address>.md` with `type: position`. The page of a Persona has `type: persona`, wherever its house keeps it, and the casting names the path. Nothing else is searched for.
 
@@ -89,11 +132,15 @@ For each new letter or record the check asks:
 1. Was this assignment open at `as-of`, and is it for the address in `from`?
 2. Is `as-of` a state that `repertoire` really had, and not an older one than this address used last time?
 3. Has the assignment ended since?
+4. Does its remit allow this kind of file, and is the commission one of those under `for`?
 
 | What it finds | What happens |
 |---|---|
 | it had already ended at `as-of` | refused. That agent no longer speaks for this seat |
+| the remit doesn't cover it | refused, with the line of the remit in the message. The seat can ask for a wider one |
 | it was open at `as-of` and has ended since | the letter counts, and the landing names it as *sent across the handover*, so that the new agent looks at it |
+
+**What it can't see:** whether a letter keeps to the sense of the remit, and whether an agent really acted through the Persona. It knows that her page was named, and in a session of the runner also that the page lay in the room. The rest is for people to read.
 
 **It needs no clock, and it doesn't ask the history of the queue.** Our first version did. But an end stands on `repertoire` and a letter on a queue, and nobody can say from the queue's history what the writer knew: the end may reach the queue late, or a letter may be put on top of it later without a change. What stands in the file stays true, whoever merges afterwards.
 
@@ -116,6 +163,7 @@ For each new letter or record the check asks:
 | | Belongs to | When the agent changes | When a Persona is cast |
 |---|---|---|---|
 | Letters, sent and unanswered | the address | stay. The new agent sees what waits | stay |
+| The remit | the assignment, or the page of the Position | is said again in the next assignment. It never goes on by itself | comes from the Position from then on |
 | Commissions, given and held | the address | stay with the seat, in the same state. **The next agent may deliver or release what the last one claimed,** without a new claim | stay |
 | The same, while nobody follows yet | the address | stay *claimed*, and the board adds *seat vacant*. Who commissioned it may wait or withdraw it | |
 | History | the files | each says under which assignment it was written | the same. Older letters aren't hers, and the register shows from when on she speaks |
@@ -152,14 +200,15 @@ Nobody is cast in any of them. The two Playhouses have Companies of their own. I
 | 4 | **The check only reports.** It names letters without a fitting assignment and lets them through | | none. It comes with step 2 |
 | 5 | **The check refuses** | each queue has landed once without [a wrong report](#what-a-wrong-report-is) | the Owner, on a pull request with one line |
 | 6 | **The first real handover** | the next agent took up one open commission and one open letter from the board alone, without asking the one before | the Owner approves the line. We learn from it before going on |
-| 7 | **One Position gets a Persona** | the Position's page and the Persona's page are accepted, and an agent has shown in a trial that it can act through her | the Owner casts |
-| 8 | **The temporary seats retire,** one at a time | [below](#how-a-temporary-seat-retires) | the Owner, for each by itself |
+| 7 | **One piece of work through a Persona, without a Position** | her page is accepted, and the Owner has seen the result of [the comparison](four-forms.md), or wants to go on without it | the Owner approves the line |
+| 8 | **One Position gets a Persona** | the Position's page and the Persona's page are accepted, and an agent has shown in a trial that it can act through her | the Owner casts |
+| 9 | **The temporary seats retire,** one at a time | [below](#how-a-temporary-seat-retires) | the Owner, for each by itself |
 
 ### What a wrong report is
 
 **The check named a letter whose writer did hold the seat, or let one pass whose writer didn't.** Who lands a queue goes through the report with the seats that it names, and writes in the pull request of the landing what was right and what wasn't. After a wrong one the program is corrected, and the counting begins again with the next landing of each queue.
 
-Steps 7 and 8 don't wait for each other. Letters from before step 3 stay as they are, without the new line.
+Steps 7, 8 and 9 don't wait for each other. Letters from before step 3 stay as they are, without the new line.
 
 ## How a temporary seat retires
 
@@ -189,6 +238,15 @@ Steps 7 and 8 don't wait for each other. Letters from before step 3 stay as they
    - **No page before it is clear that the Company wants to keep this standing.**
 
 *Words for a yes to the first: "Owner yes to building steps 2 and 4 of register/README.md as a tested patch. Its landing, today's lines and every casting come separately."*
+
+## What the fourth form changed
+
+| Before | Now |
+|---|---|
+| three forms, and a Persona only by a casting | four. A Persona can be named in an assignment, for work that has no Position |
+| the text said what an assignment is for | the remit has fields, so the check can refuse what lies outside it |
+| the check asked whether the writer still held the seat | it also asks whether the remit covers what is written |
+| a changed task was a matter between two letters | an event of its own, and the board shows what no longer fits |
 
 ## What Tech Table's check changed
 
