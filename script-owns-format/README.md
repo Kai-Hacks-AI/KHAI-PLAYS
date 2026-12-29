@@ -53,9 +53,8 @@ We compared the headers of all 38 authored files in the four Patterns under rehe
 | | Move | What the model then reads or writes | Survey rows | When |
 |---|---|---|---|---|
 | 0 | **Done:** performers answer in plain text (1371), and seats are written from the casting (1380) | speech, thought, a word to end | 19 | in use from the third Language start |
-| 1, corrected | `1c-packing-list-corrected.patch` | the three findings of the review, [explained here](correction.md) | the Impresario pushes it |
 | 1 | **Answers in prose.** `query-lore`, the index and `lang-check` get `--prose` | "Two files use this passage. One of them has changed since." | 12, 13, 16, 24 | any time. It adds an option and changes no result |
-| 2 | **Packing lists by script.** One command prints the folded part of a letter: files, commits, hashes | nothing. The author of a letter names the files | 18, and #572 | any time, outside the Skills |
+| 2 | **Packing lists by script** ([corrected after the review](correction.md))**.** One command prints the folded part of a letter: files, commits, hashes | nothing. The author of a letter names the files | 18, and #572 | any time, outside the Skills |
 | 3 | **Headers by script,** as above, in the Playwright Skill. Its ten references lose their YAML and gain a line of prose | a title, a line on the voice, and the text | 1 to 10, 15 | a commission of its own, after rename step 5 |
 | 4 | **Sources by script.** The author writes a heading and a full citation with its link. The script takes the identifier from the link and the anchor from the heading | a citation as in a book | 11 | with move 3. The language of a source and an undated witness still need a person's word |
 | 5 | **Briefs without YAML** for every session that hasn't begun: the Playhouses, *The Meeting*, a culture | the brief, with no form to copy | 21, 22 | after moves 3 and 4 |
