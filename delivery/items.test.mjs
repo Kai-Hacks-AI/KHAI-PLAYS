@@ -60,6 +60,13 @@ test('each step follows the one before it, from the seat that may take it', () =
   assert.match(itemStanding('company/7', [{ number: 1, bytes: Buffer.from(wanted) }, { number: 3, bytes: Buffer.from(whole[1]) }], () => true).problem.text, /Record 2 is missing/);
 });
 
+test('a commission written to the Writing Wing is its own to claim', t => {
+  const { commit, base, judge } = repository(t, queue);
+  const asked = say('Impresario', 'commissioned', 'for Writing Wing: write them');
+  assert.equal(judge(commit(files(7, [asked, say('Writing Wing', 'claimed'), say('Writing Wing', 'delivered', 'for Impresario: read them')]), base)), passed);
+  assert.match(judge(commit(files(7, [asked, say('Scene Shop', 'claimed')]), base)), /written to Writing Wing/);
+});
+
 test('a record names the commit of the work, and never a pull request', () => {
   const stand = more => itemStanding('company/7', [...whole.slice(0, 2), say('Scene Shop', 'delivered', 'for Impresario: read them', `\n${more}\n`)]
     .map((text, index) => ({ number: index + 1, bytes: Buffer.from(text) })), () => true);
@@ -109,7 +116,7 @@ test('what has arrived stays, and a record that breaks the order is refused unti
 });
 
 test('items.mjs shows a seat its work, and the first claim counts', t => {
-  const { cwd, commit, base, ref } = repository(t, queue);
+  const { cwd, commit, base, ref, git } = repository(t, queue);
   const arrived = commit({ ...files(7, whole.slice(0, 1)), ...files(8, whole.slice(0, 3)), ...files(9, whole), ...files(10, [`${wanted}Part of: company/8\n`]) }, base);
   ref('repertoire', arrived);
   mkdirSync(join(cwd, 'delivery'), { recursive: true });
@@ -124,6 +131,17 @@ test('items.mjs shows a seat its work, and the first claim counts', t => {
   assert.equal(run('read', 'company/9').stdout.match(/^Position: /gm).length, 6);
   assert.equal(run('next', 'company').stdout.trim(), at(11, 1));
   assert.equal(run('next', 'company/7').stdout.trim(), at(7, 3));
+  // A record that was written here and isn't pushed yet has its number too, committed or not.
+  commit({ [at(7, 3)]: whole[2], [at(11, 1)]: wanted }, waiting);
+  assert.equal(run('next', 'company/7').stdout.trim(), at(7, 4));
+  assert.equal(run('next', 'company').stdout.trim(), at(12, 1));
+  assert.equal(run('next', 'company/11').stdout.trim(), at(11, 2), 'an item that nobody else knows yet');
+  mkdirSync(dirname(join(cwd, at(12, 1))), { recursive: true });
+  writeFileSync(join(cwd, at(12, 1)), wanted);
+  assert.equal(run('next', 'company').stdout.trim(), at(13, 1), 'only written');
+  assert.match(run('open').stdout, /^Open: 3\n/, 'nothing is shown before it is sent');
+  git('clean', '-q', '-f', '-d', 'delivery/items');
+  git('checkout', '-q', '-f', '--detach', waiting);
   assert.match(run('queue').stdout, /^queue\/commission at [\da-f]{40}\n\n- Position: Scene Shop, claimed [^\n]*\n {2}delivery\/items\/company\/7\/2\.md\n$/);
   // What was put right before it arrived is named in the pull request, and forgotten once it has arrived.
   const repaired = commit({ [at(7, 2)]: `${whole[1]}More.\n` }, waiting);

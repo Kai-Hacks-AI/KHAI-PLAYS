@@ -13,6 +13,8 @@ node delivery/items.mjs next company
 delivery/items/company/1610/1.md
 ```
 
+It counts the records you wrote here and haven't pushed yet. Save each one under its name before you ask for the next.
+
 ```
 Position: Impresario, commissioned | the songs of the cook, in Low German | for Scene Shop: write them
 Part of: company/1590
