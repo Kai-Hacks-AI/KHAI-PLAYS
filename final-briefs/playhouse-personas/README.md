@@ -4,7 +4,7 @@ Two commission packages for the second track (1610). Each house opens first with
 
 | | Rehearsal | Ready | Waits for dated passages in her own words |
 |---|---|---|---|
-| [Grimm](grimm/commissions/playhouses-grimm-personas) | `rehearsal/playhouses/grimm-personas` | **Ludwig Emil Grimm**, [the question for the Owner](../../start-request/ludwig-emil-grimm.md) (1726) | [Dortchen Wild](grimm/held/author-brief-dortchen.md). [Jacob](grimm/held/author-brief-jacob.md) and [Wilhelm Grimm](grimm/held/author-brief-wilhelm.md) are ready and held |
+| [Grimm](grimm/commissions/playhouses-grimm-personas) | `rehearsal/playhouses/grimm-personas` | **Ludwig Emil Grimm**, [the question for the Owner](../../start-request/ludwig-emil-grimm.md) (1726) | [Dortchen Wild](grimm/held/author-brief-dortchen.md). [Jacob](grimm/held/author-brief-jacob.md) and [Wilhelm Grimm](grimm/held/author-brief-wilhelm.md) are ready and held. [Bettina von Arnim](grimm/held/bettina-von-arnim/author-brief-bettina.md) waits for the second reading of her letters (1727) |
 | [Andersen](andersen/commissions/playhouses-andersen-personas) | `rehearsal/playhouses/andersen-personas` | **Henriette Wulff**, [the question for the Owner](../../start-request/henriette-wulff.md) (1713) | [Hans Christian Andersen](andersen/held/author-brief-andersen.md) is ready and held |
 
 **What is new against the [older briefs](../playhouses):**
