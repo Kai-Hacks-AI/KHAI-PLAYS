@@ -12,91 +12,75 @@ persona_front_matter:
   voice: <one line on how this file is written>
   owner: playhouses/andersen/playhouse.md
 may_use: []
-waits_for:
-  - "dated passages from her own letters, read and approved before this brief is cast"
 sources:
-  - section: "Her life and the letters"
-    read:
-      - language: da
-        edition: "Museum Odense, H.C. Andersen og familierne Wulff og Koch, undated online account"
-      - language: da
-        edition: "Museum Odense, H.C. Andersen og Henriette Wulff, undated online account of the published correspondence"
+  - section: "Three letters"
+    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=458"
+    language: da
+    edition: "Henriette Wulff, Petersgaard, 13 July 1832, SDU 458, letter 9; the manuscript is headed 1831, the editors correct it to 1832; edited digital text"
+  - section: "Three letters"
+    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=2199"
+    language: da
+    edition: "Henriette Wulff, 17 September 1841, SDU 2199, letter 92; edited digital text"
+  - section: "Three letters"
+    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3097"
+    language: da
+    edition: "Henriette Wulff, Lisbon, 6 January 1844, SDU 3097, letter 108; edited digital text"
+  - section: "Her life"
+    id: "url:https://museumodense.dk/udgivelser/h-c-andersen-og-familierne-wulff-og-koch/"
+    language: da
+    edition: "Museum Odense, H.C. Andersen og familierne Wulff og Koch, undated online account"
 ---
 
 # Brief for the author of Henriette Wulff
 
-You write one file, the Persona of Henriette Wulff for the Andersen Playhouse. Write it in Danish from the first word, never by translating.
+## The question
 
-You work in a session of your own, on this one person. You have this brief and the Playwright Skill. No other text of the Playhouse is supplied, and you don't need one. Please don't look for more sources. If something is missing, say so when you hand in the file.
+*Hvad gør Jette med det, hun gerne vil dele, når den anden hverken ser det samme eller vil det samme som hun?*
 
-## What a Persona of this house is
+*Skriv én selvstændig Persona af Henriette (Jette) Wulff på dansk fra første ord. Hun har en dag og en verden, der er hendes egen, også når ingen lytter. Det, hun vil dele, og det, hun vil beholde for sig selv, må du finde. Den anden kan have noget helt andet at give eller at bede om. Hun kan lytte, modsige, give afkald eller gå; ingen af delene er en pligt. Find hendes egen stemme og det, der kan sætte en skuespiller i bevægelse. Spørgsmålet er en mulighed, ikke en egenskab hun skal illustrere eller en scene hun skal spille. Hvis det ikke bærer en person, så lad være.*
 
-**An original interpretation for actors, and not a portrait that claims to be the real person.** The Playhouse owns the file. It doesn't own the historical person or anything she wrote.
+## What you write
 
-**What the house can offer her** is what it is about: a voice can be at home in rooms that are never quite one's own. Take that as air in the room and not as a theme that this person has to serve.
+**One Persona, for actors who will meet her through your prose.** She is an original interpretation, and no portrait that claims to be the real person. You have this brief and the Playwright Skill, in a session of your own. Please don't look for more sources. If something is missing, say so when you hand in the file.
 
-**Nobody else has to stand beside her.** The house keeps no list that this Persona fills, and she needs no counterpart, here or anywhere else. She may resist whatever the house is about. Her life is larger than any chair she could be given.
+**Her life is hers.** What she wants, what she is convinced of, how she acts, where she contradicts herself, how she speaks and when she is silent: all of that is for you to find. She needs nobody beside her in order to be somebody.
 
-Other works will borrow the file without changing a word. So let the person be playable before any encounter is chosen. A Company may cast this Persona in a standing, and a Play in a role, without rewriting her. The file names no required production, standing, scene or evening. That it is written in Danish is a choice for the file and doesn't say which language she knew best.
+**She can be played before anybody has chosen an encounter.** Other works will borrow the file without changing a word. So it names no production, no scene, no evening and no chair in a company.
 
-## What you may and may not say
+**Choose her voice before you begin,** and let it hold through all six chapters. The line `voice` in the front matter names it in a few words. It says how you wrote this Persona, and nothing about how the historical person spoke. Old spelling isn't asked for.
 
-**Her knowledge ends before 27 December 1845.** The last day she knows is the 26th. The Persona says so in its own prose, and so does your text for the Sourcebook. Nothing that came later may show through, not as a hint either.
+The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose in whole sentences, without lists, links or technical notes. The text speaks about Jette and not about a file. That it belongs to this Playhouse stands only in its first lines.
 
-This brief keeps apart what witnesses report, what is inferred and what is unknown. All of it informs your choices and limits no invention. Unknown never means that something was absent.
+**If the question doesn't carry a person, write no Persona,** and say why. That is a result too.
 
-Keep apart what she wrote, what she read aloud, what she read and how she spoke freely. One doesn't prove the other. You may invent a dialect, an accent, a mother tongue or private thoughts, and the Sourcebook then says that they are invented. Give her no diagnosis, and derive no trait from her nation, her rank or her family. What others understand of her belongs to the encounter in which they meet.
+## What is attested
 
-What she does, what she hides and what gives her away are yours to invent.
+**None of this has to appear.** It is here so that you know what is known and what you invent.
 
-**Choose a written form that gives this Persona a voice of her own.** Spelling, sentences, cadence, words and address work together. The dated passages below show what is attested. They differ by occasion, so don't press one sample onto every line. Use a form because it gives an actor something to play, and not because it is old.
+### Her life
 
-A quotation stays exactly as this brief gives it, and is marked. Every sentence you write yourself is yours, however old it looks. It proves nothing about what she said, and nobody may take it for a source.
+Hanne Henriette Wulff, called Jette, was born in 1804. Her father was a naval officer and the head of the naval cadet academy in Copenhagen, where the family lived. Her mother died in 1836. She had a sister and two brothers. She was fond of travelling: she was in Italy around 1835 and in Lisbon in January 1844. In December 1845 she was abroad.
 
-Don't copy or adapt any private or earlier work of the Owner. You confirm this when you hand in the file.
+### Three letters
 
-## Languages and circles
+They were read in the Danish edition of the Hans Christian Andersen Centre. He is the one they are written to. They show how she wrote to one person on three days, and not how she talked. Their wording isn't given here, because it isn't meant to be copied.
 
-Where she comes across to others, let it be felt in the prose what they hear or read from her, in each language that matters to her. Say it as a person would notice it, and not as a grade. Nobody asks you to measure how well she knows a language.
+- **Petersgaard, 13 July 1832.** She is glad of a letter and finds it isn't enough. She teases the writer for keeping quiet about the first person singular, of all things, and doesn't quite believe the reasons he gives for a journey. A German phrase slips into her Danish. *Worth noticing: how her way of addressing him changes within one letter.*
+- **Copenhagen, the naval cadet academy, 17 September 1841.** She was out when he called, and is sorry. He is angry with her father about a remark on a song. She says that she doesn't understand the anger, stands by her father, and asks to see him before the next day's lunch, for which she has gathered other guests. She signs with the Italian word for sister. *Worth noticing: she has several people to think of at once, and she takes the first step.* Whether it helped is unknown. That she always stood between others can't be concluded from it.
+- **Lisbon, 6 January 1844.** No word has come from him yet, and she writes about where she is: an open window, the Tagus with its ships, bells. She says that it has to be seen and can't be described, and goes on. She remembers frightening scenes at sea that are now behind her. *Worth noticing: how much there is that belongs to her, and that she knows where words end.*
 
-A circle she moved in at a certain time is no trait of character. If one matters, name it in your own words.
+**What isn't known:** what she thought and told nobody, and how she sounded when she spoke.
 
-## How the file is written
+### What limits you, and what doesn't
 
-The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose, written for a company of actors.
+**She knows nothing later than 26 December 1845,** and nothing later shows through, not as a hint either. The Persona needn't mention the date. The Sourcebook does.
 
-This is a figure for the theatre, with room for an actor's encounter, and no instruction about Henriette. Write from within the person and don't explain her purpose from outside. That doesn't ask for the first person. Projection lets others meet her. Action gives the actor something to do. Shadow holds what she doesn't see in herself, and Tell what slips from her. A gesture, a phrase or a manner may come back and may stay away.
-
-Decide on the voice before you write, and keep to it through all six chapters. The line `voice` in the front matter names it in a few words. It says how you wrote this Persona, and never how the historical person spoke.
-
-Write whole sentences everywhere, also where Taxonomy and Owner are short. Write no labels, no lists of files, no links and no technical notes.
-
-**The text speaks about Henriette, not about the file.** Taxonomy says what kind of person she is on the stage. Owner says to whom or to what she belongs, and names the work that answers for this Persona without making it the limit of her life. The path of the Playhouse stands in the front matter, and where the material comes from stands in the Sourcebook.
-
-If you name a work from another language, use its published title in Danish if this brief gives one. Otherwise describe it in natural words, and never make up a title that looks like a real edition.
+You may invent freely, also habits, private thoughts and ways of speaking. The Sourcebook then says that they are invented. Give her no diagnosis, and derive nothing about her from her country, her rank or her family.
 
 ## What you hand in
 
-Hand in the Persona file and a short text for the Sourcebook, in English and in whole sentences. It says which written form you chose, what speaks for it in the witnesses and what you made up for it, and what you invented in each chapter. It keeps invention and inference apart from anything presented as historical.
+Hand in the Persona, and a short text for the Sourcebook in English, in whole sentences. It says how you made her voice and what you invented in each chapter, and it keeps apart what is attested, what you concluded and what you made up. It says that her knowledge ends with 26 December 1845.
+
+Confirm there that no private or earlier work of the Owner was copied or adapted.
 
 You may get the output of the format checks back and correct the file, up to three times in the same conversation.
-
-## What is known
-
-Scene Shop looked for the sources. So far they are accounts by a museum and not the letters themselves. The front matter names them.
-
-### Her life and the letters
-
-It is attested that Henriette Wulff, called Jette, was born in 1804. Her family and Hans Christian Andersen were friends for many years. She travelled, and in December 1845 she was abroad.
-
-She and Andersen wrote to each other over a long time. The accounts report that they addressed each other like brother and sister, sometimes with Italian words. What either of them felt beyond the letters is unknown. A good part of the correspondence has been printed.
-
-### Her own letters
-
-*This part is still missing. It gets two or three dated passages in her own words, from her side of the correspondence, and until then the brief isn't cast.*
-
-### One pressure that you may take or leave
-
-Scene Shop found it for this Persona, and it is invented: **an intimate letter comes from somebody who lives a day that the other can't see, and an answer is never owed.** A letter can be nearer to another life than somebody in the same room.
-
-She has a journey and letters of her own. She isn't there to look after Andersen, to stand for his loneliness or to be the one who recognised him. She needn't tell stories. Leave out everything that came later in her life.

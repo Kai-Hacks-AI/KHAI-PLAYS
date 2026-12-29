@@ -8,52 +8,33 @@ registration:
   branch: commission/playhouses-andersen-personas
   rehearsal: rehearsal/playhouses/andersen-personas
 files:
+  - playhouses/andersen/README.md
   - playhouses/andersen/repertoire.md
   - playhouses/andersen/sourcebook.md
 candidates:
-  - playhouses/andersen/personas/hans-christian-andersen.md
   - playhouses/andersen/personas/henriette-wulff.md
 author_briefs:
-  - playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md
   - playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-henriette.md
-waits_for:
-  - "the first Opening of the Andersen Playhouse"
-  - "for each brief that says so, dated passages in the person's own words"
 ---
 
 # Commission for the Personas of the Andersen Playhouse
 
-**This is the second step of the house.** It opens first with its Place, its Company and its first objects. Then the people come who can be cast in it. The Owner asked for this order on [28 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159716132).
+**The first voice asked for is Henriette (Jette) Wulff.** The Owner said yes to preparing her brief and its evidence, and then to this package, on [29 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179884518). The question and the evidence are Scene Shop's.
 
-## Who is asked for
-
-**Each Persona is a candidate, written by an author of its own and accepted or refused alone.** The house may hold any number of them, or none. The list isn't a cast to be completed, and the other Playhouse is no measure for it.
-
-| Persona | Brief |
-|---|---|
-| [Hans Christian Andersen](author-brief-andersen.md) | ready |
-| [Henriette Wulff](author-brief-henriette.md) | waits for dated passages from her own letters |
-
-All are written in Danish, each in a voice of its own.
-
-Bernhard Severin Ingemann is a possible later voice and has no brief.
-
-**Henriette Wulff was abroad until the spring of 1846.** She can belong to the Company of this house all the same. A Play set in Berlin in December 1845 can't have her in the room without saying that it invents that. Nothing here says that she or Andersen will be *Fortæller*.
-
-**What is missing for Henriette Wulff:** two or three dated passages in her own words from before 27 December 1845, from her side of the correspondence, with the page. Scene Shop named Topsøe-Jensen's edition of 1959 as the place to look. A letter by Andersen to her doesn't fill the gap.
+**A Persona is written by an author of its own and accepted or refused alone.** The house may hold any number of them, or none. Whoever comes after her gets a brief and a question to the Owner of their own. Nobody is announced here, and no list has to be filled.
 
 ## What a Persona doesn't settle
 
-**Being written isn't being cast.** Who sits on which chair is decided later, in a Casting of its own. No Persona names a chair, and none is written to fit one. A Play that borrows one of them says so itself.
+**Being written isn't being cast.** Who takes a Position is decided later, in a Casting of its own. This Persona names none, and she isn't written to fit one. Her author isn't told that a Position may be waiting.
 
-## When it can begin
+She was abroad in December 1845. A Play set in Berlin at that time can't have her in the room without saying that it invents that.
 
-It begins after the first Opening of the house, because each Persona names `playhouses/andersen/playhouse.md` as its owner, and because a closed Rehearsal takes nothing more. A brief that is ready doesn't wait for one that isn't. If a Persona comes too late for this Rehearsal, it goes into the next.
+## Beside the first Opening, not in it
 
-**The briefs ask for no Language or Tongues Pattern.** The older ones did, and those Patterns haven't opened. The new briefs ask the author to let others notice how somebody speaks, in ordinary prose. If the Patterns open later, a Persona can be connected to them in a Sync or a later Opening. *The Owner has not decided this yet.*
+**This commission has a Rehearsal of its own, as [the first one](../playhouses-andersen/commission.md) said.** So the house opens without waiting for her, and she isn't hurried by the Opening. The brief can be accepted and the Persona written before the house has opened. She can be accepted as well. Only the Closing waits, because her file names the Place of the house as its owner: after the first Opening, a Sync brings the Place into this Rehearsal.
+
+The brief asks for no Language or Tongues Pattern. If those open later, she can be connected to them in a later Opening.
 
 ## Whose yes it takes
 
-The Owner accepts this package. Each writing session then needs an authorization and a yes of its own, and so does each reading by a model. After that the Owner accepts each Persona, the Closing and the Opening.
-
-**This commission authorizes no session with a model and no casting.**
+The Owner accepts this package. The writing session has [an authorization](authorizations/auth-001.md) and needs a yes of its own, and so does each reading by a model. After that the Owner accepts the Persona, the Closing and the Opening. A casting is a separate question.

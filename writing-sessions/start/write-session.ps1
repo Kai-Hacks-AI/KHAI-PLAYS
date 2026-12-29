@@ -111,7 +111,8 @@ function Read-Authorization([string]$commit) {
 
 # An authorization that was right once may be outdated. GitHub's state of today decides.
 function Assert-Current($allowed, [string]$commit) {
-  $branch = "rehearsal/$UNIT"; $tip = "refs/remotes/origin/$branch"
+  # The Rehearsal has the name of the commission. A unit can have a second one, as the Personas of a Playhouse do.
+  $branch = 'rehearsal/' + (($Commission -split '/')[-1] -replace '^([a-z]+)-', '$1/'); $tip = "refs/remotes/origin/$branch"
   Invoke-Git fetch --quiet origin "+refs/heads/${branch}:$tip"
   if (-not $Draft) {
     & git -C $Repo merge-base --is-ancestor $commit $tip
