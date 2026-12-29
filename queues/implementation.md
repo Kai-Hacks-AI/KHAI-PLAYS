@@ -66,7 +66,7 @@ No other ruleset changes. No token, no right and no secret is added.
 **This is the one step that touches what others wrote, so it has its own yes.**
 
 - The Postmaster runs a small program once. It isn't delivered to `repertoire`. It stays on our branch, and the Owner's yes names its SHA-256.
-- **The yes is for the program and its rule, and not for a list,** because the queues grow every day. The program converts what is there at that moment. Yesterday's seven commissions are eleven by now, with 31 records and 12 letters.
+- **The yes is for the program and its rule, and not for a list,** because the queues grow every day. The program converts what is there at that moment. The seven commissions of this morning are eleven by now, with 31 records and 12 letters.
 - **One plain commit on each queue.** Each text stays as it is, byte for byte, below its new envelope. The commit message lists old and new place. No force push, and the old commits stay.
 - **Where each commission goes** is its scope, by the table in the design. The program proposes, and the Impresario, who wrote them, confirms the names before the run. No program guesses a scope.
 - **The same commit writes one commission for each issue behind an open registration,** with `formerly: issue 499`. There are 13 open registrations and 12 issues, because both of the Andersen house stand on #500.
