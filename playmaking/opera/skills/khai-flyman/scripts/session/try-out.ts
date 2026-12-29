@@ -65,8 +65,10 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
     if (adapter.showsRequest) {
-      const { more, fewer } = apart(linesOf([...(first?.whole ?? [])], room.folder), [...(sent?.around ?? []), ...linesOf([message.text], room.folder)]);
-      tell(sent !== null && !more.length && !fewer.length, 'its own records show everything that it sent, and nothing else', `${more.length} lines more, ${fewer.length} fewer`);
+      // Our message stands between the program's own words and its note on the day and the place.
+      const noted = sent?.around.toSpliced(linesOf(sent.before, room.folder).length, 0, ...linesOf([message.text], room.folder)) ?? [];
+      const { more, fewer, from } = apart(linesOf(first?.whole ?? [], room.folder), noted);
+      tell(sent !== null && from === null, 'its own records show everything that it sent, in its order, and nothing else', `${more.length} lines more, ${fewer.length} fewer, and they part at line ${(from ?? 0) + 1}`);
     }
     if (message.opening !== null) tell(first?.opening === message.opening, 'our opening text stands in place of the program\'s own', first?.opening.slice(0, 80));
     const helpers = reading.ran?.helpers ?? [];

@@ -116,7 +116,7 @@ cost_ceiling: null
 
 - Our message went out once, by itself, in a part of its own. The note that Claude Code makes of our message isn’t enough, because it stays the same when more is sent with it.
 - No tool was offered, and the request has no field and no setting that the runner doesn’t know.
-- What stood around the message is the same, line for line, as in a trial without anybody’s account. `start` makes that trial itself, just before the reading begins. Only the name of the room and the day may differ.
+- What stood around the message is the same, line for line and in the same order, as in a trial without anybody’s account. `start` makes that trial itself, just before the reading begins. Only the name of the room and the day may differ.
 - An opening text of ours, if there is one, stands there word for word, after the one line in which the program names itself.
 - No second request about something else was sent.
 

@@ -33,7 +33,7 @@ test('a note that the program makes for itself changes nothing', () => {
 test('an address that travels before our message is seen, although the note of our message stays the same', () => {
   const one = sent({ user: { role: 'user', content: [text("<system-reminder>\n# userEmail\nThe user's address is nobody@example.org.\n</system-reminder>\n"), text('Lies.\n')] } })!;
   assert.equal(one.ours, false);
-  assert.deepEqual(apart(sent()!.around, one.around), { more: ['<system-reminder>', '# userEmail', "The user's address is nobody@example.org.", '</system-reminder>', 'Lies.'], fewer: [] });
+  assert.deepEqual(apart(sent()!.around, one.around), { more: ['<system-reminder>', '# userEmail', "The user's address is nobody@example.org.", '</system-reminder>', 'Lies.'], fewer: [], from: 3 });
 });
 
 test('another message, a second one, or one that comes twice is not ours', () => {
@@ -65,5 +65,11 @@ test('the same request once more, after a broken line, is no other one', () => {
 
 test('rooms, days and the cut into blocks don\'t count, and every other word does', () => {
   assert.deepEqual(linesOf(['a\nb', "Today's date is 2027-01-02."], '/x/one'), linesOf(['a', '\nb', "Today's date is 2028-03-04."], '/x/two'));
-  assert.deepEqual(apart(['a', 'b', 'b'], ['b', 'c']), { more: ['c'], fewer: ['a', 'b'] });
+  assert.deepEqual(apart(['a', 'b', 'b'], ['b', 'c']), { more: ['c'], fewer: ['a', 'b'], from: 0 });
+});
+
+test('the same lines in another order are not the same', () => {
+  assert.deepEqual(apart(['a', 'b', 'c'], ['a', 'c', 'b']), { more: [], fewer: [], from: 1 });
+  assert.deepEqual(apart(['a', 'b', 'b'], ['a', 'b']), { more: [], fewer: ['b'], from: 2 });
+  assert.equal(apart(['a', 'b', 'b'], ['a', 'b', 'b']).from, null);
 });

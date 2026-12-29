@@ -40,12 +40,14 @@ export async function dryRun(stage: Stage, adapter: Adapter, { version, model, e
 
   if (expected) {
     if (sent) {
-      const { more, fewer } = apart(expected.around, sent.around);
+      const { more, fewer, from } = apart(expected.around, sent.around);
       const notes = sent.notes.filter(one => !expected.notes.includes(one));
       tell(`Its own notes, which the model doesn't get: ${notes.length ? `with the login there are also ${notes.join(', ')}` : 'the same kinds as without the login'}`);
-      tell(more.length || fewer.length || !sent.ours ? `What the model got beside the message is NOT the same as without the login: ${more.length} lines more, ${fewer.length} fewer` : 'What the model got beside the message is the same as without the login, line for line');
+      const how = more.length || fewer.length ? `${more.length} lines more, ${fewer.length} fewer` : from !== null ? `the same lines in another order, from line ${from + 1} on` : 'the message itself was another one';
+      tell(from !== null || !sent.ours ? `What the model got beside the message is NOT the same as without the login: ${how}` : 'What the model got beside the message is the same as without the login, line for line and in the same order');
       for (const line of more) tell(`  more:  ${covered(line)}`);
       for (const line of fewer) tell(`  fewer: ${covered(line)}`);
+      if (from !== null && !more.length && !fewer.length) for (const [when, lines] of [['without', expected.around], ['with', sent.around]] as const) tell(`  ${when} the login: ${covered(lines[from])}`);
     } else tell("Its records don't show everything that it sent");
   }
   if (wrong.length) tell(`What ran differs in: ${wrong.join(', ')}`);
