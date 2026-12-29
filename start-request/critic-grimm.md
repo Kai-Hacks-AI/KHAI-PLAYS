@@ -19,7 +19,7 @@ In this order, each text whole, in German, under its title and the one line that
 1. [Schauspielhaus Grimm](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/8d42bd9e/playhouses/grimm/playhouse.md), the Place
 2. [Die Gesellschaft](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/text-overview.md), the overview, in a copy without the invitation to visitors
 3. [Herausgeber](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/8d42bd9e/playhouses/grimm/company/teller.md)
-4. [Von Hand zu Hand](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/8d42bd9e/playhouses/grimm/company/process/von-hand-zu-hand.md)
+4. [Von Hand zu Hand](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/2fd0c850/playhouses/grimm/company/process/von-hand-zu-hand.md), with the word you corrected on 29 December
 5. [Regie](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/8d42bd9e/playhouses/grimm/company/director.md)
 
 Then the question: **What do you make of this Company as it stands?**
@@ -46,9 +46,9 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 **The Critic reads only what is finished.** So these come first:
 
-1. **The marks of the German reading** (`auth-009`) are checked, and you have decided on each correction.
-2. **Scene Shop has read the texts side by side** (company/91), and you have decided whether anything in them changes.
-3. **What changes is cast,** the overview together with its reading copy, and the house check passes.
+1. **The marks of the German reading** (`auth-009`) are checked, and you have decided on each correction. *Done: one word in* Von Hand zu Hand.
+2. **Scene Shop has read the texts side by side** (company/91), and you have decided whether anything in them changes. *Done: nothing changes.*
+3. **The correction is cast** (company/93). *This is what is left.* The draft names the corrected text, so it holds only after that.
 
 **If a text changes after your yes, the yes is void,** and you get this page again with the new text. The runner refuses such a reading by itself.
 
@@ -60,13 +60,13 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 ## The words of a yes
 
-> Yes to one reading of Schauspielhaus Grimm by the Critic, as in the draft `auth-006` of `playhouses-grimm` with SHA-256 `308e9632202986ac54bb1976996bc726c8e50517a157e7b4858a4b47f7b898c3`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
+> Yes to one reading of Schauspielhaus Grimm by the Critic, as in the draft `auth-006` of `playhouses-grimm` with SHA-256 `92730f8f2b9ee1d30fe83aa60743e395eb58a7a9aac7571ac838f7ff08aa1cc5`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
 
 ---
 
 ## For the Impresario
 
-**One Casting in two commits, ready as patches** (company/92). Please raise it when the list above is done. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
+**One Casting in two commits, ready as patches** (company/92). Please raise it when the correction has been merged. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
 
 ```text
 git fetch origin rehearsal/playhouses/grimm claude/project-thread-rvkaru
@@ -81,7 +81,7 @@ git show $O/4-critic-authorization.patch | sed "s/^+  commit: null/+  commit: \"
 git show HEAD:$A | sed "s/^  commit: \"$P\"/  commit: null/" | sha256sum
 ```
 
-The last line must print `308e9632202986ac54bb1976996bc726c8e50517a157e7b4858a4b47f7b898c3`, the hash in the Owner's yes. It shows that nothing but the commit was added.
+The last line must print `92730f8f2b9ee1d30fe83aa60743e395eb58a7a9aac7571ac838f7ff08aa1cc5`, the hash in the Owner's yes. It shows that nothing but the commit was added.
 
 | Patch | Brings |
 |---|---|

@@ -1,6 +1,6 @@
 # What stands between each house and its Opening
 
-*company/90, for the Impresario. State of 29 December 2026, 20:15 Copenhagen. Nothing here is raised or started. Don't show this page to an author, a reader or the Critic.*
+*company/90, for the Impresario. State of 29 December 2026, 22:00 Copenhagen. Nothing here is raised or started. Don't show this page to an author, a reader or the Critic.*
 
 **No text is missing in either house.** What is left are readings, the Owner's decisions about them, and three pull requests per house. No Persona has to be written first.
 
@@ -13,7 +13,7 @@
 | | The Place, *Fortæller*, *Eftertryk*, *Andersen*, the overview, the records | accepted | |
 | | Danish reading with Claude Code, `auth-007` | held. The answer lies with the Owner | |
 | 1 | **Danish reading with Codex,** `auth-008` | cast. The Owner allowed it if the local check and the dry run pass | the Impresario checks, **the Owner starts** |
-| 2 | Every mark of both readings is checked by hand | **open: how the marks reach whoever checks them** | the Owner decides, then Preview Panel and Scene Shop |
+| 2 | Every mark of both readings is checked by hand | the way is decided, see below. It begins after the Codex reading | Preview Panel and Scene Shop, then the Owner |
 | 3 | Corrections, if any, and the sentence about the readings in the Sourcebook | the sentence is drafted, its numbers come from step 2. The Sourcebook still says only that no native Danish literary reader has read the texts | Preview Panel prepares, the Owner approves |
 | 4 | **The Critic,** `auth-006` | ready as patches since company/92 | **the Owner's yes** and a dry run |
 | 5 | The Closing: one line in the registration | not prepared, small | the Impresario raises, the Owner approves |
@@ -25,13 +25,13 @@
 | | Step | State | Whose turn |
 |---:|---|---|---|
 | | The Place, *Herausgeber*, *Von Hand zu Hand*, *Regie*, the overview, the records | accepted. The author left out a Pitch, and the Owner agreed | |
-| | German reading with Claude Code, `auth-009` | held. **One is enough,** we advise | |
-| 1 | **The marks of that reading** | with the Owner, who reads the German | **the Owner** |
-| 2 | Corrections, if any, and the sentence about the reading in the Sourcebook | the sentence is drafted, its numbers come from step 1 | Preview Panel prepares, the Owner approves |
-| 3 | **The Critic,** `auth-006` | ready, with its patch | **the Owner's yes** and a dry run |
-| 4 | The Closing | as with Andersen. It can come before Andersen's Opening | the Impresario raises, the Owner approves |
-| 5 | A Sync after Andersen's Opening, then its own | the same | the Impresario raises, the Owner approves |
-| 6 | The front page gets the second link | the program is ready | the Impresario raises, the Owner approves |
+| | German reading with Claude Code, `auth-009` | held and checked by the Owner: one correction | |
+| | Scene Shop's reading of the texts side by side (company/91) | accepted by the Owner, nothing changes | |
+| 1 | **The correction,** with the sentence in the Sourcebook and the line in the acceptance | three commits, ready (company/93, company/94) | the Impresario raises, **the Owner approves** |
+| 2 | **The Critic,** `auth-006` | ready as patches, renewed for the corrected text | **the Owner's yes** and a dry run |
+| 3 | The Closing | as with Andersen. It can come before Andersen's Opening | the Impresario raises, the Owner approves |
+| 4 | A Sync after Andersen's Opening, then its own | the same | the Impresario raises, the Owner approves |
+| 5 | The front page gets the second link | the program is ready | the Impresario raises, the Owner approves |
 
 **If a text is corrected,** the Critic's draft names an old hash. We renew it, and the Owner gets the new words of a yes. A correction to the overview goes into its copy for the readers too.
 
@@ -40,24 +40,23 @@
 **Andersens Teater**
 
 1. **The reading with Codex.** The Owner starts the dry run and then the reading. Everything else on this road waits for it, because no text is corrected before it.
-2. **The way of the marks,** decided now, so that step 2 doesn't stop. See below.
+2. **The marks of both readings,** passed on as the Owner decided. See below.
 3. **The Critic's Casting.** [Ready as patches](../start-request/critic-andersen.md#for-the-impresario) since company/92. It is raised only after the corrections.
 
 **Schauspielhaus Grimm**
 
-1. **The Owner's look at the marks.** It waits for nothing in the other house.
-2. **The sentence for the Sourcebook, with corrections if any.** We prepare it as soon as the numbers are there.
-3. **The Critic.** Its page advised waiting for Andersen. The Owner may also hold it earlier: only the Opening has to come second.
+1. **The correction.** Ready since company/93. It waits for nothing in the other house.
+2. **The Critic,** as soon as the correction is merged. The Owner may hold it before Andersen's: only the Opening has to come second.
+3. **The Closing,** after the Critic's letter.
 
-## One question for the Owner
+## How the marks reach whoever checks them
 
-**How do the marks of the Danish readings reach whoever checks them?** The answers stay private, and the post is public. We propose that only the number of the passage, the marked words and the reason go into the post, without the reader's name. The marked words are the house's own and public anyway. The rest of each answer stays with the Owner. This starts after the Codex reading, so that nobody corrects anything before.
+**The Owner decided it on 29 December.** After the Codex reading, Preview Panel and Scene Shop get three things for each mark through the post: the number of the passage, the marked words of the house's own text, and the concern in a few words. Which reader made it, and the rest of each answer, stay private. We check each by hand, and every proposed correction goes to the Owner.
 
 ## What nobody has prepared yet
 
-- The way of the marks, above, and a list to enter them in.
+- A list to enter the marks in.
 - The words for the two Closings, Syncs and Openings.
-- **The question of the acceptance that needs all texts side by side:** does one say again what another already does? The records and approvals we found speak of the texts one by one. It is commissioned now, to Scene Shop (company/91), and comes before the Critic in both houses.
 
 ## The Personas stand beside the road
 

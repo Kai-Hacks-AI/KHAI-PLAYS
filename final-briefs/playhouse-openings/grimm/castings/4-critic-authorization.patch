@@ -1,6 +1,6 @@
-From 7e853e231789356f8ce0e6b44ecf4d48277f07fa Mon Sep 17 00:00:00 2001
+From b647bbba593f1b01f485e30d2272b45e12cd5a6d Mon Sep 17 00:00:00 2001
 From: Preview Panel <preview-panel@plays.kaihacks.ai>
-Date: Tue, 29 Dec 2026 19:31:37 +0000
+Date: Tue, 29 Dec 2026 20:47:53 +0000
 Subject: [PATCH] CAST: the authorization of the Critic's reading of
  Schauspielhaus Grimm (auth-006)
 
@@ -13,7 +13,7 @@ Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
 
 diff --git a/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-006.md b/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-006.md
 new file mode 100644
-index 0000000..bc88883
+index 0000000..a3ecf7c
 --- /dev/null
 +++ b/playhouses/grimm/commissions/playhouses-grimm/authorizations/auth-006.md
 @@ -0,0 +1,64 @@
@@ -53,7 +53,7 @@ index 0000000..bc88883
 +      - path: playhouses/grimm/company/teller.md
 +        sha256: "e9deeeebea252c82f5b300e298cb1a03fa0f7cf4007f909755d51da6e5b42b4a"
 +      - path: playhouses/grimm/company/process/von-hand-zu-hand.md
-+        sha256: "beff932f3f0984343aeb04b4af8c3a14638dd5015ac438ce6f6716de50b289d7"
++        sha256: "4405442210ef3fe5a9b85b86996dca7526c6fbac32c77fe1a4ac35b7a78044d5"
 +      - path: playhouses/grimm/company/director.md
 +        sha256: "c10687170188b950aa779bcef688e5433fa32af5708648265fe80f83c3e45ec4"
 +      - path: playhouses/grimm/commissions/playhouses-grimm/reading-critic.md

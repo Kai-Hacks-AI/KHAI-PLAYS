@@ -19,9 +19,9 @@
 
 | Draft | SHA-256 |
 |---|---|
-| [`auth-006`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-006.md), the Critic | `308e9632202986ac54bb1976996bc726c8e50517a157e7b4858a4b47f7b898c3` |
+| [`auth-006`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-006.md), the Critic | `92730f8f2b9ee1d30fe83aa60743e395eb58a7a9aac7571ac838f7ff08aa1cc5` |
 | [`auth-007`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-007.md), first German reading. **Cast, refused by the runner, and replaced by `auth-009`, which is cast too** | `5185bb8c316010fe3e3564b1329ba1cc63a03a0601ae70668b793e00f601b4c0` |
-| [`auth-008`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-008.md), second German reading, only if the Owner wants it | `935f2be9fcf2812af5eee87f32acbb641306a2008ba046ebf6f6c19fdcc8009c` |
+| [`auth-008`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-008.md), second German reading. **Void since the correction of 29 December,** and renewed only if the Owner wants it | `935f2be9fcf2812af5eee87f32acbb641306a2008ba046ebf6f6c19fdcc8009c` |
 
 ## The three Castings
 

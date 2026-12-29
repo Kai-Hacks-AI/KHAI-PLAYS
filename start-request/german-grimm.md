@@ -4,7 +4,7 @@
 
 **One reading is enough here, we think, and it is a help and no condition.** You read the German yourself and have accepted these texts. What a model can add is the kind of slip that one reads over. **The test covers German, and one of the two readers passed it.** The second reading is ready as well, if you want it.
 
-**It can wait** until the Grimm house is next.
+**Done on 29 December,** under `auth-009`. You checked the reading and decided one correction, one word in *Von Hand zu Hand* (company/93). **The draft `auth-008` for a second reading is void,** because it names the text from before. We renew it only if you want that reading.
 
 ## 1. Who reads
 

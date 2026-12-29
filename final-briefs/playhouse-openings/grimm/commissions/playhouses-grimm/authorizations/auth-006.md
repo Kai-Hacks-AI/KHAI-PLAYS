@@ -34,7 +34,7 @@ sessions:
       - path: playhouses/grimm/company/teller.md
         sha256: "e9deeeebea252c82f5b300e298cb1a03fa0f7cf4007f909755d51da6e5b42b4a"
       - path: playhouses/grimm/company/process/von-hand-zu-hand.md
-        sha256: "beff932f3f0984343aeb04b4af8c3a14638dd5015ac438ce6f6716de50b289d7"
+        sha256: "4405442210ef3fe5a9b85b86996dca7526c6fbac32c77fe1a4ac35b7a78044d5"
       - path: playhouses/grimm/company/director.md
         sha256: "c10687170188b950aa779bcef688e5433fa32af5708648265fe80f83c3e45ec4"
       - path: playhouses/grimm/commissions/playhouses-grimm/reading-critic.md
