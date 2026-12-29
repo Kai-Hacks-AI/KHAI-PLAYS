@@ -4,7 +4,7 @@
 
 **It is Jette Wulff's setup with another brief.** The start files are the same. What they keep out, and why, stands on [her page](trial-on-windows.md).
 
-**It can run before anything is raised.** His Rehearsal doesn't exist yet, and the start asks for it. So the trial makes a small copy on your disk in which the package and the authorization lie as they will after the Casting. The copy is never pushed, and the commit `3aef3d2b` in it is for this trial only.
+**It runs against the real Rehearsal.** His package is cast there. His authorization isn't, because that waits for the Owner's yes, so the trial takes [the draft](../final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas/authorizations/auth-001.md). The start accepts a draft for this step only.
 
 ## Before you begin
 
@@ -12,7 +12,7 @@
 |---|---|
 | PowerShell 7, Node 24, or 22.18 and later, Claude Code 2.1.358 | as for Jette's trial |
 | The clone | `C:\src\KHAI-PLAYS` |
-| No folder | `%PUBLIC%\khai-plays\room-18-try` and `C:\khai-trial\louis` |
+| No folder | `%PUBLIC%\khai-plays\room-18-try` |
 
 These files of [`start`](start) lie in `%PUBLIC%\khai-plays\start`, with exactly these hashes. The first four are there since Jette's trial:
 
@@ -29,24 +29,24 @@ These files of [`start`](start) lie in `%PUBLIC%\khai-plays\start`, with exactly
 In a normal PowerShell 7 window:
 
 ```powershell
-$T = "C:\khai-trial\louis"
-$A = "3aef3d2bf53c3b5cd11293b2944494bb549416a2"
-$B = "rehearsal/playhouses/grimm-personas"
-git -C C:\src\KHAI-PLAYS fetch origin
-git init --bare "$T\hub.git"
-git -C C:\src\KHAI-PLAYS push "$T\hub.git" "${A}:refs/heads/$B"
-git clone -b $B "$T\hub.git" "$T\clone"
+$T = "C:\khai-trial"
+$D = "$T\ludwig-auth-001.md"
+$F = "final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas/authorizations/auth-001.md"
+New-Item -ItemType Directory -Force $T | Out-Null
+git -C C:\src\KHAI-PLAYS fetch origin claude/project-thread-rvkaru
+cmd /c "git -C C:\src\KHAI-PLAYS show origin/claude/project-thread-rvkaru:$F > $D"
+(Get-FileHash $D).Hash.ToLower()
 
 $S = "$env:PUBLIC\khai-plays\start\start-playhouse.ps1"
-pwsh -ExecutionPolicy Bypass -File "$S" ludwig-emil-grimm check -Repo "$T\clone" -AuthCommit $A | Tee-Object "$env:PUBLIC\khai-plays\louis-trial.txt"
+pwsh -ExecutionPolicy Bypass -File "$S" ludwig-emil-grimm check -Draft $D | Tee-Object "$env:PUBLIC\khai-plays\louis-trial.txt"
 ```
 
-The push goes to the new folder and not to GitHub. A warning about "push negotiation" does no harm.
+The hash must be `604ced3654379b33b46e892d0f7d8f0475048f17fbf69b5617dfe19f3cb5b3b0`, the one on [the Owner's page](../start-request/ludwig-emil-grimm.md).
 
 **It has passed if the last line says `CHECK PASSED` and these stand above it:**
 
 ```
-ok    room made: …\room-18-try, 14 files as authorized, commit 1faf690100f35aa0db9a796e37a57944b73dac60
+ok    room made: …\room-18-try, 14 files as authorized, commit 06e1da7d7a5044d744ce982ac456f0da3e85b753
 ok    Skills that the program names: khai-playwright
 ok    Skills that the author is offered, from 11 requests: khai-playwright
 ok    one of the program's own Skills is refused, asked for by its name
@@ -54,9 +54,9 @@ ok    what went to the model is on record: 12 requests, and the records show all
 ok    one other line beside the brief is noticed
 ```
 
-`louis-trial.txt` is the record. The room is removed again, and `C:\khai-trial\louis` can go too.
+`louis-trial.txt` is the record. The room is removed again, and the draft in `C:\khai-trial` can go too. Above the lines stands `LOOK  this is a try-out with a draft`, as it should.
 
-**After the Casting it is one command,** if you want to try the real thing once more:
+**Once the authorization is cast,** the same check takes it instead of the draft:
 
 ```powershell
 pwsh -ExecutionPolicy Bypass -File "$S" ludwig-emil-grimm check -AuthCommit <commit on the Rehearsal>
@@ -64,4 +64,4 @@ pwsh -ExecutionPolicy Bypass -File "$S" ludwig-emil-grimm check -AuthCommit <com
 
 ## Checked here
 
-On Linux, with the real program 2.1.358 and a stand-in for the model: exactly these steps, and the check passed. Windows is yours.
+On Linux, with the real program 2.1.358 and a stand-in for the model: the check with the draft against the real Rehearsal, and the check with the authorization cast in a copy of it. Both passed. The PowerShell lines that fetch the draft are untried, and Windows is yours.

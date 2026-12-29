@@ -9,7 +9,7 @@ unit: playhouses/grimm
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: null
+  commit: "06e1da7d7a5044d744ce982ac456f0da3e85b753"
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null

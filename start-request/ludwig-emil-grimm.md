@@ -27,9 +27,9 @@
 
 ## The words of a yes
 
-> Yes to one session that writes the Persona of Ludwig Emil Grimm, as in the draft `auth-001` of `playhouses-grimm-personas` with SHA-256 `33febabad46884540ec75e5007bda99847b4d3d0a6352b0040b4fcbf797c3912`, with one in reserve. Writing only. It holds once the package has been cast with my review, and only if nothing but the commit has been added to the draft.
+> Yes to one session that writes the Persona of Ludwig Emil Grimm, as in the draft `auth-001` of `playhouses-grimm-personas` with SHA-256 `604ced3654379b33b46e892d0f7d8f0475048f17fbf69b5617dfe19f3cb5b3b0`, with one in reserve. Writing only.
 
-**You have accepted the brief,** and this is the question that is left. Merging the pull request with the authorization says the same.
+**The brief is cast as you accepted it,** and [the draft](../final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas/authorizations/auth-001.md) now names its commit, `06e1da7d`. Nothing in it is open any more, and this is the question that is left. Merging the pull request with the authorization says the same.
 
 ## It doesn't hold up the house
 
@@ -45,49 +45,28 @@ Scene Shop reads him, then you read the German. If you want a model to look for 
 
 ## For the Impresario
 
-**Everything is prepared as patches** (company/83). The brief is the one that the Owner accepted, unchanged since `72b558fc`. Nothing is raised, and nothing starts the session.
+**The registration and the package are merged.** The package is commit `06e1da7d7a5044d744ce982ac456f0da3e85b753` on `rehearsal/playhouses/grimm-personas`, and its four files are the ones we delivered, byte for byte. Nothing starts the session.
 
-**1. The registration,** alone, on `commission/playhouses-grimm-personas` into `repertoire`: [`1-registration.patch`](../final-briefs/playhouse-personas/grimm/castings/1-registration.patch). It is one file, `delivery/commissions/playhouses-grimm-personas.json`:
+**1. The trial on Windows,** against the real Rehearsal and before anything else is cast: [his own page](../writing-sessions/trial-ludwig-emil-grimm.md). It needs no yes, because no model is asked.
 
-```json
-{"rehearsal":"rehearsal/playhouses/grimm-personas","unit":"playhouses/grimm","issue":499}
-```
-
-Issue 499 stands there because the check still wants a number. After the merge, `rehearsal/playhouses/grimm-personas` is made from the tip of `repertoire`.
-
-**2. The package,** on `workshop/playhouses/grimm-personas/ludwig-emil-grimm` into that Rehearsal: [`2-package.patch`](../final-briefs/playhouse-personas/grimm/castings/2-package.patch), the four files of [the commission](../final-briefs/playhouse-personas/grimm/commissions/playhouses-grimm-personas).
-
-**3. The authorization,** only after the Owner's yes to the session, as with Jette Wulff. It has to name the commit of the package, which exists only when that is cast. **So that one value is still open, and every other one is stamped.** In Git Bash, in a clone:
+**2. The authorization,** only after the Owner's yes to the session: [`3-authorization.patch`](../final-briefs/playhouse-personas/grimm/castings/3-authorization.patch), one file, on a new branch `workshop/playhouses/grimm-personas/ludwig-emil-grimm-session` from the tip of the Rehearsal. In Git Bash:
 
 ```text
 git fetch origin rehearsal/playhouses/grimm-personas claude/project-thread-rvkaru
-git switch -c workshop/playhouses/grimm-personas/ludwig-emil-grimm origin/rehearsal/playhouses/grimm-personas
-
-O=origin/claude/project-thread-rvkaru:final-briefs/playhouse-personas/grimm
-C=playhouses/grimm/commissions/playhouses-grimm-personas
-git show $O/castings/2-package.patch | git am
-P=$(git rev-parse HEAD)
-
-mkdir -p $C/authorizations
-git show $O/commissions/playhouses-grimm-personas/authorizations/auth-001.md | sha256sum
-git show $O/commissions/playhouses-grimm-personas/authorizations/auth-001.md | sed "s/^  commit: null/  commit: \"$P\"/" > $C/authorizations/auth-001.md
-git add $C/authorizations/auth-001.md
-git commit -m "CAST: the authorization of Ludwig Emil Grimm's writing session (auth-001)"
+git switch -c workshop/playhouses/grimm-personas/ludwig-emil-grimm-session origin/rehearsal/playhouses/grimm-personas
+git show origin/claude/project-thread-rvkaru:final-briefs/playhouse-personas/grimm/castings/3-authorization.patch | git am
+git show HEAD:playhouses/grimm/commissions/playhouses-grimm-personas/authorizations/auth-001.md | sha256sum
 ```
 
-The hash that `sha256sum` prints must be the one in the Owner's yes. **If the package goes first and alone,** stop after `P=…` and note that commit. The authorization then comes from a new branch on the Rehearsal, with `P` set to the same commit.
+The last line must print the hash in the Owner's yes. Merge with a merge commit. `<commit>` for the start is then the commit that `git am` made. The words:
 
-Merge with a merge commit, so that the commit that it names stays there. The words for the package:
+> CAST: the authorization of Ludwig Emil Grimm's writing session (auth-001)
+>
+> Position: Impresario, an authorization for the Owner's decision | one German Persona, one writing session | for the Owner: may the session be held?
+>
+> **Merging is the yes to one session,** with one in reserve for a technical failure. The brief and the thirteen files of the Playwright Skill are fixed by their hashes. No reading, no casting, no other text.
 
-> CAST: the question for a Persona of Ludwig Emil Grimm
->
-> Position: Impresario, a package for reading | one German Persona, asked for by Scene Shop's question | for the Owner: read the brief, and decide whether the session may be held
->
-> **The author gets one question, what three of his letters show, and one drawing.** The letters were read in part, and the brief says so. He isn't written for a Position, and the author isn't told of one. This is the brief you accepted. It allows no session: that is a question of its own.
->
-> No reading, no casting, no other text.
-
-**4. The session,** once the yes is there. `<text>` is `ludwig-emil-grimm`, the room is `%PUBLIC%\khai-plays\room-18`, and the file for `format-checks.mjs` is `playhouses/grimm/personas/ludwig-emil-grimm.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator).
+**3. The session,** once the yes is there. `<text>` is `ludwig-emil-grimm`, the room is `%PUBLIC%\khai-plays\room-18`, and the file for `format-checks.mjs` is `playhouses/grimm/personas/ludwig-emil-grimm.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator).
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
@@ -97,4 +76,4 @@ Merge with a merge commit, so that the commit that it names stays there. The wor
 | `start-playhouse.ps1`, knows this text too | `b6a501b1f28a3ddeed2808c8cf82671eb4bffd05a19c9124f475bdcc70870d7e` |
 | `write-ludwig-emil-grimm.txt` | `9785ca42dcef25b4511a19deb443fa009856bc1341073d89aab946a150b2b6b5` |
 
-`start-playhouse.ps1` gained one line and serves both Personas. The number on [Jette Wulff's page](henriette-wulff.md) is renewed. Her brief and her authorization are untouched. Since company/76 the session also stops if anything but the brief and the Skill reaches the author, and [his own trial for Windows](../writing-sessions/trial-ludwig-emil-grimm.md) shows it before anything is raised.
+`start-playhouse.ps1` gained one line and serves both Personas. The number on [Jette Wulff's page](henriette-wulff.md) is renewed. Her brief and her authorization are untouched. Since company/76 the session also stops if anything but the brief and the Skill reaches the author, and the trial shows it.
