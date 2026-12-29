@@ -2,11 +2,13 @@
 
 *Commission company/85. Built and tested, raised nowhere. It is step 2 of [the way there](README.md#the-way-there-step-by-step), "the register's program and its route". Its landing is the Owner's decision, and today's lines are another one.*
 
-**The commit is [`c5942d4f`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/c5942d4f245e27fbb044666d8f579c471353c46f).** It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
+**The commit is [`6ccc23bc`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/6ccc23bcf825c189d774f83226d65f5a6c1d877a),** on the state of 29 December, 23:40 Copenhagen. It takes the place of `c5942d4f`. It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
 
-## It stands on the post's new tools
+## What it stands on
 
-**Those tools aren't on `repertoire` yet.** On 29 December they still wait there in a pull request, `rigging/queue-tools` at `0b2be433`. The register writes and reads its lines with their envelope, so the commit lies on top of that one. **The Postmaster has agreed to the step and asks for this order: the new tools, then the meetings, then the register.** So once the meetings are in, we put the same change on top of both, test it again and name the new commit.
+**The post's new tools and the meetings are on `repertoire` now,** in the order that the Postmaster asked for, and the register sits beside both. One small thing is still on its way: the template check has to let the files of a meeting pass (`rigging/meeting-templates`, `cc510a58`). Our commit lies on top of that one, because both add a line in the same place. **Once it has landed, the register can be raised as it is.**
+
+**New against `c5942d4f`:** the template check would have refused every line of the register, as it refused the first meeting. It lets them pass now, with a test. Another test keeps the meetings and the register apart: neither travels with the other.
 
 **The new post doesn't have to be in use for it.** The design puts that first, and for the later steps it stays so. This step only needs the tools.
 
@@ -42,7 +44,7 @@ We chose, and each choice is one line to change:
 
 ## What meets it on the way
 
-It adds lines to the delivery check and to the delivery's README, in the same places as **the meetings** and **the switch of the post**. The register lands after the meetings, so we put ours beside theirs. Nothing contradicts, and the way in has the same shape. It goes together with the seat rules without a conflict.
+**The switch of the post** will change the delivery check and the delivery's README in the same places. Nothing contradicts. Whoever lands second puts both side by side.
 
 **The Postmaster's one wish** is that a line is judged by what it says and not by the branch it came on. The program works that way: `check <file>` knows no branch, and the way in only makes sure that lines travel alone.
 
@@ -54,8 +56,8 @@ It adds lines to the delivery check and to the delivery's README, in the same pl
 
 ## Checked
 
-**All 831 tests of the delivery ran once: 830 passed, one was skipped, none failed.** 24 of them are new. The types hold.
+**All 841 tests of the delivery: 840 passed and none failed. One is for Windows only and was skipped.** 26 of them are new. The delivery check takes the commit as Rigging, and the types hold. The whole run was on the commit before its last small change. After that change we ran again only the three test files that it touches or that belong to it.
 
 On Linux with Node 24. **Windows isn't checked,** and neither is the way in on GitHub itself: the tests run the delivery check as the workflow lays it out, on small repositories.
 
-*Words for a yes: "Owner yes to landing the register's program and its way in, as in commit c5942d4f. No line, no grant and no check of letters comes with it."*
+*Words for a yes: "Owner yes to landing the register's program and its way in, as in commit 6ccc23bc. No line, no grant and no check of letters comes with it."*
