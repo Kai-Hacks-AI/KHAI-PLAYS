@@ -50,6 +50,9 @@ test('a reading that failed gets its page too, whatever is missing', () => {
   const page = recordOf(found, message, { ...good, end: 'another program', ran: { ...good.ran!, model: 'claude-other-1-0', tools: ['Read'] } }).text;
   assert.match(page, /claude-other-1-0/);
   assert.match(page, /Read/);
+  const codex = recordOf(found, message, { ...good, end: 'another program', ran: { ...good.ran!, helpers: ['functions.exec', 'functions.wait'] } }).text;
+  assert.match(codex, /always offers.*functions\.exec, functions\.wait/);
+  assert.doesNotMatch(page, /always offers/);
   const skill = recordOf(found, message, { ...good, end: 'another Skill', ran: { ...good.ran!, otherSkills: ['deep-research'] } }).text;
   assert.match(skill, /a Skill that nobody allowed.*\*\*This reading doesn't count\.\*\*/);
   assert.match(skill, /\| Other Skills \| none \| deep-research \|/);

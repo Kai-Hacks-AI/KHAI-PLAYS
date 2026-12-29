@@ -7,7 +7,7 @@ import { Stop } from './authorization.ts';
 import type { Message } from './message.ts';
 
 /** What a program says that it was. An adapter reports it, and nothing here believes it without comparing. */
-export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[]; /** Beyond those that its adapter allows, or `unknown` when the program didn't say. */ otherSkills: string[] };
+export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; /** What a program always offers and what does nothing. Used at all, the reading doesn't count. */ helpers?: string[]; connectors: string[]; /** Beyond those that its adapter allows, or `unknown` when the program didn't say. */ otherSkills: string[] };
 export type End = keyof typeof ENDS;
 export type Reading = {
   began: Date | null; milliseconds: number | null; end: End; exitCode: number | null; ran: Ran | null;
@@ -75,6 +75,7 @@ ${table(['', 'Authorized', 'Reported by the program'], [
   ['Model', session.model, ran ? name(ran.model) : 'nothing'],
   ['Effort', session.effort, ran ? name(ran.effort) : 'nothing'],
   ['Tools', 'none', ran ? names(ran.tools) : 'nothing'],
+  ...(ran?.helpers?.length ? [['Helpers that it always offers and that do nothing', "can't be taken away", names(ran.helpers)]] : []),
   ['Connectors', 'none', ran ? names(ran.connectors) : 'nothing'],
   ['Other Skills', 'none', ran ? names(ran.otherSkills) : 'nothing'],
 ])}

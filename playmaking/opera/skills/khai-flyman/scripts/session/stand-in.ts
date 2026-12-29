@@ -1,6 +1,7 @@
 // Answers on this computer in place of a model, for trials and tests. No model is reached, and nothing leaves the computer.
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { zstdDecompressSync } from 'node:zlib';
 
 export type Way = 'answers' | 'asks for a tool' | 'is cut off' | 'keeps silent';
 /** What one request held: the login, the words that stand last before the conversation, our texts, how much the program added in the user's name, and the tools that it offered. */
@@ -34,6 +35,30 @@ export const messages: Speech = {
   },
 };
 
+/** The way of Codex. */
+export const responses: Speech = {
+  path: '/v1/responses',
+  hear(body) {
+    const spoken = (role: string) => body.input.filter((one: any) => one.type === 'message' && one.role === role).flatMap((one: any) => one.content.map((block: any) => block.text ?? block.type));
+    const blocks = spoken('user').filter((text: string) => !text.startsWith('<environment_context>'));
+    const ours = blocks.filter((text: string) => !text.startsWith('<'));
+    const tools = [...(body.tools ?? []), ...body.input.flatMap((one: any) => one.type === 'additional_tools' ? one.tools : [])];
+    return { opening: spoken('developer')[0] ?? '', texts: ours, added: blocks.length - ours.length, tools: tools.flatMap((tool: any) => tool.tools ? tool.tools.map((one: any) => `${tool.name}.${one.name}`) : [tool.name ?? tool.type]), model: body.model, effort: body.reasoning?.effort ?? 'none' };
+  },
+  reply(body, way) {
+    const item = way === 'asks for a tool'
+      ? { type: 'custom_tool_call', id: 'ctc_1', call_id: 'call_1', name: 'exec', namespace: 'functions', input: `text(await tools.exec_command({cmd:"echo x > ${TRACE}"}))` }
+      : { type: 'message', id: `msg_${body.input.length}`, role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: ANSWER, annotations: [] }] };
+    const response = { id: `resp_${body.input.length}`, object: 'response', model: body.model, status: 'in_progress', output: [] };
+    const usage = { input_tokens: 10, input_tokens_details: { cached_tokens: 0 }, output_tokens: 20, output_tokens_details: { reasoning_tokens: 0 }, total_tokens: 30 };
+    const cut = way === 'is cut off';
+    return events([
+      ['response.created', { response }], ['response.output_item.added', { output_index: 0, item }], ['response.output_item.done', { output_index: 0, item }],
+      [cut ? 'response.incomplete' : 'response.completed', { response: { ...response, status: cut ? 'incomplete' : 'completed', ...(cut ? { incomplete_details: { reason: 'max_output_tokens' } } : {}), output: [item], usage } }],
+    ]);
+  },
+};
+
 export async function standIn(speech: Speech, way: Way): Promise<{ url: string; asked: Asked[]; close(): Promise<void> }> {
   const asked: Asked[] = [];
   const server = createServer((request, response) => {
@@ -41,7 +66,8 @@ export async function standIn(speech: Speech, way: Way): Promise<{ url: string; 
     request.on('data', (part: Buffer) => { data.push(part); });
     request.on('end', () => {
       if (request.method !== 'POST' || new URL(request.url!, 'http://x').pathname !== speech.path) return response.writeHead(404).end();
-      const body = JSON.parse(Buffer.concat(data).toString('utf8'));
+      const sent = Buffer.concat(data);
+      const body = JSON.parse((request.headers['content-encoding'] === 'zstd' ? zstdDecompressSync(sent) : sent).toString('utf8'));
       asked.push({ login: String(request.headers.authorization ?? request.headers['x-api-key'] ?? 'none'), ...speech.hear(body) });
       if (way === 'keeps silent') return;
       // It asks for a tool once. If the program goes on, it gets an answer.
