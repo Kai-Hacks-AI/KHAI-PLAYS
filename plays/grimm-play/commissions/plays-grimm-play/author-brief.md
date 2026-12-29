@@ -41,8 +41,8 @@ sourcebook_front_matter:
       language: de
       edition: "Kinder und Hausmärchen, Zweiter Band. Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, Nr. 182, S. 441–443, in der Ausgabe mit 523 Seiten S. 433–435. Gelesen in der Abschrift bei Wikisource, Revision 3491274."
     - section: die-herkunft-der-erbsenprobe
-      language: da
-      edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind VII, s. 25 (Kommentar), nach Johannes Bolte und Georg Polívka, Anmerkungen zu den Kinder- und Hausmärchen der Brüder Grimm, Band III, Leipzig 1918, S. 331"
+      language: de
+      edition: "Johannes Bolte und Georg Polívka, Anmerkungen zu den Kinder- und Hausmärchen der Brüder Grimm, Band III, Leipzig 1918, S. 331, nicht selbst gelesen, sondern nach einem späteren Kommentar"
     - section: der-börsenverein-der-buchhändler-in-leipzig
       language: de
       edition: "Börsenverein des Deutschen Buchhandels, Geschichte, undated online institutionelle Geschichte"
@@ -96,7 +96,7 @@ Let the question of your own Play determine which wants or obligations cannot re
 
 Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. What presses on a role may remain. Whatever you borrow, let it be felt in the Play itself and not merely in a borrowed motif.
 
-Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. The Play may be set in 1845, but it doesn't have to be.
+No historical writer appears, Jacob and Wilhelm Grimm included, and no line says what they meant. The Play may be set in 1845, but it doesn't have to be.
 
 ## What you may borrow
 
@@ -112,7 +112,7 @@ Alongside this brief you get the full text of the Grimms' tale *Die Erbsenprobe*
 
 **What the edition of 1843 shows.** A king's son wants to marry, and his father insists on a real princess. A notice goes out with the prince's portrait. Many come, and none stands up to the questions about her birth. On an evening of storm a young woman knocks at the palace and asks to see the king. She says that she is the daughter of a mighty king far away, that she fell in love with the prince from his portrait and wants to be his wife. She has come without an entourage, because one would only have held her up. The king doubts her, and the queen takes the test on herself: three peas, six mattresses and an eiderdown. In the morning the princess says how badly she lay. So she has chosen before she arrives, and she says what she has come for. The tale never says that anybody told her what lies in the bed. This is how the source stands. It is not the question your Play has to ask, and you are free to borrow all of it, some of it or nothing.
 
-**Where the tale came from is open.** According to the literature, Wilhelm Grimm had it from his son Herman, who told it to him. No page in Herman's or Wilhelm's hand has been read for this brief. The tale stands only in the edition of 1843. From 1850 it was left out, with the reason that it probably came from a tale by Andersen. Probably is not proved. Leave it open. The Play credits neither the Grimms nor Andersen with copying from the other.
+**Where the tale came from is open.** According to the literature, Wilhelm Grimm had it from his son Herman, who told it to him. No page in Herman's or Wilhelm's hand has been read for this brief. The tale stands only in the edition of 1843. The edition of 1850 leaves it out. Where Herman had it from isn't known. Leave it open.
 
 **Keep three things apart in the Sourcebook:** what a witness shows, what you conclude from it, and what you invent. Invention needs no excuse. It only mustn't look like a witness.
 
@@ -175,7 +175,7 @@ Der Druck zeigt, was geschieht: Die Prinzessin hat den Königssohn nach seinem B
 
 ### Die Herkunft der „Erbsenprobe“
 
-Nach der Forschung hatte Wilhelm Grimm das Märchen aus der mündlichen Erzählung seines Sohnes Herman. Es steht nur in der Auflage von 1843. In der nächsten Großen Ausgabe von 1850 fehlt es, weil es wahrscheinlich aus einem Märchen von Andersen stamme. So berichtet es der Kommentar in Erik Dals dänischer Ausgabe nach den Anmerkungen von Bolte und Polívka. Gelesen wurde nur dieser Kommentar, weder die Anmerkungen selbst noch eine Handschrift der Grimms. „Wahrscheinlich“ ist kein Nachweis. Woher Herman das Märchen kannte, ist offen.
+Nach der Forschung hatte Wilhelm Grimm das Märchen aus der mündlichen Erzählung seines Sohnes Herman. Es steht nur in der Auflage von 1843. In der nächsten Großen Ausgabe von 1850 fehlt es. So berichtet es ein späterer Kommentar nach den Anmerkungen von Bolte und Polívka. Gelesen wurde nur dieser Kommentar, weder die Anmerkungen selbst noch eine Handschrift der Grimms. Woher Herman das Märchen kannte, ist offen.
 
 Die folgenden historischen Angaben können, müssen aber nicht verwendet werden. Sie sind unabhängig voneinander und legen weder Zeit noch Schauplatz fest. Im fertigen Sourcebook stehen nur Quellen, die tatsächlich verwendet wurden.
 
@@ -217,7 +217,7 @@ Belegt ist, dass die Fernbahn zwischen Leipzig und Dresden am 7. April 1839 erö
 
 ## Restrictions
 
-Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Die Begründung, mit der das Märchen 1850 wegfiel, klärt es nicht. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
+Woher der Stoff des Märchens kam und wie er überliefert wurde, ist nicht geklärt. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
 
 Die historischen Angaben sind voneinander unabhängig. Jede Angabe gilt nur für den genannten Ort, die genannte Zeit und den ausdrücklich beschriebenen Sachverhalt. „Belegt“ heißt hier, dass die genannte Quelle es berichtet. Es heißt nicht, dass jede Angabe unabhängig geprüft ist. Spätere Ereignisse belegen nicht, was die Rollen wissen, und was offen ist, darf nicht als Tatsache erscheinen. Die Straßenbeleuchtung ist nur Hintergrund. Sie ist nicht das Thema des Stücks, und das Stück erzählt auch nicht, wie eine Beleuchtung die andere ablöst. Welchen Dialekt oder welche Stimme jemand hatte und wie er sich verhielt, folgt aus den Quellen nicht.
 
