@@ -32,7 +32,7 @@ export type Adapter = {
   /** For its own login: the program keeps it in this folder. */
   keepIn(store: string): Record<string, string>;
   /** For a trial only: a model, an invented login, and what leads the program to a stand-in on this computer. */
-  trial: { model: string; login: string; speech: Speech; variables(url: string): Record<string, string> };
+  trial: { model: string; login: string; speech: Speech; variables(url: string): Record<string, string>; words?(url: string): string[] };
   /** Every installed version. */
   installed(machine: Machine): string[];
 };

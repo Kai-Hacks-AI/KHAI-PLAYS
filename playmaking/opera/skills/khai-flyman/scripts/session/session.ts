@@ -78,9 +78,9 @@ function writeRecord(room: Room, accepted: Accepted, message: Message, reading: 
 }
 
 /** Runs the program once in a room that holds only the message. It returns what happened and judges by one rule for all. */
-export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], more: Record<string, string> = {}): Promise<{ reading: Reading; remarks: string[] }> {
+export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], more: Record<string, string> = {}, moreWords: string[] = []): Promise<{ reading: Reading; remarks: string[] }> {
   const { began, milliseconds, exitCode, end: ended } = await run({
-    program, words: adapter.words(session, room), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
+    program, words: adapter.words(session, room).toSpliced(1, 0, ...moreWords), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
     input: message.text, milliseconds: session.minutes * (stage.minute ?? 60_000), said: room.said, errors: room.errors, stop: stage.stop,
   });
   const said = began ? readFileSync(room.said) : null;

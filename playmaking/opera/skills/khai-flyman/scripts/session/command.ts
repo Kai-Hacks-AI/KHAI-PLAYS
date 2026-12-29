@@ -8,6 +8,7 @@ import { withLock } from '@kaihacksai/kaal-hosts';
 import type { Adapter } from './adapter.ts';
 import { Stop, type Session } from './authorization.ts';
 import { claudeCode } from './claude-code.ts';
+import { codex } from './codex.ts';
 import { refuseBilledKeys, storeOf } from './login.ts';
 import { homeOf, needNode24, readMachine, writeMachine, type Machine } from './machine.ts';
 import { asMessage } from './message.ts';
@@ -30,10 +31,10 @@ khai session <unit> <authorization> start
 khai session <unit> <authorization> record <worktree>
     puts the public page about the reading into a worktree
 
-<program> is claude-code`;
+<program> is claude-code or codex`;
 
 const say = (line: string) => { console.log(line); };
-const adapters: Stage['adapters'] = { 'Claude Code': claudeCode() };
+const adapters: Stage['adapters'] = { 'Claude Code': claudeCode(), Codex: codex() };
 const adapterFor = (word: string): Adapter | undefined => Object.values(adapters).find(({ name }) => name.toLowerCase().replaceAll(' ', '-') === word);
 const profile = homedir();
 const home = () => homeOf(process.platform, process.env);

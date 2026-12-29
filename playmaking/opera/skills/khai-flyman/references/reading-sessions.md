@@ -6,11 +6,13 @@ In a reading a model gets one message and gives one answer. It has no tool, no c
 
 ## The steps
 
+`<program>` is `claude-code` or `codex`.
+
 | Line | What it does | Asks a model |
 | --- | --- | --- |
 | `khai machine --clone <folder>` | Writes where the clone, the rooms and the programs lie, and shows what is missing. On Windows the last two lie in `%PUBLIC%\khai-plays` unless `--rooms` and `--programs` say otherwise | no |
-| `khai try claude-code <version>` | Runs the real program against a stand-in on this computer | no |
-| `khai login claude-code` | Logs in with the subscription, in the browser | no |
+| `khai try <program> <version>` | Runs the real program against a stand-in on this computer | no |
+| `khai login <program>` | Logs in with the subscription, in the browser | no |
 | `khai session <unit> <authorization> check` | The same trial with the message of this reading | no |
 | `khai session <unit> <authorization> setup` | Makes the room with the message | no |
 | `khai session <unit> <authorization> start` | The reading | **once** |
@@ -67,7 +69,7 @@ sessions:
     role: reading
     model: <the exact name>
     effort: medium
-    program: Claude Code 2.1.351
+    program: Claude Code 2.1.351 # or Codex and its version
     tools: []
     minutes: 30
     instructions: null          # the program’s own words, or path and sha256 of an opening text of ours
@@ -93,6 +95,14 @@ cost_ceiling: null
 - **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
 - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
 - **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.
+
+## What is different with Codex
+
+- **Install it the same way,** in a folder of its own: `npm install --prefix <programs>/codex-0.179.0 @openai/codex@0.179.0`. It has no installer that has to run.
+- **It can’t be started without any tool.** Its shell, scripts, second agents, Skills, web search, hooks and everything that your account brings along, such as apps and plugins, are switched off. Four helpers are offered all the same: two for scripts, which do nothing any more, and two that write to the person. The public page lists them. If one is used at all, the reading doesn’t count.
+- **It keeps a record of everything that stood before and beside the message.** The runner knows the four parts that Codex always adds: who it is, what it may do, its helpers, and the date with the folder. Anything else, and the reading doesn’t count.
+- **It tells openly when another model answers.** Then the reading doesn’t count.
+- **A `$` directly before a word is refused.** Codex would take it for the name of a Skill.
 
 ## What is kept
 

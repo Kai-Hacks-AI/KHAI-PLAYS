@@ -33,7 +33,7 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
       const login = join(room.config, adapter.login.file);
       writeFileSync(login, trial.login, { mode: 0o600 });
       const secrets = adapter.login.secrets(trial.login);
-      const { reading, remarks } = await read({ ...stage, minute }, adapter, program, room, { ...session, minutes: 1 }, message, { authorization: { session } as never }, secrets, trial.variables(server.url));
+      const { reading, remarks } = await read({ ...stage, minute }, adapter, program, room, { ...session, minutes: 1 }, message, { authorization: { session } as never }, secrets, trial.variables(server.url), trial.words?.(server.url));
       removeTree(login);
       return { reading, remarks, asked: server.asked, left: filesWith(secrets, room.folder) };
     } finally { await server.close(); }
@@ -47,7 +47,8 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
     if (message.opening !== null) tell(first?.opening === message.opening, 'our opening text stands in place of the program\'s own', first?.opening.slice(0, 80));
-    tell(first?.tools.length === 0, 'no tool is offered', first?.tools.join(', '));
+    const helpers = reading.ran?.helpers ?? [];
+    tell(first !== undefined && first.tools.every(one => helpers.includes(one)), helpers.length ? `no tool is offered beside ${helpers.length} helpers that it can't lose and that do nothing` : 'no tool is offered', first?.tools.join(', '));
     tell(reading.ran?.otherSkills.length === 0, 'it says which Skills it has, and none is there that nobody allowed', reading.ran?.otherSkills.join(', '));
     tell(remarks.length === 0, 'there is nothing to remark', remarks.join(', '));
     tell(first?.model === session.model && first.effort === session.effort, `it is ${session.model} with ${session.effort}`, `${first?.model}, ${first?.effort}`);
