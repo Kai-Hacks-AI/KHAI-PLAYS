@@ -42,7 +42,7 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 ## 4. When
 
-**After your own reading of the German, and before the Closing.** There are no readings by other models here, because you read the German yourself. If a text changes after your yes, the yes is void and you get this page again with the new text.
+**After [the reading for German errors](german-grimm.md), if you want one, and before the Closing.** Then a correction is already in, and the Critic meets what will open. If a text changes after your yes, the yes is void and you get this page again with the new text.
 
 **The two letters shouldn't be compared as if in a contest.** Each comes from a reader who knows one house only, and a second reader of the same house would write a different letter.
 
