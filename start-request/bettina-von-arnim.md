@@ -18,7 +18,8 @@
 ## What it still waits for
 
 - **The second reading** (company/13). The first attempt couldn't open the manuscripts, and the task is free again.
-- **Tech Table's check of the references** (company/17 and company/21).
+
+**Tech Table's check of the references is in** (company/17 and company/21). Both texts that the brief rests on hold. The Weimar record couldn't be opened there either, and four of the letters neither. Nothing in the brief changes.
 
 **If nobody can open the letters,** the brief also stands without them, on what she had printed herself. Then you would say so, and the marked place comes out. We think it holds that way too, but she would be shown only as she presented herself in public.
 

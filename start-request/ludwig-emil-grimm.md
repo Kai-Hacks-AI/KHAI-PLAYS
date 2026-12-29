@@ -21,7 +21,7 @@
 
 **This is the limit you asked to keep in view.** Scene Shop read selected passages in the manuscripts and left out what it couldn't make out for certain. The back of the letter of 1815 is unread. The brief tells the author so, gives what the letters show and not their wording, and draws no temperament from them.
 
-**We haven't seen the images ourselves.** The archives can't be reached from where we work. For Jette Wulff we could read the letters again, and here we could not. Tech Table is checking whether each reference leads to the right letter. If it finds a difference, the brief changes before you decide, and so does the number below.
+**We haven't seen the images ourselves.** The archives can't be reached from where we work. For Jette Wulff we could read the letters again, and here we could not. Tech Table has checked that every reference leads to the letter it names, with its date, keeper and folio, and all of them hold (company/16 and company/18). It didn't check the reading itself.
 
 **His knowledge ends with 26 December 1845.** The brief says nothing about what came later in his life. Two letters that may be by Ludwig Hassenpflug stay out.
 

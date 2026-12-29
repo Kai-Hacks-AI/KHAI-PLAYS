@@ -1,0 +1,122 @@
+# The ground of *The Meeting*
+
+*company/26, put together on 29 December 2026 from Scene Shop's map (company/11), its readings of Andersen's diaries (company/22) and of Wilhelm Grimm's (company/28), and Tech Table's check of the references (company/15). A map and no choice: it proposes no scene. No author sees it before the Owner decides what goes into a brief.*
+
+**Andersen and the Grimms met on five days up to the end of 1845 that somebody wrote down at the time, and once more on New Year's Day.** For the two evenings with a reading there are now two witnesses who wrote apart from each other, Andersen and Wilhelm Grimm. For the other three days there is only Andersen.
+
+| Sign | What it means |
+|---|---|
+| **A** | rests on Andersen alone |
+| **W** | rests on Wilhelm Grimm alone |
+| **A + W** | both say it, each in his own diary |
+
+## The meetings
+
+### 1. Berlin, 26 July 1844
+
+- **Who:** Andersen and "Grimm". Both of Andersen's notes of that day give only the surname. That it was Jacob is a strong inference from his later memoirs. **A**
+- **What happened:** he came without an introduction, and Grimm had never heard his name. The diary and a letter of the same day agree. **A**
+- **Only in the letter:** that he had heard of one of his own tales in the Grimms' collection. It gives no title. **A**
+- **Read aloud:** nothing.
+- **From the Grimm side:** Wilhelm notes that Jacob went out that day, and nothing of Andersen.
+- **How sure:** high that he wasn't recognised. Lower for single words of the diary, where the ink shows through.
+- **Witnesses:** [diary, manuscript pp. 7–8](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912690/da/), [letter to Jonas Collin](https://andersen.sdu.dk/brevbase/brev.html?bid=3316), [Wilhelm's diary, f. 11v](https://content.staatsbibliothek-berlin.de/dc/1800353936-0026/full/full/0/default.jpg)
+
+### 2. Copenhagen, 10 August 1844
+
+- **Who:** Grimm and C. C. Rafn called on Andersen. The surname alone again. **A**
+- **What happened:** his almanac gives no conversation and no reason.
+- **From the Grimm side:** Jacob's letter of 11 August places him in Copenhagen, with Rafn and Finn Magnusen. It doesn't mention Andersen in the passages that could be read. Wilhelm was in Berlin.
+- **How sure:** high for the visit. Whether it is the one that the memoirs tell of, with Andersen packing, is open.
+- **Witnesses:** [almanac for 1844](https://andersen.sdu.dk/liv/almanak/almanak.html?aar=1844), [Jacob to Wilhelm](https://grimmarchiv.de/letters/8T9), [Fenger, pp. 27–29](https://doi.org/10.7146/mag.v27i3.66147)
+
+### 3. Berlin, 24 December 1845, at Jacob's
+
+- **Who:** Andersen and Jacob. Nobody else is named. **A**
+- **What happened:** they talked about tales. **A**
+- **Read aloud:** nothing here. Andersen read a couple of tales later that evening at Professor Zimmermann's. No titles, and no Grimm is named there.
+- **From the Grimm side:** Wilhelm lists his evening visitors, and Andersen isn't among them.
+- **How sure:** high.
+- **Witnesses:** [diary, manuscript pp. 26–28](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/), in print p. 31; [Wilhelm's diary, f. 39v](https://content.staatsbibliothek-berlin.de/dc/1800353936-0082/full/full/0/default.jpg)
+
+### 4. Berlin, 25 December 1845, at Count Bismark-Bohlen's
+
+- **That it took place, that Andersen read tales, and that Wilhelm was there: A + W**
+- **Who else:** the Savignys, Carl Savigny, and Below with his wife. **W**
+- **Read aloud:** two tales. Wilhelm liked *Grantræet* especially. The second one isn't named. **A**
+- **Not in Wilhelm's diary:** any title, and what he thought of it.
+- **Jacob:** neither of them names him. **Open.**
+- **How sure:** high.
+- **Witnesses:** [Andersen's diary, manuscript p. 28](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/), in print p. 33; [Wilhelm's diary, f. 39v](https://content.staatsbibliothek-berlin.de/dc/1800353936-0082/full/full/0/default.jpg)
+
+### 5. Berlin, 27 December 1845, at Savigny's
+
+- **The house, the evening, and that Andersen read his tales: A + W**
+- **Both brothers were there: A.** Wilhelm writes of his own evening there and doesn't name Jacob in his list.
+- **Who else, by Wilhelm's list:** Canitz and his son Julius, Rauch, Count and Countess Bismarck, Countess Bohlen, a young woman, and Carl Savigny. **W**
+- **Who else, by Andersen:** several people he didn't know, and a younger Savigny who had been in Spain and offered him a letter of recommendation. **A.** That this is Wilhelm's Carl Savigny is likely, and neither of them says so.
+- **Read aloud:** *Sneedronningen* and *Svinedrengen*. **A**
+- **Unknown:** the language he read in, and what either brother said to it.
+- **How sure:** high for the evening and the titles, middling for some names in Wilhelm's list, which the reader left as they stand.
+- **Witnesses:** [Andersen's diary, manuscript p. 29](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/), in print p. 34; [almanac for 1845](https://andersen.sdu.dk/liv/almanak/almanak.html?aar=1845), which gives date and house only; [Wilhelm's diary, f. 39v](https://content.staatsbibliothek-berlin.de/dc/1800353936-0082/full/full/0/default.jpg)
+
+### Just after the period: Berlin, 1 January 1846
+
+- **At midday at Professor Horkel's: A + W.** Andersen places both brothers there. Wilhelm names Andersen. **Jacob at the table rests on A.**
+- **In the evening at Beneke's: A + W.** Wilhelm says that Andersen was there again. Jacob isn't placed there. The host's name is read with middling certainty in Wilhelm's hand; Andersen writes of Professor Beneke.
+- **Read aloud:** no title in Wilhelm's diary.
+- **Witnesses:** [Andersen's diary, p. 1](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912506/da/), [Wilhelm's diary, f. 40r](https://content.staatsbibliothek-berlin.de/dc/1800353936-0083/full/full/0/default.jpg)
+
+**Nobody in the Play can know this day,** because it lies after the evening of the 27th.
+
+## Andersen's other readings in those days, with no Grimm named
+
+| December 1845 | Where | What he read (**A**) |
+|---|---|---|
+| 26 | Frøken Brockmann's | tales, no titles |
+| 28 | the Princess of Prussia's, her son present | *Grantræet* and *Den grimme Ælling*. A third title is crossed out |
+| 30 | Savigny's, at dinner | *Nattergalen*. Wilhelm spent that evening at home, with Horkel as his guest, as far as his entry shows |
+
+The guests and the mood of one evening can't be moved to another.
+
+## What the diaries changed in the map
+
+| The map said | The diaries say |
+|---|---|
+| the meeting of July 1844 rested on the letter | Andersen's diary of the same day tells the same. Only the tale in the collection still rests on the letter |
+| on the 25th a good reception | two tales, and *Grantræet* is the one that Wilhelm liked |
+| no account by a Grimm of the evenings in December | Wilhelm's diary has both |
+| no list of guests for the 27th | Wilhelm gives one. It need not be complete |
+| on 30 December a meal and another reading | the reading was *Nattergalen* |
+
+**One reference led to the wrong page.** For *Prindsessen paa Ærten* of 1835 the map points to page 16 of the [scan](https://www.kb.dk/e-mat/dod/130014824392.pdf#page=59). That is the title page of the booklet. The tale stands on pages 59 to 61 of the scan, 42 to 44 in print. Of the map's other 22 links, 17 lead where they say and five couldn't be checked: three to the printed diary and two to the Grimm archive.
+
+## What stays open
+
+- **Jacob on the 25th.** Nobody names him.
+- **Jacob's own voice.** No word of his about any of these meetings has been found. A note to August Böckh of 27 December is only listed, and nobody could read it.
+- **Which tale** Andersen meant in July 1844. *Prindsessen paa Ærten* of 1835 and *Die Erbsenprobe* of 1843 resemble each other, and that proves nothing.
+- **How often they met.** Andersen writes on [2 January 1846](https://andersen.sdu.dk/brevbase/brev.html?bid=3907) that he sees the brothers often. No further dates are known.
+- **The printed diary** couldn't be opened again. The pages in print come from an earlier reading, and the handwriting was read instead.
+- **Wilhelm's loose notes** ([Nachl. Grimm 1779](https://kalliope-verbund.info/de/ead?ead.id=DE-611-HS-4058807)) haven't been read through.
+- **The later accounts** of 1847 and 1855 tell of Jacob's embarrassment, of the packing and of what Wilhelm said. They are memories, and give no dates.
+- **Not read by us:** Preview Panel put this together and has not seen the manuscripts. Tech Table checked the references of the map, and not yet those of the two diary readings.
+
+---
+
+# Where this belongs
+
+**In `plays/meeting-1845/sourcebook.md`, in the section Origin,** as the part on what is attested about the meetings. The Sourcebook is written in English, and its author leaves that section to the operator. The file doesn't exist yet: it comes with the Play. Until then this page is kept here. When it moves, the links go into the list of sources in the front matter, and this part and the first paragraph stay out.
+
+## Four sentences of the present brief that no longer hold
+
+**The [author's brief](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/e6afee200f9627c8da5b673c36cc704ea90c50b6/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md) is merged and waits, so nothing is changed here.** Whoever renews it before the session should look at these:
+
+| The brief says | Now known |
+|---|---|
+| no account by one of the Grimms has been found | Wilhelm's diary tells of the evening of the 27th |
+| the first name of the younger Savigny is unknown | Wilhelm names a Carl Savigny on both evenings |
+| the count and the good reception of the 25th belong only there | the reception still does. Count and Countess Bismarck were at Savigny's on the 27th as well |
+| the meal at Horkel's on New Year's Day isn't confirmed in the second version of the diary | Andersen's own handwriting and Wilhelm's diary both have it |
+
+How much of this an author should be told is an artistic question, and it isn't answered here.
