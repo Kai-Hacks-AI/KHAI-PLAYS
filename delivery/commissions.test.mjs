@@ -1174,3 +1174,30 @@ test('R2 manifest helper generates, reverses and verifies', t => {
   assert.match(run(1, 'verify', f.path, f.registeredTip, withExtra).stderr,
     /Files remaining under source folders:\s+plays\/a\/left\.md/);
 });
+
+test('a Playhouse closes and opens only with a Company of its own', t => {
+  const units = { collections: Object.fromEntries(Object.entries(stepB.collections)
+    .map(([name, depth]) => [name === 'houses' ? 'playhouses' : name, depth])),
+  historicalEvidence: [...stepB.historicalEvidence, 'playhouses/*/commissions/*/authorizations/**'] };
+  const f = fixture(t, units);
+  const house = 'playhouses/grimm';
+  const record = { rehearsal: r1, unit: house, issue: 1 };
+  const base = f.tree({ [b]: 'original', [c1]: json(record) }, f.start);
+  f.ref('main', base);
+  const files = (extra, mark) => ({ [b]: 'original', [c1]: json({ ...record, ...mark }), ...extra });
+  const place = { [`${house}/playhouse.md`]: 'place' };
+  const company = { [`${house}/company/README.md`]: 'overview' };
+  for (const [id, work, passes] of [
+    ['without a Company', place, false],
+    ['with Positions and no overview', { ...place, [`${house}/company/host.md`]: 'position' }, false],
+    ['with the Company of the root', { ...place, [`${house}/README.md`]: 'company/README.md' }, false],
+    ['with a linked overview', { ...place, [`${house}/company/README.md`]: { mode: '120000', text: '../README.md' } }, false],
+    ['with its Company', { ...place, ...company }, true],
+    ['before its Place is written', { [`${house}/commissions/c1/commission.md`]: 'brief' }, true],
+  ]) {
+    const cast = f.verdict(`Casting ${id}`, 'Casting', { base, files: files(work) });
+    const closing = f.verdict(`Closing ${id}`, passes && 'Closing Casting', { base: cast.merge, from: close, files: files(work, { spent: true }) });
+    const opening = f.verdict(`Opening ${id}`, passes && 'Opening', { base, head: closing.head, from: r1, to: 'main' });
+    if (!passes) for (const { stderr } of [closing, opening]) assert.match(stderr, /has no Company/);
+  }
+});
