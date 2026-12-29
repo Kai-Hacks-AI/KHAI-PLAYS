@@ -802,6 +802,90 @@ function checkItems(route, paths) {
   return 'Items';
 }
 
+// The meetings of the Company: company/meetings/<name>/, one folder each. A meeting is opened on its own branch
+// meeting/<name>, where each Position that takes part adds a file of its own. Whoever opened it closes it with the
+// conclusion, and one pull request takes the whole folder to the default branch. That arrival is the minutes.
+const meetingDirectory = 'company/meetings';
+const meetingBranch = /^meeting\/([a-z\d]+(?:-[a-z\d]+)*)(?![\s\S])/;
+const meetingRoute = `A meeting travels alone, from meeting/<name> to the default branch, as new files under ${meetingDirectory}/<name>/.`;
+
+function isMeetingPath(path) {
+  const lower = path.toLowerCase();
+  return lower === meetingDirectory || lower.startsWith(`${meetingDirectory}/`);
+}
+
+/** Reads the lines between the two `---` at the top: `name: word`, `name: "words"` or `name: [word, word]`. */
+export function readFields(text) {
+  const [head, ...rest] = text.split('\n---\n');
+  if (!head.startsWith('---\n') || !rest.length) return { problem: 'It doesn\'t begin with its fields between two lines "---".' };
+  const fields = {};
+  for (const line of head.slice(4).split('\n')) {
+    const [, name, value] = /^([a-z]+): (.+)$/.exec(line) ?? [];
+    if (!name) return { problem: `The line ${JSON.stringify(line)} isn't "name: value".` };
+    if (Object.hasOwn(fields, name)) return { problem: `The field ${JSON.stringify(name)} stands twice.` };
+    const list = /^\[([a-z\d-]+(?:, [a-z\d-]+)*)\]$/.exec(value)?.[1];
+    const quoted = /^"([^"\\]+)"$/.exec(value)?.[1];
+    if (!list && !quoted && !/^[a-z\d-]+$/.test(value)) return { problem: `The value of ${JSON.stringify(name)} is neither a word, nor "words" in quotes, nor [a, list].` };
+    fields[name] = list ? list.split(', ') : quoted ?? value;
+  }
+  return { fields, body: rest.join('\n---\n') };
+}
+
+const meetingFields = {
+  question: ['from', 'with', 'subject', 'decides', 'closes'],
+  contribution: ['from'],
+  conclusion: ['from'],
+  apart: ['from'],
+};
+
+/** Says what is wrong with the files of one meeting, `{ path, problem }`, or returns undefined. */
+export function meetingProblem(name, files) {
+  const at = file => `${meetingDirectory}/${name}/${file}`;
+  const read = new Map();
+  for (const [path, bytes] of files) {
+    const file = path.slice(at('').length);
+    const [, apart, seat] = /^(?:(apart)-)?([a-z]+(?:-[a-z]+)*)\.md$/.exec(file) ?? [];
+    const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(seats, seat) ? 'contribution' : undefined;
+    if (!path.startsWith(at('')) || !kind) return { path, problem: `It isn't question.md, conclusion.md, <seat>.md or apart-<seat>.md in ${at('')}.` };
+    const { text, problem } = readPlain(bytes);
+    if (problem) return { path, problem };
+    const { fields, body, problem: wrong } = readFields(text);
+    if (wrong) return { path, problem: wrong };
+    const expected = meetingFields[kind];
+    if (Object.keys(fields).join() !== expected.join()) return { path, problem: `Its fields are ${expected.join(', ')}, in this order.` };
+    if (!Object.hasOwn(seats, fields.from)) return { path, problem: `There is no seat ${JSON.stringify(fields.from)}.` };
+    if ((kind === 'contribution' || kind === 'apart') && fields.from !== seat) return { path, problem: `It is the file of ${seats[seat]}, so it is from ${seat}.` };
+    if (!body.trim()) return { path, problem: 'It says nothing.' };
+    const reference = wrongReference([fields.subject, fields.closes, body].filter(Boolean).join('\n\n'));
+    if (reference) return { path, problem: reference };
+    read.set(kind === 'contribution' ? seat : kind === 'apart' ? `apart-${seat}` : kind, fields);
+  }
+  const question = read.get('question');
+  if (!question) return { path: at('question.md'), problem: 'A meeting begins with its question.' };
+  const { from: convenor, with: taking, decides } = question;
+  if (!Array.isArray(taking) || taking.some(seat => !Object.hasOwn(seats, seat))) return { path: at('question.md'), problem: '"with" names the seats that take part, as [a, list].' };
+  if (taking.includes(convenor)) return { path: at('question.md'), problem: 'Whoever opens the meeting takes part anyway, and isn\'t named in "with".' };
+  if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !taking.includes(decides)) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
+  for (const [key, fields] of read) {
+    const seat = key.replace(/^apart-/, '');
+    if (key !== 'question' && key !== 'conclusion' && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${seats[seat]} doesn't take part in this meeting.` };
+    if (key.startsWith('apart-') && !read.has(seat)) return { path: at(`${key}.md`), problem: 'Only a seat that spoke can stand apart from the conclusion.' };
+    if (key === 'conclusion' && fields.from !== convenor) return { path: at('conclusion.md'), problem: `Whoever opens a meeting closes it: the conclusion is from ${convenor}.` };
+  }
+  if (!read.has('conclusion')) return { path: at('conclusion.md'), problem: `The meeting is still open. ${seats[convenor]}, who opened it, closes it with the conclusion.` };
+  return undefined;
+}
+
+function checkMeeting(route, paths, name) {
+  const files = openQueue(route, paths, { queue: route.from, one: 'meeting file', own: path => path.startsWith(`${meetingDirectory}/${name}/`), way: meetingRoute,
+    correction: 'A meeting that has arrived stays as it is. Open a new one.' });
+  const old = [...route.baseFiles.keys()].find(path => path.startsWith(`${meetingDirectory}/${name}/`));
+  if (old) reject(`The meeting ${JSON.stringify(name)} has arrived already.`, 'A meeting name is used once. Open a new meeting under another name.');
+  const found = meetingProblem(name, files);
+  if (found) reject(`The meeting file ${JSON.stringify(found.path)} can't be delivered. ${found.problem}`, `Its writer repairs it with a plain commit on ${route.from}.`);
+  return 'Meeting';
+}
+
 const commissionDirectory = 'delivery/commissions';
 const commissionPath = new RegExp(`^${commissionDirectory}/(${slug})\\.json(?![\\s\\S])`);
 // PLAN §3.1 closes the studies at 3259c1b. The 10-intent folder can still take additions.
@@ -1729,11 +1813,17 @@ function judgeRoute(route, paths, retirementPaths) {
   if (from === postQueue) return checkPost(route, paths);
   if (from === itemQueue) return checkItems(route, paths);
   if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}, and no other queues.`);
-  const queued = paths.filter(path => isPostPath(path) || isItemPath(path));
-  // A Sync carries the letters and records that have arrived. No other route brings, changes or removes one.
+  if (/^meeting(?:\/|(?![\s\S]))/i.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, 'Push your file of the meeting to its branch with a plain commit.');
+  if (/^meeting(?:\/|(?![\s\S]))/i.test(from)) {
+    const name = meetingBranch.exec(from)?.[1];
+    if (!name) reject(`${JSON.stringify(from)} is no meeting.`, 'A meeting branch is meeting/<name>, with small letters, digits and single hyphens.');
+    return checkMeeting(route, paths, name);
+  }
+  const queued = paths.filter(path => isPostPath(path) || isItemPath(path) || isMeetingPath(path));
+  // A Sync carries the letters, records and meetings that have arrived. No other route brings, changes or removes one.
   const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
   const stray = queued.find(path => to === defaultBranch || route.mergeFiles.get(path) !== arrived.get(path));
-  if (stray) reject(`${JSON.stringify(stray)} is a ${isPostPath(stray) ? 'letter' : 'record of a commission'}.`, isPostPath(stray) ? postRoute : itemRoute);
+  if (stray) reject(`${JSON.stringify(stray)} is ${isPostPath(stray) ? 'a letter' : isItemPath(stray) ? 'a record of a commission' : 'part of a meeting'}.`, isPostPath(stray) ? postRoute : isItemPath(stray) ? itemRoute : meetingRoute);
   if (from.startsWith('commission/')) {
     if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
     route.defaultTip = requiredDefaultTip(route);
@@ -1806,6 +1896,10 @@ function advise(remote, ref, head) {
     return;
   }
   if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}.`);
+  if (meetingBranch.test(from)) {
+    console.log(`Delivery guidance: ${from}. ${meetingRoute}`);
+    return;
+  }
   if (/^(rehearsal|commission|rigging)\//.test(from)) {
     console.log(`Delivery guidance: ${from} → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
     return;
