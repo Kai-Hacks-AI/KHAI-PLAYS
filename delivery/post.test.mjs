@@ -21,6 +21,17 @@ test('letters and their answers go straight from the queue', t => {
   assert.equal(judge(commit({ [at(answer)]: answered }, commit({ [at(wish)]: asked }, base))), 'Delivery route passed: Post.');
 });
 
+test('the Writing Wing writes letters and gets them', t => {
+  const { commit, base, judge } = repository(t, queue);
+  const to = 'writing-wing/2026-12/28-impresario-1';
+  const from = 'impresario/2026-12/28-writing-wing-1';
+  const asks = commit({ [at(to)]: letter('Impresario', 'for Writing Wing: send us the first act') }, base);
+  assert.equal(judge(asks), passed);
+  assert.equal(judge(commit({ [at(from)]: letter('Writing Wing', 'for the record', undefined, `Answers: ${to}\n`) }, asks)), passed);
+  // The name in the first line belongs to the name in the path, as with every seat.
+  assert.match(judge(commit({ [at(from)]: letter('Scene Shop', 'for the record') }, base)), /Writing Wing/);
+});
+
 test('references point backwards only', t => {
   const { commit, base, judge } = repository(t, queue);
   const third = 'tech-table/2026-12/28-impresario-2';
@@ -188,6 +199,24 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
   assert.match(run(['queue']).stdout, new RegExp(`^${queue} at ${waiting}\nNot ready: it lacks the newest repertoire`));
   assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 1\n[\s\S]*News for you since yesterday: 1/);
   assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 12)));
+  // A letter that was written here and isn't pushed yet has its number, committed or not.
+  const letterHere = (seat, number) => [at(name(seat, 'impresario', number)), letter('Impresario', 'for the record')];
+  const [path, text] = letterHere('tech-table', 12);
+  commit({ [path]: text }, waiting);
+  assert.equal(run(['next', 'impresario', 'tech-table'], join(cwd, 'delivery')).stdout.trim(), at(name('tech-table', 'impresario', 13)), 'committed');
+  git('rm', '-q', path);
+  assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 13)), 'taken out again, and not committed');
+  git('checkout', '-q', '-f', '--detach', waiting);
+  const [lying, words] = letterHere('scene-shop', 1);
+  mkdirSync(dirname(join(cwd, lying)), { recursive: true });
+  writeFileSync(join(cwd, lying), words);
+  assert.equal(run(['next', 'impresario', 'scene-shop'], join(cwd, 'delivery')).stdout.trim(), at(name('scene-shop', 'impresario', 2)), 'only written');
+  git('add', lying);
+  assert.equal(run(['next', 'impresario', 'scene-shop']).stdout.trim(), at(name('scene-shop', 'impresario', 2)), 'staged');
+  assert.equal(run(['next', 'tech-table', 'scene-shop']).stdout.trim(), at(name('scene-shop', 'tech-table', 1)), 'of another sender');
+  // It waits for nobody before it is sent.
+  assert.match(run(['scene-shop']).stdout, /Waits for you: nothing[\s\S]*yesterday: nothing/);
+  git('rm', '-q', '-f', lying);
   assert.equal(run(['queue']).stdout.match(/^- Position: /gm).length, 4);
   assert.doesNotMatch(run(['queue']).stdout, /count the pages|Can't be/);
 

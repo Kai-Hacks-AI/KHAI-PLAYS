@@ -5,7 +5,7 @@ import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { itemDirectory, itemHouses, itemQueue, itemStanding, recordAt, seats } from './check.mjs';
-import { asStored, changedInQueue, git, home, queueState } from './post.mjs';
+import { asStored, changedInQueue, git, home, queueState, writtenHere } from './post.mjs';
 
 const usage = `usage: node delivery/items.mjs <seat>           what this seat can begin, holds, or has to accept
        node delivery/items.mjs open             every open item, and what it is part of
@@ -71,7 +71,7 @@ function queued() {
 }
 
 function next(wanted) {
-  const records = [...collect().values()];
+  const records = [...collect().values(), ...writtenHere(itemDirectory).map(recordAt).filter(Boolean)];
   if (itemHouses.includes(wanted)) {
     const taken = records.filter(({ item }) => item.startsWith(`${wanted}/`)).map(({ item }) => Number(item.split('/')[1]));
     return `${itemDirectory}/${wanted}/${Math.max(0, ...taken) + 1}/1.md`;

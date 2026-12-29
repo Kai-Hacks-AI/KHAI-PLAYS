@@ -39,6 +39,12 @@ export function collect(remote = 'origin') {
   return { letters, clashes };
 }
 
+/** What lies under `directory` in this clone, sent or not: committed, staged or only written. A new name has to keep clear of it. */
+export function writtenHere(directory) {
+  const committed = git('ls-tree', '-r', '-z', '--name-only', '--full-tree', 'HEAD', '--', `${directory}/`);
+  return [...new Set((committed + git('ls-files', '-z', '--cached', '--others', '--full-name', '--', `:/${directory}/`)).split('\0').filter(Boolean))];
+}
+
 /** Files that somebody took out of a queue or changed there, each as it was before. `waiting` looks only at what hasn't arrived. */
 export function changedInQueue(queue, directory, waiting, remote = 'origin') {
   const range = [`refs/remotes/${remote}/${queue}`, ...waiting ? [`^refs/remotes/${remote}/${home}`] : [], '--', `${directory}/`];
@@ -130,7 +136,8 @@ function queued() {
 }
 
 function next(sender, seat, today) {
-  const taken = [...collect().letters.values()].filter(letter => letter.sender === sender && letter.seat === seat && letter.day === today).map(({ number }) => number);
+  const known = [...collect().letters.values(), ...writtenHere('company/post').map(letterAt).filter(Boolean)];
+  const taken = known.filter(letter => letter.sender === sender && letter.seat === seat && letter.day === today).map(({ number }) => number);
   return `company/post/${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${Math.max(0, ...taken) + 1}.md`;
 }
 
