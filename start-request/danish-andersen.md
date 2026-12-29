@@ -4,16 +4,16 @@
 
 **Two sessions, one by each of the two tested readers, and a yes of its own for each.** They look for language errors in the five artistic texts of the house. They don't judge the house, and they change nothing.
 
-**State of 29 December, evening:** both authorizations were cast. The one with Codex, `auth-004`, stays as it is. **The one with Claude Code has to be given anew, as `auth-007`** (company/82), because it names the runner of before the repair. That is the only question left here: [the words](#the-words-of-a-yes).
+**State of 29 December, 19:30:** the reading with Claude Code is done, under `auth-007`. **The one with Codex has to be given anew, as `auth-008`** (company/88), because `auth-004` names the runner of before the repair. That is the only question left here: [the words](#the-words-of-a-yes).
 
 ## 1. Who reads
 
-| | First Danish reading, `auth-004` | Second Danish reading, `auth-007` |
+| | First Danish reading, `auth-008` | Second Danish reading, `auth-007` |
 |---|---|---|
 | **Reader** | `gpt-6.2-astra`, medium effort, in Codex 0.179.0 | `claude-sonnet-5-6`, medium effort, in Claude Code 2.1.351 |
 | **In the test, with 20 planted Danish errors** | found 19, raised 2 false alarms | found 17, raised none |
 | **Account** | your ChatGPT subscription | your Claude subscription |
-| **State** | cast, with the runner `b63d0557` | needs a new yes, with the repaired runner `c764a9b3`. `auth-005` was never used |
+| **State** | needs a new yes, with the repaired runner `c764a9b3`. `auth-004` was never used | done on 29 December, with the same runner |
 
 The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/repertoire/playmaking/opera/evaluation/reader-suitability/findings.md). It still didn't prove either of them a dependable finder of Danish errors. So a mark is a hint, and silence is no proof.
 
@@ -28,7 +28,7 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 
 **The overview comes without its last paragraph,** the invitation to visitors, as you directed on 29 December. A question to the reader would stand beside the task. The readers get [a copy of the overview](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/text-overview.md) in which only that paragraph is missing. The published overview stays as it is. So nobody checks the Danish of the invitation here; Preview Panel reads it by hand with the titles. There are still 42 passages.
 
-**This is what each reader would get,** to the letter: [the first](../final-briefs/playhouse-openings/andersen/rendered-readings/danish-1.txt), [the second](../final-briefs/playhouse-openings/andersen/rendered-readings/danish-2.txt). They differ only in the order, and the second one has another order than under `auth-005`, because the runner draws it from the number.
+**This is what each reader would get,** to the letter: [the first](../final-briefs/playhouse-openings/andersen/rendered-readings/danish-1.txt), [the second](../final-briefs/playhouse-openings/andersen/rendered-readings/danish-2.txt). They differ only in the order, because the runner draws it from the number of the authorization. So the first one has another order than under `auth-004`.
 
 **What a reader never gets:** the other reader's answer, the fact that the passages belong together, whose they are, the briefs, the checklist, the Sourcebook, the Repertoire, the front page, earlier readings, authorizations, the other house, and this page.
 
@@ -58,36 +58,30 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 
 ## The words of a yes
 
-**For the second reading, `auth-007`:**
+> Yes to one Danish reading of Andersens Teater by `gpt-6.2-astra`, as in the draft `auth-008` of `playhouses-andersen` with SHA-256 `83a58fd88959608df07bda0776ff4a6b5ff359b41eea2222cffb6b4a1fd2a235`. It takes the place of `auth-004`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run.
 
-> Yes to one Danish reading of Andersens Teater by `claude-sonnet-5-6`, as in the draft `auth-007` of `playhouses-andersen` with SHA-256 `e0f992c5042d6879e73718d8c829ae5bcb7dbcf4e23c6ef6904abf510e687c3c`. It takes the place of `auth-005`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run.
-
-**For the first reading, `auth-004`, already cast:**
-
-> Yes to one Danish reading of Andersens Teater by `gpt-6.2-astra`, as in the draft `auth-004` of `playhouses-andersen` with SHA-256 `9c6c93cf1d869412d8be42ef86918577a4d32174ccc1e5725e72e0bd275a8587`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
-
-**The dry run** is one neutral message through your real login: `khai dry-run claude-code 2.1.351 claude-sonnet-5-6 medium`. It says whether a reading would count. If not, the reading isn't started.
+**The dry run** is one neutral message through your real login: `khai dry-run codex 0.179.0 gpt-6.2-astra medium`. It says whether a reading would count. If not, the reading isn't started. With Codex it is shorter than with Claude Code: it doesn't compare the lines around the message, because Codex doesn't show its request. The runner reads Codex's own record of the session instead, and anything in it that we don't know voids the reading. That was so before the repair, too.
 
 ---
 
 ## For the Impresario
 
-**A Casting in one commit** (company/82): [`auth-007.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/authorizations/auth-007.md) goes unchanged to `playhouses/andersen/commissions/playhouses-andersen/authorizations/`. Nothing in it is open any more: the package has been on the Rehearsal since `62ac4338`, and the runner is `c764a9b31632d83240ade60eaf7ea9ce79ac9f0a`. So its SHA-256 is the one in the Owner's yes.
+**A Casting in one commit** (company/88): [`auth-008.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/authorizations/auth-008.md) goes unchanged to `playhouses/andersen/commissions/playhouses-andersen/authorizations/`. Nothing in it is open. The package has been on the Rehearsal since `62ac4338`, its six texts are unchanged there, and the runner is `c764a9b31632d83240ade60eaf7ea9ce79ac9f0a`. So its SHA-256 is the one in the Owner's yes. The number 006 stays with the Critic's draft.
 
-> CAST: the new authorization of the Danish reading with Claude Code (auth-007)
+> CAST: the authorization of the Danish reading with Codex on the repaired runner (auth-008, supersedes auth-004)
 
-**How `auth-005` is retired:** by the line `supersedes: auth-005` in the new one. As soon as `auth-007` is on the Rehearsal, the runner refuses the old one: "auth-007 has replaced auth-005". We tried that. The old file stays where it is and isn't edited, because what was accepted stays on record. It gets no record page of its own, as no session was held.
+**How `auth-004` is retired:** by the line `supersedes: auth-004`. As soon as `auth-008` is on the Rehearsal, the runner refuses the old one: "auth-008 has replaced auth-004". We tried that. The old file stays as it is and gets no record page, as no session was held.
 
-**Until then please don't start `auth-005`.** With the runner that it names it could still be started.
-
-**The order to the Opening:** both readings, corrections if you and the Owner accept any, then the Critic. If a text changes, its hash changes, and the authorizations that name it have to be renewed. A correction to the overview goes into the text and the copy alike. So let the two readings meet the same texts, and correct only after both.
+**The order to the Opening:** this reading, corrections if you and the Owner accept any, then the Critic. If a text changes, its hash changes, and the authorizations that name it have to be renewed. **So correct nothing before this reading is done,** also not what the reading with Claude Code has marked. A correction to the overview goes into the text and the copy alike.
 
 ```
-khai dry-run claude-code 2.1.351 claude-sonnet-5-6 medium
-khai session playhouses/andersen auth-007 check
-khai session playhouses/andersen auth-007 setup
-khai session playhouses/andersen auth-007 start
-khai session playhouses/andersen auth-007 record <worktree>
+khai dry-run codex 0.179.0 gpt-6.2-astra medium
+khai session playhouses/andersen auth-008 check
+khai session playhouses/andersen auth-008 setup
+khai session playhouses/andersen auth-008 start
+khai session playhouses/andersen auth-008 record <worktree>
 ```
 
 Only the dry run and `start` ask a model, once each, and both are the Owner's to start. The answer names passages by number; the message in the room shows which is which.
+
+**What we tried** on Linux, with the real Codex 0.179.0, an invented login and a stand-in for the model: the check holds in all 16 points. The dry run says that a reading would count. In the reading itself the model is asked once and the message arrives sign for sign. **What only your dry run can show:** the way to the real service. There Codex first asks which account it is and then uses another kind of connection. We went around both.
