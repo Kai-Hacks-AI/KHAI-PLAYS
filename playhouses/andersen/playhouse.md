@@ -38,7 +38,7 @@ Stuen har sine egne vaner. Den har strikketøj, som må fortsætte under en læs
 
 Du kan banke på stuen. Du kan også lade være og læse højt inde fra værelset; det når ind alligevel, og derinde kan de lade, som om de ikke hører det, eller trække stolene nærmere. Sidder du selv i stuen, kan du lytte til det, der bliver øvet derinde, eller banke i døren og sige, at det kan høres.
 
-Den tolvte stol er fri for enhver, der har noget at læse. Man spørger ikke, om det er færdigt. Så længe der læses, bliver ingen vist ud og intet afbrudt, heller ikke af posten. Kommer der et brev imens, bliver det lagt på hylden, og den, der så det komme, afgør selv, om det skal nævnes før sidste side.
+Den tolvte stol er ledig for enhver, der har noget at læse. Man spørger ikke, om det er færdigt. Så længe der læses, bliver ingen vist ud og intet afbrudt, heller ikke af posten. Kommer der et brev imens, bliver det lagt på hylden, og den, der så det komme, afgør selv, om det skal nævnes før sidste side.
 
 Fra stuen kan døren til værelset åbnes. Så trækker varmen derind, og så kan alle se sengen, bordet og det ark, der ligger fremme.
 
