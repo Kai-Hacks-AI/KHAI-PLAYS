@@ -25,7 +25,7 @@ These files of [`start`](start) go to `%PUBLIC%\khai-plays\start`, with exactly 
 
 | File | SHA-256 |
 |---|---|
-| `write-session.ps1` | `155409116c1784d88acf639742c228d11d2e4cfad02af91f26637991da90811b` |
+| `write-session.ps1` | `7f775ece02e37cdfca11e56c7f33ddfb77a39abaa9a27e09692b878f2a910a06` |
 | `start-playhouse.ps1` | `5197d742157cec6419cf954c3de06fd726815fa005ad18ace8dce7075364bb41` |
 | `tryout-standin.mjs` | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
 | `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |
@@ -56,13 +56,24 @@ ok    one of the program's own Skills is refused, asked for by its name
 
 `jette-trial.txt` is the record. The room is removed again.
 
-## One thing the trial can't show
+## The twentieth Skill
 
-**The login is invented, so it can't tell whether a real account brings Skills of its own.** The rooms of the earlier sessions can: `turn-1-meta.json` in `room-15` and `room-16` has a line `skills`, written with the real login. Please compare it with this list. Every name in it that isn't here came from somewhere else, and we would have to switch it off as well:
+**`eval-builder` comes with the program and appears only with a real login.** Your comparison found it: rooms 15 and 16 each hold 20 names, and our list had 19. It is one of the program's own Skills, and a switch that the login brings turns it on.
 
-> khai-playwright, deep-research, design-sync, dataviz, update-config, verify, debug, code-review, simplify, batch, fewer-permission-prompts, doctor, loop, schedule, claude-api, workflow-authoring, run, run-skill-generator, plugin-authoring
+**We could reproduce it here.** With that switch set by hand in an empty settings folder, and an invented login, the program names the same 20 Skills as in your rooms. Then we tried the settings:
 
-If something did slip through, the session would stop before the author has written, with the name in the message.
+| Settings | What the program names |
+|---|---|
+| none, as in rooms 15 and 16 | all 20 |
+| `disableBundledSkills` alone | `khai-playwright`, `doctor`, `plugin-authoring` |
+| with `doctor` and `plugin-authoring` off, as you ran it | `khai-playwright` |
+| with `eval-builder` off by name too, as it is now | `khai-playwright` |
+
+**So the session wouldn't have stopped, as far as we can see.** The first setting already removes `eval-builder`. It is now off by its name as well, as you asked, and that works without the first setting too.
+
+**The readings aren't touched by this.** The runner uses `disableBundledSkills` and expects no Skill but the two that stay.
+
+**What is left:** only a real login shows what that login brings on the day. If another name appears, the session stops before the author has written, with the name in the message.
 
 ## Checked here
 

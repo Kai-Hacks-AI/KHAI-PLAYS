@@ -29,7 +29,7 @@ if (-not $env:PUBLIC) { throw 'STOP: the variable PUBLIC is not set' }
 $MODEL = 'claude-opus-5-6'; $EFFORT = 'medium'; $PROGRAM = '2.1.358'; $SKILL = 'khai-playwright'
 $TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TURNS = 4
 # The program's own Skills are off, also the two that stay when the others are switched off together. The author has ours alone.
-$SETTINGS = '{"disableBundledSkills":true,"skillOverrides":{"doctor":"off","plugin-authoring":"off"}}'
+$SETTINGS = '{"disableBundledSkills":true,"skillOverrides":{"doctor":"off","plugin-authoring":"off","eval-builder":"off"}}'
 $SKILL_SRC = "playmaking/opera/skills/$SKILL"
 $STANDIN_SHA = 'e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c'
 $AUTH = "$Commission/authorizations/$AuthName"

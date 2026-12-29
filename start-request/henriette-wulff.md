@@ -74,7 +74,7 @@ Merge with a merge commit, so that the commit that it names stays there.
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
-| `write-session.ps1`, finds the Rehearsal by the name of the commission, and offers our Skill alone | `155409116c1784d88acf639742c228d11d2e4cfad02af91f26637991da90811b` |
+| `write-session.ps1`, finds the Rehearsal by the name of the commission, and offers our Skill alone | `7f775ece02e37cdfca11e56c7f33ddfb77a39abaa9a27e09692b878f2a910a06` |
 | `tryout-standin.mjs`, writes down which Skills are offered | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
 | `start-playhouse.ps1`, knows this text | `5197d742157cec6419cf954c3de06fd726815fa005ad18ace8dce7075364bb41` |
 | `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |

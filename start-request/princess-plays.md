@@ -47,7 +47,7 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `39f238b7219a691dfaf85fc08b26ee2778b6790f91944db291c53c9a42cdd6e7` |
+| `write-session.ps1`, does the work | `7f775ece02e37cdfca11e56c7f33ddfb77a39abaa9a27e09692b878f2a910a06` |
 | `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `1d8926bfbbd6d8edc226c4e88126c51c2989115bd7d10fb44e848965ea666c9e` |
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `a722cd7265bf6e04edc33f8879ddefeddb00ab7b99902f9ff76f800dd5d810af` |
 | `write-grimm-play.txt`, the first message | `7fcd4846ab4213c66a10368c84fb43aec549c54220a00fafe9421d2624d6337c` |
