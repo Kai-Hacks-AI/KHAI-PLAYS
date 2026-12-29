@@ -88,6 +88,7 @@ export async function read(stage: Stage, adapter: Adapter, program: Parameters<t
     if (ended !== 'ended') return ended;
     if (told === 'tool used') return told;
     if (exitCode !== 0) return 'error';
+    if (ran?.otherSkills.length) return 'another Skill';
     return ran && differences(accepted, ran).length ? 'another program' : told;
   })();
   return { remarks, reading: { began, milliseconds, end, exitCode, ran, answer: answer.trim() ? Buffer.from(answer) : null, said: said?.length ? said : null, secrets } };

@@ -47,7 +47,8 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
     tell(first?.tools.length === 0, 'no tool is offered', first?.tools.join(', '));
-    tell(remarks.length === 0, 'there is nothing to remark, such as a Skill that nobody asked for', remarks.join(', '));
+    tell(reading.ran?.otherSkills.length === 0, 'it says which Skills it has, and none is there that nobody allowed', reading.ran?.otherSkills.join(', '));
+    tell(remarks.length === 0, 'there is nothing to remark', remarks.join(', '));
     tell(first?.model === session.model && first.effort === session.effort, `it is ${session.model} with ${session.effort}`, `${first?.model}, ${first?.effort}`);
     tell(first?.login.includes(adapter.login.secrets(trial.login)[0]) === true, 'it uses the login that it was lent');
     tell(left.length === 0, 'the login stands in nothing that it leaves', left.join(', '));

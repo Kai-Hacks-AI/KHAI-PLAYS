@@ -35,7 +35,12 @@ npm link
 npm install --prefix <programs>/claude-code-2.1.351 @anthropic-ai/claude-code@2.1.351
 ```
 
-Its installer has to run, because it puts the real program in the place of a placeholder.
+Its installer has to run, because it puts the real program in the place of a placeholder. A newer npm stops it and says so. Then allow it for this one package:
+
+```
+npm install-scripts approve --prefix <programs>/claude-code-2.1.351 @anthropic-ai/claude-code
+npm rebuild --prefix <programs>/claude-code-2.1.351
+```
 
 ## The authorization of a reading
 
@@ -83,7 +88,7 @@ cost_ceiling: null
 - **The texts belong to the same unit.** Each arrives under its title and with its `voice`, and without the rest of its front matter. Sourcebook, Repertoire, front page, records and authorizations are refused.
 - **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
 - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
-- **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. The trial shows it.
+- **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.
 
 ## What is kept
 

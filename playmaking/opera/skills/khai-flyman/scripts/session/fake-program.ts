@@ -29,7 +29,7 @@ if (mode === 'with a child that stays') {
   if (mode === 'keeps the login') writeFileSync(join(config, 'debug.log'), `x\\u0022${JSON.parse(readFileSync(login, 'utf8')).claudeAiOauth.accessToken.slice(20, 60)}`);
   if (mode === 'renews and fails') process.exit(3);
   if (mode === 'says nothing') process.exit(0);
-  say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a tool' ? ['Bash'] : [], mcp_servers: mode === 'has a connector' ? [{ name: 'mail', status: 'connected' }] : [], model: mode === 'another model' ? 'claude-haiku-5-5' : model, claude_code_version: mode === 'begins as another version' ? '9.9.9' : version, skills: mode === 'has a Skill' ? ['doctor', 'deep-research'] : ['doctor', 'plugin-authoring'], apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
+  say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a tool' ? ['Bash'] : [], mcp_servers: mode === 'has a connector' ? [{ name: 'mail', status: 'connected' }] : [], model: mode === 'another model' ? 'claude-haiku-5-5' : model, claude_code_version: mode === 'begins as another version' ? '9.9.9' : version, ...(mode === 'says no Skills' ? {} : { skills: mode === 'has a Skill' ? ['doctor', 'deep-research'] : mode === 'says Skills unreadably' ? 'doctor' : mode === 'says one Skill unreadably' ? ['doctor', { name: 'deep-research' }] : ['doctor', 'plugin-authoring'] }), apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
   const line = (type: string, more: object) => JSON.stringify({ type, sessionId: session, ...more });
   const effort = mode === 'another effort' ? 'high' : after('--effort');
   const folder = join(config, 'projects', 'work');
