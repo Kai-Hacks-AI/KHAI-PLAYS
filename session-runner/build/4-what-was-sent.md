@@ -1,6 +1,6 @@
 # The runner judges what was sent (company/75)
 
-**Two commits on the Rehearsal's tip `b63d0557`:** [`79bd283a`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/79bd283ab67225a10c45c005ab6ab2bd6e178409), and [`0613e1af`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/0613e1afadc82c3fae58b54c3e1256400be6ae4d) with the Owner's correction: the order of the lines counts too. The route is `workshop/opera/session-runner/what-was-sent` → `rehearsal/opera/session-runner`.
+**Two commits on the Rehearsal's tip `b63d0557`:** [`79bd283a`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/79bd283ab67225a10c45c005ab6ab2bd6e178409), and [`55cfc1bb`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/55cfc1bba29cbfa86e9366cb9eac9829ce819cf4) with the Owner's correction: the order of the lines counts too. The route is `workshop/opera/session-runner/what-was-sent` → `rehearsal/opera/session-runner`.
 
 ## What we found
 
