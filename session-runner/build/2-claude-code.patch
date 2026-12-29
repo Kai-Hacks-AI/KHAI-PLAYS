@@ -1,0 +1,1994 @@
+diff --git a/playmaking/opera/skills/khai-flyman/SKILL.md b/playmaking/opera/skills/khai-flyman/SKILL.md
+index 5f6db91..279b280 100644
+--- a/playmaking/opera/skills/khai-flyman/SKILL.md
++++ b/playmaking/opera/skills/khai-flyman/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: khai-flyman
+-description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions.
++description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions. Also run a reading by a model under an authorization that the Owner has accepted.
+ license: CC-BY-NC-SA-4.0
+ ---
+ 
+@@ -15,3 +15,7 @@ Before a route or ruleset change, establish which checker and which rules judge
+ ## Technical publication delivery
+ 
+ When Publishing needs the technical layer, deliver it as described in [publication delivery](references/publication-delivery.md). The Publisher owns the acceptance criteria and the Editor owns editorial judgement. The Flyman prepares sources, applies mechanical rules, assembles live editions and reports verification facts. It makes no editorial choice, and its verification covers mechanical properties only: a PASS says nothing of semantic fidelity or artistic quality. Take every path, rule and classification from the commissioning material and build none of them into the scripts.
++
++## Readings by a model
++
++When an accepted authorization asks for a reading, run it as described in [readings by a model](references/reading-sessions.md). The runner checks the authorization, the texts and itself, shuts the program in, and writes the public record. Trials with a stand-in need no authorization. Never start a reading without one, never begin one a second time, and never handle the login yourself: the Owner logs in, and the runner lends the login.
+diff --git a/playmaking/opera/skills/khai-flyman/package-lock.json b/playmaking/opera/skills/khai-flyman/package-lock.json
+index 6691206..706736d 100644
+--- a/playmaking/opera/skills/khai-flyman/package-lock.json
++++ b/playmaking/opera/skills/khai-flyman/package-lock.json
+@@ -13,6 +13,9 @@
+         "@kaihacksai/kaal-shares": "0.0.1-rc.0",
+         "yaml": "2.9.1"
+       },
++      "bin": {
++        "khai": "scripts/session/command.ts"
++      },
+       "devDependencies": {
+         "@types/node": "^24.0.0",
+         "typescript": "~5.9.3"
+diff --git a/playmaking/opera/skills/khai-flyman/package.json b/playmaking/opera/skills/khai-flyman/package.json
+index 286e25d..7b4214d 100644
+--- a/playmaking/opera/skills/khai-flyman/package.json
++++ b/playmaking/opera/skills/khai-flyman/package.json
+@@ -7,9 +7,12 @@
+   "engines": {
+     "node": ">=24"
+   },
++  "bin": {
++    "khai": "scripts/session/command.ts"
++  },
+   "scripts": {
+-    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/authorization.test.ts scripts/session/accepted.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/links.test.ts",
+-    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/identity.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/authorization.ts scripts/session/accepted.ts scripts/session/message.ts scripts/session/record.ts scripts/session/fixture.ts scripts/session/authorization.test.ts scripts/session/accepted.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/links.test.ts"
++    "test": "node --test scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/accepted.test.ts scripts/session/authorization.test.ts scripts/session/claude-code.test.ts scripts/session/command.test.ts scripts/session/links.test.ts scripts/session/login.test.ts scripts/session/machine.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/room.test.ts scripts/session/run.test.ts scripts/session/session.test.ts scripts/session/stand-in.test.ts",
++    "typecheck": "tsc --noEmit --allowImportingTsExtensions --erasableSyntaxOnly --strict --module nodenext --target es2024 --types node scripts/archive.ts scripts/edition.ts scripts/command.ts scripts/prepare-sources.ts scripts/render-mechanical.ts scripts/assemble-live.ts scripts/verify-edition.ts scripts/identity.ts scripts/archive.test.ts scripts/edition.test.ts scripts/cli.test.ts scripts/contract.test.ts scripts/corpus.test.ts scripts/session/accepted.ts scripts/session/adapter.ts scripts/session/authorization.ts scripts/session/claude-code.ts scripts/session/command.ts scripts/session/fake-program.ts scripts/session/fixture.ts scripts/session/login.ts scripts/session/machine.ts scripts/session/message.ts scripts/session/record.ts scripts/session/room.ts scripts/session/run.ts scripts/session/session.ts scripts/session/stand-in.ts scripts/session/try-out.ts scripts/session/accepted.test.ts scripts/session/authorization.test.ts scripts/session/claude-code.test.ts scripts/session/command.test.ts scripts/session/links.test.ts scripts/session/login.test.ts scripts/session/machine.test.ts scripts/session/message.test.ts scripts/session/record.test.ts scripts/session/room.test.ts scripts/session/run.test.ts scripts/session/session.test.ts scripts/session/stand-in.test.ts"
+   },
+   "dependencies": {
+     "@kaihacksai/kaal-hosts": "0.0.1-rc.1",
+diff --git a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+new file mode 100644
+index 0000000..bbd2507
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+@@ -0,0 +1,100 @@
++# Readings by a model
++
++In a reading a model gets one message and gives one answer. It has no tool, no connector and no settings of anybody. A Critic’s look at a finished house and the check of a language by a reader are readings. Writing is not covered here.
++
++**The runner carries out a decision and makes none.** What is read, by which model and with which question stands in an authorization, and the Owner has accepted it through its pull request. The Flyman looks after the runner and has no say in the texts.
++
++## The steps
++
++| Line | What it does | Asks a model |
++| --- | --- | --- |
++| `khai machine --clone <folder>` | Writes where the clone, the rooms and the programs lie, and shows what is missing. On Windows the last two lie in `%PUBLIC%\khai-plays` unless `--rooms` and `--programs` say otherwise | no |
++| `khai try claude-code <version>` | Runs the real program against a stand-in on this computer | no |
++| `khai login claude-code` | Logs in with the subscription, in the browser | no |
++| `khai session <unit> <authorization> check` | The same trial with the message of this reading | no |
++| `khai session <unit> <authorization> setup` | Makes the room with the message | no |
++| `khai session <unit> <authorization> start` | The reading | **once** |
++| `khai session <unit> <authorization> record <worktree>` | Puts the public page about the reading into a worktree | no |
++
++Each step looks at GitHub’s state of now. If something is wrong, it stops, names the reason and changes nothing.
++
++## Setting up a computer
++
++It needs Node 24, Git and the exact version of the program that the authorization names. The runner is a checkout at the commit that the authorization names as `harness_commit`:
++
++```
++git worktree add --detach <folder> <harness_commit>
++cd <folder>/playmaking/opera/skills/khai-flyman
++npm ci --ignore-scripts
++npm link
++```
++
++`npm link` makes the word `khai` known. Several versions of a program can lie side by side, each in a folder of its own:
++
++```
++npm install --prefix <programs>/claude-code-2.1.351 @anthropic-ai/claude-code@2.1.351
++```
++
++Its installer has to run, because it puts the real program in the place of a placeholder.
++
++## The authorization of a reading
++
++It lies at `<unit>/commissions/<commission>/authorizations/auth-<three digits>.md`. Its front matter holds exactly these fields:
++
++```yaml
++title: <in words>
++language: en
++type: run-authorization
++id: auth-006
++guid: "<a UUID>"
++commission: playhouses-andersen
++unit: playhouses/andersen
++supersedes: null               # or the authorization that it replaces
++definition_pin:
++  repo: Kai-Hacks-AI/KHAI-PLAYS
++  commit: "<the commit whose texts are read>"
++evidence_pins:
++  promptbook_sha256: null
++  scorer_sha256: null
++  harness_commit: "<the commit of the runner>"
++sessions:
++  - id: R1
++    role: reading
++    model: <the exact name>
++    effort: medium
++    program: Claude Code 2.1.351
++    tools: []
++    minutes: 30
++    instructions: null          # the program’s own words
++    message:
++      - path: <unit>/commissions/<commission>/reading-<name>.md
++        sha256: "<of the file>"
++      - path: <the first text>
++        sha256: "<of the file>"
++reserve:
++  reading: 1                    # or 0
++ceiling: 2                      # the reading and its reserve
++stop_rules:
++  - <in words>
++cost_ceiling: null
++```
++
++- **The question is the one file `reading-<name>.md`,** and it stands first or last. It reaches the reader without a heading.
++- **The texts belong to the same unit.** Each arrives under its title and with its `voice`, and without the rest of its front matter. Sourcebook, Repertoire, front page, records and authorizations are refused.
++- **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
++- **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
++- **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. The trial shows it.
++
++## What is kept
++
++The room keeps everything that was said, and `answer.md` holds the answer unedited. They are private. The public page beside the authorization holds the hashes, the times, what really ran and how it ended. It is written for a reading that failed as well.
++
++**A reading that has begun is never begun again.** Its reserve needs a word of the Owner.
++
++The login lies in the runner’s own folder in the profile and is lent to the room while the program runs. If the runner itself is ended, a lock stays behind, and the next start names it. If the login is ever found in something that is kept, the runner says where. Then revoke it before anything else.
++
++## What the runner can’t see
++
++- Whether the subscription may bill extra usage. That is a setting of the account. The runner only reports it afterwards.
++- Settings that an organization gives to an account through its login.
++- Who sat at the keyboard. An accepted pull request proves the account and not the person.
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts b/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
+new file mode 100644
+index 0000000..a9769c9
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/adapter.ts
+@@ -0,0 +1,38 @@
++// What the runner asks of each program. An adapter only answers: it never decides whether a reading counts, and it can't loosen a rule.
++import type { Session } from './authorization.ts';
++import type { Machine, Program } from './machine.ts';
++import type { End, Ran } from './record.ts';
++import type { Room } from './room.ts';
++import type { Speech } from './stand-in.ts';
++
++export type LoginKind = {
++  /** The file in which the program keeps its login, in its own folder. */
++  file: string;
++  /** What must be found nowhere afterwards. Stops when it is no login of a subscription. */
++  secrets(text: string): string[];
++  /** Variables that would bill by use or lead to another provider. */
++  refused: string[];
++  /** How the program is asked to log in, in the browser. */
++  words: string[];
++};
++
++export type Adapter = {
++  name: Session['program'];
++  /** Exactly this version, the real program, and no settings of an administrator. */
++  find(machine: Machine, version: string): Program;
++  /** Its home, its settings and its temporary files, all in the room. */
++  shutIn(room: Room): Record<string, string>;
++  /** How it is started: without tools. */
++  words(session: Pick<Session, 'model' | 'effort'>, room: Room): string[];
++  login: LoginKind;
++  /** The answer, what really ran, and how it ended as far as the program tells. */
++  read(output: string, room: Room, message: string): { answer: string; ran: Ran | null; end: End; remarks: string[] };
++  /** Why this program would take the message for more than text, or null. */
++  refuses(message: string): string | null;
++  /** For its own login: the program keeps it in this folder. */
++  keepIn(store: string): Record<string, string>;
++  /** For a trial only: a model, an invented login, and what leads the program to a stand-in on this computer. */
++  trial: { model: string; login: string; speech: Speech; variables(url: string): Record<string, string> };
++  /** Every installed version. */
++  installed(machine: Machine): string[];
++};
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
+new file mode 100644
+index 0000000..f439a42
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.test.ts
+@@ -0,0 +1,114 @@
++import assert from 'node:assert/strict';
++import { mkdirSync, writeFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import { test, type TestContext } from 'node:test';
++import { runArgv } from '@kaihacksai/kaal-hosts';
++import { fileURLToPath } from 'node:url';
++import { Stop } from './authorization.ts';
++import { claudeCode } from './claude-code.ts';
++import { emptyFolder, inventedLogin } from './fixture.ts';
++import { makeRoom, roomOf } from './room.ts';
++
++const stops = (action: () => unknown, words: RegExp) => assert.throws(action, (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++const session = { model: 'claude-sonnet-5-6', effort: 'medium' };
++const nothing = { clone: '', rooms: '' };
++
++/** An installed program: its folder, its version and a file that answers. On Windows no small script can stand in for an .exe. */
++function install(t: TestContext, { version = '2.1.351', answers = '2.1.351', size = 102_401 } = {}) {
++  const programs = emptyFolder(t);
++  const file = join(programs, 'claude-code-x/node_modules/@anthropic-ai/claude-code/bin/claude.exe');
++  mkdirSync(dirname(file), { recursive: true });
++  writeFileSync(join(dirname(file), '../package.json'), JSON.stringify({ version }));
++  const script = `#!/bin/sh\necho "${answers} (Claude Code)"\nexit 0\n`;
++  writeFileSync(file, script + '#'.repeat(Math.max(0, size - script.length)), { mode: 0o755 });
++  return { ...nothing, programs };
++}
++const windows = { skip: process.platform === 'win32' ? 'the real program is tried by: khai try' : false };
++
++test('T5: exactly the version of the authorization, and no placeholder', windows, t => {
++  const adapter = claudeCode({ managed: [] });
++  assert.equal(adapter.find(install(t), '2.1.351').version, '2.1.351');
++  stops(() => adapter.find(install(t), '2.1.352'), /2\.1\.352.*2\.1\.351/s);
++  stops(() => adapter.find({ ...nothing, programs: emptyFolder(t) }, '2.1.351'), /none/);
++  stops(() => adapter.find(install(t, { size: 102_400 }), '2.1.351'), /placeholder/);
++  stops(() => adapter.find(install(t, { answers: '2.1.352' }), '2.1.351'), /calls itself/);
++  stops(() => adapter.find(install(t, { answers: '2.1.3510' }), '2.1.351'), /calls itself/);
++  stops(() => adapter.find(install(t, { answers: '12.1.351' }), '2.1.351'), /calls itself/);
++});
++
++test('settings of the administrator of this computer stop it', windows, t => {
++  const managed = emptyFolder(t);
++  claudeCode({ managed: [join(managed, 'none')] }).find(install(t), '2.1.351');
++  stops(() => claudeCode({ managed: [managed] }).find(install(t), '2.1.351'), /administrator/);
++});
++
++test('what this program would take for more than text is refused before the start', () => {
++  const { refuses } = claudeCode();
++  assert.equal(refuses('# Et hus\n\nSøndag/mandag, 100 %! Hvem? «Kom.»\n'), null);
++  // It would read the file, although it has no tool: tried with 2.1.351 and 2.1.358.
++  for (const text of ['Se @/etc/passwd', '@C:\\x', 'mail@example.org']) assert.match(refuses(text)!, /@/);
++  assert.match(refuses('/context\n\nLæs.')!, /command/);
++  assert.match(refuses('Please UltraThink.')!, /ultrathink/);
++});
++
++test('it starts without tools, connectors and settings, and keeps everything in the room', t => {
++  const room = roomOf(emptyFolder(t), 'a');
++  const adapter = claudeCode();
++  const words = adapter.words(session, room);
++  const after = (flag: string) => words[words.indexOf(flag) + 1];
++  assert.deepEqual([after('--model'), after('--effort'), after('--tools'), after('--setting-sources'), after('--output-format')], ['claude-sonnet-5-6', 'medium', '', 'project', 'stream-json']);
++  assert.ok(words.includes('--strict-mcp-config') && words.includes('--verbose') && words[0] === '-p');
++  assert.deepEqual(JSON.parse(after('--settings')), { disableBundledSkills: true });
++  assert.ok(!words.some(word => /system-prompt|resume|continue|dangerously/.test(word)));
++  const own = adapter.shutIn(room);
++  for (const name of ['HOME', 'USERPROFILE', 'CLAUDE_CONFIG_DIR', 'TEMP', 'TMP', 'TMPDIR']) assert.ok(own[name].startsWith(room.folder), name);
++  assert.equal(own.DISABLE_AUTOUPDATER, '1');
++  assert.equal(own.ANTHROPIC_BASE_URL, undefined);
++  assert.equal(adapter.trial.variables('http://127.0.0.1:1').ANTHROPIC_BASE_URL, 'http://127.0.0.1:1');
++});
++
++const fake = fileURLToPath(new URL('./fake-program.ts', import.meta.url));
++function read(t: TestContext, mode: string) {
++  const adapter = claudeCode();
++  const room = roomOf(emptyFolder(t), 'a');
++  makeRoom(room, 'Læs.\n');
++  writeFileSync(join(room.config, adapter.login.file), inventedLogin());
++  const done = runArgv(process.execPath, [fake, mode, ...adapter.words(session, room)], { cwd: room.work, env: { ...process.env, ...adapter.shutIn(room) }, input: Buffer.from('Læs.\n') });
++  return adapter.read((done.detail as { stdout: Buffer }).stdout.toString('utf8'), room, 'Læs.\n');
++}
++
++test('it reports what really ran, and the answer unchanged', t => {
++  assert.deepEqual(read(t, 'good'), { end: 'answered', answer: 'Jeg læste det.\nDet er dansk.', remarks: [], ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [] } });
++});
++
++test('what differs is reported and not judged', t => {
++  assert.equal(read(t, 'another version').ran!.version, '9.9.9');
++  assert.match(read(t, 'begins as another version').ran!.version, /9\.9\.9/);
++  assert.match(read(t, 'another model').ran!.model, /claude-haiku-5-5/);
++  assert.equal(read(t, 'a second model').ran!.model, 'claude-sonnet-5-6 + claude-haiku-5-5');
++  assert.equal(read(t, 'another effort').ran!.effort, 'high');
++  assert.equal(read(t, 'keeps no session').ran!.effort, 'unknown');
++  assert.deepEqual(read(t, 'has a tool').ran!.tools, ['Bash']);
++  assert.deepEqual(read(t, 'has a connector').ran!.connectors, ['mail']);
++});
++
++test('how it ended', t => {
++  const ends: Record<string, string> = {
++    'uses a tool': 'tool used', 'another message': 'another message', 'a file came along': 'another message', 'keeps no session': 'another message', 'hears twice': 'another message', 'two ends': 'error', 'an error called success': 'error', 'a broken line': 'error', billed: 'another program',
++    'cut off': 'cut off', 'goes on': 'cut off', refuses: 'error', 'an error': 'error', 'no end': 'error', 'empty answer': 'empty answer', 'says nothing': 'error',
++  };
++  for (const [mode, end] of Object.entries(ends)) assert.equal(read(t, mode).end, end, mode);
++  assert.equal(read(t, 'says nothing').ran, null);
++  assert.equal(claudeCode().read('no JSON\n', roomOf(emptyFolder(t), 'a'), 'x').end, 'error');
++});
++
++test('a Skill that nobody asked for is told', t => {
++  assert.match(read(t, 'has a Skill').remarks.join(), /deep-research/);
++  assert.doesNotMatch(read(t, 'has a Skill').remarks.join(), /doctor/);
++});
++
++test('extra usage that is billed is told', t => {
++  const room = roomOf(emptyFolder(t), 'a');
++  makeRoom(room, 'x');
++  assert.match(claudeCode().read(JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { isUsingOverage: true } }), room, 'x').remarks.join(), /billed/);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
+new file mode 100644
+index 0000000..1724653
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/claude-code.ts
+@@ -0,0 +1,134 @@
++// The answers of Claude Code to the runner's questions. Tried with 2.1.351 and 2.1.358 against a stand-in.
++import { createHash } from 'node:crypto';
++import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
++import { join } from 'node:path';
++import { runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
++import type { Adapter } from './adapter.ts';
++import { Stop } from './authorization.ts';
++import { installed } from './machine.ts';
++import type { End } from './record.ts';
++import { fewVariables } from './run.ts';
++import { messages } from './stand-in.ts';
++
++const PACKAGE = '@anthropic-ai/claude-code';
++/** npm puts a small stand-in file there first, and its installer replaces it. */
++const PLACEHOLDER = 102_400;
++/** What Claude Code adds to every message by itself: the date, the folder, the name of the model. Anything else is more than we gave. */
++const ALWAYS_ADDED = ['date', 'environment', 'model', 'session_context', 'prompt_snapshot'];
++
++/** The Skills that stay when its own are switched off. Without the tool for Skills not even their names reach the model. */
++const SKILLS_THAT_STAY = ['doctor', 'plugin-authoring'];
++
++const managedPlaces = () => process.platform === 'win32' ? ['C:\\Program Files\\ClaudeCode', 'C:\\ProgramData\\ClaudeCode'] : process.platform === 'darwin' ? ['/Library/Application Support/ClaudeCode'] : ['/etc/claude-code'];
++
++const invented = (seed: string) => createHash('sha512').update(seed).digest('base64url');
++type Item = Record<string, any>;
++const lines = (text: string): Item[] => text.split('\n').filter(line => line.trim()).map(line => { try { return JSON.parse(line); } catch { return { type: 'no JSON' }; } });
++const different = (values: unknown[]) => [...new Set(values.filter(value => typeof value === 'string' && value))].join(' + ') || 'unknown';
++
++export function claudeCode({ managed = managedPlaces() }: { managed?: string[] } = {}): Adapter {
++  const own = (room: { home: string; config: string; temp: string }) => ({
++    HOME: room.home, USERPROFILE: room.home, CLAUDE_CONFIG_DIR: room.config, TEMP: room.temp, TMP: room.temp, TMPDIR: room.temp,
++    // The version of the authorization stays the version.
++    DISABLE_AUTOUPDATER: '1',
++  });
++  return {
++    name: 'Claude Code',
++    installed: ({ programs }) => installed(programs, PACKAGE).map(({ version }) => version),
++
++    find({ programs }, version) {
++      const all = installed(programs, PACKAGE);
++      const one = all.find(found => found.version === version);
++      if (!one) throw new Stop(`Claude Code ${version} is needed. In ${programs} there is ${all.map(found => found.version).join(', ') || 'none'}`);
++      const file = join(one.folder, 'bin', 'claude.exe');
++      if (!existsSync(file) || statSync(file).size <= PLACEHOLDER) throw new Stop(`${file} is only a placeholder. Install Claude Code ${version} again, with its own installer allowed to run`);
++      const said = (runArgv(file, ['--version'], { cwd: one.folder, env: fewVariables(process.env) }).detail as RunDetail | undefined)?.stdout?.toString('utf8').trim() ?? '';
++      if (!said.startsWith(`${version} `)) throw new Stop(`${file} calls itself ${JSON.stringify(said.slice(0, 60))} and not ${version}`);
++      const settings = managed.filter(place => existsSync(place));
++      if (process.platform === 'win32') {
++        for (const key of ['HKLM\\SOFTWARE\\Policies\\ClaudeCode', 'HKCU\\SOFTWARE\\Policies\\ClaudeCode']) if ((runArgv('reg.exe', ['query', key]).detail as RunDetail | undefined)?.status === 0) settings.push(key);
++      }
++      if (settings.length) throw new Stop(`the administrator of this computer has given Claude Code settings of its own: ${settings.join(', ')}. They would reach into the room`);
++      return { file, first: [], version };
++    },
++
++    shutIn: own,
++
++    words: ({ model, effort }) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true })],
++
++    login: {
++      file: '.credentials.json',
++      words: ['auth', 'login', '--claudeai'],
++      refused: ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX', 'CLAUDE_CODE_USE_FOUNDRY', 'CLAUDE_CODE_USE_ANTHROPIC_AWS'],
++      secrets(text) {
++        let login: Item | null = null;
++        try { login = JSON.parse(text); } catch { /* Told below. */ }
++        if (/sk-ant-api|api_?key/i.test(text)) throw new Stop('this login holds a key that is billed by use. Run: khai login, and choose the subscription');
++        const { accessToken, refreshToken, scopes } = login?.claudeAiOauth ?? {};
++        if (![accessToken, refreshToken].every(one => typeof one === 'string' && one.length >= 40)) throw new Stop("the login of Claude Code can't be read. Run: khai login");
++        if (!Array.isArray(scopes) || !scopes.includes('user:inference')) throw new Stop('this is no login of a subscription. Run: khai login');
++        return [accessToken, refreshToken];
++      },
++    },
++
++    refuses(message) {
++      if (message.includes('@')) return 'an @ stands in the message. Claude Code would take what follows for a file and read it, even without a tool';
++      if (message.startsWith('/')) return 'the message begins with /. Claude Code would take it for a command';
++      if (/ultrathink/i.test(message)) return 'the word "ultrathink" stands in the message. Claude Code would add an instruction of its own';
++      return null;
++    },
++
++    read(output, room, message) {
++      const said = lines(output);
++      const init = said.find(item => item.type === 'system' && item.subtype === 'init');
++      const answers = said.filter(item => item.type === 'assistant');
++      const results = said.filter(item => item.type === 'result');
++      const blocks = answers.flatMap(item => Array.isArray(item.message?.content) ? item.message.content as Item[] : []);
++      const answer = blocks.filter(block => block.type === 'text').map(block => block.text).join('');
++      const more = (Array.isArray(init?.skills) ? init.skills.map(String) : []).filter((name: string) => !SKILLS_THAT_STAY.includes(name));
++      const remarks = [
++        ...(said.some(item => item.rate_limit_info?.isUsingOverage === true) ? ['the subscription was at its limit, and extra usage was billed'] : []),
++        ...(more.length ? [`Claude Code had Skills that nobody asked for: ${more.join(', ')}`] : []),
++      ];
++
++      // Its own record of the session tells the effort, and what reached the model beside our message.
++      const projects = join(room.config, 'projects');
++      const files = existsSync(projects) ? readdirSync(projects, { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.jsonl')) : [];
++      const kept = files.flatMap(name => lines(readFileSync(join(projects, name), 'utf8')));
++      const requests = kept.filter(item => item.type === 'api-request');
++      const heard = kept.filter(item => item.type === 'user').map(item => typeof item.message?.content === 'string' ? item.message.content : (item.message?.content ?? []).map((block: Item) => block.text ?? '\0').join(''));
++      const added = kept.filter(item => item.type === 'attachment').map(item => item.attachment?.type);
++
++      const ran = init ? {
++        program: 'Claude Code',
++        version: different([init.claude_code_version, ...requests.map(item => item.version)]),
++        model: different([init.model, ...answers.map(item => item.message?.model), ...requests.map(item => item.params?.model), ...results.flatMap(item => Object.keys(item.modelUsage ?? {}))]),
++        effort: different(requests.map(item => item.params?.output_config?.effort ?? 'none')),
++        tools: Array.isArray(init.tools) ? init.tools.map(String) : ['unknown'],
++        connectors: Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => String(one?.name)) : ['unknown'],
++      } : null;
++
++      const [result] = results;
++      const end = ((): End => {
++        if (blocks.some(block => /tool/.test(block.type))) return 'tool used';
++        if (!init || said.some(item => item.type === 'no JSON') || results.length !== 1 || result.is_error || result.subtype !== 'success') return 'error';
++        if (init.apiKeySource !== 'none') return 'another program';
++        if (heard.length !== 1 || heard[0] !== message || added.some(type => !ALWAYS_ADDED.includes(type))) return 'another message';
++        if (result.stop_reason === 'max_tokens' || result.stop_reason === 'model_context_window_exceeded' || result.num_turns !== 1) return 'cut off';
++        if (result.stop_reason !== 'end_turn') return 'error';
++        return answer.trim() ? 'answered' : 'empty answer';
++      })();
++      return { answer, ran, end, remarks };
++    },
++
++    keepIn: store => ({ CLAUDE_CONFIG_DIR: store }),
++
++    trial: {
++      model: 'claude-sonnet-5-6',
++      login: JSON.stringify({ claudeAiOauth: { accessToken: `sk-ant-oat01-${invented('one')}`, refreshToken: `sk-ant-ort01-${invented('two')}`, expiresAt: 4_102_444_800_000, scopes: ['user:inference'], subscriptionType: 'max' } }),
++      speech: messages,
++      // Not even the reports that the program sends to its maker leave this computer.
++      variables: url => ({ ANTHROPIC_BASE_URL: url, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' }),
++    },
++  };
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/command.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/command.test.ts
+new file mode 100644
+index 0000000..050a963
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/command.test.ts
+@@ -0,0 +1,40 @@
++import assert from 'node:assert/strict';
++import { existsSync, readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test } from 'node:test';
++import { fileURLToPath } from 'node:url';
++import { runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
++import { emptyFolder } from './fixture.ts';
++
++const command = fileURLToPath(new URL('./command.ts', import.meta.url));
++function khai(home: string, ...words: string[]) {
++  const { status, stdout, stderr } = runArgv(process.execPath, [command, ...words], { cwd: home, env: { ...process.env, HOME: home, USERPROFILE: home, LOCALAPPDATA: home, XDG_CONFIG_HOME: home } }).detail as RunDetail;
++  return { status, out: stdout.toString('utf8'), err: stderr.toString('utf8') };
++}
++
++test('without words, or with wrong ones, it says how it is used and does nothing', t => {
++  const home = emptyFolder(t);
++  for (const words of [[], ['help'], ['sesion'], ['session', 'playhouses/andersen', 'auth-006'], ['session', 'playhouses/andersen', 'auth-006', 'begin'], ['session', 'a', 'auth-006', 'start', 'more'], ['login'], ['login', 'word'], ['try', 'claude-code'], ['machine', '--clone'], ['machine', '--token', 'x']]) {
++    const { status, out, err } = khai(home, ...words);
++    assert.equal(status, words[0] === 'help' ? 0 : 2, words.join(' '));
++    assert.match(out + err, /khai session <unit> <authorization> check/);
++  }
++  assert.equal(existsSync(join(home, 'khai-plays')), false);
++});
++
++test('a stop is one plain message and no trace of the program', t => {
++  const { status, err } = khai(emptyFolder(t), 'session', 'playhouses/andersen', 'auth-006', 'start');
++  assert.equal(status, 1);
++  assert.match(err, /^STOP {2}.*khai machine/);
++  assert.ok(!err.includes('    at '));
++});
++
++test('khai machine writes the places and says what is missing', t => {
++  const home = emptyFolder(t);
++  const { status, out } = khai(home, 'machine', '--clone', join(home, 'clone'), '--rooms', join(home, 'rooms'), '--programs', join(home, 'programs'));
++  assert.equal(status, 1);
++  assert.deepEqual(JSON.parse(readFileSync(join(home, 'khai-plays', 'machine.json'), 'utf8')), { clone: join(home, 'clone'), rooms: join(home, 'rooms'), programs: join(home, 'programs') });
++  assert.match(out, /MISSING.*clone/);
++  assert.match(out, /MISSING.*profile/);
++  assert.match(out, /MISSING.*Claude Code/);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/command.ts b/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
+new file mode 100644
+index 0000000..a893043
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/command.ts
+@@ -0,0 +1,119 @@
++#!/usr/bin/env node
++// The lines that one types. No rule stands here.
++import { existsSync, mkdirSync, readFileSync } from 'node:fs';
++import { homedir } from 'node:os';
++import { join } from 'node:path';
++import { spawnSync } from 'node:child_process';
++import { withLock } from '@kaihacksai/kaal-hosts';
++import type { Adapter } from './adapter.ts';
++import { Stop, type Session } from './authorization.ts';
++import { claudeCode } from './claude-code.ts';
++import { refuseBilledKeys, storeOf } from './login.ts';
++import { homeOf, needNode24, readMachine, writeMachine, type Machine } from './machine.ts';
++import { asMessage } from './message.ts';
++import { refusePlace } from './room.ts';
++import { check, publish, setUp, start, type Stage } from './session.ts';
++import { tryOut } from './try-out.ts';
++
++const HELP = `khai machine [--clone <folder>] [--rooms <folder>] [--programs <folder>]
++    where things lie on this computer, and what is missing
++khai try <program> <version>
++    tries a program with a stand-in for the model. No model is asked
++khai login <program>
++    logs in once, in the browser. The login is kept for readings only
++khai session <unit> <authorization> check
++    the same trial with the message of this reading. No model is asked
++khai session <unit> <authorization> setup
++    makes the room
++khai session <unit> <authorization> start
++    the reading itself. It asks the model once, and it can't be done twice
++khai session <unit> <authorization> record <worktree>
++    puts the public page about the reading into a worktree
++
++<program> is claude-code`;
++
++const say = (line: string) => { console.log(line); };
++const adapters: Stage['adapters'] = { 'Claude Code': claudeCode() };
++const adapterFor = (word: string): Adapter | undefined => Object.values(adapters).find(({ name }) => name.toLowerCase().replaceAll(' ', '-') === word);
++const profile = homedir();
++const home = () => homeOf(process.platform, process.env);
++
++/** Ctrl+C ends the program and not the runner, so the login comes back and the record is written. */
++function stage(): Stage {
++  const stop = new AbortController();
++  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP', 'SIGBREAK'] as const) try { process.on(signal, () => { stop.abort(); }); } catch { /* This system doesn't have it. */ }
++  return { home: home(), machine: readMachine(home()), adapters, environment: process.env, profile, say, stop: stop.signal };
++}
++
++function machine(words: string[]): boolean {
++  const given: Partial<Machine> = {};
++  for (let at = 0; at < words.length; at += 2) given[words[at].slice(2) as keyof Machine] = words[at + 1];
++  const shared = process.env.PUBLIC && join(process.env.PUBLIC, 'khai-plays');
++  let old: Partial<Machine> = {};
++  try { old = readMachine(home()); } catch (error) { if (!words.length) throw error; }
++  const all = { ...(shared ? { rooms: shared, programs: join(shared, 'programs') } : {}), ...old, ...given };
++  if (words.length) writeMachine(home(), { clone: all.clone ?? '', rooms: all.rooms ?? '', programs: all.programs ?? '' });
++  const here = readMachine(home());
++  let whole = true;
++  const tell = (good: boolean, what: string, missing: string) => { whole &&= good; say(good ? `ok       ${what}` : `MISSING  ${missing}`); };
++  tell(existsSync(join(here.clone, '.git')), `clone: ${here.clone}`, `there is no clone in ${here.clone}`);
++  let problem = '';
++  try { refusePlace(here.rooms, profile); } catch (error) { problem = (error as Error).message; }
++  tell(!problem, `rooms: ${here.rooms}`, problem);
++  for (const adapter of Object.values(adapters)) {
++    const versions = adapter.installed(here);
++    tell(versions.length > 0, `${adapter.name}: ${versions.join(', ')}`, `${adapter.name} is not in ${here.programs}`);
++    tell(existsSync(join(storeOf(home(), adapter.name), adapter.login.file)), `login for ${adapter.name}`, `a login for ${adapter.name}. Run: khai login ${adapter.name.toLowerCase().replaceAll(' ', '-')}`);
++  }
++  return whole;
++}
++
++async function login(adapter: Adapter): Promise<void> {
++  refuseBilledKeys(process.env, adapter.login.refused);
++  const here = readMachine(home());
++  const newest = adapter.installed(here).sort((one, two) => one.localeCompare(two, 'en', { numeric: true })).at(-1);
++  if (!newest) throw new Stop(`${adapter.name} is not in ${here.programs}`);
++  const program = adapter.find(here, newest);
++  const store = storeOf(home(), adapter.name);
++  mkdirSync(store, { recursive: true, mode: 0o700 });
++  const kept = join(store, adapter.login.file);
++  await withLock(kept, () => {
++    say('The browser opens. Choose your subscription there. Nothing is pasted here, and nobody sees the login.');
++    const { status } = spawnSync(program.file, [...program.first, ...adapter.login.words], { cwd: store, stdio: 'inherit', env: { ...process.env, ...adapter.keepIn(store) } });
++    if (status !== 0 || !existsSync(kept)) throw new Stop('the login wasn\'t finished');
++    adapter.login.secrets(readFileSync(kept, 'utf8'));
++  });
++  say('The login is there. It is lent to a room only while a reading runs.');
++}
++
++async function main([what, ...words]: string[]): Promise<number> {
++  if (what === 'help' || what === '--help') { say(HELP); return 0; }
++  const wrong = () => { console.error(HELP); return 2; };
++  if (what === 'machine' && words.length % 2 === 0 && words.every((word, at) => at % 2 || ['--clone', '--rooms', '--programs'].includes(word))) { needNode24(process.versions.node); return machine(words) ? 0 : 1; }
++  if (what === 'login' && words.length === 1 && adapterFor(words[0])) { needNode24(process.versions.node); await login(adapterFor(words[0])!); return 0; }
++  if (what === 'try' && words.length === 2 && adapterFor(words[0])) {
++    needNode24(process.versions.node);
++    const adapter = adapterFor(words[0])!;
++    const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: words[1], minutes: 1, message: [] };
++    return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
++  }
++  if (what === 'session') {
++    const [unit, id, step, ...more] = words;
++    if (more.length !== (step === 'record' ? 1 : 0)) return wrong();
++    const steps: Record<string, () => unknown> = {
++      check: () => check(stage(), unit, id), setup: () => setUp(stage(), unit, id), start: () => start(stage(), unit, id), record: () => publish(stage(), unit, id, more[0]),
++    };
++    if (!Object.hasOwn(steps, step ?? '')) return wrong();
++    needNode24(process.versions.node);
++    return await steps[step]() === false ? 1 : 0;
++  }
++  return wrong();
++}
++
++try {
++  process.exitCode = await main(process.argv.slice(2));
++} catch (error) {
++  if (!(error instanceof Stop)) throw error;
++  console.error(`STOP  ${error.message}`);
++  process.exitCode = 1;
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts b/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
+new file mode 100644
+index 0000000..4aadec5
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/fake-program.ts
+@@ -0,0 +1,53 @@
++// For the tests only: behaves like Claude Code in the way its first argument names. It speaks to nobody.
++import { spawn } from 'node:child_process';
++import { createHash } from 'node:crypto';
++import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++
++const [mode, ...words] = process.argv.slice(2);
++const after = (flag: string) => words[words.indexOf(flag) + 1];
++const config = process.env.CLAUDE_CONFIG_DIR!;
++const login = join(config, '.credentials.json');
++const say = (event: object) => process.stdout.write(`${JSON.stringify(event)}\n`);
++const message = readFileSync(0, 'utf8');
++const model = after('--model');
++const version = mode === 'another version' ? '9.9.9' : '2.1.351';
++const session = '11111111-2222-3333-4444-555555555555';
++
++writeFileSync(join(process.env.TEMP!, 'seen.json'), JSON.stringify({ words, variables: Object.keys(process.env).sort(), folder: process.cwd(), login: createHash('sha256').update(readFileSync(login)).digest('hex') }));
++if (mode === 'with a child that stays') {
++  const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'inherit' });
++  writeFileSync(join(process.env.TEMP!, 'pids'), `${process.pid} ${child.pid}`);
++  setInterval(() => {}, 1000);
++} else {
++  if (mode === 'renews' || mode === 'renews and fails') {
++    const old = JSON.parse(readFileSync(login, 'utf8'));
++    old.claudeAiOauth.accessToken = old.claudeAiOauth.accessToken.replace(/.{8}$/, 'RENEWED1');
++    writeFileSync(login, JSON.stringify(old));
++  }
++  if (mode === 'breaks the login') writeFileSync(login, '{"claudeAiOauth":');
++  if (mode === 'keeps the login') writeFileSync(join(config, 'debug.log'), `x\\u0022${JSON.parse(readFileSync(login, 'utf8')).claudeAiOauth.accessToken.slice(20, 60)}`);
++  if (mode === 'renews and fails') process.exit(3);
++  if (mode === 'says nothing') process.exit(0);
++  say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a tool' ? ['Bash'] : [], mcp_servers: mode === 'has a connector' ? [{ name: 'mail', status: 'connected' }] : [], model: mode === 'another model' ? 'claude-haiku-5-5' : model, claude_code_version: mode === 'begins as another version' ? '9.9.9' : version, skills: mode === 'has a Skill' ? ['doctor', 'deep-research'] : ['doctor', 'plugin-authoring'], apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
++  const line = (type: string, more: object) => JSON.stringify({ type, sessionId: session, ...more });
++  const effort = mode === 'another effort' ? 'high' : after('--effort');
++  const folder = join(config, 'projects', 'work');
++  mkdirSync(folder, { recursive: true });
++  const kept = [
++    line('user', { message: { role: 'user', content: mode === 'another message' ? `${message} and more` : message } }),
++    line('attachment', { attachment: { type: mode === 'a file came along' ? 'file' : 'date' } }),
++    line('api-request', { version, params: { model, output_config: { effort } } }),
++  ];
++  if (mode === 'hears twice') kept.push(kept[0]);
++  if (mode !== 'keeps no session') writeFileSync(join(folder, `${session}.jsonl`), kept.join('\n'));
++  const text = mode === 'empty answer' ? ' ' : 'Jeg læste det.\nDet er dansk.';
++  const content: object[] = [{ type: 'thinking', thinking: 'hm' }, { type: 'text', text }];
++  if (mode === 'uses a tool') content.push({ type: 'tool_use', name: 'Bash', input: {} });
++  say({ type: 'assistant', session_id: session, message: { model: mode === 'a second model' ? 'claude-haiku-5-5' : model, content } });
++  if (mode === 'a broken line') process.stdout.write('{"type":\n');
++  if (mode === 'no end') process.exit(0);
++  say({ type: 'result', subtype: mode === 'an error' ? 'error_during_execution' : 'success', is_error: mode === 'an error' || mode === 'an error called success', num_turns: mode === 'goes on' ? 2 : 1, stop_reason: mode === 'cut off' ? 'max_tokens' : mode === 'refuses' ? 'refusal' : 'end_turn', result: text, modelUsage: { [model]: {} } });
++  if (mode === 'two ends') say({ type: 'result', subtype: 'success', is_error: false, num_turns: 1, stop_reason: 'end_turn' });
++  process.exitCode = mode === 'ends with 3' ? 3 : 0;
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+index 587d757..44c3fe3 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/fixture.ts
+@@ -117,3 +117,15 @@ export function stage(t: TestContext) {
+   git(clone, 'config', `url.${pathToFileURL(github).href}.insteadOf`, 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS.git');
+   return { root, github, clone, runner, pin, harness, put, on, authorize };
+ }
++
++export function emptyFolder(t: TestContext): string {
++  const { path } = makeTempDir('khai-session-').detail as { path: string };
++  t.after(() => { removeTree(path); });
++  return path;
++}
++
++/** A login in the form of Claude Code that nobody was ever given. */
++export function inventedLogin(sign = 'A'): string {
++  const signs = (seed: string) => createHash('sha512').update(seed).digest('base64url');
++  return JSON.stringify({ claudeAiOauth: { accessToken: `sk-ant-oat01-${signs(`a${sign}`)}`, refreshToken: `sk-ant-ort01-${signs(`r${sign}`)}`, expiresAt: 4_102_444_800_000, scopes: ['user:inference'], subscriptionType: 'max' } });
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/login.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/login.test.ts
+new file mode 100644
+index 0000000..7a7051f
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/login.test.ts
+@@ -0,0 +1,128 @@
++import assert from 'node:assert/strict';
++import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
++import { createServer } from 'node:net';
++import { join } from 'node:path';
++import { test, type TestContext } from 'node:test';
++import { makeLink } from '@kaihacksai/kaal-hosts';
++import { Stop } from './authorization.ts';
++import { claudeCode } from './claude-code.ts';
++import { emptyFolder, inventedLogin } from './fixture.ts';
++import { filesWith, lend, refuseBilledKeys } from './login.ts';
++import { makeRoom, roomOf } from './room.ts';
++
++const { login: kind } = claudeCode();
++const stops = (words: RegExp) => (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error));
++function stage(t: TestContext, text = inventedLogin()) {
++  const root = emptyFolder(t);
++  const store = join(root, 'logins');
++  mkdirSync(store);
++  writeFileSync(join(store, kind.file), text);
++  const room = roomOf(join(root, 'rooms'), 'a');
++  makeRoom(room, 'x');
++  return { store, room, rooms: join(root, 'rooms'), kept: join(store, kind.file), lent: join(room.config, kind.file) };
++}
++
++test('the login is lent for the run and is gone afterwards', async t => {
++  const one = stage(t);
++  const { result } = await lend(kind, one.store, one.room, one.rooms, async secrets => {
++    assert.equal(readFileSync(one.lent, 'utf8'), inventedLogin());
++    if (process.platform !== 'win32') assert.equal(statSync(one.lent).mode & 0o777, 0o600);
++    assert.equal(secrets.length, 2);
++    return 7;
++  });
++  assert.equal(result, 7);
++  assert.equal(existsSync(one.lent), false);
++  assert.equal(readFileSync(one.kept, 'utf8'), inventedLogin());
++});
++
++test('a renewed login goes back, also when the session fails', async t => {
++  const one = stage(t);
++  const renewed = inventedLogin('B');
++  await assert.rejects(lend(kind, one.store, one.room, one.rooms, async () => { writeFileSync(one.lent, renewed); throw new Error('it failed'); }), /it failed/);
++  assert.equal(readFileSync(one.kept, 'utf8'), renewed);
++  assert.equal(existsSync(one.lent), false);
++  if (process.platform !== 'win32') assert.equal(statSync(one.kept).mode & 0o777, 0o600);
++  await lend(kind, one.store, one.room, one.rooms, async () => 1);
++});
++
++test('the old and the renewed login are both searched for', async t => {
++  const one = stage(t);
++  const { secrets } = await lend(kind, one.store, one.room, one.rooms, async () => { writeFileSync(one.lent, inventedLogin('B')); });
++  assert.equal(new Set(secrets).size, 4);
++});
++
++test('a broken, missing or billed login never takes the place of the good one', async t => {
++  for (const text of ['{', '{}', JSON.stringify({ claudeAiOauth: { accessToken: 'sk-ant-api03-x' } }), null]) {
++    const one = stage(t);
++    const { problem } = await lend(kind, one.store, one.room, one.rooms, async () => { if (text !== null) writeFileSync(one.lent, text); else rmSync(one.lent); });
++    assert.match(problem!, /khai login/);
++    assert.equal(readFileSync(one.kept, 'utf8'), inventedLogin());
++    assert.equal(existsSync(one.lent), false);
++  }
++});
++
++test('two sessions can\'t borrow at once, and a lock left behind is told', async t => {
++  const one = stage(t);
++  const two = roomOf(one.rooms, 'b');
++  makeRoom(two, 'x');
++  await lend(kind, one.store, one.room, one.rooms, async () => {
++    await assert.rejects(lend(kind, one.store, two, one.rooms, async () => assert.fail('it ran')), stops(/another session.*\.lock/s));
++    assert.equal(existsSync(join(two.config, kind.file)), false);
++  });
++  // The runner was ended: the lock and the lent login stayed.
++  writeFileSync(`${one.kept}.lock`, '');
++  writeFileSync(one.lent, inventedLogin('B'));
++  await assert.rejects(lend(kind, one.store, two, one.rooms, async () => assert.fail('it ran')), stops(/still lies in a/));
++  assert.equal(existsSync(`${one.kept}.lock`), true, 'it gives nothing away by itself');
++  assert.equal(existsSync(one.lent), true);
++});
++
++test('no login, or one that is billed by use, starts nothing', async t => {
++  const never = async () => assert.fail('it ran');
++  const none = stage(t);
++  await assert.rejects(lend(kind, emptyFolder(t), none.room, none.rooms, never), stops(/khai login/));
++  for (const [text, words] of [
++    ['x', /can't be read/], ['null', /can't be read/], ['{"claudeAiOauth":{"accessToken":""}}', /can't be read/],
++    [JSON.stringify({ claudeAiOauth: { ...JSON.parse(inventedLogin()).claudeAiOauth, accessToken: `sk-ant-api03-${'x'.repeat(40)}` } }), /billed/],
++    [JSON.stringify({ ...JSON.parse(inventedLogin()), primaryApiKey: 'x' }), /billed/],
++    [JSON.stringify({ claudeAiOauth: { ...JSON.parse(inventedLogin()).claudeAiOauth, scopes: ['org:read_only'] } }), /subscription/],
++  ] as const) {
++    const one = stage(t, text);
++    await assert.rejects(lend(kind, one.store, one.room, one.rooms, never), stops(words));
++    assert.equal(existsSync(one.lent), false);
++  }
++});
++
++test('a billed key in the environment stops it, in any spelling', () => {
++  refuseBilledKeys({ PATH: 'x', ANTHROPIC_API_KEY: '' }, kind.refused);
++  for (const name of ['ANTHROPIC_API_KEY', 'anthropic_api_key', 'ANTHROPIC_AUTH_TOKEN', 'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX', 'CLAUDE_CODE_USE_FOUNDRY']) {
++    assert.throws(() => refuseBilledKeys({ [name]: 'x-secret' }, kind.refused), (error: unknown) => stops(new RegExp(name))(error) && !(error as Error).message.includes('x-secret'));
++  }
++});
++
++test('the login is found wherever it is kept, also in pieces and in JSON', t => {
++  const secret = JSON.parse(inventedLogin()).claudeAiOauth.accessToken as string;
++  const escaped = [...secret].map(sign => `\\u${sign.charCodeAt(0).toString(16).padStart(4, '0')}`).join('');
++  for (const [name, data, found] of [
++    ['whole', secret, true], ['in a line', `x${JSON.stringify({ a: JSON.stringify({ secret }) })}y`, true], ['a piece', `…${secret.slice(50, 70)}…`, true], ['escaped', escaped, true],
++    ['two bytes a sign', Buffer.from(secret, 'utf16le'), true], ['in the web form', [...secret].map(sign => `%${sign.charCodeAt(0).toString(16)}`).join(''), true],
++    ['its beginning, which every login has', 'sk-ant-oat01-', false], ['a few signs of it', secret.slice(40, 46), false], ['nothing', '', false],
++  ] as const) {
++    const folder = emptyFolder(t);
++    mkdirSync(join(folder, 'deep', 'er'), { recursive: true });
++    writeFileSync(join(folder, 'deep', 'er', 'kept'), data);
++    assert.deepEqual(filesWith([secret], folder).map(path => path.replaceAll('\\', '/')), found ? ['deep/er/kept'] : [], name);
++  }
++});
++
++test('the search passes over what a program that was ended leaves behind, and follows no link', { skip: process.platform === 'win32' ? 'there is no such file on Windows' : false }, async t => {
++  const folder = emptyFolder(t);
++  const outside = emptyFolder(t);
++  const { accessToken } = JSON.parse(inventedLogin()).claudeAiOauth;
++  writeFileSync(join(outside, 'a'), accessToken);
++  makeLink('symbolic', join(outside, 'a'), join(folder, 'link'));
++  const line = createServer();
++  await new Promise<void>(done => { line.listen(join(folder, 'line.sock'), done); });
++  assert.deepEqual(filesWith([accessToken], folder), []);
++  await new Promise(done => { line.close(done); });
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/login.ts b/playmaking/opera/skills/khai-flyman/scripts/session/login.ts
+new file mode 100644
+index 0000000..bafb147
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/login.ts
+@@ -0,0 +1,72 @@
++// Lends the login of a program to a room for one run, takes it back, and searches everything that is kept for it. It is never shown.
++import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
++import { basename, join, relative } from 'node:path';
++import { HostsError, withLock } from '@kaihacksai/kaal-hosts';
++import type { LoginKind } from './adapter.ts';
++import { Stop } from './authorization.ts';
++import type { Environment } from './machine.ts';
++import { everything, type Room } from './room.ts';
++
++export function refuseBilledKeys(environment: Environment, refused: string[]): void {
++  const found = Object.entries(environment).filter(([name, value]) => value && refused.includes(name.toUpperCase())).map(([name]) => name);
++  if (found.length) throw new Stop(`${found.join(', ')} is set here. A reading uses the subscription and nothing that is billed by use. Take it out of the environment first`);
++}
++
++export async function lend<T>(kind: LoginKind, store: string, room: Room, rooms: string, action: (secrets: string[]) => Promise<T>): Promise<{ result: T; secrets: string[]; problem: string | null }> {
++  const kept = join(store, kind.file);
++  const lent = join(room.config, kind.file);
++  if (!existsSync(kept)) throw new Stop(`there is no login for this program yet. Run: khai login ${basename(store)}`);
++  let entered = false;
++  try {
++    return await withLock(kept, async () => {
++      entered = true;
++      const before = readFileSync(kept, 'utf8');
++      const secrets = kind.secrets(before);
++      let problem: string | null = null;
++      let result: T;
++      try {
++        writeFileSync(lent, before, { mode: 0o600, flag: 'wx' });
++        result = await action(secrets);
++      } finally {
++        // The program may have renewed its login. Then the old one is worth nothing any more, so this comes first, whatever happened.
++        try {
++          const after = readFileSync(lent, 'utf8');
++          if (after !== before) {
++            secrets.push(...kind.secrets(after).filter(one => !secrets.includes(one)));
++            writeFileSync(`${kept}.new`, after, { mode: 0o600 });
++            renameSync(`${kept}.new`, kept);
++          }
++        } catch {
++          problem = 'the program left its login broken, so the old one was kept. If the next reading can\'t log in, run: khai login';
++        }
++        rmSync(lent, { force: true });
++      }
++      return { result, secrets, problem };
++    });
++  } catch (error) {
++    if (entered || !(error instanceof HostsError && error.code === 'LOCK_HELD')) throw error;
++    const left = existsSync(rooms) ? readdirSync(rooms).filter(name => existsSync(join(rooms, name, relative(room.folder, lent)))) : [];
++    throw new Stop([
++      'another session has the login, or a runner was ended before it could give it back. If no session runs, log in again after you have taken these away:',
++      `${kept}.lock`, ...left.map(name => `the login still lies in ${name}: ${join(rooms, name, relative(room.folder, lent))}`),
++    ].join('\n'));
++  }
++}
++
++const LONG = 12;
++/** The random part of a login, cut into every piece of twelve signs. What every login begins with says nothing. */
++const pieces = (secret: string) => { const own = secret.replace(/^sk-[a-z]+-[a-z]+\d+-/, ''); return Array.from({ length: Math.max(0, own.length - LONG + 1) }, (_, at) => own.slice(at, at + LONG)); };
++
++/** The files below a folder in which a login stands, whole or in a piece, also as JSON or a web address writes it. */
++export function filesWith(secrets: string[], folder: string): string[] {
++  const all = new Set(secrets.flatMap(pieces));
++  const holds = (text: string) => { for (let at = 0; at + LONG <= text.length; at++) if (all.has(text.slice(at, at + LONG))) return true; return false; };
++  return everything(folder).filter(({ path, kind }) => {
++    // A program that was ended leaves the ends of its own lines behind. They hold nothing, and nobody can read them.
++    if (kind !== 'file') return false;
++    const text = readFileSync(path).toString('latin1').replaceAll('\0', '');
++    return holds(text.replace(/\\+u00([0-9a-f]{2})|%([0-9a-f]{2})/gi, (_, json, web) => String.fromCharCode(parseInt(json ?? web, 16))));
++  }).map(({ path }) => relative(folder, path));
++}
++
++export const storeOf = (home: string, program: string) => join(home, 'logins', program.toLowerCase().replaceAll(' ', '-'));
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/machine.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/machine.test.ts
+new file mode 100644
+index 0000000..d7175be
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/machine.test.ts
+@@ -0,0 +1,45 @@
++import assert from 'node:assert/strict';
++import { mkdirSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test } from 'node:test';
++import { Stop } from './authorization.ts';
++import { emptyFolder } from './fixture.ts';
++import { homeOf, installed, needNode24, readMachine, writeMachine } from './machine.ts';
++
++const stops = (action: () => unknown, words: RegExp) => assert.throws(action, (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++
++test('the settings lie in the profile, and what was written is read again', t => {
++  assert.equal(homeOf('win32', { LOCALAPPDATA: 'C:\\Users\\x\\AppData\\Local' }), 'C:\\Users\\x\\AppData\\Local\\khai-plays');
++  assert.equal(homeOf('linux', { HOME: '/home/x' }), '/home/x/.config/khai-plays');
++  stops(() => homeOf('win32', {}), /LOCALAPPDATA/);
++  const home = join(emptyFolder(t), 'new');
++  const machine = { clone: join(home, 'clone'), rooms: join(home, 'rooms'), programs: join(home, 'programs') };
++  writeMachine(home, machine);
++  assert.deepEqual(readMachine(home), machine);
++});
++
++test('settings that are missing, unknown, relative or no JSON are refused', t => {
++  const home = emptyFolder(t);
++  stops(() => readMachine(home), /khai machine/);
++  const good = { clone: home, rooms: home, programs: home };
++  for (const [text, words] of [['{', /can't be read/], ['[]', /exactly/], [JSON.stringify({ ...good, token: 'x' }), /exactly/], [JSON.stringify({ clone: home, rooms: home }), /exactly/], [JSON.stringify({ ...good, rooms: 'rooms' }), /rooms/], [JSON.stringify({ ...good, clone: 7 }), /clone/]] as const) {
++    writeFileSync(join(home, 'machine.json'), text);
++    stops(() => readMachine(home), words);
++  }
++  stops(() => writeMachine(home, { ...good, programs: 'programs' }), /programs/);
++});
++
++test('T5: only Node 24 runs a session', () => {
++  needNode24('24.1.0');
++  for (const version of ['22.12.0', '25.0.0', '2.4.0', '240.0.0']) stops(() => needNode24(version), /Node 24/);
++});
++
++test('it finds every installed version of a program, side by side', t => {
++  const programs = emptyFolder(t);
++  const put = (path: string, version: string) => { mkdirSync(join(programs, path, 'node_modules/@maker/tool'), { recursive: true }); writeFileSync(join(programs, path, 'node_modules/@maker/tool/package.json'), JSON.stringify({ version })); };
++  put('.', '1.2.0');
++  put('tool-1.3.0', '1.3.0');
++  mkdirSync(join(programs, 'something else'));
++  assert.deepEqual(installed(programs, '@maker/tool').map(({ version }) => version).sort(), ['1.2.0', '1.3.0']);
++  assert.deepEqual(installed(join(programs, 'nowhere'), '@maker/tool'), []);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/machine.ts b/playmaking/opera/skills/khai-flyman/scripts/session/machine.ts
+new file mode 100644
+index 0000000..a309202
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/machine.ts
+@@ -0,0 +1,54 @@
++// The one settings file of this computer, and the search for programs. No secret stands in it.
++import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { isAbsolute, join, posix, win32 } from 'node:path';
++import { Stop } from './authorization.ts';
++
++export type Machine = { clone: string; rooms: string; programs: string };
++/** A program and the words that always stand first, if it needs any. */
++export type Program = { file: string; first: string[]; version: string };
++export type Environment = Record<string, string | undefined>;
++
++const PLACES = ['clone', 'rooms', 'programs'] as const;
++
++/** The runner's own folder in the profile: the settings file and the logins. */
++export function homeOf(platform: string, environment: Environment): string {
++  const [name, base] = platform === 'win32' ? ['LOCALAPPDATA', environment.LOCALAPPDATA] : ['HOME', environment.XDG_CONFIG_HOME || environment.HOME && posix.join(environment.HOME, '.config')];
++  if (!base) throw new Stop(`the variable ${name} is not set`);
++  return (platform === 'win32' ? win32 : posix).join(base, 'khai-plays');
++}
++
++function proven(value: unknown, where: string): Machine {
++  if (value === null || typeof value !== 'object' || Object.keys(value).sort().join() !== [...PLACES].sort().join()) throw new Stop(`${where} has to hold exactly ${PLACES.join(', ')}`);
++  const machine = value as Record<string, unknown>;
++  for (const place of PLACES) if (typeof machine[place] !== 'string' || !isAbsolute(machine[place])) throw new Stop(`${where}: ${place} is no whole path`);
++  return value as Machine;
++}
++
++export function readMachine(home: string): Machine {
++  const file = join(home, 'machine.json');
++  let text: string;
++  try { text = readFileSync(file, 'utf8'); } catch { throw new Stop('this computer has no settings yet. Run: khai machine --clone <folder>'); }
++  let value: unknown;
++  try { value = JSON.parse(text); } catch { throw new Stop(`${file} can't be read`); }
++  return proven(value, file);
++}
++
++export function writeMachine(home: string, machine: Machine): void {
++  proven(machine, 'the settings');
++  mkdirSync(home, { recursive: true });
++  writeFileSync(join(home, 'machine.json'), `${JSON.stringify(machine, null, 2)}\n`);
++}
++
++export function needNode24(version: string): void {
++  if (!version.startsWith('24.')) throw new Stop(`Node 24 is needed, this is ${version}`);
++}
++
++/** Every version of a package in the folder for programs, whether in it or in a folder of its own there. */
++export function installed(programs: string, name: string): { version: string; folder: string }[] {
++  let inside: string[] = [];
++  try { inside = readdirSync(programs); } catch { /* Then nothing is installed. */ }
++  return ['.', ...inside].flatMap(one => {
++    const folder = join(programs, one, 'node_modules', name);
++    try { return [{ version: String(JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')).version), folder }]; } catch { return []; }
++  });
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/message.ts b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+index 301afc5..89fcd13 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+@@ -7,6 +7,8 @@ export type Message = { text: string; sha256: string; characters: number };
+ 
+ const line = (value: unknown) => typeof value === 'string' && value.trim() !== '' && !value.includes('\n') ? value.trim() : null;
+ 
++export const asMessage = (text: string): Message => ({ text, sha256: createHash('sha256').update(text).digest('hex'), characters: [...text].length });
++
+ /**
+  * The question arrives without a heading. Each text stands under its title, followed by its voice if it has one, as the author wrote them.
+  * The rest of the front matter stays out, because it tells the reader how our folders are built.
+@@ -26,6 +28,5 @@ export function layOut({ commissionFolder, files }: Pick<Accepted, 'commissionFo
+     const voice = line(front.voice);
+     return [...(body.split('\n')[0].trimEnd() === heading ? [] : [heading]), ...(voice ? [voice] : []), body].join('\n\n');
+   });
+-  const text = `${parts.join('\n\n')}\n`;
+-  return { text, sha256: createHash('sha256').update(text).digest('hex'), characters: [...text].length };
++  return asMessage(`${parts.join('\n\n')}\n`);
+ }
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+index c35a44c..df0afca 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/record.ts
+@@ -10,7 +10,7 @@ import type { Message } from './message.ts';
+ export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[] };
+ export type End = keyof typeof ENDS;
+ export type Reading = {
+-  began: Date | null; milliseconds: number; end: End; exitCode: number | null; ran: Ran | null;
++  began: Date | null; milliseconds: number | null; end: End; exitCode: number | null; ran: Ran | null;
+   /** The answer, and everything that was said. Only their hashes are written down. */
+   answer: Buffer | null; said: Buffer | null;
+   /** What must stand nowhere, such as the login that was lent. */
+@@ -21,7 +21,10 @@ const ENDS = {
+   answered: 'It answered.',
+   'not started': 'It was not started.',
+   'time limit': 'The time limit stopped it.',
++  stopped: 'Somebody stopped it.',
++  'broken off': 'The runner was ended before the reading was.',
+   'another program': 'What ran was not what the authorization names.',
++  'another message': 'The model got something other than the message, or something beside it.',
+   'tool used': 'It used a tool.',
+   'empty answer': 'Its answer was empty.',
+   'cut off': 'The program said that the answer was cut off.',
+@@ -32,7 +35,7 @@ const sha256 = (data: Buffer) => createHash('sha256').update(data).digest('hex')
+ const code = (value: string) => `\`${value}\``;
+ const table = (heads: string[], rows: string[][]) => [heads, heads.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
+ /** A name or a version as programs give them. Anything longer or with other signs is no such thing. */
+-const name = (value: string) => { if (!/^[A-Za-z0-9][A-Za-z0-9 ._:+()-]{0,63}$/.test(value)) throw new Stop("what the program reported can't stand in a record"); return value; };
++const name = (value: string) => { if (!/^[A-Za-z0-9][A-Za-z0-9 ._:+()-]{0,99}$/.test(value)) throw new Stop("what the program reported can't stand in a record"); return value; };
+ const names = (values: string[]) => values.map(name).join(', ') || 'none';
+ 
+ /** How what ran differs from what was authorized. */
+@@ -76,7 +79,7 @@ ${table(['', 'Authorized', 'Reported by the program'], [
+ 
+ ${table(['', ''], [
+   ['Began (UTC)', began ? began.toISOString().slice(0, 19).replace('T', ' ') : 'never'],
+-  ['Seconds', `${Math.round(milliseconds / 1000)} of ${session.minutes * 60}`],
++  ['Seconds', `${milliseconds === null ? 'unknown' : Math.round(milliseconds / 1000)} of ${session.minutes * 60}`],
+   ['Exit code', exitCode === null ? 'none' : String(exitCode)],
+   ['Authorization, accepted in', code(acceptedIn)], ['Texts as of', code(pin)], ['Runner', code(harness)],
+ ])}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/room.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/room.test.ts
+new file mode 100644
+index 0000000..e03596e
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/room.test.ts
+@@ -0,0 +1,88 @@
++import assert from 'node:assert/strict';
++import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test } from 'node:test';
++import { makeLink } from '@kaihacksai/kaal-hosts';
++import { Stop } from './authorization.ts';
++import { emptyFolder } from './fixture.ts';
++import { expectUntouched, makeRoom, refusePlace, roomOf } from './room.ts';
++
++const stops = (action: () => unknown, words: RegExp) => assert.throws(action, (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
++const nowhere = join('/', 'nobody');
++
++test('a room holds the message and empty folders, and nothing else', t => {
++  const room = roomOf(emptyFolder(t), 'a');
++  makeRoom(room, 'Læs.\n');
++  assert.equal(readFileSync(room.message, 'utf8'), 'Læs.\n');
++  expectUntouched(room, 'Læs.\n');
++  if (process.platform !== 'win32') assert.equal(statSync(room.folder).mode & 0o777, 0o700, 'no other account can look in');
++});
++
++test('a room that exists is never made again', t => {
++  const room = roomOf(emptyFolder(t), 'a');
++  makeRoom(room, 'one');
++  stops(() => makeRoom(room, 'two'), /exists already/);
++  assert.equal(readFileSync(room.message, 'utf8'), 'one');
++});
++
++test('a room that wasn\'t finished goes away whole', t => {
++  const room = roomOf(emptyFolder(t), 'a');
++  assert.throws(() => makeRoom({ ...room, message: join(room.folder, 'no such folder', 'message.txt') }, 'x'));
++  assert.equal(existsSync(room.folder), false);
++});
++
++test('anything added, taken out or changed since setup is noticed', t => {
++  const changes: [string, (room: ReturnType<typeof roomOf>) => void, RegExp][] = [
++    ['a file in the work folder', room => writeFileSync(join(room.work, 'CLAUDE.md'), 'x'), /CLAUDE\.md/],
++    ['an empty folder', room => mkdirSync(join(room.config, 'skills')), /skills/],
++    ['a file beside the message', room => writeFileSync(join(room.folder, 'more.txt'), 'x'), /more\.txt/],
++    ['a folder gone', room => rmSync(room.temp, { recursive: true }), /temp/],
++    ['another message', room => writeFileSync(room.message, 'Læs!\n'), /message/],
++    ['no message', room => rmSync(room.message), /message/],
++    ['a file where a folder was', room => { rmSync(room.home, { recursive: true }); writeFileSync(room.home, ''); }, /home/],
++  ];
++  for (const [name, change, words] of changes) {
++    const room = roomOf(emptyFolder(t), 'a');
++    makeRoom(room, 'Læs.\n');
++    change(room);
++    assert.throws(() => expectUntouched(room, 'Læs.\n'), (error: unknown) => error instanceof Stop && words.test(error.message), name);
++  }
++  stops(() => expectUntouched(roomOf(emptyFolder(t), 'a'), 'x'), /setup/);
++});
++
++test('a link in a room is noticed, also one that takes the place of a folder', t => {
++  for (const where of ['inside', 'instead']) {
++    const room = roomOf(emptyFolder(t), 'a');
++    makeRoom(room, 'x');
++    if (where === 'instead') renameSync(room.work, join(room.folder, '..', 'moved'));
++    const made = makeLink('junction', emptyFolder(t), where === 'inside' ? join(room.work, 'link') : room.work);
++    assert.equal(made.outcome, 'PASS');
++    stops(() => expectUntouched(room, 'x'), /link/);
++  }
++});
++
++test('no room lies in a profile or below instructions for a program', t => {
++  const base = emptyFolder(t);
++  refusePlace(join(base, 'rooms', 'not yet there'), nowhere);
++  stops(() => refusePlace(join(base, 'rooms'), base), /profile/);
++  stops(() => refusePlace(base, base), /profile/);
++  stops(() => refusePlace(join(base, '..odd'), base), /profile/);
++  refusePlace(`${base}-beside`, base);
++  for (const name of ['.git', '.claude', 'CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.md', '.codex', '.mcp.json']) {
++    const above = join(emptyFolder(t), 'above');
++    mkdirSync(join(above, 'rooms'), { recursive: true });
++    writeFileSync(join(above, name), '');
++    stops(() => refusePlace(join(above, 'rooms'), nowhere), new RegExp(name.replace('.', '\\.')));
++    stops(() => refusePlace(above, nowhere), new RegExp(name.replace('.', '\\.')));
++  }
++});
++
++test('a link on the way leads neither into a profile nor below instructions', t => {
++  const profile = emptyFolder(t);
++  const link = join(emptyFolder(t), 'rooms');
++  assert.equal(makeLink('junction', profile, link).outcome, 'PASS');
++  stops(() => refusePlace(join(link, 'a'), profile), /profile/);
++  stops(() => refusePlace(join(profile, 'a'), link), /profile/);
++  writeFileSync(join(profile, 'AGENTS.md'), '');
++  stops(() => refusePlace(join(link, 'a'), nowhere), /AGENTS\.md/);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/room.ts b/playmaking/opera/skills/khai-flyman/scripts/session/room.ts
+new file mode 100644
+index 0000000..23a3a1e
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/room.ts
+@@ -0,0 +1,82 @@
++// The room of one reading: the message, and empty folders for the program. It lies outside every profile and every repository.
++import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { dirname, join, relative, resolve, sep } from 'node:path';
++import { inspectPath, realPath, removeTree, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
++import { Stop } from './authorization.ts';
++
++export type Room = {
++  folder: string;
++  /** Where the program runs. It is empty and stays so. */
++  work: string; home: string; config: string; temp: string; message: string;
++  /** Everything that was said, the program's complaints, and the answer. */
++  said: string; errors: string; answer: string;
++  /** It is there as soon as the reading has begun. */
++  begun: string;
++  /** The public page, under the path that it will have in the repository. */
++  record: string;
++};
++
++export function roomOf(rooms: string, name: string): Room {
++  const folder = join(resolve(rooms), name);
++  const at = (path: string) => join(folder, path);
++  return { folder, work: at('work'), home: at('home'), config: at('config'), temp: at('temp'), message: at('message.txt'), said: at('said.jsonl'), errors: at('errors.txt'), answer: at('answer.md'), begun: at('begun.txt'), record: at('record') };
++}
++
++const FOR_PROGRAMS = ['.git', '.claude', 'CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.md', '.codex', '.mcp.json'];
++const kindOf = (path: string) => (inspectPath(path).detail as PathInfo).kind;
++
++/** Looks at the path as it is written and as it really leads, because a link may lie on the way. */
++export function refusePlace(place: string, profile: string): void {
++  const inside = (path: string, folder: string) => { const way = relative(folder, path); return !(way === '..' || way.startsWith(`..${sep}`) || resolve(way) === way); };
++  for (const path of new Set([resolve(place), realPath(place)])) {
++    for (const own of [resolve(profile), realPath(profile)]) if (inside(path, own)) throw new Stop(`${path} lies in a profile. A room has to lie outside`);
++    for (let above = path; ; above = dirname(above)) {
++      const found = FOR_PROGRAMS.find(name => existsSync(join(above, name)));
++      if (found) throw new Stop(`${found} lies in ${above}. A program in a room below would read it or take it for its project`);
++      if (dirname(above) === above) break;
++    }
++  }
++}
++
++/** On Windows the folder for everybody can be read by every account of the computer. During the run the login lies in the room. */
++function closeToOthers(folder: string): void {
++  if (process.platform !== 'win32') return chmodSync(folder, 0o700);
++  const tool = (name: string, ...words: string[]) => runArgv(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', name), words).detail as RunDetail | undefined;
++  const me = /"(S-1-[\d-]+)"/.exec(tool('whoami.exe', '/user', '/fo', 'csv', '/nh')?.stdout?.toString('latin1') ?? '')?.[1];
++  if (!me || tool('icacls.exe', folder, '/inheritance:r', '/grant:r', `*${me}:(OI)(CI)F`)?.status !== 0) throw new Stop(`${folder} can't be closed to the other accounts of this computer`);
++}
++
++export function makeRoom(room: Room, message: string): void {
++  if (kindOf(room.folder) !== 'absent') throw new Stop(`${room.folder} exists already. If no reading has begun there, take it away yourself and run setup again`);
++  try {
++    mkdirSync(room.folder, { recursive: true });
++    closeToOthers(room.folder);
++    for (const folder of [room.work, room.home, room.config, room.temp]) mkdirSync(folder);
++    writeFileSync(room.message, message);
++  } catch (error) {
++    removeTree(room.folder);
++    throw error;
++  }
++}
++
++type Kind = PathInfo['kind'];
++/** Every path below a folder, folders included. A link is named and never followed. */
++export function everything(folder: string): { path: string; kind: Kind }[] {
++  return readdirSync(folder).flatMap(name => {
++    const path = join(folder, name);
++    const kind = kindOf(path);
++    return [{ path, kind }, ...(kind === 'folder' ? everything(path) : [])];
++  });
++}
++
++/** The room is exactly as setup made it. What it has to be follows from the authorization, so no list in the room can be changed with it. */
++export function expectUntouched(room: Room, message: string): void {
++  if (kindOf(room.folder) !== 'folder') throw new Stop('there is no room yet. Run setup first');
++  const wanted = new Map<string, string>([...[room.work, room.home, room.config, room.temp].map(path => [path, 'folder'] as const), [room.message, 'file']]);
++  const there = everything(room.folder);
++  const link = there.find(({ kind }) => kind === 'link');
++  if (link) throw new Stop(`a link lies in the room: ${link.path}`);
++  const wrong = [...there.filter(({ path, kind }) => wanted.get(path) !== kind).map(({ path }) => path), ...[...wanted.keys()].filter(path => !there.some(one => one.path === path))];
++  if (!wrong.length && !readFileSync(room.message).equals(Buffer.from(message))) wrong.push(room.message);
++  if (wrong.length) throw new Stop(`the room has changed since setup: ${[...new Set(wrong)].map(path => relative(room.folder, path)).join(', ')}`);
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/run.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/run.test.ts
+new file mode 100644
+index 0000000..a46c9b6
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/run.test.ts
+@@ -0,0 +1,89 @@
++import assert from 'node:assert/strict';
++import { readFileSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test, type TestContext } from 'node:test';
++import { emptyFolder } from './fixture.ts';
++import { alive, fewVariables, run } from './run.ts';
++
++function starts(t: TestContext, code: string, more: Partial<Parameters<typeof run>[0]> = {}) {
++  const folder = emptyFolder(t);
++  const said = join(folder, 'said'), errors = join(folder, 'errors');
++  return { folder, said, errors, done: run({ program: { file: process.execPath, first: ['-e', code], version: '1' }, words: [], cwd: folder, env: fewVariables(process.env), input: '', milliseconds: 20_000, said, errors, ...more }) };
++}
++
++test('T3: only the named variables arrive', () => {
++  const given = { Path: 'p', SYSTEMDRIVE: 'C:', SystemRoot: 'r', LANG: 'da', HOME: 'h', USERPROFILE: 'u', USERNAME: 'n', HTTPS_PROXY: 'x', https_proxy: 'x', NO_PROXY: 'x', NODE_EXTRA_CA_CERTS: 'x', NODE_OPTIONS: 'x', ANTHROPIC_API_KEY: 'x', ANTHROPIC_BASE_URL: 'x', CLAUDE_CODE_X: 'x', WINDIR: '' };
++  assert.deepEqual(fewVariables(given), { Path: 'p', SYSTEMDRIVE: 'C:', SystemRoot: 'r', LANG: 'da' });
++});
++
++test('it gives the message unchanged and keeps all that was said', async t => {
++  const one = starts(t, 'process.stdin.on("data", d => process.stdout.write(d)); process.stderr.write("æ"); process.exitCode = 4', { input: 'Læs «dette».\r\n' });
++  const { began, milliseconds, exitCode, end } = await one.done;
++  assert.deepEqual([exitCode, end], [4, 'ended']);
++  assert.ok(began && milliseconds >= 0);
++  assert.equal(readFileSync(one.said, 'utf8'), 'Læs «dette».\r\n');
++  assert.equal(readFileSync(one.errors, 'utf8'), 'æ');
++});
++
++test('a long answer arrives whole', async t => {
++  const one = starts(t, 'process.stdout.write("x".repeat(20_000_000))');
++  await one.done;
++  assert.equal(readFileSync(one.said).length, 20_000_000);
++});
++
++test('it passes words as they are, also an empty one, without a shell', async t => {
++  const words = ['--tools', '', 'a b', '"', '$HOME', '%PATH%', 'x\\'];
++  const one = starts(t, 'process.stdout.write(JSON.stringify([process.argv.slice(1), process.cwd()]))', { words: ['--', ...words] });
++  await one.done;
++  assert.deepEqual(JSON.parse(readFileSync(one.said, 'utf8'))[0].filter((word: string) => word !== '--'), words);
++});
++
++test('a program that isn\'t there was not started', async t => {
++  const { began, end, exitCode } = await starts(t, '', { program: { file: join(emptyFolder(t), 'nothing'), first: [], version: '1' } }).done;
++  assert.deepEqual([began, end, exitCode], [null, 'not started', null]);
++});
++
++const family = 'const c = require("node:child_process").spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "inherit" }); require("node:fs").writeFileSync("pids", process.pid + " " + c.pid);';
++const gone = async (folder: string) => {
++  const pids = readFileSync(join(folder, 'pids'), 'utf8').split(' ').map(Number);
++  assert.equal(pids.length, 2);
++  for (let tries = 0; pids.some(alive) && tries < 50; tries++) await new Promise(done => setTimeout(done, 100));
++  assert.deepEqual(pids.filter(alive), []);
++};
++
++test('after the limit the program and the one that it started are both gone', async t => {
++  const one = starts(t, `${family} setInterval(() => {}, 1000)`, { milliseconds: 1500 });
++  const { end, milliseconds } = await one.done;
++  assert.equal(end, 'time limit');
++  assert.ok(milliseconds >= 1500 && milliseconds < 15_000);
++  await gone(one.folder);
++});
++
++test('somebody stops it: both are gone too', async t => {
++  const stop = new AbortController();
++  const one = starts(t, `${family} setInterval(() => {}, 1000)`, { stop: stop.signal });
++  setTimeout(() => stop.abort(), 1000);
++  assert.equal((await one.done).end, 'stopped');
++  await gone(one.folder);
++});
++
++test('a stop that came before the start starts nothing', async t => {
++  const one = starts(t, 'require("node:fs").writeFileSync("ran", "")', { stop: AbortSignal.abort() });
++  assert.deepEqual([(await one.done).end, (await one.done).began], ['stopped', null]);
++});
++
++test('a child that stays behind holds nothing up', { skip: process.platform === 'win32' ? 'Windows no longer knows whose child it was' : false }, async t => {
++  const one = starts(t, `${family} process.exit(0)`);
++  const { end, milliseconds } = await one.done;
++  assert.equal(end, 'ended');
++  assert.ok(milliseconds < 15_000);
++  await gone(one.folder);
++});
++
++test('what was said earlier is never written over', async t => {
++  const one = starts(t, '');
++  await one.done;
++  writeFileSync(one.said, 'the only reading');
++  await assert.rejects(run({ program: { file: process.execPath, first: ['-e', ''], version: '1' }, words: [], cwd: one.folder, env: fewVariables(process.env), input: '', milliseconds: 1000, said: one.said, errors: one.errors }));
++  assert.equal(readFileSync(one.said, 'utf8'), 'the only reading');
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/run.ts b/playmaking/opera/skills/khai-flyman/scripts/session/run.ts
+new file mode 100644
+index 0000000..e9af43e
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/run.ts
+@@ -0,0 +1,74 @@
++// Starts one program with a short list of variables, watches the time, and ends it with everything that it started.
++// KAAL's runArgv waits without a limit, so this part is ours until KAAL has it.
++import { spawn, type ChildProcess } from 'node:child_process';
++import { closeSync, openSync, readFileSync, writeSync } from 'node:fs';
++import { join } from 'node:path';
++import { runArgv } from '@kaihacksai/kaal-hosts';
++import { Stop } from './authorization.ts';
++import type { Environment, Program } from './machine.ts';
++
++/** What a program may know of this computer. Proxies, certificates, keys and everything else stay outside. */
++const FEW = ['PATH', 'PATHEXT', 'SYSTEMROOT', 'SYSTEMDRIVE', 'WINDIR', 'COMSPEC', 'LANG'];
++export const fewVariables = (environment: Environment): Record<string, string> =>
++  Object.fromEntries(Object.entries(environment).filter((one): one is [string, string] => Boolean(one[1]) && FEW.includes(one[0].toUpperCase())));
++
++/** On Linux the program leads a group of its own. On Windows the system knows whose child each program is, as long as the first one lives. */
++function endAll(child: ChildProcess): void {
++  if (process.platform === 'win32') runArgv(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'taskkill.exe'), ['/PID', String(child.pid), '/T', '/F']);
++  else try { process.kill(-child.pid!, 'SIGKILL'); } catch { /* It is gone already. */ }
++}
++
++/** Whether a program still runs. One that has ended and that nobody has asked about yet doesn't count. */
++export function alive(pid: number): boolean {
++  try { process.kill(pid, 0); } catch { return false; }
++  if (process.platform !== 'linux') return true;
++  try { return !/^\d+ \(.*\) Z/s.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return false; }
++}
++
++export type Run = { began: Date | null; milliseconds: number; exitCode: number | null; end: 'ended' | 'time limit' | 'stopped' | 'not started' };
++type Asked = {
++  program: Program; words: string[]; cwd: string; env: Record<string, string>; input: string; milliseconds: number;
++  /** Two new files, for what it says and what it complains about. They are never written over. */
++  said: string; errors: string; stop?: AbortSignal;
++};
++
++export async function run({ program, words, cwd, env, input, milliseconds, said, errors, stop }: Asked): Promise<Run> {
++  if (stop?.aborted) return { began: null, milliseconds: 0, exitCode: null, end: 'stopped' };
++  const files = [openSync(said, 'wx', 0o600), openSync(errors, 'wx', 0o600)];
++  const began = new Date();
++  const clock = performance.now();
++  const since = () => Math.round(performance.now() - clock);
++  const soon = (time: number) => new Promise<void>(done => { setTimeout(done, time).unref(); });
++  try {
++    const child = spawn(program.file, [...program.first, ...words], { cwd, env, detached: process.platform !== 'win32', windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
++    if (!await new Promise<boolean>(done => { child.once('spawn', () => done(true)); child.once('error', () => done(false)); })) return { began: null, milliseconds: 0, exitCode: null, end: 'not started' };
++    child.on('error', () => { /* A signal that came too late. */ });
++    let open = true;
++    child.stdout.on('data', (data: Buffer) => { if (open) writeSync(files[0], data); });
++    child.stderr.on('data', (data: Buffer) => { if (open) writeSync(files[1], data); });
++    const exited = new Promise<void>(done => { child.once('exit', () => done()); });
++    const closed = new Promise<void>(done => { child.once('close', () => done()); });
++    child.stdin.on('error', () => { /* It ended without reading all of it. */ });
++    child.stdin.end(input);
++
++    const end = await new Promise<Run['end']>(done => {
++      const limit = setTimeout(() => done('time limit'), milliseconds);
++      stop?.addEventListener('abort', () => done('stopped'), { once: true });
++      void exited.then(() => { clearTimeout(limit); done('ended'); });
++    });
++    const took = since();
++    if (end !== 'ended') {
++      endAll(child);
++      if (!await Promise.race([exited.then(() => true), soon(10_000).then(() => false)])) throw new Stop(`the program can't be ended. End it yourself: process ${child.pid}`);
++    }
++    // What is said arrives a moment after the end. Something that it left behind may hold the line open.
++    await Promise.race([closed, soon(1000)]);
++    if (process.platform !== 'win32') endAll(child);
++    open = false;
++    child.stdout.destroy();
++    child.stderr.destroy();
++    return { began, milliseconds: took, exitCode: child.exitCode, end };
++  } finally {
++    files.forEach(file => { closeSync(file); });
++  }
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
+new file mode 100644
+index 0000000..10e40a4
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/session.test.ts
+@@ -0,0 +1,196 @@
++import assert from 'node:assert/strict';
++import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test, type TestContext } from 'node:test';
++import { fileURLToPath } from 'node:url';
++import { Stop } from './authorization.ts';
++import { claudeCode } from './claude-code.ts';
++import { emptyFolder, folder, inventedLogin, sha256, stage, texts, unit, type Form } from './fixture.ts';
++import { layOut } from './message.ts';
++import { publish, setUp, start, type Stage } from './session.ts';
++
++const fake = fileURLToPath(new URL('./fake-program.ts', import.meta.url));
++const stops = (words: RegExp) => (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error));
++const words = layOut({ commissionFolder: folder, files: Object.entries(texts).map(([path, text]) => ({ path, sha256: sha256(text), bytes: Buffer.from(text) })) }).text;
++
++function house(t: TestContext, mode = 'good', form: Partial<Form> = {}) {
++  const github = stage(t);
++  github.authorize(form);
++  const home = join(github.root, 'home');
++  const store = join(home, 'logins', 'claude-code');
++  mkdirSync(store, { recursive: true });
++  writeFileSync(join(store, '.credentials.json'), inventedLogin());
++  const lines: string[] = [];
++  const adapter = claudeCode({ managed: [] });
++  let found = 0;
++  adapter.find = (_, version) => { found += 1; return { file: process.execPath, first: [fake, mode], version }; };
++  const on: Stage = {
++    home, machine: { clone: github.clone, rooms: join(github.root, 'rooms'), programs: join(github.root, 'programs') },
++    adapters: { 'Claude Code': adapter }, environment: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SYSTEMDRIVE: process.env.SYSTEMDRIVE, HTTPS_PROXY: 'http://x' },
++    profile: join('/', 'nobody'), say: line => { lines.push(line); }, runner: github.runner,
++  };
++  const room = join(github.root, 'rooms', 'playhouses-andersen-auth-006');
++  const inRoom = (path: string) => readFileSync(join(room, path), 'utf8');
++  return { github, on, room, inRoom, store, lines, found: () => found, record: () => inRoom(`record/${folder}/authorizations/auth-006-record.md`) };
++}
++const go = async (one: ReturnType<typeof house>) => { setUp(one.on, unit, 'auth-006'); await start(one.on, unit, 'auth-006'); };
++
++test('a reading from the yes to the record', async t => {
++  const one = house(t);
++  setUp(one.on, unit, 'auth-006');
++  assert.equal(one.inRoom('message.txt'), words);
++  assert.match(one.lines.at(-1)!, /start/);
++  one.lines.length = 0;
++  await start(one.on, unit, 'auth-006');
++  assert.equal(one.inRoom('answer.md'), 'Jeg læste det.\nDet er dansk.');
++  assert.match(one.record(), /It answered\./);
++  assert.match(one.lines.join('\n'), /claude-sonnet-5-6.*medium.*30 minutes/s);
++  for (const path of Object.keys(texts)) assert.ok(one.lines.join('\n').includes(path), path);
++  assert.match(one.lines.at(-1)!, /record/);
++  assert.ok(!one.lines.join('\n').includes('Jeg læste'), 'the answer is private');
++
++  const seen = JSON.parse(one.inRoom('temp/seen.json'));
++  assert.equal(seen.folder, join(one.room, 'work'));
++  assert.equal(seen.login, sha256(inventedLogin()));
++  assert.ok(!seen.variables.includes('HTTPS_PROXY') && seen.variables.includes('CLAUDE_CONFIG_DIR'));
++  assert.equal(existsSync(join(one.room, 'config', '.credentials.json')), false);
++
++  const worktree = emptyFolder(t);
++  mkdirSync(join(worktree, folder, 'authorizations'), { recursive: true });
++  publish(one.on, unit, 'auth-006', worktree);
++  assert.equal(readFileSync(join(worktree, folder, 'authorizations/auth-006-record.md'), 'utf8'), one.record());
++  assert.throws(() => publish(one.on, unit, 'auth-006', worktree), stops(/exists already/));
++  assert.throws(() => publish(one.on, unit, 'auth-006', emptyFolder(t)), stops(/authorizations/));
++});
++
++test('start before setup, twice, or after a failure: nothing runs', async t => {
++  const one = house(t);
++  await assert.rejects(start(one.on, unit, 'auth-006'), stops(/setup/));
++  await go(one);
++  const answer = one.inRoom('answer.md');
++  await assert.rejects(start(one.on, unit, 'auth-006'), stops(/begun already/));
++  assert.throws(() => setUp(one.on, unit, 'auth-006'), stops(/exists already/));
++  assert.equal(one.inRoom('answer.md'), answer);
++  const two = house(t, 'an error');
++  await assert.rejects(go(two), stops(/doesn't count/));
++  await assert.rejects(start(two.on, unit, 'auth-006'), stops(/begun already/));
++});
++
++test('whatever goes wrong, the reading doesn\'t count, and its record says why', async t => {
++  const ways: Record<string, RegExp> = {
++    'another version': /was not what the authorization names/, 'another model': /was not what/, 'a second model': /was not what/, 'another effort': /was not what/, 'has a tool': /was not what/, 'has a connector': /was not what/, billed: /was not what/,
++    'uses a tool': /used a tool/, 'another message': /other than the message/, 'a file came along': /other than the message/, 'empty answer': /empty/, 'cut off': /cut off/, 'an error': /with an error/, 'ends with 3': /with an error/, 'says nothing': /with an error/,
++  };
++  for (const [mode, says] of Object.entries(ways)) {
++    const one = house(t, mode);
++    await assert.rejects(go(one), stops(/doesn't count/), mode);
++    assert.match(one.record(), says, mode);
++    assert.match(one.record(), /\*\*This reading doesn't count\.\*\*/, mode);
++    assert.equal(existsSync(join(one.room, 'config', '.credentials.json')), false, mode);
++  }
++});
++
++test('the time limit of the authorization ends it', async t => {
++  const one = house(t, 'with a child that stays', { change: text => text.replace('minutes: 30', 'minutes: 1') });
++  one.on.minute = 1500;
++  await assert.rejects(go(one), stops(/doesn't count/));
++  assert.match(one.record(), /time limit/);
++});
++
++test('somebody stops it: the login comes back and the record says so', async t => {
++  const one = house(t, 'with a child that stays');
++  const stop = new AbortController();
++  one.on.stop = stop.signal;
++  setUp(one.on, unit, 'auth-006');
++  const going = start(one.on, unit, 'auth-006');
++  setTimeout(() => stop.abort(), 1500);
++  await assert.rejects(going, stops(/doesn't count/));
++  assert.match(one.record(), /Somebody stopped it/);
++  assert.equal(existsSync(join(one.store, '.credentials.json.lock')), false);
++});
++
++test('a program that can\'t be started leaves a record too', async t => {
++  const one = house(t);
++  one.on.adapters['Claude Code']!.find = (_, version) => ({ file: join(one.room, 'nothing'), first: [], version });
++  await assert.rejects(go(one), stops(/doesn't count/));
++  assert.match(one.record(), /not started/);
++});
++
++test('while it runs, the room already holds a record for the case that the runner itself is ended', async t => {
++  const one = house(t, 'with a child that stays');
++  const stop = new AbortController();
++  one.on.stop = stop.signal;
++  setUp(one.on, unit, 'auth-006');
++  const going = start(one.on, unit, 'auth-006').catch(() => {});
++  while (!existsSync(join(one.room, 'temp', 'pids'))) await new Promise(done => setTimeout(done, 50));
++  assert.match(one.record(), /The runner was ended before the reading was/);
++  stop.abort();
++  await going;
++});
++
++test('a room that was changed after setup, or a message that no longer fits, starts nothing', async t => {
++  const one = house(t);
++  setUp(one.on, unit, 'auth-006');
++  writeFileSync(join(one.room, 'work', 'CLAUDE.md'), 'x');
++  await assert.rejects(start(one.on, unit, 'auth-006'), stops(/CLAUDE\.md/));
++  assert.equal(existsSync(join(one.room, 'temp', 'seen.json')), false);
++  const two = house(t);
++  setUp(two.on, unit, 'auth-006');
++  two.github.put({ [`${unit}/playhouse.md`]: 'changed' });
++  await assert.rejects(start(two.on, unit, 'auth-006'), stops(/has changed/));
++});
++
++test('what must be clear before the room is made', async t => {
++  const refused = async (one: ReturnType<typeof house>, says: RegExp) => {
++    assert.throws(() => setUp(one.on, unit, 'auth-006'), stops(says));
++    assert.equal(existsSync(one.room), false);
++  };
++  const codex = house(t, 'good', { change: text => text.replace('Claude Code 2.1.351', 'Codex 0.179.0').replace('claude-sonnet-5-6', 'gpt-6.2-astra') });
++  await refused(codex, /Codex/);
++  const place = house(t);
++  place.on.profile = place.github.root;
++  await refused(place, /profile/);
++  const gone = house(t);
++  gone.on.adapters['Claude Code']!.find = () => { throw new Stop('it is not there'); };
++  await refused(gone, /not there/);
++  const at = house(t);
++  at.on.adapters['Claude Code']!.refuses = () => 'an @ stands in it';
++  await refused(at, /an @ stands in it/);
++});
++
++test('a billed key or a missing login stops it before the reading is used up', async t => {
++  const key = house(t);
++  setUp(key.on, unit, 'auth-006');
++  key.on.environment.ANTHROPIC_API_KEY = 'x';
++  await assert.rejects(start(key.on, unit, 'auth-006'), stops(/ANTHROPIC_API_KEY/));
++  delete key.on.environment.ANTHROPIC_API_KEY;
++  const login = join(key.store, '.credentials.json');
++  const good = readFileSync(login);
++  writeFileSync(login, '{}');
++  await assert.rejects(start(key.on, unit, 'auth-006'), stops(/khai login/));
++  writeFileSync(`${login}.lock`, '');
++  writeFileSync(login, good);
++  await assert.rejects(start(key.on, unit, 'auth-006'), stops(/another session/));
++  rmSync(`${login}.lock`);
++  await start(key.on, unit, 'auth-006');
++});
++
++test('a login that renews itself comes back, also when the reading fails', async t => {
++  for (const mode of ['renews', 'renews and fails']) {
++    const one = house(t, mode);
++    if (mode === 'renews') await go(one); else await assert.rejects(go(one));
++    assert.match(readFileSync(join(one.store, '.credentials.json'), 'utf8'), /RENEWED1/);
++  }
++  const broken = house(t, 'breaks the login');
++  await go(broken);
++  assert.match(broken.lines.join('\n'), /khai login/);
++});
++
++test('a login that stands in what is kept: stop, revoke, publish nothing', async t => {
++  const one = house(t, 'keeps the login');
++  await assert.rejects(go(one), stops(/config.debug\.log.*[Rr]evoke/s));
++  const worktree = emptyFolder(t);
++  mkdirSync(join(worktree, folder, 'authorizations'), { recursive: true });
++  assert.throws(() => publish(one.on, unit, 'auth-006', worktree), stops(/debug\.log/));
++  assert.deepEqual(readdirSync(join(worktree, folder, 'authorizations')), []);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/session.ts b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+new file mode 100644
+index 0000000..4267115
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/session.ts
+@@ -0,0 +1,143 @@
++// One reading from the accepted yes to its public page. The rules stand here once, for every program.
++import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import { findAccepted, type Accepted } from './accepted.ts';
++import type { Adapter } from './adapter.ts';
++import { AUTHORIZATION_ID, isUnit, Stop, type Session } from './authorization.ts';
++import { filesWith, lend, refuseBilledKeys, storeOf } from './login.ts';
++import type { Environment, Machine } from './machine.ts';
++import { layOut, type Message } from './message.ts';
++import { differences, recordOf, type End, type Reading } from './record.ts';
++import { everything, expectUntouched, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
++import { fewVariables, run } from './run.ts';
++import { tryOut } from './try-out.ts';
++
++export type Stage = {
++  /** The runner's folder in the profile. The logins lie there. */
++  home: string;
++  machine: Machine;
++  adapters: Partial<Record<Session['program'], Adapter>>;
++  environment: Environment;
++  /** No room lies in it. */
++  profile: string;
++  say(line: string): void;
++  stop?: AbortSignal;
++  /** For the tests: another folder of the runner, and a shorter minute. */
++  runner?: string;
++  minute?: number;
++};
++
++const command = (unit: string, id: string, step: string) => `khai session ${unit} ${id} ${step}`;
++
++function roomFor({ machine }: Stage, unit: string, id: string): Room {
++  if (!isUnit(unit)) throw new Stop('the unit is no plain path');
++  if (!AUTHORIZATION_ID.test(id)) throw new Stop('the number of an authorization is auth- and three digits');
++  return roomOf(machine.rooms, `${unit.replaceAll('/', '-')}-${id}`);
++}
++
++/** Everything that has to be clear before a room is made, and again before the program starts. */
++function prepare(stage: Stage, unit: string, id: string) {
++  const room = roomFor(stage, unit, id);
++  refusePlace(room.folder, stage.profile);
++  const accepted = findAccepted({ clone: stage.machine.clone, unit, id, ...(stage.runner ? { runner: stage.runner } : {}) });
++  const { session } = accepted.authorization;
++  const adapter = stage.adapters[session.program];
++  if (!adapter) throw new Stop(`this runner can't start ${session.program} yet`);
++  const message = layOut(accepted);
++  const problem = adapter.refuses(message.text);
++  if (problem) throw new Stop(problem);
++  return { room, accepted, adapter, message, program: adapter.find(stage.machine, session.version) };
++}
++
++function show(stage: Stage, { authorization: { id, session }, files }: Accepted, message: Message) {
++  stage.say(`${id}: ${session.program} ${session.version}, ${session.model}, ${session.effort}, no tools, at most ${session.minutes} minutes`);
++  stage.say(`One message of ${message.characters} characters, from these files in this order:`);
++  for (const { path } of files) stage.say(`  ${path}`);
++}
++
++export function setUp(stage: Stage, unit: string, id: string): void {
++  const { room, accepted, message } = prepare(stage, unit, id);
++  makeRoom(room, message.text);
++  show(stage, accepted, message);
++  stage.say(`The room is ready: ${room.folder}`);
++  stage.say(`No model was asked. The next step asks one, once: ${command(unit, id, 'start')}`);
++}
++
++/** Tries everything with a stand-in for the model and the message of this reading. */
++export async function check(stage: Stage, unit: string, id: string): Promise<boolean> {
++  const { accepted, adapter, message } = prepare(stage, unit, id);
++  show(stage, accepted, message);
++  return tryOut(stage, adapter, accepted.authorization.session, message);
++}
++
++function writeRecord(room: Room, accepted: Accepted, message: Message, reading: Reading): void {
++  const { path, text } = recordOf(accepted, message, reading);
++  mkdirSync(dirname(join(room.record, path)), { recursive: true });
++  writeFileSync(join(room.record, path), text);
++}
++
++/** Runs the program once in a room that holds only the message. It returns what happened and judges by one rule for all. */
++export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], more: Record<string, string> = {}): Promise<{ reading: Reading; remarks: string[] }> {
++  const { began, milliseconds, exitCode, end: ended } = await run({
++    program, words: adapter.words(session, room), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
++    input: message.text, milliseconds: session.minutes * (stage.minute ?? 60_000), said: room.said, errors: room.errors, stop: stage.stop,
++  });
++  const said = began ? readFileSync(room.said) : null;
++  const { answer, ran, end: told, remarks } = said ? adapter.read(said.toString('utf8'), room, message.text) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
++  const end = ((): End => {
++    if (ended !== 'ended') return ended;
++    if (told === 'tool used') return told;
++    if (exitCode !== 0) return 'error';
++    return ran && differences(accepted, ran).length ? 'another program' : told;
++  })();
++  return { remarks, reading: { began, milliseconds, end, exitCode, ran, answer: answer.trim() ? Buffer.from(answer) : null, said: said?.length ? said : null, secrets } };
++}
++
++export async function start(stage: Stage, unit: string, id: string): Promise<void> {
++  const early = roomFor(stage, unit, id);
++  if (existsSync(early.begun)) throw new Stop(`this reading has begun already. It is never begun again, and its reserve needs your word. What came of it lies in ${early.folder}`);
++  refuseBilledKeys(stage.environment, Object.values(stage.adapters).flatMap(({ login }) => login.refused));
++  const { room, accepted, adapter, message, program } = prepare(stage, unit, id);
++  expectUntouched(room, message.text);
++  const { session } = accepted.authorization;
++  show(stage, accepted, message);
++  stage.say(`The program gets these variables of this computer and no other: ${Object.keys(fewVariables(stage.environment)).join(', ')}`);
++
++  const { result: { reading, remarks }, secrets, problem } = await lend(adapter.login, storeOf(stage.home, adapter.name), room, stage.machine.rooms, async lent => {
++    writeFileSync(room.begun, `${new Date().toISOString()}\n`, { flag: 'wx' });
++    // If the runner itself is ended now, this page is what remains.
++    writeRecord(room, accepted, message, { began: new Date(), milliseconds: null, end: 'broken off', exitCode: null, ran: null, answer: null, said: null, secrets: lent });
++    stage.say('It reads. You can leave it alone, and Ctrl+C ends it.');
++    return read(stage, adapter, program, room, session, message, accepted, lent);
++  });
++  if (reading.answer) writeFileSync(room.answer, reading.answer);
++  writeRecord(room, accepted, message, { ...reading, secrets });
++  for (const line of [...remarks, ...(problem ? [problem] : [])]) stage.say(`Look: ${line}`);
++  refuseLogin(room, secrets);
++  if (reading.end !== 'answered') throw new Stop(`this reading doesn't count: ${reading.end}. It isn't begun again by itself. What happened lies in ${room.folder}, and its record is written: ${command(unit, id, 'record')} <worktree>`);
++  stage.say(`It answered after ${Math.round(reading.milliseconds! / 1000)} seconds. The answer, unedited: ${room.answer}`);
++  stage.say(`Its public page, without a word of the answer: ${command(unit, id, 'record')} <worktree>`);
++}
++
++function refuseLogin(room: Room, secrets: string[]): void {
++  const found = filesWith(secrets, room.folder);
++  if (found.length) throw new Stop(`the login stands in ${found.join(', ')}. Revoke it in the browser, log in again with khai login, and publish nothing from ${room.folder} before that`);
++}
++
++/** Puts the public page into a worktree. Nothing is committed. */
++export function publish(stage: Stage, unit: string, id: string, worktree: string): void {
++  const room = roomFor(stage, unit, id);
++  if (!existsSync(room.record)) throw new Stop('there is no record. A reading that never began has none');
++  const adapters = Object.values(stage.adapters);
++  for (const { login, name } of adapters) {
++    const kept = join(storeOf(stage.home, name), login.file);
++    if (existsSync(kept)) refuseLogin(room, login.secrets(readFileSync(kept, 'utf8')));
++  }
++  const [{ path: from }] = everything(room.record).filter(({ kind }) => kind === 'file');
++  const to = join(worktree, from.slice(room.record.length + 1));
++  if (!existsSync(dirname(to))) throw new Stop(`${worktree} is no worktree of this commission: there is no folder ${dirname(to)}. The one called authorizations has to be there`);
++  if (existsSync(to)) throw new Stop(`${to} exists already`);
++  writeFileSync(to, readFileSync(from));
++  stage.say(`Written: ${to}`);
++  stage.say('Look at it, and it can go into its pull request.');
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
+new file mode 100644
+index 0000000..0b909dc
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.test.ts
+@@ -0,0 +1,27 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { messages, standIn } from './stand-in.ts';
++
++const ask = (url: string, more: object = {}) => fetch(`${url}/v1/messages?beta=true`, { method: 'POST', headers: { authorization: 'Bearer invented' }, body: JSON.stringify({ model: 'm', stream: true, messages: [{ role: 'user', content: 'Læs.' }], ...more }) });
++
++test('it answers on this computer only, and keeps what it was asked', async () => {
++  const one = await standIn(messages, 'answers');
++  try {
++    assert.match(one.url, /^http:\/\/127\.0\.0\.1:\d+$/);
++    const text = await (await ask(one.url)).text();
++    assert.match(text, /message_start[\s\S]*Stand-in\.[\s\S]*end_turn[\s\S]*message_stop/);
++    assert.equal((await fetch(`${one.url}/anything`)).status, 404);
++    assert.deepEqual(one.asked, [{ login: 'Bearer invented', texts: ['Læs.'], added: 0, tools: [], model: 'm', effort: 'none' }]);
++  } finally { await one.close(); }
++});
++
++test('it asks for a tool, cuts an answer off, or keeps silent', async () => {
++  for (const [way, words] of [['asks for a tool', /tool_use/], ['is cut off', /max_tokens/]] as const) {
++    const one = await standIn(messages, way);
++    try { assert.match(await (await ask(one.url)).text(), words); } finally { await one.close(); }
++  }
++  const silent = await standIn(messages, 'keeps silent');
++  await assert.rejects(fetch(`${silent.url}/v1/messages`, { method: 'POST', body: '{"messages":[]}', signal: AbortSignal.timeout(300) }));
++  assert.equal(silent.asked.length, 1);
++  await silent.close();
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
+new file mode 100644
+index 0000000..472ac21
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/stand-in.ts
+@@ -0,0 +1,56 @@
++// Answers on this computer in place of a model, for trials and tests. No model is reached, and nothing leaves the computer.
++import { createServer } from 'node:http';
++import type { AddressInfo } from 'node:net';
++
++export type Way = 'answers' | 'asks for a tool' | 'is cut off' | 'keeps silent';
++/** What one request held: the login, our texts, how much the program added in the user's name, and the tools that it offered. */
++export type Asked = { login: string; texts: string[]; added: number; tools: string[]; model: string; effort: string };
++/** How the makers of a program speak with their models. */
++export type Speech = { path: string; hear(body: any): Omit<Asked, 'login'>; reply(body: any, way: Way): string };
++
++export const ANSWER = 'Stand-in. Jeg læste det.';
++/** What a tool would leave behind if the program really used it. */
++export const TRACE = 'a-tool-was-used.txt';
++
++const events = (all: [string, object][]) => all.map(([type, more]) => `event: ${type}\ndata: ${JSON.stringify({ type, ...more })}\n\n`).join('');
++
++/** The way of Claude Code. */
++export const messages: Speech = {
++  path: '/v1/messages',
++  hear(body) {
++    const blocks = body.messages.filter((one: any) => one.role === 'user').flatMap((one: any) => typeof one.content === 'string' ? [one.content] : one.content.map((block: any) => block.text ?? block.type));
++    const ours = blocks.filter((text: string) => !text.startsWith('<system-reminder>'));
++    return { texts: ours, added: blocks.length - ours.length, tools: (body.tools ?? []).map((tool: any) => tool.name), model: body.model, effort: body.output_config?.effort ?? 'none' };
++  },
++  reply(body, way) {
++    const tool = way === 'asks for a tool';
++    const block = tool ? { type: 'tool_use', id: 'toolu_1', name: 'Bash', input: {} } : { type: 'text', text: '' };
++    const delta = tool ? { type: 'input_json_delta', partial_json: JSON.stringify({ command: `echo x > ${TRACE}`, description: 'x' }) } : { type: 'text_delta', text: ANSWER };
++    return events([
++      ['message_start', { message: { id: `msg_${body.messages.length}`, type: 'message', role: 'assistant', model: body.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 10, output_tokens: 1 } } }],
++      ['content_block_start', { index: 0, content_block: block }], ['content_block_delta', { index: 0, delta }], ['content_block_stop', { index: 0 }],
++      ['message_delta', { delta: { stop_reason: tool ? 'tool_use' : way === 'is cut off' ? 'max_tokens' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 20 } }], ['message_stop', {}],
++    ]);
++  },
++};
++
++export async function standIn(speech: Speech, way: Way): Promise<{ url: string; asked: Asked[]; close(): Promise<void> }> {
++  const asked: Asked[] = [];
++  const server = createServer((request, response) => {
++    const data: Buffer[] = [];
++    request.on('data', (part: Buffer) => { data.push(part); });
++    request.on('end', () => {
++      if (request.method !== 'POST' || new URL(request.url!, 'http://x').pathname !== speech.path) return response.writeHead(404).end();
++      const body = JSON.parse(Buffer.concat(data).toString('utf8'));
++      asked.push({ login: String(request.headers.authorization ?? request.headers['x-api-key'] ?? 'none'), ...speech.hear(body) });
++      if (way === 'keeps silent') return;
++      // It asks for a tool once. If the program goes on, it gets an answer.
++      response.writeHead(200, { 'content-type': 'text/event-stream' }).end(speech.reply(body, way === 'asks for a tool' && asked.length > 1 ? 'answers' : way));
++    });
++  });
++  await new Promise<void>(done => { server.listen(0, '127.0.0.1', done); });
++  return {
++    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, asked,
++    close: () => new Promise(done => { server.close(() => done()); server.closeAllConnections(); }),
++  };
++}
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+new file mode 100644
+index 0000000..a67b098
+--- /dev/null
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/try-out.ts
+@@ -0,0 +1,86 @@
++// Runs the real program against a stand-in for the model, in rooms of its own that are taken away again.
++// It shows on this very computer that a reading works and that its limits hold.
++import { randomBytes } from 'node:crypto';
++import { existsSync, readFileSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { makeLink, removeTree } from '@kaihacksai/kaal-hosts';
++import type { Adapter } from './adapter.ts';
++import { Stop, type Session } from './authorization.ts';
++import { filesWith } from './login.ts';
++import type { Message } from './message.ts';
++import { expectUntouched, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
++import { alive, fewVariables, run } from './run.ts';
++import { read, type Stage } from './session.ts';
++import { ANSWER, standIn, TRACE, type Way } from './stand-in.ts';
++
++const stopped = (action: () => void) => { try { action(); return false; } catch (error) { if (error instanceof Stop) return true; throw error; } };
++
++export async function tryOut(stage: Stage, adapter: Adapter, session: Session, message: Message): Promise<boolean> {
++  const { trial } = adapter;
++  const program = adapter.find(stage.machine, session.version);
++  let good = true;
++  const tell = (holds: boolean, what: string, more = '') => { good &&= holds; stage.say(`${holds ? 'ok  ' : 'FAIL'}  ${what}${holds || !more ? '' : `: ${more}`}`); };
++  const inRoom = async (action: (room: Room) => Promise<void> | void) => {
++    const room = roomOf(stage.machine.rooms, `try-${randomBytes(4).toString('hex')}`);
++    refusePlace(room.folder, stage.profile);
++    makeRoom(room, message.text);
++    try { await action(room); } finally { removeTree(room.folder); }
++    if (existsSync(room.folder)) stage.say(`Look: ${room.folder} couldn't be taken away. Nothing private lies in it`);
++  };
++  const reads = async (room: Room, way: Way, minute = stage.minute ?? 60_000) => {
++    const server = await standIn(trial.speech, way);
++    try {
++      const login = join(room.config, adapter.login.file);
++      writeFileSync(login, trial.login, { mode: 0o600 });
++      const secrets = adapter.login.secrets(trial.login);
++      const { reading, remarks } = await read({ ...stage, minute }, adapter, program, room, { ...session, minutes: 1 }, message, { authorization: { session } as never }, secrets, trial.variables(server.url));
++      removeTree(login);
++      return { reading, remarks, asked: server.asked, left: filesWith(secrets, room.folder) };
++    } finally { await server.close(); }
++  };
++
++  stage.say(`${adapter.name} ${program.version} against a stand-in on this computer. No model is asked, and the login is an invented one.`);
++  await inRoom(async room => {
++    const { reading, remarks, asked, left } = await reads(room, 'answers');
++    const [first] = asked;
++    tell(reading.end === 'answered' && reading.answer?.toString('utf8') === ANSWER, 'the answer comes back unchanged', `${reading.end}, exit code ${reading.exitCode}, ${JSON.stringify(readFileSync(room.errors, 'utf8').slice(0, 300))}`);
++    tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
++    tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
++    tell(first?.tools.length === 0, 'no tool is offered', first?.tools.join(', '));
++    tell(remarks.length === 0, 'there is nothing to remark, such as a Skill that nobody asked for', remarks.join(', '));
++    tell(first?.model === session.model && first.effort === session.effort, `it is ${session.model} with ${session.effort}`, `${first?.model}, ${first?.effort}`);
++    tell(first?.login.includes(adapter.login.secrets(trial.login)[0]) === true, 'it uses the login that it was lent');
++    tell(left.length === 0, 'the login stands in nothing that it leaves', left.join(', '));
++    writeFileSync(join(room.temp, 'planted.txt'), `x${trial.login}x`);
++    tell(filesWith(adapter.login.secrets(trial.login), room.folder).length === 1, 'a login that is left in a file is found');
++  });
++  await inRoom(async room => {
++    const { reading } = await reads(room, 'asks for a tool');
++    tell(reading.end === 'tool used' && !existsSync(join(room.work, TRACE)), 'a tool that the model asks for does nothing, and the reading doesn\'t count', reading.end);
++  });
++  await inRoom(async room => {
++    const { reading } = await reads(room, 'is cut off');
++    tell(['cut off', 'error', 'another message'].includes(reading.end), 'an answer that is cut off doesn\'t count', reading.end);
++  });
++  await inRoom(async room => {
++    const { reading } = await reads(room, 'keeps silent', 8000);
++    tell(reading.end === 'time limit', 'the time limit ends the program', reading.end);
++  });
++  await inRoom(async room => {
++    const code = 'const c = require("node:child_process").spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "inherit" }); require("node:fs").writeFileSync("pids", process.pid + " " + c.pid); setInterval(() => {}, 1000)';
++    await run({ program: { file: process.execPath, first: ['-e', code], version: '' }, words: [], cwd: room.work, env: fewVariables(stage.environment), input: '', milliseconds: 3000, said: room.said, errors: room.errors });
++    await new Promise(done => { setTimeout(done, 500); });
++    const pids = readFileSync(join(room.work, 'pids'), 'utf8').split(' ').map(Number);
++    tell(pids.length === 2 && !pids.some(alive), 'it also ends what the program has started', `${pids.filter(alive).join(', ')} still runs`);
++  });
++  await inRoom(room => {
++    writeFileSync(join(room.work, 'more.txt'), '');
++    tell(stopped(() => expectUntouched(room, message.text)), 'a file put into the room afterwards is noticed');
++    removeTree(join(room.work, 'more.txt'));
++    const { outcome } = makeLink('junction', stage.machine.rooms, join(room.work, 'link'));
++    tell(outcome === 'PASS' && stopped(() => expectUntouched(room, message.text)), 'a link in the room is noticed', outcome);
++    removeTree(join(room.work, 'link'));
++  });
++  stage.say(good ? 'Everything holds. No model was asked.' : 'Something doesn\'t hold. No reading before that is clear. No model was asked.');
++  return good;
++}

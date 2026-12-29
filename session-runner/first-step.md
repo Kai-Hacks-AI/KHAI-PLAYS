@@ -153,7 +153,7 @@ Linux, 29 December, the real programs, invented keys and a stand-in on the same 
 | **Its shell** | gone | **can be switched off after all** (`--disable shell_tool`). The stand-in asked for a command, and it didn't run. The design said this couldn't be done, and that is corrected |
 | **A second agent** | gone | can still be started, also with the setting for it switched off. So the runner looks for it, and such a reading doesn't count |
 | **A short text in place of its own words** | yes | yes |
-| **What really ran** | stands in its first message | stands in its own session file: model, effort, sandbox |
+| **What really ran** | model, version, tools and connectors stand in its first message, the effort in its own session file | stands in its own session file: model, effort, sandbox |
 
 **Not tried, and each has its place in the plan:**
 
