@@ -1,6 +1,6 @@
 # The ground of *The Meeting*
 
-*company/26, put together on 29 December 2026 from Scene Shop's map (company/11), its readings of Andersen's diaries (company/22) and of Wilhelm Grimm's (company/28), its map of Andersen and Bettina von Arnim (company/44), its search among the hosts and guests (company/45), and Tech Table's check of the references (company/15). A map and no choice: it proposes no scene. No author sees it before the Owner decides what goes into a brief.*
+*company/26, put together on 29 December 2026 from Scene Shop's map (company/11), its readings of Andersen's diaries (company/22) and of Wilhelm Grimm's (company/28), its map of Andersen and Bettina von Arnim (company/44), its search among the hosts and guests (company/45), its record of the years to 1863 (company/84), and Tech Table's checks of the references (company/15, company/87). A map and no choice: it proposes no scene. No author sees it before the Owner decides what goes into a brief.*
 
 **Andersen and the Grimms met on five days up to the end of 1845 that somebody wrote down at the time, and once more on New Year's Day.** For the two evenings with a reading there are now two witnesses who wrote apart from each other, Andersen and Wilhelm Grimm. For the other three days there is only Andersen.
 
@@ -75,13 +75,49 @@
 
 ### After January 1846
 
-No further meeting has been found. What there is:
+**New Year's Day 1846 stays the last encounter that is securely dated.** After it there are gifts, greetings and memories, and one visit that nobody can place. None of it comes from a Grimm.
 
-- **A dedication to Jacob** in a volume of new tales, in Danish. The [letter database](https://andersen.sdu.dk/brevbase/brev.html?bid=21052) dates it to March 1848, Fenger to April 1847 (p. 28). One volume or two is open. **A**
-- **Two accounts of his life,** of 1847 and 1855. They are memories and give no dates. **A**
-- **A letter of 17 May 1856** to Grand Duke Carl Alexander praises a portrait of the brothers. Read only in Fenger (p. 39, note 68). **A**
+**What witnesses report**
+
+| When | What | Whose word |
+|---|---|---|
+| 1, 2 and 12 January 1846 | three letters: both brothers at Horkel's; he sees them often; he was much with them. No further day | **A** ([3906](https://andersen.sdu.dk/brevbase/brev.html?bid=3906), [3907](https://andersen.sdu.dk/brevbase/brev.html?bid=3907), [3920](https://andersen.sdu.dk/brevbase/brev.html?bid=3920)) |
+| 28 September 1846 | to Mary Howitt he counts the Grimms, Rauch, Bettina and Savigny among the Berlin houses that opened to him. A list and no joint occasion | **A** ([4241](https://andersen.sdu.dk/brevbase/brev.html?bid=4241), [draft](https://andersen.sdu.dk/brevbase/brev.html?bid=17061)) |
+| undated | **the dedication** "to Grimm" in a volume of new tales, in Danish, without a date or a first name | **A**, as [transcribed](https://andersen.sdu.dk/brevbase/brev.html?bid=21052). Nobody of us has seen the page or the volume |
+| written 1846, published 1847 | **the first memoir.** Jacob's call in Copenhagen falls in the same month as the first one | **A**, from memory ([German edition, pp. 240–243](https://archive.org/details/dasmrchenmeine00andeuoft/page/240/mode/2up), [Howitt](https://www.gutenberg.org/ebooks/7007)) |
+| finished 18 May 1855, published in July | **the second memoir.** The same arc, but some weeks lie between the two calls, and a postman comes in while he packs | **A**, from memory ([p. 385](https://runeberg.org/miteventyr/0395.html), [p. 386](https://runeberg.org/miteventyr/0396.html), [p. 387](https://runeberg.org/miteventyr/0397.html)) |
+| 1850 | *Die Erbsenprobe* is no longer in the Grimms' collection | [Fenger, note 6](https://tidsskrift.dk/magasin/article/download/66147/95061). Nothing shows that Andersen asked for it or was told |
+| 17 May 1856 | to Grand Duke Carl Alexander he praises Elisabeth Jerichau-Baumann's portraits of the brothers. About painting, and no contact | **A** ([8102](https://andersen.sdu.dk/brevbase/brev.html?bid=8102)) |
+| 27 February 1857 | C. C. Rafn asks for Andersen's name on a leaf for his daughter Dagmar, beside Jacob's and Wilhelm's | Rafn ([20521](https://andersen.sdu.dk/brevbase/brev.html?bid=20521)) |
+| 4 March 1858 | he asks Carl Andersen, in Berlin, to greet both brothers. **His last dated step towards them** | **A** ([17991](https://andersen.sdu.dk/brevbase/brev.html?bid=17991)) |
+| 3 April 1858 | he writes to Carl, now in Dresden. Not a word of the greeting | **A** ([18000](https://andersen.sdu.dk/brevbase/brev.html?bid=18000)) |
+
+Two more letters set his tales beside the Grimms': [Mary Howitt's of 31 August 1846](https://andersen.sdu.dk/brevbase/brev.html?bid=4204) and [Signe Læssøe's of 5 and 6 April 1847](https://andersen.sdu.dk/brevbase/brev.html?bid=17119). They show how he was read, and no contact.
+
+**The visit that nobody can place**
+
+- **What stands there:** P. Chr. Asbjørnsen writes to Jacob that he met a Dr. Andersen from Copenhagen in Dresden, at Auerbach's and in the Monday circle, and that this man had lately visited Jacob in Berlin. No date, no first name, nothing of Wilhelm. Asbjørnsen saw the man in Dresden and only passes on the visit. ([f. 2r](https://content.staatsbibliothek-berlin.de/dc/1759050571-0003/full/full/0/default.jpg), [in print, p. 269](https://archive.org/details/11602962bsb/page/269/mode/1up))
+- **What can be concluded:** a spring between 1856 and 1858 is plausible, because Asbjørnsen studied forestry near Dresden then. **Carl Andersen is a concrete candidate.** The letters of March and April 1858 fit the way, the season and the circle.
+- **What speaks against being sure:** the March letter calls Carl a candidate, and Asbjørnsen seems to write *Dr.* Nothing else settles it.
+- **It stays unassigned.** It is no second meeting with Hans Christian, and Carl isn't proven either.
+
+**How the dedication is dated**
+
+| | Date | Why |
+|---|---|---|
+| The letter database | March 1848 | the second collection came out on 4 March 1848 |
+| Fenger, p. 28 | April 1847 | the first collection of that volume came out on 6 April 1847 |
+
+Both mean the same dedication. That it went to Jacob is the database's reading. When it was sent, whether it arrived and what was answered is open.
+
+**Where the evidence stops**
+
+- **No letter from either brother to Andersen** has been found, and no answer to the gift.
+- **Nothing on their deaths** in December 1859 and September 1863, and nothing on how the acquaintance ended.
+- **His later diaries were searched only in part.** The [lines of 5 and 6 November 1860](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object918073/da/) have him passing through Berlin without Jacob.
 - **Fenger calls 27 December 1845 the last personal contact.** Both diaries contradict that with 1 January 1846.
-- **Not searched:** Andersen's later diaries, for the brothers' deaths in 1859 and 1863.
+
+**Invention begins here.** Any scene from these years is invented, also one that shows the visit in Asbjørnsen's letter.
 
 ## The hosts' side
 
@@ -151,6 +187,7 @@ The guests and the mood of one evening can't be moved to another.
 - **The printed diary** couldn't be opened again. The pages in print come from an earlier reading, and the handwriting was read instead.
 - **Wilhelm's loose notes** ([Nachl. Grimm 1779](https://kalliope-verbund.info/de/ead?ead.id=DE-611-HS-4058807)) haven't been read through.
 - **The later accounts** of 1847 and 1855 tell of Jacob's embarrassment, of the packing and of what Wilhelm said. They are memories, and give no dates.
+- **The years after January 1846:** Tech Table opened all 30 references. 29 hold; of the diary of 1860 it could open the page but not read the handwriting. We read six of the letters and the dedication in the letter database and the last page of the second memoir, and they say what stands here.
 - **Not read by us:** Preview Panel put this together and has not seen the manuscripts. Tech Table checked the references of the map, and not yet those of the two diary readings, of Bettina's occasions and of the hosts' side. We opened eight of the entries named there in the letter database (Schumann, Lina von Eisendecher, Henriette Wulff, Kittler, Jonas Collin, Ørsted, Edvard Collin, and the poem), and they say what stands here.
 
 ---
