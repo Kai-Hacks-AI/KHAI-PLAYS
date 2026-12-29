@@ -13,6 +13,7 @@
 | **2c** | [an opening text of ours, and texts in passages](2c-opening-and-passages.patch) | `workshop/opera/session-runner/opening-and-passages` → the same Rehearsal, on the merge of 2b | merged ([#641](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/641)) |
 | **2d** | [a reading copy from the commission](2d-reading-copy.patch) (company/30) | `workshop/opera/session-runner/reading-copy` → the same Rehearsal, on the merge of 3 or on `f605e230`, it fits on both | ready, needed by all three readings of Andersens Teater |
 | **3** | [a reading with Codex](3-codex.patch) | `workshop/opera/session-runner/codex` → the same Rehearsal, on `f605e230` | raised, with Tech Table (company/31) |
+| **4** | [what was sent decides, and the dry run](4-what-was-sent.md) (company/75) | `workshop/opera/session-runner/what-was-sent` → the same Rehearsal, on `b63d0557` | ready |
 
 **After 0 is merged,** `rehearsal/opera/session-runner` is made at that merge commit. Then 1 can be raised.
 
