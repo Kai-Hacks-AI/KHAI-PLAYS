@@ -1,18 +1,18 @@
 ---
-title: Operator's brief for The Meeting
+title: "Operator's brief for the Play about Andersen and the brothers Grimm"
 language: en
 unit: plays/meeting-1845
 commission: plays-meeting-1845
 author_gets:
   - plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md
-  - houses/grimm/personas/jacob-grimm.md
-  - houses/grimm/personas/wilhelm-grimm.md
-  - houses/andersen/personas/hans-christian-andersen.md
+  - playhouses/grimm/personas/jacob-grimm.md
+  - playhouses/grimm/personas/wilhelm-grimm.md
+  - playhouses/andersen/personas/hans-christian-andersen.md
   - "the files under patterns/ that these three Personas name, never a rehearsals/ folder"
   - playmaking/opera/skills/khai-playwright/SKILL.md
 author_never_gets:
-  - houses/grimm/sourcebook.md
-  - houses/andersen/sourcebook.md
+  - playhouses/grimm/sourcebook.md
+  - playhouses/andersen/sourcebook.md
   - plays/grimm-play/
   - plays/andersen-play/
   - any other file of this folder
@@ -44,7 +44,7 @@ sourcebook_front_matter:
     - section: brødrene-grimm--og-deres-danske-bekendtskaber
       id: "doi:10.7146/mag.v27i3.66147"
       language: da
-      edition: "Kirsten Fenger, Magasin fra Det Kongelige Bibliotek 27(3), 2014, S.27–43, hier S.27–29"
+      edition: "Kirsten Fenger, Magasin fra Det Kongelige Bibliotek 27(3), 2014, S.27–43, hier S.27–31, 39–41 und Anm. 6, 12, 13, 68"
     - section: h-c-andersens-brevveksling-med-edvard-og-henriette-collin-v-kommentar
       id: "url:https://tekstnet.dk/facs/andersen-hc_breve-collin_5/andersen-hc_breve-collin_5.pdf"
       language: da
@@ -112,7 +112,7 @@ sourcebook_front_matter:
     - section: kinder-und-hausmärchen-zweiter-band--ausgabenidentität
       id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
       language: de
-      edition: "Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr.182, S.433–435"
+      edition: "Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen: Dieterichische Buchhandlung, 1843, II, Nr.182, S.441–443"
     - section: eventyr-fortalte-for-børn-første-hefte--ausgabenidentität
       id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16"
       language: da
@@ -137,6 +137,26 @@ sourcebook_front_matter:
       id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3898"
       language: da
       edition: "Deres broderligt hengivne. Et udvalg af breve fra H.C. Andersen, Niels Birger Wamberg (Hrsg.), 1975, Brief 159, SDU 3898; Tageszeit offen"
+    - section: neue-mährchen-aus-dem-dänischen-von-dr-le-petit
+      id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916206"
+      language: de
+      edition: "Hamburg: Robert Kittler, 1845, Inhaltsverzeichnis mit Eintrag für S. 159, Digitalisat der UB Frankfurt"
+    - section: widmung-an-august-bournonville-1211845
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=22288"
+      language: da
+      edition: "SDU Brevbase 22288, 12.1.1845, Widmung in einem Exemplar der Neuen Mährchen von Le Petit, undated digitale Ausgabe"
+    - section: brief-an-edvard-collin-26111845
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3859"
+      language: da
+      edition: "SDU Brevbase, bearbeiteter Brief 3859, 26.11.1845, undated digitale Ausgabe"
+    - section: bøger-af-hc-andersen-i-hans-egen-bogsamling
+      id: "url:https://museumodense.dk/udgivelser/boeger-af-h-c-andersen-i-hans-egen-bogsamling/"
+      language: da
+      edition: "undated Museum Odense, Museumsbeitrag, Bestimmung der im Brief vom 26.11.1845 genannten Exemplare"
+    - section: hans-christian-andersen-und-heinrich-zeise
+      id: "url:https://museumodense.dk/udgivelser/hans-christian-andersen-und-heinrich-zeise/"
+      language: de
+      edition: "undated Museum Odense, Museumsbeitrag, Anmerkung 5 mit dem Inhalt des zweiten Bandes, Hamburg: Robert Kittler, 1846"
     - section: brief-von-henrik-hertz-541845
       id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16947"
       language: da
@@ -169,6 +189,66 @@ sourcebook_front_matter:
       id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3888"
       language: da
       edition: "SDU Brevbase, bearbeiteter Brief 3888, 19.12.1845; undated digitale Ausgabe, ausgewählte Finanzwörter"
+    - section: andersens-tagebuch-juli-1844--handschrift
+      id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912690/da/"
+      language: da
+      edition: "Det Kgl. Bibliotek, Collin 7 kvart, 1, 25, 19.7.–2.8.1844, hier handschriftliche S. 7–9"
+    - section: andersens-tagebuch-dezember-1845--handschrift
+      id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/"
+      language: da
+      edition: "Det Kgl. Bibliotek, Collin 7 kvart, 1, 27, 31.10.–31.12.1845, hier handschriftliche S. 24–31"
+    - section: andersens-tagebuch-januar-1846--handschrift
+      id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912506/da/"
+      language: da
+      edition: "Det Kgl. Bibliotek, Collin 7 kvart, 1, 28, 1.1.–24.2.1846, hier handschriftliche S. 1–3"
+    - section: wilhelm-grimms-tagebuch--handschrift
+      id: "url:https://content.staatsbibliothek-berlin.de/dc/1800353936-0082/full/full/0/default.jpg"
+      language: de
+      edition: "Staatsbibliothek zu Berlin, Nachlass Grimm 151, Nr. 2, Bl. 11v (26.7.1844, Bild 26), 39v (24., 25. und 27.12.1845, Bild 82) und 40r (30.12.1845–3.1.1846, Bild 83)"
+    - section: jacob-an-wilhelm-grimm-1181844
+      id: "url:https://grimmarchiv.de/letters/8T9"
+      language: de
+      edition: "Staatsbibliothek zu Berlin, Nachlass Grimm 413, Bl. 154–155, Digitales Grimmarchiv 8T9, Datum nach dem Katalog"
+    - section: brief-an-lina-von-eisendecher-spätsommer-1844
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16904"
+      language: de
+      edition: "SDU Brevbase 16904, undatiert, dort Mitte August bis Anfang September 1844, digitale Ausgabe"
+    - section: brief-an-henriette-wulff-1591844
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3376"
+      language: da
+      edition: "SDU Brevbase 3376, undatierte digitale Ausgabe"
+    - section: brief-von-lina-von-eisendecher-28101844
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3421"
+      language: de
+      edition: "SDU Brevbase 3421, undatierte digitale Ausgabe"
+    - section: brief-an-robert-kittler-26111844
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16912"
+      language: de
+      edition: "SDU Brevbase 16912, undatierte digitale Ausgabe"
+    - section: brief-an-h-c-ørsted-26121845
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3897"
+      language: da
+      edition: "SDU Brevbase 3897, undatierte digitale Ausgabe"
+    - section: brief-an-i-p-e-hartmann-211846
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3907"
+      language: da
+      edition: "SDU Brevbase 3907, undatierte digitale Ausgabe, im Original mit der Jahreszahl 1845"
+    - section: das-sterbende-kind--abschrift-im-nachlass-savigny
+      id: "url:https://kalliope-verbund.info/de/ead?ead.id=DE-611-HS-956929"
+      language: de
+      edition: "Universitätsbibliothek Marburg, Ms. 725/12, Katalogeintrag, um 1845"
+    - section: widmung-an-jacob-grimm
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=21052"
+      language: da
+      edition: "SDU Brevbase 21052, dort März 1848, nach dem Faksimile HCA 1978/B-86"
+    - section: h-c-andersens-eventyr-vii-kommentar
+      id: "url:https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf"
+      language: da
+      edition: "Erik Dal (Hrsg.), C.A. Reitzel, 1990, S. 25"
+    - section: the-true-story-of-my-life
+      id: "url:https://www.gutenberg.org/ebooks/7007"
+      language: en
+      edition: "Mary Howitt (Übers.), 1847, Project Gutenberg 7007"
   publications:
     - id: "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf"
       title: "H. C. Andersens Dagbøger III, 1845–1850"
@@ -241,6 +321,11 @@ sourcebook_front_matter:
       year: 1841
       authors:
         - name: C. C. Mønster
+    - id: "url:https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916206"
+      title: Neue Mährchen
+      year: 1845
+      authors:
+        - name: Hans Christian Andersen
     - id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3898"
       title: "Deres broderligt hengivne. Et udvalg af breve fra H.C. Andersen"
       year: 1975
@@ -259,32 +344,33 @@ provenance:
     - "242: 8097808768 (338)"
     - "242: 8097859629 (340)"
     - "242: 8095835753 (Collin commentary)"
+    - "242: 8148016047 (German titles before the evening)"
 reader_findings: playmaking/opera/evaluation/reader-suitability/findings.md
 ---
 
-# Operator's brief for The Meeting
+# Operator's brief for the Play about Andersen and the brothers Grimm
 
 This text is for the operator and the graders. No author and no reader sees it.
 
 ## Running the writing
 
-Give the session its brief, the three Personas from the opened Houses, the Pattern files that they name and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in: no web, no connectors, no memory and no other brief. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
+Give the session its brief, the three Personas from the opened Playhouses, the Pattern files that they name and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in: no web, no connectors, no memory and no other brief. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 
-This Play borrows the three Personas and makes its own room, so the Places of the two Houses are not in the folder. That is the choice of this commission and no general rule. If the author asks for one of them, the Owner decides on the loan.
+This Play borrows the three Personas and makes its own room, so the Places of the two Playhouses are not in the folder. That is the choice of this commission and no general rule. If the author asks for one of them, the Owner decides on the loan.
 
-The titles of the tales that Andersen read on other days are left out of the brief on purpose. Don't tell the author that something was left out.
+The brief names two tales from other days, *Grantræet* on 25 December and *Nattergalen* on the 30th, because these days may be played now. The remaining readings, before the Princess of Prussia and in Potsdam, stand there without titles, since no Grimm is attested at them.
 
-Put the full commits of the two Houses into the author's brief and into the authorization before the Casting of the authorization. Take the Personas from exactly these commits.
+Put the full commits of the two Playhouses into the author's brief and into the authorization before the Casting of the authorization. Take the Personas from exactly these commits.
 
 ## Putting the Sourcebook together
 
-Replace the two placeholder lines with the sections below, word for word, and take `sources` and `publications` from the front matter of this brief. Keep only publications that the finished Sourcebook cites. If an opened House or Pattern already declares one of them, copy its title, year and authors exactly, or the index reports a conflict. Undated sources stand in the text and under `sources` only.
+Replace the two placeholder lines with the sections below, word for word, and take `sources` and `publications` from the front matter of this brief. Keep only publications that the finished Sourcebook cites. If an opened Playhouse or Pattern already declares one of them, copy its title, year and authors exactly, or the index reports a conflict. Undated sources stand in the text and under `sources` only.
 
-Then check that every source and every place that the author names in the Encoding really exists.
+Then check that every source and every target that the author declares really exists.
 
 ## What must hold in the end
 
-The Sourcebook of the Play carries the historical evidence. The other five occasions stay apart from the evening of the 27th. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. Nobody knows what happened later. No Publication is named, planned or counted.
+The Sourcebook of the Play carries the historical evidence. Each occasion keeps its own witnesses: guests, titles and reactions of one day are not moved to another unless the Sourcebook calls it an invention. Bettina von Arnim and the Savigny circle stand on the days on which a witness names them, or are called invented there. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. The Personas end with 26 December 1845 and stay unchanged. In every Plot the day of that Plot is the limit: nobody brings knowledge of what happened later, and what they discover in the encounter stays open to them. No Publication is named, planned or counted.
 
 ## What comes after the Play
 
@@ -305,7 +391,7 @@ Scene Shop ist das Team, das die Quellen für dieses Stück gesucht und gelesen 
 
 In diesem Tagebuch berichtet Andersen selbst von den Tagen in Berlin. Herangezogen sind die Einträge vom 14. November (S. 7, PDF-Seite 30), vom 19. Dezember (S. 27, aus dem Seitenversatz erschlossen, PDF-Seite 50), vom 24. Dezember (S. 31, PDF-Seite 54), vom 25. Dezember (S. 33, PDF-Seite 56), vom 27. Dezember (S. 34, PDF-Seite 57), vom 30. Dezember (S. 36, PDF-Seite 59) und vom 1. Januar 1846 (S. 38, PDF-Seite 61).
 
-Scene Shop hat den edierten Text in einer durchsuchbaren Fassung gelesen und die Angaben aus dem Dezember mit einer zweiten durchsuchbaren Fassung verglichen, aber kein Autograph gesehen. Für den 19. Dezember ist die Scan-Seite 50 bestätigt, nicht die sichtbare Seitenzahl des Drucks. Der 1. Januar ist nur in der ersten Fassung geprüft. Damit ist Andersens damaliger Bericht belegt, nicht der Wortlaut der Gespräche. Andersen berichtet am 27. Dezember von starkem Regen und Schlamm sowie von einer Meldung in der von ihm als preusiske Tidende bezeichneten Zeitung. Der genaue Zeitungstext und die Wettermessung sind nicht geprüft. Das Tagebuch belegt weder das Wetter im Raum noch die tatsächlichen Äußerungen der Gäste.
+Scene Shop hat den edierten Text in einer durchsuchbaren Fassung gelesen und die Angaben aus dem Dezember mit einer zweiten durchsuchbaren Fassung verglichen. Die Handschrift hat ein eigener Eintrag. Für den 19. Dezember ist die Scan-Seite 50 bestätigt, nicht die sichtbare Seitenzahl des Drucks. Der 1. Januar ist nur in der ersten Fassung geprüft. Damit ist Andersens damaliger Bericht belegt, nicht der Wortlaut der Gespräche. Andersen berichtet am 27. Dezember von starkem Regen und Schlamm sowie von einer Meldung in der von ihm als preusiske Tidende bezeichneten Zeitung. Der genaue Zeitungstext und die Wettermessung sind nicht geprüft. Das Tagebuch belegt weder das Wetter im Raum noch die tatsächlichen Äußerungen der Gäste.
 
 ### H. C. Andersens Almanakker 1833–1873
 
@@ -325,11 +411,11 @@ Belegt ist, wie Andersen sein Leben später selbst schilderte. Das Werk ist von 
 
 ### Brødrene Grimm – og deres danske bekendtskaber
 
-Dieser Aufsatz berichtet als Sekundärquelle. Scene Shop hat den Artikel gelesen. Jacobs Brief an Wilhelm vom 11. August 1844 steht darin nur als vermitteltes Zitat nach Wilhelm Schoof, *Unbekannte Briefe der Brüder Grimm*, Bonn 1960, S. 354–355. Scene Shop hat weder diese Ausgabe noch das Autograph eingesehen. Einen eigenen, unabhängigen Bericht der Grimms über den 27. Dezember enthält der Aufsatz nicht.
+Dieser Aufsatz berichtet als Sekundärquelle. Scene Shop hat den Artikel gelesen. Jacobs Brief an Wilhelm vom 11. August 1844 steht darin nur als vermitteltes Zitat nach Wilhelm Schoof, *Unbekannte Briefe der Brüder Grimm*, Bonn 1960, S. 354–355. Schoofs Ausgabe ist nicht eingesehen; der Brief selbst hat einen eigenen Eintrag. Einen Bericht der Grimms über den 27. Dezember enthält der Aufsatz nicht; Wilhelms Tagebuch hat einen eigenen Eintrag. Fenger nennt den Abend des 27. Dezember die letzte persönliche Begegnung. Dem widersprechen beide Tagebücher, die den 1. Januar 1846 verzeichnen. Fenger berichtet außerdem, dass Wilhelm *Die Erbsenprobe* von seinem Sohn Herman hatte, dass sie in der Ausgabe von 1850 fehlt, und von Andersens Lob eines Bildnisses der Brüder in einem Brief an Carl Alexander vom 17. Mai 1856. Diesen Brief haben wir nur in dieser Wiedergabe gelesen.
 
 ### H. C. Andersens Brevveksling med Edvard og Henriette Collin, V: Kommentar
 
-Hier geht es um eine Deutung. Scene Shop hat den Kommentar in einer durchsuchbaren Fassung gelesen. Die Herausgeber halten den jüngeren Savigny für Carl Friedrich von Savigny; eine sichere Zuordnung ist das nicht. Das Tagebuch nennt keinen Vornamen.
+Hier geht es um eine Deutung. Scene Shop hat den Kommentar in einer durchsuchbaren Fassung gelesen. Die Herausgeber halten den jüngeren Savigny für Carl Friedrich von Savigny; eine sichere Zuordnung ist das nicht. Andersens Tagebuch nennt keinen Vornamen. Wilhelms Tagebuch nennt an beiden Abenden einen Carl Savigny, was die Deutung stützt.
 
 ### Om oldnordiske egennavne i en i Reichenau skreven necrolog fra det 9de og 10de aarhundrede
 
@@ -419,6 +505,26 @@ Belegt ist geschriebene Sprache. Scene Shop hat vier Druckseiten im Bild geprüf
 
 Der Brief an Edvard Collin vom 27. Dezember erwähnt den Rat des jüngeren Savigny, von Italien nach Spanien zu reisen. Die Abfassungszeit ist nicht bekannt; der Brief ist kein Bericht über den Abend und belegt keinen ausgehändigten Empfehlungsbrief.
 
+### Neue Mährchen, aus dem Dänischen von Dr. Le Petit
+
+Das Inhaltsverzeichnis der Hamburger Ausgabe von 1845 führt *Der kleine Schweinehirt* mit der Seitenangabe 159 auf. Das ist am Digitalisat geprüft. Das [Titelblatt](https://sammlungen.ub.uni-frankfurt.de/hobrecker/content/pageview/11916202) ist ein eigenes Blatt. Der Katalog der Universitätsbibliothek Frankfurt belegt die Ausgabe. Dass Andersen am Abend daraus las, behauptet der Eintrag nicht.
+
+### Widmung an August Bournonville, 12.1.1845
+
+Belegt ist eine datierte Widmung Andersens in einem Exemplar der Sammlung von Le Petit. Das Buch lag also schon im Januar 1845 vor. Über den Abend bei Savigny sagt die Widmung nichts.
+
+### Brief an Edvard Collin, 26.11.1845
+
+Andersen schreibt aus Hamburg von drei schön gebundenen Exemplaren, die er erhalten hat. Er erwähnt eine Einladung bei der Familie Zeise, deren Sohn die Märchen übersetzt hat. Belegt sind gebundene Exemplare im November 1845; Andersen erwartete den Vertrieb gegen Weihnachten. Der tatsächliche Verkaufsbeginn ist nicht gesichert.
+
+### Bøger af H.C. Andersen i hans egen bogsamling
+
+Der Beitrag bestimmt die im Brief vom 26. November genannten Exemplare als die Sammlung *Neue Mährchen II*, die Heinrich Zeise übersetzt hat und deren Titelblatt das Jahr 1846 nennt. Das auf dem Titelblatt genannte Jahr ist also kein Beleg dafür, wann die ersten Exemplare vorlagen.
+
+### Hans Christian Andersen und Heinrich Zeise
+
+Die bibliographische Anmerkung 5 nennt *Die Schneekönigin* ausdrücklich unter den Märchen des zweiten Bandes. Sie belegt den Titel der Ausgabe, nicht die Worte bei Savigny.
+
 ### Brief von Henrik Hertz 5.4.1845
 
 Hertz vergleicht im Brief vom 5. April Andersens Märchen mit Grimm; der Almanach verzeichnet an diesem Tag einen Brief von Hertz. Eine Lektüre einer bestimmten Grimm-Ausgabe durch Andersen folgt daraus nicht.
@@ -451,21 +557,89 @@ Der rückblickende Eintrag beschreibt das dänische Gewicht pund nach 1839. Kein
 
 Der Brief vom 19. Dezember belegt Andersens damalige Finanzwörter. Er belegt weder eine Zahlung bei Savigny noch das Wissen anderer Gäste.
 
+### Andersens Tagebuch, Juli 1844 — Handschrift
+
+Scene Shop hat das Digitalisat der Handschrift gelesen. Am 26. Juli 1844 kam Andersen ohne Empfehlungsschreiben zu Grimm, der ihn nicht erkannte und seinen Namen nie gehört hatte. Es steht dort nur der Nachname. Der Abend desselben Tages beim Minister ist eine eigene Stelle. Am 28. Juli nennt Andersen Bettina von Arnim und den Prinzen von Württemberg am Abend bei Savigny, am 31. Juli seinen Besuch bei Bettina. Ein Grimm ist an keinem dieser Abende genannt. Einzelne Wörter sind unsicher, weil die Tinte durchscheint.
+
+### Andersens Tagebuch, Dezember 1845 — Handschrift
+
+Scene Shop hat das Digitalisat der Handschrift gelesen. Belegt ist, was Andersen berichtet: am 22. Dezember bei Tage Bettina bei Savigny und am Abend eine Lesung bei Fräulein Frohmann, am 24. das Gespräch mit Jacob über Märchen und danach eine Lesung bei Professor Zimmermann, am 25. zwei Märchen bei Graf Bismark-Bohlen, von denen Wilhelm *Grantræet* besonders gefiel, am 26. eine weitere Lesung, am 27. bei Savigny *Sneedronningen* und *Svinedrengen* vor beiden Brüdern, am 28. eine Lesung vor der Prinzessin von Preußen, am 30. *Nattergalen* bei Savigny. Was bei einer Lesung geschah, gilt nur für diese.
+
+### Andersens Tagebuch, Januar 1846 — Handschrift
+
+Scene Shop hat das Digitalisat der Handschrift gelesen. Am 1. Januar 1846 nennt Andersen beide Brüder mittags bei Professor Horkel und den Abend bei Professor Beneke. Am 3. Januar las er in Potsdam vor dem König. Am 7. Januar verließ er Berlin.
+
+### Wilhelm Grimms Tagebuch — Handschrift
+
+Scene Shop hat die drei Blätter im Bild gelesen. Dies ist das einzige bekannte Zeugnis aus der Familie Grimm und von Andersens Tagebuch unabhängig. Wilhelm bestätigt für den 25. und den 27. Dezember 1845 Haus, Lesung und seine eigene Anwesenheit. Am 25. nennt er die Savignys, Carl Savigny sowie Below mit seiner Frau, am 27. Canitz und dessen Sohn Julius, Rauch, Graf und Gräfin Bismarck, Gräfin Bohlen, eine junge Frau und Carl Savigny. Einige Namen sind mit mittlerer Sicherheit gelesen. Titel, ein Urteil und Jacob nennt er an beiden Abenden nicht. Am 26. Juli 1844 notiert er, dass Jacob ausging, und nichts von Andersen. Am 24. Dezember steht Andersen nicht unter seinen Besuchern. Am 1. Januar 1846 nennt er Andersen mittags bei Horkel und am Abend bei Beneke, dessen Name unsicher gelesen ist. Am 3. Januar nennt er Bettina bei Savigny; Andersen war an diesem Abend in Potsdam.
+
+### Jacob an Wilhelm Grimm, 11.8.1844
+
+Scene Shop hat das Digitalisat eingesehen und mit den Auszügen bei Fenger verglichen. Der Brief belegt Jacob in Kopenhagen, mit Rafn und Finn Magnusen. In den lesbaren Stellen kommt Andersen nicht vor.
+
+### Brief an Lina von Eisendecher, Spätsommer 1844
+
+Andersen erzählt in eigenem Deutsch von seinen Begegnungen mit Bettina: Sie habe ihn bei Savigny um ein Märchen gebeten, er habe drei, vier, sechs und immer mehr erzählt, und beim Abschied habe sie ihn Kamerad genannt. Dass der 28. Juli gemeint ist, ist aus der Nennung des Prinzen erschlossen. Von den Brüdern Grimm ist an diesem Abend nicht die Rede.
+
+### Brief an Henriette Wulff, 15.9.1844
+
+Andersen schreibt aus Augustenborg, dass er Bettina im Hause Savigny kennengelernt habe. Belegt ist sein Bericht, nicht ihre Sicht.
+
+### Brief von Lina von Eisendecher, 28.10.1844
+
+Sie fragt, ob Andersen die Brüder Grimm kennengelernt habe. Das ist eine Frage aus der Ferne und kein Zeugnis der Begegnung.
+
+### Brief an Robert Kittler, 26.11.1844
+
+Andersen bittet um Exemplare seiner neuen Märchen auf Deutsch, unter anderem für Bettina und für „Grim“. Ob sie ankamen, ist offen.
+
+### Brief an H. C. Ørsted, 26.12.1845
+
+Andersen berichtet, dass Rauch ihm wegen seiner Märchen um den Hals gefallen sei. Der Brief ist älter als der Abend vom 27. Dezember und keine Antwort darauf.
+
+### Brief an I. P. E. Hartmann, 2.1.1846
+
+Andersen schreibt, er sei oft mit den Brüdern Grimm zusammen, und nennt sie höchst liebenswürdig. Weitere Tage nennt er nicht.
+
+### Das sterbende Kind — Abschrift im Nachlass Savigny
+
+Gelesen ist der Katalogeintrag, nicht das Blatt. Ein Savigny vermerkte, dass Andersen es selbst geschrieben und ihm geschenkt habe. Welcher Savigny das war und wann es geschah, ist offen.
+
+### Widmung an Jacob Grimm
+
+Belegt ist der Wortlaut einer dänischen Widmung Andersens an Jacob in einem Band neuer Märchen. Die Datenbank setzt sie in den März 1848, Fenger in den April 1847. Ob es ein Band war oder zwei, ist offen. Eine Antwort ist nicht bekannt.
+
+### H. C. Andersens Eventyr VII, Kommentar
+
+Der Kommentar behandelt das Verhältnis von *Prindsessen paa Ærten* zu *Die Erbsenprobe*. Das ist Forschung aus späterer Zeit. Eine erwiesene Übernahme in die eine oder die andere Richtung folgt daraus nicht.
+
+### The True Story of My Life
+
+Scene Shop hat diese erste Lebensbeschreibung in der englischen Übersetzung gelesen. Sie erzählt vom ersten Besuch, von der Begegnung beim Packen, von Wilhelms Worten und von häufigen Begegnungen und datiert nichts davon. Es sind Erinnerungen.
+
 ## Restrictions
 
 Dieses Buch unterscheidet in Worten, was eine Quelle belegt, was daraus erschlossen ist, was offen bleibt und was für das Stück erfunden wurde. Als belegt gilt hier, was die genannte Quelle berichtet; damit ist die unabhängige Bestätigung des Berichteten noch nicht gegeben.
 
+### Der Bogen des Stücks
+
+Das Stück umspannt die ganze Beziehung der drei. Datierte Begegnungen sind nur vom 26. Juli 1844 bis zum 1. Januar 1846 belegt. Davor ist kein persönlicher Kontakt bekannt, danach nur noch eine Widmung und späte Erinnerungen. Von Jacob ist kein eigenes Wort über eine der Begegnungen gefunden. Welche Begegnungen das Stück spielt, wie es sie verbindet und was es im Ganzen erzählt, ist Erfindung. Was für einen Tag bezeugt ist, gilt nur für diesen Tag.
+
 ### Berlin, der Abend des 27. Dezember 1845 bei Savigny
 
-Andersen berichtet in seinem Tagebuch vom Abend bei Savigny am 27. Dezember 1845, an dem beide Brüder Grimm anwesend waren und er zwei Werke vorlas. Das eine heißt in der ersten durchsuchbaren Fassung des Tagebuchs *Snedronningen* und in der zweiten *Sneedronningen*, das andere *Svinedrengen*. Er erwähnt mehrere Menschen, die ihm nicht bekannt waren; damit sind nicht zwingend Ausländer gemeint. Er nennt auch einen jüngeren Savigny, der Spanien kannte, und ein Empfehlungsschreiben, das ihm angeboten wurde. In seiner Notiz vom selben Tag erwähnt er außerdem nasses Wetter, Schmutz und Briefe. Daraus lässt sich nichts über die Verhältnisse im Haus ableiten. Die Reihenfolge der Notiz ist keine gesicherte Reihenfolge der Ereignisse.
+Zwei voneinander unabhängige Tagebücher bezeugen das Haus, den Abend und die Lesung, das von Andersen und das von Wilhelm Grimm.
 
-Erschlossen ist, dass Friedrich Carl von Savigny der Gastgeber war und dass es sich um eine Zusammenkunft im privaten Umfeld eines Gelehrten handelte. Die datierten Beziehungen und Ämter legen das nahe.
+Nur Andersen berichtet, dass beide Brüder da waren und dass er *Sneedronningen* und *Svinedrengen* las. In der ersten durchsuchbaren Fassung des gedruckten Tagebuchs steht *Snedronningen*. Nur er erwähnt mehrere Menschen, die ihm nicht bekannt waren; damit sind nicht zwingend Ausländer gemeint. Nur er nennt einen jüngeren Savigny, der Spanien kannte, und ein Empfehlungsschreiben, das ihm angeboten wurde. In seiner Notiz vom selben Tag erwähnt er außerdem nasses Wetter, Schmutz und Briefe. Daraus lässt sich nichts über die Verhältnisse im Haus ableiten. Die Reihenfolge der Notiz ist keine gesicherte Reihenfolge der Ereignisse.
 
-Offen bleiben die genaue Uhrzeit, die Dauer, die Liste der Gäste, das Verwandtschaftsverhältnis und der Vorname des jüngeren Mannes, die genaue Berliner Anschrift im Jahr 1845, der Zugang, der Raum, die Einrichtung, die Kleidung, die Speisen, die Gegenstände und die tatsächlichen Reaktionen. Der Pariser Platz 3 ist nur für frühere Jahre belegt. Eine Beschuldigung, eine vorgegebene Entschuldigung, ein königlicher Gast, eine Mahlzeit oder eine private Unterredung wird nicht behauptet. Nicht gesichert ist, welche Ausgabe oder welches Buch benutzt wurde, in welcher Sprache gelesen und gesprochen wurde, ob übersetzt wurde, was wörtlich gesagt wurde und wie Andersen die Titel mit eigener Hand schrieb. Für *Sneedronningen* und *Svinedrengen* ist bisher kein deutscher Titel nachgewiesen, der bis zum 27. Dezember 1845 gedruckt war. Gesichert sind die dänischen Titel. Auf Deutsch kann man vom Märchen von der Schneekönigin und vom Märchen vom Schweinehirten sprechen, ohne einen Titel zu behaupten.
+Nur Wilhelm nennt Gäste: Canitz und dessen Sohn Julius, Rauch, Graf und Gräfin Bismarck, Gräfin Bohlen, eine junge Frau und Carl Savigny. Einige Namen sind unsicher gelesen, und die Liste muss nicht vollständig sein. Jacob, die Titel und ein Urteil stehen nicht darin.
+
+Erschlossen ist, dass Friedrich Carl von Savigny der Gastgeber war und dass es sich um eine Zusammenkunft im privaten Umfeld eines Gelehrten handelte. Wahrscheinlich, aber nirgends gesagt ist, dass Andersens jüngerer Savigny und Wilhelms Carl Savigny derselbe Mann sind.
+
+Offen bleiben die genaue Uhrzeit, die Dauer, die vollständige Liste der Gäste, die genaue Berliner Anschrift im Jahr 1845, der Zugang, der Raum, die Einrichtung, die Kleidung, die Speisen, die Gegenstände und die tatsächlichen Reaktionen. Der Pariser Platz 3 ist nur für frühere Jahre belegt. Eine Beschuldigung, eine vorgegebene Entschuldigung, ein königlicher Gast, eine Mahlzeit oder eine private Unterredung wird nicht behauptet. Nicht gesichert ist, welche Ausgabe oder welches Buch benutzt wurde, in welcher Sprache gelesen und gesprochen wurde, ob übersetzt wurde, was wörtlich gesagt wurde und wie Andersen die Titel mit eigener Hand schrieb. Für beide Märchen sind deutsche Titel schon vor dem 27. Dezember 1845 belegt. *Der kleine Schweinehirt* steht in der Sammlung von Le Petit, Hamburg 1845. *Die Schneekönigin* steht in der Sammlung von Heinrich Zeise, deren Titelblatt das Jahr 1846 nennt und von der Andersen schon im November 1845 gebundene Exemplare hatte; Andersen rechnete damit, dass sie gegen Weihnachten in den Buchhandel käme; der tatsächliche Zeitpunkt ist nicht gesichert. Daraus folgt nicht, welcher Titel am Abend genannt, aus welchem Buch und in welcher Sprache gelesen wurde oder wie jemand darauf reagierte.
 
 ### Berlin, die Wohnung der Grimms, Juli 1844 und 24. Dezember 1845
 
-Der Brief vom 26. Juli 1844 nennt weder einen Vornamen noch den Titel des Märchens. Erst die spätere Lebensbeschreibung nennt Jacob; die Zuordnung ist daher erschlossen. Offen bleiben die genauen Worte, die Absichten, die Identität der Person im frühen Bericht und der Zugang. Dass die Grimms in der Lennéstraße 8 wohnten, ist als Zusammenhang belegt. Ob Andersen Jacob am 24. Dezember in dieser Wohnung besuchte, bleibt offen. Andersen berichtet außerdem, dass er am 24. Dezember Jacob besuchte und mit ihm über Märchen sprach. Daraus folgen weder ein zweiter Besuch am 27. Dezember noch die Form eines Raums noch eine zusätzliche Rolle.
+Andersens Tagebuch und sein Brief vom 26. Juli 1844 berichten übereinstimmend, dass Grimm ihn nicht kannte. Beide nennen keinen Vornamen. Nur der Brief erwähnt eines seiner Märchen in der Sammlung der Grimms, ohne Titel. Erst die spätere Lebensbeschreibung nennt Jacob; die Zuordnung ist daher erschlossen. Offen bleiben die genauen Worte, die Absichten, die Identität der Person im frühen Bericht und der Zugang. Dass die Grimms in der Lennéstraße 8 wohnten, ist als Zusammenhang belegt. Ob Andersen Jacob am 24. Dezember in dieser Wohnung besuchte, bleibt offen. Andersen berichtet außerdem, dass er am 24. Dezember Jacob besuchte und mit ihm über Märchen sprach. Daraus folgen weder ein zweiter Besuch am 27. Dezember noch die Form eines Raums noch eine zusätzliche Rolle.
 
 ### Kopenhagen, August 1844
 
@@ -473,37 +647,41 @@ Belegt ist Andersens Bericht im Almanach, der am 10. August Grimm und Rafn nennt
 
 ### Berlin, 25. Dezember 1845 bei Graf Bismark-Bohlen
 
-Belegt ist Andersens Bericht, dass Wilhelm da war und eine Lesung gut aufgenommen wurde. Graf Desong wird nur für diesen anderen Abend genannt. Offen bleibt, ob Jacob da war, wer genau der Gastgeber war und wo er wohnte, wer sonst kam, in welcher Sprache gelesen wurde und welche weiteren Reaktionen es gab. Die Angaben zu Gästen und Reaktionen an diesem Abend dürfen nicht auf den 27. Dezember übertragen werden; auch der Raum ist nicht nachgewiesen.
+Beide Tagebücher bezeugen die Lesung und Wilhelms Anwesenheit. Nur Andersen berichtet, dass es zwei Märchen waren und dass Wilhelm *Grantræet* besonders gefiel; auch Graf Desong nennt nur er. Nur Wilhelm nennt die Savignys, Carl Savigny sowie Below mit seiner Frau. Jacob nennt keiner von beiden. Offen bleibt, ob er da war, in welcher Sprache gelesen wurde und wie der Raum beschaffen war. Was über Reaktionen an diesem Abend berichtet ist, darf nicht auf den 27. Dezember übertragen werden.
 
-### Berlin, 30. Dezember 1845 bei Savigny
+### Berlin, 28. Dezember 1845 bis 7. Januar 1846
 
-Belegt ist ein späterer Bericht über eine andere Mahlzeit und eine andere Lesung, bei der sich Andersen nach eigenen Worten unbehaglich fühlte. Offen bleibt, ob die Brüder Grimm da waren, wie die Räume beschaffen waren und ob es dieselben waren. Für die Stimmung oder die Reaktionen am 27. Dezember belegt das nichts. Die Stelle hilft nur, die Quellen gegeneinander zu prüfen, und die Rollen wissen nichts davon.
+Am 30. Dezember las Andersen bei Savigny *Nattergalen* und fühlte sich nach eigenen Worten unbehaglich. Kein Zeuge nennt dort einen Grimm; Wilhelm war nach seinem Tagebuch zu Hause. Am 1. Januar 1846 verzeichnen beide Tagebücher den Mittag bei Professor Horkel und den Abend bei Beneke. Dass Jacob mittags dabei war, sagt nur Andersen; für den Abend ist Jacob nicht genannt. Das ist die letzte datierte Begegnung, die gefunden ist. Andersens Worte, er sei oft oder fast täglich mit den Brüdern zusammen gewesen, geben keine weiteren Tage her.
 
-### Berlin, 1. Januar 1846 beim älteren Professor Horkel
+### Nach dem Januar 1846
 
-Belegt ist ein späterer Bericht. Der Almanach nennt eine Mahlzeit, und die erste durchsuchbare Fassung des Tagebuchs nennt beide Brüder Grimm, Weisz und dessen Frau; in der zweiten ließ sich die Stelle nicht bestätigen. Wer der Professor war, ist nur als Möglichkeit erschlossen. Offen bleiben, wer Weisz genau war, die Anschrift, der Raum, weitere Personen, die Sprache und ein direktes Zeugnis der Grimms. Der Abend liegt später. Aus ihm folgt keine Rolle und keine Szene für den 27. Dezember.
+Belegt sind eine Widmung an Jacob, deren Datum zwischen April 1847 und März 1848 strittig ist, die Lebensbeschreibungen von 1847 und 1855 und, durch Fenger, ein Lob des Bildnisses der Brüder im Mai 1856. Wilhelm starb 1859, Jacob 1863, Andersen 1875. Ein späteres Treffen, ein Brief der Brüder an ihn und ein Ende der Bekanntschaft sind nicht gefunden. Andersens spätere Tagebücher sind darauf nicht durchgesehen. Jede Szene aus dieser Zeit ist erfunden.
 
-### Vier verschiedene Orte
+### Bettina von Arnim und der Kreis um Savigny
 
-Das Berliner *Britisch Hotel, unter den Linden* ist durch datierte Briefe belegt, und das Tagebuch berichtet von der Ankunft dort am 19. Dezember. Dieses Hotel, die Wohnung der Grimms, das Kopenhagener Hotel du Nord und das Haus Savigny sind vier verschiedene Orte. Die Quellen zu diesen Orten belegen weder einen Grundriss für Savignys Haus noch, wer am 27. Dezember Zugang hatte. Dieser Abend schließt weder Episoden an anderen Orten ein noch legt er eine tatsächliche Folge der Lesungen fest. Die übrigen fünf Zusammenhänge begrenzen, was historisch behauptet werden darf. Sie schreiben keine Szenen vor.
+Drei Begegnungen Bettinas mit Andersen sind datiert, und alle beruhen auf Andersen: am 28. Juli 1844 am Abend bei Savigny, am 31. Juli 1844 bei ihr und am 22. Dezember 1845 bei Tage bei Savigny. Kein Zeuge setzt sie mit Andersen und einem Grimm in einen Raum. Für den 25. und den 27. Dezember nennt sie keines der beiden Tagebücher. Ein eigenes Zeugnis von ihr über diese Tage ist nicht gelesen. Tritt sie im Stück an einem anderen Tag auf, so ist das erfunden.
+
+### Verschiedene Orte
+
+Das Berliner *Britisch Hotel, unter den Linden* ist durch datierte Briefe belegt, und das Tagebuch berichtet von der Ankunft dort am 19. Dezember. Dieses Hotel, die Wohnung der Grimms, das Haus des Grafen Bismark-Bohlen, das Kopenhagener Hotel du Nord und das Haus Savigny sind verschiedene Orte. Von keinem ist belegt, wie die Räume aussahen. Räume, Gegenstände und Wege im Stück sind erfunden.
 
 ### Sprache, Rollen und Erfindung
 
-Deutsch ist als gemeinsame Sprache des Stücks gewählt, ohne dass damit die tatsächlich gesprochene Sprache des Abends feststeht. Welche Sprache am Abend wirklich gesprochen wurde, ist nicht bezeugt und bleibt offen. Die geliehenen kanonischen Personas bleiben unverändert, die beiden der Brüder auf Deutsch und die von Andersen auf Dänisch. Ihr Wissen reicht bis einschließlich 26. Dezember 1845. Jacob und Wilhelm sind zwei Personen. Für jede der drei Personen gelten nur die einzeln belegten sprachlichen Möglichkeiten und die jeweiligen Einschränkungen. Aus geschriebenen Quellen lässt sich nicht erschließen, wie sie einander genau ansprachen, ob sie übersetzen konnten, wer am Abend zuhörte, welchen Akzent oder Dialekt sie hatten und was sie für sich dachten.
+Deutsch ist als gemeinsame Sprache des Stücks gewählt, ohne dass damit die tatsächlich gesprochene Sprache einer Begegnung feststeht. Welche Sprache an den einzelnen Tagen gesprochen wurde, ist nicht bezeugt und bleibt offen. Die geliehenen kanonischen Personas bleiben unverändert, die beiden der Brüder auf Deutsch und die von Andersen auf Dänisch. Ihr Wissen reicht bis einschließlich 26. Dezember 1845. In einem früheren Plot weiß eine Rolle noch nicht, was ihre Persona schon weiß; in einem späteren trägt das Stück selbst, was seitdem geschehen ist. Jacob und Wilhelm sind zwei Personen. Für jede der drei Personen gelten nur die einzeln belegten sprachlichen Möglichkeiten und die jeweiligen Einschränkungen. Aus geschriebenen Quellen lässt sich nicht erschließen, wie sie einander genau ansprachen, ob sie übersetzen konnten, wer jeweils zuhörte, welchen Akzent oder Dialekt sie hatten und was sie für sich dachten.
 
 Schriftliche Formen des Deutschen und des Dänischen um 1845 gelten nur für die Umgebung, für die sie belegt sind. Das Stück vermeidet erzwungen altertümliche Formen. Niemandem werden Fehler in einer Sprache zugeschrieben, nur weil sie nicht die eigene ist. Welche Schreibung gewählt ist, welche Stellen echte Zitate sind, wo die Sprache wechselt und was an der Sprache erfunden ist, steht im Abschnitt „Encoding“. Die Ausgaben von 1945, 1974 und anderen späteren Jahren überliefern frühe Dokumente. Sie sind kein Wissen der Figuren.
 
-Die Ausgaben von 1835 und 1843, die Bemerkung von 1844 ohne Vornamen und spätere Aussagen ergeben keine sichere Kette der Überlieferung, keine erwiesene direkte Übernahme und keine gesicherten privaten Motive von Jacob, Wilhelm oder Andersen. Von keiner der genannten Ausgaben ist belegt, dass sie am Abend benutzt wurde. Andersen nennt im Tagebuch die Titel der beiden vorgelesenen Werke. Sie geben keinen Text wieder und schreiben keine Folge der Lesungen vor. Eine historische Quelle darf nicht mit erfundenem Dialog verwechselt werden.
+Die Ausgaben von 1835 und 1843, die Bemerkung von 1844 ohne Vornamen und spätere Aussagen ergeben keine sichere Kette der Überlieferung, keine erwiesene direkte Übernahme und keine gesicherten privaten Motive von Jacob, Wilhelm oder Andersen. Von keiner der genannten Ausgaben ist belegt, dass sie bei einer Begegnung benutzt wurde. Andersen nennt im Tagebuch die Titel der beiden vorgelesenen Werke. Sie geben keinen Text wieder und schreiben keine Folge der Lesungen vor. Eine historische Quelle darf nicht mit erfundenem Dialog verwechselt werden.
 
-Die historischen Personen gehören den Houses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Die Personas von Jacob und Wilhelm gehören dem Grimm House, die von Andersen dem Andersen House. Geliehen sind sie für dieses Stück und seine Aufführungen, solange es das Stück gibt. Für eine Veröffentlichung gilt die Leihe nicht. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Keinem der drei wird eine Absicht als Tatsache zugeschrieben, weder eine historische noch eine künstlerische.
+Die historischen Personen gehören den Playhouses nicht. Ausgeliehen sind nur die Personas, die dort geschrieben wurden. Die Personas von Jacob und Wilhelm gehören dem Grimm Playhouse, die von Andersen dem Andersen Playhouse. Geliehen sind sie für dieses Stück und seine Aufführungen, solange es das Stück gibt. Für eine Veröffentlichung gilt die Leihe nicht. Das Stück verweist für jede Persona unmittelbar auf die unveränderliche Fassung und nennt dafür den vollständigen Git-Commit. Niemand kopiert, übersetzt oder überarbeitet sie. Aus privaten früheren Arbeiten des Owners ist nichts übernommen. Eine erfundene Absicht oder ein Gefühl darf zur Persona gehören. Historische Behauptungen werden von solchen künstlerischen Entscheidungen unterschieden; ihre Auflösung bleibt dem Spiel überlassen.
 
 ### Offene Quellen
 
-Nicht eingesehen sind die Autographe von Tagebuch und Briefen, ein eigener Bericht der Grimms über den Abend, die genauen Einträge für Savigny und Horkel im Adressbuch von 1845 und die Originalseite bei Schoof. Ein Nachweis für den Raum fehlt. Dass der Zugang fehlt, heißt nicht, dass die Quellen nicht existieren. Ob dänische Entwürfe oder Antworten der Brüder erhalten sind und was darin steht, ist weiterhin ungeklärt. Sie begründen keine neue Behauptung über ihr Können. Kommt es auf eine bestimmte Frage an, so wird zuerst der Zugang im Team geklärt. Für den begrenzten Abend reichen die edierten Zeugen aus. Kein späteres Ereignis wird zum Wissen der Rollen. Ob das Stück je veröffentlicht wird, ist nicht entschieden.
+Von den Briefen sind meist nur Ausgaben gelesen, keine Autographe. Nicht gefunden ist ein eigenes Wort Jacobs über eine der Begegnungen. Nicht eingesehen sind Wilhelms lose Notizen (Nachlass Grimm 1779), Rauchs Tagebücher, die genauen Einträge für Savigny und Horkel im Adressbuch von 1845 und die Originalseite bei Schoof. Ein Nachweis für den Raum fehlt. Dass der Zugang fehlt, heißt nicht, dass die Quellen nicht existieren. Ob dänische Entwürfe oder Antworten der Brüder erhalten sind und was darin steht, ist weiterhin ungeklärt. Sie begründen keine neue Behauptung über ihr Können. Kommt es auf eine bestimmte Frage an, so wird zuerst der Zugang im Team geklärt. In keinem Plot kennt eine Rolle ein Ereignis, einen Brief oder ein Buch aus späterer Zeit. Ob das Stück je veröffentlicht wird, ist nicht entschieden.
 
-Der Wissensstand der ausgeliehenen Personas endet am 26. Dezember 1845. Berichte vom 27. Dezember belegen nur den berichteten Kontext; späteres wird nicht zur Erinnerung der Rollen.
+Der Wissensstand der ausgeliehenen Personas endet am 26. Dezember 1845 und wird nicht erweitert. Was die Rollen in späteren Plots mitbringen, steht im Stück und ist, soweit kein Zeuge es trägt, erfunden.
 ````
 
-## Operator-only knowledge boundary and provenance (511)
+## Operator-only knowledge boundary and provenance
 
-**Knowledge boundary and provenance (for the operator only, as of 511):** The knowledge of the House Personas ends with the end of 26 December 1845. Reports of 27 December carry only context, or what is experienced in the Play itself, and no memory from before the evening. At what time of that day they were written, received or read is not attested. Later dated witnesses may only serve to check spelling, edition or context. The Berlin datelines of 25 and 26 December in the *Breslauer Zeitung*, no. 303, p. 1, were not printed until 29 December (OCR text, only an optional comparison for the operator, not a newspaper of the 27th). No. 302 and the original Berlin edition have not been consulted. No numerical weather reading and no independent report by the Grimms or by a guest is attested. For the provenance see Scene Shop 338, 448 with its correction, 449, 498, 500 and 511. Do not also give the author titles of the tales read on the other days, texts of tales or later letters.
+**Knowledge boundary and provenance (for the operator only):** The knowledge of the Playhouse Personas ends with the end of 26 December 1845. The Play goes further, and its own files carry what a role has lived through since. Each Plot names its day, and later witnesses serve only to check spelling, edition or context for it. The Berlin datelines of 25 and 26 December in the *Breslauer Zeitung*, no. 303, p. 1, were not printed until 29 December (OCR text, only an optional comparison for the operator, not a newspaper of the 27th). No. 302 and the original Berlin edition have not been consulted. No numerical weather reading and no report by Jacob or by a guest other than Wilhelm is attested. For the provenance see Scene Shop 338, 448 with its correction, 449, 498, 500 and 511, and company/11, /15, /22, /28, /44, /45, /50 and /63. Do not also give the author texts of tales, letters in full or any page of this folder but the author's brief.
