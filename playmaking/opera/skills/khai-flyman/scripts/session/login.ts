@@ -12,7 +12,10 @@ export function refuseBilledKeys(environment: Environment, refused: string[]): v
   if (found.length) throw new Stop(`${found.join(', ')} is set here. A reading uses the subscription and nothing that is billed by use. Take it out of the environment first`);
 }
 
-export async function lend<T>(kind: LoginKind, store: string, room: Room, rooms: string, action: (secrets: string[]) => Promise<T>): Promise<{ result: T; secrets: string[]; problem: string | null }> {
+/** So many minutes must be left after the time limit of a reading. */
+const SPARE = 15;
+
+export async function lend<T>(kind: LoginKind, store: string, room: Room, rooms: string, action: (secrets: string[]) => Promise<T>, minutes = 0): Promise<{ result: T; secrets: string[]; problem: string | null }> {
   const kept = join(store, kind.file);
   const lent = join(room.config, kind.file);
   if (!existsSync(kept)) throw new Stop(`there is no login for this program yet. Run: khai login ${basename(store)}`);
@@ -22,6 +25,9 @@ export async function lend<T>(kind: LoginKind, store: string, room: Room, rooms:
       entered = true;
       const before = readFileSync(kept, 'utf8');
       const secrets = kind.secrets(before);
+      const end = kind.runsOut?.(before) ?? null;
+      // A program that renews its login learns whose it is, and may tell the model.
+      if (minutes && end !== null && end < Date.now() + (minutes + SPARE) * 60_000) throw new Stop(`the login ${end < Date.now() ? 'has run out' : 'runs out soon'}, and it would be renewed during the reading. The program may then tell the model whose login it is. Run: khai dry-run, which renews it, or khai login ${basename(store)}`);
       let problem: string | null = null;
       let result: T;
       try {

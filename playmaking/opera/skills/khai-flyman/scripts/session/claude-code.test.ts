@@ -64,6 +64,7 @@ test('it starts without tools, connectors and settings, and keeps everything in 
   const own = adapter.shutIn(room);
   for (const name of ['HOME', 'USERPROFILE', 'CLAUDE_CONFIG_DIR', 'TEMP', 'TMP', 'TMPDIR']) assert.ok(own[name].startsWith(room.folder), name);
   assert.equal(own.DISABLE_AUTOUPDATER, '1');
+  assert.equal(own.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC, '1');
   assert.equal(own.ANTHROPIC_BASE_URL, undefined);
   assert.equal(adapter.trial.variables('http://127.0.0.1:1').ANTHROPIC_BASE_URL, 'http://127.0.0.1:1');
 });
@@ -79,7 +80,9 @@ function read(t: TestContext, mode: string, opening: string | null = null) {
 }
 
 test('it reports what really ran, and the answer unchanged', t => {
-  assert.deepEqual(read(t, 'good'), { end: 'answered', answer: 'Jeg læste det.\nDet er dansk.', remarks: [], ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [], otherSkills: [] } });
+  const { sent, ...rest } = read(t, 'good');
+  assert.equal(sent?.ours, true);
+  assert.deepEqual(rest, { end: 'answered', answer: 'Jeg læste det.\nDet er dansk.', remarks: [], ran: { program: 'Claude Code', version: '2.1.351', model: 'claude-sonnet-5-6', effort: 'medium', tools: [], connectors: [], otherSkills: [] } });
 });
 
 test('what differs is reported and not judged', t => {
@@ -95,7 +98,7 @@ test('what differs is reported and not judged', t => {
 
 test('how it ended', t => {
   const ends: Record<string, string> = {
-    'uses a tool': 'tool used', 'another message': 'another message', 'a file came along': 'another message', 'keeps no session': 'another message', 'hears twice': 'another message', 'two ends': 'error', 'an error called success': 'error', 'a broken line': 'error', billed: 'another program',
+    'uses a tool': 'tool used', 'another message': 'another message', 'a file came along': 'another message', 'tells whose login it is': 'another message', 'no word of what stood before': 'another message', 'notes for itself': 'answered', 'keeps no session': 'another message', 'hears twice': 'another message', 'two ends': 'error', 'an error called success': 'error', 'a broken line': 'error', billed: 'another program',
     'cut off': 'cut off', 'goes on': 'cut off', refuses: 'error', 'an error': 'error', 'no end': 'error', 'empty answer': 'empty answer', 'says nothing': 'error',
   };
   for (const [mode, end] of Object.entries(ends)) assert.equal(read(t, mode).end, end, mode);

@@ -90,7 +90,7 @@ test('whatever goes wrong, the reading doesn\'t count, and its record says why',
   const ways: Record<string, RegExp> = {
     'another version': /was not what the authorization names/, 'another model': /was not what/, 'a second model': /was not what/, 'another effort': /was not what/, 'has a tool': /was not what/, 'has a connector': /was not what/, billed: /was not what/,
     'has a Skill': /a Skill that nobody allowed[\s\S]*\| deep-research \|/, 'says no Skills': /didn't say which[\s\S]*\| unknown \|/, 'says Skills unreadably': /didn't say which/, 'says one Skill unreadably': /didn't say which/,
-    'uses a tool': /used a tool/, 'another message': /other than the message/, 'a file came along': /other than the message/, 'empty answer': /empty/, 'cut off': /cut off/, 'an error': /with an error/, 'ends with 3': /with an error/, 'says nothing': /with an error/,
+    'uses a tool': /used a tool/, 'another message': /other than the message/, 'a file came along': /other than the message/, 'tells whose login it is': /other than the message/, 'a word more of its own': /something beside it/, 'empty answer': /empty/, 'cut off': /cut off/, 'an error': /with an error/, 'ends with 3': /with an error/, 'says nothing': /with an error/,
   };
   for (const [mode, says] of Object.entries(ways)) {
     const one = house(t, mode);
@@ -99,6 +99,38 @@ test('whatever goes wrong, the reading doesn\'t count, and its record says why',
     assert.match(one.record(), /\*\*This reading doesn't count\.\*\*/, mode);
     assert.equal(existsSync(join(one.room, 'config', '.credentials.json')), false, mode);
   }
+});
+
+test('a note that the program makes for itself doesn\'t spoil a reading', async t => {
+  const one = house(t, 'notes for itself');
+  await go(one);
+  assert.match(one.record(), /It answered\./);
+});
+
+test('a login that would be renewed during the reading stops it before it is used up', async t => {
+  const one = house(t);
+  const login = join(one.store, '.credentials.json');
+  const until = (minutes: number) => { writeFileSync(login, inventedLogin().replace('4102444800000', String(Date.now() + minutes * 60_000))); };
+  setUp(one.on, unit, 'auth-006');
+  for (const minutes of [-5, 20, 44]) {
+    until(minutes);
+    await assert.rejects(start(one.on, unit, 'auth-006'), stops(/dry-run/));
+    assert.equal(existsSync(join(one.room, 'begun.txt')), false);
+    assert.equal(existsSync(join(one.room, 'config', '.credentials.json')), false);
+  }
+  until(46);
+  await start(one.on, unit, 'auth-006');
+});
+
+test('a trial that fails before the reading leaves the reading unused', async t => {
+  const one = house(t);
+  setUp(one.on, unit, 'auth-006');
+  const { find } = one.on.adapters['Claude Code']!;
+  let asked = 0;
+  one.on.adapters['Claude Code']!.find = (machine, version) => (asked += 1) === 2 ? { file: join(one.room, 'nothing'), first: [], version } : find(machine, version);
+  await assert.rejects(start(one.on, unit, 'auth-006'), stops(/trial before it failed/));
+  assert.equal(existsSync(join(one.room, 'begun.txt')), false);
+  await start(one.on, unit, 'auth-006');
 });
 
 test('the time limit of the authorization ends it', async t => {
@@ -122,8 +154,11 @@ test('somebody stops it: the login comes back and the record says so', async t =
 
 test('a program that can\'t be started leaves a record too', async t => {
   const one = house(t);
-  one.on.adapters['Claude Code']!.find = (_, version) => ({ file: join(one.room, 'nothing'), first: [], version });
-  await assert.rejects(go(one), stops(/doesn't count/));
+  setUp(one.on, unit, 'auth-006');
+  const { find } = one.on.adapters['Claude Code']!;
+  let asked = 0;
+  one.on.adapters['Claude Code']!.find = (machine, version) => (asked += 1) === 1 ? { file: join(one.room, 'nothing'), first: [], version } : find(machine, version);
+  await assert.rejects(start(one.on, unit, 'auth-006'), stops(/doesn't count/));
   assert.match(one.record(), /not started/);
 });
 

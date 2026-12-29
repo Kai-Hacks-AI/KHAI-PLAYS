@@ -10,16 +10,15 @@ import { filesWith } from './login.ts';
 import type { Message } from './message.ts';
 import { expectUntouched, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
 import { alive, fewVariables, run } from './run.ts';
+import { apart, linesOf, type Sent } from './sent.ts';
 import { read, type Stage } from './session.ts';
 import { ANSWER, standIn, TRACE, type Way } from './stand-in.ts';
 
 const stopped = (action: () => void) => { try { action(); return false; } catch (error) { if (error instanceof Stop) return true; throw error; } };
 
-export async function tryOut(stage: Stage, adapter: Adapter, session: Session, message: Message): Promise<boolean> {
+function trials(stage: Stage, adapter: Adapter, session: Session, message: Message) {
   const { trial } = adapter;
   const program = adapter.find(stage.machine, session.version);
-  let good = true;
-  const tell = (holds: boolean, what: string, more = '') => { good &&= holds; stage.say(`${holds ? 'ok  ' : 'FAIL'}  ${what}${holds || !more ? '' : `: ${more}`}`); };
   const inRoom = async (action: (room: Room) => Promise<void> | void) => {
     const room = roomOf(stage.machine.rooms, `try-${randomBytes(4).toString('hex')}`);
     refusePlace(room.folder, stage.profile);
@@ -33,19 +32,42 @@ export async function tryOut(stage: Stage, adapter: Adapter, session: Session, m
       const login = join(room.config, adapter.login.file);
       writeFileSync(login, trial.login, { mode: 0o600 });
       const secrets = adapter.login.secrets(trial.login);
-      const { reading, remarks } = await read({ ...stage, minute }, adapter, program, room, { ...session, minutes: 1 }, message, { authorization: { session } as never }, secrets, trial.variables(server.url), trial.words?.(server.url));
+      const { reading, remarks, sent } = await read({ ...stage, minute }, adapter, program, room, { ...session, minutes: 1 }, message, { authorization: { session } as never }, secrets, null, trial.variables(server.url), trial.words?.(server.url));
       removeTree(login);
-      return { reading, remarks, asked: server.asked, left: filesWith(secrets, room.folder) };
+      return { reading, remarks, sent, asked: server.asked, left: filesWith(secrets, room.folder) };
     } finally { await server.close(); }
   };
+  return { program, inRoom, reads };
+}
+
+/** What stands around this message when nobody's account is there: the measure for the reading. Null for a program that doesn't show it. */
+export async function expectation(stage: Stage, adapter: Adapter, session: Session, message: Message): Promise<Sent | null> {
+  if (!adapter.showsRequest) return null;
+  const { inRoom, reads } = trials(stage, adapter, session, message);
+  let expected: Sent | null = null;
+  let end = '';
+  await inRoom(async room => { const { reading, sent } = await reads(room, 'answers'); end = reading.end; if (end === 'answered') expected = sent; });
+  if (!expected) throw new Stop(`the trial before it failed: ${end}. Nothing was begun`);
+  return expected;
+}
+
+export async function tryOut(stage: Stage, adapter: Adapter, session: Session, message: Message): Promise<boolean> {
+  const { trial } = adapter;
+  const { program, inRoom, reads } = trials(stage, adapter, session, message);
+  let good = true;
+  const tell = (holds: boolean, what: string, more = '') => { good &&= holds; stage.say(`${holds ? 'ok  ' : 'FAIL'}  ${what}${holds || !more ? '' : `: ${more}`}`); };
 
   stage.say(`${adapter.name} ${program.version} against a stand-in on this computer. No model is asked, and the login is an invented one.`);
   await inRoom(async room => {
-    const { reading, remarks, asked, left } = await reads(room, 'answers');
+    const { reading, remarks, sent, asked, left } = await reads(room, 'answers');
     const [first] = asked;
     tell(reading.end === 'answered' && reading.answer?.toString('utf8') === ANSWER, 'the answer comes back unchanged', `${reading.end}, exit code ${reading.exitCode}, ${JSON.stringify(readFileSync(room.errors, 'utf8').slice(0, 300))}`);
     tell(asked.length === 1, 'the model is asked once', `${asked.length} times`);
     tell(first?.texts.length === 1 && first.texts[0] === message.text && first.added === 0, 'the message arrives sign for sign, and nothing is added in your name');
+    if (adapter.showsRequest) {
+      const { more, fewer } = apart(linesOf([...(first?.whole ?? [])], room.folder), [...(sent?.around ?? []), ...linesOf([message.text], room.folder)]);
+      tell(sent !== null && !more.length && !fewer.length, 'its own records show everything that it sent, and nothing else', `${more.length} lines more, ${fewer.length} fewer`);
+    }
     if (message.opening !== null) tell(first?.opening === message.opening, 'our opening text stands in place of the program\'s own', first?.opening.slice(0, 80));
     const helpers = reading.ran?.helpers ?? [];
     tell(first !== undefined && first.tools.every(one => helpers.includes(one)), helpers.length ? `no tool is offered beside ${helpers.length} helpers that it can't lose and that do nothing` : 'no tool is offered', first?.tools.join(', '));

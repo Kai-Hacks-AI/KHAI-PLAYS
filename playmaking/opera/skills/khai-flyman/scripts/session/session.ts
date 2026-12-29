@@ -10,7 +10,8 @@ import { layOut, type Message } from './message.ts';
 import { differences, recordOf, type End, type Reading } from './record.ts';
 import { everything, expectUntouched, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
 import { fewVariables, run } from './run.ts';
-import { tryOut } from './try-out.ts';
+import { apart, type Sent } from './sent.ts';
+import { expectation, tryOut } from './try-out.ts';
 
 export type Stage = {
   /** The runner's folder in the profile. The logins lie there. */
@@ -77,22 +78,25 @@ function writeRecord(room: Room, accepted: Accepted, message: Message, reading: 
   writeFileSync(join(room.record, path), text);
 }
 
-/** Runs the program once in a room that holds only the message. It returns what happened and judges by one rule for all. */
-export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], more: Record<string, string> = {}, moreWords: string[] = []): Promise<{ reading: Reading; remarks: string[] }> {
+/** Runs the program once in a room that holds only the message. It returns what happened and judges by one rule for all.
+    `expected` is what stood around the same message in a trial on this computer. Not one line may be more or fewer. */
+export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], expected: Sent | null, more: Record<string, string> = {}, moreWords: string[] = []): Promise<{ reading: Reading; remarks: string[]; sent: Sent | null }> {
   const { began, milliseconds, exitCode, end: ended } = await run({
     program, words: adapter.words(session, room).toSpliced(1, 0, ...moreWords), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
     input: message.text, milliseconds: session.minutes * (stage.minute ?? 60_000), said: room.said, errors: room.errors, stop: stage.stop,
   });
   const said = began ? readFileSync(room.said) : null;
-  const { answer, ran, end: told, remarks } = said ? adapter.read(said.toString('utf8'), room, message.text, message.opening) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
+  const { answer, ran, end: told, remarks, sent = null } = said ? adapter.read(said.toString('utf8'), room, message.text, message.opening) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
   const end = ((): End => {
     if (ended !== 'ended') return ended;
     if (told === 'tool used') return told;
     if (exitCode !== 0) return 'error';
     if (ran?.otherSkills.length) return 'another Skill';
-    return ran && differences(accepted, ran).length ? 'another program' : told;
+    if (ran && differences(accepted, ran).length) return 'another program';
+    const { more: added, fewer } = expected && sent ? apart(expected.around, sent.around) : { more: [], fewer: [] };
+    return told === 'answered' && (expected && !sent || added.length || fewer.length) ? 'another message' : told;
   })();
-  return { remarks, reading: { began, milliseconds, end, exitCode, ran, answer: answer.trim() ? Buffer.from(answer) : null, said: said?.length ? said : null, secrets } };
+  return { remarks, sent, reading: { began, milliseconds, end, exitCode, ran, answer: answer.trim() ? Buffer.from(answer) : null, said: said?.length ? said : null, secrets } };
 }
 
 export async function start(stage: Stage, unit: string, id: string): Promise<void> {
@@ -103,6 +107,7 @@ export async function start(stage: Stage, unit: string, id: string): Promise<voi
   expectUntouched(room, message.text, message.opening);
   const { session } = accepted.authorization;
   show(stage, accepted, message);
+  const expected = await expectation(stage, adapter, session, message);
   stage.say(`The program gets these variables of this computer and no other: ${Object.keys(fewVariables(stage.environment)).join(', ')}`);
 
   const { result: { reading, remarks }, secrets, problem } = await lend(adapter.login, storeOf(stage.home, adapter.name), room, stage.machine.rooms, async lent => {
@@ -110,8 +115,8 @@ export async function start(stage: Stage, unit: string, id: string): Promise<voi
     // If the runner itself is ended now, this page is what remains.
     writeRecord(room, accepted, message, { began: new Date(), milliseconds: null, end: 'broken off', exitCode: null, ran: null, answer: null, said: null, secrets: lent });
     stage.say('It reads. You can leave it alone, and Ctrl+C ends it.');
-    return read(stage, adapter, program, room, session, message, accepted, lent);
-  });
+    return read(stage, adapter, program, room, session, message, accepted, lent, expected);
+  }, session.minutes);
   if (reading.answer) writeFileSync(room.answer, reading.answer);
   writeRecord(room, accepted, message, { ...reading, secrets });
   for (const line of [...remarks, ...(problem ? [problem] : [])]) stage.say(`Look: ${line}`);

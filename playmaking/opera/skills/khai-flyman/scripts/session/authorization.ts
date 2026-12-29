@@ -9,6 +9,7 @@ export type Session = { id: string; model: string; effort: string; program: 'Cla
 export type Authorization = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string; session: Session };
 
 export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
+export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 export const AUTHORIZATION_ID = /^auth-\d{3}$/;
 export const isUnit = (value: unknown): value is string => typeof value === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/.test(value);
 const COMMIT = /^[0-9a-f]{40}$/;
@@ -84,7 +85,7 @@ export function readAuthorization(text: string): Authorization {
   check(typeof one.id === 'string' && /^[A-Z]\d{1,2}$/.test(one.id), 'the session: id is no letter with a number');
   check(one.role === 'reading', 'the session: this runner knows only one role, reading');
   check(typeof one.model === 'string' && /^(claude-[a-z]+-\d+(-\d+)*|gpt-\d+(\.\d+)*(-[a-z]+)*)$/.test(one.model) && !one.model.endsWith('-latest'), 'the session: model has no exact version');
-  check(['low', 'medium', 'high', 'xhigh', 'max'].includes(one.effort as string), 'the session: effort is unknown');
+  check(EFFORTS.includes(one.effort as string), 'the session: effort is unknown');
   const program = typeof one.program === 'string' ? /^(Claude Code|Codex) (\d+\.\d+\.\d+)$/.exec(one.program) : null;
   check(program !== null, 'the session: program is not Claude Code or Codex with an exact version');
   check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
