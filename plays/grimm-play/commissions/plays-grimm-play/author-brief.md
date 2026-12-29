@@ -96,7 +96,7 @@ Let the question of your own Play determine which wants or obligations cannot re
 
 Somebody who has never read the tale can follow who wants what from whom. Give the main roles wants and pressures of their own, whether or not a motif from the tale appears. Both stand in the role's own file, so that an actor can play it from that file alone. A person may have feelings as well as wants. The Play may establish those feelings or let them arise; it does not prescribe how they must be resolved. What presses on a role may remain. Whatever you borrow, let it be felt in the Play itself and not merely in a borrowed motif.
 
-Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. No scene, person or room shows a historical meeting between them. The Play may be set in 1845, but it doesn't have to be.
+Jacob Grimm, Wilhelm Grimm and Hans Christian Andersen don't appear, and no line says what they meant. The Play may be set in 1845, but it doesn't have to be.
 
 ## What you may borrow
 
@@ -217,7 +217,7 @@ Belegt ist, dass die Fernbahn zwischen Leipzig und Dresden am 7. April 1839 erö
 
 ## Restrictions
 
-Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Die Begründung, mit der das Märchen 1850 wegfiel, klärt es nicht. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Darstellung einer privaten Begegnung mit ihm. Sie rechtfertigen auch nicht die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
+Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Die Begründung, mit der das Märchen 1850 wegfiel, klärt es nicht. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
 
 Die historischen Angaben sind voneinander unabhängig. Jede Angabe gilt nur für den genannten Ort, die genannte Zeit und den ausdrücklich beschriebenen Sachverhalt. „Belegt“ heißt hier, dass die genannte Quelle es berichtet. Es heißt nicht, dass jede Angabe unabhängig geprüft ist. Spätere Ereignisse belegen nicht, was die Rollen wissen, und was offen ist, darf nicht als Tatsache erscheinen. Die Straßenbeleuchtung ist nur Hintergrund. Sie ist nicht das Thema des Stücks, und das Stück erzählt auch nicht, wie eine Beleuchtung die andere ablöst. Welchen Dialekt oder welche Stimme jemand hatte und wie er sich verhielt, folgt aus den Quellen nicht.
 

@@ -20,6 +20,8 @@ tale_source:
   text: "https://de.wikisource.org/w/index.php?oldid=3491274"
   witness: "https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN1765905230"
   witness_pages: "441–443, scans 0457 to 0459"
+  witness_sha256: "none is pinned; the scan is only for the operator's comparison, and the author gets no page of it"
+  author_text_sha256: "of tale.txt, made on the operator's machine from the fixed revision, compared with a second seat's, and written only into the authorization"
 overlap_check:
   script: overlap-check/overlap.mjs
   commit: f9d825f7c71621e4b46e96e4f427b19abf9bc473
@@ -63,9 +65,9 @@ If the author stops because no text of the house does anything for the Play, tha
 
 Give the session its brief, the text of the tale, the offered Playhouse texts and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in. The Andersen Play is written in another session, and neither session learns that the other exists. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 
-The text of the tale is fetched from the link in the front matter onto the operator's machine. It never enters the repository. The authorization names its hash.
+The text of the tale is fetched from the link in the front matter onto the operator's machine. It never enters the repository. The authorization names the checksum of this text and of nothing else. The link holds one fixed revision of a web page, which has no checksum of its own here, and the scan of the print is a witness that only the operator opens.
 
-The brief says how the tale of 1843 stands: the princess has chosen the prince, travels to him without an entourage and declares her purpose, so a choice is already in motion when she arrives. In the tale of the other literary Play she comes to the gate, names herself and later tells what the night cost her, and the household holds the test. That difference belongs to the two sources and is no task for either author. **Neither author hears of the other's tale.** The brief gives the reason of 1850 without its title, and the session is told nothing about the comparison.
+The brief says how the tale of 1843 stands: the princess has chosen the prince, travels to him without an entourage and declares her purpose, so a choice is already in motion when she arrives. In the tale of the other literary Play she comes to the gate, names herself and later tells what the night cost her, and the household holds the test. That difference belongs to the two sources and is no task for either author. The three writers met in Berlin, and that belongs to another Play. The author is told only that none of them appears. **Neither author hears of the other's tale.** The brief gives the reason of 1850 without its title, and the session is told nothing about the comparison.
 
 The brief keeps street lighting in the background because Andersen published *Den gamle Gadeløgte* in 1847, a tale about an old street lamp. Don't tell the author this title or the reason.
 
