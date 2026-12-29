@@ -17,6 +17,7 @@ The [units registry](units.json) defines the Solution collections and the depth 
 | Rigging | This repository's `rigging/<topic>` → default branch | Delivery infrastructure excluding `delivery/commissions/**` and `delivery/items/**` |
 | Post | This repository's `queue/communication` → default branch | New letters under `company/post/<seat>/` |
 | Items | This repository's `queue/commission` → default branch | New records of commissions under `delivery/items/<house>/<number>/` |
+| Meeting | This repository's `meeting/<name>` → default branch | One closed [meeting](meetings.md) under `company/meetings/<name>/`, its question, contributions and conclusion |
 | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
 | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
 
