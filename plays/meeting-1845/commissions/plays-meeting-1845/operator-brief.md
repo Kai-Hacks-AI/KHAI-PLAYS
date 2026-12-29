@@ -249,6 +249,38 @@ sourcebook_front_matter:
       id: "url:https://www.gutenberg.org/ebooks/7007"
       language: en
       edition: "Mary Howitt (Übers.), 1847, Project Gutenberg 7007"
+    - section: brief-an-herzogin-louise-sophie-1211846
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3920"
+      language: da
+      edition: "SDU Brevbase 3920, undatierte digitale Ausgabe"
+    - section: brief-an-mary-howitt-2891846
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=4241"
+      language: de
+      edition: "SDU Brevbase 4241, undatierte digitale Ausgabe, nach British Library, Add. 36747"
+    - section: brief-an-carl-alexander-1751856
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=8102"
+      language: de
+      edition: "SDU Brevbase 8102, undatierte digitale Ausgabe, nach der Ausgabe von Ivy York Möller-Christensen und Ernst Möller-Christensen, Nr. 120"
+    - section: brief-von-c-c-rafn-2721857
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=20521"
+      language: da
+      edition: "SDU Brevbase 20521, undatierte digitale Ausgabe"
+    - section: brief-an-carl-andersen-431858
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=17991"
+      language: da
+      edition: "SDU Brevbase 17991, undatierte digitale Ausgabe, nach Museum Odense, HCA 2000/654"
+    - section: brief-an-carl-andersen-341858
+      id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=18000"
+      language: da
+      edition: "SDU Brevbase 18000, undatierte digitale Ausgabe, nach Museum Odense, HCA 2000/655"
+    - section: p-chr-asbjørnsen-an-jacob-grimm-undatiert
+      id: "url:https://content.staatsbibliothek-berlin.de/dc/1759050571-0003/full/full/0/default.jpg"
+      language: da
+      edition: "Staatsbibliothek zu Berlin, Nachlass Grimm 753, Bl. 2r; gedruckt bei Ernst Schmidt, Briefwechsel der Gebrüder Grimm mit nordischen Gelehrten, 1885, S. 269"
+    - section: andersens-tagebuch-herbst-1860--handschrift
+      id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object918073/da/"
+      language: da
+      edition: "Det Kgl. Bibliotek, Collin 7 kvart, 1, 12.9.–14.11.1860, hier handschriftliche S. 29–30"
   publications:
     - id: "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf"
       title: "H. C. Andersens Dagbøger III, 1845–1850"
@@ -370,7 +402,7 @@ Then check that every source and every target that the author declares really ex
 
 ## What must hold in the end
 
-The Sourcebook of the Play carries the historical evidence. Each occasion keeps its own witnesses: guests, titles and reactions of one day are not moved to another unless the Sourcebook calls it an invention. Bettina von Arnim and the Savigny circle stand on the days on which a witness names them, or are called invented there. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. The Personas end with 26 December 1845 and stay unchanged. In every Plot the day of that Plot is the limit: nobody brings knowledge of what happened later, and what they discover in the encounter stays open to them. No Publication is named, planned or counted.
+The Sourcebook of the Play carries the historical evidence. Each occasion keeps its own witnesses: guests, titles and reactions of one day are not moved to another unless the Sourcebook calls it an invention. Bettina von Arnim and the Savigny circle stand on the days on which a witness names them, or are called invented there. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. A documented act may be staged; its dialogue, motives and consequences are named as invention, apart from what the witnesses report. Where an event or who took part in it is uncertain, the Sourcebook says so, as with the visit in Asbjørnsen's letter. The Personas end with 26 December 1845 and stay unchanged. In every Plot the day of that Plot is the limit: nobody brings knowledge of what happened later, and what they discover in the encounter stays open to them. No Publication is named, planned or counted.
 
 ## What comes after the Play
 
@@ -411,7 +443,7 @@ Belegt ist, wie Andersen sein Leben später selbst schilderte. Das Werk ist von 
 
 ### Brødrene Grimm – og deres danske bekendtskaber
 
-Dieser Aufsatz berichtet als Sekundärquelle. Scene Shop hat den Artikel gelesen. Jacobs Brief an Wilhelm vom 11. August 1844 steht darin nur als vermitteltes Zitat nach Wilhelm Schoof, *Unbekannte Briefe der Brüder Grimm*, Bonn 1960, S. 354–355. Schoofs Ausgabe ist nicht eingesehen; der Brief selbst hat einen eigenen Eintrag. Einen Bericht der Grimms über den 27. Dezember enthält der Aufsatz nicht; Wilhelms Tagebuch hat einen eigenen Eintrag. Fenger nennt den Abend des 27. Dezember die letzte persönliche Begegnung. Dem widersprechen beide Tagebücher, die den 1. Januar 1846 verzeichnen. Fenger berichtet außerdem, dass Wilhelm *Die Erbsenprobe* von seinem Sohn Herman hatte, dass sie in der Ausgabe von 1850 fehlt, und von Andersens Lob eines Bildnisses der Brüder in einem Brief an Carl Alexander vom 17. Mai 1856. Diesen Brief haben wir nur in dieser Wiedergabe gelesen.
+Dieser Aufsatz berichtet als Sekundärquelle. Scene Shop hat den Artikel gelesen. Jacobs Brief an Wilhelm vom 11. August 1844 steht darin nur als vermitteltes Zitat nach Wilhelm Schoof, *Unbekannte Briefe der Brüder Grimm*, Bonn 1960, S. 354–355. Schoofs Ausgabe ist nicht eingesehen; der Brief selbst hat einen eigenen Eintrag. Einen Bericht der Grimms über den 27. Dezember enthält der Aufsatz nicht; Wilhelms Tagebuch hat einen eigenen Eintrag. Fenger nennt den Abend des 27. Dezember die letzte persönliche Begegnung. Dem widersprechen beide Tagebücher, die den 1. Januar 1846 verzeichnen. Fenger berichtet außerdem, dass Wilhelm *Die Erbsenprobe* von seinem Sohn Herman hatte, dass sie in der Ausgabe von 1850 fehlt, und von Andersens Lob eines Bildnisses der Brüder in einem Brief an Carl Alexander vom 17. Mai 1856. Dieser Brief hat einen eigenen Eintrag.
 
 ### H. C. Andersens Brevveksling med Edvard og Henriette Collin, V: Kommentar
 
@@ -607,7 +639,7 @@ Gelesen ist der Katalogeintrag, nicht das Blatt. Ein Savigny vermerkte, dass And
 
 ### Widmung an Jacob Grimm
 
-Belegt ist der Wortlaut einer dänischen Widmung Andersens an Jacob in einem Band neuer Märchen. Die Datenbank setzt sie in den März 1848, Fenger in den April 1847. Ob es ein Band war oder zwei, ist offen. Eine Antwort ist nicht bekannt.
+Belegt ist der Wortlaut einer dänischen Widmung Andersens an Grimm, nach einer Abschrift. Sie trägt kein Datum und keinen Vornamen. Die Datenbank ordnet sie Jacob zu und setzt sie in den März 1848. Fenger meint dieselbe Widmung und nennt den April 1847. Wann der Band abging, ob er ankam und was darauf geantwortet wurde, ist offen.
 
 ### H. C. Andersens Eventyr VII, Kommentar
 
@@ -615,7 +647,39 @@ Der Kommentar behandelt das Verhältnis von *Prindsessen paa Ærten* zu *Die Erb
 
 ### The True Story of My Life
 
-Scene Shop hat diese erste Lebensbeschreibung in der englischen Übersetzung gelesen. Sie erzählt vom ersten Besuch, von der Begegnung beim Packen, von Wilhelms Worten und von häufigen Begegnungen und datiert nichts davon. Es sind Erinnerungen.
+Scene Shop hat diese erste Lebensbeschreibung in der englischen Übersetzung gelesen. Sie erzählt vom ersten Besuch, von der Begegnung beim Packen, von Wilhelms Worten und von häufigen Begegnungen und datiert nichts davon. Es sind Erinnerungen. Geschrieben ist sie 1846. Jacob kommt hier noch im selben Monat nach Kopenhagen, in *Mit Livs Eventyr* erst nach einigen Wochen. Dort steht auch der Postbote, den diese erste Erzählung nicht hat.
+
+### Brief an Herzogin Louise Sophie, 12.1.1846
+
+Andersen schreibt aus Weimar, er sei viel mit den Brüdern Grimm zusammen gewesen. Einen weiteren Tag nennt er nicht.
+
+### Brief an Mary Howitt, 28.9.1846
+
+Andersen zählt die Berliner Häuser auf, die ihm im Winter offenstanden, darunter das der Brüder Grimm. Eine gemeinsame Gelegenheit belegt die Aufzählung nicht.
+
+### Brief an Carl Alexander, 17.5.1856
+
+Andersen lobt in einem Bericht über eine Kopenhagener Ausstellung die Bildnisse der Brüder von Elisabeth Jerichau-Baumann. Der Satz gilt der Malerei und belegt keinen Kontakt.
+
+### Brief von C. C. Rafn, 27.2.1857
+
+Rafn bittet um Andersens Namen auf einem Blatt für seine Tochter Dagmar, neben den Namen von Jacob und Wilhelm. Das Album selbst ist nicht eingesehen.
+
+### Brief an Carl Andersen, 4.3.1858
+
+Andersen bittet Carl Andersen in Berlin, beide Brüder zu grüßen. Das ist sein letzter datierter Schritt auf sie zu, der gefunden ist. Ob der Gruß ausgerichtet wurde, ist offen. Die Anschrift nennt Carl einen Kandidaten.
+
+### Brief an Carl Andersen, 3.4.1858
+
+Der Brief geht an Carl Andersen aus Kopenhagen in Dresden und lässt Auerbach grüßen. Die Brüder Grimm nennt er nicht.
+
+### P. Chr. Asbjørnsen an Jacob Grimm, undatiert
+
+Scene Shop hat die Stelle im Bild gelesen. Asbjørnsen schreibt, er habe in Dresden einen Dr. Andersen aus Kopenhagen getroffen, der Jacob kürzlich in Berlin besucht habe. Der Brief trägt kein Datum, nennt keinen Vornamen und erwähnt Wilhelm nicht. Ein Frühjahr zwischen 1856 und 1858 ist wahrscheinlich. Carl Andersen passt nach Ort und Jahreszeit, aber der Titel ist nicht geklärt. Wer der Besucher war, bleibt offen.
+
+### Andersens Tagebuch, Herbst 1860 — Handschrift
+
+Scene Shop hat die Zeilen zum 5. und 6. November 1860 im Digitalisat gelesen. Andersen war auf der Durchreise in Berlin, und Jacob kommt in diesen Zeilen nicht vor.
 
 ## Restrictions
 
@@ -623,7 +687,7 @@ Dieses Buch unterscheidet in Worten, was eine Quelle belegt, was daraus erschlos
 
 ### Der Bogen des Stücks
 
-Das Stück umspannt die ganze Beziehung der drei. Datierte Begegnungen sind nur vom 26. Juli 1844 bis zum 1. Januar 1846 belegt. Davor ist kein persönlicher Kontakt bekannt, danach nur noch eine Widmung und späte Erinnerungen. Von Jacob ist kein eigenes Wort über eine der Begegnungen gefunden. Welche Begegnungen das Stück spielt, wie es sie verbindet und was es im Ganzen erzählt, ist Erfindung. Was für einen Tag bezeugt ist, gilt nur für diesen Tag.
+Das Stück umspannt die ganze Beziehung der drei. Datierte Begegnungen sind nur vom 26. Juli 1844 bis zum 1. Januar 1846 belegt. Davor ist kein persönlicher Kontakt bekannt, danach nur noch eine Widmung, ein aufgetragener Gruß, Erwähnungen in Briefen und späte Erinnerungen. Der Besuch eines Dr. Andersen bei Jacob ist niemandem sicher zuzuordnen. Von Jacob ist kein eigenes Wort über eine der Begegnungen gefunden. Welche Begegnungen das Stück spielt, hat es selbst gewählt. Wie es sie verbindet und was es im Ganzen erzählt, ist Erfindung. Was für einen Tag bezeugt ist, gilt nur für diesen Tag.
 
 ### Berlin, der Abend des 27. Dezember 1845 bei Savigny
 
@@ -655,7 +719,9 @@ Am 30. Dezember las Andersen bei Savigny *Nattergalen* und fühlte sich nach eig
 
 ### Nach dem Januar 1846
 
-Belegt sind eine Widmung an Jacob, deren Datum zwischen April 1847 und März 1848 strittig ist, die Lebensbeschreibungen von 1847 und 1855 und, durch Fenger, ein Lob des Bildnisses der Brüder im Mai 1856. Wilhelm starb 1859, Jacob 1863, Andersen 1875. Ein späteres Treffen, ein Brief der Brüder an ihn und ein Ende der Bekanntschaft sind nicht gefunden. Andersens spätere Tagebücher sind darauf nicht durchgesehen. Jede Szene aus dieser Zeit ist erfunden.
+Belegt sind eine Widmung, deren Datum zwischen April 1847 und März 1848 strittig ist, die Lebensbeschreibungen von 1847 und 1855, ein Lob der Bildnisse der Brüder im Mai 1856, die Bitte um ein Albumblatt im Februar 1857 und ein Gruß, den Andersen am 4. März 1858 Carl Andersen auftrug. Wilhelm starb 1859, Jacob 1863, Andersen 1875. Asbjørnsen berichtet ohne Datum vom Besuch eines Dr. Andersen bei Jacob. Dass es Carl Andersen war, ist eine Vermutung und nicht gesichert. Ein sicher bezeugtes späteres Treffen der drei, ein Brief der Brüder an ihn und ein Ende der Bekanntschaft sind nicht gefunden. Andersens spätere Tagebücher sind nur in Auswahl durchgesehen.
+
+Das Stück darf eine belegte Handlung auf die Bühne bringen, etwa die Widmung oder den aufgetragenen Gruß. Belegt ist dann die Handlung. Was dabei gesprochen wird, aus welchem Grund sie geschieht und was aus ihr folgt, ist erfunden, soweit kein Zeuge es berichtet. Wo ein Ereignis, sein Tag oder ein Beteiligter unsicher ist, bleibt das hier sichtbar. Der Brief von Asbjørnsen nennt nur einen Dr. Andersen; wen das Stück an dessen Stelle zu Jacob kommen lässt, ist seine Wahl und kein Befund.
 
 ### Bettina von Arnim und der Kreis um Savigny
 
@@ -684,4 +750,4 @@ Der Wissensstand der ausgeliehenen Personas endet am 26. Dezember 1845 und wird 
 
 ## Operator-only knowledge boundary and provenance
 
-**Knowledge boundary and provenance (for the operator only):** The knowledge of the Playhouse Personas ends with the end of 26 December 1845. The Play goes further, and its own files carry what a role has lived through since. Each Plot names its day, and later witnesses serve only to check spelling, edition or context for it. The Berlin datelines of 25 and 26 December in the *Breslauer Zeitung*, no. 303, p. 1, were not printed until 29 December (OCR text, only an optional comparison for the operator, not a newspaper of the 27th). No. 302 and the original Berlin edition have not been consulted. No numerical weather reading and no report by Jacob or by a guest other than Wilhelm is attested. For the provenance see Scene Shop 338, 448 with its correction, 449, 498, 500 and 511, and company/11, /15, /22, /28, /44, /45, /50 and /63. Do not also give the author texts of tales, letters in full or any page of this folder but the author's brief.
+**Knowledge boundary and provenance (for the operator only):** The knowledge of the Playhouse Personas ends with the end of 26 December 1845. The Play goes further, and its own files carry what a role has lived through since. Each Plot names its day, and later witnesses serve only to check spelling, edition or context for it. The Berlin datelines of 25 and 26 December in the *Breslauer Zeitung*, no. 303, p. 1, were not printed until 29 December (OCR text, only an optional comparison for the operator, not a newspaper of the 27th). No. 302 and the original Berlin edition have not been consulted. No numerical weather reading and no report by Jacob or by a guest other than Wilhelm is attested. For the provenance see Scene Shop 338, 448 with its correction, 449, 498, 500 and 511, and company/11, /15, /22, /28, /44, /45, /50, /63 and /84. Do not also give the author texts of tales, letters in full or any page of this folder but the author's brief.
