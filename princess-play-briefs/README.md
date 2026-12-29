@@ -48,6 +48,18 @@ The merged brief said nothing false about the tale. It said too little: neither 
 
 **Still to come:** company/49 (where the tales came from) and company/50 (what was read aloud in Berlin). They may sharpen the third passage. The commit of the house's Opening stays open until that day.
 
+## The Grimm brief at the ground of the Princess Plays (company/67)
+
+**`grimm-playhouse.patch` is new and holds everything for the Grimm Play.** It is also a finished commit on the tip `f9e027c` of the Rehearsal: `51f7a8135f1fc7a618516c3264248ddb706a96cd`.
+
+| Now in the author's brief | Rests on |
+|---|---|
+| What the edition of 1843 shows: she has chosen the prince, comes without an entourage and says what she wants; the queen makes the test | our [ground](../grounds/grimm-koenigstoechter.md), read again in [a modern reprint](https://www.childstories.org/de/die-erbsenprobe-372.html) |
+| Wilhelm had the tale from his son Herman, and it was left out in 1850 because it probably came from Andersen | [Dal VII, 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf), after Bolte and Polívka, III, 331. Neither those notes nor a Grimm manuscript has been read |
+| Two texts of the house, no Pitch | the Rehearsal of Schauspielhaus Grimm, which has none |
+
+company/48 (who told the Grimms their tales) has arrived and says the same about this tale. It adds Kirsten Fenger as a second report and calls it a later one, not a note from the day of the telling. The brief already says so.
+
 ## Single texts of the Playhouse instead of a lens (1598)
 
 **Take these two. They contain everything below.** `grimm-playhouse.patch` goes on `f9e027c`, the tip of `rehearsal/plays/grimm-play`, and `andersen-playhouse.patch` on `1032790`, the tip of `rehearsal/plays/andersen-play`. Each is one Casting and touches only the folder of its Play, so it applies before or after the Sync.

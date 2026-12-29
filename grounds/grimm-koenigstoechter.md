@@ -95,6 +95,8 @@
 | Die lange Nase (122) | 1815 II, nur 1815 | Die Prinzessin erkennt die Wirkung des Geldbeutels, bedient sich einer List und bringt nacheinander die magischen Gegenstände in ihre Gewalt. |
 | Die Erbsenprobe (182) | 1843 II, S. 433–435, nur 1843 | Die Prinzessin reist ohne Gefolge zu dem von ihr gewählten Königssohn, erklärt ihre Absicht und berichtet von der unbequemen Nacht. |
 
+**Woher *Die Erbsenprobe* kam:** Wilhelm Grimm soll sie aus der Erzählung seines Sohnes Herman haben. 1850 fiel sie weg, weil sie „wahrscheinlich“ aus einem Märchen von Andersen stamme. Beides steht im [Kommentar von Erik Dal, Band VII, S. 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf), nach den Anmerkungen von Bolte und Polívka, Band III, S. 331. Die Anmerkungen selbst sind nicht gelesen.
+
 ## Was offen ist
 
 - **In der Handschrift:** *Vom goldnen Vogel*, *Der Drache* und die Texte über Königssöhne sind noch nicht auf eine handelnde Königstochter hin gelesen. Wer welche Zeile geschrieben hat, ist nicht bestimmt.

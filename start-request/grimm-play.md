@@ -6,7 +6,7 @@
 
 **It is complete but for the values that only the opened house can give:** the names of its texts, their hashes and the commit of its Opening. One command fills them in on the day and prints the finished question. Then it can be asked at once.
 
-**The author may borrow texts of the house: one, several or none.** The house offers up to three: somebody who passes stories on, a Process and a Pitch. The author finds the question of the Play first, borrows only what the Play would be poorer without, and leaves the rest. A Play that borrows nothing goes on like any other and owes no reason. So it stands in the brief, in the acceptance and in the commission, as [you asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165843962). The offer itself began as [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
+**The author may borrow texts of the house: one, several or none.** As it stands today the house offers two: *Herausgeber* and *Von Hand zu Hand*. The author finds the question of the Play first, borrows only what the Play would be poorer without, and leaves the rest. A Play that borrows nothing goes on like any other and owes no reason. So it stands in the brief, in the acceptance and in the commission, as [you asked](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8165843962). The offer itself began as [Scene Shop's proposal](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8160550463).
 
 ## What is decided
 
@@ -19,7 +19,7 @@
 
 | | |
 |---|---|
-| The author gets | the brief, the text of *Die Erbsenprobe* (1843), up to three texts of the Grimm Playhouse, the thirteen files of the Playwright Skill: 18 in all at most |
+| The author gets | the brief, the text of *Die Erbsenprobe* (1843), the texts that the Grimm Playhouse offers, the thirteen files of the Playwright Skill: 17 in all as it stands today |
 | The author never gets | another Play, a Sourcebook, a finding, a criterion, the overview or the Place of the house, any other file |
 | Who writes | Claude Opus 5.6 at medium effort, on your subscription |
 | Sessions | 1, and 1 in reserve |
@@ -32,7 +32,7 @@
 |---|---|
 | The thirteen files of the Playwright Skill | fixed by hash in [the draft](../writing-sessions/plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md), as they opened with the rename |
 | Model, program, tools, minutes, reserve, stops | fixed in the draft |
-| The words of the brief | fixed. [The change to it](../princess-play-briefs/grimm-playhouse.patch) gives a brief with SHA-256 `6a62ca4fc52ed6d4d56e924a7cbab5d8e12aa7ec4157cd508e394c9278577519`, in which only the list of the offered texts and the commit of the Opening are open |
+| The words of the brief | fixed. [The change to it](../princess-play-briefs/grimm-playhouse.patch) gives a brief with SHA-256 `47115bebad5d7dc86b05d5654dd555a5a161d10b79028d3c46b48f1aa5ec54a0`, in which only the list of the offered texts and the commit of the Opening are open |
 | The tale | its hash comes from the operator's machine, where the text stays |
 | The texts of the house | **open until it has opened.** Their author names the Process and may leave a text out |
 

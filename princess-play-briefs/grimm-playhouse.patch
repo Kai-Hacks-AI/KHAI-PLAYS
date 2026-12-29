@@ -1,5 +1,5 @@
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
-index 642b83edf28291518ba0c9d8e1ded55bbb1e1d45..126bf39c6d05cb2b547b96c47f41819e58e71cd7 100644
+index 642b83edf28291518ba0c9d8e1ded55bbb1e1d45..d1138bb873eb531bb143cd5e39ff491d151264fb 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/acceptance.md
 @@ -5,10 +5,10 @@ unit: plays/grimm-play
@@ -15,6 +15,15 @@ index 642b83edf28291518ba0c9d8e1ded55bbb1e1d45..126bf39c6d05cb2b547b96c47f41819e
    O6: "no run of more than 8 words shared with Die Erbsenprobe, marked quotations excepted"
    O7: "Encoding accounts for the material borrowed or changed and for the inventions that shape the work, apart from historical claims"
    O8: Restrictions leave the way of the tale open
+@@ -17,7 +17,7 @@ requirements:
+   V7: the choices arise from what matters to a character
+   F1: "written in German, not translated"
+   F2: "the written form of each file, or of files that belong together, is named and explained in Encoding; quotations and borrowed files keep their own"
+-  F3: complete Sourcebook with the exact edition and pages
++  F3: "complete Sourcebook with the exact edition and pages; what the literature says about the origin of the tale, where used, keeps the limits that the brief names"
+   F4: every role playable from its own file
+   F5: "no Publication named, planned or counted"
+ commands:
 @@ -27,7 +27,7 @@ commands:
    language:
      - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection plays/grimm-play/play.md <every other file with a type>
@@ -24,12 +33,14 @@ index 642b83edf28291518ba0c9d8e1ded55bbb1e1d45..126bf39c6d05cb2b547b96c47f41819e
    unit: node check-unit.mjs plays/grimm-play --repo . --revision <full sha> --kind play --allow-new-form --expect-legacy-gaps 1 --check-o10 --other-play plays/andersen-play
    overlap: node overlap.mjs --play plays/grimm-play --source <text of the tale pages> --words 9
  ---
-@@ -46,12 +46,12 @@ The commands and the requirements stand in the front matter. The Casting records
+@@ -46,12 +46,14 @@ The commands and the requirements stand in the front matter. The Casting records
  
  **The wording.** The comparison with the tale finds no run of nine words. Every run it lists is a marked quotation that was accepted by hand.
  
 -**A loan.** If the Play borrows a Persona from a Playhouse, the index also covers that Playhouse, and the file is the same as at the revision that the Play names.
 +**Loans.** The Play may borrow one text of the Grimm Playhouse, several or none. A Play without a loan is as good as one with a loan, and nobody asks it for a reason. Where it borrows, each loan does something in the Play, the index also covers that Playhouse, the borrowed file is the same as at the revision that the Play names, and the Encoding says what it does here.
++
++**Evidence, inference, invention.** Take each sentence of Origin and Encoding that says something about the tale or the Grimms, and name which of the three it is. Herman's telling and the reason of 1850 rest on a commentary and not on a page that was read. That the princess has chosen before she arrives is how the source stands, and a Play that turns it round is as good as one that keeps it.
  
  **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
  
@@ -41,7 +52,7 @@ index 642b83edf28291518ba0c9d8e1ded55bbb1e1d45..126bf39c6d05cb2b547b96c47f41819e
  
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
-index 84e6b3904b302b973a58afe002fd621ff846b36d..ae6c79d8d1ba05dcc16ddab823522926a3ec2e7b 100644
+index 84e6b3904b302b973a58afe002fd621ff846b36d..ce654147c3962d78e08a27c10d6a52304008015d 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/author-brief.md
 @@ -20,9 +20,11 @@ play_front_matter:
@@ -57,16 +68,19 @@ index 84e6b3904b302b973a58afe002fd621ff846b36d..ae6c79d8d1ba05dcc16ddab823522926
        - plays/grimm-play/plot/<file>.md
        - plays/grimm-play/persona/<file>.md
  object_front_matter:
-@@ -37,7 +39,7 @@ sourcebook_front_matter:
+@@ -37,7 +39,10 @@ sourcebook_front_matter:
    sources:
      - section: das-märchen-die-erbsenprobe
        language: de
 -      edition: "Kinder und Hausmärchen, Zweiter Band. Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, Nr. 182, Titelblatt und S. 441–443 (Digitalisate des Göttinger Drucks). Vergleich: Wikisource Revision 3491274, Abschrift, nicht maßgebliche Ausgabe."
 +      edition: "Kinder und Hausmärchen, Zweiter Band. Grosse Ausgabe. Fünfte, stark vermehrte und verbesserte Auflage. Göttingen, Druck und Verlag der Dieterichischen Buchhandlung, 1843, Nr. 182, S. 441–443, in der Ausgabe mit 523 Seiten S. 433–435. Gelesen in der Abschrift bei Wikisource, Revision 3491274."
++    - section: die-herkunft-der-erbsenprobe
++      language: da
++      edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind VII, s. 25 (Kommentar), nach Johannes Bolte und Georg Polívka, Anmerkungen zu den Kinder- und Hausmärchen der Brüder Grimm, Band III, Leipzig 1918, S. 331"
      - section: der-börsenverein-der-buchhändler-in-leipzig
        language: de
        edition: "Börsenverein des Deutschen Buchhandels, Geschichte, undated online institutionelle Geschichte"
-@@ -66,38 +68,45 @@ sourcebook_front_matter:
+@@ -66,40 +71,50 @@ sourcebook_front_matter:
        language: de
        edition: "Deutsche Bahn, ZIB-Fachforum, Präsentation vom 21. Januar 2026, Folie 7 (Historie)"
  may_use:
@@ -75,8 +89,7 @@ index 84e6b3904b302b973a58afe002fd621ff846b36d..ae6c79d8d1ba05dcc16ddab823522926
 -  - patterns/grimm/position/teller.md
 -  - patterns/grimm/pitch/grimm.md
 +  - playhouses/grimm/company/teller.md
-+  - playhouses/grimm/company/process/<name>.md
-+  - playhouses/grimm/company/pitch/grimm.md
++  - playhouses/grimm/company/process/von-hand-zu-hand.md
  tale:
    work: Die Erbsenprobe
    language: de
@@ -121,10 +134,17 @@ index 84e6b3904b302b973a58afe002fd621ff846b36d..ae6c79d8d1ba05dcc16ddab823522926
  
 -Alongside this brief you get the three printed pages of the Grimms' tale *Die Erbsenprobe* from the edition of 1843. That print counts, not a later edition and not a machine reading of it. You need the pages for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
 +Alongside this brief you get the full text of the Grimms' tale *Die Erbsenprobe* as it stood in the edition of 1843. That edition counts, not a later one. The old spelling belongs to it. Once the print has lost a letter: where it says that a princess is near at hand, *eine* stands for *keine*. You need the text for two things. Your wording must be new, so apart from marked quotations no more than eight words in a row may be the same. And the Sourcebook accounts for the material you borrowed or changed and for the inventions that shape the work, and it keeps them apart from historical claims.
++
++**What the edition of 1843 shows.** A king's son wants to marry, and his father insists on a real princess. A notice goes out with the prince's portrait. Many come, and none stands up to the questions about her birth. On an evening of storm a young woman knocks at the palace and asks to see the king. She says that she is the daughter of a mighty king far away, that she fell in love with the prince from his portrait and wants to be his wife. She has come without an entourage, because one would only have held her up. The king doubts her, and the queen takes the test on herself: three peas, six mattresses and an eiderdown. In the morning the princess says how badly she lay. So she has chosen before she arrives, and she says what she has come for. The tale never says that anybody told her what lies in the bed. This is how the source stands. It is not the question your Play has to ask, and you are free to borrow all of it, some of it or nothing.
  
- Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
+-Leave open how the tale travelled. The Play credits neither the Grimms nor Andersen with copying from the other.
++**Where the tale came from is open.** According to the literature, Wilhelm Grimm had it from his son Herman, who told it to him. No page in Herman's or Wilhelm's hand has been read for this brief. The tale stands only in the edition of 1843. From 1850 it was left out, with the reason that it probably came from a tale by Andersen. Probably is not proved. Leave it open. The Play credits neither the Grimms nor Andersen with copying from the other.
++
++**Keep three things apart in the Sourcebook:** what a witness shows, what you conclude from it, and what you invent. Invention needs no excuse. It only mustn't look like a witness.
  
-@@ -109,15 +118,15 @@ Choose how time works in the Play; account for that choice in Encoding. If you p
+ ## Material from the time
+ 
+@@ -109,15 +124,15 @@ Choose how time works in the Play; account for that choice in Encoding. If you p
  
  ## The files
  
@@ -136,33 +156,51 @@ index 84e6b3904b302b973a58afe002fd621ff846b36d..ae6c79d8d1ba05dcc16ddab823522926
  ## How the files are written
  
 -Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the teller. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. The lens offers you ways of telling, and its Pitch is not the tone of every file.
-+Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the teller. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach. If you borrow the Pitch of the Playhouse, it is still not the tone of every file.
++Everything here is written for the theatre, and nothing is a specification. Each file has a voice of its own and resembles what it speaks of. The Play brings its own dramatic question into play. A Plot brings forces into relation. A Place affords and limits action. A Piece makes something available to the people who encounter it, or puts something at stake for them. A Persona you write yourself is present like that person and not like the teller. A Pitch of the Play gives the company the feel of the telling it offers, in its own prose; it does not prescribe a line to speak or an ending to reach.
  
 -**Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work. A file about waiting that says *Waiting is a state of uncertainty* describes. *The coffee is cold. Nobody has come up the stairs.* waits. This example only shows the difference, so don't use it.
 +**Write from within.** Let the prose notice and give weight as its subject calls for; a voice may observe from outside and still be close to the work.
  
  The voices don't have to match each other, and nobody asks for ornament, verse or a first person. Decide on the voice of a file before you write it, and keep to it from the first chapter to the last. The line `voice` in the front matter names it in a few words. It speaks of the prose of this one file and not of how a character talks. A Persona on loan keeps its own line. The Sourcebook needs no such line.
  
-@@ -139,7 +148,7 @@ Everything technical goes into the front matter. The front matter of this brief
+@@ -137,9 +152,9 @@ Everything technical goes into the front matter. The front matter of this brief
  
- The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
+ ## The Sourcebook
+ 
+-The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
++The Sourcebook has four sections, Line of Work, Origin, Restrictions and Encoding, in this order. The checked material for Origin and Restrictions is at the end of this brief. The section on the tale stays. The section on where the tale came from stays only if you use it. Keep only the historical sections you really used, and remove the paragraph that calls them voluntary material. When you remove a section, remove its entry from `sources` too. Don't add a source. If you set limits of your own for the Play, add them at the end of Restrictions in your own words.
  
 -You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for your artistic choices in words: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
 +You write the Line of Work and the Encoding. The Encoding names the written form you chose and why, and it says how the prose of each kind of file serves what it speaks of. Today's spelling and an older one are both open to you. A borrowed Persona keeps its own form and doesn't decide yours. Old spelling inside a marked quotation is no mistake. The Encoding also accounts for significant artistic choices and inventions that shape the work: what you took from the witnesses, what you inferred, what remains open and what you invented. Invention need not stop where the witnesses stop; distinguish it from anything you present as historical. It records how those choices took form in the Play, and it confirms that you copied no private or earlier work of the Owner.
  
  ## What you hand in
  
-@@ -152,9 +161,9 @@ Hand in the files of the Play. Name, plan or count no Publication. You may get t
+@@ -152,9 +167,15 @@ Hand in the files of the Play. Name, plan or count no Publication. You may get t
  
  ### Das Märchen „Die Erbsenprobe“
  
 -Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe von 1843, auf den Seiten 441 bis 443. Das Titelblatt und diese drei Seiten sind an Digitalisaten des Göttinger Drucks geprüft. Zum Vergleich diente die Abschrift bei Wikisource.
 +Das Märchen *Die Erbsenprobe* steht als Nr. 182 in den *Kinder und Hausmärchen. Gesammelt durch die Brüder Grimm. Zweiter Band.*, in der fünften Auflage der Großen Ausgabe, Göttingen 1843. Sie erschien mit zwei Seitenzählungen: In der einen steht das Märchen auf den Seiten 441 bis 443, in der anderen auf den Seiten 433 bis 435. Gelesen wurde es in der Abschrift bei Wikisource, Revision 3491274, die der zweiten folgt. Titelblatt und Seiten beider Zählungen wurden an Digitalisaten eingesehen.
++
++Maßgeblich ist diese Auflage, nicht eine spätere. Die Abschrift löst die Zeilenumbrüche des Drucks auf, gibt die Frakturbuchstaben in heutiger Schrift wieder und setzt heutige Anführungszeichen. Wer aus ihr zitiert, behält Wortlaut, historische Schreibung und Satzzeichen bei. Jede Abweichung wird vermerkt. An einer Stelle ist im Druck ein Buchstabe ausgefallen: Dort steht „eine“, gemeint ist „keine“. Der Druck belegt, von welchem Märchen das neue Stück ausgeht. Er schreibt keine Handlung vor.
++
++Der Druck zeigt, was geschieht: Die Prinzessin hat den Königssohn nach seinem Bild gewählt, kommt ohne Gefolge zu ihm und sagt selbst, was sie will. Die Königin stellt die Probe an. Am Morgen berichtet die Prinzessin von ihrer Nacht. Dass ihr jemand gesagt hätte, was im Bett liegt, steht nicht da.
++
++### Die Herkunft der „Erbsenprobe“
  
 -Maßgeblich ist der Druck, nicht die automatische Texterkennung und nicht eine spätere Ausgabe. Wer daraus zitiert, hebt die Zeilenumbrüche des Drucks auf und gibt die Frakturbuchstaben in heutiger Schrift wieder. Wortlaut, historische Schreibung, Satzzeichen und Hervorhebungen bleiben erhalten. Jede Abweichung wird vermerkt. Der Druck belegt, woher der Stoff kommt. Er schreibt keine Handlung vor.
-+Maßgeblich ist diese Auflage, nicht eine spätere. Die Abschrift löst die Zeilenumbrüche des Drucks auf, gibt die Frakturbuchstaben in heutiger Schrift wieder und setzt heutige Anführungszeichen. Wer aus ihr zitiert, behält Wortlaut, historische Schreibung und Satzzeichen bei. Jede Abweichung wird vermerkt. An einer Stelle ist im Druck ein Buchstabe ausgefallen: Dort steht „eine“, gemeint ist „keine“. Der Druck belegt, woher der Stoff kommt. Er schreibt keine Handlung vor.
++Nach der Forschung hatte Wilhelm Grimm das Märchen aus der mündlichen Erzählung seines Sohnes Herman. Es steht nur in der Auflage von 1843. In der nächsten Großen Ausgabe von 1850 fehlt es, weil es wahrscheinlich aus einem Märchen von Andersen stamme. So berichtet es der Kommentar in Erik Dals dänischer Ausgabe nach den Anmerkungen von Bolte und Polívka. Gelesen wurde nur dieser Kommentar, weder die Anmerkungen selbst noch eine Handschrift der Grimms. „Wahrscheinlich“ ist kein Nachweis. Woher Herman das Märchen kannte, ist offen.
  
  Die folgenden historischen Angaben können, müssen aber nicht verwendet werden. Sie sind unabhängig voneinander und legen weder Zeit noch Schauplatz fest. Im fertigen Sourcebook stehen nur Quellen, die tatsächlich verwendet wurden.
+ 
+@@ -196,7 +217,7 @@ Belegt ist, dass die Fernbahn zwischen Leipzig und Dresden am 7. April 1839 erö
+ 
+ ## Restrictions
+ 
+-Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Darstellung einer privaten Begegnung mit ihm. Sie rechtfertigen auch nicht die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
++Wie die Stoffe überliefert wurden, wer wen beeinflusst hat und ob sie einen gemeinsamen Ursprung haben, ist nicht geklärt. Die Begründung, mit der das Märchen 1850 wegfiel, klärt es nicht. Der Druck zeigt nicht, welche Absicht die Verfasser hatten, und er schreibt dem neuen Stück keine Handlung, keine Figuren und keinen Schluss vor. Die Quellen begründen weder den Auftritt eines historischen Verfassers noch die Darstellung einer privaten Begegnung mit ihm. Sie rechtfertigen auch nicht die Übernahme einer Rolle, Szene oder eines Raums aus einem anderen Werk. Das Jahr 1845 ist möglich, aber nicht festgelegt.
+ 
+ Die historischen Angaben sind voneinander unabhängig. Jede Angabe gilt nur für den genannten Ort, die genannte Zeit und den ausdrücklich beschriebenen Sachverhalt. „Belegt“ heißt hier, dass die genannte Quelle es berichtet. Es heißt nicht, dass jede Angabe unabhängig geprüft ist. Spätere Ereignisse belegen nicht, was die Rollen wissen, und was offen ist, darf nicht als Tatsache erscheinen. Die Straßenbeleuchtung ist nur Hintergrund. Sie ist nicht das Thema des Stücks, und das Stück erzählt auch nicht, wie eine Beleuchtung die andere ablöst. Welchen Dialekt oder welche Stimme jemand hatte und wie er sich verhielt, folgt aus den Quellen nicht.
  
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/commission.md b/plays/grimm-play/commissions/plays-grimm-play/commission.md
 index 8b58d6219ca4c73051d1f80b4a1f67017fb5d2ac..4ab24bb286879d384b71e6ae7abae9ebeebe2bf5 100644
@@ -199,10 +237,10 @@ index 8b58d6219ca4c73051d1f80b4a1f67017fb5d2ac..4ab24bb286879d384b71e6ae7abae9eb
  ## The six decisions of the Owner
  
 diff --git a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
-index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..a18c1e3ef14475a72ee4698d466c10bb184ae7bd 100644
+index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..faed7c55efe6603997a605f17a5ce4f389f434d6 100644
 --- a/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
 +++ b/plays/grimm-play/commissions/plays-grimm-play/operator-brief.md
-@@ -5,18 +5,22 @@ unit: plays/grimm-play
+@@ -5,18 +5,21 @@ unit: plays/grimm-play
  commission: plays-grimm-play
  author_gets:
    - plays/grimm-play/commissions/plays-grimm-play/author-brief.md
@@ -213,8 +251,7 @@ index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..a18c1e3ef14475a72ee4698d466c10bb
 -  - patterns/grimm/pitch/grimm.md
 +  - the text named under tale in the author's brief
 +  - playhouses/grimm/company/teller.md
-+  - playhouses/grimm/company/process/<name>.md
-+  - playhouses/grimm/company/pitch/grimm.md
++  - playhouses/grimm/company/process/von-hand-zu-hand.md
    - playmaking/opera/skills/khai-playwright/SKILL.md
  author_never_gets:
 -  - patterns/grimm/sourcebook.md
@@ -232,7 +269,16 @@ index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..a18c1e3ef14475a72ee4698d466c10bb
  overlap_check:
    script: overlap-check/overlap.mjs
    commit: f9d825f7c71621e4b46e96e4f427b19abf9bc473
-@@ -50,11 +54,15 @@ This text is for the operator and the graders. No author and no reader sees it.
+@@ -24,6 +27,8 @@ overlap_check:
+ source_ids:
+   - section: das-märchen-die-erbsenprobe
+     id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
++  - section: die-herkunft-der-erbsenprobe
++    id: "url:https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf"
+   - section: gaslicht-unter-den-linden-1826
+     id: "url:https://www.berlin.de/en/history/8477225-8619314-the-royal-capital.en.html"
+   - section: mietshäuser-in-der-gartenstraße-1824
+@@ -50,11 +55,17 @@ This text is for the operator and the graders. No author and no reader sees it.
  
  ## Before the writing
  
@@ -247,10 +293,12 @@ index 7f653f0f7b20d00400a3b58c9f27365d7d970d53..a18c1e3ef14475a72ee4698d466c10bb
 +Give the session its brief, the text of the tale, the offered Playhouse texts and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in. The Andersen Play is written in another session, and neither session learns that the other exists. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 +
 +The text of the tale is fetched from the link in the front matter onto the operator's machine. It never enters the repository. The authorization names its hash.
++
++The brief says how the tale of 1843 stands: the princess has chosen the prince, travels to him without an entourage and declares her purpose, so a choice is already in motion when she arrives. In the tale of the other literary Play she comes to the gate, names herself and later tells what the night cost her, and the household holds the test. That difference belongs to the two sources and is no task for either author. **Neither author hears of the other's tale.** The brief gives the reason of 1850 without its title, and the session is told nothing about the comparison.
  
  The brief keeps street lighting in the background because Andersen published *Den gamle Gadeløgte* in 1847, a tale about an old street lamp. Don't tell the author this title or the reason.
  
-@@ -62,11 +70,11 @@ The brief keeps street lighting in the background because Andersen published *De
+@@ -62,11 +73,11 @@ The brief keeps street lighting in the background because Andersen published *De
  
  Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
  
