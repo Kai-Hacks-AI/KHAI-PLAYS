@@ -73,6 +73,16 @@
 
 **Nobody in the Play can know this day,** because it lies after the evening of the 27th.
 
+### After January 1846
+
+No further meeting has been found. What there is:
+
+- **A dedication to Jacob** in a volume of new tales, in Danish. The [letter database](https://andersen.sdu.dk/brevbase/brev.html?bid=21052) dates it to March 1848, Fenger to April 1847 (p. 28). One volume or two is open. **A**
+- **Two accounts of his life,** of 1847 and 1855. They are memories and give no dates. **A**
+- **A letter of 17 May 1856** to Grand Duke Carl Alexander praises a portrait of the brothers. Read only in Fenger (p. 39, note 68). **A**
+- **Fenger calls 27 December 1845 the last personal contact.** Both diaries contradict that with 1 January 1846.
+- **Not searched:** Andersen's later diaries, for the brothers' deaths in 1859 and 1863.
+
 ## The hosts' side
 
 **No host and no other guest is known to have written about the 25th or the 27th.** The two diaries stay the only witnesses of the evenings. Three things lie close to them, and none of them belongs to one of the two evenings:
@@ -149,7 +159,9 @@ The guests and the mood of one evening can't be moved to another.
 
 **In `plays/meeting-1845/sourcebook.md`, in the section Origin,** as the part on what is attested about the meetings. The Sourcebook is written in English, and its author leaves that section to the operator. The file doesn't exist yet: it comes with the Play. Until then this page is kept here. When it moves, the links go into the list of sources in the front matter, and this part and the first paragraph stay out.
 
-## Four sentences of the present brief that no longer hold
+## Four sentences of the merged brief that no longer hold
+
+**All four are corrected in the brief for the complete Play (company/65, commit `914830e44764f270aa92a719c33401542e337940`), which waits to be raised.**
 
 **The [author's brief](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/e6afee200f9627c8da5b673c36cc704ea90c50b6/plays/meeting-1845/commissions/plays-meeting-1845/author-brief.md) is merged and waits, so nothing is changed here.** Whoever renews it before the session should look at these:
 

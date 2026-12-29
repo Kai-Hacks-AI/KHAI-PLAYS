@@ -4,6 +4,8 @@
 
 ***The Meeting* is commissioned and briefed, and it is the last Play in the row. The current delivery plan puts two Playhouses, their three Personas, two Princess Plays and their Watching Performances before it. The one thing you can speed up today is a decision about the Personas.**
 
+> **New on 29 December 2026 (company/65).** The brief now asks for one complete Play across the whole relationship of Andersen, Jacob and Wilhelm Grimm. The evening at Savigny's is one Plot in it, and the author proposes the title. It is ready at commit `914830e44764f270aa92a719c33401542e337940` and takes in the two patches named below. Nothing is cast or started. The two Princess Plays come first, Andersen's before the Grimm one. Where the page below says otherwise, this note holds.
+
 ## Ready
 
 - **The registration and the four briefs** are merged (#519).
