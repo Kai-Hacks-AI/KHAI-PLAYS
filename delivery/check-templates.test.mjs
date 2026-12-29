@@ -609,6 +609,13 @@ test('21c. company/meetings/: a meeting is a record of the Company and no P-file
   assert.deepEqual(res.pFiles, []);
 });
 
+test('21d. company/register/: a line of the register is no P-file', { skip: SKIP_REASON }, t => {
+  const r = makeRepo(t, {}, { 'company/register/ear/1.md': '---\nid: 1\naddress: ear\nstep: opened\n---\n\nSome words.\n' });
+  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  assert.equal(res.ok, true, JSON.stringify(res, null, 2));
+  assert.deepEqual(res.pFiles, []);
+});
+
 test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, t => {
   for (const [rel, body] of [
     ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
