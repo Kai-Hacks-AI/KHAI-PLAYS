@@ -1,0 +1,156 @@
+From efa55e88662eed8b250ebd640f6ed42bc2d3873c Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 08:56:01 +0000
+Subject: [PATCH] RIG: the next number counts what was written here
+
+post.mjs next and items.mjs next looked only at what had been pushed, so a second letter or record got the name of the first.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ delivery/items.md       |  2 ++
+ delivery/items.mjs      |  4 ++--
+ delivery/items.test.mjs | 13 ++++++++++++-
+ delivery/post.md        |  2 ++
+ delivery/post.mjs       |  9 ++++++++-
+ delivery/post.test.mjs  | 18 ++++++++++++++++++
+ 6 files changed, 44 insertions(+), 4 deletions(-)
+
+diff --git a/delivery/items.md b/delivery/items.md
+index 397b1e6..908b863 100644
+--- a/delivery/items.md
++++ b/delivery/items.md
+@@ -13,6 +13,8 @@ node delivery/items.mjs next company
+ delivery/items/company/1610/1.md
+ ```
+ 
++It counts the records you wrote here and haven't pushed yet. Save each one under its name before you ask for the next.
++
+ ```
+ Position: Impresario, commissioned | the songs of the cook, in Low German | for Scene Shop: write them
+ Part of: company/1590
+diff --git a/delivery/items.mjs b/delivery/items.mjs
+index 5abbf77..f8c31e0 100644
+--- a/delivery/items.mjs
++++ b/delivery/items.mjs
+@@ -5,7 +5,7 @@ import { relative, sep } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { parseArgs } from 'node:util';
+ import { itemDirectory, itemHouses, itemQueue, itemStanding, recordAt, seats } from './check.mjs';
+-import { asStored, changedInQueue, git, home, queueState } from './post.mjs';
++import { asStored, changedInQueue, git, home, queueState, writtenHere } from './post.mjs';
+ 
+ const usage = `usage: node delivery/items.mjs <seat>           what this seat can begin, holds, or has to accept
+        node delivery/items.mjs open             every open item, and what it is part of
+@@ -71,7 +71,7 @@ function queued() {
+ }
+ 
+ function next(wanted) {
+-  const records = [...collect().values()];
++  const records = [...collect().values(), ...writtenHere(itemDirectory).map(recordAt).filter(Boolean)];
+   if (itemHouses.includes(wanted)) {
+     const taken = records.filter(({ item }) => item.startsWith(`${wanted}/`)).map(({ item }) => Number(item.split('/')[1]));
+     return `${itemDirectory}/${wanted}/${Math.max(0, ...taken) + 1}/1.md`;
+diff --git a/delivery/items.test.mjs b/delivery/items.test.mjs
+index dc4c039..f1eecf7 100644
+--- a/delivery/items.test.mjs
++++ b/delivery/items.test.mjs
+@@ -109,7 +109,7 @@ test('what has arrived stays, and a record that breaks the order is refused unti
+ });
+ 
+ test('items.mjs shows a seat its work, and the first claim counts', t => {
+-  const { cwd, commit, base, ref } = repository(t, queue);
++  const { cwd, commit, base, ref, git } = repository(t, queue);
+   const arrived = commit({ ...files(7, whole.slice(0, 1)), ...files(8, whole.slice(0, 3)), ...files(9, whole), ...files(10, [`${wanted}Part of: company/8\n`]) }, base);
+   ref('repertoire', arrived);
+   mkdirSync(join(cwd, 'delivery'), { recursive: true });
+@@ -124,6 +124,17 @@ test('items.mjs shows a seat its work, and the first claim counts', t => {
+   assert.equal(run('read', 'company/9').stdout.match(/^Position: /gm).length, 6);
+   assert.equal(run('next', 'company').stdout.trim(), at(11, 1));
+   assert.equal(run('next', 'company/7').stdout.trim(), at(7, 3));
++  // A record that was written here and isn't pushed yet has its number too, committed or not.
++  commit({ [at(7, 3)]: whole[2], [at(11, 1)]: wanted }, waiting);
++  assert.equal(run('next', 'company/7').stdout.trim(), at(7, 4));
++  assert.equal(run('next', 'company').stdout.trim(), at(12, 1));
++  assert.equal(run('next', 'company/11').stdout.trim(), at(11, 2), 'an item that nobody else knows yet');
++  mkdirSync(dirname(join(cwd, at(12, 1))), { recursive: true });
++  writeFileSync(join(cwd, at(12, 1)), wanted);
++  assert.equal(run('next', 'company').stdout.trim(), at(13, 1), 'only written');
++  assert.match(run('open').stdout, /^Open: 3\n/, 'nothing is shown before it is sent');
++  git('clean', '-q', '-f', '-d', 'delivery/items');
++  git('checkout', '-q', '-f', '--detach', waiting);
+   assert.match(run('queue').stdout, /^queue\/commission at [\da-f]{40}\n\n- Position: Scene Shop, claimed [^\n]*\n {2}delivery\/items\/company\/7\/2\.md\n$/);
+   // What was put right before it arrived is named in the pull request, and forgotten once it has arrived.
+   const repaired = commit({ [at(7, 2)]: `${whole[1]}More.\n` }, waiting);
+diff --git a/delivery/post.md b/delivery/post.md
+index db69e00..ed2ef24 100644
+--- a/delivery/post.md
++++ b/delivery/post.md
+@@ -13,6 +13,8 @@ node delivery/post.mjs next impresario tech-table
+ company/post/tech-table/2026-12/28-impresario-4.md
+ ```
+ 
++It counts the letters you wrote here and haven't pushed yet. Save each one under its name before you ask for the next.
++
+ Write it as you speak. Only the first line has a form:
+ 
+ ```
+diff --git a/delivery/post.mjs b/delivery/post.mjs
+index 5d6522a..2a2d13a 100644
+--- a/delivery/post.mjs
++++ b/delivery/post.mjs
+@@ -39,6 +39,12 @@ export function collect(remote = 'origin') {
+   return { letters, clashes };
+ }
+ 
++/** What lies under `directory` in this clone, sent or not: committed, staged or only written. A new name has to keep clear of it. */
++export function writtenHere(directory) {
++  const committed = git('ls-tree', '-r', '-z', '--name-only', '--full-tree', 'HEAD', '--', `${directory}/`);
++  return [...new Set((committed + git('ls-files', '-z', '--cached', '--others', '--full-name', '--', `:/${directory}/`)).split('\0').filter(Boolean))];
++}
++
+ /** Files that somebody took out of a queue or changed there, each as it was before. `waiting` looks only at what hasn't arrived. */
+ export function changedInQueue(queue, directory, waiting, remote = 'origin') {
+   const range = [`refs/remotes/${remote}/${queue}`, ...waiting ? [`^refs/remotes/${remote}/${home}`] : [], '--', `${directory}/`];
+@@ -130,7 +136,8 @@ function queued() {
+ }
+ 
+ function next(sender, seat, today) {
+-  const taken = [...collect().letters.values()].filter(letter => letter.sender === sender && letter.seat === seat && letter.day === today).map(({ number }) => number);
++  const known = [...collect().letters.values(), ...writtenHere('company/post').map(letterAt).filter(Boolean)];
++  const taken = known.filter(letter => letter.sender === sender && letter.seat === seat && letter.day === today).map(({ number }) => number);
+   return `company/post/${seat}/${today.slice(0, 7)}/${today.slice(8)}-${sender}-${Math.max(0, ...taken) + 1}.md`;
+ }
+ 
+diff --git a/delivery/post.test.mjs b/delivery/post.test.mjs
+index b375d3a..886f657 100644
+--- a/delivery/post.test.mjs
++++ b/delivery/post.test.mjs
+@@ -188,6 +188,24 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
+   assert.match(run(['queue']).stdout, new RegExp(`^${queue} at ${waiting}\nNot ready: it lacks the newest repertoire`));
+   assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 1\n[\s\S]*News for you since yesterday: 1/);
+   assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 12)));
++  // A letter that was written here and isn't pushed yet has its number, committed or not.
++  const letterHere = (seat, number) => [at(name(seat, 'impresario', number)), letter('Impresario', 'for the record')];
++  const [path, text] = letterHere('tech-table', 12);
++  commit({ [path]: text }, waiting);
++  assert.equal(run(['next', 'impresario', 'tech-table'], join(cwd, 'delivery')).stdout.trim(), at(name('tech-table', 'impresario', 13)), 'committed');
++  git('rm', '-q', path);
++  assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 13)), 'taken out again, and not committed');
++  git('checkout', '-q', '-f', '--detach', waiting);
++  const [lying, words] = letterHere('scene-shop', 1);
++  mkdirSync(dirname(join(cwd, lying)), { recursive: true });
++  writeFileSync(join(cwd, lying), words);
++  assert.equal(run(['next', 'impresario', 'scene-shop'], join(cwd, 'delivery')).stdout.trim(), at(name('scene-shop', 'impresario', 2)), 'only written');
++  git('add', lying);
++  assert.equal(run(['next', 'impresario', 'scene-shop']).stdout.trim(), at(name('scene-shop', 'impresario', 2)), 'staged');
++  assert.equal(run(['next', 'tech-table', 'scene-shop']).stdout.trim(), at(name('scene-shop', 'tech-table', 1)), 'of another sender');
++  // It waits for nobody before it is sent.
++  assert.match(run(['scene-shop']).stdout, /Waits for you: nothing[\s\S]*yesterday: nothing/);
++  git('rm', '-q', '-f', lying);
+   assert.equal(run(['queue']).stdout.match(/^- Position: /gm).length, 4);
+   assert.doesNotMatch(run(['queue']).stdout, /count the pages|Can't be/);
+ 
+-- 
+2.43.0
+
