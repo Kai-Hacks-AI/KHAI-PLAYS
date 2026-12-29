@@ -1,0 +1,23 @@
+{
+  "name": "queue-names",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "exclude": [
+        "refs/heads/queue/commission",
+        "refs/heads/queue/communication"
+      ],
+      "include": [
+        "refs/heads/queue",
+        "refs/heads/queue/**/*"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "creation"
+    }
+  ]
+}
