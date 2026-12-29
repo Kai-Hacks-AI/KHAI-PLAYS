@@ -24,7 +24,7 @@ Mit dem Schraubenschlüssel sieht man es zum ersten Mal. Im Gang ist es schon l�
 
 Der Sattel ist jetzt unten. Unten bleibt er auch, als die Frau das Rad einem Jungen überlässt, und weil der Junge gut darauf sitzt, fährt er weiter, als er sollte. So weit draußen kauft er eine Kiste Birnen. Für die Birnen schraubt er einen Korb an den Lenker, und mit dem Korb steht das Rad am Abend wieder im Hof.
 
-Ein Rad mit Korb wird anders angesehen als eines ohne. Der Mann aus dem dritten Stock sieht es und fragt, ob jemand für ihn zur Apotheke fährt. Nach der Apotheke hat ihn vorher keiner fahren hören, denn vorher gab es nichts, worin man etwas hätte mitbringen können. Jemand fährt, oder es fährt niemand, und der Mann steht mit seinem Zettel neben dem Korb.
+Ein Rad mit Korb wird anders angesehen als eines ohne. Der Mann aus dem dritten Stock sieht es und fragt, ob jemand für ihn zur Apotheke fährt. Nach der Apotheke hat ihn vorher keiner fragen hören, denn vorher gab es nichts, worin man etwas hätte mitbringen können. Jemand fährt, oder es fährt niemand, und der Mann steht mit seinem Zettel neben dem Korb.
 
 Manchmal kommt das Rad zu dem zurück, dem es einmal gehört hat. Er sucht es dann im Hof und geht zweimal daran vorbei. Es kann auch immer weiter fortkommen, von einem Hof in den nächsten, bis dort von langen Beinen keiner mehr weiß.
 
