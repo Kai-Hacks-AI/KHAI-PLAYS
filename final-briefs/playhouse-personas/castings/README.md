@@ -1,6 +1,6 @@
 # Three packages: Hans Christian Andersen, Jacob Grimm, Wilhelm Grimm
 
-*company/98, for the Impresario. State of 29 December 2026, 23:25 Copenhagen. Nothing here is raised, and no session is asked for. Don't show this page to an author.*
+*company/98, for the Impresario. State of 29 December 2026, 23:15 Copenhagen. Nothing here is raised, and no session is asked for. Don't show this page to an author.*
 
 **Each man has a package of his own with four files, and none waits for another.** They touch no file that is there already, so they can be raised in any order and side by side, also beside [the patches for the new order](../../../road-to-opening/cast-before-opening.md#what-has-to-be-corrected-in-writing).
 
@@ -15,7 +15,7 @@ The four files are the commission, the author's brief, the operator's brief and 
 ## What is new against the held briefs
 
 - **Each has a question,** in the language of the house. The held briefs had none. **The three questions are ours,** each found in one letter of the man himself. The Owner may want others.
-- **The letters are richer.** We read ten of them again and took what the man does in them. Andersen goes through somebody else's account of his life page by page. Jacob won't help to call a meeting and then goes through every name. Wilhelm finds out by an odd spelling who has sent him money.
+- **The letters are richer.** We read the eleven letters again and took what the man does in them. Andersen goes through somebody else's account of his life page by page. Jacob won't help to call a meeting and then goes through every name. Wilhelm finds out by an odd spelling who has sent him money.
 - **No wording is given,** as in the two accepted briefs.
 - **The meetings of Andersen with the Grimms are no longer in any author's brief.** They stand in the operator's briefs, so that each man can be somebody without the others. This follows the Owner's word for the authors of the Princess Plays, and nobody has decided it for the Personas. If the Owner wants them back, that is one paragraph.
 - **The statement about Wilhelm's side is put right.** His own diary confirms the evening of 25 December 1845, and says how little it confirms.
@@ -26,7 +26,7 @@ The four files are the commission, the author's brief, the operator's brief and 
 |---|---|---|---|
 | **Andersen** | three letters as edited digital texts, two of them in part | the day in the diary, in the manuscript | the printed page of that day |
 | **Jacob** | four letters as digital texts of printed editions, the first only in an excerpt | the report on the Danish lecture | the manuscripts |
-| **Wilhelm** | the same | the ballads of 1811, title and introduction | the manuscripts |
+| **Wilhelm** | four letters in the same way | the ballads of 1811, title and introduction | the manuscripts |
 
 **We read with a program that summarises web pages** and asked for the decisive passages word for word, but it returns only short pieces. So one check is worth asking of Scene Shop before the Owner accepts a brief: the one letter that carries each question, read in full.
 
