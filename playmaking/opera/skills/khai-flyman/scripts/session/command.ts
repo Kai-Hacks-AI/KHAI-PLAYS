@@ -34,8 +34,8 @@ khai-plays session <unit> <authorization> setup [--tale <folder>] [--reserve]
     makes the room. The pages of a tale lie in no repository, so say where. The reserve is only for a writing session that failed for a technical reason
 khai-plays session <unit> <authorization> start
     the session itself. It asks the model, and it can't be done twice
-khai-plays session <unit> <authorization> return <file> [--seen <SHA-256>]
-    gives an author the output of the format checks, at most three times
+khai-plays session <unit> <authorization> return [--seen <SHA-256>]
+    runs the format checks on what the author made. If they find something, exactly their output goes to the author, at most three times
 khai-plays session <unit> <authorization> record <worktree>
     puts the public page about the session into a worktree
 
@@ -98,7 +98,7 @@ async function login(adapter: Adapter): Promise<void> {
 type Asked = { unit: string; id: string; step: string; file: string; tale: string | null; seen: string | null; reserve: boolean };
 /** The words of a step, or null if one is missing or doesn't belong to it. */
 function sessionWords([unit, id, step, ...rest]: string[]): Asked | null {
-  const STEPS: Record<string, { file: boolean; more: string[] }> = { check: { file: false, more: ['--tale'] }, setup: { file: false, more: ['--tale', '--reserve'] }, start: { file: false, more: [] }, return: { file: true, more: ['--seen'] }, record: { file: true, more: [] } };
+  const STEPS: Record<string, { file: boolean; more: string[] }> = { check: { file: false, more: ['--tale'] }, setup: { file: false, more: ['--tale', '--reserve'] }, start: { file: false, more: [] }, return: { file: false, more: ['--seen'] }, record: { file: true, more: [] } };
   if (!Object.hasOwn(STEPS, step ?? '')) return null;
   const { file, more } = STEPS[step];
   const asked: Asked = { unit, id, step, file: '', tale: null, seen: null, reserve: false };
@@ -117,7 +117,7 @@ function sessionWords([unit, id, step, ...rest]: string[]): Asked | null {
 async function session({ unit, id, step, file, tale, seen, reserve }: Asked): Promise<unknown> {
   const on = stage();
   if (step === 'record') return publish(on, unit, id, file);
-  if (step === 'return') return giveBack(on, unit, id, file, seen);
+  if (step === 'return') { await giveBack(on, unit, id, seen); return; }
   if (roleOf({ clone: on.machine.clone, unit, id }) === 'writing') return step === 'check' ? checkWriting(on, unit, id, { tale }) : step === 'setup' ? setUpWriting(on, unit, id, { tale, reserve }) : startWriting(on, unit, id);
   if (tale || reserve) throw new Stop('a reading has no tale, and its reserve needs a room that you have put aside yourself');
   return step === 'check' ? check(on, unit, id) : step === 'setup' ? setUp(on, unit, id) : start(on, unit, id);

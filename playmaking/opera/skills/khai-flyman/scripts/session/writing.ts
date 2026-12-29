@@ -1,8 +1,9 @@
 // One writing session from the accepted yes to its public page: a room with the authorized files only, the first message, and at most three times the output of the format checks.
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { findWriting, type AcceptedWriting } from './accepted.ts';
 import { Stop } from './authorization.ts';
+import { runChecks, toCheck } from './format-checks.ts';
 import { lend, refuseBilledKeys, storeOf } from './login.ts';
 import { asMessage, firstMessage, type Message } from './message.ts';
 import { expectRoom, fillRoom, hashesIn, refusePlace, sha256, type Room } from './room.ts';
@@ -29,6 +30,8 @@ function prepare(stage: Stage, unit: string, id: string) {
   const message = firstMessage(accepted.message);
   const problem = adapter.refuses(message.text);
   if (problem) throw new Stop(problem);
+  // Whether the format checks run here is known before an author writes, and not afterwards.
+  if (!runChecks(accepted.checks, unit, new Map([[`${unit}/trial.md`, Buffer.from('A trial.\n')]]), stage.environment).found) throw new Stop('the format checks find nothing in a text without any form');
   return { room, failed: roomFor(stage, unit, id, FAILED), accepted, session, adapter, message, program: adapter.find(stage.machine, session.version) };
 }
 
@@ -120,8 +123,8 @@ async function send(stage: Stage, unit: string, id: string, { room, failed, acce
   stage.say(`Message ${number} is done after ${(turn.milliseconds! / 60_000).toFixed(1)} minutes. The author's last words: ${places.answer}`);
   for (const path of Object.keys(turn.work).filter(one => wasGiven[one] !== turn.work[one])) stage.say(`  ${path in wasGiven ? 'changed' : 'new'}: ${join(room.work, ...path.split('/'))}`);
   if (turn.end === 'added later') stage.say(`Look: the program added words of its own to the talk.${lines} Nothing more goes to the author before the Owner has said that they do no harm. Then add to the next line: --seen ${turn.look}`);
-  stage.say('Change nothing in that folder. Copy the files into a clean clone outside the room and run the format checks there.');
-  stage.say(MOST_MESSAGES > number ? `If they find something, their output goes back as it is, and nothing else does, no word of yours: ${command(unit, id, 'return')} <the file that they wrote>. ${MOST_MESSAGES - number} left` : 'No further message is allowed.');
+  stage.say('Change nothing in that folder.');
+  stage.say(MOST_MESSAGES > number ? `The next line runs the format checks on these files. If they find something, exactly their output goes to the author, and otherwise nothing does: ${command(unit, id, 'return')}. ${MOST_MESSAGES - number} left` : 'No further message is allowed.');
   stage.say(`The author misses something or asks for a loan: stop and ask the Owner. The public page: ${command(unit, id, 'record')} <worktree>`);
 }
 
@@ -138,8 +141,8 @@ export async function startWriting(stage: Stage, unit: string, id: string): Prom
   await send(stage, unit, id, { ...ready, given }, [], null, session.minutes * (stage.minute ?? 60_000), null);
 }
 
-/** Gives the author the output of the format checks, in the same conversation. */
-export async function giveBack(stage: Stage, unit: string, id: string, file: string, seen: string | null = null): Promise<void> {
+/** Runs the format checks on what the author made, and gives the author their output in the same conversation. It takes no text from anybody. Says whether something was sent. */
+export async function giveBack(stage: Stage, unit: string, id: string, seen: string | null = null): Promise<boolean> {
   refuseBilledKeys(stage.environment, Object.values(stage.adapters).flatMap(({ login }) => login.refused));
   const ready = prepare(stage, unit, id);
   const { room, accepted, adapter, session, message } = ready;
@@ -150,15 +153,6 @@ export async function giveBack(stage: Stage, unit: string, id: string, file: str
   if (last.end === 'added later' && last.look !== seen) throw new Stop(`the program added words of its own to the last message. They stand in ${placesOf(room, last.number).look} and are private. Once the Owner has said that they do no harm, add: --seen ${last.look}`);
   if (turns.length >= MOST_MESSAGES) throw new Stop('no further message is allowed');
 
-  if (!existsSync(file) || !statSync(file).isFile()) throw new Stop(`there is no file ${file}`);
-  const inRoom = relative(realpathSync(room.folder), realpathSync(file));
-  if (inRoom !== '..' && !inRoom.startsWith(`..${sep}`) && resolve(inRoom) !== inRoom) throw new Stop('this file lies in the room. The output of the format checks is written outside');
-  let text: string;
-  try { text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(file)); } catch { throw new Stop(`${file} is no clean text`); }
-  if (!text.trim()) throw new Stop(`${file} is empty. Then there is nothing to give back`);
-  const problem = adapter.refuses(asMessage(text).text);
-  if (problem) throw new Stop(problem);
-
   const now = hashesIn(room.work);
   const changed = [...new Set([...Object.keys(now), ...Object.keys(last.work)])].filter(path => now[path] !== last.work[path]);
   if (changed.length) throw new Stop(`the author's folder has changed since the last message: ${changed.join(', ')}`);
@@ -166,5 +160,17 @@ export async function giveBack(stage: Stage, unit: string, id: string, file: str
   if (left <= 0) throw new Stop('the time is used up');
   // The author may have changed a file that was given, so the trial takes what the authorization names.
   const given = givenBy(accepted, message, accepted.tale.length ? join(room.work, 'tale') : null);
-  await send(stage, unit, id, { ...ready, given }, turns, text, left, seen);
+
+  const made = toCheck(unit, Object.keys(now).filter(path => !given.files.has(path)));
+  if (!made.length) throw new Stop(`the author made no text of ${unit}, so there is nothing to check`);
+  const texts = new Map(made.map(path => [path, readFileSync(join(room.work, ...path.split('/')))]));
+  for (const [path, bytes] of texts) if (sha256(bytes) !== last.work[path]) throw new Stop(`the author's folder has changed since the last message: ${path}`);
+  const { found, output } = runChecks(accepted.checks, unit, texts, stage.environment);
+  stage.say(`The format checks looked at ${made.join(', ')} and say:`);
+  stage.say(output.trimEnd());
+  if (!found) { stage.say('They find nothing. Nothing goes to the author, and no message was used'); return false; }
+  const problem = adapter.refuses(asMessage(output).text);
+  if (problem) throw new Stop(`their output can't go to the author as it is: ${problem}`);
+  await send(stage, unit, id, { ...ready, given }, turns, output, left, seen);
+  return true;
 }

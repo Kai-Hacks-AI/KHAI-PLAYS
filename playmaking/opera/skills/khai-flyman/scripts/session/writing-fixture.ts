@@ -12,8 +12,21 @@ export const inputs: Record<string, string> = {
   [`${SKILL_FOLDER}/references/place.md`]: '# Place\n\nA place is where something happens.\n',
   'patterns/language/engine.md': page('Engine', 'Words.'),
 };
-/** Lies in the Skill as well, and no author gets it. */
-export const program: Record<string, string> = { [`${SKILL_FOLDER}/scripts/check.ts`]: 'export {};\n' };
+/** Lies in the Skill as well, and no author gets it. These small checks want a heading in the first line, and they quote the first word that stands there instead. */
+export const program: Record<string, string> = {
+  [`${SKILL_FOLDER}/package.json`]: '{"type":"module"}\n',
+  [`${SKILL_FOLDER}/package-lock.json`]: '{"packages":{"node_modules/tool":{"version":"1.0.0","integrity":"sha512-right"}}}\n',
+  [`${SKILL_FOLDER}/scripts/check-object.ts`]: `import { readFileSync } from 'node:fs';
+for (const path of process.argv.slice(2) as string[]) {
+  const [word] = readFileSync(path, 'utf8').split(/\\s/);
+  if (word === '#') console.log(path + ': passed.');
+  else { console.error(path + ':1: "' + word + '" is no heading.'); process.exitCode = 1; }
+}
+`,
+  [`${SKILL_FOLDER}/scripts/check-persona.ts`]: 'console.log("Read each Persona once more.");\n',
+};
+/** What these checks say about the text of the author in the tests. */
+export const says = (word: string) => `playhouses/andersen/company/second.md:1: "${word}" is no heading.\n`;
 
 export type WritingForm = Omit<Form, 'message'> & { first?: [string, string]; inputs?: [string, string][] };
 export function writingAuthorization({ pin, harness, id = 'auth-006', supersedes = 'null', change = text => text, first: [path, sha] = [first[0], sha256(first[1])], inputs: given = Object.entries(inputs).map(([name, text]) => [name, sha256(text)]) }: WritingForm): string {
@@ -61,9 +74,9 @@ One session. Not a content approval.
 }
 
 /** The small GitHub of the readings, with a brief, a first message and the Skill in it. */
-export function writingStage(t: TestContext) {
+export function writingStage(t: TestContext, more: Record<string, string> = {}) {
   const one = stage(t);
-  const pin = one.put({ ...inputs, ...program, [first[0]]: first[1] }, 'a brief');
+  const pin = one.put({ ...inputs, ...program, ...more, [first[0]]: first[1] }, 'a brief');
   const authorizeWriting = (form: Partial<WritingForm> = {}) => one.put({ [`${folder}/authorizations/${form.id ?? 'auth-006'}.md`]: writingAuthorization({ pin, harness: one.harness, ...form }) }, 'authorization');
   return { ...one, pin, authorizeWriting, head: () => git(one.github, 'rev-parse', 'HEAD') };
 }

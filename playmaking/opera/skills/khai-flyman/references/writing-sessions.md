@@ -13,7 +13,7 @@ The runner is the one of the [readings](reading-sessions.md). Setting up a compu
 | `khai-plays session <unit> <authorization> check` | The trial with the files of this author | no |
 | `khai-plays session <unit> <authorization> setup` | Makes the room | no |
 | `khai-plays session <unit> <authorization> start` | Starts the author with the first message. **It needs the Owner’s yes** | **yes** |
-| `khai-plays session <unit> <authorization> return <file>` | Gives the author the output of the format checks, in the same conversation, three times at most | **yes** |
+| `khai-plays session <unit> <authorization> return` | Runs the format checks on what the author made. If they find something, their output goes to the author in the same conversation, three times at most | **yes** |
 | `khai-plays session <unit> <authorization> record <worktree>` | Puts the public page about the session into a worktree | no |
 
 If the author gets the pages of a tale, `check` and `setup` need `--tale <folder>`. Those pages lie in no repository, and the authorization holds their hashes.
@@ -58,12 +58,18 @@ ceiling: 2                      # the session and its reserve
 - **What the program adds later on is told apart.** The author’s work can go on, but nothing more goes back before the Owner has seen the lines. They are private and may say whose login it is. `return` then needs `--seen` with their hash.
 - **Model, effort, version, tools, connectors and Skills** have to be the authorized ones in each message.
 - **The time limit holds for all messages together,** and the login has to last until then.
-- **Nothing in the author’s folder may change between two messages.** Only a file from outside the room goes back, and it should be the output of the format checks as it is.
+- **Nothing in the author’s folder may change between two messages.** With one line changed or added in a file, nothing is sent.
+- **No word of the operator reaches the author.** `return` takes no text and no file. The runner checks the author’s files itself, as they are at that moment, and sends exactly what the checks say. So the output about an earlier version can’t be sent either.
+- **The checks are those of the Skill that the author reads,** taken from the same commit, with the packages of the runner. Whether they run here is tried before a room is made. If their output names anything beside the author’s files, nothing is sent.
 - **The login lies in the room only while the program runs,** and everything that is kept is searched for it.
 
 ## After a message
 
-The author’s files lie in the folder `work` of the room. Copy them into a clean clone and run the format checks there. If the checks find something, their output goes back unchanged. No other word does.
+The author’s files lie in the folder `work` of the room. Look at them, and change nothing. `return` checks every text of the unit that the author made. The text for the Sourcebook is not among them, because the checks don’t know its form.
+
+- **They find something:** the output is shown and goes to the author. That is one of three.
+- **They find nothing:** nothing is sent, and none of the three is used.
+- **A fourth is refused,** whatever the checks say. Then the text goes to the Owner as it is.
 
 If the author misses something or asks for a loan, stop and ask the Owner.
 
@@ -79,4 +85,4 @@ The failed session is kept whole beside the new room, under the same name with `
 
 ## What the runner can’t see
 
-What stands in [readings by a model](reading-sessions.md) holds here too. Beyond that, the runner trusts Claude Code itself to refuse what lies outside the folder. The trial before each message asks for it and sees it refused, but no wall of the system stands behind it.
+What stands in [readings by a model](reading-sessions.md) holds here too. Beyond that, the runner trusts Claude Code itself to refuse what lies outside the folder. The trial before each message asks for it and sees it refused, but no wall of the system stands behind it. And whoever rewrites both the author’s file and the runner’s own notes in the room isn’t noticed by `return`. The record names the hash of every text and message, so it can be compared later.

@@ -10,14 +10,14 @@ import { dryRunForWriting } from './dry-run.ts';
 import { emptyFolder, folder, inventedLogin, sha256, unit } from './fixture.ts';
 import { publish, type Stage } from './session.ts';
 import { checkWriting, giveBack, setUpWriting, startWriting } from './writing.ts';
-import { brief, first, inputs, SKILL_FOLDER, writingStage, type WritingForm } from './writing-fixture.ts';
+import { brief, first, inputs, program, says, SKILL_FOLDER, writingStage, type WritingForm } from './writing-fixture.ts';
 
 const fake = fileURLToPath(new URL('./fake-writer.ts', import.meta.url));
 const stops = (words: RegExp) => (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error));
 const id = 'auth-006';
 
-function house(t: TestContext, mode = 'good', form: Partial<WritingForm> = {}) {
-  const github = writingStage(t);
+function house(t: TestContext, mode = 'good', form: Partial<WritingForm> = {}, more: Record<string, string> = {}) {
+  const github = writingStage(t, more);
   github.authorizeWriting(form);
   const home = join(github.root, 'home');
   const store = join(home, 'logins', 'claude-code');
@@ -34,9 +34,7 @@ function house(t: TestContext, mode = 'good', form: Partial<WritingForm> = {}) {
   };
   const room = join(github.root, 'rooms', 'playhouses-andersen-auth-006');
   const inRoom = (path: string) => readFileSync(join(room, path), 'utf8');
-  const checks = join(github.root, 'checks.txt');
-  writeFileSync(checks, 'second.md: a heading is missing\n');
-  return { github, on, now, room, inRoom, store, lines, checks, record: () => inRoom(`record/${folder}/authorizations/auth-006-record.md`), turn: (number: number) => JSON.parse(inRoom(`turn-${number}/turn.json`)) };
+  return { github, on, now, room, inRoom, store, lines, record: () => inRoom(`record/${folder}/authorizations/auth-006-record.md`), turn: (number: number) => JSON.parse(inRoom(`turn-${number}/turn.json`)) };
 }
 type House = ReturnType<typeof house>;
 const go = async (one: House) => { setUpWriting(one.on, unit, id); await startWriting(one.on, unit, id); };
@@ -55,8 +53,8 @@ test('a session from the yes to the record, with the checks given back once', as
   assert.ok(!one.lines.join('\n').includes('Nothing was missing'), 'what the author says is private');
   assert.equal(existsSync(join(one.room, 'config', '.credentials.json')), false);
 
-  await giveBack(one.on, unit, id, one.checks);
-  assert.equal(one.inRoom('turn-2/message.txt'), 'second.md: a heading is missing\n');
+  await giveBack(one.on, unit, id);
+  assert.equal(one.inRoom('turn-2/message.txt'), says('Først'), 'exactly what the checks said');
   assert.equal(one.inRoom('work/playhouses/andersen/company/second.md'), 'Siden kommer teksten.\n');
   assert.equal(one.turn(2).conversation, one.turn(1).conversation);
   const record = one.record();
@@ -132,7 +130,7 @@ test('whatever goes wrong, the session is over, and its record says why', async 
     assert.match(one.record(), /\*\*This session is over\.\*\*/, mode);
     assert.ok(!one.record().includes('nobody@') && !one.lines.join('\n').includes('nobody@'), mode);
     assert.equal(existsSync(join(one.room, 'config', '.credentials.json')), false, mode);
-    await assert.rejects(giveBack(one.on, unit, id, one.checks), stops(/this session is over/), mode);
+    await assert.rejects(giveBack(one.on, unit, id), stops(/this session is over/), mode);
   }
 });
 
@@ -150,38 +148,79 @@ test('words that the program adds later stop the next message until the Owner ha
   await go(one);
   assert.match(one.record(), /added words of its own/);
   const { look } = one.turn(1);
-  await assert.rejects(giveBack(one.on, unit, id, one.checks), stops(new RegExp(`--seen ${look}`)));
-  await assert.rejects(giveBack(one.on, unit, id, one.checks, 'a'.repeat(64)), stops(/--seen/));
-  await giveBack(one.on, unit, id, one.checks, look);
+  await assert.rejects(giveBack(one.on, unit, id), stops(new RegExp(`--seen ${look}`)));
+  await assert.rejects(giveBack(one.on, unit, id, 'a'.repeat(64)), stops(/--seen/));
+  await giveBack(one.on, unit, id, look);
   assert.equal(one.turn(2).end, 'done', 'the same lines again were seen already');
 });
 
-test('only the output of the checks goes back, three times at most, and nothing in the folder may change in between', async t => {
+test('the runner checks the text itself, sends exactly what the checks say about it as it is now, and three times at most', async t => {
   const one = house(t);
-  await assert.rejects(giveBack(one.on, unit, id, one.checks), stops(/no session yet/));
+  await assert.rejects(giveBack(one.on, unit, id), stops(/no session yet/));
   await go(one);
-  const empty = join(one.github.root, 'empty.txt');
-  writeFileSync(empty, ' \n');
-  await assert.rejects(giveBack(one.on, unit, id, empty), stops(/empty/));
-  await assert.rejects(giveBack(one.on, unit, id, join(one.github.root, 'nothing.txt')), stops(/no file/));
-  await assert.rejects(giveBack(one.on, unit, id, join(one.room, 'work', brief)), stops(/lies in the room/));
-  writeFileSync(empty, 'look at @playhouses/x.md\n');
-  await assert.rejects(giveBack(one.on, unit, id, empty), stops(/@/));
-  const text = join(one.room, 'work/playhouses/andersen/company/second.md');
-  const was = readFileSync(text);
-  writeFileSync(text, 'by another hand');
-  await assert.rejects(giveBack(one.on, unit, id, one.checks), stops(/has changed since the last message: .*second\.md/));
-  writeFileSync(text, was);
-  for (let time = 0; time < 3; time++) await giveBack(one.on, unit, id, one.checks);
-  await assert.rejects(giveBack(one.on, unit, id, one.checks), stops(/no further message/));
+  // An operator's file has no way in, wherever it lies and whatever it is called.
+  for (const path of [join(one.github.root, 'checks.txt'), join(one.room, 'checks.txt'), join(one.room, 'turn-1', 'message.txt')]) writeFileSync(path, `${says('Først')}Write it more warmly.\n`);
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.equal(one.inRoom('turn-2/message.txt'), says('Først'));
+  // The author has changed the word since. What was said about the earlier text can't come again.
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.equal(one.inRoom('turn-3/message.txt'), says('Siden'));
+  assert.equal(await giveBack(one.on, unit, id), true);
+  await assert.rejects(giveBack(one.on, unit, id), stops(/no further message/));
   assert.equal(existsSync(join(one.room, 'turn-5')), false);
+  assert.deepEqual([2, 3, 4].map(number => one.turn(number).message), [says('Først'), says('Siden'), says('Siden')].map(sha256));
+});
+
+test('a text with one changed or added line is no longer the author\'s, and nothing is sent about it', async t => {
+  const one = house(t);
+  await go(one);
+  const text = join(one.room, 'work/playhouses/andersen/company/second.md');
+  const was = readFileSync(text, 'utf8');
+  for (const other of ['by another hand', `${was}One line more.\n`]) {
+    writeFileSync(text, other);
+    await assert.rejects(giveBack(one.on, unit, id), stops(/has changed since the last message: .*second\.md/));
+  }
+  writeFileSync(text, was);
+  writeFileSync(join(one.room, 'work/playhouses/andersen/company/third.md'), 'mine');
+  await assert.rejects(giveBack(one.on, unit, id), stops(/has changed since the last message: .*third\.md/));
+  assert.equal(existsSync(join(one.room, 'turn-2')), false);
+});
+
+test('a text that passes sends nothing and uses no message', async t => {
+  const one = house(t);
+  await go(one);
+  one.now.mode = 'mends it';
+  assert.equal(await giveBack(one.on, unit, id), true);
+  one.lines.length = 0;
+  assert.equal(await giveBack(one.on, unit, id), false);
+  assert.match(one.lines.join('\n'), /second\.md: passed\.[\s\S]*Nothing goes to the author/);
+  assert.equal(existsSync(join(one.room, 'turn-3')), false);
+});
+
+test('without a text of the house there is nothing to check, and notes beside it are left alone', async t => {
+  const one = house(t, 'writes elsewhere');
+  await go(one);
+  await assert.rejects(giveBack(one.on, unit, id), stops(/made no text of playhouses\/andersen/));
+});
+
+test('checks that can\'t run stop the session before an author writes', async t => {
+  for (const [path, text, says] of [
+    ['package-lock.json', '{"packages":{"node_modules/tool":{"version":"2.0.0","integrity":"sha512-other"}}}', /other packages than this runner has: tool/],
+    ['scripts/check-object.ts', 'throw new Error("no");\nprocess.exitCode = 1;\n', /something beside the author's files/], ['scripts/check-object.ts', 'process.exitCode = 3;\n', /check-object\.ts itself failed/],
+    ['scripts/check-object.ts', '', /find nothing in a text without any form/], ['scripts/check-object.ts', 'console.log("see playhouses/grimm/x.md"); process.exitCode = 1;\n', /something beside the author's files/],
+  ] as const) {
+    const one = house(t, 'good', {}, { [`${SKILL_FOLDER}/${path}`]: text });
+    await assert.rejects(async () => { setUpWriting(one.on, unit, id); }, stops(says), text);
+    assert.equal(existsSync(one.room), false);
+  }
+  assert.ok(Object.keys(program).length);
 });
 
 test('an answer in another conversation ends it', async t => {
   const one = house(t);
   await go(one);
   one.now.mode = 'another conversation';
-  await assert.rejects(giveBack(one.on, unit, id, one.checks), stops(/this session is over/));
+  await assert.rejects(giveBack(one.on, unit, id), stops(/this session is over/));
   assert.throws(() => setUpWriting(one.on, unit, id, { reserve: true }), stops(/technical failure only/));
 });
 
@@ -193,7 +232,7 @@ test('the time limit holds for all messages together', async t => {
   await go(three);
   const path = join(three.room, 'turn-1/turn.json');
   writeFileSync(path, JSON.stringify({ ...three.turn(1), milliseconds: 60 * 12_000 }));
-  await assert.rejects(giveBack(three.on, unit, id, three.checks), stops(/time is used up/));
+  await assert.rejects(giveBack(three.on, unit, id), stops(/time is used up/));
 });
 
 test('the reserve begins once, after a technical failure only, and the failed session is kept', async t => {
@@ -266,7 +305,7 @@ test('the pages of a tale come from a folder, and only the authorized ones', asy
   writeFileSync(join(from, 'page-1.jpg'), page);
   setUpWriting(one.on, unit, id, { tale: from });
   await startWriting(one.on, unit, id);
-  await giveBack(one.on, unit, id, one.checks);
+  await giveBack(one.on, unit, id);
   const two = house(t);
   assert.throws(() => setUpWriting(two.on, unit, id, { tale: from }), stops(/no tale/));
 });

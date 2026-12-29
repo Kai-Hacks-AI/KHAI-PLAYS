@@ -53,8 +53,8 @@ async function ask(): Promise<Item> {
 const answer = 'I have written it. Nothing was missing.';
 const target = join(process.cwd(), 'playhouses', 'andersen', 'company', 'second.md');
 const script: Item[] = after('--resume')
-  ? [{ type: 'tool_use', id: `toolu_${number}`, name: 'Edit', input: { file_path: target, old_string: 'Først', new_string: 'Siden' } }]
-  : [{ type: 'tool_use', id: 'toolu_0', name: 'Write', input: { file_path: mode === 'changes the brief' ? join(process.cwd(), 'playhouses/andersen/commissions/playhouses-andersen/author-brief-narrator.md') : target, content: 'Først kommer teksten.\n' } }];
+  ? [{ type: 'tool_use', id: `toolu_${number}`, name: 'Edit', input: { file_path: target, old_string: 'Først', new_string: mode === 'mends it' ? '# Først' : 'Siden' } }]
+  : [{ type: 'tool_use', id: 'toolu_0', name: 'Write', input: { file_path: mode === 'writes elsewhere' ? join(process.cwd(), 'notes.md') : mode === 'changes the brief' ? join(process.cwd(), 'playhouses/andersen/commissions/playhouses-andersen/author-brief-narrator.md') : target, content: 'Først kommer teksten.\n' } }];
 
 function use({ name, input }: Item): { content: string; is_error?: true } {
   const refused = { content: 'Permission denied.', is_error: true } as const;

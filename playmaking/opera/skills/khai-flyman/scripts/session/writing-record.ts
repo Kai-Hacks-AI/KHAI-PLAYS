@@ -40,7 +40,7 @@ ${table(['', ''], [
 
 ## Messages
 
-The first has ${message.characters} characters. Each later one is the output of the format checks and nothing else.
+The first has ${message.characters} characters. Each later one is the output of the format checks and nothing else. The runner ran them itself, on the author’s files as they were then.
 
 ${table(['', 'Began (UTC)', 'Seconds', 'End', 'What the program added', 'SHA-256 of the message'], turns.map(turn => [
   String(turn.number), turn.began ? turn.began.slice(0, 19).replace('T', ' ') : 'never', turn.milliseconds === null ? 'unknown' : String(Math.round(turn.milliseconds / 1000)), ENDS[turn.end], turn.told || 'not compared', code(turn.message),
