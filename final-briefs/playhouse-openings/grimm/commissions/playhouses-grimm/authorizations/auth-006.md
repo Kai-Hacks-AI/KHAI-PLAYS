@@ -29,8 +29,8 @@ sessions:
     message:
       - path: playhouses/grimm/playhouse.md
         sha256: "6e20aceb71c85d513aff1d3abd4e16a23b249137161dc5cf1b13c7f9c2240a6d"
-      - path: playhouses/grimm/company/README.md
-        sha256: "53ca4ff0a057ce869eb81e1418a921937dd1de4668f08b0637a6ba1bcce6377d"
+      - path: playhouses/grimm/commissions/playhouses-grimm/text-overview.md
+        sha256: "8fe127b45443a5d32814045e846bdd5e3fb4f434642b4af4d54913bb8f8cfe3b"
       - path: playhouses/grimm/company/teller.md
         sha256: "e9deeeebea252c82f5b300e298cb1a03fa0f7cf4007f909755d51da6e5b42b4a"
       - path: playhouses/grimm/company/process/von-hand-zu-hand.md
@@ -51,7 +51,7 @@ cost_ceiling: null
 
 # Authorization of the Critic's reading of Schauspielhaus Grimm
 
-This authorization covers one session. The Critic meets the finished Company once, at the commit named above: the Place, the overview and every accepted text, whole and in German. It gets one question, which the Owner has set, and an opening text that says only that somebody reads. Both stand beside this authorization.
+This authorization covers one session. The Critic meets the finished Company once, at the commit named above: the Place, the overview and every accepted text, whole and in German. Of the overview it gets a reading copy: the accepted words without the invitation to visitors at the end, because that asks a question of its own. It gets one question, which the Owner has set, and an opening text that says only that somebody reads. Both stand beside this authorization.
 
 The session is new. It has no tool, no web, no connector and no memory, and it knows nothing of any other session. It isn't told that it is called the Critic. It gets no brief, checklist, acceptance, earlier reading, Sourcebook, Repertoire, authorization or other house.
 

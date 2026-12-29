@@ -29,8 +29,8 @@ sessions:
         sha256: "0d3e3885810a8eadc13802ff43105d6818beb03aa0e59c97e9b263422f1d3d60"
       - path: playhouses/grimm/playhouse.md
         sha256: "6e20aceb71c85d513aff1d3abd4e16a23b249137161dc5cf1b13c7f9c2240a6d"
-      - path: playhouses/grimm/company/README.md
-        sha256: "53ca4ff0a057ce869eb81e1418a921937dd1de4668f08b0637a6ba1bcce6377d"
+      - path: playhouses/grimm/commissions/playhouses-grimm/text-overview.md
+        sha256: "8fe127b45443a5d32814045e846bdd5e3fb4f434642b4af4d54913bb8f8cfe3b"
       - path: playhouses/grimm/company/teller.md
         sha256: "e9deeeebea252c82f5b300e298cb1a03fa0f7cf4007f909755d51da6e5b42b4a"
       - path: playhouses/grimm/company/process/von-hand-zu-hand.md
@@ -49,7 +49,7 @@ cost_ceiling: null
 
 # Authorization of the second German reading of Schauspielhaus Grimm
 
-This authorization covers one session. A reader looks for errors in the German of the five artistic texts of the house, at the commit named above. It is one of the two readers whose German was tested, with the model, effort and instructions of that test. Only the number of texts in its first line is different.
+This authorization covers one session. A reader looks for errors in the German of the five artistic texts of the house, at the commit named above. Of the overview it reads a copy without the invitation to visitors at the end. It is one of the two readers whose German was tested, with the model, effort and instructions of that test. Only the number of texts in its first line is different.
 
 The texts arrive in 46 numbered passages that don't follow each other. The reader isn't told that they belong together, whose they are or what they are for. It gets no brief, checklist, acceptance, Sourcebook, earlier reading or authorization, and nothing of the other reader or the other house. The session is new, without a tool, web, connector or memory.
 

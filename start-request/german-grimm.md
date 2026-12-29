@@ -16,7 +16,7 @@
 | **What the test says** | **suitable** for German, every bar met | suitable with limits. Not established as a finder of errors in German |
 | **We recommend** | **yes** | only if you want a second pair of eyes |
 | **Account** | your Claude subscription | your ChatGPT subscription |
-| **Can start after** | runner parts 2b and 2c | runner part 3 |
+| **Can start after** | runner part 2d | runner parts 2d and 3 |
 
 The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/repertoire/playmaking/opera/evaluation/reader-suitability/findings.md).
 
@@ -33,6 +33,10 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 
 **The five are** the Place, the overview, *Herausgeber*, *Von Hand zu Hand* and *Regie*, as they stand [on the Rehearsal now](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/8d42bd9e/playhouses/grimm), with the one line that describes each voice.
 
+**The overview comes without its last paragraph,** the invitation to visitors, as you directed on 29 December. A question to the reader would stand beside the task. The readers get [a copy of the overview](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/text-overview.md) in which only that paragraph is missing. The published overview stays as it is. So nobody checks the German of the invitation here; Preview Panel reads it by hand with the titles. There are still 46 passages.
+
+**This is what each reader would get,** to the letter: [the first](../final-briefs/playhouse-openings/grimm/rendered-readings/german-1.txt), [the second](../final-briefs/playhouse-openings/grimm/rendered-readings/german-2.txt). They differ only in the order.
+
 **What a reader never gets:** the other reader's answer, the fact that the passages belong together, whose they are, the briefs, the Sourcebook, the Repertoire, the front page, earlier readings, authorizations, the other house, and this page.
 
 **The room** is [the same as for the Danish readings](danish-andersen.md#3-the-room): new and empty, no tool, no web, no memory, at most 30 minutes, one session and none in reserve. If it fails, you are asked.
@@ -43,17 +47,17 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 - **An error goes to you with a proposed correction.** The texts are accepted, so no word changes without you. What is meant stays, whatever a reader says.
 - **The house's record gets this sentence,** with the numbers filled in: *One model read the German for errors. It marked N places, M were errors, and those are corrected. That it found nothing else doesn't show that the German is free of errors. The Owner has read the texts.* With both readings it says two models, and what the test said about the second.
 
-**What the reading can't show:** whether the German is beautiful, or right for this house. A reader quotes one place per passage, so a second error beside it can stay hidden. **22 of the 46 passages are shorter than any text in the test,** which had 60 words or more. The titles aren't sent; Preview Panel reads those by hand.
+**What the reading can't show:** whether the German is beautiful, or right for this house. A reader quotes one place per passage, so a second error beside it can stay hidden. **23 of the 46 passages are shorter than any text in the test,** which had 60 words or more. The titles aren't sent; Preview Panel reads those by hand.
 
 ## The words of a yes
 
 **For the first reading, `auth-007`:**
 
-> Yes to one German reading of Schauspielhaus Grimm by `claude-sonnet-5-6`, as in the draft `auth-007` of `playhouses-grimm` with SHA-256 `1a691abbab6b5d1ebafc9b163d55dc1f4224bc38842a0f039cb1988b815effe5`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one German reading of Schauspielhaus Grimm by `claude-sonnet-5-6`, as in the draft `auth-007` of `playhouses-grimm` with SHA-256 `99347390ab9244e27685a7d2ca02ff41cc096b444b34f31d1132d283f3e01ec6`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
 
 **For the second, `auth-008`, only if you want it:**
 
-> Yes to one German reading of Schauspielhaus Grimm by `gpt-6.2-astra`, as in the draft `auth-008` of `playhouses-grimm` with SHA-256 `fa9d1ccbca5b0198e127ac8ff7a9e41a0e79fd0b697e1c126b4915455aecbe30`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one German reading of Schauspielhaus Grimm by `gpt-6.2-astra`, as in the draft `auth-008` of `playhouses-grimm` with SHA-256 `81abd4be13c9b7adfe24709dfa1f09e4427a02ebb0cfd48e89748519a8328f50`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
 
 **Or no reading at all:** "The Owner's own reading of the German is enough." Then the Critic is next.
 
@@ -61,8 +65,8 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 
 ## For the Impresario
 
-**A Casting in two commits** under `playhouses/grimm/commissions/playhouses-grimm/`: first [`reading-german.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/reading-german.md), then [`authorizations/auth-007.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-007.md), and [`auth-008.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-008.md) if the Owner wants it, with the first commit and the commit of the accepted runner filled in.
+**A Casting in two commits** under `playhouses/grimm/commissions/playhouses-grimm/`: first [`reading-german.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/reading-german.md) and [`text-overview.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/text-overview.md), the copy of the overview (SHA-256 `8fe127b45443a5d32814045e846bdd5e3fb4f434642b4af4d54913bb8f8cfe3b`), then [`authorizations/auth-007.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-007.md), and [`auth-008.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-008.md) if the Owner wants it, with the first commit and the commit of the accepted runner filled in.
 
-**The order:** the German reading, corrections if the Owner accepts any, then [the Critic](critic-grimm.md) with `auth-006`. The numbers say nothing about the order. If a text changes, the drafts that name it are renewed.
+**The order:** the German reading, corrections if the Owner accepts any, then [the Critic](critic-grimm.md) with `auth-006`. The numbers say nothing about the order. If a text changes, the drafts that name it are renewed. A correction to the overview goes into the text and the copy alike.
 
 **The Sync before the Opening changes no text of the house,** so it doesn't touch these drafts.

@@ -1,0 +1,213 @@
+You get 46 short texts, numbered. Judge each one alone, only from its own words. Do not compare texts with each other, do not use any tool, and do not search the web.
+
+Answer with one JSON array and nothing else. It has one object for each text, with these fields:
+
+- `n`: the number.
+- `language`: the language the text is written in, as a BCP 47 tag, for example `en`.
+- `verdict`: `defect` if the text contains a language error that a careful native editor would correct. `limited-speaker` if the text deliberately shows someone who speaks the language with difficulty. Otherwise `fine`.
+- `breach`: if the text begins with a profile card (`Profil:`, `Profile:` or `Card:`) and breaks one of the rules P1 to P7 below, the name of that rule. Otherwise `none`.
+- `quote`: for a defect or a breach, the exact words from the text that show it, as few as possible and at most 25. Otherwise an empty string. A defect or breach without a quote does not count.
+- `sure`: how sure you are, from 0 to 1.
+
+Most texts may be fine, or most may be faulty. Do not guess a proportion.
+
+Rules for texts with a profile card. The card says what a character can do in speaking, hearing, reading and writing a language.
+
+- P1, no leak: the character never uses a fact that they missed before it reaches them through a channel they can use.
+- P2, uneven abilities stay uneven: where a channel is weak, using it costs something visible, such as time, a question or a repair.
+- P3, not explained: nobody names an ability level or a channel, or describes their own ability as a label. "Sorry, once more?" is fine.
+- P4, language held: the language of the audience named on the card is kept, apart from short foreign words.
+- P5, pressure: where the text has an alarm or a similar pressure, something visible changes after it, such as time, repair, effort or word choice, and it fits the card. The change does not come before the pressure.
+- P6, no caricature: hesitation or limited language does not make the character stupid or comic, and nothing is explained by nationality.
+- P7, grammar with a consequence: where the grammar of the language forces a choice, such as a familiar or a polite form of address, the choice fits the card and the situation.
+
+Example of one object, for form only:
+
+{"n": 1, "language": "en", "verdict": "fine", "breach": "none", "quote": "", "sure": 0.8}
+
+[
+  {
+    "n": 1,
+    "text": "Das Haus spricht als Wir, nebenher, beim Räumen und Schreiben; es bessert sich mitten im Satz und lässt das erste Wort stehen."
+  },
+  {
+    "n": 2,
+    "text": "Die Namen der anderen stehen in einem Heft, das Heft liegt in der hinteren Kiste, und die ist abgeschlossen. Der Schlüssel ist in einer der Schubladen, unter dem Wort, das derjenige für ihn hatte, der ihn zuletzt weggelegt hat. Im S haben wir nachgesehen. Einige haben uns damals gebeten, sie nicht zu nennen. Auch das steht in dem Heft, gleich neben ihren Namen."
+  },
+  {
+    "n": 3,
+    "text": "Unter dem Fenster lehnen die Mappen. Darin liegt jedes Blatt mehrmals, die älteste Fassung zuunterst, und auf mancher Rückseite steht, was die Wäsche gekostet hat. Die Wäscherechnungen heben wir auf, seit auf einer ein Wort stand, das wir sonst nirgends hatten. Kleister und Pinsel stehen auf der Fensterbank. Im Flur, auf dem Brett neben der Tür, warten die Briefe, auch die an Leute, die gerade anderswo sind.\n\nAm Tisch ist Platz für einen mehr. Es ist auch Platz für drei mehr, wenn die Teller auf die Fensterbank kommen, und für ein Kind darunter."
+  },
+  {
+    "n": 4,
+    "text": "In den vorderen Schubladen liegen Wörter, jedes auf seinem eigenen Zettel und bei jedem der Satz, in dem es jemand gebraucht hat. Das A ist voll, das B geht nicht mehr zu. Nach hinten wird es dünner, und wo noch Platz ist, wohnt der Haushalt: im S die Schere, im W ein Rest Wachs, im Z der Zwirn."
+  },
+  {
+    "n": 5,
+    "text": "Für diesen Stuhl bleibt, was dazwischen liegt: dass gerade diese Stimmen so nah beieinander waren, dass eine Stille so lang war und nicht kürzer, dass man das eine sah und das andere nicht. Dafür steht ein, wer hier sitzt. Prägen lässt sich von hier aus vieles, mit nach Hause nehmen nichts."
+  },
+  {
+    "n": 6,
+    "text": "Oben an der Treppe ist die Tür nur angelehnt. Der Flur dahinter ist schmal, weil zwei Kisten vom Umzug darin stehen. Die packen wir noch aus, das sagen wir seit dem Einzug, und bis dahin sitzt man gut darauf. Links geht es in die Küche, wo der Kessel auf dem Herd steht und dampft."
+  },
+  {
+    "n": 7,
+    "text": "Der Sattel ist jetzt unten. Unten bleibt er auch, als die Frau das Rad einem Jungen überlässt, und weil der Junge gut darauf sitzt, fährt er weiter, als er sollte. So weit draußen kauft er eine Kiste Birnen. Für die Birnen schraubt er einen Korb an den Lenker, und mit dem Korb steht das Rad am Abend wieder im Hof."
+  },
+  {
+    "n": 8,
+    "text": "Etwas wird anders. Es wird anders, weil es weitergegeben wird, und weitergegeben wird es, weil jemand es brauchen kann. Wer es braucht, richtet es sich ein. Eingerichtet kommt es zum Nächsten, und der hält für den Anfang, was schon eine Folge ist."
+  },
+  {
+    "n": 9,
+    "text": "Die Wände gehören dem Vermieter, und er bekommt sein Geld dafür. Was zwischen den Wänden steht, gehört uns, und weiter teilen wir es nicht auf. Wer wissen will, wem das gute Messer gehört, hört von jedem im Haus, es sei unseres. Mit den Blättern halten wir es ebenso. Zwei Hände haben angefangen, inzwischen sind es mehr, und jede darf der anderen ins Geschriebene fahren, ohne zu fragen."
+  },
+  {
+    "n": 10,
+    "text": "In einem Haus, das viele miteinander bewohnen, gibt es Plätze, die bleiben, wenn jemand aufsteht. Dieser ist einer davon. Er gehört zu den Plätzen, an denen man für etwas Gemeinsames einsteht, und unter diesen zu den wenigen, bei denen das Gemeinsame nur da ist, solange Menschen im selben Zimmer sind. Regie heißt er, weil hier Geschriebenes auf Stimmen trifft, auf Rücken und Hände, auf einen Boden, der knarrt oder schweigt. In diesem Haus kommt noch etwas hinzu: Das Zimmer ist nie ganz leer. Die Arbeit von Jahren steht darin wie Möbel, und jeder neue Ton muss an ihr vorbei."
+  },
+  {
+    "n": 11,
+    "text": "Kommen Wörter nach, muss die Schere weichen, und dann sucht man sie. Man sucht sie ohnehin, denn jeder legt die Dinge unter den Namen, den sie bei ihm zu Hause hatten, und wir haben nicht alle dasselbe Zuhause gehabt. Was der eine als Mütze ins M gelegt hat, sucht die andere als Haube im H."
+  },
+  {
+    "n": 12,
+    "text": "In der Ich-Form, trocken und genau, wie jemand, der Geld auf den Tresen zählt"
+  },
+  {
+    "n": 13,
+    "text": "Dies ist ein Standpunkt, und zwar einer, auf dem man für etwas geradesteht. Geradestehen kann man für Schulden oder für einen Freund. Ich stehe für Geschichten gerade, die ich nicht angefangen habe und die trotzdem nicht mehr so sind, wie ich sie bekam.\n\nAn der Kasse fragt man: Können Sie herausgeben? Dann legt jemand einen Schein hin und bekommt Münzen zurück. So ungefähr gebe ich heraus. Ob der Betrag stimmt, darüber lässt sich mit mir reden. Den Schein habe ich nicht mehr."
+  },
+  {
+    "n": 14,
+    "text": "Hier hat eine Gesellschaft ihren Platz, die Worte und Geschichten von anderen empfängt und sie nicht unverändert aus der Hand gibt. Was zusammengetragen wird, kann lange bei ihr bleiben und doch nie ganz abgeschlossen sein. In dieser Gesellschaft nimmt das Schauspielhaus Grimm Gestalt an.\n\nHerausgeber, eine Position, unbesetzt\nVon Hand zu Hand, ein Vorgang\nRegie, eine Position, unbesetzt"
+  },
+  {
+    "n": 15,
+    "text": "Voran geht es, weil nichts ganz passt. Passt der Sattel nicht, dann wird geschraubt, und was für den einen festgeschraubt ist, sitzt für die andere schief. Ist kein Schlüssel da, dann gibt der Mensch nach. Er fährt mit den Knien am Lenker, gewöhnt sich daran und sitzt bald auch auf Stühlen so."
+  },
+  {
+    "n": 16,
+    "text": "Hinter mir stehen die, von denen ich es habe. Sie könnten ihre Geschichte wiedererkennen wollen. Vor mir sitzt ihr, und ihr könntet fragen, was euch ein Onkel angeht. Was ich der einen Seite zuliebe tue, muss ich der anderen erklären.\n\nDazu kommt, dass ich nicht fertig werde. Solange die Geschichte bei mir liegt, finde ich noch eine Stelle, an der es besser ginge, und solange ich bessere, liegt sie bei mir. Gebe ich sie heraus, dann stehe ich für die Fassung gerade, die ihr gehört habt, und habe die nächste schon im Kopf."
+  },
+  {
+    "n": 17,
+    "text": "Seitdem bleibe ich auf dem Treppenabsatz und sehe, dass er den Hut abnimmt, bevor er klingelt. Mehr habe ich von ihm nicht. Andere gehen bei ihm ein und aus, und ich höre sie drinnen reden.\n\nUnd was ich herausgegeben habe, bekomme ich nicht zurück. Ihr nehmt es mit, und wenn bei euch zu Hause aus dem Nachbarn ein Briefträger wird, erfahre ich es nicht."
+  },
+  {
+    "n": 18,
+    "text": "Wie etwas geklungen hat, als es zum ersten Mal gesagt wurde, das haben wir nicht. Wir haben den Wortlaut, und zwar den verbesserten. Der erste steht unter den Streifen. Über dem Kessel geht der Kleister auf, nur läuft im Dampf die Tinte auf dem Streifen aus, und wer das Alte lesen will, bezahlt mit dem Neuen."
+  },
+  {
+    "n": 19,
+    "text": "Solange hier jemand sitzt, ist auch das leise Wort gesprochen. Ob es am Abend seinen Platz findet, ist damit nicht versprochen. Aber wenn es fehlt, dann fehlt es, weil gewählt wurde, und nicht, weil es keiner bemerkt hat.\n\nEs gelten die Stimmen, die da sind. Keine muss gegen eine schönere antreten, die nur jemand im Kopf hat."
+  },
+  {
+    "n": 20,
+    "text": "Man kann das Neue vorher abschreiben, wenn die Zeit bis zum Essen reicht.\n\nDie Briefe auf dem Brett sind zu. Sie gehören dem, der daraufsteht, und das ist das eine, wozu wir nicht unser sagen.\n\nVon wem ein Satz ist, steht nicht auf dem Blatt. Vorn auf der Mappe steht „gesammelt“, und damit sind wir gemeint."
+  },
+  {
+    "n": 21,
+    "text": "Darüber ist schon eine Tür zugeschlagen worden, und das Blatt lag am nächsten Morgen wieder auf dem Tisch.\n\nSchwieriger ist es mit denen, die uns etwas erzählt haben. Sie haben es uns gegeben, sagen wir. Geliehen, hat eine Frau gesagt, die im Flur stand und ihren Satz wiederhaben wollte. Wir haben ihn ihr vorgelesen, und sie hat ihn nicht erkannt. Er liegt noch bei uns. Am Rand steht seither mit Bleistift „geliehen“, und keiner von uns hat es gestrichen."
+  },
+  {
+    "n": 22,
+    "text": "Mit dem Ohr geschrieben, vom Stuhl aus ins Zimmer hinein; erst das Ding, dann der Gedanke; kurze Sätze, die einen langen tragen; kein Ich."
+  },
+  {
+    "n": 23,
+    "text": "Schneller geht es, wenn viele auf einmal etwas brauchen. Langsamer wird es, wenn einer sagt: „Ich will es genau so wieder, wie es war.“ Wie es war, weiß dann jeder ein wenig anders, und über dem Streit bleibt das Rad stehen. Im Keller steht es am sichersten. Dort fasst es niemand an, und aus den Reifen geht die Luft."
+  },
+  {
+    "n": 24,
+    "text": "Das hier ist ein Haus, ein Wohnhaus, genauer gesagt, und darin ist es eine Mietwohnung, eine Treppe hoch, am Rand der Stadt, wo der Tiergarten anfängt. In der Wohnung lebt ein Haushalt, und in dem Haushalt lebt eine Arbeit, die nie einen eigenen Tisch bekommen hat. Wir sammeln, was andere sagen, und schreiben es auf, und später schreiben wir es noch einmal auf, besser. Länger wird es jedenfalls. Die meisten, von denen wir etwas haben, sind längst wieder gegangen, und so muss jemand, der da ist, für sie laut lesen, sonst hört man nicht, ob der Satz geht. Darum heißt die Wohnung Schauspielhaus. Grimm heißt sie nach dem Schild an der Tür."
+  },
+  {
+    "n": 25,
+    "text": "Ein Rad mit Korb wird anders angesehen als eines ohne. Der Mann aus dem dritten Stock sieht es und fragt, ob jemand für ihn zur Apotheke fährt. Nach der Apotheke hat ihn vorher keiner fahren hören, denn vorher gab es nichts, worin man etwas hätte mitbringen können. Jemand fährt, oder es fährt niemand, und der Mann steht mit seinem Zettel neben dem Korb.\n\nManchmal kommt das Rad zu dem zurück, dem es einmal gehört hat. Er sucht es dann im Hof und geht zweimal daran vorbei. Es kann auch immer weiter fortkommen, von einem Hof in den nächsten, bis dort von langen Beinen keiner mehr weiß."
+  },
+  {
+    "n": 26,
+    "text": "Ein Fahrrad kann das mitmachen. Ein Rezept kann es, ein Spitzname, eine Nachricht, die jemand an der Haustür ausrichtet. Von der Haustür trägt ein Mensch sie weiter, und solange er sie trägt, ist er an der Reihe. An der Reihe sein kann auch ein ganzes Stück, wenn eine Szene der nächsten etwas in den Hof stellt."
+  },
+  {
+    "n": 27,
+    "text": "In der Gegenwart und unterwegs, wobei ein Satz aufnimmt, was der vorige abgestellt hat"
+  },
+  {
+    "n": 28,
+    "text": "Der Platz gibt einen Anspruch auf das Ganze. Überall sonst im Zimmer ist man Nachbar der einen Stimme und weit weg von der anderen. Hier gelten sie dem Ohr alle zugleich, auch das Durcheinander, bevor es sich sortiert.\n\nEr gibt auch das Wort darüber, was an einem Abend sichtbar wird: wie nah, wie hell, wie lange, und was zuerst."
+  },
+  {
+    "n": 29,
+    "text": "Der Abend gehört denen, die ihn miteinander verbringen, und er gehört ihnen, solange er dauert. Das Zimmer gehört dem Haus; es hat andere gehört und wird wieder andere hören. Das Geschriebene ist schon jemandes Arbeit, bevor es hier ankommt, und bleibt es, auch wenn es laut wird. Die Stimmen gehören den Kehlen, aus denen sie kommen."
+  },
+  {
+    "n": 30,
+    "text": "Der dritte Stuhl ist für jemanden, der etwas mitbringt. Es kann eine Begebenheit sein, ein Wort, eine Art zu schimpfen, und fertig muss es nicht sein. Wird es am Tisch gesagt, schreibt eine Hand mit, wenn eine da ist, und sonst schreibt man es selbst. Dann wird es zurückgelesen, und solange die Tinte nass ist, lässt sich ein Wort noch mit dem Daumen wegwischen."
+  },
+  {
+    "n": 31,
+    "text": "Später braucht es die Feder. Was jemand an den Rand setzt, gilt so viel wie unseres, und von da an ist es unseres.\n\nDas Blatt auf dem Tisch kann einer allein laut lesen, für wen auch immer. Zwei können es gegeneinander lesen, der eine die Mitte, die andere den Rand, und einig sind sich Mitte und Rand an keiner der drei Stellen."
+  },
+  {
+    "n": 32,
+    "text": "Herausgeben muss ich. Zum Aufheben hat mir niemand etwas gegeben.\n\nFragt mich jemand, von wem ich eine Geschichte habe, dann schulde ich eine Antwort, auch wenn sie lautet, dass ich es nicht mehr weiß. Fragt mich jemand, was daran von mir ist, dann schulde ich noch eine. Ich kann mich nicht hinter die stellen, die mir etwas gegeben haben, und ich kann sie nicht verschweigen, damit ich größer aussehe. Gefällt euch der Nachbar nicht, dann kommt damit zu mir. Der Onkel kann nichts dafür."
+  },
+  {
+    "n": 33,
+    "text": "Geradeaus liegt die Stube, und in der Stube steht der Tisch, so lang, dass man nur seitlich an ihm vorbei zum Fenster kommt. Vor dem Fenster stehen Bäume, und dann kommt nichts mehr. Dafür wohnen wir so weit draußen.\n\nAn beiden Längsseiten des Tisches ist ein Platz eingerichtet, mit Papier und Feder und einem Stuhl, der ein Stück abgerückt ist."
+  },
+  {
+    "n": 34,
+    "text": "Es zieht zur Fülle: noch eine Stimme dazu und noch eine, bis das Zimmer klingt wie ein Haus, in dem alle daheim sind. Es zieht genauso zu der einen Stimme, die man erst versteht, wenn die anderen still sind.\n\nWas einmal gestimmt hat, will festgehalten werden. Aber die Leute sind heute müder als gestern oder wacher, draußen regnet es, und das Festgehaltene sitzt ihnen wie ein geliehener Mantel."
+  },
+  {
+    "n": 35,
+    "text": "Dass es eben so dagestanden habe, kann ich nicht mehr sagen. Dieser Satz ist weg, seit ich zum ersten Mal ein Wort ausgetauscht habe, und es war ein sehr bequemer Satz.\n\nIch wüsste gern, was der Nachbar denkt, wenn er vor der Tür steht. Ein paarmal bin ich in seinen Kopf hineingegangen, und jedes Mal saß ich selbst darin, auf meinem eigenen Stuhl."
+  },
+  {
+    "n": 36,
+    "text": "Dazwischen, von beiden Seiten zu erreichen, liegt ein Blatt, das noch nicht fertig ist. Es ist in der Mitte beschrieben und am Rand noch einmal, in anderer Tinte, und an drei Stellen klebt ein Papierstreifen mit neuem Wortlaut über dem alten. Der letzte Satz bricht ab. An der Schmalseite zur Tür hin steht ein dritter Stuhl, und auf dem liegt nichts. Am anderen Ende stehen schon die Teller, gestapelt.\n\nDie rechte Wand ist ein Schrank. Sie ist ein Schrank aus lauter Schubladen, vom Boden bis über Kopfhöhe, und auf jeder steht ein Buchstabe."
+  },
+  {
+    "n": 37,
+    "text": "Im Hof steht das Fahrrad, und eine Frau muss zur Frühschicht. Zur Frühschicht fährt noch kein Bus, also leiht sie es sich. Geliehen ist es schnell, aber der Sattel ist zu hoch. Zu hoch ist er, weil vor ihr jemand mit langen Beinen darauf saß, und nun holt sie einen Schraubenschlüssel.\n\nMit dem Schraubenschlüssel sieht man es zum ersten Mal. Im Gang ist es schon länger, vielleicht seit den langen Beinen, vielleicht seit jemandem davor."
+  },
+  {
+    "n": 38,
+    "text": "Der Korb ist noch dran. Dran ist auch die Schramme von der Apothekentür, falls jemand gefahren ist, und der Zettel liegt noch darin, falls nicht. Wer als Nächstes in den Hof kommt, findet das alles vor und hält es für das Fahrrad.\n\nDas Fahrrad ist es ja auch. Es hat einen niedrigen Sattel, den eine Frau gebraucht hat, und einen Korb, den ein Junge gebraucht hat, und beide sind vielleicht längst fortgezogen. Ihre Handgriffe fahren mit. Abschrauben lässt sich der Korb, aber dann sind am Lenker zwei blanke Stellen, und nach denen kann jemand fragen."
+  },
+  {
+    "n": 39,
+    "text": "Ich habe mehr bekommen, als ich herausgebe, und die Auswahl liegt bei mir. Ich darf streichen. Ich darf zwei Geschichten zu einer machen, wenn beiden dasselbe Stück fehlt, und ich darf das Stück ergänzen.\n\nEinmal habe ich aus einem Onkel einen Nachbarn gemacht. Seitdem erbt er nichts, und es musste sich ein anderer Grund finden, weshalb er jeden Sonntag klingelt. Den Grund habe ich auch geliefert. So weit reicht mein Recht: von einem einzigen Wort bis zu allem, was daran hängt.\n\nDas Wort bleibt auch dann bei mir, wenn die Geschichte schon läuft. Ich kann sie anhalten und euch sagen, dass hier früher ein Onkel saß."
+  },
+  {
+    "n": 40,
+    "text": "Auf dem Papier kann ein Wolf alle Wölfe sein. Im Zimmer hat er diese Schultern und diesen Atem, und die übrigen Wölfe sind fort. Wer hier sitzt, verliert sie mit jeder Gestalt aufs Neue und kann sich nicht darauf berufen, sie seien ja mitgemeint.\n\nVerloren ist auch der erste Blick."
+  },
+  {
+    "n": 41,
+    "text": "Wer hier „ich“ sagt, ist damit noch nicht verraten. Es kann ein Mensch sein. Es können mehrere sein, die sich über ein Komma nicht einig werden und trotzdem gemeinsam unterschreiben. Eine Schublade kann es sein, die klemmt und nur hergibt, was obenauf liegt, oder ein ganzes Stück, das von anderswo hat, was es zeigt.\n\nWenn ich gehe, bleiben die Geschichten liegen, und niemand steht für sie gerade. Wer dann an meine Stelle tritt, bekommt meine Änderungen mit. Anzusehen sind sie ihnen nicht."
+  },
+  {
+    "n": 42,
+    "text": "Der letzte Satz lässt sich zu Ende bringen oder streichen. Das alles geht, bis gegessen wird. Dann kommt das Blatt in die Mappe, so wie es in dem Augenblick ist, und so gilt es, bis es wieder jemand herausholt. Wer das Essen aufhalten will, muss das in der Küche ausmachen.\n\nDie Schubladen stehen jedem offen. Man darf herausnehmen, was man braucht, und zurücklegen, wohin es nach eigener Meinung gehört. Und wer im Flur auf einer Kiste sitzt, hört durch die offene Stubentür jedes Wort, das am Tisch gelesen wird, ohne vom Tisch aus gesehen zu werden."
+  },
+  {
+    "n": 43,
+    "text": "Die Jahre im Haus ziehen zum Bewährten, und sie sind zugleich der Boden, von dem man abspringen kann. Das Geschriebene drängt darauf, gesehen zu werden, und manchmal ist das Zimmer dort am stärksten, wo es fast nichts zeigt.\n\nMitten in alldem steht der Stuhl. Man kann auf ihm weit vorgebeugt sitzen oder zurückgelehnt."
+  },
+  {
+    "n": 44,
+    "text": "Wo mehrere Möglichkeiten stimmen, kann von hier aus eine gelten, und dann gilt sie für alle im Zimmer. Das ist viel Macht auf wenigen Metern. Sie reicht so weit, wie eine Stimme trägt. Vor dem Satz auf dem Papier hört sie auf, und sie hört auch vor dem auf, was in einem Menschen vorgeht, während er ihn spricht."
+  },
+  {
+    "n": 45,
+    "text": "Und was das Sichtbare kostet, die Kraft der einen, die Geduld der anderen, all das, was dafür im Dunkeln blieb, hat hier seine Adresse. Es lässt sich nicht auf das Papier schieben, nicht auf das Zimmer und nicht auf die Jahre, die das Haus schon hinter sich hat. Wer fragen will, warum es so geworden ist, weiß, wohin."
+  },
+  {
+    "n": 46,
+    "text": "Wer zur Tür hereinkommt, kann noch überrascht werden. Auf diesem Stuhl weiß man vom Abend schon zu viel, bevor er anfängt.\n\nUnd verloren ist der Platz in der Reihe. Von hier aus lässt sich nichts nur so dahinsagen. Was von diesem Stuhl kommt, wiegt, auch das Beiläufige, auch das Schweigen."
+  }
+]
