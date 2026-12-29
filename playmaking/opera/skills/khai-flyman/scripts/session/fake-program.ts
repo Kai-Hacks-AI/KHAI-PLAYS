@@ -39,7 +39,8 @@ if (mode === 'with a child that stays') {
   mkdirSync(folder, { recursive: true });
   const block = (text: string) => ({ type: 'text', text });
   const opening = words.includes('--system-prompt-file') ? readFileSync(after('--system-prompt-file'), 'utf8') : 'You are an agent.\n\nBe brief.';
-  const before = mode === 'more before it' ? [opening, 'And more.'] : [mode === 'another opening' ? 'Be strict.' : mode === 'a word more of its own' ? `${opening}\nBe kind.` : opening];
+  const turned = (text: string) => text.split('\n').reverse().join('\n');
+  const before = mode === 'its own words in another order' ? [turned(opening)] : mode === 'more before it' ? [opening, 'And more.'] : [mode === 'another opening' ? 'Be strict.' : mode === 'a word more of its own' ? `${opening}\nBe kind.` : opening];
   const shape = { system: ['You are a Claude agent.', ...before].map(block), tools: [] };
   const own = { role: 'user', content: [...(mode === 'tells whose login it is' ? [block('<system-reminder>\nThe address is nobody@example.org.\n</system-reminder>\n')] : []), block(mode === 'another message' ? `${message} and more` : message)] };
   const note = { role: 'system', content: [block(`# Environment\n - Folder: ${process.cwd()}\n\nToday's date is 2027-01-02.`)] };

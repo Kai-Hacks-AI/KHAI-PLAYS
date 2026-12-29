@@ -33,7 +33,7 @@ test('it says that a reading would count, and what the login adds to the notes',
   const { good, said, room } = await dry(t, 'notes for itself');
   assert.equal(good, true);
   assert.match(said, /also attachment credential_org/);
-  assert.match(said, /the same as without the login, line for line/);
+  assert.match(said, /the same as without the login, line for line and in the same order/);
   assert.match(said, /would count\.[\s\S]*never counts/);
   assert.equal(readFileSync(join(room, 'message.txt'), 'utf8'), NEUTRAL);
   assert.equal(readFileSync(join(room, 'dry-run.txt'), 'utf8'), `${said}\n`);
@@ -50,6 +50,13 @@ test('what the model got beside the message is shown, and nobody\'s address with
   assert.match((await dry(t, 'no word of what stood before')).said, /don't show everything[\s\S]*would NOT count/);
   assert.match((await dry(t, 'another model')).said, /differs in: model[\s\S]*would NOT count/);
   assert.match((await dry(t, 'keeps the login')).said, /The login stands in .*debug\.log[\s\S]*would NOT count/);
+});
+
+test('the same lines in another order are told as that, and would not count', async t => {
+  const { good, said } = await dry(t, 'its own words in another order');
+  assert.equal(good, false);
+  assert.match(said, /NOT the same as without the login: the same lines in another order, from line 2 on\n {2}without the login: You are an agent\.\n {2}with the login: Be brief\.\n[\s\S]*would NOT count: another message/);
+  assert.doesNotMatch(said, /more:|fewer:|line for line/);
 });
 
 test('a login that has run out is renewed here and comes back', async t => {

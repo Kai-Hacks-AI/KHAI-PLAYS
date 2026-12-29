@@ -79,7 +79,7 @@ function writeRecord(room: Room, accepted: Accepted, message: Message, reading: 
 }
 
 /** Runs the program once in a room that holds only the message. It returns what happened and judges by one rule for all.
-    `expected` is what stood around the same message in a trial on this computer. Not one line may be more or fewer. */
+    `expected` is what stood around the same message in a trial on this computer. Not one line may be more or fewer, or stand in another place. */
 export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], expected: Sent | null, more: Record<string, string> = {}, moreWords: string[] = []): Promise<{ reading: Reading; remarks: string[]; sent: Sent | null }> {
   const { began, milliseconds, exitCode, end: ended } = await run({
     program, words: adapter.words(session, room).toSpliced(1, 0, ...moreWords), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
@@ -93,8 +93,8 @@ export async function read(stage: Stage, adapter: Adapter, program: Parameters<t
     if (exitCode !== 0) return 'error';
     if (ran?.otherSkills.length) return 'another Skill';
     if (ran && differences(accepted, ran).length) return 'another program';
-    const { more: added, fewer } = expected && sent ? apart(expected.around, sent.around) : { more: [], fewer: [] };
-    return told === 'answered' && (expected && !sent || added.length || fewer.length) ? 'another message' : told;
+    const same = !expected || sent !== null && apart(expected.around, sent.around).from === null;
+    return told === 'answered' && !same ? 'another message' : told;
   })();
   return { remarks, sent, reading: { began, milliseconds, end, exitCode, ran, answer: answer.trim() ? Buffer.from(answer) : null, said: said?.length ? said : null, secrets } };
 }

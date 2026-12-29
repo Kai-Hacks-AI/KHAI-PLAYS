@@ -47,8 +47,9 @@ export function sentBy(kept: Item[], message: string, room: string): Sent | null
   return { ...all[0], notes: [...new Set(kept.map(item => item.attachment ? `attachment ${item.attachment.type}` : String(item.type)))].sort() };
 }
 
-/** Lines that only one of the two has. */
-export function apart(expected: string[], was: string[]): { more: string[]; fewer: string[] } {
+/** Lines that only one of the two has, and the first place where they part. Null when they are the same line for line, in the same order. */
+export function apart(expected: string[], was: string[]): { more: string[]; fewer: string[]; from: number | null } {
   const without = (all: string[], taken: string[]) => { const left = [...taken]; return all.filter(line => { const at = left.indexOf(line); if (at < 0) return true; left.splice(at, 1); return false; }); };
-  return { more: without(was, expected), fewer: without(expected, was) };
+  const from = Array.from({ length: Math.max(expected.length, was.length) }, (_, at) => at).find(at => expected[at] !== was[at]);
+  return { more: without(was, expected), fewer: without(expected, was), from: from ?? null };
 }
