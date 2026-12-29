@@ -33,7 +33,7 @@ $TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TU
 $SETTINGS = '{"disableBundledSkills":true,"skillOverrides":{"doctor":"off","plugin-authoring":"off","eval-builder":"off"}}'
 $SKILL_SRC = "playmaking/opera/skills/$SKILL"
 $STANDIN_SHA = '13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9'
-$SENT_SHA = 'a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d'
+$SENT_SHA = '2d9c0c19683282976277333068031f645e4a51f783508965dd5b1e08fd25f4cd'
 $AUTH = "$Commission/authorizations/$AuthName"
 $UNIT = ($Commission -split '/')[0, 1] -join '/'
 if ($Draft -and $Step -ne 'check') { throw 'STOP: -Draft is only for check. Every other step needs the cast authorization' }

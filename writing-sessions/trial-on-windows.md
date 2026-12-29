@@ -16,7 +16,7 @@
 | **It keeps no memory** | until now it told the author of a folder for memories in the empty room. The authorizations say "without memory", and now that is so |
 | **Only the pasted login counts** | a login file in the program's folder stops the session, and so does a key that is billed by use |
 | **`setup` makes the trial itself** | with the stand-in, without an account, and keeps what the program said there. It takes half a minute longer |
-| **The first request is compared while the author begins** | one line more or fewer than in that trial, or a part that no record shows, and the session is stopped and is over |
+| **The first request is compared while the author begins** | one line more, fewer or in another place than in that trial, or a part that no record shows, and the session is stopped and is over |
 | **Every later request is compared at the end** | if the program added words of its own, the script stops and names a private file with those lines |
 
 **When a login runs out can't be read from it.** One from `claude setup-token` holds for a year from the day it was made. If it has run out, the first message fails and nothing has been written.
@@ -40,10 +40,10 @@ These files of [`start`](start) go to `%PUBLIC%\khai-plays\start`, with exactly 
 
 | File | SHA-256 |
 |---|---|
-| `write-session.ps1` | `fabf4677de89ae2d6bae9b012669a5e815860dd766c6cedc30ea4f0b496bbb4f` |
+| `write-session.ps1` | `61c74a8653f4bb4362ed00f4888f3377b69b5666cd9140aadeae3da80f0315b2` |
 | `start-playhouse.ps1` | `b6a501b1f28a3ddeed2808c8cf82671eb4bffd05a19c9124f475bdcc70870d7e` |
 | `tryout-standin.mjs` | `13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9` |
-| `what-was-sent.ts`, new: compares what the model got | `a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d` |
+| `what-was-sent.ts`, new: compares what the model got | `2d9c0c19683282976277333068031f645e4a51f783508965dd5b1e08fd25f4cd` |
 | `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |
 
 ## The trial
@@ -99,7 +99,7 @@ On Linux, with the real program 2.1.358, invented logins and stand-ins for the m
 | With a renewable login in the program's folder, and the guard against it taken out | the address reached the model, and the session is over. The message doesn't name it |
 | The program adds a line later on | stopped, goes on only with `-Seen` |
 
-The comparison has seven tests, `node --test writing-sessions/trial/what-was-sent.test.ts`. **Windows is yours.** How the real login behaves shows only on the day, and then the first request decides.
+The comparison has eight tests, `node --test writing-sessions/trial/what-was-sent.test.ts`. **Windows is yours.** How the real login behaves shows only on the day, and then the first request decides.
 
 **The comparison is one new TypeScript file.** The start files stay PowerShell until the runner can hold a writing session. Then both go.
 

@@ -74,9 +74,9 @@ Merge with a merge commit, so that the commit that it names stays there.
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
-| `write-session.ps1`, finds the Rehearsal by the name of the commission, offers our Skill alone, and stops if anything else reaches the author | `fabf4677de89ae2d6bae9b012669a5e815860dd766c6cedc30ea4f0b496bbb4f` |
+| `write-session.ps1`, finds the Rehearsal by the name of the commission, offers our Skill alone, and stops if anything else reaches the author | `61c74a8653f4bb4362ed00f4888f3377b69b5666cd9140aadeae3da80f0315b2` |
 | `tryout-standin.mjs`, writes down which Skills are offered | `13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9` |
-| `what-was-sent.ts`, new: compares what the model got | `a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d` |
+| `what-was-sent.ts`, new: compares what the model got | `2d9c0c19683282976277333068031f645e4a51f783508965dd5b1e08fd25f4cd` |
 | `start-playhouse.ps1`, knows this text | `b6a501b1f28a3ddeed2808c8cf82671eb4bffd05a19c9124f475bdcc70870d7e` |
 | `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |
 

@@ -1,6 +1,6 @@
 # The runner judges what was sent (company/75)
 
-**One commit on the Rehearsal's tip `b63d0557`:** [`79bd283a`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/79bd283ab67225a10c45c005ab6ab2bd6e178409). The route is `workshop/opera/session-runner/what-was-sent` → `rehearsal/opera/session-runner`.
+**Two commits on the Rehearsal's tip `b63d0557`:** [`79bd283a`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/79bd283ab67225a10c45c005ab6ab2bd6e178409), and [`0613e1af`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/0613e1afadc82c3fae58b54c3e1256400be6ae4d) with the Owner's correction: the order of the lines counts too. The route is `workshop/opera/session-runner/what-was-sent` → `rehearsal/opera/session-runner`.
 
 ## What we found
 
@@ -19,7 +19,7 @@ node session-runner/look-again.ts <runner>/scripts/session <room of auth-007>
 | | |
 |---|---|
 | **The request decides** | it is put together from the program's own records, and every hash is worked out again. Our message once, by itself, no tool, no field that we don't know |
-| **What stands around the message is compared** | with a trial without an account, line for line. `start` makes that trial itself, before anything is begun. If it fails, the reading isn't used up |
+| **What stands around the message is compared** | with a trial without an account, line for line and in the same order. `start` makes that trial itself, before anything is begun. If it fails, the reading isn't used up |
 | **The program asks for nothing else** | `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`. In our trials no address went out any more, also when the login was renewed |
 | **A login that runs out soon is refused** | before the reading begins. A dry run renews it |
 | **`khai dry-run <program> <version> <model> <effort>`** | one neutral message through the real login. It shows what the login adds, covers addresses, and says whether a reading would count |

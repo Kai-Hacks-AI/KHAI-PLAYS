@@ -88,6 +88,9 @@ export function judge(requests: Request[], expected: Expected, firstOnly = false
   const more = without(first.said, expected.first), fewer = without(expected.first, first.said);
   const problems: string[] = [], lines = [...more.map(line => `first request, more:  ${line}`), ...fewer.map(line => `first request, fewer: ${line}`)];
   if (first.unknown) problems.push('the first request held something that no record shows');
+  // The same lines in another order are not the same either.
+  const from = first.said.findIndex((line, at) => line !== expected.first[at]);
+  if (!more.length && !fewer.length && from >= 0) { problems.push('the first request held the same lines as without an account, but in another order'); lines.push(`first request, from here in another order: ${first.said[from]}`); }
   if (more.length || fewer.length) problems.push(`beside the brief the first request held ${more.length} lines more and ${fewer.length} fewer than without an account`);
   if (!firstOnly) {
     const known = new Set([...expected.ever, ...expected.first]);

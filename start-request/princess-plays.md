@@ -47,13 +47,13 @@ Everything lies in [`writing-sessions`](../writing-sessions). Copy the folder `s
 
 | File in `start` | SHA-256 |
 |---|---|
-| `write-session.ps1`, does the work | `fabf4677de89ae2d6bae9b012669a5e815860dd766c6cedc30ea4f0b496bbb4f` |
+| `write-session.ps1`, does the work | `61c74a8653f4bb4362ed00f4888f3377b69b5666cd9140aadeae3da80f0315b2` |
 | `start-grimm-play.ps1`, room `%PUBLIC%\khai-plays\room-4` | `a863ca246c7f9b2fc9c1b679ea7333f543ffda38f74dcdd69ba82d5bda35afd9` |
 | `start-andersen-play.ps1`, room `%PUBLIC%\khai-plays\room-5` | `722c4af2b3ca56fe874a146a08e80e6b7a609a9cac17ab6152ac949d6c3c01ce` |
 | `write-grimm-play.txt`, the first message | `7fcd4846ab4213c66a10368c84fb43aec549c54220a00fafe9421d2624d6337c` |
 | `write-andersen-play.txt`, the first message | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 | `tryout-standin.mjs`, stands in for the model in `check` | `13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9` |
-| `what-was-sent.ts`, new: compares what the model got | `a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d` |
+| `what-was-sent.ts`, new: compares what the model got | `2d9c0c19683282976277333068031f645e4a51f783508965dd5b1e08fd25f4cd` |
 
 **Before the house has opened,** the setup of the Andersen Play can be tried on Windows already: [the trial](../writing-sessions/trial-andersen-play.md).
 
