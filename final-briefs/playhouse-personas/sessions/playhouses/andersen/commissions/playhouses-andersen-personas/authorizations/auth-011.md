@@ -31,7 +31,7 @@ sessions:
       sha256: "040fd6ffbef092cfe871faa9d46c53f38bb13f6b5abcc7bfe4903b33f7cd724e"
     inputs:
       - path: playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md
-        sha256: "6dc599dbaa329648922b757ebae52c27b8442fe12f1995bb2eabdc1969eb285b"
+        sha256: "86e52375c24153e3b43ecea8718870e12f4f5ade8494f97b6bab5943a54c9c93"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "e0889fe405f1902cb89b5adb1d04c50c5f4563dfdabddffad65c80dcdd43d2c0"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md

@@ -31,7 +31,7 @@ sessions:
       sha256: "c46c251fa737b7d48c88fb8bd18af2d2799568319bc5bfd99fa496188df556f5"
     inputs:
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-jacob.md
-        sha256: "9414b93ef61e1fa3660170ad8214ec29497fc5e997eaea3cb035daed0960b717"
+        sha256: "026ee5c224b608df447b0d97bdb2851d9e33951fc5b73ed063ba5f5c23fa1d9c"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "e0889fe405f1902cb89b5adb1d04c50c5f4563dfdabddffad65c80dcdd43d2c0"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md

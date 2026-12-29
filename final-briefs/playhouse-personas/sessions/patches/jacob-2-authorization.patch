@@ -1,6 +1,6 @@
-From 71c37951c46b0e275c96a847713ec7b4c98ac1a3 Mon Sep 17 00:00:00 2001
+From 2831a88c1a112f6f6cc505f3e09e267d74bcf7f9 Mon Sep 17 00:00:00 2001
 From: Preview Panel <preview-panel@plays.kaihacks.ai>
-Date: Tue, 29 Dec 2026 23:16:23 +0000
+Date: Tue, 29 Dec 2026 23:45:18 +0000
 Subject: [PATCH] CAST: the authorization of Jacob Grimm's writing session
  (auth-011)
 
@@ -13,7 +13,7 @@ Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
 
 diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/authorizations/auth-011.md b/playhouses/grimm/commissions/playhouses-grimm-personas/authorizations/auth-011.md
 new file mode 100644
-index 0000000..a6df8d7
+index 0000000..50917f2
 --- /dev/null
 +++ b/playhouses/grimm/commissions/playhouses-grimm-personas/authorizations/auth-011.md
 @@ -0,0 +1,83 @@
@@ -50,7 +50,7 @@ index 0000000..a6df8d7
 +      sha256: "c46c251fa737b7d48c88fb8bd18af2d2799568319bc5bfd99fa496188df556f5"
 +    inputs:
 +      - path: playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-jacob.md
-+        sha256: "9414b93ef61e1fa3660170ad8214ec29497fc5e997eaea3cb035daed0960b717"
++        sha256: "026ee5c224b608df447b0d97bdb2851d9e33951fc5b73ed063ba5f5c23fa1d9c"
 +      - path: playmaking/opera/skills/khai-playwright/SKILL.md
 +        sha256: "e0889fe405f1902cb89b5adb1d04c50c5f4563dfdabddffad65c80dcdd43d2c0"
 +      - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md

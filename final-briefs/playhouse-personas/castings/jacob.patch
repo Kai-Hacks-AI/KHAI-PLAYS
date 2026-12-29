@@ -1,7 +1,7 @@
 From 4aa09d1ac8ad7400152eed51735168444e9c9208 Mon Sep 17 00:00:00 2001
 From: Preview Panel <preview-panel@plays.kaihacks.ai>
 Date: Tue, 29 Dec 2026 22:12:31 +0000
-Subject: [PATCH] CAST: the package for a Persona of Jacob Grimm
+Subject: [PATCH 1/2] CAST: the package for a Persona of Jacob Grimm
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
@@ -268,6 +268,60 @@ index 0000000..8ec1454
 +## What is not done here
 +
 +No Position is filled, and `company/README.md` stays as it is. If the Persona is refused or wasn't written, nobody takes his place.
+-- 
+2.43.0
+
+
+From a10248d88b9d1df30a95ef1cdb9e00cd58338985 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 23:44:35 +0000
+Subject: [PATCH 2/2] CAST: the briefs for Jacob Grimm follow the full reading
+ of the letter
+
+Scene Shop read the whole letter that carries the question. The question stays, and the briefs say what the letter supports and where it stops.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../playhouses-grimm-personas/author-brief-jacob.md           | 4 ++--
+ .../playhouses-grimm-personas/operator-brief-jacob.md         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-jacob.md b/playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-jacob.md
+index 297c33d..77ddeee 100644
+--- a/playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-jacob.md
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-jacob.md
+@@ -36,7 +36,7 @@ sources:
+   - section: "Four letters"
+     id: "url:https://digital.ub.uni-paderborn.de/ihd/download/pdf/6598497"
+     language: de
+-    edition: "Jacob Grimm to August Ludwig Reyscher, Berlin, 23 November 1845, in Briefe der Brüder Grimm, collected by Hans Gürtler, ed. Albert Leitzmann, Jena 1923, no. 3, p. 120; digital text"
++    edition: "Jacob Grimm to August Ludwig Reyscher, Berlin, 23 November 1845, in Briefe der Brüder Grimm, collected by Hans Gürtler, ed. Albert Leitzmann, Jena 1923, no. 3, pp. 120-121; the whole printed text was read, not the autograph; three printed ellipses mark gaps of unknown length"
+ ---
+ 
+ # Brief for the author of Jacob Grimm
+@@ -76,7 +76,7 @@ Jacob Grimm was born in Hanau in 1785, a year before his brother Wilhelm. His fa
+ - **Paris, 12 July 1805, to his brother Wilhelm.** He is twenty. He wants the two of them never to part, and if one were to be sent elsewhere, the other should give notice at once. *Worth noticing: he has already thought out what would have to be done.* It is a day in his youth and says nothing about how the two were with each other forty years later.
+ - **Göttingen, 23 July 1835, to Karl Lachmann.** Most of his work in the library is to be taken from him, and in its place he gets a subject that has gone out of fashion, because the colleague who taught it has died. For a lecture in the winter he wants to have a quite cheap text printed for his listeners. A friend had written a review, and Jacob had doubted him because of it. Now he sees that the friend means well and never wants to doubt it again. *Worth noticing: he thinks of what the listeners can pay, and he owns up to a suspicion.*
+ - **Kassel, 13 March 1841, to Karl Lachmann, in great haste.** The household is coming to Berlin in a few days. He asks for two rooms at an inn, one with four beds and one with two, and wants nobody to hear yet that they are coming. *Worth noticing: he counts the beds, and he would like to arrive quietly.*
+-- **Berlin, 23 November 1845, to August Ludwig Reyscher.** He is asked to help call a meeting of scholars. He gives his name. For himself it comes at a bad time, because he wanted to travel to England in the autumn, and he has work and plans to which his heart is attached. He grants that a single person has to give himself to the whole. He can do nothing further, he says, and then goes through the names one after the other: who has to be asked, who mustn't be, who would be offended. *Worth noticing: he won't take part, and he has a view on everybody.*
++- **Berlin, 23 November 1845, to August Ludwig Reyscher.** He is asked to help call a meeting of scholars. He has already supplied names, his own among them. For himself it comes at a bad time, because he plans to travel to England the next autumn, and he has work and plans to which his heart is attached. He grants that a single person has to give himself to the whole. He can do no more for the individual invitations, he says, and then advises in detail and goes through the names one after the other: who has to be asked, who mustn't be, who would be offended. *Worth noticing: he sets a limit to his help, and then he has a view on everybody.* The letter leaves open whether he will come to the meeting, and what becomes of the journey. The print has gaps in three places, and nobody knows how long they are.
+ 
+ **What isn't known:** what he wished for and told nobody, whom he missed, and how he sounded when he spoke. From these letters no temperament can be concluded.
+ 
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief-jacob.md b/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief-jacob.md
+index 8ec1454..f19667b 100644
+--- a/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief-jacob.md
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief-jacob.md
+@@ -31,7 +31,7 @@ This text is for the operator and for those who judge. No author and no reader s
+ **Scene Shop checked every reference of the older brief** ([company/99](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/00e5a3d/delivery/items/company/99/3.md)). Preview Panel then read the letters named in this brief again, as digital texts and with a program that reads web pages, and compared single passages word for word.
+ 
+ - **Nobody has compared the four letters with the manuscripts.** For what the brief says that isn't necessary, and the Sourcebook has to say it.
+-- **The letter to Reyscher carries the question.** It is worth a second reading by Scene Shop before the brief is accepted. It is hard to follow in places in the digital text.
++- **The letter to Reyscher carries the question.** Scene Shop has read the whole printed text, pp. 120-121 (company/102), and the question holds. Whether he would attend stays open in the letter. The three printed ellipses mark gaps of unknown length, and the autograph wasn't read.
+ 
+ ## Putting it together
+ 
 -- 
 2.43.0
 

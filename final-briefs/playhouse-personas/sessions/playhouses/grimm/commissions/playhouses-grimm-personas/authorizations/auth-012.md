@@ -31,7 +31,7 @@ sessions:
       sha256: "3a8304257509e8ba148e3c831bd2d04fe9a2a04c8f966724346ca8c3427c073c"
     inputs:
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-wilhelm.md
-        sha256: "7aaeeaf7b70c16bd7552332639cd9b9d3593d51661e511eaab1f5a61520ec98e"
+        sha256: "4ac2bee1f94cde674822c4d12ead094ed7e533439b520d50175710b0a3e61758"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "e0889fe405f1902cb89b5adb1d04c50c5f4563dfdabddffad65c80dcdd43d2c0"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md
