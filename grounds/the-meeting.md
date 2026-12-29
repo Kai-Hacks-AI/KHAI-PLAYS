@@ -1,8 +1,10 @@
 # The ground of *The Meeting*
 
-*company/26, put together on 29 December 2026 from Scene Shop's map (company/11), its readings of Andersen's diaries (company/22) and of Wilhelm Grimm's (company/28), and Tech Table's check of the references (company/15). A map and no choice: it proposes no scene. No author sees it before the Owner decides what goes into a brief.*
+*company/26, put together on 29 December 2026 from Scene Shop's map (company/11), its readings of Andersen's diaries (company/22) and of Wilhelm Grimm's (company/28), its map of Andersen and Bettina von Arnim (company/44), its search among the hosts and guests (company/45), and Tech Table's check of the references (company/15). A map and no choice: it proposes no scene. No author sees it before the Owner decides what goes into a brief.*
 
 **Andersen and the Grimms met on five days up to the end of 1845 that somebody wrote down at the time, and once more on New Year's Day.** For the two evenings with a reading there are now two witnesses who wrote apart from each other, Andersen and Wilhelm Grimm. For the other three days there is only Andersen.
+
+**Bettina von Arnim met Andersen in the same circle, and nobody who wrote it down puts her and a Grimm in one room with him.** Her occasions stand in a part of their own.
 
 | Sign | What it means |
 |---|---|
@@ -45,9 +47,10 @@
 - **Who else:** the Savignys, Carl Savigny, and Below with his wife. **W**
 - **Read aloud:** two tales. Wilhelm liked *Grantræet* especially. The second one isn't named. **A**
 - **Not in Wilhelm's diary:** any title, and what he thought of it.
+- **From the hosts and the other guests:** nothing found. Andersen's letter to H. C. Ørsted of the 26th says that he is very well received at the Savignys' and at Count Bismarck-Bohlen's. It doesn't speak of the evening before. **A**
 - **Jacob:** neither of them names him. **Open.**
 - **How sure:** high.
-- **Witnesses:** [Andersen's diary, manuscript p. 28](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/), in print p. 33; [Wilhelm's diary, f. 39v](https://content.staatsbibliothek-berlin.de/dc/1800353936-0082/full/full/0/default.jpg)
+- **Witnesses:** [Andersen's diary, manuscript p. 28](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/), in print p. 33; [Wilhelm's diary, f. 39v](https://content.staatsbibliothek-berlin.de/dc/1800353936-0082/full/full/0/default.jpg); [letter to Ørsted](https://andersen.sdu.dk/brevbase/brev.html?bid=3897)
 
 ### 5. Berlin, 27 December 1845, at Savigny's
 
@@ -56,6 +59,7 @@
 - **Who else, by Wilhelm's list:** Canitz and his son Julius, Rauch, Count and Countess Bismarck, Countess Bohlen, a young woman, and Carl Savigny. **W**
 - **Who else, by Andersen:** several people he didn't know, and a younger Savigny who had been in Spain and offered him a letter of recommendation. **A.** That this is Wilhelm's Carl Savigny is likely, and neither of them says so.
 - **Read aloud:** *Sneedronningen* and *Svinedrengen*. **A**
+- **From the hosts and the other guests:** nothing found that dates the evening or tells of it. The next part has what there is.
 - **Unknown:** the language he read in, and what either brother said to it.
 - **How sure:** high for the evening and the titles, middling for some names in Wilhelm's list, which the reader left as they stand.
 - **Witnesses:** [Andersen's diary, manuscript p. 29](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/), in print p. 34; [almanac for 1845](https://andersen.sdu.dk/liv/almanak/almanak.html?aar=1845), which gives date and house only; [Wilhelm's diary, f. 39v](https://content.staatsbibliothek-berlin.de/dc/1800353936-0082/full/full/0/default.jpg)
@@ -68,6 +72,42 @@
 - **Witnesses:** [Andersen's diary, p. 1](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912506/da/), [Wilhelm's diary, f. 40r](https://content.staatsbibliothek-berlin.de/dc/1800353936-0083/full/full/0/default.jpg)
 
 **Nobody in the Play can know this day,** because it lies after the evening of the 27th.
+
+## The hosts' side
+
+**No host and no other guest is known to have written about the 25th or the 27th.** The two diaries stay the only witnesses of the evenings. Three things lie close to them, and none of them belongs to one of the two evenings:
+
+- **Rauch's praise.** Andersen writes to Ørsted on the 26th that Rauch fell on his neck, delighted with his tales, and to Edvard Collin on the 27th that Rauch did so and called them immortal. **A.** The first letter is older than the reading at Savigny's, so the praise isn't an answer to that evening. Neither letter says where it was.
+- **The younger Savigny and Spain.** The letter to Edvard Collin has him advising the journey, as the diary does. It calls him only "the young Savigny". **A**
+- **A poem in Andersen's hand.** *Das sterbende Kind* lies in Savigny's papers in Marburg. A Savigny wrote on it that Andersen had written it himself and given it to him. Which Savigny, and when, is open: the Danish letter database puts it at the end of July 1844 and says "probably", the Marburg catalogue at about 1845.
+
+**Where Scene Shop looked and found nothing:** the lists of the Savigny papers in Marburg and Münster and one entry in Weimar, the book on Savigny of 1862, everything listed under Bismarck-Bohlen, the list of Canitz's papers in Berlin and the second volume of his memoranda. For most of the papers only the lists are open, not the leaves. Rauch's own diaries lie in Berlin, and nobody has read them for these days.
+
+**Witnesses:** [letter to Ørsted, 26 December](https://andersen.sdu.dk/brevbase/brev.html?bid=3897), [letter to Edvard Collin, 27 December](https://andersen.sdu.dk/brevbase/brev.html?bid=3898), [the poem in the letter database](https://andersen.sdu.dk/brevbase/brev.html?bid=22987) and [in the Marburg catalogue](https://kalliope-verbund.info/de/ead?ead.id=DE-611-HS-956929), [Rauch's papers](https://kalliope-verbund.info/de/ead?ead.id=DE-611-BF-127)
+
+## Andersen and Bettina von Arnim
+
+**Three dated meetings, and all of them rest on Andersen.** Nothing readable in her own hand has been found about them. Savigny's wife was her sister, which is why his house comes up again and again.
+
+| Day | Where | What Andersen writes (**A**) | A Grimm there? | How sure |
+|---|---|---|---|---|
+| 28 July 1844 | Savigny's, in the evening | Bettina and the Prince of Württemberg are there. By a later letter she asked him for a tale and he told "three, four, six, always more", the company listening, and she called him "Kammerat" at parting | none named | high for the evening. That the letter's evening is this one follows from the prince, and the letter gives no date |
+| 31 July 1844 | with Bettina, at her home | she says that kings read his tales and learn truths from them, and gives him her newest book. By a later letter they talked for long, about poetry, painting, the poor in Silesia and Berlin society | none named | high for the day and the gift, middling for the length and the exact words |
+| 22 December 1845 | Savigny's, by day | he has just been told that she is away when she comes in, gives him one finger, says that he looks better, and leaves | none named | high |
+
+**Days that come close, without her:**
+
+- **26 July 1844:** the call on Grimm (meeting 1) and an evening at the minister's stand apart in Andersen's diary. Neither names her.
+- **27 July 1844:** her daughters are at Savigny's. She isn't named. The later letter says that on the evening before the tales she came only as far as the door, saw the company and went home. That fits this day, and the letter doesn't date it.
+- **21 December 1845:** her daughter Gisela recognises Andersen at the opera.
+- **25 and 27 December 1845:** neither diary names her. Her visit of the 22nd can't be moved to the readings.
+- **3 January 1846:** Wilhelm notes her at Savigny's that evening. **W.** Andersen was with the King in Potsdam. The day also lies after the evening of the 27th.
+
+**What he told others.** To Robert Schumann, on 29 July 1844, he calls her peculiar, but good and friendly towards him. To Henriette Wulff he writes from Augustenborg on 15 September 1844 that he met her in Savigny's house, that few have the luck to please her and he is one of them, and that she called him "Cammerad". In November 1844 he asks for copies of his new tales in German to go to her and to "Grim". That is one list, and no meeting.
+
+**Added by us:** Scene Shop's map has no telling of tales for the evening at Savigny's. It stands in Andersen's letter to Lina von Eisendecher, written in his own German between the middle of August and early September 1844. We read it in the transcription of the letter database. It is the only evening known on which he told his tales with Bettina there.
+
+**Witnesses:** [diary of 1844, manuscript pp. 7–9](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912690/da/), [almanac for 1844](https://andersen.sdu.dk/liv/almanak/almanak.html?aar=1844), [diary of 1845, pp. 24–26](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/); letters to [Schumann, 29 July 1844](https://andersen.sdu.dk/brevbase/brev.html?bid=3319), [Lina von Eisendecher, August or September 1844](https://andersen.sdu.dk/brevbase/brev.html?bid=16904), [Henriette Wulff, 15 September 1844](https://andersen.sdu.dk/brevbase/brev.html?bid=3376), [Kittler, 26 November 1844](https://andersen.sdu.dk/brevbase/brev.html?bid=16912), [Jonas Collin, 22 December 1845](https://andersen.sdu.dk/brevbase/brev.html?bid=3892); [Wilhelm's diary, 3 January 1846](https://content.staatsbibliothek-berlin.de/dc/1800353936-0083/full/full/0/default.jpg)
 
 ## Andersen's other readings in those days, with no Grimm named
 
@@ -93,6 +133,7 @@ The guests and the mood of one evening can't be moved to another.
 
 ## What stays open
 
+- **Bettina's own voice.** The letter database lists something from her to Andersen of [31 July 1844](https://andersen.sdu.dk/brevbase/brev.html?bid=23942), without a text. The book with her inscription hasn't been seen.
 - **Jacob on the 25th.** Nobody names him.
 - **Jacob's own voice.** No word of his about any of these meetings has been found. A note to August Böckh of 27 December is only listed, and nobody could read it.
 - **Which tale** Andersen meant in July 1844. *Prindsessen paa Ærten* of 1835 and *Die Erbsenprobe* of 1843 resemble each other, and that proves nothing.
@@ -100,7 +141,7 @@ The guests and the mood of one evening can't be moved to another.
 - **The printed diary** couldn't be opened again. The pages in print come from an earlier reading, and the handwriting was read instead.
 - **Wilhelm's loose notes** ([Nachl. Grimm 1779](https://kalliope-verbund.info/de/ead?ead.id=DE-611-HS-4058807)) haven't been read through.
 - **The later accounts** of 1847 and 1855 tell of Jacob's embarrassment, of the packing and of what Wilhelm said. They are memories, and give no dates.
-- **Not read by us:** Preview Panel put this together and has not seen the manuscripts. Tech Table checked the references of the map, and not yet those of the two diary readings.
+- **Not read by us:** Preview Panel put this together and has not seen the manuscripts. Tech Table checked the references of the map, and not yet those of the two diary readings, of Bettina's occasions and of the hosts' side. We opened eight of the entries named there in the letter database (Schumann, Lina von Eisendecher, Henriette Wulff, Kittler, Jonas Collin, Ørsted, Edvard Collin, and the poem), and they say what stands here.
 
 ---
 

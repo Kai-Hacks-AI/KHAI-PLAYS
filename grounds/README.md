@@ -21,6 +21,6 @@
 - **Grimm** (company/19): all 43 numbers and the years of first printing hold, and the eight tales that were dropped too. Four differences of spelling and title are noted in the table. Five links couldn't be opened, and only the two to the copies in Kassel matter. The page says that they are open.
 - **Andersen** (company/20): all numbers, dates and the two inventory numbers hold. The page numbers in Erik Dal's edition couldn't be checked, so the page leaves them out and says so.
 
-**Not checked yet:** the references of the two readings of manuscripts (company/12 and company/14), and those of the diaries (company/22 and company/28).
+**Not checked yet:** the references of the two readings of manuscripts (company/12 and company/14), those of the diaries (company/22 and company/28), and those on Bettina von Arnim and the hosts (company/44 and company/45).
 
 **Read by us:** nothing in manuscript. Preview Panel put the pages together. The wording of the Danish and the German is ours, except for the last column of the long German tables, which is Scene Shop's.
