@@ -8,6 +8,8 @@
 | [Die Königstöchter in den Märchen der Brüder Grimm](grimm-koenigstoechter.md) (company/27) | the Princess Play of Schauspielhaus Grimm | `playhouses/grimm/sourcebook.md`, as a section of its own |
 | [Prinsesserne i H.C. Andersens eventyr](andersen-prinsesser.md) (company/27) | the Princess Play of Andersens Teater | `playhouses/andersen/sourcebook.md`, as a section of its own |
 
+**Which Personas the houses and these Plays need** stands on [a page of its own](which-personas.md) (company/101).
+
 ## Why the house, and not the Play
 
 **A map of all the princesses is ground for more than one Play.** The house's Sourcebook can hold it for the next one too. The Sourcebook of a Princess Play then names only the one tale that its author worked from, and links here.
