@@ -60,6 +60,13 @@ test('each step follows the one before it, from the seat that may take it', () =
   assert.match(itemStanding('company/7', [{ number: 1, bytes: Buffer.from(wanted) }, { number: 3, bytes: Buffer.from(whole[1]) }], () => true).problem.text, /Record 2 is missing/);
 });
 
+test('a commission written to the Writing Wing is its own to claim', t => {
+  const { commit, base, judge } = repository(t, queue);
+  const asked = say('Impresario', 'commissioned', 'for Writing Wing: write them');
+  assert.equal(judge(commit(files(7, [asked, say('Writing Wing', 'claimed'), say('Writing Wing', 'delivered', 'for Impresario: read them')]), base)), passed);
+  assert.match(judge(commit(files(7, [asked, say('Scene Shop', 'claimed')]), base)), /written to Writing Wing/);
+});
+
 test('a record names the commit of the work, and never a pull request', () => {
   const stand = more => itemStanding('company/7', [...whole.slice(0, 2), say('Scene Shop', 'delivered', 'for Impresario: read them', `\n${more}\n`)]
     .map((text, index) => ({ number: index + 1, bytes: Buffer.from(text) })), () => true);

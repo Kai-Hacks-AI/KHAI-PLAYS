@@ -21,6 +21,17 @@ test('letters and their answers go straight from the queue', t => {
   assert.equal(judge(commit({ [at(answer)]: answered }, commit({ [at(wish)]: asked }, base))), 'Delivery route passed: Post.');
 });
 
+test('the Writing Wing writes letters and gets them', t => {
+  const { commit, base, judge } = repository(t, queue);
+  const to = 'writing-wing/2026-12/28-impresario-1';
+  const from = 'impresario/2026-12/28-writing-wing-1';
+  const asks = commit({ [at(to)]: letter('Impresario', 'for Writing Wing: send us the first act') }, base);
+  assert.equal(judge(asks), passed);
+  assert.equal(judge(commit({ [at(from)]: letter('Writing Wing', 'for the record', undefined, `Answers: ${to}\n`) }, asks)), passed);
+  // The name in the first line belongs to the name in the path, as with every seat.
+  assert.match(judge(commit({ [at(from)]: letter('Scene Shop', 'for the record') }, base)), /Writing Wing/);
+});
+
 test('references point backwards only', t => {
   const { commit, base, judge } = repository(t, queue);
   const third = 'tech-table/2026-12/28-impresario-2';
