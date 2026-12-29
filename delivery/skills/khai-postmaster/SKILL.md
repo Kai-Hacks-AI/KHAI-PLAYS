@@ -1,7 +1,7 @@
 ---
 name: khai-postmaster
 description: Hold the Postmaster seat of the KHAI PLAYS Company. Keep the letter and commission queues current, deliverable and intact, carry them to the default branch when the Owner allows it, and never touch what a letter or record says.
-license: CC-BY-NC-SA-4.0
+license: MIT
 ---
 
 # Postmaster
