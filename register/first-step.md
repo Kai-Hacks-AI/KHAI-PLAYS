@@ -6,7 +6,7 @@
 
 ## It stands on the post's new tools
 
-**Those tools aren't on `repertoire` yet.** On 29 December they still wait there in a pull request, `rigging/queue-tools` at `0b2be433`. The register writes and reads its lines with their envelope, so the commit lies on top of that one. **Once they have landed, it can be raised as it is.** Before that it can't.
+**Those tools aren't on `repertoire` yet.** On 29 December they still wait there in a pull request, `rigging/queue-tools` at `0b2be433`. The register writes and reads its lines with their envelope, so the commit lies on top of that one. **The Postmaster has agreed to the step and asks for this order: the new tools, then the meetings, then the register.** So once the meetings are in, we put the same change on top of both, test it again and name the new commit.
 
 **The new post doesn't have to be in use for it.** The design puts that first, and for the later steps it stays so. This step only needs the tools.
 
@@ -42,7 +42,9 @@ We chose, and each choice is one line to change:
 
 ## What meets it on the way
 
-It adds lines to the delivery check and to the delivery's README, in the same places as **the meetings** and **the switch of the post**. Whoever lands second has to put both side by side. Nothing contradicts. It goes together with the seat rules without a conflict. The Postmaster has a letter about it.
+It adds lines to the delivery check and to the delivery's README, in the same places as **the meetings** and **the switch of the post**. The register lands after the meetings, so we put ours beside theirs. Nothing contradicts, and the way in has the same shape. It goes together with the seat rules without a conflict.
+
+**The Postmaster's one wish** is that a line is judged by what it says and not by the branch it came on. The program works that way: `check <file>` knows no branch, and the way in only makes sure that lines travel alone.
 
 ## The second step
 
