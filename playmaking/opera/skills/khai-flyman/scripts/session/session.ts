@@ -28,7 +28,7 @@ export type Stage = {
   minute?: number;
 };
 
-const command = (unit: string, id: string, step: string) => `khai session ${unit} ${id} ${step}`;
+const command = (unit: string, id: string, step: string) => `khai-plays session ${unit} ${id} ${step}`;
 
 function roomFor({ machine }: Stage, unit: string, id: string): Room {
   if (!isUnit(unit)) throw new Stop('the unit is no plain path');
@@ -128,7 +128,7 @@ export async function start(stage: Stage, unit: string, id: string): Promise<voi
 
 function refuseLogin(room: Room, secrets: string[]): void {
   const found = filesWith(secrets, room.folder);
-  if (found.length) throw new Stop(`the login stands in ${found.join(', ')}. Revoke it in the browser, log in again with khai login, and publish nothing from ${room.folder} before that`);
+  if (found.length) throw new Stop(`the login stands in ${found.join(', ')}. Revoke it in the browser, log in again with khai-plays login, and publish nothing from ${room.folder} before that`);
 }
 
 /** Puts the public page into a worktree. Nothing is committed. */

@@ -65,10 +65,10 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       secrets(text) {
         let login: Item | null = null;
         try { login = JSON.parse(text); } catch { /* Told below. */ }
-        if (/sk-ant-api|api_?key/i.test(text)) throw new Stop('this login holds a key that is billed by use. Run: khai login, and choose the subscription');
+        if (/sk-ant-api|api_?key/i.test(text)) throw new Stop('this login holds a key that is billed by use. Run: khai-plays login, and choose the subscription');
         const { accessToken, refreshToken, scopes } = login?.claudeAiOauth ?? {};
-        if (![accessToken, refreshToken].every(one => typeof one === 'string' && one.length >= 40)) throw new Stop("the login of Claude Code can't be read. Run: khai login");
-        if (!Array.isArray(scopes) || !scopes.includes('user:inference')) throw new Stop('this is no login of a subscription. Run: khai login');
+        if (![accessToken, refreshToken].every(one => typeof one === 'string' && one.length >= 40)) throw new Stop("the login of Claude Code can't be read. Run: khai-plays login");
+        if (!Array.isArray(scopes) || !scopes.includes('user:inference')) throw new Stop('this is no login of a subscription. Run: khai-plays login');
         return [accessToken, refreshToken];
       },
       runsOut(text) {

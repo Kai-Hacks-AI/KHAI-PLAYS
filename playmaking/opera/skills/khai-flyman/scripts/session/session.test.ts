@@ -213,7 +213,7 @@ test('a billed key or a missing login stops it before the reading is used up', a
   const login = join(key.store, '.credentials.json');
   const good = readFileSync(login);
   writeFileSync(login, '{}');
-  await assert.rejects(start(key.on, unit, 'auth-006'), stops(/khai login/));
+  await assert.rejects(start(key.on, unit, 'auth-006'), stops(/khai-plays login/));
   writeFileSync(`${login}.lock`, '');
   writeFileSync(login, good);
   await assert.rejects(start(key.on, unit, 'auth-006'), stops(/another session/));
@@ -229,7 +229,7 @@ test('a login that renews itself comes back, also when the reading fails', async
   }
   const broken = house(t, 'breaks the login');
   await go(broken);
-  assert.match(broken.lines.join('\n'), /khai login/);
+  assert.match(broken.lines.join('\n'), /khai-plays login/);
 });
 
 test('a login that stands in what is kept: stop, revoke, publish nothing', async t => {

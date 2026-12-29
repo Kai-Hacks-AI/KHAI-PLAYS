@@ -9,7 +9,7 @@ import { makeRoom, roomOf } from './room.ts';
 
 const stops = (action: () => unknown, words: RegExp) => assert.throws(action, (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error)));
 const session = { model: 'gpt-6.2-astra', effort: 'medium', instructions: null };
-const windows = { skip: process.platform === 'win32' ? 'the real program is tried by: khai try' : false };
+const windows = { skip: process.platform === 'win32' ? 'the real program is tried by: khai-plays try' : false };
 const message = 'Læs.\n';
 const own = 'You are Codex.';
 

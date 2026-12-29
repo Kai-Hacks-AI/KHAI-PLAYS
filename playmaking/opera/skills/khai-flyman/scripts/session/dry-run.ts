@@ -52,7 +52,7 @@ export async function dryRun(stage: Stage, adapter: Adapter, { version, model, e
   }
   if (wrong.length) tell(`What ran differs in: ${wrong.join(', ')}`);
   for (const line of [...remarks, ...(problem ? [problem] : [])]) tell(`Look: ${line}`);
-  if (left.length) tell(`The login stands in ${left.join(', ')}. Revoke it in the browser, and log in again with khai login`);
+  if (left.length) tell(`The login stands in ${left.join(', ')}. Revoke it in the browser, and log in again with khai-plays login`);
   const good = reading.end === 'answered' && !left.length;
   tell(good ? `A reading like this would count. It took ${Math.round((Date.now() - before) / 1000)} seconds.` : `A reading like this would NOT count: ${left.length ? 'the login was left behind' : reading.end}. Start none before that is clear.`);
   tell(`This one never counts. Its room is private and may hold whose login it is: ${room.folder}`);

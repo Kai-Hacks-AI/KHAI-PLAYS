@@ -17,21 +17,21 @@ import { refusePlace } from './room.ts';
 import { check, publish, setUp, start, type Stage } from './session.ts';
 import { tryOut } from './try-out.ts';
 
-const HELP = `khai machine [--clone <folder>] [--rooms <folder>] [--programs <folder>]
+const HELP = `khai-plays machine [--clone <folder>] [--rooms <folder>] [--programs <folder>]
     where things lie on this computer, and what is missing
-khai try <program> <version>
+khai-plays try <program> <version>
     tries a program with a stand-in for the model. No model is asked
-khai login <program>
+khai-plays login <program>
     logs in once, in the browser. The login is kept for readings only
-khai dry-run <program> <version> <model> <effort>
+khai-plays dry-run <program> <version> <model> <effort>
     one neutral message through the real login, before a reading. It asks the model once, and it never counts
-khai session <unit> <authorization> check
+khai-plays session <unit> <authorization> check
     the same trial with the message of this reading. No model is asked
-khai session <unit> <authorization> setup
+khai-plays session <unit> <authorization> setup
     makes the room
-khai session <unit> <authorization> start
+khai-plays session <unit> <authorization> start
     the reading itself. It asks the model once, and it can't be done twice
-khai session <unit> <authorization> record <worktree>
+khai-plays session <unit> <authorization> record <worktree>
     puts the public page about the reading into a worktree
 
 <program> is claude-code or codex`;
@@ -67,7 +67,7 @@ function machine(words: string[]): boolean {
   for (const adapter of Object.values(adapters)) {
     const versions = adapter.installed(here);
     tell(versions.length > 0, `${adapter.name}: ${versions.join(', ')}`, `${adapter.name} is not in ${here.programs}`);
-    tell(existsSync(join(storeOf(home(), adapter.name), adapter.login.file)), `login for ${adapter.name}`, `a login for ${adapter.name}. Run: khai login ${adapter.name.toLowerCase().replaceAll(' ', '-')}`);
+    tell(existsSync(join(storeOf(home(), adapter.name), adapter.login.file)), `login for ${adapter.name}`, `a login for ${adapter.name}. Run: khai-plays login ${adapter.name.toLowerCase().replaceAll(' ', '-')}`);
   }
   return whole;
 }
