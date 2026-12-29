@@ -402,7 +402,7 @@ Then check that every source and every target that the author declares really ex
 
 ## What must hold in the end
 
-The Sourcebook of the Play carries the historical evidence. Each occasion keeps its own witnesses: guests, titles and reactions of one day are not moved to another unless the Sourcebook calls it an invention. Bettina von Arnim and the Savigny circle stand on the days on which a witness names them, or are called invented there. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. The Personas end with 26 December 1845 and stay unchanged. In every Plot the day of that Plot is the limit: nobody brings knowledge of what happened later, and what they discover in the encounter stays open to them. No Publication is named, planned or counted.
+The Sourcebook of the Play carries the historical evidence. Each occasion keeps its own witnesses: guests, titles and reactions of one day are not moved to another unless the Sourcebook calls it an invention. Bettina von Arnim and the Savigny circle stand on the days on which a witness names them, or are called invented there. The spelling of the two titles is checked against a facsimile of the diary, page 34, or stays recorded as open. Nothing open has become a fact. A documented act may be staged; its dialogue, motives and consequences are named as invention, apart from what the witnesses report. Where an event or who took part in it is uncertain, the Sourcebook says so, as with the visit in Asbjørnsen's letter. The Personas end with 26 December 1845 and stay unchanged. In every Plot the day of that Plot is the limit: nobody brings knowledge of what happened later, and what they discover in the encounter stays open to them. No Publication is named, planned or counted.
 
 ## What comes after the Play
 
@@ -687,7 +687,7 @@ Dieses Buch unterscheidet in Worten, was eine Quelle belegt, was daraus erschlos
 
 ### Der Bogen des Stücks
 
-Das Stück umspannt die ganze Beziehung der drei. Datierte Begegnungen sind nur vom 26. Juli 1844 bis zum 1. Januar 1846 belegt. Davor ist kein persönlicher Kontakt bekannt, danach nur noch eine Widmung, ein aufgetragener Gruß, Erwähnungen in Briefen und späte Erinnerungen. Der Besuch eines Dr. Andersen bei Jacob ist niemandem sicher zuzuordnen. Von Jacob ist kein eigenes Wort über eine der Begegnungen gefunden. Welche Begegnungen das Stück spielt, wie es sie verbindet und was es im Ganzen erzählt, ist Erfindung. Was für einen Tag bezeugt ist, gilt nur für diesen Tag.
+Das Stück umspannt die ganze Beziehung der drei. Datierte Begegnungen sind nur vom 26. Juli 1844 bis zum 1. Januar 1846 belegt. Davor ist kein persönlicher Kontakt bekannt, danach nur noch eine Widmung, ein aufgetragener Gruß, Erwähnungen in Briefen und späte Erinnerungen. Der Besuch eines Dr. Andersen bei Jacob ist niemandem sicher zuzuordnen. Von Jacob ist kein eigenes Wort über eine der Begegnungen gefunden. Welche Begegnungen das Stück spielt, hat es selbst gewählt. Wie es sie verbindet und was es im Ganzen erzählt, ist Erfindung. Was für einen Tag bezeugt ist, gilt nur für diesen Tag.
 
 ### Berlin, der Abend des 27. Dezember 1845 bei Savigny
 
@@ -719,7 +719,9 @@ Am 30. Dezember las Andersen bei Savigny *Nattergalen* und fühlte sich nach eig
 
 ### Nach dem Januar 1846
 
-Belegt sind eine Widmung, deren Datum zwischen April 1847 und März 1848 strittig ist, die Lebensbeschreibungen von 1847 und 1855, ein Lob der Bildnisse der Brüder im Mai 1856, die Bitte um ein Albumblatt im Februar 1857 und ein Gruß, den Andersen am 4. März 1858 Carl Andersen auftrug. Wilhelm starb 1859, Jacob 1863, Andersen 1875. Asbjørnsen berichtet ohne Datum vom Besuch eines Dr. Andersen bei Jacob. Dass es Carl Andersen war, ist eine Vermutung und nicht gesichert. Ein sicher bezeugtes späteres Treffen der drei, ein Brief der Brüder an ihn und ein Ende der Bekanntschaft sind nicht gefunden. Andersens spätere Tagebücher sind nur in Auswahl durchgesehen. Jede Szene aus dieser Zeit ist erfunden.
+Belegt sind eine Widmung, deren Datum zwischen April 1847 und März 1848 strittig ist, die Lebensbeschreibungen von 1847 und 1855, ein Lob der Bildnisse der Brüder im Mai 1856, die Bitte um ein Albumblatt im Februar 1857 und ein Gruß, den Andersen am 4. März 1858 Carl Andersen auftrug. Wilhelm starb 1859, Jacob 1863, Andersen 1875. Asbjørnsen berichtet ohne Datum vom Besuch eines Dr. Andersen bei Jacob. Dass es Carl Andersen war, ist eine Vermutung und nicht gesichert. Ein sicher bezeugtes späteres Treffen der drei, ein Brief der Brüder an ihn und ein Ende der Bekanntschaft sind nicht gefunden. Andersens spätere Tagebücher sind nur in Auswahl durchgesehen.
+
+Das Stück darf eine belegte Handlung auf die Bühne bringen, etwa die Widmung oder den aufgetragenen Gruß. Belegt ist dann die Handlung. Was dabei gesprochen wird, aus welchem Grund sie geschieht und was aus ihr folgt, ist erfunden, soweit kein Zeuge es berichtet. Wo ein Ereignis, sein Tag oder ein Beteiligter unsicher ist, bleibt das hier sichtbar. Der Brief von Asbjørnsen nennt nur einen Dr. Andersen; wen das Stück an dessen Stelle zu Jacob kommen lässt, ist seine Wahl und kein Befund.
 
 ### Bettina von Arnim und der Kreis um Savigny
 

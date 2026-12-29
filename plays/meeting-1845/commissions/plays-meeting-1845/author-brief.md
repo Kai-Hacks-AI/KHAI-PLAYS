@@ -368,7 +368,9 @@ On 2 January Andersen wrote to the composer Hartmann that he was often with the 
 
 **What is not known.** No meeting of the three after New Year's Day 1846 is securely attested, and no letter from either brother to Andersen has been found. His later diaries have been searched only in part. In November 1860 he passed through Berlin, and the lines read of those days don't name Jacob. Nothing tells what he thought when the brothers died, or how the acquaintance ended.
 
-**What you may invent.** If your Play goes into these years, it goes by invention, and it may. That holds for the visit in Asbjørnsen's letter too: who comes to Jacob there is your choice, and the Sourcebook says so.
+**What you may stage, and what is yours.** You may put a documented act on the stage: Andersen writing the dedication, for example, or asking Carl to greet the brothers. The act is attested. What is said around it, why it is done and what follows from it is your invention, unless a witness reports it. You may also invent an encounter that nobody attests. **In the Sourcebook the two stay apart:** what the witnesses report, and what you added to it.
+
+**What is uncertain stays visibly uncertain there.** That goes for an event, its day and who took part in it. If the visit in Asbjørnsen's letter becomes a scene, you may decide who comes to Jacob. The Sourcebook then says that the letter names only a Dr. Andersen, that nobody knows who he was, and that the choice is yours.
 
 ### Bettina von Arnim and the Savigny circle
 
