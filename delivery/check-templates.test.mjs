@@ -598,6 +598,17 @@ test('21b. company/post/: a letter is correspondence and no P-file', { skip: SKI
   assert.deepEqual(res.pFiles, []);
 });
 
+test('21c. company/meetings/: the files of a meeting are correspondence and no P-files', { skip: SKIP_REASON }, t => {
+  const r = makeRepo(t, {}, {
+    'company/meetings/whose-turn/question.md': '---\nfrom: intendant\nwith: [tech-table]\nsubject: "whose turn is it"\ndecides: together\ncloses: "both have spoken"\n---\n\nSome words.\n',
+    'company/meetings/whose-turn/tech-table.md': '---\nfrom: tech-table\n---\n\nSome words.\n',
+    'company/meetings/whose-turn/conclusion.md': '---\nfrom: intendant\n---\n\nSome words.\n',
+  });
+  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  assert.equal(res.ok, true, JSON.stringify(res, null, 2));
+  assert.deepEqual(res.pFiles, []);
+});
+
 test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, t => {
   for (const [rel, body] of [
     ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
