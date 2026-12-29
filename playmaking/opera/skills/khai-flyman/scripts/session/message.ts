@@ -7,6 +7,8 @@ export type Message = { text: string; sha256: string; characters: number };
 
 const line = (value: unknown) => typeof value === 'string' && value.trim() !== '' && !value.includes('\n') ? value.trim() : null;
 
+export const asMessage = (text: string): Message => ({ text, sha256: createHash('sha256').update(text).digest('hex'), characters: [...text].length });
+
 /**
  * The question arrives without a heading. Each text stands under its title, followed by its voice if it has one, as the author wrote them.
  * The rest of the front matter stays out, because it tells the reader how our folders are built.
@@ -26,6 +28,5 @@ export function layOut({ commissionFolder, files }: Pick<Accepted, 'commissionFo
     const voice = line(front.voice);
     return [...(body.split('\n')[0].trimEnd() === heading ? [] : [heading]), ...(voice ? [voice] : []), body].join('\n\n');
   });
-  const text = `${parts.join('\n\n')}\n`;
-  return { text, sha256: createHash('sha256').update(text).digest('hex'), characters: [...text].length };
+  return asMessage(`${parts.join('\n\n')}\n`);
 }

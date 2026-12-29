@@ -1,0 +1,100 @@
+# Readings by a model
+
+In a reading a model gets one message and gives one answer. It has no tool, no connector and no settings of anybody. A Critic’s look at a finished house and the check of a language by a reader are readings. Writing is not covered here.
+
+**The runner carries out a decision and makes none.** What is read, by which model and with which question stands in an authorization, and the Owner has accepted it through its pull request. The Flyman looks after the runner and has no say in the texts.
+
+## The steps
+
+| Line | What it does | Asks a model |
+| --- | --- | --- |
+| `khai machine --clone <folder>` | Writes where the clone, the rooms and the programs lie, and shows what is missing. On Windows the last two lie in `%PUBLIC%\khai-plays` unless `--rooms` and `--programs` say otherwise | no |
+| `khai try claude-code <version>` | Runs the real program against a stand-in on this computer | no |
+| `khai login claude-code` | Logs in with the subscription, in the browser | no |
+| `khai session <unit> <authorization> check` | The same trial with the message of this reading | no |
+| `khai session <unit> <authorization> setup` | Makes the room with the message | no |
+| `khai session <unit> <authorization> start` | The reading | **once** |
+| `khai session <unit> <authorization> record <worktree>` | Puts the public page about the reading into a worktree | no |
+
+Each step looks at GitHub’s state of now. If something is wrong, it stops, names the reason and changes nothing.
+
+## Setting up a computer
+
+It needs Node 24, Git and the exact version of the program that the authorization names. The runner is a checkout at the commit that the authorization names as `harness_commit`:
+
+```
+git worktree add --detach <folder> <harness_commit>
+cd <folder>/playmaking/opera/skills/khai-flyman
+npm ci --ignore-scripts
+npm link
+```
+
+`npm link` makes the word `khai` known. Several versions of a program can lie side by side, each in a folder of its own:
+
+```
+npm install --prefix <programs>/claude-code-2.1.351 @anthropic-ai/claude-code@2.1.351
+```
+
+Its installer has to run, because it puts the real program in the place of a placeholder.
+
+## The authorization of a reading
+
+It lies at `<unit>/commissions/<commission>/authorizations/auth-<three digits>.md`. Its front matter holds exactly these fields:
+
+```yaml
+title: <in words>
+language: en
+type: run-authorization
+id: auth-006
+guid: "<a UUID>"
+commission: playhouses-andersen
+unit: playhouses/andersen
+supersedes: null               # or the authorization that it replaces
+definition_pin:
+  repo: Kai-Hacks-AI/KHAI-PLAYS
+  commit: "<the commit whose texts are read>"
+evidence_pins:
+  promptbook_sha256: null
+  scorer_sha256: null
+  harness_commit: "<the commit of the runner>"
+sessions:
+  - id: R1
+    role: reading
+    model: <the exact name>
+    effort: medium
+    program: Claude Code 2.1.351
+    tools: []
+    minutes: 30
+    instructions: null          # the program’s own words
+    message:
+      - path: <unit>/commissions/<commission>/reading-<name>.md
+        sha256: "<of the file>"
+      - path: <the first text>
+        sha256: "<of the file>"
+reserve:
+  reading: 1                    # or 0
+ceiling: 2                      # the reading and its reserve
+stop_rules:
+  - <in words>
+cost_ceiling: null
+```
+
+- **The question is the one file `reading-<name>.md`,** and it stands first or last. It reaches the reader without a heading.
+- **The texts belong to the same unit.** Each arrives under its title and with its `voice`, and without the rest of its front matter. Sourcebook, Repertoire, front page, records and authorizations are refused.
+- **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
+- **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
+- **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. The trial shows it.
+
+## What is kept
+
+The room keeps everything that was said, and `answer.md` holds the answer unedited. They are private. The public page beside the authorization holds the hashes, the times, what really ran and how it ended. It is written for a reading that failed as well.
+
+**A reading that has begun is never begun again.** Its reserve needs a word of the Owner.
+
+The login lies in the runner’s own folder in the profile and is lent to the room while the program runs. If the runner itself is ended, a lock stays behind, and the next start names it. If the login is ever found in something that is kept, the runner says where. Then revoke it before anything else.
+
+## What the runner can’t see
+
+- Whether the subscription may bill extra usage. That is a setting of the account. The runner only reports it afterwards.
+- Settings that an organization gives to an account through its login.
+- Who sat at the keyboard. An accepted pull request proves the account and not the person.

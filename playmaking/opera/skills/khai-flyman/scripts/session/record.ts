@@ -10,7 +10,7 @@ import type { Message } from './message.ts';
 export type Ran = { program: string; version: string; model: string; effort: string; tools: string[]; connectors: string[] };
 export type End = keyof typeof ENDS;
 export type Reading = {
-  began: Date | null; milliseconds: number; end: End; exitCode: number | null; ran: Ran | null;
+  began: Date | null; milliseconds: number | null; end: End; exitCode: number | null; ran: Ran | null;
   /** The answer, and everything that was said. Only their hashes are written down. */
   answer: Buffer | null; said: Buffer | null;
   /** What must stand nowhere, such as the login that was lent. */
@@ -21,7 +21,10 @@ const ENDS = {
   answered: 'It answered.',
   'not started': 'It was not started.',
   'time limit': 'The time limit stopped it.',
+  stopped: 'Somebody stopped it.',
+  'broken off': 'The runner was ended before the reading was.',
   'another program': 'What ran was not what the authorization names.',
+  'another message': 'The model got something other than the message, or something beside it.',
   'tool used': 'It used a tool.',
   'empty answer': 'Its answer was empty.',
   'cut off': 'The program said that the answer was cut off.',
@@ -32,7 +35,7 @@ const sha256 = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 const code = (value: string) => `\`${value}\``;
 const table = (heads: string[], rows: string[][]) => [heads, heads.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
 /** A name or a version as programs give them. Anything longer or with other signs is no such thing. */
-const name = (value: string) => { if (!/^[A-Za-z0-9][A-Za-z0-9 ._:+()-]{0,63}$/.test(value)) throw new Stop("what the program reported can't stand in a record"); return value; };
+const name = (value: string) => { if (!/^[A-Za-z0-9][A-Za-z0-9 ._:+()-]{0,99}$/.test(value)) throw new Stop("what the program reported can't stand in a record"); return value; };
 const names = (values: string[]) => values.map(name).join(', ') || 'none';
 
 /** How what ran differs from what was authorized. */
@@ -76,7 +79,7 @@ ${table(['', 'Authorized', 'Reported by the program'], [
 
 ${table(['', ''], [
   ['Began (UTC)', began ? began.toISOString().slice(0, 19).replace('T', ' ') : 'never'],
-  ['Seconds', `${Math.round(milliseconds / 1000)} of ${session.minutes * 60}`],
+  ['Seconds', `${milliseconds === null ? 'unknown' : Math.round(milliseconds / 1000)} of ${session.minutes * 60}`],
   ['Exit code', exitCode === null ? 'none' : String(exitCode)],
   ['Authorization, accepted in', code(acceptedIn)], ['Texts as of', code(pin)], ['Runner', code(harness)],
 ])}

@@ -1,0 +1,143 @@
+// One reading from the accepted yes to its public page. The rules stand here once, for every program.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { findAccepted, type Accepted } from './accepted.ts';
+import type { Adapter } from './adapter.ts';
+import { AUTHORIZATION_ID, isUnit, Stop, type Session } from './authorization.ts';
+import { filesWith, lend, refuseBilledKeys, storeOf } from './login.ts';
+import type { Environment, Machine } from './machine.ts';
+import { layOut, type Message } from './message.ts';
+import { differences, recordOf, type End, type Reading } from './record.ts';
+import { everything, expectUntouched, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
+import { fewVariables, run } from './run.ts';
+import { tryOut } from './try-out.ts';
+
+export type Stage = {
+  /** The runner's folder in the profile. The logins lie there. */
+  home: string;
+  machine: Machine;
+  adapters: Partial<Record<Session['program'], Adapter>>;
+  environment: Environment;
+  /** No room lies in it. */
+  profile: string;
+  say(line: string): void;
+  stop?: AbortSignal;
+  /** For the tests: another folder of the runner, and a shorter minute. */
+  runner?: string;
+  minute?: number;
+};
+
+const command = (unit: string, id: string, step: string) => `khai session ${unit} ${id} ${step}`;
+
+function roomFor({ machine }: Stage, unit: string, id: string): Room {
+  if (!isUnit(unit)) throw new Stop('the unit is no plain path');
+  if (!AUTHORIZATION_ID.test(id)) throw new Stop('the number of an authorization is auth- and three digits');
+  return roomOf(machine.rooms, `${unit.replaceAll('/', '-')}-${id}`);
+}
+
+/** Everything that has to be clear before a room is made, and again before the program starts. */
+function prepare(stage: Stage, unit: string, id: string) {
+  const room = roomFor(stage, unit, id);
+  refusePlace(room.folder, stage.profile);
+  const accepted = findAccepted({ clone: stage.machine.clone, unit, id, ...(stage.runner ? { runner: stage.runner } : {}) });
+  const { session } = accepted.authorization;
+  const adapter = stage.adapters[session.program];
+  if (!adapter) throw new Stop(`this runner can't start ${session.program} yet`);
+  const message = layOut(accepted);
+  const problem = adapter.refuses(message.text);
+  if (problem) throw new Stop(problem);
+  return { room, accepted, adapter, message, program: adapter.find(stage.machine, session.version) };
+}
+
+function show(stage: Stage, { authorization: { id, session }, files }: Accepted, message: Message) {
+  stage.say(`${id}: ${session.program} ${session.version}, ${session.model}, ${session.effort}, no tools, at most ${session.minutes} minutes`);
+  stage.say(`One message of ${message.characters} characters, from these files in this order:`);
+  for (const { path } of files) stage.say(`  ${path}`);
+}
+
+export function setUp(stage: Stage, unit: string, id: string): void {
+  const { room, accepted, message } = prepare(stage, unit, id);
+  makeRoom(room, message.text);
+  show(stage, accepted, message);
+  stage.say(`The room is ready: ${room.folder}`);
+  stage.say(`No model was asked. The next step asks one, once: ${command(unit, id, 'start')}`);
+}
+
+/** Tries everything with a stand-in for the model and the message of this reading. */
+export async function check(stage: Stage, unit: string, id: string): Promise<boolean> {
+  const { accepted, adapter, message } = prepare(stage, unit, id);
+  show(stage, accepted, message);
+  return tryOut(stage, adapter, accepted.authorization.session, message);
+}
+
+function writeRecord(room: Room, accepted: Accepted, message: Message, reading: Reading): void {
+  const { path, text } = recordOf(accepted, message, reading);
+  mkdirSync(dirname(join(room.record, path)), { recursive: true });
+  writeFileSync(join(room.record, path), text);
+}
+
+/** Runs the program once in a room that holds only the message. It returns what happened and judges by one rule for all. */
+export async function read(stage: Stage, adapter: Adapter, program: Parameters<typeof run>[0]['program'], room: Room, session: Session, message: Message, accepted: Pick<Accepted, 'authorization'>, secrets: string[], more: Record<string, string> = {}): Promise<{ reading: Reading; remarks: string[] }> {
+  const { began, milliseconds, exitCode, end: ended } = await run({
+    program, words: adapter.words(session, room), cwd: room.work, env: { ...fewVariables(stage.environment), ...adapter.shutIn(room), ...more },
+    input: message.text, milliseconds: session.minutes * (stage.minute ?? 60_000), said: room.said, errors: room.errors, stop: stage.stop,
+  });
+  const said = began ? readFileSync(room.said) : null;
+  const { answer, ran, end: told, remarks } = said ? adapter.read(said.toString('utf8'), room, message.text) : { answer: '', ran: null, end: 'not started' as End, remarks: [] };
+  const end = ((): End => {
+    if (ended !== 'ended') return ended;
+    if (told === 'tool used') return told;
+    if (exitCode !== 0) return 'error';
+    return ran && differences(accepted, ran).length ? 'another program' : told;
+  })();
+  return { remarks, reading: { began, milliseconds, end, exitCode, ran, answer: answer.trim() ? Buffer.from(answer) : null, said: said?.length ? said : null, secrets } };
+}
+
+export async function start(stage: Stage, unit: string, id: string): Promise<void> {
+  const early = roomFor(stage, unit, id);
+  if (existsSync(early.begun)) throw new Stop(`this reading has begun already. It is never begun again, and its reserve needs your word. What came of it lies in ${early.folder}`);
+  refuseBilledKeys(stage.environment, Object.values(stage.adapters).flatMap(({ login }) => login.refused));
+  const { room, accepted, adapter, message, program } = prepare(stage, unit, id);
+  expectUntouched(room, message.text);
+  const { session } = accepted.authorization;
+  show(stage, accepted, message);
+  stage.say(`The program gets these variables of this computer and no other: ${Object.keys(fewVariables(stage.environment)).join(', ')}`);
+
+  const { result: { reading, remarks }, secrets, problem } = await lend(adapter.login, storeOf(stage.home, adapter.name), room, stage.machine.rooms, async lent => {
+    writeFileSync(room.begun, `${new Date().toISOString()}\n`, { flag: 'wx' });
+    // If the runner itself is ended now, this page is what remains.
+    writeRecord(room, accepted, message, { began: new Date(), milliseconds: null, end: 'broken off', exitCode: null, ran: null, answer: null, said: null, secrets: lent });
+    stage.say('It reads. You can leave it alone, and Ctrl+C ends it.');
+    return read(stage, adapter, program, room, session, message, accepted, lent);
+  });
+  if (reading.answer) writeFileSync(room.answer, reading.answer);
+  writeRecord(room, accepted, message, { ...reading, secrets });
+  for (const line of [...remarks, ...(problem ? [problem] : [])]) stage.say(`Look: ${line}`);
+  refuseLogin(room, secrets);
+  if (reading.end !== 'answered') throw new Stop(`this reading doesn't count: ${reading.end}. It isn't begun again by itself. What happened lies in ${room.folder}, and its record is written: ${command(unit, id, 'record')} <worktree>`);
+  stage.say(`It answered after ${Math.round(reading.milliseconds! / 1000)} seconds. The answer, unedited: ${room.answer}`);
+  stage.say(`Its public page, without a word of the answer: ${command(unit, id, 'record')} <worktree>`);
+}
+
+function refuseLogin(room: Room, secrets: string[]): void {
+  const found = filesWith(secrets, room.folder);
+  if (found.length) throw new Stop(`the login stands in ${found.join(', ')}. Revoke it in the browser, log in again with khai login, and publish nothing from ${room.folder} before that`);
+}
+
+/** Puts the public page into a worktree. Nothing is committed. */
+export function publish(stage: Stage, unit: string, id: string, worktree: string): void {
+  const room = roomFor(stage, unit, id);
+  if (!existsSync(room.record)) throw new Stop('there is no record. A reading that never began has none');
+  const adapters = Object.values(stage.adapters);
+  for (const { login, name } of adapters) {
+    const kept = join(storeOf(stage.home, name), login.file);
+    if (existsSync(kept)) refuseLogin(room, login.secrets(readFileSync(kept, 'utf8')));
+  }
+  const [{ path: from }] = everything(room.record).filter(({ kind }) => kind === 'file');
+  const to = join(worktree, from.slice(room.record.length + 1));
+  if (!existsSync(dirname(to))) throw new Stop(`${worktree} is no worktree of this commission: there is no folder ${dirname(to)}. The one called authorizations has to be there`);
+  if (existsSync(to)) throw new Stop(`${to} exists already`);
+  writeFileSync(to, readFileSync(from));
+  stage.say(`Written: ${to}`);
+  stage.say('Look at it, and it can go into its pull request.');
+}
