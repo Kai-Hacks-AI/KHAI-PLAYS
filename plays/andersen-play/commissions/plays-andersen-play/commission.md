@@ -22,7 +22,7 @@ waits_for:
   - "#435 step 2: Sourcebook convention"
   - "#432 part A: tools skip commissions, authorizations are frozen"
   - "#433 and #434: Skill guidance"
-  - "patterns/andersen opened by the Owner's artistic decision, with the record of evaluation-1 (Not established)"
+  - "playhouses/andersen opened"
 decisions:
   - D17
   - D19
@@ -32,7 +32,7 @@ decisions:
 
 # Commission for the Andersen Play
 
-This commission asks for one original Play in Danish, told in the manner that the Andersen Pattern describes. It shows whether the Pattern carries a new work. It is not a retelling, and none of the three writers appears in it.
+This commission asks for one original Play in Danish. It may borrow texts of the Andersen Playhouse where its own question calls for them: one, several or none. It is not a retelling, and none of the three writers appears in it.
 
 The Play is written in one session. That session sees its own brief and no other part of this folder. The Grimm Play is written separately, and the two never see each other. The operator completes the Sourcebook with ids and publications that are already checked.
 
@@ -40,9 +40,9 @@ The Registration has fixed the name of this folder. The author gives the Play it
 
 ## What must be ready first
 
-The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The writing starts only after the Owner has opened the Andersen Pattern on an artistic reading of the lens. The test of the lens is on record as *Not established*, and nothing here relies on it.
+The tools and the Sourcebook convention for the new front matter have opened, and so has the guidance for the two Skills. The tools leave this folder out of the index and the acceptance check, and authorizations are frozen. The writing starts only after the Owner has opened the Andersen Playhouse, so that the author can read what the house offers.
 
-The Play doesn't wait for the Patterns of Language and Tongues. It takes one of them in only where it adds meaningful dramatic tension. The Owner judges that for this Play, because a test of the Pattern can't answer it. Otherwise the Play goes ahead with its own lens. If one is taken in, the author's brief names its files first, and the Owner reviews that change.
+The Play doesn't wait for the Patterns of Language and Tongues. It takes one of them in only where it adds meaningful dramatic tension. The Owner judges that for this Play, because a test of the Pattern can't answer it. Otherwise the Play goes ahead with what its own Playhouse offers. If one is taken in, the author's brief names its files first, and the Owner reviews that change.
 
 ## The six decisions of the Owner
 
