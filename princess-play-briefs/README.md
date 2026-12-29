@@ -33,6 +33,21 @@ In the writing session the author reads only `author-brief.md`. The reading ques
 
 The language check finds nothing in the author's briefs and the acceptances, and the same as before in the other files.
 
+## Andersen's brief at the ground of the Princess Plays (company/66)
+
+**`andersen-playhouse.patch` is new and holds everything for the Andersen Play.** It is also a finished commit on the tip `1032790` of the Rehearsal: `468676febcfb4830f83f9bf23d2b4c575a41e562`.
+
+| Now in the author's brief | Rests on |
+|---|---|
+| The first booklet came out on 8 May 1835 | [register of works](https://andersen.sdu.dk/vaerk/register/info.html?vid=8) |
+| What the print shows: the princess comes to the gate, names herself, tells of her night, and the household holds the test | print of 1835, read in [Dal's edition, I, 41–42](https://tekster.kb.dk/text/adl-texts-hcaeventyr01val-shoot-workid57967.pdf) |
+| What the handwritten leaf shows, and that it is a fragment, undated and read by one reader | [the leaf](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object395135/da/), Scene Shop's reading (company/14) |
+| Andersen wrote in June 1862 that he had heard the tale as a child. The critical edition calls its origin disputed | [Dal VI, 4](https://tekster.kb.dk/text/adl-texts-hcaeventyr06val-shoot-idm139779805354496.pdf) and [VII, 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf) |
+
+The merged brief said nothing false about the tale. It said too little: neither the leaf nor Andersen's own word was in it. The process of the house has its name, `eftertryk.md`. The difference to the other tale stands only in the operator's brief.
+
+**Still to come:** company/49 (where the tales came from) and company/50 (what was read aloud in Berlin). They may sharpen the third passage. The commit of the house's Opening stays open until that day.
+
 ## Single texts of the Playhouse instead of a lens (1598)
 
 **Take these two. They contain everything below.** `grimm-playhouse.patch` goes on `f9e027c`, the tip of `rehearsal/plays/grimm-play`, and `andersen-playhouse.patch` on `1032790`, the tip of `rehearsal/plays/andersen-play`. Each is one Casting and touches only the folder of its Play, so it applies before or after the Sync.

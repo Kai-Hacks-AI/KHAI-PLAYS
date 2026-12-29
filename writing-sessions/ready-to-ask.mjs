@@ -15,7 +15,7 @@ import { check as checkText } from '../page-images/tale-text.mjs';
 // The brief as reviewed, with its open places. If the patch or the Rehearsal changes, this value has to be looked at again.
 const PLAYS = {
   'grimm-play': { title: 'Grimm Play', house: 'grimm', name: 'Grimm', brief: '6a62ca4fc52ed6d4d56e924a7cbab5d8e12aa7ec4157cd508e394c9278577519', look: checkText },
-  'andersen-play': { title: 'Andersen Play', house: 'andersen', name: 'Andersen', brief: 'a98c483be116851d356631e75908cacfeb410a5060d42e63fbbfd6fcc5f88be0', look: folder => check('andersen-play', folder) },
+  'andersen-play': { title: 'Andersen Play', house: 'andersen', name: 'Andersen', brief: 'feb258092734d17048d89873a747584bfe8d4d605272824136f3f41e865e08f1', look: folder => check('andersen-play', folder) },
 };
 const here = dirname(fileURLToPath(import.meta.url));
 const [play, clone, tale, target, chosen] = process.argv.slice(2);
@@ -60,8 +60,9 @@ try {
   for (const name of names) writeFileSync(join(work, commission, name), git('show', `${tip}:${commission}/${name}`));
   const local = (...args) => { const done = run(work, '-c', 'core.autocrlf=false', '-c', 'user.name=x', '-c', 'user.email=x@x', '-c', 'commit.gpgsign=false', ...args); if (done.status) stop(`git ${args[0]}: ${done.stderr.toString().trim()}`, 2); return done.stdout; };
   local('init', '-q'); local('add', '-A'); local('commit', '-qm', 'as on the Rehearsal');
-  local('apply', resolve(here, '..', 'princess-play-briefs', `${own.house}-playhouse.patch`));
   const file = join(work, commission, 'author-brief.md');
+  // Already cast on the Rehearsal, or still to come: both are fine, as long as it is the brief that was reviewed.
+  if (sha256(readFileSync(file)) !== own.brief) local('apply', resolve(here, '..', 'princess-play-briefs', `${own.house}-playhouse.patch`));
   if (sha256(readFileSync(file)) !== own.brief) stop('the brief is another one than the one reviewed. Look at it before anybody is asked');
   for (const name of ['author-brief.md', 'operator-brief.md']) {
     const path = join(work, commission, name);

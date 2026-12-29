@@ -22,7 +22,7 @@
 | Eventyr og første tryk | Håndskriftet, og hvad hun gør dér | Hvad hun gør i trykket | Hvor sikkert |
 |---|---|---|---|
 | **Fyrtøiet**, 8. maj 1835 | [36 kvart I, 1](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object468219/da/), fire blade. Ved teen fortæller hun kongen og dronningen, at hun har drømt, at hun red på en hund, og at soldaten kyssede hende. Omkring kysset er der overstregninger. | Det samme, s. 10–12. At hun bliver dronning, er mest andres værk. | højt for det, hun fortæller |
-| **Prindsessen paa Ærten**, 8. maj 1835 | [36 kvart I, 3](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object395135/da/), ét blad. Hun står ved porten i uvejret, siger, at hun er en rigtig prinsesse, og fortæller bagefter om sin slemme nat. | Det samme, s. 42–44, med tyve madrasser og tyve dyner begge steder. | højt |
+| **Prindsessen paa Ærten**, 8. maj 1835 | [36 kvart I, 3](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object395135/da/), ét blad, som biblioteket kalder et brudstykke. Hun står ved porten i uvejret, siger, at hun er en rigtig prinsesse, og fortæller bagefter om sin slemme nat. | Det samme, s. 42–44, med tyve madrasser og tyve dyner begge steder. | højt |
 | **Reisekammeraten**, 16. december 1835 | [36 kvart I, 7](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object402311/da/), fem blade. Hun finder på gåderne, tager Johannes i hånden, bliver bleg og ryster, da han gætter skoen, og vil ikke tale, da han gætter handsken. | Det samme, s. 66–68. Kongens lommetørklæde er af guld i håndskriftet og hvidt i trykket. | højt |
 | **De vilde Svaner**, 2. oktober 1838 | [36 kvart I, 9](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object402117/da/), to blade. Elisa træder nælderne og spinder. Hun viser brødrene sine hænder for at blive forstået, ryster på hovedet ad kongen i stedet for at tale, skjuler hænderne og henter flere nælder på kirkegården. | Hun opsøger brødrene, laver skjorterne og tier trods anklagerne. Overstregningerne om hænderne er ikke fulgt ind i trykket. | højt |
 | **Ole Lukøie**, 20. december 1841 | [36 kvart I, 10](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object402089/da/), fire blade og en løs lap. Prinsesserne på altanerne er piger, som Hjalmar kender. De rækker ham sukkergrise, og han får det største stykke. Der er også en kortere, overstreget udgave af scenen. | Det samme. De er hans legekammerater i en drøm og ikke kongedøtre for sig selv. | højt for sukkergrisene, middel for det overstregede |
@@ -44,6 +44,10 @@
 | **Sneedronningen**, 21. december 1844. [Værkregistret](https://andersen.sdu.dk/vaerk/register/info.html?vid=68) | I den fjerde historie vælger prinsessen en mand, der kan tale med hende, tager imod Gerda og hjælper hende videre. Hun er ikke selv Sneedronningen. |
 
 At der ikke er fundet et håndskrift, betyder ikke, at det er gået tabt.
+
+## Hvor *Prindsessen paa Ærten* kom fra
+
+Andersen skrev i juni 1862, at han havde hørt eventyret som barn, i spindestuen og ved humleplukningen ([Dal, bind VI, s. 4](https://tekster.kb.dk/text/adl-texts-hcaeventyr06val-shoot-idm139779805354496.pdf)). Den kritiske udgave kalder det omdiskuteret, fordi eventyret ikke kendes i dansk folketradition ([Dal, bind VII, s. 25](https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf)). Spørgsmålet er åbent. De andre eventyr er ikke undersøgt endnu.
 
 ## Holdt udenfor
 
