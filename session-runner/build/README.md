@@ -8,10 +8,11 @@
 |---:|---|---|---|
 | **0** | [the registration](0-registration.patch), one small file | `commission/session-runner` → `repertoire` | merged |
 | **1** | [authorization, files, message, record](1-authorization.patch) | `workshop/opera/session-runner/authorization` → `rehearsal/opera/session-runner` | merged ([#632](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/632)) |
-| **2** | [a reading with Claude Code](2-claude-code.patch) | `workshop/opera/session-runner/claude-code` → the same Rehearsal, on `b1493f5f` | [#638](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/638) |
-| **2b** | [an unknown Skill voids the reading](2b-skills-fail-closed.patch) (1723) | `workshop/opera/session-runner/skills-fail-closed` → the same Rehearsal, on the merge of 2 | ready, needed before any real use |
-| **2c** | [an opening text of ours, and texts in passages](2c-opening-and-passages.patch) | `workshop/opera/session-runner/opening-and-passages` → the same Rehearsal, on the merge of 2b | ready |
-| **3** | [a reading with Codex](3-codex.patch) | `workshop/opera/session-runner/codex` → the same Rehearsal, on the merge of 2c | ready |
+| **2** | [a reading with Claude Code](2-claude-code.patch) | `workshop/opera/session-runner/claude-code` → the same Rehearsal, on `b1493f5f` | merged ([#638](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/638)) |
+| **2b** | [an unknown Skill voids the reading](2b-skills-fail-closed.patch) (1723) | `workshop/opera/session-runner/skills-fail-closed` → the same Rehearsal, on the merge of 2 | merged ([#640](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/640)) |
+| **2c** | [an opening text of ours, and texts in passages](2c-opening-and-passages.patch) | `workshop/opera/session-runner/opening-and-passages` → the same Rehearsal, on the merge of 2b | merged ([#641](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/pull/641)) |
+| **2d** | [a reading copy from the commission](2d-reading-copy.patch) (company/30) | `workshop/opera/session-runner/reading-copy` → the same Rehearsal, on `f605e230` | ready, needed by all three readings of Andersens Teater |
+| **3** | [a reading with Codex](3-codex.patch) | `workshop/opera/session-runner/codex` → the same Rehearsal, on the merge of 2d | ready |
 
 **After 0 is merged,** `rehearsal/opera/session-runner` is made at that merge commit. Then 1 can be raised.
 
@@ -55,6 +56,14 @@
 | **Texts can arrive in passages** | `layout: passages`, for a reader who checks a language, in the form in which such readers were tested. No word is lost or changed, and the order is the same each time |
 | **`layout` is a new field that has to be there** | `texts` for the Critic, `passages` for the Danish readings. No authorization in the old form exists |
 
+**In part 2d**, the smallest one:
+
+| | |
+|---|---|
+| **A reader can get a copy of a text from which something was left out** | the overview of a house ends with an invitation to visitors. It asks a question, and a reader should meet only the Owner's. The copy lies in the commission as `text-<name>.md` and reaches the reader exactly as the text itself would |
+| **Why not beside the text in the house** | there the index would list the copy as a work of the house, and it would have to be taken away again before the Closing |
+| **Everything else in a commission is still refused** | a brief, an acceptance or a record can't slip in under another name |
+
 **In part 3:**
 
 | | |
@@ -68,7 +77,7 @@
 
 ## Windows
 
-**Part 2 holds there:** the Impresario ran the trial, all 15 points, and the tests, 166 passed and none failed. **For 2b, 2c and 3 please run the same again,** for part 3 also `khai try codex 0.179.0`, now without moving `TMP` first. The trial has a line for the Skills, and with an opening text one for that too.
+**Part 2 holds there:** the Impresario ran the trial, all 15 points, and the tests, 166 passed and none failed. **For 2d and 3 please run the same again,** for part 3 also `khai try codex 0.179.0`, now without moving `TMP` first. The trial has a line for the Skills, and with an opening text one for that too.
 
 ```
 git worktree add --detach <folder> <commit>
@@ -134,6 +143,16 @@ khai try codex 0.179.0
 > **It starts no reading.** Each one still needs its own authorization, accepted by you.
 >
 > **Undoing it:** revert this pull request. Parts 2 and 2b stay as they are.
+
+> **CAST: a reader can get a reading copy from the commission (#613)**
+>
+> Position: Impresario, session runner part 2d | the runner accepts a copy of a text from which something was left out for the reader | for the Owner: approve
+>
+> **You directed that the public invitation stays out of the readings of Andersens Teater.** The runner refused the copy without it, because it lets nothing but a question out of a commission. Now a file `text-<name>.md` may come along as well, named in the authorization with its hash.
+>
+> **It starts no reading.** Each one still needs its own authorization, accepted by you.
+>
+> **Undoing it:** revert this pull request. The other parts stay as they are.
 
 > **CAST: Codex can read, and nothing reads yet (#613)**
 >

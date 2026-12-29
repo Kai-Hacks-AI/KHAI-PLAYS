@@ -29,8 +29,8 @@ sessions:
     message:
       - path: playhouses/andersen/playhouse.md
         sha256: "53cc79dfc4e83b958c444524b551cee041d59f601df4856e87e4eee208e4158d"
-      - path: playhouses/andersen/company/README.md
-        sha256: "bb4d73aa123c5d31650d50ad95b10a9d15dd5b75c662b0239dde4791433945e3"
+      - path: playhouses/andersen/commissions/playhouses-andersen/text-overview.md
+        sha256: "5100b9150d155849cc9ad15aed950825ff50a9ed06507de35da20284633386e6"
       - path: playhouses/andersen/company/narrator.md
         sha256: "e4a1444d1c883b081afb607e7b6c8ef66c8a8de01bf900b7009530e85ee05ed0"
       - path: playhouses/andersen/company/process/eftertryk.md
@@ -51,7 +51,7 @@ cost_ceiling: null
 
 # Authorization of the Critic's reading of Andersens Teater
 
-This authorization covers one session. The Critic meets the finished Company once, at the commit named above: the Place, the overview and every accepted text, whole and in Danish. It gets one question, which the Owner has set, and an opening text that says only that somebody reads. Both stand beside this authorization.
+This authorization covers one session. The Critic meets the finished Company once, at the commit named above: the Place, the overview and every accepted text, whole and in Danish. Of the overview it gets a reading copy: the accepted words without the invitation to visitors at the end, because that asks a question of its own. It gets one question, which the Owner has set, and an opening text that says only that somebody reads. Both stand beside this authorization.
 
 The session is new. It has no tool, no web, no connector and no memory, and it knows nothing of any other session. It isn't told that it is called the Critic. It gets no brief, checklist, acceptance, earlier reading, Sourcebook, Repertoire, authorization or other house.
 

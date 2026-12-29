@@ -19,7 +19,7 @@ A program speaks to the model before we do. These three sentences take the place
 In this order, each text whole, in Danish, under its title and the one line that describes its voice:
 
 1. [Andersens Teater](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/playhouse.md), the Place
-2. [Selskabet](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/company/README.md), the overview
+2. [Selskabet](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/text-overview.md), the overview, in a copy without the invitation to visitors
 3. [Fortæller](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/company/narrator.md)
 4. [Eftertryk](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/company/process/eftertryk.md)
 5. [Andersen](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/company/pitch/andersen.md)
@@ -28,7 +28,9 @@ Then the question: **What do you make of this Company as it stands?**
 
 **These five are the house's own texts, and that is what we take "the whole house" to mean.** The front page and the Repertoire stay out: they list works, states and terms of lending, and a reader would start judging our administration. The Sourcebook, the briefs, every earlier reading and the other house stay out by your decision.
 
-**The overview asks visitors a question of its own:** what do you notice, and what do you miss? It is part of the accepted text, so it stays, and the Critic will read it.
+**The overview asks visitors a question of its own:** what do you notice, and what do you miss? You directed on 29 December that it stays out, because the Critic should meet one question, yours. So the Critic gets a copy in which only that last paragraph is missing. The published overview stays as it is.
+
+**[This is the whole message](../final-briefs/playhouse-openings/andersen/rendered-readings/critic.txt),** to the letter. The opening text stands before it.
 
 ## 3. The room
 
@@ -49,13 +51,13 @@ Then the question: **What do you make of this Company as it stands?**
 
 **After the two Danish readings, if you follow the order of [the road](../road-to-opening/README.md#the-road).** Then a correction to the Danish is already in, and the Critic meets what will open. If a text changes after your yes, the yes is void and you get this page again with the new text.
 
-**It also needs the runner with its small parts 2b and 2c.** The first voids a reading with a Skill that nobody allowed, the second takes the opening text. Both are built and wait for their Castings and for the check on Windows.
+**It also needs one more small part of the runner, 2d.** The parts that void a reading with a foreign Skill and take the opening text are in. Part 2d lets the runner accept the copy of the overview. It is built and waits for its Casting and for the check on Windows.
 
 ## The words of a yes
 
 **For the session (1716):**
 
-> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `6470c187e96ba3a6718500edbc0e7b7c31d219b5bc29d3229ee8715936eb58b5`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `00eb4642a2bead481e04dfbe609b97b863e14cb7d86611657db77ca1b6a0195b`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
 
 ## Schauspielhaus Grimm
 
@@ -65,11 +67,11 @@ Then the question: **What do you make of this Company as it stands?**
 
 ## For the Impresario
 
-Three files go under `playhouses/andersen/commissions/playhouses-andersen/`, as a Casting in two commits:
+Four files go under `playhouses/andersen/commissions/playhouses-andersen/`, as a Casting in two commits:
 
-1. [`critic-opening.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/critic-opening.md) and [`reading-critic.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/reading-critic.md), the question
+1. `text-overview.md`, if it didn't already come with the Danish readings, [`critic-opening.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/critic-opening.md) and [`reading-critic.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/reading-critic.md), the question
 2. [`authorizations/auth-006.md`](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/authorizations/auth-006.md), with the first commit and the commit of the accepted runner filled in
 
 Please raise it only when the Danish readings are done and the runner is accepted. The numbers 004 and 005 are kept for those two readings.
 
-**The runner has to have part 2c.** We tried it with this draft, both commits filled in: the real Claude Code 2.1.358 against a stand-in, no model asked. The approved text arrives in the place of the program's own, and the texts and the question sign for sign.
+**The runner has to have part 2d.** We tried it with this draft, both commits filled in: the real Claude Code 2.1.358 against a stand-in, no model asked. The approved text arrives in the place of the program's own, and the texts and the question sign for sign.

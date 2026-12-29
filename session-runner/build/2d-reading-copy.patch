@@ -1,0 +1,88 @@
+diff --git a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+index e3494b5..6d21e3c 100644
+--- a/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
++++ b/playmaking/opera/skills/khai-flyman/references/reading-sessions.md
+@@ -87,6 +87,7 @@ cost_ceiling: null
+ 
+ - **The question is the one file `reading-<name>.md`,** and it stands first or last. It reaches the reader without a heading.
+ - **The texts belong to the same unit.** Each arrives under its title and with its `voice`, and without the rest of its front matter. Sourcebook, Repertoire, front page, records and authorizations are refused.
++- **A reading copy is a text of the unit from which something was left out for the reader,** such as an invitation to visitors. It lies in the commission as `text-<name>.md`, stands in the place of the text itself, and reaches the reader in the same way. The text in the house stays as it is. The authorization names the copy with its hash and says what is left out.
+ - **An opening text stands in place of the program’s own words.** It is a file `<name>-opening.md` of the same commission, and the Owner has accepted its wording. Without its front matter it is what the model hears before the message. The program still adds one line about itself and a note on the day and the surroundings, which it can’t leave out.
+ - **`layout: texts` is for a reader who meets a whole work.** The texts arrive one after the other and unbroken.
+ - **`layout: passages` is for a reader who checks a language,** in the form in which such readers were tested. The runner cuts the texts at their sentences into numbered passages of at least 50 words, except where a section is shorter, and puts them in an order that comes from the authorization. Headings are left out. The question stands first and names the number of passages in its first line. If the number isn’t right, the runner stops and says the right one.
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
+index e992b20..c396994 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.test.ts
+@@ -92,6 +92,7 @@ test('a reader gets one question and finished texts of this unit, and nothing fr
+     `${folder}/author-brief-company.md`, `${folder}/operator-brief.md`, `${folder}/acceptance.md`, `${folder}/commission.md`,
+     `${folder}/authorizations/auth-002.md`, `${folder}/authorizations/reading-danish.md`, `${unit}/sourcebook.md`, `${unit}/repertoire.md`, `${unit}/AGENTS.md`, `${unit}/README.md`,
+     'playhouses/grimm/playhouse.md', 'playhouses/andersen-two/playhouse.md', 'company/critic.md', 'plays/andersen-play/play.md', `${unit}/rehearsals/one/playhouse.md`, `${unit}/company/evaluation/x.md`, `${unit}/company/notes.txt`,
++    `${folder}/text-.md`, `${folder}/text-Overview.md`, `${folder}/authorizations/text-overview.md`, `${folder}/my-text-overview.md`, 'playhouses/grimm/commissions/playhouses-grimm/text-overview.md',
+   ]) refused(authorization({ pin, harness, message: [[question, sha], [path, sha]] }), /must not reach/);
+   refused(authorization({ pin, harness, message: [[`${unit}/playhouse.md`, sha]] }), /one question/);
+   refused(authorization({ pin, harness, message: [[question, sha]] }), /no text/);
+@@ -117,3 +118,11 @@ test('all that is wrong is said at once, and text that is no authorization is re
+   refused(good.replaceAll('\n', '\r\n'), /line ends/);
+   refused(swap('type: run-authorization', 'type: note'), /type/);
+ });
++
++test('a reading copy of a text can lie in the commission, and it is a text and no question', () => {
++  const sha = 'c'.repeat(64);
++  const [question] = Object.keys(texts);
++  const copy = `${folder}/text-overview.md`;
++  assert.deepEqual(readAuthorization(authorization({ pin, harness, message: [[question, sha], [copy, sha]] })).session.message.map(({ path }) => path), [question, copy]);
++  refused(authorization({ pin, harness, message: [[copy, sha], [`${unit}/playhouse.md`, sha]] }), /one question/);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
+index a5da267..8279233 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/authorization.ts
+@@ -41,10 +41,13 @@ export function split(text: string, name: string): { front: Record<string, unkno
+   return { front: front as Record<string, unknown>, body: found[2] };
+ }
+ 
+-/** What a reader may get: one question from the commission, and finished texts of the same unit. Everything not named here is refused. */
++/** What a reader may get: one question from the commission, and finished texts of the same unit or reading copies of them. Everything not named here is refused. */
+ function kindOf(path: string, unit: string, commission: string): 'question' | 'text' | null {
+   const inCommission = `${commissionFolder({ unit, commission })}/`;
+-  if (path.startsWith(inCommission)) return /^reading-[a-z0-9-]+\.md$/.test(path.slice(inCommission.length)) ? 'question' : null;
++  if (path.startsWith(inCommission)) {
++    const name = path.slice(inCommission.length);
++    return /^reading-[a-z0-9-]+\.md$/.test(name) ? 'question' : /^text-[a-z0-9-]+\.md$/.test(name) ? 'text' : null;
++  }
+   if (!path.startsWith(`${unit}/`) || !path.endsWith('.md')) return null;
+   const parts = path.slice(unit.length + 1).split('/');
+   if (parts.some(part => ['commissions', 'authorizations', 'rehearsals', 'evaluation'].includes(part.toLowerCase()))) return null;
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts b/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
+index 3caa83e..58283e2 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/message.test.ts
+@@ -88,3 +88,14 @@ test('a text without a title or without words, and bytes that are no clean text,
+   refused({ [question]: page('Instruks', ''), [`${unit}/playhouse.md`]: texts[`${unit}/playhouse.md`] }, /reading-danish\.md.*empty/);
+   for (const bytes of [Buffer.from([0xff, 0xfe, 0x41]), Buffer.from('\uFEFF---\ntitle: x\n---\n\nx\n'), Buffer.from('---\r\ntitle: x\r\n---\r\n\r\nx\r\n'), Buffer.from('---\ntitle: x\n---\n\nx\0\n')]) refused({ [question]: texts[question], [`${unit}/playhouse.md`]: bytes }, /playhouse\.md/);
+ });
++
++test('a reading copy from the commission arrives as the text itself would, whole and in passages', () => {
++  const place = page('Et hus', 'Huset taler selv.').replace('---\n\n', 'voice: Som en vært.\n---\n\n');
++  const there = { [question]: page('Instruks', 'You get 2 short texts.'), [`${unit}/playhouse.md`]: place };
++  const copied = { [question]: there[question], [`${folder}/text-house.md`]: place };
++  assert.match(layOut(files(there)).text, /# Et hus\n\nSom en vært\./);
++  assert.equal(layOut(files(copied)).text, layOut(files(there)).text);
++  const authorization = { id: 'auth-004', session: { layout: 'passages' as const } };
++  assert.equal(layOut({ ...files(copied), authorization }).text, layOut({ ...files(there), authorization }).text);
++  refused({ [question]: texts[question], [`${folder}/text-house.md`]: '---\nlanguage: da\n---\n\nWords.\n' }, /text-house\.md.*title/);
++});
+diff --git a/playmaking/opera/skills/khai-flyman/scripts/session/message.ts b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+index 26ca7e5..88e5a9b 100644
+--- a/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
++++ b/playmaking/opera/skills/khai-flyman/scripts/session/message.ts
+@@ -52,7 +52,7 @@ export function layOut({ commissionFolder, files, opening, authorization }: Pick
+   const parts = files.map(file => {
+     const { path } = file;
+     const { front, body } = open(file);
+-    if (path.startsWith(`${commissionFolder}/`)) return body;
++    if (path.startsWith(`${commissionFolder}/reading-`)) return body;
+     const title = line(front.title);
+     if (!title) throw new Stop(`${path}: it has no title`);
+     const heading = `# ${title}`;
