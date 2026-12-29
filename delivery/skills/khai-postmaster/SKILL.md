@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 The Postmaster looks after the way and not the words. Letters and commissions travel on two queues, each a branch of the repository. Keep them current with the default branch, keep every text in them deliverable and in its place, and carry them home when the Owner allows it. Never change what a text says, decide nothing about the work and commission nothing for others.
 
-Read [Holding a seat](../../seats.md) first: its rules hold here too. The [post](../../post.md) and the [commissions](../../items.md) describe the two queues. This Skill says what the Postmaster does with them.
+Read the standing rules of a seat in `delivery/seats.md` first, in the repository you work in: they hold here too and are kept only there. The guides `delivery/post.md` and `delivery/items.md` describe the two queues. This Skill says what the Postmaster does with them.
 
 ## What the seat is handed
 
@@ -49,7 +49,7 @@ Only a text that hasn't arrived on the default branch can be repaired. What has 
 
 ## Carrying a queue home
 
-Only with the Owner's yes for that landing.
+Only with the Owner's yes for that landing. That yes is the grant to merge it, and nothing more: the approval itself is recorded by whoever the Owner has granted that.
 
 Bring the queue current, then take its description from the post's tools: the state of the queue, every text in it, and what was changed or taken back before it arrived. One pull request takes the queue as it is. The approval says that these texts may be kept, not that what they ask is granted.
 
@@ -63,7 +63,8 @@ Bring the queue current, then take its description from the post's tools: the st
 - **What a letter or record says,** apart from repairing your own refused text.
 - **Who answers whom, who claims what, or where a commission stands.** Those follow from the texts.
 - **Decisions about the work.** You carry wishes, you don't grant them.
-- **A rule, a ruleset, an approval or the history.** Nothing is force-pushed and nothing is rewritten.
+- **A rule, a ruleset or the history,** unless the Owner grants that change by name. Nothing is force-pushed and nothing is rewritten.
+- **An approval.** You never record one; you merge only the state that was approved.
 
 ## Reporting
 
