@@ -1,6 +1,6 @@
-From 874f2c5f8ba6626ce56b4c54ec5ff861bef8029e Mon Sep 17 00:00:00 2001
+From 3aaadfe83dfa2cec7a6d88830bfe0a82f66fb184 Mon Sep 17 00:00:00 2001
 From: Preview Panel <preview-panel@plays.kaihacks.ai>
-Date: Tue, 29 Dec 2026 19:31:36 +0000
+Date: Tue, 29 Dec 2026 21:08:30 +0000
 Subject: [PATCH] CAST: the authorization of the Critic's reading of Andersens
  Teater (auth-006)
 
@@ -13,7 +13,7 @@ Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
 
 diff --git a/playhouses/andersen/commissions/playhouses-andersen/authorizations/auth-006.md b/playhouses/andersen/commissions/playhouses-andersen/authorizations/auth-006.md
 new file mode 100644
-index 0000000..cdeba9c
+index 0000000..3b7c260
 --- /dev/null
 +++ b/playhouses/andersen/commissions/playhouses-andersen/authorizations/auth-006.md
 @@ -0,0 +1,64 @@
@@ -47,7 +47,7 @@ index 0000000..cdeba9c
 +    layout: texts
 +    message:
 +      - path: playhouses/andersen/playhouse.md
-+        sha256: "53cc79dfc4e83b958c444524b551cee041d59f601df4856e87e4eee208e4158d"
++        sha256: "ec1f26b03ee5cb6cadb18b3df45b6a80045610ef0ab04612b74c410aad31428c"
 +      - path: playhouses/andersen/commissions/playhouses-andersen/text-overview.md
 +        sha256: "5100b9150d155849cc9ad15aed950825ff50a9ed06507de35da20284633386e6"
 +      - path: playhouses/andersen/company/narrator.md

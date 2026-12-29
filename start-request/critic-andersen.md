@@ -18,7 +18,7 @@ A program speaks to the model before we do. These three sentences take the place
 
 In this order, each text whole, in Danish, under its title and the one line that describes its voice:
 
-1. [Andersens Teater](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/playhouse.md), the Place
+1. [Andersens Teater](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/38a20f84/playhouses/andersen/playhouse.md), the Place, with the word you corrected on 29 December
 2. [Selskabet](../final-briefs/playhouse-openings/andersen/commissions/playhouses-andersen/text-overview.md), the overview, in a copy without the invitation to visitors
 3. [Fortæller](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/company/narrator.md)
 4. [Eftertryk](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/cdc1b8b092d557a92fcee40997cb434c6bc84e1b/playhouses/andersen/company/process/eftertryk.md)
@@ -51,10 +51,10 @@ Then the question: **What do you make of this Company as it stands?**
 
 **The Critic reads only what is finished.** So these come first:
 
-1. **The Danish reading with Codex** (`auth-008`) is held and on record.
-2. **Every mark of both Danish readings is checked,** and you have decided on each correction.
-3. **Scene Shop has read the texts side by side** (company/91), and you have decided whether anything in them changes.
-4. **What changes is cast,** the overview together with its reading copy, and the house check passes.
+1. **The Danish reading with Codex** (`auth-008`) is held and on record. *Done.*
+2. **Every mark of both Danish readings is checked,** and you have decided on each correction. *Done: one word in the Place.*
+3. **Scene Shop has read the texts side by side** (company/91), and you have decided whether anything in them changes. *Done: nothing changes.*
+4. **The correction is cast** (company/95). *This is what is left.* The draft names the corrected text, so it holds only after that.
 
 **If a text changes after your yes, the yes is void,** and you get this page again with the new text. The runner refuses such a reading by itself.
 
@@ -66,7 +66,7 @@ Then the question: **What do you make of this Company as it stands?**
 
 **For the session (1716):**
 
-> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `eabb3dec96375b8c718c8e9cf751b05f20f2feccc4a09da047db0956a2a4f233`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
+> Yes to one reading of Andersens Teater by the Critic, as in the draft `auth-006` of `playhouses-andersen` with SHA-256 `02debe71a862fb4f4deb1811bdb4ececa8f73f2ee7f4def7e2697773e879ba94`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
 
 ## Schauspielhaus Grimm
 
@@ -76,7 +76,7 @@ Then the question: **What do you make of this Company as it stands?**
 
 ## For the Impresario
 
-**One Casting in two commits, ready as patches** (company/92). Please raise it when the list above is done. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
+**One Casting in two commits, ready as patches** (company/92). Please raise it when the correction has been merged. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
 
 ```text
 git fetch origin rehearsal/playhouses/andersen claude/project-thread-rvkaru
@@ -91,7 +91,7 @@ git show $O/2-critic-authorization.patch | sed "s/^+  commit: null/+  commit: \"
 git show HEAD:$A | sed "s/^  commit: \"$P\"/  commit: null/" | sha256sum
 ```
 
-The last line must print `eabb3dec96375b8c718c8e9cf751b05f20f2feccc4a09da047db0956a2a4f233`, the hash in the Owner's yes. It shows that nothing but the commit was added.
+The last line must print `02debe71a862fb4f4deb1811bdb4ececa8f73f2ee7f4def7e2697773e879ba94`, the hash in the Owner's yes. It shows that nothing but the commit was added.
 
 | Patch | Brings |
 |---|---|

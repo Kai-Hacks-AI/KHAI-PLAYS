@@ -28,7 +28,7 @@ sessions:
     layout: texts
     message:
       - path: playhouses/andersen/playhouse.md
-        sha256: "53cc79dfc4e83b958c444524b551cee041d59f601df4856e87e4eee208e4158d"
+        sha256: "ec1f26b03ee5cb6cadb18b3df45b6a80045610ef0ab04612b74c410aad31428c"
       - path: playhouses/andersen/commissions/playhouses-andersen/text-overview.md
         sha256: "5100b9150d155849cc9ad15aed950825ff50a9ed06507de35da20284633386e6"
       - path: playhouses/andersen/company/narrator.md

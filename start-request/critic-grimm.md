@@ -48,7 +48,7 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 1. **The marks of the German reading** (`auth-009`) are checked, and you have decided on each correction. *Done: one word in* Von Hand zu Hand.
 2. **Scene Shop has read the texts side by side** (company/91), and you have decided whether anything in them changes. *Done: nothing changes.*
-3. **The correction is cast** (company/93). *This is what is left.* The draft names the corrected text, so it holds only after that.
+3. **The correction is cast** (company/93). *Done.* The draft names the corrected text.
 
 **If a text changes after your yes, the yes is void,** and you get this page again with the new text. The runner refuses such a reading by itself.
 
@@ -66,7 +66,7 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 ## For the Impresario
 
-**One Casting in two commits, ready as patches** (company/92). Please raise it when the correction has been merged. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
+**One Casting in two commits, ready as patches** (company/92). The correction is merged, so it can be raised. One value is open, the commit of the first patch, and the steps fill it in. In Git Bash, in a clone of KHAI-PLAYS:
 
 ```text
 git fetch origin rehearsal/playhouses/grimm claude/project-thread-rvkaru

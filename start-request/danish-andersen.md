@@ -4,7 +4,7 @@
 
 **Two sessions, one by each of the two tested readers, and a yes of its own for each.** They look for language errors in the five artistic texts of the house. They don't judge the house, and they change nothing.
 
-**State of 29 December, 19:30:** the reading with Claude Code is done, under `auth-007`. **The one with Codex has to be given anew, as `auth-008`** (company/88), because `auth-004` names the runner of before the repair. That is the only question left here: [the words](#the-words-of-a-yes).
+**Both are done, on 29 December,** under `auth-007` and `auth-008`. The marks were checked with you, and you decided one correction, one word in the Place (company/95). What the house's Sourcebook says about it is in the same change. The rest of this page is as it was asked.
 
 ## 1. Who reads
 
