@@ -16,7 +16,7 @@
 | **What the test says** | **suitable** for German, every bar met | suitable with limits. Not established as a finder of errors in German |
 | **We recommend** | **yes** | only if you want a second pair of eyes |
 | **Account** | your Claude subscription | your ChatGPT subscription |
-| **Can start after** | runner part 2d | runner parts 2d and 3 |
+| **The runner** | accepted with all its parts, and named in the draft | the same |
 
 The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/repertoire/playmaking/opera/evaluation/reader-suitability/findings.md).
 
@@ -53,11 +53,11 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 
 **For the first reading, `auth-007`:**
 
-> Yes to one German reading of Schauspielhaus Grimm by `claude-sonnet-5-6`, as in the draft `auth-007` of `playhouses-grimm` with SHA-256 `99347390ab9244e27685a7d2ca02ff41cc096b444b34f31d1132d283f3e01ec6`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one German reading of Schauspielhaus Grimm by `claude-sonnet-5-6`, as in the draft `auth-007` of `playhouses-grimm` with SHA-256 `5185bb8c316010fe3e3564b1329ba1cc63a03a0601ae70668b793e00f601b4c0`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
 
 **For the second, `auth-008`, only if you want it:**
 
-> Yes to one German reading of Schauspielhaus Grimm by `gpt-6.2-astra`, as in the draft `auth-008` of `playhouses-grimm` with SHA-256 `81abd4be13c9b7adfe24709dfa1f09e4427a02ebb0cfd48e89748519a8328f50`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one German reading of Schauspielhaus Grimm by `gpt-6.2-astra`, as in the draft `auth-008` of `playhouses-grimm` with SHA-256 `935f2be9fcf2812af5eee87f32acbb641306a2008ba046ebf6f6c19fdcc8009c`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
 
 **Or no reading at all:** "The Owner's own reading of the German is enough." Then the Critic is next.
 
@@ -65,7 +65,7 @@ The numbers come from [the test of the readers](https://github.com/Kai-Hacks-AI/
 
 ## For the Impresario
 
-**A Casting in two commits** under `playhouses/grimm/commissions/playhouses-grimm/`: first [`reading-german.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/reading-german.md) and [`text-overview.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/text-overview.md), the copy of the overview (SHA-256 `8fe127b45443a5d32814045e846bdd5e3fb4f434642b4af4d54913bb8f8cfe3b`), then [`authorizations/auth-007.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-007.md), and [`auth-008.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-008.md) if the Owner wants it, with the first commit and the commit of the accepted runner filled in.
+**Both Castings are prepared as patches,** with every step: [the Castings of Schauspielhaus Grimm](castings-grimm.md).
 
 **The order:** the German reading, corrections if the Owner accepts any, then [the Critic](critic-grimm.md) with `auth-006`. The numbers say nothing about the order. If a text changes, the drafts that name it are renewed. A correction to the overview goes into the text and the copy alike.
 

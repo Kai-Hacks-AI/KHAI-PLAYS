@@ -13,7 +13,7 @@ definition_pin:
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
-  harness_commit: null
+  harness_commit: "b63d05575451953bed909439810ab73879e68ba6"
 sessions:
   - id: C1
     role: reading

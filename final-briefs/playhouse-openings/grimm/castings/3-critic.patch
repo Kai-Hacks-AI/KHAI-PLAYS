@@ -1,0 +1,42 @@
+From be5d55393a1a5b0a76979d78a8181dc3cfe258b8 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 13:55:19 +0000
+Subject: [PATCH] CAST: the Critic's opening text and question for
+ Schauspielhaus Grimm
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../grimm/commissions/playhouses-grimm/critic-opening.md    | 6 ++++++
+ .../grimm/commissions/playhouses-grimm/reading-critic.md    | 6 ++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm/critic-opening.md
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm/reading-critic.md
+
+diff --git a/playhouses/grimm/commissions/playhouses-grimm/critic-opening.md b/playhouses/grimm/commissions/playhouses-grimm/critic-opening.md
+new file mode 100644
+index 0000000..be53fcd
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm/critic-opening.md
+@@ -0,0 +1,6 @@
++---
++title: The Critic's opening text
++language: en
++---
++
++You are a reader. Somebody shows you a finished work and asks you one question about it. Answer that person in a letter.
+diff --git a/playhouses/grimm/commissions/playhouses-grimm/reading-critic.md b/playhouses/grimm/commissions/playhouses-grimm/reading-critic.md
+new file mode 100644
+index 0000000..330a7ac
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm/reading-critic.md
+@@ -0,0 +1,6 @@
++---
++title: The Critic's question
++language: en
++---
++
++What do you make of this Company as it stands?
+-- 
+2.43.0
+

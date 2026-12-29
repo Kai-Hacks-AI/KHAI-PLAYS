@@ -50,15 +50,10 @@ What we can't take away, and what we know about Fable on your subscription, stan
 
 ## The words of a yes
 
-> Yes to one reading of Schauspielhaus Grimm by the Critic, as in the draft `auth-006` of `playhouses-grimm` with SHA-256 `acab45634b3083c25620e2090016558ff836cb500b4db388d559fc1de1c7c02c`. It holds once the package has been cast with my review, and only if nothing but the two commits has been added to the draft.
+> Yes to one reading of Schauspielhaus Grimm by the Critic, as in the draft `auth-006` of `playhouses-grimm` with SHA-256 `f9e91ca243a119ce8b1baa90df597380fad9f546b9b99a2f031c9a202ef506c5`. It holds once the package has been cast with my review, and only if nothing but the commit of the package has been added to the draft.
 
 ---
 
 ## For the Impresario
 
-Four files go under `playhouses/grimm/commissions/playhouses-grimm/`, as a Casting in two commits:
-
-1. `text-overview.md`, if it didn't already come with the German reading, [`critic-opening.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/critic-opening.md) and [`reading-critic.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/reading-critic.md), the question. The last two are byte for byte those of the other house
-2. [`authorizations/auth-006.md`](../final-briefs/playhouse-openings/grimm/commissions/playhouses-grimm/authorizations/auth-006.md), with the first commit and the commit of the accepted runner filled in
-
-It needs the runner with part 2d, like the other one. **We tried it with this draft,** both commits filled in: the real Claude Code 2.1.358 against a stand-in, no model asked. Check, setup, start and record went through.
+**The Casting is prepared as patches,** with every step: [the Castings of Schauspielhaus Grimm](castings-grimm.md). The opening text and the question are byte for byte those of the other house, and the draft names the runner that was accepted.

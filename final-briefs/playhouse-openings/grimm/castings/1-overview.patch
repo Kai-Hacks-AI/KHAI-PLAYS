@@ -1,0 +1,34 @@
+From fdec1f33f6c8a49476b86306375bb1129775b65c Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 13:55:18 +0000
+Subject: [PATCH] CAST: the reading copy of the overview of Schauspielhaus
+ Grimm
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../commissions/playhouses-grimm/text-overview.md    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+ create mode 100644 playhouses/grimm/commissions/playhouses-grimm/text-overview.md
+
+diff --git a/playhouses/grimm/commissions/playhouses-grimm/text-overview.md b/playhouses/grimm/commissions/playhouses-grimm/text-overview.md
+new file mode 100644
+index 0000000..7604202
+--- /dev/null
++++ b/playhouses/grimm/commissions/playhouses-grimm/text-overview.md
+@@ -0,0 +1,12 @@
++---
++title: "Die Gesellschaft"
++language: de
++---
++
++# Die Gesellschaft
++
++Hier hat eine Gesellschaft ihren Platz, die Worte und Geschichten von anderen empfängt und sie nicht unverändert aus der Hand gibt. Was zusammengetragen wird, kann lange bei ihr bleiben und doch nie ganz abgeschlossen sein. In dieser Gesellschaft nimmt das Schauspielhaus Grimm Gestalt an.
++
++- [Herausgeber](teller.md), eine Position, unbesetzt
++- [Von Hand zu Hand](process/von-hand-zu-hand.md), ein Vorgang
++- [Regie](director.md), eine Position, unbesetzt
+-- 
+2.43.0
+
