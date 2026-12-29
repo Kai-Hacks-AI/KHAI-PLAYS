@@ -35,7 +35,7 @@ The language check finds nothing in the author's briefs and the acceptances, and
 
 ## Andersen's brief at the ground of the Princess Plays (company/66)
 
-**`andersen-playhouse.patch` is new and holds everything for the Andersen Play.** It is also a finished commit on the tip `1032790` of the Rehearsal: `468676febcfb4830f83f9bf23d2b4c575a41e562`, and a second on top of it for company/70: `6f6ce665d16dde4301aa0e2a878ebc3ff0c81247`.
+**`andersen-playhouse.patch` is new and holds everything for the Andersen Play.** It is also a finished commit on the tip `1032790` of the Rehearsal: `468676febcfb4830f83f9bf23d2b4c575a41e562`, and a second on top of it for company/70: `6f6ce665d16dde4301aa0e2a878ebc3ff0c81247`. **A third, `40c938a7d13909f5d35bdd8ca530d413d1575ece`,** answers the Owner's two corrections of 29 December: the checksum of the whole scan stands apart from those of the three pages, and the author's material no longer speaks of a private meeting.
 
 | Now in the author's brief | Rests on |
 |---|---|

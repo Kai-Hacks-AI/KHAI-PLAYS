@@ -60,7 +60,7 @@ index 7fb9df1bf6168c64295228b30ff6ddca10143014..c244b9b82b95f16d0021cd2d2349fbbe
  
  This acceptance covers the finished Play. The Casting that brings in these briefs adds no file of the Play itself, so the acceptance script does not apply to it.
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
-index 541ae936d2123d206f6070b3f442e049bf162f47..d2451cdebbe56928b727559020cc63790acd8bba 100644
+index 541ae936d2123d206f6070b3f442e049bf162f47..b4ef38679882ecd39e2c9dd5ace62e03979ac243 100644
 --- a/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
 +++ b/plays/andersen-play/commissions/plays-andersen-play/author-brief.md
 @@ -20,9 +20,11 @@ play_front_matter:
@@ -220,7 +220,7 @@ index 541ae936d2123d206f6070b3f442e049bf162f47..d2451cdebbe56928b727559020cc6379
  ## Restrictions
  
 -Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Trykket viser ikke, hvad forfatteren ville med eventyret, og det bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
-+Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Andersens egne oplysninger fra 1835, 1837 og 1862 afgør det ikke. Hverken trykket eller håndskriftet viser, hvad forfatteren ville med eventyret, og de bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle, en scene med et privat møde med forfatteren eller overtagelse af en rolle, scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
++Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirket hvem, og om de har et fælles ophav. Andersens egne oplysninger fra 1835, 1837 og 1862 afgør det ikke. Hverken trykket eller håndskriftet viser, hvad forfatteren ville med eventyret, og de bestemmer hverken det nye stykkes handling, dets personer eller dets slutning. Kilderne begrunder hverken en historisk forfatter som rolle eller overtagelse af en rolle, en scene eller et rum fra et andet værk. Året 1845 er en mulighed, men det ligger ikke fast.
  
  De historiske oplysninger er uafhængige af hinanden. Hver oplysning gælder kun det angivne sted, det angivne tidspunkt og det forhold, kilden beskriver. »Belagt« betyder her, at den nævnte kilde fortæller det. Det betyder ikke, at hver oplysning er efterprøvet uafhængigt. Senere forhold er ikke belæg for, hvad rollerne ved, og det uafklarede må ikke fremstilles som en kendsgerning. Gadebelysningen tjener alene som baggrund. Den er ikke stykkets emne, og stykket handler heller ikke om overgangen fra én slags belysning til en anden. Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig.
  
@@ -259,10 +259,10 @@ index 9d026c492dddb3d5e0b5b16a65e7c723c8ff1545..966c6bb60f5ce926144c72787b5b98e0
  ## The six decisions of the Owner
  
 diff --git a/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md b/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
-index d87d7447aa69f75bceb4dad4178804f35e977a39..e6ec15d2e6bec3df506d4c0633c3a6b2b2714637 100644
+index d87d7447aa69f75bceb4dad4178804f35e977a39..0551b3c0e2a037a029633bc2e1bc07f39eba6f5a 100644
 --- a/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
 +++ b/plays/andersen-play/commissions/plays-andersen-play/operator-brief.md
-@@ -6,17 +6,21 @@ commission: plays-andersen-play
+@@ -6,17 +6,25 @@ commission: plays-andersen-play
  author_gets:
    - plays/andersen-play/commissions/plays-andersen-play/author-brief.md
    - the pages named under tale in the author's brief
@@ -285,12 +285,16 @@ index d87d7447aa69f75bceb4dad4178804f35e977a39..e6ec15d2e6bec3df506d4c0633c3a6b2
    - any linked web page
 +tale_source:
 +  scan: "https://www.kb.dk/e-mat/dod/130014824392.pdf"
-+  sha256: "3e8792e22eb72ebb4c6ab08dbbadc708040d8938049443ab3fbf63df8458dbad"
-+  pages: "42–44, PDF pages 59 to 61, page 42 cut above the title"
++  scan_sha256: "5ab82dc4839e6dae1ea49fc1d18620b09e69d48dad4f037decae28fe2057b5cb"
++  scan_identity: "the whole PDF as the library serves it, 18,949,641 bytes, 225 PDF pages, title Eventyr, fortalte for Børn, Reitzel 1837; fetched twice by Tech Table on 29 December 2026"
++  scan_sha256_earlier: "3e8792e22eb72ebb4c6ab08dbbadc708040d8938049443ab3fbf63df8458dbad"
++  scan_sha256_earlier_note: "also the whole PDF from the same link and of the same length, read by Tech Table on 28 December 2026; no longer what the link serves"
++  author_pages: "printed pages 42–44, PDF pages 59 to 61, page 42 cut above the title"
++  author_pages_sha256: "one for each of the three images, made on the operator's machine and written only into the authorization"
  overlap_check:
    script: overlap-check/overlap.mjs
    commit: f9d825f7c71621e4b46e96e4f427b19abf9bc473
-@@ -24,6 +28,10 @@ overlap_check:
+@@ -24,6 +32,14 @@ overlap_check:
  source_ids:
    - section: eventyret-prindsessen-paa-ærten
      id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16"
@@ -298,10 +302,14 @@ index d87d7447aa69f75bceb4dad4178804f35e977a39..e6ec15d2e6bec3df506d4c0633c3a6b2
 +    id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object395135/da/"
 +  - section: andersens-oplysning-om-eventyrets-herkomst
 +    id: "url:https://tekster.kb.dk/text/adl-texts-hcaeventyr06val-shoot-idm139779805354496.pdf"
++    further_places:
++      - "bind I, s. 19–20: https://tekster.kb.dk/text/adl-texts-hcaeventyr01val-root"
++      - "bind VII, s. 19: https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890600113216.pdf"
++      - "bind VII, s. 25: https://tekster.kb.dk/text/adl-texts-hcaeventyr07val-shoot-idm139890599979968.pdf"
  publications:
    - id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=16"
      title: "Eventyr, fortalte for Børn, Første Hefte"
-@@ -39,11 +47,19 @@ This text is for the operator and the graders. No author and no reader sees it.
+@@ -39,23 +55,33 @@ This text is for the operator and the graders. No author and no reader sees it.
  
  ## Before the writing
  
@@ -315,7 +323,9 @@ index d87d7447aa69f75bceb4dad4178804f35e977a39..e6ec15d2e6bec3df506d4c0633c3a6b2
 -Give the session its brief, the tale pages, the four Pattern files and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in. The Grimm Play is written in another session, and neither session learns that the other exists. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 +Give the session its brief, the tale pages, the offered Playhouse texts and the Playwright Skill, in an empty folder outside any repository. The front matter lists them, and nothing else goes in. The Grimm Play is written in another session, and neither session learns that the other exists. The session may get the output of the format checks back up to three times in the same conversation. Say nothing else to it.
 +
-+The pages of the tale are fetched from the link in the front matter onto the operator's machine. They never enter the repository. The authorization names their hashes.
++The pages of the tale are fetched from the link in the front matter onto the operator's machine. They never enter the repository.
++
++**Two kinds of checksum, and they are never mixed.** `scan_sha256` belongs to the whole PDF of the library. The three images that the author gets are made from it, and each has a checksum of its own, which stands in the authorization. The same link gave two checksums on two days, at the same length, and why is open. If the whole PDF has yet another checksum on the day, compare the length, the 225 pages and the title page, and look at the three pages. If they agree, write the new checksum of the scan into the authorization beside those of the images. If anything differs, stop and ask.
 +
 +The brief says how the tale of 1835 stands: the princess comes to the gate, names herself and later tells what the night cost her, and the household holds the test. In the tale of the other literary Play she travels without an entourage to a prince she has chosen and declares her purpose, so a choice is already in motion when she arrives. That difference belongs to the two sources and is no task for either author. **Neither author hears of the other's tale,** and the session is told nothing about the comparison.
 +
@@ -323,7 +333,12 @@ index d87d7447aa69f75bceb4dad4178804f35e977a39..e6ec15d2e6bec3df506d4c0633c3a6b2
  
  The brief keeps street lighting in the background because Andersen published *Den gamle Gadeløgte* in 1847, a tale about an old street lamp. Don't tell the author this title or the reason.
  
-@@ -55,7 +71,7 @@ Compare the finished Play with the tale by the script named in the front matter,
+ ## After the writing
+ 
+-Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The other sections keep the locators they have, because they share no source with another work. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
++Add the ids and the publications from the front matter to the Sourcebook. Andersen's words on where the tale came from are one source in one edition, so the entry has one id, the text of 1862. Put the links under `further_places` on the sentences about 1835 and 1837 and on the one about the edition's own view. Leave out what the finished Sourcebook no longer uses. The other sections keep the locators they have, because they share no source with another work. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
+ 
+ Compare the finished Play with the tale by the script named in the front matter, at nine words. Type the tale off cleanly and keep it outside the repository, with a note of the edition, the first and last words and its hash. The script lists marked quotations too. Accept those by hand. Compare the two finished literary Plays with each other in the same way, on your side only.
  
  ## What readers judge
  
