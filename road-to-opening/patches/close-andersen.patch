@@ -1,0 +1,21 @@
+From 2da436966dc2722205d9bd49885b0adeeea92996 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 22:02:25 +0000
+Subject: [PATCH] CLOSE: playhouses/andersen
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ delivery/commissions/playhouses-andersen.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/delivery/commissions/playhouses-andersen.json b/delivery/commissions/playhouses-andersen.json
+index 4ac31a1..e0a8bba 100644
+--- a/delivery/commissions/playhouses-andersen.json
++++ b/delivery/commissions/playhouses-andersen.json
+@@ -1 +1 @@
+-{"rehearsal":"rehearsal/playhouses/andersen","unit":"playhouses/andersen","issue":500}
++{"rehearsal":"rehearsal/playhouses/andersen","unit":"playhouses/andersen","issue":500,"spent":true}
+-- 
+2.43.0
+

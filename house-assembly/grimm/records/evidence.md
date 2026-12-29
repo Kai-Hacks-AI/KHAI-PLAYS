@@ -45,3 +45,17 @@ Scene Shop consulted the indexed text of Jacob's letter to Blume of 13 March 184
 ## Grimm dwelling — family and visits
 
 Scene Shop consulted the indexed register of the correspondence, numbers 2903 to 2923 from July and August 1845, and not the letters themselves. The entries establish addressed letters and some practical family business. They don't establish exact contents, receipt or where anybody was. The diary of Andersen for 24 December 1845 is a dated report of a visit and no record of a room.
+
+## Ludwig Emil Grimm in letters of 1815 and 1830
+
+Three letters were read in part and in the manuscript, for the brief of his author. Words that couldn't be made out for certain were left aside. Of the letter to Achim von Arnim only the front was read, and the reading rests on Scene Shop alone. The catalogue dates the first letter to Wilhelm 31 January 1830, and the Grimmarchiv leaves the month open. The letters show what he wrote to two people on three days. They don't show how he spoke, and no temperament can be concluded from them.
+
+Two letters of 1823 and 1826 were left out. The Staatsbibliothek gives them to Ludwig Emil Grimm and the Grimmarchiv to Ludwig Hassenpflug, and the second one speaks of Louis as somebody else.
+
+## The museum on the drawing of Dorothea Viehmann
+
+The GRIMMWELT in Kassel reports that he drew her in 1815 and that his etching after the drawing came out in 1819, after her death. It calls this the only picture of her that exists. What she thought of it isn't known, and neither is what he decided alone. The Persona doesn't use it.
+
+## Ludwig Emil Grimm in two biographies
+
+The outline of his life follows two biographies. They disagree on the day of his birth, on the year of the journey to Italy, 1816 or 1818, and on the year of his post at the academy, 1832 or 1833. In which month of 1845 he married again stands in neither. The Persona relies on nothing that they dispute.

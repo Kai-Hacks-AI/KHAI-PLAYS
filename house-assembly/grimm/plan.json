@@ -6,6 +6,13 @@
     "company/director.md",
     "company/process/von-hand-zu-hand.md"
   ],
+  "personas": [
+    "personas/ludwig-emil-grimm.md"
+  ],
+  "seats": {
+    "vacant": "unbesetzt",
+    "held": "besetzt mit"
+  },
   "accounts": [
     {
       "file": "place.md"
@@ -52,6 +59,10 @@
           "section": "Restrictions"
         }
       }
+    },
+    {
+      "file": "ludwig-emil-grimm.md",
+      "needs": "personas/ludwig-emil-grimm.md"
     }
   ],
   "evidence": {
@@ -237,6 +248,52 @@
               "Hans Christian Andersen"
             ]
           }
+        }
+      ]
+    },
+    "Ludwig Emil Grimm in letters of 1815 and 1830": {
+      "for": [
+        "personas/ludwig-emil-grimm.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN1758240873",
+          "language": "de",
+          "edition": "Ludwig Emil Grimm to Achim von Arnim, Kassel, between 15 April and July 1815, Staatsbibliothek zu Berlin, Nachlass Grimm 721, fol. 1r; manuscript, partial reading of the front only"
+        },
+        {
+          "id": "url:https://grimmarchiv.de/letters/54E",
+          "language": "de",
+          "edition": "Ludwig Emil Grimm to Wilhelm Grimm, Kassel, 1830, in the catalogue 31 January, the month left open by the Grimmarchiv; Staatsbibliothek zu Berlin, Nachlass Grimm, Mappe 381, fol. 3r-4v; manuscript, partial reading of 3r and 3v"
+        },
+        {
+          "id": "url:https://grimmarchiv.de/letters/54Q",
+          "language": "de",
+          "edition": "Ludwig Emil Grimm to Wilhelm Grimm, Kassel, 23 February 1830; Staatsbibliothek zu Berlin, Nachlass Grimm, Mappe 381, fol. 5r-7v; manuscript, partial reading of 5r-6r"
+        }
+      ]
+    },
+    "The museum on the drawing of Dorothea Viehmann": {
+      "for": [
+        "personas/ludwig-emil-grimm.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://www.grimmwelt.de/de/journal/der-malerbruder-ludwig-emil-grimm",
+          "language": "de",
+          "edition": "GRIMMWELT Kassel, Vera Leuschner, Der Malerbruder Ludwig Emil Grimm, undated online article"
+        }
+      ]
+    },
+    "Ludwig Emil Grimm in two biographies": {
+      "for": [
+        "personas/ludwig-emil-grimm.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://www.deutsche-biographie.de/sfz27876.html",
+          "language": "de",
+          "edition": "Neue Deutsche Biographie 7, 1966, p. 81 f., Heinz H. Biehn; beside it Allgemeine Deutsche Biographie 9, 1879, p. 689 f., Ernst Kelchner"
         }
       ]
     }

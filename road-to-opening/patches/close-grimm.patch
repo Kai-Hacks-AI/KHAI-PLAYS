@@ -1,0 +1,21 @@
+From ef606fcdad905b4a3784cfa80b74b2855127b0ff Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 22:02:25 +0000
+Subject: [PATCH] CLOSE: playhouses/grimm
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ delivery/commissions/playhouses-grimm.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/delivery/commissions/playhouses-grimm.json b/delivery/commissions/playhouses-grimm.json
+index 1a739bd..a2e4d5a 100644
+--- a/delivery/commissions/playhouses-grimm.json
++++ b/delivery/commissions/playhouses-grimm.json
+@@ -1 +1 @@
+-{"rehearsal":"rehearsal/playhouses/grimm","unit":"playhouses/grimm","issue":499}
++{"rehearsal":"rehearsal/playhouses/grimm","unit":"playhouses/grimm","issue":499,"spent":true}
+-- 
+2.43.0
+

@@ -30,8 +30,9 @@
 {unless company/process/eftertryk.md} | `andersen-process` | et forløb | sat på hold | ejeren bestemmer | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 {if company/pitch/andersen.md} | `andersen-pitch` | [{title company/pitch/andersen.md}](company/pitch/andersen.md), en tone | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 {unless company/pitch/andersen.md} | `andersen-pitch` | en tone | sat på hold | ejeren bestemmer | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-hans-christian-andersen` | Hans Christian Andersen, en figur | planlagt | kommer efter husets første åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-henriette-wulff` | Henriette Wulff, en figur | forslag | ejeren bestemmer | [forslag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162018549) |
+| `andersen-hans-christian-andersen` | Hans Christian Andersen, en figur | planlagt | ejeren bestemmer | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+{if personas/henriette-wulff.md} | `andersen-henriette-wulff` | [{title personas/henriette-wulff.md}](personas/henriette-wulff.md), en figur | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+{unless personas/henriette-wulff.md} | `andersen-henriette-wulff` | Henriette Wulff, en figur | i gang | ejeren bestemmer | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 <!-- END WORK INDEX -->
 
 *Forslag* betyder, at værket er på tale. Det er hverken antaget eller bestilt, og ingen har fået lov til at gå i gang med det. *Planlagt* betyder, at det skal komme. *I gang* betyder, at opgaven er stillet. *Åbnet* betyder, at det kan læses her. Det, der er *sat på hold*, venter på noget andet.

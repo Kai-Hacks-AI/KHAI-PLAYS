@@ -1,5 +1,7 @@
 # What stands between each house and its Opening
 
+**The Owner has changed the order since** (29 December, later): the Personas come first and are cast, then the Critic reads. [How that goes](cast-before-opening.md), and [the Opening of Andersens Teater](andersen-opening.md). The rest of this page keeps the state before that.
+
 *company/90, for the Impresario. State of 29 December 2026, 22:20 Copenhagen. Nothing here is raised or started. Don't show this page to an author, a reader or the Critic.*
 
 **No text is missing in either house.** What is left are readings, the Owner's decisions about them, and three pull requests per house. No Persona has to be written first.

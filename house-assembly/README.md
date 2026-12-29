@@ -39,6 +39,20 @@ The first command writes the five files and nothing else. **If a text changes or
 
 For Grimm it is `#499`, *Schauspielhaus Grimm* and `grimm`.
 
+## Personas and castings
+
+**A Persona gets her lines when she is there,** on the front page, in the Repertoire and in the Sourcebook. Before that nobody misses her. The plans know Henriette Wulff and Ludwig Emil Grimm, and a Persona that no plan knows stops the program.
+
+**Who sits on which chair stands in `plan.json`,** once the Owner has decided it:
+
+```
+"casting": { "company/narrator.md": "personas/henriette-wulff.md" }
+```
+
+Then the overview says *besat med* and her name in place of *ubesat*, and no other record changes. The program refuses a casting of somebody who isn't there. Today no casting stands in either plan. [How a house is cast before it opens](../road-to-opening/cast-before-opening.md).
+
+**The front page of both houses is out of date since 30 December,** because it promised the historical Personas *after the first Opening*. The next pull request of each house brings the new line along.
+
 ## What the Sourcebook holds
 
 **The authors' words stand there unchanged.** Their accounts come first under each section, and a test compares every line. Two accounts of the Grimm house have headings of their own, so the plan says which part belongs under which section. Nothing in them was rewritten.
@@ -66,4 +80,4 @@ A witness that supports only refused texts leaves with them.
 
 ## Checked
 
-Linux, Node 24. Seven tests and the strict type check pass. They try each of the eight possible sets of answers for both houses. On the real Rehearsals (`cc687dd`, `b76c903`) with the real texts in review, the house check passes in full for both, and also with a text refused and with the Place alone. The language check passes all records structurally; in the Grimm Sourcebook it can't decide on one paragraph, about a bicycle and in plain English, and that doesn't fail it. The Casting of the Andersen house passes today's delivery check. **Not run:** Windows. No model was called, nothing was cast.
+Linux, Node 24. Nine tests and the strict type check pass. They try each of the eight possible sets of answers for both houses. On the real Rehearsals (`cc687dd`, `b76c903`) with the real texts in review, the house check passes in full for both, and also with a text refused and with the Place alone. The language check passes all records structurally; in the Grimm Sourcebook it can't decide on one paragraph, about a bicycle and in plain English, and that doesn't fail it. The Casting of the Andersen house passes today's delivery check. **Not run:** Windows. No model was called, nothing was cast.

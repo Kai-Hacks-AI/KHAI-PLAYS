@@ -21,6 +21,10 @@ The Playhouse lends its [Place](playhouse.md) and these texts of its Company, ea
 {if company/teller.md} - [{title company/teller.md}](company/teller.md)
 {if company/process/von-hand-zu-hand.md} - [{title company/process/von-hand-zu-hand.md}](company/process/von-hand-zu-hand.md)
 
+{if personas/ludwig-emil-grimm.md} It also lends this Persona, whole and by itself:
+
+{if personas/ludwig-emil-grimm.md} - [{title personas/ludwig-emil-grimm.md}](personas/ludwig-emil-grimm.md)
+
 They are written in German and keep their language and their voice wherever they are borrowed. Borrowing one brings no other with it, and no work has to borrow any.
 
 {if company/director.md} [{title company/director.md}](company/director.md) belongs to the Company too, but the Playhouse keeps it for its own rehearsals and doesn't lend it.

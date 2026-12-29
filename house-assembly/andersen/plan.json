@@ -6,6 +6,13 @@
     "company/process/eftertryk.md",
     "company/pitch/andersen.md"
   ],
+  "personas": [
+    "personas/henriette-wulff.md"
+  ],
+  "seats": {
+    "vacant": "ubesat",
+    "held": "besat med"
+  },
   "accounts": [
     {
       "file": "place.md"

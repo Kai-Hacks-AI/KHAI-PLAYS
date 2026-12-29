@@ -1,0 +1,65 @@
+From 4470242b921f42389431d6e62d2a54ed86d5ab8c Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 22:01:37 +0000
+Subject: [PATCH] CAST: the Company is cast before the house opens, in the
+ commission of playhouses/grimm's Personas
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../commissions/playhouses-grimm-personas/acceptance.md   | 2 +-
+ .../commissions/playhouses-grimm-personas/commission.md   | 8 +++++---
+ .../playhouses-grimm-personas/operator-brief.md           | 2 +-
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md b/playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md
+index fe5c605..84d905f 100644
+--- a/playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/acceptance.md
+@@ -21,7 +21,7 @@ The Casting records each command as it was run, the full commit and the result.
+ 
+ - **Format.** The Persona passes the object check and the Persona check, with its six headings in order, and names `playhouses/grimm/playhouse.md` as its owner.
+ - **Language.** The Persona passes alone in German. The output must not say `LANG_INHERIT_UNRESOLVED`. If a good sentence fails, the accepted rules for the check settle it before the acceptance, never by passing over it.
+-- **Index.** It ends without a finding and lists the Persona. This needs the Place of the house, so it runs after the Sync that follows the first Opening. Read the list, because a mistyped folder also ends without an error.
++- **Index.** It ends without a finding and lists the Persona. This needs the Place of the house, so it runs in the Rehearsal of the house, where the accepted Persona is cast. Read the list, because a mistyped folder also ends without an error.
+ - **A loan.** In a scratch copy, a Play in another language borrows the Persona alone, pinned to a full commit, with `grimm-playhouse` as the lender. The index reports nothing. After one changed letter in the borrowed file it reports a changed target. The copy is thrown away.
+ 
+ ## What people judge
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/commission.md b/playhouses/grimm/commissions/playhouses-grimm-personas/commission.md
+index c943e81..115bd0d 100644
+--- a/playhouses/grimm/commissions/playhouses-grimm-personas/commission.md
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/commission.md
+@@ -27,12 +27,14 @@ author_briefs:
+ 
+ **Being written isn't being cast.** Who takes a Position is decided later, in a Casting of its own. This Persona names none, and he isn't written to fit one. His author isn't told that a Position may be waiting.
+ 
+-## Beside the first Opening, not in it
++## Written here, cast in the house
+ 
+-**This commission has a Rehearsal of its own, as [the first one](../playhouses-grimm/commission.md) said.** So the house opens without waiting for him, and he isn't hurried by the Opening. The brief can be accepted and the Persona written before the house has opened. He can be accepted as well. Only the Closing waits, because his file names the Place of the house as its owner: after the first Opening, a Sync brings the Place into this Rehearsal.
++**This commission has a Rehearsal of its own, as [the first one](../playhouses-grimm/commission.md) said.** The brief is accepted here, and the session is held from here. An accepted Persona then comes into the Rehearsal of the house, as its author handed it in, because the Place that it names as its owner lies there. The records of the house are renewed there too.
++
++**The house opens with its Company cast,** as the Owner decided on [29 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/518d23f/company/post/intendant/2026-12/29-impresario-68.md). So the first Opening waits for the Personas that the Owner wants in it. Here stay the package, the authorizations and the records of the sessions. They open after the house, when a Sync has brought it here.
+ 
+ The brief asks for no Language or Tongues Pattern. If those open later, he can be connected to them in a later Opening.
+ 
+ ## Whose yes it takes
+ 
+-The Owner accepts this package. The writing session has [an authorization](authorizations/auth-001.md) and needs a yes of its own, and so does a reading by a model. After that the Owner accepts the Persona, the Closing and the Opening. A casting is a separate question.
++The Owner accepts this package. The writing session has [an authorization](authorizations/auth-001.md) and needs a yes of its own, and so does a reading by a model. After that the Owner accepts the Persona. Who takes a Position is a question of its own, and so are the Closing and the Opening.
+diff --git a/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md b/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md
+index e3e3d31..ac2f2fb 100644
+--- a/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md
++++ b/playhouses/grimm/commissions/playhouses-grimm-personas/operator-brief.md
+@@ -26,7 +26,7 @@ This text is for the operator and for those who judge. No author and no reader s
+ 
+ ## Putting it together
+ 
+-Take the accepted file as it was handed in. After the first Opening and the Sync, renew three records of the house:
++Take the accepted file as it was handed in and cast it, unchanged, into the Rehearsal of the house, `rehearsal/playhouses/grimm`. In the same pull request renew three records of the house:
+ 
+ - **The front page** shows him in its index of works as written.
+ - **The Repertoire** names him with a link, the language, and that he can be lent alone.
+-- 
+2.43.0
+

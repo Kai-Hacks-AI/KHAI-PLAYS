@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -111,4 +111,36 @@ test('a text with Windows line ends has its title', () => {
   const { run, read } = make('grimm', ['company/teller.md'], '\r\n');
   assert.equal(run().status, 0);
   assert.match(read('company/README.md'), /\[Ein erster Name\]\(teller\.md\), eine Position, unbesetzt/);
+});
+
+test('a Persona comes later, and a seat is taken only by somebody who is there', () => {
+  const louis = 'personas/ludwig-emil-grimm.md';
+  const tool = join(mkdtempSync(join(tmpdir(), 'assemble-')), 'tool');
+  cpSync(dirname(script), tool, { recursive: true });
+  const plan = join(tool, 'grimm', 'plan.json');
+  const cast = (casting: Record<string, string>) => writeFileSync(plan, JSON.stringify({ ...JSON.parse(readFileSync(plan, 'utf8')), casting }));
+  const house = make('grimm', Object.keys(houses.grimm.texts));
+  const run = (...more: string[]) => spawnSync(process.execPath, ['--no-warnings', join(tool, 'assemble.ts'), join(house.home, '..', '..'), 'grimm', ...more], { encoding: 'utf8' });
+
+  assert.equal(run().status, 0);
+  assert.doesNotMatch(records.map(house.read).join(''), /personas\/|a text that isn't in this house/, 'nobody misses a Persona who is not written yet');
+  cast({ 'company/director.md': louis });
+  assert.match(run().stderr, /that Persona isn't there/);
+
+  house.put(louis, 'Louis');
+  cast({});
+  assert.equal(run().status, 0);
+  assert.match(house.read('company/README.md'), /\(director\.md\), eine Position, unbesetzt/);
+  for (const path of ['README.md', 'repertoire.md']) assert.match(house.read(path), /\[Louis\]\(personas\/ludwig-emil-grimm\.md\)/);
+  assert.match(house.read('sourcebook.md'), /\]\(personas\/ludwig-emil-grimm\.md\)/, 'the link of the account leads there from the Sourcebook');
+
+  cast({ 'company/director.md': louis });
+  assert.match(run('--check').stdout, /Out of date: company\/README\.md\n/, 'a casting changes the overview and nothing else');
+  assert.equal(run().status, 0);
+  assert.match(house.read('company/README.md'), /\(director\.md\), eine Position, besetzt mit \[Louis\]\(\.\.\/personas\/ludwig-emil-grimm\.md\)/);
+  assert.match(house.read('company/README.md'), /\(teller\.md\), eine Position, unbesetzt/);
+  cast({ 'company/keeper.md': louis });
+  assert.match(run().stderr, /that Position isn't there/);
+  house.put('personas/somebody.md', 'Somebody');
+  assert.match(run().stderr, /personas\/somebody\.md is in the house and not in the plan/);
 });

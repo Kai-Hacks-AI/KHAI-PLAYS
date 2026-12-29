@@ -1,0 +1,60 @@
+From 7596f1064db925215c39bdd9b9e23a85b09f154d Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 22:02:25 +0000
+Subject: [PATCH] CAST: the Company is cast before the house opens, in the
+ commission of playhouses/grimm
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../grimm/commissions/playhouses-grimm/acceptance.md      | 2 ++
+ .../grimm/commissions/playhouses-grimm/commission.md      | 8 +++++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/playhouses/grimm/commissions/playhouses-grimm/acceptance.md b/playhouses/grimm/commissions/playhouses-grimm/acceptance.md
+index 52dd805..baaa638 100644
+--- a/playhouses/grimm/commissions/playhouses-grimm/acceptance.md
++++ b/playhouses/grimm/commissions/playhouses-grimm/acceptance.md
+@@ -33,6 +33,8 @@ The Casting records each command as it was run, the full commit and the result.
+ - **Language.** Each artistic text and the overview pass on their own in German. The output must not say `LANG_INHERIT_UNRESOLVED`. If a good sentence fails, that is settled by the accepted rules for the check before the acceptance, never by passing over it.
+ - **Index.** It ends without a finding and lists the Place, the overview, the Repertoire, the Sourcebook and each accepted candidate. Read the list, because a mistyped folder also ends without an error. Until the Dramaturg leaves out doors, it lists the README.md and the AGENTS.md of the house as well.
+ - **The Company is there.** The delivery check refuses a Closing without `company/README.md`.
++- **An accepted Persona arrives unchanged.** Its file is the same blob as in the commit that brought it back from its session, and it passes the format, language and index checks here, where the Place is.
++- **The house is complete.** The overview names who holds each Position, as the Owner decided. No program checks that, because a house may also leave a seat vacant.
+ - **A loan.** In a scratch copy, a Play in Danish borrows each accepted object alone, pinned to a full commit, with `grimm-playhouse` as the lender. The index reports nothing. After one changed letter in the borrowed file it reports a changed target. The copy is thrown away.
+ 
+ ## What people judge
+diff --git a/playhouses/grimm/commissions/playhouses-grimm/commission.md b/playhouses/grimm/commissions/playhouses-grimm/commission.md
+index 4c80060..1f6b8b4 100644
+--- a/playhouses/grimm/commissions/playhouses-grimm/commission.md
++++ b/playhouses/grimm/commissions/playhouses-grimm/commission.md
+@@ -28,13 +28,15 @@ waits_for:
+   - "a Company in every Playhouse, a Rigging change to the delivery check"
+ later:
+   - "Pieces, as candidates of a later Casting"
+-  - "the Personas, in a commission and a Rehearsal of their own"
++  - "further Personas, in the commission and the Rehearsal that they have of their own"
+   - "Bewahrer, a Position in reserve"
+ ---
+ 
+ # Commission for the Grimm Playhouse, first Opening
+ 
+-**The Grimm Playhouse opens small.** It shows the house itself, its Company, and the first objects that carry what the house is about. The Personas come later, in a commission of their own. The Owner decided this on [28 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159716132).
++**The Grimm Playhouse opens small.** It shows the house itself, its Company, and the first objects that carry what the house is about. The Owner decided this on [28 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159716132).
++
++**Its Company is cast before it opens,** as the Owner decided on [29 December 2026](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/518d23f/company/post/intendant/2026-12/29-impresario-68.md). Its Personas are written and accepted in a commission of their own. Each accepted one comes into this Rehearsal as its author handed it in, and the Owner decides who takes which Position. Then the Critic reads the cast Company, and after that come the Closing, a Sync and the Opening.
+ 
+ **The Playhouse is the lens, and its Company embodies it.** In the Owner's words, *"each Playhouse must be true to its own artistic core concept"*, and coherence *"does not require uniform voices, matching inventories"*. And [in one sentence](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160773485): *"Symmetry is a tic."* The three objects asked for below are here because older texts of these kinds exist, and not because a house needs them. What the author leaves out isn't replaced.
+ 
+@@ -59,7 +61,7 @@ All artistic texts are written in German, each in a voice of its own. The Direct
+ 
+ **A Company may hold any number of each kind of object, or none** ([the Owner, 28 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8160879169)). So this Opening isn't the measure of the house. Whether the house needs a Piece at all is asked from its own core, and none is a valid answer.
+ 
+-The Personas, further chairs of the Company, and who sits on which. **One chair is in reserve:** *Bewahrer*, the keeper of the common store. It is written only if keeping turns out to be a standpoint of its own. That is a second commission of the same house: its own record, `delivery/commissions/playhouses-grimm-personas.json`, and its own Rehearsal, `rehearsal/playhouses/grimm-personas`. The Persona briefs wait for it. A Rehearsal that is closed takes nothing more, so a text that comes too late for this Opening goes there too.
++Further Personas and further chairs of the Company. **One chair is in reserve:** *Bewahrer*, the keeper of the common store. It is written only if keeping turns out to be a standpoint of its own. That is a second commission of the same house: its own record, `delivery/commissions/playhouses-grimm-personas.json`, and its own Rehearsal, `rehearsal/playhouses/grimm-personas`. The briefs of all Personas lie there, also of those who are cast before this Opening. A Rehearsal that is closed takes nothing more, so a text that comes too late for this Opening goes there too.
+ 
+ ## Whose yes it takes
+ 
+-- 
+2.43.0
+

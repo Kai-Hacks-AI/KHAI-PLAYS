@@ -30,9 +30,11 @@
 {unless company/process/von-hand-zu-hand.md} | `grimm-process` | ein Vorgang | zurückgestellt | der Inhaber entscheidet | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 {if company/director.md} | `grimm-director` | [{title company/director.md}](company/director.md), eine Position | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 {unless company/director.md} | `grimm-director` | Regie, eine Position | zurückgestellt | der Inhaber entscheidet | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+{if personas/ludwig-emil-grimm.md} | `grimm-ludwig-emil-grimm` | [{title personas/ludwig-emil-grimm.md}](personas/ludwig-emil-grimm.md), eine Figur | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+{unless personas/ludwig-emil-grimm.md} | `grimm-ludwig-emil-grimm` | Ludwig Emil Grimm, eine Figur | in Arbeit | der Inhaber entscheidet | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-keeper` | Bewahrer, eine Position | zurückgestellt | wird geschrieben, wenn das Haus sie braucht | – |
-| `grimm-jacob-grimm` | Jacob Grimm, eine Figur | geplant | kommt nach der ersten Eröffnung des Hauses | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
-| `grimm-wilhelm-grimm` | Wilhelm Grimm, eine Figur | geplant | kommt nach der ersten Eröffnung des Hauses | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+| `grimm-jacob-grimm` | Jacob Grimm, eine Figur | geplant | der Inhaber entscheidet | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+| `grimm-wilhelm-grimm` | Wilhelm Grimm, eine Figur | geplant | der Inhaber entscheidet | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-dortchen-wild` | Dortchen Wild, eine Figur | Vorschlag | der Inhaber entscheidet | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 | `grimm-marie-hassenpflug` | Marie Hassenpflug, eine Figur | Vorschlag | vielleicht später | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 <!-- END WORK INDEX -->
