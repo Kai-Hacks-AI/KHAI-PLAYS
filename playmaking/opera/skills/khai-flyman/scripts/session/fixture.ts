@@ -117,3 +117,15 @@ export function stage(t: TestContext) {
   git(clone, 'config', `url.${pathToFileURL(github).href}.insteadOf`, 'https://github.com/Kai-Hacks-AI/KHAI-PLAYS.git');
   return { root, github, clone, runner, pin, harness, put, on, authorize };
 }
+
+export function emptyFolder(t: TestContext): string {
+  const { path } = makeTempDir('khai-session-').detail as { path: string };
+  t.after(() => { removeTree(path); });
+  return path;
+}
+
+/** A login in the form of Claude Code that nobody was ever given. */
+export function inventedLogin(sign = 'A'): string {
+  const signs = (seed: string) => createHash('sha512').update(seed).digest('base64url');
+  return JSON.stringify({ claudeAiOauth: { accessToken: `sk-ant-oat01-${signs(`a${sign}`)}`, refreshToken: `sk-ant-ort01-${signs(`r${sign}`)}`, expiresAt: 4_102_444_800_000, scopes: ['user:inference'], subscriptionType: 'max' } });
+}

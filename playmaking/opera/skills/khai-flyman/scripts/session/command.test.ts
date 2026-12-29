@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
+import { emptyFolder } from './fixture.ts';
+
+const command = fileURLToPath(new URL('./command.ts', import.meta.url));
+function khai(home: string, ...words: string[]) {
+  const { status, stdout, stderr } = runArgv(process.execPath, [command, ...words], { cwd: home, env: { ...process.env, HOME: home, USERPROFILE: home, LOCALAPPDATA: home, XDG_CONFIG_HOME: home } }).detail as RunDetail;
+  return { status, out: stdout.toString('utf8'), err: stderr.toString('utf8') };
+}
+
+test('without words, or with wrong ones, it says how it is used and does nothing', t => {
+  const home = emptyFolder(t);
+  for (const words of [[], ['help'], ['sesion'], ['session', 'playhouses/andersen', 'auth-006'], ['session', 'playhouses/andersen', 'auth-006', 'begin'], ['session', 'a', 'auth-006', 'start', 'more'], ['login'], ['login', 'word'], ['try', 'claude-code'], ['machine', '--clone'], ['machine', '--token', 'x']]) {
+    const { status, out, err } = khai(home, ...words);
+    assert.equal(status, words[0] === 'help' ? 0 : 2, words.join(' '));
+    assert.match(out + err, /khai session <unit> <authorization> check/);
+  }
+  assert.equal(existsSync(join(home, 'khai-plays')), false);
+});
+
+test('a stop is one plain message and no trace of the program', t => {
+  const { status, err } = khai(emptyFolder(t), 'session', 'playhouses/andersen', 'auth-006', 'start');
+  assert.equal(status, 1);
+  assert.match(err, /^STOP {2}.*khai machine/);
+  assert.ok(!err.includes('    at '));
+});
+
+test('khai machine writes the places and says what is missing', t => {
+  const home = emptyFolder(t);
+  const { status, out } = khai(home, 'machine', '--clone', join(home, 'clone'), '--rooms', join(home, 'rooms'), '--programs', join(home, 'programs'));
+  assert.equal(status, 1);
+  assert.deepEqual(JSON.parse(readFileSync(join(home, 'khai-plays', 'machine.json'), 'utf8')), { clone: join(home, 'clone'), rooms: join(home, 'rooms'), programs: join(home, 'programs') });
+  assert.match(out, /MISSING.*clone/);
+  assert.match(out, /MISSING.*profile/);
+  assert.match(out, /MISSING.*Claude Code/);
+});

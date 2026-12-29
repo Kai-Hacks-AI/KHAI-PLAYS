@@ -1,6 +1,6 @@
 ---
 name: khai-flyman
-description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions.
+description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions. Also run a reading by a model under an authorization that the Owner has accepted.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -15,3 +15,7 @@ Before a route or ruleset change, establish which checker and which rules judge 
 ## Technical publication delivery
 
 When Publishing needs the technical layer, deliver it as described in [publication delivery](references/publication-delivery.md). The Publisher owns the acceptance criteria and the Editor owns editorial judgement. The Flyman prepares sources, applies mechanical rules, assembles live editions and reports verification facts. It makes no editorial choice, and its verification covers mechanical properties only: a PASS says nothing of semantic fidelity or artistic quality. Take every path, rule and classification from the commissioning material and build none of them into the scripts.
+
+## Readings by a model
+
+When an accepted authorization asks for a reading, run it as described in [readings by a model](references/reading-sessions.md). The runner checks the authorization, the texts and itself, shuts the program in, and writes the public record. Trials with a stand-in need no authorization. Never start a reading without one, never begin one a second time, and never handle the login yourself: the Owner logs in, and the runner lends the login.

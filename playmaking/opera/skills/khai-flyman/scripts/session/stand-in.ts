@@ -1,0 +1,56 @@
+// Answers on this computer in place of a model, for trials and tests. No model is reached, and nothing leaves the computer.
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+
+export type Way = 'answers' | 'asks for a tool' | 'is cut off' | 'keeps silent';
+/** What one request held: the login, our texts, how much the program added in the user's name, and the tools that it offered. */
+export type Asked = { login: string; texts: string[]; added: number; tools: string[]; model: string; effort: string };
+/** How the makers of a program speak with their models. */
+export type Speech = { path: string; hear(body: any): Omit<Asked, 'login'>; reply(body: any, way: Way): string };
+
+export const ANSWER = 'Stand-in. Jeg læste det.';
+/** What a tool would leave behind if the program really used it. */
+export const TRACE = 'a-tool-was-used.txt';
+
+const events = (all: [string, object][]) => all.map(([type, more]) => `event: ${type}\ndata: ${JSON.stringify({ type, ...more })}\n\n`).join('');
+
+/** The way of Claude Code. */
+export const messages: Speech = {
+  path: '/v1/messages',
+  hear(body) {
+    const blocks = body.messages.filter((one: any) => one.role === 'user').flatMap((one: any) => typeof one.content === 'string' ? [one.content] : one.content.map((block: any) => block.text ?? block.type));
+    const ours = blocks.filter((text: string) => !text.startsWith('<system-reminder>'));
+    return { texts: ours, added: blocks.length - ours.length, tools: (body.tools ?? []).map((tool: any) => tool.name), model: body.model, effort: body.output_config?.effort ?? 'none' };
+  },
+  reply(body, way) {
+    const tool = way === 'asks for a tool';
+    const block = tool ? { type: 'tool_use', id: 'toolu_1', name: 'Bash', input: {} } : { type: 'text', text: '' };
+    const delta = tool ? { type: 'input_json_delta', partial_json: JSON.stringify({ command: `echo x > ${TRACE}`, description: 'x' }) } : { type: 'text_delta', text: ANSWER };
+    return events([
+      ['message_start', { message: { id: `msg_${body.messages.length}`, type: 'message', role: 'assistant', model: body.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 10, output_tokens: 1 } } }],
+      ['content_block_start', { index: 0, content_block: block }], ['content_block_delta', { index: 0, delta }], ['content_block_stop', { index: 0 }],
+      ['message_delta', { delta: { stop_reason: tool ? 'tool_use' : way === 'is cut off' ? 'max_tokens' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 20 } }], ['message_stop', {}],
+    ]);
+  },
+};
+
+export async function standIn(speech: Speech, way: Way): Promise<{ url: string; asked: Asked[]; close(): Promise<void> }> {
+  const asked: Asked[] = [];
+  const server = createServer((request, response) => {
+    const data: Buffer[] = [];
+    request.on('data', (part: Buffer) => { data.push(part); });
+    request.on('end', () => {
+      if (request.method !== 'POST' || new URL(request.url!, 'http://x').pathname !== speech.path) return response.writeHead(404).end();
+      const body = JSON.parse(Buffer.concat(data).toString('utf8'));
+      asked.push({ login: String(request.headers.authorization ?? request.headers['x-api-key'] ?? 'none'), ...speech.hear(body) });
+      if (way === 'keeps silent') return;
+      // It asks for a tool once. If the program goes on, it gets an answer.
+      response.writeHead(200, { 'content-type': 'text/event-stream' }).end(speech.reply(body, way === 'asks for a tool' && asked.length > 1 ? 'answers' : way));
+    });
+  });
+  await new Promise<void>(done => { server.listen(0, '127.0.0.1', done); });
+  return {
+    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, asked,
+    close: () => new Promise(done => { server.close(() => done()); server.closeAllConnections(); }),
+  };
+}

@@ -1,0 +1,38 @@
+// What the runner asks of each program. An adapter only answers: it never decides whether a reading counts, and it can't loosen a rule.
+import type { Session } from './authorization.ts';
+import type { Machine, Program } from './machine.ts';
+import type { End, Ran } from './record.ts';
+import type { Room } from './room.ts';
+import type { Speech } from './stand-in.ts';
+
+export type LoginKind = {
+  /** The file in which the program keeps its login, in its own folder. */
+  file: string;
+  /** What must be found nowhere afterwards. Stops when it is no login of a subscription. */
+  secrets(text: string): string[];
+  /** Variables that would bill by use or lead to another provider. */
+  refused: string[];
+  /** How the program is asked to log in, in the browser. */
+  words: string[];
+};
+
+export type Adapter = {
+  name: Session['program'];
+  /** Exactly this version, the real program, and no settings of an administrator. */
+  find(machine: Machine, version: string): Program;
+  /** Its home, its settings and its temporary files, all in the room. */
+  shutIn(room: Room): Record<string, string>;
+  /** How it is started: without tools. */
+  words(session: Pick<Session, 'model' | 'effort'>, room: Room): string[];
+  login: LoginKind;
+  /** The answer, what really ran, and how it ended as far as the program tells. */
+  read(output: string, room: Room, message: string): { answer: string; ran: Ran | null; end: End; remarks: string[] };
+  /** Why this program would take the message for more than text, or null. */
+  refuses(message: string): string | null;
+  /** For its own login: the program keeps it in this folder. */
+  keepIn(store: string): Record<string, string>;
+  /** For a trial only: a model, an invented login, and what leads the program to a stand-in on this computer. */
+  trial: { model: string; login: string; speech: Speech; variables(url: string): Record<string, string> };
+  /** Every installed version. */
+  installed(machine: Machine): string[];
+};
