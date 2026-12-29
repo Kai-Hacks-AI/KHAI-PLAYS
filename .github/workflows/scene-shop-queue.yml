@@ -1,0 +1,17 @@
+name: Scene Shop queue event
+run-name: Scene Shop queue from ${{ github.event.before }}
+
+on:
+  push:
+    branches: [queue/commission]
+    paths:
+      - 'delivery/items/company/*/1.md'
+
+permissions: {}
+
+jobs:
+  signal:
+    if: github.repository == 'Kai-Hacks-AI/KHAI-PLAYS' && !github.event.deleted && !github.event.created && !github.event.forced
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'The commission queue received a push containing a first record.'

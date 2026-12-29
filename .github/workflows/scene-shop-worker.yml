@@ -1,0 +1,92 @@
+name: Scene Shop commission worker
+
+on:
+  workflow_run:
+    workflows: [Scene Shop queue event]
+    branches: [queue/commission]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    if: >-
+      vars.SCENE_SHOP_AUTOMATION == 'enabled' &&
+      github.repository == 'Kai-Hacks-AI/KHAI-PLAYS' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      items: ${{ steps.select.outputs.items }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - id: select
+        env:
+          EVENT_TITLE: ${{ github.event.workflow_run.display_title }}
+          EVENT_HEAD: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          items=$(node delivery/scripts/scene-shop-queue.mjs select)
+          echo "items=$items" >> "$GITHUB_OUTPUT"
+
+  commission:
+    needs: select
+    if: needs.select.outputs.items != '' && needs.select.outputs.items != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJSON(needs.select.outputs.items) }}
+    concurrency:
+      group: scene-shop-commission-${{ matrix.item }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: scene-shop
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Claim the live commission
+        id: claim
+        env:
+          ITEM: ${{ matrix.item }}
+          EVENT_HEAD: ${{ github.event.workflow_run.head_sha }}
+          SCENE_SHOP_TOKEN: ${{ secrets.SCENE_SHOP_GITHUB_TOKEN }}
+          MODEL_READY: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: node delivery/scripts/scene-shop-queue.mjs claim
+      - name: Work on the claimed commission
+        id: work
+        if: steps.claim.outputs.sha != ''
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          safety-strategy: drop-sudo
+          permission-profile: ':read-only'
+          codex-args: '["-c", "web_search=live"]'
+          prompt-file: ${{ runner.temp }}/scene-shop-prompt.md
+          output-file: ${{ runner.temp }}/scene-shop-result.json
+          output-schema: >-
+            {"type":"object","properties":{"outcome":{"type":"string","enum":["delivered","released"]},
+            "body":{"type":"string"}},"required":["outcome","body"],"additionalProperties":false}
+      - name: Deliver or release the claim
+        if: always() && !cancelled() && steps.claim.outputs.sha != ''
+        env:
+          ITEM: ${{ matrix.item }}
+          CLAIM_SHA: ${{ steps.claim.outputs.sha }}
+          WORK_SUCCEEDED: ${{ steps.work.outcome == 'success' }}
+          SCENE_SHOP_TOKEN: ${{ secrets.SCENE_SHOP_GITHUB_TOKEN }}
+        run: node delivery/scripts/scene-shop-queue.mjs finish
