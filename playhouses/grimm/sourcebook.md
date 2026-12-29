@@ -188,6 +188,8 @@ Scene Shop consulted the indexed register of the correspondence, numbers 2903 to
 
 **What the witnesses don't reach.** They hold for the passages that were read, mostly in transcriptions, and nobody has examined how often anything occurs in the whole collection. That the brothers' tales were worked on is attested. Who changed a given sentence stays open unless a witness of its own names a hand. That the woman in one tale is called mother in 1812 and stepmother in 1843 rests on a comparison of transcriptions, and an independent check of the pages is still wanting.
 
+**The German.** One model read the German for errors, in single passages out of order. The Owner checked the reading and decided one correction: in *Von Hand zu Hand*, under *Direction*, one word is now *fragen* where the author had written *fahren*. That the reading led to nothing else doesn't show that the German is free of errors. The Owner has read the texts.
+
 ### Schauspielhaus Grimm
 
 The material supports a rented household at the park edge, a move that was felt as a burden, shared work, absence and letters. It does not give a floor plan, furniture, a storey, a view from a window or a daily routine, and all of these are invented here. The Place carries no date and does not depict a particular evening. It should not be cited as evidence for how the dwelling at Lennéstraße 8 looked.

@@ -65,4 +65,13 @@ A similarity between two texts is no fault in itself, and neither is an old turn
 
 It never gets a brief, a checklist, this acceptance, an earlier reading, the Sourcebook, an authorization or another house. Its letter goes to the Owner unedited. It is no gate, and it accepts or refuses no text. **The session needs a yes of its own, and so does every fresh reading.** A changed text doesn't start one by itself.
 
+## Read side by side
+
+**Does a text say again what another already does?** Scene Shop has read the Place, the three objects of the Company and the overview side by side, at `63c7722e` ([company/91](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/3295ad5a501b34b0134e8c607a934f74bc99d00b/delivery/items/company/91/3.md)). On 29 December 2026 the Owner accepted this reading as evidence for the acceptance.
+
+- **The overview repeats premises of the house.** That orients somebody who comes in through the Company's door.
+- **The objects echo each other,** and each gives the echo a consequence of its own. No two do the same work throughout.
+
+No text is rewritten because of it. The reading came before the one word that the Owner corrected in *Von Hand zu Hand*.
+
 This acceptance is for the finished house. The Casting that brings in these briefs adds none of its texts, so nothing here applies to it.
