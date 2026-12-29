@@ -117,7 +117,7 @@ Both mean the same dedication. That it went to Jacob is the database's reading. 
 - **His later diaries were searched only in part.** The [lines of 5 and 6 November 1860](https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object918073/da/) have him passing through Berlin without Jacob.
 - **Fenger calls 27 December 1845 the last personal contact.** Both diaries contradict that with 1 January 1846.
 
-**Invention begins here.** Any scene from these years is invented, also one that shows the visit in Asbjørnsen's letter.
+**Where invention begins.** A documented act can be staged, such as the dedication or the greeting through Carl. What is said, why it is done and what follows is invention. In a scene of the visit from Asbjørnsen's letter, the visitor is the author's choice and no finding.
 
 ## The hosts' side
 
