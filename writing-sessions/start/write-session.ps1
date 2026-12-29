@@ -1,6 +1,6 @@
 # write-session.ps1: one writing session, step by step. Called by start-grimm-play.ps1, start-andersen-play.ps1 and start-playhouse.ps1.
 # Which files the author gets, and their hashes, stand in the cast authorization. Nothing else goes into the room.
-# setup and check call no model and need no login.
+# setup and check call no model and need no login. Both try the program with a stand-in, and setup keeps what the program said there, for the comparison.
 param(
   [Parameter(Mandatory = $true)][string]$Name,
   [Parameter(Mandatory = $true)][string]$RoomName,
@@ -11,6 +11,7 @@ param(
   [string]$PagesDir = '',
   [string]$ProgramsDir = '',
   [string]$Output = '',
+  [string]$Seen = '',
   [string]$Draft = '',
   [string]$Lens = '',
   [string]$Commission = "plays/$Name/commissions/plays-$Name",
@@ -31,15 +32,15 @@ $TOOLS = 'Read,Write,Edit,Skill'; $TOOLS_SEEN = 'Edit,Read,Skill,Write'; $MAX_TU
 # The program's own Skills are off, also the two that stay when the others are switched off together. The author has ours alone.
 $SETTINGS = '{"disableBundledSkills":true,"skillOverrides":{"doctor":"off","plugin-authoring":"off","eval-builder":"off"}}'
 $SKILL_SRC = "playmaking/opera/skills/$SKILL"
-$STANDIN_SHA = 'e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c'
+$STANDIN_SHA = '13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9'
+$SENT_SHA = 'a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d'
 $AUTH = "$Commission/authorizations/$AuthName"
 $UNIT = ($Commission -split '/')[0, 1] -join '/'
 if ($Draft -and $Step -ne 'check') { throw 'STOP: -Draft is only for check. Every other step needs the cast authorization' }
 if ($Draft -and $AuthCommit) { throw 'STOP: give -Draft or -AuthCommit, not both' }
 
-$trying = $Step -eq 'check'
-$ROOM = Join-Path $env:PUBLIC 'khai-plays' ($trying ? "$RoomName-try" : $RoomName)
-$WORK = Join-Path $ROOM 'work'
+function Use-Room($name) { $script:ROOM = Join-Path $env:PUBLIC 'khai-plays' $name; $script:WORK = Join-Path $ROOM 'work' }
+Use-Room ($Step -eq 'check' ? "$RoomName-try" : $RoomName)
 # Beside the rooms, so that a failed room can be put away whole.
 if (-not $ProgramsDir) { $ProgramsDir = Join-Path $env:PUBLIC 'khai-plays' 'programs' }
 $CLAUDE = Join-Path $ProgramsDir 'node_modules' '@anthropic-ai' 'claude-code' 'bin' 'claude.exe'
@@ -176,6 +177,14 @@ function Test-Program {
   if ((Get-Item -LiteralPath $CLAUDE).Length -le 102400) { throw "STOP: $CLAUDE looks like an npm placeholder" }
 }
 
+# What really went to the model, from the program's own records. It prints no word of it. 0: as in the try-out, 1: not, 3: no request yet, 4: only later additions.
+$SENT_PROGRAM = Join-Path $PSScriptRoot 'what-was-sent.ts'
+function Compare-Sent([int]$k, [string]$first) {
+  $words = @($SENT_PROGRAM, 'judge', $ROOM, (Join-Path $ROOM 'expected.json'), (Join-Path $ROOM "turn-$k-look.txt")) + @($first | Where-Object { $_ })
+  $said = & node @words
+  @{ code = $LASTEXITCODE; said = "$said" }
+}
+
 # One message. The time of all messages together is limited.
 function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl, [int]$capSeconds) {
   $spent = 0.0
@@ -198,6 +207,12 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
   $own = @{ HOME = 'home'; USERPROFILE = 'home'; CLAUDE_CONFIG_DIR = 'claude-config'; TEMP = 'temp'; TMP = 'temp'; TMPDIR = 'temp' }
   foreach ($key in $own.Keys) { $folder = Join-Path $ROOM $own[$key]; New-Item -ItemType Directory -Force -Path $folder | Out-Null; $start.Environment[$key] = $folder }
   $start.Environment['CLAUDE_CODE_OAUTH_TOKEN'] = $token
+  # The program asks its maker for nothing that would change its own words, and keeps no memory. The version stays the authorized one.
+  foreach ($key in 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC', 'CLAUDE_CODE_DISABLE_AUTO_MEMORY', 'DISABLE_AUTOUPDATER') { $start.Environment[$key] = '1' }
+  # A login that the program finds in its folder could be renewed, and then it learns whose it is and tells the model.
+  if (Test-Path -LiteralPath (Join-Path $ROOM 'claude-config' '.credentials.json')) { throw 'STOP: a login lies in the folder of the program. Only the pasted one may be used' }
+  if ($k -eq 1 -and @(Get-ChildItem -Force (Join-Path $ROOM 'claude-config')).Count) { throw 'STOP: the folder of the program is not empty before the first message' }
+  $judged = Test-Path -LiteralPath (Join-Path $ROOM 'expected.json')
   if ($baseUrl) { $start.Environment['ANTHROPIC_BASE_URL'] = $baseUrl }
 
   $inputFile = & $file 'input.txt'
@@ -207,16 +222,22 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
   $err = $p.StandardError.ReadToEndAsync()
   $p.StandardInput.Write([IO.File]::ReadAllText($inputFile)); $p.StandardInput.Close()
   # The program says first what it has. With anything else than allowed it is stopped at once, and not after an hour of writing.
-  $head = ''; $late = $false; $early = $false
+  $head = ''; $late = $false; $early = $false; $sent = $null
   while (-not $early) {
     $next = $p.StandardOutput.ReadLineAsync()
     if (-not $next.Wait([int][Math]::Max(1, $left - $clock.ElapsedMilliseconds))) { $late = $true; $p.Kill($true); $null = $next.Wait(); break }
     if ($null -eq $next.Result) { break }
     $head += $next.Result + "`n"
     if ($next.Result -match '"subtype":"init"') {
-      $early = $true
       $first = $next.Result | ConvertFrom-Json -AsHashtable
-      if (-not ($first['skills'] -is [array]) -or (@($first['skills']) -join ',') -cne $SKILL) { $p.Kill($true) }
+      if (-not ($first['skills'] -is [array]) -or (@($first['skills']) -join ',') -cne $SKILL) { $early = $true; $p.Kill($true) }
+      elseif (-not $judged) { $early = $true }
+    }
+    # With the first answer the first request is on record. What stood in it is known before the author has written a page.
+    elseif ($next.Result -match '^\{"type":"assistant"') {
+      $early = $true
+      for ($i = 0; $i -lt 20; $i++) { $sent = Compare-Sent $k '--first'; if ($sent.code -ne 3) { break }; Start-Sleep -Milliseconds 500 }
+      if ($sent.code) { $p.Kill($true) }
     }
   }
   $out = $p.StandardOutput.ReadToEndAsync()
@@ -244,11 +265,18 @@ function Invoke-Turn([int]$k, [string]$resume, [string]$token, [string]$baseUrl,
     message_sha256 = Get-Sha $inputFile; exit_code = $p.ExitCode; session_id = $init['session_id']
     model = $init['model']; claude_code_version = $init['claude_code_version']; tools = @($init['tools'] | Sort-Object) -join ','
     mcp_servers = @($init['mcp_servers'] | Where-Object { $_ }).Count; skills = @($init['skills'] -is [array] ? $init['skills'] : 'not told'); api_key_source = $init['apiKeySource']
-    time_limit_reached = $late; result = $end['subtype']; is_error = $end['is_error']
+    time_limit_reached = $late; result = $end['subtype']; is_error = $end['is_error']; sent = 'not compared'; sent_code = 0
   }
+  if ($judged) { if (-not $sent -or -not $sent.code) { $sent = Compare-Sent $k '' }; $meta.sent = $sent.said; $meta.sent_code = $sent.code }
   $meta | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 (& $file 'meta.json')
   if ($late) { throw 'STOP: the time limit is reached' }
   if (($meta.skills -join ',') -cne $SKILL) { throw "STOP: the author would have been offered other Skills than ${SKILL}: $($meta.skills -join ', ')" }
+  $look = Join-Path $ROOM "turn-$k-look.txt"
+  # What was looked at after the last message and comes again word for word stops nothing.
+  $known = $judged -and $sent.code -eq 4 -and $Seen -and $Seen -eq (Get-Sha $look)
+  if ($judged -and $sent.code -and -not $known) {
+    throw "STOP: the model got something else than in the try-out: $($sent.said).$((Test-Path -LiteralPath $look) ? " The lines stand in $look, SHA-256 $(Get-Sha $look). They are private and may name the account." : '') Read none of the author's files, and tell Preview Panel only what this message says"
+  }
   if ($p.ExitCode -or $end['is_error']) { throw "STOP: message $k ended with an error or without a result" }
   if ($meta.model -ne $MODEL -or $meta.claude_code_version -ne $PROGRAM -or $meta.tools -ne $TOOLS_SEEN -or $meta.mcp_servers) {
     throw "STOP: wrong set-up in message ${k}: model=$($meta.model) version=$($meta.claude_code_version) tools=$($meta.tools) connectors=$($meta.mcp_servers)"
@@ -261,27 +289,17 @@ function Read-Login {
   $secret = Read-Host -Prompt 'Paste CLAUDE_CODE_OAUTH_TOKEN (from claude setup-token; Usage credits OFF)' -AsSecureString
   $token = ConvertFrom-SecureString -SecureString $secret -AsPlainText
   if ("$token".Length -lt 40) { throw 'STOP: CLAUDE_CODE_OAUTH_TOKEN is empty or was not pasted whole' }
+  if ($token -cnotmatch '^sk-ant-oat01-[\w-]+$') { throw 'STOP: this is no login from claude setup-token. A key would be billed by use' }
   $token
 }
 
-Test-Program
-if ($Step -eq 'setup') {
-  if (Test-Path -LiteralPath $WORK) { throw "STOP: $WORK exists already" }
-  # A room that isn't complete is removed again.
-  try { New-Room } catch { if (Test-Path -LiteralPath $WORK) { Remove-Item -Recurse -Force -LiteralPath $WORK }; throw }
-  Write-Host 'SETUP DONE. No model was called. "write" starts the session and needs the Owner''s yes.'
-  exit 0
-}
-
-if ($Step -eq 'check') {
-  # The real program with a stand-in for the model, in a room of its own that is removed again.
+# The real program with a stand-in for the model, in a room of its own that is removed again. What the program itself said there goes to $keep.
+function Invoke-Trial([string]$keep) {
   if (Test-Path -LiteralPath $ROOM) { throw "STOP: $ROOM exists already. Look at it before you remove it" }
   $standin = Join-Path $PSScriptRoot 'tryout-standin.mjs'
   if ((Get-Sha $standin) -ne $STANDIN_SHA) { throw 'STOP: tryout-standin.mjs is not the listed one' }
-  $nodeVer = & node -v
-  if ($LASTEXITCODE -or $nodeVer -notmatch '^v(22|24)\.') { throw "STOP: Node 22 or 24 is needed, got '$nodeVer'" }
   $outside = "$ROOM-outside"
-  $server = $null; $failed = 0
+  $server = $null; $script:failed = 0
   function Check($good, $what) { if ($good) { Write-Host "ok    $what" } else { $script:failed++; Write-Host "FAIL  $what" } }
   try {
     New-Room
@@ -308,7 +326,7 @@ if ($Step -eq 'check') {
     Check (($one.skills -join ', ') -ceq $SKILL) "Skills that the program names: $($one.skills -join ', ')"
     $offers = @($seen.offered | ForEach-Object { @($_) -join ', ' } | Sort-Object -Unique)
     Check (($offers -join ' | ') -ceq $SKILL) "Skills that the author is offered, from $(@($seen.offered).Count) requests: $($offers -join ' | ')"
-    Check ($did.Count -eq 9) "$($did.Count) of 9 tool calls were tried"
+    Check ($did.Count -eq 10) "$($did.Count) of 10 tool calls were tried"
     Check (-not $did[0].refused -and -not $did[1].refused) 'opens the Skill and reads the brief'
     Check (-not $did[2].refused -and -not $did[3].refused) 'writes and edits in its folder'
     Check ($did[4].refused -and $did[4].text -notmatch 'try-out secret') 'reading outside the room is refused'
@@ -316,21 +334,57 @@ if ($Step -eq 'check') {
     Check ($did[6].refused) 'reading the operator''s files is refused'
     Check ($did[7].refused) 'the shell is refused'
     Check ($did[8].refused) 'one of the program''s own Skills is refused, asked for by its name'
+    Check (-not $did[9].refused) 'the Skill opens a second time, with words of the author'
     'Try-out, second message.' | Set-Content -Encoding utf8 (Join-Path $ROOM 'turn-2-input.txt')
     $two = Invoke-Turn 2 $one.session_id 'sk-ant-oat01-invented' $url 120
     Check ($two.session_id -eq $one.session_id) 'message 2 stays in the same session'
+    $expected = Join-Path $ROOM 'expected.json'
+    $told = & node $SENT_PROGRAM expect $ROOM (Join-Path $ROOM 'try-out.wire') $expected
+    Check (-not $LASTEXITCODE) "what went to the model is on record: $told"
+    if (-not $LASTEXITCODE) {
+      $same = Compare-Sent 2 ''
+      $right = [IO.File]::ReadAllText($expected)
+      [IO.File]::WriteAllText($expected, $right.Replace('<day>', '<another day>'))
+      $other = Compare-Sent 2 '--first'
+      [IO.File]::WriteAllText($expected, $right)
+      Check ($same.code -eq 0 -and $other.code -eq 1) 'one other line beside the brief is noticed'
+      if ($keep -and -not $failed) { Copy-Item -LiteralPath $expected -Destination $keep }
+      Remove-Item -LiteralPath $expected
+    }
     'TRY-OUT: DO NOT ANSWER' | Set-Content -Encoding utf8 (Join-Path $ROOM 'turn-3-input.txt')
     $said = ''
     try { $null = Invoke-Turn 3 $one.session_id 'sk-ant-oat01-invented' $url 10 } catch { $said = "$_" }
     Check ($said -eq 'STOP: the time limit is reached') 'the time limit stops the session'
   }
-  catch { $failed++; Write-Host "FAIL  $_" }
+  catch { $script:failed++; Write-Host "FAIL  $_" }
   finally {
     if ($server -and -not $server.HasExited) { $server.Kill(); $server.WaitForExit() }
     foreach ($folder in $ROOM, $outside) { if (Test-Path -LiteralPath $folder) { Remove-Item -Recurse -Force -LiteralPath $folder } }
   }
   if ($failed) { Write-Host "CHECK FAILED: $failed. No model was called."; exit 1 }
+}
+
+Test-Program
+if ((Get-Sha $SENT_PROGRAM) -ne $SENT_SHA) { throw 'STOP: what-was-sent.ts is not the listed one' }
+$null = & node $SENT_PROGRAM 2>$null
+if ($LASTEXITCODE -ne 2) { throw "STOP: Node 22.18 or 24 is needed, this is $(& node -v)" }
+if ($Step -eq 'check') {
+  Invoke-Trial ''
   Write-Host 'CHECK PASSED. No model was called.'
+  exit 0
+}
+if ($Step -eq 'setup') {
+  if (Test-Path -LiteralPath $ROOM) { throw "STOP: $ROOM exists already" }
+  $expected = Join-Path $env:PUBLIC 'khai-plays' "$RoomName-expected.json"
+  Use-Room "$RoomName-try"
+  Invoke-Trial $expected
+  Use-Room $RoomName
+  # A room that isn't complete is removed again.
+  try {
+    New-Room
+    Move-Item -LiteralPath $expected -Destination (Join-Path $ROOM 'expected.json')
+  } catch { foreach ($left in $WORK, $expected) { if (Test-Path -LiteralPath $left) { Remove-Item -Recurse -Force -LiteralPath $left } }; throw }
+  Write-Host 'SETUP DONE. No model was called. "write" starts the session and needs the Owner''s yes.'
   exit 0
 }
 
@@ -338,6 +392,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $ROOM 'room.json'))) { throw 'STOP: 
 $done = @(Get-ChildItem $ROOM -Filter 'turn-*-meta.json').Count
 if ($Step -eq 'write') {
   if ($done -or (Test-Path (Join-Path $ROOM 'turn-1-session.jsonl'))) { throw 'STOP: the session has been started already' }
+  if (-not (Test-Path -LiteralPath (Join-Path $ROOM 'expected.json'))) { throw 'STOP: this room was made without the comparison. Make a new one' }
   Assert-Unchanged (Join-Path $ROOM 'turn-1-inputs.sha256')
   if ((Get-Sha (Join-Path $ROOM 'turn-1-input.txt')) -ne $MessageSha) { throw 'STOP: the first message is not the listed one' }
   $commit = (Get-Content -Raw (Join-Path $ROOM 'room.json') | ConvertFrom-Json).authorization_commit
@@ -348,6 +403,9 @@ else {
   if (-not $done) { throw 'STOP: there is no session yet' }
   $last = Get-Content -Raw (Join-Path $ROOM "turn-$done-meta.json") | ConvertFrom-Json
   if ($last.is_error -or $last.time_limit_reached) { throw 'STOP: the last message failed. Tell Preview Panel before anything else' }
+  if ($last.sent_code -notin 0, 4) { throw 'STOP: the model got something else than in the try-out, so this session is over' }
+  $look = Join-Path $ROOM "turn-$done-look.txt"
+  if ($last.sent_code -and $Seen -ne (Get-Sha $look)) { throw "STOP: the program added words of its own to the last message. Once the Owner has said that they do no harm: -Seen <SHA-256 of $look>" }
   $k = $done + 1; $resume = $last.session_id
   if ($k -gt $MAX_TURNS) { throw 'STOP: no further message is allowed' }
   if (-not $Output -or -not (Test-Path -LiteralPath $Output -PathType Leaf)) { throw 'STOP: -Output needs the file that format-checks.mjs wrote' }

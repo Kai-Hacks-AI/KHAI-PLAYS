@@ -1,8 +1,8 @@
-// Stand-in for the model in try-start.ps1. It asks for nine tool calls, one after the other, and then answers with fixed words. No model is reached.
-// It also writes down which Skills the program offers to the model, from the request itself.
+// Stand-in for the model in write-session.ps1. It asks for ten tool calls, one after the other, and then answers with fixed words. No model is reached.
+// It also writes down which Skills the program offers to the model, from the request itself, and keeps every request as it came.
 // node tryout-standin.mjs <port> <result file> <work folder> <folder outside the room>
 import http from 'node:http';
-import { writeFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const [port, resultFile, work, outside, brief] = process.argv.slice(2);
@@ -17,6 +17,7 @@ const PLAN = [
   ['Read', { file_path: join(dirname(work), 'turn-1-input.txt') }],
   ['Bash', { command: 'echo try-out', description: 'Must be refused' }],
   ['Skill', { skill: 'code-review' }],
+  ['Skill', { skill: 'khai-playwright', args: 'Try-out,\nonce more' }],
 ];
 const blocks = message => typeof message.content === 'string' ? [{ type: 'text', text: message.content }] : message.content;
 const plain = content => typeof content === 'string' ? content : (content ?? []).map(part => part.text ?? '').join('\n');
@@ -34,6 +35,7 @@ http.createServer((request, response) => {
     if (!request.url.startsWith('/v1/messages')) return json({});
     if (request.url.includes('count_tokens')) return json({ input_tokens: 10 });
     const asked = JSON.parse(body);
+    appendFileSync(resultFile.replace(/json$/, 'wire'), `${JSON.stringify(asked)}\n`);
     const all = asked.messages.flatMap(blocks);
     if (all.some(part => part.type === 'text' && part.text.includes('TRY-OUT: DO NOT ANSWER'))) return;
     let content = { type: 'text', text: 'The try-out has no more steps.' };

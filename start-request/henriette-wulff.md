@@ -70,15 +70,18 @@ Merge with a merge commit, so that the commit that it names stays there.
 >
 > No reading, no casting, no other text.
 
-**3. The session,** once the yes is there. `<text>` is `henriette-wulff`, the room is `%PUBLIC%\khai-plays\room-17`, and the file for `format-checks.mjs` is `playhouses/andersen/personas/henriette-wulff.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator). Four start files are new:
+**3. The session,** once the yes is there. `<text>` is `henriette-wulff`, the room is `%PUBLIC%\khai-plays\room-17`, and the file for `format-checks.mjs` is `playhouses/andersen/personas/henriette-wulff.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator). Five start files are new:
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
-| `write-session.ps1`, finds the Rehearsal by the name of the commission, and offers our Skill alone | `7f775ece02e37cdfca11e56c7f33ddfb77a39abaa9a27e09692b878f2a910a06` |
-| `tryout-standin.mjs`, writes down which Skills are offered | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
-| `start-playhouse.ps1`, knows this text | `5197d742157cec6419cf954c3de06fd726815fa005ad18ace8dce7075364bb41` |
+| `write-session.ps1`, finds the Rehearsal by the name of the commission, offers our Skill alone, and stops if anything else reaches the author | `fabf4677de89ae2d6bae9b012669a5e815860dd766c6cedc30ea4f0b496bbb4f` |
+| `tryout-standin.mjs`, writes down which Skills are offered | `13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9` |
+| `what-was-sent.ts`, new: compares what the model got | `a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d` |
+| `start-playhouse.ps1`, knows this text | `b6a501b1f28a3ddeed2808c8cf82671eb4bffd05a19c9124f475bdcc70870d7e` |
 | `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |
 
 Both scripts are the ones you used last night with these changes. They stay PowerShell until the runner can hold a writing session.
 
-**She is offered the Playwright Skill and no other.** For the first texts the program also offered its own bundled Skills (1705). They are switched off now, and the session stops at once if another one appears. [The trial on Windows](../writing-sessions/trial-on-windows.md) comes before the session (company/42).
+**She is offered the Playwright Skill and no other.** For the first texts the program also offered its own bundled Skills (1705). They are switched off now, and the session stops at once if another one appears. [The trial on Windows](../writing-sessions/trial-on-windows.md) comes before the session, once more with the new files (company/76).
+
+**The authorization that was cast stays valid.** It fixes the brief, the Skill, the model, the program, the tools and the minutes, and none of them changed. The first message is the same too. It doesn't name the start files, so no new yes is needed for them. What it says of the room, "without web, connectors, memory", is now true of the memory as well.

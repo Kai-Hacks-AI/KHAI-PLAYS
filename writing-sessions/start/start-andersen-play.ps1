@@ -8,7 +8,8 @@ param(
   [string]$Draft = '',
   [string]$PagesDir = '',
   [string]$ProgramsDir = '',
-  [string]$Output = ''
+  [string]$Output = '',
+  [string]$Seen = ''
 )
 $ErrorActionPreference = 'Stop'
 $global:LASTEXITCODE = 0

@@ -4,7 +4,7 @@
 
 **The session starts from the same setup as Jette Wulff's.** The author is offered `khai-playwright` and no other Skill. The program's own Skills are off, `doctor`, `plugin-authoring` and `eval-builder` also by name. If the program names another Skill, or none at all, the session stops at once.
 
-**Nothing in the start files had to change for that.** `start-andersen-play.ps1` calls the same `write-session.ps1` that passed on Windows in company/42. What was missing is a trial for this Play. Its Rehearsal has neither the texts of the house nor today's Skill yet, and both come only after the house has opened. So a small new program puts together what the session will find then.
+**The start files are those of [Jette Wulff's trial](trial-on-windows.md),** changed for company/76: whatever the program itself says to the author is compared with a trial without an account. What was missing is a trial for this Play. Its Rehearsal has neither the texts of the house nor today's Skill yet, and both come only after the house has opened. So a small new program puts together what the session will find then.
 
 ## What stays open
 
@@ -29,7 +29,7 @@ The hashes of the three page images come from the operator's machine, as before,
 
 | | |
 |---|---|
-| PowerShell 7, Node 22 or 24, Claude Code 2.1.358 | as for Jette's trial |
+| PowerShell 7, Node 24, or 22.18 and later, Claude Code 2.1.358 | as for Jette's trial |
 | The clone | `C:\src\KHAI-PLAYS`, fetched, with the corrected brief at `40c938a7d13909f5d35bdd8ca530d413d1575ece` |
 | No folder | `%PUBLIC%\khai-plays\room-5-try` and `C:\khai-trial\andersen` |
 
@@ -37,9 +37,10 @@ These files of [`start`](start) go to `%PUBLIC%\khai-plays\start`, with exactly 
 
 | File | SHA-256 |
 |---|---|
-| `write-session.ps1`, the same as in Jette's trial | `7f775ece02e37cdfca11e56c7f33ddfb77a39abaa9a27e09692b878f2a910a06` |
-| `start-andersen-play.ps1` | `a722cd7265bf6e04edc33f8879ddefeddb00ab7b99902f9ff76f800dd5d810af` |
-| `tryout-standin.mjs`, the same | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
+| `write-session.ps1`, the same as in Jette's trial | `fabf4677de89ae2d6bae9b012669a5e815860dd766c6cedc30ea4f0b496bbb4f` |
+| `start-andersen-play.ps1` | `722c4af2b3ca56fe874a146a08e80e6b7a609a9cac17ab6152ac949d6c3c01ce` |
+| `tryout-standin.mjs`, the same | `13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9` |
+| `what-was-sent.ts`, new: compares what the model got | `a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d` |
 | `write-andersen-play.txt` | `4356f7a3e3a4ca77620f66fc5406aff9ee8975a584923c77a63c44d3e8c74ee5` |
 
 ## The trial
@@ -63,12 +64,14 @@ $T = "C:\khai-trial\andersen"
 pwsh -ExecutionPolicy Bypass -File "$S" check -Repo "$T\clone" -Draft "$T\auth-trial.md" -PagesDir "$T\tale" | Tee-Object "$env:PUBLIC\khai-plays\andersen-play-trial.txt"
 ```
 
-**It has passed if the last line says `CHECK PASSED` and these three stand above it:**
+**It has passed if the last line says `CHECK PASSED` and these five stand above it:**
 
 ```
 ok    Skills that the program names: khai-playwright
-ok    Skills that the author is offered, from 10 requests: khai-playwright
+ok    Skills that the author is offered, from 11 requests: khai-playwright
 ok    one of the program's own Skills is refused, asked for by its name
+ok    what went to the model is on record: 12 requests, and the records show all of them
+ok    one other line beside the brief is noticed
 ```
 
 `andersen-play-trial.txt` is the record. The room is removed again. `C:\khai-trial\andersen` can go too.
@@ -76,9 +79,9 @@ ok    one of the program's own Skills is refused, asked for by its name
 ## What it doesn't show
 
 - **The page images.** The trial uses three stand-ins with a line of text. With `--tale C:\khai-pages\andersen` it takes the real ones, if they are already made.
-- **The real login.** What it brings shows only on the day. If another Skill comes with it, the session stops before the author has written.
+- **The real login.** What it brings shows only on the day. If another Skill or another line comes with it, the session stops before the author has written.
 - **The real authorization.** On the day, [the two commands](../start-request/princess-plays.md) make it, and `check` runs once more with it.
 
 ## Checked here
 
-On Linux, with the real program 2.1.358 and the stand-in for the model: all fifteen points hold. With the settings taken out it failed on the program's own Skills, and with only the first setting it failed on `doctor` and `plugin-authoring`. The new program has four tests. **Windows is yours.**
+On Linux, with the real program 2.1.358 and the stand-in for the model: all points hold. With the settings taken out it failed on the program's own Skills, and with only the first setting it failed on `doctor` and `plugin-authoring`. The new program has four tests. **Windows is yours.**

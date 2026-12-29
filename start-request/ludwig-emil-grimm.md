@@ -76,9 +76,10 @@ Merge with a merge commit, so that the commit that it names stays there.
 
 | File in [`start`](../writing-sessions/start) | SHA-256 |
 |---|---|
-| `write-session.ps1`, as for Jette Wulff | `7f775ece02e37cdfca11e56c7f33ddfb77a39abaa9a27e09692b878f2a910a06` |
-| `tryout-standin.mjs`, as for Jette Wulff | `e143ba3550cc10cd44d661072dff0e96561bab58e404d0baaf6fed1fd3e8514c` |
-| `start-playhouse.ps1`, knows this text too | `5197d742157cec6419cf954c3de06fd726815fa005ad18ace8dce7075364bb41` |
+| `write-session.ps1`, as for Jette Wulff | `fabf4677de89ae2d6bae9b012669a5e815860dd766c6cedc30ea4f0b496bbb4f` |
+| `tryout-standin.mjs`, as for Jette Wulff | `13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9` |
+| `what-was-sent.ts`, new: compares what the model got | `a7a5475e10e0f22cd78b9ab2303d81d0f695ec1a651eca031878ebd4b4230b6d` |
+| `start-playhouse.ps1`, knows this text too | `b6a501b1f28a3ddeed2808c8cf82671eb4bffd05a19c9124f475bdcc70870d7e` |
 | `write-ludwig-emil-grimm.txt` | `9785ca42dcef25b4511a19deb443fa009856bc1341073d89aab946a150b2b6b5` |
 
-`start-playhouse.ps1` gained one line and serves both Personas. The number on [Jette Wulff's page](henriette-wulff.md) is renewed. Her brief and her authorization are untouched.
+`start-playhouse.ps1` gained one line and serves both Personas. The number on [Jette Wulff's page](henriette-wulff.md) is renewed. Her brief and her authorization are untouched. Since company/76 the session also stops if anything but the brief and the Skill reaches the author, and [the trial](../writing-sessions/trial-on-windows.md) says how.
