@@ -1,0 +1,274 @@
+From 788bd816d0da905efa33ee03e3ea12d5a2e2ed52 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 22:12:26 +0000
+Subject: [PATCH] CAST: the package for a Persona of Hans Christian Andersen
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../acceptance-andersen.md                    | 49 ++++++++++
+ .../author-brief-andersen.md                  | 95 +++++++++++++++++++
+ .../commission-andersen.md                    | 33 +++++++
+ .../operator-brief-andersen.md                | 52 ++++++++++
+ 4 files changed, 229 insertions(+)
+ create mode 100644 playhouses/andersen/commissions/playhouses-andersen-personas/acceptance-andersen.md
+ create mode 100644 playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md
+ create mode 100644 playhouses/andersen/commissions/playhouses-andersen-personas/commission-andersen.md
+ create mode 100644 playhouses/andersen/commissions/playhouses-andersen-personas/operator-brief-andersen.md
+
+diff --git a/playhouses/andersen/commissions/playhouses-andersen-personas/acceptance-andersen.md b/playhouses/andersen/commissions/playhouses-andersen-personas/acceptance-andersen.md
+new file mode 100644
+index 0000000..59c0b38
+--- /dev/null
++++ b/playhouses/andersen/commissions/playhouses-andersen-personas/acceptance-andersen.md
+@@ -0,0 +1,49 @@
++---
++title: "Acceptance of the Persona of Hans Christian Andersen"
++language: en
++unit: playhouses/andersen
++commission: playhouses-andersen-personas
++expected_documents: "1 if the Persona is accepted, besides the Repertoire and the Sourcebook"
++commands:
++  format:
++    - node playmaking/opera/skills/khai-playwright/scripts/check-object.ts playhouses/andersen/personas/hans-christian-andersen.md
++    - node playmaking/opera/skills/khai-playwright/scripts/check-persona.ts playhouses/andersen/personas/hans-christian-andersen.md
++  language:
++    - node playmaking/opera/shared/lang-check/lang-check.mjs --root . --gate-detection playhouses/andersen/personas/hans-christian-andersen.md
++  index: node playmaking/opera/skills/khai-dramaturg/scripts/build-lore-index.ts --repo . --revision <full sha> --scope playhouses/andersen
++---
++
++# Acceptance of the Persona of Hans Christian Andersen
++
++The Casting records each command as it was run, the full commit and the result. If the author found that the question carries no person, there is nothing to check, and the account goes to the Owner as it is.
++
++## What the programs check
++
++- **Format.** The Persona passes the object check and the Persona check, with its six headings in order, and names `playhouses/andersen/playhouse.md` as its owner.
++- **Language.** The Persona passes alone in Danish. The output must not say `LANG_INHERIT_UNRESOLVED`. If a good sentence fails, the accepted rules for the check settle it before the acceptance, never by passing over it.
++- **Index.** It ends without a finding and lists the Persona. This needs the Place of the house, so it runs in the Rehearsal of the house, where the accepted Persona is cast. Read the list, because a mistyped folder also ends without an error.
++- **A loan.** In a scratch copy, a Play in another language borrows the Persona alone, pinned to a full commit, with `andersen-playhouse` as the lender. The index reports nothing. After one changed letter in the borrowed file it reports a changed target. The copy is thrown away.
++
++## What people judge
++
++**Every finding quotes the passage it stands on.**
++
++- **Is there a person here?** Read the text aloud. Quote the passage in which this one person can be met through the prose alone. If a passage only gives instructions, or explains the person from outside, quote that too.
++- **Is there something to play?** Action gives an actor something to do. Shadow holds something that the person doesn't see. Tell slips out.
++- **Does the prose keep to its line `voice`** through all six chapters?
++- **Does the text speak about the person?** Taxonomy and Owner aren't notices about a file.
++- **Does the person need nobody?** The text works when it is borrowed alone, without the Place, the Company or another Persona. It names no chair, no Play, no scene and no evening.
++- **Is he there for himself?** If he only stands for his tales, his fame, his hurt feelings or his poor childhood, he isn't finished. The same holds if he only looks for a home.
++- **Does somebody tell him or play him?** He is met here, and he doesn't only tell others about himself.
++- **Does the question show as a question?** It was a way in. He neither has to answer it nor to illustrate it, and the letter it was found in needn't come back.
++- **Is an invention presented as history?** Check each historical claim against its witness. An invented accent, dialect or private thought is welcome when the Sourcebook says that it is invented.
++- **Does anything later than 26 December 1845 show through?** Look for the honours, the autobiographies and the later books.
++
++**Never a reason to refuse:** a similarity to another Persona, a gesture that comes back, or something that the other Playhouse has and this one hasn't. What Hans Christian Andersen wrote, published or lived through later stays out of both texts.
++
++| Who reads | What |
++|---|---|
++| Scene Shop | the questions above, and every claim against its witness. No sentence follows the wording of a letter, and nothing is claimed that only an unread part of one could show |
++| Tech Table | the programs, and that no sentence comes from a tale |
++| The two tested readers, `gpt-6.2-astra` and `claude-sonnet-5-6`, and a seat that checks every mark by hand | the Danish. Each model session needs its own yes |
++| The Owner | whether the Persona is accepted |
+diff --git a/playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md b/playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md
+new file mode 100644
+index 0000000..d214ed7
+--- /dev/null
++++ b/playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md
+@@ -0,0 +1,95 @@
++---
++title: "Brief for the author of Hans Christian Andersen"
++language: en
++unit: playhouses/andersen
++commission: playhouses-andersen-personas
++session: andersen
++deliverable: playhouses/andersen/personas/hans-christian-andersen.md
++persona_front_matter:
++  title: Hans Christian Andersen
++  type: persona
++  language: da
++  voice: <one line on how this file is written>
++  owner: playhouses/andersen/playhouse.md
++may_use: []
++sources:
++  - section: "His life"
++    id: "url:https://lex.dk/H.C._Andersen"
++    language: da
++    edition: "Lex, H.C. Andersen, undated online biographical entry"
++  - section: "His life"
++    id: "url:https://hans-christian-andersen.dk/da/biografi/"
++    language: da
++    edition: "H. C. Andersen Institute, Biografi, undated online entry"
++  - section: "Three letters and a day in his diary"
++    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3288"
++    language: da
++    edition: "Hans Christian Andersen to Edvard Collin, Altenburg, 2 July, and Dresden, 6 July 1844, SDU 3288, letter 140; edited digital text, the end is missing"
++  - section: "Three letters and a day in his diary"
++    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=16941"
++    language: de
++    edition: "Hans Christian Andersen to Lina von Eisendecher, Copenhagen, 5 March 1845, SDU 16941; edited digital text, read in part"
++  - section: "Three letters and a day in his diary"
++    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3830"
++    language: da
++    edition: "Hans Christian Andersen to Heinrich Zeise, Glorup, 3 November 1845, SDU 3830; edited digital text, read in part, in Danish although the record names German"
++  - section: "Three letters and a day in his diary"
++    id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/"
++    language: da
++    edition: "Hans Christian Andersen, diary, 8 December 1845, Royal Danish Library, Collin 7 kvart, 1, 27, manuscript pp. 17-18; read by Scene Shop, not compared with the printed edition"
++---
++
++# Brief for the author of Hans Christian Andersen
++
++## The question
++
++*Hvad retter Andersen, og hvad lader han stå, når en anden fortæller hans liv og har det næsten rigtigt?*
++
++*Skriv én selvstændig Persona af Hans Christian Andersen på dansk fra første ord. Find ud af, hvad der er galt i den andens udgave, hvem den anden er, og om det overhovedet betyder noget for Andersen. Måske retter han en lille ting og tier om en stor. Måske har han slet ikke tid, for han har noget helt andet for den dag. Han kan takke, le, protestere eller gå, og ingen af delene er en pligt. Find hans egen stemme og det, der kan sætte en skuespiller i gang. Spørgsmålet er en vej ind. Det er ikke en egenskab, han skal have, og ikke en scene, han skal spille. Hvis det ikke bærer et menneske, så lad det ligge.*
++
++## What you write
++
++**One Persona, for actors who will meet him through your prose.** He is an original interpretation, and no portrait that claims to be the real person. You have this brief and the Playwright Skill, in a session of your own. Please don't look for more sources. If something is missing, say so when you hand in the file.
++
++**His life is his own.** What he wants, what he is convinced of, how he acts, where he contradicts himself, how he speaks and when he is silent: all of that is for you to find. He is more than the author of his tales, and his fame needn't be the point. He may care most for something that has nothing to do with writing.
++
++**He can be played before anybody has chosen an encounter.** Other works will borrow the file without changing a word. So it names no production, no scene, no evening and no chair in a company.
++
++**Choose his voice before you begin,** and let it hold through all six chapters. The line `voice` in the front matter names it in a few words. It says how you wrote this Persona, and nothing about how the historical person spoke. Old spelling isn't asked for.
++
++The six chapters are Taxonomy, Owner, Projection, Action, Shadow and Tell, in this order and under these headings. They are prose in whole sentences, without lists, links or technical notes. The text speaks about Andersen and not about a file. That it belongs to this Playhouse stands only in its first lines.
++
++**If the question doesn't carry a person, write no Persona,** and say why. That is a result too.
++
++## What is attested
++
++**None of this has to appear.** It is here so that you know what is known and what you invent.
++
++### His life
++
++Hans Christian Andersen was born in Odense in 1805. His father was a shoemaker and died when he was a boy. His mother washed clothes for others. In 1819, at fourteen, he went to Copenhagen by himself because he wanted to be on the stage, and got only small parts. Jonas Collin helped him to go to school after all, and the Collins became a second family to him. He published in Danish: travel books, novels, plays, and tales from 1835 on. He travelled much and lived at one address in Copenhagen after another. He never married. In December 1845 he was travelling in Germany.
++
++### Three letters and a day in his diary
++
++**The letters were read as edited digital texts, two of them in part.** The day in the diary was read in the manuscript by Scene Shop, and we rest on that reading. They show what he wrote on four occasions, and not how he talked. Their wording isn't given here, because it isn't meant to be copied.
++
++- **Dresden, 6 July 1844, to Edvard Collin.** He comes from Weimar, where there was company for his sake every day. On his first evening in Dresden the heavy writing flap of a chest of drawers fell on his nose. He sat the whole evening with salt and water to save it. In the same letter he says that his languages go better abroad than at home. *Worth noticing: the feast and the salt water stand in one letter, and he tells both.*
++- **Copenhagen, 5 March 1845, to Lina von Eisendecher, in German.** He hasn't written or spoken a word of German for two months and warns her that she will hardly understand him. Then he writes at length: about the ice on the Sound, and about travellers who are stuck for weeks in the middle of the Belt. At the end he asks for a proper letter and not for a scrap like the last one, and wants to know how much of his she has understood. *Worth noticing: he doubts that he is understood, and goes on.*
++- **Glorup on Funen, 3 November 1845, to Heinrich Zeise, in Danish.** A man who means well has written an account of Andersen's life, and Andersen goes through it page by page. The beginning sounds as if he himself were speaking, and that has to be changed. In one place he raised a whip and didn't strike. One thing he doesn't believe he ever said. Two events stand in the wrong order, and that may stay as it is. What the man wrote about their lasting friendship he has already struck out, because he wrote to him only once. The man lacks taste, he finds, and has earned warm thanks for what he wanted to do. *Worth noticing: what he corrects, what he lets stand, and that he thanks.*
++- **Oldenburg, 8 December 1845, in his diary.** After he had read aloud in German, somebody told him about mistakes in it. He was annoyed and kept it to himself. Which mistakes they were isn't known. *Worth noticing: the diary knows of it, and the people in the room didn't.*
++
++**What isn't known:** what he thought and told nobody, which errors were in his German, and how he sounded when he spoke, in either language. From these four days no temperament can be concluded.
++
++### What limits you, and what doesn't
++
++**He knows nothing later than 26 December 1845,** and nothing later shows through, not as a hint either. The Persona needn't mention the date. The Sourcebook does.
++
++You may invent freely, also habits, private thoughts and ways of speaking. The Sourcebook then says that they are invented. Give him no diagnosis, and derive nothing about him from his country, his profession or his family. No tale comes with this brief. The Persona quotes none and retells none.
++
++## What you hand in
++
++Hand in the Persona, and a short text for the Sourcebook in English, in whole sentences. It says how you made his voice and what you invented in each chapter, and it keeps apart what is attested, what you concluded and what you made up. It says how the letters were read, and that his knowledge ends with 26 December 1845.
++
++Confirm there that no private or earlier work of the Owner was copied or adapted.
++
++You may get the output of the format checks back and correct the file, up to three times in the same conversation.
+diff --git a/playhouses/andersen/commissions/playhouses-andersen-personas/commission-andersen.md b/playhouses/andersen/commissions/playhouses-andersen-personas/commission-andersen.md
+new file mode 100644
+index 0000000..3ba0095
+--- /dev/null
++++ b/playhouses/andersen/commissions/playhouses-andersen-personas/commission-andersen.md
+@@ -0,0 +1,33 @@
++---
++title: "Commission for the Persona of Hans Christian Andersen"
++language: en
++unit: playhouses/andersen
++commission: playhouses-andersen-personas
++part_of: playhouses/andersen/commissions/playhouses-andersen-personas/commission.md
++candidates:
++  - playhouses/andersen/personas/hans-christian-andersen.md
++author_briefs:
++  - playhouses/andersen/commissions/playhouses-andersen-personas/author-brief-andersen.md
++---
++
++# Commission for the Persona of Hans Christian Andersen
++
++**Hans Christian Andersen, for himself.** The house carries his name, and that makes him neither its owner nor its voice. The Owner asked on 29 December 2026 that the held briefs be brought forward (company/98). This one stands alone, and it is accepted or refused without a look at any other.
++
++It belongs to [the commission for the Personas of the house](commission.md), and what stands there holds here. This page adds only what is his.
++
++## The question is a proposal
++
++> *Hvad retter Andersen, og hvad lader han stå, når en anden fortæller hans liv og har det næsten rigtigt?*
++
++**It is Preview Panel's, found in the letter to Zeise of 3 November 1845.** The older brief had none. The Owner accepts it with this package, or asks for another. The author may find that it carries nobody.
++
++## What it doesn't settle
++
++**Being written isn't being cast.** No Position is proposed here, and he isn't written to fit one. Nobody has to match him, and he has to match nobody.
++
++**He comes into the house as [the commission](commission.md) says.** If he is accepted, his file is cast, unchanged, into the Rehearsal of the house. Whether the first Opening waits for him, the Owner decides.
++
++## Whose yes it takes
++
++The Owner accepts this package. The writing session then needs an authorization and a yes of its own, and so does each reading by a model. After that the Owner accepts the Persona.
+diff --git a/playhouses/andersen/commissions/playhouses-andersen-personas/operator-brief-andersen.md b/playhouses/andersen/commissions/playhouses-andersen-personas/operator-brief-andersen.md
+new file mode 100644
+index 0000000..02c82c8
+--- /dev/null
++++ b/playhouses/andersen/commissions/playhouses-andersen-personas/operator-brief-andersen.md
+@@ -0,0 +1,52 @@
++---
++title: "Operator's brief for the Persona of Hans Christian Andersen"
++language: en
++unit: playhouses/andersen
++commission: playhouses-andersen-personas
++---
++
++# Operator's brief for the Persona of Hans Christian Andersen
++
++This text is for the operator and for those who judge. No author and no reader sees it.
++
++## The writing
++
++**One session, in an empty folder outside any repository, with the brief and the Playwright Skill and nothing else:** no web, no connectors, no memory. The author may get the output of the format checks back up to three times in the same conversation. Say nothing else to them.
++
++**The author doesn't get, and isn't told of:** *Fortæller*, any other Position, and that a casting is considered; the Place and every other text of the house; the other Playhouse; any Play in which he might appear; the brief of any other Persona; and this page. If the author asks, the answer is that the brief is all there is.
++
++**If something is missing for the author,** the session ends there and the Owner is asked.
++
++## What was kept out of the brief, and why
++
++- **His meetings with the Grimms.** The letter of 26 July 1844 (SDU 3316) tells of a call on a Grimm in Berlin and gives no first name. The almanac for 10 August 1844 has a visit by Grimm and Rafn in Copenhagen. His diary has Jacob on 24 December 1845 and Wilhelm on the 25th. A Persona of his own needs none of this, and a Play that wants it has to bring it.
++- **If the author invents something about the Grimms,** it is compared with these witnesses before the acceptance. He had met them by 26 December 1845, so the text can't say that he hadn't.
++- **The sentences from four of his letters** that the older brief quoted. The accepted briefs give what a letter shows and not its wording.
++- **The name of the man who wrote the account, Petit,** and what became of it. The question shall stay open for anybody who tells about him.
++- **The letter of 22 December 1845 to Jonas Collin** (SDU 3892), because it tells whom he met in Berlin.
++- **Where the letter of July 1844 has two dates,** 2 and 6 July, the brief takes the second. What it tells of Dresden stands there. The accident happened on his arrival, probably on the 3rd.
++
++## How far the sources reach
++
++**Scene Shop checked every reference of the older brief** ([company/99](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/00e5a3d/delivery/items/company/99/3.md)). Preview Panel then read the letters named in this brief again, as digital texts and with a program that reads web pages, and compared single passages word for word.
++
++- **The diary of 8 December 1845** rests on Scene Shop's reading alone, and the printed page couldn't be opened.
++- **The letter to Zeise is the one that carries the question.** It is worth a second reading by Scene Shop before the brief is accepted, in full and beside the account by Petit, if that can be reached.
++
++## Putting it together
++
++Take the accepted file as it was handed in and cast it, unchanged, into the Rehearsal of the house, `rehearsal/playhouses/andersen`. In the same pull request renew three records of the house:
++
++- **The front page** shows him in its index of works as written.
++- **The Repertoire** names him with a link, the language, and that he can be lent alone.
++- **The Sourcebook** gets the three letters, the day in the diary, the two biographies and what the author said about invention. It says that the letters were read in edited digital texts, and which of them in part.
++
++Copies of the letters aren't stored in the repository.
++
++## The readings
++
++The yes to the writing session doesn't cover a reading. The two tested models read the finished Danish, blind to each other and with every mark checked by hand, [as the Owner chose](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8159766382). The record says that no native Danish literary reader has read it.
++
++## What is not done here
++
++No Position is filled, and `company/README.md` stays as it is. If the Persona is refused or wasn't written, nobody takes his place.
+-- 
+2.43.0
+

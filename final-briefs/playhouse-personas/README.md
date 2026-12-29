@@ -1,5 +1,7 @@
 # The Personas of each Playhouse
 
+**Since 29 December the packages for Hans Christian Andersen, Jacob and Wilhelm Grimm are [here](castings/README.md)** (company/98). Their three briefs under `held` are the older ones and stay for comparison. The houses also open later than this page says: [the Personas come first](../../road-to-opening/cast-before-opening.md).
+
 Two commission packages for the second track (1610). Each house opens first with its Place and its Company. Then these can be cast.
 
 | | Rehearsal | Ready | Waits for dated passages in her own words |
