@@ -41,6 +41,10 @@ source_ids:
     id: "url:https://www.berlin.de/en/history/8477225-8619314-the-royal-capital.en.html"
   - section: die-eisenbahn-von-berlin-nach-potsdam-1838
     id: "url:https://www.berlin.de/en/history/8477225-8619314-the-royal-capital.en.html"
+origin_source:
+  section: die-herkunft-der-erbsenprobe
+  language: da
+  edition: "H.C. Andersens Eventyr, kritisk udgave ved Erik Dal, C. A. Reitzel, 1990, bind VII, s. 25 (Kommentar), nach Johannes Bolte und Georg Polívka, Anmerkungen zu den Kinder- und Hausmärchen der Brüder Grimm, Band III, Leipzig 1918, S. 331"
 publications:
   - id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
     title: "Kinder und Hausmärchen, Zweiter Band"
@@ -67,13 +71,15 @@ Give the session its brief, the text of the tale, the offered Playhouse texts an
 
 The text of the tale is fetched from the link in the front matter onto the operator's machine. It never enters the repository. The authorization names the checksum of this text and of nothing else. The link holds one fixed revision of a web page, which has no checksum of its own here, and the scan of the print is a witness that only the operator opens.
 
-The brief says how the tale of 1843 stands: the princess has chosen the prince, travels to him without an entourage and declares her purpose, so a choice is already in motion when she arrives. In the tale of the other literary Play she comes to the gate, names herself and later tells what the night cost her, and the household holds the test. That difference belongs to the two sources and is no task for either author. The three writers met in Berlin, and that belongs to another Play. The author is told only that none of them appears. **Neither author hears of the other's tale.** The brief gives the reason of 1850 without its title, and the session is told nothing about the comparison.
+The brief says how the tale of 1843 stands: the princess has chosen the prince, travels to him without an entourage and declares her purpose, so a choice is already in motion when she arrives. In the tale of the other literary Play she comes to the gate, names herself and later tells what the night cost her, and the household holds the test. That difference belongs to the two sources and is no task for either author. The three writers met in Berlin, and that belongs to another Play. The author is told only that no historical writer appears. **Neither author hears of the other's tale,** and the session is told nothing about the comparison.
+
+**Why the tale was left out in 1850 stands only here.** Later commentators suggest that it was dropped because it probably came from a tale by Andersen. The source is the commentary in Erik Dal's critical edition of Andersen's tales, which reports it from the notes by Bolte and Polívka. The front matter names both with their pages, under `origin_source`. Only Dal's commentary was read, not the notes themselves and no page in the hand of the Grimms. Probably is not proved, and neither side is credited with copying from the other. The author reads that the origin is uncertain and that the edition of 1850 leaves the tale out, and no reason. If they ask for one, say that there is nothing to add.
 
 The brief keeps street lighting in the background because Andersen published *Den gamle Gadeløgte* in 1847, a tale about an old street lamp. Don't tell the author this title or the reason.
 
 ## After the writing
 
-Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
+Add the ids and the publications from the front matter to the Sourcebook. Leave out what the finished Sourcebook no longer uses. If the section on where the tale came from has stayed, its entry gets the language and the edition from `origin_source`, because the author was told only of "a later commentary". The five sections from the Berlin chronicle share one source. It is undated, so it gets no entry under `publications`. The other sections keep the locators they have. If an opened Pattern or Playhouse already declares the same publication, copy its title, year and authors exactly.
 
 Compare the finished Play with the tale by the script named in the front matter, at nine words. Use the same text of the tale that the author got. The script lists marked quotations too. Accept those by hand. Compare the two finished literary Plays with each other in the same way, on your side only.
 

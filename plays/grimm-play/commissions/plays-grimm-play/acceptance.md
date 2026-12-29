@@ -48,7 +48,7 @@ The commands and the requirements stand in the front matter. The Casting records
 
 **Loans.** The Play may borrow one text of the Grimm Playhouse, several or none. A Play without a loan is as good as one with a loan, and nobody asks it for a reason. Where it borrows, each loan does something in the Play, the index also covers that Playhouse, the borrowed file is the same as at the revision that the Play names, and the Encoding says what it does here.
 
-**Evidence, inference, invention.** Take each sentence of Origin and Encoding that says something about the tale or the Grimms, and name which of the three it is. Herman's telling and the reason of 1850 rest on a commentary and not on a page that was read. That the princess has chosen before she arrives is how the source stands, and a Play that turns it round is as good as one that keeps it.
+**Evidence, inference, invention.** Take each sentence of Origin and Encoding that says something about the tale or the Grimms, and name which of the three it is. Herman's telling rests on a commentary and not on a page that was read. The reason that commentators give for 1850 stands only in the operator's brief. That the princess has chosen before she arrives is how the source stands, and a Play that turns it round is as good as one that keeps it.
 
 **Judgement.** The requirements are judged on quoted lines, and the Owner decides. The Casting carries the author's word that nothing was copied from earlier work of the Owner.
 
