@@ -1,0 +1,22 @@
+From 13ff381026eeead79e0951e750ef133876c53a5f Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Tue, 29 Dec 2026 18:46:59 +0000
+Subject: [PATCH] REGISTER: the independent Personas get their Rehearsal
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ delivery/commissions/company-personas.json | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 delivery/commissions/company-personas.json
+
+diff --git a/delivery/commissions/company-personas.json b/delivery/commissions/company-personas.json
+new file mode 100644
+index 0000000..3698c24
+--- /dev/null
++++ b/delivery/commissions/company-personas.json
+@@ -0,0 +1 @@
++{"rehearsal":"rehearsal/company/personas","unit":"company","issue":581}
+-- 
+2.43.0
+
