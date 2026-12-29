@@ -93,8 +93,8 @@ After the casting we prepare a new one for each house, which names the Persona a
 
 ## Two questions for the Owner
 
-1. **When is a house complete: when every seat is taken, or may one stay vacant?** For Andersen the two are the same, one Persona for one seat. For Grimm a second Persona is needed if every seat has to be taken.
-2. **Who takes *Fortæller*?** This decides which session comes first. If it is Henriette Wulff, the house can open without waiting for Hans Christian Andersen's Persona, and he comes later. Her author isn't told of it in either case.
+1. **When is a house complete?** *Answered on 29 December:* a house may open with a vacant Position, but that is an exception nobody wants. Where one accepted Persona suits two Positions, a double casting is brought forward. The Owner decides each casting separately, and either may end without the other.
+2. **Who takes *Fortæller*?** *Answered in part:* Henriette Wulff's writing comes first, and Hans Christian Andersen's brief goes on beside it. She is written for herself, and her author isn't told of *Fortæller*. The Owner reads the finished Persona before any casting.
 
 ## Checked
 

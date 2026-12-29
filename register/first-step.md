@@ -2,7 +2,7 @@
 
 *Commission company/85. Built and tested, raised nowhere. It is step 2 of [the way there](README.md#the-way-there-step-by-step), "the register's program and its route". Its landing is the Owner's decision, and today's lines are another one.*
 
-**The commit is [`42f7d859`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/42f7d85997067ab90df058e687296bed909ff59d),** on the state of 29 December, 23:40 Copenhagen. It takes the place of `c5942d4f`. It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
+**The commit is [`42f7d859`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/commit/42f7d85997067ab90df058e687296bed909ff59d),** on the state of 29 December, 23:30 Copenhagen. It takes the place of `c5942d4f`. It adds a program, its tests, a guide and one way in. No letter and no commission is judged by it, and no line of the register exists yet.
 
 ## What it stands on
 

@@ -2,6 +2,14 @@
 
 *1713. Don't show this page to an author. [You said yes](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/581#issuecomment-8179884518) to putting this package together. This is the separate question about the session.*
 
+**The state of 29 December, 23:40 Copenhagen: the session now runs with `khai-plays`, and needs a new authorization, `auth-009`.** You asked for it first ([your word](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/48de122/company/post/impresario/2026-12/29-intendant-70.md)). It takes the place of `auth-001`, which you confirmed and which was never used. **For the author nothing changes:** the same question, brief, Skill, model, time and first message, word for word.
+
+| New in `auth-009` | |
+|---|---|
+| The runner is fixed | `48a1a414`, the commit that is tried on Windows. It is valid as long as it is merged unchanged |
+| The first message is fixed | it is a file beside the brief now, so you accept it too |
+| No token is pasted | the runner uses the login of the readings |
+
 **May one author write Jette Wulff in Danish, in one model session, with one more only for a technical failure?** She is wanted for herself. Nothing about a casting is decided by it.
 
 > *Hvad gør Jette med det, hun gerne vil dele, når den anden hverken ser det samme eller vil det samme som hun?*
@@ -25,9 +33,9 @@
 
 ## The words of a yes
 
-> Yes to one session that writes the Persona of Henriette Wulff, as in the draft `auth-001` of `playhouses-andersen-personas` with SHA-256 `1dff45758b9f23d6b54fc4983442e4ee57710733faba53af61f54700b8cd324b`, with one in reserve. Writing only. It holds once the package has been cast with my review, and only if nothing but the commit has been added to the draft.
+> Yes to one session that writes the Persona of Henriette Wulff, as in the draft `auth-009` of `playhouses-andersen-personas` with SHA-256 `b2b6889f66c4cb518ef3ab366126868f99e9b1a11ecfb04800f2f36348ee24dd`, with one in reserve. Writing only, no casting. It holds once the runner that it names is merged unchanged and has passed its trial on Windows.
 
-**Merging the second pull request below says the same.** If you want to accept the brief and not the session yet, the authorization is a commit of its own and comes out of it.
+**Merging the pull request below says the same for the authorization.** When the session starts is a word of its own, as you asked.
 
 ## It doesn't hold up the house
 
@@ -43,45 +51,56 @@ Scene Shop reads her, then you. The two tested readers read the Danish, and each
 
 ## For the Impresario
 
-**1. The registration,** alone, on `commission/playhouses-andersen-personas` into `repertoire`. One file, `delivery/commissions/playhouses-andersen-personas.json`:
+**The brief is in its Rehearsal already.** New is one Casting in two commits, `dc9380c9` and `2aeb8ef9`, on the Rehearsal as it is (`aac714f8`). It can be raised as it stands:
 
-```json
-{"rehearsal":"rehearsal/playhouses/andersen-personas","unit":"playhouses/andersen","issue":500}
+```text
+git fetch origin
+git push origin 2aeb8ef970fc916d0d12b6b3c9700bd02b87d59c:refs/heads/workshop/playhouses/andersen-personas/henriette-wulff-session-2
 ```
 
-Issue 500 stands there because the check still wants a number. Under 1710 a commission takes its place. After the merge, `rehearsal/playhouses/andersen-personas` is made from the tip of `repertoire`.
-
-**2. The package,** on `workshop/playhouses/andersen-personas/henriette-wulff` into that Rehearsal, in two commits:
-
-- the four files of [the commission](../final-briefs/playhouse-personas/andersen/commissions/playhouses-andersen-personas), under `playhouses/andersen/commissions/playhouses-andersen-personas/`;
-- the authorization, stamped with the first of the two commits:
-
-```
-node writing-sessions/stamp-authorization.mjs final-briefs/playhouse-personas/andersen/commissions/playhouses-andersen-personas/authorizations/auth-001.md <clone> <first commit> <new file>
-```
-
-Merge with a merge commit, so that the commit that it names stays there.
-
-> CAST: the question for a Persona of Henriette Wulff
->
-> Position: Impresario, a package for reading | one Danish Persona, asked for by Scene Shop's question | for the Owner: read the brief, and decide whether the session may be held
->
-> **The author gets one question and what three of her letters show.** She isn't written for a Position, and the author isn't told of one. **Merging is your yes to one writing session,** with one in reserve for a technical failure. If you want to accept only the brief, say so, and the second commit comes out.
->
-> No reading, no casting, no other text.
-
-**3. The session,** once the yes is there. `<text>` is `henriette-wulff`, the room is `%PUBLIC%\khai-plays\room-17`, and the file for `format-checks.mjs` is `playhouses/andersen/personas/henriette-wulff.md`. The steps are those on [the page for the first texts](playhouse-companies.md#for-the-operator). Five start files are new:
-
-| File in [`start`](../writing-sessions/start) | SHA-256 |
+| Commit | Brings |
 |---|---|
-| `write-session.ps1`, finds the Rehearsal by the name of the commission, offers our Skill alone, and stops if anything else reaches the author | `61c74a8653f4bb4362ed00f4888f3377b69b5666cd9140aadeae3da80f0315b2` |
-| `tryout-standin.mjs`, writes down which Skills are offered | `13baf6fe152e0f35231864e3f49e223399e0393908c3b286736cb2d4166a25c9` |
-| `what-was-sent.ts`, new: compares what the model got | `2d9c0c19683282976277333068031f645e4a51f783508965dd5b1e08fd25f4cd` |
-| `start-playhouse.ps1`, knows this text | `b6a501b1f28a3ddeed2808c8cf82671eb4bffd05a19c9124f475bdcc70870d7e` |
-| `write-henriette-wulff.txt` | `c6cd82fbe4b94a215c152f181a9eee5739f0de9132d6b13fa272c1ffc95df739` |
+| `dc9380c9` | `writing-henriette.md`, the first message |
+| `2aeb8ef9` | `authorizations/auth-009.md`, stamped with the first commit |
 
-Both scripts are the ones you used last night with these changes. They stay PowerShell until the runner can hold a writing session.
+> CAST: Henriette Wulff's writing session, for the new runner (auth-009)
+>
+> Position: Impresario, an authorization for the Owner's decision | the same session as in auth-001, started by khai-plays | for the Owner: may it be held?
+>
+> **For the author nothing changes.** New are the runner, fixed by its commit, and the first message, which is a file now. auth-001 was never used and is replaced.
+>
+> **Merging is the yes to one writing session,** with one in reserve for a technical failure. When it starts, the Owner says separately. No reading, no casting, no other text.
 
-**She is offered the Playwright Skill and no other.** For the first texts the program also offered its own bundled Skills (1705). They are switched off now, and the session stops at once if another one appears. [The trial on Windows](../writing-sessions/trial-on-windows.md) comes before the session, once more with the new files (company/76).
+**Merge with a merge commit,** so that the commit it names stays there. **If the Rehearsal moves first,** for example because the package for Hans Christian Andersen lands, make both commits again on its new tip:
 
-**The authorization that was cast stays valid.** It fixes the brief, the Skill, the model, the program, the tools and the minutes, and none of them changed. The first message is the same too. It doesn't name the start files, so no new yes is needed for them. What it says of the room, "without web, connectors, memory", is now true of the memory as well.
+```text
+git switch -c workshop/playhouses/andersen-personas/henriette-wulff-session-2 origin/rehearsal/playhouses/andersen-personas
+O=origin/claude/project-thread-rvkaru:final-briefs/playhouse-personas/castings
+A=playhouses/andersen/commissions/playhouses-andersen-personas/authorizations/auth-009.md
+git show $O/henriette-1-message.patch | git am
+P=$(git rev-parse HEAD)
+git show $O/henriette-2-authorization.patch | sed "s/^+  commit: null/+  commit: \"$P\"/" | git am
+git show HEAD:$A | sed "s/^  commit: \"$P\"/  commit: null/" | sha256sum
+```
+
+The last line must print `b2b6889f66c4cb518ef3ab366126868f99e9b1a11ecfb04800f2f36348ee24dd`.
+
+**The order:**
+
+1. The trial on Windows ([part 5 of the runner](../session-runner/build/5-writing-sessions.md#what-the-windows-trial-should-show)) with `48a1a414`. **Its result is the evidence that the Owner asked for, and nobody but you can bring it.** If something has to be repaired, the runner gets a new commit and this authorization a new hash. We renew it then.
+2. The runner merged with a merge commit, unchanged.
+3. This Casting, reviewed by the Owner.
+4. Then the session. The first line and `setup` on your own, the others with the Owner:
+
+```text
+khai-plays session playhouses/andersen auth-009 check
+khai-plays dry-run claude-code 2.1.358 claude-opus-5-6 medium writing
+khai-plays session playhouses/andersen auth-009 setup
+khai-plays session playhouses/andersen auth-009 start
+khai-plays session playhouses/andersen auth-009 return <output of the format checks>
+khai-plays session playhouses/andersen auth-009 record <worktree>
+```
+
+The dry run, `start` and `return` ask a model. The file for [`format-checks.mjs`](../writing-sessions/format-checks.mjs) is `playhouses/andersen/personas/henriette-wulff.md`. **The PowerShell start files aren't used for her any more.**
+
+**Tried on Linux on 29 December,** on a copy with both Castings merged as they would be: check, setup, start, one return and the record, with the real Claude Code 2.1.358, an invented login and a stand-in in place of the model. The first message was the one listed on this page before, SHA-256 `c6cd82fb…`. The delivery check takes the commit as a Casting. **Not tried:** Windows, and a real dry run.
