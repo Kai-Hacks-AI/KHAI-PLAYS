@@ -14,6 +14,8 @@
 
 These pages show each house exactly as the command writes it today, from the Rehearsals at `2ca4df5` and `635b2b2`.
 
+**The overview shows the whole ensemble.** Every accepted text of the Company stands there, whatever kind it is, and nobody has to fill a set. A Position also says whether it is cast. *Regie* belongs to the Company and isn't lent, as [settled for the Princess Plays](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8169325222), and the Repertoire says so.
+
 ## How
 
 On `workshop/playhouses/<house>/records` from the fresh tip of the house's Rehearsal:

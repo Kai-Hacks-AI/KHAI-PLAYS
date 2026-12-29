@@ -16,13 +16,14 @@ Where each of them stands is said on the [front page of the house](README.md).
 
 ## What may be borrowed
 
-The Playhouse lends its [Place](playhouse.md) and the texts of its Company, each on its own:
+The Playhouse lends its [Place](playhouse.md) and these texts of its Company, each on its own:
 
 {if company/teller.md} - [{title company/teller.md}](company/teller.md)
-{if company/director.md} - [{title company/director.md}](company/director.md)
 {if company/process/von-hand-zu-hand.md} - [{title company/process/von-hand-zu-hand.md}](company/process/von-hand-zu-hand.md)
 
 They are written in German and keep their language and their voice wherever they are borrowed. Borrowing one brings no other with it, and no work has to borrow any.
+
+{if company/director.md} [{title company/director.md}](company/director.md) belongs to the Company too, but the Playhouse keeps it for its own rehearsals and doesn't lend it.
 
 ## Terms
 

@@ -16,7 +16,7 @@ Where each of them stands is said on the [front page of the house](README.md).
 
 ## What may be borrowed
 
-The Playhouse lends its [Place](playhouse.md) and the texts of its Company, each on its own:
+The Playhouse lends its [Place](playhouse.md) and these texts of its Company, each on its own:
 
 {if company/narrator.md} - [{title company/narrator.md}](company/narrator.md)
 {if company/process/eftertryk.md} - [{title company/process/eftertryk.md}](company/process/eftertryk.md)

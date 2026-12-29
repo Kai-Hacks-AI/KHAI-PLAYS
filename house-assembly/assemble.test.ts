@@ -39,8 +39,11 @@ for (const house of ['andersen', 'grimm'] as const) {
         const accepted = texts.includes(path);
         const [overview, repertoire, page] = written;
         assert.equal(repertoire.includes(`[${title}](${path})`), accepted);
+        const lent = /^## What may be borrowed\n(.*?)^## Terms$/ms.exec(repertoire)![1].split('\n').some(line => line.startsWith('- ') && line.includes(`(${path})`));
+        assert.equal(lent, accepted && path !== 'company/director.md', `${path}: is it lent?`);
         assert.equal(page.includes(`[${title}](${path})`), accepted);
-        if (/^company\/[^/]+$/.test(path)) assert.equal(overview.includes(`[${title}](${path.slice(8)})`), accepted);
+        // The Company is an ensemble of everything that was accepted, whatever kind it is.
+        assert.equal(overview.includes(`[${title}](${path.slice(8)})`), accepted, `${path}: the overview`);
         if (!accepted) for (const record of written) assert.ok(!record.includes(`](${path}`), `${path} is refused and still linked`);
       }
       assert.equal(written[4].includes("a text that isn't in this house"), texts.length < all.length);
@@ -64,6 +67,15 @@ test("an author's words arrive unchanged", () => {
       const lines = readFileSync(join(dirname(script), house, 'accounts', file), 'utf8').replace(/^---\n.*?\n---\n/s, '').split('\n').filter(line => line && !line.startsWith('#'));
       for (const line of lines) assert.equal(book.split('\n').filter(one => one === line.replaceAll('](../../company/', '](company/')).length, 1, line.slice(0, 80));
     }
+  }
+});
+
+test('the front page speaks of the whole Company and not only of its Positions', () => {
+  for (const house of ['andersen', 'grimm'] as const) {
+    const { run, read } = make(house, Object.keys(houses[house].texts));
+    assert.equal(run().status, 0);
+    const row = read('README.md').split('\n').find(line => line.includes('](company)'))!;
+    assert.doesNotMatch(row, /position/i);
   }
 });
 
@@ -98,5 +110,5 @@ test('a text that the plan does not know stops the assembly, and so does a house
 test('a text with Windows line ends has its title', () => {
   const { run, read } = make('grimm', ['company/teller.md'], '\r\n');
   assert.equal(run().status, 0);
-  assert.match(read('company/README.md'), /\[Ein erster Name\]\(teller\.md\): unbesetzt/);
+  assert.match(read('company/README.md'), /\[Ein erster Name\]\(teller\.md\), eine Position, unbesetzt/);
 });

@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | [Das Haus selbst](playhouse.md) | hier beginnen |
-| [Seine Gesellschaft](company) | die Positionen dieses Hauses |
+| [Seine Gesellschaft](company) | die Texte, aus denen das Haus besteht |
 
 ## Die Werke
 

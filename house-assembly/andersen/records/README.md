@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | [Huset selv](playhouse.md) | begynd her |
-| [Husets selskab](company) | positionerne i dette hus |
+| [Husets selskab](company) | de tekster, huset består af |
 
 ## Værkerne
 
