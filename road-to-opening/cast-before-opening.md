@@ -31,6 +31,8 @@ git checkout <commit of the accepted text> -- playhouses/<house>/personas/<name>
 
 **Not with a merge and not with a cherry-pick.** We tried both. A merge brings the history of the other Rehearsal, and the check refuses it. The cherry-pick of Ludwig's commit stopped with a conflict over the author's account that lies beside the text.
 
+**For Ludwig both commits are ready:** [his own page](ludwig-into-his-house.md), with the words for raising him and the four patches below (company/103).
+
 ## What becomes of the Rehearsals for Personas
 
 - **They keep the packages, the authorizations and the records of the sessions,** and take the briefs that come next.

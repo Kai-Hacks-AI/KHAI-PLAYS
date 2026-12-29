@@ -1,4 +1,4 @@
-From 7596f1064db925215c39bdd9b9e23a85b09f154d Mon Sep 17 00:00:00 2001
+From 3462648a68c3a65bec9a6d0d134d1ec85c86f685 Mon Sep 17 00:00:00 2001
 From: Preview Panel <preview-panel@plays.kaihacks.ai>
 Date: Tue, 29 Dec 2026 22:02:25 +0000
 Subject: [PATCH] CAST: the Company is cast before the house opens, in the
@@ -12,7 +12,7 @@ Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
  2 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/playhouses/grimm/commissions/playhouses-grimm/acceptance.md b/playhouses/grimm/commissions/playhouses-grimm/acceptance.md
-index 52dd805..baaa638 100644
+index 52dd805..a7304c6 100644
 --- a/playhouses/grimm/commissions/playhouses-grimm/acceptance.md
 +++ b/playhouses/grimm/commissions/playhouses-grimm/acceptance.md
 @@ -33,6 +33,8 @@ The Casting records each command as it was run, the full commit and the result.
@@ -20,7 +20,7 @@ index 52dd805..baaa638 100644
  - **Index.** It ends without a finding and lists the Place, the overview, the Repertoire, the Sourcebook and each accepted candidate. Read the list, because a mistyped folder also ends without an error. Until the Dramaturg leaves out doors, it lists the README.md and the AGENTS.md of the house as well.
  - **The Company is there.** The delivery check refuses a Closing without `company/README.md`.
 +- **An accepted Persona arrives unchanged.** Its file is the same blob as in the commit that brought it back from its session, and it passes the format, language and index checks here, where the Place is.
-+- **The house is complete.** The overview names who holds each Position, as the Owner decided. No program checks that, because a house may also leave a seat vacant.
++- **The house is complete.** The overview says for each Position who holds it, or that it is vacant, as the Owner decided. A vacancy is an exception that nobody wants, and one Persona may hold two Positions if the Owner decides both ([29 December](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/954e095/company/post/impresario/2026-12/29-intendant-69.md)). No program checks that.
  - **A loan.** In a scratch copy, a Play in Danish borrows each accepted object alone, pinned to a full commit, with `grimm-playhouse` as the lender. The index reports nothing. After one changed letter in the borrowed file it reports a changed target. The copy is thrown away.
  
  ## What people judge
