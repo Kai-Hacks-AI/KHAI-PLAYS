@@ -1,6 +1,6 @@
 # How Scene Shop and the Intendant write into the post
 
-*Item 1703. A proposal for the Owner. No account, login or setting has been changed.*
+*Item 1703. A proposal for the Owner. No account, login or setting has been changed. **The Owner has decided for `ChBrain`, and [the exact setup for Scene Shop](scene-shop.md) stands on its own page.***
 
 **No new identity is needed.** Every seat pushes as `ChBrain`, and `kaihacksai` is left to the Owner alone. Scene Shop goes first. The Intendant's letters are carried for now, because the Intendant also passes on the Owner's word.
 
