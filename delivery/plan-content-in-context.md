@@ -1,6 +1,6 @@
 # PLAN — Content in context: closing by landing, and one-way links
 
-Every piece of delivered content can be understood from the default branch alone, together with the correspondence around it: why it exists, who asked, what was said, who decided under what authority, what was accepted, and how it ended. This PLAN says how. It carries out decision 2 of the meeting `commission-protocol`, which the Owner confirmed when approving its minutes, widened by the Owner afterwards to all content. It serves commission company/121. The Owner approves it before anything is built. Nothing changes by it.
+Every piece of delivered content can be understood from the default branch alone, together with the correspondence around it: why it exists, who asked, what was said, who decided under what authority, what was accepted, and how it ended. This PLAN says how. It carries out decision 2 of the meeting `commission-protocol`, which the Owner confirmed when approving its minutes, widened by the Owner afterwards to all content. It serves commission company/121. The Owner has decided its four questions, D1 to D4, recorded at the end. Building it needs a commission of its own and the Owner's authorization for each step. Nothing changes by this page.
 
 Preview Panel, who built the new post's commission side, was asked before the form was settled. Its answer is taken in throughout and marked where it decided something.
 
@@ -26,8 +26,8 @@ The rules already follow this. An answer names the letter it answers, a pull req
 **One field, `origin`, in the first record, holding one identity.** Letters, records and commissions already have identities that occur once across all of them, so the tools find out by themselves which kind it names. Three fields, one per kind, would say the kind twice, and the two could disagree. *(Preview Panel.)*
 
 - **It stands beside `part-of`, and says something else.** `part-of` names the larger work this is a piece of. `origin` names what led to it.
-- **A meeting is named by its name.** A meeting's name is used once and never changes, which the meeting check already enforces, so it is an identity already. Preview Panel would rather give meetings an identity in their minutes; that is decision D2 below.
-- **A seat that commissions of its own accord says so with one fixed word,** `origin: own`. An empty field would look like a mistake. *(Preview Panel.)*
+- **A meeting is named by a permanent identity in its question.** When a meeting opens, its question gets an identity of its own, a GUID like those of letters and records, and a commission that comes from the meeting names that identity. The meeting's name stays its readable name, for its branch and its folder. *(Owner, D2, as Preview Panel proposed.)*
+- **A seat that commissions on its own authority says so with one fixed word,** `origin: own`. An empty field would look like a mistake. *(Preview Panel; the word by the Owner, D3.)*
 - **It is required for every new commission.** Commissions from before the switch get no origin. The move stays as it is, because an origin would have to be invented. *(Preview Panel.)*
 
 ## 2. A commission closes by landing with its work
@@ -89,10 +89,10 @@ A chain must not begin in a conversation that isn't recorded. The first meeting 
 
 ## 6. What changes, and in which order
 
-All of it in the new post, as the form after the switch, so that nothing is built twice. Each step is its own commission and pull request, with the Intendant's review and the Owner's approval.
+All of it in the new post, after the switch to the new queues, so that nothing is built twice *(Owner, D4)*. The switch and each step below need the Owner's authorization of their own. Each step is its own commission and pull request, with the Intendant's review and the Owner's approval.
 
 1. **The words** (section 4 and 5): the guides say what letters and meetings may name, and how an Owner's decision is recorded. No code.
-2. **The origin** (section 1): the field in the first record, required for new commissions, `own` as the fixed word, meetings found by name; the views show where a commission came from, and what came of a letter or meeting, by search.
+2. **The origin** (section 1): the field in the first record, required for new commissions, `own` as the fixed word; the identity in a meeting's question, given when it opens, with the meeting check and the guide to meetings changed for it; the views show where a commission came from, and what came of a letter or meeting, by search.
 3. **The closing by landing** (section 2), the largest step:
    - the closing record and the decision record, with their fields and who may write each;
    - each route lets through, beside its work, exactly the one folder of its own commission, and nothing else of the queue;
@@ -104,9 +104,11 @@ All of it in the new post, as the form after the switch, so that nothing is buil
 
 One commission for one piece of work; claiming before working; a delivery naming the version it delivers; nothing that was sent is changed; returning openly, with the reason; zero as a valid answer; the maker's own check kept apart from independent review; and the Owner's acceptance kept apart from the act of merging.
 
-## For the Owner to decide
+## The Owner's decisions
 
-- **D1. The direction:** one-way links, an origin for every new commission, and closing by landing with a closing record by the commissioner and a decision record by whoever decides, as set out in sections 1 to 5.
-- **D2. How a meeting is named as an origin:** by its name, which is already unique and permanent, *recommended*, because it changes nothing in the meetings; or by a new identity in its question, as Preview Panel prefers, which adds a field to every meeting.
-- **D3. The word for a commission of a seat's own accord:** `own`, or another.
-- **D4. When:** after the switch to the new post, *recommended*, because every step changes the new post's tools; or before, which would mean building the origin and the closing twice.
+Recorded by the Intendant on 30 December, each in the Owner's words as given:
+
+- **D1. The direction, accepted:** each new commission identifies its origin, links point back, and the accepted work lands with the closing and decision records. The default branch must show what was accepted, who decided, and under what authority, without Git or GitHub.
+- **D2. A meeting as origin:** a permanent GUID is assigned in the meeting's question when it opens, and a commission that comes from the meeting names that GUID. The meeting's name stays the readable name for its branch and folder.
+- **D3. A commission on a seat's own authority:** `origin: own`.
+- **D4. When:** implementation after the switch to the new Postmaster queues. That sets the order; the switch and each step of the implementation still need the Owner's authorization of their own.
