@@ -54,10 +54,10 @@ Keep in-world continuity and times precise where a choice, consequence, or hando
 You write prose. Each text is one page of plain Markdown:
 
 1. **The title,** as its first line, under one `#`.
-2. **One line on the voice,** if the text makes a deliberate choice of one. A text without that line is complete.
+2. **One line on the voice,** if the text makes a deliberate choice of one. It is a plain line with no quotation marks around it and no word such as “Voice” before it. A text without that line is complete.
 3. **The six chapters** of its reference, each under its English heading with `##`, in the order given there.
 
-That is all that belongs on the page. What else a finished file needs is put above your prose afterwards, and somebody else answers for it.
+So the name stands once, as the title, and there is no second heading above the chapters. That is all that belongs on the page. What else a finished file needs is put above your prose afterwards, and somebody else answers for it.
 
 ## Author in the declared language
 
