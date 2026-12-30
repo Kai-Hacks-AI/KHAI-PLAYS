@@ -15,7 +15,7 @@ const root = resolve(target);
 const [remote, cwd] = [join(root, 'origin.git'), join(root, 'clone')];
 mkdirSync(root, { recursive: true });
 // One fixed time for every commit of the trial, so that each machine gets the same trees.
-const when = '2026-12-29T14:00:00Z';
+const when = '2026-12-30T23:50:00Z';
 const env = { ...process.env, GIT_AUTHOR_DATE: when, GIT_COMMITTER_DATE: when, GIT_AUTHOR_NAME: 'Trial', GIT_AUTHOR_EMAIL: 'trial@example.invalid', GIT_COMMITTER_NAME: 'Trial', GIT_COMMITTER_EMAIL: 'trial@example.invalid' };
 const run = (command: string, args: string[], input?: string, at = cwd, more = {}) => {
   const { status, stdout, stderr } = spawnSync(command, args, { cwd: at, input, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...env, ...more } });

@@ -1,6 +1,70 @@
+# The new post, rebuilt on today's default branch
+
+*Commission company/146, 30 December. It replaces the build of company/34, which [stands below](#the-new-post-built-and-tried). **Nothing is live:** no queue was moved, no ruleset touched, nothing landed. Each needs the Owner's yes.*
+
+| What | Where |
+|---|---|
+| The switch, for `rigging/queue-switch` | commit `0696f51286896415090c50d50d163af3f4f65174`, one commit on `repertoire` at `587e37c0` |
+| The Postmaster's one-time move | [`../move/move.ts`](../move/move.ts), unchanged since the first trial. It is never delivered to `repertoire` |
+| Every place, for the Impresario to confirm | [`../move/names.json`](../move/names.json), 147 commissions and 24 open registrations |
+| What happened on the copy | [`trial/trial.md`](trial/trial.md), with the account of every old text and the board afterwards |
+
+The tools that the switch turns on have already landed. Its patch from the first build doesn't fit any more, so take the commit.
+
+## What landed since the first trial, and how the switch keeps it
+
+| | How |
+|---|---|
+| **Meetings** with their route, check and guide | The guide is unchanged. The rules of a meeting's files moved out of the checker into `delivery/queue/meetings.ts`, because the switch takes away what they leaned on. The tests about meetings ask the same as before. The Postmaster's own check of a meeting uses the same rules |
+| **Notes on open commissions** | The step `noted` was in the tools already. The guide to commissions now says who may add a note, when, and what is no note |
+| **The queue of engagements** | Still the third queue, pushed directly, never landing. The delivery guide says so beside the two that land |
+| **A branch brought current by a merge of its base** | Untouched, with its tests |
+| The register, standing Rehearsals, the runner's rules | Untouched |
+
+Content in context and the plans for correspondents are not in it.
+
+**The queue check for the merge queue (company/135) isn't on the default branch yet.** Both changes fit together without a conflict. Whichever lands second is brought current by a merge.
+
+## What was checked
+
+| | |
+|---|---|
+| Delivery tests, Linux, Node 24 | 860 tests, 816 passed, none failed, 44 skipped as before |
+| The delivery check on this commit | passes as Rigging |
+| The move's own tests, against this switch | 8 of 8 |
+| The trial on a copy of both queues | twice, the same result. 385 letters and 496 records moved, none left, every text word for word. 24 open registrations got a commission each |
+| **Windows** | not checked by us |
+| **GitHub itself** | not tried: the page of the board, and the ruleset that allows merge commits only |
+
+## Before the live move
+
+1. **The Impresario confirms the names.** The places for company/46 to company/147 and for eleven registrations are new. They are our proposal. A commission that comes after company/147 needs a line, and so does a new registration. The program names each one that has no place, and leaves it where it is.
+2. **The registration `khai-playwright-bass-1` is still open** (issue 363). Its holder keeps or withdraws it. If it is withdrawn before the move, it simply gets no commission.
+3. **136 commissions stand as Created on the board.** Their work was delivered and nobody has closed or returned them. The move changes nothing about that. Closing them afterwards is one record each, by whoever commissioned them.
+4. **The Owner's yes names two values.** The program prints both, and line ends don't count. The second changes with every added name.
+
+| File | SHA-256 |
+|---|---|
+| `move.ts` | `5a30cd1f5988d5814946c71da013e607c99dbabb4514108fdfe0ac4668a0fd3e` |
+| `names.json` | `6b10b38dff3c7619fb8af7ecdf4daa42473267fc807696328ba077feb1df37e1` |
+
+## To repeat it
+
+In a clone with both queues fetched, on Node 24, with the commit above checked out:
+
+```
+node --test delivery/*.test.mjs delivery/*.test.ts delivery/queue/*.test.ts
+MOVE_CLONE=<this clone> node --test queues/move/move.test.ts
+node queues/move/trial.ts <this clone> <the commit> <new folder> <the three commits at the top of trial.md>
+```
+
+With those three commits `trial.md` comes out the same, but for the line that names the machine.
+
+---
+
 # The new post, built and tried
 
-*Commission company/34. It carries out [the approved plan](../implementation.md), steps 1 to 3. **Nothing is live:** no queue was moved, no ruleset touched, nothing landed. Each of those needs a yes of its own.*
+*The first build, of 29 December, kept as it was written. Its numbers and hashes are of that day. Commission company/34. It carries out [the approved plan](../implementation.md), steps 1 to 3. **Nothing is live:** no queue was moved, no ruleset touched, nothing landed. Each of those needs a yes of its own.*
 
 | | What | For |
 |---:|---|---|
