@@ -308,6 +308,58 @@ test('a folder may be asked for, and every page in it becomes a file of the same
   assert.doesNotMatch(made(one), /owner/, 'nobody owns it, and the authorization says so');
 });
 
+/** A Position that is there already, with everything that stands above it. */
+const old = `---\ntitle: "Den gamle"\nvoice: "Hun hvisker."\ntype: position\nlanguage: da\nowner: ${unit}/playhouse.md\nguid: 11111111-aaaa-4bbb-8ccc-222222222222\n---\n\n## Has\n\nEn lang linje.\n`;
+const inPlace: Partial<WritingForm> = { rewrites: [target, sha256(old)] };
+
+test('an author rewrites a text in its place: they get it as prose, and it keeps everything that stands above it', async t => {
+  const one = house(t, 'writes it well', inPlace, { [target]: old });
+  setUpWriting(one.on, unit, id);
+  assert.equal(one.inRoom(`work/${target}`), '# Den gamle\n\nHun hvisker.\n\n## Has\n\nEn lang linje.\n');
+  await startWriting(one.on, unit, id);
+  assert.equal(await giveBack(one.on, unit, id), false);
+  assert.match(made(one), /^title: Først$/m);
+  assert.equal(guidIn(made(one)), '11111111-aaaa-4bbb-8ccc-222222222222');
+  const record = one.record();
+  assert.match(record, /Every other file that the author was given is unchanged/);
+  assert.match(record, new RegExp(`second\\.md\` \\| \`${sha256(old)}\` \\| [^\\n]*rewritten`));
+});
+
+test('an author may leave the text as it is, and then nothing is made of it', async t => {
+  const one = house(t, 'leaves it as it is', inPlace, { [target]: old });
+  await go(one);
+  assert.equal(await giveBack(one.on, unit, id), false);
+  assert.match(one.lines.join('\n'), /left as it was: .*second\.md/);
+  assert.deepEqual(forDelivery(one), []);
+  assert.equal(existsSync(join(one.room, 'turn-2')), false);
+  assert.match(one.record(), /left as it was/);
+});
+
+test('a new version lies beside the old one, which stays, and gets a number of its own', async t => {
+  const first = `${folder}/text-narrator.md`;
+  const wish = page('Opgave', `Skriv en ny udgave, ${target}. Den gamle er ${first}.`, 'position_front_matter:\n  language: da\n');
+  const one = house(t, 'writes it well', { rewrites: [first, sha256(old)], inputs: Object.entries({ ...inputs, [brief]: wish }).map(([path, text]) => [path, sha256(text)]) }, { [first]: old, [brief]: wish });
+  await go(one);
+  await giveBack(one.on, unit, id);
+  assert.match(one.inRoom(`work/${first}`), /En lang linje/);
+  assert.notEqual(guidIn(made(one)), '11111111-aaaa-4bbb-8ccc-222222222222');
+  assert.match(one.record(), new RegExp(`text-narrator\\.md\` \\| \`${sha256(old)}\` \\| [^\\n]*stays`));
+});
+
+test('what stands above a text can\'t change by a session, and that is known before an author writes', async t => {
+  for (const [name, text, form, says] of [
+    ['another owner', old.replace(`owner: ${unit}/playhouse.md`, 'owner: playhouses/grimm/playhouse.md'), {}, /owner/],
+    ['another language', old.replace('language: da', 'language: de'), {}, /language/],
+    ['another type', old.replace('type: position', 'type: persona'), {}, /type/],
+    ['a line that the Skill doesn\'t know', old.replace('language: da', 'language: da\nlicence: free'), {}, /licence/],
+    ['a changed text', old, { rewrites: [target, sha256('x')] }, /another hash/],
+  ] as const) {
+    const one = house(t, 'good', { rewrites: [target, sha256(text)], ...form } as Partial<WritingForm>, { [target]: text });
+    assert.throws(() => setUpWriting(one.on, unit, id), stops(says), name);
+    assert.equal(existsSync(one.room), false, name);
+  }
+});
+
 test('whatever is missing for a file stops the session before an author writes', async t => {
   const other = (skill: Partial<Invented>, more: Record<string, string> = {}) => ({ ...behind({ ...playwright, ...skill }), ...more });
   const at = (path: string) => `${SKILL_FOLDER}/${path}`;
