@@ -1667,6 +1667,10 @@ function requireCompany(unit, files) {
   }
 }
 
+// A Skill keeps one Rehearsal for all that it learns. Its Opening takes what is accepted there to the default branch and
+// leaves the registration as it is, so that the next step needs no new one. Every other unit closes before it opens.
+const standing = ({ unit }) => /^playmaking\/[^/]+\/skills\/[^/]+(?![\s\S])/.test(unit ?? '');
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1701,8 +1705,9 @@ function checkNewRoute(route, paths) {
     }
     const work = paths.filter(path => path !== record.path);
     checkWork(work, mergeFiles, merge);
-    if (!work.length || !addsMark(record, mergeFiles.get(record.path), 'spent') ||
-        filesAt(headSha).get(record.path) !== mergeFiles.get(record.path)) {
+    const goesOn = standing(record) && mergeFiles.get(record.path) === defaultFiles.get(record.path);
+    if (!work.length || !(goesOn || addsMark(record, mergeFiles.get(record.path), 'spent') &&
+        filesAt(headSha).get(record.path) === mergeFiles.get(record.path))) {
       reject('Opening requires unit work and its own Closing Casting mark.', 'Complete the Closing Casting before Opening.');
     }
     if (!manifest) checkPreservation(work, route, unit, true);
