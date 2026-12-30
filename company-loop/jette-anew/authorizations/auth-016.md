@@ -28,8 +28,9 @@ sessions:
         type: persona
         owner: playhouses/andersen/playhouse.md
         rewrites:
-          path: playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md
-          sha256: "<of text-jette-1.md>"
+          - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md
+            sha256: "<of text-jette-1.md>"
+          # <and one entry each for text-jette-2.md and text-jette-3.md, if they are there>
       - path: playhouses/andersen/commissions/playhouses-andersen/text-<name>.md
         type: <kind that the map names, at most four of these entries>
         owner: playhouses/andersen/playhouse.md
@@ -37,7 +38,6 @@ sessions:
       path: playhouses/andersen/commissions/playhouses-andersen/writing-jette-2.md
       sha256: "82f7cb63ddfad0be368629088976b1deceebddaa4df6940acd135fef7445b796"
     inputs:
-      # <with a second and a third version an entry each for text-jette-2.md and text-jette-3.md>
       - path: playhouses/andersen/commissions/playhouses-andersen/author-brief-jette-2.md
         sha256: "<of the finished brief>"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md

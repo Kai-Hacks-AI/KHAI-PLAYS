@@ -34,6 +34,7 @@
 | 3 | an author rewrites a text | `workshop/opera/session-runner/rewriting` | `9e08cde37628bfb1f2a13fb178d67c7c75d6f5d3` | `a73f12ed` |
 | 4 | several performers | `workshop/opera/session-runner/many-performers` | `9a4b319701fe878049b4bd90f29c1de8f0b014b3` | `ceead12a` |
 | 5 | the Dramaturg on the web | `workshop/opera/session-runner/web-research` | `ae3f5977f14e6cc4fe12cc44a436d529508d88fd` | `f1442b25` |
+| 6 | [a reader gets scenes, an author several versions](13-scenes-and-several-versions.md) | `workshop/opera/session-runner/played-scenes` | `2fa2ca78f465f51a72bb2ff1bb86c760b2a57d3b` | new |
 
 **Step 2 is two commits.** The first is `f13349c41a56af3337c085e8457ca68109d4b30e`, which the reading of the Director's answer names as its runner. The second only adds the new tests to the list of those that run, because we had forgotten them there.
 

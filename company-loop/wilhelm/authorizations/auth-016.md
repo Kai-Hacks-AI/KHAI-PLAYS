@@ -28,8 +28,9 @@ sessions:
         type: persona
         owner: playhouses/grimm/playhouse.md
         rewrites:
-          path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md
-          sha256: "<of text-wilhelm-1.md>"
+          - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md
+            sha256: "<of text-wilhelm-1.md>"
+          # <and one entry each for text-wilhelm-2.md and text-wilhelm-3.md, if they are there>
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-<name>.md
         type: <kind that the map names, at most four of these entries>
         owner: playhouses/grimm/playhouse.md
@@ -37,7 +38,6 @@ sessions:
       path: playhouses/grimm/commissions/playhouses-grimm-personas/writing-wilhelm-2.md
       sha256: "ed0fd9a68654247fc59805782cfd004267382420f28fda89a1f50c1b8cff478f"
     inputs:
-      # <with a second and a third version an entry each for text-wilhelm-2.md and text-wilhelm-3.md>
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-wilhelm-2.md
         sha256: "<of the finished brief>"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md

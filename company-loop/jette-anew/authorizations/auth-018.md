@@ -36,7 +36,7 @@ sessions:
         sha256: "<of text-jette-short.md>"
       # <and one entry for each other file that it made>
       - path: playhouses/andersen/commissions/playhouses-andersen/reading-jette-set.md
-        sha256: "8a85eaa50a7272b600e07f61d536a71ad0a687df3a6865779fbe8931a2991022"
+        sha256: "7c92e345506f67a3f7f944554fd611bf9d6c920f1466af7b18ee30c0344ae2bb"
 reserve:
   reading: 0
 ceiling: 1
