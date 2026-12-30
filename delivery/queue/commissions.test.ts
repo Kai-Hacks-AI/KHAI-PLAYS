@@ -138,3 +138,27 @@ test('commissions belong together, and never in a circle', () => {
   assert.throws(() => expectCommissions([part(house, 'house', {}), part(third, 'third', { replaces: house })]), refused(/withdrawn/));
   expectCommissions([part(house, 'house', {}), step(2, 'impresario', 'withdrawn', {}, 'company/house', house), part(third, 'third', { replaces: house })]);
 });
+
+test('a note on an open commission comes from whoever commissioned or holds it, and changes nothing else', () => {
+  const note = (n: number, from: string) => step(n, from, 'noted');
+  // Before anyone holds it, only the commissioner adds a word.
+  const early = stand(wanted, note(2, 'impresario'));
+  assert.deepEqual([early.state, early.asked, early.holder, early.last, early.notes.map(({ from }) => from)], ['Commissioned', 'scene-shop', undefined, 'commissioned', ['impresario']]);
+  assert.throws(() => stand(wanted, note(2, 'scene-shop')), refused(/Only Impresario can say "noted"/));
+  // It is still written to Scene Shop, and Scene Shop still claims it.
+  assert.equal(stand(wanted, note(2, 'impresario'), step(3, 'scene-shop', 'claimed')).holder, 'scene-shop');
+  // Once it is held, the holder may ask, and the commissioner may answer. Whose turn it is stays as it was.
+  const held = stand(wanted, claimed, note(3, 'scene-shop'), note(4, 'impresario'));
+  assert.deepEqual([held.state, held.holder, held.last, held.notes.length], ['Claimed', 'scene-shop', 'claimed', 2]);
+  assert.throws(() => stand(wanted, claimed, note(3, 'tech-table')), refused(/Only Impresario or Scene Shop can say "noted"/));
+  // After a creation a note leaves the creation, its reviews and the last step alone.
+  const made = stand(wanted, claimed, created, step(4, 'tech-table', 'reviewed', { creation: at(3) }), note(5, 'impresario'));
+  assert.deepEqual([made.state, made.creation, made.last, made.reviewed, made.unanswered], ['Created', at(3), 'reviewed', 'independently reviewed by Tech Table', [at(4)]]);
+  // The next record follows the note, and the work goes on as before.
+  assert.equal(stand(wanted, claimed, created, note(4, 'scene-shop'), step(5, 'impresario', 'closed', { creation: at(3) })).state, 'Closed');
+  // A note has no fields of its own, and none on a commission that has ended. The Owner withdraws, and notes nothing.
+  assert.throws(() => step(4, 'impresario', 'noted', { creation: at(3) }), refused(/says "noted" has no "creation"/));
+  assert.throws(() => stand(wanted, claimed, created, step(4, 'impresario', 'closed', { creation: at(3) }), note(5, 'impresario')), refused(/"noted" can't follow here\. The commission is Closed/));
+  assert.throws(() => stand(wanted, step(2, 'impresario', 'withdrawn'), note(3, 'impresario')), refused(/The commission is Withdrawn/));
+  assert.throws(() => step(2, 'owner', 'noted', { carried: 'impresario' }), refused(/The Owner can withdraw a commission/));
+});
