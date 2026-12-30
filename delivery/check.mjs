@@ -523,10 +523,14 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
 
 // The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
 // A letter waits on the branch queue/communication, where its sender pushes it as a plain commit. One pull request takes the
-// queue as it is to the default branch, and nothing else goes with it. There are exactly two queues. Every other name that
-// begins with queue/ is refused on every route, and the ruleset queue-names refuses to create it.
+// queue as it is to the default branch, and nothing else goes with it. Two queues land so. The third, queue/engagement, says
+// which agent takes which role and never lands in content. Every other name that begins with queue/ is refused on every
+// route, and the ruleset queue-names refuses to create it.
 export const postQueue = 'queue/communication';
 export const itemQueue = 'queue/commission';
+export const engagementQueue = 'queue/engagement';
+const engagementRoute = `Engagements stay on ${engagementQueue}, pushed directly, one file for each role. They never land in content, and no content names them.`;
+const isEngagementPath = path => /^(?:company|playhouses\/[^/]+)\/engagements(?:\/|(?![\s\S]))/i.test(path);
 const queueName = /^queue(?:\/|(?![\s\S]))/i;
 const postDirectory = 'company/post';
 export const seats = {
@@ -1837,7 +1841,8 @@ function judgeRoute(route, paths, retirementPaths) {
   if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a letter to ${postQueue} and a record to ${itemQueue}. There are no other queues.`);
   if (from === postQueue) return checkPost(route, paths);
   if (from === itemQueue) return checkItems(route, paths);
-  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}, and no other queues.`);
+  if (from === engagementQueue) reject(`${engagementQueue} never lands.`, engagementRoute);
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly three, ${postQueue}, ${itemQueue} and ${engagementQueue}, and no other queues.`);
   if (/^meeting(?:\/|(?![\s\S]))/i.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, 'Push your file of the meeting to its branch with a plain commit.');
   if (/^meeting(?:\/|(?![\s\S]))/i.test(from)) {
     const name = meetingBranch.exec(from)?.[1];
@@ -1849,6 +1854,8 @@ function judgeRoute(route, paths, retirementPaths) {
     if (!registerBranch.test(from)) reject(`${JSON.stringify(from)} is no branch for the register.`, 'It is register/<name>, with small letters, digits and single hyphens.');
     return checkRegister(route, paths);
   }
+  const engagement = paths.find(isEngagementPath);
+  if (engagement) reject(`${JSON.stringify(engagement)} is an engagement.`, engagementRoute);
   const queued = paths.filter(path => isPostPath(path) || isItemPath(path) || isMeetingPath(path) || isRegisterPath(path));
   // A Sync carries the letters, records, meetings and lines that have arrived. No other route brings, changes or removes one.
   const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
@@ -1925,7 +1932,11 @@ function advise(remote, ref, head) {
     console.log(`Delivery guidance: ${from}. ${from === postQueue ? postRoute : itemRoute}`);
     return;
   }
-  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}.`);
+  if (from === engagementQueue) {
+    console.log(`Delivery guidance: ${from}. ${engagementRoute}`);
+    return;
+  }
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly three, ${postQueue}, ${itemQueue} and ${engagementQueue}.`);
   if (meetingBranch.test(from)) {
     console.log(`Delivery guidance: ${from}. ${meetingRoute}`);
     return;
