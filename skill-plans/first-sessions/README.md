@@ -2,7 +2,7 @@
 
 *company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 15:58 Copenhagen. The Director's is raised, and nothing is started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
 
-**The Director's, the Impresario's and the Playwright's can begin as soon as you want them.** The Dramaturg's and the Critic's drafts get their final commit and hash once their Rehearsal exists.
+**The Director's, the Impresario's and the Playwright's can begin as soon as you want them.** The Director's session is over, and the Critic's can begin too. The Dramaturg's draft gets its final commit and hash once its Rehearsal exists.
 
 ## For the Owner
 
@@ -38,7 +38,7 @@
 
 **The Critic reads *Dans på lånt gulv*.** You tossed a coin through the Impresario and kept to it, knowing that a Danish work also tries how well the model reads Danish. Scene Shop wrote it (company/131), and we haven't read it. *One Dark Window* stays closed to the Critic.
 
-> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-022`, SHA-256 follows. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
+> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-022`, SHA-256 `28f201b34d74cd2fa2b7e37c889265f50ac2aa32f97ec55ebee7f12f2b0f78d3`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
 
 **It gets** the five texts under their titles, each with its line about the voice, and the question. No tool, one message, at most 30 minutes, nothing in reserve. The Sourcebook stays out. **It needs a dry run of its own,** because model and effort differ from the other four:
 
@@ -84,7 +84,7 @@ The Critic has no key. Six questions about the letter stand in [the plan](../cri
 **Each authorization now says what its letter tells about invention.** The Director's letter says that the two people don't exist. The other three say nothing about it, and their authorizations say that.
 
 - **The Casting is two commits** and one pull request. **Its approval is the yes to that session.**
-- **The Critic's** is `critic-first-look`, for the unit `company`, and its Rehearsal is `rehearsal/company/critic-first-look`. Registration: `9109a7ec35d37ace8f377010064631bef6360673`, on today's default branch. After it one Casting, which we build on the Rehearsal's tip, `workshop/company/critic-first-look/first-session`. *The one with the English work and `auth-021` isn't used.* The copies there have the original words. A program changed only the names that links point to, and left out the lines at the top that the Critic doesn't get.
+- **The Critic's** is `critic-first-look`, for the unit `company`, and its Rehearsal is `rehearsal/company/critic-first-look`. Registration: `9109a7ec35d37ace8f377010064631bef6360673`, on today's default branch. It has landed. The Casting on the Rehearsal's tip is ready: the work and the question `61d01c43705670e5ed0129f441362f041b6ff53b`, the authorization `323acc76acfb38afe7f30e7706c26a7776dcbb3d`, branch `workshop/company/critic-first-look/first-session`. *The one with the English work and `auth-021` isn't used.* The copies there have the original words. A program changed only the names that links point to, and left out the lines at the top that the Critic doesn't get.
 - **The runner** is the one of the Persona sessions, `9932639f`. It stays where it is.
 
 ```
