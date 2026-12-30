@@ -9,7 +9,7 @@ unit: company
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: "acf17b1d8d781944f13b79b30546bb9d6b39337b"
+  commit: "5b0b2f37994b61ac8ea1e8e856cf0149538631f3"
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
@@ -26,7 +26,7 @@ sessions:
     layout: texts
     message:
       - path: company/commissions/company-positions/text-critic.md
-        sha256: "6ac5fe61c24239a9f491a649b0efcfd65327a5d915b75038d6cad620d604cf44"
+        sha256: "62c5d0099601316df896557ba8211642c98a10192ede4c64b662a0fcc9533c3a"
       - path: company/commissions/company-positions/reading-two-visitors-from-the-work.md
         sha256: "5a41c21a58126252008563aa0efdf6b06cf7a78269b906c727efb22bbc89d95a"
 reserve:
