@@ -40,6 +40,24 @@
 - **One run for each layer** is a case and no rule.
 - **No French or Dutch reader has seen the invented texts.** They are short, and only their meaning matters here.
 
+## The scripts are there
+
+**One program with five questions,** [`stock.ts`](scripts/stock.ts), with its [tests](scripts/stock.test.ts). It reads and never changes a file, and it answers in plain sentences:
+
+| Question | What it says |
+|---|---|
+| `list` | each finished text: type, title, language, owner, address, and whether it has a number of its own |
+| `doubles` | what stands twice: by number, by type and title, or by nearly the same prose |
+| `who-names <address>` | everybody who leads to a file, before it is moved |
+| `leads-nowhere` | each address with nothing behind it. What stands in a captured Performance is reported as something that stays |
+| `find <word> ...` | the texts that hold these words, in any language |
+
+**In the invented stock** it finds the double and everybody who names it, and nothing it wasn't asked for. It doesn't know which of the two has to go. It also doesn't find *The building first* beside *The quiet minute*, because they say the same in other words. That is left to the Propsmaster.
+
+**In our real stock** it lists 19 texts, and nothing stands twice. Four addresses lead nowhere, and nothing is lost behind them. Two belong to a package that is installed first. One is a Pitch of which the Grimm Sourcebook says that it wasn't written. The fourth is an example in the README of the Commons, which stands among the protected evidence and stays as it is.
+
+**For versions and loans** it doesn't look: Git and the Dramaturg's index know them already. **It lies here and in no Skill** until the third layer has shown what the Skill needs.
+
 ## For the Impresario
 
 Four steps, each one commit on top of the other, the last at `643a0d348f0febf73e9ad2b63845675b03a76544`:
