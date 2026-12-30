@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
-import { AUTHORIZATION_ID, commissionFolder, isUnit, PARTS, readAuthorization, readPlaying, readWriting, REPOSITORY, roleIn, SKILLS, split, Stop, type Authorization, type Listed, type Part, type PlayingAuthorization, type WritingAuthorization } from './authorization.ts';
+import { AUTHORIZATION_ID, castOf, commissionFolder, isUnit, partsOf, readAuthorization, readPlaying, readWriting, REPOSITORY, roleIn, SKILLS, split, Stop, type Authorization, type Cast, type Listed, type Part, type PlayingAuthorization, type WritingAuthorization } from './authorization.ts';
 import { readSkill, wrongPackages, type Skill } from './skill.ts';
 
 export type AcceptedFile = Listed & { bytes: Buffer };
@@ -173,8 +173,9 @@ export function findPlaying(asked: Asked): AcceptedPlaying {
   const found = find(asked);
   const authorization = readPlaying(found.text);
   const readFile = prove(found, authorization, asked);
-  const [director, performer] = PARTS.map(part => authorization.session[part]).map(({ instructions, message }) => ({ files: message.map(readFile), opening: instructions && readFile(instructions) }));
-  return { authorization, parts: { director, performer }, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder };
+  const { session } = authorization;
+  const parts = Object.fromEntries(partsOf(session).map(part => { const { instructions, message } = castOf<Cast>(session, part); return [part, { files: message.map(readFile), opening: instructions && readFile(instructions) }]; })) as AcceptedPlaying['parts'];
+  return { authorization, parts, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder };
 }
 
 export function findWriting(asked: Asked): AcceptedWriting {

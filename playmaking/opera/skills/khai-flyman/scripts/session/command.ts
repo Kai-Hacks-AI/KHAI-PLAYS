@@ -138,7 +138,7 @@ async function main([what, ...words]: string[]): Promise<number> {
     needNode24(process.versions.node);
     const adapter = adapterFor(plain[0])!;
     const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: plain[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
-    if (forWhat === 'playing') return await tryPlaying(stage(), adapter, { ...session, turns: 2, director: { instructions: null }, performer: { instructions: null } }, { director: asMessage(NEUTRAL), performer: asMessage(NEUTRAL) }, say) ? 0 : 1;
+    if (forWhat === 'playing') return await tryPlaying(stage(), adapter, { ...session, turns: 2, director: { instructions: null }, performers: ['A', 'B'].map(name => ({ name, instructions: null })) }, { director: asMessage(NEUTRAL), 'performer-1': asMessage(NEUTRAL), 'performer-2': asMessage(NEUTRAL) }, say) ? 0 : 1;
     if (forWhat === 'writing') return await tryWriting(stage(), adapter, { ...session, skill: TRIAL_SKILL }, invented(NEUTRAL), say) ? 0 : 1;
     return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
   }

@@ -1,6 +1,6 @@
 # Readings by a model
 
-In a reading a model gets one message and gives one answer. It has no tool, no connector and no settings of anybody. A Critic’s look at a finished house and the check of a language by a reader are readings. For an author, see [writing sessions](writing-sessions.md), and for a scene between two, see [plays in turns](playing-sessions.md).
+In a reading a model gets one message and gives one answer. It has no tool, no connector and no settings of anybody. A Critic’s look at a finished house and the check of a language by a reader are readings. For an author, see [writing sessions](writing-sessions.md), and for a scene between several, see [plays in turns](playing-sessions.md).
 
 **The runner carries out a decision and makes none.** What is read, by which model and with which question stands in an authorization, and the Owner has accepted it through its pull request. The Flyman looks after the runner and has no say in the texts.
 

@@ -26,4 +26,4 @@ When an accepted authorization lets an author write, run the session as describe
 
 ## Plays in turns
 
-When an accepted authorization lets a file be tried in play, run it as described in [plays in turns](references/playing-sessions.md). The Director brings something in and the performer answers. They are two talks that hear nothing but each other. Never say a word between them, never continue a play that is over, and never use the reserve because a play is weak.
+When an accepted authorization lets a file be tried in play, run it as described in [plays in turns](references/playing-sessions.md). The Director brings something in and the performers answer. One can hold all files, or each file has a performer of its own, as the Director chose and the authorization says. They are separate talks that hear only what is meant for them. Never say a word between them, never continue a play that is over, and never use the reserve because a play is weak.

@@ -9,12 +9,19 @@ export const added: Record<string, string> = {
   [assignments.director]: page('Til instruktøren', 'Du finder på, hvad der sker. Skriv kun det, som den anden hører.'),
   [assignments.performer]: page('Til den spillende', 'Vær den, som siden fortæller om. Svar kun som den.'),
 };
-export type Parts = Record<'director' | 'performer', string[]>;
-export const cast: Parts = { director: [assignments.director, persona], performer: [persona, assignments.performer] };
+export type Parts = { director: string[]; performers: Record<string, string[]> };
+export const cast: Parts = { director: [assignments.director, persona], performers: { Lygtetænderen: [persona, assignments.performer] } };
+/** Three performers: a second person, and somebody who holds a place and a thing. */
+export const others: Record<string, string> = {
+  [`${unit}/personas/fisher.md`]: page('Fiskerkonen', '## Action\n\nHun tæller sine børn.'),
+  [`${unit}/places/quay.md`]: page('Kajen', '## Shown\n\nHer er glat.'),
+  [`${unit}/pieces/net.md`]: page('Nettet', '## Apparent\n\nDet har et hul.'),
+};
+export const many: Parts = { director: [assignments.director, persona], performers: { Lygtetænderen: [persona, assignments.performer], Fiskerkonen: [`${unit}/personas/fisher.md`, assignments.performer], 'Alt andet': [`${unit}/places/quay.md`, `${unit}/pieces/net.md`, assignments.performer] } };
 
 export type PlayingForm = Omit<Form, 'message'> & { cast?: Parts; hashes?: Record<string, string> };
 export function playingAuthorization({ pin, harness, id = 'auth-006', supersedes = 'null', change = text => text, cast: parts = cast, hashes = {} }: PlayingForm): string {
-  const message = (paths: string[]) => paths.map(path => `        - path: ${path}\n          sha256: "${hashes[path] ?? sha256(added[path] ?? path)}"`).join('\n');
+  const message = (paths: string[]) => paths.map(path => `        - path: ${path}\n          sha256: "${hashes[path] ?? sha256(added[path] ?? others[path] ?? path)}"`).join('\n');
   return change(`---
 title: Authorization of a play in turns
 language: en
@@ -44,10 +51,8 @@ sessions:
       instructions: null
       message:
 ${message(parts.director)}
-    performer:
-      instructions: null
-      message:
-${message(parts.performer)}
+    performers:
+${Object.entries(parts.performers).map(([name, paths]) => `      - name: ${name}\n        instructions: null\n        message:\n${message(paths).replace(/^/gm, '  ')}`).join('\n')}
 reserve:
   playing: 1
 ceiling: 2

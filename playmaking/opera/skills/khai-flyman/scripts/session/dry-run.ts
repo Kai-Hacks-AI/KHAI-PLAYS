@@ -11,7 +11,7 @@ import { fillRoom, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
 import { apart } from './sent.ts';
 import { read, type Stage } from './session.ts';
 import { expectation } from './try-out.ts';
-import { fillRooms, measuresFor, roomsOf, speakerOf, type OfPlaying } from './playing-trial.ts';
+import { fillRooms, measuresFor, roomIn, speakerOf, type OfPlaying } from './playing-trial.ts';
 import { differsFrom, ENDS, forPlaying, forWriting, placesOf, speak, type Turn } from './turn.ts';
 import { invented, measureFor, roomWith, TRIAL_SKILL } from './writing-trial.ts';
 
@@ -68,19 +68,19 @@ export async function dryRunForWriting(stage: Stage, adapter: Adapter, { version
 export async function dryRunForPlaying(stage: Stage, adapter: Adapter, { version, model, effort }: Pick<Session, 'version' | 'model' | 'effort'>): Promise<boolean> {
   const whole = newRoom(stage);
   const way = forPlaying(adapter);
-  const session: OfPlaying = { program: adapter.name, version, model, effort, turns: 2, director: { instructions: null }, performer: { instructions: null } };
-  const told = { director: asMessage(NEUTRAL), performer: asMessage(NEUTRAL) };
+  const session: OfPlaying = { program: adapter.name, version, model, effort, turns: 2, director: { instructions: null }, performers: [{ name: 'A', instructions: null }] };
+  const told = { director: asMessage(NEUTRAL), 'performer-1': asMessage(NEUTRAL) };
   const program = adapter.find(stage.machine, version);
   const { director: expected } = await measuresFor(stage, adapter, session, told);
   fillRooms(whole, told);
-  const room = roomsOf(whole).director;
+  const room = roomIn(whole, 'director');
   stage.say(`${adapter.name} ${version}, ${model}, ${effort}, as for a play, with the real login. It asks the model twice in one talk: ${JSON.stringify(NEUTRAL.trim())}`);
   const { result: { turns, remarks }, secrets, problem } = await lend(adapter.login, storeOf(stage.home, adapter.name), room, stage.machine.rooms, async () => {
     const turns: Turn[] = [], remarks: string[] = [];
     for (let number = 1; number <= 2 && turns.every(({ end }) => end === 'done'); number++) {
       mkdirSync(placesOf(room, number).folder);
       if (number > 1) writeFileSync(placesOf(room, number).message, handedOn(NEUTRAL).text);
-      const one = await speak({ stage, adapter, way, program, room, session: speakerOf(session, 'director'), number, conversation: turns[0]?.conversation ?? null, milliseconds: 5 * (stage.minute ?? 60_000), expected });
+      const one = await speak({ stage, adapter, way, program, room, session: speakerOf(session, 'director'), number, conversation: turns[0]?.conversation ?? null, milliseconds: 5 * (stage.minute ?? 60_000), expected: expected! });
       turns.push(one.turn);
       remarks.push(...one.remarks);
     }

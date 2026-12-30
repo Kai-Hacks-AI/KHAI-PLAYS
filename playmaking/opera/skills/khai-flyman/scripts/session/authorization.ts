@@ -12,13 +12,12 @@ export type Session = { id: string; model: string; effort: string; program: 'Cla
 export type Made = { path: string; type: string; says: Record<string, string | null>; /** The text that is there already: under the same path it is rewritten in its place, and under another it stays, and the new one is a version of it. */ rewrites: Listed | null };
 /** A session in which an author writes: the brief, everything else that lies in the folder, and the first message. */
 export type Writing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { message: Listed; inputs: Listed[]; brief: string; /** The one Skill that the author is offered, and what is made with it. */ skill: string; makes: Made[]; /** The one Playhouse from which a Play may borrow. */ house: string | null; reserve: 0 | 1 };
-/** What one of the two in a play hears first, and the text in place of the program's own words. */
+/** What somebody in a play hears first, and the text in place of the program's own words. */
 export type Cast = { instructions: Listed | null; message: Listed[] };
-/** The Director brings something in, and the performer answers. The order is the order of play. */
-export const PARTS = ['director', 'performer'] as const;
-export type Part = typeof PARTS[number];
-/** A play in turns: how often it goes round, and what each of the two gets. */
-export type Playing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { turns: number; reserve: 0 | 1 } & Record<Part, Cast>;
+/** The Director, or one of the performers by number. So their rooms are called. */
+export type Part = 'director' | `performer-${number}`;
+/** A play in turns: how often it goes round, what the Director gets, and who holds which files. The Director brings something in, and the performers answer. */
+export type Playing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { turns: number; reserve: 0 | 1; director: Cast; performers: (Cast & { name: string })[] };
 type Common = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string };
 export type Authorization = Common & { session: Session };
 export type WritingAuthorization = Common & { session: Writing };
@@ -26,6 +25,13 @@ export type PlayingAuthorization = Common & { session: Playing };
 /** The kinds of session. Each has fields, rules and steps of its own, and everything else is the same for all. */
 export const ROLES = ['reading', 'writing', 'playing'] as const;
 export type Role = typeof ROLES[number];
+
+type OfPlay<One> = { director: One; performers: (One & { name: string })[] };
+/** Everybody in a play. The order is the order of play. */
+export const partsOf = ({ performers }: { performers: unknown[] }): Part[] => ['director', ...performers.map((_, at): Part => `performer-${at + 1}`)];
+export const castOf = <One>({ director, performers }: OfPlay<One>, part: Part): One => part === 'director' ? director : performers[Number(part.slice('performer-'.length)) - 1];
+/** How somebody is called, in the scene and in the record. */
+export const nameOf = ({ performers }: { performers: { name: string }[] }, part: Part): string => part === 'director' ? 'the director' : performers[Number(part.slice('performer-'.length)) - 1].name;
 
 export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
 export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
@@ -35,6 +41,9 @@ const COMMIT = /^[0-9a-f]{40}$/;
 const PLAIN_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(\/[A-Za-z0-9_][A-Za-z0-9._-]*)+$/;
 const LONGEST = 180;
 const MOST_TURNS = 20;
+const MOST_PERFORMERS = 12;
+/** A name stands in a line `To <name>, <name>:`, so nothing in it may look like a part of that line. */
+const CALLABLE = /^(?!.* and )(?!(the )?director$)[\p{L}\p{N}](?:[^:,\n*_#@/|`<>]{0,38}[^:,\n*_#@/|`<>\s])?$/iu;
 
 const FIELDS = {
   authorization: ['title', 'language', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'definition_pin', 'evidence_pins', 'sessions', 'reserve', 'ceiling', 'stop_rules', 'cost_ceiling'],
@@ -48,7 +57,7 @@ const EVERY = ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes'];
 const SESSION: Record<Role, string[]> = {
   reading: [...EVERY, 'instructions', 'layout', 'message'],
   writing: [...EVERY, 'skill', 'makes', 'message', 'inputs'],
-  playing: [...EVERY, 'turns', ...PARTS],
+  playing: [...EVERY, 'turns', 'director', 'performers'],
 };
 
 export const commissionFolder = ({ unit, commission }: { unit: string; commission: string }) => `${unit}/commissions/${commission}`;
@@ -68,8 +77,8 @@ export function split(text: string, name: string): { front: Record<string, unkno
   return { front: front as Record<string, unknown>, body: found[2] };
 }
 
-/** What a reader or one of the two in a play may get: the one page of the commission that asks it, and finished texts of the same unit or reading copies of them. Everything not named here is refused. */
-function kindOf(path: string, unit: string, commission: string, asks: 'reading' | Part = 'reading'): 'question' | 'text' | null {
+/** What a reader or somebody in a play may get: the one page of the commission that asks it, and finished texts of the same unit or reading copies of them. Everything not named here is refused. */
+function kindOf(path: string, unit: string, commission: string, asks: 'reading' | 'director' | 'performer' = 'reading'): 'question' | 'text' | null {
   const inCommission = `${commissionFolder({ unit, commission })}/`;
   if (path.startsWith(inCommission)) {
     const name = path.slice(inCommission.length);
@@ -259,18 +268,31 @@ export const readWriting = (text: string): WritingAuthorization => readAll(text,
 export const readPlaying = (text: string): PlayingAuthorization => readAll(text, 'playing', ({ one, unit, commission, reserve, check, fields, listed }) => {
   check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a play has no tool');
   check(Number.isInteger(one.turns) && (one.turns as number) >= 1 && (one.turns as number) <= MOST_TURNS, `the session: turns is no whole number from 1 to ${MOST_TURNS}`);
-  const castAs = (part: Part): Cast => {
-    const { instructions, message: value } = fields(one[part], FIELDS.cast, `the ${part}`);
-    const message = listed(value, `message of the ${part}`);
-    const kinds = message.map(({ path }) => kindOf(path, unit, commission, part));
-    message.forEach(({ path }, at) => { check(kinds[at] !== null, `${path} must not reach the ${part}`); });
-    check(kinds.filter(kind => kind === 'question').length === 1, `the ${part} needs exactly one page that says what to do, a file ${part}-<name>.md of this commission`);
-    check(kinds[0] === 'question' || kinds.at(-1) === 'question', `what the ${part} is to do has to stand first or last`);
+  const castAs = (asks: 'director' | 'performer', { instructions, message: value }: Record<string, unknown>, who: string): Cast => {
+    const message = listed(value, `message of ${who}`);
+    const kinds = message.map(({ path }) => kindOf(path, unit, commission, asks));
+    message.forEach(({ path }, at) => { check(kinds[at] !== null, `${path} must not reach ${who}`); });
+    check(kinds.filter(kind => kind === 'question').length === 1, `${who} needs exactly one page that says what to do, a file ${asks}-<name>.md of this commission`);
+    check(kinds[0] === 'question' || kinds.at(-1) === 'question', `what ${who} is to do has to stand first or last`);
     return { instructions: openingIn(instructions, { unit, commission, check, fields }), message };
   };
-  const [director, performer] = PARTS.map(castAs);
-  check(performer.message.length > 1, 'the performer has nothing to play');
-  return { turns: one.turns as number, reserve, director, performer };
+  const director = castAs('director', fields(one.director, FIELDS.cast, 'the director'), 'the director');
+  const listOfThem = Array.isArray(one.performers) ? one.performers : [];
+  check(listOfThem.length >= 1 && listOfThem.length <= MOST_PERFORMERS, `the session: performers holds from 1 to ${MOST_PERFORMERS} performers`);
+  const performers: Playing['performers'] = [];
+  const held = new Map<string, string>();
+  for (const [at, entry] of listOfThem.entries()) {
+    const { name: called, ...all } = fields(entry, [...FIELDS.cast, 'name'], `performer ${at + 1}`);
+    const name = String(called);
+    check(typeof called === 'string' && CALLABLE.test(name), `${JSON.stringify(called)} is no name that the Director can call`);
+    check(!performers.some(other => other.name.toLowerCase() === name.toLowerCase()), `two performers are called ${name}`);
+    const own = castAs('performer', all, name);
+    check(own.message.length > 1, `${name} has nothing to play`);
+    // What two of them held, each would know about the other.
+    for (const { path } of own.message) if (kindOf(path, unit, commission, 'performer') === 'text') { check(!held.has(path), `${path} is held by ${held.get(path)} and by ${name}`); held.set(path, name); }
+    performers.push({ name, ...own });
+  }
+  return { turns: one.turns as number, reserve, director, performers };
 });
 
 /** Which kind it is. Whether it is right is asked elsewhere. */
