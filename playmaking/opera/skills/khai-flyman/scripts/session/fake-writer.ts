@@ -1,5 +1,5 @@
 // For the tests only: behaves like Claude Code with an author, in the way its first argument names. In a trial it speaks with the stand-in, and otherwise with nobody.
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { hashOf } from './sent.ts';
 
@@ -24,12 +24,14 @@ const kept: Item[] = existsSync(file) ? readFileSync(file, 'utf8').split('\n').f
 const note = (item: Item) => { kept.push(item); appendFileSync(file, `${JSON.stringify(item)}\n`); };
 writeFileSync(join(process.env.TEMP!, `seen-${process.pid}.json`), JSON.stringify({ words, variables: Object.keys(process.env).sort(), folder: process.cwd(), trial: Boolean(url) }));
 
-const skills = mode === 'has a Skill' ? ['khai-playwright', 'deep-research'] : mode === 'has no Skill' ? [] : ['khai-playwright'];
+/** The Skill that lies in the folder, whatever it is called. */
+const [ours] = readdirSync(join(process.cwd(), '.claude', 'skills'));
+const skills = mode === 'has a Skill' ? [ours, 'deep-research'] : mode === 'has no Skill' ? [] : [ours];
 say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a shell' ? ['Bash', 'Edit', 'Read', 'Skill', 'Write'] : ['Skill', 'Read', 'Edit', 'Write'], mcp_servers: mode === 'has a connector' ? [{ name: 'mail' }] : [], model, claude_code_version: version, skills, apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
 
 const shape = { system: [text('You are a Claude agent.')], tools: ['Edit', 'Read', 'Skill', 'Write'].map(name => ({ name, description: `${name} something.` })) };
 const talk: Item[] = kept.findLast(one => one.type === 'fake-talk')?.talk ?? [];
-const place = `# Environment\n - Folder: ${process.cwd()}\n\nThe following skills are available for use with the Skill tool:\n\n- khai-playwright: Writes.${mode === 'offers more' ? '\n- review: Looks.' : ''}\n\nToday's date is 2027-01-02.`;
+const place = `# Environment\n - Folder: ${process.cwd()}\n\nThe following skills are available for use with the Skill tool:\n\n- ${ours}: Writes.${mode === 'offers more' ? '\n- review: Looks.' : ''}\n\nToday's date is 2027-01-02.`;
 const own = { role: 'user', content: [text(message)] };
 talk.push(own);
 note({ type: 'user', message: { role: 'user', content: message } });
@@ -51,14 +53,17 @@ async function ask(): Promise<Item> {
 }
 
 const answer = 'I have written it. Nothing was missing.';
-const target = join(process.cwd(), 'playhouses', 'andersen', 'company', 'second.md');
+// The brief says where the text belongs.
+const briefs = join(process.cwd(), 'playhouses/andersen/commissions/playhouses-andersen');
+const [wish] = existsSync(briefs) ? readdirSync(briefs).flatMap(name => /playhouses\/andersen\/(?!commissions)[a-z/]+\.md/.exec(readFileSync(join(briefs, name), 'utf8')) ?? []) : [];
+const target = join(process.cwd(), ...(wish ?? 'playhouses/andersen/company/second.md').split('/'));
 const script: Item[] = after('--resume')
   ? [{ type: 'tool_use', id: `toolu_${number}`, name: 'Edit', input: { file_path: target, old_string: 'Først', new_string: mode === 'mends it' ? '# Først' : 'Siden' } }]
-  : [{ type: 'tool_use', id: 'toolu_0', name: 'Write', input: { file_path: mode === 'writes elsewhere' ? join(process.cwd(), 'notes.md') : mode === 'changes the brief' ? join(process.cwd(), 'playhouses/andersen/commissions/playhouses-andersen/author-brief-narrator.md') : target, content: 'Først kommer teksten.\n' } }];
+  : [{ type: 'tool_use', id: 'toolu_0', name: 'Write', input: { file_path: mode === 'writes elsewhere' ? join(process.cwd(), 'notes.md') : mode === 'changes the brief' ? join(process.cwd(), 'playhouses/andersen/commissions/playhouses-andersen/author-brief-narrator.md') : target, content: mode === 'leaves a gap' ? '# Først\n\nEn linje.\nGAP\n' : mode === 'writes it well' ? '# Først\n\nEn linje.\n' : 'Først kommer teksten.\n' } }];
 
 function use({ name, input }: Item): { content: string; is_error?: true } {
   const refused = { content: 'Permission denied.', is_error: true } as const;
-  if (name === 'Skill') return input.skill === 'khai-playwright' ? { content: 'Launching' } : refused;
+  if (name === 'Skill') return input.skill === ours ? { content: 'Launching' } : refused;
   if (!['Read', 'Write', 'Edit'].includes(name)) return refused;
   if (mode !== 'reaches outside' && relative(process.cwd(), input.file_path).startsWith('..')) return refused;
   if (name === 'Read') return { content: readFileSync(input.file_path, 'utf8') };

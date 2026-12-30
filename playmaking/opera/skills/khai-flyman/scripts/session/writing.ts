@@ -1,11 +1,11 @@
-// One writing session from the accepted yes to its public page: a room with the authorized files only, the first message, and at most three times the output of the format checks.
+// One writing session from the accepted yes to its public page: a room with the authorized files only, the first message, and at most three times what the Skill found in the author's prose.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { findWriting, type AcceptedWriting } from './accepted.ts';
 import { Stop } from './authorization.ts';
-import { runChecks, toCheck } from './format-checks.ts';
 import { lend, refuseBilledKeys, storeOf } from './login.ts';
-import { asMessage, firstMessage, type Message } from './message.ts';
+import { expectReady, finishedIn, inLines, make, placeOf, sortOut } from './making.ts';
+import { asMessage, asProse, firstMessage, type Message } from './message.ts';
 import { expectRoom, fillRoom, hashesIn, refusePlace, sha256, type Room } from './room.ts';
 import { fewVariables } from './run.ts';
 import { command, FAILED, refuseLogin, roomFor, type Stage } from './session.ts';
@@ -13,7 +13,7 @@ import { ENDS, forWriting, keep, placesOf, speak, turnsOf, type Turn, type TurnE
 import { placeInRoom, recordOfWriting } from './writing-record.ts';
 import { measureFor, roomWith, tryWriting, type Given } from './writing-trial.ts';
 
-/** The first message, and three times the format checks. */
+/** The first message, and three times what the Skill found. */
 const MOST_MESSAGES = 4;
 /** What went wrong here has nothing to do with the text. Only then may the reserve begin. */
 const TECHNICAL: TurnEnd[] = ['not started', 'broken off', 'another program', 'another Skill', 'another message', 'error'];
@@ -30,8 +30,7 @@ function prepare(stage: Stage, unit: string, id: string) {
   const message = firstMessage(accepted.message);
   const problem = adapter.refuses(message.text);
   if (problem) throw new Stop(problem);
-  // Whether the format checks run here is known before an author writes, and not afterwards.
-  if (!runChecks(accepted.checks, unit, new Map([[`${unit}/trial.md`, Buffer.from('A trial.\n')]]), stage.environment).found) throw new Stop('the format checks find nothing in a text without any form');
+  expectReady(accepted, stage.environment);
   return { room, failed: roomFor(stage, unit, id, FAILED), accepted, session, adapter, message, program: adapter.find(stage.machine, session.version) };
 }
 
@@ -46,13 +45,14 @@ function givenBy({ authorization: { session }, files, tale }: AcceptedWriting, m
     if (sha256(bytes) !== hash) throw new Stop(`${file} is not the authorized file`);
     return { path, bytes };
   });
-  return { brief: session.brief, message, files: new Map([...files, ...pages].map(({ path, bytes }) => [placeInRoom(path), bytes])) };
+  return { brief: session.brief, message, files: new Map([...files.map(one => ({ path: one.path, bytes: asProse(one) })), ...pages].map(({ path, bytes }) => [placeInRoom(path), bytes])) };
 }
 
 function show(stage: Stage, { authorization: { id, session } }: AcceptedWriting, message: Message) {
   stage.say(`${id}: ${session.program} ${session.version}, ${session.model}, ${session.effort}, at most ${session.minutes} minutes for all messages together`);
-  stage.say(`The author gets these ${session.inputs.length} files and no other, and the brief is ${session.brief}:`);
+  stage.say(`The author gets these ${session.inputs.length} files and no other, as prose, and the brief is ${session.brief}:`);
   for (const { path } of session.inputs) stage.say(`  ${path}`);
+  stage.say(`With ${session.skill} is made: ${session.makes.map(({ path, type }) => `${path} (${type})`).join(', ')}`);
   stage.say(`The first message: ${message.text.trim()}`);
 }
 
@@ -88,18 +88,22 @@ export async function checkWriting(stage: Stage, unit: string, id: string, { tal
 
 type Ready = ReturnType<typeof prepare> & { given: Given };
 
+const hashesOf = ({ files }: Given): Record<string, string> => Object.fromEntries([...files].map(([path, bytes]) => [path, sha256(bytes)]));
+
+function writeRecord(stage: Stage, { room, failed, accepted, message, given }: Ready, unit: string, id: string, turns: Turn[], secrets: string[]): void {
+  const page = recordOfWriting(accepted, message, hashesOf(given), turns, finishedIn(room), existsSync(failed.folder), secrets);
+  mkdirSync(dirname(join(room.record, page.path)), { recursive: true });
+  writeFileSync(join(room.record, page.path), page.text);
+}
+
 /** Sends one message with the login that was lent, judges it, and writes down everything about it before anybody looks at a text. */
-async function send(stage: Stage, unit: string, id: string, { room, failed, accepted, session, adapter, message, program, given }: Ready, before: Turn[], text: string | null, milliseconds: number, seen: string | null): Promise<void> {
+async function send(stage: Stage, unit: string, id: string, ready: Ready, before: Turn[], text: string | null, milliseconds: number, seen: string | null): Promise<void> {
+  const { room, failed, session, adapter, program, given } = ready;
   const number = before.length + 1;
   const places = placesOf(room, number);
   const expected = await measureFor(stage, adapter, session, given);
-  const wasGiven = Object.fromEntries([...given.files].map(([path, bytes]) => [path, sha256(bytes)]));
-  const write = (turn: Turn, secrets: string[]) => {
-    keep(room, turn);
-    const page = recordOfWriting(accepted, message, wasGiven, [...before, turn], existsSync(failed.folder), secrets);
-    mkdirSync(dirname(join(room.record, page.path)), { recursive: true });
-    writeFileSync(join(room.record, page.path), page.text);
-  };
+  const wasGiven = hashesOf(given);
+  const write = (turn: Turn, secrets: string[]) => { keep(room, turn); writeRecord(stage, ready, unit, id, [...before, turn], secrets); };
   stage.say(`The program gets these variables of this computer and no other: ${Object.keys(fewVariables(stage.environment)).join(', ')}`);
 
   const { result: { turn, remarks }, secrets, problem } = await lend(adapter.login, storeOf(stage.home, adapter.name), room, stage.machine.rooms, async lent => {
@@ -124,7 +128,7 @@ async function send(stage: Stage, unit: string, id: string, { room, failed, acce
   for (const path of Object.keys(turn.work).filter(one => wasGiven[one] !== turn.work[one])) stage.say(`  ${path in wasGiven ? 'changed' : 'new'}: ${join(room.work, ...path.split('/'))}`);
   if (turn.end === 'added later') stage.say(`Look: the program added words of its own to the talk.${lines} Nothing more goes to the author before the Owner has said that they do no harm. Then add to the next line: --seen ${turn.look}`);
   stage.say('Change nothing in that folder.');
-  stage.say(MOST_MESSAGES > number ? `The next line runs the format checks on these files. If they find something, exactly their output goes to the author, and otherwise nothing does: ${command(unit, id, 'return')}. ${MOST_MESSAGES - number} left` : 'No further message is allowed.');
+  stage.say(`The next line makes the finished files out of these pages. ${MOST_MESSAGES > number ? `If the Skill finds something in the prose, exactly that goes to the author, and otherwise nothing does. ${MOST_MESSAGES - number} left` : 'No further message is allowed, so nothing goes to the author'}: ${command(unit, id, 'return')}`);
   stage.say(`The author misses something or asks for a loan: stop and ask the Owner. The public page: ${command(unit, id, 'record')} <worktree>`);
 }
 
@@ -135,13 +139,13 @@ export async function startWriting(stage: Stage, unit: string, id: string): Prom
   const ready = prepare(stage, unit, id);
   const { room, accepted, session, message } = ready;
   if (!existsSync(room.folder)) throw new Stop('there is no room yet. Run setup first');
-  expectRoom(room, new Map([[room.message, sha256(message.text)], ...session.inputs.map(({ path, sha256: hash }) => [join(room.work, ...placeInRoom(path).split('/')), hash] as const)]));
   const given = givenBy(accepted, message, accepted.tale.length ? join(room.work, 'tale') : null);
+  expectRoom(room, new Map([...roomWith(room, given)].map(([path, content]) => [path, sha256(content)])));
   show(stage, accepted, message);
   await send(stage, unit, id, { ...ready, given }, [], null, session.minutes * (stage.minute ?? 60_000), null);
 }
 
-/** Runs the format checks on what the author made, and gives the author their output in the same conversation. It takes no text from anybody. Says whether something was sent. */
+/** Makes the finished files out of the author's pages, and gives the author what the Skill found in the prose, in the same conversation. It takes no text from anybody. Says whether something was sent. */
 export async function giveBack(stage: Stage, unit: string, id: string, seen: string | null = null): Promise<boolean> {
   refuseBilledKeys(stage.environment, Object.values(stage.adapters).flatMap(({ login }) => login.refused));
   const ready = prepare(stage, unit, id);
@@ -151,26 +155,33 @@ export async function giveBack(stage: Stage, unit: string, id: string, seen: str
   if (!last) throw new Stop('there is no session yet');
   if (last.end !== 'done' && last.end !== 'added later') throw new Stop(`this session is over: ${ENDS[last.end]}`);
   if (last.end === 'added later' && last.look !== seen) throw new Stop(`the program added words of its own to the last message. They stand in ${placesOf(room, last.number).look} and are private. Once the Owner has said that they do no harm, add: --seen ${last.look}`);
-  if (turns.length >= MOST_MESSAGES) throw new Stop('no further message is allowed');
 
   const now = hashesIn(room.work);
   const changed = [...new Set([...Object.keys(now), ...Object.keys(last.work)])].filter(path => now[path] !== last.work[path]);
   if (changed.length) throw new Stop(`the author's folder has changed since the last message: ${changed.join(', ')}`);
-  const left = session.minutes * (stage.minute ?? 60_000) - turns.reduce((all, { milliseconds }) => all + milliseconds!, 0);
-  if (left <= 0) throw new Stop('the time is used up');
   // The author may have changed a file that was given, so the trial takes what the authorization names.
   const given = givenBy(accepted, message, accepted.tale.length ? join(room.work, 'tale') : null);
 
-  const made = toCheck(unit, Object.keys(now).filter(path => !given.files.has(path)));
-  if (!made.length) throw new Stop(`the author made no text of ${unit}, so there is nothing to check`);
-  const texts = new Map(made.map(path => [path, readFileSync(join(room.work, ...path.split('/')))]));
-  for (const [path, bytes] of texts) if (sha256(bytes) !== last.work[path]) throw new Stop(`the author's folder has changed since the last message: ${path}`);
-  const { found, output } = runChecks(accepted.checks, unit, texts, stage.environment);
-  stage.say(`The format checks looked at ${made.join(', ')} and say:`);
+  const { asked, missing, beside } = sortOut(session.makes, Object.keys(now).filter(path => !given.files.has(path)));
+  if (beside.length) stage.say(`Nobody asked for these, and they are left alone: ${beside.join(', ')}`);
+  if (missing.length) stage.say(`Not there: ${missing.join(', ')}`);
+  if (!asked.length) throw new Stop(`${missing.join(', ')} is not there, so there is nothing to make a file of`);
+  const pages = new Map(asked.map(path => [path, readFileSync(join(room.work, ...path.split('/')))]));
+  for (const [path, bytes] of pages) if (sha256(bytes) !== last.work[path]) throw new Stop(`the author's folder has changed since the last message: ${path}`);
+  const { files, findings, faults } = make(accepted, room, pages, stage.environment);
+  writeRecord(stage, { ...ready, given }, unit, id, turns, []);
+  for (const path of files) stage.say(`  made: ${placeOf(room, path)}`);
+  if (faults.length) throw new Stop(`something is wrong with the technical lines:\n${inLines(faults)}That is ours and not the author's. Nothing goes to the author, and no message was used`);
+  if (!findings.length) { stage.say(`${session.skill} looked at ${asked.join(', ')} and finds nothing. Nothing goes to the author, and no message was used`); return false; }
+  const output = inLines(findings);
+  stage.say(`${session.skill} looked at ${asked.join(', ')} and finds in the prose, by the lines of the author's own pages:`);
   stage.say(output.trimEnd());
-  if (!found) { stage.say('They find nothing. Nothing goes to the author, and no message was used'); return false; }
+  const over = 'The text goes to the Owner as it is';
+  if (turns.length >= MOST_MESSAGES) { stage.say(over); throw new Stop('no further message is allowed'); }
+  const left = session.minutes * (stage.minute ?? 60_000) - turns.reduce((all, { milliseconds }) => all + milliseconds!, 0);
+  if (left <= 0) { stage.say(over); throw new Stop('the time is used up'); }
   const problem = adapter.refuses(asMessage(output).text);
-  if (problem) throw new Stop(`their output can't go to the author as it is: ${problem}`);
+  if (problem) throw new Stop(`this can't go to the author as it is: ${problem}`);
   await send(stage, unit, id, { ...ready, given }, turns, output, left, seen);
   return true;
 }

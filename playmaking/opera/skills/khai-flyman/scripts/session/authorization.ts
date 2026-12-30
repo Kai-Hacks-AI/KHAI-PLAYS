@@ -6,8 +6,10 @@ export class Stop extends Error {}
 
 export type Listed = { path: string; sha256: string };
 export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[] };
+/** One text that an author is asked for, or a folder of them, which ends with a slash. `says` holds the technical lines whose value the Owner decides. */
+export type Made = { path: string; type: string; says: Record<string, string | null> };
 /** A session in which an author writes: the brief, everything else that lies in the folder, and the first message. */
-export type Writing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { message: Listed; inputs: Listed[]; brief: string; /** The one Playhouse from which a Play may borrow. */ house: string | null; reserve: 0 | 1 };
+export type Writing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { message: Listed; inputs: Listed[]; brief: string; /** The one Skill that the author is offered, and what is made with it. */ skill: string; makes: Made[]; /** The one Playhouse from which a Play may borrow. */ house: string | null; reserve: 0 | 1 };
 type Common = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string };
 export type Authorization = Common & { session: Session };
 export type WritingAuthorization = Common & { session: Writing };
@@ -26,7 +28,7 @@ const FIELDS = {
   evidence_pins: ['promptbook_sha256', 'scorer_sha256', 'harness_commit'],
   session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'layout', 'message'],
   reserve: ['reading'],
-  writing: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'message', 'inputs'],
+  writing: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'skill', 'makes', 'message', 'inputs'],
   writingReserve: ['writing'],
   file: ['path', 'sha256'],
 };
@@ -64,21 +66,26 @@ function kindOf(path: string, unit: string, commission: string): 'question' | 't
 }
 
 export const WRITING_TOOLS = ['Read', 'Write', 'Edit', 'Skill'];
-/** The one Skill that an author is offered, and where it lies in the repository. */
-export const SKILL = 'khai-playwright';
-export const SKILL_FOLDER = `playmaking/opera/skills/${SKILL}`;
+/** Where the Skills lie in the repository. */
+export const SKILLS = 'playmaking/opera/skills';
 /** The two lenses are tried on readers first, so no author gets them. */
 const LENSES = ['grimm', 'andersen'];
 
 /** What an author may get. A Play may borrow single texts from the Company of a Playhouse, and the overview of that Company is a record. Everything not named here is refused. */
-function givenAs(path: string, unit: string, commission: string): 'brief' | 'tale' | 'skill' | 'house' | 'pattern' | null {
+function givenAs(path: string, unit: string, commission: string, skill: string): 'brief' | 'tale' | 'skill' | 'house' | 'pattern' | null {
   const folder = `${commissionFolder({ unit, commission })}/`;
   if (path.startsWith(folder)) return /^author-brief(-[a-z0-9]+)*\.md$/.test(path.slice(folder.length)) ? 'brief' : null;
   if (/^tale\/[a-z0-9-]+\.(jpg|png|txt)$/.test(path)) return 'tale';
-  if (path.startsWith(`${SKILL_FOLDER}/`)) return 'skill';
+  if (path.startsWith(`${SKILLS}/${skill}/`)) return 'skill';
   if (unit.startsWith('plays/') && /^playhouses\/[a-z0-9-]+\/company\/(?!README\.md$)([a-z0-9-]+\/)*[a-z0-9-]+\.md$/.test(path)) return 'house';
   const pattern = /^patterns\/([a-z0-9-]+)\/(?!(.*\/)?(rehearsals|commissions)\/)([a-z0-9-]+\/)*[a-z0-9-]+\.md$/.exec(path)?.[1];
   return pattern && !LENSES.includes(pattern) && !path.endsWith('/sourcebook.md') ? 'pattern' : null;
+}
+
+/** What an author may make: texts of the unit. Records, Sourcebooks and the files that programs look for are none. */
+function mayBeMade(path: string, unit: string, commission: string): boolean {
+  const folder = path.endsWith('/');
+  return path !== `${unit}/` && kindOf(folder ? `${path}x.md` : path, unit, commission) === 'text' && !path.startsWith(`${unit}/commissions/`) && !/(^|\/)readme\.md$/i.test(path);
 }
 
 type Fields = (value: unknown, names: string[], where: string) => Record<string, unknown>;
@@ -174,18 +181,31 @@ export const readWriting = (text: string): WritingAuthorization => readAll(text,
   check(typeof path === 'string' && path.startsWith(inCommission) && /^writing(-[a-z0-9]+)+\.md$/.test(path.slice(inCommission.length)), `${JSON.stringify(path)} is no first message, a file writing-<name>.md of this commission`);
   check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
 
+  const skill = typeof one.skill === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(one.skill) ? one.skill : '';
+  check(skill !== '', 'the session: skill is no plain name');
   const inputs = listed(one.inputs, 'inputs');
+  const makes: Made[] = [];
+  check(Array.isArray(one.makes) && one.makes.length > 0, 'the session makes nothing');
+  for (const entry of Array.isArray(one.makes) ? one.makes : []) {
+    const { path: place, type, ...says } = entry !== null && typeof entry === 'object' ? entry as Record<string, unknown> : {};
+    if (typeof place !== 'string' || !PLAIN_PATH.test(place.replace(/\/$/, ''))) { check(false, `${JSON.stringify(place)} is no plain path`); continue; }
+    check(mayBeMade(place, unit, commission) && !inputs.some(({ path }) => path === place), `${place} must not be made here`);
+    check(!makes.some(({ path }) => path.toLowerCase() === place.toLowerCase()), `${place} stands twice`);
+    check(typeof type === 'string' && /^[a-z][a-z0-9-]*$/.test(type), `${place} has no type`);
+    for (const [name, value] of Object.entries(says)) check(/^[a-z][a-z0-9_-]*$/.test(name) && (value === null || typeof value === 'string' && value.trim() !== '' && !/[\r\n]/.test(value)), `${place}: ${name} is neither one line nor null`);
+    makes.push({ path: place, type: String(type), says: says as Made['says'] });
+  }
   const briefs: string[] = [];
   const houses = new Set<string>();
   for (const { path } of inputs) {
-    const kind = givenAs(path, unit, commission);
+    const kind = givenAs(path, unit, commission, skill);
     check(kind !== null, `${path} must not reach this author`);
     if (kind === 'brief') briefs.push(path);
     if (kind === 'house') houses.add(path.split('/').slice(0, 2).join('/'));
   }
   check(briefs.length === 1, 'the author needs exactly one brief, a file author-brief-<name>.md of this commission');
   check(houses.size <= 1, 'the author would get texts of more than one Playhouse');
-  return { message: { path: String(path), sha256: String(sha256) }, inputs, brief: briefs[0], house: [...houses][0] ?? null, reserve };
+  return { message: { path: String(path), sha256: String(sha256) }, inputs, brief: briefs[0], skill, makes, house: [...houses][0] ?? null, reserve };
 });
 
 /** Which of the two it is. Whether it is right is asked elsewhere. */

@@ -5,13 +5,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
-import { wrongPackages, type Checks } from './format-checks.ts';
-import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, readWriting, REPOSITORY, roleIn, SKILL_FOLDER, split, Stop, type Authorization, type Listed, type WritingAuthorization } from './authorization.ts';
+import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, readWriting, REPOSITORY, roleIn, SKILLS, split, Stop, type Authorization, type Listed, type WritingAuthorization } from './authorization.ts';
+import { readSkill, wrongPackages, type Skill } from './skill.ts';
 
 export type AcceptedFile = Listed & { bytes: Buffer };
 export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null };
 /** `tale` lies in no repository. Whoever makes the room brings it, and only its hashes stand in the authorization. */
-export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder' | 'files'> & { authorization: WritingAuthorization; message: AcceptedFile; tale: Listed[]; checks: Checks };
+export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder' | 'files'> & { authorization: WritingAuthorization; message: AcceptedFile; tale: Listed[]; skill: Skill;
+  /** What stands above the brief, which no author sees, and whether the author is told of a path. */
+  front: Record<string, unknown>; named(path: string): boolean };
 
 const DEFAULT_BRANCH = 'repertoire';
 const FLYMAN = 'playmaking/opera/skills/khai-flyman';
@@ -164,19 +166,25 @@ export function findWriting(asked: Asked): AcceptedWriting {
   const found = find(asked);
   const authorization = readWriting(found.text);
   const readFile = prove(found, authorization, asked);
-  const { pin, session: { message, inputs, brief, house } } = authorization;
+  const { pin, session: { message, inputs, brief, house, skill: name } } = authorization;
   const tale = inputs.filter(({ path }) => path.startsWith('tale/'));
   const files = inputs.filter(one => !tale.includes(one)).map(readFile);
   const first = readFile(message);
 
-  const has = files.map(({ path }) => path).filter(path => path.startsWith(`${SKILL_FOLDER}/`));
-  const whole = ['SKILL.md', 'references/'].flatMap(path => found.git.entries(pin, `${SKILL_FOLDER}/${path}`, '-r')).map(({ path }) => path);
+  // Everything of the Skill comes from the same commit: what the author reads, and the command that the author never sees.
+  const own = `${SKILLS}/${name}/`;
+  const lies = found.git.entries(pin, own, '-r').filter(({ mode, path }) => mode === '100644' && !path.endsWith('.test.ts')).map(({ path, object }) => ({ path: path.slice(own.length), object }));
+  const has = files.filter(({ path }) => path.startsWith(own)).map(({ path }) => path.slice(own.length));
+  const whole = lies.map(({ path }) => path).filter(path => path === 'SKILL.md' || path.startsWith('references/'));
   const differ = [...whole.filter(path => !has.includes(path)), ...has.filter(path => !whole.includes(path))];
-  if (differ.length || !whole.length) throw new Stop(`the author gets the Skill whole, SKILL.md and its references. Listed and there aren't the same: ${differ.join(', ') || 'there is none'}`);
+  if (differ.length || !whole.length) throw new Stop(`the author gets the Skill whole, SKILL.md and its references. Listed and there aren't the same: ${differ.map(path => own + path).join(', ') || 'there is none'}`);
+  const skill = readSkill(name, new Map(lies.map(({ path, object }) => [path, found.git.blob(object)])), asked.runner ?? ownFolder);
+  const folder = `${found.folder}/`;
+  for (const { path } of files) if (!path.startsWith(own) && !path.startsWith(folder) && !skill.gets.some(start => path.startsWith(start))) throw new Stop(`${name} doesn't let an author read ${path}`);
+
   if (!first.bytes.includes(brief)) throw new Stop(`${message.path} doesn't name the brief ${brief}`);
-  if (house && !files.find(({ path }) => path === brief)!.bytes.includes(`${house}/company/`)) throw new Stop(`the brief doesn't speak of ${house}, so none of its texts may lie in this room`);
-  // The author never sees the scripts. The runner runs them, and they come from the same commit as the Skill that the author reads.
-  const program = ['package.json', 'package-lock.json', 'scripts/', 'references/'].flatMap(path => found.git.entries(pin, `${SKILL_FOLDER}/${path}`, '-r')).filter(({ mode, path }) => mode === '100644' && !path.endsWith('.test.ts'));
-  const checks: Checks = { files: new Map(program.map(({ path, object }) => [path.slice(SKILL_FOLDER.length + 1), found.git.blob(object)])), runner: asked.runner ?? ownFolder };
-  return { authorization, checks, message: first, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files, tale };
+  const { front, body } = split(files.find(({ path }) => path === brief)!.bytes.toString('utf8'), brief);
+  if (house && !body.includes(`${house}/company/`)) throw new Stop(`the brief doesn't speak of ${house}, so none of its texts may lie in this room`);
+  const told = body + split(first.bytes.toString('utf8'), message.path).body;
+  return { authorization, skill, front, named: path => told.includes(path), message: first, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files, tale };
 }

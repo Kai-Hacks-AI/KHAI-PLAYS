@@ -2,6 +2,8 @@
 
 In a writing session a model writes texts for a commission. It works in a folder that holds its brief, one Skill and whatever else the authorization names. It can read, write and edit there and open the Skill, and nothing more.
 
+**The author writes prose, and the runner makes the file.** The author’s page has a title, one line on the voice if there is one, and the chapters. The technical lines above a finished file come from the authorization, the brief and the runner, and an author neither sees nor writes them. Which lines there are, and what a good text is, says the Skill. The runner knows no type and no template.
+
 The runner is the one of the [readings](reading-sessions.md). Setting up a computer, the login, the look at GitHub’s state of now and the check of the runner itself are the same and are described there. Only Claude Code can hold an author.
 
 ## The steps
@@ -13,7 +15,7 @@ The runner is the one of the [readings](reading-sessions.md). Setting up a compu
 | `khai-plays session <unit> <authorization> check` | The trial with the files of this author | no |
 | `khai-plays session <unit> <authorization> setup` | Makes the room | no |
 | `khai-plays session <unit> <authorization> start` | Starts the author with the first message. **It needs the Owner’s yes** | **yes** |
-| `khai-plays session <unit> <authorization> return` | Runs the format checks on what the author made. If they find something, their output goes to the author in the same conversation, three times at most | **yes** |
+| `khai-plays session <unit> <authorization> return` | Makes the finished files out of the author’s pages and lets the Skill check them. What it finds in the prose goes to the author in the same conversation, three times at most | **yes** |
 | `khai-plays session <unit> <authorization> record <worktree>` | Puts the public page about the session into a worktree | no |
 
 If the author gets the pages of a tale, `check` and `setup` need `--tale <folder>`. Those pages lie in no repository, and the authorization holds their hashes.
@@ -31,6 +33,11 @@ sessions:
     program: Claude Code 2.1.358
     tools: [Read, Write, Edit, Skill]
     minutes: 120                # for all messages together
+    skill: khai-playwright      # the one Skill, a folder in playmaking/opera/skills
+    makes:                      # each text that the author is asked for
+      - path: <unit>/personas/<name>.md
+        type: persona
+        owner: <unit>/playhouse.md
     message:
       path: <unit>/commissions/<commission>/writing-<name>.md
       sha256: "<of the file>"
@@ -45,31 +52,34 @@ ceiling: 2                      # the session and its reserve
 ```
 
 - **The first message is a file `writing-<name>.md` of the commission.** Without its front matter it is what the author hears first, and it names the brief. So the Owner accepts it together with everything else.
-- **Exactly one brief.** Beside it an author may get the Skill `khai-playwright`, which has to be whole, `SKILL.md` with all of `references/`, and texts of opened Patterns without their Sourcebooks. The two lenses, `patterns/grimm` and `patterns/andersen`, are refused.
+- **Exactly one brief.** Beside it an author may get the one Skill that the session names, which has to be whole, `SKILL.md` with all of `references/`, and texts of opened Patterns without their Sourcebooks. The two lenses, `patterns/grimm` and `patterns/andersen`, are refused.
+- **`makes` names each text, or a folder that ends with a slash,** whose pages all have the one type. The brief or the first message has to name the path in its prose. Beside `path` and `type` stand the technical lines that the Skill takes from the authorization, for a text of a house its `owner`. A line that a text doesn’t have is written as `null`. The language comes from the brief, from the field `<type>_front_matter` or `front_matter`.
+- **The Skill can narrow what an author gets,** and never widen it.
 - **A Play may borrow single texts from the Company of one Playhouse,** if its brief speaks of that Company. The overview of the Company is a record and is refused.
 - **Everything else is refused by its path:** other briefs, the operator’s page, records, authorizations, Sourcebooks.
 - **The number is free in every open commission of the unit.** A house can have two, and the runner refuses a number that stands in both.
 
 ## What the runner watches
 
-- **The room holds the authorized files and nothing else.** It lies outside every profile and repository. Before the start every file is compared once more with the authorization.
+- **The room holds the authorized files as prose and nothing else.** Above a text the author finds its title and its voice, and above the Skill its name and description. The record names two hashes for each: of the file in the repository, and of what the author got. The room lies outside every profile and repository. Before the start every file is compared once more with the authorization.
 - **Before each message the runner tries the same files with a stand-in.** The stand-in asks for eleven steps: to open the Skill, read the brief, write and edit, and then for what an author must not do, which is reading and writing outside, reading the login, the shell, and a Skill of the program itself. If one limit doesn’t hold, nothing begins.
 - **What went to the model is compared with that trial,** line by line and in order. The first request is judged with the author’s first words. With one line more or fewer the program is ended at once, and the session is over.
 - **What the program adds later on is told apart.** The author’s work can go on, but nothing more goes back before the Owner has seen the lines. They are private and may say whose login it is. `return` then needs `--seen` with their hash.
 - **Model, effort, version, tools, connectors and Skills** have to be the authorized ones in each message.
 - **The time limit holds for all messages together,** and the login has to last until then.
 - **Nothing in the author’s folder may change between two messages.** With one line changed or added in a file, nothing is sent.
-- **No word of the operator reaches the author.** `return` takes no text and no file. The runner checks the author’s files itself, as they are at that moment, and sends exactly what the checks say. So the output about an earlier version can’t be sent either.
-- **The checks are those of the Skill that the author reads,** taken from the same commit, with the packages of the runner. Whether they run here is tried before a room is made. If their output names anything beside the author’s files, nothing is sent.
+- **No word of the operator reaches the author.** `return` takes no text and no file. The runner makes and checks the files itself, from the pages as they are at that moment, and sends exactly what the Skill found in the prose. So nothing about an earlier version can be sent either.
+- **The command comes from the Skill that the author reads,** from the same commit, with the packages of the runner. It runs as a program of its own in an empty folder, without the login. Whether it works here, and whether every technical line has a source, is tried before a room is made. If it fails, or names anything beside the author’s files, nothing is sent.
+- **A fault in the technical lines is ours.** The runner says so and stops, the author hears nothing, and none of the three is used.
 - **The login lies in the room only while the program runs,** and everything that is kept is searched for it.
 
 ## After a message
 
-The author’s files lie in the folder `work` of the room. Look at them, and change nothing. `return` checks every text of the unit that the author made. The text for the Sourcebook is not among them, because the checks don’t know its form.
+The author’s pages lie in the folder `work` of the room. Look at them, and change nothing. `return` makes a file out of each page that `makes` names, and puts it into the folder `made`, under its path in the repository. **The files in `made` are the ones to deliver.** A page keeps its `guid` when its file is made again. Whatever else the author wrote is named and left alone, such as the text for the Sourcebook.
 
-- **They find something:** the output is shown and goes to the author. That is one of three.
-- **They find nothing:** nothing is sent, and none of the three is used.
-- **A fourth is refused,** whatever the checks say. Then the text goes to the Owner as it is.
+- **The Skill finds something in the prose:** it is shown and goes to the author, with the lines of the author’s own page. That is one of three.
+- **It finds nothing:** nothing is sent, and none of the three is used.
+- **After the third** `return` still makes the files and shows what is found, and sends nothing. Then the text goes to the Owner as it is.
 
 If the author misses something or asks for a loan, stop and ask the Owner.
 

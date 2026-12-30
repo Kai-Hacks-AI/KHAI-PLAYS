@@ -2,34 +2,63 @@
 import { commission, folder, git, page, sha256, stage, unit, type Form } from './fixture.ts';
 import type { TestContext } from 'node:test';
 
-export const SKILL_FOLDER = 'playmaking/opera/skills/khai-playwright';
+/** One invented Skill: its name, one type of its own, and the technical lines above a text of that type. */
+export type Invented = { name: string; type: string; lines: Record<string, { from: string; optional?: boolean }>; gets?: string[] };
+export const folderOf = (name: string) => `playmaking/opera/skills/${name}`;
+/** The small Skill of most tests. */
+export const playwright: Invented = {
+  name: 'khai-playwright', type: 'position', gets: ['patterns/', 'playhouses/'],
+  lines: { title: { from: 'page' }, type: { from: 'type' }, language: { from: 'brief' }, owner: { from: 'authorization', optional: true }, guid: { from: 'new' } },
+};
+export const SKILL_FOLDER = folderOf(playwright.name);
 export const brief = `${folder}/author-brief-narrator.md`;
+export const target = `${unit}/company/second.md`;
 export const first: [string, string] = [`${folder}/writing-narrator.md`, page('Første besked', `Read ${brief} and write the text that it asks for. Use the khai-playwright Skill.`)];
+
+/** What this author reads of a Skill, and what of it stays behind. */
+export const readOf = ({ name, type }: Invented): Record<string, string> => ({
+  [`${folderOf(name)}/SKILL.md`]: `---\nname: ${name}\ndescription: Writes a text of a house.\nlicense: CC-BY-NC-SA-4.0\n---\n\nRead references/${type}.md first.\n`,
+  [`${folderOf(name)}/references/${type}.md`]: `# ${type}\n\nIt is where something happens.\n`,
+});
+/** The command of an invented Skill. It wants a heading in the first line of a page and quotes the first word that stands there instead. A line with a gap is a matter of the prose, and stony soil is one of the technical lines. */
+export const COMMAND = `import { readFileSync } from 'node:fs';
+const [word, ...rest] = process.argv.slice(2);
+const done = (outcome: string, detail: object) => { console.log(JSON.stringify({ schema: 'kaal-shares/result@1', tool: 'invented', kind: 'deterministic', execution: 'COMPLETED', diagnostics: [], outcome, detail })); process.exitCode = outcome === 'PASS' ? 0 : 1; };
+if (word === 'compose') {
+  const { type, page, known } = JSON.parse(readFileSync(0, 'utf8'));
+  const [head, ...prose] = page.split('\\n');
+  const [mark, ...title] = head.split(/\\s/);
+  if (mark !== '#') done('FAIL', { findings: [{ line: 1, part: 'prose', message: '"' + mark + '" is no heading.' }] });
+  else {
+    const above = ['title: ' + title.join(' '), 'type: ' + type, ...Object.entries(known).filter(([, value]) => value !== null).map(([name, value]) => name + ': ' + value)];
+    done('PASS', { findings: [], file: ['---', ...above, '---', ...prose].join('\\n'), pageLines: [null, 1, ...above.slice(1).map(() => null), null, ...prose.map((_: string, at: number) => at + 2)] });
+  }
+} else {
+  const findings = rest.flatMap(path => readFileSync(path, 'utf8').split('\\n').flatMap((line, at) => at === 0 && line !== '---' ? [{ path, line: 1, part: 'technical', message: 'It has no technical lines.' }]
+    : line.startsWith('GAP') ? [{ path, line: at + 1, part: 'prose', message: 'Here something is missing.' }] : line === 'soil: stone' ? [{ path, line: at + 1, part: 'technical', message: 'Nothing grows on stone.' }] : []));
+  done(findings.length ? 'FAIL' : 'PASS', { findings });
+}
+`;
+export const behind = ({ name, type, lines, gets }: Invented): Record<string, string> => ({
+  [`${folderOf(name)}/runner.json`]: JSON.stringify({ contract: 1, command: 'scripts/for-the-runner.ts', types: { [type]: { prose: `references/${type}.md`, lines: 'templates/lines.json' }, scroll: { prose: `references/${type}.md` } }, ...(gets ? { author: { gets } } : {}) }),
+  [`${folderOf(name)}/templates/lines.json`]: JSON.stringify(lines),
+  [`${folderOf(name)}/package.json`]: '{"type":"module"}\n',
+  [`${folderOf(name)}/package-lock.json`]: '{"packages":{"node_modules/tool":{"version":"1.0.0","integrity":"sha512-right"}}}\n',
+  [`${folderOf(name)}/scripts/for-the-runner.ts`]: COMMAND,
+});
 /** Everything that this author may see. */
 export const inputs: Record<string, string> = {
-  [brief]: page('Opgave', 'Skriv en fortæller, playhouses/andersen/company/second.md.'),
-  [`${SKILL_FOLDER}/SKILL.md`]: '---\nname: khai-playwright\ndescription: Writes a text of a house.\n---\n\nRead references/place.md first.\n',
-  [`${SKILL_FOLDER}/references/place.md`]: '# Place\n\nA place is where something happens.\n',
+  [brief]: page('Opgave', `Skriv en fortæller, ${target}.`, 'position_front_matter:\n  language: da\n'),
+  ...readOf(playwright),
   'patterns/language/engine.md': page('Engine', 'Words.'),
 };
-/** Lies in the Skill as well, and no author gets it. These small checks want a heading in the first line, and they quote the first word that stands there instead. */
-export const program: Record<string, string> = {
-  [`${SKILL_FOLDER}/package.json`]: '{"type":"module"}\n',
-  [`${SKILL_FOLDER}/package-lock.json`]: '{"packages":{"node_modules/tool":{"version":"1.0.0","integrity":"sha512-right"}}}\n',
-  [`${SKILL_FOLDER}/scripts/check-object.ts`]: `import { readFileSync } from 'node:fs';
-for (const path of process.argv.slice(2) as string[]) {
-  const [word] = readFileSync(path, 'utf8').split(/\\s/);
-  if (word === '#') console.log(path + ': passed.');
-  else { console.error(path + ':1: "' + word + '" is no heading.'); process.exitCode = 1; }
-}
-`,
-  [`${SKILL_FOLDER}/scripts/check-persona.ts`]: 'console.log("Read each Persona once more.");\n',
-};
-/** What these checks say about the text of the author in the tests. */
-export const says = (word: string) => `playhouses/andersen/company/second.md:1: "${word}" is no heading.\n`;
+/** Lies in the Skill as well, and no author gets it. */
+export const program = behind(playwright);
+/** What the Skill says about the page of the author in the tests. */
+export const says = (word: string) => `${target}:1: "${word}" is no heading.\n`;
 
-export type WritingForm = Omit<Form, 'message'> & { first?: [string, string]; inputs?: [string, string][] };
-export function writingAuthorization({ pin, harness, id = 'auth-006', supersedes = 'null', change = text => text, first: [path, sha] = [first[0], sha256(first[1])], inputs: given = Object.entries(inputs).map(([name, text]) => [name, sha256(text)]) }: WritingForm): string {
+export type WritingForm = Omit<Form, 'message'> & { first?: [string, string]; inputs?: [string, string][]; skill?: string; makes?: Record<string, string | null>[] };
+export function writingAuthorization({ pin, harness, id = 'auth-006', supersedes = 'null', change = text => text, first: [path, sha] = [first[0], sha256(first[1])], skill = playwright.name, makes = [{ path: target, type: 'position', owner: `${unit}/playhouse.md` }], inputs: given = Object.entries(inputs).map(([name, text]) => [name, sha256(text)]) }: WritingForm): string {
   return change(`---
 title: Authorization of the session that writes a narrator
 language: en
@@ -54,6 +83,9 @@ sessions:
     program: Claude Code 2.1.358
     tools: [Read, Write, Edit, Skill]
     minutes: 60
+    skill: ${skill}
+    makes:
+${makes.map(one => Object.entries(one).map(([name, value], at) => `      ${at ? ' ' : '-'} ${name}: ${value}`).join('\n')).join('\n')}
     message:
       path: ${path}
       sha256: "${sha}"

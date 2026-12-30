@@ -62,7 +62,7 @@ export function forWriting(adapter: Adapter): ForWriting {
 }
 
 type Asked = {
-  stage: Stage; adapter: Adapter; program: Program; room: Room; session: Pick<Writing, 'program' | 'version' | 'model' | 'effort'>;
+  stage: Stage; adapter: Adapter; program: Program; room: Room; session: Pick<Writing, 'program' | 'version' | 'model' | 'effort' | 'skill'>;
   number: number; conversation: string | null; milliseconds: number;
   /** The measure from the trial. Only in a trial itself there is none. */
   expected: Expected | null;
@@ -84,7 +84,7 @@ export async function speak({ stage, adapter, program, room, session, number, co
     input: ours.at(-1)!, milliseconds, said: places.said, errors: places.errors, ...(stage.stop ? { stop: stage.stop } : {}),
     // With anything else than allowed it is stopped at once, and not after an hour of writing.
     async watch(line) {
-      const greeting = writing.greets(line);
+      const greeting = writing.greets(line, session.skill);
       if (greeting) return !differsFrom(session, greeting, true).length;
       if (!expected || compared || !writing.speaks(line)) return true;
       compared = true;
@@ -98,7 +98,7 @@ export async function speak({ stage, adapter, program, room, session, number, co
   });
 
   const said = done.began ? readFileSync(places.said) : null;
-  const told = said ? writing.read(said.toString('utf8'), room) : null;
+  const told = said ? writing.read(said.toString('utf8'), room, session.skill) : null;
   const verdict = expected && said ? judge(requests(), expected) : null;
   let look: string | null = null;
   if (verdict?.lines.length) { const text = `${verdict.lines.join('\n')}\n`; writeFileSync(places.look, text); look = sha256(text); }

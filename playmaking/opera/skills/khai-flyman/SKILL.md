@@ -22,4 +22,4 @@ When an accepted authorization asks for a reading, run it as described in [readi
 
 ## Writing sessions
 
-When an accepted authorization lets an author write, run the session as described in [writing sessions](references/writing-sessions.md). It is the same runner, with the same login and the same care. The author gets the authorized files and one Skill, and nothing goes back to them but the output of the format checks. Never add a word of your own, and never use the reserve because a text is weak.
+When an accepted authorization lets an author write, run the session as described in [writing sessions](references/writing-sessions.md). It is the same runner, with the same login and the same care. The author gets the authorized files and one Skill, and nothing goes back to them but what the Skill finds in their prose. The author writes pages, and the runner makes the finished files out of them. Never add a word of your own, and never use the reserve because a text is weak.
