@@ -4,6 +4,8 @@
 
 **We support it, and we found the best reason in our own archive.** The Intendant's first question, what a single Plot has to carry from the complete Play, was half answered in an earlier rehearsal. Three Directors staged a part of a Play. Two began in the middle, because their Play fixed how the Plot before ends. The third kept to the first Plot, because the later ones hang on choices that nobody had played yet. The report [proposed a clarification for the Director Skill](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/5011f2b/playmaking/opera/rehearsals/playwright-director-handoff/05-evolution/README.md). **It isn't in the Skill today, and nobody was answerable for deciding whether it should be.**
 
+**The Owner has decided both open lines (30 December):** the Dramaturg proposes and the Owner changes a concept, and somebody without a hand in a Pattern evaluates it. [The page is drafted](../company-commission/dramaturg/README.md) (company/112).
+
 ## The remit
 
 **The Dramaturg asks what our theatre concepts let people make.** What does a Plot, a Position or a Pattern let a Playwright write and a Director stage? Where does it stop helping? What did one Production show that the next should know?
