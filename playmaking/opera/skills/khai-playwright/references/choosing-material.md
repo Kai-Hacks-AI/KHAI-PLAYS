@@ -2,9 +2,9 @@
 
 Choose a reference when its contribution needs to be defined and carried in play. Use the linked references for the contracts. Give a definition one home and link the objects that draw on it.
 
-A character can hold standing and take on an undertaking. Persona defines who the character is. Position Obligations arise from holding standing, irrespective of a particular undertaking. Plan Orders describe commitments, responsibilities and handoffs for a particular undertaking. A characteristic Action can start a Process. The Process describes how the change advances, and a Plot describes the forces bearing on a choice as it advances. A Process Effect is what the change produces or leaves behind. Pitch Echo is what may linger in the audience, and optional `voice` governs the prose of a file.
+A character can hold standing and take on an undertaking. Persona defines who the character is. Position Obligations arise from holding standing, irrespective of a particular undertaking. Plan Orders describe commitments, responsibilities and handoffs for a particular undertaking. A characteristic Action can start a Process. The Process describes how the change advances, and a Plot describes the forces bearing on a choice as it advances. A Process Effect is what the change produces or leaves behind. Pitch Echo is what may linger in the audience, and a line on the voice governs the prose of its own file.
 
-When reusing material across languages, check each linked object's declared or inherited language rather than translating a loan silently; a shared file reached from Plays in different languages must declare its own `language` (see [Author in the declared language](../SKILL.md#author-in-the-declared-language)).
+When reusing material across languages, check the language of each linked object rather than translating a loan silently (see [Author in the declared language](../SKILL.md#author-in-the-declared-language)).
 
 | Reference | Why use it | What it is for | Where it fits |
 | --- | --- | --- | --- |
