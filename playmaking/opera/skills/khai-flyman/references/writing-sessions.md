@@ -76,6 +76,7 @@ The author finds the text in the room as prose, like everything else. The brief 
 
 - **Under the same path it is rewritten in its place.** What stands above it stays, its `guid` too, and only title, voice and prose are the author’s. If the brief or the authorization would change another line there, no room is made. An author may also leave the text as it is. Then nothing is made, and the record says so.
 - **Under another path the old text stays,** and the new one is a version beside it with a `guid` of its own. One text may have several versions, but not one in its place and one beside it in the same session.
+- **One new text may come from several old ones.** Then `rewrites` is a list with a path and a hash for each. The new text lies beside them, all of them stay, and the brief or the first message names each.
 - **A round keeps its versions in the commission,** as `<unit>/commissions/<commission>/text-<name>.md`. Texts of that form are the only ones that may be made there.
 - **The hash is that of the accepted file.** If the text has changed since the yes, nothing begins.
 

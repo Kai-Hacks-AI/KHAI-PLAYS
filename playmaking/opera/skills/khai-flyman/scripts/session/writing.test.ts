@@ -346,6 +346,22 @@ test('a new version lies beside the old one, which stays, and gets a number of i
   assert.match(one.record(), new RegExp(`text-narrator\\.md\` \\| \`${sha256(old)}\` \\| [^\\n]*stays`));
 });
 
+test('one new version may be made from several old ones, and all of them stay', async t => {
+  const olds = ['one', 'two'].map(name => `${folder}/text-narrator-${name}.md`);
+  const wish = page('Opgave', `Skriv en ny udgave, ${target}. De gamle er ${olds.join(' og ')}.`, 'position_front_matter:\n  language: da\n');
+  const form: Partial<WritingForm> = { rewrites: olds.map(path => [path, sha256(old)] as [string, string]), inputs: Object.entries({ ...inputs, [brief]: wish }).map(([path, text]) => [path, sha256(text)]) };
+  const one = house(t, 'writes it well', form, { ...Object.fromEntries(olds.map(path => [path, old])), [brief]: wish });
+  await go(one);
+  await giveBack(one.on, unit, id);
+  for (const path of olds) {
+    assert.match(one.inRoom(`work/${path}`), /En lang linje/);
+    assert.match(one.record(), new RegExp(`${path.split('/').pop()!.replace('.', '\\.')}\` \\| \`${sha256(old)}\` \\| [^\\n]*stays`));
+  }
+  const silent = page('Opgave', `Skriv en ny udgave, ${target}. Den gamle er ${olds[0]}.`, 'position_front_matter:\n  language: da\n');
+  const other = house(t, 'good', { ...form, inputs: Object.entries({ ...inputs, [brief]: silent }).map(([path, text]) => [path, sha256(text)]) }, { ...Object.fromEntries(olds.map(path => [path, old])), [brief]: silent });
+  assert.throws(() => setUpWriting(other.on, unit, id), stops(/text-narrator-two\.md stands neither/));
+});
+
 test('what stands above a text can\'t change by a session, and that is known before an author writes', async t => {
   for (const [name, text, form, says] of [
     ['another owner', old.replace(`owner: ${unit}/playhouse.md`, 'owner: playhouses/grimm/playhouse.md'), {}, /owner/],

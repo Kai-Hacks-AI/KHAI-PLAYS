@@ -57,7 +57,8 @@ export const program = behind(playwright);
 /** What the Skill says about the page of the author in the tests. */
 export const says = (word: string) => `${target}:1: "${word}" is no heading.\n`;
 
-export type WritingForm = Omit<Form, 'message'> & { first?: [string, string]; inputs?: [string, string][]; skill?: string; makes?: Record<string, string | null>[]; /** The text that is there already, for the first of them. */ rewrites?: [string, string] };
+export type WritingForm = Omit<Form, 'message'> & { first?: [string, string]; inputs?: [string, string][]; skill?: string; makes?: Record<string, string | null>[]; /** The text that is there already, for the first of them, or several. */ rewrites?: [string, string] | [string, string][] };
+const several = (all: [string, string] | [string, string][]): all is [string, string][] => Array.isArray(all[0]);
 export function writingAuthorization({ pin, harness, id = 'auth-006', supersedes = 'null', change = text => text, first: [path, sha] = [first[0], sha256(first[1])], skill = playwright.name, makes = [{ path: target, type: 'position', owner: `${unit}/playhouse.md` }], rewrites, inputs: given = Object.entries(inputs).map(([name, text]) => [name, sha256(text)]) }: WritingForm): string {
   return change(`---
 title: Authorization of the session that writes a narrator
@@ -85,7 +86,7 @@ sessions:
     minutes: 60
     skill: ${skill}
     makes:
-${makes.map((one, first) => Object.entries(one).map(([name, value], at) => `      ${at ? ' ' : '-'} ${name}: ${value}`).join('\n') + (rewrites && !first ? `\n        rewrites:\n          path: ${rewrites[0]}\n          sha256: "${rewrites[1]}"` : '')).join('\n')}
+${makes.map((one, first) => Object.entries(one).map(([name, value], at) => `      ${at ? ' ' : '-'} ${name}: ${value}`).join('\n') + (!rewrites || first ? '' : `\n        rewrites:${several(rewrites) ? rewrites.map(([old, hash]) => `\n          - path: ${old}\n            sha256: "${hash}"`).join('') : `\n          path: ${rewrites[0]}\n          sha256: "${rewrites[1]}"`}`)).join('\n')}
     message:
       path: ${path}
       sha256: "${sha}"

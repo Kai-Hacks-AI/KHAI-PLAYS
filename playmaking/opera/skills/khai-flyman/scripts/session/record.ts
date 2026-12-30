@@ -55,7 +55,7 @@ export function lookThrough(text: string, secrets: string[]): void {
 }
 
 export function recordOf(accepted: Accepted, message: Message, reading: Reading): { path: string; text: string } {
-  const { authorization: { id, pin, harness, session }, acceptedIn, path, files, opening, answers = [] } = accepted;
+  const { authorization: { id, pin, harness, session }, acceptedIn, path, files, opening, answers = [], scenes = [] } = accepted;
   const { began, milliseconds, end, exitCode, ran, answer, said, secrets } = reading;
   const answered = end === 'answered';
   if (answered && !(began && exitCode === 0 && ran && !differences(accepted, ran).length && said?.length && answer?.toString('utf8').trim())) {
@@ -99,7 +99,11 @@ And the answers of earlier sessions, in the order of their hashes, under the nam
 
 ${table(['Authorization', 'SHA-256 of the answer'], answers.map(one => [code(one.id), code(one.sha256)]))}
 ` : ''}
-## What stays private
+${scenes.length ? `
+And the scenes of earlier plays, in this order, under the names ${scenes.map(({ under }) => JSON.stringify(under)).join(', ')}:
+
+${table(['Authorization', 'SHA-256 of the scene'], scenes.map(one => [code(one.id), code(one.sha256)]))}
+` : ''}## What stays private
 
 Neither the answer nor anything else that was said stands here. While they exist, they can be recognized by this:
 

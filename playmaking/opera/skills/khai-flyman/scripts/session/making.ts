@@ -37,11 +37,11 @@ export function sortOut(makes: Wanted[], paths: string[]): { asked: string[]; mi
 }
 
 /** Whether this text is there already and is rewritten in its place. */
-export const inPlace = (makes: Wanted[], path: string) => makes.some(one => one.path === path && one.rewrites?.path === path);
+export const inPlace = (makes: Wanted[], path: string) => makes.some(one => one.path === path && one.rewrites.some(old => old.path === path));
 
 /** What stands above the text that is there already, if the new one takes its place. */
 function above({ originals }: AcceptedWriting, { path, rewrites }: Wanted): Record<string, unknown> {
-  return rewrites?.path === path ? split(originals.find(one => one.path === path)!.bytes.toString('utf8'), path).front : {};
+  return rewrites.some(old => old.path === path) ? split(originals.find(one => one.path === path)!.bytes.toString('utf8'), path).front : {};
 }
 
 function linesFor({ skill, authorization: { session } }: Pick<AcceptedWriting, 'skill' | 'authorization'>, { type }: Wanted): Lines {
@@ -82,7 +82,7 @@ export function expectReady(accepted: AcceptedWriting, environment: Environment)
   const { skill, authorization: { session: { makes, brief, message } } } = accepted;
   for (const wish of makes) {
     if (!accepted.named(wish.path)) throw new Stop(`${wish.path} stands neither in the prose of ${brief} nor in ${message.path}, so the author wouldn't know where to write`);
-    if (wish.rewrites && !accepted.named(wish.rewrites.path)) throw new Stop(`${wish.rewrites.path} stands neither in the prose of ${brief} nor in ${message.path}, so the author wouldn't know what to rewrite`);
+    for (const old of wish.rewrites) if (!accepted.named(old.path)) throw new Stop(`${old.path} stands neither in the prose of ${brief} nor in ${message.path}, so the author wouldn't know what to rewrite`);
     const known = knownOf(accepted, wish, () => randomUUID());
     const nothing = compose(skill, { type: wish.type, page: 'A trial.\n', known }, environment);
     if ('file' in nothing || nothing.findings.some(({ part }) => part !== 'prose')) throw new Stop(`${skill.name} finds nothing in a page without any form`);

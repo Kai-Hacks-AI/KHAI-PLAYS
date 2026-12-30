@@ -16,7 +16,7 @@ export function recordOfWriting({ authorization: { id, pin, harness, session }, 
   const rewritten = (one: string) => inPlace(session.makes, one) && last.work[one] !== given[one];
   const made = Object.entries(last.work).filter(([one]) => !(one in given) || rewritten(one));
   const changed = Object.entries(given).filter(([one, hash]) => last.work[one] !== hash && !rewritten(one)).map(([one]) => one);
-  const olds = [...new Map(session.makes.flatMap(({ rewrites }) => rewrites ? [[rewrites.path, rewrites] as const] : [])).values()];
+  const olds = [...new Map(session.makes.flatMap(({ rewrites }) => rewrites).map(old => [old.path, old] as const)).values()];
   const good = turns.every(({ end }) => end === 'done' || end === 'added later');
   const text = `---
 title: "Record of the writing session under ${id}"

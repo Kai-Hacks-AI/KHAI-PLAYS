@@ -7,9 +7,9 @@ export class Stop extends Error {}
 export type Listed = { path: string; sha256: string };
 /** Answers of earlier sessions, by the number of their authorization, and the names under which a reader finds them. Which is which, only the hashes say. */
 export type Earlier = { of: string[]; under: string[] };
-export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[]; answers?: Earlier | null };
+export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[]; answers?: Earlier | null; /** Plays whose scenes the reader gets, in this order. */ scenes?: Earlier | null };
 /** One text that an author is asked for, or a folder of them, which ends with a slash. `says` holds the technical lines whose value the Owner decides. */
-export type Made = { path: string; type: string; says: Record<string, string | null>; /** The text that is there already: under the same path it is rewritten in its place, and under another it stays, and the new one is a version of it. */ rewrites: Listed | null };
+export type Made = { path: string; type: string; says: Record<string, string | null>; /** The texts that are there already, or none: one under the same path is rewritten in its place. Under other paths they stay, and the new one is made from one or several of them. */ rewrites: Listed[] };
 /** A session in which an author writes: the brief, everything else that lies in the folder, and the first message. */
 export type Writing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { message: Listed; inputs: Listed[]; brief: string; /** The one Skill that the author is offered, and what is made with it. */ skill: string; makes: Made[]; /** The one Playhouse from which a Play may borrow. */ house: string | null; reserve: 0 | 1 };
 /** What somebody in a play hears first, and the text in place of the program's own words. */
@@ -163,7 +163,7 @@ function readAll<S>(text: string, role: Role, own: (given: Given) => S): Common 
   check(sessions.length === 1, `the authorization of a ${role} holds exactly one session`);
   const its = (sessions[0] as { role?: unknown } | undefined)?.role;
   if (its !== undefined && its !== role) throw new Stop([...problems, role === 'reading' ? 'the session: only the role reading is meant here' : `the session: this is no ${role}, its role is another one`].join('\n'));
-  const more = role === 'reading' && sessions[0] !== null && typeof sessions[0] === 'object' && Object.hasOwn(sessions[0], 'answers') ? ['answers'] : [];
+  const more = role === 'reading' && sessions[0] !== null && typeof sessions[0] === 'object' ? ['answers', 'scenes'].filter(field => Object.hasOwn(sessions[0] as object, field)) : [];
   const one = fields(sessions[0], [...SESSION[role], ...more], 'the session');
   check(typeof one.id === 'string' && /^[A-Z]\d{1,2}$/.test(one.id), 'the session: id is no letter with a number');
   check(typeof one.model === 'string' && /^(claude-[a-z]+-\d+(-\d+)*|gpt-\d+(\.\d+)*(-[a-z]+)*)$/.test(one.model) && !one.model.endsWith('-latest'), 'the session: model has no exact version');
@@ -195,15 +195,15 @@ function openingIn(value: unknown, { unit, commission, check, fields }: Pick<Giv
 }
 
 const MOST_ANSWERS = 4;
-function earlierIn(value: unknown, own: string, { check, fields }: Pick<Given, 'check' | 'fields'>): Earlier {
-  const { of, under } = fields(value, ['of', 'under'], 'answers');
+function earlierIn(what: 'answers' | 'scenes', value: unknown, own: string, { check, fields }: Pick<Given, 'check' | 'fields'>): Earlier {
+  const { of, under } = fields(value, ['of', 'under'], what);
   const ids = Array.isArray(of) ? of : [];
   const names = Array.isArray(under) ? under : [];
-  check(ids.length >= 1 && ids.length <= MOST_ANSWERS && ids.every(one => typeof one === 'string' && AUTHORIZATION_ID.test(one)), `answers: of names no authorization, or more than ${MOST_ANSWERS}`);
-  check(new Set(ids).size === ids.length, 'answers: of names one twice');
-  check(!ids.includes(own), 'answers: of names this one');
-  check(names.length === ids.length && new Set(names).size === names.length && names.every(name => typeof name === 'string' && name.trim() === name && name !== '' && !/[\r\n#]/.test(name)), 'answers: under has not one name for each, in one line and different from the others');
-  check(!names.some(name => /auth-\d/i.test(String(name))), 'answers: under gives away whose answer it is');
+  check(ids.length >= 1 && ids.length <= MOST_ANSWERS && ids.every(one => typeof one === 'string' && AUTHORIZATION_ID.test(one)), `${what}: of names no authorization, or more than ${MOST_ANSWERS}`);
+  check(new Set(ids).size === ids.length, `${what}: of names one twice`);
+  check(!ids.includes(own), `${what}: of names this one`);
+  check(names.length === ids.length && new Set(names).size === names.length && names.every(name => typeof name === 'string' && name.trim() === name && name !== '' && !/[\r\n#]/.test(name)), `${what}: under has not one name for each, in one line and different from the others`);
+  check(!names.some(name => /auth-\d/i.test(String(name))), `${what}: under gives away whose it is`);
   return { of: ids as string[], under: names as string[] };
 }
 
@@ -216,12 +216,14 @@ export const readAuthorization = (text: string): Authorization => readAll(text, 
   const kinds = message.map(({ path }) => kindOf(path, unit, commission));
   message.forEach(({ path }, at) => { check(kinds[at] !== null, `${path} must not reach this reader`); });
   check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
-  const answers = one.answers === undefined ? null : earlierIn(one.answers, id, { check, fields });
-  check(kinds.includes('text') || answers !== null, 'the message holds no text');
+  const [answers, scenes] = (['answers', 'scenes'] as const).map(what => one[what] === undefined ? null : earlierIn(what, one[what], id, { check, fields }));
+  check(kinds.includes('text') || answers !== null || scenes !== null, 'the message holds no text');
   check(answers === null || one.layout === 'texts', "answers can't be cut into passages");
+  check(scenes === null || one.layout === 'texts', "scenes can't be cut into passages");
+  check(!answers?.under.some(name => scenes?.under.includes(name)), 'answers and scenes share a name');
   check(one.layout !== 'passages' || kinds[0] === 'question', 'before passages the question has to stand first');
   check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
-  return { instructions, layout: one.layout as Session['layout'], message, answers };
+  return { instructions, layout: one.layout as Session['layout'], message, answers, scenes };
 });
 
 export const readWriting = (text: string): WritingAuthorization => readAll(text, 'writing', ({ one, unit, commission, reserve, check, fields, listed }) => {
@@ -243,19 +245,22 @@ export const readWriting = (text: string): WritingAuthorization => readAll(text,
     check(!makes.some(({ path }) => path.toLowerCase() === place.toLowerCase()), `${place} stands twice`);
     check(typeof type === 'string' && /^[a-z][a-z0-9-]*$/.test(type), `${place} has no type`);
     for (const [name, value] of Object.entries(says)) check(/^[a-z][a-z0-9_-]*$/.test(name) && (value === null || typeof value === 'string' && value.trim() !== '' && !/[\r\n]/.test(value)), `${place}: ${name} is neither one line nor null`);
-    let rewrites: Listed | null = null;
-    if (old !== null) {
-      const { path, sha256 } = fields(old, FIELDS.file, `rewrites of ${place}`);
+    const rewrites: Listed[] = [];
+    check(!Array.isArray(old) || old.length > 0, `${place}: rewrites names nothing`);
+    for (const each of old === null ? [] : Array.isArray(old) ? old : [old]) {
+      const { path, sha256 } = fields(each, FIELDS.file, `rewrites of ${place}`);
       check(!place.endsWith('/'), `${place}: a folder rewrites nothing`);
       check(typeof path === 'string' && PLAIN_PATH.test(path) && mayBeMade(path, unit, commission), `${JSON.stringify(path)} is no text that may be rewritten here`);
       check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
-      rewrites = { path: String(path), sha256: String(sha256) };
+      check(!rewrites.some(one => one.path === path), `${path} stands twice`);
+      rewrites.push({ path: String(path), sha256: String(sha256) });
     }
+    check(rewrites.length < 2 || !rewrites.some(({ path }) => path === place), `${place}: a text that is made from several lies beside them`);
     makes.push({ path: place, type: String(type), says: says as Made['says'], rewrites });
   }
   // An old text lies either where the new one goes, or beside it and stays.
-  for (const { path, rewrites } of makes) if (rewrites && makes.some(one => one.path !== path && (one.path === rewrites.path || one.path.endsWith('/') && rewrites.path.startsWith(one.path)))) check(false, `${rewrites.path} is there already, and another text would be made in its place`);
-  for (const { rewrites } of makes) if (rewrites) check(!inputs.some(({ path }) => path === rewrites.path) && makes.every(one => one.rewrites?.path !== rewrites.path || one.rewrites.sha256 === rewrites.sha256), `${rewrites.path} stands twice`);
+  for (const { path, rewrites } of makes) for (const old of rewrites) if (makes.some(one => one.path !== path && (one.path === old.path || one.path.endsWith('/') && old.path.startsWith(one.path)))) check(false, `${old.path} is there already, and another text would be made in its place`);
+  for (const old of makes.flatMap(one => one.rewrites)) check(!inputs.some(({ path }) => path === old.path) && makes.every(one => one.rewrites.every(({ path, sha256 }) => path !== old.path || sha256 === old.sha256)), `${old.path} stands twice`);
   const briefs: string[] = [];
   const houses = new Set<string>();
   for (const { path } of inputs) {

@@ -126,6 +126,20 @@ A reader can compare what others have answered, without being told who they were
 - **They stand beside the question,** after the other texts if the question comes last. A reading may also have no text but them.
 - **Nothing of them becomes public.** The runner can’t see whether an answer gives away by its own words where it comes from. Who writes the question has to think of that.
 
+## Scenes of earlier plays
+
+A reader can also get what was played in [turns](playing-sessions.md). Beside `layout: texts` the session then has:
+
+```yaml
+    scenes:
+      of: [auth-014, auth-017]
+      under: ["The long page, played", "The short page, played"]
+```
+
+- **They come from the rooms of this computer,** as the answers do. Each play has to be of the same commission and played to the end, and its scene has to have the hash that its record names. If the reserve was played, its scene counts.
+- **They stand in the order and under the names of the authorization,** because this reader has to know which is which. That is the difference to answers. Who wants a blind reader of scenes can’t have one this way.
+- **They come after the texts and the answers,** beside the question. Nothing of them becomes public.
+
 ## What decides whether a reading counts
 
 **What was sent to the model decides, and not what the program notes for itself.** Claude Code keeps a record of each request, with a hash for each part. The runner puts the request together from it and works out every hash again. A reading only counts if all of this holds:

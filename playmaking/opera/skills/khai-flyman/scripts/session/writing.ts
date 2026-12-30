@@ -52,7 +52,7 @@ function show(stage: Stage, { authorization: { id, session } }: AcceptedWriting,
   stage.say(`${id}: ${session.program} ${session.version}, ${session.model}, ${session.effort}, at most ${session.minutes} minutes for all messages together`);
   stage.say(`The author gets these ${session.inputs.length} files and no other, as prose, and the brief is ${session.brief}:`);
   for (const { path } of session.inputs) stage.say(`  ${path}`);
-  stage.say(`With ${session.skill} is made: ${session.makes.map(({ path, type, rewrites }) => `${path} (${type}${!rewrites ? '' : rewrites.path === path ? ', rewritten in its place' : `, from ${rewrites.path}, which stays`})`).join(', ')}`);
+  stage.say(`With ${session.skill} is made: ${session.makes.map(({ path, type, rewrites }) => `${path} (${type}${!rewrites.length ? '' : rewrites[0].path === path ? ', rewritten in its place' : `, from ${rewrites.map(old => old.path).join(' and ')}, which ${rewrites.length > 1 ? 'stay' : 'stays'}`})`).join(', ')}`);
   stage.say(`The first message: ${message.text.trim()}`);
 }
 

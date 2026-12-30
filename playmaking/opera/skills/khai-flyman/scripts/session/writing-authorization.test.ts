@@ -41,7 +41,7 @@ test('an author has these four tools and no other', () => {
 test('it says what is made, where it belongs, and with which Skill', () => {
   const { session } = readWriting(good);
   assert.equal(session.skill, 'khai-playwright');
-  assert.deepEqual(session.makes, [{ path: target, type: 'position', says: { owner: `${unit}/playhouse.md` }, rewrites: null }]);
+  assert.deepEqual(session.makes, [{ path: target, type: 'position', says: { owner: `${unit}/playhouse.md` }, rewrites: [] }]);
   const makes = (...all: Record<string, string>[]) => writingAuthorization({ pin, harness, makes: all });
   const one = { path: target, type: 'position', owner: 'null' };
   assert.deepEqual(readWriting(makes(one, { ...one, path: `${unit}/more/` })).session.makes.map(({ path, says }) => [path, says.owner]), [[target, null], [`${unit}/more/`, null]]);
@@ -55,12 +55,19 @@ test('it says what is made, where it belongs, and with which Skill', () => {
 });
 
 test('a text that is there already may be rewritten, in its place or beside it', () => {
-  const made = (path: string, rewrites: [string, string], ...more: Record<string, string>[]) => writingAuthorization({ pin, harness, makes: [{ path, type: 'position', owner: 'null' }, ...more], rewrites });
+  const made = (path: string, rewrites: [string, string] | [string, string][], ...more: Record<string, string>[]) => writingAuthorization({ pin, harness, makes: [{ path, type: 'position', owner: 'null' }, ...more], rewrites });
   const version = `${folder}/text-narrator-two.md`;
   const old = `${folder}/text-narrator.md`;
-  assert.deepEqual(readWriting(made(target, [target, sha])).session.makes[0].rewrites, { path: target, sha256: sha });
-  assert.equal(readWriting(made(version, [old, sha], { path: `${folder}/text-lamp.md`, type: 'position', owner: 'null' })).session.makes[0].rewrites!.path, old, 'a version of a round lies in the commission');
+  assert.deepEqual(readWriting(made(target, [target, sha])).session.makes[0].rewrites, [{ path: target, sha256: sha }]);
+  assert.equal(readWriting(made(version, [old, sha], { path: `${folder}/text-lamp.md`, type: 'position', owner: 'null' })).session.makes[0].rewrites[0].path, old, 'a version of a round lies in the commission');
   refused(made(target, [target, 'abc']), /hash/);
+  // One new text may be made from several, and then it lies beside them.
+  const third = `${folder}/text-narrator-three.md`;
+  assert.deepEqual(readWriting(made(version, [[old, sha], [third, sha]])).session.makes[0].rewrites.map(({ path }) => path), [old, third]);
+  refused(made(target, [[target, sha], [old, sha]]), /lies beside them/);
+  refused(made(version, [[old, sha], [old, sha]]), /stands twice/);
+  refused(made(version, []  as [string, string][]), /names nothing|fields|hash/);
+  refused(made(version, [[old, sha], [`${folder}/reading-danish.md`, sha]]), /no text that may be rewritten here/);
   for (const path of [`${folder}/author-brief-narrator.md`, `${folder}/reading-danish.md`, `${folder}/authorizations/auth-001.md`, `${unit}/sourcebook.md`, 'playhouses/grimm/company/director.md', 'patterns/language/engine.md']) refused(made(target, [path, sha]), /no text that may be rewritten here/);
   refused(made(`${unit}/more/`, [target, sha]), /a folder rewrites nothing/);
   refused(made(target, [`${unit}/company/first.md`, sha], { path: `${unit}/company/first.md`, type: 'position', owner: 'null' }), /first\.md is there already/);

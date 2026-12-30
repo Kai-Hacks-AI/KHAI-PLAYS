@@ -57,12 +57,31 @@ function earlierAnswers(stage: Stage, { authorization: { unit, session: { answer
   return found.map((one, at) => ({ ...one, under: answers.under[at] }));
 }
 
+/**
+ * The scenes of earlier plays of this commission, from their rooms, each played to the end and unchanged since. The reader has to know which is which,
+ * so they come in the order and under the names of the authorization.
+ */
+function earlierScenes(stage: Stage, { authorization: { unit, session: { scenes } }, commissionFolder }: Accepted): EarlierAnswer[] {
+  return (scenes?.of ?? []).map((id, at) => {
+    const { folder, record } = roomFor(stage, unit, id);
+    const page = ['-record-reserve.md', '-record.md'].map(end => join(record, commissionFolder, 'authorizations', `${id}${end}`)).find(path => existsSync(path));
+    if (!page) throw new Stop(`${id} has no scene here. Its play has to be over, on this computer`);
+    const said = readFileSync(page, 'utf8');
+    const scene = join(folder, 'scene.md');
+    if (!/^(This is the reserve\. [^\n]*)?It was played to the end\.$/m.test(said) || !existsSync(scene)) throw new Stop(`${id} doesn't count, so nobody reads its scene`);
+    const bytes = readFileSync(scene);
+    const hash = sha256(bytes);
+    if (!said.includes(`it can be recognized by its SHA-256: \`${hash}\`.`)) throw new Stop(`the scene of ${id} has changed since its record was written`);
+    return { id, sha256: hash, text: bytes.toString('utf8'), under: scenes!.under[at] };
+  });
+}
+
 /** Everything that has to be clear before a room is made, and again before the program starts. */
 function prepare(stage: Stage, unit: string, id: string) {
   const room = roomFor(stage, unit, id);
   refusePlace(room.folder, stage.profile);
   const found = findAccepted({ clone: stage.machine.clone, unit, id, ...(stage.runner ? { runner: stage.runner } : {}) });
-  const accepted: Accepted = { ...found, answers: earlierAnswers(stage, found) };
+  const accepted: Accepted = { ...found, answers: earlierAnswers(stage, found), scenes: earlierScenes(stage, found) };
   const { session } = accepted.authorization;
   const adapter = stage.adapters[session.program];
   if (!adapter) throw new Stop(`this runner can't start ${session.program} yet`);
@@ -78,6 +97,7 @@ function show(stage: Stage, { authorization: { id, session }, files, opening }: 
   stage.say(`One message of ${message.characters} characters, ${session.layout === 'passages' ? 'in numbered passages from these files' : 'from these files in this order'}:`);
   for (const { path } of files) stage.say(`  ${path}`);
   if (session.answers) stage.say(`And the answers of ${session.answers.of.join(', ')}, under other names and in an order that nobody chose`);
+  if (session.scenes) stage.say(`And the scenes of ${session.scenes.of.join(', ')}, in this order`);
 }
 
 export function setUp(stage: Stage, unit: string, id: string): void {

@@ -11,7 +11,7 @@ import { readSkill, wrongPackages, type Skill } from './skill.ts';
 export type AcceptedFile = Listed & { bytes: Buffer };
 /** `under` is the name by which the reader knows it. */
 export type EarlierAnswer = { id: string; sha256: string; text: string; under: string };
-export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null; /** Answers of earlier sessions. They lie in rooms of this computer and in no repository. */ answers?: EarlierAnswer[] };
+export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null; /** Answers of earlier sessions. They lie in rooms of this computer and in no repository. */ answers?: EarlierAnswer[]; /** Scenes of earlier plays, from there too. */ scenes?: EarlierAnswer[] };
 /** `tale` lies in no repository. Whoever makes the room brings it, and only its hashes stand in the authorization. */
 export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder' | 'files'> & { authorization: WritingAuthorization; message: AcceptedFile; tale: Listed[]; skill: Skill;
   /** The texts that are there already and that the author rewrites. */
@@ -199,7 +199,7 @@ export function findWriting(asked: Asked): AcceptedWriting {
   const tale = inputs.filter(({ path }) => path.startsWith('tale/'));
   const files = inputs.filter(one => !tale.includes(one)).map(readFile);
   const first = readFile(message);
-  const originals = [...new Map(makes.flatMap(({ rewrites }) => rewrites ? [[rewrites.path, rewrites] as const] : [])).values()].map(readFile);
+  const originals = [...new Map(makes.flatMap(({ rewrites }) => rewrites).map(old => [old.path, old] as const)).values()].map(readFile);
 
   // Everything of the Skill comes from the same commit: what the author reads, and the command that the author never sees.
   const own = `${SKILLS}/${name}/`;
