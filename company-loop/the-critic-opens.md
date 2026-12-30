@@ -2,7 +2,9 @@
 
 *company/148, for the Owner, through the Impresario. 30 December 2026. Nothing is raised or started by us. Not for the Critic, or for anybody who performs, writes or reads in a round.*
 
-> **On hold, by the Owner's decision of 30 December.** The Critic's final review is done by the new Critic in the cloud, with the same Position and the same question. The first look at *Dans på lånt gulv* stays separate, and neither waits for the other. Only the registration is raised. The Casting below stays unused until it is known what the cloud seat needs on the record. The Closing and the Opening wait for the Owner's word. What follows is the plan as it was before that.
+> **State of 31 December, 00:35 Copenhagen (company/149).** The Critic's final review has been held, by the new Critic in the cloud. Its letter went to the Owner alone. The Owner then made two edits, and they are ready to raise with a record of the review: `0bef794b0c6e76fd16017857317613e647fcd9cf`, three commits on `rehearsal/company/critic`, from `workshop/company/critic/two-edits`. [Read the Position with both edits](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/0bef794b0c6e76fd16017857317613e647fcd9cf/company/critic.md), SHA-256 `9427eaa47c3eb6b0e7899ad5d8a6f7cf8a60c25cd7beed32f4939a9033dfa1cf`.
+>
+> **The Closing and the Opening wait for the Owner's word.** `auth-065` and its Casting are never used. The registration has landed. What follows is the plan as it was before that.
 
 **The Position is cut and ready to raise.** Two lines are gone, and every other word stays as it was played. [Read it as it would open](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/01e0beecd285a5ab004c10a4ea69f89e90d9c87c/company/critic.md). It replaces the Position of the same name that stands in `company/` today.
 
