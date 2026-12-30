@@ -57,3 +57,14 @@ The later numbers are 058 to 060 and 062 to 064. The three are independent. Unti
 ## Checked
 
 The delivery check passes for all three as Castings. The runner's own code reads the three authorizations and puts the messages together, and "page" stands in no question any more. The language check passes. No model was asked, and we haven't seen any marks.
+
+## Added on 31 December, 00:15 Copenhagen: the Intendant's chair
+
+The two visits of `auth-057` can be used as they are. To raise from `workshop/company/positions/intendant-chair`, on top of the record of that session:
+
+| | Commit | SHA-256 of the authorization |
+|---|---|---|
+| `auth-058`, the first visitor | `1ad3e31ac8ad7d7fb43b170788e1d157fcf12863` | `ac30d0cec183a7dd6bde239e888b38b7a67d432d320bdce9936d036571dfdd8b` |
+| `auth-059`, the second visitor | `d7f48a595af99c6636ee90cef22414a9d21e4dee` | `1bf9f30ef8a8c38253b93f52d27c005eef8d6f686ea3df0d6afee9e7ca6632b3` |
+
+Both fall under the one yes to the round and need no new one. They pin the commit of the record, `0aace4b4a5d08c28147dadb86d72a5e09644fa98`. Land them with a merge commit.
