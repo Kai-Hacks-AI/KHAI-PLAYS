@@ -1773,7 +1773,35 @@ function checkNewRoute(route, paths) {
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
-function check(event, merge) {
+// A merge queue asks for the same verdict once more, on the commit that would land: the current default tip and one pull
+// request. Its event names no branch of the pull request. Its head is the second parent of that commit, and its branch is
+// the one that stands there in this repository. None (a fork, or a push since then) or more than one is refused.
+function queuedPullRequest({ merge_group: group, repository }, merge) {
+  const defaultBranch = repository?.default_branch;
+  const prefix = `refs/heads/gh-readonly-queue/${defaultBranch}/pr-`;
+  const named = typeof group.head_ref === 'string' && group.head_ref.startsWith(prefix) &&
+    /^([1-9]\d*)-[0-9a-f]{40}(?![\s\S])/.exec(group.head_ref.slice(prefix.length));
+  if (!named || group.base_ref !== `refs/heads/${defaultBranch}` || group.head_sha !== merge || !commit.test(merge)) {
+    reject('The merge queue did not name one pull request into the default branch.', 'Take the pull request out of the queue and add it again.');
+  }
+  const [tip, head, ...more] = git('show', '-s', '--format=%P', merge).trim().split(' ');
+  if (!head || more.length || tip !== group.base_sha || tip !== requiredDefaultTip({ defaultBranch })) {
+    reject('The queued merge is not the default tip with one pull request.', 'The queue builds one pull request at a time. Add it again.');
+  }
+  const remote = 'refs/remotes/origin/';
+  const branches = git('for-each-ref', '--points-at', head, '--format=%(refname)', remote).split('\n')
+    .filter(name => name.startsWith(remote) && name !== `${remote}HEAD`).map(name => name.slice(remote.length));
+  if (branches.length !== 1) {
+    reject(`${branches.length ? `The branches ${branches.join(', ')} all stand` : 'No branch of this repository stands'} at the head of the queued pull request.`,
+      branches.length ? 'Keep the branch of the pull request and move or delete the others, then add it again.' : 'Add it again from its current branch.');
+  }
+  const repo = { id: repository.id };
+  return { repository, number: Number(named[1]), pull_request: {
+    base: { sha: tip, ref: defaultBranch, repo }, head: { sha: head, ref: branches[0], repo } } };
+}
+
+function check(received, merge) {
+  const event = received.merge_group ? queuedPullRequest(received, merge) : received;
   const { base, head } = event.pull_request;
   if (![base.sha, head.sha, merge].every(sha => typeof sha === 'string' && commit.test(sha))) {
     reject('The PR or test merge commit could not be identified.', 'Rerun the pull request check.');
