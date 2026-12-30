@@ -1,6 +1,6 @@
 # Henriette Wulff comes into her house
 
-*company/108, for the Impresario. State of 30 December 2026, 07:55 Copenhagen. Nothing here is raised. Don't show this page to an author, a reader or the Critic.*
+*company/108, for the Impresario. State of 30 December 2026, 07:48 Copenhagen. Nothing here is raised. Don't show this page to an author, a reader or the Critic.*
 
 **Two commits bring her into Andersens Teater, the text byte for byte as her author handed it in.** She takes no Position by this. *Fortæller* stays *ubesat*.
 
