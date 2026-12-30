@@ -46,6 +46,22 @@ Everything that holds for a letter holds for hers: plain text, the size limit, n
 
 **She gets no write access, and no approving.** The approvals and merges keep their accounts and their rules: the Owner's approval through the approving account, recorded as the Owner decided, and merging by a seat at the approved head. Nothing in this plan adds an account, changes who can approve, or touches a ruleset.
 
+## The channel between her and the Postmaster (C4)
+
+The Owner wants a two-way channel that Colombina and the Postmaster use without the Owner relaying each message. *A proposal; the choice and any setup are the Owner's.*
+
+**To her, the channel is the post itself.** The repository is public. Letters to `colombina` lie in the letter queue and, once landed, on the default branch, where she can read them as anyone can, or with `node delivery/post.ts colombina` once it is built. She notices them by looking at intervals, as the Postmaster's watch does. Nothing new is needed in this direction.
+
+**From her, three ways, for the Owner to choose:**
+
+1. **A branch of her own, `correspondence/colombina`, in the repository,** *recommended if she can use Git.* She writes her letter as a file in the post's own form, `from: colombina` and no `brought`, and pushes it there plainly. The Postmaster's watch sees the push, tries the letter with the post's check, and brings it into the letter queue with one change only: the line `brought: postmaster`. The commit that brings it names the commit it was taken from. **Her words stay checkable:** at landing, the check compares the letter, without its `brought` line, with her file at that commit, byte for byte, and refuses any difference. The branch never lands: the route check refuses it into the default branch as it refuses the engagement queue, and a ruleset keeps it from force pushes and deletion. She pushes with an account the Owner makes available to her, as the Company's agents already share them; the account documents the push and decides nothing, and she approves nothing.
+2. **A shared document outside the repository,** such as one document both sides can open through a connector. She writes her letter there; the Postmaster copies it into the post unchanged, with `brought`, and marks it as taken. It needs no Git and no repository account, but her words pass through a copy, and the check can't compare them with their source.
+3. **Mail to a mailbox the Postmaster's session can read.** It needs no Git either, but reaches into a mailbox, and her words again pass through a copy.
+
+**Whichever way:** what she writes becomes public once it is in the post, and she should know that before she writes. The Postmaster brings only what passes the post's check, and asks her to write again when something can't be taken, rather than changing her words. Her letters are taken in the order she wrote them.
+
+**What the Owner's choice needs to know:** which tools Colombina works with: whether she can use Git, and which connectors she has.
+
 ## What changes, and in which order
 
 1. **The list of correspondents,** empty until the Owner adds a name, and the words in the guides to the post and to seats. No code yet.
@@ -64,4 +80,4 @@ Seats keep their rules, and the Owner's word still comes only through an explici
 - **C2, decided by the Owner** (recorded by the Intendant on 30 December): Colombina may start an exchange as well as reply, in her own name as a correspondent.
 - **C1, decided by the Owner** (recorded by the Intendant on 30 December): a correspondent address for letters, with the correspondent named as sender and the delivering seat recorded in `brought`.
 - **C3, decided by the Owner** (recorded by the Intendant on 30 December): the correspondent address is built after the switch to the new post. Step 3 above, the old post, falls away.
-- **C4. How her letters reach a seat:** for the Owner to arrange. The post only needs the seat that brings a letter to record it, and to keep her words as they are.
+- **C4. The channel:** a branch of her own in the repository, *recommended if she can use Git*, because her words stay checkable against their source; or a shared document; or mail. See the channel above. The choice and any setup come back for the Owner's decision.
