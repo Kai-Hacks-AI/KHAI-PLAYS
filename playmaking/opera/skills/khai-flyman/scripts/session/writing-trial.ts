@@ -116,7 +116,7 @@ export async function tryWriting(stage: Stage, adapter: Adapter, session: OfWrit
         const { folder, message } = placesOf(room, number);
         if (text !== null) { mkdirSync(folder); writeFileSync(message, text); }
         writeFileSync(lent, trial.login, { mode: 0o600 });
-        const { turn } = await speak({ stage, adapter, program, room, session, number, conversation, milliseconds, expected: null, more: trial.variables(server.url) });
+        const { turn } = await speak({ stage, adapter, way: writing, program, room, session, number, conversation, milliseconds, expected: null, more: trial.variables(server.url) });
         removeTree(lent);
         return { turn, asked: server.asked };
       } finally { await server.close(); }

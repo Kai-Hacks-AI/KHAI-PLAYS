@@ -7,6 +7,8 @@ import { Stop } from './authorization.ts';
 
 export type Room = {
   folder: string;
+  /** The folder whose name differs from one session to the next. For one of the two rooms of a play it lies above. */
+  whole: string;
   /** Where the program runs. For a reading it is empty and stays so. */
   work: string; home: string; config: string; temp: string; message: string;
   /** The opening text, if there is one of ours. */
@@ -19,10 +21,10 @@ export type Room = {
   record: string;
 };
 
-export function roomOf(rooms: string, name: string): Room {
+export function roomOf(rooms: string, name: string, whole = join(resolve(rooms), name)): Room {
   const folder = join(resolve(rooms), name);
   const at = (path: string) => join(folder, path);
-  return { folder, work: at('work'), home: at('home'), config: at('config'), temp: at('temp'), message: at('message.txt'), opening: at('opening.txt'), said: at('said.jsonl'), errors: at('errors.txt'), answer: at('answer.md'), begun: at('begun.txt'), record: at('record') };
+  return { folder, whole, work: at('work'), home: at('home'), config: at('config'), temp: at('temp'), message: at('message.txt'), opening: at('opening.txt'), said: at('said.jsonl'), errors: at('errors.txt'), answer: at('answer.md'), begun: at('begun.txt'), record: at('record') };
 }
 
 const FOR_PROGRAMS = ['.git', '.claude', 'CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.md', '.codex', '.mcp.json'];
@@ -42,7 +44,7 @@ export function refusePlace(place: string, profile: string): void {
 }
 
 /** On Windows the folder for everybody can be read by every account of the computer. During the run the login lies in the room. */
-function closeToOthers(folder: string): void {
+export function closeToOthers(folder: string): void {
   if (process.platform !== 'win32') return chmodSync(folder, 0o700);
   const tool = (name: string, ...words: string[]) => runArgv(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', name), words).detail as RunDetail | undefined;
   const me = /"(S-1-[\d-]+)"/.exec(tool('whoami.exe', '/user', '/fo', 'csv', '/nh')?.stdout?.toString('latin1') ?? '')?.[1];

@@ -29,7 +29,8 @@ const [ours] = readdirSync(join(process.cwd(), '.claude', 'skills'));
 const skills = mode === 'has a Skill' ? [ours, 'deep-research'] : mode === 'has no Skill' ? [] : [ours];
 say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a shell' ? ['Bash', 'Edit', 'Read', 'Skill', 'Write'] : ['Skill', 'Read', 'Edit', 'Write'], mcp_servers: mode === 'has a connector' ? [{ name: 'mail' }] : [], model, claude_code_version: version, skills, apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
 
-const shape = { system: [text('You are a Claude agent.')], tools: ['Edit', 'Read', 'Skill', 'Write'].map(name => ({ name, description: `${name} something.` })) };
+const lines = ['You are a Claude agent.', 'Be exact.', 'Be brief.'];
+const shape = { system: [text(lines.join('\n'))], tools: ['Edit', 'Read', 'Skill', 'Write'].map(name => ({ name, description: `${name} something.` })) };
 const talk: Item[] = kept.findLast(one => one.type === 'fake-talk')?.talk ?? [];
 const place = `# Environment\n - Folder: ${process.cwd()}\n\nThe following skills are available for use with the Skill tool:\n\n- ${ours}: Writes.${mode === 'offers more' ? '\n- review: Looks.' : ''}\n\nToday's date is 2027-01-02.`;
 const own = { role: 'user', content: [text(message)] };
@@ -41,6 +42,9 @@ let number = kept.filter(one => one.type === 'api-request').length;
 /** One request, and the answer to it: words, or a tool that is wanted. */
 async function ask(): Promise<Item> {
   number += 1;
+  // The first request is as it should be.
+  if (number > 1 && mode === 'leaves a line out later') shape.system = [text(lines.toSpliced(1, 1).join('\n'))];
+  if (number > 1 && mode === 'turns two lines round later') shape.system = [text(lines.toReversed().join('\n'))];
   note({ type: 'api-request-shape', shapeHash: hashOf(shape), shape });
   for (const one of talk) if (one.role === 'system') note({ type: 'api-request-blob', hash: hashOf(one), message: one });
   if (mode !== 'hides a request' || number === 1) note({ type: 'api-request', id: String(number), version, shapeHash: hashOf(shape), params: { model, output_config: { effort } }, keep: 0, tail: talk.map(hashOf) });

@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
-import { AUTHORIZATION_ID, commissionFolder, isUnit, readAuthorization, readWriting, REPOSITORY, roleIn, SKILLS, split, Stop, type Authorization, type Listed, type WritingAuthorization } from './authorization.ts';
+import { AUTHORIZATION_ID, commissionFolder, isUnit, PARTS, readAuthorization, readPlaying, readWriting, REPOSITORY, roleIn, SKILLS, split, Stop, type Authorization, type Listed, type Part, type PlayingAuthorization, type WritingAuthorization } from './authorization.ts';
 import { readSkill, wrongPackages, type Skill } from './skill.ts';
 
 export type AcceptedFile = Listed & { bytes: Buffer };
@@ -14,6 +14,9 @@ export type Accepted = { authorization: Authorization; acceptedIn: string; rehea
 export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder' | 'files'> & { authorization: WritingAuthorization; message: AcceptedFile; tale: Listed[]; skill: Skill;
   /** What stands above the brief, which no author sees, and whether the author is told of a path. */
   front: Record<string, unknown>; named(path: string): boolean };
+
+/** For each of the two in a play: its files in the order of the message, and the text in place of the program's own words. */
+export type AcceptedPlaying = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder'> & { authorization: PlayingAuthorization; parts: Record<Part, Pick<Accepted, 'files' | 'opening'>> };
 
 const DEFAULT_BRANCH = 'repertoire';
 const FLYMAN = 'playmaking/opera/skills/khai-flyman';
@@ -134,7 +137,7 @@ function find({ clone, unit, id }: Asked) {
 export const roleOf = (asked: Asked) => roleIn(find(asked).text);
 
 /** Whether it still counts, and a way to its files. */
-function prove({ git, all, commission, rehearsal, tip, folder, path, ordinary, acceptedIn }: ReturnType<typeof find>, authorization: Authorization | WritingAuthorization, { unit, id, runner = ownFolder }: Asked) {
+function prove({ git, all, commission, rehearsal, tip, folder, path, ordinary, acceptedIn }: ReturnType<typeof find>, authorization: Authorization | WritingAuthorization | PlayingAuthorization, { unit, id, runner = ownFolder }: Asked) {
   if (authorization.id !== id || authorization.unit !== unit || authorization.commission !== commission) throw new Stop(`${path} is the authorization ${authorization.id} of ${authorization.unit}, ${authorization.commission}`);
   for (const other of git.entries(tip, `${folder}/authorizations/`)) {
     const name = other.path.slice(other.path.lastIndexOf('/') + 1);
@@ -160,6 +163,14 @@ export function findAccepted(asked: Asked): Accepted {
   const { message, instructions } = authorization.session;
   const files = message.map(readFile);
   return { authorization, opening: instructions && readFile(instructions), acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files };
+}
+
+export function findPlaying(asked: Asked): AcceptedPlaying {
+  const found = find(asked);
+  const authorization = readPlaying(found.text);
+  const readFile = prove(found, authorization, asked);
+  const [director, performer] = PARTS.map(part => authorization.session[part]).map(({ instructions, message }) => ({ files: message.map(readFile), opening: instructions && readFile(instructions) }));
+  return { authorization, parts: { director, performer }, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder };
 }
 
 export function findWriting(asked: Asked): AcceptedWriting {

@@ -1,8 +1,8 @@
 // Puts the files of an authorization into one message, in its order. The same files always give the same message.
 import { createHash } from 'node:crypto';
 import { stringify } from 'yaml';
-import type { Accepted, AcceptedFile } from './accepted.ts';
-import { SKILLS, split, Stop, type Session } from './authorization.ts';
+import type { Accepted, AcceptedFile, AcceptedPlaying } from './accepted.ts';
+import { SKILLS, split, Stop, type Part, type Session } from './authorization.ts';
 
 export type Message = { text: string; sha256: string; characters: number; /** What stands in place of the program's own words, or null. */ opening: string | null };
 
@@ -71,15 +71,24 @@ export function passagesOf(body: string, language: string): string[] {
 export function layOut({ commissionFolder, files, opening, authorization }: Pick<Accepted, 'commissionFolder' | 'files'> & Partial<Pick<Accepted, 'opening'>> & { authorization?: { id: string; session: Pick<Session, 'layout'> } }): Message {
   const before = opening ? open(opening).body : null;
   if (authorization?.session.layout === 'passages') return asMessage(inPassages(files, authorization.id), before);
-  const parts = files.map(file => {
-    const { path } = file;
-    const { front, body } = open(file);
-    if (path.startsWith(`${commissionFolder}/reading-`)) return body;
-    if (!line(front.title)) throw new Stop(`${path}: it has no title`);
-    return proseOf(front, body);
-  });
-  return asMessage(`${parts.join('\n\n')}\n`, before);
+  return asMessage(asTexts(files, `${commissionFolder}/reading-`), before);
 }
+
+/** One text under the other. Only the page that begins with `asks` stands without its title. */
+const asTexts = (files: AcceptedFile[], asks: string): string => `${files.map(file => {
+  const { front, body } = open(file);
+  if (file.path.startsWith(asks)) return body;
+  if (!line(front.title)) throw new Stop(`${file.path}: it has no title`);
+  return proseOf(front, body);
+}).join('\n\n')}\n`;
+
+/** What one of the two in a play hears first, as far as it is known before the play. For the performer the first scene comes after it. */
+export function layOutPart({ commissionFolder, parts }: Pick<AcceptedPlaying, 'commissionFolder' | 'parts'>, part: Part): Message {
+  const { files, opening } = parts[part];
+  return asMessage(asTexts(files, `${commissionFolder}/${part}-`), opening && open(opening).body);
+}
+/** The words of the one as the other hears them: as they are, alone or after what stands in the first message. */
+export const handedOn = (words: string, before: Message | null = null): Message => asMessage(`${before ? `${before.text}\n` : ''}${words.trimEnd()}\n`, before?.opening ?? null);
 
 /** The form in which the readers of a language were tested: the question, then numbered pieces that don't follow each other. The order comes from the authorization and is always the same. */
 function inPassages([question, ...files]: AcceptedFile[], id: string): string {
