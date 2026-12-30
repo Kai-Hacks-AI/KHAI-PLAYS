@@ -1,6 +1,6 @@
 # Lighter approvals, with every gate kept
 
-*company/135, for the Impresario and the Owner. State of 30 December 2026, 15:58 Copenhagen. Nothing is raised, and no live ruleset has changed.*
+*company/135, for the Impresario and the Owner. State of 30 December 2026, 17:10 Copenhagen. Nothing is raised, and no live ruleset has changed.*
 
 **Five small pull requests, each its own decision.** Two of them take the place of three registrations that are still open today.
 
@@ -9,8 +9,8 @@
 | **1** | the standing Rehearsal of the Dramaturg's Skill | `commission/khai-dramaturg` | `a6261d0586bce3146af8a59a4d81829a1344a6eb` |
 | **2** | the standing Rehearsal of the Propsmaster's Skill | `commission/khai-propsmaster` | `d37b298621bfbcad7ec3129eaef99e75d88a1621` |
 | **3** | a Skill can open again and again without a new registration | `rigging/standing-rehearsals` | `26690b6a5b9e86f5d01d2b7d35b386614b8fbd8b` |
-| **4** | our check also judges what a merge queue would land | `rigging/merge-queue-check` | `0b3d8c0d1c27ddb07ab8d7b176e5b5215dbe4974` |
-| **5** | the merge queue itself | `rigging/merge-queue` | `a69c18479dd44e8a5f54ede12a6683e8eba1e7e1`, on top of 4 |
+| **4** | our check also judges what a merge queue would land | `rigging/merge-queue-check` | `a47e47a82366b0227a3b6b37b063d8805db00443`, on top of the Impresario's `3cde03eb` |
+| **5** | the merge queue itself | `rigging/merge-queue` | `f03843de48106c7004f4725b3f701d8856000d13`, on top of 4. It has to be built anew on the tip once 4 has landed |
 
 **1 and 2 first,** because sessions wait for them. 4 changes nothing until 5 is live. 3 is needed only when the first of these Skills opens.
 
@@ -55,7 +55,9 @@
 
 **Tech Table's *Template compliance* isn't required today.** It only reports. We left that as it is. If it is to become required, it first has to listen to the queue as well, or everything would wait for it. A test now refuses a required check that doesn't.
 
-**What the check does there:** GitHub's message about a queue doesn't name the branch, and our rules go by the branch. So the check takes the one branch that stands at the head of the pull request. If two branches stand at the same commit, it refuses and names them. Then one of them has to move.
+**What the check does there:** GitHub's message about a queue gives only the number of the pull request, and our rules go by where a change comes from. After the Owner's review the workflow therefore asks GitHub for its own record of that number, and the check takes the source repository, the source branch and the head from there. Number, target, head and state have to agree with the queue, and the branch has to stand at that head here. If the record is missing or anything differs, nothing lands. Another branch at the same commit no longer matters.
+
+**For that, one step holds the run's own token,** and only when a queue asks. It can read contents and nothing else, as before, and that is enough for reading a pull request. The check itself doesn't get it. If GitHub doesn't answer, the check fails and the pull request has to be added again.
 
 ### The Owner's step
 
@@ -88,7 +90,7 @@ The Postmaster's guide and Skill say this in pull request 5.
 
 ## Checked
 
-- **4 and 5 together:** 849 tests, 805 pass, 44 skipped because the template programs weren't installed. Five new ones play the queue on small repositories: a registration that has fallen behind lands, and one that no longer fits what landed before it is refused.
+- **4 and 5 together:** 854 tests, 810 pass, 44 skipped because the template programs weren't installed. Seven play the queue on small repositories, among them another branch at the same commit, a fork, and a record that is missing or says something else. Three of them failed before the change.
 - **3:** 607 tests of the delivery check pass. One is new and opens the same Skill twice.
 - **Each of the five passes the delivery check,** on today's `repertoire`. 3 and 5 go together without conflict.
 

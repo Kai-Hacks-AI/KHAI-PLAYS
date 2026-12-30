@@ -1,8 +1,8 @@
 # Five first sessions, Bare
 
-*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 15:58 Copenhagen. The Director's is raised, and nothing is started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
+*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 17:12 Copenhagen. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
 
-**The Director's, the Impresario's and the Playwright's can begin as soon as you want them.** The Director's session is over, and the Critic's can begin too. The Dramaturg's draft gets its final commit and hash once its Rehearsal exists.
+**The Director's, the Impresario's and the Playwright's sessions are over,** their keys lie open in [this folder](keys/), and [their readings are ready](reader/the-playwrights-and-the-impresarios-readings.md). The Critic's can begin. The Dramaturg's draft gets its final commit and hash once its Rehearsal exists.
 
 ## For the Owner
 
