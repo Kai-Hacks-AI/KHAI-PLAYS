@@ -1,5 +1,7 @@
 # The three offices go round: Critic, Intendant, Impresario
 
+**The pages change with company/143:** [the offices as standings](offices-as-standings.md). What stands here about the three pages and the three yes-words is the state before that.
+
 *company/140, for the Owner, through the Impresario. State of 30 December 2026, 16:53 Copenhagen. The Critic's page changed after your word on the Openings. Nobody is cast, no page is accepted, and nothing is raised or started. Not for anybody who performs, writes or reads in a round, or for the Critic.*
 
 **Three rounds are ready, one for each page, each with a yes of its own.** They work like the Propsmaster's round, with the same programs, models and runner. So none of them waits for anything, and none waits for another. If you want an order, it is the Critic, the Intendant, the Impresario.
