@@ -22,6 +22,10 @@ The Playhouse lends its [Place](playhouse.md) and these texts of its Company, ea
 - [Eftertryk](company/process/eftertryk.md)
 - [Andersen](company/pitch/andersen.md)
 
+It also lends this Persona, whole and by itself:
+
+- [Henriette Wulff](personas/henriette-wulff.md)
+
 They are written in Danish and keep their language and their voice wherever they are borrowed. Borrowing one brings no other with it, and no work has to borrow any.
 
 ## Terms
