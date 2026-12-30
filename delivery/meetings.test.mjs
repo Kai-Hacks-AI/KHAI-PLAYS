@@ -1,5 +1,6 @@
 // The meetings of the Company: the route meeting/<name> in check.mjs.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { meetingProblem, readFields } from './check.mjs';
 import { repository } from './queue-fixture.mjs';
@@ -76,4 +77,26 @@ test('a meeting travels alone, once, and on no other route', t => {
   ref('repertoire', landed);
   assert.match(judge(commit({ [at('critic.md')]: said('critic', 'Late.\n') }, landed), { tip: landed }), /has arrived already/);
   assert.match(judge(commit({ [at('tech-table.md')]: said('tech-table', 'Changed.\n') }, landed), { from: 'rigging/x', tip: landed }), /part of a meeting/);
+});
+
+test('the Postmaster checks a meeting on its branch: open while it lacks only its conclusion, closed once the full check passes', t => {
+  const { cwd, commit, base, ref } = repository(t, 'meeting/whose-turn');
+  const script = new URL('./skills/khai-postmaster/scripts/meeting-check.mjs', import.meta.url).pathname;
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' });
+  const { [at('conclusion.md')]: _, [at('scene-shop.md')]: __, ...open } = whole;
+  ref('meeting/whose-turn', commit(open, base));
+  const opened = run('whose-turn');
+  assert.equal(opened.status, 0, opened.stderr);
+  assert.match(opened.stdout, /^whose-turn: open\. The question and 1 other file\(s\) are in order\. The meeting is still open\. Intendant, who opened it, closes it with the conclusion\. That is expected until then\.\n$/);
+  // While it is open, anything else that is wrong is still wrong.
+  const wrong = run('whose-turn', commit({ ...open, [at('critic.md')]: said('critic', 'Me too.\n') }, base));
+  assert.equal(wrong.status, 1);
+  assert.match(wrong.stdout, /critic\.md: Critic doesn't take part/);
+  // A conclusion from the wrong seat is no closing.
+  const usurped = run('whose-turn', commit({ ...whole, [at('conclusion.md')]: said('tech-table', 'Done.\n') }, base));
+  assert.equal(usurped.status, 1);
+  assert.match(usurped.stdout, /Whoever opens a meeting closes it/);
+  const closed = run('whose-turn', commit(whole, base));
+  assert.equal(closed.status, 0);
+  assert.match(closed.stdout, /^whose-turn: closed, and it passes the full check\. It can be raised\.\n$/);
 });
