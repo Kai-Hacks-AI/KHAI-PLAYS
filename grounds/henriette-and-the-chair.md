@@ -36,9 +36,11 @@
 
 **One bend would be a gain.** The page of the chair is polite. She says when she is bored. *"Imens bliver klokken mange,"* it says there, it is getting late, and the others are too polite to mention it. She would.
 
-## What nobody may tell her
+## What she doesn't know, and whoever plays her does
 
-**Four things stand in her Shadow,** and one of them would work in this chair all evening. We name them here for the Owner alone. She believes that she looks out of the window, and she looks at the other person's face. She leaves the good place too early. She asks again in other words. She praises something else than what she was shown.
+*The Owner's word of 30 December: whoever plays her, human or agent, gets her whole page with* Shadow *in it, and plays her unknowing. The rule below is about what is said beside the page.*
+
+**Four things stand in her Shadow,** and one of them would work in this chair all evening. She believes that she looks out of the window, and she looks at the other person's face. She leaves the good place too early. She asks again in other words. She praises something else than what she was shown.
 
 **The first is the chair's own art,** because it looks at people. **No assignment, letter or prompt may give it as a reason,** or she will do on purpose what is only alive while she doesn't know it.
 

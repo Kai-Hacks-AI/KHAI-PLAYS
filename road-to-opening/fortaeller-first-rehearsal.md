@@ -1,6 +1,6 @@
 # Henriette Wulff holds *Fortæller* for one rehearsal
 
-*company/111, a proposal for the Owner, through the Impresario. State of 30 December 2026, 08:29 Copenhagen. Nobody is cast by this page, and nothing is started. Don't show it, or [the reading behind it](../grounds/henriette-and-the-chair.md), to anybody who performs or reads in it, or to the Critic.*
+*company/111, a proposal for the Owner, through the Impresario. State of 30 December 2026, 08:49 Copenhagen, second version. Nobody is cast by this page, and nothing is started. Don't show it, or [the reading behind it](../grounds/henriette-and-the-chair.md), to anybody who performs or reads in it, or to the Critic.*
 
 **She holds the chair for one evening, tells one story to a room of twelve, and then you look at it.** Her holding ends with that review unless you extend it. One session, one telling, and no second try to make it better.
 
@@ -34,13 +34,13 @@ One line changes in the overview of the house:
 | In this order | |
 |---|---|
 | [Three sentences to begin with](../final-briefs/playhouse-openings/andersen/telling/telling-opening.md) | in place of the program's own words |
-| [Her page, without *Shadow*](../final-briefs/playhouse-openings/andersen/telling/text-henriette-wulff.md) | the other five chapters, word for word |
+| Her page | whole, as accepted |
 | *Fortæller* | whole, as accepted |
 | [The assignment](../final-briefs/playhouse-openings/andersen/telling/reading-telling.md) | who is in the room, what happened, what she doesn't know, and about ten minutes to tell it |
 
 **The assignment doesn't name what we look at.** What the chair demands stands on its own page. The assignment says one thing that makes it harder: one of the twelve has sat in that kitchen, and she doesn't know who.
 
-**About *Shadow*:** you want it kept out of what she knows. Whoever plays her would otherwise read it on her page. So she gets a copy without that chapter, and the page in the house stays whole. **The price:** a Persona is written to be given whole, and we won't learn what the whole page does.
+**She gets her whole page, *Shadow* included,** as the Owner decided on 30 December: whoever plays her has to know all of her, and plays her unknowing. Nothing in the message points to that chapter or says how to play it.
 
 ## How the telling is judged
 
@@ -84,14 +84,14 @@ One line changes in the overview of the house:
 
 1. **Her records in the house** (company/108). The casting stands on them.
 2. **The casting itself,** by your approval of the one line.
-3. **The story and the assignment,** in Danish. They are ours, and you accept them or not. *Shadow* left out is part of that.
+3. **The story and the assignment,** in Danish. They are ours, and you accept them or not.
 4. **The authorization and your yes to the session.** One session with Claude Opus 5.6 at medium effort, as for her author, on your subscription, no tools, none in reserve. The number would be `auth-012`.
 5. **The review.**
 
 **The runner needs no change.** It has a form for one message and one answer. The authorization would call the session a *reading*, because the runner knows only readings and writings. If you want more than one exchange, with a room that answers, that has to be built first.
 
-*Words for a yes: "Owner yes to preparing the casting of Henriette Wulff as Fortæller for the first rehearsal, with this story and assignment and without her Shadow. The casting and the session each come back to me."*
+*Words for a yes: "Owner yes to preparing the casting of Henriette Wulff as Fortæller for the first rehearsal, with this story and assignment. The casting and the session each come back to me."*
 
 ## Checked
 
-Linux, Node 24. The casting line passes the delivery check and the check of the whole house in a copy. The runner's own code accepts an authorization of this form and lays the message out: 9,588 characters, SHA-256 `f6afd3a7…`. Neither Andersen's name nor her *Shadow* is in it. The Danish of the story and the assignment passes the language check, and **no Danish reader has read it.** No model was asked.
+Linux, Node 24. The casting line passes the delivery check and the check of the whole house in a copy. The runner's own code accepts an authorization of this form and lays the message out: 10,401 characters, SHA-256 `cdfe9afd…`. Every chapter of her page is in it word for word, and Andersen's name isn't. The Danish of the story and the assignment passes the language check, and **no Danish reader has read it.** No model was asked.
