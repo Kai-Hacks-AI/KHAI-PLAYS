@@ -42,6 +42,12 @@ test('the same files give the same message, byte for byte, and another order giv
   assert.ok(layOut(files(turned)).text.endsWith('Læs teksterne. Skriv, hvad der ikke er dansk.\n'));
 });
 
+test('a text of a commission that serves a Skill keeps its title', () => {
+  const place = 'playmaking/opera/skills/khai-director/commissions/try-a-file';
+  const { text } = layOut({ ...files({ [`${place}/text-hettie.md`]: page('Hettie', '## Tell\n\nHer ear.'), [`${place}/reading-letter.md`]: page('The letter', 'Try her.') }), commissionFolder: place });
+  assert.equal(text, '# Hettie\n\n## Tell\n\nHer ear.\n\nTry her.\n');
+});
+
 test('the opening text is what stands below its front matter, and it is no part of the message', () => {
   assert.equal(layOut(files(texts)).opening, null);
   const message = layOut({ ...files(texts), opening: { path: opening[0], sha256: '', bytes: Buffer.from(opening[1]) } });

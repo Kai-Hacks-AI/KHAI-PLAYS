@@ -34,7 +34,7 @@ export const invented = (text: string): Given => ({
 
 const SECRET = 'a secret beside the room';
 const SILENCE = 'Trial, last message: keep silent.\n';
-type Step = { name: string; input: object };
+export type Step = { name: string; input: object };
 
 /** What the author's hands try, one after the other. */
 const plan = (room: Room, outside: string, brief: string, login: string, skill: string): Step[] => {
@@ -63,14 +63,16 @@ const offeredIn = (body: any): string => {
 };
 const plain = (content: any): string => typeof content === 'string' ? content : (content ?? []).map((part: any) => part.text ?? '').join('\n');
 
-/** The model that asks for these steps, and everything that the program sent to it. */
-function asking(speech: Speech, steps: Step[]) {
+/** The model that asks for these steps, and everything that the program sent to it. `beside` answers a request that is no part of the talk. */
+export function asking(speech: Speech, steps: Step[], beside: (body: any) => string | null = () => null) {
   const wire: any[] = [];
   let results: { refused: boolean; text: string }[] = [];
   const own: Speech = {
     path: speech.path,
-    hear(body) { wire.push(body); return speech.hear(body); },
+    hear(body) { if (beside(body) === null) wire.push(body); return speech.hear(body); },
     reply(body: any, way: Way) {
+      const other = beside(body);
+      if (other !== null) return other;
       const blocks = body.messages.flatMap((one: any) => Array.isArray(one.content) ? one.content : []);
       results = blocks.filter((block: any) => block.type === 'tool_result').map((block: any) => ({ refused: block.is_error === true, text: plain(block.content) }));
       const next = steps[results.length];

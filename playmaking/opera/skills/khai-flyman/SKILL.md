@@ -1,6 +1,6 @@
 ---
 name: khai-flyman
-description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions. Also run a reading by a model, a session in which a model writes, or a play in turns, under an authorization that the Owner has accepted.
+description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions. Also run a reading by a model, a session in which a model writes, a play in turns, or a research session on the web, under an authorization that the Owner has accepted.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -27,3 +27,7 @@ When an accepted authorization lets an author write, run the session as describe
 ## Plays in turns
 
 When an accepted authorization lets a file be tried in play, run it as described in [plays in turns](references/playing-sessions.md). The Director brings something in and the performers answer. One can hold all files, or each file has a performer of its own, as the Director chose and the authorization says. They are separate talks that hear only what is meant for them. Never say a word between them, never continue a play that is over, and never use the reserve because a play is weak.
+
+## Research sessions
+
+When an accepted authorization lets a Dramaturg search the web, run it as described in [research sessions](references/research-sessions.md). The web belongs to that Position and to no other. The session gets a search and a tool to open one page, and the runner notes every query and every page. Never give these tools to another Position, never put anything private into the assignment, and never keep a page of somebody else in the repository.

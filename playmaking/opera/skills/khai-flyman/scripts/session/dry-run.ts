@@ -11,8 +11,10 @@ import { fillRoom, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
 import { apart } from './sent.ts';
 import { read, type Stage } from './session.ts';
 import { expectation } from './try-out.ts';
+import { filesOf, measureOf, speakerOf as researcherOf, type OfResearching } from './researching-trial.ts';
 import { fillRooms, measuresFor, roomIn, speakerOf, type OfPlaying } from './playing-trial.ts';
-import { differsFrom, ENDS, forPlaying, forWriting, placesOf, speak, type Turn } from './turn.ts';
+import { differsFrom, ENDS, forPlaying, forResearching, forWriting, placesOf, speak, type Turn } from './turn.ts';
+import { openWeb } from './web.ts';
 import { invented, measureFor, roomWith, TRIAL_SKILL } from './writing-trial.ts';
 
 /** It asks for nothing that anybody could want to know. */
@@ -87,6 +89,24 @@ export async function dryRunForPlaying(stage: Stage, adapter: Adapter, { version
     return { turns, remarks };
   });
   return judged(stage.say, { room: whole, turns: turns.map(turn => [room, turn]), remarks, secrets, problem, differs: ({ ran }) => ran ? differsFrom(session, way.tools, ran) : [], what: 'A play' });
+}
+
+/** The same for a Dramaturg: both ways to the web are open, and the message asks for neither. */
+export async function dryRunForResearching(stage: Stage, adapter: Adapter, { version, model, effort }: Pick<Session, 'version' | 'model' | 'effort'>): Promise<boolean> {
+  const room = newRoom(stage);
+  const way = forResearching(adapter);
+  const session: OfResearching = { program: adapter.name, version, model, effort, searches: 1, pages: 1 };
+  const message = asMessage(NEUTRAL);
+  const program = adapter.find(stage.machine, version);
+  const expected = await measureOf(stage, adapter, session, message);
+  fillRoom(room, filesOf(room, message));
+  stage.say(`${adapter.name} ${version}, ${model}, ${effort}, as for a Dramaturg, with the real login. It asks the model once: ${JSON.stringify(NEUTRAL.trim())}`);
+  const { result: { turn, remarks, looks }, secrets, problem } = await lend(adapter.login, storeOf(stage.home, adapter.name), room, stage.machine.rooms, async lent => {
+    const web = await openWeb({ searches: 1, pages: 1, secrets: lent });
+    try { return { ...await speak({ stage, adapter, way, program, room, session: researcherOf(session, web.url), number: 1, conversation: null, milliseconds: 5 * (stage.minute ?? 60_000), expected }), looks: web.looks.length }; } finally { await web.close(); }
+  });
+  if (looks) stage.say(`It looked ${looks} times on the web, although nobody asked for it`);
+  return judged(stage.say, { room, turns: [[room, turn]], remarks, secrets, problem, differs: ({ ran }) => ran ? differsFrom(session, way.tools, ran) : [], what: 'A research session' });
 }
 
 export async function dryRun(stage: Stage, adapter: Adapter, { version, model, effort }: Pick<Session, 'version' | 'model' | 'effort'>): Promise<boolean> {

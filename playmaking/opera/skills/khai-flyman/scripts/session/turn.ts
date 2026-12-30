@@ -1,4 +1,4 @@
-// One message of a longer conversation, to an author or to one of the two in a play, from the start of the program to the judgement. A trial and a session take the same way through here.
+// One message of a longer conversation, to an author, to somebody in a play or to a Dramaturg, from the start of the program to the judgement. A trial and a session take the same way through here.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Adapter, Talking } from './adapter.ts';
@@ -65,8 +65,13 @@ export function forPlaying(adapter: Adapter): Talking {
   return adapter.playing;
 }
 
+export function forResearching(adapter: Adapter): Talking {
+  if (!adapter.researching) throw new Stop(`${adapter.name} can't research here. A research session needs Claude Code`);
+  return adapter.researching;
+}
+
 /** Who is spoken to: the program, the one Skill that it is offered, if there is one, and the text in place of the program's own words. */
-export type Speaker = Pick<Session, 'program' | 'version' | 'model' | 'effort'> & Partial<Pick<Session, 'instructions'>> & { skill: string | null };
+export type Speaker = Pick<Session, 'program' | 'version' | 'model' | 'effort'> & Partial<Pick<Session, 'instructions'>> & { skill: string | null; /** The door to the web, if there is one. */ web?: string };
 
 type Asked = {
   stage: Stage; adapter: Adapter; /** What the program can do in this kind of session. */ way: Talking; program: Program; room: Room; session: Speaker;

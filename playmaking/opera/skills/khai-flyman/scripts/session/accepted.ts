@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectPath, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
-import { AUTHORIZATION_ID, castOf, commissionFolder, isUnit, partsOf, readAuthorization, readPlaying, readWriting, REPOSITORY, roleIn, SKILLS, split, Stop, type Authorization, type Cast, type Listed, type Part, type PlayingAuthorization, type WritingAuthorization } from './authorization.ts';
+import { AUTHORIZATION_ID, castOf, commissionFolder, isUnit, partsOf, readAuthorization, readPlaying, readResearching, readWriting, REPOSITORY, roleIn, SKILLS, split, Stop, type Authorization, type Cast, type Listed, type Part, type PlayingAuthorization, type ResearchingAuthorization, type WritingAuthorization } from './authorization.ts';
 import { readSkill, wrongPackages, type Skill } from './skill.ts';
 
 export type AcceptedFile = Listed & { bytes: Buffer };
@@ -21,6 +21,8 @@ export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path'
 
 /** For each of the two in a play: its files in the order of the message, and the text in place of the program's own words. */
 export type AcceptedPlaying = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder'> & { authorization: PlayingAuthorization; parts: Record<Part, Pick<Accepted, 'files' | 'opening'>> };
+
+export type AcceptedResearching = Omit<Accepted, 'authorization'> & { authorization: ResearchingAuthorization };
 
 const DEFAULT_BRANCH = 'repertoire';
 const FLYMAN = 'playmaking/opera/skills/khai-flyman';
@@ -141,7 +143,7 @@ function find({ clone, unit, id }: Asked) {
 export const roleOf = (asked: Asked) => roleIn(find(asked).text);
 
 /** Whether it still counts, and a way to its files. */
-function prove({ git, all, commission, rehearsal, tip, folder, path, ordinary, acceptedIn }: ReturnType<typeof find>, authorization: Authorization | WritingAuthorization | PlayingAuthorization, { unit, id, runner = ownFolder }: Asked) {
+function prove({ git, all, commission, rehearsal, tip, folder, path, ordinary, acceptedIn }: ReturnType<typeof find>, authorization: Authorization | WritingAuthorization | PlayingAuthorization | ResearchingAuthorization, { unit, id, runner = ownFolder }: Asked) {
   if (authorization.id !== id || authorization.unit !== unit || authorization.commission !== commission) throw new Stop(`${path} is the authorization ${authorization.id} of ${authorization.unit}, ${authorization.commission}`);
   for (const other of git.entries(tip, `${folder}/authorizations/`)) {
     const name = other.path.slice(other.path.lastIndexOf('/') + 1);
@@ -166,6 +168,17 @@ export function findAccepted(asked: Asked): Accepted {
   const readFile = prove(found, authorization, asked);
   const { message, instructions } = authorization.session;
   const files = message.map(readFile);
+  return { authorization, opening: instructions && readFile(instructions), acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files };
+}
+
+export function findResearching(asked: Asked): AcceptedResearching {
+  const found = find(asked);
+  const authorization = readResearching(found.text);
+  const readFile = prove(found, authorization, asked);
+  const { message, instructions, position } = authorization.session;
+  const files = message.map(readFile);
+  // The web comes with the Position, so a page that only bears its name gives nothing.
+  if (split(files.find(({ path }) => path === position)!.bytes.toString('utf8'), position).front.type !== 'position') throw new Stop(`${position} is no Position, so nobody may search the web with it`);
   return { authorization, opening: instructions && readFile(instructions), acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files };
 }
 

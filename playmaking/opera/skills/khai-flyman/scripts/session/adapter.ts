@@ -24,7 +24,7 @@ export type Talking = {
   /** The tools that it has there, and no other. */
   tools: string[];
   /** How it is started. `conversation` is the number of the one that goes on, or null for a new one. */
-  words(session: Pick<Session, 'model' | 'effort'> & Partial<Pick<Session, 'instructions'>>, conversation: string | null, room: Room): string[];
+  words(session: Pick<Session, 'model' | 'effort'> & Partial<Pick<Session, 'instructions'>> & { /** The door to the web, if this session has one. */ web?: string }, conversation: string | null, room: Room): string[];
   /** Beside what shuts it in: it keeps no memory. */
   variables: Record<string, string>;
   /** What a line says of the program itself, before it asks the model, or null for any other line. `skill` is the one that was offered, or null if there is none. */
@@ -54,6 +54,8 @@ export type Adapter = {
   writing?: Talking;
   /** Only a program that can play in turns: no tools and no Skill. */
   playing?: Talking;
+  /** Only a program that can research: a search that asks the runner first, the runner's tool to open a page, and nothing else. */
+  researching?: Talking;
   /** Why this program would take the message for more than text, or null. */
   refuses(message: string): string | null;
   /** For its own login: the program keeps it in this folder. */

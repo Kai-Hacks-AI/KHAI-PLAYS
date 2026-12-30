@@ -1,4 +1,4 @@
-// Reads the authorization of one reading, one writing session or one play in turns, and says what is wrong with it. It touches nothing else.
+// Reads the authorization of one reading, one writing session, one play in turns or one research session, and says what is wrong with it. It touches nothing else.
 import { parse } from 'yaml';
 
 /** The session doesn't go on. The message says why, one reason in a line. */
@@ -18,12 +18,15 @@ export type Cast = { instructions: Listed | null; message: Listed[] };
 export type Part = 'director' | `performer-${number}`;
 /** A play in turns: how often it goes round, what the Director gets, and who holds which files. The Director brings something in, and the performers answer. */
 export type Playing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { turns: number; reserve: 0 | 1; director: Cast; performers: (Cast & { name: string })[] };
+/** A session that may search the web, and open pages by their address. `position` is the page of whoever may. */
+export type Researching = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes' | 'instructions' | 'message'> & { position: string; searches: number; pages: number; reserve: 0 | 1 };
 type Common = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string };
 export type Authorization = Common & { session: Session };
 export type WritingAuthorization = Common & { session: Writing };
 export type PlayingAuthorization = Common & { session: Playing };
+export type ResearchingAuthorization = Common & { session: Researching };
 /** The kinds of session. Each has fields, rules and steps of its own, and everything else is the same for all. */
-export const ROLES = ['reading', 'writing', 'playing'] as const;
+export const ROLES = ['reading', 'writing', 'playing', 'researching'] as const;
 export type Role = typeof ROLES[number];
 
 type OfPlay<One> = { director: One; performers: (One & { name: string })[] };
@@ -58,6 +61,7 @@ const SESSION: Record<Role, string[]> = {
   reading: [...EVERY, 'instructions', 'layout', 'message'],
   writing: [...EVERY, 'skill', 'makes', 'message', 'inputs'],
   playing: [...EVERY, 'turns', 'director', 'performers'],
+  researching: [...EVERY, 'searches', 'pages', 'instructions', 'message'],
 };
 
 export const commissionFolder = ({ unit, commission }: { unit: string; commission: string }) => `${unit}/commissions/${commission}`;
@@ -78,7 +82,7 @@ export function split(text: string, name: string): { front: Record<string, unkno
 }
 
 /** What a reader or somebody in a play may get: the one page of the commission that asks it, and finished texts of the same unit or reading copies of them. Everything not named here is refused. */
-function kindOf(path: string, unit: string, commission: string, asks: 'reading' | 'director' | 'performer' = 'reading'): 'question' | 'text' | null {
+function kindOf(path: string, unit: string, commission: string, asks: 'reading' | 'director' | 'performer' | 'dramaturg' = 'reading'): 'question' | 'text' | null {
   const inCommission = `${commissionFolder({ unit, commission })}/`;
   if (path.startsWith(inCommission)) {
     const name = path.slice(inCommission.length);
@@ -293,6 +297,32 @@ export const readPlaying = (text: string): PlayingAuthorization => readAll(text,
     performers.push({ name, ...own });
   }
   return { turns: one.turns as number, reserve, director, performers };
+});
+
+export const RESEARCH_TOOLS = ['search', 'open'];
+const MOST_LOOKS = 200;
+/**
+ * Who may search the web. The allowance belongs to this Position and to nobody else: the one of the whole Company, or the one of the house for which it is asked.
+ * Another Position gets it only if the Owner says so, and then by a line here.
+ */
+const WEB = 'dramaturg';
+const holdsTheWeb = (path: string, unit: string) => path === `company/${WEB}.md` || new RegExp(`^${unit}/company/${WEB}(ie)?\\.md$`).test(path);
+/** What that Position may get beside texts of the unit: its own page, and the Skill that has its name. */
+const ofTheDramaturg = (path: string, unit: string) => holdsTheWeb(path, unit) || new RegExp(`^${SKILLS}/khai-${WEB}/(SKILL|references/[a-z0-9-]+)\\.md$`).test(path);
+
+export const readResearching = (text: string): ResearchingAuthorization => readAll(text, 'researching', ({ one, unit, commission, reserve, check, fields, listed }) => {
+  check(JSON.stringify(one.tools) === JSON.stringify(RESEARCH_TOOLS), `the session: its tools are not ${RESEARCH_TOOLS.join(', ')}`);
+  check(typeof one.program !== 'string' || one.program.startsWith('Claude Code '), 'the session: research needs Claude Code');
+  for (const name of ['searches', 'pages']) check(Number.isInteger(one[name]) && (one[name] as number) >= 1 && (one[name] as number) <= MOST_LOOKS, `the session: ${name} is no whole number from 1 to ${MOST_LOOKS}`);
+  const message = listed(one.message, 'message');
+  const kinds = message.map(({ path }) => ofTheDramaturg(path, unit) ? 'text' : kindOf(path, unit, commission, 'dramaturg'));
+  message.forEach(({ path }, at) => { check(kinds[at] !== null, `${path} must not reach the Dramaturg`); });
+  const positions = message.filter(({ path }) => holdsTheWeb(path, unit));
+  check(positions.length > 0, 'the message holds no page of a Dramaturg, and only the Position of a Dramaturg may search the web');
+  check(positions.length < 2, 'the message holds exactly one Position of a Dramaturg');
+  check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one page that says what to look for, a file dramaturg-<name>.md of this commission');
+  check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'what to look for has to stand first or last');
+  return { instructions: openingIn(one.instructions, { unit, commission, check, fields }), message, position: positions[0]?.path ?? '', searches: one.searches as number, pages: one.pages as number, reserve };
 });
 
 /** Which kind it is. Whether it is right is asked elsewhere. */
