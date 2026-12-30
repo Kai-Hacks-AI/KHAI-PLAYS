@@ -1,6 +1,6 @@
 // A small repository with both queues, for the tests of the commands.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import type { TestContext } from 'node:test';
@@ -16,16 +16,18 @@ export function repository(t: TestContext) {
   const git = (...args: string[]) => execFileSync('git', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   git('init', '-q');
   git('config', 'core.autocrlf', 'false');
+  git('config', 'core.ignorecase', 'false');
   /** Commits files, or takes them out where there is no text, on top of a commit. */
   const commit = (files: Record<string, string | null>, from?: string) => {
     if (from) git('checkout', '-q', '-f', '--detach', from);
     for (const [path, text] of Object.entries(files)) {
       if (text === null) { git('rm', '-q', '--', path); continue; }
-      mkdirSync(dirname(join(cwd, path)), { recursive: true });
-      writeFileSync(join(cwd, path), text);
-      git('add', '--', path);
+      // Straight into Git and not over the disk: Windows would put Delivery/Items into the folder delivery/items.
+      const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, env, input: text, encoding: 'utf8' }).trim();
+      git('update-index', '--add', '--cacheinfo', `100644,${blob},${path}`);
     }
     git('commit', '-q', '--allow-empty', '-m', 'fixture');
+    git('checkout', '-q', '-f', '--detach', 'HEAD');
     return git('rev-parse', 'HEAD');
   };
   const ref = (branch: string, sha: string) => { git('update-ref', `refs/remotes/origin/${branch}`, sha); return sha; };
@@ -53,5 +55,14 @@ export function repository(t: TestContext) {
     const page = readFileSync(join(cwd, path), 'utf8');
     return { path, page, id: /^id: (.*)$/m.exec(page)![1] };
   };
-  return { cwd, git, commit, ref, base, run, send };
+  /** Runs the delivery check on a pull request, into the default branch if nothing else is said. */
+  const judge = (head: string, { from, to = 'repertoire', tip = base, fork = false, checker = join(here, 'check.mjs') }: { from: string; to?: string; tip?: string; fork?: boolean; checker?: string }) => {
+    const merge = git('commit-tree', `${head}^{tree}`, '-p', tip, '-p', head, '-m', 'test merge');
+    const event = join(cwd, '.git', 'event.json');
+    writeFileSync(event, JSON.stringify({ number: 7, repository: { default_branch: 'repertoire' }, pull_request: {
+      base: { ref: to, sha: tip, repo: { id: 1 } }, head: { ref: from, sha: head, repo: { id: fork ? 2 : 1 } } } }));
+    const { status, stdout, stderr } = spawnSync(process.execPath, [checker], { cwd, encoding: 'utf8', env: { ...env, GITHUB_EVENT_PATH: event, GITHUB_SHA: merge } });
+    return status === 0 ? stdout.trim().split('\n').at(-1)! : stderr.trim();
+  };
+  return { cwd, git, commit, ref, base, run, send, judge };
 }

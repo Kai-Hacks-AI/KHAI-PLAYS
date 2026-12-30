@@ -179,11 +179,15 @@ test('policy: opening without deletion protection is refused', () => {
   assert.ok(policyErrors(copy).length > 0);
 });
 
+test('policy: the default branch takes merge commits only, so that the history of a queue arrives with it', () => {
+  assert.deepEqual(rule(byName.opening, 'pull_request').parameters.allowed_merge_methods, ['merge']);
+});
+
 test('compare: order of arrays and keys never decides', () => {
-  const copy = structuredClone(byName.opening);
+  const copy = structuredClone(byName.rehearsal);
   rule(copy, 'pull_request').parameters.allowed_merge_methods.reverse();
   const reordered = Object.fromEntries(Object.entries(copy).reverse());
-  assert.ok(same(reordered, byName.opening));
+  assert.ok(same(reordered, byName.rehearsal));
   assert.deepEqual(canonical({ b: [2, 1], a: 1 }), { a: 1, b: [1, 2] });
 });
 

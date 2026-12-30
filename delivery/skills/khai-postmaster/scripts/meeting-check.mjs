@@ -4,7 +4,8 @@
 // Usage, from the repository: node delivery/skills/khai-postmaster/scripts/meeting-check.mjs <name> [<revision>]
 // The revision is origin/meeting/<name> unless you name another. Fetch first.
 import { execFileSync } from 'node:child_process';
-import { meetingProblem } from '../../../check.mjs';
+import { meetingProblem } from '../../../queue/meetings.ts';
+import { isCommit } from '../../../queue/store.ts';
 
 const [name, revision = `origin/meeting/${name}`, ...rest] = process.argv.slice(2);
 if (!name || rest.length) {
@@ -15,7 +16,7 @@ const folder = `company/meetings/${name}/`;
 const git = (...args) => execFileSync('git', args, { maxBuffer: 1 << 26 });
 const paths = git('ls-tree', '-r', '--name-only', '--end-of-options', revision, '--', folder).toString().split('\n').filter(Boolean);
 const files = new Map(paths.map(path => [path, git('show', `${revision}:${path}`)]));
-const found = meetingProblem(name, files);
+const found = meetingProblem(name, files, isCommit);
 const closed = files.has(`${folder}conclusion.md`);
 
 if (!found) console.log(`${name}: closed, and it passes the full check. It can be raised.`);

@@ -1,7 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -521,93 +520,32 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
     `Move the delivery changes onto a rigging/* branch and target ${defaultBranch}. ${registeredRoute}`);
 }
 
-// The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
-// A letter waits on the branch queue/communication, where its sender pushes it as a plain commit. One pull request takes the
-// queue as it is to the default branch, and nothing else goes with it. Two queues land so. The third, queue/engagement, says
-// which agent takes which role and never lands in content. Every other name that begins with queue/ is refused on every
-// route, and the ruleset queue-names refuses to create it.
+// The two queues that land. Letters lie under company/post, records of commissions under delivery/items. Each waits on its
+// own branch, where its sender pushes it as a plain commit. One pull request takes a queue as it is to the default branch,
+// and nothing else goes with it. The third, queue/engagement, says which agent takes which role and never lands in content.
+// Every other name that begins with queue/ is refused on every route, and the ruleset queue-names refuses to create it.
+// What a letter and a record have to be stands in delivery/queue.
 export const postQueue = 'queue/communication';
 export const itemQueue = 'queue/commission';
 export const engagementQueue = 'queue/engagement';
 const engagementRoute = `Engagements stay on ${engagementQueue}, pushed directly, one file for each role. They never land in content, and no content names them.`;
 const isEngagementPath = path => /^(?:company|playhouses\/[^/]+)\/engagements(?:\/|(?![\s\S]))/i.test(path);
 const queueName = /^queue(?:\/|(?![\s\S]))/i;
-const postDirectory = 'company/post';
-export const seats = {
-  intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
-  'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
-  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing',
-};
-const seatSlugs = Object.keys(seats).join('|');
-const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
-const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
-const letterLimit = 16 * 1024;
-const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${postDirectory}/<seat>/.`;
+const queueFolders = { [postQueue]: 'company/post', [itemQueue]: 'delivery/items' };
+const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${queueFolders[postQueue]}/.`;
+const itemRoute = `Records of commissions travel alone, from ${itemQueue} to the default branch, as new files under ${queueFolders[itemQueue]}/.`;
+const isUnder = (path, folder) => path.toLowerCase() === folder || path.toLowerCase().startsWith(`${folder}/`);
+const isPostPath = path => isUnder(path, queueFolders[postQueue]);
+const isItemPath = path => isUnder(path, queueFolders[itemQueue]);
 
-function isPostPath(path) {
-  const lower = path.toLowerCase();
-  return lower === postDirectory || lower.startsWith(`${postDirectory}/`);
-}
-
-const isDay = day => !Number.isNaN(Date.parse(`${day}T00:00:00Z`)) && new Date(`${day}T00:00:00Z`).toISOString().startsWith(day);
-
-/** Splits the path of a letter into its name, seat, sender, day and number. Returns null for any other path. */
-export function letterAt(path) {
-  const [, seat, month, date, sender, number] = letterPath.exec(path) ?? [];
-  if (!seat || !isDay(`${month}-${date}`)) return null;
-  return { path, name: path.slice(postDirectory.length + 1, -3), seat, sender, day: `${month}-${date}`, number: Number(number) };
-}
-
-/** Reads the lines a script needs: the opening line, and under it the letters this one answers or replaces. */
-export function readLetter(text) {
-  const [first, ...rest] = text.split('\n');
-  const [, sender, action] = /^Position: ([^,|]+), [^|]*[^|\s] \| [^|]*[^|\s] \| (for [^|]*[^|\s])$/.exec(first) ?? [];
-  const asks = /^for (?:the )?([^:]+): \S/.exec(action ?? '')?.[1];
-  const refers = [];
-  let stray;
-  let body = false;
-  for (const line of rest) {
-    const [, kind, name] = /^(Answers|Replaces): (\S+)$/.exec(line) ?? [];
-    if (kind && !body) refers.push({ kind, name });
-    else if (line.trim()) {
-      body = true;
-      // A line that looks like one of these and isn't read would leave the other letter open without a word.
-      if (/^\W*(?:answers|replaces)\W*:/i.test(line)) stray ??= line;
-    }
-  }
-  return { sender, asks, news: action === 'for the record', refers, stray };
-}
-
-// A pull request may name a letter. No letter names a pull request, an issue, a branch, a commit or a file of the
-// repository. This catches habits and slips. Whoever wants to get around it in plain words will manage.
-const repositoryLink = /kai-hacks-ai\/khai-plays/iu;
-const pullRequest = /#\d{3,5}(?!\w)|\bGH-\d+\b|\bPRs?\s*#?\d+\b|\bpull[ -]requests?\s+#?\d+\b|\bpulls?\/\d+/iu;
-const wrongWay = [
-  [repositoryLink, 'a link into this repository'],
-  [pullRequest, 'a pull request or an issue'],
-  [/\bissues?\s+#\d+\b|\b(?:issues|discussions|actions\/runs)\/\d+/iu, 'an issue or a run'],
-  [/\b(?=[\da-f]*\d)(?=[\da-f]*[a-f])[\da-f]{7,40}\b/iu, 'a commit'],
-  [/(?<![\w./-])(?:(?:refs\/heads|origin|claude)\/\S|(?:rehearsal|hotfix|rigging|commission)\/\w|workshop\/[\w-]+\/\w|queue\/(?:communication|commission)\b)/iu, 'a branch'],
-  [/(?<![\w.-])(?:\.github|\.kaal|delivery|kaal|company|patterns|plays|playhouses|productions|performances|publications|playmaking)\/(?:[\w.-]+\/)*[\w-]+\.[a-z][a-z\d]*\b/iu, 'a file of the repository'],
-  [/(?<![\w./-])[\w-]+(?:\.[\w-]+)*\.(?:md|mjs|cjs|(?<!\bnode\.)js|ts|py|sh|json|ya?ml|ps1|patch|sha256)\b/iu, 'a file'],
-];
-const abroad = /\bhttps?:\/\/[^\s<>()\]]+/giu;
-const uuid = /\b[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\b/giu;
-
-/** Undoes percent signs and character numbers, which show a reader one thing and a search another. */
-function plain(text) {
-  // Each round makes the text shorter, so this comes to an end.
-  for (;;) {
-    const next = text
-      .replace(/&#(?:x([\da-f]{1,6})|(\d{1,7}));/giu, (all, hex, decimal) => {
-        const point = hex ? parseInt(hex, 16) : Number(decimal);
-        return point <= 0x10ffff ? String.fromCodePoint(point) : all;
-      })
-      .replace(/(?:%[\da-f]{2})+/giu, all => {
-        try { return decodeURIComponent(all); } catch { return all; }
-      });
-    if (next === text) return text;
-    text = next;
+// Loaded before a pull request into the default branch is judged. A Rehearsal can still have a workflow that doesn't hand
+// this folder over, and nothing there asks for it.
+let queueRules;
+async function loadQueueRules() {
+  try {
+    queueRules = { ...await import('./queue/check.ts'), ...await import('./queue/store.ts'), ...await import('./queue/meetings.ts'), ...await import('./queue/roll.ts') };
+  } catch (error) {
+    queueRules = { missing: error.message };
   }
 }
 
@@ -619,134 +557,17 @@ function isCommit(digits) {
   }
 }
 
-/** The text without links to elsewhere. What they contain is no reference to this repository. */
-const ownWords = text => text.replace(abroad, link => repositoryLink.test(plain(link)) ? link : ' ');
-
-function wrongReference(text) {
-  const own = ownWords(text);
-  const prose = plain(own).replace(uuid, ' ');
-  for (const [pattern, what] of wrongWay) {
-    const found = pattern.exec(prose)?.[0];
-    if (found) return `It names ${what}: ${JSON.stringify(found)}.`;
-  }
-  // Digits alone are a number, unless a commit of this repository begins with them.
-  const commit = prose.match(/(?<![\w.,-])\d{7,40}(?![\w]|[.,-]\d)/gu)?.find(isCommit);
-  if (commit) return `It names a commit: ${JSON.stringify(commit)}.`;
-  for (const [, inline, defined] of own.matchAll(/\]\(\s*<?([^\s)>]*)|^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gmu)) {
-    const target = inline ?? defined;
-    if (target && !target.startsWith('#')) return `It links to ${JSON.stringify(target)}, which is neither a web page elsewhere nor a place in the letter.`;
-  }
-  return undefined;
+function rulesOfQueues() {
+  if (!queueRules || queueRules.missing) reject(`The rules of the queues can't be read. ${queueRules?.missing ?? ''}`, 'The workflow hands over delivery/queue beside the checker, and Node reads TypeScript from version 22.18 on.');
+  return queueRules;
 }
 
-/** Decodes a letter or a record. Returns its text, or says why it is no plain text. */
-function readPlain(bytes) {
-  const problem = text => ({ problem: text });
-  if (bytes.length > letterLimit) return problem(`It is larger than ${letterLimit} bytes.`);
-  let text;
-  try {
-    text = pathDecoder.decode(bytes);
-  } catch {
-    return problem('It is not UTF-8 text.');
-  }
-  if (text.includes('\r')) return problem('It has Windows line ends. Save it with simple ones.');
-  if (/[^\P{Cc}\n\t]|[\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/u.test(text)) return problem('It holds hidden characters.');
-  if (!text.endsWith('\n')) return problem('Its last line has no end.');
-  return { text };
+/** Every letter and record of one state, each with the mark whether this pull request brings it. */
+function queueFiles(tree, fresh) {
+  return Object.values(queueFolders).flatMap(folder => rulesOfQueues().filesAt(tree, folder)).map(({ path, bytes }) => ({ path, bytes, fresh: fresh.has(path) }));
 }
 
-/** Says what is wrong with one letter, or returns undefined. `known` tells whether a letter of this path exists. */
-export function letterProblem(path, bytes, known) {
-  const letter = letterAt(path);
-  if (!letter) return `Its path isn't ${postDirectory}/<seat>/<year>-<month>/<day>-<sender>-<number>.md with seats and a day that exist.`;
-  const { text, problem } = readPlain(bytes);
-  if (problem) return problem;
-  const { sender, asks, news, refers, stray } = readLetter(text);
-  if (!sender || (!asks && !news)) {
-    return 'Its first line isn\'t "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.';
-  }
-  if (sender !== seats[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(seats[letter.sender])}.`;
-  if (asks && asks !== seats[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(seats[letter.seat])}.`;
-  if (stray) return `${JSON.stringify(stray)} is not read there. "Answers: <letter>" and "Replaces: <letter>" stand under the first line, each on a line of its own.`;
-  for (const { kind, name } of refers) {
-    const target = letterAt(`${postDirectory}/${name}.md`);
-    if (!target || name === letter.name || !known(target.path)) return `${kind}: there is no letter ${JSON.stringify(name)}.`;
-    if (kind === 'Replaces' && target.sender !== letter.sender) return `Only its sender can replace ${name}.`;
-    if (target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
-  }
-  return wrongReference(text);
-}
-
-// The Commission Queue: delivery/items/<house>/<number>/<record>.md. Record 1 says what is wanted. Each later record says
-// in its first line what has happened since. Nothing is edited, so where an item stands is worked out from its records.
-// They wait on the branch queue/commission and travel from there, as letters do from theirs.
-export const itemDirectory = 'delivery/items';
-export const itemHouses = ['company'];
-const itemPath = new RegExp(`^${itemDirectory}/((?:${itemHouses.join('|')})/[1-9]\\d*)/([1-9]\\d*)\\.md(?![\\s\\S])`);
-const itemRoute = `Records of commissions travel alone, from ${itemQueue} to the default branch, as new files under ${itemDirectory}/<house>/<number>/.`;
-// What may follow what, and who may say it: the seat that commissioned, the one that holds the item, or any seat.
-// A commission written to a seat is that seat's to claim, until it gives it back.
-const itemSteps = {
-  commissioned: { after: [undefined], by: 'any' },
-  claimed: { after: ['commissioned', 'released'], by: 'any' },
-  released: { after: ['claimed', 'returned'], by: 'holder' },
-  delivered: { after: ['claimed', 'returned'], by: 'holder' },
-  returned: { after: ['delivered'], by: 'commissioner' },
-  closed: { after: ['delivered'], by: 'commissioner' },
-  withdrawn: { after: ['commissioned', 'claimed', 'released', 'delivered', 'returned'], by: 'commissioner' },
-};
-
-function isItemPath(path) {
-  const lower = path.toLowerCase();
-  return lower === itemDirectory || lower.startsWith(`${itemDirectory}/`);
-}
-
-/** Splits the path of a record into its item and its number. Returns null for any other path. */
-export function recordAt(path) {
-  const [, item, number] = itemPath.exec(path) ?? [];
-  return item ? { path, item, number: Number(number) } : null;
-}
-
-/**
- * Reads the records of one item in their order, each `{ number, bytes }`, and works out where it stands.
- * `known` tells whether another item exists. A record that doesn't fit is named in `problem`.
- */
-export function itemStanding(item, records, known) {
-  const standing = { item, state: undefined, commissioner: undefined, asked: undefined, holder: undefined, partOf: undefined, lines: [] };
-  const wrong = (number, text) => ({ ...standing, problem: { number, text } });
-  for (const [index, { number, bytes }] of records.toSorted((a, b) => a.number - b.number).entries()) {
-    if (number !== index + 1) return wrong(number, `Record ${index + 1} is missing before it.`);
-    const { text, problem } = readPlain(bytes);
-    if (problem) return wrong(number, problem);
-    // A record may name a commit. A pull request names the item, and never the other way round.
-    const pull = pullRequest.exec(plain(ownWords(text)))?.[0];
-    if (pull) return wrong(number, `It names a pull request or an issue by its number: ${JSON.stringify(pull)}. Name the commit, or the item.`);
-    const first = text.split('\n', 1)[0];
-    const { sender, asks, news } = readLetter(text);
-    const step = /^Position: [^,|]+, ([a-z]+) \| /.exec(first)?.[1];
-    if (!sender || (!asks && !news) || !Object.hasOwn(itemSteps, step ?? '')) {
-      return wrong(number, `Its first line isn't "Position: <seat>, <step> | <what> | for <seat>: <next action>", or "for the record" at the end, with one of these steps: ${Object.keys(itemSteps).join(', ')}.`);
-    }
-    if (!Object.values(seats).includes(sender)) return wrong(number, `There is no seat ${JSON.stringify(sender)}.`);
-    if (asks && !Object.values(seats).includes(asks)) return wrong(number, `There is no seat ${JSON.stringify(asks)}.`);
-    const { after, by } = itemSteps[step];
-    if (!after.includes(standing.state)) return wrong(number, `${JSON.stringify(step)} can't follow ${standing.state ? JSON.stringify(standing.state) : 'nothing. An item begins with "commissioned"'}.`);
-    if (by !== 'any' && sender !== standing[by]) return wrong(number, `Only ${standing[by]} can say ${JSON.stringify(step)} here.`);
-    if (step === 'claimed' && standing.asked && sender !== standing.asked) return wrong(number, `This commission is written to ${standing.asked}. Others can claim it once ${standing.asked} has released it.`);
-    const partOf = [...text.matchAll(/^Part of: (.*)$/gm)].map(match => match[1]);
-    if (partOf.length && (number > 1 || partOf.length > 1 || partOf[0] === item || !known(partOf[0]))) {
-      return wrong(number, '"Part of: <item>" names one other item that exists, and stands in the first record only.');
-    }
-    if (step === 'commissioned') Object.assign(standing, { commissioner: sender, asked: asks, partOf: partOf[0] });
-    if (step === 'claimed') standing.holder = sender;
-    if (step === 'released') Object.assign(standing, { asked: undefined, holder: undefined });
-    standing.state = step;
-    standing.lines.push(first);
-  }
-  return standing;
-}
-
-/** What both queues ask of their pull request: it brings new plain files of one kind and nothing else. Returns their contents. */
+/** Finds the new files of a branch that lands as it is, and refuses whatever else it brings. */
 function openQueue(route, paths, { queue, one, own, way, correction }) {
   const { to, baseSha, sameRepository, defaultBranch, baseFiles, mergeFiles } = route;
   if (!sameRepository || to !== defaultBranch) reject(`${queue} goes to the default branch of this repository only.`, `Target ${defaultBranch}.`);
@@ -756,55 +577,40 @@ function openQueue(route, paths, { queue, one, own, way, correction }) {
   if (foreign) reject(`${JSON.stringify(foreign)} is no ${one}.`, `${way} Put the file back as it is on ${defaultBranch}, with a plain commit on ${queue}.`);
   const lost = paths.find(path => baseFiles.has(path));
   if (lost) reject(`The ${one} ${JSON.stringify(lost)} was changed, moved or removed.`, `${correction} Put this one back with a plain commit on ${queue}.`);
-  return new Map(paths.map(path => {
-    const entry = mergeFiles.get(path);
-    if (!/^100644 blob /.test(entry ?? '')) reject(`The ${one} ${JSON.stringify(path)} is not a plain file.`, way);
-    return [path, blob(oid(entry))];
-  }));
+  const special = paths.find(path => !/^100644 blob /.test(mergeFiles.get(path) ?? ''));
+  if (special) reject(`The ${one} ${JSON.stringify(special)} is not a plain file.`, way);
 }
 
-function checkPost(route, paths) {
-  const letters = openQueue(route, paths, { queue: postQueue, one: 'letter', own: isPostPath, way: postRoute,
-    correction: 'A letter that has arrived stays as it is. Write a new one with "Replaces:".' });
-  const fresh = new Map();
-  for (const [path, text] of letters) {
-    const problem = letterProblem(path, text, other => route.mergeFiles.has(other));
-    if (problem) reject(`The letter ${JSON.stringify(path)} can't be delivered. ${problem}`, `Its sender repairs it with a plain commit on ${postQueue}, or anybody takes it out there and tells the sender.`);
-    fresh.set(letterAt(path).name, readLetter(text.toString()).refers);
+function checkQueue(route, paths, { queue, kind, one, way, correction }) {
+  openQueue(route, paths, { queue, one, own: path => path.startsWith(`${queueFolders[queue]}/`), way, correction });
+  const files = queueFiles(route.merge, new Set(paths));
+  try {
+    rulesOfQueues().judgeQueue(kind, files, isCommit);
+  } catch (error) {
+    if (!error.path) throw error;
+    reject(`The ${one} ${JSON.stringify(error.path)} can't be delivered. ${error.message}`, `Its sender repairs it with a plain commit on ${queue}, or anybody takes it out there and tells the sender.`);
   }
-  // References point backwards only. A letter that has arrived can't know a new one, so only new letters could point in a circle.
-  for (let before = Infinity; fresh.size && fresh.size < before;) {
-    before = fresh.size;
-    for (const [name, refers] of fresh) if (!refers.some(refer => fresh.has(refer.name))) fresh.delete(name);
-  }
-  if (fresh.size) reject(`These letters refer to each other in a circle: ${[...fresh.keys()].join(', ')}.`, 'An answer names the earlier letter. The earlier letter stays as it is.');
-  return 'Post';
+  return kind === 'letters' ? 'Post' : 'Items';
 }
 
-function checkItems(route, paths) {
-  const records = openQueue(route, paths, { queue: itemQueue, one: 'record', own: isItemPath, way: itemRoute,
-    correction: 'A record that has arrived stays as it is. What happens next is the next record.' });
-  const refuse = (path, problem) => reject(`The record ${JSON.stringify(path)} can't be delivered. ${problem}`, `Its sender repairs it with a plain commit on ${itemQueue}, or anybody takes it out there, with those after it, and tells the sender.`);
-  const items = new Map();
-  for (const path of records.keys()) if (!recordAt(path)) refuse(path, `Its path isn't ${itemDirectory}/<house>/<number>/<record>.md with a house that has a queue.`);
-  for (const [path, entry] of route.mergeFiles) {
-    const record = recordAt(path);
-    if (record) items.set(record.item, [...items.get(record.item) ?? [], { number: record.number, bytes: records.get(path) ?? blob(oid(entry)) }]);
+const checkPost = (route, paths) => checkQueue(route, paths, { queue: postQueue, kind: 'letters', one: 'letter', way: postRoute,
+  correction: 'A letter that has arrived stays as it is. Write a new one that replaces it.' });
+const checkItems = (route, paths) => checkQueue(route, paths, { queue: itemQueue, kind: 'commissions', one: 'record', way: itemRoute,
+  correction: 'A record that has arrived stays as it is. What happens next is the next record.' });
+
+/** The one way in which something that has arrived may change its place: the same identities with the same bytes, and nothing else. */
+function checkMove(route, paths) {
+  if (route.baseSha !== requiredDefaultTip(route)) reject('A move requires the current default tip.', 'Refresh the PR and rerun the check.');
+  const special = paths.find(path => route.mergeFiles.has(path) && (!/^100644 blob /.test(route.mergeFiles.get(path)) || !Object.values(queueFolders).some(folder => path.startsWith(`${folder}/`))));
+  if (special) reject(`${JSON.stringify(special)} is not a plain file in one of the two folders.`, `${postRoute} ${itemRoute}`);
+  const [before, after] = [route.baseSha, route.merge].map(tree => queueFiles(tree, new Set()));
+  try {
+    queueRules.judgeMove(before, after);
+  } catch (error) {
+    if (!error.path) throw error;
+    reject(`This is no plain move. ${JSON.stringify(error.path)}: ${error.message}`, `Move whole commissions with their bytes unchanged. ${postRoute} ${itemRoute}`);
   }
-  const parents = new Map();
-  for (const [item, list] of items) {
-    const { problem, partOf } = itemStanding(item, list, other => items.has(other));
-    if (problem) refuse(`${itemDirectory}/${item}/${problem.number}.md`, problem.text);
-    parents.set(item, partOf);
-  }
-  for (const item of parents.keys()) {
-    const seen = new Set();
-    for (let one = item; one; one = parents.get(one)) {
-      if (seen.has(one)) refuse(`${itemDirectory}/${one}/1.md`, 'It is part of itself, by way of another item.');
-      seen.add(one);
-    }
-  }
-  return 'Items';
+  return 'Move';
 }
 
 // The meetings of the Company: company/meetings/<name>/, one folder each. A meeting is opened on its own branch
@@ -819,75 +625,13 @@ function isMeetingPath(path) {
   return lower === meetingDirectory || lower.startsWith(`${meetingDirectory}/`);
 }
 
-/** Reads the lines between the two `---` at the top: `name: word`, `name: "words"` or `name: [word, word]`. */
-export function readFields(text) {
-  const [head, ...rest] = text.split('\n---\n');
-  if (!head.startsWith('---\n') || !rest.length) return { problem: 'It doesn\'t begin with its fields between two lines "---".' };
-  const fields = {};
-  for (const line of head.slice(4).split('\n')) {
-    const [, name, value] = /^([a-z]+): (.+)$/.exec(line) ?? [];
-    if (!name) return { problem: `The line ${JSON.stringify(line)} isn't "name: value".` };
-    if (Object.hasOwn(fields, name)) return { problem: `The field ${JSON.stringify(name)} stands twice.` };
-    const list = /^\[([a-z\d-]+(?:, [a-z\d-]+)*)\]$/.exec(value)?.[1];
-    const quoted = /^"([^"\\]+)"$/.exec(value)?.[1];
-    if (!list && !quoted && !/^[a-z\d-]+$/.test(value)) return { problem: `The value of ${JSON.stringify(name)} is neither a word, nor "words" in quotes, nor [a, list].` };
-    fields[name] = list ? list.split(', ') : quoted ?? value;
-  }
-  return { fields, body: rest.join('\n---\n') };
-}
-
-const meetingFields = {
-  question: ['from', 'with', 'subject', 'decides', 'closes'],
-  contribution: ['from'],
-  conclusion: ['from'],
-  apart: ['from'],
-};
-
-/** Says what is wrong with the files of one meeting, `{ path, problem }`, or returns undefined. */
-export function meetingProblem(name, files) {
-  const at = file => `${meetingDirectory}/${name}/${file}`;
-  const read = new Map();
-  for (const [path, bytes] of files) {
-    const file = path.slice(at('').length);
-    const [, apart, seat] = /^(?:(apart)-)?([a-z]+(?:-[a-z]+)*)\.md$/.exec(file) ?? [];
-    const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(seats, seat) ? 'contribution' : undefined;
-    if (!path.startsWith(at('')) || !kind) return { path, problem: `It isn't question.md, conclusion.md, <seat>.md or apart-<seat>.md in ${at('')}.` };
-    const { text, problem } = readPlain(bytes);
-    if (problem) return { path, problem };
-    const { fields, body, problem: wrong } = readFields(text);
-    if (wrong) return { path, problem: wrong };
-    const expected = meetingFields[kind];
-    if (Object.keys(fields).join() !== expected.join()) return { path, problem: `Its fields are ${expected.join(', ')}, in this order.` };
-    if (!Object.hasOwn(seats, fields.from)) return { path, problem: `There is no seat ${JSON.stringify(fields.from)}.` };
-    if ((kind === 'contribution' || kind === 'apart') && fields.from !== seat) return { path, problem: `It is the file of ${seats[seat]}, so it is from ${seat}.` };
-    if (!body.trim()) return { path, problem: 'It says nothing.' };
-    const reference = wrongReference([fields.subject, fields.closes, body].filter(Boolean).join('\n\n'));
-    if (reference) return { path, problem: reference };
-    read.set(kind === 'contribution' ? seat : kind === 'apart' ? `apart-${seat}` : kind, fields);
-  }
-  const question = read.get('question');
-  if (!question) return { path: at('question.md'), problem: 'A meeting begins with its question.' };
-  const { from: convenor, with: taking, decides } = question;
-  if (!Array.isArray(taking) || taking.some(seat => !Object.hasOwn(seats, seat))) return { path: at('question.md'), problem: '"with" names the seats that take part, as [a, list].' };
-  if (taking.includes(convenor)) return { path: at('question.md'), problem: 'Whoever opens the meeting takes part anyway, and isn\'t named in "with".' };
-  if (new Set(taking).size < taking.length) return { path: at('question.md'), problem: '"with" names each seat once.' };
-  if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !taking.includes(decides)) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
-  for (const [key, fields] of read) {
-    const seat = key.replace(/^apart-/, '');
-    if (key !== 'question' && key !== 'conclusion' && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${seats[seat]} doesn't take part in this meeting.` };
-    if (key.startsWith('apart-') && !read.has(seat)) return { path: at(`${key}.md`), problem: 'Only a seat that spoke can stand apart from the conclusion.' };
-    if (key === 'conclusion' && fields.from !== convenor) return { path: at('conclusion.md'), problem: `Whoever opens a meeting closes it: the conclusion is from ${convenor}.` };
-  }
-  if (!read.has('conclusion')) return { path: at('conclusion.md'), problem: `The meeting is still open. ${seats[convenor]}, who opened it, closes it with the conclusion.` };
-  return undefined;
-}
-
 function checkMeeting(route, paths, name) {
-  const files = openQueue(route, paths, { queue: route.from, one: 'meeting file', own: path => path.startsWith(`${meetingDirectory}/${name}/`), way: meetingRoute,
+  openQueue(route, paths, { queue: route.from, one: 'meeting file', own: path => path.startsWith(`${meetingDirectory}/${name}/`), way: meetingRoute,
     correction: 'A meeting that has arrived stays as it is. Open a new one.' });
   const old = [...route.baseFiles.keys()].find(path => path.startsWith(`${meetingDirectory}/${name}/`));
   if (old) reject(`The meeting ${JSON.stringify(name)} has arrived already.`, 'A meeting name is used once. Open a new meeting under another name.');
-  const found = meetingProblem(name, files);
+  const { meetingProblem } = rulesOfQueues();
+  const found = meetingProblem(name, new Map(paths.map(path => [path, blob(oid(route.mergeFiles.get(path)))])), isCommit);
   if (found) reject(`The meeting file ${JSON.stringify(found.path)} can't be delivered. ${found.problem}`, `Its writer repairs it with a plain commit on ${route.from}.`);
   return 'Meeting';
 }
@@ -904,10 +648,10 @@ function isRegisterPath(path) {
 }
 
 function checkRegister(route, paths) {
-  const lines = openQueue(route, paths, { queue: route.from, one: 'line of the register', own: isRegisterPath, way: registerRoute,
+  openQueue(route, paths, { queue: route.from, one: 'line of the register', own: isRegisterPath, way: registerRoute,
     correction: 'A line that has arrived stays as it is. What happens next is the next line.' });
   try {
-    createRequire(import.meta.url)('./queue/roll.ts').judgeRegister(route.baseSha, [...lines].map(([path, bytes]) => ({ path, bytes })));
+    rulesOfQueues().judgeRegister(route.baseSha, paths.map(path => ({ path, bytes: blob(oid(route.mergeFiles.get(path))) })));
   } catch (error) {
     if (error?.constructor?.name !== 'Refused') throw error;
     reject(`The line ${JSON.stringify(error.path)} can't be delivered. ${error.message}`, `Put it right with a plain commit on ${route.from}. \`node delivery/company.ts check <file>\` says the same before the push.`);
@@ -1891,6 +1635,10 @@ function judgeRoute(route, paths, retirementPaths) {
   const engagement = paths.find(isEngagementPath);
   if (engagement) reject(`${JSON.stringify(engagement)} is an engagement.`, engagementRoute);
   const queued = paths.filter(path => isPostPath(path) || isItemPath(path) || isMeetingPath(path) || isRegisterPath(path));
+  if (paths.length && paths.every(path => isPostPath(path) || isItemPath(path)) && from.startsWith('rigging/') && to === defaultBranch && route.sameRepository && paths.some(path => route.baseFiles.has(path))) {
+    requireBranch(from, 'rigging');
+    return checkMove(route, paths);
+  }
   // A Sync carries the letters, records, meetings and lines that have arrived. No other route brings, changes or removes one.
   const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
   const stray = queued.find(path => to === defaultBranch || route.mergeFiles.get(path) !== arrived.get(path));
@@ -2121,15 +1869,17 @@ export function manifestTool([action, ...args]) {
 
 let registry;
 let reportedRegistration = false;
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) runChecker();
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await runChecker();
 
-function runChecker() {
+async function runChecker() {
   try {
     registry = loadRegistry();
     if (process.argv[2] === '--advise') {
+      await loadQueueRules();
       advise(...process.argv.slice(3));
     } else {
       const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+      if (event.pull_request?.base?.ref === (event.repository?.default_branch ?? fallbackDefaultBranch)) await loadQueueRules();
       const route = check(event, process.env.GITHUB_SHA);
       if (!reportedRegistration) registrationInfo();
       console.log(`Delivery route passed: ${route}.`);

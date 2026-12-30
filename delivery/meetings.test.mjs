@@ -2,9 +2,14 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
-import { meetingProblem, readFields } from './check.mjs';
-import { repository } from './queue-fixture.mjs';
+import { repository as fixture } from './queue/fixture.ts';
+import { meetingProblem, readFields } from './queue/meetings.ts';
 
+/** A repository in which a pull request comes from this branch when none is named. */
+const repository = (t, queue) => {
+  const all = fixture(t);
+  return { ...all, judge: (head, more = {}) => all.judge(head, { from: queue, ...more }) };
+};
 const passed = 'Delivery route passed: Meeting.';
 const at = file => `company/meetings/whose-turn/${file}`;
 const page = (fields, body = 'Some words.\n') => `---\n${fields.join('\n')}\n---\n\n${body}`;
@@ -17,7 +22,7 @@ const whole = {
   [at('scene-shop.md')]: said('scene-shop', 'I look at the commission.\n'),
   [at('conclusion.md')]: said('intendant', 'Each looks where its work is.\n'),
 };
-const problem = files => meetingProblem('whose-turn', new Map(Object.entries(files).map(([path, text]) => [path, Buffer.from(text)])));
+const problem = files => meetingProblem('whose-turn', new Map(Object.entries(files).map(([path, text]) => [path, Buffer.from(text)])), () => false);
 
 test('a meeting is opened on its own branch and arrives whole, with its conclusion', t => {
   const { commit, base, judge } = repository(t, 'meeting/whose-turn');
