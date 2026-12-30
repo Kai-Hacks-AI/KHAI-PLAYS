@@ -68,3 +68,7 @@ The two visits of `auth-057` can be used as they are. To raise from `workshop/co
 | `auth-059`, the second visitor | `d7f48a595af99c6636ee90cef22414a9d21e4dee` | `1bf9f30ef8a8c38253b93f52d27c005eef8d6f686ea3df0d6afee9e7ca6632b3` |
 
 Both fall under the one yes to the round and need no new one. They pin the commit of the record, `0aace4b4a5d08c28147dadb86d72a5e09644fa98`. Land them with a merge commit.
+
+## Added on 31 December, 00:50 Copenhagen: the Intendant's marks
+
+`auth-060`, commit `e497c76a95a6a8caef3ca1c83a9b1528f1d3ade4`, SHA-256 `2aed5b63a232754dbab1e73891d394eba95176c23eb997f1d3d51276cb1acd70`. To raise from `workshop/company/positions/intendant-marks`, on top of the record of `auth-058` and `auth-059`, whose commit `d02fc23f` it pins. Land both with a merge commit. After this session the round stops.
