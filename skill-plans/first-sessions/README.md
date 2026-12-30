@@ -38,7 +38,9 @@
 
 **The Critic reads *Dans på lånt gulv*.** You tossed a coin through the Impresario and kept to it, knowing that a Danish work also tries how well the model reads Danish. Scene Shop wrote it (company/131), and we haven't read it. *One Dark Window* stays closed to the Critic.
 
-> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-022`, SHA-256 `28f201b34d74cd2fa2b7e37c889265f50ac2aa32f97ec55ebee7f12f2b0f78d3`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
+> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-022`, SHA-256 `b321915645ce183a67e5f926072ab906bc13ceef1272758311189193c632e7e3`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
+
+**The Critic isn't told who made it.** The source of the play keeps its credit to Scene Shop and the Company. The Critic gets a copy without that one sentence, otherwise the same (commits `4c78a150850fc7e3a15f11b52b109e8ea69ed854` and `cd216f986ef100d5ab3356ac168bf45399b8b256`, on top of the raised ones).
 
 **It gets** the five texts under their titles, each with its line about the voice, and the question. No tool, one message, at most 30 minutes, nothing in reserve. The Sourcebook stays out. **It needs a dry run of its own,** because model and effort differ from the other four:
 
