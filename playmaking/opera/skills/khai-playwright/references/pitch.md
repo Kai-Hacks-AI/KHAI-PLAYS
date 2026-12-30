@@ -8,9 +8,11 @@ Any P-type can link a Pitch for its own scope. The Play names its default. For a
 
 The authored Pitch supplies the register. The Director can select a different Pitch for a run and applies the active Pitch within the Human's production and enactment instructions, using the existing Performance Promptbook where overlap needs clarification. A line on the voice names how the prose of its own file is written; it does not prescribe a shared house style.
 
-Keep it short and precise. About 120 words, counted under the six headings, carry a Pitch, and 200 are long; a chapter is often one sentence. A tone has to be caught at once. Define the register alone, so that it can be laid over other material. Examples from a particular work belong in that work, and the reasons for the choice in the Sourcebook.
+Write it from inside, in a voice of its own, and short. The Pitch sounds like the tone it names. The page is no definition of a mood and no instruction on how to play one. No other Pitch sounds like it.
 
-Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. A Pitch declares no language, and neither does a voice.
+About 120 words, counted under the six headings, carry a Pitch, and 200 are long; a chapter is often one sentence. A tone has to be caught at once. Define the register alone, so that it can be laid over other material. Examples from a particular work belong in that work, and the reasons for the choice in the Sourcebook.
+
+Write the title, then one line on the voice, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. A Pitch declares no language, and neither does a voice.
 
 ## Taxonomy
 
@@ -18,7 +20,7 @@ Classify the expressive register from general to specific. Each category must be
 
 ## Owner
 
-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
+Let it be perceptible, in the Pitch’s own voice, where the register is at home. Who owns the file, and where it comes from, belongs in the records.
 
 ## Tenor
 
