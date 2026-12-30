@@ -55,6 +55,8 @@
 | Decide for whom something is published, and accept, return or decline it | publisher | **no Position.** Nothing has been published from either house yet |
 | Keep the tools, the runs and the technical checks | flyman | **no Position.** Tech Table and we do it |
 
+*Refined on 30 December by [a Dramaturg for the whole Company](a-company-dramaturg.md) (company/109): the theatre concepts lead, and the sources support them.*
+
 **If the Company adopts one more Position, the sources come first.** Both houses have needed that work for every text, and somebody has to be answerable for it later, when a source turns out to be wrong. **The publisher's can wait** until the first edition is asked for. It must not lie with *Herausgeber* or *Fortæller*: whoever makes an edition shouldn't be the one who accepts it. For the tools a Skill and an agent have been enough so far.
 
 **This names gaps and proposes no page.** Which Positions the Company adopts, the Owner decides separately.

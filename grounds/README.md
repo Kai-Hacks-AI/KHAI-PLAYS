@@ -10,7 +10,7 @@
 
 **Which Personas the houses and these Plays need** stands on [a page of its own](which-personas.md) (company/101).
 
-**Which work each house does, who holds it, and a small comparison of what a Persona adds** stand on [another](work-of-the-houses.md) (company/105). **What each Grimm chair would cost Ludwig Emil Grimm** stands on [a third](ludwig-and-the-two-chairs.md) (company/107).
+**Which work each house does, who holds it, and a small comparison of what a Persona adds** stand on [another](work-of-the-houses.md) (company/105). **What each Grimm chair would cost Ludwig Emil Grimm** stands on [a third](ludwig-and-the-two-chairs.md) (company/107). **The remit of a Dramaturg for the whole Company** stands on [a fourth](a-company-dramaturg.md) (company/109).
 
 ## Why the house, and not the Play
 
