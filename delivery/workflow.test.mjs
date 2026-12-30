@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
 function workflow(name) {
@@ -12,9 +12,9 @@ const policy = workflow('delivery-policy');
 
 test('the native PR verdict and policy workflows cover all five actions', () => {
   const trigger = 'on:\n  pull_request:\n    types: [opened, synchronize, reopened, edited, ready_for_review]';
-  for (const source of [verdict, policy]) {
-    assert.equal(source.split('\n\n')[0].split('\n').slice(1).join('\n'), trigger);
-  }
+  const listens = source => source.split('\n\n')[0].split('\n').slice(1).join('\n');
+  assert.equal(listens(verdict), `${trigger}\n  merge_group:\n    types: [checks_requested]`);
+  assert.equal(listens(policy), trigger);
   assert.match(verdict, /^jobs:\n  route:\n    name: Delivery route$/m);
   assert.doesNotMatch(policy, /^\s*name: Delivery route\s*$/m);
 });
@@ -33,7 +33,7 @@ test('both workflows have contents read alone and retain no credentials', () => 
 
 test('the verdict checks out the event base and executes only the fetched default-tip checker', () => {
   assert.equal(verdict.match(/^ +run: \|$/gm)?.length, 2);
-  assert.match(verdict, /with:\n          ref: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/);
+  assert.match(verdict, /with:\n          ref: \$\{\{ github\.event\.pull_request\.base\.sha \|\| github\.event\.merge_group\.base_sha \}\}/);
   assert.deepEqual(verdict.match(/\bnode\b[^\n]*/g), ['node "$checker_dir/check.mjs"']);
   assert.ok(verdict.trimEnd().endsWith([
     'checker_blob="$(git rev-parse --verify "$default_tip:delivery/check.mjs")"',
@@ -57,8 +57,8 @@ test('the verdict checks out the event base and executes only the fetched defaul
 test('the verdict validates and logs immutable event evidence before executing the checker', () => {
   assert.deepEqual(verdict.match(/^ +env:.*$/gm), ['    env:']);
   assert.equal(verdict.match(/^    env:\n([\s\S]*?)^    steps:/m)?.[1],
-    '      BASE_SHA: ${{ github.event.pull_request.base.sha }}\n' +
-    '      HEAD_SHA: ${{ github.event.pull_request.head.sha }}\n' +
+    '      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}\n' +
+    '      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}\n' +
     '      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}\n');
   assert.match(verdict, /if \[\[ ! "\$sha" =~ \^\[0-9a-f\]\{40\}\$ \]\]; then\n +echo [^\n]+\n +exit 1/);
   assert.match(verdict, /git fetch --no-tags --no-recurse-submodules --no-write-fetch-head origin "\$BASE_SHA" "\$HEAD_SHA" "\$GITHUB_SHA"\n/);
@@ -66,7 +66,7 @@ test('the verdict validates and logs immutable event evidence before executing t
   assert.ok(verdict.includes('git check-ref-format "refs/heads/$DEFAULT_BRANCH"'));
   assert.ok(verdict.includes("git fetch --prune --no-tags --no-recurse-submodules --no-write-fetch-head origin '+refs/heads/*:refs/remotes/origin/*'"));
   assert.ok(verdict.includes('default_tip="$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}")"'));
-  assert.ok(verdict.includes('if [[ "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" && "$BASE_SHA" != "$default_tip" ]]; then'));
+  assert.ok(verdict.includes('if [[ ( "$GITHUB_EVENT_NAME" == merge_group || "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" ) && "$BASE_SHA" != "$default_tip" ]]; then'));
   assert.match(verdict, /The default branch advanced\. Update the branch to regenerate the test merge\./);
   assert.match(verdict, /parents="\$\(git show -s --format=%P "\$GITHUB_SHA"\)"/);
   assert.match(verdict, /printf 'Delivery evidence head=%s base=%s merge=%s parents=%s\\n' "\$HEAD_SHA" "\$BASE_SHA" "\$GITHUB_SHA" "\$parents"/);
@@ -78,4 +78,16 @@ test('the separate policy job runs the same-repository Rigging PR head tests', (
   assert.match(policy, /github\.base_ref == github\.event\.repository\.default_branch &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
   assert.match(policy, /with:\n          ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
   assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs delivery\/\*\.test\.ts delivery\/queue\/\*\.test\.ts$/m);
+});
+
+test('every check that a merge queue has to wait for listens to the merge queue', () => {
+  const { rules } = JSON.parse(readFileSync(new URL('./rulesets/opening.json', import.meta.url), 'utf8'));
+  const { required_status_checks: required } = rules.find(({ type }) => type === 'required_status_checks').parameters;
+  const sources = readdirSync(new URL('../.github/workflows/', import.meta.url)).map(file => workflow(file.replace(/\.yml$/, '')));
+  for (const { context } of required) {
+    const owners = sources.filter(source => source.includes(`\n    name: ${context}\n`));
+    assert.equal(owners.length, 1, context);
+    assert.match(owners[0], /^  merge_group:\n    types: \[checks_requested\]$/m, context);
+  }
+  assert.ok(verdict.includes('if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then\n            HEAD_SHA="$(git rev-parse --verify "$GITHUB_SHA^2")"\n'));
 });
