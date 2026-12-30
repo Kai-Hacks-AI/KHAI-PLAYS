@@ -1774,8 +1774,9 @@ function checkNewRoute(route, paths) {
 }
 
 // A merge queue asks for the same verdict once more, on the commit that would land: the current default tip and one pull
-// request. Its event names no branch of the pull request. Its head is the second parent of that commit, and its branch is
-// the one that stands there in this repository. None (a fork, or a push since then) or more than one is refused.
+// request. Its event names only the number. Where the change comes from, repository and branch, stands in GitHub's record of
+// that pull request, which the workflow has read. The record has to agree with the event and with the repository in every
+// point, and then the pull request is judged by the branch and repository that it names.
 function queuedPullRequest({ merge_group: group, repository }, merge) {
   const defaultBranch = repository?.default_branch;
   const prefix = `refs/heads/gh-readonly-queue/${defaultBranch}/pr-`;
@@ -1784,20 +1785,35 @@ function queuedPullRequest({ merge_group: group, repository }, merge) {
   if (!named || group.base_ref !== `refs/heads/${defaultBranch}` || group.head_sha !== merge || !commit.test(merge)) {
     reject('The merge queue did not name one pull request into the default branch.', 'Take the pull request out of the queue and add it again.');
   }
-  const [tip, head, ...more] = git('show', '-s', '--format=%P', merge).trim().split(' ');
-  if (!head || more.length || tip !== group.base_sha || tip !== requiredDefaultTip({ defaultBranch })) {
+  const [tip, sha, ...more] = git('show', '-s', '--format=%P', merge).trim().split(' ');
+  if (!sha || more.length || tip !== group.base_sha || tip !== requiredDefaultTip({ defaultBranch })) {
     reject('The queued merge is not the default tip with one pull request.', 'The queue builds one pull request at a time. Add it again.');
   }
+  const number = Number(named[1]);
+  const { base, head } = recordedPullRequest(number, { id: repository.id, defaultBranch, sha });
   const remote = 'refs/remotes/origin/';
-  const branches = git('for-each-ref', '--points-at', head, '--format=%(refname)', remote).split('\n')
-    .filter(name => name.startsWith(remote) && name !== `${remote}HEAD`).map(name => name.slice(remote.length));
-  if (branches.length !== 1) {
-    reject(`${branches.length ? `The branches ${branches.join(', ')} all stand` : 'No branch of this repository stands'} at the head of the queued pull request.`,
-      branches.length ? 'Keep the branch of the pull request and move or delete the others, then add it again.' : 'Add it again from its current branch.');
+  if (head.repo.id === repository.id && !git('for-each-ref', '--points-at', sha, '--format=%(refname)', remote)
+    .split('\n').includes(`${remote}${head.ref}`)) {
+    reject(`The branch ${JSON.stringify(head.ref)} doesn't stand at the queued head.`, 'Add the pull request again from its current branch.');
   }
-  const repo = { id: repository.id };
-  return { repository, number: Number(named[1]), pull_request: {
-    base: { sha: tip, ref: defaultBranch, repo }, head: { sha: head, ref: branches[0], repo } } };
+  return { repository, number, pull_request: {
+    base: { sha: tip, ref: base.ref, repo: { id: base.repo.id } }, head: { sha, ref: head.ref, repo: { id: head.repo.id } } } };
+}
+
+function recordedPullRequest(number, { id, defaultBranch, sha }) {
+  const refuse = why => reject(`GitHub's record of the queued pull request ${why}.`, 'Take the pull request out of the queue and add it again.');
+  let pull;
+  try {
+    pull = JSON.parse(readFileSync(process.env.QUEUED_PULL_REQUEST, 'utf8'));
+  } catch {
+    refuse('could not be read');
+  }
+  if (pull?.number !== number) refuse('has another number or none');
+  if (pull.state !== 'open') refuse('does not say that it is open');
+  if (!Number.isInteger(id) || pull.base?.repo?.id !== id || pull.base.ref !== defaultBranch) refuse('names another target');
+  if (pull.head?.sha !== sha) refuse('names another head');
+  if (!Number.isInteger(pull.head.repo?.id) || typeof pull.head.ref !== 'string' || !pull.head.ref) refuse('does not say where the change comes from');
+  return pull;
 }
 
 function check(received, merge) {

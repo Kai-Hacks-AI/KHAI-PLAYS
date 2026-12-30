@@ -19,20 +19,33 @@ test('the native PR verdict and policy workflows cover all five actions', () => 
   assert.doesNotMatch(policy, /^\s*name: Delivery route\s*$/m);
 });
 
+// The one step that asks GitHub for something git can't tell. It has the read-only token of the run, and the checker has not.
+const queuedRecord = /^      # A merge queue names its pull request only by number\.[\s\S]*?(?=^      - name: Check proposed merge$)/m;
+
+test('only the step that reads the record of a queued pull request holds the token, and only for a merge queue', () => {
+  const [step] = verdict.match(queuedRecord);
+  assert.match(step, /^      - name: Read the queued pull request\n        if: github\.event_name == 'merge_group'\n        shell: bash\n        env:\n/m);
+  assert.equal(step.match(/^      - /gm).length, 1);
+  assert.deepEqual(step.match(/\$\{\{[^}]*\}\}/g), ['${{ github.token }}', '${{ github.event.merge_group.head_ref }}']);
+  assert.deepEqual(step.match(/\bgh\b[^\n]*/g), ['gh-readonly-queue/$DEFAULT_BRANCH/pr-"', 'gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" > "$record"']);
+  assert.deepEqual(step.match(/[^\n]*GITHUB_ENV[^\n]*/g), [`          printf 'QUEUED_PULL_REQUEST=%s\\n' "$record" >> "$GITHUB_ENV"`]);
+  assert.doesNotMatch(step, /\b(?:node|curl|git)\b/);
+});
+
 test('both workflows have contents read alone and retain no credentials', () => {
   for (const source of [verdict, policy]) {
     assert.deepEqual(source.match(/^ *permissions:.*\n(?: +[^\n]+\n)*/gm), [
       'permissions:\n  contents: read\n',
     ]);
     assert.deepEqual(source.match(/^ *persist-credentials:.*$/gm), ['          persist-credentials: false']);
-    assert.doesNotMatch(source, /\bsecrets\b|\btoken\b|\b[A-Z_]*TOKEN\b/i);
+    assert.doesNotMatch(source.replace(queuedRecord, ''), /\bsecrets\b|\btoken\b|\b[A-Z_]*TOKEN\b/i);
     assert.equal(source.match(/\buses:/g)?.length, 1);
     assert.match(source, /uses: actions\/checkout@[a-f0-9]{40}\b/);
   }
 });
 
 test('the verdict checks out the event base and executes only the fetched default-tip checker', () => {
-  assert.equal(verdict.match(/^ +run: \|$/gm)?.length, 2);
+  assert.equal(verdict.match(/^ +run: \|$/gm)?.length, 3);
   assert.match(verdict, /with:\n          ref: \$\{\{ github\.event\.pull_request\.base\.sha \|\| github\.event\.merge_group\.base_sha \}\}/);
   assert.deepEqual(verdict.match(/\bnode\b[^\n]*/g), ['node "$checker_dir/check.mjs"']);
   assert.ok(verdict.trimEnd().endsWith([
@@ -55,7 +68,7 @@ test('the verdict checks out the event base and executes only the fetched defaul
 });
 
 test('the verdict validates and logs immutable event evidence before executing the checker', () => {
-  assert.deepEqual(verdict.match(/^ +env:.*$/gm), ['    env:']);
+  assert.deepEqual(verdict.match(/^ +env:.*$/gm), ['    env:', '        env:']);
   assert.equal(verdict.match(/^    env:\n([\s\S]*?)^    steps:/m)?.[1],
     '      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}\n' +
     '      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}\n' +

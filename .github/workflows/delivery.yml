@@ -33,6 +33,23 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           fetch-depth: 0
           persist-credentials: false
+      # A merge queue names its pull request only by number. The checker needs GitHub's record of it, to know where it comes from.
+      - name: Read the queued pull request
+        if: github.event_name == 'merge_group'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUED_REF: ${{ github.event.merge_group.head_ref }}
+        run: |
+          queue="refs/heads/gh-readonly-queue/$DEFAULT_BRANCH/pr-"
+          if [[ "$QUEUED_REF" != "$queue"* || ! "${QUEUED_REF#"$queue"}" =~ ^([1-9][0-9]*)-[0-9a-f]{40}$ ]]; then
+            echo 'Delivery route refused: The merge queue did not name one pull request into the default branch. Take the pull request out of the queue and add it again.'
+            exit 1
+          fi
+          record="$RUNNER_TEMP/queued-pull-request.json"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" > "$record"
+          printf 'Delivery queued pull request=%s record=%s\n' "${BASH_REMATCH[1]}" "$(sha256sum "$record" | cut -d ' ' -f 1)"
+          printf 'QUEUED_PULL_REQUEST=%s\n' "$record" >> "$GITHUB_ENV"
       - name: Check proposed merge
         shell: bash
         run: |
