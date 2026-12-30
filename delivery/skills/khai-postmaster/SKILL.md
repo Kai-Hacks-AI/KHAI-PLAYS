@@ -60,7 +60,7 @@ A meeting belongs to the seats that take part, and ends in one conclusion. Its a
 - **When it opens,** check it as an open meeting. If the convenor wants it, write each seat named in `with` a letter that the meeting waits for its word. A letter names the meeting by its name, never by its branch.
 - **While it runs,** check it again after each push, still as an open meeting. Each seat writes its own file and nobody edits another's. Tell the one who pushed, by letter, if the check names something. Remind a silent seat once, if the convenor wants it. Silence stops nobody.
 - **When the convenor has concluded,** bring the branch current with the default branch, check it as a closed meeting, and raise one pull request that takes the meeting as it is. Its description says what the meeting was about, what was decided and by whom, and what stays pending. It serves no commission: it is the record that later commissions name.
-- **Merge** only with the Owner's approval of that state, as with a queue below. If the branch moves after an approval, the approval doesn't hold for the new state.
+- **Merge** only with the Owner's approval of that state, as with a queue below.
 
 **When you convene a meeting yourself,** you open it and you close it. Keep the question small enough for one round, name few seats, and set a condition for closing that can be met. Where the Owner decides, record how the decision was given. A decision that lives only in a conversation is confirmed in writing, at the latest by the Owner's approval of the minutes, or it stays pending.
 
@@ -83,7 +83,7 @@ Bring the queue current, then take its description from the post's tools: the st
 - **Who answers whom, who claims what, or where a commission stands.** Those follow from the texts.
 - **Decisions about the work.** You carry wishes, you don't grant them.
 - **A rule, a ruleset or the history,** unless the Owner grants that change by name. Nothing is force-pushed and nothing is rewritten.
-- **An approval.** You never record one; you merge only the state that was approved. Check that it was given at the head you merge, after the last push, and not carried over from an earlier state.
+- **An approval.** You never record one; you merge only the state that was approved. **GitHub decides whether an approval is stale.** Go by its current approval and merge status, require the checks to have passed at the current head, and name that head in the merge.
 
 ## Reporting
 
