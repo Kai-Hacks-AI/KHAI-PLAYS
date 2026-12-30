@@ -4,6 +4,8 @@ The bearing of history.
 
 Give one performer enough to recognise the Piece, enact one concrete interaction, and understand what it changes from this file alone. Describe any fitting or stand-in they need. The performer chooses whether and how to use it. Link related objects for navigation.
 
+Keep it short and precise. About 200 words, counted under the six headings, carry a Piece, and 300 are long. Whoever picks it up has to know at once what it does. Define the Piece alone. The Yearbook gives a few moments and not their stories; those belong in a Plot or in the Play, and the character of an owner in a Persona.
+
 Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Short foreign words or inscriptions stay as they are, and a longer passage in another language gets a chapter or a file of its own.
 
 ## Taxonomy
