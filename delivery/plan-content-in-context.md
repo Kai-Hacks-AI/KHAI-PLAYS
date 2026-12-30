@@ -10,10 +10,13 @@ Preview Panel, who built the new post's commission side, was asked before the fo
   letter ──┐
   meeting ─┼──◀ commission ◀── closing record, landed with the work
   commission ┘
+
+  closing record ◀── decision record, both landed with the work
 ```
 
 - **A link is written once, in the newer thing, and points back.** A commission names where it came from. A closing names the commission. Nothing earlier is ever changed to point forward.
 - **The way forward is found by search.** "Which commissions came from this meeting?" is answered by looking for what names it. Nobody keeps a list. The post's tools already work this way for threads of letters.
+- **The newest record names what it rests on.** A decision is taken after the work was closed for acceptance, so the decision record names the closing record, and not the other way round.
 - **Why only one way:** nothing that was sent has to change; one fact stands in one place and can't disagree with a copy; whoever writes the newer thing owns the link, so no two files must land together to keep it true; and a link can only name what already exists, so links never run in a circle.
 
 The rules already follow this. An answer names the letter it answers, a pull request names the commission it serves and never the other way round, a delivery names an existing commit, and a meeting names nothing that comes after it. What is missing is a commission's origin, and a closing that lives in the content instead of on GitHub.
@@ -29,16 +32,28 @@ The rules already follow this. An answer names the letter it answers, a pull req
 
 ## 2. A commission closes by landing with its work
 
-**The commissioner writes the last record, `closed`, in the commission's folder, and the whole folder lands together with the accepted work, in the same landing.** Without the earlier records the last one would point at nothing. The commissioner writes it, not the maker, so a landing can't close a commission from which something is still owed. *(Preview Panel.)*
+**Two records end it, and the whole folder lands together with the accepted work, in the same landing.** Without the earlier records the last ones would point at nothing. *(Preview Panel.)*
+
+1. **The closing record, `closed`, by the commissioner:** this is the version I accept, these are its files, and this is the outcome. The commissioner writes it, not the maker, so a landing can't close a commission from which something is still owed. *(Preview Panel.)*
+2. **The decision record, `decided`, by whoever decides the landing:** who decided, under what authority, that this closing may land. It names the closing record. This is the single place where the decision stands, so a reader never has to infer it.
 
 **What the closing record holds:**
 
 - **The accepted files, each with its SHA-256,** not only a commit. A plain copy without Git can check a hash. It can do nothing with a commit. *(Preview Panel.)* The packing list already computes these.
 - **The version reviewed and accepted,** as the creation it accepts, so the step from what was made to what was accepted stays visible.
-- **Whose approval this landing needs,** under what authority. It does not claim the approval was given, because it is written before the approval. That it lies on the default branch is the proof: nothing gets there without that approval. *(Preview Panel.)*
 - **The outcome,** in plain words.
 
-**Until it lands it counts as proposed.** Otherwise a commission could be closed by a landing that never happens. *(Preview Panel.)*
+**What the decision record holds:**
+
+- **Who decided.** Usually the Owner, who decides what lands on the default branch.
+- **Under what authority:** the standing rule by which that seat decides, or the meeting or recorded decision that grants it, named by its identity.
+- **Who wrote it down,** where that is someone else. The Owner writes no records, so the Intendant writes down the Owner's decision, as the Intendant already records it by approving on GitHub. The record stands under `carried`, as the record of an Owner's withdrawal already does.
+- **Which closing it decides,** by naming the closing record. Through it, the files and their hashes.
+- **The decision,** in plain words, and any condition attached to it.
+
+**It is written before the approval on GitHub, and says the same.** Whoever records the decision writes the record, pushes it with the seat's account, and then approves that very head with the approving account, so that the last push and the approval still come from different accounts. The approval on GitHub opens the gate; the record says, in the content, who decided and on what authority. If the two would disagree, there is no approval, and nothing lands.
+
+**Until it lands it counts as proposed.** Otherwise a commission could be closed by a landing that never happens. *(Preview Panel.)* A decision against landing is no record in the landing: the commission is returned or withdrawn in the queue, as today.
 
 **The link stands in the record, not in the work.** A Persona or a Play carries no word about its commission. Whoever looks for the file finds the record that names it. *(Preview Panel.)*
 
@@ -52,7 +67,7 @@ The rules already follow this. An answer names the letter it answers, a pull req
 |---|---|
 | `Serves: company/N` in a pull request's description | the closing record, landed with the work, names the commission |
 | the packing list in a pull request's description | the closing record names the files and their hashes |
-| the approval, on GitHub | the closing record names whose approval was needed, and its place on the default branch proves it was given |
+| the approval, on GitHub | the decision record names who decided, under what authority, who wrote it down, and which closing it decides; the approval on GitHub at that head is only the gate |
 | a delivery naming a commit | it still does, for those working with Git; the closing adds the hashes for everyone else |
 | an Owner's word given in conversation | a letter that records it (section 5) |
 
@@ -79,7 +94,7 @@ All of it in the new post, as the form after the switch, so that nothing is buil
 1. **The words** (section 4 and 5): the guides say what letters and meetings may name, and how an Owner's decision is recorded. No code.
 2. **The origin** (section 1): the field in the first record, required for new commissions, `own` as the fixed word, meetings found by name; the views show where a commission came from, and what came of a letter or meeting, by search.
 3. **The closing by landing** (section 2), the largest step:
-   - the closing record and its fields;
+   - the closing record and the decision record, with their fields and who may write each;
    - each route lets through, beside its work, exactly the one folder of its own commission, and nothing else of the queue;
    - **the next number:** while a landing waits, another record may arrive in the same commission. The check looks into the queue once more just before the landing and refuses if a newer record is there. *(Preview Panel.)*
    - the board counts a commission as closed only once the record lies on the default branch. It already counts a record once when the same bytes lie in two places, so the queue needn't be tidied after a landing. *(Preview Panel.)*
@@ -91,7 +106,7 @@ One commission for one piece of work; claiming before working; a delivery naming
 
 ## For the Owner to decide
 
-- **D1. The direction:** one-way links, an origin for every new commission, and closing by landing as set out in sections 1 to 5.
+- **D1. The direction:** one-way links, an origin for every new commission, and closing by landing with a closing record by the commissioner and a decision record by whoever decides, as set out in sections 1 to 5.
 - **D2. How a meeting is named as an origin:** by its name, which is already unique and permanent, *recommended*, because it changes nothing in the meetings; or by a new identity in its question, as Preview Panel prefers, which adds a field to every meeting.
 - **D3. The word for a commission of a seat's own accord:** `own`, or another.
 - **D4. When:** after the switch to the new post, *recommended*, because every step changes the new post's tools; or before, which would mean building the origin and the closing twice.
