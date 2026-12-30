@@ -2,7 +2,7 @@
 
 *company/113, a design for the Owner, through the Impresario. State of 30 December 2026, 09:11 Copenhagen. The runner it speaks of is `9932639f`.*
 
-**Accepted on 30 December, and built in parallel with the artistic work.** The three Persona sessions run on today's runner, and what they teach goes into the steps. [Step 1](build/6-prose-becomes-a-file.md) is delivered. The two decisions at the end are settled: the sessions don't wait, and their briefs stay as they are.
+**Accepted on 30 December, and built in parallel with the artistic work.** The three Persona sessions run on today's runner, and what they teach goes into the steps. [Step 1](build/6-prose-becomes-a-file.md) is delivered, and [step 2](build/7-the-runner-asks-the-skill.md) is built. The two decisions at the end are settled: the sessions don't wait, and their briefs stay as they are.
 
 **An Agent reads and writes prose. The runner fills in the technical lines, and the Skill says which ones and checks them.** The runner knows no type, no template and no chapter any more. Each Skill brings its own, through one small command that the runner and the delivery check both call.
 
