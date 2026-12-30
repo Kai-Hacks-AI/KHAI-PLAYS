@@ -5,9 +5,9 @@ import { appendLine, engagements, expectFile, expectGrowth, heldAt, header, read
 
 const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`;
 const at = (minute: number) => `2026-12-30T14:${String(minute).padStart(2, '0')}:00Z`;
-// Two levels: the unit with its allowances, and the agents it proposes to start, each with model, effort and count.
-const claude = { unit: 'Claude Code 2.1.358', allowances: 'none', agents: '1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low' };
-const codex = { unit: 'Codex CLI 0.98', allowances: 'web', agents: '1 gpt-5.5 high' };
+// Two levels: the unit, and the agents it proposes to start, each kind with count, model, effort and allowances.
+const claude = { unit: 'Claude Code 2.1.358', agents: '1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none' };
+const codex = { unit: 'Codex CLI 0.98', agents: '1 gpt-5.5 high web,files' };
 const path = 'company/engagements/critic.md';
 const known = (role: { scope: string; role: string }) => role.scope === 'company' && role.role === 'critic';
 const row = (n: number, step: string, by: string, more: Partial<Row> = {}): Row => ({ id: id(n), sent: at(n), step, by, words: 'Some words.', ...more });
@@ -34,7 +34,7 @@ test('a role lies where it lives, and only a role that the Company or the post k
 test('a unit applies with its agents, the Impresario accepts that very application, the Owner approves it, and then it holds', () => {
   const lines = judge(opened, applied, accepted, approved);
   const [one] = engagements(lines);
-  assert.deepEqual([one.id, one.application.id, one.unit, one.allowances, one.agents, one.approved?.id], [id(3), id(2), claude.unit, 'none', claude.agents, id(4)]);
+  assert.deepEqual([one.id, one.application.id, one.unit, one.agents, one.approved?.id], [id(3), id(2), claude.unit, claude.agents, id(4)]);
   assert.deepEqual(ids(heldAt(lines)), [id(3)]);
   assert.deepEqual(heldAt(judge(opened, applied, accepted)), []);
 });
@@ -45,29 +45,28 @@ test('the acceptance binds the application: it names it, adds nothing of its own
   assert.throws(() => judge(opened, applied, row(3, 'accepted', 'impresario', { line: id(1) })), refused(/is no application/));
   assert.throws(() => judge(opened, applied, accepted, row(4, 'accepted', 'impresario', { line: id(2) })), refused(/accepted already\. A change is a new application/));
   // Another model or effort is another application, accepted and approved anew.
-  const changed = { ...claude, agents: '1 claude-opus-5-6 high' };
+  const changed = { ...claude, agents: '1 claude-opus-5-6 high web' };
   const lines = judge(opened, applied, accepted, approved, row(5, 'applied', 'unit', changed), row(6, 'accepted', 'impresario', { line: id(5) }),
     row(7, 'approved', 'intendant', { line: id(6) }), row(8, 'replaced', 'impresario', { line: id(3), successor: id(6) }));
-  assert.deepEqual(heldAt(lines).map(({ agents }) => agents), ['1 claude-opus-5-6 high']);
+  assert.deepEqual(heldAt(lines).map(({ agents }) => agents), ['1 claude-opus-5-6 high web']);
 });
 
-test('an application names the unit, its allowances, and each kind of agent with count, model and effort', () => {
-  assert.deepEqual(readAgents('1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low'), [{ count: 1, model: 'claude-opus-5-6', effort: 'medium' }, { count: 3, model: 'claude-sonnet-5-5', effort: 'low' }]);
-  for (const wrong of ['', 'claude-opus-5-6 medium', '0 claude-opus-5-6 medium', 'one claude-opus-5-6 medium', '1 claude opus medium', '1 claude-opus-5-6 medium; 2 claude-opus-5-6 medium'])
+test('an application names the unit, and each kind of agent with count, model, effort and allowances', () => {
+  assert.deepEqual(readAgents('1 claude-opus-5-6 medium web,files; 3 claude-sonnet-5-5 low none'), [{ count: 1, model: 'claude-opus-5-6', effort: 'medium', allowances: ['web', 'files'] }, { count: 3, model: 'claude-sonnet-5-5', effort: 'low', allowances: [] }]);
+  for (const wrong of ['', 'claude-opus-5-6 medium none', '0 claude-opus-5-6 medium none', '1 claude-opus-5-6 medium', '1 claude opus medium none', '1 claude-opus-5-6 medium web, files', '1 claude-opus-5-6 medium none; 2 claude-opus-5-6 medium web'])
     assert.equal(readAgents(wrong), undefined, wrong);
-  for (const [more, why] of [[{ unit: undefined }, /names the unit/], [{ allowances: '' }, /"allowances" names what the unit is allowed/], [{ allowances: 'Web Access' }, /"allowances"/],
-    [{ agents: '1 claude-opus-5-6' }, /"agents" proposes the agents with model and effort/]] as const)
+  for (const [more, why] of [[{ unit: undefined }, /names the unit/], [{ agents: '1 claude-opus-5-6 medium' }, /"agents" proposes each kind of agent with how many, its model, its effort and its allowances/]] as const)
     assert.throws(() => judge(opened, row(2, 'applied', 'unit', { ...claude, ...more })), refused(why), JSON.stringify(more));
-  judge(opened, row(2, 'applied', 'unit', { ...codex, allowances: 'web, files' }));
   assert.throws(() => judge(opened, applied, accepted, row(4, 'approved', 'intendant', { line: id(3), unit: claude.unit })), refused(/"approved" names no unit/));
 });
 
 test('a round counts for its engagement only if what ran was approved; otherwise it stays as evidence, uncounted', () => {
   const [one] = engagements(judge(opened, applied, accepted, approved));
-  assert.deepEqual(roundFits('1 claude-opus-5-6 medium; 2 claude-sonnet-5-5 low', one), { counts: true, why: 'what ran was approved.' });
-  assert.deepEqual(roundFits('1 claude-opus-5-6 medium', one), { counts: true, why: 'what ran was approved.' });
-  assert.deepEqual(roundFits('1 claude-opus-5-6 high', one), { counts: false, why: 'claude-opus-5-6 at high was not approved.' });
-  assert.deepEqual(roundFits('4 claude-sonnet-5-5 low', one), { counts: false, why: '4 agents on claude-sonnet-5-5 ran, and 3 were approved.' });
+  assert.deepEqual(roundFits('1 claude-opus-5-6 medium web; 2 claude-sonnet-5-5 low none', one), { counts: true, why: 'what ran was approved.' });
+  assert.deepEqual(roundFits('1 claude-opus-5-6 medium none', one), { counts: true, why: 'what ran was approved.' });
+  assert.deepEqual(roundFits('1 claude-opus-5-6 high web', one), { counts: false, why: 'claude-opus-5-6 at high was not approved.' });
+  assert.deepEqual(roundFits('4 claude-sonnet-5-5 low none', one), { counts: false, why: '4 agents on claude-sonnet-5-5 ran, and 3 were approved.' });
+  assert.deepEqual(roundFits('1 claude-sonnet-5-5 low web', one), { counts: false, why: 'claude-sonnet-5-5 at low used web, which was not approved for it.' });
   assert.equal(roundFits('a few agents', one).counts, false);
 });
 
@@ -123,8 +122,8 @@ test('each step has its writer, its fields and its place', () => {
 
 test('a file is a plain table that grows at its end, and says nothing that must stay private', () => {
   const text = file(opened, applied);
-  assert.equal(text.split('\n')[0], '| id | sent | step | by | unit | allowances | agents | line | successor | words |');
-  assert.match(text, /\n\| 00000002-0000-4000-8000-000000000000 \| 2026-12-30T14:02:00Z \| applied \| unit \| Claude Code 2\.1\.358 \| none \| 1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low \|  \|  \| Some words\. \|\n$/);
+  assert.equal(text.split('\n')[0], '| id | sent | step | by | unit | agents | line | successor | words |');
+  assert.match(text, /\n\| 00000002-0000-4000-8000-000000000000 \| 2026-12-30T14:02:00Z \| applied \| unit \| Claude Code 2\.1\.358 \| 1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none \|  \|  \| Some words\. \|\n$/);
   assert.deepEqual(readFile(path, Buffer.from(text)).map(({ step }) => step), ['opened', 'applied']);
   expectGrowth(path, Buffer.from(file(opened)), Buffer.from(text));
   assert.throws(() => expectGrowth(path, Buffer.from(text), Buffer.from(file(opened, row(2, 'applied', 'unit', codex)))), refused(/Earlier lines stay as they are/));

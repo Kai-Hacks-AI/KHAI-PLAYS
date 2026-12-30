@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { repository } from './queue/fixture.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const claude = ['--unit', 'Claude Code 2.1.358', '--allowances', 'none', '--agents', '1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low'];
-const codex = ['--unit', 'Codex CLI 0.98', '--allowances', 'web', '--agents', '1 gpt-5.5 high'];
+const claude = ['--unit', 'Claude Code 2.1.358', '--agents', '1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none'];
+const codex = ['--unit', 'Codex CLI 0.98', '--agents', '1 gpt-5.5 high web'];
 
 function engagementRepository(t: Parameters<typeof repository>[0]) {
   const repo = repository(t);
@@ -37,9 +37,9 @@ test('a role is opened, a unit applies, the Impresario accepts, the Owner\'s app
   const applied = push('critic', 'applied', '--by', 'unit', ...claude, '--words', 'We would like to read for the Critic.');
   assert.match(run('next', 'critic', 'accepted', '--by', 'impresario', ...claude, '--line', applied.id, '--words', 'Accepted.').stderr, /accepts the application it names, as it stands/);
   const accepted = push('critic', 'accepted', '--by', 'impresario', '--line', applied.id.slice(0, 8), '--words', 'Accepted for the readings.');
-  assert.match(run().stdout, new RegExp(`critic: vacant\\n- waits for approval: ${accepted.id}, Claude Code 2\\.1\\.358, allowances none, agents 1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low`));
+  assert.match(run().stdout, new RegExp(`critic: vacant\\n- waits for approval: ${accepted.id}, Claude Code 2\\.1\\.358, agents 1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none`));
   const approved = push('critic', 'approved', '--by', 'intendant', '--line', accepted.id, '--words', 'The Owner approves, as recorded on 30 December.');
-  assert.match(run().stdout, new RegExp(`critic: held by 1\\n- ${accepted.id}, Claude Code 2\\.1\\.358, allowances none, [^\\n]*, since \\d{4}`));
+  assert.match(run().stdout, new RegExp(`critic: held by 1\\n- ${accepted.id}, Claude Code 2\\.1\\.358, agents [^\\n]*, since \\d{4}`));
   // Double casting, then a replacement that names its successor.
   const codexApplied = push('critic', 'applied', '--by', 'unit', ...codex, '--words', 'We would read too.');
   const second = push('critic', 'accepted', '--by', 'impresario', '--line', codexApplied.id, '--words', 'A second reader, to compare.');
@@ -47,7 +47,7 @@ test('a role is opened, a unit applies, the Impresario accepts, the Owner\'s app
   assert.match(run().stdout, /critic: held by 2\n/);
   assert.match(run('next', 'critic', 'replaced', '--by', 'impresario', '--line', accepted.id, '--words', 'Codex takes over.').stderr, /names the engagement that takes its place/);
   const replaced = push('critic', 'replaced', '--by', 'impresario', '--line', accepted.id, '--successor', second.id.slice(0, 8), '--words', 'Codex takes over.');
-  assert.match(run().stdout, new RegExp(`critic: held by 1\\n- ${second.id}, Codex CLI 0\\.98, allowances web, agents 1 gpt-5\\.5 high,`));
+  assert.match(run().stdout, new RegExp(`critic: held by 1\\n- ${second.id}, Codex CLI 0\\.98, agents 1 gpt-5\\.5 high web,`));
   // Who held it at an event, by the line's identity, and at a time.
   assert.match(run('at', approved.id.slice(0, 8)).stdout, new RegExp(`^critic at line ${approved.id}: \\n- ${accepted.id}, Claude Code`));
   assert.match(run('at', replaced.id).stdout, new RegExp(`^critic at line ${replaced.id}: \\n- ${second.id}, Codex`));
@@ -61,7 +61,7 @@ test('what can\'t be pushed is said before the push, and the reader finds the ro
   assert.match(run('next', 'dramaturg', 'opened', '--by', 'impresario', '--words', 'Open.').stderr, /no Position, Persona or seat "dramaturg"/);
   assert.match(run('next', 'critic', 'applied', '--by', 'unit', ...claude, '--words', 'Us.').stderr, /begins with "opened"/);
   const { path } = push('critic', 'opened', '--by', 'impresario', '--words', 'Open.');
-  assert.match(run('next', 'critic', 'applied', '--by', 'unit', '--unit', 'Claude Code 2.1.358', '--words', 'Us.').stderr, /"allowances" names what the unit is allowed/);
+  assert.match(run('next', 'critic', 'applied', '--by', 'unit', '--unit', 'Claude Code 2.1.358', '--words', 'Us.').stderr, /"agents" proposes each kind of agent/);
   const applied = push('critic', 'applied', '--by', 'unit', ...claude, '--words', 'Us.');
   const accepted = push('critic', 'accepted', '--by', 'impresario', '--line', applied.id, '--words', 'Taken.');
   assert.match(run('next', 'critic', 'approved', '--by', 'critic', '--line', accepted.id, '--words', 'Yes.').stderr, /written by Intendant or Impresario/);
@@ -77,8 +77,8 @@ test('what can\'t be pushed is said before the push, and the reader finds the ro
   assert.match(run('check', path).stdout, /company\/engagements\/critic\.md: can be pushed\./);
   // A round's record names the engagement and what ran. Only a round that ran as approved counts; the others stay as evidence.
   ref('repertoire', commit({
-    'company/rounds/first.md': `Engagement: ${accepted.id}\nran: 1 claude-opus-5-6 medium; 2 claude-sonnet-5-5 low\n`,
-    'company/rounds/second.md': `Engagement: ${accepted.id}\nran: 1 claude-opus-5-6 high\n`,
+    'company/rounds/first.md': `Engagement: ${accepted.id}\nran: 1 claude-opus-5-6 medium web; 2 claude-sonnet-5-5 low none\n`,
+    'company/rounds/second.md': `Engagement: ${accepted.id}\nran: 1 claude-opus-5-6 high web\n`,
     'company/rounds/third.md': `Played under the engagement ${accepted.id}.\n`,
   }, base));
   const { stdout } = run('rounds', accepted.id);

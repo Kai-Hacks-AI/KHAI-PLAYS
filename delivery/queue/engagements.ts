@@ -1,7 +1,7 @@
 // The engagements: which unit takes which role, kept on queue/engagement and never in content. One file for each role,
 // company/engagements/<role>.md or playhouses/<house>/engagements/<role>.md, a table that grows at its end, one line for
-// each change. An engagement has two levels: the unit, an agent swarm used off the shelf such as Claude Code, with what it
-// is allowed; and the agents it may start, each with its model and effort, and how many. The unit applies with both, the
+// each change. An engagement has two levels: the unit, an agent swarm used off the shelf such as Claude Code; and the
+// agents it may start, each kind with its model, its effort, its allowances, and how many. The unit applies with both, the
 // Impresario accepts that very application, and the Owner approves it. A round's record names the engagement and what
 // actually ran; `roundFits` says whether that round counts for it. Who holds a role is worked out from the lines.
 import { isSafeName, Refused, seats } from './envelope.ts';
@@ -9,16 +9,16 @@ import { isScope } from './commissions.ts';
 import { plainText } from './text.ts';
 
 export const engagementQueue = 'queue/engagement';
-const columns = ['id', 'sent', 'step', 'by', 'unit', 'allowances', 'agents', 'line', 'successor', 'words'] as const;
+const columns = ['id', 'sent', 'step', 'by', 'unit', 'agents', 'line', 'successor', 'words'] as const;
 export const header = `| ${columns.join(' | ')} |\n|${columns.map(() => '---|').join('')}\n`;
 
-export type Row = { id: string; sent: string; step: string; by: string; unit?: string; allowances?: string; agents?: string; line?: string; successor?: string; words: string };
+export type Row = { id: string; sent: string; step: string; by: string; unit?: string; agents?: string; line?: string; successor?: string; words: string };
 export type Line = Row & { path: string; number: number };
 export type Role = { scope: string; role: string };
-/** One kind of agent a unit may start: how many at once, on which model, at which effort. */
-export type Agents = { count: number; model: string; effort: string };
+/** One kind of agent a unit may start: how many at once, on which model, at which effort, allowed what. */
+export type Agents = { count: number; model: string; effort: string; allowances: string[] };
 /** One engagement: an accepted line, bound to its application, with the approval that names it and the line that ends it. */
-export type Engagement = Line & { application: Line; unit: string; allowances: string; agents: string; approved?: Line; ended?: Line };
+export type Engagement = Line & { application: Line; unit: string; agents: string; approved?: Line; ended?: Line };
 
 // Which step names the unit and what it may do, which lines it names, and who writes it.
 const rules: Record<string, { by: string[]; unit: boolean; line: 'no' | 'may' | 'must'; successor: boolean }> = {
@@ -73,17 +73,20 @@ export function readFile(path: string, bytes: Uint8Array): Line[] {
   });
 }
 
-/** The agents of an application or a round: "<count> <model> <effort>", several separated by "; ". */
+/**
+ * The agents of an application or a round: "<count> <model> <effort> <allowances>", several separated by "; ". The
+ * allowances are words such as web, joined by commas without spaces, or none. Each kind, by model and effort, once.
+ */
 export function readAgents(text: string): Agents[] | undefined {
   const parts = text.split(';').map(part => part.trim());
-  const agents = parts.map(part => /^([1-9]\d{0,2}) ([a-z\d][\w.:-]*) ([a-z]+)$/i.exec(part)).map(found => found && { count: Number(found[1]), model: found[2], effort: found[3].toLowerCase() });
+  const agents = parts.map(part => /^([1-9]\d{0,2}) ([a-z\d][\w.:-]*) ([a-z]+) (none|[a-z][a-z-]*(?:,[a-z][a-z-]*)*)$/i.exec(part))
+    .map(found => found && { count: Number(found[1]), model: found[2], effort: found[3].toLowerCase(), allowances: found[4] === 'none' ? [] : found[4].split(',') });
   return agents.every(Boolean) && new Set(agents.map(one => `${one!.model} ${one!.effort}`)).size === agents.length ? agents as Agents[] : undefined;
 }
 
-/** What a unit applies with: its allowances, such as web, or none; and the agents it proposes to start. */
-function expectTerms({ allowances, agents }: Row, fail: (message: string) => never): void {
-  if (!allowances || (allowances !== 'none' && allowances.split(',').some(one => !/^[a-z][a-z-]*$/.test(one.trim())))) fail('"allowances" names what the unit is allowed, such as web, separated by commas, or says none.');
-  if (!readAgents(agents ?? '')) fail('"agents" proposes the agents with model and effort and how many, such as "1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low", each kind once.');
+/** What a unit applies with: the agents it proposes to start, each kind with its model, effort, allowances and count. */
+function expectTerms({ agents }: Row, fail: (message: string) => never): void {
+  if (!readAgents(agents ?? '')) fail('"agents" proposes each kind of agent with how many, its model, its effort and its allowances, such as "1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none", each kind once.');
 }
 
 /**
@@ -92,12 +95,14 @@ function expectTerms({ allowances, agents }: Row, fail: (message: string) => nev
  */
 export function roundFits(ran: string, engagement: Engagement): { counts: boolean; why: string } {
   const used = readAgents(ran);
-  if (!used) return { counts: false, why: `"${ran}" doesn't say what ran as "<count> <model> <effort>".` };
+  if (!used) return { counts: false, why: `"${ran}" doesn't say what ran as "<count> <model> <effort> <allowances>".` };
   const allowed = readAgents(engagement.agents)!;
   for (const one of used) {
     const match = allowed.find(({ model, effort }) => model === one.model && effort === one.effort);
     if (!match) return { counts: false, why: `${one.model} at ${one.effort} was not approved.` };
     if (one.count > match.count) return { counts: false, why: `${one.count} agents on ${one.model} ran, and ${match.count} were approved.` };
+    const beyond = one.allowances.find(allowance => !match.allowances.includes(allowance));
+    if (beyond) return { counts: false, why: `${one.model} at ${one.effort} used ${beyond}, which was not approved for it.` };
   }
   return { counts: true, why: 'what ran was approved.' };
 }
@@ -112,23 +117,23 @@ export function expectFile(path: string, bytes: Uint8Array, known: (role: Role) 
   let [lastOpened, lastEnded] = [0, 0];
   for (const line of lines) {
     const fail = (message: string): never => { throw new Refused(`Line ${line.number}: ${message}`, path); };
-    const { id, sent, step, by, unit, allowances, agents, line: named, successor, words } = line;
+    const { id, sent, step, by, unit, agents, line: named, successor, words } = line;
     if (!isId(id)) fail(`${quote(id)} is no identity. Each line has one of its own, as a letter has.`);
     if (seen.has(id)) fail(`The identity ${id} stands here twice.`);
     if (!isTime(sent)) fail(`${quote(sent)} is no time such as 2026-12-30T14:00:00Z.`);
     if (before && sent < before.sent) fail(`It is earlier than the line before it, ${before.sent}.`);
     const rule = Object.hasOwn(rules, step) ? rules[step] : fail(`There is no step ${quote(step)}. There are ${engagementSteps.join(', ')}.`);
     if (!rule.by.includes(by)) fail(`${quote(step)} is written by ${rule.by.map(nameOf).join(' or ')}.`);
-    if (rule.unit && !unit) fail(`${quote(step)} names the unit, such as Claude Code 2.1.358, its allowances and the agents it proposes.`);
+    if (rule.unit && !unit) fail(`${quote(step)} names the unit, such as Claude Code 2.1.358, and the agents it proposes.`);
     if (rule.unit) expectTerms(line, fail);
-    if (!rule.unit && (unit || allowances || agents)) fail(`${quote(step)} names no unit and no agents${step === 'accepted' ? ': it accepts the application it names, as it stands' : ''}.`);
+    if (!rule.unit && (unit || agents)) fail(`${quote(step)} names no unit and no agents${step === 'accepted' ? ': it accepts the application it names, as it stands' : ''}.`);
     if (rule.line === 'no' && named) fail(`${quote(step)} names no line.`);
     if (rule.line === 'must' && !named) fail(`${quote(step)} names the line that it is about.`);
     if (rule.successor && !successor) fail(`${quote(step)} names the engagement that takes its place. Without one it is "ended".`);
     if (!rule.successor && successor) fail(`${quote(step)} names no successor.`);
     if (!words.trim()) fail('It says nothing. A few words say what happened.');
     for (const [pattern, what] of hidden) {
-      const found = pattern.exec([unit, allowances, agents, words].join(' '))?.[0];
+      const found = pattern.exec([unit, agents, words].join(' '))?.[0];
       if (found) fail(`It names ${what}: ${quote(found)}. Everything here is public.`);
     }
     const open = [...accepted.values()].filter(one => !one.ended);
@@ -160,9 +165,9 @@ export function expectFile(path: string, bytes: Uint8Array, known: (role: Role) 
   return lines;
 }
 
-/** An acceptance takes the unit, its allowances and its agents from the application it names, as they stand there. */
+/** An acceptance takes the unit and its agents from the application it names, as they stand there. */
 const bind = (acceptance: Line, application: Line): Engagement =>
-  ({ ...acceptance, application, unit: application.unit!, allowances: application.allowances!, agents: application.agents! });
+  ({ ...acceptance, application, unit: application.unit!, agents: application.agents! });
 
 /** Every engagement of a file, as the lines say up to and including `upTo`, in the order each was accepted. */
 export function engagements(lines: Line[], upTo = lines.length): Engagement[] {

@@ -14,7 +14,7 @@ const usage = `usage: node delivery/engagements.ts                         who h
        node delivery/engagements.ts at <line or time> [<role>] who held each role, or one, at that line or time
        node delivery/engagements.ts rounds <engagement>        the rounds that name an engagement, and which of them count
        node delivery/engagements.ts next <role> <step> --by <who> --words "<a few words>"
-            [--unit "<unit and version>" --allowances <allowance>[,<allowance>]|none --agents "<count> <model> <effort>[; …]"]
+            [--unit "<unit and version>" --agents "<count> <model> <effort> <allowance>[,<allowance>]|none[; …]"]
             [--line <identity>] [--successor <identity>]
        node delivery/engagements.ts check <file>...            whether files can be pushed to ${engagementQueue}
 A role is named as critic, for company/engagements/critic.md, or as playhouses/grimm/the-wolf.
@@ -46,7 +46,7 @@ function queued(): Map<string, Line[]> {
   return files;
 }
 
-const remitOf = ({ unit, allowances, agents }: Engagement) => `${unit}, allowances ${allowances}, agents ${agents}`;
+const remitOf = ({ unit, agents }: Engagement) => `${unit}, agents ${agents}`;
 const roleName = (path: string) => path.replace(/^company\/engagements\//, '').replace(/\/engagements\//, '/').replace(/\.md$/, '');
 
 function overview(): string {
@@ -77,7 +77,7 @@ function heldThen(when: string, role?: string): string {
 
 /**
  * The rounds that name an engagement, and whether each counts for it. A round's record names the engagement's identity and
- * says what actually ran on a line "ran: <count> <model> <effort>[; …]". Where that differs from what was approved, the
+ * says what actually ran on a line "ran: <count> <model> <effort> <allowances>[; …]". Where that differs from what was approved, the
  * round stays as evidence and doesn't count. This is where that check is made.
  */
 function rounds(wanted: string): string {
@@ -105,7 +105,7 @@ function rounds(wanted: string): string {
 /** Appends one line to a role's file in this clone, on top of what the queue has, and tries it. */
 function next(args: string[]): string {
   const text = { type: 'string' } as const;
-  const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { by: text, words: text, unit: text, allowances: text, agents: text, line: text, successor: text } });
+  const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { by: text, words: text, unit: text, agents: text, line: text, successor: text } });
   const [role, step] = positionals;
   if (positionals.length !== 2 || !v.by || !v.words) throw new Error(usage);
   const path = pathOf(role);
@@ -121,7 +121,7 @@ function next(args: string[]): string {
     if (fits.length !== 1) throw new Refused(fits.length ? `${short} fits several lines. Give more of it.` : `There is no line ${short} in ${path}.`);
     return fits[0].id;
   };
-  const row: Row = { id: newId(), sent: now(), step, by: v.by, unit: v.unit, allowances: v.allowances, agents: v.agents, line: full(v.line), successor: full(v.successor), words: v.words };
+  const row: Row = { id: newId(), sent: now(), step, by: v.by, unit: v.unit, agents: v.agents, line: full(v.line), successor: full(v.successor), words: v.words };
   const after = appendLine(before, row);
   expectFile(path, Buffer.from(after), known);
   mkdirSync(dirname(file), { recursive: true });
