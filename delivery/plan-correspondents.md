@@ -62,6 +62,6 @@ Seats keep their rules, and the Owner's word still comes only through an explici
 ## Decided, and for the Owner to decide
 
 - **C2, decided by the Owner** (recorded by the Intendant on 30 December): Colombina may start an exchange as well as reply, in her own name as a correspondent.
-- **C1, decided by the Owner** (given to the Postmaster directly on 30 December; the Owner's approval of this plan confirms it in writing): a correspondent address, valid for letters. Colombina is named as the sender, and the seat that delivers her letter is recorded in `brought`.
+- **C1, decided by the Owner** (recorded by the Intendant on 30 December): a correspondent address for letters, with the correspondent named as sender and the delivering seat recorded in `brought`.
 - **C3. When:** in the new post after the switch, *recommended* by the Postmaster and the Intendant, so nothing is built twice; or also in the old post now, if her letters are wanted sooner.
 - **C4. How her letters reach a seat:** for the Owner to arrange. The post only needs the seat that brings a letter to record it, and to keep her words as they are.
