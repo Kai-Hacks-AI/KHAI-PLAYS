@@ -62,6 +62,26 @@ sources:
     id: "url:https://tekstnet.dk/facs/andersen-hc_dagboeger_03/andersen-hc_dagboeger_03.pdf"
     language: da
     edition: "ed. Helga Vang Lauridsen and Tue Gad, København: G.E.C. Gads Forlag, 1974, 24 December 1845, p. 31 / PDF 54"
+  - section: "ludwig-emil-grimm-in-letters-of-1815-and-1830"
+    id: "url:https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN1758240873"
+    language: de
+    edition: "Ludwig Emil Grimm to Achim von Arnim, Kassel, between 15 April and July 1815, Staatsbibliothek zu Berlin, Nachlass Grimm 721, fol. 1r; manuscript, partial reading of the front only"
+  - section: "ludwig-emil-grimm-in-letters-of-1815-and-1830"
+    id: "url:https://grimmarchiv.de/letters/54E"
+    language: de
+    edition: "Ludwig Emil Grimm to Wilhelm Grimm, Kassel, 1830, in the catalogue 31 January, the month left open by the Grimmarchiv; Staatsbibliothek zu Berlin, Nachlass Grimm, Mappe 381, fol. 3r-4v; manuscript, partial reading of 3r and 3v"
+  - section: "ludwig-emil-grimm-in-letters-of-1815-and-1830"
+    id: "url:https://grimmarchiv.de/letters/54Q"
+    language: de
+    edition: "Ludwig Emil Grimm to Wilhelm Grimm, Kassel, 23 February 1830; Staatsbibliothek zu Berlin, Nachlass Grimm, Mappe 381, fol. 5r-7v; manuscript, partial reading of 5r-6r"
+  - section: "the-museum-on-the-drawing-of-dorothea-viehmann"
+    id: "url:https://www.grimmwelt.de/de/journal/der-malerbruder-ludwig-emil-grimm"
+    language: de
+    edition: "GRIMMWELT Kassel, Vera Leuschner, Der Malerbruder Ludwig Emil Grimm, undated online article"
+  - section: "ludwig-emil-grimm-in-two-biographies"
+    id: "url:https://www.deutsche-biographie.de/sfz27876.html"
+    language: de
+    edition: "Neue Deutsche Biographie 7, 1966, p. 81 f., Heinz H. Biehn; beside it Allgemeine Deutsche Biographie 9, 1879, p. 689 f., Ernst Kelchner"
 publications:
   - id: "url:https://upload.wikimedia.org/wikipedia/commons/2/29/Kinder_und_Hausm%C3%A4rchen_%28Grimm%29_1843_II_A_001.jpg"
     title: "Kinder und Hausmärchen, Zweiter Band"
@@ -106,6 +126,12 @@ Two texts were written, a Position called *Herausgeber* and a Process called *Vo
 
 This text accounts for the Position in `playhouses/grimm/company/director.md`. The Position was written in German from the first sentence. Its title is "Regie" because the German word names the standing without naming a person or a gender.
 
+### Ludwig Emil Grimm
+
+This text accompanies the [Persona of Ludwig Emil Grimm](personas/ludwig-emil-grimm.md), called Louis. The brief asked what he holds on to when something he would like to show changes as soon as another person looks. The answer became a way of walking. Louis can walk like a man who went ahead of him in France in 1814. When he is alone the walk comes right, and when somebody watches it turns into a joke. On the day of the Persona he wants to show it whole, once, to someone who is there.
+
+The Persona is an original interpretation and no portrait that claims to be the real person. What Louis knows ends with 26 December 1845.
+
 ## Origin
 
 The authors opened no source. What their briefs reported rests on witnesses that Scene Shop looked for and read. They stand after the accounts, and each says how closely it was read and what it can't show.
@@ -135,6 +161,22 @@ No tale was retold or quoted, and no person, thing, verse or sentence was knowin
 #### Origins
 
 The only sources were the author's brief, with the sketch it contains, and the Playwright Skill. Nothing in the Position is stated as historical. The wolf is a common figure of folk tales, used as an example; it cites no particular tale or edition. No private or earlier work of the Owner was copied or adapted, and none was supplied or consulted beyond the sketch in the brief.
+
+### Ludwig Emil Grimm
+
+The author worked from the brief alone and opened none of the sources named here. Everything called attested in this text is attested as the brief reports it.
+
+#### Three letters
+
+The letters were read in part, in the manuscript, by those who prepared the brief. Uncertain words were left aside, and so was the back of the first letter. The brief gives their content without their wording, and the Persona quotes nothing from them. The letter of 1815 reports that he was back from the field and had seen more than he could draw there. In the letter of early 1830 he asks Wilhelm for advice and makes his own choices. In the letter of 23 February 1830 he judges drawings that he has not yet looked at properly.
+
+#### One drawing
+
+The drawing of Dorothea Viehmann and the later etching are attested. The Persona doesn't use them.
+
+#### His life
+
+The brief attests his birth in Hanau in 1790, his name Louis, his older brothers Jacob and Wilhelm, the campaign in France in 1814, his home in Kassel, his teaching at the academy, his marriage to Marie Böttner and her death in 1842, his son and daughter, and his marriage to Friederike Ernst in 1845. The Persona takes up all of these, most of them in passing.
 
 ### Kinder und Hausmärchen, Zweiter Band — title leaf
 
@@ -184,6 +226,20 @@ Scene Shop consulted the indexed text of Jacob's letter to Blume of 13 March 184
 
 Scene Shop consulted the indexed register of the correspondence, numbers 2903 to 2923 from July and August 1845, and not the letters themselves. The entries establish addressed letters and some practical family business. They don't establish exact contents, receipt or where anybody was. The diary of Andersen for 24 December 1845 is a dated report of a visit and no record of a room.
 
+### Ludwig Emil Grimm in letters of 1815 and 1830
+
+Three letters were read in part and in the manuscript, for the brief of his author. Words that couldn't be made out for certain were left aside. Of the letter to Achim von Arnim only the front was read, and the reading rests on Scene Shop alone. The catalogue dates the first letter to Wilhelm 31 January 1830, and the Grimmarchiv leaves the month open. The letters show what he wrote to two people on three days. They don't show how he spoke, and no temperament can be concluded from them.
+
+Two letters of 1823 and 1826 were left out. The Staatsbibliothek gives them to Ludwig Emil Grimm and the Grimmarchiv to Ludwig Hassenpflug, and the second one speaks of Louis as somebody else.
+
+### The museum on the drawing of Dorothea Viehmann
+
+The GRIMMWELT in Kassel reports that he drew her in 1815 and that his etching after the drawing came out in 1819, after her death. It calls this the only picture of her that exists. What she thought of it isn't known, and neither is what he decided alone. The Persona doesn't use it.
+
+### Ludwig Emil Grimm in two biographies
+
+The outline of his life follows two biographies. They disagree on the day of his birth, on the year of the journey to Italy, 1816 or 1818, and on the year of his post at the academy, 1832 or 1833. In which month of 1845 he married again stands in neither. The Persona relies on nothing that they dispute.
+
 ## Restrictions
 
 **What the witnesses don't reach.** They hold for the passages that were read, mostly in transcriptions, and nobody has examined how often anything occurs in the whole collection. That the brothers' tales were worked on is attested. Who changed a given sentence stays open unless a witness of its own names a hand. That the woman in one tale is called mother in 1812 and stepmother in 1843 rests on a comparison of transcriptions, and an independent check of the pages is still wanting.
@@ -203,6 +259,14 @@ Whether the voice holds when spoken, and whether the approaching meal presses on
 #### For those who borrow this Position
 
 Please leave the chair without a person: no name, no temperament and no habits. Leave the two limits in Has where they are, because without them the standing reaches into the writing or into the people who speak. Keep the losses alongside the powers, and leave the opposing pulls in Drives undecided. Who sits here, and what they make of it, belongs to the casting and the performance.
+
+### Ludwig Emil Grimm
+
+The sources support the outline of a life and a few remarks on three days. They don't show how he spoke, how he moved, what he regretted or whom he missed, and no temperament can be concluded from them. Nothing in the Persona should be cited as a fact about the historical person unless this text calls it attested.
+
+Two things were concluded from the letters. The first is that a man could come back from the campaign with more than he had been able to take down, which gave the idea that he brought something home in his legs. The second is the habit of asking for advice when the decision is nearly made. One letter shows this once, and making a habit of it is already interpretation.
+
+Whether the walk can be told apart from a limp played for laughs, and whether the turn of the head in Shadow can be seen without being pointed out, has to be tried in rehearsal.
 
 ## Encoding
 
@@ -267,3 +331,23 @@ The knife and the spoon might live better as a Piece, two things lying side by s
 #### The voice
 
 The voice works by ear and looks from the chair into the room. A concrete thing usually comes first and the thought follows, and short sentences carry the occasional long one. There is no "ich". The holder appears only as "wer hier sitzt" or "man", so the text reads the same whether the chair is empty or taken. The verb "gehört" is used in both its senses, "belongs" and "heard", in the opening of Owner. The spelling is today's, with no dialect and no imitation of older German.
+
+### Ludwig Emil Grimm
+
+**The voice of the prose** follows one step behind Louis, in the third person and the present tense. He once knew another man almost only from behind, and the reader now comes to know him in the same way. The position also has a use, because whoever walks behind him can see what he doesn't know about himself. The sentences keep a walking pace and stop now and then. The German is modern, and no old spelling was imitated.
+
+**In Taxonomy** the birthplace, the home, the name Louis, his age and the campaign are attested or follow from attested dates. The back that he followed for weeks and the walk that he remembers are invented.
+
+**In Owner** the family and the academy are attested. The man in front, his warning with two fingers, the forgotten name, the missing thanks and the man behind Louis are invented. His silence about Marie is invented too, and so is every feeling towards the members of his family.
+
+**In Projection** everything that can be seen or heard is invented. This covers his shoulders, his coat, his comic imitations, his convictions, his plan for the day, the Hessian colour of his speech, his few French words and the sentences he speaks. The habit of asking for advice is concluded from the letters, as described above.
+
+**In Action** the whole walk is invented, with its late left foot, its half turn and its two fingers. It is written as exact movement so that an actor can do it alone in an empty room.
+
+**In Shadow** all of it is invented. Louis believes that he never turned round for the man behind him, and he now turns round at every threshold without knowing it. He also begins to exaggerate before anybody laughs. Another person may notice either of these, and the Persona leaves open whether anyone does and what Louis makes of it.
+
+**In Tell** the lifting heels are invented. They were kept apart from the walk so that the chosen movement and the one that escapes him can't be confused.
+
+The walk was chosen over a picture because the brief allowed him to care most for something that has nothing to do with pictures. No diagnosis was given, and nothing about his character was derived from his country, his profession or his family.
+
+No private or earlier work of the Owner was copied or adapted. The author had only the brief and the Playwright Skill with its references.

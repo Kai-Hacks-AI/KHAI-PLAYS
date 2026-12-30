@@ -27,9 +27,10 @@
 | `grimm-teller` | [Herausgeber](company/teller.md), eine Position | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-process` | [Von Hand zu Hand](company/process/von-hand-zu-hand.md), ein Vorgang | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-director` | [Regie](company/director.md), eine Position | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+| `grimm-ludwig-emil-grimm` | [Ludwig Emil Grimm](personas/ludwig-emil-grimm.md), eine Figur | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-keeper` | Bewahrer, eine Position | zurückgestellt | wird geschrieben, wenn das Haus sie braucht | – |
-| `grimm-jacob-grimm` | Jacob Grimm, eine Figur | geplant | kommt nach der ersten Eröffnung des Hauses | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
-| `grimm-wilhelm-grimm` | Wilhelm Grimm, eine Figur | geplant | kommt nach der ersten Eröffnung des Hauses | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+| `grimm-jacob-grimm` | Jacob Grimm, eine Figur | geplant | der Inhaber entscheidet | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
+| `grimm-wilhelm-grimm` | Wilhelm Grimm, eine Figur | geplant | der Inhaber entscheidet | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-dortchen-wild` | Dortchen Wild, eine Figur | Vorschlag | der Inhaber entscheidet | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 | `grimm-marie-hassenpflug` | Marie Hassenpflug, eine Figur | Vorschlag | vielleicht später | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 <!-- END WORK INDEX -->
