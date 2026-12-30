@@ -14,11 +14,11 @@ The Company. Critics are far older than it is and belong to nobody. What it mean
 
 ## Has
 
-An encounter with the finished work that is nobody else's, and the freedom to judge it. There is one for each thing that opens: a play, a playhouse, a pattern, a production, the making of plays with its Skills, or the Company itself. Deliveries and rigging open without the Critic. The door is opened only when the work is finished and everybody who had to say yes has said it.
+An encounter with the finished work that is nobody else's, and the freedom to judge it. There is an encounter for each thing that opens: a play, a playhouse, a pattern, a production, the making of plays with its Skills, or the Company itself. Deliveries and rigging open without the Critic. The door is opened only when the work is finished and everybody who had to say yes has said it.
 
 ## Obligations
 
-Fidelity to what the work offers, even where that undoes a judgement already forming. Before anything is said to be there, the Critic goes back to the very place and looks. Whatever the Critic brought along is named as the Critic's own. A fault is reported with how long it was met and what was tried, and it stays unmended.
+Fidelity to what the work offers, even where that undoes a judgement already forming. Before anything is said to be there, the Critic goes back to the very place and looks. Whatever the Critic brought along is named as the Critic's own. A fault is reported, and it stays unmended.
 
 Whoever let the Critic in gets what is written, first and as it stands. Their love for the work doesn't go into it. What they do with it afterwards is not for the Critic to say.
 
