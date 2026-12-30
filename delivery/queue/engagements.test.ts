@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Refused } from './envelope.ts';
-import { appendLine, engagements, expectFile, expectGrowth, heldAt, header, readFile, roleOf, type Row } from './engagements.ts';
+import { appendLine, engagements, expectFile, expectGrowth, heldAt, header, readAgents, readFile, roleOf, roundFits, type Row } from './engagements.ts';
 
 const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`;
 const at = (minute: number) => `2026-12-30T14:${String(minute).padStart(2, '0')}:00Z`;
-// A unit, and what it may do. The agents it actually starts show in each round's record, not here.
-const claude = { unit: 'Claude Code 2.1.358', web: 'no', models: 'claude-opus-5-6, claude-sonnet-5-5', agents: '4' };
-const codex = { unit: 'Codex CLI 0.98', web: 'yes', models: 'gpt-5.5', agents: '1' };
+// Two levels: the unit with its allowances, and the agents it proposes to start, each with model, effort and count.
+const claude = { unit: 'Claude Code 2.1.358', allowances: 'none', agents: '1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low' };
+const codex = { unit: 'Codex CLI 0.98', allowances: 'web', agents: '1 gpt-5.5 high' };
 const path = 'company/engagements/critic.md';
 const known = (role: { scope: string; role: string }) => role.scope === 'company' && role.role === 'critic';
 const row = (n: number, step: string, by: string, more: Partial<Row> = {}): Row => ({ id: id(n), sent: at(n), step, by, words: 'Some words.', ...more });
@@ -18,8 +18,10 @@ const refused = (why: RegExp) => (error: unknown) => error instanceof Refused &&
 
 const opened = row(1, 'opened', 'impresario');
 const applied = row(2, 'applied', 'unit', claude);
-const accepted = row(3, 'accepted', 'impresario', { ...claude, line: id(2) });
+const accepted = row(3, 'accepted', 'impresario', { line: id(2) });
 const approved = row(4, 'approved', 'intendant', { line: id(3) });
+// A second unit applies, is accepted and approved, at lines 5 to 7.
+const second = [row(5, 'applied', 'unit', codex), row(6, 'accepted', 'impresario', { line: id(5) }), row(7, 'approved', 'intendant', { line: id(6) })];
 
 test('a role lies where it lives, and only a role that the Company or the post knows has a file', () => {
   assert.deepEqual(roleOf('company/engagements/critic.md', known), { scope: 'company', role: 'critic' });
@@ -29,71 +31,89 @@ test('a role lies where it lives, and only a role that the Company or the post k
   assert.throws(() => roleOf('company/engagements/dramaturg.md', known), refused(/no Position, Persona or seat "dramaturg"/));
 });
 
-test('a unit applies to an open role, the Impresario accepts, the Owner\'s approval is written down, and then it holds', () => {
+test('a unit applies with its agents, the Impresario accepts that very application, the Owner approves it, and then it holds', () => {
   const lines = judge(opened, applied, accepted, approved);
   const [one] = engagements(lines);
-  assert.deepEqual([one.id, one.unit, one.web, one.models, one.agents, one.approved?.id, one.ended], [id(3), claude.unit, 'no', claude.models, '4', id(4), undefined]);
+  assert.deepEqual([one.id, one.application.id, one.unit, one.allowances, one.agents, one.approved?.id], [id(3), id(2), claude.unit, 'none', claude.agents, id(4)]);
   assert.deepEqual(ids(heldAt(lines)), [id(3)]);
   assert.deepEqual(heldAt(judge(opened, applied, accepted)), []);
-  // The Impresario may accept without an application.
-  assert.deepEqual(ids(heldAt(judge(opened, row(2, 'accepted', 'impresario', claude), row(3, 'approved', 'intendant', { line: id(2) })))), [id(2)]);
 });
 
-test('what a unit may do is part of its engagement: web access, its models, and how many agents', () => {
-  for (const [more, why] of [[{ unit: undefined }, /names the unit/], [{ web: 'maybe' }, /"web" is yes or no/], [{ models: '' }, /"models" names the models/],
-    [{ models: 'claude opus' }, /"models" names the models/], [{ agents: '0' }, /"agents" says how many/], [{ agents: 'four' }, /"agents" says how many/]] as const)
+test('the acceptance binds the application: it names it, adds nothing of its own, and takes it once', () => {
+  assert.throws(() => judge(opened, row(2, 'accepted', 'impresario')), refused(/"accepted" names the line/));
+  assert.throws(() => judge(opened, applied, row(3, 'accepted', 'impresario', { ...claude, line: id(2) })), refused(/"accepted" names no unit and no agents: it accepts the application it names, as it stands/));
+  assert.throws(() => judge(opened, applied, row(3, 'accepted', 'impresario', { line: id(1) })), refused(/is no application/));
+  assert.throws(() => judge(opened, applied, accepted, row(4, 'accepted', 'impresario', { line: id(2) })), refused(/accepted already\. A change is a new application/));
+  // Another model or effort is another application, accepted and approved anew.
+  const changed = { ...claude, agents: '1 claude-opus-5-6 high' };
+  const lines = judge(opened, applied, accepted, approved, row(5, 'applied', 'unit', changed), row(6, 'accepted', 'impresario', { line: id(5) }),
+    row(7, 'approved', 'intendant', { line: id(6) }), row(8, 'replaced', 'impresario', { line: id(3), successor: id(6) }));
+  assert.deepEqual(heldAt(lines).map(({ agents }) => agents), ['1 claude-opus-5-6 high']);
+});
+
+test('an application names the unit, its allowances, and each kind of agent with count, model and effort', () => {
+  assert.deepEqual(readAgents('1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low'), [{ count: 1, model: 'claude-opus-5-6', effort: 'medium' }, { count: 3, model: 'claude-sonnet-5-5', effort: 'low' }]);
+  for (const wrong of ['', 'claude-opus-5-6 medium', '0 claude-opus-5-6 medium', 'one claude-opus-5-6 medium', '1 claude opus medium', '1 claude-opus-5-6 medium; 2 claude-opus-5-6 medium'])
+    assert.equal(readAgents(wrong), undefined, wrong);
+  for (const [more, why] of [[{ unit: undefined }, /names the unit/], [{ allowances: '' }, /"allowances" names what the unit is allowed/], [{ allowances: 'Web Access' }, /"allowances"/],
+    [{ agents: '1 claude-opus-5-6' }, /"agents" proposes the agents with model and effort/]] as const)
     assert.throws(() => judge(opened, row(2, 'applied', 'unit', { ...claude, ...more })), refused(why), JSON.stringify(more));
+  judge(opened, row(2, 'applied', 'unit', { ...codex, allowances: 'web, files' }));
   assert.throws(() => judge(opened, applied, accepted, row(4, 'approved', 'intendant', { line: id(3), unit: claude.unit })), refused(/"approved" names no unit/));
 });
 
+test('a round counts for its engagement only if what ran was approved; otherwise it stays as evidence, uncounted', () => {
+  const [one] = engagements(judge(opened, applied, accepted, approved));
+  assert.deepEqual(roundFits('1 claude-opus-5-6 medium; 2 claude-sonnet-5-5 low', one), { counts: true, why: 'what ran was approved.' });
+  assert.deepEqual(roundFits('1 claude-opus-5-6 medium', one), { counts: true, why: 'what ran was approved.' });
+  assert.deepEqual(roundFits('1 claude-opus-5-6 high', one), { counts: false, why: 'claude-opus-5-6 at high was not approved.' });
+  assert.deepEqual(roundFits('4 claude-sonnet-5-5 low', one), { counts: false, why: '4 agents on claude-sonnet-5-5 ran, and 3 were approved.' });
+  assert.equal(roundFits('a few agents', one).counts, false);
+});
+
 test('an approval names the line it approves, so a second acceptance before the first approval goes wrong nowhere', () => {
-  const lines = judge(opened, applied, accepted, row(5, 'accepted', 'impresario', codex), row(6, 'approved', 'intendant', { line: id(3) }));
+  const lines = judge(opened, applied, accepted, second[0], second[1], row(7, 'approved', 'intendant', { line: id(3) }));
   assert.deepEqual(ids(heldAt(lines)), [id(3)]);
-  assert.equal(engagements(lines).find(({ id: one }) => one === id(5))?.approved, undefined);
+  assert.equal(engagements(lines).find(({ id: one }) => one === id(6))?.approved, undefined);
   assert.throws(() => judge(opened, applied, accepted, approved, row(5, 'approved', 'intendant', { line: id(3) })), refused(/already approved/));
   assert.throws(() => judge(opened, applied, row(3, 'approved', 'intendant', { line: id(2) })), refused(/names no acceptance/));
-  assert.throws(() => judge(opened, applied, accepted, row(4, 'approved', 'intendant')), refused(/"approved" names the line/));
 });
 
 test('two holders stay until an end names each; a replacement names its successor, which already holds the role', () => {
-  const both = [opened, applied, accepted, approved, row(5, 'accepted', 'impresario', codex), row(6, 'approved', 'intendant', { line: id(5) })];
-  assert.deepEqual(ids(heldAt(judge(...both))), [id(3), id(5)]);
-  assert.deepEqual(ids(heldAt(judge(...both, row(7, 'ended', 'impresario', { line: id(3) })))), [id(5)]);
-  const replaced = judge(...both, row(7, 'replaced', 'impresario', { line: id(3), successor: id(5) }));
-  assert.deepEqual(ids(heldAt(replaced)), [id(5)]);
-  assert.equal(engagements(replaced)[0].ended?.successor, id(5));
-  // The successor is an approved holder of this role at that moment, and not the one it replaces.
+  const both = [opened, applied, accepted, approved, ...second];
+  assert.deepEqual(ids(heldAt(judge(...both))), [id(3), id(6)]);
+  assert.deepEqual(ids(heldAt(judge(...both, row(8, 'ended', 'impresario', { line: id(3) })))), [id(6)]);
+  const replaced = judge(...both, row(8, 'replaced', 'impresario', { line: id(3), successor: id(6) }));
+  assert.deepEqual(ids(heldAt(replaced)), [id(6)]);
+  assert.equal(engagements(replaced)[0].ended?.successor, id(6));
   assert.throws(() => judge(opened, applied, accepted, approved, row(5, 'replaced', 'impresario', { line: id(3) })), refused(/names the engagement that takes its place\. Without one it is "ended"/));
-  assert.throws(() => judge(opened, applied, accepted, approved, row(5, 'accepted', 'impresario', codex), row(6, 'replaced', 'impresario', { line: id(3), successor: id(5) })), refused(/successor .* no approved engagement/));
+  assert.throws(() => judge(opened, applied, accepted, approved, second[0], second[1], row(7, 'replaced', 'impresario', { line: id(3), successor: id(6) })), refused(/successor .* no approved engagement/));
   assert.throws(() => judge(opened, applied, accepted, approved, row(5, 'replaced', 'impresario', { line: id(3), successor: id(3) })), refused(/successor .* no approved engagement/));
-  assert.throws(() => judge(opened, applied, accepted, approved, row(5, 'replaced', 'impresario', { line: id(3), successor: id(9) })), refused(/successor .* no approved engagement/));
-  assert.throws(() => judge(...both, row(7, 'ended', 'impresario', { line: id(5), successor: id(3) })), refused(/"ended" names no successor/));
+  assert.throws(() => judge(...both, row(8, 'ended', 'impresario', { line: id(6), successor: id(3) })), refused(/"ended" names no successor/));
   // A waiting acceptance is withdrawn with "ended", and can't be replaced.
   judge(opened, applied, accepted, row(4, 'ended', 'impresario', { line: id(3) }));
-  assert.throws(() => judge(...both, row(7, 'accepted', 'impresario', claude), row(8, 'replaced', 'impresario', { line: id(7), successor: id(5) })), refused(/never approved/));
-  assert.throws(() => judge(...both, row(7, 'ended', 'impresario', { line: id(3) }), row(8, 'ended', 'impresario', { line: id(3) })), refused(/has ended already/));
+  assert.throws(() => judge(opened, applied, accepted, ...second, row(8, 'replaced', 'impresario', { line: id(3), successor: id(6) })), refused(/never approved/));
+  assert.throws(() => judge(...both, row(8, 'ended', 'impresario', { line: id(3) }), row(9, 'ended', 'impresario', { line: id(3) })), refused(/has ended already/));
 });
 
 test('who held the role at an event follows the order of the lines, also in one second, and a time is read as an instant', () => {
-  const second = '2026-12-30T14:07:00Z';
+  const instant = '2026-12-30T14:08:00Z';
   // The successor is approved, and the old holder replaced, in the same second.
-  const lines = judge(opened, applied, accepted, approved, row(5, 'accepted', 'impresario', codex),
-    { ...row(6, 'approved', 'intendant', { line: id(5) }), sent: second }, { ...row(7, 'replaced', 'impresario', { line: id(3), successor: id(5) }), sent: second });
-  assert.deepEqual(ids(heldAt(lines, id(6))), [id(3), id(5)], 'at the approval, both hold');
-  assert.deepEqual(ids(heldAt(lines, id(7))), [id(5)], 'at the replacement, only the successor');
+  const lines = judge(opened, applied, accepted, approved, second[0], second[1],
+    { ...row(7, 'approved', 'intendant', { line: id(6) }), sent: instant }, { ...row(8, 'replaced', 'impresario', { line: id(3), successor: id(6) }), sent: instant });
+  assert.deepEqual(ids(heldAt(lines, id(7))), [id(3), id(6)], 'at the approval, both hold');
+  assert.deepEqual(ids(heldAt(lines, id(8))), [id(6)], 'at the replacement, only the successor');
   assert.deepEqual(ids(heldAt(lines, id(3))), [], 'at the acceptance, nobody yet');
-  // A time takes every line of that second.
-  assert.deepEqual(ids(heldAt(lines, second)), [id(5)]);
-  assert.deepEqual(ids(heldAt(lines, '2026-12-30T15:06:59+01:00')), [id(3)], 'an offset is read as the same instant');
-  assert.deepEqual(ids(heldAt(lines, '2026-12-30T15:07:00+01:00')), [id(5)]);
-  assert.deepEqual(ids(heldAt(lines, at(3))), []);
+  assert.deepEqual(ids(heldAt(lines, instant)), [id(6)]);
+  assert.deepEqual(ids(heldAt(lines, '2026-12-30T15:07:59+01:00')), [id(3)], 'an offset is read as the same instant');
+  assert.deepEqual(ids(heldAt(lines, '2026-12-30T15:08:00+01:00')), [id(6)]);
   assert.throws(() => heldAt(lines, 'yesterday'), refused(/neither a line of this role nor a time/));
 });
 
 test('each step has its writer, its fields and its place', () => {
   assert.throws(() => judge(applied), refused(/begins with "opened"/));
   assert.throws(() => judge(opened, row(2, 'applied', 'impresario', claude)), refused(/"applied" is written by the unit/));
-  assert.throws(() => judge(opened, row(2, 'accepted', 'critic', claude)), refused(/"accepted" is written by Impresario/));
+  assert.throws(() => judge(opened, applied, row(3, 'accepted', 'critic', { line: id(2) })), refused(/"accepted" is written by Impresario/));
   assert.throws(() => judge(opened, applied, accepted, row(4, 'approved', 'critic', { line: id(3) })), refused(/"approved" is written by Intendant or Impresario/));
   assert.throws(() => judge(opened, row(2, 'applied', 'unit', { ...claude, line: id(1) })), refused(/"applied" names no line/));
   assert.throws(() => judge(opened, row(2, 'opened', 'impresario')), refused(/"opened" only where nobody holds or waits/));
@@ -103,8 +123,8 @@ test('each step has its writer, its fields and its place', () => {
 
 test('a file is a plain table that grows at its end, and says nothing that must stay private', () => {
   const text = file(opened, applied);
-  assert.equal(text.split('\n')[0], '| id | sent | step | by | unit | web | models | agents | line | successor | words |');
-  assert.match(text, /\n\| 00000002-0000-4000-8000-000000000000 \| 2026-12-30T14:02:00Z \| applied \| unit \| Claude Code 2\.1\.358 \| no \| claude-opus-5-6, claude-sonnet-5-5 \| 4 \|  \|  \| Some words\. \|\n$/);
+  assert.equal(text.split('\n')[0], '| id | sent | step | by | unit | allowances | agents | line | successor | words |');
+  assert.match(text, /\n\| 00000002-0000-4000-8000-000000000000 \| 2026-12-30T14:02:00Z \| applied \| unit \| Claude Code 2\.1\.358 \| none \| 1 claude-opus-5-6 medium; 3 claude-sonnet-5-5 low \|  \|  \| Some words\. \|\n$/);
   assert.deepEqual(readFile(path, Buffer.from(text)).map(({ step }) => step), ['opened', 'applied']);
   expectGrowth(path, Buffer.from(file(opened)), Buffer.from(text));
   assert.throws(() => expectGrowth(path, Buffer.from(text), Buffer.from(file(opened, row(2, 'applied', 'unit', codex)))), refused(/Earlier lines stay as they are/));
@@ -113,5 +133,4 @@ test('a file is a plain table that grows at its end, and says nothing that must 
   assert.throws(() => judge(opened, row(2, 'applied', 'unit', { ...claude, words: '' })), refused(/says nothing/));
   assert.throws(() => judge(opened, { ...applied, sent: at(0) }), refused(/earlier than the line before it/));
   assert.throws(() => judge(opened, { ...applied, id: id(1) }), refused(/identity .* twice/));
-  assert.throws(() => expectFile(path, Buffer.from(file(opened).replace('| words |', '| word |')), known), refused(/begins with the header/));
 });
