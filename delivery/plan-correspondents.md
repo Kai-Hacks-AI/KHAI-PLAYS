@@ -1,6 +1,6 @@
 # PLAN — Correspondents: writing to the Company in one's own name
 
-Someone outside the Company may write to its post, and receive letters there, in their own name. The first is the Owner's personal assistant, Colombina, at the Owner's request. She set three limits herself: **she borrows no seat, nothing she writes implies the Owner's approval, and she gains no authority of a Company office.** This PLAN says how the post can carry her letters within those limits. The Impresario asked for it by letter. The Owner has decided one of its questions, C2, recorded at the end; the rest, and approving the plan, remain the Owner's. Nothing is set up, and nothing changes by this page.
+Someone outside the Company may write to its post, and receive letters there, in their own name. The first is the Owner's personal assistant, Colombina, at the Owner's request. She set three limits herself: **she borrows no seat, nothing she writes implies the Owner's approval, and she gains no authority of a Company office.** This PLAN says how the post can carry her letters within those limits. The Impresario asked for it by letter. The Owner has decided two of its questions, C1 and C2, recorded at the end; the rest, and approving the plan, remain the Owner's. Nothing is set up, and nothing changes by this page.
 
 ## A correspondent is an address, not a seat
 
@@ -62,6 +62,6 @@ Seats keep their rules, and the Owner's word still comes only through an explici
 ## Decided, and for the Owner to decide
 
 - **C2, decided by the Owner** (recorded by the Intendant on 30 December): Colombina may start an exchange as well as reply, in her own name as a correspondent.
-- **C1. The direction:** a correspondent as a third kind of address, valid only on letters; attribution by the letter and the recorded handoff, not by a GitHub account; the three limits held by the check as set out above.
+- **C1, decided by the Owner** (given to the Postmaster directly on 30 December; the Owner's approval of this plan confirms it in writing): a correspondent address, valid for letters. Colombina is named as the sender, and the seat that delivers her letter is recorded in `brought`.
 - **C3. When:** in the new post after the switch, *recommended* by the Postmaster and the Intendant, so nothing is built twice; or also in the old post now, if her letters are wanted sooner.
 - **C4. How her letters reach a seat:** for the Owner to arrange. The post only needs the seat that brings a letter to record it, and to keep her words as they are.
