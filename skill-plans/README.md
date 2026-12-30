@@ -13,7 +13,7 @@
 
 ## For the Owner
 
-**One question for all five new plans: may the first session of each, Bare, be prepared?** Then you get each as you got the Propsmaster's: the material, the letter, the fingerprint of the key and an authorization. Each session keeps a yes of its own. If you want to begin with fewer: *Director and Impresario, because every round needs both.*
+**You said yes on 30 December to preparing the first session, Bare, of all five.** You get each as you got the Propsmaster's: the material, the letter, the fingerprint of the key and an authorization. Each session keeps a yes of its own.
 
 ## What is the same in all of them
 

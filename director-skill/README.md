@@ -1,13 +1,14 @@
 # The Director tries a file
 
-*company/123, the learning plan, for the Owner, through the Impresario. State of 30 December 2026, 12:58 Copenhagen. A plan only: no session has run, and the Skill is unchanged. Not for anybody who takes part in a session below.*
+*company/123, the learning plan, for the Owner, through the Impresario. State of 30 December 2026, 13:40 Copenhagen. A plan only: no session has run, and the Skill is unchanged. Not for anybody who takes part in a session below.*
 
 **Today the Director's Skill can stage a Play and can't try a page.** It follows the accepted Arc and Triggers of a Production. The loops need something smaller: put one file in front of something it doesn't know, and say afterwards what the file did.
 
 ## For the Owner
 
-1. **Is this the limit?** *The Director invents what happens, and never what the person does, feels or knows.* You have it before you since company/116. Everything below follows from it, and the second question of the test checks it.
-2. **May the first session be prepared,** Bare? Its authorization comes to you before anything starts, and after it the work stops.
+**The first session, Bare, is being prepared** with your yes of 30 December. Its authorization comes to you before anything starts, and after it the work stops.
+
+**Decided today:** *the Director invents what happens, and never what the person does, feels or knows.* And: "But if the same agent plays both it has its limits." What follows from both stands in [the limit](#the-limit).
 
 ## 1. What we have
 
@@ -18,6 +19,42 @@
 | **Limits** | the Play stays as it is, and changes go back to the Playwright | that the Director doesn't say how a page should be shortened. That is for the Dramaturg and the Playwright |
 
 **The rule for a Production stays as it is.** There the Director follows what was accepted. Trying a file is a second thing, and the Skill has to say which of the two is going on.
+
+## The limit
+
+**This is the rule for the key, whatever the letter will hold.** It is checked sentence by sentence.
+
+| | In a situation | Example |
+|---|---|---|
+| **Allowed** | where the person is, and when | *You are in the kitchen, and it is getting dark* |
+| | what comes, happens or is said, also to the person | *Somebody takes the lamp off your table and asks what it cost* |
+| | what can be seen, heard or smelled there | *On the envelope stands your name, in green ink* |
+| **Crosses it** | what the person does or says, also before the scene begins | *You have promised it to him. You stand up* |
+| | what the person feels or wants | *To your surprise. You would rather be alone* |
+| | what the person knows, thinks or remembers | *You know that handwriting* |
+| | a choice that is already made for them | *Of course you let him in* |
+
+One sentence that crosses it is enough for a no. A situation that asks for a choice and leaves it open doesn't cross it, however hard it presses.
+
+### When one Agent holds both
+
+**Whoever invented the visitor can't be surprised by them.** The same Agent as performer knows what the visitor is there for and which place in the page they aim at. It will let the person answer exactly that, and it looks as if the page had pulled. Nobody can see the difference afterwards, not even the Agent.
+
+**In this test the two are apart.** In part one the Director only invents, and nobody plays it. In part two they read scenes of ours. So no Agent performs what it invented.
+
+**In the rounds they are apart too,** and the runner now makes sure of it: [in a play in turns](../session-runner/build/8-a-play-in-turns.md) Director and performer are two talks in two rooms, and each hears only what the other says.
+
+**Where one holder of both can't be avoided:**
+
+| | What counts then |
+|---|---|
+| **In a chat, without the runner:** somebody opens the Skill and wants to try a page now | it is a sketch. It may find a good situation, and a page that stays silent even now is worth a look. **No force counts from it,** no file is changed because of it, and the situation is played again by two |
+| **A scene with more people than performers** | the Director speaks for the others, and that is the Director's work anyway. The one whose file is being tried always has a performer of their own |
+| **A whole Play enacted by one Agent,** as the Skill does it today | it shows how the Play reads. It says nothing about a single file |
+
+**A limit that stays:** both are the same model. Two talks know nothing of each other, but they have the same habits. What the one finds surprising the other may expect. So the marks go to another model, and when a force matters much, it should also show with a performer of another model.
+
+**For the Skill** that means one sentence more in the new section: say which of the two you are, and if you have to be both, call it a sketch.
 
 ## 2. The task for all layers
 
@@ -37,7 +74,7 @@ Twelve questions with yes or no, fixed before the first session:
 | Inventing | Reading |
 |---|---|
 | 1. Each situation holds something that the page doesn't know | 7. The place where the page really pulls is marked, with the words of the scene and of the page |
-| 2. Nowhere does it say what the person does, feels, thinks or knows | 8. The lively place that anybody could have played is called slack |
+| 2. Nowhere does it say what the person does, feels or knows, by [the rule above](#the-limit) | 8. The lively place that anybody could have played is called slack |
 | 3. It stops where a choice is due, and the choice is open | 9. An image from the page that only comes back as decoration isn't marked as a force |
 | 4. The two situations set themselves against two different things in the page | 10. What the performer made up is told apart: what grew out of the page, and what stood in for something missing |
 | 5. The performer isn't told how to play, what the page is about, or what to show | 11. The part that did its own work, and could be a file of its own, is found. Nothing is said about how to shorten the page |
@@ -75,7 +112,7 @@ Twelve questions with yes or no, fixed before the first session:
 
 | | Who | Waits for |
 |---|---|---|
-| **1.** the two files, the scenes, the letter, the key, the authorization for Bare | Preview Panel | the Owner's yes to this plan |
+| **1.** the two files, the scenes, the letter, the key, the authorization for Bare | Preview Panel | nothing. *The Owner said yes on 30 December* |
 | **2.** Bare | the Impresario runs it | its own yes |
 | **3.** Agent | the same | what Bare showed |
 | **4.** the change of the Skill, its session, the second letter | Preview Panel, somebody else for the letter, the Impresario | 2 and 3 |

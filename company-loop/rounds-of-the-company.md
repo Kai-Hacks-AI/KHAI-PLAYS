@@ -1,16 +1,28 @@
 # The Company's Positions go round
 
-*company/122, for the Owner, through the Impresario. State of 30 December 2026, 12:58 Copenhagen. Nobody is cast, no page is accepted, and nothing is raised or started. Not for anybody who performs, writes or reads in a round, or for the Critic.*
+*company/122, for the Owner, through the Impresario. State of 30 December 2026, 13:40 Copenhagen. Nobody is cast, no page is accepted, and nothing is raised or started. Not for anybody who performs, writes or reads in a round, or for the Critic.*
 
 **The six missing pages are written, and the Propsmaster's round is ready to begin.** Every page is a first version, there to be played.
 
 ## For the Owner
 
-**May the Propsmaster's round begin with its first session?** An Agent with the Director's question invents two visitors. The words of a yes:
+**May the Propsmaster's round be played?** Four sessions, and one yes for all of them, as you decided. An Agent with the Director's question invents two visitors, two performers meet them, and another Agent makes the marks. The words of a yes:
 
-> Yes to the first session in the Propsmaster's round, by `claude-opus-5-6`, as in the draft `auth-011` of `company-positions` with SHA-256 `c6e80114cdd3a0de6c360e80f009bb32c314c15d44ae76d70b73434e05c1013e`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run.
+> Yes to the Propsmaster's first round, as its page `round-propsmaster.md` of `company-positions` says it, with SHA-256 `02cc3bd783f7d07df52ee92043f88335e14ca2b3639f418427657be1ffc31250`. It covers the four sessions named there and holds once that page has been cast unchanged with my review. Before the sessions I start one dry run for each of the two models.
 
-**And one choice that saves you work:** a yes for each session, or one for the whole round? The later sessions name visitors that don't exist yet. *We recommend one yes for the round:* you see the round as it is planned here, we fill in the visitors' hashes, and you see the whole record at the end. As long as you say nothing, each session comes to you alone.
+## One yes for a round
+
+**The yes goes to a page that lies beside the first authorization.** It names every session, model, limit and text of the round, and which texts can't exist yet.
+
+| | |
+|---|---|
+| **Still open** | only files that a session of the same round makes. The page says which answer each one is, and that nobody mends a word |
+| **Filled in** | by us. The later authorization says the hash of the file, and the record of the earlier session says the hash of the answer. Anybody can compare |
+| **Comes back to you** | anything that differs from the page, an answer that can't be used as it is, a session that fails, and one session more than named |
+
+**What stays with you on GitHub:** the later texts and authorizations still go into the Rehearsal through pull requests, and those need your approval by today's rules. There is nothing new to decide in them, only whether the hashes are the ones of the round. For this round that is after the visitors and after the answers.
+
+**It can become a single step.** If the runner takes the answer of an earlier session itself and writes its hash into the record, every authorization of a round is finished on the first day. The answers then stay private as well. That is a small build after the play in turns.
 
 ## The pages
 
@@ -60,7 +72,7 @@
 
 ## What this can't show
 
-- **One answer is no conversation.** The visitor speaks once, and nobody answers back, until the runner can play in turns.
+- **One answer is no conversation.** The visitor speaks once, and nobody answers back, until a round uses [the play in turns](../session-runner/build/8-a-play-in-turns.md).
 - **Two visits are two cases.** What stayed silent may speak at the third.
 - **We wrote these pages ourselves,** and we are no judge of them.
 
@@ -70,10 +82,10 @@
 |---|---|---|
 | 1 | `8cf5fa53440497bdc9e86a6fa000a5569e6182be` | the registration, `commission/company-positions` into `repertoire`. Then `rehearsal/company/positions` begins at that tip |
 | 2 | `af89a06c97c13d248a6c33b68d56faa591ea2ec0` | a Casting: the seven first versions as they are played, and the three questions |
-| 3 | `141b13949be7257201b0b29c2f70dbbd0b1e884a` | a Casting: `auth-011`, the Propsmaster's visitors. **Its approval is the yes to that session** |
+| 3 | `d11a9ed141d49af339e9f8d30e0dc181e776d378` | a Casting of two files: `auth-011`, the Propsmaster's visitors, unchanged as `141b13949be7257201b0b29c2f70dbbd0b1e884a`, and on top of it the page of the round. **Its approval is the yes to the round** |
 
 **The number is 011** because the interpreter's commission belongs to the same unit, and the runner refuses a number that stands in two open commissions. Its first numbers stay free.
 
-**After the first session** we get the two visits from you, word for word and without the aside, and draft the next authorizations. Whatever is cast is public.
+**After the first session** we get the two visits from you, word for word and without the aside, and draft the next authorizations. They come to you under the same yes. Whatever is cast is public.
 
 **Checked:** all six pages have the form of a Position, and the three steps pass the delivery check. The runner's own code reads `auth-011` and puts its message together. **Not checked:** how any page plays. No model was asked.

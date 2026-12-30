@@ -1,6 +1,6 @@
 # Round one: the page of the Propsmaster
 
-*company/116 and /118, a plan for the Owner, through the Impresario. State of 30 December 2026, 13:06 Copenhagen. Nothing is started. The first authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
+*company/116 and /118, a plan for the Owner, through the Impresario. State of 30 December 2026, 13:40 Copenhagen. Nothing is started. The first authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
 
 **[The page](propsmaster.md) is a first version and is played as written.** The Owner hasn't accepted it. The round shows what it makes to play with.
 
@@ -30,7 +30,7 @@
 
 ## The four authorizations
 
-**One is finished, and three wait for something that doesn't exist yet.** They are drafted here as far as they can be. Each gets its number, its hashes and its own yes, unless the Owner [gives one for the round](rounds-of-the-company.md).
+**One is finished, and three wait for something that doesn't exist yet.** They are drafted here as far as they can be. Each gets its number and its hashes, and [one yes of the Owner covers all four](rounds-of-the-company.md#one-yes-for-a-round). The page it goes to is `round-propsmaster.md` in the commission, commit `d11a9ed141d49af339e9f8d30e0dc181e776d378`.
 
 | | `auth-011` | `auth-012` and `auth-013` | `auth-014` |
 |---|---|---|---|
