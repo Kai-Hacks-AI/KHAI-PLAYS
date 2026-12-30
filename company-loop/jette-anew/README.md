@@ -1,6 +1,6 @@
 # Jette is written anew, and both versions are played
 
-*company/136, for the Owner, through the Impresario. State of 30 December 2026, 17:28 Copenhagen, after your review. Nothing is raised or started. Not for anybody who writes, performs or reads in either round, or for the Critic.*
+*company/136, for the Owner, through the Impresario. State of 30 December 2026, 17:14 Copenhagen, after your review. Nothing is raised or started. Not for anybody who writes, performs or reads in either round, or for the Critic.*
 
 **Two rounds, each with a yes of its own.** The first writes her anew in four sessions. The second lets the page of today and the new one tell the same story, and one reader who doesn't know what they are says which gives more to play with.
 

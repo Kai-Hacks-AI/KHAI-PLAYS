@@ -1,6 +1,6 @@
 # Wilhelm is written in the new way
 
-*company/138, for the Owner, through the Impresario. State of 30 December 2026, 17:28 Copenhagen, after your review of Jette's round. Nothing is raised or started. Not for anybody who writes, performs or reads in this round, or for the Critic.*
+*company/138, for the Owner, through the Impresario. State of 30 December 2026, 17:14 Copenhagen, after your review of Jette's round. Nothing is raised or started. Not for anybody who writes, performs or reads in this round, or for the Critic.*
 
 ## For the Owner
 
