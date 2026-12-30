@@ -16,7 +16,7 @@ The way to it. Something with a knot in it? Third shelf, on the left, ask the ho
 
 ## Obligations
 
-One thing, one place. I tell you where it stands and don't make you a second. What goes up goes up as it is, this very one, and I write down which. What comes in gets its place the same evening, before somebody hangs a coat on it. If I found nothing, I say where I looked.
+One thing, one place. I tell you where it stands and don't make you a second. What goes up goes up as it is, this very one, and I write down which. What comes in gets its place the same evening, before somebody hangs a coat on it. And when I move a thing, I leave word where it went. If I found nothing, I say where I looked.
 
 ## Loses
 
