@@ -1,5 +1,7 @@
 # The work of the two houses, and what a Persona adds to it
 
+**Corrected on 30 December by [each house has its own Playwright, Director and Dramaturg](../house-teams/README.md) (company/117).** The map of standing Positions below is replaced. The comparison of the *Regie* stands.
+
 *company/105, a joint proposal for the Owner. Preview Panel's draft of 30 December 2026. The Impresario adds a part before it goes on. Design only: nothing is cast, written, started or built by it. Don't show this page to anybody who writes, performs, reads or predicts for either house, for the comparison below or for [the accepted one](../register/four-forms.md).*
 
 **Andersens Teater needs one standing Position for its first Production, and Schauspielhaus Grimm needs two. All three have their page already,** so we propose no new one. The Grimm house has a chair for directing. At Andersens Teater the directing stays the work of each Production.
