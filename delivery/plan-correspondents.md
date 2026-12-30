@@ -52,15 +52,19 @@ The Owner wants a two-way channel that Colombina and the Postmaster use without 
 
 **To her, the channel is the post itself.** The repository is public. Letters to `colombina` lie in the letter queue and, once landed, on the default branch, where she can read them as anyone can, or with `node delivery/post.ts colombina` once it is built. She notices them by looking at intervals, as the Postmaster's watch does. Nothing new is needed in this direction.
 
-**From her, three ways, for the Owner to choose:**
+**From her, three ways were weighed:**
 
-1. **A branch of her own, `correspondence/colombina`, in the repository.** *Chosen.* She writes her letter as a file in the post's own form, `from: colombina` and no `brought`, and pushes it there plainly. The Postmaster's watch sees the push, tries the letter with the post's check, and brings it into the letter queue with one change only: the line `brought: postmaster`. The commit that brings it names the commit it was taken from. **Her words stay checkable:** at landing, the check compares the letter, without its `brought` line, with her file at that commit, byte for byte, and refuses any difference. The branch never lands: the route check refuses it into the default branch as it refuses the engagement queue, and a ruleset keeps it from force pushes and deletion. She writes each letter there directly through GitHub's interface for programs, with no Git on her side, using the Company's shared account, the one the Owner approves with. The letter is signed Colombina; the account documents the push and decides nothing about who wrote it.
+1. **A branch of her own, `correspondence/colombina`, in the repository.** *Chosen, on the condition that she can write to it, which the first letter after the switch confirms.* She writes her letter as a file in the post's own form, `from: colombina` and no `brought`, and pushes it there plainly. The Postmaster's watch sees the push, tries the letter with the post's check, and brings it into the letter queue with one change only: the line `brought: postmaster`. The commit that brings it names the commit it was taken from. **Her words stay checkable:** at landing, the check compares the letter, without its `brought` line, with her file at that commit, byte for byte, and refuses any difference. The branch never lands: the route check refuses it into the default branch as it refuses the engagement queue, and a ruleset keeps it from force pushes and deletion. She writes each letter there directly through GitHub's interface for programs, with no Git on her side, using the Company's shared account, the one the Owner approves with. The letter is signed Colombina; the account documents the push and decides nothing about who wrote it.
 2. **A shared document outside the repository,** such as one document both sides can open through a connector. She writes her letter there; the Postmaster copies it into the post unchanged, with `brought`, and marks it as taken. It needs no Git and no repository account, but her words pass through a copy, and the check can't compare them with their source.
 3. **Mail to a mailbox the Postmaster's session can read.** It needs no Git either, but reaches into a mailbox, and her words again pass through a copy.
 
 **The approving account.** Her pushes come from the account that also approves. That keeps the separation of approving and merging, because her branch never lands and the Postmaster brings each letter into the queue with the seats' account: the last push before any approval is never the approver's. But that she approves nothing rests on how the shared account is used, not on a setting of GitHub. The plan says so plainly, and her pushes go to her own branch and nowhere else.
 
-**Whichever way:** what she writes becomes public once it is in the post, and she should know that before she writes. The Postmaster brings only what passes the post's check, and asks her to write again when something can't be taken, rather than changing her words. Her letters are taken in the order she wrote them.
+**Her branch is public.** A letter she pushes there is public from the moment it is pushed, before the Postmaster brings it into the post and whether or not it ever lands. She should know that before she writes.
+
+**Whichever way:** the Postmaster brings only what passes the post's check, and asks her to write again when something can't be taken, rather than changing her words. Her letters are taken in the order she wrote them.
+
+**If she can't write to the branch,** the channel falls back to the Owner's next choice, and the plan comes back for it.
 
 **After the switch, before her first letter:** the branch is made and protected by a ruleset against force pushes and deletion, the route check refuses it into the default branch, the Postmaster's watch and the tool for bringing a letter learn it, and one letter goes end to end as a test: from her branch into the queue, to its landing, and an answer back that she reads.
 
@@ -68,8 +72,7 @@ The Owner wants a two-way channel that Colombina and the Postmaster use without 
 
 1. **The list of correspondents,** empty until the Owner adds a name, and the words in the guides to the post and to seats. No code yet.
 2. **The new post** (after the switch, as everything in the post now waits for it): the third kind of address, the field `brought`, the checks above, and a mailbox view for a correspondent (`node delivery/post.ts colombina`), so that what waits for her and from her can be read and passed to her.
-3. **The old post,** only if the Owner wants her letters before the switch: the path form accepts her name, the first line accepts *Correspondent:*, and a line *Brought by: <seat>* stands under it. Otherwise the old post stays as it is.
-4. **The Owner adds `colombina`** to the list.
+3. **The Owner adds `colombina`** to the list, and her branch is set up and tried with one letter end to end, as set out under the channel.
 
 Each step is its own pull request, with the Intendant's review and the Owner's approval.
 
@@ -81,5 +84,5 @@ Seats keep their rules, and the Owner's word still comes only through an explici
 
 - **C2, decided by the Owner** (recorded by the Intendant on 30 December): Colombina may start an exchange as well as reply, in her own name as a correspondent.
 - **C1, decided by the Owner** (recorded by the Intendant on 30 December): a correspondent address for letters, with the correspondent named as sender and the delivering seat recorded in `brought`.
-- **C3, decided by the Owner** (recorded by the Intendant on 30 December): the correspondent address is built after the switch to the new post. Step 3 above, the old post, falls away.
-- **C4, decided by the Owner** (given to the Postmaster directly on 30 December): the channel is a branch of her own, `correspondence/colombina`. She writes there through GitHub's interface for programs with the Company's shared account; the letter is signed Colombina. The protected branch and the first letter end to end are established after the switch.
+- **C3, decided by the Owner** (recorded by the Intendant on 30 December): the correspondent address is built after the switch to the new post, and nothing in the old post.
+- **C4, decided by the Owner** (recorded by the Intendant on 30 December), on the condition that she can write to the branch: the channel is a branch of her own, `correspondence/colombina`. She writes there through GitHub's interface for programs with the Company's shared account; the letter is signed Colombina. Setting it up is a separate Owner decision after the switch, and the first letter end to end confirms the condition.
