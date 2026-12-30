@@ -1,14 +1,16 @@
 # The Propsmaster learns where what belongs
 
-*company/120, the learning plan, for the Owner, through the Impresario. State of 30 December 2026, 12:19 Copenhagen. A plan only: no session has run, the Skill is unchanged, and nobody is cast. Not for anybody who takes part in one of the sessions below.*
+*company/120, the learning plan, for the Owner, through the Impresario. State of 30 December 2026, 12:38 Copenhagen. A plan only: no session has run, the Skill is unchanged, and nobody is cast. Not for anybody who takes part in one of the sessions below.*
 
 **Three crafts, one knowledge.** Whoever knows where a thing belongs can store it, find it again, and put it right when it stands wrong. *"The skill needs to know where what belongs and therefore is good in 1. storing 2. retrieving 3. (re)organizing."* (The Owner, 30 December.)
 
 ## For the Owner
 
-1. **May the four sessions of this plan be prepared,** one for each layer? Each authorization comes to you before anything starts.
-2. **Do you accept [the page of the Position](../company-loop/propsmaster.md)?** One Propsmaster for the whole Company, vacant. It has 229 words.
-3. **Shall our finished files get a number of their own,** the `guid` that every new file already gets? It is one technical line in 13 files, and not a word of the texts changes. *We recommend it, after Jette's rehearsal:* a new line changes the hash of a file, and her casting and her authorization name two of them as they are.
+**All three are answered, on 30 December:**
+
+1. *May the four sessions be prepared? Yes. Each session still needs its own authorization and your yes, and we stop after Bare.*
+2. *Is [the page of the Position](../company-loop/propsmaster.md) accepted? Not yet. It is played first, in [a round of its own](../company-loop/round-propsmaster.md).* The second layer here uses it as it stands.
+3. *Shall 13 finished files get a number of their own, the `guid` that every new file already gets? Yes, after Jette's rehearsal:* a new line changes the hash of a file, and her casting and her authorization name two of them as they are.
 
 ## 1. What we have
 

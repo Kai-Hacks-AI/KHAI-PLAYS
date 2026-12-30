@@ -1,6 +1,6 @@
 # The Propsmaster keeps our stock
 
-*company/116, a proposal for the Owner, through the Impresario. State of 30 December 2026, 11:58 Copenhagen. Nobody is cast, and nothing is raised.*
+*company/116, a proposal for the Owner, through the Impresario. State of 30 December 2026, 12:38 Copenhagen. Nobody is cast, and nothing is raised.*
 
 **When a khai file is made and has to live somewhere, that is the Propsmaster's work, and so is finding it again.** *"Not very creative, but creative enough to find the right material (and organize our stock)."* (The Owner, 30 December.) [The draft of the page](propsmaster.md) has 229 words.
 
@@ -65,5 +65,5 @@
 ## For the Owner
 
 1. **Is this the seat?** *One for the whole Company: yes, by the Owner's word of 30 December. "One seems enough."*
-2. **Do you accept the page?** It would come as a finished file with its line in the overview of the Company, vacant. Or it goes through the loop first.
+2. *Is the page accepted? Not yet: it goes through the loop as its first complete version, played as written.* [Its round](round-propsmaster.md). **Those four sessions wait for the yes to the round.**
 3. *Shall the Skill learn storing? Yes, and reorganizing as well.* [The learning plan](../propsmaster-skill/README.md) (company/120).

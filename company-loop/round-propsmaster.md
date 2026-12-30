@@ -1,0 +1,33 @@
+# Round one: the page of the Propsmaster
+
+*company/116 and /118, a plan for the Owner, through the Impresario. State of 30 December 2026, 12:35 Copenhagen. Nothing is started, and no authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
+
+**[The page](propsmaster.md) is a first version and is played as written.** The Owner hasn't accepted it. The round shows what it makes to play with.
+
+## What it means to play a Position
+
+**Somebody sits down in the chair, and somebody else comes in with a request that nobody prepared.** The performer gets the page and nothing else: no Persona, no Skill, no list of duties. So whatever they do comes from the chair, or they made it up.
+
+**A Position makes forces when the chair pulls at whoever sits in it:** they want to do two things that don't go together, or they pay for doing the right one. If they are only helpful, it is slack. Anybody behind a counter could have said it.
+
+**Later the same request can go to a Persona in the same chair.** The difference shows what belongs to the chair and what to the person. That is a second round.
+
+## The round
+
+| | Position | Session | Gets | Makes |
+|---|---|---|---|---|
+| **1, 2** | Research, Write | *none, both are done* | | |
+| **3** | Director | one | the page | **two visitors,** each with a request, a hurry and a reason. One of them wants something the chair can't give |
+| | performers | two, one for each visitor | the page and one visitor | the scenes |
+| | Director | one | the page, the visitors, the scenes | the marks |
+| **4** | Impresario | *no session* | the round | plays on, or not |
+
+**Four sessions, with today's programs.** Each performer gets one message, in which the visitor has just come in and spoken, and answers once. A real conversation needs the play in turns.
+
+**What we expect is written down before the first session.** It goes to none of the seats, and the Impresario gets its hash beforehand. Afterwards it is laid beside the record.
+
+## Beside the four sessions of the Skill
+
+**[The learning plan](../propsmaster-skill/README.md) uses this page too,** in its second layer. That session asks something else: whether the page makes the work more careful. It is no part of this round, and its answer isn't shown to the Director. If both say something about the same sentence, that counts twice.
+
+**If the page changes after this round,** the layers of the Skill that have already run stay as they are, with the page they used.

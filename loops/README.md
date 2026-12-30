@@ -1,15 +1,15 @@
 # The loops, who works them, and in which order
 
-*company/118, for the Owner, through the Impresario. State of 30 December 2026, 12:15 Copenhagen. A design only: nothing is cast, drafted or started, and no Skill is changed. Not for anybody who writes, performs or reads in a loop, or for the Critic.*
+*company/118, for the Owner, through the Impresario. State of 30 December 2026, 12:35 Copenhagen, second version, with the Owner's four answers worked in. A design only: nothing is cast, drafted or started, and no Skill is changed. Not for anybody who writes, performs or reads in a loop, or for the Critic.*
 
 **There are three loops of artistic work, and one stream that carries them.** Each loop opens with a commission, makes too much on purpose, hands what it made to the files where it may earn a place, and keeps few. This page gathers company/116 and company/117. How a single round goes stands on [the page of the casting](../company-loop/README.md).
 
 ## For the Owner
 
-1. **Is this the picture:** three loops, one stream (part 1), and [the order as drawn](#6-what-waits-for-what)?
-2. **House or Company** (part 5): do you agree for each page? *We recommend: Fortæller, Herausgeber and Regie stay with their houses, and the workshop belongs to the Company.*
-3. **Shall the houses wait with their Openings** until their Companies have been through the loop? *We recommend yes.*
-4. **Which gap of a Skill comes first?** *We recommend the Director's:* inventing and reading a play is the step on which every loop turns.
+1. **A full Company for each house** (part 5): do you take the two lists as what has to be cast or knowingly vacant before a house opens?
+2. **Six pages of the Company are missing:** *Playwright*, *Director*, *Editor*, *Publisher*, *Flyman* and *Postmaster*. Shall they be written in the loop, as first versions that are played? *We recommend to begin with Director and Playwright. No house can be full without them.*
+
+**The gaps of the Skills** (part 6) come to you one by one, each as a commission of its own.
 
 ## 1. The loops
 
@@ -97,45 +97,98 @@
 
 **The loops can teach the Skills by the way.** Whoever sits as Director in a round is an Agent with a page. What goes wrong there says what the Skill should hold, without a test made for it.
 
-## 5. House or Company?
+## 5. Who holds what, and with which Skill
 
-**A house needs a Position of its own only where its voice is part of what makes the house different.** This narrows company/117, which gave each house its own Playwright, Director and Dramaturg.
+### The Company: a Position for each Skill
 
-| Page | We would say | Why |
-|---|---|---|
-| ***Fortæller*** | **the house's own** | the audience hears it. Telling from a borrowed chair is what Andersens Teater is |
-| ***Herausgeber*** | **the house's own** | the audience hears it. Answering for stories one has changed is what Schauspielhaus Grimm is |
-| ***Regie*** | **the house's own** | its room is never empty, and the work of years stands in it. Most of its chapters live from that, and one sees it on stage. **This would also answer company/117:** *Regie* is what the Grimm house does on the evening, and the Company's Director prepares and reads |
-| **Iscenesætter** (draft) | **Company, with a house Persona** | its evening is rented and ends at ten, and that is a house's own. But *Fortæller* already carries it to the audience. If something is missing in the first plays, this page is there |
-| **Stykkeskriver, Schreibplatz** (drafts) | **Company, with a house Persona** | a house's voice at the author's table is a danger: every Play of the house begins to sound alike. The voice belongs into what is written |
-| **Dramaturg, Dramaturgie** (drafts) | **Company** | the two houses have different witnesses and the same rule for them. A doubt needs no local voice |
+**The Position says what pulls at somebody. The Skill says how the work is done.** Each has the other as its counterpart. Here is where they don't meet yet:
 
-**So each house keeps what its audience meets, and the workshop behind it belongs to the whole Company.** The five drafts aren't lost. They are the *too much* from which the Company's pages can be cut.
+| Position | Its page | Its Skill | Where they don't meet, and why |
+|---|---|---|---|
+| **Dramaturg** | accepted | there | the page looks only at concepts that serve many works. The Skill also works on a single text and commissions others. **Neither says yet** how a round is opened or that the seat goes outside |
+| **Propsmaster** | first version, goes through [its round](../company-loop/round-propsmaster.md) | there | the page knows three crafts, the Skill one. That is [being learned](../propsmaster-skill/README.md) |
+| **Playwright** | **missing** | there | two drafts from company/117 are the material for a page |
+| **Director** | **missing** | there | one draft is the material. *Regie* is a house's own and doesn't take its place |
+| **Impresario** | accepted | there | the page brings people to a table, for the whole Company. The Skill speaks only of founding and governing one Playhouse. **The loop stands in neither** |
+| **Intendant** | accepted | a draft | the page looks across seasons, the draft at one exact change. Both are wanted, and what a loop hands over lies between them |
+| **Critic** | accepted | **missing** | on purpose for now: whether a Critic needs more than the page is what Bare and Agent will show |
+| **Editor, Publisher** | **missing** | there | nothing has been published in the new form, so nobody has missed them |
+| **Flyman** | **missing** | there | we once advised against a chair, because nothing pulls at somebody who makes no artistic choice. If a page is written, that is its difficulty: a chair that is good when nobody notices it |
+| **Postmaster** | **missing** | there | the same, in the technical stream. The seat exists, and the page doesn't |
+
+**The temporary seats,** Preview Panel, Scene Shop, Writing Wing and Tech Table, have no line here, because they are meant to go.
+
+### The houses: their own Positions, with the same Skills
+
+**A house adds no Skill.** Where its voice is part of what makes it different, it casts a Position of its own that uses the Company's.
+
+| Position | House | Uses | Where they don't meet |
+|---|---|---|---|
+| ***Fortæller*** | Andersen | `khai-director` for telling to a room. `khai-editor` when the telling is written down for somebody who wasn't there | the page says that a guess stays a guess. The Director's Skill doesn't ask for that, and the Editor's does |
+| ***Herausgeber*** | Grimm | `khai-editor` for passing on what was received, and saying what was changed. `khai-playwright` when two stories become one | **the page may add a missing piece. The Editor's Skill forbids to invent.** So this right comes from the Playwright's Skill, and whoever sits here has to know which of the two they are using |
+| ***Regie*** | Grimm | `khai-director` | the Skill also prepares, cuts and writes the Promptbooks. The page knows only the evening. The Company's Director prepares |
 
 **A Persona from a house can hold a Position of the Company,** as a loan, and one from elsewhere can hold a house's. Who holds what is a casting, and the Owner's.
 
-**What this asks of the Company:** three pages are missing or a draft, *Playwright*, *Director* and [*Propsmaster*](../company-loop/propsmaster.md). The accepted *Dramaturg* speaks only of concepts that serve many works. If it is to open rounds as well, that page has to grow a little, and that is for the loop to show.
+### A full Company for each house
+
+**Each line is cast, or knowingly vacant by the Owner's decision, before the house closes.** For that the page has to exist: only a chair that stands there can be left empty.
+
+| | Andersens Teater | Schauspielhaus Grimm |
+|---|---|---|
+| **Its own Positions** | *Fortæller* | *Herausgeber*, *Regie* |
+| **The Company's, needed to make a Play** | Dramaturg, Propsmaster, Playwright, Director, Impresario | the same. With *Regie* on the evening, the Director prepares |
+| **The Company's, needed once at the end** | Intendant, Critic | the same |
+| **The Company's, needed when something is published** | Editor, Publisher. *Can be knowingly vacant until then* | the same. *Herausgeber* doesn't replace the Editor: he answers for the house's stories, and the Editor for an edition |
+| **Not part of a house's set** | Flyman and Postmaster. They carry every house | the same |
+| **Its voice in other types** | the Place, *Eftertryk*, the Pitch *Andersen* | the Place, *Von Hand zu Hand*. It has no Pitch, and needn't have one |
+
+**One holder can sit in the Company's chair for both houses.** Then what they know from one house may reach the other. For an author of a Princess Play that isn't allowed, so *Playwright* needs a holder for each Play who knows only one of the two.
 
 **The Company can use every type,** and not only Positions and Personas. These are examples and no proposals: the loop itself could be a **Process**. This plan could be a **Plan**. The map of the matter and the record of a round could be **Pieces** that go from hand to hand. The room where the houses meet could be a **Place**. And between the Impresario, who wants to go on, and the Critic, who hasn't seen anything yet, there may be a **Plot**.
 
-## 6. What waits for what
+## 6. The gaps of the Skills, as commissions
+
+**They can be worked side by side.** Each begins with Bare, as in part 4, and each is a proposal that the Impresario brings to the Owner. First stands what the loops need in order to run:
+
+| | Commission | Until it is done | Depends on |
+|---|---|---|---|
+| **A** | **`khai-director` tries a file:** a small play without a Production, inventing in it, and the marks afterwards | a question of one page | nothing |
+| **B** | **The session runner plays in turns:** the Director brings something in, the performer answers. Then an author who rewrites a given file | the Director invents beforehand. The page stands in the brief | nothing |
+| **C** | **`khai-impresario` steers a loop:** opens it, reads a round, chooses, keeps the record, hands over | the Impresario does it by [the page of the casting](../company-loop/README.md) | nothing |
+| **D** | **`khai-dramaturg` opens a round and looks outside** | a question of one page | nothing. *Needed from the second round on* |
+| **E** | **`khai-playwright` cuts a given file** and offers more than one version | a brief | the landing of company/113 and /115 |
+
+**These the loops can do without for now:**
+
+| | Commission | Needed | Depends on |
+|---|---|---|---|
+| **F** | `khai-propsmaster` learns three crafts | when the first files are kept | *commissioned, company/120* |
+| **G** | `khai-intendant` reviews what a loop hands over, and comes into the repertoire | when the first loop hands over | C, for the form of what is handed over |
+| **H** | the Critic: Bare and the page. A Skill only if both fall short | before the first house's letter | nothing. *Not tried on a real house: the Critic may meet that only once* |
+| **I** | `khai-postmaster` knows meetings | now and then | the Postmaster's own stream |
+
+## 7. What waits for what
 
 An arrow means: this can't begin before that. **Whatever has no arrow between it runs side by side.**
 
 ```mermaid
 flowchart LR
-  yes["The Owner's yes<br/>to the loops"] --> comp["3.1 Company<br/>pages through the loop"]
-  yes --> gr["3.2 Schauspielhaus Grimm<br/>casting"]
-  yes --> an["3.3 Andersens Teater<br/>casting"]
-  skill["Playwright Skill<br/>of company/113 and /115"] --> r2["every second round,<br/>when something is rewritten"]
-  gr --> gp["4. Princess Play<br/>of the Grimm house"]
-  an --> ap["4. Princess Play<br/>of Andersens Teater"]
+  yes["The Owner's yes<br/>to the loops"] --> comp["3.1 The Company:<br/>its pages"]
+  yes --> gr["3.2 Schauspielhaus Grimm:<br/>its own"]
+  yes --> an["3.3 Andersens Teater:<br/>its own"]
+  comp --> gf["Grimm: full Company,<br/>Critic, Opening"]
+  gr --> gf
+  comp --> af["Andersen: full Company,<br/>Critic, Opening"]
+  an --> af
+  gf --> gp["4. Princess Play<br/>Grimm"]
+  af --> ap["4. Princess Play<br/>Andersen"]
   gp --> shared["5. The Hans Christian Andersen<br/>and Grimm Play"]
   ap --> shared
   post["The Postmaster's stream"]
 ```
 
-- **The three Companies run in parallel.** The houses don't wait for the Company's pages: until a page is there, an Agent takes the chair with a question of one page. **So the first rounds in the houses are also the first plays of the Company's Positions.**
+- **The rounds of the three Companies run in parallel. Only the Openings wait for the Company's pages,** because without them no house is full. In the rounds, until a page is there, an Agent takes the chair with a question of one page. **So the first rounds in the houses are also the first plays of the Company's Positions.**
 - **Only one thing is really one after the other:** the Openings into the repertoire, because the rules let in one at a time.
 - **No Pattern stands in the way of a Princess Play.** Its brief lets the author borrow single texts of the house and waits for no Pattern.
 
@@ -145,7 +198,7 @@ flowchart LR
 
 | Company | First | Then | What the loop needs before |
 |---|---|---|---|
-| **3.1 KHAI PLAYS** | *Director* and *Dramaturg*, by working in the rounds of the houses | *Propsmaster*, *Playwright*, then *Impresario*, *Intendant* and *Critic*. These three are short and from inside already, and only their use can show what is missing | the question for each chair |
+| **3.1 KHAI PLAYS** | ***Propsmaster***, whose first version is there. *Director* and *Dramaturg*, by working in the rounds of the houses | *Playwright*, then *Impresario*, *Intendant* and *Critic*. These three are short and from inside already, and only their use can show what is missing. *Editor* and *Publisher* when there is something to publish | the question for each chair |
 | **3.2 Schauspielhaus Grimm** | **Ludwig,** alone, with something unknown. His page mentions another man so often that the play may show a second Persona | the held Jacob, then *Herausgeber*, *Von Hand zu Hand*, *Regie* and the Place, each with somebody in it | a situation, invented by the Director |
 | **3.3 Andersens Teater** | **Jette's first rehearsal as *Fortæller*,** exactly as prepared. It plays her page and the chair at once | the held Andersen, then *Eftertryk*, the Pitch and the Place | nothing. The rehearsal waits only for its three yeses |
 
@@ -161,12 +214,12 @@ flowchart LR
 | the post, the queues, the note on an open commission (company/119) | **no,** it is the stream |
 | Bettina's letters, read anew (company/13) | **no,** reading sources is research. Writing her is a matter for the loop |
 | **the brief for Wilhelm** | **yes.** It asks for the long kind of page. He begins in the loop |
-| **the five drafts of company/117** | **yes,** until part 5 is decided |
-| **Closing and Opening of both houses, and the Critic's letter** | **yes.** They come when the Company of the house has been reworked, or we would open what we are about to cut |
+| **the five drafts of company/117** | **they aren't raised.** They are material for *Playwright*, *Director* and *Dramaturg* |
+| **Closing and Opening of both houses, and the Critic's letter** | **yes,** until its Company is full |
 | **both Princess Plays, and the shared Play** | **yes,** steps 4 and 5 |
 
-**Step 4:** each house's Princess Play is commissioned once its Company has been reworked. **Step 5:** the Play the whole work aims at, the Hans Christian Andersen and Grimm Play, once both houses have theirs.
+**Step 4:** each house's Princess Play is commissioned once its Company is full. **Step 5:** the Play the whole work aims at, the Hans Christian Andersen and Grimm Play, once both houses have theirs.
 
 ## What this rests on
 
-We read the nine Skills, the Intendant's draft with its three runs, all Position pages, and what is open today. **No model was asked.** We don't judge how well the Skills work, only what they say. For the Critic we found no Skill either.
+We read the nine Skills, the Intendant's draft with its three runs, all Position pages, and what is open today. **No model was asked.** We don't judge how well the Skills work, only what they say. For the Critic we found no Skill either. The two lists of a full Company are our reading of the Owner's word.

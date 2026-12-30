@@ -14,7 +14,7 @@ So two things are cast in the same rounds: each piece of matter into the file th
 2. **Handed out:** a passage can go from a file without being lost, because it first goes where it may earn a place. That is what makes the cut possible, down to what only this file carries.
 3. **Chosen:** the Owner keeps few. The rest stays in the record of its round or is let go. It never becomes stock.
 
-Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-one-henriette.md) and [the held Andersen](trial-andersen.md).
+Three first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-one-henriette.md), [the held Andersen](trial-andersen.md) and [the page of the Propsmaster](round-propsmaster.md).
 
 ## Six Positions
 
@@ -133,7 +133,7 @@ One page, kept by the Impresario:
 
 ## Who sits there
 
-**Whether Playwright, Director and Dramaturg belong to each house or to the whole Company** is [a question for the Owner](../loops/README.md#5-house-or-company). Until these chairs are cast, an Agent without a Persona takes each for one session, with the page of the Position once the Owner has accepted it, and until then with a question of one page. The Impresario and the Intendant are the seats that carry these names today.
+**Playwright, Director and Dramaturg are Positions of the whole Company,** and each house casts [a few of its own](../loops/README.md#5-who-holds-what-and-with-which-skill). Until these chairs are cast, an Agent without a Persona takes each for one session, with the page of the Position once the Owner has accepted it, and until then with a question of one page. The Impresario and the Intendant are the seats that carry these names today.
 
 ## One of three loops
 
