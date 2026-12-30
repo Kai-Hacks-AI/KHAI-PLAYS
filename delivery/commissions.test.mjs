@@ -413,6 +413,36 @@ test('O1–O13, E1–E5, E7–E11 and N2 enforce Closing, Opening and consumptio
   }).stderr, /Withdraw the commission/);
 });
 
+test('a Skill keeps its Rehearsal: its Opening needs no closing and leaves the registration live', t => {
+  const f = fixture(t, stepB);
+  const skill = 'playmaking/opera/skills/example';
+  const c3 = 'delivery/commissions/c3.json';
+  const registration = json({ rehearsal: r2, unit: skill, issue: 3 });
+  const files = { ...original, [opera]: 'first', [c3]: registration };
+  const tip = f.tree(files, f.start);
+  f.ref('main', tip);
+  const open = (id, expected, patch, options) => f.verdict(id, expected, { base: tip, from: r2, to: 'main', files: { ...files, ...patch }, ...options });
+  const landed = open('goes on', 'Opening', { [opera]: 'second' });
+  open('nothing to open', false, {});
+  open('another unit', false, { [opera]: 'second', [a]: 'outside' });
+  open('a changed registration', false, { [opera]: 'second', [c3]: registration.replace('3', '4') });
+  open('a withdrawn mark', false, { [opera]: 'second', [c3]: registration.replace('}', ',"withdrawn":true}') });
+  open('no registration left', false, { [opera]: 'second', [c3]: null });
+  open('a fork', false, { [opera]: 'second' }, { fork: true });
+  open('closed for good', 'Opening', { [opera]: 'second', [c3]: registration.replace('}', ',"spent":true}') });
+
+  // The branch is gone with the merge. It is established again at the new tip, and the next step goes the same way.
+  f.ref('main', landed.merge);
+  f.ref(r2, landed.merge);
+  const next = { ...files, [opera]: 'third' };
+  const casting = f.verdict('next Casting', 'Casting', { base: landed.merge, from: w1, to: r2, files: next });
+  f.verdict('next Opening', 'Opening', { base: landed.merge, head: casting.merge, from: r2, to: 'main' });
+
+  // Whatever is no Skill closes first, as before.
+  f.ref('main', f.start);
+  f.open('a Play without closing', false, { [c1]: live });
+});
+
 test('A-6 Closing Casting advises syncing when the Rehearsal predates registration', t => {
   const f = fixture(t);
   const before = f.tree({ ...original, [c1]: null });
@@ -489,7 +519,7 @@ test('Step C refuses old source and target forms with branch guidance', t => {
   }
 });
 
-test('X13 Castings, Closing Castings and Hotfixes carry linear history', t => {
+test('X13 Castings, Closing Castings and Hotfixes hold no merge that hides another line or work of its own', t => {
   const f = fixture(t);
   const second = { ...original, [c2]: json({ ...two, unit: one.unit }) };
   const tip = f.tree(second, f.start);
@@ -506,7 +536,8 @@ test('X13 Castings, Closing Castings and Hotfixes carry linear history', t => {
   // The same work rebased onto the Rehearsal tip passes.
   const rebased = f.tree({ ...work, [a]: 'Workshop work' }, first);
   f.verdict('rebased onto own Rehearsal tip', 'Casting', { base: first, head: rebased });
-  // Any merge is refused: taking in the own Rehearsal, in either parent order, and hiding another Rehearsal.
+  // Refused: taking in the own Rehearsal with a conflict that somebody resolved, the own Rehearsal as the first parent, and
+  // hiding another Rehearsal. What passes is in base-sync.test.ts.
   const reversed = f.tree({ ...work, [a]: 'Workshop work' }, first, workshop);
   for (const [what, head] of [['merge own Rehearsal tip', clean], ['own Rehearsal as first parent', reversed]]) {
     const result = f.verdict(what, false, { base: first, head });

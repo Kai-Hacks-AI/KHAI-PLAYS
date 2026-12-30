@@ -523,10 +523,14 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
 
 // The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
 // A letter waits on the branch queue/communication, where its sender pushes it as a plain commit. One pull request takes the
-// queue as it is to the default branch, and nothing else goes with it. There are exactly two queues. Every other name that
-// begins with queue/ is refused on every route, and the ruleset queue-names refuses to create it.
+// queue as it is to the default branch, and nothing else goes with it. Two queues land so. The third, queue/engagement, says
+// which agent takes which role and never lands in content. Every other name that begins with queue/ is refused on every
+// route, and the ruleset queue-names refuses to create it.
 export const postQueue = 'queue/communication';
 export const itemQueue = 'queue/commission';
+export const engagementQueue = 'queue/engagement';
+const engagementRoute = `Engagements stay on ${engagementQueue}, pushed directly, one file for each role. They never land in content, and no content names them.`;
+const isEngagementPath = path => /^(?:company|playhouses\/[^/]+)\/engagements(?:\/|(?![\s\S]))/i.test(path);
 const queueName = /^queue(?:\/|(?![\s\S]))/i;
 const postDirectory = 'company/post';
 export const seats = {
@@ -1114,6 +1118,33 @@ function requiredDefaultTip({ defaultBranch, remote = 'origin' }) {
   return tip;
 }
 
+// True for what GitHub's "Update branch" makes: the second parent is a commit of the base, and the result is exactly what Git
+// makes of the two by itself. A conflict that somebody resolved is work, and work belongs in a commit that can be read.
+function onlyTakesInBase(sha, base) {
+  const [first, second, ...more] = git('show', '-s', '--format=%P', sha).trim().split(' ');
+  if (!second || more.length || !isAncestor(second, base)) return false;
+  try {
+    return git('merge-tree', '--write-tree', first, second).trim() === git('rev-parse', `${sha}^{tree}`).trim();
+  } catch (error) {
+    if (error.status === 1) return false;
+    throw error;
+  }
+}
+
+// A Workshop can have been started from another open Rehearsal of the same unit. Its paths are right, and once it has taken in
+// its own base it is up to date as well, but it would bring the other Rehearsal's unlanded work along.
+function refuseOtherRehearsal({ to, baseSha, headSha, remote = 'origin' }) {
+  const prefix = `refs/remotes/${remote}/`;
+  const others = git('for-each-ref', '--format=%(refname)', `${prefix}rehearsal/`).split('\n').filter(ref => ref && ref !== `${prefix}${to}`);
+  const count = (...without) => Number(git('rev-list', '--count', headSha, '--not', baseSha, ...without));
+  const all = count();
+  const other = others.find(ref => count(ref) !== all);
+  if (other) {
+    reject(`The Workshop brings work of another Rehearsal, ${other.slice(prefix.length)}.`,
+      `Start it from ${to} and take over only its own commits.`);
+  }
+}
+
 // True when the head brings a default-branch commit that the Rehearsal (base) lacks.
 function bringsDefaultHistory(head, tip, base) {
   let bases = [];
@@ -1663,6 +1694,10 @@ function requireCompany(unit, files) {
   }
 }
 
+// A Skill keeps one Rehearsal for all that it learns. Its Opening takes what is accepted there to the default branch and
+// leaves the registration as it is, so that the next step needs no new one. Every other unit closes before it opens.
+const standing = ({ unit }) => /^playmaking\/[^/]+\/skills\/[^/]+(?![\s\S])/.test(unit ?? '');
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1697,8 +1732,9 @@ function checkNewRoute(route, paths) {
     }
     const work = paths.filter(path => path !== record.path);
     checkWork(work, mergeFiles, merge);
-    if (!work.length || !addsMark(record, mergeFiles.get(record.path), 'spent') ||
-        filesAt(headSha).get(record.path) !== mergeFiles.get(record.path)) {
+    const goesOn = standing(record) && mergeFiles.get(record.path) === defaultFiles.get(record.path);
+    if (!work.length || !(goesOn || addsMark(record, mergeFiles.get(record.path), 'spent') &&
+        filesAt(headSha).get(record.path) === mergeFiles.get(record.path))) {
       reject('Opening requires unit work and its own Closing Casting mark.', 'Complete the Closing Casting before Opening.');
     }
     if (!manifest) checkPreservation(work, route, unit, true);
@@ -1729,13 +1765,15 @@ function checkNewRoute(route, paths) {
   if (bringsDefaultHistory(headSha, defaultTip, baseSha)) {
     reject('Hidden merge of the default branch;', 'use a Sync, or start the Workshop from the Rehearsal.');
   }
-  // Ruling X13 (#278, step C): Castings carry linear history. A merge in a Casting, Closing Casting or Hotfix
-  // could hide another unlanded line, and parent topology cannot tell that apart from taking in the Rehearsal.
-  // The Sync is the only route that merges.
-  if (git('rev-list', '--merges', `${baseSha}..${headSha}`).trim()) {
-    reject('A Casting, Closing Casting or Hotfix must not contain merge commits.',
-      'Rebase the Workshop onto the Rehearsal tip (on GitHub, Update with rebase). Only a Sync merges.');
+  // Ruling X13 (#278, step C), as the Owner changed it (company/141): a Casting, Closing Casting or Hotfix may be brought
+  // current by merging its own base, which keeps the names of its commits. Any other merge could hide another line.
+  const strange = git('rev-list', '--merges', `${baseSha}..${headSha}`).split('\n').filter(Boolean)
+    .find(sha => !onlyTakesInBase(sha, baseSha));
+  if (strange) {
+    reject(`A Casting, Closing Casting or Hotfix must not contain merge commits, except one that takes in its own Rehearsal and changes nothing else. ${strange.slice(0, 7)} is another one.`,
+      'Merge only the Rehearsal into the Workshop (on GitHub, Update branch). If the two conflict, rebase the Workshop onto the Rehearsal tip.');
   }
+  refuseOtherRehearsal(route);
 
   if (closed) reject('The Rehearsal is closed.', 'Only a pure Sync or Opening can proceed.');
 
@@ -1881,7 +1919,8 @@ function judgeRoute(route, paths, retirementPaths) {
   if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a letter to ${postQueue} and a record to ${itemQueue}. There are no other queues.`);
   if (from === postQueue) return checkPost(route, paths);
   if (from === itemQueue) return checkItems(route, paths);
-  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}, and no other queues.`);
+  if (from === engagementQueue) reject(`${engagementQueue} never lands.`, engagementRoute);
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly three, ${postQueue}, ${itemQueue} and ${engagementQueue}, and no other queues.`);
   if (/^meeting(?:\/|(?![\s\S]))/i.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, 'Push your file of the meeting to its branch with a plain commit.');
   if (/^meeting(?:\/|(?![\s\S]))/i.test(from)) {
     const name = meetingBranch.exec(from)?.[1];
@@ -1893,6 +1932,8 @@ function judgeRoute(route, paths, retirementPaths) {
     if (!registerBranch.test(from)) reject(`${JSON.stringify(from)} is no branch for the register.`, 'It is register/<name>, with small letters, digits and single hyphens.');
     return checkRegister(route, paths);
   }
+  const engagement = paths.find(isEngagementPath);
+  if (engagement) reject(`${JSON.stringify(engagement)} is an engagement.`, engagementRoute);
   const queued = paths.filter(path => isPostPath(path) || isItemPath(path) || isMeetingPath(path) || isRegisterPath(path));
   // A Sync carries the letters, records, meetings and lines that have arrived. No other route brings, changes or removes one.
   const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
@@ -1969,7 +2010,11 @@ function advise(remote, ref, head) {
     console.log(`Delivery guidance: ${from}. ${from === postQueue ? postRoute : itemRoute}`);
     return;
   }
-  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}.`);
+  if (from === engagementQueue) {
+    console.log(`Delivery guidance: ${from}. ${engagementRoute}`);
+    return;
+  }
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly three, ${postQueue}, ${itemQueue} and ${engagementQueue}.`);
   if (meetingBranch.test(from)) {
     console.log(`Delivery guidance: ${from}. ${meetingRoute}`);
     return;
