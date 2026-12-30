@@ -4,14 +4,16 @@
 
 They live on the branch `queue/engagement`, are pushed directly, and **never land in content**. No page names a unit or links here. The Owner changes units often, so a change is one line and one plain push, without a pull request.
 
-**A round's record** names the engagement it played under and what actually ran, on a line of its own:
+**A round's record** names the engagement it played under, and says on lines of their own which unit ran it, what ran, and when, by a time or by a line of the queue:
 
 ```
 Engagement: 7a1d2c3e-…
+unit: Claude Code 2.1.358
 ran: 1 claude-opus-5-6 medium web; 2 claude-sonnet-5-5 low none
+at: 2026-12-30T15:00:00Z
 ```
 
-That joins the round to the unit and its agents, for comparing performances. **A round counts for its engagement only if what ran was approved:** each kind of agent that ran, by model and effort, was in the approved application, no more of it ran than it allows, and it used no allowance it wasn't approved for. A round that ran otherwise, or doesn't say what ran, stays as evidence of what happened and isn't counted. The check is `roundFits` in `delivery/queue/engagements.ts`, and `node delivery/engagements.ts rounds <engagement>` applies it to every record that names the engagement.
+That joins the round to the unit and its agents, for comparing performances. **A round counts for its engagement only if all of this holds:** the engagement held the role at the round's time or line; the unit and version that ran it are the approved ones; and each kind of agent that ran, by model and effort, was in the approved application, no more of it ran than it allows, and it used no allowance it wasn't approved for. A round that fails any of these, or doesn't say, stays as evidence of what happened and isn't counted under that engagement. The check is `roundFits` in `delivery/queue/engagements.ts`, and `node delivery/engagements.ts rounds <engagement>` applies it to every record that names the engagement.
 
 ## A file for each role
 

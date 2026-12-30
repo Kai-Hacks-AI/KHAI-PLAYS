@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Refused } from './envelope.ts';
-import { appendLine, engagements, expectFile, expectGrowth, heldAt, header, readAgents, readFile, roleOf, roundFits, type Row } from './engagements.ts';
+import { appendLine, engagements, expectFile, expectGrowth, heldAt, header, readAgents, readFile, readRound, roleOf, roundFits, type Row } from './engagements.ts';
 
 const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`;
 const at = (minute: number) => `2026-12-30T14:${String(minute).padStart(2, '0')}:00Z`;
@@ -60,14 +60,27 @@ test('an application names the unit, and each kind of agent with count, model, e
   assert.throws(() => judge(opened, applied, accepted, row(4, 'approved', 'intendant', { line: id(3), unit: claude.unit })), refused(/"approved" names no unit/));
 });
 
-test('a round counts for its engagement only if what ran was approved; otherwise it stays as evidence, uncounted', () => {
-  const [one] = engagements(judge(opened, applied, accepted, approved));
-  assert.deepEqual(roundFits('1 claude-opus-5-6 medium web; 2 claude-sonnet-5-5 low none', one), { counts: true, why: 'what ran was approved.' });
-  assert.deepEqual(roundFits('1 claude-opus-5-6 medium none', one), { counts: true, why: 'what ran was approved.' });
-  assert.deepEqual(roundFits('1 claude-opus-5-6 high web', one), { counts: false, why: 'claude-opus-5-6 at high was not approved.' });
-  assert.deepEqual(roundFits('4 claude-sonnet-5-5 low none', one), { counts: false, why: '4 agents on claude-sonnet-5-5 ran, and 3 were approved.' });
-  assert.deepEqual(roundFits('1 claude-sonnet-5-5 low web', one), { counts: false, why: 'claude-sonnet-5-5 at low used web, which was not approved for it.' });
-  assert.equal(roundFits('a few agents', one).counts, false);
+test('a round counts only if its engagement held then, the approved unit ran it, and the agents were approved; otherwise it stays as evidence', () => {
+  const lines = judge(opened, applied, accepted, approved, row(5, 'ended', 'impresario', { line: id(3) }));
+  const [one] = engagements(lines);
+  const round = (ran: string, more = {}) => roundFits({ unit: claude.unit, ran, at: at(4), ...more }, one, lines);
+  const counts = { counts: true, why: 'what ran was approved.' };
+  assert.deepEqual(round('1 claude-opus-5-6 medium web; 2 claude-sonnet-5-5 low none'), counts);
+  assert.deepEqual(round('1 claude-opus-5-6 medium none'), counts);
+  assert.deepEqual(round('1 claude-opus-5-6 medium none', { at: id(4) }), counts, 'at the approval, by its line');
+  // The level of the unit, and the time.
+  assert.deepEqual(round('1 claude-opus-5-6 medium none', { unit: 'Claude Code 2.1.400' }), { counts: false, why: 'Claude Code 2.1.400 ran it, and Claude Code 2.1.358 was approved.' });
+  assert.deepEqual(round('1 claude-opus-5-6 medium none', { unit: undefined }), { counts: false, why: 'it doesn\'t say which unit ran it, as "unit: <unit and version>".' });
+  assert.deepEqual(round('1 claude-opus-5-6 medium none', { at: at(3) }), { counts: false, why: `the engagement didn't hold the role at ${at(3)}.` }, 'accepted, not yet approved');
+  assert.deepEqual(round('1 claude-opus-5-6 medium none', { at: at(5) }), { counts: false, why: `the engagement didn't hold the role at ${at(5)}.` }, 'ended by then');
+  assert.deepEqual(round('1 claude-opus-5-6 medium none', { at: undefined }), { counts: false, why: 'it doesn\'t say when it was played, as "at: <time or line>".' });
+  assert.equal(round('1 claude-opus-5-6 medium none', { at: 'later' }).counts, false);
+  // The level of the agents.
+  assert.deepEqual(round('1 claude-opus-5-6 high web'), { counts: false, why: 'claude-opus-5-6 at high was not approved.' });
+  assert.deepEqual(round('4 claude-sonnet-5-5 low none'), { counts: false, why: '4 agents on claude-sonnet-5-5 ran, and 3 were approved.' });
+  assert.deepEqual(round('1 claude-sonnet-5-5 low web'), { counts: false, why: 'claude-sonnet-5-5 at low used web, which was not approved for it.' });
+  assert.equal(round('a few agents').counts, false);
+  assert.deepEqual(readRound('Engagement: x\nUnit: Claude Code 2.1.358\nran: 1 a low none\nat: 2026-12-30T14:04:00Z\n'), { unit: 'Claude Code 2.1.358', ran: '1 a low none', at: '2026-12-30T14:04:00Z' });
 });
 
 test('an approval names the line it approves, so a second acceptance before the first approval goes wrong nowhere', () => {

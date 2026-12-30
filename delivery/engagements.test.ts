@@ -76,13 +76,19 @@ test('what can\'t be pushed is said before the push, and the reader finds the ro
   writeFileSync(file, text);
   assert.match(run('check', path).stdout, /company\/engagements\/critic\.md: can be pushed\./);
   // A round's record names the engagement and what ran. Only a round that ran as approved counts; the others stay as evidence.
+  const approved = push('critic', 'approved', '--by', 'intendant', '--line', accepted.id, '--words', 'Yes.');
+  const played = (ran: string, unit = 'Claude Code 2.1.358', when = approved.id) => `Engagement: ${accepted.id}\nunit: ${unit}\nran: ${ran}\nat: ${when}\n`;
   ref('repertoire', commit({
-    'company/rounds/first.md': `Engagement: ${accepted.id}\nran: 1 claude-opus-5-6 medium web; 2 claude-sonnet-5-5 low none\n`,
-    'company/rounds/second.md': `Engagement: ${accepted.id}\nran: 1 claude-opus-5-6 high web\n`,
+    'company/rounds/first.md': played('1 claude-opus-5-6 medium web; 2 claude-sonnet-5-5 low none'),
+    'company/rounds/second.md': played('1 claude-opus-5-6 high web'),
     'company/rounds/third.md': `Played under the engagement ${accepted.id}.\n`,
+    'company/rounds/fourth.md': played('1 claude-opus-5-6 medium web', 'Codex CLI 0.98'),
+    'company/rounds/fifth.md': played('1 claude-opus-5-6 medium web', 'Claude Code 2.1.358', '2000-01-01T00:00:00Z'),
   }, base));
   const { stdout } = run('rounds', accepted.id);
   assert.match(stdout, /\n- company\/rounds\/first\.md: counts; what ran was approved\.\n/);
   assert.match(stdout, /\n- company\/rounds\/second\.md: doesn't count, kept as evidence; claude-opus-5-6 at high was not approved\.\n/);
-  assert.match(stdout, /\n- company\/rounds\/third\.md: doesn't count; it doesn't say what ran\.\n$/);
+  assert.match(stdout, /\n- company\/rounds\/third\.md: doesn't count, kept as evidence; it doesn't say when it was played/);
+  assert.match(stdout, /\n- company\/rounds\/fourth\.md: doesn't count, kept as evidence; Codex CLI 0\.98 ran it, and Claude Code 2\.1\.358 was approved\.\n/);
+  assert.match(stdout, /\n- company\/rounds\/fifth\.md: doesn't count, kept as evidence; the engagement didn't hold the role at 2000-01-01T00:00:00Z\.\n/);
 });

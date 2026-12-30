@@ -89,20 +89,37 @@ function expectTerms({ agents }: Row, fail: (message: string) => never): void {
   if (!readAgents(agents ?? '')) fail('"agents" proposes each kind of agent with how many, its model, its effort and its allowances, such as "1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none", each kind once.');
 }
 
+/** What a round's record says of how it was played: "unit:", "ran:" and "at:", each on a line of its own. */
+export type Round = { unit?: string; ran?: string; at?: string };
+export function readRound(text: string): Round {
+  const field = (name: string) => new RegExp(`^${name}: *(.+?) *$`, 'im').exec(text)?.[1];
+  return { unit: field('unit'), ran: field('ran'), at: field('at') };
+}
+
 /**
- * Whether a round counts for its engagement: every kind of agent that ran was approved, and no more of it ran than were.
- * A round that ran otherwise stays as evidence of what ran, and doesn't count for the engagement.
+ * Whether a round counts for its engagement, on both levels and in time: the engagement held the role at the round's time
+ * or event; the unit and version that ran are the ones approved; every kind of agent that ran was approved, no more of it
+ * ran, and it used no allowance it wasn't approved for. A round that fails any of these stays as evidence of what ran,
+ * and doesn't count for the engagement. `lines` are the lines of the engagement's role.
  */
-export function roundFits(ran: string, engagement: Engagement): { counts: boolean; why: string } {
+export function roundFits(round: Round, engagement: Engagement, lines: Line[]): { counts: boolean; why: string } {
+  const no = (why: string) => ({ counts: false, why });
+  if (!round.at) return no('it doesn\'t say when it was played, as "at: <time or line>".');
+  let holders: Engagement[];
+  try { holders = heldAt(lines, round.at); } catch { return no(`"${round.at}" is neither a line of this role nor a time.`); }
+  if (!holders.some(({ id }) => id === engagement.id)) return no(`the engagement didn't hold the role at ${round.at}.`);
+  if (!round.unit) return no('it doesn\'t say which unit ran it, as "unit: <unit and version>".');
+  if (round.unit !== engagement.unit) return no(`${round.unit} ran it, and ${engagement.unit} was approved.`);
+  const ran = round.ran ?? '';
   const used = readAgents(ran);
-  if (!used) return { counts: false, why: `"${ran}" doesn't say what ran as "<count> <model> <effort> <allowances>".` };
+  if (!used) return no(round.ran ? `"${ran}" doesn't say what ran as "<count> <model> <effort> <allowances>".` : 'it doesn\'t say what ran, as "ran: …".');
   const allowed = readAgents(engagement.agents)!;
   for (const one of used) {
     const match = allowed.find(({ model, effort }) => model === one.model && effort === one.effort);
-    if (!match) return { counts: false, why: `${one.model} at ${one.effort} was not approved.` };
-    if (one.count > match.count) return { counts: false, why: `${one.count} agents on ${one.model} ran, and ${match.count} were approved.` };
+    if (!match) return no(`${one.model} at ${one.effort} was not approved.`);
+    if (one.count > match.count) return no(`${one.count} agents on ${one.model} ran, and ${match.count} were approved.`);
     const beyond = one.allowances.find(allowance => !match.allowances.includes(allowance));
-    if (beyond) return { counts: false, why: `${one.model} at ${one.effort} used ${beyond}, which was not approved for it.` };
+    if (beyond) return no(`${one.model} at ${one.effort} used ${beyond}, which was not approved for it.`);
   }
   return { counts: true, why: 'what ran was approved.' };
 }

@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { dirname, join, relative, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { isSeat, newId, now, Refused } from './queue/envelope.ts';
-import { appendLine, engagementQueue, engagements, engagementSteps, expectFile, expectGrowth, header, heldAt, roundFits, type Engagement, type Line, type Role, type Row } from './queue/engagements.ts';
+import { appendLine, engagementQueue, engagements, engagementSteps, expectFile, expectGrowth, header, heldAt, readRound, roundFits, type Engagement, type Line, type Role, type Row } from './queue/engagements.ts';
 import { runAsCommand } from './queue/desk.ts';
 import { git, home } from './queue/store.ts';
 
@@ -76,12 +76,14 @@ function heldThen(when: string, role?: string): string {
 }
 
 /**
- * The rounds that name an engagement, and whether each counts for it. A round's record names the engagement's identity and
- * says what actually ran on a line "ran: <count> <model> <effort> <allowances>[; …]". Where that differs from what was approved, the
- * round stays as evidence and doesn't count. This is where that check is made.
+ * The rounds that name an engagement, and whether each counts for it. A round's record names the engagement's identity, and
+ * says on lines of their own which unit ran it ("unit:"), what ran ("ran: <count> <model> <effort> <allowances>[; …]") and
+ * when ("at: <time or line>"). Where that differs from what was approved and held then, the round stays as evidence and
+ * doesn't count. The check is `roundFits`; this is where it is applied.
  */
 function rounds(wanted: string): string {
-  const all = [...queued().values()].flatMap(lines => engagements(lines));
+  const files = queued();
+  const all = [...files.values()].flatMap(lines => engagements(lines));
   const matches = all.filter(({ id }) => id.startsWith(wanted));
   if (matches.length !== 1) throw new Refused(matches.length ? `${wanted} fits several engagements. Give more of it.` : `There is no engagement ${wanted}.`);
   const [one] = matches;
@@ -94,9 +96,7 @@ function rounds(wanted: string): string {
   }
   const judged = [...found].sort().map(path => {
     const ref = refs.find(ref => show(ref, path)?.includes(one.id))!;
-    const ran = /^ran: *(.+?) *$/im.exec(show(ref, path)!.toString('utf8'))?.[1];
-    if (!ran) return `- ${path}: doesn't count; it doesn't say what ran.`;
-    const { counts, why } = roundFits(ran, one);
+    const { counts, why } = roundFits(readRound(show(ref, path)!.toString('utf8')), one, files.get(one.path)!);
     return `- ${path}: ${counts ? 'counts' : "doesn't count, kept as evidence"}; ${why}`;
   });
   return `${one.id}, ${remitOf(one)}\n${judged.length ? judged.join('\n') : 'Named nowhere yet.'}`;
