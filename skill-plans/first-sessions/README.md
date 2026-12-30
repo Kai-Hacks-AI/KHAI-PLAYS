@@ -1,18 +1,18 @@
 # Five first sessions, Bare
 
-*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 17:12 Copenhagen. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
+*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 18:47 Copenhagen. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
 
-**The Director's, the Impresario's and the Playwright's sessions are over,** their keys lie open in [this folder](keys/), and [their readings are ready](reader/the-playwrights-and-the-impresarios-readings.md). The Critic's can begin. The Dramaturg's draft gets its final commit and hash once its Rehearsal exists.
+**The Director's, the Impresario's and the Playwright's sessions are over,** their keys lie open in [this folder](keys/), and [their readings are ready](reader/the-playwrights-and-the-impresarios-readings.md). The Critic's can begin, and the Dramaturg's Casting is built.
 
 ## For the Owner
 
-**May these four take place?** Each is one message and one answer, with nothing in reserve. One dry run is enough for all four, and for the Propsmaster's Bare too, if they run on the same day. You can say yes to all of them at once, or to some:
+**May the Dramaturg's take place too?** Each of the four is one message and one answer, with nothing in reserve. One dry run is enough for all four, and for the Propsmaster's Bare too, if they run on the same day. You can say yes to all of them at once, or to some:
 
 > Yes to the first session, Bare, by `claude-opus-5-6`, as in the draft `auth-001` of each of these:
 >
 > - the Director: `khai-director-try-a-file`, with the SHA-256 in the Impresario's pull request
 > - the Impresario: `khai-impresario-steer-a-loop`, SHA-256 `a00f64301cfe9cdc7fabc92797c3765fda83bfe71e810a3b6503b239f677f9da`
-> - the Dramaturg: `khai-dramaturg`, SHA-256 follows
+> - the Dramaturg: `khai-dramaturg`, SHA-256 `21d83c407f01ff75fcc7b29dd33ee89d9a49dd9224f36549681316ad68290496`
 > - the Playwright: `khai-playwright-prose`, SHA-256 `41af6a20bec9d55bce4af0961d994f130a5e730aa4de2c38cfb82dc2ec1a20b0`
 >
 > Each holds once its draft has been cast unchanged with my review. Before them I start one dry run.
@@ -81,7 +81,7 @@ The Critic has no key. Six questions about the letter stand in [the plan](../cri
 | **Director** | `rehearsal/opera/khai-director-try-a-file` | raised by the Impresario |
 | **Impresario** | `rehearsal/opera/khai-impresario-steer-a-loop` | `35affad2a4bd870787f1ee43437989c289918865` |
 | **Playwright** | `rehearsal/opera/khai-playwright-prose` | `ec819f8282ef6f6cd8f6926eaf114774ca46caf1` |
-| **Dramaturg** | `rehearsal/opera/khai-dramaturg` | follows, once its registration has landed |
+| **Dramaturg** | `rehearsal/opera/khai-dramaturg`, set up at `7d866afc` | `b086fe447fee83943c99058f9e55042a83d723fe` |
 
 **Each authorization now says what its letter tells about invention.** The Director's letter says that the two people don't exist. The other three say nothing about it, and their authorizations say that.
 

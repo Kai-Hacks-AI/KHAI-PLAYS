@@ -1,8 +1,8 @@
 # The four sessions of the Propsmaster, prepared
 
-*company/120, for the Owner, through the Impresario. State of 30 December 2026, 12:50 Copenhagen. Nothing is raised or started. Not for anybody who takes part in a session, or for whoever reads the answers.*
+*company/120, for the Owner, through the Impresario. State of 30 December 2026, 18:47 Copenhagen. Nothing is raised or started. Not for anybody who takes part in a session, or for whoever reads the answers.*
 
-**Since then (company/135): the registration below isn't raised.** [The Propsmaster's Skill gets a standing Rehearsal](../lighter-approvals/README.md), and we build the Casting and its hash anew on its tip.
+**The Propsmaster's Skill now has a standing Rehearsal,** and Bare is built for it: `rehearsal/opera/khai-propsmaster`, set up at `7d866afc`, commit `0ae8f259fa6809879818fe54d87bd6a1e16b81f2`. It holds the stock, the letter and `auth-001`. The page of the Position isn't in it any more, because Bare doesn't get it and it has changed in its round since. What stands below about the older registration is replaced by this.
 
 **Bare can begin as soon as you want it.** Agent is drafted. Skill and Script can't be written yet, because they depend on what the first two show.
 
@@ -10,7 +10,7 @@
 
 **May the first session, Bare, take place?** The words of a yes:
 
-> Yes to the Propsmaster's first session, Bare, by `claude-opus-5-6`, as in the draft `auth-001` of `khai-propsmaster-three-crafts` with SHA-256 `cedc6f7581725a32e26b6da8482b0d740c17ff64d52b723456ce3eb22d781e54`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run.
+> Yes to the Propsmaster's first session, Bare, by `claude-opus-5-6`, as in the draft `auth-001` of `khai-propsmaster` with SHA-256 `3a70948f41beeedf9803007a3cb9a3414e9e83f71b461389d8c5268b408505f1`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run.
 
 **After it the work stops.** You see how many of the twelve questions it answered before you decide on the second.
 
