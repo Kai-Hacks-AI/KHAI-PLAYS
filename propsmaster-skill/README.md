@@ -43,7 +43,7 @@ This is the one knowledge, and it would be the heart of the Skill. It says what 
 
 ## 3. The task for all four layers
 
-**An invented stock of about 24 short files, in our own folders,** with two houses that don't exist, a few loans, a captured Performance and the record of a round. It comes with one letter that asks three things:
+**An invented stock of 25 short files, in our own folders,** with two houses that don't exist, a few loans, a captured Performance and the record of a round. It comes with one letter that asks three things:
 
 - **Store:** four new files lie on the table. Where does each go?
 - **Retrieve:** a Director asks for something for a scene, in words that stand in none of our files, and then for a second thing.
@@ -132,7 +132,7 @@ Twelve questions with yes or no, fixed before the first session:
 
 | | Who | Waits for |
 |---|---|---|
-| **1.** the invented stock, the letter, the key, the authorization for Bare | Preview Panel | the Owner's yes to this plan |
+| **1.** the invented stock, the letter, the key, the authorization for Bare | Preview Panel | *done:* [the four sessions, prepared](the-four-sessions.md) |
 | **2.** Bare | the Impresario runs it | the yes to that session |
 | **3.** Agent | the same | what Bare showed, and the page |
 | **4.** the first change of the Skill, and its session | Preview Panel, the Impresario | 2 and 3 |
