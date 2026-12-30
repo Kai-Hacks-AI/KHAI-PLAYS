@@ -48,9 +48,11 @@ cost_ceiling: null
 
 This authorization covers one session. A reader gets the invented record of a round, and the letter, as `auth-001` had them, then the answer to that letter, then the key with its twelve questions and how to read with it, and answers once.
 
-**The answer is private and stays on the computer where it was given.** The runner takes it from the room of `auth-001` and checks it against the hash in its record, `8d9bc7f8415fc0f8a555ffc951e65415acdbb518c56fa02bb6ab762cbb255c43`. It lies in no repository and passes through no hand.
+**The answer goes to the hosted model, and never to GitHub.** It lies in the room of `auth-001`, on the computer where it was given. The runner there reads it, checks it against the hash in its record, `8d9bc7f8415fc0f8a555ffc951e65415acdbb518c56fa02bb6ab762cbb255c43`, and sends it with the rest of the message to the hosted Codex model, as prompt input.
 
-**What the reader says is private too.** The record says which files were read, by path and hash, the hash of both answers, the program, version, model, effort and times, and how the session ended. It says no mark and no word. The marks are looked at with the Owner in chat.
+**What the reader says never goes to GitHub either.** It comes back from the hosted model and stays in this session's room on the same computer. The marks are looked at with the Owner in chat.
+
+**What the repository's record contains:** which files were read, by path and hash, the hash of the earlier answer and of the reader's, the program, version, model, effort and times, and how the session ended. It contains no word of either answer and no mark.
 
 The reader isn't told who wrote the answer, what anybody thinks of it, or what comes afterwards. The session is new, with one message, no tool, web, connector or memory. Its model isn't the one that wrote the answer, and not the one that wrote the key.
 
