@@ -37,6 +37,6 @@ The second one tells the reader to distrust the sentence, and so it may weaken t
 
 ## Raising it
 
-On `rehearsal/company/positions`, built on `810b1062`: branch `workshop/company/positions/critic-one-more-visit`, page, questions and round `469eecf8aed5c431c57818f18bd4ff15f9e8b246`, then `7aa96b5a52a16be5891a85c4a6eeea1847996765` with `auth-046`. `auth-047` and `auth-048` follow when the visit and the answer lie there.
+On `rehearsal/company/positions`, built on `810b1069`: branch `workshop/company/positions/critic-one-more-visit`, page, questions and round `469eecf8aed5c431c57818f18bd4ff15f9e8b246`, then `7aa96b5a52a16be5891a85c4a6eeea1847996765` with `auth-046`. `auth-047` and `auth-048` follow when the visit and the answer lie there.
 
 **Checked:** the delivery check passes as a Casting, the runner's own code reads the authorization and puts the message together, and the language check passes. No model was asked.

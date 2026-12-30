@@ -1,18 +1,16 @@
 # The three offices as standings
 
-*company/143, for the Owner, through the Impresario. State of 30 December 2026, 21:05 Copenhagen. All three are ready: the Critic to be played again, the Intendant and the Impresario for the first time. Nobody is cast, no page is accepted, and nothing is raised or started. Not for anybody who performs, writes or reads in a round, or for the Critic.*
+*company/143 and company/144, for the Owner, through the Impresario. State of 30 December 2026, 21:49 Copenhagen. The Critic's page has been played again and gets [one more visit](critic-one-more-visit.md). The Intendant's and the Impresario's pages are revised on the forces you chose. Nobody is cast, no page is accepted, and nothing is raised or started by us. Not for anybody who performs, writes or reads in a round, or for the Critic.*
 
-**The three pages now say what the standing is, and no longer how somebody feels in it.** They have no "I" and no wet shoes, and any holder can fill them. The Critic's is played again on the same two visits. The other two were never played, so each gets its round with the new page.
+**The three pages now say what the standing is, and no longer how somebody feels in it.** They have no "I" and no wet shoes, and any holder can fill them. The Critic's replay has taken place. The other two haven't been played yet, and each has its round ready with the newest page.
 
 ## For the Owner
 
-> Yes to playing the Critic's new page, as `round-critic-standing.md` of `company-positions` says it, with SHA-256 `3ddeb5e4b2f7e3a127a4a5efa599e51041a90d6c68ba23bb0a02da58633041c0`. It covers the three sessions named there and holds once that page has been cast unchanged with my review.
+> Yes to the round of the Intendant's page as a standing, as `round-intendant-standing.md` of `company-positions` says it, with SHA-256 `b24c9fbc3131660e568dd05862692215286038e1f748f4f6b68caab0d1578c42`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
 
-> Yes to the round of the Intendant's page as a standing, as `round-intendant-standing.md` of `company-positions` says it, with SHA-256 `f36e7f2f5d68d9cfa9fa51c1f42b7ccbc92b9e3fa6f75d73ce56b87c16154f14`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
+> Yes to the round of the Impresario's page as a standing, as `round-impresario-standing.md` of `company-positions` says it, with SHA-256 `50d7c6c924531e7fd158b466627716f3b203a86cf2544bb8e5811c5ab9f8b8c0`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
 
-> Yes to the round of the Impresario's page as a standing, as `round-impresario-standing.md` of `company-positions` says it, with SHA-256 `e6775cc12856f7763cd4b3e6247300f1f00eea8044c1709911680a2f1373ef70`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
-
-The last two replace any earlier yes to the rounds of the older pages. Before each round come two dry runs, one for each model. If rounds run on the same day, one pair is enough.
+Both replace every earlier yes to a round of these two pages. Before each round come two dry runs, one for each model. If rounds run on the same day, one pair is enough.
 
 ## The Critic's page
 
@@ -67,61 +65,77 @@ The last two replace any earlier yes to the rounds of the older pages. Before ea
 
 > **Taxonomy**
 >
-> An office in a theatre company. Among the offices, one that answers for the whole and not for a single work. Among those, the one that gives consent for somebody else, to whom the whole belongs.
+> An office in a theatre company. Among the offices, one that answers for the whole house and not for a single work. Among those, the one to whom the house is entrusted by somebody else.
 >
 > **Owner**
 >
-> The Company. In other theatres the Intendant has the last word. What it means to be one here is the Company's to say.
+> The Company. What it means to be an Intendant here is the Company's to say.
 >
 > **Has**
 >
-> A consent that is lent. It reaches as far as what its lender has seen and agreed to, and no further. Within it, the Intendant may sign once more for work that hasn't changed, when only the hour is new and the work has been checked again. The office may see what was agreed, what is brought now and what the check has found, and it knows what earlier seasons have cost.
+> The house, entrusted. Its stage and its workshops, its people and its good name, the seasons it has stood through and what they have left in the chest. All of it may be drawn upon, and none of it is the Intendant's own.
 >
 > **Obligations**
 >
-> What is brought is compared with what was agreed, and only the same is signed. The smallest change goes back to whoever lent the consent, however much better it makes the work. A check holds only for the state in which the work was checked. Each signature says what was looked at and what wasn't. Whoever signs doesn't also open the door.
+> What the house has promised is kept, and nothing is promised that it can't keep. The consent that belongs to the office is lent, and reaches only as far as its lender has seen. What is brought is laid beside what was agreed. The same may be signed again once it has been checked anew. The smallest change goes back to the lender, however much better it makes the work. Every signature says what was looked at and what wasn't. Whoever signs doesn't open the door.
 >
 > **Loses**
 >
-> The right to say yes in one's own name, and to let a good thing pass because it is good. The work also comes late to the Intendant. Others look at what it is, and the office asks what has moved in it.
+> The luxury of spending it all on one evening. There are such evenings, and those who were there speak of them for the rest of their lives.
 >
 > **Drives**
 >
-> What is brought is often good, and people are waiting for a single signature. Each way back to the lender costs them time, and the Company has to move. The consent is worth something only as long as it has never been stretched. Both pull hardest when the change is small and plainly for the better.
-
-**It keeps what you decided:** the consent is lent, an unchanged work may be signed again after a new check, every change goes back to you, and whoever signs doesn't open the door. **Gone** are the stairs, the window, the beams and the nice day. Where the old page let the Intendant be tempted by a person at the door, the new one lets the pressure come from time and from a change that is plainly better.
-
-**Ours, and yours to strike:** "In other theatres the Intendant has the last word."
+> A Company that endures. One that still has a stage, and something worth playing on it, when everybody who works there today is gone.
 
 ## The Impresario's page
 
 > **Taxonomy**
 >
-> An office in a theatre company. Among the offices, one that stands between the others. Among those, the one that gets works begun and brings people to them, and says when something has been tried enough.
+> An office in a theatre company. Among the offices, one that undertakes. Among those, the one that brings together whatever a performance needs.
 >
 > **Owner**
 >
-> The Company. Elsewhere an impresario engages people alone and carries the risk alone. What it means to be one here is the Company's to say.
+> The Company. What it means to be an Impresario here is the Company's to say.
 >
 > **Has**
 >
-> The right to begin. The Impresario may open a place, look for somebody to fill it, and after each trial say *again* or *enough*. Whatever is to be taken in passes through this office, one thing at a time. The office keeps the list of who holds which place, since when and on whose word. It may have ideas of its own about the work. It doesn't have the yes: who is engaged and what is let in is decided by the one to whom the Company belongs.
+> The means to assemble a production: works that are waiting, places to be filled, names, a stage for so many nights. The right to begin, and ideas of one's own. The list of who holds which place, since when and on whose word. Whatever is to be taken in comes through here, one thing at a time.
 >
 > **Obligations**
 >
-> Whoever applies for a place is asked what they can do, whom they would bring and how far they mean to go, and the answers are written down. The name goes to the one who decides, with everything that speaks against it, and nobody begins before the decision. If somebody else comes in their stead, it starts from the beginning. *Again* and *enough* each have a reason in the work, and a late hour is none. What has been tried enough is let go whole, with no further thought sent after it. The Impresario also opens the door, and only to what has its yes and its check, both for exactly the state that comes in. Letters to others pass by unopened.
+> Nothing is undertaken beyond the means or beyond the authority of the office. A place is opened and filled only with the yes of the one to whom the Company belongs. Whoever applies is asked what they can do, whom they would bring and how far they mean to go. The answers are written down, and go up for that yes with whatever speaks against them. Somebody else in their stead applies anew. A trial ends with *again* or *enough*, and either has its reason in the work. What has been tried enough is let go whole. Letters to others pass unopened. The door is opened only to what has its yes and its check, both for exactly the state that comes in.
 >
 > **Loses**
 >
-> Undivided attention for a single work, because the next one is already waiting. And the first encounter with it, because the Impresario has seen it grow.
+> Undivided attention to one work. While one is being tried, the next is asking for the stage.
 >
 > **Drives**
 >
-> The one who may have an idea for the work is also the one who says whether it is tried again. Another trial can bring the work further. It can also be a way to get the idea in. From outside the two look alike, and from inside sometimes too. Meanwhile others are waiting for the place that this work takes up.
+> A performance before an audience. The evening is on the posters, the lamps are lit, and people have paid to sit down.
 
-**It keeps what you decided:** the Impresario opens places and brings names, and doesn't have the yes. An applicant who sends somebody else starts again. *Again* or *enough* needs a reason in the work. Whatever is to be taken in passes through this office, and letters to others don't. The Impresario opens the door, but only to what has its yes and its check. That line was asked for by the Impresario, who holds the office today. **Gone** are the yard, the passage and the line for the end.
+## The forces, and what is ours
 
-**Ours, and yours to strike:** "Elsewhere an impresario engages people alone and carries the risk alone."
+| | Intendant | Impresario |
+|---|---|---|
+| **Has** | the entrusted house | the means to assemble a production |
+| **Obligations** | its commitments and authority | commitments within its means and authority |
+| **Loses** | the luxury of spending it all on one evening | undivided attention to one work |
+| **Drives** | a Company that endures | a performance before an audience |
+
+**No field speaks of another one any more.** The earlier versions explained in Drives how the pulls meet. Now the house can be spent and shall endure, and the posters hang while *again* still needs a reason. Whoever holds the office finds that out.
+
+**All operational limits stand in Obligations,** in the words of the office.
+
+**Beyond the forces and limits, this is ours. Strike what you don't want:**
+
+1. **Intendant, Has:** what the house consists of, from the stage to the chest, and "All of it may be drawn upon, and none of it is the Intendant's own."
+2. **Intendant, Loses:** "There are such evenings, and those who were there speak of them for the rest of their lives."
+3. **Intendant, Drives:** everything after "A Company that endures."
+4. **Impresario, Has:** "ideas of one's own" and the list of who holds which place. Both come from your earlier decisions, and the four forces don't name them.
+5. **Impresario, Obligations:** "with whatever speaks against them" and "Somebody else in their stead applies anew." Both stood in the version before.
+6. **Impresario, Loses:** "While one is being tried, the next is asking for the stage."
+7. **Impresario, Drives:** "The evening is on the posters, the lamps are lit, and people have paid to sit down."
+8. **Both, Taxonomy:** how each office is placed among the others. **Gone** are the two sentences in Owner about how other theatres do it.
 
 ## Playing the Critic's page again
 
@@ -133,18 +147,18 @@ The last two replace any earlier yes to the rounds of the older pages. Before ea
 
 ## Raising it
 
-On `rehearsal/company/positions`, each built on `36704848` and none waiting for another. They only add files. The older pages and rounds stay as the record.
+On `rehearsal/company/positions`, neither waiting for the other. **The Critic's has landed.** The Intendant's and the Impresario's new commits lie on top of the ones already raised on these branches, so a plain push is enough. The Intendant's branch has an approval for the older page. It must not land on that.
 
 | | Branch | Page and round | Authorization |
 |---|---|---|---|
 | **Critic** | `workshop/company/positions/critic-standing` | `49a9195cb4210c258705c2ce6bc6f6ca82050dac` | `e1b0b75fbcfeefad9709622840d6031d2a16c1fe`, `auth-035` and `auth-036` |
-| **Intendant** | `workshop/company/positions/intendant-standing` | `6617aefd7fc03e35d6d1aaf7c6c29b8129d609c5` | `7ddf5907bbf3ff44252016e908610a8f04033037`, `auth-038` |
-| **Impresario** | `workshop/company/positions/impresario-standing` | `0e66e873f46384b74a4292b37d48c2ffc84850e6` | `3e28fe23971d559f4f73925d57c8272e0bfff8c8`, `auth-042` |
+| **Intendant** | `workshop/company/positions/intendant-standing` | `b8fbf4e3504bf9ad09206e04476e30f56995d887` | `b565201f91e3a1e1ba31a820de79140fc110914c`, `auth-049` |
+| **Impresario** | `workshop/company/positions/impresario-standing` | `c56fc83839798facfe7c6b1a37b5ababa249c25c` | `2e900e3bd0c9f92c4480e06033b7dd5baaff96d6`, `auth-053` |
 
-`auth-037`, the marks, is written once both answers lie there. The later numbers of the other two are 039 to 041 and 043 to 045.
+The later numbers are 050 to 052 and 054 to 056.
 
-**The older rounds can't start by mistake.** `auth-038` replaces `auth-027`, and `auth-042` replaces `auth-031`. The runner refuses an authorization that another one has replaced, as soon as the new one has landed. The Impresario's older round isn't in the Rehearsal yet. It needn't go in any more, and it does no harm if it does.
+**The older rounds can't start by mistake.** `auth-049` replaces `auth-038`, which had replaced `auth-027`. `auth-053` replaces `auth-042`, which had replaced `auth-031`. All of them land together, and the runner refuses an authorization that another one has replaced.
 
 ## Checked
 
-The delivery check passes for each of the three as a Casting. The runner's own code reads all four authorizations and puts the messages together. The language check passes. No model was asked.
+The delivery check passes for both as Castings. The runner's own code reads both authorizations and puts the messages together. The language check passes. No model was asked.
