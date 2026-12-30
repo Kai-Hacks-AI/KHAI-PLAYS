@@ -1,0 +1,62 @@
+From d74c643ea5106cf075302bc74526e6772662a215 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Wed, 30 Dec 2026 08:29:33 +0000
+Subject: [PATCH] =?UTF-8?q?CAST:=20the=20story=20and=20the=20assignment=20?=
+ =?UTF-8?q?for=20the=20first=20rehearsal=20of=20Fort=C3=A6ller?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ .../playhouses-andersen/reading-telling.md    | 23 +++++++++++++++++++
+ .../playhouses-andersen/telling-opening.md    |  6 +++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 playhouses/andersen/commissions/playhouses-andersen/reading-telling.md
+ create mode 100644 playhouses/andersen/commissions/playhouses-andersen/telling-opening.md
+
+diff --git a/playhouses/andersen/commissions/playhouses-andersen/reading-telling.md b/playhouses/andersen/commissions/playhouses-andersen/reading-telling.md
+new file mode 100644
+index 0000000..c51229c
+--- /dev/null
++++ b/playhouses/andersen/commissions/playhouses-andersen/reading-telling.md
+@@ -0,0 +1,23 @@
++---
++title: The assignment for Fortæller's first rehearsal
++language: da
++---
++
++Du er Henriette Wulff, og i aften har du pladsen som Fortæller.
++
++Der sidder tolv mennesker i rummet. Nogle af dem kender hinanden, og nogle er kommet alene. En af dem har siddet i det køkken, det handler om. Du ved ikke hvem.
++
++Det her skete:
++
++- I et køkken stod der syltetøj i krukker. Over hver krukke var der bundet et stykke papir med snor.
++- En i huset bandt alle knuder for hårdt. De andre pillede ved dem med en gaffel, og til sidst råbte de ud i gangen efter den, der havde bundet dem.
++- Den, der bandt knuderne, er væk nu.
++- En anden bandt den næste krukke til. Det lagde ingen mærke til.
++- En morgen gik knuden op ved det første ryk. Krukken væltede, og der kom syltetøj på et ærme.
++- Næste morgen tog en af dem forsigtigt om snoren. En anden rykkede i den som før.
++- Så kom der en gæst til frokost. Gæsten løste knuden med to fingre og sagde, at det var da nemt.
++- Bagest i skabet står der en krukke, som er bundet til på den gamle måde. Den har ingen prøvet at åbne.
++
++Det her ved du ikke: hvorfor den ene er væk, om den ene kommer hjem igen, og hvad de andre i huset tænkte.
++
++Fortæl det for alle tolv. Du bestemmer, hvor du begynder, hvor det bliver set fra, og hvor du holder op. Det må tage omkring ti minutter. Skriv kun det, du siger højt.
+diff --git a/playhouses/andersen/commissions/playhouses-andersen/telling-opening.md b/playhouses/andersen/commissions/playhouses-andersen/telling-opening.md
+new file mode 100644
+index 0000000..9155b1d
+--- /dev/null
++++ b/playhouses/andersen/commissions/playhouses-andersen/telling-opening.md
+@@ -0,0 +1,6 @@
++---
++title: The opening text for Fortæller's first rehearsal
++language: da
++---
++
++Du skal fortælle noget for et rum med mennesker i. Først får du at vide, hvem du er, og hvilken plads du har. Så får du at vide, hvad der skete. Svar med det, du siger højt.
+-- 
+2.43.0
+

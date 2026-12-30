@@ -62,7 +62,9 @@ One line changes in the overview of the house:
 | **Preview Panel** | the marks beside the list and beside her page | 2, passage by passage, and where her *Shadow* shows. We wrote the list and don't give the verdict |
 | **The Owner** | the telling first, before any mark, then the marks | **the decision** |
 
-**The first reader's Danish is untested for this.** So they first get a short invented passage with three planted faults, one of each kind. Whoever misses one doesn't judge that question.
+**The Owner authorized preparing it on 30 December,** and a separate reading of the Danish is optional. [The three steps, ready to raise](fortaeller-raising.md).
+
+**What the first reader can judge is shown first.** They get a short invented passage with three planted faults, one of each kind. Whoever misses one doesn't judge that question.
 
 **The telling stays private until you have read it.** The marks, and whether she fits, stay with those who decide. She learns nothing of either, and neither does an author.
 
