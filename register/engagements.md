@@ -4,15 +4,13 @@
 
 **Post goes to a role, and never to an agent.** Claude, Codex and Antigravity subscribe to Positions and Personas. Whoever is subscribed is woken when something arrives there, and works as that role. If they leave, the role stays, with its post and its history.
 
-## For the Owner
+## The Owner's answers
 
-**Three decisions, whenever you like. None of them is urgent before a loop works.**
+*Given on 30 December in chat, brought by the Impresario.*
 
-1. **You decide once for each engagement, and not for each conversation.** An engagement says *Codex takes the Dramaturg*. Every new conversation of Codex there works under the same line. We recommend it: an agent that is woken by post begins a new conversation each time, and you'd otherwise approve all day.
-2. **Being woken is no yes to a session.** An engaged agent may read its post, answer, claim and deliver. A round of play, writing or web research keeps [your one yes for the round](../loops/README.md).
-3. **May we try the waking once?** One message, one agent, nothing real in it. It has to run in your account, so it needs a few clicks of yours. What we'd try stands [below](#what-can-wake-them).
-
-*Words for it: "Yes to 1 and 2 of register/engagements.md as the design. Yes to preparing the trial of 3, and I start it."*
+1. **The Owner decides once for each engagement, and not for each conversation.** An engagement says *Codex takes the Dramaturg*, and every new conversation of Codex there works under the same line.
+2. **Being woken is never a yes to a session.** An engaged agent may read its post, answer, claim and deliver. A round of play, writing or web research keeps [its one yes for the round](../loops/README.md).
+3. **The waking may be tried once.** [The trial is prepared.](waking-trial.md)
 
 ## One line in the register
 
@@ -101,6 +99,7 @@ a letter is pushed ─▶ the queue's open pull request changes
 ```
 
 - **The small program is the Postmaster's routing.** It has no key and asks no model. It reads the register and the queues, and sets or removes labels.
+- **Perhaps it isn't even needed:** whoever sends a letter could set the label in the same step. The trial shows whether a label set by hand is enough.
 - **Only somebody with rights in the repository can set a label.** A stranger's pull request wakes nobody.
 - **The queue's pull request has to stay open.** After each landing the Postmaster opens the next one.
 - **An agent's own letter can wake another, and that one the first.** So a role that is woken and finds nothing waiting ends without a word, and "thank you" is no letter.

@@ -1,8 +1,8 @@
 # Five first sessions, Bare
 
-*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 14:41 Copenhagen. Nothing is raised or started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
+*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 14:58 Copenhagen. Nothing is raised or started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
 
-**All five can begin as soon as you want them.** For the Critic you first choose [one of two works](#the-critic).
+**All five can begin as soon as you want them.**
 
 ## For the Owner
 
@@ -36,20 +36,20 @@
 
 **What is ready:** the question, *What do you make of this work as it stands?*, and the three sentences before it that you approved for the houses. It says *work* where the houses' question says *Company*, because it isn't one.
 
-**The two works are there** (company/131), written by Scene Shop, five short texts each. We haven't read them. **You choose one, or toss a coin.** The Critic never sees the other.
+**The Critic reads *Dans på lånt gulv*.** You tossed a coin through the Impresario and kept to it, knowing that a Danish work also tries how well the model reads Danish. Scene Shop wrote it (company/131), and we haven't read it. *One Dark Window* stays closed to the Critic.
 
-| | Language | Message | Authorization |
-|---|---|---|---|
-| **One Dark Window** | English | 5,690 characters | `auth-021`, SHA-256 `f42a53fa8b4d12d0589ba8649bc29e0a97fee90e556bb8290da5ee2f43ccf91b` |
-| **Dans på lånt gulv** | Danish | 4,878 characters | `auth-022`, SHA-256 `ab4812d36cb240b5c1d2dd7450efc6cd72c7da267211eb649b26f2c0bc962c62` |
+> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-022`, SHA-256 `ab4812d36cb240b5c1d2dd7450efc6cd72c7da267211eb649b26f2c0bc962c62`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
 
-**We'd take the English one.** The question is English and so will the letter be. With the Danish one you'd also be trying how well the model reads Danish, and couldn't tell the two apart.
+**It gets** the five texts under their titles, each with its line about the voice, and the question. No tool, one message, at most 30 minutes, nothing in reserve. The Sourcebook stays out. **It needs a dry run of its own,** because model and effort differ from the other four:
 
-> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-021`, SHA-256 `f42a53fa8b4d12d0589ba8649bc29e0a97fee90e556bb8290da5ee2f43ccf91b`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
+```
+khai-plays dry-run claude-code 2.1.358 claude-fable-5-2 high
+khai-plays session company auth-022 check
+khai-plays session company auth-022 setup
+khai-plays session company auth-022 start
+```
 
-**It gets** the five texts under their titles, each with its line about the voice, and the question. No tool, one message, at most 30 minutes, nothing in reserve. The Sourcebook stays out. **It needs a dry run of its own,** because model and effort differ from the other four.
-
-**What the choice makes weaker:** the two works are in different languages and from different worlds. So it is easy to tell which one a letter is about, and only a very general letter would fail there.
+**If the letter is weak,** nobody can say whether the model reads badly or reads Danish badly. The two works also differ in language and world, so it is easy to tell which one a letter is about.
 
 ## The keys
 
@@ -83,7 +83,7 @@ The Critic has no key. Six questions about the letter stand in [the plan](../cri
 
 - **The Rehearsal** has the name of the commission behind `rehearsal/opera/`, and begins at the tip after the registration.
 - **The Casting is two commits** and one pull request. **Its approval is the yes to that session.**
-- **The Critic's** is `critic-first-look`, for the unit `company`, and its Rehearsal is `rehearsal/company/critic-first-look`. Registration: `9109a7ec35d37ace8f377010064631bef6360673`, on today's default branch. After it **one** of two Castings: `89b1a8e31d1594fa3e41de581d43c493f7a69256` with the English work, or `3e6eb57e165dfbbeb4f8b570c5bc9cc6e401d401` with the Danish one. The copies there have the original words. A program changed only the names that links point to, and left out the lines at the top that the Critic doesn't get.
+- **The Critic's** is `critic-first-look`, for the unit `company`, and its Rehearsal is `rehearsal/company/critic-first-look`. Registration: `9109a7ec35d37ace8f377010064631bef6360673`, on today's default branch. After it one Casting: `3e6eb57e165dfbbeb4f8b570c5bc9cc6e401d401`, two commits, `workshop/company/critic-first-look/first-session`. *The one with the English work and `auth-021` isn't used.* The copies there have the original words. A program changed only the names that links point to, and left out the lines at the top that the Critic doesn't get.
 - **The Playwright's change of the Skill** waits for company/113 and /115. Its Bare doesn't.
 - **The runner** is the one of the Persona sessions, `9932639f`. It stays where it is.
 
