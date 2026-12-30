@@ -49,7 +49,7 @@ For Grimm it is `#499`, *Schauspielhaus Grimm* and `grimm`.
 "casting": { "company/narrator.md": "personas/henriette-wulff.md" }
 ```
 
-Then the overview says *besat med* and her name in place of *ubesat*, and no other record changes. The program refuses a casting of somebody who isn't there. Today no casting stands in either plan. [How a house is cast before it opens](../road-to-opening/cast-before-opening.md).
+Then the overview says *besat med* and her name in place of *ubesat*, and no other record changes. A casting for a time says so in the house's own words: `{ "persona": "personas/henriette-wulff.md", "until": "til og med den første prøve" }`. The program refuses a casting of somebody who isn't there. Today no casting stands in either plan. [How a house is cast before it opens](../road-to-opening/cast-before-opening.md).
 
 **The front page of both houses is out of date since 29 December,** because it promised the historical Personas *after the first Opening*. The next pull request of each house brings the new line along.
 

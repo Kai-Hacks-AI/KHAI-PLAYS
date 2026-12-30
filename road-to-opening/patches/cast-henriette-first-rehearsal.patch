@@ -1,0 +1,33 @@
+From da212fb1882ed50d2147b68dd29545d3f8a4efb3 Mon Sep 17 00:00:00 2001
+From: Preview Panel <preview-panel@plays.kaihacks.ai>
+Date: Wed, 30 Dec 2026 07:29:02 +0000
+Subject: [PATCH] =?UTF-8?q?CAST:=20Henriette=20Wulff=20holds=20Fort=C3=A6l?=
+ =?UTF-8?q?ler=20for=20the=20first=20rehearsal?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The holding ends with the review after that rehearsal, unless the Owner extends it.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014MhkkeuuozxN4oicuYMvd6
+---
+ playhouses/andersen/company/README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/playhouses/andersen/company/README.md b/playhouses/andersen/company/README.md
+index 0026fd0..6d07ee6 100644
+--- a/playhouses/andersen/company/README.md
++++ b/playhouses/andersen/company/README.md
+@@ -7,7 +7,7 @@ language: da
+ 
+ Her er et selskab, hvor en stemme kan høre hjemme, uden at den, der taler, har fået sin egen plads. Det, der bliver sagt, kan nå helt hen til den, der ikke var ventet, og lyde anderledes dér. Sådan tager Andersens teater form i sit selskab.
+ 
+-- [Fortæller](narrator.md), en position, ubesat
++- [Fortæller](narrator.md), en position, besat med [Henriette Wulff](../personas/henriette-wulff.md) til og med den første prøve
+ - [Eftertryk](process/eftertryk.md), et forløb
+ - [Andersen](pitch/andersen.md), en tone
+ 
+-- 
+2.43.0
+

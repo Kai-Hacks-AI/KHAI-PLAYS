@@ -17,7 +17,7 @@ type Plan = {
   texts: string[];
   personas?: string[];
   seats: { vacant: string; held: string };
-  casting?: Record<string, string>;
+  casting?: Record<string, string | { persona: string; until: string }>;
   accounts: { file: string; needs?: string; parts?: Record<string, Part> }[];
   evidence: Record<string, { for: string[]; sources: Source[] }>;
 };
@@ -49,13 +49,16 @@ const holds = (condition: string): boolean => {
   return there(condition);
 };
 // Nobody is cast who isn't there, and nobody sits where no chair is.
-for (const [chair, persona] of Object.entries(plan.casting ?? {})) {
+for (const [chair, cast] of Object.entries(plan.casting ?? {})) {
+  const persona = typeof cast === 'string' ? cast : cast.persona;
   if (!plan.texts.includes(chair) || !there(chair)) stop(`the plan casts ${persona} into ${chair}, and that Position isn't there`);
   if (!plan.personas?.includes(persona) || !there(persona)) stop(`the plan casts ${persona}, and that Persona isn't there`);
 }
 const seatOf = (chair: string): string => {
-  const persona = plan.casting?.[chair];
-  return persona ? `${plan.seats.held} [${titleOf(persona)}](${posix.relative('company', persona)})` : plan.seats.vacant;
+  const cast = plan.casting?.[chair];
+  if (!cast) return plan.seats.vacant;
+  const { persona, until } = typeof cast === 'string' ? { persona: cast, until: '' } : cast;
+  return `${plan.seats.held} [${titleOf(persona)}](${posix.relative('company', persona)})${until && ` ${until}`}`;
 };
 // Two marks at the beginning of a line: {if <what>} and {unless <what>}. Two inside it: {title <path>} and {seat <Position>}.
 const fill = (text: string): string => text.split('\n').flatMap(line => {

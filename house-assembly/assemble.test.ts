@@ -118,7 +118,7 @@ test('a Persona comes later, and a seat is taken only by somebody who is there',
   const tool = join(mkdtempSync(join(tmpdir(), 'assemble-')), 'tool');
   cpSync(dirname(script), tool, { recursive: true });
   const plan = join(tool, 'grimm', 'plan.json');
-  const cast = (casting: Record<string, string>) => writeFileSync(plan, JSON.stringify({ ...JSON.parse(readFileSync(plan, 'utf8')), casting }));
+  const cast = (casting: Record<string, string | { persona: string; until: string }>) => writeFileSync(plan, JSON.stringify({ ...JSON.parse(readFileSync(plan, 'utf8')), casting }));
   const house = make('grimm', Object.keys(houses.grimm.texts));
   const run = (...more: string[]) => spawnSync(process.execPath, ['--no-warnings', join(tool, 'assemble.ts'), join(house.home, '..', '..'), 'grimm', ...more], { encoding: 'utf8' });
 
@@ -139,6 +139,9 @@ test('a Persona comes later, and a seat is taken only by somebody who is there',
   assert.equal(run().status, 0);
   assert.match(house.read('company/README.md'), /\(director\.md\), eine Position, besetzt mit \[Louis\]\(\.\.\/personas\/ludwig-emil-grimm\.md\)/);
   assert.match(house.read('company/README.md'), /\(teller\.md\), eine Position, unbesetzt/);
+  cast({ 'company/director.md': { persona: louis, until: 'bis zur ersten Probe' } });
+  assert.equal(run().status, 0);
+  assert.match(house.read('company/README.md'), /\(director\.md\), eine Position, besetzt mit \[Louis\]\(\.\.\/personas\/ludwig-emil-grimm\.md\) bis zur ersten Probe\n/, 'a casting for a time says so');
   cast({ 'company/keeper.md': louis });
   assert.match(run().stderr, /that Position isn't there/);
   house.put('personas/somebody.md', 'Somebody');
