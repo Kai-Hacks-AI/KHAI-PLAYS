@@ -1,6 +1,6 @@
 # The Propsmaster learns where what belongs
 
-*company/120, the learning plan, for the Owner, through the Impresario. State of 30 December 2026, 12:38 Copenhagen. A plan only: no session has run, the Skill is unchanged, and nobody is cast. Not for anybody who takes part in one of the sessions below.*
+*company/120, the learning plan, for the Owner, through the Impresario. State of 30 December 2026, 12:50 Copenhagen. A plan only: no session has run, the Skill is unchanged, and nobody is cast. Not for anybody who takes part in one of the sessions below.*
 
 **Three crafts, one knowledge.** Whoever knows where a thing belongs can store it, find it again, and put it right when it stands wrong. *"The skill needs to know where what belongs and therefore is good in 1. storing 2. retrieving 3. (re)organizing."* (The Owner, 30 December.)
 
@@ -72,6 +72,15 @@ Twelve questions with yes or no, fixed before the first session:
 | **2. Agent** | the same, and the page of the Position | whether a standing makes it more careful, or only more charming |
 | **3. Skill** | the same, and the Skill as changed after 1 and 2 | whether the table in part 2 closes what was missed |
 | **4. Script** | the same, and what the scripts say about this stock, in plain sentences | what nobody needs to judge any more, and whether the judgement gets better or lazier |
+
+**The third layer gets the Skill without the page of the Position.** Otherwise nobody could say which of the two had helped. In the second, the page serves as a file of instructions, with no Skill behind it.
+
+**Two deeper frames come later,** [the chair and the person in it](../loops/README.md#four-ways-to-the-same-work):
+
+| Session | Belongs to this plan? |
+|---|---|
+| **the Skill with the Position** | **yes, as a fifth,** when the Skill is final and the page has been through its round. It is held against the Skill alone |
+| **the Skill with the Position and a Persona** | **not yet.** There is nobody to put there: no Persona has been written or lent for this chair, and trying one is a casting that the Owner decides. Then the same letter can be used again |
 
 **After 1 we stop and look.** If Bare already answers all twelve, the task was too easy again, and we make a harder one before the next layer.
 

@@ -1,6 +1,6 @@
 # The four sessions of the Propsmaster, prepared
 
-*company/120, for the Owner, through the Impresario. State of 30 December 2026, 12:45 Copenhagen. Nothing is raised or started. Not for anybody who takes part in a session, or for whoever reads the answers.*
+*company/120, for the Owner, through the Impresario. State of 30 December 2026, 12:50 Copenhagen. Nothing is raised or started. Not for anybody who takes part in a session, or for whoever reads the answers.*
 
 **Bare can begin as soon as you want it.** Agent is drafted. Skill and Script can't be written yet, because they depend on what the first two show.
 
@@ -31,14 +31,27 @@
 
 **It is written, and it stays with us.** Its SHA-256 is `2e87b49f75be1110aed66ab1075d7cb106ba2b3743848c62e83f0229d7461d7d`, so that everybody can see later that it wasn't changed after an answer. It says for each question what counts as yes and what as no. "Partly" is no.
 
-**Whoever reads the answer needs it.** The post is public, so we don't send it there. *Our proposal: it is laid open when the session is over, and before anybody has opened the answer.* That spoils nothing for the later sessions, because none of them has a tool or a way to the web.
+**Whoever reads the answer needs it.** So it is laid open when the session is over, and before anybody has opened the answer. That spoils nothing for the later sessions, because none of them has a tool or a way to the web.
 
 ## What this can't show
 
-- **We make the stock, the key and later the Skill.** So the Skill could be written to fit the test, without our meaning to. What we can do against it: the Skill gets only what [the table of the plan](README.md#2-where-what-belongs) says already, and no sentence about lanterns or caps. A second stock by somebody else would be the real proof.
+- **What another house, another letter or another model would show.** Against the Skill being written to fit the test there is the second letter, below.
 - **A session writes down what is to be done, and doesn't do it.**
 - **One run for each layer** is a case and no rule.
 - **No French or Dutch reader has seen the invented texts.** They are short, and only their meaning matters here.
+
+## The second letter, held back
+
+**We write the key and later the Skill.** Without meaning to, we could teach the Skill the twelve questions. So there is a second test that we don't know:
+
+1. **Somebody else makes it:** a second invented stock, a letter that asks for the same three things, twelve questions and a key. *We suggest Scene Shop.* They get [the table of what belongs where](README.md#2-where-what-belongs) and nothing of our stock, letter or key.
+2. **Until the Skill is fixed, only the fingerprints are known.** Files that are cast are public. So the second stock is cast only after the changed Skill lies in a commit that nobody touches any more.
+3. **Then two sessions:** the second letter Bare, and the second letter with the Skill. Without Bare nobody could say whether the second letter was simply easier.
+4. **If the Skill helps with our letter and not with theirs, it has learned the test.** Then it goes back, and the second letter is used up.
+
+**That makes two sessions more than planned,** each with its own yes. Scene Shop begins only when you commission it. We won't ask them what is in it.
+
+**In the Skill itself** every sentence has to be found in the table already, or in what a session showed about storing in general. A sentence that only makes sense in this stock is struck.
 
 ## The scripts are there
 

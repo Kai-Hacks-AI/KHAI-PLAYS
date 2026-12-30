@@ -1,12 +1,12 @@
 # The loops, who works them, and in which order
 
-*company/118, for the Owner, through the Impresario. State of 30 December 2026, 12:35 Copenhagen, second version, with the Owner's four answers worked in. A design only: nothing is cast, drafted or started, and no Skill is changed. Not for anybody who writes, performs or reads in a loop, or for the Critic.*
+*company/118, for the Owner, through the Impresario. State of 30 December 2026, 12:50 Copenhagen, second version, with the Owner's four answers worked in. A design only: nothing is cast, drafted or started, and no Skill is changed. Not for anybody who writes, performs or reads in a loop, or for the Critic.*
 
 **There are three loops of artistic work, and one stream that carries them.** Each loop opens with a commission, makes too much on purpose, hands what it made to the files where it may earn a place, and keeps few. This page gathers company/116 and company/117. How a single round goes stands on [the page of the casting](../company-loop/README.md).
 
 ## For the Owner
 
-1. **A full Company for each house** (part 5): do you take the two lists as what has to be cast or knowingly vacant before a house opens?
+1. *A full Company for each house (part 5): are the two lists right? "Likely", on 30 December.*
 2. **Six pages of the Company are missing:** *Playwright*, *Director*, *Editor*, *Publisher*, *Flyman* and *Postmaster*. Shall they be written in the loop, as first versions that are played? *We recommend to begin with Director and Playwright. No house can be full without them.*
 
 **The gaps of the Skills** (part 6) come to you one by one, each as a commission of its own.
@@ -99,6 +99,23 @@
 
 ## 5. Who holds what, and with which Skill
 
+### Four ways to the same work
+
+**A Skill says how a work is done. A Position and a Persona frame the Agent who does it.** So a round can be run at four depths:
+
+| Chain | What it is | What it is compared with |
+|---|---|---|
+| work ← Agent | **Bare,** or **Agent** when a file of instructions guides it | nothing. It is the ground |
+| work ← Skill ← Agent | **Skill,** and **Script** when the Skill has scripts | Bare: what does the craft add? |
+| work ← Skill ← Position ← Agent | somebody sits in the chair | the Skill alone: what does the chair pull at? |
+| work ← Skill ← Position ← Persona ← Agent | somebody in particular sits there | the empty chair: what does this person do that another wouldn't? |
+
+**The first two are how a Skill is learned** (part 4). **The last two are the casting,** and they can be tried against each other in the same way: the same request, one frame more. If a frame changes nothing, it isn't needed for that work.
+
+**The jobs stay apart, even when one holder has several.** One Agent could do them all. We keep them separate because each pulls another way, and where two pull in one head, the quarrel between them is lost. So each chair keeps its own page, its own session and its own line in the record.
+
+**A house falls back on the Company's setup where it works the same way.** Where it doesn't, a Position or a Persona of its own is better.
+
 ### The Company: a Position for each Skill
 
 **The Position says what pulls at somebody. The Skill says how the work is done.** Each has the other as its counterpart. Here is where they don't meet yet:
@@ -142,6 +159,8 @@
 | **The Company's, needed when something is published** | Editor, Publisher. *Can be knowingly vacant until then* | the same. *Herausgeber* doesn't replace the Editor: he answers for the house's stories, and the Editor for an edition |
 | **Not part of a house's set** | Flyman and Postmaster. They carry every house | the same |
 | **Its voice in other types** | the Place, *Eftertryk*, the Pitch *Andersen* | the Place, *Von Hand zu Hand*. It has no Pitch, and needn't have one |
+
+**The Owner's word on these two lists is "likely".** They hold until a round shows something else.
 
 **One holder can sit in the Company's chair for both houses.** Then what they know from one house may reach the other. For an author of a Princess Play that isn't allowed, so *Playwright* needs a holder for each Play who knows only one of the two.
 
