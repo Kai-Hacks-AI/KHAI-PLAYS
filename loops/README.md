@@ -7,7 +7,7 @@
 ## For the Owner
 
 1. *A full Company for each house (part 5): are the two lists right? "Likely", on 30 December.*
-2. **Six pages of the Company are missing:** *Playwright*, *Director*, *Editor*, *Publisher*, *Flyman* and *Postmaster*. Shall they be written in the loop, as first versions that are played? *We recommend to begin with Director and Playwright. No house can be full without them.*
+2. *Six pages of the Company are missing: shall they be written in the loop? Yes, on 30 December.* [They are written, and their rounds planned](../company-loop/rounds-of-the-company.md).
 
 **The gaps of the Skills** (part 6) come to you one by one, each as a commission of its own.
 
@@ -124,14 +124,14 @@
 |---|---|---|---|
 | **Dramaturg** | accepted | there | the page looks only at concepts that serve many works. The Skill also works on a single text and commissions others. **Neither says yet** how a round is opened or that the seat goes outside |
 | **Propsmaster** | first version, goes through [its round](../company-loop/round-propsmaster.md) | there | the page knows three crafts, the Skill one. That is [being learned](../propsmaster-skill/README.md) |
-| **Playwright** | **missing** | there | two drafts from company/117 are the material for a page |
-| **Director** | **missing** | there | one draft is the material. *Regie* is a house's own and doesn't take its place |
+| **Playwright** | [first version](../company-loop/rounds-of-the-company.md) | there | two drafts from company/117 are the material for a page |
+| **Director** | [first version](../company-loop/rounds-of-the-company.md) | there | one draft is the material. *Regie* is a house's own and doesn't take its place |
 | **Impresario** | accepted | there | the page brings people to a table, for the whole Company. The Skill speaks only of founding and governing one Playhouse. **The loop stands in neither** |
 | **Intendant** | accepted | a draft | the page looks across seasons, the draft at one exact change. Both are wanted, and what a loop hands over lies between them |
 | **Critic** | accepted | **missing** | on purpose for now: whether a Critic needs more than the page is what Bare and Agent will show |
-| **Editor, Publisher** | **missing** | there | nothing has been published in the new form, so nobody has missed them |
-| **Flyman** | **missing** | there | we once advised against a chair, because nothing pulls at somebody who makes no artistic choice. If a page is written, that is its difficulty: a chair that is good when nobody notices it |
-| **Postmaster** | **missing** | there | the same, in the technical stream. The seat exists, and the page doesn't |
+| **Editor, Publisher** | [first version](../company-loop/rounds-of-the-company.md) | there | nothing has been published in the new form, so nobody has missed them |
+| **Flyman** | [first version](../company-loop/rounds-of-the-company.md) | there | we once advised against a chair, because nothing pulls at somebody who makes no artistic choice. If a page is written, that is its difficulty: a chair that is good when nobody notices it |
+| **Postmaster** | [first version](../company-loop/rounds-of-the-company.md) | there | the same, in the technical stream. The seat exists, and the page doesn't |
 
 **The temporary seats,** Preview Panel, Scene Shop, Writing Wing and Tech Table, have no line here, because they are meant to go.
 

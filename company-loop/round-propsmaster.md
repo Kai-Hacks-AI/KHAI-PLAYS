@@ -1,8 +1,10 @@
 # Round one: the page of the Propsmaster
 
-*company/116 and /118, a plan for the Owner, through the Impresario. State of 30 December 2026, 12:35 Copenhagen. Nothing is started, and no authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
+*company/116 and /118, a plan for the Owner, through the Impresario. State of 30 December 2026, 12:35 Copenhagen. Nothing is started. The first authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
 
 **[The page](propsmaster.md) is a first version and is played as written.** The Owner hasn't accepted it. The round shows what it makes to play with.
+
+**It is ready:** [the questions, the order and the words of a yes](rounds-of-the-company.md).
 
 ## What it means to play a Position
 
