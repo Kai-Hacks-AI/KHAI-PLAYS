@@ -813,3 +813,14 @@ test('every type tells its author how long it is, that it speaks from inside and
     assert.match(intro, /belongs? in/u, type);
   }
 });
+
+test('a Persona has its own point of view, its pronoun stays open, and its chapters stay as distinct as they were', () => {
+  const page = readFileSync(new URL('../references/persona.md', import.meta.url), 'utf8');
+  assert.match(page, /the person’s own point of view and in the person’s own voice\. First person is optional\./u);
+  assert.match(page, /earn a file of their own/u);
+  const chapter = (name: string) => page.split('\n## ' + name + '\n')[1].split('\n## ')[0].split('\n\n').map(part => part.trim()).filter(Boolean);
+  assert.deepEqual(chapter('Action'), ['Define one characteristic, deliberate physical move.']);
+  assert.deepEqual(chapter('Shadow'), ['Define what the Persona does not know about itself.']);
+  assert.equal(chapter('Tell')[0], 'Define one involuntary physical signal that emerges under pressure, distinct from Action.');
+  assert.match(page, /Projection reaches the room\. Shadow stays outside the Persona's awareness\. Action is chosen\. Tell escapes\./u);
+});
