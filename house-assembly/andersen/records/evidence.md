@@ -29,3 +29,11 @@ Scene Shop read the edited digital text of the review. The reviewer finds that t
 ## Brevet til Heinrich Zeise
 
 Scene Shop read the edited letter, not the manuscript. Andersen complains that a German translation has been given an affected tone, which goes against the tone of his tales. That is his own judgement of a translation and no witness of how he himself sounded.
+
+## Henriette Wulff in letters of 1832, 1841 and 1844
+
+Three letters to Hans Christian Andersen were read for the brief of her author, in the edited digital text of the Hans Christian Andersen Centre and not in the manuscripts. Scene Shop read them, and Preview Panel read them again. The heading of the first letter says 1831, and the editors correct it to 1832. The letters show how she wrote to one person on three days. They don't show how she spoke or how she met other people, and no temperament can be concluded from them. The letter of 1841 doesn't say whether her invitation settled the quarrel.
+
+## Museum Odense on the Wulff family
+
+The article gives her full name, the year of her birth, her sister and two brothers, her father's post at the naval cadet academy and the year of her mother's death. It says that she liked to travel, and that Andersen wrote to her in Rome in March 1835. That she was in Lisbon in January 1844 rests on her own letter. The brief also says that she was abroad in December 1845. None of the witnesses named here shows that, and the Persona doesn't use it. The article tells of her later life too, and nothing of that went to the author.

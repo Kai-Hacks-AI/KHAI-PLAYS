@@ -45,6 +45,33 @@
           "needs": "company/pitch/andersen.md"
         }
       }
+    },
+    {
+      "file": "henriette-wulff.md",
+      "needs": "personas/henriette-wulff.md",
+      "parts": {
+        "": {
+          "section": "Line of Work"
+        },
+        "Basis": {
+          "section": "Origin"
+        },
+        "What is attested": {
+          "section": "Origin"
+        },
+        "What was concluded": {
+          "section": "Origin"
+        },
+        "Limits and omissions": {
+          "section": "Restrictions"
+        },
+        "The voice": {
+          "section": "Encoding"
+        },
+        "What was invented, chapter by chapter": {
+          "section": "Encoding"
+        }
+      }
     }
   ],
   "evidence": {
@@ -187,6 +214,40 @@
           "id": "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3559",
           "language": "da",
           "edition": "H. C. Andersen to Heinrich Zeise, 6 March 1845, SDU 3559; edited digital text"
+        }
+      ]
+    },
+    "Henriette Wulff in letters of 1832, 1841 and 1844": {
+      "for": [
+        "personas/henriette-wulff.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://andersen.sdu.dk/brevbase/brev.html?bid=458",
+          "language": "da",
+          "edition": "Henriette Wulff to H. C. Andersen, Petersgaard, 13 July 1832, SDU 458, letter 9; the manuscript is headed 1831, the editors correct it to 1832; edited digital text"
+        },
+        {
+          "id": "url:https://andersen.sdu.dk/brevbase/brev.html?bid=2199",
+          "language": "da",
+          "edition": "Henriette Wulff to H. C. Andersen, 17 September 1841, SDU 2199, letter 92; edited digital text"
+        },
+        {
+          "id": "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3097",
+          "language": "da",
+          "edition": "Henriette Wulff to H. C. Andersen, Lisbon, 6 January 1844, SDU 3097, letter 108; edited digital text"
+        }
+      ]
+    },
+    "Museum Odense on the Wulff family": {
+      "for": [
+        "personas/henriette-wulff.md"
+      ],
+      "sources": [
+        {
+          "id": "url:https://museumodense.dk/udgivelser/h-c-andersen-og-familierne-wulff-og-koch/",
+          "language": "da",
+          "edition": "Harry Rasmussen, H.C. Andersen og familierne Wulff og Koch, Museum Odense, Anderseniana, online article dated 1 January 2008"
         }
       ]
     }
