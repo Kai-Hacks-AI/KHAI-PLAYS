@@ -2,6 +2,7 @@
 import type { Role } from './authorization.ts';
 import { Stop } from './authorization.ts';
 import { checkPlaying, setUpPlaying, startPlaying } from './playing.ts';
+import { checkResearching, setUpResearching, startResearching } from './researching.ts';
 import { check, setUp, start, type Stage } from './session.ts';
 import { checkWriting, giveBack, setUpWriting, startWriting } from './writing.ts';
 
@@ -22,6 +23,7 @@ export const KINDS: Record<Role, Kind> = {
   reading: { name: 'a reading', takes: [], check, setup: setUp, start },
   writing: { name: 'a writing session', takes: ['tale', 'reserve'], check: checkWriting, setup: setUpWriting, start: startWriting, return: giveBack },
   playing: { name: 'a play in turns', takes: ['reserve'], check: checkPlaying, setup: setUpPlaying, start: startPlaying },
+  researching: { name: 'a research session', takes: ['reserve'], check: checkResearching, setup: setUpResearching, start: startResearching },
 };
 
 export function kindFor(role: Role, { tale, reserve }: More): Kind {

@@ -10,29 +10,30 @@ import type { Adapter } from './adapter.ts';
 import { EFFORTS, Stop, type Role, type Session } from './authorization.ts';
 import { claudeCode } from './claude-code.ts';
 import { codex } from './codex.ts';
-import { dryRun, dryRunForPlaying, dryRunForWriting, NEUTRAL } from './dry-run.ts';
+import { dryRun, dryRunForPlaying, dryRunForResearching, dryRunForWriting, NEUTRAL } from './dry-run.ts';
 import { kindFor } from './kinds.ts';
 import { refuseBilledKeys, storeOf } from './login.ts';
 import { homeOf, needNode24, readMachine, writeMachine, type Machine } from './machine.ts';
 import { asMessage } from './message.ts';
 import { refusePlace } from './room.ts';
 import { tryPlaying } from './playing-trial.ts';
+import { tryResearching } from './researching-trial.ts';
 import { publish, type Stage } from './session.ts';
 import { tryOut } from './try-out.ts';
 import { invented, TRIAL_SKILL, tryWriting } from './writing-trial.ts';
 
 const HELP = `khai-plays machine [--clone <folder>] [--rooms <folder>] [--programs <folder>]
     where things lie on this computer, and what is missing
-khai-plays try <program> <version> [writing | playing]
-    tries a program with a stand-in for the model, as for a reading, for an author or for a play in turns. No model is asked
+khai-plays try <program> <version> [writing | playing | researching]
+    tries a program with a stand-in for the model, as for a reading, for an author, for a play in turns or for a Dramaturg on the web. No model is asked
 khai-plays login <program>
     logs in once, in the browser. The login is kept for these sessions only
-khai-plays dry-run <program> <version> <model> <effort> [writing | playing]
+khai-plays dry-run <program> <version> <model> <effort> [writing | playing | researching]
     one neutral message through the real login, before a session. It asks the model once, for a play twice, and it never counts
 khai-plays session <unit> <authorization> check [--tale <folder>]
     the same trial with the message of this session, and with its files if it writes. No model is asked
 khai-plays session <unit> <authorization> setup [--tale <folder>] [--reserve]
-    makes the room. The pages of a tale lie in no repository, so say where. The reserve is only for a writing session or a play that failed for a technical reason
+    makes the room. The pages of a tale lie in no repository, so say where. The reserve is only for a writing session, a play or a research session that failed for a technical reason
 khai-plays session <unit> <authorization> start
     the session itself. It asks the model, and it can't be done twice
 khai-plays session <unit> <authorization> return [--seen <SHA-256>]
@@ -132,20 +133,21 @@ async function main([what, ...words]: string[]): Promise<number> {
   const wrong = () => { console.error(HELP); return 2; };
   if (what === 'machine' && words.length % 2 === 0 && words.every((word, at) => at % 2 || ['--clone', '--rooms', '--programs'].includes(word))) { needNode24(process.versions.node); return machine(words) ? 0 : 1; }
   if (what === 'login' && words.length === 1 && adapterFor(words[0])) { needNode24(process.versions.node); await login(adapterFor(words[0])!); return 0; }
-  const forWhat = ['writing', 'playing'].includes(words.at(-1)!) ? words.at(-1) : 'reading';
+  const forWhat = ['writing', 'playing', 'researching'].includes(words.at(-1)!) ? words.at(-1) : 'reading';
   const plain = forWhat === 'reading' ? words : words.slice(0, -1);
   if (what === 'try' && plain.length === 2 && adapterFor(plain[0])) {
     needNode24(process.versions.node);
     const adapter = adapterFor(plain[0])!;
     const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: plain[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
     if (forWhat === 'playing') return await tryPlaying(stage(), adapter, { ...session, turns: 2, director: { instructions: null }, performers: ['A', 'B'].map(name => ({ name, instructions: null })) }, { director: asMessage(NEUTRAL), 'performer-1': asMessage(NEUTRAL), 'performer-2': asMessage(NEUTRAL) }, say) ? 0 : 1;
+    if (forWhat === 'researching') return await tryResearching(stage(), adapter, { ...session, searches: 2, pages: 2 }, asMessage(NEUTRAL), say) ? 0 : 1;
     if (forWhat === 'writing') return await tryWriting(stage(), adapter, { ...session, skill: TRIAL_SKILL }, invented(NEUTRAL), say) ? 0 : 1;
     return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
   }
   if (what === 'dry-run' && plain.length === 4 && adapterFor(plain[0]) && EFFORTS.includes(plain[3])) {
     needNode24(process.versions.node);
     const [, version, model, effort] = plain;
-    return await { reading: dryRun, writing: dryRunForWriting, playing: dryRunForPlaying }[forWhat as Role](stage(), adapterFor(plain[0])!, { version, model, effort }) ? 0 : 1;
+    return await { reading: dryRun, writing: dryRunForWriting, playing: dryRunForPlaying, researching: dryRunForResearching }[forWhat as Role](stage(), adapterFor(plain[0])!, { version, model, effort }) ? 0 : 1;
   }
   if (what === 'session') {
     const asked = sessionWords(words);

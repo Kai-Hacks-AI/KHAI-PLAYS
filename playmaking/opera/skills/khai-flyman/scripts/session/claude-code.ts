@@ -34,7 +34,8 @@ const recordsIn = (room: Room): Item[] => {
 const remarksOn = (said: Item[]) => said.some(item => item.rate_limit_info?.isUsingOverage === true) ? ['the subscription was at its limit, and extra usage was billed'] : [];
 const isGreeting = (item: Item) => item.type === 'system' && item.subtype === 'init';
 
-function ranBy(init: Item, answers: Item[], results: Item[], requests: Item[], skills: (all: string[]) => string[]): Ran {
+function ranBy(init: Item, answers: Item[], results: Item[], requests: Item[], skills: (all: string[]) => string[], own: string | null = null): Ran {
+  const connectors = Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => one?.name === own && one?.status !== 'connected' ? `no ${own}` : String(one?.name)) : ['unknown'];
   return {
     program: 'Claude Code',
     version: different([init.claude_code_version, ...requests.map(item => item.version)]),
@@ -42,7 +43,8 @@ function ranBy(init: Item, answers: Item[], results: Item[], requests: Item[], s
     effort: different(requests.map(item => item.params?.output_config?.effort ?? 'none')),
     tools: Array.isArray(init.tools) ? init.tools.map(String) : ['unknown'],
     otherSkills: Array.isArray(init.skills) && init.skills.every((one: unknown) => typeof one === 'string') ? skills(init.skills) : ['unknown'],
-    connectors: Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => String(one?.name)) : ['unknown'],
+    // The runner's own door is none. If it isn't there, that is a difference.
+    connectors: own === null ? connectors : connectors.includes(own) ? connectors.filter(one => one !== own) : [...connectors, `no ${own}`],
   };
 }
 /** Without the tool for Skills the two that stay can't be used. An author is offered our one Skill and has no other. */
@@ -52,13 +54,13 @@ const beside = (skill: string | null) => (all: string[]) => skill === null ? all
 const FOR_WRITING = { disableBundledSkills: true, skillOverrides: Object.fromEntries([...SKILLS_THAT_STAY, 'eval-builder'].map(name => [name, 'off'])) };
 
 /** More than one message in the same conversation. How the program is started differs from one kind of session to the next, and how it is heard doesn't. */
-const talking = (tools: string[], start: Talking['words']): Talking => ({
+const talking = (tools: string[], start: Talking['words'], { door = null, variables = {} }: { door?: string | null; variables?: Record<string, string> } = {}): Talking => ({
   tools,
   words: (session, conversation, room) => [...start(session, conversation, room), ...(conversation ? ['--resume', conversation] : [])],
-  variables: { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
+  variables: { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', ...variables },
   greets(line, skill) {
     const [item] = lines(line);
-    return item && isGreeting(item) ? ranBy(item, [], [], [], beside(skill)) : null;
+    return item && isGreeting(item) ? ranBy(item, [], [], [], beside(skill), door) : null;
   },
   speaks: line => lines(line)[0]?.type === 'assistant',
   records: room => recordsIn(room).filter(item => item.type !== 'no JSON'),
@@ -68,7 +70,7 @@ const talking = (tools: string[], start: Talking['words']): Talking => ({
     const answers = said.filter(item => item.type === 'assistant');
     const results = said.filter(item => item.type === 'result');
     const [result] = results;
-    const ran = init ? ranBy(init, answers, results, recordsIn(room).filter(item => item.type === 'api-request'), beside(skill)) : null;
+    const ran = init ? ranBy(init, answers, results, recordsIn(room).filter(item => item.type === 'api-request'), beside(skill), door) : null;
     const used = answers.some(({ message }) => Array.isArray(message?.content) && message.content.some((block: Item) => /tool/.test(block.type)));
     const good = init !== undefined && init.apiKeySource === 'none' && !said.some(item => item.type === 'no JSON') && results.length === 1 && !result.is_error && result.subtype === 'success' && result.stop_reason === 'end_turn' && (tools.length > 0 || !used && result.num_turns === 1);
     return { answer: typeof result?.result === 'string' ? result.result : '', ran, conversation: typeof init?.session_id === 'string' ? init.session_id : null, good, remarks: remarksOn(said) };
@@ -77,7 +79,12 @@ const talking = (tools: string[], start: Talking['words']): Talking => ({
 
 const different = (values: unknown[]) => [...new Set(values.filter(value => typeof value === 'string' && value))].join(' + ') || 'unknown';
 
-const withoutTools: Adapter['words'] = ({ model, effort, instructions }, room) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true }), ...(instructions ? ['--system-prompt-file', room.opening] : [])];
+const alone = (tools: string, { model, effort, instructions }: Parameters<Adapter['words']>[0], room: Room) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', tools, '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true }), ...(instructions ? ['--system-prompt-file', room.opening] : [])];
+const withoutTools: Adapter['words'] = (session, room) => alone('', session, room);
+
+/** Its own search, and the runner's tool in place of its own one, which would let another model read the page and hand on a summary. */
+const [SEARCH, DOOR] = ['WebSearch', 'web'];
+const OPEN = `mcp__${DOOR}__open`;
 
 export function claudeCode({ managed = managedPlaces() }: { managed?: string[] } = {}): Adapter {
   const own = (room: { home: string; config: string; temp: string }) => ({
@@ -174,6 +181,12 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
     ]),
 
     playing: talking([], (session, _, room) => withoutTools({ instructions: null, ...session }, room)),
+
+    // Before each search the program asks the runner whether it may, because the search isn't on the list of what is allowed.
+    researching: talking([SEARCH, OPEN], ({ web, ...session }, _, room) => [
+      ...alone(SEARCH, { instructions: null, ...session }, room), '--disallowedTools', 'Bash,WebFetch,Agent,Task',
+      '--mcp-config', JSON.stringify({ mcpServers: { [DOOR]: { type: 'http', url: web } } }), '--allowedTools', OPEN, '--permission-prompt-tool', `mcp__${DOOR}__may`,
+    ], { door: DOOR, variables: { ENABLE_TOOL_SEARCH: 'false' } }),
 
     keepIn: store => ({ CLAUDE_CONFIG_DIR: store }),
 

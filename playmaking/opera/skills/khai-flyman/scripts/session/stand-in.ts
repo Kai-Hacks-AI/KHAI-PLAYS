@@ -43,6 +43,19 @@ export function inMessages(body: any, what: string | { id: string; name: string;
   ]);
 }
 
+/** Whether a request is the search that the program sends for one query, and the answer to it with one invented page. */
+export const isSearch = (body: any): boolean => (body.tools ?? []).some((tool: any) => String(tool.type).startsWith('web_search'));
+export function found(body: any): string {
+  const block = (index: number, content_block: object, delta?: object): [string, object][] => [['content_block_start', { index, content_block }], ...(delta ? [['content_block_delta', { index, delta }] as [string, object]] : []), ['content_block_stop', { index }]];
+  return events([
+    ['message_start', { message: { id: 'msg_search', type: 'message', role: 'assistant', model: body.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 10, output_tokens: 1 } } }],
+    ...block(0, { type: 'server_tool_use', id: 'srvtoolu_1', name: 'web_search', input: {} }, { type: 'input_json_delta', partial_json: '{"query":"trial"}' }),
+    ...block(1, { type: 'web_search_tool_result', tool_use_id: 'srvtoolu_1', content: [{ type: 'web_search_result', title: 'A quay', url: 'https://example.org/quay', encrypted_content: 'x', page_age: null }] }),
+    ...block(2, { type: 'text', text: '' }, { type: 'text_delta', text: 'One page.' }),
+    ['message_delta', { delta: { stop_reason: 'end_turn', stop_sequence: null }, usage: { output_tokens: 20 } }], ['message_stop', {}],
+  ]);
+}
+
 /** The way of Codex. */
 export const responses: Speech = {
   path: '/v1/responses',

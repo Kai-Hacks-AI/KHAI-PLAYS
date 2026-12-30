@@ -1,7 +1,7 @@
 // Puts the files of an authorization into one message, in its order. The same files always give the same message.
 import { createHash } from 'node:crypto';
 import { stringify } from 'yaml';
-import type { Accepted, AcceptedFile, AcceptedPlaying } from './accepted.ts';
+import type { Accepted, AcceptedFile, AcceptedPlaying, AcceptedResearching } from './accepted.ts';
 import { SKILLS, split, Stop, type Part, type Session } from './authorization.ts';
 
 export type Message = { text: string; sha256: string; characters: number; /** What stands in place of the program's own words, or null. */ opening: string | null };
@@ -77,10 +77,14 @@ export function layOut({ commissionFolder, files, opening, authorization }: Pick
 /** One text under the other. Only the page that begins with `asks` stands without its title. */
 const asTexts = (files: AcceptedFile[], asks: string): string => `${files.map(file => {
   const { front, body } = open(file);
-  if (file.path.startsWith(asks)) return body;
+  // A Skill begins with a heading of its own, and what stands above it is for the program that offers it.
+  if (file.path.startsWith(asks) || file.path.startsWith(`${SKILLS}/`)) return body;
   if (!line(front.title)) throw new Stop(`${file.path}: it has no title`);
   return proseOf(front, body);
 }).join('\n\n')}\n`;
+
+/** The page of the Position, its Skill, texts and what to look for, as one message. */
+export const layOutResearch = ({ commissionFolder, files, opening }: Pick<AcceptedResearching, 'commissionFolder' | 'files' | 'opening'>): Message => asMessage(asTexts(files, `${commissionFolder}/dramaturg-`), opening && open(opening).body);
 
 /** What somebody in a play hears first, as far as it is known before the play. For a performer the first scene comes after it. */
 export function layOutPart({ commissionFolder, parts }: Pick<AcceptedPlaying, 'commissionFolder' | 'parts'>, part: Part): Message {
