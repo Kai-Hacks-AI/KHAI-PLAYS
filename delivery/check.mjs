@@ -1118,6 +1118,33 @@ function requiredDefaultTip({ defaultBranch, remote = 'origin' }) {
   return tip;
 }
 
+// True for what GitHub's "Update branch" makes: the second parent is a commit of the base, and the result is exactly what Git
+// makes of the two by itself. A conflict that somebody resolved is work, and work belongs in a commit that can be read.
+function onlyTakesInBase(sha, base) {
+  const [first, second, ...more] = git('show', '-s', '--format=%P', sha).trim().split(' ');
+  if (!second || more.length || !isAncestor(second, base)) return false;
+  try {
+    return git('merge-tree', '--write-tree', first, second).trim() === git('rev-parse', `${sha}^{tree}`).trim();
+  } catch (error) {
+    if (error.status === 1) return false;
+    throw error;
+  }
+}
+
+// A Workshop can have been started from another open Rehearsal of the same unit. Its paths are right, and once it has taken in
+// its own base it is up to date as well, but it would bring the other Rehearsal's unlanded work along.
+function refuseOtherRehearsal({ to, baseSha, headSha, remote = 'origin' }) {
+  const prefix = `refs/remotes/${remote}/`;
+  const others = git('for-each-ref', '--format=%(refname)', `${prefix}rehearsal/`).split('\n').filter(ref => ref && ref !== `${prefix}${to}`);
+  const count = (...without) => Number(git('rev-list', '--count', headSha, '--not', baseSha, ...without));
+  const all = count();
+  const other = others.find(ref => count(ref) !== all);
+  if (other) {
+    reject(`The Workshop brings work of another Rehearsal, ${other.slice(prefix.length)}.`,
+      `Start it from ${to} and take over only its own commits.`);
+  }
+}
+
 // True when the head brings a default-branch commit that the Rehearsal (base) lacks.
 function bringsDefaultHistory(head, tip, base) {
   let bases = [];
@@ -1738,13 +1765,15 @@ function checkNewRoute(route, paths) {
   if (bringsDefaultHistory(headSha, defaultTip, baseSha)) {
     reject('Hidden merge of the default branch;', 'use a Sync, or start the Workshop from the Rehearsal.');
   }
-  // Ruling X13 (#278, step C): Castings carry linear history. A merge in a Casting, Closing Casting or Hotfix
-  // could hide another unlanded line, and parent topology cannot tell that apart from taking in the Rehearsal.
-  // The Sync is the only route that merges.
-  if (git('rev-list', '--merges', `${baseSha}..${headSha}`).trim()) {
-    reject('A Casting, Closing Casting or Hotfix must not contain merge commits.',
-      'Rebase the Workshop onto the Rehearsal tip (on GitHub, Update with rebase). Only a Sync merges.');
+  // Ruling X13 (#278, step C), as the Owner changed it (company/141): a Casting, Closing Casting or Hotfix may be brought
+  // current by merging its own base, which keeps the names of its commits. Any other merge could hide another line.
+  const strange = git('rev-list', '--merges', `${baseSha}..${headSha}`).split('\n').filter(Boolean)
+    .find(sha => !onlyTakesInBase(sha, baseSha));
+  if (strange) {
+    reject(`A Casting, Closing Casting or Hotfix must not contain merge commits, except one that takes in its own Rehearsal and changes nothing else. ${strange.slice(0, 7)} is another one.`,
+      'Merge only the Rehearsal into the Workshop (on GitHub, Update branch). If the two conflict, rebase the Workshop onto the Rehearsal tip.');
   }
+  refuseOtherRehearsal(route);
 
   if (closed) reject('The Rehearsal is closed.', 'Only a pure Sync or Opening can proceed.');
 

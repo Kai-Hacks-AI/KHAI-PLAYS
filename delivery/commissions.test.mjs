@@ -519,7 +519,7 @@ test('Step C refuses old source and target forms with branch guidance', t => {
   }
 });
 
-test('X13 Castings, Closing Castings and Hotfixes carry linear history', t => {
+test('X13 Castings, Closing Castings and Hotfixes hold no merge that hides another line or work of its own', t => {
   const f = fixture(t);
   const second = { ...original, [c2]: json({ ...two, unit: one.unit }) };
   const tip = f.tree(second, f.start);
@@ -536,7 +536,8 @@ test('X13 Castings, Closing Castings and Hotfixes carry linear history', t => {
   // The same work rebased onto the Rehearsal tip passes.
   const rebased = f.tree({ ...work, [a]: 'Workshop work' }, first);
   f.verdict('rebased onto own Rehearsal tip', 'Casting', { base: first, head: rebased });
-  // Any merge is refused: taking in the own Rehearsal, in either parent order, and hiding another Rehearsal.
+  // Refused: taking in the own Rehearsal with a conflict that somebody resolved, the own Rehearsal as the first parent, and
+  // hiding another Rehearsal. What passes is in base-sync.test.ts.
   const reversed = f.tree({ ...work, [a]: 'Workshop work' }, first, workshop);
   for (const [what, head] of [['merge own Rehearsal tip', clean], ['own Rehearsal as first parent', reversed]]) {
     const result = f.verdict(what, false, { base: first, head });
