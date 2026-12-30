@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
-import type { Adapter } from './adapter.ts';
+import type { Adapter, Talking } from './adapter.ts';
 import { Stop, WRITING_TOOLS } from './authorization.ts';
 import { installed } from './machine.ts';
 import type { End, Ran } from './record.ts';
@@ -45,13 +45,39 @@ function ranBy(init: Item, answers: Item[], results: Item[], requests: Item[], s
     connectors: Array.isArray(init.mcp_servers) ? init.mcp_servers.map((one: Item) => String(one?.name)) : ['unknown'],
   };
 }
-/** An author is offered our one Skill and has no other. */
-const beside = (skill: string) => (all: string[]) => all.includes(skill) ? all.filter(one => one !== skill) : [...all, `no ${skill}`];
+/** Without the tool for Skills the two that stay can't be used. An author is offered our one Skill and has no other. */
+const beside = (skill: string | null) => (all: string[]) => skill === null ? all.filter(one => !SKILLS_THAT_STAY.includes(one)) : all.includes(skill) ? all.filter(one => one !== skill) : [...all, `no ${skill}`];
 
 /** The two Skills that stay beside the others can be switched off one by one, and so can one that comes with a login. */
 const FOR_WRITING = { disableBundledSkills: true, skillOverrides: Object.fromEntries([...SKILLS_THAT_STAY, 'eval-builder'].map(name => [name, 'off'])) };
 
+/** More than one message in the same conversation. How the program is started differs from one kind of session to the next, and how it is heard doesn't. */
+const talking = (tools: string[], start: Talking['words']): Talking => ({
+  tools,
+  words: (session, conversation, room) => [...start(session, conversation, room), ...(conversation ? ['--resume', conversation] : [])],
+  variables: { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
+  greets(line, skill) {
+    const [item] = lines(line);
+    return item && isGreeting(item) ? ranBy(item, [], [], [], beside(skill)) : null;
+  },
+  speaks: line => lines(line)[0]?.type === 'assistant',
+  records: room => recordsIn(room).filter(item => item.type !== 'no JSON'),
+  read(output, room, skill) {
+    const said = lines(output);
+    const init = said.find(isGreeting);
+    const answers = said.filter(item => item.type === 'assistant');
+    const results = said.filter(item => item.type === 'result');
+    const [result] = results;
+    const ran = init ? ranBy(init, answers, results, recordsIn(room).filter(item => item.type === 'api-request'), beside(skill)) : null;
+    const used = answers.some(({ message }) => Array.isArray(message?.content) && message.content.some((block: Item) => /tool/.test(block.type)));
+    const good = init !== undefined && init.apiKeySource === 'none' && !said.some(item => item.type === 'no JSON') && results.length === 1 && !result.is_error && result.subtype === 'success' && result.stop_reason === 'end_turn' && (tools.length > 0 || !used && result.num_turns === 1);
+    return { answer: typeof result?.result === 'string' ? result.result : '', ran, conversation: typeof init?.session_id === 'string' ? init.session_id : null, good, remarks: remarksOn(said) };
+  },
+});
+
 const different = (values: unknown[]) => [...new Set(values.filter(value => typeof value === 'string' && value))].join(' + ') || 'unknown';
+
+const withoutTools: Adapter['words'] = ({ model, effort, instructions }, room) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true }), ...(instructions ? ['--system-prompt-file', room.opening] : [])];
 
 export function claudeCode({ managed = managedPlaces() }: { managed?: string[] } = {}): Adapter {
   const own = (room: { home: string; config: string; temp: string }) => ({
@@ -84,7 +110,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
 
     shutIn: own,
 
-    words: ({ model, effort, instructions }, room) => ['-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', '', '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify({ disableBundledSkills: true }), ...(instructions ? ['--system-prompt-file', room.opening] : [])],
+    words: withoutTools,
 
     login: {
       file: '.credentials.json',
@@ -125,7 +151,7 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       const kept = recordsIn(room);
       const requests = kept.filter(item => item.type === 'api-request');
       const sent = sentBy(kept, message, room.folder);
-      const ran = init ? ranBy(init, answers, results, requests, all => all.filter(one => !SKILLS_THAT_STAY.includes(one))) : null;
+      const ran = init ? ranBy(init, answers, results, requests, beside(null)) : null;
 
       const [result] = results;
       const end = ((): End => {
@@ -142,28 +168,12 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
       return { answer, ran, end, remarks, sent };
     },
 
-    writing: {
-      words: ({ model, effort }, conversation) => [
-        '-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', WRITING_TOOLS.join(','), '--disallowedTools', 'Bash,WebFetch,WebSearch,Agent,Task',
-        '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify(FOR_WRITING), '--permission-mode', 'acceptEdits', ...(conversation ? ['--resume', conversation] : []),
-      ],
-      variables: { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
-      greets(line, skill) {
-        const [item] = lines(line);
-        return item && isGreeting(item) ? ranBy(item, [], [], [], beside(skill)) : null;
-      },
-      speaks: line => lines(line)[0]?.type === 'assistant',
-      records: room => recordsIn(room).filter(item => item.type !== 'no JSON'),
-      read(output, room, skill) {
-        const said = lines(output);
-        const init = said.find(isGreeting);
-        const results = said.filter(item => item.type === 'result');
-        const [result] = results;
-        const ran = init ? ranBy(init, said.filter(item => item.type === 'assistant'), results, recordsIn(room).filter(item => item.type === 'api-request'), beside(skill)) : null;
-        const good = init !== undefined && init.apiKeySource === 'none' && !said.some(item => item.type === 'no JSON') && results.length === 1 && !result.is_error && result.subtype === 'success' && result.stop_reason === 'end_turn';
-        return { answer: typeof result?.result === 'string' ? result.result : '', ran, conversation: typeof init?.session_id === 'string' ? init.session_id : null, good, remarks: remarksOn(said) };
-      },
-    },
+    writing: talking(WRITING_TOOLS, ({ model, effort }) => [
+      '-p', '--model', model, '--effort', effort, '--output-format', 'stream-json', '--verbose', '--tools', WRITING_TOOLS.join(','), '--disallowedTools', 'Bash,WebFetch,WebSearch,Agent,Task',
+      '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify(FOR_WRITING), '--permission-mode', 'acceptEdits',
+    ]),
+
+    playing: talking([], (session, _, room) => withoutTools({ instructions: null, ...session }, room)),
 
     keepIn: store => ({ CLAUDE_CONFIG_DIR: store }),
 

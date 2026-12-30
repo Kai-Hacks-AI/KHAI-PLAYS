@@ -4,7 +4,7 @@ import { hashOf, linesOf as linesOfAll } from './sent.ts';
 
 type Item = Record<string, any>;
 /** Each line around the message that the program itself wrote, and how many parts no record shows. */
-export type Request = { said: string[]; unknown: number };
+export type Request = { said: string[]; unknown: number; /** Our messages and the answers, in their order. */ talk: string[] };
 /** The lines of the first request in a trial, and all that the program said there at any time. */
 export type Expected = { first: string[]; ever: string[] };
 /** Nothing else, something that isn't as in the trial, or only words that the program added later on. */
@@ -26,6 +26,12 @@ function wordsOf(message: Item, ours: string[], asked: string[], room: string): 
   // What the author gives to a Skill comes back under this word.
   return lines.filter(line => !asked.includes(line));
 }
+
+/** Our own messages and the words of the model. */
+const talkOf = ({ role, content }: Item, ours: string[]): string[] => {
+  const texts = blocksOf(content).filter(block => block.type === 'text').map(block => String(block.text));
+  return role === 'assistant' ? texts.length ? [texts.join('')] : [] : role === 'user' ? texts.filter(text => ours.includes(text)) : [];
+};
 
 /** Every request of a session, in order. A part that no record shows is counted, because nobody knows what it was. */
 export function requestsOf(kept: Item[], ours: string[], room: string): Request[] {
@@ -57,6 +63,7 @@ export function requestsOf(kept: Item[], ours: string[], room: string): Request[
     const shown = Array.isArray(system) && Array.isArray(tools);
     const messages = hashes.map(hash => parts.get(hash));
     return {
+      talk: messages.flatMap(one => one ? talkOf(one, ours) : []),
       unknown: messages.filter(one => !one).length + (whole ? 0 : 1) + (shown ? 0 : 1),
       said: [
         ...Object.keys({ ...more, ...params }).filter(key => !SETTINGS.includes(key)).map(key => `a setting that nobody knows: ${key}`),
@@ -66,6 +73,13 @@ export function requestsOf(kept: Item[], ours: string[], room: string): Request[
       ],
     };
   });
+}
+
+/** Whether the last request held every message and every answer before it, and nothing twice. */
+export function isWhole(requests: Request[], ours: string[], answers: string[]): boolean {
+  const wanted = ours.flatMap((message, at) => at < answers.length ? [message, answers[at]] : [message]);
+  const talk = requests.at(-1)?.talk ?? [];
+  return talk.length === wanted.length && talk.every((one, at) => one === wanted[at]);
 }
 
 const without = (all: string[], taken: string[]) => { const left = [...taken]; return all.filter(line => { const at = left.indexOf(line); if (at < 0) return true; left.splice(at, 1); return false; }); };

@@ -1,4 +1,4 @@
-// Reads the authorization of one reading or of one writing session and says what is wrong with it. It touches nothing else.
+// Reads the authorization of one reading, one writing session or one play in turns, and says what is wrong with it. It touches nothing else.
 import { parse } from 'yaml';
 
 /** The session doesn't go on. The message says why, one reason in a line. */
@@ -10,9 +10,20 @@ export type Session = { id: string; model: string; effort: string; program: 'Cla
 export type Made = { path: string; type: string; says: Record<string, string | null> };
 /** A session in which an author writes: the brief, everything else that lies in the folder, and the first message. */
 export type Writing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { message: Listed; inputs: Listed[]; brief: string; /** The one Skill that the author is offered, and what is made with it. */ skill: string; makes: Made[]; /** The one Playhouse from which a Play may borrow. */ house: string | null; reserve: 0 | 1 };
+/** What one of the two in a play hears first, and the text in place of the program's own words. */
+export type Cast = { instructions: Listed | null; message: Listed[] };
+/** The Director brings something in, and the performer answers. The order is the order of play. */
+export const PARTS = ['director', 'performer'] as const;
+export type Part = typeof PARTS[number];
+/** A play in turns: how often it goes round, and what each of the two gets. */
+export type Playing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { turns: number; reserve: 0 | 1 } & Record<Part, Cast>;
 type Common = { id: string; unit: string; commission: string; supersedes: string | null; pin: string; harness: string };
 export type Authorization = Common & { session: Session };
 export type WritingAuthorization = Common & { session: Writing };
+export type PlayingAuthorization = Common & { session: Playing };
+/** The kinds of session. Each has fields, rules and steps of its own, and everything else is the same for all. */
+export const ROLES = ['reading', 'writing', 'playing'] as const;
+export type Role = typeof ROLES[number];
 
 export const REPOSITORY = 'Kai-Hacks-AI/KHAI-PLAYS';
 export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
@@ -21,16 +32,21 @@ export const isUnit = (value: unknown): value is string => typeof value === 'str
 const COMMIT = /^[0-9a-f]{40}$/;
 const PLAIN_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(\/[A-Za-z0-9_][A-Za-z0-9._-]*)+$/;
 const LONGEST = 180;
+const MOST_TURNS = 20;
 
 const FIELDS = {
   authorization: ['title', 'language', 'type', 'id', 'guid', 'commission', 'unit', 'supersedes', 'definition_pin', 'evidence_pins', 'sessions', 'reserve', 'ceiling', 'stop_rules', 'cost_ceiling'],
   definition_pin: ['repo', 'commit'],
   evidence_pins: ['promptbook_sha256', 'scorer_sha256', 'harness_commit'],
-  session: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'instructions', 'layout', 'message'],
-  reserve: ['reading'],
-  writing: ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes', 'skill', 'makes', 'message', 'inputs'],
-  writingReserve: ['writing'],
+  cast: ['instructions', 'message'],
   file: ['path', 'sha256'],
+};
+
+const EVERY = ['id', 'role', 'model', 'effort', 'program', 'tools', 'minutes'];
+const SESSION: Record<Role, string[]> = {
+  reading: [...EVERY, 'instructions', 'layout', 'message'],
+  writing: [...EVERY, 'skill', 'makes', 'message', 'inputs'],
+  playing: [...EVERY, 'turns', ...PARTS],
 };
 
 export const commissionFolder = ({ unit, commission }: { unit: string; commission: string }) => `${unit}/commissions/${commission}`;
@@ -50,12 +66,12 @@ export function split(text: string, name: string): { front: Record<string, unkno
   return { front: front as Record<string, unknown>, body: found[2] };
 }
 
-/** What a reader may get: one question from the commission, and finished texts of the same unit or reading copies of them. Everything not named here is refused. */
-function kindOf(path: string, unit: string, commission: string): 'question' | 'text' | null {
+/** What a reader or one of the two in a play may get: the one page of the commission that asks it, and finished texts of the same unit or reading copies of them. Everything not named here is refused. */
+function kindOf(path: string, unit: string, commission: string, asks: 'reading' | Part = 'reading'): 'question' | 'text' | null {
   const inCommission = `${commissionFolder({ unit, commission })}/`;
   if (path.startsWith(inCommission)) {
     const name = path.slice(inCommission.length);
-    return /^reading-[a-z0-9-]+\.md$/.test(name) ? 'question' : /^text-[a-z0-9-]+\.md$/.test(name) ? 'text' : null;
+    return new RegExp(`^${asks}-(?!opening\\.md$)[a-z0-9-]+\\.md$`).test(name) ? 'question' : /^text-[a-z0-9-]+\.md$/.test(name) ? 'text' : null;
   }
   if (!path.startsWith(`${unit}/`) || !path.endsWith('.md')) return null;
   const parts = path.slice(unit.length + 1).split('/');
@@ -91,8 +107,8 @@ function mayBeMade(path: string, unit: string, commission: string): boolean {
 type Fields = (value: unknown, names: string[], where: string) => Record<string, unknown>;
 type Given = { one: Record<string, unknown>; unit: string; commission: string; reserve: 0 | 1; check(good: boolean, problem: string): void; fields: Fields; listed(value: unknown, where: string): Listed[] };
 
-/** Everything that both roles have in common, and then what the one role asks for. */
-function readAll<S>(text: string, role: 'reading' | 'writing', own: (given: Given) => S): Common & { session: S & Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> } {
+/** Everything that all roles have in common, and then what the one role asks for. */
+function readAll<S>(text: string, role: Role, own: (given: Given) => S): Common & { session: S & Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> } {
   const problems: string[] = [];
   const check = (good: boolean, problem: string) => { if (!good) problems.push(problem); };
   const fields = (value: unknown, names: string[], where: string): Record<string, unknown> => {
@@ -131,15 +147,15 @@ function readAll<S>(text: string, role: 'reading' | 'writing', own: (given: Give
   const sessions = Array.isArray(all.sessions) ? all.sessions : [];
   check(sessions.length === 1, `the authorization of a ${role} holds exactly one session`);
   const its = (sessions[0] as { role?: unknown } | undefined)?.role;
-  if (its !== undefined && its !== role) throw new Stop([...problems, role === 'reading' ? 'the session: only the role reading is meant here' : 'the session: this is no writing, its role is another one'].join('\n'));
-  const one = fields(sessions[0], role === 'reading' ? FIELDS.session : FIELDS.writing, 'the session');
+  if (its !== undefined && its !== role) throw new Stop([...problems, role === 'reading' ? 'the session: only the role reading is meant here' : `the session: this is no ${role}, its role is another one`].join('\n'));
+  const one = fields(sessions[0], SESSION[role], 'the session');
   check(typeof one.id === 'string' && /^[A-Z]\d{1,2}$/.test(one.id), 'the session: id is no letter with a number');
   check(typeof one.model === 'string' && /^(claude-[a-z]+-\d+(-\d+)*|gpt-\d+(\.\d+)*(-[a-z]+)*)$/.test(one.model) && !one.model.endsWith('-latest'), 'the session: model has no exact version');
   check(EFFORTS.includes(one.effort as string), 'the session: effort is unknown');
   const program = typeof one.program === 'string' ? /^(Claude Code|Codex) (\d+\.\d+\.\d+)$/.exec(one.program) : null;
   check(program !== null, 'the session: program is not Claude Code or Codex with an exact version');
   check(Number.isInteger(one.minutes) && (one.minutes as number) >= 1 && (one.minutes as number) <= LONGEST, `the session: minutes is no whole number from 1 to ${LONGEST}`);
-  const reserve = fields(all.reserve, role === 'reading' ? FIELDS.reserve : FIELDS.writingReserve, 'reserve')[role];
+  const reserve = fields(all.reserve, [role], 'reserve')[role];
   check(reserve === 0 || reserve === 1, `reserve: a ${role} has one in reserve or none`);
   check(all.ceiling === 1 + Number(reserve), `ceiling is not the ${role} and its reserve`);
   const session = own({ one, unit: String(all.unit), commission: String(all.commission), reserve: Number(reserve) as 0 | 1, check, fields, listed });
@@ -152,17 +168,20 @@ function readAll<S>(text: string, role: 'reading' | 'writing', own: (given: Give
   };
 }
 
+/** The text in place of the program's own words, or null. */
+function openingIn(value: unknown, { unit, commission, check, fields }: Pick<Given, 'unit' | 'commission' | 'check' | 'fields'>): Listed | null {
+  if (value === null || value === undefined) return null;
+  const { path, sha256 } = fields(value, FIELDS.file, 'instructions');
+  const inCommission = `${commissionFolder({ unit, commission })}/`;
+  check(typeof path === 'string' && path.startsWith(inCommission) && /^[a-z0-9-]+-opening\.md$/.test(path.slice(inCommission.length)), `instructions: ${JSON.stringify(path)} is no opening text, a file <name>-opening.md of this commission`);
+  check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
+  return { path: String(path), sha256: String(sha256) };
+}
+
 export const readAuthorization = (text: string): Authorization => readAll(text, 'reading', ({ one, unit, commission, check, fields, listed }) => {
   check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
   check(one.layout === 'texts' || one.layout === 'passages', 'the session: layout is neither texts nor passages');
-  let instructions: Listed | null = null;
-  if (one.instructions !== null) {
-    const { path, sha256 } = fields(one.instructions, FIELDS.file, 'instructions');
-    const inCommission = `${commissionFolder({ unit, commission })}/`;
-    check(typeof path === 'string' && path.startsWith(inCommission) && /^[a-z0-9-]+-opening\.md$/.test(path.slice(inCommission.length)), `instructions: ${JSON.stringify(path)} is no opening text, a file <name>-opening.md of this commission`);
-    check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
-    instructions = { path: String(path), sha256: String(sha256) };
-  }
+  const instructions = openingIn(one.instructions, { unit, commission, check, fields });
 
   const message = listed(one.message, 'message');
   const kinds = message.map(({ path }) => kindOf(path, unit, commission));
@@ -208,8 +227,25 @@ export const readWriting = (text: string): WritingAuthorization => readAll(text,
   return { message: { path: String(path), sha256: String(sha256) }, inputs, brief: briefs[0], skill, makes, house: [...houses][0] ?? null, reserve };
 });
 
-/** Which of the two it is. Whether it is right is asked elsewhere. */
-export function roleIn(text: string): 'reading' | 'writing' {
+export const readPlaying = (text: string): PlayingAuthorization => readAll(text, 'playing', ({ one, unit, commission, reserve, check, fields, listed }) => {
+  check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a play has no tool');
+  check(Number.isInteger(one.turns) && (one.turns as number) >= 1 && (one.turns as number) <= MOST_TURNS, `the session: turns is no whole number from 1 to ${MOST_TURNS}`);
+  const castAs = (part: Part): Cast => {
+    const { instructions, message: value } = fields(one[part], FIELDS.cast, `the ${part}`);
+    const message = listed(value, `message of the ${part}`);
+    const kinds = message.map(({ path }) => kindOf(path, unit, commission, part));
+    message.forEach(({ path }, at) => { check(kinds[at] !== null, `${path} must not reach the ${part}`); });
+    check(kinds.filter(kind => kind === 'question').length === 1, `the ${part} needs exactly one page that says what to do, a file ${part}-<name>.md of this commission`);
+    check(kinds[0] === 'question' || kinds.at(-1) === 'question', `what the ${part} is to do has to stand first or last`);
+    return { instructions: openingIn(instructions, { unit, commission, check, fields }), message };
+  };
+  const [director, performer] = PARTS.map(castAs);
+  check(performer.message.length > 1, 'the performer has nothing to play');
+  return { turns: one.turns as number, reserve, director, performer };
+});
+
+/** Which kind it is. Whether it is right is asked elsewhere. */
+export function roleIn(text: string): Role {
   const { sessions } = split(text, 'the authorization').front;
-  return Array.isArray(sessions) && sessions[0]?.role === 'writing' ? 'writing' : 'reading';
+  return ROLES.find(role => Array.isArray(sessions) && sessions[0]?.role === role) ?? 'reading';
 }

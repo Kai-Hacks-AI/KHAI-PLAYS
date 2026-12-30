@@ -19,20 +19,22 @@ export type LoginKind = {
   runsOut?(text: string): number | null;
 };
 
-/** What a program needs to hold an author: tools that reach only the one folder, one Skill, and more than one message in the same conversation. */
-export type ForWriting = {
+/** What a program needs for more than one message in the same conversation. */
+export type Talking = {
+  /** The tools that it has there, and no other. */
+  tools: string[];
   /** How it is started. `conversation` is the number of the one that goes on, or null for a new one. */
-  words(session: Pick<Session, 'model' | 'effort'>, conversation: string | null): string[];
+  words(session: Pick<Session, 'model' | 'effort'> & Partial<Pick<Session, 'instructions'>>, conversation: string | null, room: Room): string[];
   /** Beside what shuts it in: it keeps no memory. */
   variables: Record<string, string>;
-  /** What a line says of the program itself, before it asks the model, or null for any other line. `skill` is the one that was offered. */
-  greets(line: string, skill: string): Ran | null;
+  /** What a line says of the program itself, before it asks the model, or null for any other line. `skill` is the one that was offered, or null if there is none. */
+  greets(line: string, skill: string | null): Ran | null;
   /** Whether this line holds the first words of the model. Then the first request is on record. */
   speaks(line: string): boolean;
   /** Its own records of what it sent, as far as they are written. */
   records(room: Room): Record<string, any>[];
   /** What really ran, the conversation, and whether the message ended well as far as the program tells. */
-  read(output: string, room: Room, skill: string): { answer: string; ran: Ran | null; conversation: string | null; good: boolean; remarks: string[] };
+  read(output: string, room: Room, skill: string | null): { answer: string; ran: Ran | null; conversation: string | null; good: boolean; remarks: string[] };
 };
 
 export type Adapter = {
@@ -48,8 +50,10 @@ export type Adapter = {
   read(output: string, room: Room, message: string, opening: string | null): { answer: string; ran: Ran | null; end: End; remarks: string[]; /** What the program sent, by its own records, or null if they don't show all of it. Only from a program with `showsRequest`. */ sent?: Sent | null };
   /** Its records show each request whole. Then the runner tries it with a stand-in first, and what stands around the message has to be the same in the reading. */
   showsRequest?: boolean;
-  /** Only a program that can hold an author. */
-  writing?: ForWriting;
+  /** Only a program that can hold an author: tools that reach only the one folder, and one Skill. */
+  writing?: Talking;
+  /** Only a program that can play in turns: no tools and no Skill. */
+  playing?: Talking;
   /** Why this program would take the message for more than text, or null. */
   refuses(message: string): string | null;
   /** For its own login: the program keeps it in this folder. */
