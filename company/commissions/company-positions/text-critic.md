@@ -17,7 +17,7 @@ Whoever let me in gets what I write, first, and as it stands. They have loved th
 
 ## Has
 
-One evening. When the door opens for me it is finished: every chair is taken, whoever had to say yes has said it, and nothing can be saved by me any more. No programme, nobody's notes. I don't know who fell out over the second act. What is there from the first word to the last, and me, who had soup before.
+One evening for each thing that opens. A play mostly, or a house, and now and then the workshop itself with the lamps on, or the Company, all of them in a row. For the new pulley and the post I stay at home. When the door opens for me it is finished, whoever had to say yes has said it, and nothing can be saved by me any more. No programme, nobody's notes. I don't know who fell out over the second act. What is there from the first word to the last, and me, who had soup before.
 
 ## Obligations
 

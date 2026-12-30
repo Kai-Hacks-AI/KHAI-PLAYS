@@ -18,7 +18,7 @@ language: en
 
 | Fixed file | SHA-256 |
 |---|---|
-| the page, `text-critic.md` | `6ac5fe61c24239a9f491a649b0efcfd65327a5d915b75038d6cad620d604cf44` |
+| the page, `text-critic.md` | `62c5d0099601316df896557ba8211642c98a10192ede4c64b662a0fcc9533c3a` |
 | the first question, `reading-two-visitors-from-the-work.md` | `5a41c21a58126252008563aa0efdf6b06cf7a78269b906c727efb22bbc89d95a` |
 | the assignment, `reading-in-the-chair.md` | `d239057f2ef9ca43fa2200c3361a0a861160934e9a9a90d0f0e3713c1afd7f45` |
 | the second question, `reading-marks.md` | `12079eade1d61d69c7c3dc2d1c98f986c2648bfc32f21f77e7f82d8e5c2a390f` |
