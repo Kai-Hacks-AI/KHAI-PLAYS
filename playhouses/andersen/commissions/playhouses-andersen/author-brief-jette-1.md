@@ -9,12 +9,11 @@ front_matter:
 
 # Brief for the author who writes Jette anew
 
-There is a page about Henriette Wulff, called Jette, at `playhouses/andersen/personas/henriette-wulff.md`. **Write her anew, in Danish, twice.** Not a better wording of that page. Begin with her, and take from the page only what she would miss.
+There is a page about Henriette Wulff, called Jette, at `playhouses/andersen/personas/henriette-wulff.md`. **Write her anew, in Danish.** Not a better wording of that page. Begin with her, and take from the page only what she would miss.
 
-- The first version goes to `playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md`.
-- The second goes to `playhouses/andersen/commissions/playhouses-andersen/text-jette-2.md`.
+**One complete Jette is enough.** She goes to `playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md`.
 
-**The two come in by different doors.** Something else drives her in the second, and it sounds different. Whoever plays the one would make other choices than whoever plays the other. Both are Jette, and both carry her name as their title.
+**Drafts are welcome.** Perhaps she comes in by another door too, something else drives her there, and whoever plays her would choose differently. Then write that one as well, to `playhouses/andersen/commissions/playhouses-andersen/text-jette-2.md`, and a third to `playhouses/andersen/commissions/playhouses-andersen/text-jette-3.md`. Each is whole, with all six chapters, and carries her name as its title. Don't write one to fill a place.
 
 ## Write too much
 
@@ -45,4 +44,4 @@ Three of her letters were read for the first page. In one she teases, a German p
 
 She knows nothing later than 26 December 1845, and nothing later shows through. You may invent freely. Give her no diagnosis, and derive nothing about her from her country, her rank or her family.
 
-Please don't look for more sources. If you can't find a second Jette, hand in one, and say why.
+Please don't look for more sources.
