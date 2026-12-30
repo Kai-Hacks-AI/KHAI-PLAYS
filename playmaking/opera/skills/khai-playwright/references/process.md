@@ -6,15 +6,11 @@ Define a change and the forces that shape it. Give the Company enough to recogni
 
 Link related objects for navigation. The casting supplies the concrete conditions and establishes the state and any effects already present at the opening. Performers carry these forward across Plots and Scenes. A Process may begin before the Play or remain active after it ends. The authored Process remains the account of how the change works.
 
-For an element in a Play or Playhouse directory, name that unit's Play or Playhouse in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Process may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep canonical anchors untranslated.
+Write it from inside, in a voice of its own, and short. The Process speaks as the change itself while it moves. The page is no explanation of how something works. No other Process sounds like it.
 
-```yaml
----
-title: Process name
-type: process
-owner: plays/example/play.md
----
-```
+About 200 words, counted under the six headings, carry a Process, and 300 are long. The Company carries the change along while it plays something else. Define the change alone. Whom it strikes and what they make of it belongs in a Plot, where it happens in a Place, and what somebody undertakes against it in a Plan.
+
+Write the title, then one line on the voice, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs.
 
 ## Taxonomy
 
@@ -22,7 +18,7 @@ Classify the change from general to specific. Each category must be a specialisa
 
 ## Owner
 
-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
+Let it be perceptible, in the Process’s own voice, whom or what the change belongs to, or that it belongs to nobody. Who owns the file, and where it comes from, belongs in the records.
 
 ## Initiated by
 

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { fromMarkdown } from 'mdast-util-from-markdown';
-import type { Code, Heading, ListItem, Nodes } from 'mdast';
+import type { Heading, ListItem, Nodes } from 'mdast';
 import { isAlias, isMap, isNode, isScalar, isSeq, LineCounter, parseDocument, visit } from 'yaml';
 
 export const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch'] as const;
@@ -61,97 +61,16 @@ function sectionName(heading: Heading) {
     : undefined;
 }
 
-export function readContract(reference: string, expectedType: ObjectType): Contract {
-  const { children } = fromMarkdown(reference);
-  const examples = children.filter((node): node is Code => node.type === 'code' && node.lang === 'yaml');
-  if (examples.length !== 1) {
-    throw new Error('Include one fenced YAML front-matter example in the reference.');
-  }
-  const example = splitObject(examples[0].value);
-  if ('error' in example) throw new Error(example.error);
-  const { document, diagnostics } = readYaml(example.yaml);
-  if (diagnostics.length || !isMap(document.contents)) {
-    throw new Error('The reference needs a valid YAML metadata mapping.');
-  }
-  const mapMetadata = new Set(['titles', 'sections', 'lenders']);
-  const metadata = document.contents.items.map(({ key, value }) => {
-    if (!isScalar(key) || typeof key.value !== 'string' || !key.value.trim()) {
-      throw new Error('Use non-empty text keys and example values in the reference YAML.');
-    }
-    if (key.value === 'uses') {
-      const checkStringList = (node: unknown) => {
-        if (!node || typeof node !== 'object' || !('items' in node) || !Array.isArray((node as { items: unknown[] }).items)) {
-          throw new Error('Use non-empty lists of paths under "uses" in the reference YAML.');
-        }
-        const seq = node as { items: unknown[] };
-        if (seq.items.length === 0 || seq.items.some(item => !isScalar(item) || typeof item.value !== 'string' || !item.value.trim())) {
-          throw new Error('Use non-empty lists of paths under "uses" in the reference YAML.');
-        }
-      };
-      const checkUseGroups = (map: unknown, allowSections: boolean) => {
-        if (!isMap(map) || map.items.length === 0) {
-          throw new Error('Use a non-empty mapping for "uses" in the reference YAML.');
-        }
-        const validKeys = allowSections ? new Set(['required', 'optional', 'sections']) : new Set(['required', 'optional']);
-        for (const item of map.items) {
-          if (!isScalar(item.key) || typeof item.key.value !== 'string' || !validKeys.has(item.key.value)) {
-            throw new Error(`Use only ${[...validKeys].join(', ')} inside "uses" in the reference YAML.`);
-          }
-          if (item.key.value === 'sections') {
-            if (!isMap(item.value) || item.value.items.length === 0) {
-              throw new Error('Use a non-empty mapping for "uses.sections" in the reference YAML.');
-            }
-            for (const sec of item.value.items) {
-              if (!isScalar(sec.key) || typeof sec.key.value !== 'string' || !sec.key.value.trim()) {
-                throw new Error('Use non-empty heading slugs in "uses.sections" in the reference YAML.');
-              }
-              checkUseGroups(sec.value, false);
-            }
-          } else {
-            checkStringList(item.value);
-          }
-        }
-      };
-      checkUseGroups(value, true);
-      return key.value;
-    }
-    if (mapMetadata.has(key.value)) {
-      if (!isMap(value) || value.items.length === 0 || value.items.some(item =>
-        !isScalar(item.key) || typeof item.key.value !== 'string' || !item.key.value.trim() ||
-        !isScalar(item.value) || typeof item.value.value !== 'string' || !item.value.value.trim())) {
-        throw new Error('Use non-empty text mappings for titles, sections and lenders in the reference YAML.');
-      }
-      if (expectedType === 'play' && key.value === 'sections' &&
-          value.items.some(item => isScalar(item.key) && item.key.value === 'Name')) {
-        throw new Error('Do not list "Name" in "sections" in the Play reference YAML.');
-      }
-      return key.value;
-    }
-    if (!isScalar(value) || typeof value.value !== 'string' || !value.value.trim()) {
-      throw new Error('Use non-empty text keys and example values in the reference YAML.');
-    }
-    return key.value;
-  });
-  const sections = children.filter((node): node is Heading => node.type === 'heading' && node.depth === 2)
+/** The chapters of a type are the level-two headings of its reference. */
+export function readContract(reference: string): Contract {
+  const sections = fromMarkdown(reference).children.filter((node): node is Heading => node.type === 'heading' && node.depth === 2)
     .map(heading => {
       const name = sectionName(heading);
       if (!name) throw new Error('Use plain-text level-two headings in the reference.');
       return name;
     });
-  const required = expectedType === 'play' ? [...requiredMetadata, 'description', 'language'] : [...requiredMetadata];
-  const allowed = expectedType === 'play'
-    ? [...required, 'titles', 'sections', 'source', 'owner', 'uses', 'lenders']
-    : [...requiredMetadata, 'language', 'sections', 'owner', 'kind', 'uses', 'lenders'];
-  if (required.some(key => !metadata.includes(key)) || metadata.some(key => !allowed.includes(key))) {
-    const fields = expectedType === 'play' ? 'title, type, description and language' : 'title and type';
-    throw new Error(`The reference needs ${fields} in its YAML example.`);
-  }
   if (sections.length !== 6 || new Set(sections).size !== sections.length) {
     throw new Error('The reference needs six distinct plain-text level-two headings.');
-  }
-  const objectType = document.get('type');
-  if (objectType !== expectedType) {
-    throw new Error(`The reference YAML type should be "${expectedType}".`);
   }
   return { sections };
 }
@@ -521,7 +440,7 @@ export function runChecker(defaultType?: ObjectType): number {
 
     const template = new URL(`../references/${type}.md`, import.meta.url);
     try {
-      const contract = readContract(readFileSync(template, 'utf8'), type);
+      const contract = readContract(readFileSync(template, 'utf8'));
       contracts.set(type, contract);
       return contract;
     } catch (error) {

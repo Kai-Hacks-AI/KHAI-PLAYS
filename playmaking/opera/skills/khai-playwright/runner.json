@@ -1,6 +1,7 @@
 {
   "contract": 1,
   "command": "scripts/for-the-runner.ts",
+  "author": { "gets": ["patterns/", "playhouses/"] },
   "types": {
     "persona": { "prose": "references/persona.md", "lines": "templates/element.json" },
     "place": { "prose": "references/place.md", "lines": "templates/element.json" },
