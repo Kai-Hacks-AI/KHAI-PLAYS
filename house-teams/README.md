@@ -31,6 +31,7 @@
 
 - **They pass the format check and the language check.** No Dane has read the Danish, and no German but you will have read the German.
 - **They carry the loop of company/116.** Both Dramaturg pages may say that a good passage belongs elsewhere: *Den dér er et værelse. Den dér er en ting i en lomme.* And neither writes anything in its place.
+- **One thing is missing in both Dramaturg pages** since the Owner's word of today: this seat also goes outside to look. They ask how far a witness reaches, and not who goes to find one. A sentence for each, if you want it, in the chapter *Has*: *Jeg må gå ud og spørge, i bøgerne og hos dem, der spillede det før os.* And: *Ich darf hinausgehen und fragen, in Büchern und bei denen, die es vor uns gespielt haben.*
 - **None names Andersen or a Grimm,** and none is written for a certain Persona.
 - **We wrote all five,** so the same hand is behind them. If two sound alike to you, that is the reason to look for. They could also go through the loop as its first short texts.
 

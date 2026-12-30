@@ -1,6 +1,6 @@
 # Round one: Henriette Wulff tells a story
 
-*company/116, a plan for the Owner, through the Impresario. State of 30 December 2026, 11:46 Copenhagen. Nothing is started, and no new authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
+*company/116, a plan for the Owner, through the Impresario. State of 30 December 2026, 11:56 Copenhagen. Nothing is started, and no new authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
 
 **Her first rehearsal as Fortæller is the first round, and nothing prepared for it changes.** She goes in as the Owner accepted her, whole. The texts, the casting for this one rehearsal and `auth-012` stay as [they were delivered](../road-to-opening/fortaeller-raising.md). Each still waits for its own yes. We withdraw our advice of company/115 to shorten her first.
 
