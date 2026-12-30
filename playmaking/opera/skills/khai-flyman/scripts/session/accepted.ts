@@ -9,7 +9,9 @@ import { AUTHORIZATION_ID, castOf, commissionFolder, isUnit, partsOf, readAuthor
 import { readSkill, wrongPackages, type Skill } from './skill.ts';
 
 export type AcceptedFile = Listed & { bytes: Buffer };
-export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null };
+/** `under` is the name by which the reader knows it. */
+export type EarlierAnswer = { id: string; sha256: string; text: string; under: string };
+export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null; /** Answers of earlier sessions. They lie in rooms of this computer and in no repository. */ answers?: EarlierAnswer[] };
 /** `tale` lies in no repository. Whoever makes the room brings it, and only its hashes stand in the authorization. */
 export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder' | 'files'> & { authorization: WritingAuthorization; message: AcceptedFile; tale: Listed[]; skill: Skill;
   /** The texts that are there already and that the author rewrites. */
