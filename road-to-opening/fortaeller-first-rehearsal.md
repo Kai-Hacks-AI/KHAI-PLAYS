@@ -52,12 +52,14 @@ One line changes in the overview of the house:
 | **2. A guess stays a guess** | each reason, thought or future that isn't in the assignment is recognizable in her words as a guess | one of them stands there as known. **Why the person is gone counts first** | she makes no guess at all |
 | **3. A change of place is clear** | the readers name, without help, from where each passage is seen, and which words told them | a change goes unnoticed, or they place it differently | she stays in one place |
 
-**What she invents freely doesn't count against her,** as long as somebody in the kitchen could have seen or heard it. A blue cloth is no guess.
+**Her *Shadow* may show, and that is no fault.** *"The shadow might leak. That's why it's a shadow."* (The Owner, 30 December.) Then the Persona is working. We lay every passage that was marked under 1, 2 or 3 beside her page. If her *Shadow* is what shows in it, it doesn't count against her or against the chair, and it is noted as hers. If we aren't sure, the Owner gets the passage with both readings. The first reader doesn't know her page and isn't told of this.
+
+**What she invents freely doesn't count against her either,** as long as somebody in the kitchen could have seen or heard it. A blue cloth is no guess.
 
 | Who | Reads | For |
 |---|---|---|
 | **A first reader from a seat that hasn't read company/110 or 111.** Scene Shop, if that is so | the telling alone, then the list of what happened | 1 and 3 from the telling alone. For 2: first mark what sounds known and what sounds guessed, and only then get the list |
-| **Preview Panel** | the marks beside the list | 2, passage by passage. We wrote the list and don't give the verdict |
+| **Preview Panel** | the marks beside the list and beside her page | 2, passage by passage, and where her *Shadow* shows. We wrote the list and don't give the verdict |
 | **The Owner** | the telling first, before any mark, then the marks | **the decision** |
 
 **The first reader's Danish is untested for this.** So they first get a short invented passage with three planted faults, one of each kind. Whoever misses one doesn't judge that question.
@@ -94,4 +96,4 @@ One line changes in the overview of the house:
 
 ## Checked
 
-Linux, Node 24. The casting line passes the delivery check and the check of the whole house in a copy. The runner's own code accepts an authorization of this form and lays the message out: 10,401 characters, SHA-256 `cdfe9afd…`. Every chapter of her page is in it word for word, and Andersen's name isn't. The Danish of the story and the assignment passes the language check, and **no Danish reader has read it.** No model was asked.
+Linux, Node 24. The casting line passes the delivery check and the check of the whole house in a copy. The runner's own code accepts an authorization of this form and lays the message out: 10,401 characters, SHA-256 `cdfe9afd…`. Every chapter of her page is in it word for word, and Andersen's name isn't. As with every text, the runner gives the title and the voice from the first lines of a file and leaves out its type, language and owner. The Danish of the story and the assignment passes the language check, and **no Danish reader has read it.** No model was asked.
