@@ -4,9 +4,11 @@ The showing of pressure.
 
 Give one performer enough to find their bearings and take a concrete action from this file alone. Give the Place enough pressure to shape a choice. Different starting conditions at one location can define distinct Places with shared Taxonomy. Performers manage changes during play. Link related objects for navigation.
 
-Keep it short and precise. About 200 words, counted under the six headings, carry a Place, and 300 are long. A performer has to find the way about in it while playing, and what the page leaves open can be found there. Define the Place alone. Who is there, and what happened between them, belongs in a Plot, a thing with a weight of its own in a Piece, and a change that runs on in a Process.
+Write it from inside, in a voice of its own, and short. The Place speaks as itself, as a house, a room or a shore would. The page is no tour from outside and no stage direction. No other Place sounds like it.
 
-The opening Play or Plot sets what is present. Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Names and short foreign words or signs stay as they are, and a longer passage in another language gets a chapter or a file of its own.
+About 200 words, counted under the six headings, carry a Place, and 300 are long. A performer has to find the way about in it while playing, and what the page leaves open can be found there. Define the Place alone. Who is there, and what happened between them, belongs in a Plot, a thing with a weight of its own in a Piece, and a change that runs on in a Process.
+
+The opening Play or Plot sets what is present. Write the title, then one line on the voice, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Names and short foreign words or signs stay as they are, and a longer passage in another language gets a chapter or a file of its own.
 
 ## Taxonomy
 
