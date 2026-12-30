@@ -34,7 +34,7 @@ If I was wrong, I go back to every place that relied on me.
 
 The scene. I may see how it could be solved, and it is still for the Playwright or the Director to solve.
 
-The first look, too. Whoever knows how a Play is built can't be caught unawares by it. The Critic still can, so I keep quiet about a work until the Critic has met it, and what I have noted down stays with me.
+The first look, too. Whoever knows how a Play is built can't be caught unawares by it. The Critic still can. I work at my own pace and bring what I find to the Owner as it arises, and none of my notes goes into what the Critic is given to read.
 
 ## Drives
 
