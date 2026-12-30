@@ -25,14 +25,12 @@ sessions:
     instructions: null
     layout: texts
     message:
+      # <one entry for each page of him that the third session made, in their order: text-wilhelm-kurz-1.md, text-wilhelm-kurz-2.md, text-wilhelm-kurz-3.md>
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-1.md
-        sha256: "<of the file>"
-      - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-2.md
-        sha256: "<of the file>"
-      - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-<name>.md
-        sha256: "<of the file, one entry for each>"
+        sha256: "<of text-wilhelm-kurz-1.md>"
+      # <and one entry for each other file that it made>
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/reading-wilhelm-set.md
-        sha256: "0c2c88a160bf73feedc0ed539f8b7382e5546ab718e27298115e17c43810644e"
+        sha256: "3e9b1e261be7446adf27f55f640e87a6bdfba2c3183f7a55cb7240213a5ed6e4"
 reserve:
   reading: 0
 ceiling: 1
@@ -43,10 +41,10 @@ stop_rules:
 cost_ceiling: null
 ---
 
-# Authorization of the reading that reviews the set around Wilhelm
+# Authorization of the reading that reviews what became of Wilhelm
 
 It covers the fourth session of the round that `round-wilhelm.md` describes, and falls under the one yes to that page. The round ends with it.
 
-One reader gets what the second author handed in, and the question, and answers once. The answer goes to the Owner and is private. It changes no text.
+One reader gets what the second author handed in, be it one page or several files, and the question, and answers once. Each file is judged for itself. The answer goes to the Owner and is private. It changes no text.
 
 Not a content approval.

@@ -27,7 +27,7 @@ sessions:
       sha256: "95d256d424e29d703d55edc852904b7a3b3a4edd37e40ec4aa358dca430828d2"
     layout: texts
     message:
-      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short-<1 or 2>.md
+      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short-<its number>.md
         sha256: "<of the chosen version>"
       - path: playhouses/andersen/company/narrator.md
         sha256: "e4a1444d1c883b081afb607e7b6c8ef66c8a8de01bf900b7009530e85ee05ed0"

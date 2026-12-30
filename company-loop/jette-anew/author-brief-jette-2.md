@@ -9,24 +9,21 @@ front_matter:
 
 # Brief for the author who cuts Jette to the bone
 
-There are two versions of one person, Henriette Wulff, called Jette, in Danish. Each was written with too much in it, on purpose. They lie at `playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md` and `playhouses/andersen/commissions/playhouses-andersen/text-jette-2.md`. Leave both as they are.
+There is <one version / there are two / three versions> of one person, Henriette Wulff, called Jette, in Danish, written with too much in it on purpose. <It lies at / They lie at> <one path for each that is there: `playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md`, `playhouses/andersen/commissions/playhouses-andersen/text-jette-2.md`, `playhouses/andersen/commissions/playhouses-andersen/text-jette-3.md`>. Leave what is there as it is.
 
-**Write from each of them the short page that carries only her,** in Danish:
+**Write the short page that carries only her,** in Danish, with all six chapters. It goes to `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-1.md`. **One is enough.**
 
-- from the first, `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-1.md`
-- from the second, `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-2.md`
-
-**Keep them apart.** Each keeps its own door, its own voice and what drives her there. Don't make one good page out of two.
+<Only if there are several versions: "You may take it from one of them or bring them together, if that is one Jette. If two of them are really two ways in, and both are strong, write a page from each: from the second `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-2.md`, from the third `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-3.md`. Then keep them apart, each with its own voice and what drives her there. Say when you hand in what you did.">
 
 ## Files of their own
 
-<Either: "Somebody who read both versions found matter that would do more in a file of its own. Write these too, in Danish:" and one line for each, with its kind and its path `text-<name>.md`. Or: "Nothing else is asked for.">
+<Either: "Somebody who read what is there found matter that would do more in a file of its own. Write these too, in Danish:" and one line for each, with its kind and its path `text-<name>.md`. Or: "Nothing else is asked for.">
 
 Each of them has its own voice and stands without her. Somebody who has never heard of her can take it up and begin. If one doesn't carry, leave it out and say why.
 
 ## The map
 
-This is what the reader of both versions wrote, word for word. It is advice. Where you see her better, follow her, and say so when you hand in.
+This is what a reader wrote, word for word. It is advice. Where you see her better, follow her, and say so when you hand in.
 
 <the answer of the second session, unchanged>
 

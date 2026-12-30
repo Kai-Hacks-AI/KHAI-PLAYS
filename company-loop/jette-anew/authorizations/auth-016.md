@@ -25,14 +25,12 @@ sessions:
     instructions: null
     layout: texts
     message:
+      # <one entry for each page of her that the third session made, in their order: text-jette-short-1.md, text-jette-short-2.md, text-jette-short-3.md>
       - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short-1.md
-        sha256: "<of the file>"
-      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short-2.md
-        sha256: "<of the file>"
-      - path: playhouses/andersen/commissions/playhouses-andersen/text-<name>.md
-        sha256: "<of the file, one entry for each>"
+        sha256: "<of text-jette-short-1.md>"
+      # <and one entry for each other file that it made>
       - path: playhouses/andersen/commissions/playhouses-andersen/reading-jette-set.md
-        sha256: "896577d1ec53ce6f341a2f8c3592a79ad2f8177fcaaee9a5282fb83e4b4bcc95"
+        sha256: "ac8c0e67238767e0a0b7c7aed9a2986095db8d5d786e0053bbc585c3d969fd6f"
 reserve:
   reading: 0
 ceiling: 1
@@ -43,10 +41,10 @@ stop_rules:
 cost_ceiling: null
 ---
 
-# Authorization of the reading that reviews the set around Jette
+# Authorization of the reading that reviews what became of Jette
 
 It covers the fourth session of the round that `round-jette.md` describes, and falls under the one yes to that page. The round ends with it.
 
-One reader gets what the second author handed in, and the question, and answers once. The answer goes to the Owner and is private. It changes no text.
+One reader gets what the second author handed in, be it one page or several files, and the question, and answers once. Each file is judged for itself. The answer goes to the Owner and is private. It changes no text.
 
 Not a content approval.

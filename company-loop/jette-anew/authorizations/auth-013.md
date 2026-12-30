@@ -36,12 +36,18 @@ sessions:
         rewrites:
           path: playhouses/andersen/personas/henriette-wulff.md
           sha256: "e3a8ffd422d73655ef73938b04d3d8ba623f8293c9bf59c1ab5a29f2d363f9be"
+      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-3.md
+        type: persona
+        owner: playhouses/andersen/playhouse.md
+        rewrites:
+          path: playhouses/andersen/personas/henriette-wulff.md
+          sha256: "e3a8ffd422d73655ef73938b04d3d8ba623f8293c9bf59c1ab5a29f2d363f9be"
     message:
       path: playhouses/andersen/commissions/playhouses-andersen/writing-jette-1.md
-      sha256: "20b6138c2bff0569520f1465d8ef03702317a3f4f3e314f419c0d55d427a8990"
+      sha256: "efb4438a1401e0626dc7c221d5630df160d37fa6502d2b4c82cc892b2006dd9d"
     inputs:
       - path: playhouses/andersen/commissions/playhouses-andersen/author-brief-jette-1.md
-        sha256: "b7539b4c2dfdcd093debf5938eba4b38dec10beda154a12adebcfb9ad36f7858"
+        sha256: "3b33310c12b69b3cf384b33225efebd90ea0cc5bfa2cbf1d18ca8624a80d0f21"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "f0555a751b949ed024071c2c721b7a07e0712d1fd4a80aa1ea500020a6d76d66"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md
@@ -82,9 +88,9 @@ cost_ceiling: null
 
 It covers the first session of the round that `round-jette.md` describes, and falls under the one yes to that page.
 
-One author gets the brief, the Playwright Skill and Jette's page of today, and writes two whole versions of her that are too long on purpose. The page of today is a file to begin from. It isn't changed. The author isn't told that anybody will cut, compare or play the versions beyond what the brief says: later somebody looks at what becomes a file of its own, and then her page gets short.
+One author gets the brief, the Playwright Skill and Jette's page of today, and writes her anew, too long on purpose. The page of today is a file to begin from. It isn't changed. One complete version is enough, and up to three are welcome. The three entries above are what may be made and not what has to be made. The author isn't told that anybody will cut, compare or play anything beyond what the brief says: later somebody looks at what becomes a file of its own, and then her page gets short.
 
-If the author makes one version and says why, that is a result. One more session is held back for a technical failure only and needs the Owner's word.
+The session has done its work when one whole page of her is there. One more session is held back for a technical failure only and needs the Owner's word.
 
 It covers no acceptance of a text, no casting and no telling.
 

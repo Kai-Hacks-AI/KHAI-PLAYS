@@ -9,24 +9,21 @@ front_matter:
 
 # Auftrag an den Autor, der Wilhelm auf das Nötige kürzt
 
-Es gibt zwei Fassungen eines Menschen, Wilhelm Grimm, auf Deutsch. Jede wurde mit Absicht zu voll geschrieben. Sie liegen unter `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md` und `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-2.md`. Lass beide, wie sie sind.
+Es gibt <eine Fassung / zwei / drei Fassungen> eines Menschen, Wilhelm Grimm, auf Deutsch, mit Absicht zu voll geschrieben. <Sie liegt / Sie liegen> unter <je ein Pfad für jede, die da ist: `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md`, `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-2.md`, `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-3.md`>. Lass, was da ist, wie es ist.
 
-**Schreib aus jeder die kurze Seite, die nur ihn trägt,** auf Deutsch:
+**Schreib die kurze Seite, die nur ihn trägt,** auf Deutsch, mit allen sechs Kapiteln. Sie kommt nach `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-1.md`. **Eine genügt.**
 
-- aus der ersten `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-1.md`
-- aus der zweiten `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-2.md`
-
-**Halt sie auseinander.** Jede behält ihre eigene Tür, ihre eigene Stimme und das, was ihn dort treibt. Mach nicht aus zweien eine gute.
+<Nur wenn es mehrere Fassungen gibt: „Du darfst sie aus einer nehmen oder mehrere zusammenführen, wenn das ein Wilhelm ist. Sind zwei davon wirklich zwei Zugänge und beide stark, schreib aus jeder eine Seite: aus der zweiten `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-2.md`, aus der dritten `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-3.md`. Dann halt sie auseinander, jede mit ihrer eigenen Stimme und dem, was ihn dort treibt. Sag bei der Abgabe, was du getan hast.“>
 
 ## Eigene Dateien
 
-<Entweder: „Jemand hat beide Fassungen gelesen und Stoff gefunden, der in einer eigenen Datei mehr täte. Schreib auch diese, auf Deutsch:“ und je eine Zeile mit Art und Pfad `text-<name>.md`. Oder: „Sonst ist nichts verlangt.“>
+<Entweder: „Jemand hat gelesen, was da ist, und Stoff gefunden, der in einer eigenen Datei mehr täte. Schreib auch diese, auf Deutsch:“ und je eine Zeile mit Art und Pfad `text-<name>.md`. Oder: „Sonst ist nichts verlangt.“>
 
 Jede davon hat ihre eigene Stimme und steht ohne ihn. Wer nie von ihm gehört hat, kann sie nehmen und anfangen. Trägt eine nicht, lass sie weg und sag, warum.
 
 ## Die Karte
 
-Das hat der Leser beider Fassungen geschrieben, Wort für Wort. Es ist ein Rat. Wo du ihn besser siehst, folge ihm selbst, und sag es bei der Abgabe.
+Das hat ein Leser geschrieben, Wort für Wort. Es ist ein Rat. Wo du ihn besser siehst, folge ihm selbst, und sag es bei der Abgabe.
 
 <die Antwort der zweiten Sitzung, unverändert>
 

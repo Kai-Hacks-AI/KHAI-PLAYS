@@ -30,18 +30,13 @@ sessions:
         rewrites:
           path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md
           sha256: "<of text-wilhelm-1.md>"
-      - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-kurz-2.md
-        type: persona
-        owner: playhouses/grimm/playhouse.md
-        rewrites:
-          path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-2.md
-          sha256: "<of text-wilhelm-2.md>"
+      # <and one entry like the first for each further version that is there: text-wilhelm-kurz-2.md from text-wilhelm-2.md, text-wilhelm-kurz-3.md from text-wilhelm-3.md>
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-<name>.md
         type: <kind that the map names, at most four of these entries>
         owner: playhouses/grimm/playhouse.md
     message:
       path: playhouses/grimm/commissions/playhouses-grimm-personas/writing-wilhelm-2.md
-      sha256: "a280fbf34b1f6e464b05f0832737b361178e4540e6c6bc827e9a7384b5a853b7"
+      sha256: "ed0fd9a68654247fc59805782cfd004267382420f28fda89a1f50c1b8cff478f"
     inputs:
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-wilhelm-2.md
         sha256: "<of the finished brief>"
@@ -85,9 +80,9 @@ cost_ceiling: null
 
 It covers the third session of the round that `round-wilhelm.md` describes, and falls under the one yes to that page.
 
-A new author gets the brief with the map in it, the Playwright Skill and both long versions, and writes a short page from each, and the few files that the map has named. The long versions stay as they are.
+A new author gets the brief with the map in it, the Playwright Skill and every version that is there, and writes one short page of him, and the few files that the map has named. Where there are several versions, a page from each is allowed and not asked for. What the author leaves out isn't missing. The long versions stay as they are.
 
-The author doesn't know who wrote them or who drew the map. One more session is held back for a technical failure only and needs the Owner's word.
+The author doesn't know who wrote them or who drew the map. The session has done its work when one whole page of him is there. One more is held back for a technical failure only and needs the Owner's word.
 
 It covers no acceptance of a text, no casting and no telling.
 

@@ -27,10 +27,9 @@ sessions:
     message:
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md
         sha256: "<of text-wilhelm-1.md>"
-      - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-2.md
-        sha256: "<of text-wilhelm-2.md>"
+      # <and one entry each for text-wilhelm-2.md and text-wilhelm-3.md, if they are there>
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/reading-wilhelm-map.md
-        sha256: "f19c57e91bf2080e21c8558d5d4ce85075a3d13599e6255459a64d914824c304"
+        sha256: "26d2c7bdc334f8d5e722745a550a9c85f40d219f4509a4d7f0f7500afa404a20"
 reserve:
   reading: 0
 ceiling: 1
@@ -45,6 +44,6 @@ cost_ceiling: null
 
 It covers the second session of the round that `round-wilhelm.md` describes, and falls under the one yes to that page.
 
-One reader gets both long versions and the question, answers once, and is told nothing else. The whole answer goes word for word into the brief of the next author, and so it becomes public.
+One reader gets every version that the first session made, one or up to three, and the question, answers once, and is told nothing else. The whole answer goes word for word into the brief of the next author, and so it becomes public.
 
 Not a content approval.

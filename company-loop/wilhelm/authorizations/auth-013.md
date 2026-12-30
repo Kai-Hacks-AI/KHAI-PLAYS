@@ -30,12 +30,15 @@ sessions:
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-2.md
         type: persona
         owner: playhouses/grimm/playhouse.md
+      - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-3.md
+        type: persona
+        owner: playhouses/grimm/playhouse.md
     message:
       path: playhouses/grimm/commissions/playhouses-grimm-personas/writing-wilhelm-1.md
-      sha256: "1ee8d38cf0d58ba7b733c481e4ef67ec466e1b6db0be5a3d8ceb14b5d86d6213"
+      sha256: "5ccf1df1f1bab6e69b6fdba5e58668ad2fcba690ffadce8f7c1e9780f0b1e1d3"
     inputs:
       - path: playhouses/grimm/commissions/playhouses-grimm-personas/author-brief-wilhelm-1.md
-        sha256: "0c2a387123f5a79c97aaebeaeb2a19ae65486b6b54c367e9d01ec3d8f41ef063"
+        sha256: "391a1e6926be8c81bb78fe3267825d3b86efa8a0b37a8b9782fccbc49c5346fc"
       - path: playmaking/opera/skills/khai-playwright/SKILL.md
         sha256: "f0555a751b949ed024071c2c721b7a07e0712d1fd4a80aa1ea500020a6d76d66"
       - path: playmaking/opera/skills/khai-playwright/references/choosing-material.md
@@ -76,9 +79,9 @@ cost_ceiling: null
 
 It covers the first session of the round that `round-wilhelm.md` describes, and falls under the one yes to that page.
 
-One author gets the brief and the Playwright Skill, and writes two whole versions of him that are too long on purpose. There is no page about him yet. The author isn't told that anybody will cut, compare or play the versions beyond what the brief says: later somebody looks at what becomes a file of its own, and then his page gets short.
+One author gets the brief and the Playwright Skill, and writes him, too long on purpose. There is no page about him yet. One complete version is enough, and up to three are welcome. The three entries above are what may be made and not what has to be made. The author isn't told that anybody will cut, compare or play anything beyond what the brief says: later somebody looks at what becomes a file of its own, and then his page gets short.
 
-If the author makes one version and says why, that is a result. One more session is held back for a technical failure only and needs the Owner's word.
+The session has done its work when one whole page of him is there. One more session is held back for a technical failure only and needs the Owner's word.
 
 It covers no acceptance of a text, no casting and no telling.
 

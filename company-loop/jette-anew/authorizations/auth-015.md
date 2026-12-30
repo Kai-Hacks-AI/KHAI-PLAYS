@@ -30,18 +30,13 @@ sessions:
         rewrites:
           path: playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md
           sha256: "<of text-jette-1.md>"
-      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short-2.md
-        type: persona
-        owner: playhouses/andersen/playhouse.md
-        rewrites:
-          path: playhouses/andersen/commissions/playhouses-andersen/text-jette-2.md
-          sha256: "<of text-jette-2.md>"
+      # <and one entry like the first for each further version that is there: text-jette-short-2.md from text-jette-2.md, text-jette-short-3.md from text-jette-3.md>
       - path: playhouses/andersen/commissions/playhouses-andersen/text-<name>.md
         type: <kind that the map names, at most four of these entries>
         owner: playhouses/andersen/playhouse.md
     message:
       path: playhouses/andersen/commissions/playhouses-andersen/writing-jette-2.md
-      sha256: "984d5b3db21bc689e8584f2d3736ff345f4d25ab0f716b8eb6d83c6ef970baae"
+      sha256: "82f7cb63ddfad0be368629088976b1deceebddaa4df6940acd135fef7445b796"
     inputs:
       - path: playhouses/andersen/commissions/playhouses-andersen/author-brief-jette-2.md
         sha256: "<of the finished brief>"
@@ -85,9 +80,9 @@ cost_ceiling: null
 
 It covers the third session of the round that `round-jette.md` describes, and falls under the one yes to that page.
 
-A new author gets the brief with the map in it, the Playwright Skill and both long versions, and writes a short page from each, and the few files that the map has named. The long versions stay as they are.
+A new author gets the brief with the map in it, the Playwright Skill and every version that is there, and writes one short page of her, and the few files that the map has named. Where there are several versions, a page from each is allowed and not asked for. What the author leaves out isn't missing. The long versions stay as they are.
 
-The author doesn't know who wrote them or who drew the map. One more session is held back for a technical failure only and needs the Owner's word.
+The author doesn't know who wrote them or who drew the map. The session has done its work when one whole page of her is there. One more is held back for a technical failure only and needs the Owner's word.
 
 It covers no acceptance of a text, no casting and no telling.
 

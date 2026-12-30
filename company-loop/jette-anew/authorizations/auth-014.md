@@ -27,10 +27,9 @@ sessions:
     message:
       - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md
         sha256: "<of text-jette-1.md>"
-      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-2.md
-        sha256: "<of text-jette-2.md>"
+      # <and one entry each for text-jette-2.md and text-jette-3.md, if they are there>
       - path: playhouses/andersen/commissions/playhouses-andersen/reading-jette-map.md
-        sha256: "bdc02f614d591704e2ec432b61276401396808cb6932443a148df45ff9f47d34"
+        sha256: "4c5b137bfb6ad1765adaadf0496199662be3dd673e9833f8835422efd93e9698"
 reserve:
   reading: 0
 ceiling: 1
@@ -45,6 +44,6 @@ cost_ceiling: null
 
 It covers the second session of the round that `round-jette.md` describes, and falls under the one yes to that page.
 
-One reader gets both long versions and the question, answers once, and is told nothing else. The whole answer goes word for word into the brief of the next author, and so it becomes public.
+One reader gets every version that the first session made, one or up to three, and the question, answers once, and is told nothing else. The whole answer goes word for word into the brief of the next author, and so it becomes public.
 
 Not a content approval.
