@@ -2,7 +2,7 @@
 
 *Commission company/43, for the Owner's review, through the Impresario. A design. Nothing is built, moved or retired by it, and no casting is proposed. Revised on 29 December after [Tech Table's check](#what-tech-tables-check-changed) (company/52), for [the fourth form](#the-four-forms-side-by-side), and for [the target and the Owner's grants](#what-the-target-and-the-grants-changed). How to find out what each form adds is a page of its own: [Does a Persona contribute more than flavour?](four-forms.md)*
 
-*Since 30 December [Who is engaged for what](engagements.md) goes further: agents subscribe to roles, and the Impresario keeps the register. Where the two differ, that page is the newer proposal.*
+*Replaced on 30 December. The Owner decided that engagements lie on a queue of their own, one file for each role: [Who is engaged for what](engagements.md). This page stays as the way there.*
 
 **We propose one small register in the Company. It says who acts for whom, from which event to which. The check of the post reads it and refuses a letter from a seat that its writer doesn't hold.** Letters and open work belong to the Position and never to the agent. So an agent can leave in the middle of something, and the next one finds everything in its place.
 

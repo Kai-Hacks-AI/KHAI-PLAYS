@@ -1,6 +1,6 @@
 # Can post wake an agent?
 
-*Commission company/133, second part, for the Owner, through the Impresario. State of 30 December 2026, 14:56 Copenhagen. Prepared, and nothing is switched on. The Owner said yes to one trial on 30 December. [The plan it belongs to](engagements.md).*
+*Commission company/133, second part, for the Owner, through the Impresario. State of 30 December 2026, 15:13 Copenhagen. Prepared, and nothing is switched on. **It waits for the queue of the engagements** (company/134), because its own engagement is to be the first there. The Owner said yes to one trial on 30 December. [The plan it belongs to](engagements.md).*
 
 **One letter, one label, one agent, one answer.** If it works, a new conversation of Claude begins by itself, reads a letter that waits, answers it and ends. If it doesn't, nothing has happened.
 
@@ -8,7 +8,7 @@
 
 **Your part takes about ten minutes, in two sittings.** The Impresario does the rest.
 
-1. **Approve one pull request,** `register/waking-trial`. It holds the first two lines of the register: the address `preview-panel` is opened, and Claude is engaged there for this trial alone. *Nobody holds the unit for good by that, and it doesn't go by it either.*
+1. **Say yes to one engagement:** Claude at Preview Panel, for this trial alone. The Impresario writes it down in `queue/engagement`. *Nobody holds the unit for good by that, and it doesn't go by it either.*
 2. **Make the task,** when the Impresario says that everything lies ready:
    - Open [claude.ai/code/routines](https://claude.ai/code/routines) and choose *New*. Name: `Post for Preview Panel, trial`.
    - Paste [the text below](#what-the-agent-is-told).
@@ -24,7 +24,7 @@
 
 | | Who | What |
 |---:|---|---|
-| 1 | Impresario | raises [the two lines](#for-the-impresario). The Owner approves |
+| 1 | Impresario | opens the role, takes the application, accepts it, and writes down the Owner's yes: [four lines](#the-engagement) |
 | 2 | Impresario | makes the label `post:preview-panel` in the repository, and sees that a pull request of a queue is open. *Today that is the one for the commissions* |
 | 3 | Owner | makes the task |
 | 4 | Impresario | writes [the letter](#the-letter) and pushes it. **Then waits ten minutes.** Nobody may wake, because a push alone is no signal |
@@ -32,7 +32,7 @@
 | 6 | nobody | sixty minutes. No second label, no *Run now*, no help |
 | 7 | Impresario | takes the label off, and the Owner looks at the task's page and turns it off |
 | 8 | Preview Panel | fills in the record below, from what GitHub and the queue say |
-| 9 | Impresario | raises the line that ends the engagement |
+| 9 | Impresario | writes the line that ends the engagement |
 
 **The Preview Panel of today leaves this letter alone.** It sees it too, on its usual round, and doesn't answer.
 
@@ -67,6 +67,7 @@ One page for the commission, with public things only:
 | how many conversations began, and when | the Owner's look at the task's page |
 | the answer: its place in the queue, when it was sent, the name and account on the commit, its model line | the queue |
 | whether anything else was pushed, claimed or changed in that hour under this name | the repository |
+| which engagement was in force, by the identifier of its line | the queue of the engagements |
 | the verdict, one of the six above | us, by the table |
 | what went wrong, in its own words | the last message of the conversation, if the Owner wants to pass it on |
 
@@ -76,7 +77,7 @@ One page for the commission, with public things only:
 
 **It can do very little.** It has the rights of every conversation of Claude in the cloud, and is told to write one letter. A wrong letter in the queue is put right by a plain commit. The default branch, the houses and every Rehearsal are protected as always, and nothing there can change without the Owner's approval. **The off switch** is the task's own page.
 
-*A rule that holds only because somebody was told is a weak one. For the trial that is enough. Before a role is engaged for good, its room should allow only what the role needs. That is part of step 3 of [the way there](engagements.md#the-way-there).*
+*A rule that holds only because somebody was told is a weak one. For the trial that is enough. Before a role is engaged for good, its room should allow only what the role needs..*
 
 ## What the agent is told
 
@@ -84,7 +85,10 @@ One page for the commission, with public things only:
 You act as Preview Panel, a seat in the post of the repository KHAI-PLAYS, for one letter only.
 This is a trial: a label on a pull request has started you.
 
-1. In the clone, run: git fetch origin repertoire queue/communication queue/commission
+1. In the clone, run: git fetch origin repertoire queue/communication queue/engagement
+   Read company/engagements/preview-panel.md on origin/queue/engagement. Its last accepted line has
+   to name Claude Code, with an approval of the Owner after it and no end. If it doesn't, stop and
+   say so. Do nothing else.
 2. Look on origin/queue/communication in the folder company/post/preview-panel/ for the newest letter
    whose first line contains "the trial of waking". Read it, and delivery/post.md on
    origin/repertoire, which says how letters are written.
@@ -126,14 +130,21 @@ alone on the last line above my name, and which model you are.
 The Impresario
 ```
 
-## For the Impresario
+## The engagement
 
-| | Branch | Commit |
+**In `company/engagements/preview-panel.md`, in the form that the Postmaster sets up.** The words are ours, the form may still change:
+
+| Step | Who | Words |
 |---|---|---|
-| **The two lines** | `register/waking-trial`, into `repertoire` | `87530929e54f745dc7b6fe5a7b82e06cd746d6fa`, on top of `64c9638f5884d6c84ea49ad5bf6901b4cdf21a6f` |
+| `opened` | Impresario | for the trial of waking. What the unit does besides goes on as before |
+| `applied` | Claude | Claude Code in the cloud, the version of that day, `claude-opus-5-6`, the effort that the task's page shows |
+| `accepted` | Impresario | to be woken once by a label, read one letter and answer it. It ends when the trial is written down |
+| `approved` | Impresario, or Intendant | the Owner's yes, as given |
 
-**They use the steps that the register has today,** `opened` and `assigned`. The words *subscribed* and *unsubscribed* come with the change of its program, and one trial needn't wait for that. The lines say `for: company/133`.
+**Two things are only known on the day:** the version of Claude Code in the cloud changes without us, and the task's page says which effort it uses. If the version turns out to be another one, the record says so, and that doesn't count against the waking.
 
-**Why this address and no Position:** a Position would mean a casting. Preview Panel's name is known to the post already, its agent is Claude already, and nothing waits there that a mistake could hurt.
+**Why this address and no Position:** a Position would mean an engagement for good. Preview Panel's name is known to the post already, its agent is Claude already, and nothing waits there that a mistake could hurt. *It has no page in the Company, so the check of the new queue has to accept a name that only the post knows.*
 
-**Checked:** both lines pass the register's own check and the delivery check. The program of the post runs with the Node of the cloud machines, version 22. The letter's form passes the check of the post. **Not checked:** the task itself. Neither the task nor the label exists, and only the Owner's account can make the task.
+**Checked:** the letter's form and the answer's pass the check of the post, with the Node of the cloud machines, version 22, in a clone and without a push. **Not checked:** the task itself, the label, and reading the new queue, which doesn't exist yet. Only the Owner's account can make the task.
+
+**Not needed any more:** commit `87530929e54f745dc7b6fe5a7b82e06cd746d6fa` with two lines for the old register. Please don't raise it.

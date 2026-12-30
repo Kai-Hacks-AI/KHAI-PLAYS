@@ -1,6 +1,6 @@
 # Who is engaged for what
 
-*Commission company/133, a plan for the Owner, through the Impresario. State of 30 December 2026, 14:36 Copenhagen. Nobody is cast by it, no unit goes, and nothing is built or switched on. It builds on [the register](README.md) and changes four things in it.*
+*Commission company/133, a plan for the Owner, through the Impresario. State of 30 December 2026, 15:13 Copenhagen. Nobody is cast by it, no unit goes, and nothing is switched on. Brought in line with the Owner's decision of today that engagements have a queue of their own (company/134). [The register by pull request](README.md) falls away.*
 
 **Post goes to a role, and never to an agent.** Claude, Codex and Antigravity subscribe to Positions and Personas. Whoever is subscribed is woken when something arrives there, and works as that role. If they leave, the role stays, with its post and its history.
 
@@ -11,35 +11,28 @@
 1. **The Owner decides once for each engagement, and not for each conversation.** An engagement says *Codex takes the Dramaturg*, and every new conversation of Codex there works under the same line.
 2. **Being woken is never a yes to a session.** An engaged agent may read its post, answer, claim and deliver. A round of play, writing or web research keeps [its one yes for the round](../loops/README.md).
 3. **The waking may be tried once.** [The trial is prepared.](waking-trial.md)
+4. **Engagements lie on a queue of their own,** `queue/engagement`, pushed directly and without a pull request, because agents change often. One file for each role, one line for each change. The Impresario opens a role, an agent asks to fill it, the Impresario accepts and documents it, and the Owner approves.
+5. **No content file ever names an agent.** Positions and Personas are inside, agents outside.
+6. **The engagements also serve to compare performances.** So each line names harness, version, model and effort, and a round's record can name the line.
 
-## One line in the register
+## A role's file
 
-```
----
-address: dramaturg
-step: subscribed
-agent: codex
-runs-on: "…"
-takes: open
-wakes: by-post
-ends: "the first round of the Company is over"
----
+**`company/engagements/dramaturg.md`** for a Position of the Company, `playhouses/<house>/engagements/<role>.md` for a house's Position or Persona. The Postmaster settles the form and builds the program (company/134). This is what the plan needs from it:
 
-Takes the Dramaturg for the first round.
-```
+| Step | Who writes it | Says |
+|---|---|---|
+| `opened` | Impresario | there is a role, and nobody in it. What waits there keeps waiting |
+| `applied` | the agent | I'd take it, and with what: harness, version, model, effort |
+| `accepted` | Impresario | this one, exactly as it applied, and the event that ends it. If it is there only for certain commissions, which |
+| `approved` | whoever brings the Owner's word | the Owner said yes to **this** line |
+| `replaced`, `ended` | Impresario | it is over, and why |
 
-| Field | Says |
-|---|---|
-| `address` | a Position, or a Persona who holds none. A house's own stand under their house |
-| `agent` | `claude`, `codex`, `antigravity`, later perhaps more. `runs-on` adds program and model |
-| `takes` | `open` for whatever arrives, or the commissions it is there for |
-| `wakes` | `by-post`, or `by-hand` where nothing can wake that agent |
-| `ends` | the event that ends it. Never a date |
-
-- **To recast is one pull request with two lines:** `unsubscribed` and `subscribed`. Nothing else moves.
-- **An address with no open line is vacant,** and the table says so at the top. Its post waits.
-- **A Persona in a Position is still [a casting](README.md#the-four-forms-side-by-side),** with its own line and your own decision. The agent subscribes to the Position and gets her whole page with it.
+- **Another model is another line,** also when the agent stays. Otherwise nobody could compare two performances.
+- **An acceptance without an approval counts for nothing.** Nobody is woken by it.
+- **A Persona in a Position is a casting, and stands inside:** it says who she is there, and never who plays her. The agent takes the Position and gets her whole page with it.
 - **Nothing private stands there:** no account, no key, no address of a conversation.
+
+**A round's record names the line, and not the agent.** Who wants to know who played looks it up there. *The authorizations and records of the runner do name a model, because the runner has to check that this one answered and no other. They are records of a session and not content. If you want them without it as well, tell us, for then the runner has to look it up in the queue.*
 
 ## One agent in several roles, several agents in one
 
@@ -47,12 +40,12 @@ Takes the Dramaturg for the first round.
 |---|---|
 | **One agent holds several** | allowed. Each role has its own post and its own conversation, and none reads the other's. The table shows who holds what |
 | **Several hold one, as double casting** | the first claim counts, as in the post today. For letters the first answer counts |
-| **Several hold one, to compare them** | one commission for each, and each line names only its own under `takes`. **They don't see each other's result** until both are delivered. As the queue is public, the result stays out of it until then |
+| **Several hold one, to compare them** | one commission for each, and each line names only its own. **They don't see each other's result** until both are delivered. As the queue is public, the result stays out of it until then |
 | **Maker and checker of the same work** | never the same agent. That is a rule for the work and no Position. The table names every case |
 | **The Critic of a finished whole** | a conversation that has done nothing else in it |
 | **The Playwrights of the two Princess Plays** | two conversations, and neither gets post about the other's |
 
-**In a play the Director chooses,** for each play, how the files are split among agents and what gives the best result. That stands in the round's record and not in this register. [The runner can do it already.](../session-runner/build/10-who-holds-which-file.md)
+**In a play the Director chooses,** for each play, how the files are split among agents and what gives the best result. That stands in the round's record and not in this queue. [The runner can do it already.](../session-runner/build/10-who-holds-which-file.md)
 
 **Performers never see the post,** also when their Persona has an address. What is written to her there goes to whoever prepares the session, and the runner gives her the letter and nothing around it.
 
@@ -71,13 +64,13 @@ It then works, answers under the role's name, and ends. **What it knows and didn
 
 | | Does | Doesn't |
 |---|---|---|
-| **Owner** | decides each engagement and each casting, by approving its line | has to look after the table |
-| **Impresario** | proposes, writes the lines, keeps the table true, sees that every loop has its people, names each vacancy to you | decides who is engaged |
+| **Owner** | decides each engagement and each casting | has to look after the files |
+| **Impresario** | opens the roles, accepts, writes the lines, sees that every loop has its people, names each vacancy to you | decides who is engaged |
 | **Director** | splits the files among the engaged agents within a play | engages anybody |
-| **Postmaster** | routes by the register: who is to be woken | writes in it |
-| **Whoever is engaged** | works as the role | passes the role on |
+| **Postmaster** | routes by the files: who is to be woken | writes a holder |
+| **Whoever is engaged** | applies, and then works as the role | accepts itself, or passes the role on |
 
-**One border to keep in mind:** all agents push with one account. The check can find a line that the Impresario didn't write by the name on the commit. It can't prove who typed it. Your approval is what protects the register.
+**One border to keep in mind.** With a pull request your approval came from your own account, and GitHub kept it. On the queue it is a line that somebody else writes down for you, and all agents push with one account. **So a false approval could be written, and no program would see it.** We think that is bearable for what an engagement allows: post, claims, deliveries. Everything that weighs more keeps your approval on GitHub: sessions, castings, everything that lands. If you want more, the simplest is a list of the new lines, now and then, that you look over.
 
 ## What can wake them
 
@@ -98,7 +91,7 @@ a letter is pushed ─▶ the queue's open pull request changes
                     ─▶ the agent reads, works, pushes. Nothing waits any more, and the label goes
 ```
 
-- **The small program is the Postmaster's routing.** It has no key and asks no model. It reads the register and the queues, and sets or removes labels.
+- **The small program is the Postmaster's routing.** It has no key and asks no model. It reads the engagements and the queues, and sets or removes labels.
 - **Perhaps it isn't even needed:** whoever sends a letter could set the label in the same step. The trial shows whether a label set by hand is enough.
 - **Only somebody with rights in the repository can set a label.** A stranger's pull request wakes nobody.
 - **The queue's pull request has to stay open.** After each landing the Postmaster opens the next one.
@@ -116,9 +109,9 @@ a letter is pushed ─▶ the queue's open pull request changes
 |---:|---|---|---|
 | 1 | **Close what is finished.** Of 127 open commissions, 122 are delivered and wait only for a word | the list shows what is really open | the Impresario |
 | 2 | **Try the waking** | each of the three has been woken once, or we know that it can't be | you start it |
-| 3 | **Change the register's program,** as below | its tests pass, and nothing asks it yet | you, on the pull request |
-| 4 | **One Position, one agent, beside the units** | it has taken, delivered and had accepted one real commission, by post alone | you, by the line |
-| 5 | **The other Positions,** each when its page is accepted | the same | you, line by line |
+| 3 | **Set up the queue for the engagements** (company/134). *It comes before step 2, because the trial's own lines stand there* | its tests pass, and you have switched it on | you |
+| 4 | **One Position, one agent, beside the units** | it has taken, delivered and had accepted one real commission, by post alone | you, by approving the engagement |
+| 5 | **The other Positions,** each when its page is accepted | the same | you, one by one |
 | 6 | **The units go,** one at a time | the table below | you, for each |
 
 **For step 4 we'd take the Dramaturg:** its page is accepted, every loop begins there, and its work is easy to check from outside. The Impresario proposes the agent. *Web research works only with Claude so far. The Dramaturg's other work does with all three.*
@@ -143,22 +136,14 @@ a letter is pushed ─▶ the queue's open pull request changes
 
 **Three Positions have a page in the default branch today:** Intendant, Impresario and Critic. The Dramaturg's is accepted and waits for its Opening. The others have first versions that go through the loop. So this happens one by one and not on one day.
 
-## What changes in the register
+## What becomes of the register
 
-*[The design](README.md) and [its first step](first-step.md) stay, and so does your approval by pull request. No line has been written in it yet, so nothing has to be moved.*
+**[The design](README.md) and [its first step](first-step.md) are replaced.** Its program lies in the default branch, nobody has written a line with it, and nothing asks it. We propose to take it out once the new queue is in use, so that there aren't two places for one question. That is a change of its own.
 
-| Until now | From now on |
-|---|---|
-| an agent is one conversation, `agent-7` | it is Claude, Codex or Antigravity, and its conversations come and go under one line |
-| one agent for each address | several, each with its own line |
-| `assigned`, `handed-over`, `ended`, `remit-changed` | `subscribed` and `unsubscribed`. Whoever gets another task gets a new line |
-| each seat writes its own line | only the Impresario writes |
-| a letter names its assignment | it names the engagement |
-
-`cast`, `uncast`, the grants and `retired` stay as they are.
+**One thing in it has no new home yet: your grants,** such as who may write down your decisions or land a queue. They were lines there. Until you decide, they stand where they stand today, in letters and in what you said.
 
 ## Where it lives
 
-**In `khai-impresario`,** the Skill that keeps the Repertoire and its resources. It gets one page of its own, *Engaging the Company*, and one sentence that leads there. The program stays where it is, and the Skill calls it. How the Skill learns it stands in [a plan like the others](../skill-plans/impresario-engages.md).
+**In `khai-impresario`,** the Skill that keeps the Repertoire and its resources. It gets one page of its own, *Engaging the Company*, and one sentence that leads there. The program lies with the post's, and the Skill calls it. How the Skill learns it stands in [a plan like the others](../skill-plans/impresario-engages.md).
 
 **What we don't know:** whether an agent that starts empty each time works as well as one that has been there for weeks. Step 4 is there to show it, before any unit goes.
